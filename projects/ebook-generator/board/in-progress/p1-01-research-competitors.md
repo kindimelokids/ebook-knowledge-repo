@@ -3,13 +3,13 @@ id: p1-01-research-competitors
 title: Research competitor AI ebook generators and their differentiators
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-a
+claimed_at: 2026-12-19T02:25:06+0530
+branch: card/p1-01-research-competitors
 created: 2026-12-19
 ---
 
@@ -69,3 +69,4 @@ Establish what existing AI ebook tools actually do, so the spec can state a diff
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
+- 2026-12-19 sess-a: claimed.
