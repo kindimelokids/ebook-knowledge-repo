@@ -3,13 +3,13 @@ id: dry-02-dummy
 title: Dry-run dummy card 02 (Phase 0 factory test; delete after)
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [dry/module-02]
 depends_on: []
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-b
+claimed_at: 2026-12-19T01:47:08+0530
+branch: card/dry-02-dummy
 created: 2026-12-19
 ---
 
@@ -33,3 +33,4 @@ sessions. Produces no product value; deleted when the dry run is recorded.
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created for the Phase 0 dry run.
+- 2026-12-19 sess-b: claimed.
