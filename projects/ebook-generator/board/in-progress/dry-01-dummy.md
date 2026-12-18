@@ -3,7 +3,7 @@ id: dry-01-dummy
 title: Dry-run dummy card 01 (Phase 0 factory test; delete after)
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: [dry/module-01]
 depends_on: []
 repo: ebook-app
@@ -49,3 +49,4 @@ VERDICT: FAIL
 VERDICT: PASS
 
 Notes: dry-run card; no real artifact to grade.
+- 2026-12-19 sess-a: released to in-progress/. round-1 FAIL: fixing 1 High
