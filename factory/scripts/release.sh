@@ -92,7 +92,7 @@ else
 fi
 
 kr_git add -- "$src" "$dst"
-kr_git commit --quiet --only -m "release($ID): -> $DEST ($SESSION)" -- "$src" "$dst"
+kr_commit_paths "release($ID): -> $DEST ($SESSION)" "$src" "$dst"
 
 # Releases do not race: only the holder releases. Retry once on a stale ref.
 if ! kr_push; then

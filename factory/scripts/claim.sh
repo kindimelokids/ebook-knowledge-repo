@@ -44,10 +44,10 @@ while :; do
   fm_set "$dst" branch      "$BRANCH"
   handoff_append "$dst" "claimed."
 
-  # Commit ONLY this card's two paths. A board-wide `add -A` would sweep up a
-  # concurrent session's staged move if two sessions ever shared one checkout.
+  # Stage and commit ONLY this card's two paths. A board-wide `add -A` would
+  # sweep up a concurrent session's staged move if two sessions shared a checkout.
   kr_git add -- "$src" "$dst"
-  kr_git commit --quiet --only -m "claim($ID): $SESSION" -- "$src" "$dst"
+  kr_commit_paths "claim($ID): $SESSION" "$src" "$dst"
 
   if kr_push; then                                   # 5. the claim is published
     ok "claimed $ID on branch $BRANCH"
