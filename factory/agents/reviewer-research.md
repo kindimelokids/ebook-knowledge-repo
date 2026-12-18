@@ -35,8 +35,8 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | Path | Why |
 |---|---|
 | the research file(s) | the output |
-| `research/verification-log.md` | the independent verdicts |
 | the card | the questions it had to answer |
+| `research/verification-log.md` | **only when the card under review is the verification card** — it does not exist while domain cards are being graded |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -44,12 +44,21 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 
 - [ ] Every claim has a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag.
 - [ ] Every claim has a stable id and sits in a cluster of 3–7 related claims.
-- [ ] Every claim appears in `verification-log.md` with a verdict and an evidence quote.
 - [ ] **Spot-check at least 3 cited sources yourself.** Open them. Say in Notes which you checked.
 - [ ] Vendor promises are distinguished from observed behaviour.
 - [ ] The card's questions are each actually answered, or listed as open.
 - [ ] No recommendation or decision is smuggled in as a fact.
 - [ ] Index is priority-sorted with "read when" clauses; file ≤300 lines.
+
+**Only when grading the verification card** (`verification-log.md` is its output):
+
+- [ ] One row per claim id, with a verdict and an evidence quote of ≤25 words.
+- [ ] No claim was verified by the session that wrote it.
+- [ ] Each cluster was graded in isolation, not read as part of a whole file.
+
+Do **not** apply these to a domain research card: the log is produced by a later
+card that depends on the domain cards, so requiring it would deadlock the phase.
+If a domain card's own contract is intact, the absence of the log is not a finding.
 
 ## Critical by default
 

@@ -4,10 +4,11 @@
 1. [Why](#why) — the race condition this prevents
 2. [Claiming a card](#claiming-a-card) — the only safe sequence
 3. [Losing the race](#losing-the-race) — what to do when push is rejected
-4. [Releasing a card](#releasing-a-card) — the four exits
+4. [Releasing a card](#releasing-a-card) — the five exits
 5. [Stale claims](#stale-claims) — reclaiming abandoned work
-6. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
-7. [Module exclusivity](#module-exclusivity) — the planner's job
+6. [One checkout per session](#one-checkout-per-session) — never share a working tree
+7. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
+8. [Module exclusivity](#module-exclusivity) — the planner's job
 
 ## Why
 
@@ -23,48 +24,93 @@ that moves a card file is the lock acquisition.
 Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 
 1. `git pull --rebase` — get the current board.
-2. Verify the card is still in `todo/`. If not, abort: somebody else has it.
-3. Verify the card's `Depends on:` cards are all in `done/`. If not, abort.
-4. `git mv` the card to `in-progress/`.
-5. Stamp the card's frontmatter: `claimed_by`, `claimed_at`, `branch`.
-6. Commit with message `claim(<card-id>): <session-id>`.
-7. `git push`. **If the push is rejected, you lost.** See below.
+2. Verify the card is still in `todo/`. If not, **abort: somebody else has it** (exit 2).
+3. Verify the card's `depends_on` cards are all in `done/`. If not, abort (exit 1).
+4. Record the current HEAD, so the attempt can be undone precisely.
+5. `git mv` the card to `in-progress/`.
+6. Stamp the frontmatter: `status`, `claimed_by`, `claimed_at`, `branch`.
+7. Commit **only this card's two paths**, as `claim(<card-id>): <session-id>`.
+8. `git push`. Success means the claim is yours. Rejection means only that origin
+   moved — see below.
 
 Never hand-move a card. The script exists so the sequence cannot be reordered.
 
 ## Losing the race
 
-A rejected push means another session claimed the same card microseconds earlier.
+A rejected push means **origin advanced**, which happens whenever any session
+claims, releases, or commits anything. It does **not** by itself mean you lost
+this card.
 
-- `claim.sh` resets your local state (`git reset --hard @{u}` after a fresh fetch).
-- Do **not** retry the same card. Do **not** force-push. Ever.
+So `claim.sh` does not guess. On a rejected push it:
+
+1. rewinds to the HEAD it recorded in step 4 — undoing only its own claim commit,
+   never any other local commit this session was carrying;
+2. re-syncs and looks at the board again;
+3. if the card is **still in `todo/`**, nobody took it, and it retries
+   (up to `FACTORY_CLAIM_ATTEMPTS`, default 4);
+4. if the card has **left `todo/`**, you genuinely lost: exit 2.
+
+What you do about exit 2:
+
+- Do **not** retry that card. Do **not** force-push. Ever.
 - Pick a different card from `todo/` and claim that one.
 - If `todo/` is empty, write what you observed to `board/HANDOFF.md` and stop.
 
+Exit 1 is different: the card exists but the claim was *refused* (wrong column,
+or an unmet dependency). Read the message; it names the reason.
+
 ## Releasing a card
 
-Use `factory/scripts/release.sh <card-id> <destination>`. A card may only be
-released from `in-progress/` or `review/`, and only by its claim holder.
+Use `factory/scripts/release.sh <card-id> <destination>`. A card may be released
+from `in-progress/`, `review/`, or `blocked/`. From the first two, only its claim
+holder may release it (or a session breaking a provably stale claim); a `blocked/`
+card may be unblocked by anyone, since the escalating session is long gone.
 
 | From | To | Meaning | Precondition |
 |---|---|---|---|
 | `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Output committed |
 | `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only | Findings recorded on the card |
 | `review` | `done` | Review passed | `VERDICT: PASS` recorded on the card **and** `definition-of-done.md` satisfied |
-| either | `blocked` | Critical/High survived round 2, or an external blocker | Reason required (`-m`) |
-| either | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
+| `in-progress` or `review` | `blocked` | Critical/High survived round 2, or an external blocker | Reason required (`-m`) |
+| `in-progress` or `review` | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
+| `blocked` | `todo` | Amit resolved the blocker; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the escalating session is gone |
 
 `done/` is reachable only through `review/`; the script refuses the shortcut.
+`blocked/` is an escalation, not a grave: a resolved card goes back to `todo/`
+with the resolution recorded, keeping its original id and handoff log.
 Release always appends to the card's **Handoff log** (`done X, next Y`), commits,
 and pushes. If that push is rejected, it pulls --rebase and pushes again —
 releases do not race, because only the claim holder can release.
 
 ## Stale claims
 
-A card in `in-progress/` whose `claimed_at` is older than **24h** is stale.
-`factory/scripts/cleanup.sh` lists them. Any session may reclaim a stale card by
-running `release.sh <card-id> todo --force-stale`, which records who broke the
-claim and why. Never silently steal a live claim.
+A card in `in-progress/` whose `claimed_at` is older than **24h** is stale
+(`FACTORY_STALE_HOURS` overrides the threshold). `factory/scripts/cleanup.sh`
+lists them; it never breaks one.
+
+Any session may reclaim a stale card with
+`release.sh <card-id> todo --force-stale -m "<why>"`. The script **re-checks
+`claimed_at` itself** and refuses if the claim is not actually stale, so a live
+claim cannot be evicted by passing the flag. Breaking a claim is recorded on the
+card (`STALE CLAIM BROKEN by <session> (was '<owner>')`).
+
+A card in `in-progress/` with no parseable `claimed_at` was hand-moved. Treat it
+as stale and say so in the reason.
+
+## One checkout per session
+
+**Two parallel sessions must never share one knowledge-repo working tree.** The
+claim guarantee is git's rejection of a non-fast-forward push; two processes in
+one checkout share one index and one HEAD, so one session's staged board move can
+be swept into the other's commit and nothing is ever rejected.
+
+Each parallel session gets its own clone of the knowledge repo, placed beside the
+code repo so the scripts resolve `../<app>` correctly. `FACTORY_SESSION` labels a
+session in commits and claims; it does not isolate one.
+
+(`claim.sh` and `release.sh` commit only the card paths they touched, rather than
+the whole board, which limits the damage — but it does not make a shared checkout
+safe.)
 
 ## Worktree rule
 

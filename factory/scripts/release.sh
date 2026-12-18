@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Move a claimed card to its next column. Only the claim holder may do this,
 # unless the claim is stale and --force-stale is given.
-# Valid sources: in-progress/ (author working) and review/ (graded).
+# Valid sources: in-progress/, review/, and blocked/ (Amit resolved the blocker).
 # Usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m "note"] [--force-stale]
-#   in-progress -> review     author work complete, awaiting a reviewer
+#   in-progress -> review       author work complete, awaiting a reviewer
 #   review      -> in-progress  round-1 FAIL; author fixes Critical/High
 #   review      -> done         review PASS recorded on the card
-#   *           -> blocked      needs Amit; reason required
-#   *           -> todo         abandoned cleanly; claim dropped
+#   in-progress|review -> blocked   needs Amit; reason required
+#   blocked     -> todo         the blocker is resolved; reason required; any session
+#   in-progress|review -> todo  abandoned cleanly; claim dropped
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
@@ -31,14 +32,38 @@ loc="$(card_path "$ID" || true)"
 [ -n "$loc" ] || die "no card '$ID' on the board"
 col="${loc%%:*}"; src="${loc#*:}"
 case "$col" in
-  in-progress|review) ;;
-  *) die "card '$ID' is in $col/; only in-progress/ and review/ cards can be released" ;;
+  in-progress|review|blocked) ;;
+  *) die "card '$ID' is in $col/; only in-progress/, review/ and blocked/ cards can be released" ;;
 esac
 [ "$col" = "$DEST" ] && die "card '$ID' is already in $DEST/"
 
+# blocked/ is an escalation, not a grave. Once Amit resolves the blocker the card
+# must be able to return to the pool, and the session that escalated it is long
+# gone — so ownership is not required, but a reason is.
+if [ "$col" = "blocked" ]; then
+  [ "$DEST" = "todo" ] || die "a blocked card can only be released to todo/ (got '$DEST')"
+  [ -n "$NOTE" ] || die "unblocking requires the resolution: release.sh $ID todo -m 'amit decided ...'"
+fi
+
 owner="$(fm_get "$src" claimed_by)"
-if [ "$owner" != "$SESSION" ] && [ "$FORCE_STALE" -ne 1 ]; then
-  die "card '$ID' is claimed by '$owner', not you ($SESSION). Use --force-stale only for a claim older than 24h."
+if [ "$col" != "blocked" ] && [ "$owner" != "$SESSION" ]; then
+  if [ "$FORCE_STALE" -ne 1 ]; then
+    die "card '$ID' is claimed by '$owner', not you ($SESSION). Use --force-stale only for a claim older than ${FACTORY_STALE_HOURS:-24}h."
+  fi
+  # --force-stale breaks someone else's claim. Prove it is actually stale first:
+  # without this check any session can evict a live claim and two sessions end up
+  # working the same card.
+  stale_hours="${FACTORY_STALE_HOURS:-24}"
+  at="$(fm_get "$src" claimed_at)"
+  claimed_epoch="$(epoch_of "$at" || true)"
+  if [ -n "$claimed_epoch" ]; then
+    if [ "$claimed_epoch" -ge $(( $(date +%s) - stale_hours*3600 )) ]; then
+      die "claim on '$ID' by '$owner' is only $(( ( $(date +%s) - claimed_epoch ) / 60 )) minute(s) old, not stale (>${stale_hours}h). Refusing to break a live claim."
+    fi
+  else
+    warn "card '$ID' has no parseable claimed_at ('$at'); treating it as hand-moved"
+  fi
+  [ -n "$NOTE" ] || die "--force-stale requires a reason: -m 'why this claim is being broken'"
 fi
 
 # A card may only reach done/ from review/, with a recorded PASS.
@@ -58,14 +83,16 @@ if [ "$DEST" = "todo" ]; then                 # back to the pool: drop the claim
   fm_set "$dst" claimed_by ""
   fm_set "$dst" claimed_at ""
 fi
-if [ "$FORCE_STALE" -eq 1 ] && [ "$owner" != "$SESSION" ]; then
-  handoff_append "$dst" "STALE CLAIM BROKEN by $SESSION (was '$owner'). ${NOTE:-no reason given}"
+if [ "$col" = "blocked" ]; then
+  handoff_append "$dst" "UNBLOCKED by $SESSION. $NOTE"
+elif [ "$FORCE_STALE" -eq 1 ] && [ "$owner" != "$SESSION" ]; then
+  handoff_append "$dst" "STALE CLAIM BROKEN by $SESSION (was '$owner'). $NOTE"
 else
   handoff_append "$dst" "released to $DEST/. ${NOTE:-}"
 fi
 
-kr_git add -A -- "$BOARD"
-kr_git commit --quiet -m "release($ID): -> $DEST ($SESSION)"
+kr_git add -- "$src" "$dst"
+kr_git commit --quiet --only -m "release($ID): -> $DEST ($SESSION)" -- "$src" "$dst"
 
 # Releases do not race: only the holder releases. Retry once on a stale ref.
 if ! kr_push; then

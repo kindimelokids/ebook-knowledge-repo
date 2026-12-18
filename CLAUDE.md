@@ -23,8 +23,9 @@ Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
 ## The seven rules
 
 1. **State lives in files.** Any session can die; the next resumes from the board.
-2. **The commit is the claim.** Never hand-move a card. A rejected push means you
-   lost — pick another card, never retry or force-push.
+2. **The commit is the claim.** Never hand-move a card. `claim.sh` retries a
+   rejected push by itself; **exit 2** means the card is genuinely gone — pick
+   another one, and never force-push.
 3. **Load only your card's `Files to load`.** Context budget is a real budget.
 4. **Every document opens with a priority-sorted INDEX**, and stays ≤300 lines.
 5. **No claim without a source URL**, or it is tagged `UNVERIFIED`.
@@ -36,7 +37,7 @@ Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
 
 | Repo | Holds | Branching |
 |---|---|---|
-| `knowledge-repo` (here) | specs, research, ADRs, agents, standards, the board | work on `master`; the board must be visible to every session immediately |
+| `knowledge-repo` (here) | specs, research, ADRs, agents, standards, the board | work on `master`; **one checkout per parallel session** — never share a working tree |
 | `../ebook-app` | all application code | one card = one branch `card/<id>` = one worktree |
 
 Code is written in Claude Code inside `../ebook-app`, never pasted from chat.

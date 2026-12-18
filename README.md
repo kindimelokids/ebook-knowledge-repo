@@ -15,7 +15,7 @@
 
 ```
 read board/HANDOFF.md  ->  pick a card from board/todo/
-  ->  claim.sh <id>              (commit = claim; rejected push = you lost)
+  ->  claim.sh <id>              (commit = claim; exit 2 = somebody else has it)
   ->  read factory/agents/<agent>.md + the card's "Files to load"
   ->  do the work
   ->  release.sh <id> review     ->  an independent reviewer grades it
@@ -37,8 +37,14 @@ factory/scripts/worktree.sh create|remove|list <card-id>   # app repo only
 factory/scripts/cleanup.sh  [--card <id>] [--apply]   # reports unless --apply
 ```
 
-Exit codes from `claim.sh`: `0` claimed · `1` refused (dependency or wrong column)
-· `2` **you lost the race — pick a different card, never retry this one.**
+Exit codes from `claim.sh`: `0` claimed · `1` refused (unmet dependency, or the
+card does not exist) · `2` **somebody else has the card — pick a different one,
+never retry this one.**
+
+A rejected push alone is not a loss: origin moves whenever any session commits.
+`claim.sh` rewinds its own attempt, re-reads the board, and retries while the
+card is still in `todo/`. It reports exit 2 only once the card has actually left
+`todo/` (or after `FACTORY_CLAIM_ATTEMPTS` rejections, default 4).
 
 ## Where things live
 
@@ -59,16 +65,29 @@ Exit codes from `claim.sh`: `0` claimed · `1` refused (dependency or wrong colu
 
 ## Running two sessions at once
 
+**Each parallel session needs its own checkout of the knowledge repo.** Two
+sessions must never share one working tree: the claim guarantee is git's
+rejection of a non-fast-forward push, and two processes in one checkout share one
+index and one HEAD, so neither ever pushes against the other.
+
 ```sh
-# terminal 1 and terminal 2, each with its own session id
+# session A — the main checkout
 cd ~/projects/ebook/knowledge-repo
 FACTORY_SESSION=sess-a claude --add-dir ../ebook-app
+
+# session B — its own clone, beside the first (the scripts find ../ebook-app from it)
+git clone ~/projects/ebook/knowledge-repo.git ~/projects/ebook/kr-sess-b
+cd ~/projects/ebook/kr-sess-b
+FACTORY_SESSION=sess-b claude --add-dir ../ebook-app
 ```
 
-Both read the same board. Safety comes from one thing: a card is claimed by a
-**pushed commit**, so exactly one session can win. Code cards additionally get
-their own worktree and branch, and the planner never puts two cards touching the
-same module in the same phase.
+Both read the same board through the same remote. Safety comes from one thing: a
+card is claimed by a **pushed commit**, so exactly one session can win. Code cards
+additionally get their own worktree and branch in the app repo, and the planner
+never puts two cards touching the same module in the same phase.
+
+`FACTORY_SESSION` names the session in commits and claims. It is a label, not a
+lock — setting it does **not** make a shared checkout safe.
 
 ## The rules that are not negotiable
 

@@ -27,11 +27,17 @@ Legal transitions:
 
 ```
 todo -> in-progress -> review -> done
-                ^         |
-                +---------+        round-1 FAIL: fix Critical/High, re-review
-        any of in-progress|review -> blocked   (needs Amit, reason required)
-        any of in-progress|review -> todo      (abandoned; claim dropped)
+  ^             ^         |
+  |             +---------+     round-1 FAIL: fix Critical/High, re-review
+  |
+  +-- blocked                   Amit resolved it: release.sh <id> todo -m "<resolution>"
+
+  in-progress | review -> blocked   needs Amit; reason required
+  in-progress | review -> todo      abandoned cleanly; claim dropped
 ```
+
+`blocked/` is an escalation, not a grave — a resolved card returns to `todo/`
+keeping its id and its handoff log. No other column is reachable from `blocked/`.
 
 ## Rules
 

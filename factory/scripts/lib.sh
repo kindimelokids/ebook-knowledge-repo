@@ -56,13 +56,22 @@ card_file()   { card_path "$1" | cut -d: -f2-; }
 
 # --- frontmatter -------------------------------------------------------------
 # Operates only between the first '---' and the next '---'.
+# Reads a frontmatter value, stripping any trailing " # comment" and surrounding
+# whitespace. The shipped templates document fields with inline comments, so a
+# parser that keeps them turns every templated card into garbage.
 fm_get() {
   local file="$1" key="$2"
   awk -v k="$key" '
     NR==1 && $0=="---" { inside=1; next }
     inside && $0=="---" { exit }
     inside {
-      if (index($0, k ":") == 1) { sub("^" k ":[ \t]*", ""); print; exit }
+      if (index($0, k ":") == 1) {
+        sub("^" k ":[ \t]*", "")
+        sub("[ \t]+#.*$", "")        # drop an inline comment
+        sub("^#.*$", "")              # a value that is only a comment is empty
+        sub("[ \t]+$", "")           # drop trailing whitespace
+        print; exit
+      }
     }' "$file"
 }
 fm_set() {
@@ -75,7 +84,7 @@ fm_set() {
     { print }' "$file" > "$tmp"
   mv "$tmp" "$file"
 }
-# depends_on: [a, b] -> "a b"
+# depends_on: [a, b] -> "a b"   (fm_get has already removed any inline comment)
 fm_list() {
   fm_get "$1" "$2" | sed -e 's/^\[//' -e 's/\]$//' -e 's/,/ /g' -e "s/['\"]//g"
 }
@@ -128,11 +137,14 @@ kr_push() {
   kr_git push --quiet -u origin "$(kr_branch)" 2>/dev/null
 }
 
-# Throw away local commits and match the remote exactly. Used after a lost race.
-kr_reset_to_remote() {
-  kr_has_remote || return 0
-  kr_git fetch --quiet origin
-  kr_git reset --hard --quiet "origin/$(kr_branch)"
+# Rewind to a specific commit, leaving every other local commit intact.
+# Used to undo a claim attempt whose push was rejected. Never reset to
+# origin/<branch> here: that would also destroy unpushed work this session
+# committed before it tried to claim.
+kr_reset_to() {
+  local sha="$1"
+  [ -n "$sha" ] || die "kr_reset_to: no commit given"
+  kr_git reset --hard --quiet "$sha"
 }
 
 require_clean_board() {
