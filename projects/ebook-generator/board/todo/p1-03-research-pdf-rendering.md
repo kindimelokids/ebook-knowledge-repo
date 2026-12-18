@@ -3,12 +3,12 @@ id: p1-03-research-pdf-rendering
 title: Research PDF rendering options under serverless constraints
 phase: 1
 agent: researcher
-status: in-progress
+status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by: sess-b
-claimed_at: 2026-12-19T02:25:28+0530
+claimed_by: 
+claimed_at: 
 branch: card/p1-03-research-pdf-rendering
 created: 2026-12-19
 ---
@@ -70,3 +70,4 @@ Settle, with sources, how a multi-page designed PDF can be produced from structu
 
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 sess-b: claimed.
+- 2026-12-19 sess-a: STALE CLAIM BROKEN by sess-a (was 'sess-b'). dry run: threshold forced to 0
