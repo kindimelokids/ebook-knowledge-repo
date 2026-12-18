@@ -7,9 +7,9 @@ status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by: 
-claimed_at: 
-branch: card/p1-01-research-competitors
+claimed_by:
+claimed_at:
+branch:
 created: 2026-12-19
 ---
 
@@ -69,5 +69,3 @@ Establish what existing AI ebook tools actually do, so the spec can state a diff
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
-- 2026-12-19 sess-a: claimed.
-- 2026-12-19 sess-a: released to todo/. 

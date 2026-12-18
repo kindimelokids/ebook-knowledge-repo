@@ -3,13 +3,13 @@ id: p1-02-research-book-design
 title: Research ebook interior and cover design conventions for the book types
 phase: 1
 agent: researcher
-status: in-progress
+status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by: sess-b
-claimed_at: 2026-12-19T02:25:07+0530
-branch: card/p1-02-research-book-design
+claimed_by:
+claimed_at:
+branch:
 created: 2026-12-19
 ---
 
@@ -69,4 +69,3 @@ Collect the concrete layout conventions the deterministic templates must impleme
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
-- 2026-12-19 sess-b: claimed.
