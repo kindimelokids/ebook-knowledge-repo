@@ -1,0 +1,59 @@
+---
+id: p0f-06-module-exclusivity-at-claim-time
+title: Enforce module exclusivity when a card is claimed, not only when it is planned
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: factory review round 1, 2026-12-19 (findings 13)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-06-module-exclusivity-at-claim-time — Enforce module exclusivity when a card is claimed, not only when it is planned
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
+
+## Goal
+
+`claim.sh` enforces `depends_on` but never compares `modules` against cards already in `in-progress/`. Exclusivity rests entirely on the planner and `reviewer-plan` — and the bug-card path bypasses both: the monitor files a Critical bug straight into `todo/` to "preempt planned work". If that bug touches a module a card in `in-progress/` already holds, nothing refuses the claim, and two sessions edit one module concurrently — which `reviewer-code` then grades as Critical after the damage is done.
+
+## Acceptance criteria
+
+- [ ] AC1 — Claiming a card whose `modules` intersect those of a card in `in-progress/` is refused, naming both card ids and the shared module.
+- [ ] AC2 — Cards with `modules: []` (research, docs, planning) are unaffected.
+- [ ] AC3 — The refusal is distinguishable from a dependency refusal, so a session knows whether to wait or to pick another card.
+- [ ] AC4 — A regression test claims two cards sharing a module and asserts the second is refused.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/claim.sh` | where the check belongs |
+| `factory/standards/claim-protocol.md` | the module-exclusivity section |
+| `factory/templates/bug-card.md` | the path that bypasses planning |
+
+## Out of scope
+
+- Changing how the planner schedules; this is a second line of defence, not a replacement.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).

@@ -1,0 +1,58 @@
+---
+id: p0f-07-reviewer-bash-readonly
+title: Make the reviewers' read-only Bash constraint real for all four, not one
+phase: 0
+agent: spec-writer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: factory review round 1, 2026-12-19 (findings 14)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-07-reviewer-bash-readonly — Make the reviewers' read-only Bash constraint real for all four, not one
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
+
+## Goal
+
+`factory/INDEX.md` states that `reviewer-code`, `reviewer-plan`, `reviewer-design` and `reviewer-architecture` "are told explicitly never to write with it [Bash]". Only `reviewer-code.md` says that. `reviewer-architecture.md` is told to **run the prototype**, which can write build output or install a dependency into the author's tree mid-review. A reader auditing read-only-ness against `factory/INDEX.md` gets a false answer for three of four agents.
+
+## Acceptance criteria
+
+- [ ] AC1 — Each of the four Bash-carrying reviewers states the read-only-Bash constraint in its own `Never` section.
+- [ ] AC2 — `reviewer-architecture.md` says how to run a prototype without writing into the author's tree, or stops requiring it.
+- [ ] AC3 — `factory/INDEX.md`'s claim matches what the agent files actually say; verified by grep.
+- [ ] AC4 — The six reviewers still carry no `Write` or `Edit` tool.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/INDEX.md` | the claim |
+| `factory/agents/reviewer-{architecture,plan,design,code}.md` | the four agents |
+
+## Out of scope
+
+- Removing Bash from the reviewers that need it to verify.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).

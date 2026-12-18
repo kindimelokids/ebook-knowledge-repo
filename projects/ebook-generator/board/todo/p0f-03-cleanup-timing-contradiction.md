@@ -1,0 +1,60 @@
+---
+id: p0f-03-cleanup-timing-contradiction
+title: Settle when cleanup runs relative to done/
+phase: 0
+agent: janitor
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: factory review round 1, 2026-12-19 (findings 10)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-03-cleanup-timing-contradiction — Settle when cleanup runs relative to done/
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
+
+## Goal
+
+Four documents disagree. `definition-of-done.md` makes "branch merged and deleted, worktree removed" a **precondition** for `done/`; `release.sh`, README and `implementer.md` all run cleanup **after** `done/`; `board/INDEX.md` says `done/` *means* cleanup is complete. A session that follows the DoD runs `cleanup.sh --card X --apply` while X is still in `review/`, where cleanup classifies its worktree as "live" and removes nothing — so the gate item cannot be executed as written.
+
+## Acceptance criteria
+
+- [ ] AC1 — One ordering is chosen and stated in exactly one place, with the other three documents pointing at it rather than restating it.
+- [ ] AC2 — Following the chosen ordering literally, a card can reach `done/` with every DoD item satisfiable; demonstrated by walking one card through.
+- [ ] AC3 — `cleanup.sh`'s treatment of a card's worktree matches the chosen ordering at every column the card passes through.
+- [ ] AC4 — No document still implies a different ordering; verified by grepping for the cleanup step in all four.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/standards/definition-of-done.md` | the precondition claim |
+| `projects/ebook-generator/board/INDEX.md` | what `done/` means |
+| `factory/agents/implementer.md` | the author-side sequence |
+| `README.md` | the loop diagram |
+
+## Out of scope
+
+- Changing the review loop itself.
+
+## Review
+
+- Reviewer agent: `reviewer-plan`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).

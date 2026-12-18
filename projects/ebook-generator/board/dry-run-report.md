@@ -70,7 +70,7 @@ sharing module `dry/module-01` with it, to exercise both guards).
 | 12 | `cleanup.sh` report-only | changes nothing | both branches and worktrees still present afterwards |
 | 13 | `cleanup.sh --apply`, one pass | removes everything | 2 worktrees removed, 2 merged branches deleted, `card/*` empty, `worktree list` clean |
 | 14 | `INDEX.md` drift | detected | an unlisted file in `factory/standards/` was reported; clean afterwards |
-| 15 | Symlinked `.claude/agents` and `.claude/skills` | readable | 18 agents + 6 skills readable through the links from both repos; all 18 have well-formed `name`/`description`/`tools`/`model` with `name` matching the filename; all 6 reviewers carry no `Write`/`Edit` |
+| 15 | Symlinked `.claude/agents` and `.claude/skills` | readable | 18 agents readable through the links **from both repos**; 6 skills readable **from the knowledge repo only** — the app repo has no `skills` symlink (round-1 finding 15, carded as `p0f-08`). All 18 agents have well-formed `name`/`description`/`tools`/`model` with `name` matching the filename; all 6 reviewers carry no `Write`/`Edit` |
 | 16 | Claude Code actually **discovers** them through the symlinks | all 18 + 6 registered | PASS — the host refreshed its agent registry and listed all 18 factory agents and all 6 skills by name; see "Not verified here" item 1 |
 
 Also checked: breaking a stale claim with `--force-stale` records the break on the

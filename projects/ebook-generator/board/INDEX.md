@@ -11,7 +11,8 @@
 | 4 | Reviewing, or waiting on a review | `review/` |
 | 5 | Something needs Amit | `blocked/` |
 | 6 | History / what is finished | `done/` |
-| 7 | Phase 0 evidence | [dry-run-report.md](dry-run-report.md) |
+| 7 | Phase 0 dry-run evidence | [dry-run-report.md](dry-run-report.md) |
+| 8 | Phase 0 factory review (both rounds) | [factory-review.md](factory-review.md) |
 
 ## Columns
 

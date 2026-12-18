@@ -1,0 +1,59 @@
+---
+id: p0f-02-branch-field-non-code-cards
+title: Stop stamping a branch on cards that never get one
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: factory review round 1, 2026-12-19 (findings 9)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-02-branch-field-non-code-cards — Stop stamping a branch on cards that never get one
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
+
+## Goal
+
+`claim.sh` stamps `branch: card/<id>` on every card, but worktrees are for code cards only. All eight Phase 1 cards are `repo: knowledge-repo`, so claiming any of them makes `cleanup.sh` report "points at missing branch" and `findings` becomes non-zero — contradicting README's "should report cleanly" and the dry-run report's "expect: findings: 0". Routine false positives destroy the only clean/dirty signal the janitor has.
+
+## Acceptance criteria
+
+- [ ] AC1 — Claiming a `repo: knowledge-repo` card leaves `branch` empty, or `cleanup.sh` does not treat its absent branch as a finding.
+- [ ] AC2 — Claiming a `repo: ebook-app` or `repo: both` card still stamps and still reports a genuinely missing branch.
+- [ ] AC3 — With all eight Phase 1 cards claimed, `cleanup.sh` reports `findings: 0`; shown in the card's handoff log.
+- [ ] AC4 — A regression test covers both card kinds and fails without the fix.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/claim.sh` | where the stamp happens |
+| `factory/scripts/cleanup.sh` | section 4, the missing-branch check |
+| `factory/templates/task-card.md` | the `repo` field's meaning |
+
+## Out of scope
+
+- Changing the worktree naming scheme.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
