@@ -3,7 +3,7 @@ id: dry-01-dummy
 title: Dry-run dummy card 01 (Phase 0 factory test; delete after)
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [dry/module-01]
 depends_on: []
 repo: ebook-app
@@ -34,3 +34,4 @@ sessions. Produces no product value; deleted when the dry run is recorded.
 
 - 2026-12-19 phase-0-setup: card created for the Phase 0 dry run.
 - 2026-12-19 sess-a: claimed.
+- 2026-12-19 sess-a: released to review/. dummy work complete
