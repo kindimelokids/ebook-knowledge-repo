@@ -35,3 +35,11 @@ sessions. Produces no product value; deleted when the dry run is recorded.
 - 2026-12-19 phase-0-setup: card created for the Phase 0 dry run.
 - 2026-12-19 sess-a: claimed.
 - 2026-12-19 sess-a: released to review/. dummy work complete
+
+## Review — round 1
+
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | dry-a.txt:1 | Dummy file has no content contract | Dry-run placeholder finding |
