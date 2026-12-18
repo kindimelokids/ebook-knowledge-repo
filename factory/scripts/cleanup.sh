@@ -34,9 +34,15 @@ for f in "$BOARD"/in-progress/*.md; do
   [ -e "$f" ] || continue
   id="$(basename "$f" .md)"
   [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
-  mtime=$(stat -f %m "$f" 2>/dev/null || stat -c %Y "$f")
-  if [ "$mtime" -lt "$cutoff" ]; then
-    say "  STALE $id (claimed_by $(fm_get "$f" claimed_by), at $(fm_get "$f" claimed_at))"
+  at="$(fm_get "$f" claimed_at)"
+  claimed_epoch="$(epoch_of "$at" || true)"
+  if [ -z "$claimed_epoch" ]; then
+    say "  UNDATED $id is in in-progress/ with no parseable claimed_at ('$at')"
+    say "        -> it was hand-moved; always use claim.sh"
+    n=$((n+1)); findings=$((findings+1)); continue
+  fi
+  if [ "$claimed_epoch" -lt "$cutoff" ]; then
+    say "  STALE $id (claimed_by $(fm_get "$f" claimed_by), at $at)"
     say "        -> release.sh $id todo --force-stale -m 'reason'   (never automatic)"
     n=$((n+1)); findings=$((findings+1))
   fi

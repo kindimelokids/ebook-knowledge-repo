@@ -22,6 +22,17 @@ session_id() {
 today() { date +%Y-%m-%d; }
 now()   { date +%Y-%m-%dT%H:%M:%S%z; }
 
+# epoch_of <iso8601>  -> seconds since epoch, or nothing if unparseable.
+# Works on BSD date (macOS) and GNU date. Never use file mtime for this:
+# git checkout rewrites mtimes, so a claim made days ago looks fresh in a clone.
+epoch_of() {
+  local v="$1"
+  [ -n "$v" ] || return 1
+  date -j -f "%Y-%m-%dT%H:%M:%S%z" "$v" +%s 2>/dev/null && return 0
+  date -d "$v" +%s 2>/dev/null && return 0
+  return 1
+}
+
 # --- output ------------------------------------------------------------------
 say()  { printf '%s\n' "$*"; }
 ok()   { printf 'OK   %s\n' "$*"; }
