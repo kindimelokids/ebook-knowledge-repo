@@ -3,7 +3,7 @@ id: p0-00-factory-build
 title: Build the Phase 0 software factory
 phase: 0
 agent: orchestrator
-status: review
+status: blocked
 modules: []
 depends_on: []
 repo: both
@@ -113,3 +113,4 @@ Phase 1 should not start until this is resolved — H2 deadlocks its first card.
 - 2026-12-19 phase-0-setup: filed retroactively for the Phase 0 build.
 - 2026-12-19 phase-0-setup: claimed.
 - 2026-12-19 phase-0-setup: released to review/. Phase 0 build complete; sent for independent review
+- 2026-12-19 phase-0-setup: released to blocked/. round 2 FAIL: 2 High survived (session identity per-invocation; DoD research gate still unscoped). No round 3 per review-loop.md. Amit to choose how the fixes are authorised.
