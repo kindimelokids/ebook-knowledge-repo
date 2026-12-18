@@ -3,13 +3,13 @@ id: dry-03-dependent
 title: Dry-run dependent card (must refuse to be claimed)
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [dry/module-01]
 depends_on: [dry-01-dummy]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-b
+claimed_at: 2026-12-19T01:49:00+0530
+branch: card/dry-03-dependent
 created: 2026-12-19
 ---
 
@@ -33,3 +33,4 @@ module-exclusivity key is visible to the planner (`dry/module-01`, same as
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created for the Phase 0 dry run.
+- 2026-12-19 sess-b: claimed.
