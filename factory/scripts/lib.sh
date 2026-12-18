@@ -106,6 +106,22 @@ kr_sync() {
   fi
 }
 
+# Read-only sync for reporting tools. Never rebases, never fails the caller.
+# Prints how far behind the local board is, so a report says if it may be stale.
+kr_sync_report() {
+  kr_has_remote || { warn "no origin remote: reporting on the local board only"; return 0; }
+  kr_git fetch --quiet origin 2>/dev/null || { warn "cannot reach origin: reporting on the local board only"; return 0; }
+  local up behind
+  up="origin/$(kr_branch)"
+  kr_git rev-parse --verify --quiet "$up" >/dev/null || return 0
+  if [ -z "$(kr_git status --porcelain -- "projects/$PROJECT/board")" ]; then
+    kr_git merge --ff-only --quiet "$up" 2>/dev/null || true
+  fi
+  behind="$(kr_git rev-list --count "HEAD..$up" 2>/dev/null || echo 0)"
+  [ "$behind" -gt 0 ] && warn "local board is $behind commit(s) behind $up; report may be stale"
+  return 0
+}
+
 # Push. Returns 1 on rejection so callers can decide.
 kr_push() {
   kr_has_remote || return 0

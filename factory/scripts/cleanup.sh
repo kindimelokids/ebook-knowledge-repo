@@ -17,9 +17,10 @@ MODE="report"; [ "$APPLY" -eq 1 ] && MODE="apply"
 STALE_HOURS="${FACTORY_STALE_HOURS:-24}"
 findings=0; n=0
 
-# Report on the real board, not a stale local copy. Reporting is read-only here;
-# a sync failure is a warning, not a stop, so cleanup still works offline.
-kr_sync || warn "could not sync the board; reporting on the local copy"
+# Report on the real board, not a stale local copy. This is read-only and never
+# rebases: cleanup.sh is exactly what you run when the tree is messy, so it must
+# not refuse to run on a dirty working tree.
+kr_sync_report
 
 say "cleanup ($MODE) — project: $PROJECT"
 say "  knowledge-repo: $KR_ROOT"
