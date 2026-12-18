@@ -3,14 +3,14 @@ id: p0-00-factory-build
 title: Build the Phase 0 software factory
 phase: 0
 agent: orchestrator
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: both
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: phase-0-setup
+claimed_at: 2026-12-19T02:41:24+0530
+branch: card/p0-00-factory-build
 ---
 
 # p0-00-factory-build — Build the Phase 0 software factory
@@ -111,3 +111,4 @@ Phase 1 should not start until this is resolved — H2 deadlocks its first card.
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed retroactively for the Phase 0 build.
+- 2026-12-19 phase-0-setup: claimed.
