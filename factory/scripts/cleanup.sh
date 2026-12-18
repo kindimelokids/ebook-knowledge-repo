@@ -50,32 +50,7 @@ for f in "$BOARD"/in-progress/*.md; do
 done
 [ "$n" -eq 0 ] && say "  none"
 
-# 2. merged branches ---------------------------------------------------------
-say ""
-say "## merged card branches in the app repo"
-n=0
-if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null; then
-  base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
-  for b in $(app_git branch --merged "$base" --format='%(refname:short)' | grep '^card/' || true); do
-    id="${b#card/}"
-    [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
-    if app_git worktree list --porcelain | grep -q "branch refs/heads/$b"; then
-      say "  $b is merged but still checked out in a worktree -> remove the worktree first"
-      n=$((n+1)); findings=$((findings+1)); continue
-    fi
-    if [ "$APPLY" -eq 1 ]; then
-      app_git branch -d "$b" >/dev/null && ok "  deleted $b"
-    else
-      say "  would delete merged branch $b"
-    fi
-    n=$((n+1)); findings=$((findings+1))
-  done
-  [ "$n" -eq 0 ] && say "  none"
-else
-  say "  (app repo has no commits yet)"
-fi
-
-# 3. orphaned worktrees ------------------------------------------------------
+# 2. orphaned worktrees (first: a merged branch cannot be deleted while checked out) ------------------------------------------------------
 say ""
 say "## worktrees"
 n=0
@@ -105,6 +80,31 @@ else
   say "  none"
 fi
 app_git worktree prune 2>/dev/null || true
+
+# 3. merged branches ---------------------------------------------------------
+say ""
+say "## merged card branches in the app repo"
+n=0
+if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null; then
+  base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
+  for b in $(app_git branch --merged "$base" --format='%(refname:short)' | grep '^card/' || true); do
+    id="${b#card/}"
+    [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
+    if app_git worktree list --porcelain | grep -q "branch refs/heads/$b"; then
+      say "  $b is merged but still checked out in a worktree -> remove the worktree first"
+      n=$((n+1)); findings=$((findings+1)); continue
+    fi
+    if [ "$APPLY" -eq 1 ]; then
+      app_git branch -d "$b" >/dev/null && ok "  deleted $b"
+    else
+      say "  would delete merged branch $b"
+    fi
+    n=$((n+1)); findings=$((findings+1))
+  done
+  [ "$n" -eq 0 ] && say "  none"
+else
+  say "  (app repo has no commits yet)"
+fi
 
 # 4. cards pointing at a branch that is gone ---------------------------------
 say ""
