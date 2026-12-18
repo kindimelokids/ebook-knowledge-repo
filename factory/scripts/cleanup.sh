@@ -15,7 +15,11 @@ while [ $# -gt 0 ]; do
 done
 MODE="report"; [ "$APPLY" -eq 1 ] && MODE="apply"
 STALE_HOURS="${FACTORY_STALE_HOURS:-24}"
-findings=0
+findings=0; n=0
+
+# Report on the real board, not a stale local copy. Reporting is read-only here;
+# a sync failure is a warning, not a stop, so cleanup still works offline.
+kr_sync || warn "could not sync the board; reporting on the local copy"
 
 say "cleanup ($MODE) — project: $PROJECT"
 say "  knowledge-repo: $KR_ROOT"
@@ -24,6 +28,7 @@ say ""
 
 # 1. stale claims ------------------------------------------------------------
 say "## stale claims (> ${STALE_HOURS}h in in-progress/)"
+n=0
 cutoff=$(( $(date +%s) - STALE_HOURS*3600 ))
 for f in "$BOARD"/in-progress/*.md; do
   [ -e "$f" ] || continue
@@ -33,14 +38,15 @@ for f in "$BOARD"/in-progress/*.md; do
   if [ "$mtime" -lt "$cutoff" ]; then
     say "  STALE $id (claimed_by $(fm_get "$f" claimed_by), at $(fm_get "$f" claimed_at))"
     say "        -> release.sh $id todo --force-stale -m 'reason'   (never automatic)"
-    findings=$((findings+1))
+    n=$((n+1)); findings=$((findings+1))
   fi
 done
-[ "$findings" -eq 0 ] && say "  none"
+[ "$n" -eq 0 ] && say "  none"
 
 # 2. merged branches ---------------------------------------------------------
 say ""
 say "## merged card branches in the app repo"
+n=0
 if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null; then
   base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
   for b in $(app_git branch --merged "$base" --format='%(refname:short)' | grep '^card/' || true); do
@@ -48,15 +54,16 @@ if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
     if app_git worktree list --porcelain | grep -q "branch refs/heads/$b"; then
       say "  $b is merged but still checked out in a worktree -> remove the worktree first"
-      findings=$((findings+1)); continue
+      n=$((n+1)); findings=$((findings+1)); continue
     fi
     if [ "$APPLY" -eq 1 ]; then
       app_git branch -d "$b" >/dev/null && ok "  deleted $b"
     else
       say "  would delete merged branch $b"
     fi
-    findings=$((findings+1))
+    n=$((n+1)); findings=$((findings+1))
   done
+  [ "$n" -eq 0 ] && say "  none"
 else
   say "  (app repo has no commits yet)"
 fi
@@ -64,6 +71,7 @@ fi
 # 3. orphaned worktrees ------------------------------------------------------
 say ""
 say "## worktrees"
+n=0
 if [ -d "$WT_ROOT" ]; then
   for d in "$WT_ROOT"/*; do
     [ -d "$d" ] || continue
@@ -81,10 +89,11 @@ if [ -d "$WT_ROOT" ]; then
         else
           say "        -> worktree.sh remove $id"
         fi
-        findings=$((findings+1)) ;;
-      *) say "  live: $d (card in $col/)" ;;
+        n=$((n+1)); findings=$((findings+1)) ;;
+      *) say "  live: $d (card in $col/)"; n=$((n+1)) ;;
     esac
   done
+  [ "$n" -eq 0 ] && say "  none"
 else
   say "  none"
 fi
@@ -93,6 +102,7 @@ app_git worktree prune 2>/dev/null || true
 # 4. cards pointing at a branch that is gone ---------------------------------
 say ""
 say "## cards whose branch no longer exists"
+n=0
 for col in in-progress review; do
   for f in "$BOARD/$col"/*.md; do
     [ -e "$f" ] || continue
@@ -101,10 +111,11 @@ for col in in-progress review; do
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
     if ! app_git show-ref --verify --quiet "refs/heads/$br" 2>/dev/null; then
       say "  $id ($col/) points at missing branch '$br'"
-      findings=$((findings+1))
+      n=$((n+1)); findings=$((findings+1))
     fi
   done
 done
+[ "$n" -eq 0 ] && say "  none"
 
 # 5. untracked scratch -------------------------------------------------------
 say ""
