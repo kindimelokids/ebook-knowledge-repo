@@ -147,28 +147,30 @@ kr_reset_to() {
   kr_git reset --hard --quiet "$sha"
 }
 
-# Commit exactly the paths we staged, and nothing else.
-# `git commit --only -- <paths>` cannot be used: a staged deletion matches no
-# pathspec. So instead we assert the index holds only our paths before
-# committing. If another session shares this checkout, this fails loudly rather
-# than sweeping that session's staged board move into our claim.
+# Commit the staged board move, after asserting the index holds nothing else.
+# `git commit --only -- <paths>` cannot be used (a staged deletion matches no
+# pathspec), so instead: every path in the index must be one this operation
+# touched. If another session shares this checkout, this fails loudly rather
+# than sweeping that session's staged board move into our commit.
+# Note git reports a detected rename as its destination path only, so the index
+# is a SUBSET of the paths we pass, not an exact match.
 kr_commit_paths() {
   local msg="$1"; shift
-  local p rel expected actual
-  expected=""
-  for p in "$@"; do
-    rel="${p#$KR_ROOT/}"
-    expected="$expected$rel\n"
-  done
-  expected="$(printf "%b" "$expected" | sed '/^$/d' | LC_ALL=C sort)"
-  actual="$(kr_git diff --cached --name-only | LC_ALL=C sort)"
-  if [ "$expected" != "$actual" ]; then
-    die "refusing to commit: the index holds paths this operation did not stage.
-  expected:
-$(printf '%s\n' "$expected" | sed 's/^/    /')
-  found:
-$(printf '%s\n' "$actual" | sed 's/^/    /')
-  Another session is probably sharing this checkout — see
+  local allowed=" " p rel extra=""
+  for p in "$@"; do allowed="$allowed${p#$KR_ROOT/} "; done
+  local staged
+  staged="$(kr_git diff --cached --name-only)"
+  [ -n "$staged" ] || die "nothing staged to commit for: $msg"
+  while IFS= read -r rel; do
+    [ -n "$rel" ] || continue
+    case "$allowed" in *" $rel "*) ;; *) extra="$extra  $rel
+" ;; esac
+  done <<EOF
+$staged
+EOF
+  if [ -n "$extra" ]; then
+    die "refusing to commit: the index holds paths this operation did not stage:
+$extra  Another session is probably sharing this checkout — see
   factory/standards/claim-protocol.md#one-checkout-per-session"
   fi
   kr_git commit --quiet -m "$msg"
