@@ -1,0 +1,35 @@
+---
+id: dry-01-dummy
+title: Dry-run dummy card 01 (Phase 0 factory test; delete after)
+phase: 0
+agent: implementer
+status: todo
+modules: [dry/module-01]
+depends_on: []
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-19
+---
+
+# dry-01-dummy — Dry-run dummy card 01
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Handoff log](#handoff-log)
+
+## Goal
+
+Exercise the claim protocol, worktree, and cleanup scripts from two concurrent
+sessions. Produces no product value; deleted when the dry run is recorded.
+
+## Acceptance criteria
+
+- [ ] AC1 — Claimed by exactly one session, with the loser's push rejected.
+- [ ] AC2 — Worktree and branch created and removed without touching the other card.
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: card created for the Phase 0 dry run.
