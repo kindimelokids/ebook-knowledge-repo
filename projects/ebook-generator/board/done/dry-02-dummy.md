@@ -3,7 +3,7 @@ id: dry-02-dummy
 title: Dry-run dummy card 02 (Phase 0 factory test; delete after)
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [dry/module-02]
 depends_on: []
 repo: ebook-app
@@ -41,3 +41,4 @@ sessions. Produces no product value; deleted when the dry run is recorded.
 VERDICT: PASS
 
 Notes: dry-run card; no real artifact to grade.
+- 2026-12-19 sess-b: released to done/. 
