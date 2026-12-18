@@ -1,0 +1,59 @@
+---
+id: p0f-15-review-release-artifact-check
+title: Check the artifact is committed before a card can enter review/
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: factory review round 2, 2026-12-19 (finding 7)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-15-review-release-artifact-check — Check the artifact is committed before a card can enter review/
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
+
+## Goal
+
+`in-progress -> review` carries the precondition "Output committed", but `require_clean_board` inspects only the board directory, so nothing checks the artifact. An author who writes `research/competitors.md` and forgets to commit it releases to `review/` successfully; the reviewer, working in its own clone, pulls and finds no file, returns BLOCKED, and a whole review round is spent on nothing.
+
+## Acceptance criteria
+
+- [ ] AC1 — Releasing to `review/` is refused while the repo has uncommitted or untracked changes outside the board, naming the paths.
+- [ ] AC2 — The refusal does not fire for a card whose output legitimately lives in the app repo; that case is handled or explicitly excluded with a reason.
+- [ ] AC3 — The other transitions (`todo`, `blocked`, `in-progress`) are unaffected, since abandoning a card must stay possible with a messy tree.
+- [ ] AC4 — A regression test releases with an uncommitted artifact and asserts the refusal.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/release.sh` | the transition |
+| `factory/scripts/lib.sh` (`require_clean_board`) | the narrow check |
+| `factory/standards/claim-protocol.md` | the stated precondition |
+
+## Out of scope
+
+- Auto-committing the author's work.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).

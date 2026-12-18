@@ -1,0 +1,58 @@
+---
+id: p0f-16-index-line-counts-and-env-list
+title: Refresh the standards index line counts and document every environment variable
+phase: 0
+agent: janitor
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Low
+source: factory review round 2, 2026-12-19 (finding 8, and the env-list half of 9)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-16-index-line-counts-and-env-list — Refresh the standards index line counts and document every environment variable
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
+
+## Goal
+
+`standards/INDEX.md` budgets `claim-protocol.md` at ~95 lines; it is 135 after the round-1 fixes. `index-first.md` says the count exists "so a session can budget context before opening anything", so a session budgeting from this table loads 40% more than planned. Separately, `FACTORY_CLAIM_ATTEMPTS` is documented in `README.md` but missing from `factory/INDEX.md`'s environment-override list.
+
+## Acceptance criteria
+
+- [ ] AC1 — Every line count in `standards/INDEX.md` matches the file, within a stated tolerance.
+- [ ] AC2 — Every `FACTORY_*` variable any script reads appears in `factory/INDEX.md`'s list; verified by grepping the scripts.
+- [ ] AC3 — A check that catches both kinds of drift is added to `cleanup.sh`'s drift section, or the counts are replaced by something that cannot go stale.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/standards/INDEX.md` | the counts |
+| `factory/INDEX.md` | the env list |
+| `factory/scripts/*.sh` | the variables actually read |
+
+## Out of scope
+
+- Rewriting the indexes' structure.
+
+## Review
+
+- Reviewer agent: `reviewer-plan`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).

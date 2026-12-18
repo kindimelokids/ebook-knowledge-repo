@@ -19,7 +19,8 @@
 |---|---|---|
 | 1 | **FAIL** — 1 Critical, 5 High, 11 Medium, 3 Low | 2026-12-19 |
 | Fix | Critical + all 5 High fixed and verified by test | 2026-12-19 |
-| 2 | see [Round 2](#round-2) | 2026-12-19 |
+| 2 | **FAIL** — 2 High survived | 2026-12-19 |
+| Escalation | Card `p0-00-factory-build` moved to `blocked/`. **No round 3.** | 2026-12-19 |
 
 Per `factory/standards/review-loop.md`, only Critical and High were fixed inside
 the loop. All 14 Medium/Low findings became cards in `todo/` (`p0f-01`…`p0f-10`)
@@ -51,7 +52,7 @@ yielded the tokens `]`, `#`, `card`, `ids`, `that`, `must`, `be`, `in`, `done/`,
 | 3 | `claim.sh` rewinds its own attempt, re-reads the board, and retries while the card is still in `todo/`; exit 2 only once it has left (or after `FACTORY_CLAIM_ATTEMPTS`, default 4) | Claimed successfully while behind origin; with a `pre-receive` hook rejecting every push, reported exit 2 after 2 attempts |
 | 4 | Rewinds to the pre-claim HEAD, not to origin | With a push-rejecting hook: `HEAD` byte-identical afterwards, the unpushed commit and its file intact, working tree clean, card still in `todo/` |
 | 5 | One clone per session, documented in `README.md` and `claim-protocol.md`; `claim.sh`/`release.sh` commit only their own card paths and refuse to commit when the index holds anything else | The index assertion fires with a named cause; `FACTORY_SESSION` is documented as a label, not a lock |
-| 6 | The `verification-log.md` checks are scoped to the verification card only, in both `reviewer-research.md` and `definition-of-done.md`, which now separates a domain card's gate from the verification card's | A domain research card's gate no longer references an artifact that cannot exist yet |
+| 6 | **PARTIAL — see the correction below.** `reviewer-research.md` was re-scoped; `definition-of-done.md` was **not** | Round 2 found the deadlock still live |
 | — | Also: `--force-stale` now re-parses `claimed_at` and refuses to break a claim that is not actually stale (finding 8's High half) | Refused a 0-minute-old claim; allowed it with `FACTORY_STALE_HOURS=0` |
 
 Fixing these surfaced three further defects in the fixes themselves, each found by
@@ -81,8 +82,51 @@ is false. Leaving a knowingly-false statement in gate evidence is worse than the
 rule against fixing Mediums in-loop, so the wording was corrected and the actual
 fix carded as `p0f-08`.
 
+## Correction to this record
+
+The row for finding 6 above originally claimed `definition-of-done.md` had been
+re-scoped. **It had not.** The patch that was meant to apply it aborted partway on
+an earlier assertion, and the remaining edits in that script never ran — so only
+`reviewer-research.md` changed. This record asserted a fix that was never applied,
+and round 2 correctly caught it. The row is corrected rather than deleted: a
+review record that quietly edits away its own false claim is worth less than one
+that shows it.
+
 ## Round 2
 
-Graded by a fresh reviewer that did not see round 1. Verdict recorded here on
-completion. If any Critical or High survives, Phase 0 is **blocked** and goes to
-Amit — there is no round 3.
+**VERDICT: FAIL** — 2026-12-19, by a fresh reviewer that did not see round 1 and
+graded the artifact as it stood.
+
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| 1 | **High** | The default session identity is `hostname-$$`, so it changes on every script invocation: a claim holder can never release its own card, and the card cannot leave `in-progress/` at all | **Survived** → escalated |
+| 2 | **High** | Round-1 finding 6 survives in `definition-of-done.md`: the Research gate still requires `verification-log.md` for every research card, so Phase 1 deadlocks on its first card | **Survived** → escalated |
+| 3 | Medium | The card template's Review field cannot produce the `VERDICT: PASS` string the `done` gate greps for | carded `p0f-11` |
+| 4 | Medium | `claim-protocol.md` contradicts itself and the script on exit codes | carded `p0f-12` |
+| 5 | Medium | `dry-run-report.md` records pre-fix behaviour | carded `p0f-13` |
+| 6 | Medium | `kr_push` swallows git's stderr, so every push failure reads as board contention | carded `p0f-14` |
+| 7 | Medium | Nothing checks the artifact is committed before a card enters `review/` | carded `p0f-15` |
+| 8 | Low | Stale line counts in `standards/INDEX.md`; `FACTORY_CLAIM_ATTEMPTS` missing from the env list | carded `p0f-16` |
+| 9 | Low | A non-numeric `FACTORY_CLAIM_ATTEMPTS` makes the retry loop unbounded | carded `p0f-17` |
+
+Both High findings were independently reproduced while triaging, not taken on
+trust: three consecutive `session_id()` calls returned `…-82137`, `…-82146`,
+`…-82155`; and the Research gate in `definition-of-done.md` is verbatim unchanged.
+
+The reviewer could not verify three of the round-1 fixes (the rewind preserving
+unpushed commits, the `kr_commit_paths` index assertion, and any live
+claim/release) because round 2 is barred from writing. Those three were verified
+by test during the fix round and are recorded in
+[What was fixed](#what-was-fixed), including a deterministic rewind test using a
+`pre-receive` hook that rejects every push.
+
+## Escalation
+
+Per `factory/standards/review-loop.md`, a round-2 failure is the end of the loop:
+the card goes to `blocked/` and to Amit, and there is no round 3. Card
+`p0-00-factory-build` was filed, claimed, sent to review and released to
+`blocked/` through the real scripts — so the escalation itself is an audit trail,
+not an assertion.
+
+The decision Amit must make, and the two findings verbatim, are in
+`board/blocked/p0-00-factory-build.md`.
