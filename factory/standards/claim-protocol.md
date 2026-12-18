@@ -43,18 +43,21 @@ A rejected push means another session claimed the same card microseconds earlier
 
 ## Releasing a card
 
-Use `factory/scripts/release.sh <card-id> <destination>`. Four destinations:
+Use `factory/scripts/release.sh <card-id> <destination>`. A card may only be
+released from `in-progress/` or `review/`, and only by its claim holder.
 
-| Destination | Meaning | Precondition |
-|---|---|---|
-| `done` | Finished and passed review | `definition-of-done.md` fully satisfied |
-| `review` | Author work complete, awaiting an independent reviewer | Output committed |
-| `blocked` | Critical/High findings survived round 2, or an external blocker | Blocker named in the card |
-| `todo` | Abandoning cleanly — you did not start, or you are out of context | Handoff log updated |
+| From | To | Meaning | Precondition |
+|---|---|---|---|
+| `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Output committed |
+| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only | Findings recorded on the card |
+| `review` | `done` | Review passed | `VERDICT: PASS` recorded on the card **and** `definition-of-done.md` satisfied |
+| either | `blocked` | Critical/High survived round 2, or an external blocker | Reason required (`-m`) |
+| either | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
 
-Release always: appends to the card's **Handoff log** (`done X, next Y`), commits,
-pushes. If that push is rejected, pull --rebase and push again — releases do not race,
-because only the claim-holder can release.
+`done/` is reachable only through `review/`; the script refuses the shortcut.
+Release always appends to the card's **Handoff log** (`done X, next Y`), commits,
+and pushes. If that push is rejected, it pulls --rebase and pushes again —
+releases do not race, because only the claim holder can release.
 
 ## Stale claims
 

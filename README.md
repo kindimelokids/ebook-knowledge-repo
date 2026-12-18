@@ -19,7 +19,8 @@ read board/HANDOFF.md  ->  pick a card from board/todo/
   ->  read factory/agents/<agent>.md + the card's "Files to load"
   ->  do the work
   ->  release.sh <id> review     ->  an independent reviewer grades it
-  ->  fix only Critical/High     ->  a FRESH reviewer grades round 2
+  ->  on FAIL: release.sh <id> in-progress, fix ONLY Critical/High,
+               release.sh <id> review again -> a FRESH reviewer grades round 2
   ->  release.sh <id> done       ->  cleanup.sh --card <id> --apply
   ->  update board/HANDOFF.md    ->  stop
 ```
@@ -31,7 +32,7 @@ tell Amit. There is no round 3.
 
 ```sh
 factory/scripts/claim.sh    <card-id>                 # todo -> in-progress, pushed
-factory/scripts/release.sh  <card-id> <todo|review|blocked|done> [-m "note"]
+factory/scripts/release.sh  <card-id> <todo|in-progress|review|blocked|done> [-m "note"]
 factory/scripts/worktree.sh create|remove|list <card-id>   # app repo only
 factory/scripts/cleanup.sh  [--card <id>] [--apply]   # reports unless --apply
 ```

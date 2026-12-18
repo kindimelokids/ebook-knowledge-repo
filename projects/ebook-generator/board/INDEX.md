@@ -18,17 +18,28 @@
 | Column | Means | Entered by |
 |---|---|---|
 | `todo/` | Available. Dependencies may still be unmet — `claim.sh` checks. | planner, orchestrator, `release.sh ... todo` |
-| `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh` |
+| `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh`, or `release.sh ... in-progress` after a round-1 FAIL |
 | `review/` | Author work complete, awaiting an independent reviewer. | `release.sh ... review` |
 | `blocked/` | Round-2 Critical/High survived, or an external blocker. Needs Amit. | `release.sh ... blocked -m "reason"` |
-| `done/` | Review PASS, definition of done met, cleanup complete. | `release.sh ... done` |
+| `done/` | Review PASS, definition of done met, cleanup complete. | `release.sh ... done`, from `review/` only |
+
+Legal transitions:
+
+```
+todo -> in-progress -> review -> done
+                ^         |
+                +---------+        round-1 FAIL: fix Critical/High, re-review
+        any of in-progress|review -> blocked   (needs Amit, reason required)
+        any of in-progress|review -> todo      (abandoned; claim dropped)
+```
 
 ## Rules
 
 - **Never move a card by hand.** Use `factory/scripts/claim.sh` / `release.sh`.
   They enforce the order of operations that makes the claim safe.
 - `claim.sh` refuses a card whose `depends_on` ids are not all in `done/`.
-- `release.sh ... done` refuses a card with no recorded review `PASS`.
+- `release.sh ... done` refuses any card that is not in `review/` with a recorded
+  `VERDICT: PASS` on it. There is no path from `in-progress/` straight to `done/`.
 - `release.sh ... blocked` requires a reason.
 - A claim older than 24h is stale; `cleanup.sh` lists it. Breaking a stale claim
   is deliberate and recorded (`--force-stale`), never automatic.

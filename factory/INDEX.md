@@ -41,7 +41,7 @@ running tests and inspecting output, and are told explicitly never to write with
 |---|---|
 | `scripts/lib.sh` | shared helpers; sourced, never run |
 | `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit 2 = lost the race |
-| `scripts/release.sh` | `in-progress/` → `todo\|review\|blocked\|done`, with a handoff line |
+| `scripts/release.sh` | moves a claimed card between columns (`done/` only from `review/`, with a recorded `VERDICT: PASS`) |
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
 | `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
 
