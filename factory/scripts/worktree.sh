@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# One session = one worktree = one branch, in the APP repo only.
+# Usage: worktree.sh create <card-id> | remove <card-id> | list
+
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
+[ $# -ge 1 ] || die "usage: worktree.sh create|remove|list [card-id]"
+CMD="$1"; ID="${2:-}"
+[ -d "$APP_ROOT/.git" ] || die "app repo not found at $APP_ROOT"
+
+case "$CMD" in
+  list)
+    app_git worktree list
+    ;;
+  create)
+    [ -n "$ID" ] || die "usage: worktree.sh create <card-id>"
+    BRANCH="card/$ID"; DIR="$WT_ROOT/$ID"
+    [ -e "$DIR" ] && die "worktree already exists: $DIR"
+    mkdir -p "$WT_ROOT"
+    base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
+    if app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+      app_git worktree add "$DIR" "$BRANCH" >/dev/null
+    elif app_git rev-parse --verify --quiet HEAD >/dev/null; then
+      app_git worktree add -b "$BRANCH" "$DIR" "$base" >/dev/null
+    else
+      die "app repo has no commits yet; make an initial commit before using worktrees"
+    fi
+    ok "worktree $DIR on branch $BRANCH"
+    say "cd $DIR"
+    ;;
+  remove)
+    [ -n "$ID" ] || die "usage: worktree.sh remove <card-id>"
+    BRANCH="card/$ID"; DIR="$WT_ROOT/$ID"
+    if [ -d "$DIR" ]; then
+      if [ -n "$(git -C "$DIR" status --porcelain 2>/dev/null)" ]; then
+        die "worktree $DIR has uncommitted changes; commit or discard them first"
+      fi
+      app_git worktree remove "$DIR" || die "could not remove worktree $DIR"
+      ok "removed worktree $DIR"
+    else
+      warn "no worktree at $DIR"
+    fi
+    app_git worktree prune
+    # Delete the branch only if it is merged. Never force-delete.
+    if app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+      if app_git branch -d "$BRANCH" >/dev/null 2>&1; then
+        ok "deleted merged branch $BRANCH"
+      else
+        warn "branch $BRANCH is not merged; left in place (never force-deleted)"
+      fi
+    fi
+    ;;
+  *) die "unknown command '$CMD' (create|remove|list)" ;;
+esac

@@ -1,0 +1,101 @@
+# Template: Task Card
+
+## INDEX
+1. [The template](#the-template) — copy this
+2. [Field rules](#field-rules) — what the scripts read, what reviewers check
+3. [Worked example](#worked-example)
+
+See [`standards/task-sizing.md`](../standards/task-sizing.md) for what belongs in one card.
+
+## The template
+
+```markdown
+---
+id: <phase>-<nn>-<slug>
+title: <one user-visible behaviour, imperative>
+phase: <0-8>
+agent: <agent name from factory/agents/>
+status: todo            # todo | in-progress | review | blocked | done
+modules: []             # exclusivity key; [] only for docs/research cards
+depends_on: []          # card ids that must be in done/ first
+repo: knowledge-repo    # knowledge-repo | ebook-app | both
+claimed_by:
+claimed_at:
+branch:
+created: <YYYY-MM-DD>
+---
+
+# <id> — <title>
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Handoff log](#handoff-log)
+
+## Goal
+
+<2-4 sentences. What a user (or the next session) can do after this card that
+they could not before. Not how.>
+
+## Acceptance criteria
+
+- [ ] AC1 — <observable: given <input>, when <action>, then <output>>
+- [ ] AC2 —
+- [ ] AC3 —
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| factory/agents/<agent>.md | role |
+| factory/standards/<...>.md | rule this card is graded against |
+| <artifact path> | the thing being produced or changed |
+
+## Out of scope
+
+- <explicitly deferred thing> → follow-up card <id or "none yet">
+
+## Review
+
+- Reviewer agent: `reviewer-<kind>`
+- Round 1: <verdict + date>
+- Round 2: <verdict + date, fresh reviewer>
+
+## Handoff log
+
+- <YYYY-MM-DD> <session-id>: claimed.
+- <YYYY-MM-DD> <session-id>: done <X>. Next: <Y>.
+```
+
+## Field rules
+
+| Field | Rule |
+|---|---|
+| `id` | `<phase>-<nn>-<slug>`, e.g. `p1-03-research-pdf-rendering`. Unique forever; ids are never reused. |
+| `modules` | Every module the card may edit. The planner schedules on this. Under-declaring it is a process violation, not an oversight. |
+| `depends_on` | `claim.sh` refuses to claim until each listed id is in `done/`. |
+| `repo` | Which working tree the session touches. `both` means the card changes docs *and* code. |
+| `claimed_by/at/branch` | Written by `claim.sh`. Never hand-edit. |
+| Acceptance criteria | Each must be checkable by someone who did not write the card. "Fast", "clean", "nice" are rejected at plan review. |
+| `Files to load` | The whole context budget. If the real answer is "a directory", the card is too big. |
+| Handoff log | Append-only. Never rewrite history here; a wrong earlier line gets a correcting line below it. |
+
+## Worked example
+
+```markdown
+---
+id: p1-03-research-pdf-rendering
+title: Research PDF rendering options for serverless, with sources
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+created: 2026-12-19
+---
+```
+with AC1 = "research/pdf-rendering.md exists, opens with a priority-sorted INDEX,
+and every claim has a source URL + retrieval date or an `UNVERIFIED` tag".

@@ -1,0 +1,40 @@
+# board/ — INDEX
+
+> The board is the lock table. A card's **column is its state**, and a pushed
+> commit moving it is the only valid way to change that state.
+
+| # | Read it when | Path |
+|---|---|---|
+| 1 | Starting or resuming a session | [HANDOFF.md](HANDOFF.md) |
+| 2 | Looking for work | `todo/` |
+| 3 | Checking what is in flight | `in-progress/` |
+| 4 | Reviewing, or waiting on a review | `review/` |
+| 5 | Something needs Amit | `blocked/` |
+| 6 | History / what is finished | `done/` |
+| 7 | Phase 0 evidence | [dry-run-report.md](dry-run-report.md) |
+
+## Columns
+
+| Column | Means | Entered by |
+|---|---|---|
+| `todo/` | Available. Dependencies may still be unmet — `claim.sh` checks. | planner, orchestrator, `release.sh ... todo` |
+| `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh` |
+| `review/` | Author work complete, awaiting an independent reviewer. | `release.sh ... review` |
+| `blocked/` | Round-2 Critical/High survived, or an external blocker. Needs Amit. | `release.sh ... blocked -m "reason"` |
+| `done/` | Review PASS, definition of done met, cleanup complete. | `release.sh ... done` |
+
+## Rules
+
+- **Never move a card by hand.** Use `factory/scripts/claim.sh` / `release.sh`.
+  They enforce the order of operations that makes the claim safe.
+- `claim.sh` refuses a card whose `depends_on` ids are not all in `done/`.
+- `release.sh ... done` refuses a card with no recorded review `PASS`.
+- `release.sh ... blocked` requires a reason.
+- A claim older than 24h is stale; `cleanup.sh` lists it. Breaking a stale claim
+  is deliberate and recorded (`--force-stale`), never automatic.
+- Card ids are never reused, in any column, ever.
+
+## Naming
+
+`<phase>-<nn>-<slug>.md` — e.g. `p1-03-research-pdf-rendering.md`.
+Bugs: `bug-<nnn>-<slug>.md`. Feature build cards: `f<NN>-<nn>-<slug>.md`.

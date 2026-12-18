@@ -1,0 +1,71 @@
+---
+id: p1-04-research-image-consistency
+title: Research how to keep AI image style consistent across a whole book
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-19
+---
+
+# p1-04-research-image-consistency — Research how to keep AI image style consistent across a whole book
+
+## INDEX
+1. [Goal](#goal)
+2. [Questions to answer](#questions-to-answer)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+KICKOFF §3 commits to per-book style guides (same model, same style prompt, same reference image) and §9 flags consistency as an unverified risk. Find out what actually holds style across 20–60 images, with sources.
+
+## Questions to answer
+
+1. Which image models support a reference image or style-locking, and how is it documented (name the parameter)?
+2. What is documented about seed stability — does a fixed seed reproduce style across different prompts?
+3. How do practitioners keep a character or style consistent across a long set? Cite the method, not a blog's opinion of it.
+4. What does batch/parallel generation cost and rate-limit at, per provider?
+5. How are user-uploaded images normalised to a book's theme (style transfer, recolour, framing)? What is lossy about each?
+6. What are the per-image costs at book-quality resolution, and the compression trade-offs for a print-quality PDF?
+
+## Acceptance criteria
+
+- [ ] AC1 — `projects/ebook-generator/research/image-consistency.md` exists, opens with a priority-sorted INDEX, and is ≤300 lines (split by question if longer).
+- [ ] AC2 — Every claim carries a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag with a note on how it could be verified.
+- [ ] AC3 — Claims are grouped into clusters of 3–7 with stable ids (`C1.1`…), so one verifier can check one cluster independently.
+- [ ] AC4 — Each question above is answered, or explicitly listed under "Open questions / needs measurement" with the prototype that would settle it.
+- [ ] AC5 — Vendor promises are labelled separately from observed behaviour, and the file contains **no recommendations** — facts only.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/researcher.md` | role |
+| `factory/skills/research-with-verification/SKILL.md` | method |
+| `factory/standards/index-first.md` | document shape |
+| `projects/ebook-generator/research/INDEX.md` | what already exists; do not duplicate |
+| `KICKOFF.md` §9, §10 | the open risks and the reference links |
+
+## Out of scope
+
+- Picking the model → Phase 4 ADR, after a prototype generating a full book's images.
+- Overall cost per book → `p1-05-research-ai-cost`.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 phase-0-setup: card created.

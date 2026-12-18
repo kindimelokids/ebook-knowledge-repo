@@ -1,0 +1,58 @@
+# factory/ — INDEX
+
+> Product-agnostic machinery. Nothing in here may mention ebooks.
+> Anything product-specific belongs in `projects/<project>/`.
+
+| # | Directory | Read it when | Entry point |
+|---|---|---|---|
+| 1 | [standards/](standards/INDEX.md) | Always — these are the rules | `standards/INDEX.md` |
+| 2 | [agents/](agents/) | You are about to act as a role | `agents/<role>.md` |
+| 3 | [scripts/](scripts/) | Claiming, releasing, worktrees, cleanup | `scripts/claim.sh` |
+| 4 | [templates/](templates/INDEX.md) | You are creating an artifact | `templates/INDEX.md` |
+| 5 | [skills/](skills/) | You need the method, not just the rule | `skills/<name>/SKILL.md` |
+
+## Agents, by tier
+
+| Tier | Agents |
+|---|---|
+| strong (`opus`) | orchestrator, research-verifier, spec-writer, architect, planner, reviewer-{research,spec,design,architecture,plan,code} |
+| mid (`sonnet`) | researcher, ui-designer, test-writer, implementer, e2e-tester |
+| cheap (`haiku`) | monitor, janitor |
+
+Exact model ids are confirmed at the Phase 4 gate (KICKOFF.md §4). Reviewers are
+read-only by construction: no `Write` or `Edit` in their tool lists. `reviewer-code`,
+`reviewer-plan`, `reviewer-design` and `reviewer-architecture` have `Bash` for
+running tests and inspecting output, and are told explicitly never to write with it.
+
+## Skills
+
+| Skill | Use for |
+|---|---|
+| [research-with-verification](skills/research-with-verification/SKILL.md) | Phase 1 research + the independent verification pass |
+| [spec-interview](skills/spec-interview/SKILL.md) | Phase 2 specs; AskUserQuestion only, no guesses |
+| [write-adr](skills/write-adr/SKILL.md) | Any decision that is expensive to reverse |
+| [plan-feature](skills/plan-feature/SKILL.md) | Phase 5 planning; one feature per session |
+| [review](skills/review/SKILL.md) | Every review round |
+| [cleanup](skills/cleanup/SKILL.md) | End of every card, and the weekly sweep |
+
+## Scripts
+
+| Script | Does |
+|---|---|
+| `scripts/lib.sh` | shared helpers; sourced, never run |
+| `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit 2 = lost the race |
+| `scripts/release.sh` | `in-progress/` → `todo\|review\|blocked\|done`, with a handoff line |
+| `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
+| `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
+
+Environment overrides: `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
+`FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`.
+
+## Reusing this factory for another product
+
+1. Copy `factory/` into the new knowledge repo, unchanged.
+2. Create `projects/<new-project>/` with the same subdirectories.
+3. Set `FACTORY_PROJECT=<new-project>` (and `FACTORY_APP_NAME` if the code repo
+   is named differently).
+4. Write that project's `board/HANDOFF.md` and its Phase 1 cards. Nothing in
+   `factory/` needs editing.
