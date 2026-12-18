@@ -8,7 +8,7 @@
 1. [Result](#result) — read this alone if you only need the outcome
 2. [Defects found and fixed](#defects-found-and-fixed) — the point of the exercise
 3. [Setup](#setup) — how the two sessions were simulated
-4. [Test log](#test-log) — 15 tests, what each proved
+4. [Test log](#test-log) — 16 tests, what each proved
 5. [Not verified here](#not-verified-here) — honest gaps
 6. [Reproducing it](#reproducing-it)
 
@@ -71,6 +71,7 @@ sharing module `dry/module-01` with it, to exercise both guards).
 | 13 | `cleanup.sh --apply`, one pass | removes everything | 2 worktrees removed, 2 merged branches deleted, `card/*` empty, `worktree list` clean |
 | 14 | `INDEX.md` drift | detected | an unlisted file in `factory/standards/` was reported; clean afterwards |
 | 15 | Symlinked `.claude/agents` and `.claude/skills` | readable | 18 agents + 6 skills readable through the links from both repos; all 18 have well-formed `name`/`description`/`tools`/`model` with `name` matching the filename; all 6 reviewers carry no `Write`/`Edit` |
+| 16 | Claude Code actually **discovers** them through the symlinks | all 18 + 6 registered | PASS — the host refreshed its agent registry and listed all 18 factory agents and all 6 skills by name; see "Not verified here" item 1 |
 
 Also checked: breaking a stale claim with `--force-stale` records the break on the
 card (`STALE CLAIM BROKEN by sess-a (was 'sess-b')`) and clears `claimed_by` /
@@ -80,13 +81,12 @@ card (`STALE CLAIM BROKEN by sess-a (was 'sess-b')`) and clears `claimed_by` /
 
 Stated plainly, because a passing gate should not imply more than it tested:
 
-1. **Claude Code's discovery of the symlinked agents and skills.** The symlinks
-   resolve and every file is readable through them, and the frontmatter is valid —
-   but the agent registry is read at session start, so agents created during this
-   session cannot be spawned by name in it. **The first new session in this repo
-   must confirm `/agents` lists all 18 and `/skills` lists all 6.** If the host
-   does not follow symlinks, the fallback is real files in `.claude/` with
-   `factory/` holding the pointer. This is the one open item from flag A.
+1. ~~Claude Code's discovery of the symlinked agents and skills.~~
+   **RESOLVED 2026-12-19.** Claude Code refreshed its registry during the authoring
+   session and now lists all 18 factory agents and all 6 skills, read through the
+   `.claude/agents` → `../factory/agents` and `.claude/skills` → `../factory/skills`
+   symlinks. Symlinked discovery works; the fallback (real files in `.claude/`) is
+   not needed. Flag A is closed.
 2. **Two real terminals.** Two clones racing on one remote is a stronger test of
    the claim protocol, but it does not exercise two `claude` processes sharing one
    checkout. Sessions must each use their own clone or their own `FACTORY_SESSION`.
