@@ -44,9 +44,10 @@ while :; do
   fm_set "$dst" branch      "$BRANCH"
   handoff_append "$dst" "claimed."
 
-  # Stage and commit ONLY this card's two paths. A board-wide `add -A` would
+  # `git mv` already staged both sides of the rename; only the destination needs
+  # re-staging after fm_set rewrote it. Never `add -A` the board: that would
   # sweep up a concurrent session's staged move if two sessions shared a checkout.
-  kr_git add -- "$src" "$dst"
+  kr_git add -- "$dst"
   kr_commit_paths "claim($ID): $SESSION" "$src" "$dst"
 
   if kr_push; then                                   # 5. the claim is published

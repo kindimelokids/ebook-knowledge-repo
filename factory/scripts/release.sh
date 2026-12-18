@@ -91,7 +91,7 @@ else
   handoff_append "$dst" "released to $DEST/. ${NOTE:-}"
 fi
 
-kr_git add -- "$src" "$dst"
+kr_git add -- "$dst"
 kr_commit_paths "release($ID): -> $DEST ($SESSION)" "$src" "$dst"
 
 # Releases do not race: only the holder releases. Retry once on a stale ref.
