@@ -43,3 +43,9 @@ VERDICT: FAIL
 | # | Severity | File:line | Finding | Concrete failure |
 |---|---|---|---|---|
 | 1 | High | dry-a.txt:1 | Dummy file has no content contract | Dry-run placeholder finding |
+
+## Review — round 2 (fresh reviewer)
+
+VERDICT: PASS
+
+Notes: dry-run card; no real artifact to grade.
