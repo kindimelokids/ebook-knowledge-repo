@@ -1,0 +1,41 @@
+---
+id: zz-split-test
+title: Throwaway card exercising split.sh (delete after)
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+depth: 0
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# zz-split-test — throwaway
+
+## INDEX
+1. [Goal](#goal)
+2. [Pre-flight](#pre-flight)
+3. [Review](#review)
+4. [Handoff log](#handoff-log)
+
+## Goal
+
+Exercise split.sh. Deleted when the test is recorded.
+
+## Pre-flight
+
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-19, 0 items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: FAIL
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-19 test: created.
