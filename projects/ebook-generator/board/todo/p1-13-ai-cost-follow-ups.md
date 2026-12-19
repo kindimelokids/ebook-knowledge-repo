@@ -1,0 +1,75 @@
+---
+id: p1-13-ai-cost-follow-ups
+title: Close the Medium and Low gaps left in the AI cost research
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: review of p1-05-research-ai-cost round 1, 2026-12-19
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p1-13-ai-cost-follow-ups — Close the Medium and Low gaps left in the AI cost research
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`research/ai-cost.md` passed review with ten smaller gaps. Closing them **before `p1-07`
+verifies the file**, and before any spec quotes the rupee ranges, saves doing both twice.
+
+## Acceptance criteria
+
+- [ ] AC1 — C6.1 and brief row 5 say that Google's 24 hours is a target and that a job
+      expires after 48 hours, checked on https://aistudio.google.com/docs/batch-api.md.
+- [ ] AC2 — The brief's ₹ ranges name the models they cover. C5 adds Fable 5.2, GPT-6.3 Astra
+      and Gemini Carbon, or says they are left out.
+- [ ] AC3 — Every figure that rests on C3.3 carries `UNVERIFIED` where it appears: brief
+      rows 3 and 4, C4.2, C4.3 and C6.6. 5.46 characters a word is covered too.
+- [ ] AC4 — C2.4 also cites Recraft's `appendix.md` and gives the $0.005 style charge. C2.5
+      also cites OpenAI's `models/gpt-image-2.md`.
+- [ ] AC5 — C5.6 separates costs that grow with words from costs fixed per chapter.
+- [ ] AC6 — C5.2 gives the right figure for GPT-6.2 Sol, and C6.6 states the 5-minute
+      price and that every later chapter reuses the cache.
+- [ ] AC7 — The C3.3 sample can be repeated from the file, or is replaced by a real chapter.
+- [ ] AC8 — Google links use the address they now redirect to.
+- [ ] AC9 — Brief row 2's image price range is checked against Recraft's full price table,
+      which lists V4.1 Flash V2 at $0.007 (found by the author, not the reviewer).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `projects/ebook-generator/research/ai-cost.md` | the file to correct |
+| the `p1-05-research-ai-cost` card, in `board/review/` or `board/done/` | §Review holds the verdict |
+
+## Out of scope
+
+- Calling any paid AI model, and choosing one.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of p1-05.
