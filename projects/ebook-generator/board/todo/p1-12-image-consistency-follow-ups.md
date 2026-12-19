@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: review of p1-04-research-image-consistency round 1, 2026-12-19
+source: review of p1-04-research-image-consistency rounds 1 and 2, 2026-12-19
 created: 2026-12-19
 claimed_by:
 claimed_at:
@@ -28,7 +28,7 @@ branch:
 
 ## Goal
 
-`research/image-consistency.md` had five smaller gaps in round 1 of its review. Closing them
+`research/image-consistency.md` had smaller gaps left after both rounds of its review. Closing them
 **before `p1-07` verifies the file** saves verifying the same clusters twice.
 
 ## Acceptance criteria
@@ -41,6 +41,12 @@ branch:
 - [ ] AC4 — C5.1 says which way Ideogram's `image_weight` runs (higher is closer to the source).
 - [ ] AC5 — DreamBooth is marked as a paper, C7.5 is marked as our own test, and C3.4 says
       which Ideogram API and model version custom training covers.
+- [ ] AC6 — Brief row 4 says that OpenAI's pages disagree on batch for the 2.6 models, and
+      that Google's 24 hours is a target with a 48-hour expiry.
+- [ ] AC7 — C6.6 says that Recraft's price depends on the model, not on having a style: V4.1
+      Pro and V4 Pro also accept styles, at their own price.
+- [ ] AC8 — C2.1 says that `gemini-2.5-flash-image` is itself deprecated, with its shutdown
+      date and replacement, and whether Imagen is already shut down.
 
 ## Files to load
 
@@ -65,4 +71,4 @@ branch:
 
 ## Handoff log
 
-- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of p1-04.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-04.

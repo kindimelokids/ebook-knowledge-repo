@@ -105,7 +105,26 @@ Notes:
 
 Findings 4 to 8 are in `p1-12-image-consistency-follow-ups`.
 
-- Round 2: pending
+- Round 2: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+Zero Critical, zero High. All three round 1 High findings are fixed in the file.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | image-consistency.md:25 (brief, Q4) | The brief says more than its claims. "OpenAI and Google offer half-price batch jobs that take up to 24 hours" drops two limits. C4.2 says OpenAI's pages disagree on whether the 2.6 models support batch at all. C4.3 says Google only *aims* for 24 hours; Google's batch page calls it a "target" and says a job expires after "more than 48 hours" running or pending. | A cost card that quotes the brief halves the price of GPT-Image-2.6, although its model page says batch is "Not supported". It may also treat 24 hours as a hard limit. |
+| 2 | Medium | image-consistency.md:111 (C6.6), introduced by the fix | "Without a custom style, the 2K models cost more: V4.1 Pro $0.21 and V4 Pro $0.25" ties the price to having a style. It depends on the model. Recraft's V4 Styles page says the other V4 and V4.1 models (except V4.1 Flash V2) also accept styles, "at that model's own price". Both figures are correct. | A reader budgets V4.1 Pro with a book's `style_id` at $0.10 an image. The real price is $0.21. |
+| 3 | Medium | image-consistency.md:52 (C2.1) | The new label is right but incomplete. The migration target it names, `gemini-2.5-flash-image`, is itself deprecated: Google's deprecations page gives shutdown on 15 March 2027, replaced by `gemini-3.1-flash-lite-image`. Google's Gemini API docs also now say "Imagen models are shut down", not only deprecated. | A reader takes `gemini-2.5-flash-image` as Google's current replacement and tests a model with three months left. |
+
+Notes:
+- Price range tested against every row of C6 and correct at both ends. Imagen label, date and the note on Google's current models hold. The partial effect of seeds is reported in C2.4, the brief, the note and the open question.
+- No other unlabelled deprecated or preview model found. Findings 4 to 8 of round 1 were not graded too low. For finding 5, https://docs.bfl.ai/quick_start/pricing.md says "Batch requests multiply the base cost by the number of images" and mentions no discount.
+- Rows 1 to 3 are not covered by p1-12's current criteria.
+- Not checked: Midjourney, Hugging Face (C2.5), the C3.5 and DreamBooth papers, KDP (C7.1), Google's and Ideogram's rate limits, the remix and upscale pages (C5.1, C5.6), our own laptop test (C7.5), and any generated image. WebFetch returns a model's extract, so "no seed mention" is strong but not proven.
+```
+
 
 ## Handoff log
 

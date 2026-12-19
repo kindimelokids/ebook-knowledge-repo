@@ -40,11 +40,11 @@ KICKOFF §9 risk 5: find out, with sources, which provider can take money from I
 
 ## Acceptance criteria
 
-- [ ] AC1 — `projects/ebook-generator/research/payments-india.md` exists, opens with a priority-sorted INDEX, and is ≤300 lines (split by question if longer).
-- [ ] AC2 — Every claim carries a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag with a note on how it could be verified.
-- [ ] AC3 — Claims are grouped into clusters of 3–7 with stable ids (`C1.1`…), so one verifier can check one cluster independently.
-- [ ] AC4 — Each question above is answered, or explicitly listed under "Open questions / needs measurement" with the prototype that would settle it.
-- [ ] AC5 — Vendor promises are labelled separately from observed behaviour, and the file contains **no recommendations** — facts only.
+- [x] AC1 — `projects/ebook-generator/research/payments-india.md` exists, opens with a priority-sorted INDEX, and is ≤300 lines (split by question if longer).
+- [x] AC2 — Every claim carries a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag with a note on how it could be verified.
+- [x] AC3 — Claims are grouped into clusters of 3–7 with stable ids (`C1.1`…), so one verifier can check one cluster independently.
+- [x] AC4 — Each question above is answered, or explicitly listed under "Open questions / needs measurement" with the prototype that would settle it.
+- [x] AC5 — Vendor promises are labelled separately from observed behaviour, and the file contains **no recommendations** — facts only.
 
 ## Files to load
 
@@ -64,7 +64,7 @@ KICKOFF §9 risk 5: find out, with sources, which provider can take money from I
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-19, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -79,3 +79,4 @@ KICKOFF §9 risk 5: find out, with sources, which provider can take money from I
 
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/payments-india.md (50 claims, C1–C8) and its INDEX rows. Next: round 1 by `reviewer-research`. Next: independent review by `reviewer-research`.

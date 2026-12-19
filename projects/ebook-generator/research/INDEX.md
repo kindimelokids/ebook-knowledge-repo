@@ -10,6 +10,7 @@
 | 3 | [pdf-rendering.md](pdf-rendering.md) | You are choosing how to make the PDF, sizing server work, counting pages, or pricing a render | C1–C9 | 200 |
 | 4 | [image-consistency.md](image-consistency.md) | You are choosing an image model, keeping a book's pictures in one style, or handling uploads | C1–C7 | 143 |
 | 5 | [ai-cost.md](ai-cost.md) | You are costing a book, choosing a text model, or testing the ₹20 target | C1–C7 | 160 |
+| 6 | [payments-india.md](payments-india.md) | You are choosing a payment provider, pricing tiers or credits, or writing the refund policy | C1–C8 | 163 |
 
 ## Cluster map
 
@@ -43,3 +44,7 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 | ai-cost | C3, C4 | Tokens per chapter, and what the validator adds |
 | ai-cost | C5 | A worked 100-page book against ₹20 (calculated, not measured) |
 | ai-cost | C6, C7 | Batch and caching savings; the rupee rate used |
+| payments-india | C1, C2, C3 | Razorpay and Stripe in India: access, currencies, payout time, fees and onboarding |
+| payments-india | C4, C5 | RBI rules for recurring and stored cards; what happens when a renewal fails |
+| payments-india | C6, C7 | Refunds and chargebacks, with costs; what international cards need |
+| payments-india | C8 | One-time credit packs, and RBI's prepaid rules |
