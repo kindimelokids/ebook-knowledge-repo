@@ -11,7 +11,10 @@ export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid
 export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid
 
 FACTORY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-TMP="$(cd "$(mktemp -d)" && pwd -P)"
+# Checked step by step: an empty TMP would point the cleanup below at the caller's
+# own directory.
+TMP="$(mktemp -d)" && [ -n "$TMP" ] && TMP="$(cd "$TMP" && pwd -P)" && [ -n "$TMP" ] \
+  || { echo "ABORT could not create a temp directory" >&2; exit 1; }
 trap 'chmod -R u+w "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 
 failures=0

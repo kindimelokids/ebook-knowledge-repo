@@ -87,12 +87,12 @@ index and one HEAD, so neither ever pushes against the other.
 ```sh
 # session A — the main checkout
 cd ~/projects/ebook/knowledge-repo
-FACTORY_SESSION=sess-a claude --add-dir ../ebook-app
+claude --add-dir ../ebook-app
 
 # session B — its own clone, beside the first (the scripts find ../ebook-app from it)
-git clone ~/projects/ebook/knowledge-repo.git ~/projects/ebook/kr-sess-b
+git clone "$(git remote get-url origin)" ~/projects/ebook/kr-sess-b
 cd ~/projects/ebook/kr-sess-b
-FACTORY_SESSION=sess-b claude --add-dir ../ebook-app
+claude --add-dir ../ebook-app
 ```
 
 Both read the same board through the same remote. Safety comes from one thing: a
@@ -100,8 +100,11 @@ card is claimed by a **pushed commit**, so exactly one session can win. Code car
 additionally get their own worktree and branch in the app repo, and the planner
 never puts two cards touching the same module in the same phase.
 
-`FACTORY_SESSION` names the session in commits and claims. It is a label, not a
-lock — setting it does **not** make a shared checkout safe.
+Each checkout gets its own session identity on first use, so there is nothing to
+export. Setting `FACTORY_SESSION=<name>` is optional and only makes `claimed_by`
+easier to read; set it for the whole session or not at all. It is a label, not a
+lock — setting it does **not** make a shared checkout safe. If a card is held under
+an old name of yours, see `factory/standards/claim-protocol.md#session-identity`.
 
 ## The rules that are not negotiable
 

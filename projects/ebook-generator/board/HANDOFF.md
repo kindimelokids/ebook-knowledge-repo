@@ -40,9 +40,8 @@ card's own AC4 record still describing the pre-fix state — so it split onto
 
 ## Next action
 
-1. Claim **`p0h-01-stable-session-identity`** — the last thing standing between
-   here and Phase 1 being safe to start. Until it lands, **every session must
-   `export FACTORY_SESSION=<name>`** or its first claim wedges in `in-progress/`.
+1. Finish **`p0h-01-stable-session-identity`** if it is not in `done/`. Its fix is in
+   the scripts: sessions no longer need to export `FACTORY_SESSION`.
 2. Then **`p0f-19`** (High) — the universal gate still demands a review `PASS`
    while the new split and accepted-limitation closures have none, so as written
    every card that closes by splitting violates the definition of done at the
@@ -88,7 +87,7 @@ with each other.
 
 | # | Risk or blocker | Affects | Who decides |
 |---|---|---|---|
-| B1 | **Open.** Default session id is `hostname-$$`, changing every invocation, so a claim holder cannot release its own card and it wedges in `in-progress/`. **Workaround: export `FACTORY_SESSION`.** | every session that does not set it | carded: `p0h-01` |
+| B1 | ~~Session id changed on every command, so a claim holder could not release its own card~~ — **fixed** 2026-12-19: each checkout keeps one identity, and `FACTORY_SESSION` is optional | — | `p0h-01` |
 | B2 | ~~Research gate deadlocked Phase 1's first card~~ — **fixed and independently verified** 2026-12-19 | — | closed under `p0h-02` |
 | B3 | **Open.** The universal gate requires a review `PASS`, but split and accepted-limitation closures have none, so every split-closed card violates the definition of done as written | every card that closes by splitting | carded: `p0f-19` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
@@ -120,7 +119,6 @@ of them is settled.
 
 ```sh
 cd ~/projects/ebook/knowledge-repo
-export FACTORY_SESSION=<a-stable-name-for-this-session>   # REQUIRED until B1 is fixed
 claude --add-dir ../ebook-app
 ```
 

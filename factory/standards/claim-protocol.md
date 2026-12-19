@@ -6,9 +6,10 @@
 3. [Losing the race](#losing-the-race) — what to do when push is rejected
 4. [Releasing a card](#releasing-a-card) — the five exits
 5. [Stale claims](#stale-claims) — reclaiming abandoned work
-6. [One checkout per session](#one-checkout-per-session) — never share a working tree
-7. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
-8. [Module exclusivity](#module-exclusivity) — the planner's job
+6. [Session identity](#session-identity) — who holds a claim, and releasing one made under an old name
+7. [One checkout per session](#one-checkout-per-session) — never share a working tree
+8. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
+9. [Module exclusivity](#module-exclusivity) — the planner's job
 
 ## Why
 
@@ -106,6 +107,35 @@ card (`STALE CLAIM BROKEN by <session> (was '<owner>')`).
 A card in `in-progress/` with no parseable `claimed_at` was hand-moved. Treat it
 as stale and say so in the reason.
 
+## Session identity
+
+`claimed_by` holds the session identity, and only that identity may release the
+card. The scripts resolve it in this order:
+
+1. `FACTORY_SESSION`, if set. Optional: use it for a more readable name. Set it
+   for the **whole** session, or for none of it.
+2. Otherwise an identity created once per checkout, `s-<host>-<random>`, kept in
+   the checkout's git directory as `factory-session`. It is never committed.
+
+With neither available the script stops and names the fix; it never invents a name.
+The identity belongs to the checkout, so a later session in the same checkout can
+release what an earlier one claimed there. That is how interrupted work resumes.
+
+**A card claimed under another name.** If *your own* session made the claim under
+an earlier name (a PID-shaped `host-12345`, or `FACTORY_SESSION` set for only one
+of the two commands), release it under the name in `claimed_by`. No 24h wait:
+
+```sh
+FACTORY_SESSION='<claimed_by value>' factory/scripts/release.sh <card-id> <column>
+```
+
+The identity is a label, not a credential, so nothing but this rule stops you
+using it on another session's card: **never do that.** For an abandoned claim use
+[`--force-stale`](#stale-claims).
+
+**A copied or moved checkout** is refused, because a copy would share the
+original's identity. The message names the file to delete.
+
 ## One checkout per session
 
 **Two parallel sessions must never share one knowledge-repo working tree.** The
@@ -114,8 +144,9 @@ one checkout share one index and one HEAD, so one session's staged board move ca
 be swept into the other's commit and nothing is ever rejected.
 
 Each parallel session gets its own clone of the knowledge repo, placed beside the
-code repo so the scripts resolve `../<app>` correctly. `FACTORY_SESSION` labels a
-session in commits and claims; it does not isolate one.
+code repo so the scripts resolve `../<app>` correctly. Separate checkouts are also
+what makes session identities distinct. Setting `FACTORY_SESSION` names a session;
+it does not isolate one.
 
 (`claim.sh` and `release.sh` commit only the card paths they touched, rather than
 the whole board, which limits the damage — but it does not make a shared checkout

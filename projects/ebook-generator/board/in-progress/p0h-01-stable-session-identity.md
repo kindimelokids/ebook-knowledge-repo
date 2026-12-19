@@ -26,9 +26,10 @@ branch: card/p0h-01-stable-session-identity
 5. [Design constraints](#design-constraints) — properties, not a mechanism
 6. [Files to load](#files-to-load)
 7. [Out of scope](#out-of-scope)
-8. [Pre-flight](#pre-flight)
-9. [Review](#review)
-10. [Handoff log](#handoff-log)
+8. [Evidence](#evidence) — which check proves which criterion
+9. [Pre-flight](#pre-flight)
+10. [Review](#review)
+11. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -69,24 +70,24 @@ Each line is a different identity for what is one session.
 
 ## Acceptance criteria
 
-- [ ] **AC1** — Given `FACTORY_SESSION` is unset, when `claim.sh <id>` then
+- [x] **AC1** — Given `FACTORY_SESSION` is unset, when `claim.sh <id>` then
       `release.sh <id> review` are run as two separate commands in one session,
       then the release succeeds.
-- [ ] **AC2** — Given two concurrent sessions in two checkouts, when both claim
+- [x] **AC2** — Given two concurrent sessions in two checkouts, when both claim
       cards, then their identities differ, and neither can release the other's
       card.
-- [ ] **AC3** — Given a session identity is resolved, when any script in
+- [x] **AC3** — Given a session identity is resolved, when any script in
       `factory/scripts/` resolves it again in the same session, then it is
       byte-identical. Proven by a test that calls it across at least three
       separate process invocations.
-- [ ] **AC4** — Given a card was already claimed under a PID-shaped identity
+- [x] **AC4** — Given a card was already claimed under a PID-shaped identity
       (there may be none, but the recovery path must exist), when its owner tries
       to release it, then there is a documented, non-destructive route out of
       `in-progress/` that does not require waiting 24h. Name it in the card.
-- [ ] **AC5** — Given the identity cannot be resolved for any reason, when a
+- [x] **AC5** — Given the identity cannot be resolved for any reason, when a
       script runs, then it **fails loudly** with a message naming the fix. A
       silent fallback is what caused this finding and is not acceptable.
-- [ ] **AC6** — `README.md`, `CLAUDE.md`, `claim-protocol.md` and
+- [x] **AC6** — `README.md`, `CLAUDE.md`, `claim-protocol.md` and
       `board/HANDOFF.md` describe the resulting behaviour accurately, including
       whether `FACTORY_SESSION` is still needed. The current "REQUIRED until B1
       is fixed" note in `HANDOFF.md` is removed or corrected.
@@ -121,9 +122,24 @@ that silently looked fine.
 - Module exclusivity at claim time → `p0f-06`.
 - Anything in `p0f-01`…`p0f-17`.
 
+## Evidence
+
+Run `factory/scripts/tests/session-identity.sh`. It uses throwaway clones and a
+throwaway remote. Before the fix: 19 failures. After: 44 checks, 0 failures.
+
+| AC | Shown by |
+|---|---|
+| AC1 | `AC1` checks: claim, then release, as two commands with nothing exported |
+| AC2 | `AC2` checks: two clones differ; neither can release the other's card |
+| AC3 | `AC3` checks: three separate processes, plus eight simultaneous first runs |
+| AC4 | `AC4` checks. **The route:** `FACTORY_SESSION='<claimed_by value>' factory/scripts/release.sh <card-id> <column>`. The refusal prints it; documented in `claim-protocol.md#session-identity` |
+| AC5 | `AC5` checks: unusable name, unwritable git dir, damaged identity file, copied checkout |
+| AC6 | `README.md`, `CLAUDE.md`, `claim-protocol.md#session-identity`, `HANDOFF.md` (B1, Next action, How to start) |
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-19, 1 item fixed
+      (the test's own cleanup could have targeted the caller's directory if `mktemp` failed).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -140,3 +156,7 @@ that silently looked fine.
   review failed on this finding. Fixed and reviewed as its own card so the
   two-round limit stays intact (no round 3 on `p0-00-factory-build`).
 - 2026-12-19 sess-p0h01: claimed.
+- 2026-12-19 sess-p0h01: mechanism chosen: `FACTORY_SESSION` if set, otherwise an
+  identity created once per checkout and stored in its git dir. Requiring
+  `FACTORY_SESSION` was rejected because AC1 must work with it unset. Tests were
+  committed before the fix. Next: independent review by `reviewer-code`.

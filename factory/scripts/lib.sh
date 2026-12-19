@@ -15,9 +15,72 @@ BOARD="$KR_ROOT/projects/$PROJECT/board"
 COLUMNS="todo in-progress review blocked done"
 
 # --- identity ----------------------------------------------------------------
+# Who holds a claim. FACTORY_SESSION if set, otherwise an identity minted once per
+# checkout and kept in its git dir: stable across commands, never committed, and
+# distinct between sessions because each parallel session has its own checkout.
+# There is no fallback. If neither works this dies, because an identity that
+# quietly changes leaves a card nobody can release.
+# Callers must assign the result (sid="$(session_id)"): set -e ignores a failure
+# inside an argument such as printf '%s' "$(session_id)".
 session_id() {
-  if [ -n "${FACTORY_SESSION:-}" ]; then printf '%s' "$FACTORY_SESSION"
-  else printf '%s-%s' "$(hostname -s 2>/dev/null || echo host)" "$$"; fi
+  local sid
+  if [ -n "${FACTORY_SESSION:-}" ]; then
+    sid="$FACTORY_SESSION"
+    valid_session_id "$sid" || die "FACTORY_SESSION='$sid' is not usable as a session name.
+  Use letters, digits and . _ @ : - only, starting with a letter or digit:
+    export FACTORY_SESSION=<name>"
+  else
+    sid="$(checkout_session_id)" || exit 1
+  fi
+  printf '%s' "$sid"
+}
+
+# The name must survive a round trip through card frontmatter (see fm_get/fm_set).
+valid_session_id() {
+  case "$1" in ''|[!A-Za-z0-9]*|*[!A-Za-z0-9._@:-]*) return 1 ;; esac
+}
+
+# The identity file holds two lines: the id, and the checkout it was minted for.
+# The second line exists because copying a checkout copies its git dir too, and
+# two checkouts with one identity could release each other's cards.
+checkout_session_id() {
+  local gitdir file root tmp host rand sid="" minted_for=""
+  root="$(cd "$KR_ROOT" && pwd -P)" || die "cannot resolve the checkout path $KR_ROOT"
+  # Per git worktree, not shared between them.
+  gitdir="$(kr_git rev-parse --absolute-git-dir 2>/dev/null)" \
+    || die "cannot resolve a session identity: $KR_ROOT is not a git checkout.
+  Name this session yourself: export FACTORY_SESSION=<name>"
+  file="$gitdir/factory-session"
+
+  if [ ! -e "$file" ]; then
+    host="$(hostname -s 2>/dev/null | tr -cd 'A-Za-z0-9-')" || true
+    rand="$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')" || true
+    [ "${#rand}" -eq 8 ] || die "cannot generate a session identity.
+  Name this session yourself: export FACTORY_SESSION=<name>"
+    tmp="$(mktemp "$file.XXXXXX" 2>/dev/null)" \
+      && printf '%s\n%s\n' "s-${host:-host}-$rand" "$root" > "$tmp" \
+      || die "cannot store a session identity in $gitdir.
+  Make it writable, or name this session yourself: export FACTORY_SESSION=<name>"
+    # ln publishes the whole file or fails because another process got there
+    # first; either way the file read below is the one everybody uses.
+    ln "$tmp" "$file" 2>/dev/null || true
+    rm -f "$tmp"
+  fi
+
+  { IFS= read -r sid && IFS= read -r minted_for; } 2>/dev/null < "$file" || true
+  if ! valid_session_id "$sid" || [ -z "$minted_for" ]; then
+    die "the session identity file is missing or damaged: $file
+  Delete it to get a new identity, or name this session yourself:
+    export FACTORY_SESSION=<name>
+  Cards already claimed from here keep the old name in claimed_by; see
+  factory/standards/claim-protocol.md#session-identity"
+  fi
+  [ "$minted_for" = "$root" ] || die "this checkout was copied or moved: its session identity '$sid'
+  was made for $minted_for, not $root.
+  Delete $file to get a new identity.
+  If it was moved and '$sid' still holds cards, release them with
+    FACTORY_SESSION='$sid' factory/scripts/release.sh <card-id> <column>"
+  printf '%s' "$sid"
 }
 today() { date +%Y-%m-%d; }
 now()   { date +%Y-%m-%dT%H:%M:%S%z; }
@@ -91,9 +154,10 @@ fm_list() {
 
 # --- handoff log -------------------------------------------------------------
 handoff_append() {
-  local file="$1" line="$2"
+  local file="$1" line="$2" sid
+  sid="$(session_id)" || exit 1
   grep -q '^## Handoff log' "$file" || printf '\n## Handoff log\n' >> "$file"
-  printf -- '- %s %s: %s\n' "$(today)" "$(session_id)" "$line" >> "$file"
+  printf -- '- %s %s: %s\n' "$(today)" "$sid" "$line" >> "$file"
 }
 
 # --- git ---------------------------------------------------------------------

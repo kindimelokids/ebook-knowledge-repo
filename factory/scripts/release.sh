@@ -51,7 +51,11 @@ fi
 owner="$(fm_get "$src" claimed_by)"
 if [ "$col" != "blocked" ] && [ "$owner" != "$SESSION" ]; then
   if [ "$FORCE_STALE" -ne 1 ]; then
-    die "card '$ID' is claimed by '$owner', not you ($SESSION). Use --force-stale only for a claim older than ${FACTORY_STALE_HOURS:-24}h."
+    die "card '$ID' is claimed by '$owner', not you ($SESSION).
+  If this session made that claim under its earlier name, release it with that name:
+    FACTORY_SESSION='$owner' factory/scripts/release.sh $ID $DEST
+  Never do that to another session's card. If its session is gone, use
+  --force-stale, which only works on a claim older than ${FACTORY_STALE_HOURS:-24}h."
   fi
   # --force-stale breaks someone else's claim. Prove it is actually stale first:
   # without this check any session can evict a live claim and two sessions end up

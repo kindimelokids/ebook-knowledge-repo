@@ -8,7 +8,7 @@
 | Situation | Load, in this order |
 |---|---|
 | **Starting any session** | `projects/ebook-generator/board/HANDOFF.md` → list `board/todo/` |
-| **Taking work** | `factory/standards/claim-protocol.md` → `factory/scripts/claim.sh <card-id>` |
+| **Taking work** | `factory/standards/claim-protocol.md` → `factory/scripts/claim.sh <card-id>` (no setup; `FACTORY_SESSION` is optional) |
 | **Doing the work** | your card → `factory/agents/<agent>.md` → only the card's `Files to load` |
 | **Reviewing** | `factory/standards/review-loop.md` + `severity-rubric.md` → `factory/agents/reviewer-<kind>.md` |
 | **Round 2 failed** | `factory/standards/review-loop.md#the-split` → `factory/scripts/split.sh <id> <slug>` — never `blocked/` |
