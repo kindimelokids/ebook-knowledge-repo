@@ -3,7 +3,7 @@ id: p1-06-research-payments-india
 title: Research payment providers for India plus international
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -147,3 +147,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing one Critical and four High findings
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed the Critical and High findings that held up; finding 3 was not reproduced and 4 only in part. The rest are in p1-14. Next: round 2 by a fresh `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. round 1 Critical and High findings fixed; ready for round 2
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
