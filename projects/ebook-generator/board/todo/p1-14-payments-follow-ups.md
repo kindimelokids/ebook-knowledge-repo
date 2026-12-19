@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: review of p1-06-research-payments-india round 1, 2026-12-19
+source: review of p1-06-research-payments-india rounds 1 and 2, 2026-12-19
 created: 2026-12-19
 claimed_by:
 claimed_at:
@@ -28,7 +28,7 @@ branch:
 
 ## Goal
 
-`research/payments-india.md` had smaller gaps in round 1 of its review. Closing them
+`research/payments-india.md` had smaller gaps left after both rounds of its review. Closing them
 **before `p1-07` verifies the file** saves verifying the same clusters twice.
 
 ## Acceptance criteria
@@ -45,6 +45,13 @@ branch:
 - [ ] AC6 — C7.3 says that Stripe's account-opening page lists an Import Export Code for
       foreign payments without the exception for services that its India page gives (found by
       the author).
+- [ ] AC7 — C2.1 and C2.4 say that Razorpay's price page differs by reader: a browser shows
+      settlement fees behind a tab, while an automated reader may get a text version without
+      them and with other RuPay and corporate rates. C2.1 also gives the EMI rate.
+- [ ] AC8 — C1.3 says that Razorpay's FAQ contradicts its main page on bank transfers.
+- [ ] AC9 — C3.6 lists the Import Export Code and RBI purpose code that Stripe asks for when
+      taking foreign payments.
+- [ ] AC10 — The PayPal open question cites Razorpay's PayPal page for its claim on rates.
 
 ## Files to load
 
@@ -69,4 +76,4 @@ branch:
 
 ## Handoff log
 
-- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of p1-06.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-06.

@@ -111,7 +111,32 @@ Notes:
 
 Findings 6, 7, 9, 10 and 11 are in `p1-14-payments-follow-ups`.
 
-- Round 2: pending
+- Round 2: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+Zero Critical, zero High.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | payments-india.md:57 (C2.4) | The cited URL serves different content to different clients, and the file does not say so. My fetches of `/pricing/`, `/pricing` and `/pricing/?tab=settlements` returned a "Machine-readable pricing reference". It has no 0.15%, 0.20% or 0.30%, and no same-day settlement. It says "Instant Settlement: Optional add-on with separate pricing. Contact sales or check your dashboard." The row is rated High confidence. | A p1-07 verifier using WebFetch marks the settlement part CONTRADICTED or UNSOURCED, and round 1's dispute is repeated. A cost model that uses the figure does not know that Razorpay's other version declines to state it. |
+| 2 | Medium | payments-india.md:54 (C2.1), :150 | Two statements about the price page do not match what I was served. (a) RuPay credit card on UPI "is 2.15% on both pages": the machine-readable version says 2%, the blog says 2.15%. (b) The price page "names corporate cards without a separate online rate": the machine-readable version says 2.15%. A third, undated variant at `/pricing/index.html` has a Standard Plan footnote charging 3% for Diners, Amex, international, EMI and corporate cards. C2.1 does not mention EMI. | A domestic EMI sale is costed at 2% when Razorpay may charge 3%. A verifier cannot confirm "both pages". The Amex, Diners and corporate risk is already flagged (Medium confidence, open question), so this is not High. |
+| 3 | Medium | payments-india.md:44 (C1.3), :25 | C1.3 offers individuals "PayPal or international bank transfer". The main page's Individuals tab supports that. The FAQ that C1.3 also cites answers "No" to wire transfers and says only overseas card payments are supported. C1.4 flags a disagreement between these same two pages on currencies, but C1.3 does not flag this one. | An individual seller plans on bank transfer as a settled route while one of the cited pages says it is unavailable. |
+| 4 | Medium | payments-india.md:71 (C3.6) | The cited Stripe page lists an IEC code and an RBI purpose code among the papers for anyone taking international payments, for both proprietors and companies. C3.6 omits both. p1-14 AC6 covers only C7.3. | A reader using C3.6 as the paper list applies without an IEC. C7.3 partly covers this, so it is contained. |
+| 5 | Low | payments-india.md:147 | "Razorpay says PayPal sets the rates (C1.3)" is not in C1.3's text. My extracts of C1.3's three cited pages showed no statement on PayPal rates. | No failure scenario identified: the row is an open question either way. |
+
+Round 1 Critical and High findings:
+- 1 (Stripe UPI), 2 (individuals), 5 (Stripe onboarding): resolved. Nothing left implies an Indian seller can have Stripe UPI.
+- 3 (settlement fees): not upheld as High; treated as a limit of the fetch, which receives a version "optimised for LLM ingestion". The reviewer had no browser and could not confirm the figures.
+- 4 (Amex, Diners, corporate): resolved for the purpose of the finding; what remains is finding 2.
+
+Notes:
+- p1-14 items: none graded too low. Findings 1 to 5 above can be added to p1-14, ideally before p1-07.
+- Not re-checked this round: C1.2, C1.6, C2.3, C3.1 to C3.3, C4.4, C4.5, C5.1, C5.2, C6.1, C6.4, C6.7, C7.2, C7.4 to C7.7. Round 1 reported these as supported, apart from its own Medium notes on C3.3 and C7.5.
+- Limits: many pages came back as a model's extract. The last 35,094 characters of Stripe's payouts page and the last 260 of RBI 12156 were not read.
+```
+
 
 ## Handoff log
 

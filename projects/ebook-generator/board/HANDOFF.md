@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-19 by session `s-Prashants-MacBook-Pro-312bee73`
+> Last updated: 2026-12-20 by session `s-Prashants-MacBook-Pro-312bee73`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -16,20 +16,19 @@
 ## State right now
 
 **Phase 0 is closed. Phase 1 (research) is written: six files in `research/`, each reviewed
-by an independent agent.** `p1-01` to `p1-05` are done. `p1-06` (payments) is in round 2
-review. No app code exists yet, and nothing is blocked.
+by an independent agent.** `p1-01` to `p1-06` are done. No app code exists yet. Nothing is in
+progress, in review or blocked.
 
 The research is **sourced but not yet verified**. `p1-07` checks every claim against its
 source, and specs may cite only verified claims.
 
 ## Next action
 
-1. If `p1-06` is still in `review/`: read its §Review and continue the loop.
-2. Do the follow-up cards `p1-09` to `p1-14`. They correct the research files. **Do them before `p1-07`**, or it verifies the same clusters twice.
-3. `p1-07`: one `research-verifier` agent per cluster. Its AC4 says the session that wrote a
+1. Do the follow-up cards `p1-09` to `p1-14`. They correct the research files. **Do them before `p1-07`**, or it verifies the same clusters twice.
+2. `p1-07`: one `research-verifier` agent per cluster. Its AC4 says the session that wrote a
    claim may not verify it, so run it from a fresh session. One session wrote all six files.
-4. `p1-08`: the research index. Then Phase 2, the spec.
-5. Any time: **`p0h-02….f1-stale-ac4-record`** (High). It corrects an outdated review record
+3. `p1-08`: the research index. Then Phase 2, the spec.
+4. Any time: **`p0h-02….f1-stale-ac4-record`** (High). It corrects an outdated review record
    and blocks nothing.
 
 ## Board snapshot
@@ -38,9 +37,9 @@ source, and specs may cite only verified claims.
 |---|---|
 | todo | `p1-07`, `p1-08` · `p1-09`…`p1-14` (research follow-ups) · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (factory follow-ups) |
 | in-progress | — |
-| review | `p1-06-research-payments-india` |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0f-19`, `p1-01`…`p1-05` (all PASS) |
+| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0f-19`, `p1-01`…`p1-06` (all PASS) |
 
 ## Done so far
 
