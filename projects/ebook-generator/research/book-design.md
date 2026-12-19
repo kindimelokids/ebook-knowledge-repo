@@ -19,7 +19,7 @@
 
 | Question | Answer | Claims |
 |---|---|---|
-| 1. Workbook norms? | Letter size (8.5×11 in) in North America, A4 elsewhere; inner margin about 0.75 in; body type in print 10–12 pt. No source gives an image-to-text ratio or a words-per-page figure for visual workbooks | C4, C2.5 |
+| 1. Workbook norms? | Letter size (8.5×11 in) in North America, A4 elsewhere; inner margin about 0.75 in; body type in print 10–12 pt. `UNVERIFIED`: two searches found no image-to-text ratio or words-per-page figure for visual workbooks (C4.7) | C4, C2.5 |
 | 2. Repeating case layout? | The same headings in the same order for every condition, often one condition per page or per two-page spread. The seven-part order in KICKOFF §3 matches Digitotal's sales page | C3, C9 |
 | 3. Front and back matter? | Half title, title, copyright, dedication, contents, then text; then appendix, notes, glossary, references, index, author bio. Disclaimers usually sit on the copyright page | C5 |
 | 4. Words per page? | Full text pages: about 240–260 at 5×8 in and 340–390 at 6×9 in at 11–11.5 pt, though one calculator says 250 at 6×9. One Indian AI book seller's own table works out at about 100 on A5 and 150 on A4 | C1 |
@@ -102,7 +102,7 @@ Legal wording and Indian rules for medical or financial disclaimers were not res
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C6.1 | KDP paperbacks: 24 pages minimum; the maximum depends on size, ink and paper, up to 828. Custom sizes from 4 to 8.5 in wide and 6 to 11.69 in high. 6×9 in is the most common US size | https://kdp.amazon.com/en_US/help/topic/G201834180 | Rule | High |
+| C6.1 | KDP paperback page limits depend on ink, paper and size. Black or premium colour: 24 pages minimum, up to 828. **Standard colour: 72 to 600**, and not offered at A4 (8.27×11.69 in). KDP's text states a flat 24-page minimum; its size tables give 72 for standard colour. Custom sizes run from 4 to 8.5 in wide and 6 to 11.69 in high. 6×9 in is the most common US size | https://kdp.amazon.com/en_US/help/topic/G201834180 · https://kdp.amazon.com/en_US/help/topic/G201857950 | Rule | High |
 | C6.2 | KDP minimum inner margin by page count: 24–150 pages 0.375 in; 151–300 0.5; 301–500 0.625; 501–700 0.75; 701–828 0.875. Outer margins 0.25 in, or 0.375 in with bleed | https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6 | Rule | High |
 | C6.3 | If one page has art to the edge, the whole KDP file must be set up with bleed: 0.125 in wider and 0.25 in higher than the trim size | https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6 | Rule | High |
 | C6.4 | KDP files: fonts embedded, images at least 300 DPI, text at least 7 pt, transparency flattened, PDF/X preferred (PDF/X-1a first). Spine text needs at least 79 pages | https://kdp.amazon.com/en_US/help/topic/G202145060 · https://kdp.amazon.com/en_US/help/topic/G201857950 · https://kdp.amazon.com/en_US/help/topic/G201953020 | Rule | High |
@@ -156,7 +156,7 @@ They are low resolution, so small text is partly unreadable.
 | Question | Why it is open | What would settle it |
 |---|---|---|
 | How many words fit on **our** pages, per book type? | C1 covers text-only pages, and its sources differ by more than three times | Render one sample chapter per book type in our template, count words and PDF pages, repeat at 3 type sizes |
-| Image-to-text ratio of a visual workbook page | Nobody publishes one (C4.7) | Measure image area on 20 sample pages from 2 or 3 bought workbooks |
+| Image-to-text ratio of a visual workbook page | Two searches found none (C4.7, `UNVERIFIED`) | Measure image area on 20 sample pages from 2 or 3 bought workbooks |
 | ZebraLearn's printed size, type size and words per page | Not stated; previews are too small to read | Buy one book and measure it |
 | Do case pages stay on one page when the text is long? | Only short cases were seen (C9.1) | Render the longest real case in a one-page template and check for overflow |
 | What must a medical or financial disclaimer say in India? | Not researched here | A legal source or adviser; no Phase 1 card covers it |

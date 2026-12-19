@@ -92,6 +92,16 @@ Notes:
 - Contract otherwise met: 54 claims in 9 clusters of 4-7, dated sources, vendor and seen labels, all six questions answered or listed as open, 171 lines. The book-design rows of research/INDEX.md pass: clusters, line count and "read it when" match the file.
 ```
 
+**Fixes after round 1** (Critical and High only)
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: KDP's raw tables on both pages give 72 - 600 for standard colour at 5×8, 5.5×8.5, 6×9, 7×10 and 8.5×11, and "Not available" at A4 | C6.1 gives the limits by ink, names the conflict with KDP's own prose, and cites both pages | Read the tables from the page HTML, not a summary |
+| 2 | Yes: lines 22 and 159 said more than C4.7 supports | Both now say two searches found none, tagged `UNVERIFIED` | Searched the file for "nobody", "no source", "none" and "no published": no other line outruns its claim |
+
+The handoff line below, "No published image-to-text ratio exists", has the same fault. Read
+it as "none was found in two searches". Findings 3 to 6 are in `p1-10-book-design-follow-ups`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -101,3 +111,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/book-design.md (9 clusters, 54 claims) from public pages and the two sites' preview pages. No published image-to-text ratio exists for visual workbooks; it is listed as open. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. book-design.md ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing two High findings
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed both High findings from round 1; the rest are in p1-10. Next: round 2 by a fresh `reviewer-research`.
