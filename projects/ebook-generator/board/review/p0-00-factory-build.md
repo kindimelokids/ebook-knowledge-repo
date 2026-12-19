@@ -3,7 +3,7 @@ id: p0-00-factory-build
 title: Build the Phase 0 software factory
 phase: 0
 agent: orchestrator
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: both
@@ -186,3 +186,4 @@ verdict all intact. Nothing about the failure is erased — it simply no longer
 stops anything.
 - 2026-12-19 sess-loop-redesign: UNBLOCKED by sess-loop-redesign. policy change 2026-12-19: a review outcome no longer parks a card; this one split onto p0h-01 and p0h-02
 - 2026-12-19 sess-loop-redesign: claimed.
+- 2026-12-19 sess-loop-redesign: released to review/. closing on the recorded round-2 split
