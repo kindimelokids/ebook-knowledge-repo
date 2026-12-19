@@ -3,7 +3,7 @@ id: p0f-19-universal-gate-vs-split
 title: Reconcile the universal gate's "review loop completed with a PASS" with split and accepted closures
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -160,3 +160,4 @@ not confirm that the `release.sh` change is comment-only; the diff in 21edc96 sh
   says what happens to an item a surviving finding breaks. Filed `p0f-26` and
   `p0f-27`. Next: independent review by `reviewer-spec`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. gate and related documents reconciled; ready for round 1
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS; follow-ups p0f-26, p0f-27, p0f-28
