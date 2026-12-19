@@ -3,7 +3,7 @@ id: zz-split-test
 title: Throwaway card exercising split.sh (delete after)
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -40,3 +40,4 @@ Exercise split.sh. Deleted when the test is recorded.
 
 - 2026-12-19 test: created.
 - 2026-12-19 sess-split-test: claimed.
+- 2026-12-19 sess-split-test: released to review/. round 1 done
