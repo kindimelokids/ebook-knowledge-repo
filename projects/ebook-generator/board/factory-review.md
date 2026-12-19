@@ -126,13 +126,47 @@ by test during the fix round and are recorded in
 [What was fixed](#what-was-fixed), including a deterministic rewind test using a
 `pre-receive` hook that rejects every push.
 
-## Escalation
+## Policy change — a review never parks work (2026-12-19)
 
-Per `factory/standards/review-loop.md`, a round-2 failure is the end of the loop:
-the card goes to `blocked/` and to Amit, and there is no round 3. Card
-`p0-00-factory-build` was filed, claimed, sent to review and released to
-`blocked/` through the real scripts — so the escalation itself is an audit trail,
-not an assertion.
+The owner replaced KICKOFF §5's "round-2 failure → `blocked/` → escalate" rule the
+same day it was first exercised, on this card. Two rounds per card still hold;
+what changed is where a failure goes.
+
+| Before | Now |
+|---|---|
+| Round-2 Critical/High → `blocked/`, work stops, owner decides | Round-2 Critical/High → **splits** onto its own narrower card with a fresh pair of rounds; the parent closes with the scope that passed |
+| A persistent finding parks a card indefinitely | At decomposition depth 2 the finding is **accepted and recorded** as a `risk-` card, and work proceeds |
+| `blocked/` meant "a review failed" or "external dependency" | `blocked/` means **external dependency only**; `release.sh` demands `--external` and refuses a reason that reads like a review result |
+
+Enforced, not just written down:
+
+- `factory/scripts/split.sh` creates one fix card per surviving finding, stamps
+  `parent` and `depth`, writes the outcome onto the parent, and closes it. It
+  refuses unless the card is in `review/` with a recorded `VERDICT: FAIL`.
+- At the depth limit it does not refuse — it accepts, files the `risk-` card, and
+  prints the close command. **Nothing waits on a human.**
+- `release.sh ... done` accepts `VERDICT: PASS`, `round 2 outcome: SPLIT`, or
+  `round 2 outcome: ACCEPTED LIMITATION`.
+- `release.sh ... review` refuses a card with no completed **pre-flight**, so a
+  round is never spent on what the reviewer's own checklist would have caught.
+- `release.sh ... blocked` requires `--external` and rejects review-shaped reasons.
+
+Verified end to end on a throwaway card (`zz-split-test`, since deleted): split
+refused without a round-2 FAIL; split created two fix cards at depth 1 and closed
+the parent to `done/` with no `VERDICT: PASS`; a depth-2 child that failed again
+was accepted, filed as `risk-001`, and closed. `blocked/` ended the exercise empty.
+
+`p0-00-factory-build` was the migration case: released from `blocked/`, closed to
+`done/` on its recorded round-2 split onto `p0h-01` and `p0h-02`, with its id,
+handoff log and failing verdict intact.
+
+## Escalation (superseded)
+
+This section records what happened under the original rule, before the policy
+change above. Card `p0-00-factory-build` was filed, claimed, sent to review and
+released to `blocked/` through the real scripts — so the escalation itself is an
+audit trail, not an assertion. It has since been closed to `done/` on its split;
+nothing is parked.
 
 The two findings verbatim, and how the card closes, are in
 `board/blocked/p0-00-factory-build.md`.
