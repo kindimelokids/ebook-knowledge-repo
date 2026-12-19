@@ -47,7 +47,9 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - [ ] **Alternatives rejected is non-empty**, each with a concrete reason and a change-our-mind trigger.
 - [ ] Every cost/limit/performance claim is **measured**, with committed numbers — or tagged `UNVERIFIED` with a `Revisit when` trigger.
 - [ ] **Run the prototype** if one exists. Confirm the committed numbers. Say so in Notes.
-- [ ] Each module has one responsibility sentence and one public interface.
+- [ ] Each module has one responsibility sentence and one public interface —
+      **only when the card under review produces or updates the module map.** An
+      ADR-only card is not gated on an artifact another card produces.
 - [ ] Boundary test: one user-visible behaviour change touches one module.
 - [ ] No vendor SDK type in a core module's public interface.
 - [ ] No accepted ADR is silently contradicted.

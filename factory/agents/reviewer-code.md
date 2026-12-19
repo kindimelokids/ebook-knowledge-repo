@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — what you grade
+3. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -42,6 +42,24 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
+
+**First, identify which kind of code card you are grading.** A test-first card's
+deliverable is a **failing** suite; grading it against a passing one produces a
+finding the author must not act on (see `standards/definition-of-done.md`
+§Per-artifact gates).
+
+### Test-first card (tests written before any implementation exists)
+
+- [ ] **Run the tests.** They must fail, and the failure must name the missing
+      behaviour — not an import error wearing a behaviour failure's clothes.
+- [ ] One test per acceptance criterion, named after it.
+- [ ] Fixtures include empty, maximum, malformed, and the realistic middle case.
+- [ ] Invariants are stated, not just examples; the output contract is asserted.
+- [ ] Nothing asserts against an implementation that does not exist yet — a test
+      that passes here asserts nothing.
+- [ ] A failing suite is the deliverable. **Do not raise it as a finding.**
+
+### Implementation card
 
 - [ ] **Run the full test suite.** Report the result in Notes. A review without a test run is incomplete.
 - [ ] Each acceptance criterion has a test named after it, and that test actually asserts it.

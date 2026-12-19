@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — what you grade
+3. [Checklist](#checklist) — **identify the card kind first**: domain / verification / index
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -42,6 +42,18 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 
+**First, identify which kind of research card you are grading** — the gates
+differ, and applying the wrong one produces findings the author cannot act on
+(see `standards/definition-of-done.md` §Per-artifact gates):
+
+| Card produces | Gate to apply |
+|---|---|
+| one sourced domain file | **domain card**, below |
+| `verification-log.md` | **verification card**, below |
+| an `INDEX.md`, cluster map, or phase summary | **index or synthesis card**, below |
+
+### Domain card
+
 - [ ] Every claim has a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag.
 - [ ] Every claim has a stable id and sits in a cluster of 3–7 related claims.
 - [ ] **Spot-check at least 3 cited sources yourself.** Open them. Say in Notes which you checked.
@@ -50,15 +62,27 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - [ ] No recommendation or decision is smuggled in as a fact.
 - [ ] Index is priority-sorted with "read when" clauses; file ≤300 lines.
 
-**Only when grading the verification card** (`verification-log.md` is its output):
+A domain card is **not** gated on `verification-log.md`. That log is produced by a
+later card which depends on the domain cards, so requiring it would deadlock the
+phase. If a domain card's own contract is intact, the absence of the log is not a
+finding — at any severity.
+
+### Verification card
 
 - [ ] One row per claim id, with a verdict and an evidence quote of ≤25 words.
+- [ ] Every verdict is `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, never paraphrase alone.
 - [ ] No claim was verified by the session that wrote it.
 - [ ] Each cluster was graded in isolation, not read as part of a whole file.
+- [ ] Every `CONTRADICTED`/`UNSOURCED` claim a spec would rely on is filed as a Critical finding against its domain card.
 
-Do **not** apply these to a domain research card: the log is produced by a later
-card that depends on the domain cards, so requiring it would deadlock the phase.
-If a domain card's own contract is intact, the absence of the log is not a finding.
+### Index or synthesis card
+
+- [ ] Lists every file in scope with a "read it when" clause, priority-sorted.
+- [ ] Every verdict or count it reports matches its source, checked row by row.
+- [ ] States, per open risk in scope, whether it is settled / narrowed / still open, with the claim ids behind the label.
+- [ ] Introduces **no new claims**. It points at claims, so the domain-card sourcing
+      checklist does not apply — the absence of sourced claims in an index is not
+      a finding.
 
 ## Critical by default
 

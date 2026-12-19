@@ -69,23 +69,23 @@ six cards that the gate blocks.
 
 ## Acceptance criteria
 
-- [ ] **AC1** — Given `p1-01` is complete to its own card's criteria, when a
+- [x] **AC1** — Given `p1-01` is complete to its own card's criteria, when a
       reviewer checks it against `definition-of-done.md`, then every item in the
       applicable gate is satisfiable without `verification-log.md` existing.
-- [ ] **AC2** — Given `p1-07` is complete, when a reviewer checks it against
+- [x] **AC2** — Given `p1-07` is complete, when a reviewer checks it against
       `definition-of-done.md`, then the gate does require the log, one row per
       claim id, cluster isolation, and that no claim was self-verified.
-- [ ] **AC3** — `definition-of-done.md` and `reviewer-research.md` state the same
+- [x] **AC3** — `definition-of-done.md` and `reviewer-research.md` state the same
       thing about when the log is required. Neither relies on the other to be
       correct.
-- [ ] **AC4** — **Every other per-artifact gate in `definition-of-done.md` is
+- [x] **AC4** — **Every other per-artifact gate in `definition-of-done.md` is
       checked for the same class of defect**: no gate may require an artifact
       that is produced by a card depending on the gated card. Record the check
       and its result in the handoff log, gate by gate.
-- [ ] **AC5** — Phase 1's dependency chain is walked end to end on paper —
+- [x] **AC5** — Phase 1's dependency chain is walked end to end on paper —
       `p1-01`…`p1-06` → `p1-07` → `p1-08` — and each step is shown to be
       claimable and completable in order.
-- [ ] **AC6** — `factory-review.md`'s record stays accurate: its correction note
+- [x] **AC6** — `factory-review.md`'s record stays accurate: its correction note
       about this finding is updated to say the fix has now landed, under this card.
 
 ## Why this survived once already
@@ -121,9 +121,56 @@ file, not by trusting a record of the change.**
 - Round 1: pending
 - Round 2: pending (must be a **fresh** reviewer)
 
+## AC4 — the gate-by-gate sweep
+
+Every per-artifact gate checked against the gate rule: *a gate may never require
+an artifact produced by a card which depends on the gated card*, and more broadly,
+*a gate must be satisfiable by every legitimate card of its kind*.
+
+| Gate | Result | Detail |
+|---|---|---|
+| **Research** | **DEFECT — the reported one** | Required `verification-log.md`, produced by `p1-07`, which `depends_on` the six domain cards. Circular. **Fixed:** split into domain / verification / index-synthesis card kinds |
+| **Research, applied to `p1-08`** | **DEFECT — found by this sweep** | `p1-08` produces `research/INDEX.md`, not claims, yet the gate demanded "every claim carries a source URL". Unsatisfiable for an index card, which introduces no claims. **Fixed:** third card kind added, stating the sourcing checklist does not apply |
+| **Architecture** | **DEFECT — found by this sweep** | "Module map names each module's responsibility and its public interface" gated an **ADR-only** card on an artifact a different card produces — and since boundaries follow from decisions, the map card normally depends on the ADR cards, making it circular. **Fixed:** split into ADR card / module-map-schema-cost card; the ADR gate applies the map requirement only when the card produces or updates it |
+| **Code** | **DEFECT — found by this sweep** | "Full test suite passes locally" is **unsatisfiable for a test-first card**, whose entire deliverable is a failing suite — `test-writer.md` requires "Run the tests. Confirm they fail". **Fixed:** split into test-first card / implementation card |
+| **Spec / feature file** | clean | Cites verified research, produced in an earlier phase the spec card depends on. Forward dependency, not circular |
+| **Design** | clean | Cites the SPEC (earlier phase); `tokens.md` is produced by the design card itself |
+| **Plan** | clean | Cites the module map (earlier phase) and the feature file; the phase table is self-produced |
+
+Three of the four defects were not in the original finding. The instance had been
+reported twice; the class had never been swept.
+
+## AC5 — Phase 1 dependency chain, walked
+
+| Step | Card(s) | `depends_on` | Claimable when | Gate applied | Completable? |
+|---|---|---|---|---|---|
+| 1 | `p1-01`…`p1-06` | none | immediately | Research — **domain card** | Yes. No item references `verification-log.md`; each card's own output satisfies all five items |
+| 2 | `p1-07` | all six of step 1, in `done/` | once step 1 is done — reachable, because step 1 no longer needs step 2's output | Research — **verification card** | Yes. Its own output *is* `verification-log.md`, so requiring it is not circular |
+| 3 | `p1-08` | `p1-07` | once step 2 is done | Research — **index or synthesis card** | Yes. Gated on index completeness and verdict fidelity, not on producing sourced claims |
+
+The cycle is broken at step 1→2: the domain cards' gate no longer reaches forward
+into step 2's output. Verified mechanically that the chain's shape is as assumed:
+`p1-01`…`p1-06` carry 0 dependencies, `p1-07` carries 6, `p1-08` carries 1, and
+all eight sit in `todo/`.
+
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed under option A, after round 2 of the factory
   review found this round-1 finding still live. Fixed and reviewed as its own
   card so the two-round limit stays intact.
+- 2026-12-19 sess-p0h02: claimed.
+- 2026-12-19 sess-p0h02: done — `definition-of-done.md` §Per-artifact gates
+  rewritten around an explicit **gate rule** and split by card kind (Research ×3,
+  Architecture ×2, Code ×2). The AC4 sweep found the same class of defect in
+  three further gates beyond the reported one; all four fixed, table above.
+  `reviewer-research.md` gained the three-way card-kind split so it and the
+  standard state the same thing independently (AC3) — neither now relies on the
+  other being right, which is how the original fix went missing.
+  `reviewer-code.md` and `reviewer-architecture.md` were updated to match the
+  gates I split, so the fix does not create a fresh contradiction between a
+  standard and the agents that cite it. `factory-review.md` records that the fix
+  landed (AC6).
+  **Next:** independent round-1 review by `reviewer-spec`. Note for the reviewer:
+  the agent-file edits are consequences of the gate split, not scope creep —
+  leaving them would have made the standard and its reviewers disagree.
 - 2026-12-19 sess-p0h02: claimed.

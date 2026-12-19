@@ -92,6 +92,12 @@ and round 2 correctly caught it. The row is corrected rather than deleted: a
 review record that quietly edits away its own false claim is worth less than one
 that shows it.
 
+**Landed 2026-12-19 under `p0h-02-scope-research-dod-gate`.** The gate is now
+split by card kind, and the sweep that card required (AC4) found the same class of
+defect in three further gates, not just this one — see that card's handoff log for
+the gate-by-gate result. Verified by reading the file, not by trusting a record of
+the change; that is the mistake this note exists to prevent.
+
 ## Round 2
 
 **VERDICT: FAIL** — 2026-12-19, by a fresh reviewer that did not see round 1 and
