@@ -3,7 +3,7 @@ id: p0h-01-stable-session-identity
 title: Give a session a stable identity so a claim holder can release its own card
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -180,3 +180,4 @@ failures are on the follow-up cards.
   `FACTORY_SESSION` was rejected because AC1 must work with it unset. Tests were
   committed before the fix. Next: independent review by `reviewer-code`.
 - 2026-12-19 sess-p0h01: released to review/. fix and tests committed; ready for round 1
+- 2026-12-19 sess-p0h01: released to done/. round 1 PASS; follow-ups p0f-23, p0f-24, p0f-25
