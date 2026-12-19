@@ -3,7 +3,7 @@ id: p0h-02-scope-research-dod-gate
 title: Scope the Research definition-of-done gate so Phase 1 cannot deadlock
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -240,3 +240,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-19 sess-p0h02: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-19 sess-p0h02: released to done/. round 2 split into 1 fix card; the gate fix itself was verified present
