@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Phase 0 is built, blocked, and the unblocking work is carded.** The whole factory exists and works — 7
+**Phase 0 is built and closed; nothing is parked.** The whole factory exists and works — 7
 standards, 7 templates, 6 skills, 18 agents, 5 scripts, the board, the app-repo
 wiring, and 8 Phase 1 research cards. The dry run passed: two independent
 sessions racing on one remote claimed, finished and cleaned up without conflict,
@@ -24,35 +24,43 @@ and it found four real defects in the load-bearing scripts, all fixed.
 The independent review then ran under KICKOFF §5. **Round 1 FAILED** (1 Critical,
 5 High) — the Critical would have made every card copied from the task-card
 template permanently unclaimable. All six were fixed and verified by test.
-**Round 2 FAILED** with 2 High surviving, so per the rule there is no round 3:
-card `p0-00-factory-build` is in `blocked/`. Amit chose **option A** — the two
-findings are fixed under their own cards, `p0h-01` and `p0h-02`, each with its own
-independent review. Phase 1 must not start until `p0h-02` is done, because H2
-deadlocks its first card.
+**Round 2 FAILED** with 2 High surviving. Amit chose option A — fix each under its
+own card — and then replaced the rule that had parked the parent: **a review
+outcome no longer sends any card to `blocked/`.** A surviving Critical/High splits
+onto its own narrower card with a fresh pair of rounds, and the parent closes with
+the scope that passed. At decomposition depth 2 the finding is accepted, recorded
+as a `risk-` card, and work proceeds. `blocked/` now means an external dependency
+only, and `release.sh` refuses a reason that reads like a review result.
+
+`p0-00-factory-build` was migrated out of `blocked/` and closed on its split.
+`p0h-02` then ran the new policy end to end: round 2 verified its gate fix was
+genuinely in the files and that **Phase 1's deadlock is broken**, but found the
+card's own AC4 record still describing the pre-fix state — so it split onto
+`p0h-02….f1-stale-ac4-record` and closed. `blocked/` is empty.
 
 ## Next action
 
-**Amit chose option A on 2026-12-19.** The two surviving High findings are now
-cards, each to be fixed and independently reviewed on its own:
+1. Claim **`p0h-01-stable-session-identity`** — the last thing standing between
+   here and Phase 1 being safe to start. Until it lands, **every session must
+   `export FACTORY_SESSION=<name>`** or its first claim wedges in `in-progress/`.
+2. Then **`p0f-19`** (High) — the universal gate still demands a review `PASS`
+   while the new split and accepted-limitation closures have none, so as written
+   every card that closes by splitting violates the definition of done at the
+   moment the factory tells it to close.
 
-1. Claim **`p0h-02-scope-research-dod-gate`** first — it is what blocks Phase 1.
-2. Claim **`p0h-01-stable-session-identity`** — it is what blocks every session
-   from releasing its own card. Independent of `p0h-02`: different files,
-   different reviewer, no shared module, so a second session may take it
-   concurrently.
-
-Then `p0-00-factory-build` leaves `blocked/` (it now `depends_on` both) and gets
-its scoped closing review. Phase 1 does not start before `p0h-02` is done.
+Phase 1's own deadlock is fixed: `p1-01`…`p1-08` can each be claimed and completed
+in order. The six domain research cards are claimable now and are parallel-safe
+with each other.
 
 ## Board snapshot
 
 | Column | Count | Cards |
 |---|---|---|
-| todo | 27 | **`p0h-01`, `p0h-02` (the two High fixes — claim these first)** · `p1-01`…`p1-08` (Phase 1 research) · `p0f-01`…`p0f-17` (review follow-ups) |
+| todo | 32 | **`p0h-01`** (session identity) · **`p0f-19`** (High: universal gate vs split) · `p0h-02….f1-stale-ac4-record` (the split child) · `p1-01`…`p1-08` (Phase 1 research) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-22` (review follow-ups) |
 | in-progress | 0 | — |
 | review | 0 | — |
-| blocked | 1 | `p0-00-factory-build` — round-2 review FAIL, 2 High; needs Amit |
-| done | 0 | — |
+| **blocked** | **0** | **Empty, and a review can no longer put anything here.** |
+| done | 2 | `p0-00-factory-build` (closed on its split) · `p0h-02-scope-research-dod-gate` (closed on its split) |
 
 ## Done so far
 
@@ -73,13 +81,16 @@ its scoped closing review. Phase 1 does not start before `p0h-02` is done.
 | 2026-12-19 | `settings.json` uses `permissions.additionalDirectories` | KICKOFF §8's top-level spelling is not the actual schema | both `.claude/settings.json` |
 | 2026-12-19 | **One checkout per parallel session**, not two terminals in one | Push rejection cannot separate two processes sharing an index and HEAD | `claim-protocol.md` §One checkout per session |
 | 2026-12-19 | `done/` is reachable only from `review/`, with a recorded verdict | Found in the dry run: the review loop was otherwise a dead end | `claim-protocol.md` §Releasing a card |
+| 2026-12-19 | **A review outcome never parks a card.** Round-2 Critical/High splits onto its own card; at depth 2 it is accepted and recorded. `blocked/` is external dependencies only | Parking stopped the 90% of a card that had passed and made a review result look like an external dependency | `review-loop.md`, `split.sh`, `factory-review.md` §Policy change |
+| 2026-12-19 | A card cannot enter `review/` without a completed **pre-flight** against the reviewer's own checklist | There are only two rounds; none should be spent on what the grading criteria would have caught | `review-loop.md#pre-flight`, `release.sh` |
 
 ## Open risks / blocked
 
 | # | Risk or blocker | Affects | Who decides |
 |---|---|---|---|
-| B1 | **H1:** default session id is `hostname-$$`, changing every invocation, so a claim holder cannot release its own card and it wedges in `in-progress/` | every session that does not export `FACTORY_SESSION` | carded: `p0h-01` |
-| B2 | **H2:** the Research gate in `definition-of-done.md` still requires `verification-log.md` for every research card, which is produced by a card depending on those cards being done | **Phase 1's first card** | carded: `p0h-02` |
+| B1 | **Open.** Default session id is `hostname-$$`, changing every invocation, so a claim holder cannot release its own card and it wedges in `in-progress/`. **Workaround: export `FACTORY_SESSION`.** | every session that does not set it | carded: `p0h-01` |
+| B2 | ~~Research gate deadlocked Phase 1's first card~~ — **fixed and independently verified** 2026-12-19 | — | closed under `p0h-02` |
+| B3 | **Open.** The universal gate requires a review `PASS`, but split and accepted-limitation closures have none, so every split-closed card violates the definition of done as written | every card that closes by splitting | carded: `p0f-19` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
 Every one of R1–R6 is `UNVERIFIED`. Nothing in the repo may be designed as if any
@@ -87,12 +98,16 @@ of them is settled.
 
 ## Known gaps and deferred work
 
-- **17 follow-up cards** in `todo/` (`p0f-01`…`p0f-17`) hold every Medium and Low
-  finding from both review rounds. They are deliberately unfixed: the loop
-  forbids fixing Medium/Low inside it. Several are worth doing before Phase 6 —
-  `p0f-04` (the two-round limit is prose-only, nothing counts rounds) and
-  `p0f-06` (module exclusivity is unchecked at claim time) are the two that let a
-  real rule be silently broken later.
+- **22 follow-up cards** in `todo/` (`p0f-01`…`p0f-22`) hold every Medium and Low
+  finding from all four review rounds, plus one High (`p0f-19`). They are
+  deliberately unfixed: the loop forbids fixing Medium/Low inside it. Worth doing
+  before Phase 6: `p0f-19` (above), `p0f-04` (the two-round limit is still
+  prose-only — nothing counts rounds) and `p0f-06` (module exclusivity is unchecked
+  at claim time, and the bug-card path bypasses the planner entirely).
+- **One split child** in `todo/`: `p0h-02….f1-stale-ac4-record`, carrying the
+  finding that `p0h-02`'s own AC4 record contradicts the files it describes. Its
+  AC2 is the general version — a rework invalidates every record a card already
+  carries, not only the section the finding names.
 - **Not verified in Phase 0:** two real `claude` processes in separate checkouts;
   a network remote; and whether the reviewer agents *grade well* — Phase 1 tests
   that, not Phase 0. Listed in `dry-run-report.md` §Not verified here.
