@@ -3,7 +3,7 @@ id: p0h-01-stable-session-identity
 title: Give a session a stable identity so a claim holder can release its own card
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -160,3 +160,4 @@ throwaway remote. Before the fix: 19 failures. After: 44 checks, 0 failures.
   identity created once per checkout and stored in its git dir. Requiring
   `FACTORY_SESSION` was rejected because AC1 must work with it unset. Tests were
   committed before the fix. Next: independent review by `reviewer-code`.
+- 2026-12-19 sess-p0h01: released to review/. fix and tests committed; ready for round 1
