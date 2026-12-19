@@ -3,7 +3,7 @@ id: zz-split-test
 title: Throwaway card exercising split.sh (delete after)
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -64,3 +64,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-19 sess-split-test: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-19 sess-split-test: released to done/. round 2 split into 2 fix cards
