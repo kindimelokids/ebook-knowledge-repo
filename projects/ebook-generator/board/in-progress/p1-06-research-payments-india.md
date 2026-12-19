@@ -99,6 +99,18 @@ Notes:
 - Not checked: the last 260 characters of the RBI prepaid page and the tail of Stripe's payouts page.
 ```
 
+**Fixes after round 1** (Critical and High only)
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: Stripe's support page says so, and its UPI page leaves India out | New C1.5; Stripe UPI removed from C5.5, C6.3, C8.2, the brief and the open questions. C8.2 now sources one-time payments for both, which also answers finding 8 | Read both Stripe pages in full |
+| 2 | Yes: Razorpay sends individuals to PayPal or bank transfer | C1.3, the brief and the open questions corrected | Read the "Individuals" tab in the document |
+| 3 | **No.** The fees are on the cited page, behind its "Settlements" tab | Figures kept; C2.4 and C6.2 name the tab to open | Opened the page in a browser and found the fee table in the collapsed "Settlements" section; three plain fetches show it too |
+| 4 | **Partly.** RuPay on UPI is 2.15% on both pages. The 3% for Amex, Diners and corporate cards is only in the blog and was missing | C2.1 adds it, says the price page gives no separate online rate, and drops to Medium; listed as open | Read both pages; the price page's own 3% row is for QR and shop terminals |
+| 5 | Yes: Stripe publishes its document list | New C3.6 and C3.7, GST added to C3.4; website needs merged into C3.5 | Read both Stripe support pages in full |
+
+Findings 6, 7, 9, 10 and 11 are in `p1-14-payments-follow-ups`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -108,3 +120,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/payments-india.md (50 claims, C1–C8) and its INDEX rows. Next: round 1 by `reviewer-research`. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing one Critical and four High findings
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed the Critical and High findings that held up; finding 3 was not reproduced and 4 only in part. The rest are in p1-14. Next: round 2 by a fresh `reviewer-research`.

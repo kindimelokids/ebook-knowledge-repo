@@ -21,12 +21,12 @@
 
 | Question | Answer | Claims |
 |---|---|---|
-| 1. Who can we use, and at what fee? | Razorpay takes sign-ups from Indian businesses. Stripe is **invite only** in India. Both list 2% for domestic cards and 3% for foreign cards, before tax and extras. Stripe lists higher rates for foreign-currency prices. Both pay out in rupees | C1, C2 |
-| 2. What does onboarding need? | Identity, bank and business papers that depend on the business type, plus a live website with policy pages. Razorpay accepts unregistered individuals; Stripe's export terms do not. Razorpay asks for a GST certificate only if we have a GST number | C3 |
+| 1. Who can we use, and at what fee? | Razorpay takes sign-ups from Indian businesses. Stripe is **invite only** in India and **does not offer UPI or net banking** to Indian sellers. Both list 2% for ordinary domestic cards and 3% for foreign cards, before tax and extras. Stripe lists higher rates for foreign-currency prices. Both pay out in rupees | C1, C2 |
+| 2. What does onboarding need? | Identity, bank and business papers that depend on the business type, plus a website. An unregistered individual can take domestic payments on both, but **foreign cards on neither**. Razorpay sends individuals to PayPal or bank transfer for those. Razorpay asks for a GST certificate only if we have a GST number; Stripe lists GST as optional | C1, C3 |
 | 3. Recurring and stored cards? | RBI requires a one-time e-mandate, a notice 24 hours before each debit, and the customer's approval each time above ₹15,000. Only card issuers and networks may store card numbers | C4 |
 | 4. Refunds, chargebacks, failed renewals? | Neither provider returns the original fee on a refund. Stripe charges ₹1,000 per dispute received; Razorpay lists network fees only from the second stage. After a failed renewal Razorpay retries for three days; Stripe tries an India-issued card once | C5, C6 |
 | 5. International cards? | Both need a purpose code, and both support 3DS. Stripe also needs the customer's name and billing address on each payment; Razorpay needs four policy pages on the website. Stripe lists 2% for conversion; no separate Razorpay conversion fee was found | C2, C7 |
-| 6. Credits instead of subscriptions? | Both document one-time payments, which need no e-mandate. Stripe's own billing credits work only with metered subscriptions. How RBI's prepaid rules treat our credits is `UNVERIFIED` | C8 |
+| 6. Credits instead of subscriptions? | Both take one-time payments, which by our reading need no e-mandate; on Stripe that means cards, not UPI. Stripe's own billing credits work only with metered subscriptions. How RBI's prepaid rules treat our credits is `UNVERIFIED` | C1, C8 |
 
 ## How to read the tables
 
@@ -41,20 +41,20 @@ check by the customer, such as an OTP. 3DS is that check for cards.
 |---|---|---|---|---|
 | C1.1 | Stripe is **invite only** in India: a business must request an invite, and Stripe supports "a select number of businesses, with a focus on international expansion" | https://docs.stripe.com/india-accept-international-payments.md | Vendor | High |
 | C1.2 | Razorpay lists sole proprietorships, partnerships, LLPs, private and public companies, trusts, societies and unregistered individuals among the business types it supports | https://razorpay.com/docs/payments/business-types-kyc-documents.md | Vendor | High |
-| C1.3 | Razorpay turns on international payments only after its banking partners approve. It does not offer them to NGOs | https://razorpay.com/docs/payments/international-payments/international-debit-credit-cards.md · https://razorpay.com/docs/payments/international-payments/faqs.md | Vendor | High |
-| C1.4 | Razorpay's pages disagree on how many currencies it accepts: "more than 160+" on one, "more than 100" on another | https://razorpay.com/docs/payments/international-payments.md · https://razorpay.com/docs/payments/international-payments/faqs.md | Vendor | Medium |
-| C1.5 | Stripe in India can show prices in 135+ currencies on Visa and Mastercard, but only INR or USD on American Express. It pays out in INR | https://docs.stripe.com/india-accept-international-payments.md | Vendor | High |
+| C1.3 | Razorpay turns on international **card** payments only after its banking partners approve, and only for registered businesses. An individual, such as a freelancer, must use PayPal or international bank transfer for foreign payments. NGOs cannot take foreign payments | https://razorpay.com/docs/payments/international-payments/international-debit-credit-cards.md · https://razorpay.com/docs/payments/international-payments.md · https://razorpay.com/docs/payments/international-payments/faqs.md | Vendor | High |
+| C1.4 | Currencies: Razorpay's pages disagree, with "more than 160+" on one and "more than 100" on another. Stripe in India can show prices in 135+ on Visa and Mastercard, but only INR or USD on American Express | https://razorpay.com/docs/payments/international-payments.md · https://razorpay.com/docs/payments/international-payments/faqs.md · https://docs.stripe.com/india-accept-international-payments.md | Vendor | Medium |
+| C1.5 | **Stripe does not support UPI, net banking, pay-later or EMI for businesses in India.** Its UPI page agrees: the account countries listed do not include India. Domestic Amex is not available either | https://support.stripe.com/questions/supported-payment-methods-currencies-and-businesses-for-stripe-accounts-in-india · https://docs.stripe.com/payments/upi.md | Vendor | High |
 | C1.6 | Razorpay settles domestic payments at T+2 and international ones at T+7 by default, subject to bank approval. It converts foreign payments to INR at the processing bank's rate on the payment date | https://razorpay.com/docs/payments/settlements.md · https://razorpay.com/docs/payments/international-payments/currency-conversion.md | Vendor | High |
-| C1.7 | Stripe in India pays out automatically every day: 2 business days after domestic charges and 5 after international ones | https://docs.stripe.com/payouts.md | Vendor | High |
+| C1.7 | Stripe in India pays out in INR, automatically every day: 2 business days after domestic charges and 5 after international ones | https://docs.stripe.com/payouts.md · https://docs.stripe.com/india-accept-international-payments.md | Vendor | High |
 
 ## C2 — Fees on a successful payment
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C2.1 | Razorpay domestic: 2% + GST per successful payment, including UPI. RuPay credit card on UPI is 2.15% + GST. No set-up or yearly fee | https://razorpay.com/pricing/ · https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | Vendor | High |
+| C2.1 | Razorpay domestic: 2% + GST per successful payment, including UPI. RuPay credit card on UPI is 2.15% + GST on both pages. The blog lists **3% for Amex, Diners and corporate cards**; the price page names corporate cards without a separate online rate. No set-up or yearly fee | https://razorpay.com/pricing/ (Payment Gateway tab) · https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | Vendor | Medium |
 | C2.2 | **Promotion:** accounts activated on or after 1 July 2026 pay 0% on domestic payments for 90 days or ₹5 lakh of sales, whichever comes first. GST still applies, a ₹199 KYC fee may be charged, and international payments, Amex and corporate cards are excluded | https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | Vendor | High |
 | C2.3 | Razorpay international cards: 3% + GST in the blog, and "up to 3%" on the product page | https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ · https://razorpay.com/accept-international-payments/cards/ | Vendor | Medium |
-| C2.4 | Razorpay add-ons: recurring card payments 0.9% on top of the platform fee; no-code tools such as payment links 0.2% on top; same-day settlement 0.15–0.20%; instant settlement 0.20–0.30% | https://razorpay.com/pricing/ | Vendor | High |
+| C2.4 | Razorpay add-ons, each behind its own tab on the price page: recurring card payments 0.9% on top of the platform fee (Subscriptions); payment links, pages and buttons 0.2% on top (No-Code Tools); same-day settlement 0.15–0.20% and instant settlement 0.20–0.30% (Settlements) | https://razorpay.com/pricing/ | Vendor | High |
 | C2.5 | Stripe India, Visa and Mastercard: 2% if issued in India, 3% if issued outside India. Amex issued outside India: 3.5%. The page also lists **4.3% for international cards "with USD or other currency presentment"**. All three foreign rates add 2% if currency conversion is required | https://stripe.com/in/payments/pricing | Vendor | High |
 | C2.6 | Stripe India notes that domestic **debit** cards have a merchant rate of 0.4%, capped at ₹200. Subscriptions cost 0.7% of volume and invoices 0.4% per paid invoice. Tax is added according to location | https://stripe.com/in/payments/pricing · https://stripe.com/in/pricing | Vendor | High |
 | C2.7 | With GST at 18%, Razorpay's standard fee comes to ₹2.36 on a ₹100 domestic sale and ₹3.54 on a ₹100 international one. Neither provider's price list shows a fixed amount per payment for these | C2.1, C2.3; GST rate from https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | Calc | Medium |
@@ -66,10 +66,10 @@ check by the customer, such as an OTP. 3DS is that check for cards.
 | C3.1 | Razorpay, unregistered individual: PAN, mobile number, an address proof (DigiLocker, Aadhaar, photo ID or passport) and a bank account. Some are fetched from the central KYC registry | https://razorpay.com/docs/payments/business-types-kyc-documents.md | Vendor | High |
 | C3.2 | Razorpay, sole proprietorship: the owner's PAN and address proof, a bank account, and **two of** Udyam (MSME) certificate, GST certificate, Shop & Establishment certificate, Import Export Code, postpaid mobile bill | https://razorpay.com/docs/payments/business-types-kyc-documents.md | Vendor | High |
 | C3.3 | Razorpay, private or public company: business PAN, bank account, and the signatory's PAN and address proof, plus incorporation papers if they cannot be fetched | https://razorpay.com/docs/payments/business-types-kyc-documents.md | Vendor | High |
-| C3.4 | Razorpay asks for the GST certificate if the business has a GSTIN. The form has an "I don't have a GSTIN" option | https://razorpay.com/docs/payments/set-up.md | Vendor | High |
-| C3.5 | Razorpay needs a live website or app, with links to About us, Contact us, Pricing, Terms, Privacy and Refund pages. International payments also need a **Shipping policy** page | https://razorpay.com/docs/payments/dashboard/account-settings/business-website-details.md · https://razorpay.com/docs/payments/international-payments/international-debit-credit-cards.md | Vendor | High |
-| C3.6 | Stripe's website checklist asks for a product description, the currency, contact details, refund, return and cancellation policies, any legal or export limits, and a privacy policy | https://docs.stripe.com/get-started/checklist/website | Vendor | High |
-| C3.7 | To take foreign payments on Stripe, the seller must be a registered Indian business (sole proprietorship, LLP or company), **not an individual** | https://docs.stripe.com/india-accept-international-payments.md | Vendor | High |
+| C3.4 | GST: Razorpay asks for the certificate if the business has a GSTIN, and its form has an "I don't have a GSTIN" option. Stripe lists a GST number as optional | https://razorpay.com/docs/payments/set-up.md · https://support.stripe.com/questions/how-can-i-open-a-stripe-account-in-india | Vendor | High |
+| C3.5 | Website: Razorpay needs a live site or app with links to About us, Contact us, Pricing, Terms, Privacy and Refund pages, and a **Shipping policy** page for international cards. Stripe's checklist asks for a product description, the currency, contact details, refund, return and cancellation policies, any legal or export limits, and a privacy policy | https://razorpay.com/docs/payments/dashboard/account-settings/business-website-details.md · https://razorpay.com/docs/payments/international-payments/international-debit-credit-cards.md · https://docs.stripe.com/get-started/checklist/website | Vendor | High |
+| C3.6 | Stripe papers. Individual or sole proprietor: PAN, Aadhaar or Voter ID, address, website, and an INR bank account. Company or LLP: also the CIN or LLP ID, the business PAN, registration certificate, legal documents (MOA and AOA, or partnership deed), yearly turnover with proof, and details of everyone who owns more than 10% | https://support.stripe.com/questions/how-can-i-open-a-stripe-account-in-india | Vendor | High |
+| C3.7 | Stripe supports companies, LLPs and sole proprietorships for domestic and foreign payments, and **individuals for domestic payments only**. It treats a proprietorship as one formally registered, for example with Udyam. It does not support simple partnerships or NGOs | https://support.stripe.com/questions/supported-payment-methods-currencies-and-businesses-for-stripe-accounts-in-india · https://support.stripe.com/questions/how-can-i-open-a-stripe-account-in-india | Vendor | High |
 
 Whether our sales need GST registration, and how GST applies to exports, is `UNVERIFIED`: an
 accountant must say.
@@ -93,7 +93,7 @@ accountant must say.
 | C5.2 | While `halted`, Razorpay keeps making invoices but does not charge. Once active again, it does not collect the missed ones by itself | https://razorpay.com/docs/payments/subscriptions/states.md | Vendor | High |
 | C5.3 | Stripe tries an **India-issued card only once** per renewal, whatever the retry settings. Without a mandate the payment is declined | https://docs.stripe.com/india-recurring-payments.md?integration=subscriptions | Vendor | High |
 | C5.4 | Stripe waits 26 hours after a renewal request before charging an India-issued card, to allow for the 24-hour notice | https://docs.stripe.com/india-recurring-payments.md?integration=subscriptions | Vendor | High |
-| C5.5 | Recurring UPI is limited to INR on both, and to ₹15,000 per automatic charge | https://razorpay.com/docs/payments/subscriptions/faqs.md · https://docs.stripe.com/payments/upi.md | Vendor | High |
+| C5.5 | Recurring UPI on Razorpay is in INR only and limited to ₹15,000 per payment. Stripe has no UPI for Indian sellers (C1.5) | https://razorpay.com/docs/payments/subscriptions/faqs.md | Vendor | High |
 
 Neither provider's pages read here give a fee for a failed renewal. Razorpay's price is stated
 per **successful** payment (C2.1).
@@ -103,8 +103,8 @@ per **successful** payment (C2.1).
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
 | C6.1 | Razorpay charges nothing for a normal refund, but **keeps the original fee and GST**. It takes 3–5 working days, then 5–7 more at the bank. Payments over 6 months old cannot be refunded this way | https://razorpay.com/docs/payments/refunds/normal.md · https://razorpay.com/docs/payments/refunds.md | Vendor | High |
-| C6.2 | Razorpay instant refunds cost ₹7.99 up to ₹1,000, ₹11.99 up to ₹25,000 and ₹14.99 above | https://razorpay.com/pricing/ | Vendor | High |
-| C6.3 | Stripe charges nothing to refund a card, but **does not return the processing or conversion fees**. UPI refunds must be made within 60 days | https://stripe.com/in/pricing · https://docs.stripe.com/payments/upi.md | Vendor | High |
+| C6.2 | Razorpay instant refunds cost ₹7.99 up to ₹1,000, ₹11.99 up to ₹25,000 and ₹14.99 above | https://razorpay.com/pricing/ (Instant Refunds tab) | Vendor | High |
+| C6.3 | Stripe charges nothing to refund a card, but **does not return the processing or conversion fees** | https://stripe.com/in/pricing | Vendor | High |
 | C6.4 | RBI requires payment aggregators to send refunds to the original payment method, unless the payer asks for another of their own | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896 | Regulator | High |
 | C6.5 | Razorpay takes the disputed amount at the start and allows 3 business days to respond. No network fee is listed for the first stage. Pre-arbitration costs $15 on Mastercard and $0.75 on Visa. Arbitration costs $675 on Mastercard, $600 on Visa, ₹3,000 on RuPay, and ₹500 or ₹3,000 + GST on UPI. These apply **whoever wins** | https://razorpay.com/docs/payments/disputes/chargeback-fees-and-penalties.md | Vendor | High |
 | C6.6 | Stripe India charges ₹1,000 for each card dispute received, and another ₹1,000 to respond manually, returned if we win. Its automatic service takes 30% of the amount, only on a win | https://stripe.com/in/payments/pricing | Vendor | High |
@@ -130,7 +130,7 @@ Conversion fees are in C2.5 for Stripe. Razorpay's pages say the processing bank
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
 | C8.1 | RBI's e-mandate rules cover recurring payments. A credit pack bought one at a time, with the customer present, is not one, so it needs no mandate or 24-hour notice | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374 | Regulator | Medium |
-| C8.2 | Stripe supports one-time UPI payments from ₹1 to ₹1,00,000 | https://docs.stripe.com/payments/upi.md | Vendor | High |
+| C8.2 | One-time payments: Razorpay ties each payment to an order, with a single successful payment per order. Stripe Checkout accepts one-time payments, which for an Indian seller means cards and wallets, not UPI (C1.5) | https://razorpay.com/docs/payments/orders.md · https://docs.stripe.com/payments/checkout.md | Vendor | High |
 | C8.3 | Stripe's **billing credits** are prepaid or promotional, but apply only to **metered subscription** prices. They cannot be gift cards or stored value | https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits.md | Vendor | High |
 | C8.4 | RBI says a "closed system" prepaid instrument, usable only for the issuer's own goods and services with no cash withdrawal, is not regulated or supervised by RBI | https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12156 (updated 30 September 2026) | Regulator | High |
 
@@ -143,11 +143,11 @@ product that holds a customer's credit balance was found in the documentation in
 | Question | Why it is open | What would settle it |
 |---|---|---|
 | Would Stripe invite us? | Invite only (C1.1); no criteria published | Request an invite once the business exists |
-| Which business type will sell? | It decides the papers and whether Stripe is possible (C3) | Owner's decision |
-| Can an unregistered individual take foreign payments on Razorpay? | Not stated on the pages read | Ask Razorpay support |
+| Which business type will sell? | It decides the papers, and whether foreign cards are possible at all (C1.3, C3.7) | Owner's decision |
+| What would PayPal cost an unregistered individual selling abroad through Razorpay? | Razorpay says PayPal sets the rates (C1.3) | Read PayPal's India fees; only needed if we sell as an individual |
 | What does Razorpay's currency conversion really cost? | Rate set by the processing bank (C1.6) | Take one small foreign payment; compare the settled amount with that day's market rate |
 | When does Stripe charge 3%, and when 4.3%? | The page lists both without an example (C2.5) | Ask Stripe; read the fee on one real payment |
-| What does Stripe charge for UPI in India? | Not on the price pages read | Ask Stripe |
+| What does Razorpay charge for a domestic Amex, Diners or corporate card? | The blog says 3%; the price page gives no separate online rate (C2.1) | Ask Razorpay |
 | What does Razorpay charge for recurring UPI? | Pricing on request | Ask Razorpay |
 | GST: must we register, what rate applies, and how are exports treated? | `UNVERIFIED`; needs a professional | Ask an accountant |
 | Which purpose code fits an ebook service? | `UNVERIFIED` (C7.4) | Ask the provider or an accountant |
