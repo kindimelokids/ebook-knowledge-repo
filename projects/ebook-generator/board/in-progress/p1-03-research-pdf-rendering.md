@@ -40,11 +40,11 @@ Settle, with sources, how a multi-page designed PDF can be produced from structu
 
 ## Acceptance criteria
 
-- [ ] AC1 — `projects/ebook-generator/research/pdf-rendering.md` exists, opens with a priority-sorted INDEX, and is ≤300 lines (split by question if longer).
-- [ ] AC2 — Every claim carries a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag with a note on how it could be verified.
-- [ ] AC3 — Claims are grouped into clusters of 3–7 with stable ids (`C1.1`…), so one verifier can check one cluster independently.
-- [ ] AC4 — Each question above is answered, or explicitly listed under "Open questions / needs measurement" with the prototype that would settle it.
-- [ ] AC5 — Vendor promises are labelled separately from observed behaviour, and the file contains **no recommendations** — facts only.
+- [x] AC1 — `projects/ebook-generator/research/pdf-rendering.md` exists, opens with a priority-sorted INDEX, and is ≤300 lines (split by question if longer).
+- [x] AC2 — Every claim carries a source URL **and** a retrieval date, or a visible `UNVERIFIED` tag with a note on how it could be verified.
+- [x] AC3 — Claims are grouped into clusters of 3–7 with stable ids (`C1.1`…), so one verifier can check one cluster independently.
+- [x] AC4 — Each question above is answered, or explicitly listed under "Open questions / needs measurement" with the prototype that would settle it.
+- [x] AC5 — Vendor promises are labelled separately from observed behaviour, and the file contains **no recommendations** — facts only.
 
 ## Files to load
 
@@ -63,7 +63,7 @@ Settle, with sources, how a multi-page designed PDF can be produced from structu
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-19, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -78,3 +78,4 @@ Settle, with sources, how a multi-page designed PDF can be produced from structu
 
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/pdf-rendering.md (9 clusters, 56 claims), plus one laptop test of Chrome printing books of 1 to 400 pages. Nothing was run on Vercel: that is the first open question. Next: independent review by `reviewer-research`.

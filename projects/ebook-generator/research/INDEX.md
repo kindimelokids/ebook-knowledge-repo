@@ -7,6 +7,7 @@
 |---|---|---|---|---|
 | 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C10 | 185 |
 | 2 | [book-design.md](book-design.md) | You are templating a book, setting words per page, or choosing a page size or export | C1–C9 | 171 |
+| 3 | [pdf-rendering.md](pdf-rendering.md) | You are choosing how to make the PDF, sizing server work, counting pages, or pricing a render | C1–C9 | 198 |
 
 ## Cluster map
 
@@ -26,3 +27,8 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 | book-design | C5 | Front and back matter, disclaimers, back cover |
 | book-design | C6, C7 | Print-on-demand rules; EPUB and Kindle reflow |
 | book-design | C8, C9 | ZebraLearn and Digitotal preview pages, page by page |
+| pdf-rendering | C1, C2 | Vercel function limits and prices; running Chrome inside a function |
+| pdf-rendering | C3, C4, C5 | Hosted render services, engines to run yourself, and cost per 1000 pages |
+| pdf-rendering | C6, C8 | Book features by engine; how to count pages after render |
+| pdf-rendering | C7 | Our own laptop test of Chrome on books of 1 to 400 pages |
+| pdf-rendering | C9 | Queues, workflows and workers for long jobs |
