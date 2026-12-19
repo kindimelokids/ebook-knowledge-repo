@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: review of p1-02-research-book-design round 1, 2026-12-19
+source: review of p1-02-research-book-design rounds 1 and 2, 2026-12-19
 created: 2026-12-19
 claimed_by:
 claimed_at:
@@ -28,7 +28,7 @@ branch:
 
 ## Goal
 
-`research/book-design.md` had four smaller gaps in round 1 of its review. Closing them
+`research/book-design.md` has eight smaller gaps left from its two reviews. Closing them
 **before `p1-07` verifies the file** saves verifying the same clusters twice.
 
 ## Acceptance criteria
@@ -42,6 +42,15 @@ branch:
       workbooks, 0.5 in for wire-bound, from one printer.
 - [ ] AC4 — C6.4 says that two KDP pages disagree on spine text: "at least 79" and "more
       than 79" pages.
+- [ ] AC5 — Line 158 (open question on words per page) drops "C1 covers text-only pages",
+      for the same reason as AC2.
+- [ ] AC6 — Brief row 2 says that the Digitotal pages seen differ from its sales page:
+      no "Investigations" heading, and tests under "Advice" (C9.3).
+- [ ] AC7 — Brief row 1 does not present 10–12 pt as a workbook norm. C2.5 is general
+      advice; the workbook guide behind C4.1 and C4.5 gives 14–24 pt for children. Add the
+      workbook figure as a claim, or list workbook type size as open.
+- [ ] AC8 — Brief row 3 says no more than C5.5 and C5.6 do: a disclaimer is optional on
+      the copyright page, and the case book seen repeats one on every case page.
 
 ## Files to load
 
@@ -52,7 +61,7 @@ branch:
 
 ## Out of scope
 
-- New sources beyond what the four fixes need, and buying any book.
+- New sources beyond what the eight fixes need, and buying any book.
 
 ## Pre-flight
 
@@ -66,4 +75,4 @@ branch:
 
 ## Handoff log
 
-- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of p1-02.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-02.

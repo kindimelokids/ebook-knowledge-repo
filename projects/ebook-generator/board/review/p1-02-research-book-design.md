@@ -102,7 +102,26 @@ Notes:
 The handoff line below, "No published image-to-text ratio exists", has the same fault. Read
 it as "none was found in two searches". Findings 3 to 6 are in `p1-10-book-design-follow-ups`.
 
-- Round 2: pending
+- Round 2: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/research/book-design.md:23 | The brief says the seven-part order "matches Digitotal's sales page" and cites C9. It leaves out C9.3: on the pages actually seen there was no "Investigations" heading, and tests sat in a column headed "Advice". | A Phase 3 author who reads only the brief thinks the observed pages use the KICKOFF §3 seven-part layout. C9.3 says they differ. |
+| 2 | Medium | book-design.md:22 | The workbook row gives "body type in print 10–12 pt" as a workbook norm. Its claim, C2.5, is general typography advice. The file's own workbook source (Hadley House, cited for C4.1 and C4.5) says type size "depends entirely on your audience" and gives 14–24 pt for children. No C4 claim covers workbook type size, and it is not listed as open. | A workbook template takes 10–12 pt as a sourced workbook convention. For a children's workbook that is below what the cited workbook guide advises. |
+| 3 | Medium | book-design.md:24 | "Disclaimers **usually** sit on the copyright page" says more than C5.5, which calls a disclaimer "an optional item" there. Kindlepreneur and Reedsy both place it on that page, but the extracts I got give no frequency. C5.6 reports a disclaimer on every Digitotal case page seen, and the brief omits that. | A spec author puts the medical disclaimer only on the copyright page, and misses that the one case book observed repeats it on each case page. |
+| 4 | Low | book-design.md:158 | "C1 covers text-only pages" repeats the unsupported framing in round 1 finding 4. `p1-10` AC2 names only the note above C1 and brief row 4, so this line would survive that card. | `p1-10` closes with the wording still in the open-questions table. |
+
+Notes:
+- Round 1 fixes hold. Finding 1: KDP's tables give standard colour 72–600 at 5×8 (both pages) and at 5.5×8.5, 6×9, 7×10 and 8.5×11 (G201857950), and "Not available" at 8.27×11.69. They also confirm black and premium from 24, the 828 top limit, the custom size limits and 6×9 as most common. The flat "24 pages" text is there too, so C6.1 is right. Finding 2: lines 22 and 159 now match C4.7 and carry the tag. I found no new error in either fix.
+- Opened, and supports its claims: W3C EPUB 3.3 (C7.1: reflow by default, `pre-paginated` as a declared mode); KDP GDDYZG2C7RVF5N9J (C5.3, C5.4) and GVBQ3CMEQW3W2VL6 (C6.2, C6.3); PrintNinja (C4.2–C4.4); Hadley House (C4.1, C4.5); Kindlepreneur and Reedsy (C5.5); Digitotal text (C3.3, C9.6). WebFetch returns a model's extract, not raw HTML.
+- Could not check, not graded as wrong: C5.1 and C5.2 (the Pressbooks guide returned 403 again, so neither round has opened it; `p1-07` needs another way in). C5.6, C5.7, C8 and C9 describe images: ZebraLearn's fetched text had only titles and navigation, and I could see only the first frame (the cover) of Digitotal's first preview GIF. I could not repeat the C4.7 searches. I did not reopen the C1, C2, C3.1, C3.2, C3.4, C4.6, C6.5, C6.6 or C7.2–C7.4 sources, or the G202145060 and G201953020 pages behind C6.4 and C6.7.
+- Round 1 findings 3 to 6: none looks graded too low. G201857950 does say "more than 79 pages", which confirms finding 6.
+- Contract met: 54 claims in 9 clusters of 4–7, each dated and sourced or tagged; all six questions answered or listed as open; 171 lines. The book-design rows in research/INDEX.md match the file. Findings 1 to 4 are new and not in `p1-10`.
+```
+
 
 ## Handoff log
 
