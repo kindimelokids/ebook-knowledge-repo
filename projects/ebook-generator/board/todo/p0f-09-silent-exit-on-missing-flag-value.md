@@ -3,15 +3,15 @@ id: p0f-09-silent-exit-on-missing-flag-value
 title: Fail loudly when a script flag is given without its value
 phase: 0
 agent: implementer
-status: blocked
+status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Low
 source: factory review round 1, 2026-12-19 (findings 17)
 created: 2026-12-19
-claimed_by: sess-loop-redesign
-claimed_at: 2026-12-19T07:18:55+0530
+claimed_by: 
+claimed_at: 
 branch: card/p0f-09-silent-exit-on-missing-flag-value
 ---
 
@@ -65,3 +65,4 @@ branch: card/p0f-09-silent-exit-on-missing-flag-value
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-19 sess-loop-redesign: claimed.
 - 2026-12-19 sess-loop-redesign: released to blocked/. waiting on production credentials that do not exist yet
+- 2026-12-19 sess-loop-redesign: UNBLOCKED by sess-loop-redesign. test complete; credentials question was hypothetical
