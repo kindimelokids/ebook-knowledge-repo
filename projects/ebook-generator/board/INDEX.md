@@ -9,7 +9,7 @@
 | 2 | Looking for work | `todo/` |
 | 3 | Checking what is in flight | `in-progress/` |
 | 4 | Reviewing, or waiting on a review | `review/` |
-| 5 | Something needs Amit | `blocked/` |
+| 5 | Waiting on something outside the factory | `blocked/` — **external dependencies only** |
 | 6 | History / what is finished | `done/` |
 | 7 | Phase 0 dry-run evidence | [dry-run-report.md](dry-run-report.md) |
 | 8 | Phase 0 factory review (both rounds) | [factory-review.md](factory-review.md) |
@@ -54,7 +54,8 @@ demands `--external` to enter it.
   `round 2 outcome: ACCEPTED LIMITATION`. There is no path from `in-progress/`
   straight to `done/`.
 - `release.sh ... review` refuses a card with no completed **pre-flight**.
-- `release.sh ... blocked` requires a reason.
+- `release.sh ... blocked` requires `--external` **and** a reason, and rejects a
+  reason that reads like a review outcome. A failed review splits; it never parks.
 - A claim older than 24h is stale; `cleanup.sh` lists it. Breaking a stale claim
   is deliberate and recorded (`--force-stale`), never automatic.
 - Card ids are never reused, in any column, ever.

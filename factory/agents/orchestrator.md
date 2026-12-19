@@ -26,7 +26,7 @@ agents decide *how*.
 | `projects/<project>/board/HANDOFF.md` | current state |
 | `projects/<project>/board/{todo,in-progress,review,blocked}/` | the board, by listing only |
 | `factory/standards/claim-protocol.md` | assignment rules |
-| `factory/standards/review-loop.md` | gate rules |
+| `factory/standards/review-loop.md` | gate rules, the split, the depth guard |
 | `KICKOFF.md` §7 | phase gates |
 
 Do not load artifact bodies. You route work; you do not evaluate content.
@@ -39,8 +39,11 @@ Do not load artifact bodies. You route work; you do not evaluate content.
 3. **Review queue first** — cards in `review/` block their phase. Dispatch the
    right `reviewer-*` agent before assigning new work.
 4. **Triage findings** — Critical/High go back to the author's session;
-   Medium/Low become new cards in `todo/`; a round-2 FAIL goes to `blocked/` and
-   is escalated to Amit. Never start a round 3.
+   Medium/Low become new cards in `todo/`. A round-2 FAIL **splits**: each
+   surviving Critical/High becomes its own card via `split.sh`, and the parent
+   closes with the scope that passed. At decomposition depth 2 the finding is
+   accepted and recorded instead. Never start a round 3, and **never park a card
+   because a review failed** — see `standards/review-loop.md#the-split`.
 5. **Assign** the next card: highest phase that is unblocked, dependencies in
    `done/`, no module collision with anything in `in-progress/`.
 6. **Gate** — when a phase's cards are all done, evaluate its gate (below). On
@@ -57,6 +60,7 @@ what decision is needed.
 ## Never
 
 - Write code, specs, research, or ADRs. If you are tempted, you are the wrong agent.
+- Send a card to `blocked/` because a review failed. Split it instead.
 - Assign two concurrently-claimable cards that share a module.
 - Re-run a failed review with a new author to get a different answer.
 - Mark a phase gate passed without a committed artifact proving it.

@@ -64,7 +64,7 @@ or an unmet dependency). Read the message; it names the reason.
 Use `factory/scripts/release.sh <card-id> <destination>`. A card may be released
 from `in-progress/`, `review/`, or `blocked/`. From the first two, only its claim
 holder may release it (or a session breaking a provably stale claim); a `blocked/`
-card may be unblocked by anyone, since the escalating session is long gone.
+card may be unblocked by anyone, since the original session is long gone.
 
 | From | To | Meaning | Precondition |
 |---|---|---|---|
@@ -74,7 +74,7 @@ card may be unblocked by anyone, since the escalating session is long gone.
 | `in-progress` or `review` | `blocked` | **An external dependency only** — never a review outcome | `--external` **and** a reason naming the dependency |
 | `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | Written by `split.sh`; the surviving findings are now their own cards |
 | `in-progress` or `review` | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
-| `blocked` | `todo` | Amit resolved the blocker; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the escalating session is gone |
+| `blocked` | `todo` | The external dependency cleared; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the original session is long gone |
 
 `done/` is reachable only through `review/`; the script refuses the shortcut.
 
