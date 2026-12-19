@@ -50,3 +50,17 @@ VERDICT: FAIL
 |---|---|---|---|---|
 | 1 | High | a.sh:1 | boundary not checked | bad input accepted |
 | 2 | High | b.sh:2 | error swallowed | failure invisible |
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| boundary-check | `zz-split-test.f1-boundary-check` |
+| swallowed-error | `zz-split-test.f2-swallowed-error` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-19 sess-split-test: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
