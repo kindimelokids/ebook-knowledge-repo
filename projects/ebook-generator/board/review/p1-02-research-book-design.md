@@ -3,7 +3,7 @@ id: p1-02-research-book-design
 title: Research ebook interior and cover design conventions for the book types
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ it as "none was found in two searches". Findings 3 to 6 are in `p1-10-book-desig
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. book-design.md ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing two High findings
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed both High findings from round 1; the rest are in p1-10. Next: round 2 by a fresh `reviewer-research`.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. round 1 High findings fixed; ready for round 2
