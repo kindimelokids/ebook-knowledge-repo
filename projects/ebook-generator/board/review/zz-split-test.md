@@ -41,3 +41,12 @@ Exercise split.sh. Deleted when the test is recorded.
 - 2026-12-19 test: created.
 - 2026-12-19 sess-split-test: claimed.
 - 2026-12-19 sess-split-test: released to review/. round 1 done
+
+## Review — round 2
+
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | a.sh:1 | boundary not checked | bad input accepted |
+| 2 | High | b.sh:2 | error swallowed | failure invisible |
