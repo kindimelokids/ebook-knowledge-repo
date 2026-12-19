@@ -26,7 +26,7 @@
 | 3. Alternatives and cost? | Five hosted services and six engines are listed. For an image-heavy 200-page book, the calculated cost per 1000 pages runs from under $0.01 to $1.71, using a laptop timing that is `UNVERIFIED` (C7.3) | C3, C4, C5 |
 | 4. Which features does each support? | All do page breaks, repeated headers and footers, and page numbers. Chrome's own article lists running chapter titles and "see page N" references as future work, and neither printed in our test (`UNVERIFIED`). WeasyPrint documents both, Prince the running titles | C6, C7.5 |
 | 5. How to get the page count? | Read it from the finished PDF, or from the engine's own result. In our test (`UNVERIFIED`) Chrome's printed total matched a separate count of the file | C8, C7.2 |
-| 6. What does long work need? | Work in one function must end within its time limit. Vercel offers workflows, queues and always-on workers (beta) for longer jobs | C9 |
+| 6. What does long work need? | Work in one function must end within its time limit. Vercel offers workflows, and, both in beta, queues and always-on workers | C9 |
 
 ## How to read the tables
 
@@ -113,15 +113,16 @@ Text-only books are far smaller and faster (C7.1), which lowers every row except
 | C6.6 | Typst has headers, footers, "page 1 of N" numbering, bleed and manual page breaks, and avoids widows and orphans. It lists PDF/A and PDF/UA output but no PDF/X | https://typst.app/docs/reference/layout/page/ · https://typst.app/docs/guides/page-setup/ · https://typst.app/docs/reference/layout/pagebreak/ · https://typst.app/docs/reference/pdf/ | Vendor | High |
 | C6.7 | react-pdf has forced breaks, unbreakable blocks, elements repeated on every page, and page totals. Fonts must be TTF or WOFF and images JPG or PNG. An unbreakable block taller than a page is squeezed and can vanish | https://react-pdf.org/docs/v4/advanced/page-wrapping · https://react-pdf.org/docs/v4/advanced/dynamic-content · https://react-pdf.org/docs/v4/fonts · https://react-pdf.org/docs/v4/components/image | Vendor | High |
 
-Lookup for question 4. "Not checked" means no page read for this file settles it.
+Lookup for question 4. "Not checked" means no page read for this file settles it. **Every
+cell marked † rests only on our own laptop test, so it is `UNVERIFIED`.**
 
 | Engine | Precise breaks | Repeated header and footer | Page count | Embedded fonts | Print-quality images | Running chapter title |
 |---|---|---|---|---|---|---|
-| Chrome | Yes (C7.2) | Yes (C6.1, C7.2) | Yes (C7.2) | Yes (C7.4) | Yes, RGB only (C7.4, C6.3) | No (C7.5) |
+| Chrome | Yes † (C7.2) | Yes (C6.1) | Yes (C6.1) | Yes † (C7.4) | Yes † (C7.4), RGB only (C6.3) | Not in 2024 (C6.2), nor in our test † (C7.5) |
 | WeasyPrint | Yes (C6.4) | Yes (C6.4) | Yes (C8.3) | Yes (C8.3) | Yes (C6.4) | Yes (C6.4) |
 | Prince, DocRaptor | Yes (C6.5) | Yes (C6.5) | Yes (C8.4) | Not checked | Not checked | Yes (C6.5) |
 | Typst | Yes (C6.6) | Yes (C6.6) | Yes (C6.6) | Not checked | Not checked | Not checked |
-| react-pdf | Yes (C6.7) | Yes (C6.7) | Yes (C6.7) | Yes (C6.7) | JPG or PNG (C6.7) | Not checked |
+| react-pdf | Yes (C6.7) | Yes (C6.7) | Yes (C6.7) | Not checked | JPG or PNG (C6.7) | Not checked |
 
 Browserless, Cloudflare, Api2Pdf (https://www.api2pdf.com/) and Gotenberg print with Chrome
 or Chromium, so the Chrome row is the nearest guide. The PDFShift pages read do not name its
@@ -148,8 +149,9 @@ test has no URL, so these five claims stay `UNVERIFIED` until someone else repea
 | C7.4 | `UNVERIFIED` — Fonts were embedded as subsets. Each photo stayed a JPEG at its full 1500×1000 pixels, and the file grew by about the size of the originals | own test, setup above | Seen | High |
 | C7.5 | `UNVERIFIED` — Margin text using `string-set` and a reference using `target-counter` did not print, so both gaps in C6.2 remain in Chrome 159 | own test, setup above | Seen | High |
 
-Set against C1.3, the 200-page photo book used more than Hobby's 2 GB, and the 400-page one
-came close to Pro's 4 GB. Set against C1.5, its file is far over the 4.5 MB response cap.
+**These memory figures do not show whether a book fits in 2 GB or 4 GB (C1.3).** They are
+overstated by an unknown amount, so the 200-page photo book may need more or less than 2 GB.
+Set against C1.5, its 94.5 MB file is far over the 4.5 MB response cap.
 Vercel's build of Chromium and its processors differ from this laptop's.
 
 ## C8 — Counting pages after render
@@ -169,7 +171,7 @@ Vercel's build of Chromium and its processors differ from this laptop's.
 | C9.1 | Work started in a function, including work continued after the response with `waitUntil`, shares that function's time limit | https://vercel.com/docs/background-workers | Vendor | High |
 | C9.2 | Vercel Workflows splits a job into steps and saves each finished step, so a run resumes after a crash. A run has no time limit; it allows 25,000 events and 2 GB of stored data, and 50 MB per payload | https://vercel.com/docs/workflows · https://vercel.com/docs/workflows/pricing | Vendor | High |
 | C9.3 | A workflow step that succeeds first time is three events. Events cost $0.02 per 1,000, with 50,000 a month included on Hobby. The functions and queues it uses are billed separately | https://vercel.com/docs/workflows/pricing | Vendor | High |
-| C9.4 | Vercel Queues delivers each message at least once and retries when a worker fails, so workers must cope with repeats. Messages last up to 7 days and 100 MB | https://vercel.com/docs/queues · https://vercel.com/docs/queues/pricing | Vendor | High |
+| C9.4 | Vercel Queues, a beta on all plans, delivers each message at least once and retries when a worker fails, so workers must cope with repeats. Messages last up to 7 days and 100 MB | https://vercel.com/docs/queues · https://vercel.com/docs/queues/pricing | Vendor | High |
 | C9.5 | Vercel Daemons, a beta on all plans, keep a container running without a request time limit, with up to 8 GiB of memory. Hobby allows 1 or 2 GiB. Idle memory is billed | https://vercel.com/docs/daemons · https://vercel.com/docs/daemons/limits | Vendor | High |
 | C9.6 | For functions that hold a connection open for long, Vercel warns that HTTP/1.1 clients and networks in between may close idle connections, and says to stream progress or heartbeat data | https://vercel.com/docs/functions/configuring-functions/duration | Vendor | High |
 

@@ -97,6 +97,17 @@ Notes:
 - Severity judgement: #1 is the clearest High. #4 is the closest call between High and Medium; I chose High because the brief's wording misleads and claim-by-claim verification would probably miss it.
 ```
 
+**Fixes after round 1** (Critical and High only)
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: the setup calls the figure overstated, then the note treats it as exact | The note now says the figures do not show whether a book fits in 2 GB or 4 GB | Read every line that mentions 2 GB, 4 GB or 2.4 GB |
+| 2 | Yes: three cells had only C7 behind them, with no tag | Such cells are marked † and the intro says † means `UNVERIFIED`. Headers and page count now cite C6.1 instead | Checked each Chrome cell against its claims |
+| 3 | Yes: the fonts page mentions embedding only for emoji images | Cell now says "Not checked" | Searched the fonts page for "embed" and "subset" |
+| 4 | Yes: the Queues page says "available in Beta on all plans" | C9.4 and brief row 6 say beta | Searched the Queues, Workflows, background workers and daemons pages for "beta": only Queues was unlabelled |
+
+Findings 5 to 10 are in `p1-11-pdf-rendering-follow-ups`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -106,3 +117,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/pdf-rendering.md (9 clusters, 56 claims), plus one laptop test of Chrome printing books of 1 to 400 pages. Nothing was run on Vercel: that is the first open question. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. pdf-rendering.md ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing four High findings
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed the four High findings from round 1; the rest are in p1-11. Next: round 2 by a fresh `reviewer-research`.
