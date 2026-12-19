@@ -3,7 +3,7 @@ id: p1-01-research-competitors
 title: Research competitor AI ebook generators and their differentiators
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -116,3 +116,4 @@ KDP Builder's page-count input appears in C10.5 only because finding 3 asked for
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/competitors.md (9 clusters, 47 claims) and started research/INDEX.md. Nothing was bought or run; Reddit and Trustpilot blocked automated reading. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. competitors.md ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the four High findings
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. four High findings fixed; ready for round 2 with a fresh reviewer
