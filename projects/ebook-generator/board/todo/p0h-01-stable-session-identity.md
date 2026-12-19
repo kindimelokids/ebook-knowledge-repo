@@ -26,8 +26,9 @@ branch:
 5. [Design constraints](#design-constraints) — properties, not a mechanism
 6. [Files to load](#files-to-load)
 7. [Out of scope](#out-of-scope)
-8. [Review](#review)
-9. [Handoff log](#handoff-log)
+8. [Pre-flight](#pre-flight)
+9. [Review](#review)
+10. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -119,6 +120,13 @@ that silently looked fine.
 - The stale-claim threshold or the `--force-stale` policy itself.
 - Module exclusivity at claim time → `p0f-06`.
 - Anything in `p0f-01`…`p0f-17`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
 
 ## Review
 

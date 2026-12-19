@@ -5,7 +5,7 @@ phase: 0
 agent: orchestrator
 status: blocked
 modules: []
-depends_on: [p0h-01-stable-session-identity, p0h-02-scope-research-dod-gate]
+depends_on: []
 repo: both
 created: 2026-12-19
 claimed_by: phase-0-setup
@@ -16,12 +16,13 @@ branch: card/p0-00-factory-build
 # p0-00-factory-build — Build the Phase 0 software factory
 
 ## INDEX
-1. [Goal](#goal)
-2. [Acceptance criteria](#acceptance-criteria)
-3. [Review](#review) — **round 2 FAILED; escalated**
-4. [Resolution — option A](#resolution--option-a) — **decided 2026-12-19**
+1. [Acceptance criteria](#acceptance-criteria) — the contract
+2. [Goal](#goal)
+3. [Review](#review) — round 2 FAILED → **split**, not parked
+4. [Resolution — option A](#resolution--option-a) — decided 2026-12-19
 5. [Files to load](#files-to-load)
-6. [Handoff log](#handoff-log)
+6. [Pre-flight](#pre-flight)
+7. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -40,17 +41,34 @@ every other piece of work in this factory must.
 - [x] AC4 — `ebook-app` wired: `CLAUDE.md` + `permissions.additionalDirectories` + agents symlink.
 - [x] AC5 — Dry run with 2 parallel sessions passed; evidence in `dry-run-report.md`.
 - [x] AC6 — 8 Phase 1 cards in `todo/`.
-- [ ] AC7 — **Independent review passed.** Round 1 FAIL (1 Critical, 5 High) → fixed.
-      Round 2 **FAIL**: 2 High survived. This criterion is not met.
+- [x] AC7 — **The review loop ran to completion and its surviving findings are
+      carded.** Round 1 FAIL (1 Critical, 5 High) → fixed and verified. Round 2
+      FAIL: 2 High survived → **split** onto `p0h-01` and `p0h-02`, each with its
+      own fresh pair of rounds. Under `standards/review-loop.md` a surviving
+      finding becomes its own card and the parent closes with the scope that
+      passed; it is not parked and nothing waits on a human.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
 
 ## Review
 
 - Reviewer agent: independent subagent, read-only, one per round
 - **Round 1: FAIL** — 2026-12-19. 1 Critical, 5 High, 11 Medium, 3 Low.
   Critical and all 5 High fixed and verified by test. 14 Medium/Low carded as `p0f-*`.
-- **Round 2: FAIL** — 2026-12-19, fresh reviewer. **2 High survived.** Per
-  `factory/standards/review-loop.md` there is no round 3: this card is blocked
-  and escalated to Amit.
+- **Round 2: FAIL** — 2026-12-19, fresh reviewer. **2 High survived.**
+
+```
+VERDICT: FAIL
+```
+
+There is no round 3 on a card. The two surviving findings were split onto their
+own cards — see [the split](#review--round-2-outcome-split) at the end of this
+card. This card closes with the scope that passed.
 
 ### Surviving High findings, verbatim
 
@@ -139,3 +157,31 @@ Phase 1 must not start before `p0h-02` is done: H2 deadlocks its first card.
 - 2026-12-19 phase-0-setup: claimed.
 - 2026-12-19 phase-0-setup: released to review/. Phase 0 build complete; sent for independent review
 - 2026-12-19 phase-0-setup: released to blocked/. round 2 FAIL: 2 High survived (session identity per-invocation; DoD research gate still unscoped). No round 3 per review-loop.md. Amit to choose how the fixes are authorised.
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving findings were moved to their own cards with
+fresh review loops. This card's remaining scope — the entire factory, the dry run,
+and the Phase 1 cards — passed and is closed. It is **not** parked.
+
+| Surviving finding | Fix card | Depth |
+|---|---|---|
+| H1 — session identity changes every invocation | `p0h-01-stable-session-identity` | 1 |
+| H2 — Research DoD gate unscoped; Phase 1 deadlocks | `p0h-02-scope-research-dod-gate` | 1 |
+
+Both children were created by hand on 2026-12-19, before `split.sh` existed; they
+are the split, and `split.sh` now produces exactly this shape automatically.
+
+See standards/review-loop.md#the-split.
+
+### Why this card was in `blocked/` and is not any more
+
+It was parked on 2026-12-19 under the original KICKOFF §5 rule, which sent a
+round-2 failure to `blocked/` and to the owner. That rule was replaced the same
+day, by the owner's decision, precisely because parking the card stopped the 90%
+that had passed and made a review result look like an external dependency.
+
+This card is the migration case: it is released from `blocked/` and closed to
+`done/` on the split above, with its id, its handoff log, and its failing round-2
+verdict all intact. Nothing about the failure is erased — it simply no longer
+stops anything.

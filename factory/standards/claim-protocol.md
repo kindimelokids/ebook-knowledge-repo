@@ -71,13 +71,22 @@ card may be unblocked by anyone, since the escalating session is long gone.
 | `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Output committed |
 | `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only | Findings recorded on the card |
 | `review` | `done` | Review passed | `VERDICT: PASS` recorded on the card **and** `definition-of-done.md` satisfied |
-| `in-progress` or `review` | `blocked` | Critical/High survived round 2, or an external blocker | Reason required (`-m`) |
+| `in-progress` or `review` | `blocked` | **An external dependency only** — never a review outcome | `--external` **and** a reason naming the dependency |
+| `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | Written by `split.sh`; the surviving findings are now their own cards |
 | `in-progress` or `review` | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
 | `blocked` | `todo` | Amit resolved the blocker; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the escalating session is gone |
 
 `done/` is reachable only through `review/`; the script refuses the shortcut.
-`blocked/` is an escalation, not a grave: a resolved card goes back to `todo/`
-with the resolution recorded, keeping its original id and handoff log.
+
+**A review outcome never sends a card to `blocked/`.** A Critical/High surviving
+round 2 splits into its own card ([review-loop.md](review-loop.md#the-split)); at
+the decomposition limit it is accepted and recorded. `release.sh` requires
+`--external` for `blocked/` and refuses a reason that reads like a review result.
+
+`blocked/` is for a dependency outside the factory's reach — credentials that do
+not exist yet, a vendor decision, an owner choice with no sane default. Even then,
+prefer proceeding under a stated assumption. A blocked card returns to `todo/`
+with the resolution recorded, keeping its id and handoff log.
 Release always appends to the card's **Handoff log** (`done X, next Y`), commits,
 and pushes. If that push is rejected, it pulls --rebase and pushes again —
 releases do not race, because only the claim holder can release.

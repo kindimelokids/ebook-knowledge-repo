@@ -12,6 +12,7 @@
 | 5 | [spec.md](spec.md) | spec-writer | `specs/SPEC.md` |
 | 6 | [adr.md](adr.md) | architect | `adr/NNNN-*.md` |
 | 7 | [bug-card.md](bug-card.md) | monitor, e2e-tester | One bug card in `board/todo/` |
+| 8 | [fix-card.md](fix-card.md) | `split.sh` (not written by hand) | One card per Critical/High that survived round 2 |
 
 ## Conventions shared by all templates
 

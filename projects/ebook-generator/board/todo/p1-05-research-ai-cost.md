@@ -21,8 +21,9 @@ created: 2026-12-19
 3. [Acceptance criteria](#acceptance-criteria)
 4. [Files to load](#files-to-load)
 5. [Out of scope](#out-of-scope)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -59,6 +60,13 @@ Assemble the published per-unit prices and the token/image volume a book implies
 
 - The cost model itself and the final tier prices → Phase 4, from **measured** runs. Nothing here may be presented as measured.
 - Payment processing fees → `p1-06-research-payments-india`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
 
 ## Review
 

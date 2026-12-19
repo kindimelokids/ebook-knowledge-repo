@@ -21,8 +21,9 @@ created: 2026-12-19
 3. [Acceptance criteria](#acceptance-criteria)
 4. [Files to load](#files-to-load)
 5. [Out of scope](#out-of-scope)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -60,6 +61,13 @@ KICKOFF §9 risk 5: find out, with sources, which provider can take money from I
 - Choosing the provider → Phase 4 ADR.
 - Our tier prices → Phase 4 cost model.
 - Tax advice. Record requirements as stated by sources; flag anything needing a professional as `UNVERIFIED`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
 
 ## Review
 

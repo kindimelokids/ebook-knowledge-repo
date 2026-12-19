@@ -18,21 +18,35 @@ read board/HANDOFF.md  ->  pick a card from board/todo/
   ->  claim.sh <id>              (commit = claim; exit 2 = somebody else has it)
   ->  read factory/agents/<agent>.md + the card's "Files to load"
   ->  do the work
+  ->  pre-flight: walk the reviewer's own checklist, tick it on the card
   ->  release.sh <id> review     ->  an independent reviewer grades it
-  ->  on FAIL: release.sh <id> in-progress, fix ONLY Critical/High,
+  ->  on FAIL: release.sh <id> in-progress, fix ONLY Critical/High (record
+               reproduced / changed / verified per finding),
                release.sh <id> review again -> a FRESH reviewer grades round 2
-  ->  release.sh <id> done       ->  cleanup.sh --card <id> --apply
+  ->  round 2 PASS   ->  release.sh <id> done
+     round 2 FAIL    ->  split.sh <id> <slug>   # surviving findings become their
+                                               # own cards; this one closes
+  ->  cleanup.sh --card <id> --apply
   ->  update board/HANDOFF.md    ->  stop
 ```
 
-Round 2 still failing → `release.sh <id> blocked -m "<surviving finding>"` and
-tell Amit. There is no round 3.
+**A review never parks work.** Round 2 still failing → `split.sh` moves each
+surviving Critical/High onto its own narrower card with a fresh pair of rounds,
+and closes this card with the scope that passed. At the decomposition limit
+(depth 2) `split.sh --accept` records the finding as an accepted limitation and a
+`risk-` card, and work proceeds. There is no round 3 on a card, and nothing waits
+on a human because a review failed.
+
+`blocked/` is only for a dependency outside the factory's reach. `release.sh`
+requires `--external` for it and refuses a reason that reads like a review outcome.
 
 ## Commands
 
 ```sh
 factory/scripts/claim.sh    <card-id>                 # todo -> in-progress, pushed
 factory/scripts/release.sh  <card-id> <todo|in-progress|review|blocked|done> [-m "note"]
+factory/scripts/split.sh    <card-id> <slug> [<slug> ...]  # round-2 FAIL -> fix cards
+factory/scripts/split.sh    --accept <card-id> <slug>      # at the depth limit
 factory/scripts/worktree.sh create|remove|list <card-id>   # app repo only
 factory/scripts/cleanup.sh  [--card <id>] [--apply]   # reports unless --apply
 ```

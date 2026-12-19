@@ -21,32 +21,39 @@
 | `todo/` | Available. Dependencies may still be unmet — `claim.sh` checks. | planner, orchestrator, `release.sh ... todo` |
 | `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh`, or `release.sh ... in-progress` after a round-1 FAIL |
 | `review/` | Author work complete, awaiting an independent reviewer. | `release.sh ... review` |
-| `blocked/` | Round-2 Critical/High survived, or an external blocker. Needs Amit. | `release.sh ... blocked -m "reason"` |
-| `done/` | Review PASS, definition of done met, cleanup complete. | `release.sh ... done`, from `review/` only |
+| `blocked/` | **An external dependency only** — never a review outcome. | `release.sh ... blocked --external -m "reason"` |
+| `done/` | Review PASS, **or** a recorded split / accepted limitation. Definition of done met, cleanup complete. | `release.sh ... done`, from `review/` only |
 
 Legal transitions:
 
 ```
 todo -> in-progress -> review -> done
-  ^             ^         |
-  |             +---------+     round-1 FAIL: fix Critical/High, re-review
+  ^             ^         |  \
+  |             +---------+   \  round-2 FAIL: split.sh -> fix cards in todo/,
+  |      round-1 FAIL: fix     \                this card closes to done/
+  |      Critical/High          +-> todo/  <new fix card, fresh 2 rounds>
   |
-  +-- blocked                   Amit resolved it: release.sh <id> todo -m "<resolution>"
+  +-- blocked        EXTERNAL dependency only; resolved: release.sh <id> todo -m "..."
 
-  in-progress | review -> blocked   needs Amit; reason required
   in-progress | review -> todo      abandoned cleanly; claim dropped
 ```
 
-`blocked/` is an escalation, not a grave — a resolved card returns to `todo/`
-keeping its id and its handoff log. No other column is reachable from `blocked/`.
+**No review outcome reaches `blocked/`.** A Critical/High surviving round 2 becomes
+its own card via `split.sh` and the parent closes with the scope that passed; at
+depth 2 the finding is accepted, recorded as a `risk-` card, and work proceeds.
+`blocked/` is only a dependency outside the factory's reach, and `release.sh`
+demands `--external` to enter it.
 
 ## Rules
 
 - **Never move a card by hand.** Use `factory/scripts/claim.sh` / `release.sh`.
   They enforce the order of operations that makes the claim safe.
 - `claim.sh` refuses a card whose `depends_on` ids are not all in `done/`.
-- `release.sh ... done` refuses any card that is not in `review/` with a recorded
-  `VERDICT: PASS` on it. There is no path from `in-progress/` straight to `done/`.
+- `release.sh ... done` refuses any card that is not in `review/` carrying either a
+  recorded `VERDICT: PASS`, a `round 2 outcome: SPLIT`, or a
+  `round 2 outcome: ACCEPTED LIMITATION`. There is no path from `in-progress/`
+  straight to `done/`.
+- `release.sh ... review` refuses a card with no completed **pre-flight**.
 - `release.sh ... blocked` requires a reason.
 - A claim older than 24h is stale; `cleanup.sh` lists it. Breaking a stale claim
   is deliberate and recorded (`--force-stale`), never automatic.
@@ -56,3 +63,5 @@ keeping its id and its handoff log. No other column is reachable from `blocked/`
 
 `<phase>-<nn>-<slug>.md` — e.g. `p1-03-research-pdf-rendering.md`.
 Bugs: `bug-<nnn>-<slug>.md`. Feature build cards: `f<NN>-<nn>-<slug>.md`.
+Fix cards from a split: `<parent-id>.f<n>-<slug>.md`, carrying `parent` and `depth`.
+Accepted limitations: `risk-<nnn>-<slug>.md`.

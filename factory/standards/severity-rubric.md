@@ -10,14 +10,22 @@
 
 | Level | Definition | Routing |
 |---|---|---|
-| **Critical** | The output is wrong or unusable as-is. Shipping it causes data loss, money loss, legal exposure, or makes downstream work build on a false premise. | Fix in this round. Blocks the card. |
-| **High** | A real defect that will cost significant rework or break a stated requirement, but is contained and recoverable. | Fix in this round. Blocks the card. |
+| **Critical** | The output is wrong or unusable as-is. Shipping it causes data loss, money loss, legal exposure, or makes downstream work build on a false premise. | Fix in this round. If it survives round 2, it becomes its own fix card — it never parks the parent. |
+| **High** | A real defect that will cost significant rework or break a stated requirement, but is contained and recoverable. | Fix in this round. If it survives round 2, it becomes its own fix card. |
 | **Medium** | Works, but violates a standard, duplicates existing work, or will confuse the next session. | New card in `todo/`. **Never** fixed inside the review loop. |
 | **Low** | Style, wording, naming, optional polish. | New card in `todo/`, or dropped. |
+
+A severity is a statement about the defect, never about whether work may continue.
+Nothing in this rubric parks a card: a surviving Critical or High splits into a
+narrower card with a fresh loop ([review-loop.md](review-loop.md#the-split)), and
+at the decomposition limit it is accepted and recorded rather than left waiting.
 
 Only **Critical and High** are ever fixed inside the review loop
 (see [review-loop.md](review-loop.md)). This is the single most important
 property of the rubric: it is what stops reviews from becoming infinite.
+
+Severity decides **what happens to the finding**, not whether the card stops.
+Work always proceeds.
 
 ## Deciding
 

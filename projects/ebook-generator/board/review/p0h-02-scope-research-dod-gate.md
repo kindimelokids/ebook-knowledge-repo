@@ -19,15 +19,19 @@ branch: card/p0h-02-scope-research-dod-gate
 # p0h-02 — Scope the Research definition-of-done gate so Phase 1 cannot deadlock
 
 ## INDEX
-1. [Goal](#goal) — the circular dependency
-2. [The finding, verbatim](#the-finding-verbatim)
-3. [Reproduction](#reproduction)
-4. [Acceptance criteria](#acceptance-criteria) — the contract
-5. [Why this survived once already](#why-this-survived-once-already)
-6. [Files to load](#files-to-load)
-7. [Out of scope](#out-of-scope)
-8. [Review](#review)
-9. [Handoff log](#handoff-log)
+1. [Acceptance criteria](#acceptance-criteria) — the contract; read first
+2. [Goal](#goal) — the circular dependency
+3. [AC4 — the gate-by-gate sweep](#ac4--the-gate-by-gate-sweep) — what the sweep found
+4. [AC5 — Phase 1 dependency chain, walked](#ac5--phase-1-dependency-chain-walked)
+5. [Round 1 findings and fixes](#round-1-findings-and-fixes) — evidence per finding
+6. [The finding, verbatim](#the-finding-verbatim)
+7. [Reproduction](#reproduction)
+8. [Why this survived once already](#why-this-survived-once-already)
+9. [Files to load](#files-to-load)
+10. [Out of scope](#out-of-scope)
+11. [Pre-flight](#pre-flight)
+12. [Review](#review)
+13. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -115,10 +119,39 @@ file, not by trusting a record of the change.**
 - The `Files to load` smells in `p1-07`/`p1-08` → `p0f-10`.
 - Anything in `p0f-01`…`p0f-17`.
 
+## Round 1 findings and fixes
+
+Round 1 verdict: **FAIL** — 4 High, 5 Medium, 1 Low. Only Critical/High are fixed
+here; Mediums and Lows are carded.
+
+The root cause of all four High findings was the same: the first attempt
+**enumerated card kinds** instead of stating the rule, so every card shape not
+enumerated stayed broken. The fix is three governing rules in
+`definition-of-done.md`, after which the gate list no longer has to anticipate
+every card shape that will ever exist.
+
+| # | Sev | Finding | Reproduced | Change | Verified by |
+|---|---|---|---|---|---|
+| 1 | High | AC4 sweep missed the Design gate: unsatisfiable for a themed-document card (KICKOFF §7 `design/book-themes/`, sample PDFs). A PDF has no screens and no per-screen states | Read §Design: items 1–2 demand screens; item 4 proved themed documents are governed by the same gate | Design split into **app screen card** / **themed document card**, each gated on what it produces | `grep '^\*\*' definition-of-done.md` shows both; the document gate asks for render-and-inspect, required sections, whole-artifact consistency, disclaimer-by-content |
+| 2 | High | The Architecture "fix" re-created the class inside the fix: one gate headed "module map, **schema, or cost model**" whose first three items are map-specific. A cost model produces no modules | Read §Architecture: `cost-model.md` (KICKOFF §7, `architect.md`) cannot produce "one responsibility sentence and one public interface" | Split into **ADR** / **module map** / **schema** / **cost model** cards, four gates, each asking only for what that card makes | Four `**Architecture — …**` headings; the cost-model gate asks for arithmetic, measured inputs, currency source |
+| 3 | High | `reviewer-research.md` load table scoped **two** ways while its checklist was split **three** ways: an index card must check reported verdict counts against `verification-log.md`, but was forbidden to open it, followed by "Nothing else" | Read `:39` against `:81`/DoD index gate — the reviewer cannot grade `p1-08` AC2's cluster-map counts | The load row now admits the log for the **verification card and the index/synthesis card**, and still excludes it for a domain card, with the reason | The row names all three cases explicitly |
+| 4 | High | The standard and `reviewer-architecture.md` stated **different, disjoint** conditions for the same module-map item ("already exists and is a dependency" vs "produces or updates the map"), so one would raise a finding the other forbids | Read DoD `:83-85` against reviewer `:50-52`; `architect.md` step 6 makes map-updating part of writing an ADR, which is the live case | Both now say the same thing, derived from **rule 3**: an ADR card is *never* gated on the map; if it also updated the map, that part is graded by the module-map gate. The dangling note (finding 5) is gone with it | The phrase "never gated on the module map" appears in both files, with the same rule-3 consequence |
+
+Medium findings 5, 7 and 8 are resolved as direct consequences of fixes 2, 4 and
+the new rules 2–3 — not fixed as Mediums, but no longer present. Finding 6 (this
+card's own stale INDEX) is a **universal gate** item, not a Medium preference, so
+it was corrected. Finding 9 (no gate covers a factory/process document) is carded.
+Finding 10 is already `p0f-16`; no duplicate filed.
+
+## Pre-flight
+
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-19
+      before round 1; and against round 1's own findings before re-submitting.
+
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- **Round 1: FAIL** — 2026-12-19. 4 High, 5 Medium, 1 Low. High findings fixed, table above.
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## AC4 — the gate-by-gate sweep

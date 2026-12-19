@@ -67,6 +67,10 @@ Environment: <local | preview | production>, <date>, <user/tier if relevant>
 | <module entry file> | suspected cause |
 | <test file> | where the regression test goes |
 
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
 ## Handoff log
 
 - <YYYY-MM-DD> <session-id>: filed.

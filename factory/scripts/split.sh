@@ -1,0 +1,242 @@
+#!/usr/bin/env bash
+# A Critical/High survived round 2. Split it out instead of parking the card.
+#
+#   split.sh <card-id> <slug> [<slug> ...]   one fix card per surviving finding,
+#                                            then close the parent to done/
+#   split.sh --accept <card-id> <slug>       at the depth limit: accept the finding,
+#                                            record it, file a risk- card, proceed
+#
+# No review outcome ever sends a card to blocked/. See
+# factory/standards/review-loop.md#the-split and #depth-guard.
+
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
+ACCEPT=0
+if [ "${1:-}" = "--accept" ]; then ACCEPT=1; shift; fi
+[ $# -ge 2 ] || die "usage: split.sh [--accept] <card-id> <slug> [<slug> ...]"
+ID="$1"; shift
+SESSION="$(session_id)"
+MAX_DEPTH="${FACTORY_MAX_SPLIT_DEPTH:-2}"
+
+require_clean_board
+kr_sync
+
+loc="$(card_path "$ID" || true)"
+[ -n "$loc" ] || die "no card '$ID' on the board"
+col="${loc%%:*}"; src="${loc#*:}"
+[ "$col" = "review" ] || die "card '$ID' is in $col/; a split happens from review/ after a round-2 FAIL"
+grep -q 'VERDICT: FAIL' "$src" || die "card '$ID' carries no 'VERDICT: FAIL'; a split needs the failing round-2 verdict recorded on it"
+
+depth="$(fm_get "$src" depth)"; [ -n "$depth" ] || depth=0
+case "$depth" in ''|*[!0-9]*) die "card '$ID' has a non-numeric depth ('$depth')" ;; esac
+child_depth=$(( depth + 1 ))
+
+phase="$(fm_get "$src" phase)";  [ -n "$phase" ] || phase=0
+repo="$(fm_get "$src" repo)";    [ -n "$repo" ] || repo=knowledge-repo
+agent="$(fm_get "$src" agent)";  [ -n "$agent" ] || agent=implementer
+reviewer="$(grep -m1 'Reviewer agent:' "$src" | sed -e 's/.*`\(.*\)`.*/\1/')"
+[ -n "$reviewer" ] || reviewer=reviewer-code
+
+# ---------------------------------------------------------------- accept path
+if [ "$ACCEPT" -eq 1 ] || [ "$child_depth" -gt "$MAX_DEPTH" ]; then
+  if [ "$ACCEPT" -eq 0 ]; then
+    warn "depth $depth is at the limit ($MAX_DEPTH): decomposing again will not help."
+    warn "accepting the finding and proceeding, as --accept would have done."
+  fi
+  n=0
+  for slug in "$@"; do
+    n=$((n+1))
+    rid="risk-$(printf '%03d' $(( $(ls "$BOARD"/*/risk-*.md 2>/dev/null | wc -l | tr -d ' ') + n )))-$slug"
+    cat > "$BOARD/todo/$rid.md" <<EOF
+---
+id: $rid
+title: Accepted limitation — $slug
+phase: $phase
+agent: $agent
+status: todo
+modules: []
+depends_on: []
+repo: $repo
+severity: accepted
+parent: $ID
+source: review of $ID round 2, $(today) — accepted at the decomposition limit
+created: $(today)
+claimed_by:
+claimed_at:
+branch:
+---
+
+# $rid — accepted limitation: $slug
+
+## INDEX
+1. [What was accepted](#what-was-accepted)
+2. [Why it was accepted](#why-it-was-accepted)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Handoff log](#handoff-log)
+
+## What was accepted
+
+A Critical/High finding on \`$ID\` survived three bounded review loops on
+progressively narrower cards. Paste the finding verbatim here, with its
+reproduction, from \`$ID\`'s round-2 verdict.
+
+> <finding, verbatim>
+
+## Why it was accepted
+
+Decomposition reached depth $MAX_DEPTH. Further splitting was judged not to help.
+Work proceeded deliberately with this defect known and recorded — it was not
+dismissed, and it keeps its original severity.
+
+State here: what it costs to live with, and what would change the decision.
+
+## Acceptance criteria
+
+- [ ] AC1 — The finding is reproduced, and either fixed or shown not to be real.
+- [ ] AC2 — If fixed, the class is addressed, not only this instance.
+- [ ] AC3 — \`board/HANDOFF.md\` no longer lists it under Known gaps.
+
+This card is claimable by anyone, at any time. It gates nothing.
+
+## Handoff log
+
+- $(today) $SESSION: filed by split.sh --accept from $ID at depth $depth.
+EOF
+    kr_git add -- "$BOARD/todo/$rid.md"
+    ok "accepted and filed $rid"
+  done
+
+  {
+    printf '\n## Review — round 2 outcome: ACCEPTED LIMITATION\n\n'
+    printf 'VERDICT: FAIL (round 2) at decomposition depth %s. Further splitting was\n' "$depth"
+    printf 'judged not to help, so the surviving finding was **accepted and recorded**\n'
+    printf 'rather than parked. This card is closed; the work proceeds.\n\n'
+    printf '| Surviving finding | Recorded as |\n|---|---|\n'
+    for slug in "$@"; do printf '| %s | `risk-*-%s` in `todo/` |\n' "$slug" "$slug"; done
+    printf '\nSee standards/review-loop.md#depth-guard. Nothing waits on this.\n'
+  } >> "$src"
+  handoff_append "$src" "round 2 FAIL at depth $depth; finding(s) accepted and recorded as risk cards. Closed, not parked."
+  kr_git add -- "$src"
+  kr_commit_paths "split($ID): accepted at depth $depth, $# risk card(s) filed" "$src" $(for slug in "$@"; do echo "$BOARD/todo"; done)
+  if ! kr_push; then kr_sync; kr_push || die "could not push the accept; resolve by hand"; fi
+  say ""
+  say "next: factory/scripts/release.sh $ID done -m 'round 2 accepted at depth $depth'"
+  say "then: add the finding to board/HANDOFF.md under Known gaps"
+  exit 0
+fi
+
+# ----------------------------------------------------------------- split path
+n=0; children=""
+for slug in "$@"; do
+  n=$((n+1))
+  cid="$ID.f$n-$slug"
+  [ -e "$BOARD/todo/$cid.md" ] && die "fix card '$cid' already exists"
+  cat > "$BOARD/todo/$cid.md" <<EOF
+---
+id: $cid
+title: Fix surviving finding — $slug
+phase: $phase
+agent: $agent
+status: todo
+modules: []
+depends_on: []
+repo: $repo
+severity: High
+parent: $ID
+depth: $child_depth
+source: review of $ID round 2, $(today)
+created: $(today)
+claimed_by:
+claimed_at:
+branch:
+---
+
+# $cid — fix surviving finding: $slug
+
+## INDEX
+1. [The finding, verbatim](#the-finding-verbatim) — the contract
+2. [Reproduction](#reproduction)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## The finding, verbatim
+
+Paste the reviewer's row and its concrete failure from \`$ID\`'s round-2 verdict,
+**unedited**. Rewriting it is how a finding becomes a different, easier problem.
+
+> <finding, verbatim>
+
+## Reproduction
+
+\`\`\`sh
+<the exact command or steps that show the defect>
+\`\`\`
+
+Observed $(today): <what happens>
+
+## Acceptance criteria
+
+- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+      is gone — shown by that same reproduction now producing <what>.
+- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+      this shape occurs and what was found.
+- [ ] AC3 — A regression check fails without the fix.
+
+If the finding is disputed, AC1 becomes "determine whether the finding is real,
+with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| <the file the finding names> | the defect |
+| \`projects/$PROJECT/board/done/$ID.md\` | the parent's round-2 verdict |
+
+## Out of scope
+
+- The parent card's other scope — it passed and is closed.
+
+## Pre-flight
+
+- [ ] Checked against \`factory/agents/$reviewer.md\`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: \`$reviewer\`
+- Round 1: pending — **not** a reviewer who graded either round of \`$ID\`
+- Round 2: pending — fresh
+
+## Handoff log
+
+- $(today) $SESSION: created by split.sh from $ID round 2 (depth $child_depth).
+EOF
+  kr_git add -- "$BOARD/todo/$cid.md"
+  children="$children  - \`$cid\`
+"
+  ok "created fix card $cid"
+done
+
+{
+  printf '\n## Review — round 2 outcome: SPLIT\n\n'
+  printf 'VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own\n'
+  printf 'cards with fresh review loops. This card'"'"'s remaining scope passed and is\n'
+  printf 'closed — it is **not** parked.\n\n'
+  printf '| Surviving finding | Fix card |\n|---|---|\n'
+  n=0; for slug in "$@"; do n=$((n+1)); printf '| %s | `%s.f%s-%s` |\n' "$slug" "$ID" "$n" "$slug"; done
+  printf '\nSee standards/review-loop.md#the-split.\n'
+} >> "$src"
+handoff_append "$src" "round 2 FAIL; split into $n fix card(s). Remaining scope closed, not parked."
+kr_git add -- "$src"
+kr_commit_paths "split($ID): $n fix card(s) from round 2" "$src" "$BOARD/todo"
+if ! kr_push; then kr_sync; kr_push || die "could not push the split; resolve by hand"; fi
+
+say ""
+say "fix cards in todo/:"
+printf '%s' "$children"
+say ""
+say "next: factory/scripts/release.sh $ID done -m 'round 2 split into $n fix card(s)'"
+exit 0

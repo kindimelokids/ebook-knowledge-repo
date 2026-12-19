@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — what you grade
+3. [Checklist](#checklist) — **identify what the card produced first**: ADR / module map / schema / cost model
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -43,17 +43,44 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 
+**First, identify what the card produced.** The gates differ, and an item about an
+artifact the card did not produce is **not applicable** — mark it `n/a`, do not
+raise it (`definition-of-done.md` rules 2 and 3). A card producing two kinds is
+graded by both checklists, each on its own part.
+
+### ADR card (one decision)
+
 - [ ] One decision per ADR, stated as an implementable statement.
 - [ ] **Alternatives rejected is non-empty**, each with a concrete reason and a change-our-mind trigger.
 - [ ] Every cost/limit/performance claim is **measured**, with committed numbers — or tagged `UNVERIFIED` with a `Revisit when` trigger.
 - [ ] **Run the prototype** if one exists. Confirm the committed numbers. Say so in Notes.
-- [ ] Each module has one responsibility sentence and one public interface —
-      **only when the card under review produces or updates the module map.** An
-      ADR-only card is not gated on an artifact another card produces.
-- [ ] Boundary test: one user-visible behaviour change touches one module.
-- [ ] No vendor SDK type in a core module's public interface.
 - [ ] No accepted ADR is silently contradicted.
 - [ ] No abstraction introduced for a single use without a named extension point.
+
+An ADR card is **never** gated on the module map. If it also updated the map, grade
+that part with the module-map checklist below — not as an ADR defect.
+
+### Module map card
+
+- [ ] Each module has one responsibility sentence and one public interface.
+- [ ] Boundary test: one user-visible behaviour change touches one module.
+- [ ] No vendor SDK type in a core module's public interface.
+- [ ] Every module an accepted ADR requires is present.
+
+### Schema card
+
+- [ ] Every field has a type; required versus optional is explicit.
+- [ ] The schema validates against at least one realistic committed fixture. **Run it.**
+- [ ] Versioning is stated: what a consumer may rely on, and what may change.
+
+### Cost model card
+
+- [ ] The arithmetic is shown per tier, from named inputs to the final figure. **Recompute it.**
+- [ ] Every input is measured with the measurement committed, or tagged `UNVERIFIED` with what would settle it.
+- [ ] The currency and any conversion assumption is stated, with source and date.
+
+A cost model produces no modules and a schema produces no responsibilities; the
+module-map items do not apply to either.
 
 ## Critical by default
 

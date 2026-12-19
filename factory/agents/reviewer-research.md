@@ -36,7 +36,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 |---|---|
 | the research file(s) | the output |
 | the card | the questions it had to answer |
-| `research/verification-log.md` | **only when the card under review is the verification card** — it does not exist while domain cards are being graded |
+| `research/verification-log.md` | when the card under review is the **verification card** (it is its output) or an **index/synthesis card** (you must check its reported verdicts and counts against it, row by row). **Not** for a domain card: the log does not exist yet while domain cards are graded |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -51,6 +51,13 @@ differ, and applying the wrong one produces findings the author cannot act on
 | one sourced domain file | **domain card**, below |
 | `verification-log.md` | **verification card**, below |
 | an `INDEX.md`, cluster map, or phase summary | **index or synthesis card**, below |
+
+A card may produce more than one of these — a domain card is told to add its file
+and clusters to `research/INDEX.md`. Then **every applicable checklist applies, each
+to the part it governs** (`definition-of-done.md` rule 3), and no checklist judges a
+part the card did not produce (rule 2). Do not apply the index checklist's
+"introduces no new claims" to a domain file, or the domain checklist's sourcing
+items to index rows.
 
 ### Domain card
 

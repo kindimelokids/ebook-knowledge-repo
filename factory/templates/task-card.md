@@ -32,7 +32,8 @@ created: <YYYY-MM-DD>
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
-5. [Handoff log](#handoff-log)
+5. [Pre-flight](#pre-flight)
+6. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -57,11 +58,23 @@ they could not before. Not how.>
 
 - <explicitly deferred thing> → follow-up card <id or "none yet">
 
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-<kind>.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this. A review round is expensive and
+there are only two — see `standards/review-loop.md#pre-flight`.
+
 ## Review
 
 - Reviewer agent: `reviewer-<kind>`
-- Round 1: <verdict + date>
+- Round 1: <verdict + date> — paste the reviewer's verdict block, including the
+  literal `VERDICT: PASS` line, which is what `release.sh` greps for
+- Fix: one row per Critical/High — reproduced / changed / verified
 - Round 2: <verdict + date, fresh reviewer>
+
+If Critical/High survive round 2 the card **splits** rather than blocking:
+`factory/scripts/split.sh <id> <slug-per-finding>`.
 
 ## Handoff log
 

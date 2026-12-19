@@ -11,7 +11,8 @@
 | **Taking work** | `factory/standards/claim-protocol.md` → `factory/scripts/claim.sh <card-id>` |
 | **Doing the work** | your card → `factory/agents/<agent>.md` → only the card's `Files to load` |
 | **Reviewing** | `factory/standards/review-loop.md` + `severity-rubric.md` → `factory/agents/reviewer-<kind>.md` |
-| **Finishing** | `factory/standards/definition-of-done.md` → `release.sh` → `cleanup.sh --apply` |
+| **Round 2 failed** | `factory/standards/review-loop.md#the-split` → `factory/scripts/split.sh <id> <slug>` — never `blocked/` |
+| **Finishing** | `factory/standards/definition-of-done.md` (read its 3 gate rules) → `release.sh` → `cleanup.sh --apply` |
 | **Stopping for any reason** | `factory/templates/handoff.md` → update `board/HANDOFF.md` |
 | **Writing a document** | `factory/standards/index-first.md` + the matching `factory/templates/*.md` |
 | **Planning a feature** | `factory/skills/plan-feature/SKILL.md` |
@@ -29,8 +30,11 @@ Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
 3. **Load only your card's `Files to load`.** Context budget is a real budget.
 4. **Every document opens with a priority-sorted INDEX**, and stays ≤300 lines.
 5. **No claim without a source URL**, or it is tagged `UNVERIFIED`.
-6. **Max 2 review rounds.** Fix only Critical/High; Medium/Low become new cards;
-   a round-2 failure goes to `blocked/` and to Amit. There is no round 3.
+6. **Max 2 review rounds per card, and a review never parks work.** Fix only
+   Critical/High; Medium/Low become new cards; a Critical/High surviving round 2
+   **splits** into its own card with a fresh loop (`split.sh`), and at the
+   decomposition limit is accepted and recorded. `blocked/` is for external
+   dependencies only.
 7. **Clean up before you stop:** branch, worktree, claim, temp files, handoff log.
 
 ## Repos

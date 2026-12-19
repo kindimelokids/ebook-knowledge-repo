@@ -22,8 +22,9 @@ branch:
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
-5. [Review](#review)
-6. [Handoff log](#handoff-log)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -47,6 +48,13 @@ branch:
 ## Out of scope
 
 - Changing where skills are authored.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
 
 ## Review
 

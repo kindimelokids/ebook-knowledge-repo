@@ -74,9 +74,18 @@ A **fresh** reviewer, who did not grade round 1, grades the fixed output.
 - Grade the output **as it now stands**, against the same contract.
 - Round 1's findings are an input, not a checklist to re-litigate; the author may
   have disagreed with one and said so in the card. Judge the artifact.
-- Any surviving Critical/High → the card goes to `blocked/` and escalates to Amit.
-  **There is no round 3**, so do not soften a real Critical to avoid blocking, and
-  do not inflate a Medium to force one.
+- **Verify each claimed fix against the file, never against the record of it.** The
+  card's fix table says what the author changed; it is a map to look in the right
+  place, not evidence. A fix recorded but never applied has already passed a review
+  in this factory by being believed.
+- Any surviving Critical/High → the card **splits**: the finding becomes its own
+  narrower card with a fresh pair of rounds, and this card closes with the scope
+  that passed. It is **not** parked, and nobody waits on a human.
+
+Because a FAIL no longer blocks anything, there is no reason to soften a real
+Critical — the cost of reporting it is one new card, not a stalled phase. Equally,
+there is no reason to inflate a Medium: that spawns a card for something that did
+not need one. Grade it as you see it.
 
 ## Reviewer failure modes
 

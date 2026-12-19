@@ -1,40 +1,81 @@
-# Standard: Review Loop (max 2 rounds)
+# Standard: Review Loop (bounded rounds, never parked)
 
 ## INDEX
 1. [The loop](#the-loop) — the only sequence
-2. [Reviewer constraints](#reviewer-constraints) — independence rules
-3. [The verdict](#the-verdict) — required output shape
-4. [What the author may fix](#what-the-author-may-fix)
-5. [Escalation](#escalation) — what blocked actually means
-6. [Follow-up cards](#follow-up-cards)
+2. [Why failure splits instead of blocking](#why-failure-splits-instead-of-blocking) — read before changing anything here
+3. [Pre-flight](#pre-flight) — what the author does before asking for a review
+4. [Reviewer constraints](#reviewer-constraints) — independence rules
+5. [The verdict](#the-verdict) — required output shape
+6. [What the author may fix](#what-the-author-may-fix) — and the evidence required
+7. [The split](#the-split) — what happens when round 2 fails
+8. [Depth guard](#depth-guard) — what happens when decomposition runs out
+9. [Disagreeing with a finding](#disagreeing-with-a-finding)
+10. [Follow-up cards](#follow-up-cards)
 
-Source of truth: KICKOFF.md section 5. This file is the operational form of it.
+Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's
+decision of 2026-12-19. Rounds are still capped at two **per card**; what changed
+is where a failure goes.
 
 ## The loop
 
-1. **Round 1.** An independent reviewer grades the output. Every finding is
-   tagged Critical / High / Medium / Low per [severity-rubric.md](severity-rubric.md).
-2. **Fix.** In the same session, the author fixes **only Critical and High**.
-   The author records what was fixed in the card's handoff log.
-3. **Round 2.** A **fresh** reviewer — not the round-1 reviewer — grades again.
-   - No Critical or High → **PASS**. Card goes to `done/`.
-   - Any Critical or High remains → card goes to `blocked/`, escalated to Amit.
-     **There is no round 3.**
-4. Medium and Low findings from either round become new cards in `todo/`.
-   They are never fixed inside the loop.
+1. **Pre-flight.** The author runs the reviewer's own checklist against the output
+   and records the result on the card. `release.sh <id> review` refuses without it.
+2. **Round 1.** An independent reviewer grades the output. Every finding is tagged
+   Critical / High / Medium / Low per [severity-rubric.md](severity-rubric.md).
+3. **Fix.** The author fixes **only Critical and High**, and records per finding:
+   the reproduction before, the change, and the verification after.
+4. **Round 2.** A **fresh** reviewer — not round 1's — grades the output again, and
+   checks each claimed fix **against the file**, not against the record of it.
+   - No Critical or High → **PASS**. The card goes to `done/`.
+   - Any Critical or High remains → the card **splits**. It does not block.
+5. Medium and Low findings from either round become new cards in `todo/`, never
+   fixed inside the loop.
+
+There is no round 3 on a card. A third attempt happens on a *new, narrower card*
+with its own fresh pair of rounds.
+
+## Why failure splits instead of blocking
+
+The two-round cap exists to stop a review becoming an unbounded negotiation. The
+cap needs somewhere for a persistent failure to go. Parking the card in `blocked/`
+was that place, and it was wrong in practice: it stopped the 90% of the card that
+had passed, it made a review failure look like an external dependency, and it
+required a human for something the factory can decompose by itself.
+
+So a surviving Critical/High now becomes **its own card**: narrower, with the
+finding verbatim, a reproduction, and a fresh loop. The parent closes with the
+scope that passed. Work keeps moving, the cap holds, and the finding is not lost —
+it is now the whole subject of a card instead of a footnote on one.
+
+**A review outcome never puts a card in `blocked/`.** If you are reaching for
+`blocked/` because a review failed, you want [the split](#the-split).
+
+## Pre-flight
+
+Before releasing to `review/`, the author:
+
+- [ ] opens the reviewer agent file named on the card and walks **its** checklist
+      against the output;
+- [ ] fixes anything that checklist catches;
+- [ ] records on the card: `Pre-flight: <date>, checked against <reviewer>, <n> items fixed`.
+
+This is not a self-review and does not substitute for one. It exists so a review
+round is never spent on something the author could have caught by reading the
+grading criteria — a round is expensive and there are only two.
 
 ## Reviewer constraints
 
 A reviewer:
 
-- sees **the output and the spec/card it was written against**, and nothing else;
+- sees **the output and the card/spec it was written against**, and nothing else;
 - never sees the author's reasoning, drafts, chat, or intermediate notes;
 - never edits any file — review agents have read-only tool sets;
 - does not propose an implementation, only names the defect and its consequence;
 - grades round 1 or round 2 of a given card, never both.
 
 If a reviewer cannot evaluate the output because a required input is missing
-(no spec, no acceptance criteria), the verdict is **BLOCKED**, not FAIL.
+(no card, no acceptance criteria), the verdict is **BLOCKED**, not FAIL — that is
+a verdict value, and it means "I cannot grade this", not "park the card".
 
 ## The verdict
 
@@ -47,35 +88,98 @@ VERDICT: FAIL
 |---|----------|-----------|---------|------------------|
 | 1 | Critical | specs/SPEC.md:88 | Page-count guarantee has no tolerance band | Renderer cannot satisfy "exactly N pages"; every book fails validation |
 
-Notes: <= 5 lines. Scope reviewed, and anything you could not check.
+Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you could not check.
 ```
 
 - **PASS** = zero Critical and zero High. Mediums and Lows may still be listed.
 - **FAIL** = one or more Critical/High.
 - **BLOCKED** = cannot grade; say exactly what is missing.
 
+The literal string `VERDICT: PASS` is what `release.sh` greps for before allowing
+`done/`. Paste the verdict block onto the card.
+
 ## What the author may fix
 
-Only findings tagged Critical or High, and only what the finding names. An author
-who disagrees with a finding does not silently ignore it: they reply in the card
-with the reason, and the round-2 reviewer judges the output as it stands.
+Only findings tagged Critical or High, and only what the finding names.
 
-Using the fix step to refactor, rename, or extend scope invalidates the review —
-round 2 is then grading something round 1 never saw.
+For each one, record on the card, before round 2:
 
-## Escalation
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | the command/input that showed it | what was changed | the command/output showing it gone |
 
-`blocked/` is a real stop, not a parking lot. The card must state:
+**Reproduce before fixing and verify after.** A fix recorded but never applied has
+already happened once in this factory and survived a review round by being
+believed. Round 2 checks the file, not this table — but the table is what lets a
+round-2 reviewer find the fix quickly.
 
-- the surviving Critical/High findings, verbatim;
-- what the author tried;
-- the specific decision Amit must make to unblock it.
+Using the fix step to refactor, rename, or extend scope invalidates the review:
+round 2 would be grading something round 1 never saw.
 
-The orchestrator does not reassign a blocked card to a new author to try again.
-That would be round 3 wearing a disguise.
+## The split
+
+When round 2 still shows Critical/High, run:
+
+```sh
+factory/scripts/split.sh <card-id> <slug-for-finding-1> [<slug-for-finding-2> ...]
+```
+
+It:
+
+1. refuses unless the card is in `review/` and carries a round-2 `VERDICT: FAIL`;
+2. creates one fix card per surviving finding, `<card-id>.f<n>-<slug>`, in `todo/`,
+   from `factory/templates/fix-card.md`, stamped with the parent id and the depth;
+3. writes the split outcome onto the parent and lists the children;
+4. closes the parent to `done/` — the scope that passed is finished, and the
+   surviving findings are no longer in its scope.
+
+Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
+round of the parent. The author fills in the finding verbatim, its reproduction,
+and acceptance criteria that are satisfied only when the finding is gone.
+
+A split is a normal outcome, not a failure of the session. It is the factory
+narrowing a problem it did not solve in one pass.
+
+## Depth guard
+
+A fix card carries `depth`. Decomposition stops at **depth 2**: three bounded
+loops on progressively narrower statements of one problem means further splitting
+will not help.
+
+At that point the work still does **not** park. `split.sh --accept <card-id>`:
+
+1. closes the card to `done/` with an `ACCEPTED LIMITATION` record naming the
+   surviving finding verbatim, its severity, and what it costs to live with;
+2. files a `risk-<nnn>-<slug>` card in `todo/` carrying the finding, so it stays
+   visible and claimable whenever someone wants to take another run at it;
+3. appends it to `board/HANDOFF.md` under Known gaps, so every future session
+   reads it when it orients;
+4. flags it for the owner — as information, not as a gate. **Nothing waits.**
+
+An accepted limitation is a deliberate, recorded decision to proceed with a known
+defect. It is not the finding being dismissed: it keeps its severity, it keeps its
+reproduction, and it is listed where nobody can miss it. The next session may pick
+up the `risk-` card at any time.
+
+**No review outcome, at any depth, puts a card in `blocked/`.** That column is
+only for a dependency outside the factory's reach — credentials that do not exist
+yet, a vendor decision, an owner choice that genuinely has no default. Even then,
+prefer proceeding under a stated assumption and recording it.
+
+## Disagreeing with a finding
+
+An author who believes a finding is wrong does not silently ignore it. They record
+the disagreement on the card with evidence, and round 2 judges the artifact as it
+stands.
+
+If round 2 upholds a disputed finding, it still splits. The fix card's **first**
+acceptance criterion is then "determine whether the finding is real, with
+evidence" — a legitimate outcome of which is "it was not; here is why", closing
+the card without a code change. Disagreement is resolved by investigation on its
+own card, never by a standoff that parks the work.
 
 ## Follow-up cards
 
-One card per Medium/Low finding, or one card per coherent cluster. Each follow-up
-card cites the review it came from (`Source: review of <card-id> round <n>`), so
-the trail from finding to fix survives.
+One card per Medium/Low finding, or one per coherent cluster. Each cites the
+review it came from (`Source: review of <card-id> round <n>`), so the trail from
+finding to fix survives.

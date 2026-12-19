@@ -6,7 +6,9 @@
 #   in-progress -> review       author work complete, awaiting a reviewer
 #   review      -> in-progress  round-1 FAIL; author fixes Critical/High
 #   review      -> done         review PASS recorded on the card
-#   in-progress|review -> blocked   needs Amit; reason required
+#   in-progress|review -> blocked   EXTERNAL dependency only (--external); never a
+#                               review outcome — a failed round 2 splits instead,
+#                               see split.sh and standards/review-loop.md
 #   blocked     -> todo         the blocker is resolved; reason required; any session
 #   in-progress|review -> todo  abandoned cleanly; claim dropped
 
@@ -14,11 +16,12 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 [ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--force-stale]"
 ID="$1"; DEST="$2"; shift 2
-NOTE=""; FORCE_STALE=0
+NOTE=""; FORCE_STALE=0; EXTERNAL=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    -m) NOTE="${2:-}"; shift 2 ;;
+    -m) [ $# -ge 2 ] || die "-m needs a note: -m \"why\""; NOTE="$2"; shift 2 ;;
     --force-stale) FORCE_STALE=1; shift ;;
+    --external) EXTERNAL=1; shift ;;
     *) die "unknown argument: $1" ;;
   esac
 done
@@ -67,13 +70,47 @@ if [ "$col" != "blocked" ] && [ "$owner" != "$SESSION" ]; then
 fi
 
 # A card may only reach done/ from review/, with a recorded PASS.
+# done/ is reached by passing review, or by a recorded split / accepted
+# limitation — both of which are closures, not failures left hanging.
 if [ "$DEST" = "done" ]; then
   [ "$col" = "review" ] || die "card '$ID' must pass through review/ before done/ (it is in $col/)"
-  grep -q 'VERDICT: PASS' "$src" \
-    || die "card '$ID' has no recorded 'VERDICT: PASS'; see standards/review-loop.md"
+  if ! grep -q 'VERDICT: PASS' "$src" \
+     && ! grep -q 'round 2 outcome: SPLIT' "$src" \
+     && ! grep -q 'round 2 outcome: ACCEPTED LIMITATION' "$src"; then
+    die "card '$ID' has no recorded 'VERDICT: PASS', and no split or accepted
+  limitation. If round 2 failed, run:
+    factory/scripts/split.sh $ID <slug-per-surviving-finding>
+  See factory/standards/review-loop.md"
+  fi
 fi
-if [ "$DEST" = "blocked" ] && [ -z "$NOTE" ]; then
-  die "blocked/ requires a reason: release.sh $ID blocked -m 'surviving Critical: ...'"
+# blocked/ is for dependencies outside the factory's reach, never for a review
+# result. A round-2 failure splits into narrower cards (split.sh) or, at the
+# decomposition limit, is accepted and recorded. Work never parks on a review.
+if [ "$DEST" = "blocked" ]; then
+  [ -n "$NOTE" ] || die "blocked/ requires a reason: release.sh $ID blocked --external -m 'waiting on <what>'"
+  if [ "$EXTERNAL" -ne 1 ]; then
+    die "blocked/ is only for an EXTERNAL dependency, and needs --external.
+  If a review failed, do NOT park the card:
+    factory/scripts/split.sh $ID <slug-per-surviving-finding>
+  At the decomposition limit, accept and proceed instead:
+    factory/scripts/split.sh --accept $ID <slug>
+  See factory/standards/review-loop.md#the-split"
+  fi
+  case "$NOTE" in
+    *review*|*round*|*Critical*|*High*|*finding*)
+      die "that reason reads like a review outcome, which never parks a card.
+  Use split.sh instead — see factory/standards/review-loop.md#the-split" ;;
+  esac
+fi
+
+# A review round is expensive and there are only two per card, so it is never
+# spent on something the reviewer's own checklist would have caught.
+if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
+  grep -qE '^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*Checked against|^Pre-flight:' "$src" \
+    || die "card '$ID' has no completed pre-flight.
+  Walk the checklist in the reviewer agent file this card names, fix what it
+  catches, then tick the card's Pre-flight item. See
+  factory/standards/review-loop.md#pre-flight"
 fi
 
 dst="$BOARD/$DEST/$ID.md"

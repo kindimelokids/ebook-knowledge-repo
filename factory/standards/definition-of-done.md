@@ -25,15 +25,27 @@ Apply the gate for **the kind of card**, not merely the kind of artifact. One
 artifact type is often produced by several card kinds, and a gate written for only
 one of them is unsatisfiable for the rest.
 
-> **The gate rule.** A gate may never require an artifact that is produced by a
-> card which depends on the gated card. Such a gate is circular: the card cannot
-> pass until the later card runs, and the later card cannot start until this one
-> passes. When a gate needs something a *different* card produces, either that
-> card is a dependency of this one, or the requirement belongs to that card's
+> **Rule 1 — no circular gate.** A gate may never require an artifact that is
+> produced by a card which depends on the gated card. Such a gate is circular: the
+> card cannot pass until the later card runs, and the later card cannot start until
+> this one passes. When a gate needs something a *different* card produces, either
+> that card is a dependency of this one, or the requirement belongs to that card's
 > gate, not this one's.
 
-A gate that cannot be satisfied by a legitimate card of that kind is a defect in
-the gate, not in the card. Say so at review and raise it; do not quietly violate it.
+> **Rule 2 — a gate applies only to what the card produced.** An item that asks
+> about an artifact this card did not produce is **not applicable**, and its
+> absence is not a finding. Mark it `n/a` and say why.
+
+> **Rule 3 — a card producing several kinds satisfies several gates.** Each gate
+> applies to the part it governs, and only that part. A research card that writes a
+> domain file *and* adds rows to an index meets the domain gate for its claims and
+> the index gate for its rows; neither gate judges the other's part.
+
+Together these mean the gate list below never has to enumerate every card shape
+that exists. If a gate seems unsatisfiable for a legitimate card, apply rule 2
+before concluding the card is wrong — and if the gate genuinely demands something
+no card of that kind can produce, that is a defect in the gate. Raise it at
+review; do not quietly violate it.
 
 **Research — a domain card** (one sourced domain file)
 - [ ] Every claim carries a source URL and a retrieval date, or is tagged `UNVERIFIED`.
@@ -67,11 +79,22 @@ would deadlock the phase — see the gate rule above.
 - [ ] No implementation choices leak into the spec (those belong in ADRs).
 - [ ] No `TBD`: open questions were asked with `AskUserQuestion` and answered.
 
-**Design**
+**Design — an app screen card** (mockups of interactive surfaces)
 - [ ] Every required user action has a path on some screen.
 - [ ] Empty, loading, in-progress, recoverable error, fatal error, and success states are specified for each screen.
 - [ ] Colours, type, and spacing come from named tokens, not ad-hoc values.
-- [ ] Any rendered artifact (a themed document) was produced and the **output** inspected, not just the markup.
+- [ ] Mockups are self-contained: no external fonts, scripts, or CDNs.
+
+**Design — a themed document card** (sample rendered documents per document type)
+- [ ] The artifact was **rendered** and the output inspected, not just the markup.
+- [ ] Every section the document type's template requires is present, in order, and non-empty.
+- [ ] Consistency holds across the whole artifact — type, spacing, headers, margins — not only the first page.
+- [ ] Any page the content requires by law or policy (a disclaimer) is present, checked by content.
+- [ ] Colours, type, and spacing come from named tokens, not ad-hoc values.
+- [ ] The rendered sample is committed as evidence.
+
+A themed-document card produces no screens. By rule 2, the screen-card items above
+do not apply to it.
 
 **Architecture — an ADR card** (one decision)
 - [ ] One decision, stated as an implementable statement.
@@ -80,15 +103,28 @@ would deadlock the phase — see the gate rule above.
 - [ ] Risky assumptions have a prototype, or are listed as open risks.
 - [ ] No accepted ADR is silently contradicted.
 
-An ADR card is gated on the module map only if the module map already exists and
-is a dependency of this card. Where boundaries follow from the decision, the map
-is updated by the card that writes it — not a precondition for this one.
+An ADR card is **never** gated on the module map. If the decision changes a
+boundary and this card also updates the map, the module-map gate below applies to
+that part as well, by rule 3 — otherwise the map update is a follow-up card.
 
-**Architecture — a module map, schema, or cost model card**
+**Architecture — a module map card**
 - [ ] Each module has one responsibility sentence and one public interface.
 - [ ] Boundary test: one user-visible behaviour change touches one module.
 - [ ] No vendor SDK type appears in a core module's public interface.
-- [ ] A cost model shows the arithmetic and the measured inputs, per tier.
+- [ ] Every module an accepted ADR requires is present.
+
+**Architecture — a schema card**
+- [ ] Every field has a type, and required versus optional is explicit.
+- [ ] The schema validates against at least one realistic fixture, committed.
+- [ ] Versioning is stated: what a consumer may rely on, and what may change.
+
+**Architecture — a cost model card**
+- [ ] The arithmetic is shown, per tier, from named inputs to the final figure.
+- [ ] Every input is **measured**, with the measurement committed — or tagged `UNVERIFIED` with what would settle it.
+- [ ] The currency and any conversion assumption is stated with its source and date.
+
+A cost model produces no modules and a schema produces no responsibilities. By
+rule 2, the module-map items do not apply to either.
 
 **Plan**
 - [ ] A phase table: sequential phases → parallel-safe cards → agent → files to load.

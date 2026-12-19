@@ -42,11 +42,13 @@ running tests and inspecting output, and are told explicitly never to write with
 | `scripts/lib.sh` | shared helpers; sourced, never run |
 | `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit 2 = lost the race |
 | `scripts/release.sh` | moves a claimed card between columns (`done/` only from `review/`, with a recorded `VERDICT: PASS`) |
+| `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding and close the parent; `--accept` at the depth limit. **Review failure never parks a card.** |
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
 | `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
 
 Environment overrides: `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
-`FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`.
+`FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,
+`FACTORY_CLAIM_ATTEMPTS`, `FACTORY_MAX_SPLIT_DEPTH`.
 
 ## Reusing this factory for another product
 

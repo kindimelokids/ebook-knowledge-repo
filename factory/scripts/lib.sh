@@ -153,7 +153,8 @@ kr_reset_to() {
 # touched. If another session shares this checkout, this fails loudly rather
 # than sweeping that session's staged board move into our commit.
 # Note git reports a detected rename as its destination path only, so the index
-# is a SUBSET of the paths we pass, not an exact match.
+# is a SUBSET of the paths we pass, not an exact match. A passed path may be a
+# directory, which allows anything staged beneath it.
 kr_commit_paths() {
   local msg="$1"; shift
   local allowed=" " p rel extra=""
@@ -163,8 +164,13 @@ kr_commit_paths() {
   [ -n "$staged" ] || die "nothing staged to commit for: $msg"
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
-    case "$allowed" in *" $rel "*) ;; *) extra="$extra  $rel
-" ;; esac
+    local okpath=0 a
+    for a in $allowed; do
+      # exact match, or the staged path sits under an allowed directory
+      case "$rel" in "$a"|"$a"/*) okpath=1; break ;; esac
+    done
+    [ "$okpath" -eq 1 ] || extra="$extra  $rel
+"
   done <<EOF
 $staged
 EOF

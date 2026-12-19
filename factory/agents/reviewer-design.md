@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — what you grade
+3. [Checklist](#checklist) — **identify what the card produced first**: app screens / themed document
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -42,13 +42,29 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 
+**First, identify what the card produced.** An app-screen card and a
+themed-document card are graded differently; an item about an artifact the card did
+not produce is **not applicable** (`definition-of-done.md` rules 2 and 3).
+
+### App screen card
+
 - [ ] Every user action the spec requires has a path on some screen. Walk the list.
 - [ ] Each screen specifies empty, loading, in-progress, recoverable error, fatal error, success.
 - [ ] Colour, type, spacing, radius come from `tokens.md`; no ad-hoc values.
 - [ ] The directions are genuinely different ideas, not variations of one.
 - [ ] Mockups are self-contained — no external fonts, scripts, or CDNs.
-- [ ] Document themes were rendered and the **rendered output** was inspected, not just markup.
-- [ ] Consistency holds across the whole artifact, not just the first page.
+
+### Themed document card
+
+- [ ] The artifact was rendered and the **rendered output** inspected, not just markup. Open it.
+- [ ] Every section the document type's template requires is present, in order, non-empty.
+- [ ] Consistency holds across the whole artifact — type, spacing, headers, margins — not just page one.
+- [ ] Any page required by law or policy (a disclaimer) is present, checked **by content**.
+- [ ] Tokens, as above.
+- [ ] The rendered sample is committed as evidence.
+
+A themed-document card produces no screens: do not raise missing screen states
+against it.
 
 ## Critical by default
 
