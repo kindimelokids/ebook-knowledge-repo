@@ -71,7 +71,25 @@ Establish what existing AI ebook tools actually do, so the spec can state a diff
 ## Review
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | research/competitors.md:101 (C6.6), :27 | C6.6 says a reader self-assessment section was "not found on any page cited here". That is false. C6.1 cites https://www.inkfluenceai.com/workbook-generator, which says the AI builds study materials with "practice questions, and self-assessment exercises". It also lists "self-assessment tools" in its coaching worksheet pack. The `UNVERIFIED` tag covers absence from the product, not a wrong statement about the cited pages. | The spec lists "how much did you learn" (KICKOFF §6) as a feature rivals lack, and a page this file already cites disproves it. Not Critical only because p1-07 should catch it. |
+| 2 | High | research/competitors.md:67 | "No page read describes **how** a page count is met" is contradicted by MakePDFBook pages the file cites. The home page says "The number of words depends on the pages, text size and paper size you choose". The refund page says a short book is corrected, "for example, rebuild or extend the book". The sentence has no claim id or source, and card question 2 asks "How?" directly. | KICKOFF §3's method is words-per-page, then adjust. The spec would present it as something no rival describes, when MakePDFBook describes a similar approach. With no id, p1-07's claim-by-claim check would miss it. |
+| 3 | High | research/competitors.md:37-54, :136-144 | Question 1 asks for inputs, book types, exports, layout control and price **for each competitor**. Several cells are missing and not listed as open, which breaks AC4. No layout answer: Inkfluence, Youbooks, InkStantAI. No inputs: Inkfluence, Automateed, KDP Builder, InkStantAI. No book types: Designrr, InkStantAI, MakePDFBook. Some answers are on pages already cited: Youbooks' pricing page says it delivers "a cohesive draft, not a print layout", and InkStantAI's page lists business, self-help, children's and novel. | KICKOFF §10 names interior layout as "our differentiator". A spec writer cannot tell "no layout control" from "not checked" for three of the nine generators, so the claim cannot be made safely. |
+| 4 | High | research/competitors.md:26 | "Answers in brief" lists "crashes" as a user complaint and cites C9. No C9 claim mentions a crash. The nearest text I found is one Youbooks review saying the app "kept on glitching", which C9.3 records only as language-detection errors. | This table is marked "read this first", so the spec could cite rival crashes as a known weakness with no claim behind it. A check by claim id would not catch it. |
+| 5 | Medium | research/competitors.md:56-65, :23 | C3 omits KDP Builder's page-count choice. A page cited in C4.2 and C8.3 says "Choose age range and page count" and guides users to 24-32 pages for picture books and 48-64 for early readers. | A reader of C3 would conclude that only MakePDFBook lets the buyer choose a page count. |
+| 6 | Medium | research/competitors.md:92-101 | C6 does not cover all of KICKOFF §6. "Tips after each chapter", the back cover and versioned downloads are neither found, not found, nor open. The "fixed per-case template" item comes from KICKOFF §3 and §10, not §6. | Question 6 is only partly answered, so a spec writer may read silence on these features as "common" or "unique". |
+| 7 | Low | research/competitors.md:23 | The brief says MakePDFBook "refunds below 90%". C3.2 and the source say it corrects first where possible and refunds if it cannot. | The spec could overstate the rival's promise as an automatic refund. |
+| 8 | Low | research/competitors.md:133, :44 | Two figures conflict on their own source pages and this is not noted. Inkfluence's AppSumo page shows both 4.0 and 4.1. Youbooks' page gives its minimum as both 15K and 10,000 words. | p1-07 may mark either claim PARTIAL because of the source's own inconsistency. |
+
+Notes: Scope was competitors.md (domain gate) and its rows in research/INDEX.md (index gate). The INDEX rows pass. All 47 claims have stable ids in clusters of 3-7. Opened and supporting except as listed: makepdfbook.com (home, /refund, /english, /terms); inkfluenceai.com (children's book, workbook, pricing); aiwritebook.com (/en, /pricing); automateed.com (home, /pricing); kdpbuilder.com (children's book, workbook, /pricing); scrivibe.com (home, /docs, /buy-tokens); inkstantai.com; youbooks.com/pricing; designrr.io/pricing; AppSumo reviews; builtwritten.com. C5.1-C5.5 and C4.1-C4.4 hold up. Pages were read through a summarising fetch tool; AppSumo showed only 5 reviews per product. Not opened: zebralearn.com (C2.5), designrr.io home (part of C1.3). The other three C6.6 absences were not tested exhaustively.
+```
+
 - Round 2: pending
 
 ## Handoff log
