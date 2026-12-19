@@ -95,8 +95,10 @@ Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you
 - **FAIL** = one or more Critical/High.
 - **BLOCKED** = cannot grade; say exactly what is missing.
 
-The literal string `VERDICT: PASS` is what `release.sh` greps for before allowing
-`done/`. Paste the verdict block onto the card.
+Paste the verdict block onto the card. `release.sh` allows `done/` only when it
+finds the literal string `VERDICT: PASS`, or the split or accepted-limitation marker
+that `split.sh` writes. All three are listed in
+[definition-of-done.md](definition-of-done.md#the-three-closures).
 
 ## What the author may fix
 

@@ -5,7 +5,7 @@
 # Usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m "note"] [--force-stale]
 #   in-progress -> review       author work complete, awaiting a reviewer
 #   review      -> in-progress  round-1 FAIL; author fixes Critical/High
-#   review      -> done         review PASS recorded on the card
+#   review      -> done         PASS, split or accepted limitation recorded on the card
 #   in-progress|review -> blocked   EXTERNAL dependency only (--external); never a
 #                               review outcome — a failed round 2 splits instead,
 #                               see split.sh and standards/review-loop.md
@@ -73,7 +73,6 @@ if [ "$col" != "blocked" ] && [ "$owner" != "$SESSION" ]; then
   [ -n "$NOTE" ] || die "--force-stale requires a reason: -m 'why this claim is being broken'"
 fi
 
-# A card may only reach done/ from review/, with a recorded PASS.
 # done/ is reached by passing review, or by a recorded split / accepted
 # limitation — both of which are closures, not failures left hanging.
 if [ "$DEST" = "done" ]; then

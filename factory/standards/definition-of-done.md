@@ -2,22 +2,43 @@
 
 ## INDEX
 1. [Universal gate](#universal-gate) — applies to every card
-2. [Per-artifact gates](#per-artifact-gates) — by **card kind**, not just artifact type; read [the gate rule](#per-artifact-gates) first
-3. [Not done](#not-done) — common false positives
+2. [The three closures](#the-three-closures) — passed, split, accepted; what each must leave behind
+3. [Per-artifact gates](#per-artifact-gates) — by **card kind**, not just artifact type; read [the gate rule](#per-artifact-gates) first
+4. [Not done](#not-done) — common false positives
 
 A card may only move to `done/` when the universal gate **and** its artifact gate
-are both fully satisfied. Partial satisfaction is `review/` or `blocked/`, never `done/`.
+are both fully satisfied. Until then it stays in the column it is in. The only
+allowance is for [a finding that survived round 2](#the-three-closures).
 
 ## Universal gate
 
 - [ ] The card's **acceptance criteria** are each satisfied, checked off in the card.
 - [ ] The output is **committed and pushed** — in both repos, if both changed.
-- [ ] Review loop completed with a **PASS** ([review-loop.md](review-loop.md)).
+- [ ] The review loop ended in one of [the three closures](#the-three-closures), and
+      the card carries that closure's marker.
 - [ ] Medium/Low findings filed as **new cards in `todo/`**.
 - [ ] **Cleanup** done: branch merged and deleted, worktree removed, temp files gone,
       claim released. (`factory/scripts/cleanup.sh`)
 - [ ] The card's **handoff log** records what was done and what the next session needs.
 - [ ] Any document created opens with a priority-sorted **INDEX** ([index-first.md](index-first.md)).
+
+## The three closures
+
+[review-loop.md](review-loop.md) decides which closure applies. `release.sh` checks
+only that a marker is present; the last column is yours to check.
+
+| Closure | When | Marker on the card, exactly | Before `done/`, also |
+|---|---|---|---|
+| Passed | A review found no Critical or High | `VERDICT: PASS` | — |
+| Split | A Critical/High survived round 2 | `round 2 outcome: SPLIT` | Each surviving finding has its own fix card, with the finding verbatim, its reproduction, and acceptance criteria filled in |
+| Accepted limitation | The same, at the [depth guard](review-loop.md#depth-guard) | `round 2 outcome: ACCEPTED LIMITATION` | Each surviving finding has its own `risk-` card, filled in, and is listed in `board/HANDOFF.md` under Known gaps |
+
+`split.sh` writes the last two markers. Never add one by hand to get a card closed.
+
+**Items a surviving finding breaks.** On a split or accepted closure, an acceptance
+criterion or gate item that fails *only* because of a surviving finding does not
+hold the card back. Leave it unticked and write the id of the card that now carries
+it beside it. Every other item in both gates applies to all three closures unchanged.
 
 ## Per-artifact gates
 

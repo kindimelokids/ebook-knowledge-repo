@@ -23,9 +23,10 @@ branch: card/p0f-19-universal-gate-vs-split
 3. [Acceptance criteria](#acceptance-criteria)
 4. [Files to load](#files-to-load)
 5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+6. [Evidence](#evidence) — AC2, AC3 and the AC4 item-by-item result
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -59,18 +60,18 @@ are both in `done/`, both closed on a recorded split, and neither carries a
 
 ## Acceptance criteria
 
-- [ ] AC1 — The universal gate states the three legitimate closures (PASS, split,
+- [x] AC1 — The universal gate states the three legitimate closures (PASS, split,
       accepted limitation) or points at `review-loop.md` as the authority, and no
       longer requires a PASS unconditionally.
-- [ ] AC2 — `release.sh`'s accepted markers and the standard's wording match
+- [x] AC2 — `release.sh`'s accepted markers and the standard's wording match
       exactly; verified by reading both, not by trusting this card.
-- [ ] AC3 — Both cards already in `done/` are legitimate under the corrected gate,
+- [x] AC3 — Both cards already in `done/` are legitimate under the corrected gate,
       or are named as grandfathered with the reason.
-- [ ] AC4 — **The class:** every other universal-gate item is checked against the
+- [x] AC4 — **The class:** every other universal-gate item is checked against the
       split and accepted-limitation paths. "Medium/Low findings filed as new cards"
       and "cleanup done" in particular — do they hold for a card that closed by
       splitting? State the result item by item.
-- [ ] AC5 — `claim-protocol.md`'s release table and `board/INDEX.md`'s rules agree
+- [x] AC5 — `claim-protocol.md`'s release table and `board/INDEX.md`'s rules agree
       with the corrected gate.
 
 ## Files to load
@@ -87,9 +88,43 @@ are both in `done/`, both closed on a recorded split, and neither carries a
 - Changing the split mechanism itself.
 - The per-artifact gates delivered by `p0h-02`.
 
+## Evidence
+
+**AC2 — markers.** `release.sh` greps for `VERDICT: PASS`, `round 2 outcome: SPLIT`
+and `round 2 outcome: ACCEPTED LIMITATION`. `split.sh` writes the last two. The
+table in `definition-of-done.md#the-three-closures` uses the same three strings.
+
+**AC3 — the two split-closed cards.** Both carry the split marker and name their fix
+cards, and neither needs a PASS. Two details are grandfathered, because both cards
+closed before this gate existed:
+
+- `p0-00-factory-build`: its marker and fix cards were made by hand, because
+  `split.sh` did not exist yet. The card says so.
+- `p0h-02-scope-research-dod-gate`: its AC4 is ticked although the surviving finding
+  is about AC4's record. Correcting that belongs to
+  `p0h-02-scope-research-dod-gate.f1-stale-ac4-record` (its AC3).
+
+**AC4 — every universal-gate item, on the split and accepted paths.**
+
+| Item | Holds? |
+|---|---|
+| Acceptance criteria satisfied | Not as written: the surviving finding may break one. Now left unticked, naming the card that carries it |
+| Committed and pushed | Yes, unchanged |
+| Review loop ended | Not as written: this was the contradiction. Fixed |
+| Medium/Low filed as new cards | Yes, and still the author's job: `split.sh` files only the surviving Critical/High |
+| Cleanup done | Yes for cards with no branch, which is every card so far. For a code card, "branch merged" means merging a known Critical/High: undecided, filed as `p0f-26`. When cleanup runs relative to `done/` is already `p0f-03` |
+| Handoff log | Yes: `split.sh` and `release.sh` both append to it |
+| Documents open with an INDEX | Yes, unchanged; the generated cards have one |
+
+The same contradiction was also in this standard's opening paragraph (incomplete
+cards could go to `blocked/`), `standards/INDEX.md` rule 4 ("then it escalates"),
+`factory/INDEX.md`, `review-loop.md#the-verdict` and two `release.sh` comments. All
+now agree.
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-19, 0 items fixed.
+      Feature, NFR, glossary and research-claim items are n/a: this is a process standard.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -105,3 +140,6 @@ are both in `done/`, both closed on a recorded split, and neither carries a
 - 2026-12-19 sess-p0h02: filed from the round-2 review of `p0h-02`, which
   attributed it to the review-loop change rather than to that card.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: gate now names three closures, and
+  says what happens to an item a surviving finding breaks. Filed `p0f-26` and
+  `p0f-27`. Next: independent review by `reviewer-spec`.

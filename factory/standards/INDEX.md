@@ -23,5 +23,5 @@ an uncommitted claim is worse than an imperfect document.
 1. **State lives in files, never in a session.** Any session can die; the next one resumes from disk.
 2. **No claim without a source.** Unsourced research is tagged `UNVERIFIED` or deleted.
 3. **Reviewers are independent.** They see the output and the spec. Never the author's reasoning.
-4. **Max 2 review rounds.** Then it escalates. No round 3, ever.
+4. **Max 2 review rounds.** A Critical/High that survives moves to its own card. No round 3, ever.
 5. **Clean up before you stop.** Branch, worktree, claim, temp files.

@@ -52,7 +52,8 @@ demands `--external` to enter it.
 - `release.sh ... done` refuses any card that is not in `review/` carrying either a
   recorded `VERDICT: PASS`, a `round 2 outcome: SPLIT`, or a
   `round 2 outcome: ACCEPTED LIMITATION`. There is no path from `in-progress/`
-  straight to `done/`.
+  straight to `done/`. What each closure must leave behind is in
+  `factory/standards/definition-of-done.md#the-three-closures`.
 - `release.sh ... review` refuses a card with no completed **pre-flight**.
 - `release.sh ... blocked` requires `--external` **and** a reason, and rejects a
   reason that reads like a review outcome. A failed review splits; it never parks.

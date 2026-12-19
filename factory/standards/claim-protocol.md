@@ -73,7 +73,7 @@ card may be unblocked by anyone, since the original session is long gone.
 | `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only | Findings recorded on the card |
 | `review` | `done` | Review passed | `VERDICT: PASS` recorded on the card **and** `definition-of-done.md` satisfied |
 | `in-progress` or `review` | `blocked` | **An external dependency only** — never a review outcome | `--external` **and** a reason naming the dependency |
-| `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | Written by `split.sh`; the surviving findings are now their own cards |
+| `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | `round 2 outcome: SPLIT` or `round 2 outcome: ACCEPTED LIMITATION` written on the card by `split.sh`, **and** [its closure](definition-of-done.md#the-three-closures) satisfied |
 | `in-progress` or `review` | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
 | `blocked` | `todo` | The external dependency cleared; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the original session is long gone |
 
