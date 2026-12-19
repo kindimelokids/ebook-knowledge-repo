@@ -3,7 +3,7 @@ id: p1-05-research-ai-cost
 title: Research the AI cost drivers for generating one book
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -79,3 +79,4 @@ Assemble the published per-unit prices and the token/image volume a book implies
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/ai-cost.md (7 clusters, 36 claims) from price pages. No AI model was called; every rupee figure is arithmetic. Next: independent review by `reviewer-research`.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. ai-cost.md ready for round 1
