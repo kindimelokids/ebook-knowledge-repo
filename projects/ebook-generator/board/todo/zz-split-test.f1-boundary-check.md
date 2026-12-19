@@ -9,7 +9,7 @@ depends_on: []
 repo: knowledge-repo
 severity: High
 parent: zz-split-test
-depth: 1
+depth: 2
 source: review of zz-split-test round 2, 2026-12-19
 created: 2026-12-19
 claimed_by:
@@ -68,7 +68,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
@@ -79,3 +79,11 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-19 sess-split-test: created by split.sh from zz-split-test round 2 (depth 1).
+
+## Review — round 2
+
+VERDICT: FAIL
+
+| # | Severity | Finding |
+|---|---|---|
+| 1 | High | still not checked |
