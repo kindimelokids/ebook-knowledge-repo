@@ -3,7 +3,7 @@ id: p0h-01-stable-session-identity
 title: Give a session a stable identity so a claim holder can release its own card
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -11,9 +11,9 @@ severity: High
 source: factory review round 2, 2026-12-19 (High finding 1)
 unblocks: p0-00-factory-build
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-p0h01
+claimed_at: 2026-12-19T22:18:29+0530
+branch: card/p0h-01-stable-session-identity
 ---
 
 # p0h-01 — Give a session a stable identity so a claim holder can release its own card
@@ -139,3 +139,4 @@ that silently looked fine.
 - 2026-12-19 phase-0-setup: filed under option A, after round 2 of the factory
   review failed on this finding. Fixed and reviewed as its own card so the
   two-round limit stays intact (no round 3 on `p0-00-factory-build`).
+- 2026-12-19 sess-p0h01: claimed.
