@@ -3,7 +3,7 @@ id: p1-03-research-pdf-rendering
 title: Research PDF rendering options under serverless constraints
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -79,3 +79,4 @@ Settle, with sources, how a multi-page designed PDF can be produced from structu
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/pdf-rendering.md (9 clusters, 56 claims), plus one laptop test of Chrome printing books of 1 to 400 pages. Nothing was run on Vercel: that is the first open question. Next: independent review by `reviewer-research`.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. pdf-rendering.md ready for round 1
