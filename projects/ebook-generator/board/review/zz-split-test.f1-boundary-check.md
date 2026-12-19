@@ -89,3 +89,16 @@ VERDICT: FAIL
 | 1 | High | still not checked |
 - 2026-12-19 sess-split-test: claimed.
 - 2026-12-19 sess-split-test: released to review/. round 1
+
+## Review — round 2 outcome: ACCEPTED LIMITATION
+
+VERDICT: FAIL (round 2) at decomposition depth 2. Further splitting was
+judged not to help, so the surviving finding was **accepted and recorded**
+rather than parked. This card is closed; the work proceeds.
+
+| Surviving finding | Recorded as |
+|---|---|
+| boundary-still-unchecked | `risk-*-boundary-still-unchecked` in `todo/` |
+
+See standards/review-loop.md#depth-guard. Nothing waits on this.
+- 2026-12-19 sess-split-test: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
