@@ -3,16 +3,16 @@ id: p0f-09-silent-exit-on-missing-flag-value
 title: Fail loudly when a script flag is given without its value
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Low
 source: factory review round 1, 2026-12-19 (findings 17)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-loop-redesign
+claimed_at: 2026-12-19T07:18:55+0530
+branch: card/p0f-09-silent-exit-on-missing-flag-value
 ---
 
 # p0f-09-silent-exit-on-missing-flag-value — Fail loudly when a script flag is given without its value
@@ -63,3 +63,4 @@ branch:
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
+- 2026-12-19 sess-loop-redesign: claimed.
