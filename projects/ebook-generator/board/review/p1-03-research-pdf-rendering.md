@@ -71,7 +71,32 @@ Settle, with sources, how a multi-page designed PDF can be produced from structu
 ## Review
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | pdf-rendering.md:151-152 | The note says "the 200-page photo book used more than Hobby's 2 GB", and that the 400-page book came close to Pro's 4 GB. The setup (lines 134-135) says the memory figure sums all Chrome processes, counts shared memory more than once and "overstates the true figure". An overstated 2.4 GB does not show that use exceeded 2 GB. The overstatement caveat is not repeated here. | A spec reads this as measured fact. It rules out 2 GB (Hobby, and the Pro default), or mandates 4 GB or chunked rendering, when the true peak may be under 2 GB. |
+| 2 | High | pdf-rendering.md:120 (lookup rule at 116) | The Chrome row of the question 4 table gives flat "Yes"/"No" answers resting on C7.2, C7.4 and C7.5, all `UNVERIFIED`. Neither the table nor its intro says so, although the brief and the C5 basis do. Precise breaks, page count, embedded fonts and image quality have no other cited support in that row. | A spec author using the table as the lookup takes "Precise breaks: Yes" and "Embedded fonts: Yes" as sourced. The only evidence is one unrepeated laptop test, and specs may cite only verified claims. |
+| 3 | High | pdf-rendering.md:124 | react-pdf "Embedded fonts: Yes (C6.7)" is not supported. C6.7 says only that fonts must be TTF or WOFF. The extract of the cited fonts page gives formats and sources and says nothing about fonts being embedded in the output PDF. | react-pdf passes an embedded-font print requirement (Pothi asks for this, `book-design C6.6`) on evidence that does not address it. By the table's own rule the cell should read "Not checked". |
+| 4 | High | pdf-rendering.md:29 and :172 | Vercel Queues is in beta, and the file never says so. The cited page states "Vercel Queues are available in Beta on all plans". The brief lists "workflows, queues and always-on workers (beta)", which marks only the workers. The file labels its other Vercel betas. | An architecture decision picks Queues as the job backbone believing it is generally available. C9.4 is true as worded, so `p1-07` could confirm it and miss the omission. |
+| 5 | Medium | pdf-rendering.md:26, 86-100, 182-189 | Question 3 is only partly answered. The cost range covers seven options, but the brief puts it beside "five hosted services and six engines" without saying which are priced. Self-run Prince, WeasyPrint, Typst and react-pdf have no cost per 1000 pages. The open questions cover speed for the last three, not cost, and do not cover Prince. The card's "print API" option is never mentioned. | A reader takes $0.01-$1.71 as the range for every option listed, and nobody picks up the missing costs because they are not listed as open. |
+| 6 | Medium | pdf-rendering.md:122 | Prince "Embedded fonts: Not checked" is wrong under the table's definition ("no page read for this file settles it"). The page cited for C6.5, `/doc/prince-output/`, says "Prince embeds fonts in its PDF output". It also covers image resolution. | Prince and DocRaptor look unproven on a print requirement that an already cited page settles. |
+| 7 | Medium | pdf-rendering.md:110 | C6.3 says Vivliostyle converts to CMYK "with stated limits" but does not name the main one: raster images (JPEG, PNG) are not converted and must be supplied as CMYK. | For a photo book, a reader assumes this step solves Chrome's RGB output, but every photo stays RGB. |
+| 8 | Low | pdf-rendering.md:99 | C5.6 uses Cloud Run's instance-based/jobs rates ($0.000018 and $0.000002) without saying so. Request-based rates are $0.000024 and $0.0000025, which gives about $0.006, not $0.004. | A request-driven render service is under-priced by about a quarter. The amount is trivial. |
+| 9 | Low | pdf-rendering.md:96 | C5.3 prices Api2Pdf at the base rate, which gives 2 GB per request (C3.6). It does not note that the test book's 2.4 GB (overstated) might need the dearer XL size. | The $0.49 could be low if the book does not fit. |
+| 10 | Low | pdf-rendering.md:46, 170 | Two conditions are missing. The 20 MiB request beta needs the 4 GB setting, so Pro or Enterprise. The 25,000-event cap applies to the default Node.js runtime; QuickJS with snapshotting has no cap. | A Hobby design assumes 20 MiB uploads, or a workflow is split when it did not need to be. |
+
+Notes:
+- Opened: every URL cited in C1-C6, C8 and C9. The main Vercel docs pages came back as full text. The Vercel terms page and nearly all non-Vercel pages came back as model extracts. Apart from the findings above, I found no contradiction in C1, C2.1-C2.7, the C3 prices, C6.1-C6.7, C8 or C9.
+- Arithmetic: I redid every C5 row from its stated basis and all match. Only the rate choice in #8 and the size assumption in #9 are in question.
+- Structure: 9 clusters of 5-7 claims, 56 in total, and 198 lines, matching `INDEX.md`. I found no recommendations. Questions 1, 2, 5 and 6 are answered or listed as open. Question 4 is answered subject to #2, #3 and #6; question 3 is #5.
+- Could not check: C7 (laptop test; its rows are honestly tagged, and the problems are in how lines 120 and 151 use it), anything on a real Vercel deployment, and the line 127 statement that PDFShift's pages do not name its engine.
+- Severity judgement: #1 is the clearest High. #4 is the closest call between High and Medium; I chose High because the brief's wording misleads and claim-by-claim verification would probably miss it.
+```
+
 - Round 2: pending
 
 ## Handoff log
