@@ -3,7 +3,7 @@ id: zz-split-test.f1-boundary-check
 title: Fix surviving finding — boundary-check
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ VERDICT: FAIL
 |---|---|---|
 | 1 | High | still not checked |
 - 2026-12-19 sess-split-test: claimed.
+- 2026-12-19 sess-split-test: released to review/. round 1
