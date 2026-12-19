@@ -227,3 +227,16 @@ all eight sit in `todo/`.
   leaving them would have made the standard and its reviewers disagree.
 - 2026-12-19 sess-p0h02: claimed.
 - 2026-12-19 sess-p0h02: released to review/. gates split by card kind; AC4 sweep found 3 further instances, all fixed
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| stale-ac4-record | `p0h-02-scope-research-dod-gate.f1-stale-ac4-record` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-19 sess-p0h02: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
