@@ -3,7 +3,7 @@ id: p1-03-research-pdf-rendering
 title: Research PDF rendering options under serverless constraints
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -142,3 +142,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing four High findings
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed the four High findings from round 1; the rest are in p1-11. Next: round 2 by a fresh `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. round 1 High findings fixed; ready for round 2
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
