@@ -3,7 +3,7 @@ id: p1-06-research-payments-india
 title: Research payment providers for India plus international
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -80,3 +80,4 @@ KICKOFF §9 risk 5: find out, with sources, which provider can take money from I
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/payments-india.md (50 claims, C1–C8) and its INDEX rows. Next: round 1 by `reviewer-research`. Next: independent review by `reviewer-research`.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. ready for round 1
