@@ -90,6 +90,23 @@ VERDICT: FAIL
 Notes: Scope was competitors.md (domain gate) and its rows in research/INDEX.md (index gate). The INDEX rows pass. All 47 claims have stable ids in clusters of 3-7. Opened and supporting except as listed: makepdfbook.com (home, /refund, /english, /terms); inkfluenceai.com (children's book, workbook, pricing); aiwritebook.com (/en, /pricing); automateed.com (home, /pricing); kdpbuilder.com (children's book, workbook, /pricing); scrivibe.com (home, /docs, /buy-tokens); inkstantai.com; youbooks.com/pricing; designrr.io/pricing; AppSumo reviews; builtwritten.com. C5.1-C5.5 and C4.1-C4.4 hold up. Pages were read through a summarising fetch tool; AppSumo showed only 5 reviews per product. Not opened: zebralearn.com (C2.5), designrr.io home (part of C1.3). The other three C6.6 absences were not tested exhaustively.
 ```
 
+### Round 1 fixes
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: searched the cited Inkfluence workbook page for "self-assess", 3 passages | Removed from C6.6; added C6.7 | Searched every page the file cites for the remaining C6.6 items |
+| 2 | Yes: both quoted MakePDFBook passages are on the pages | Uncited sentence removed; added C3.7; brief row 2 says how | Text compared with the two pages |
+| 3 | Yes: the cells were empty | Added C1.7, C10 (7 claims) and a table giving the claim for each tool and question | Every cell names a claim or says "none" or "not seen" |
+| 4 | Yes: no C9 claim says "crash", nor do the AppSumo pages cited | Brief row 5 now says only what C9.3 says | Searched the three AppSumo pages for "crash": 0 |
+
+**Two more errors of the same kind as finding 1, found by the author during that search
+and not by the reviewer.** C6.6 also said no page shows uploaded images being restyled;
+Inkfluence does this for characters (added C4.6, narrowed C6.6). The closing note of C4 said
+no page covers non-fiction; AIWriteBook has such an option (added C4.5, brief row 3).
+
+Findings 5 to 8 (Medium, Low) are left for a follow-up card, as the loop requires.
+KDP Builder's page-count input appears in C10.5 only because finding 3 asked for inputs.
+
 - Round 2: pending
 
 ## Handoff log

@@ -5,7 +5,7 @@
 
 | # | File | Read it when | Clusters | Lines |
 |---|---|---|---|---|
-| 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C9 | 153 |
+| 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C10 | 185 |
 
 ## Cluster map
 
@@ -13,7 +13,7 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 
 | File | Cluster | Covers |
 |---|---|---|
-| competitors | C1, C2 | What each tool accepts, makes and exports |
+| competitors | C1, C2, C10 | What each tool accepts, makes and exports, and how far its layout can be changed |
 | competitors | C3 | Page-count promises |
 | competitors | C4 | Image style consistency |
 | competitors | C5 | Tools and prices aimed at India |
