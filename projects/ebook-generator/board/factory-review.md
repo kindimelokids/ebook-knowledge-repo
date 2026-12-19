@@ -128,5 +128,18 @@ the card goes to `blocked/` and to Amit, and there is no round 3. Card
 `blocked/` through the real scripts — so the escalation itself is an audit trail,
 not an assertion.
 
-The decision Amit must make, and the two findings verbatim, are in
+The two findings verbatim, and how the card closes, are in
 `board/blocked/p0-00-factory-build.md`.
+
+**Resolved 2026-12-19: Amit chose option A** — each surviving finding is fixed
+under its own card with its own independent review, so the two-round limit on
+`p0-00-factory-build` stands and that card is not re-graded.
+
+| Finding | Fix card | Reviewer |
+|---|---|---|
+| H1 — session identity changes per invocation | `p0h-01-stable-session-identity` | `reviewer-code` |
+| H2 — Research DoD gate unscoped; Phase 1 deadlocks on its first card | `p0h-02-scope-research-dod-gate` | `reviewer-spec` |
+
+`p0h-02` carries an extra criterion the original finding did not ask for: every
+*other* per-artifact gate in `definition-of-done.md` must be checked for the same
+circular dependency. The instance was found twice; the class has never been swept.

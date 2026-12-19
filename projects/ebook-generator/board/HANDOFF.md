@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Phase 0 is built and blocked.** The whole factory exists and works — 7
+**Phase 0 is built, blocked, and the unblocking work is carded.** The whole factory exists and works — 7
 standards, 7 templates, 6 skills, 18 agents, 5 scripts, the board, the app-repo
 wiring, and 8 Phase 1 research cards. The dry run passed: two independent
 sessions racing on one remote claimed, finished and cleaned up without conflict,
@@ -25,23 +25,30 @@ The independent review then ran under KICKOFF §5. **Round 1 FAILED** (1 Critica
 5 High) — the Critical would have made every card copied from the task-card
 template permanently unclaimable. All six were fixed and verified by test.
 **Round 2 FAILED** with 2 High surviving, so per the rule there is no round 3:
-card `p0-00-factory-build` is in `blocked/` and this needs Amit. Phase 1 must not
-start, because one of the two findings deadlocks its first card.
+card `p0-00-factory-build` is in `blocked/`. Amit chose **option A** — the two
+findings are fixed under their own cards, `p0h-01` and `p0h-02`, each with its own
+independent review. Phase 1 must not start until `p0h-02` is done, because H2
+deadlocks its first card.
 
 ## Next action
 
-1. **Amit decides how the two surviving High findings get fixed.** They are stated
-   verbatim, with reproductions, in `board/blocked/p0-00-factory-build.md`
-   under "What Amit must decide". Recommended: **option A** — authorise two new
-   cards, each fixed and reviewed on its own, so the two-round rule stays intact.
-2. Nothing else should start first. `p1-01` is claimable but its reviewer cannot
-   pass it while H2 stands.
+**Amit chose option A on 2026-12-19.** The two surviving High findings are now
+cards, each to be fixed and independently reviewed on its own:
+
+1. Claim **`p0h-02-scope-research-dod-gate`** first — it is what blocks Phase 1.
+2. Claim **`p0h-01-stable-session-identity`** — it is what blocks every session
+   from releasing its own card. Independent of `p0h-02`: different files,
+   different reviewer, no shared module, so a second session may take it
+   concurrently.
+
+Then `p0-00-factory-build` leaves `blocked/` (it now `depends_on` both) and gets
+its scoped closing review. Phase 1 does not start before `p0h-02` is done.
 
 ## Board snapshot
 
 | Column | Count | Cards |
 |---|---|---|
-| todo | 25 | `p1-01`…`p1-08` (Phase 1 research) · `p0f-01`…`p0f-17` (review follow-ups) |
+| todo | 27 | **`p0h-01`, `p0h-02` (the two High fixes — claim these first)** · `p1-01`…`p1-08` (Phase 1 research) · `p0f-01`…`p0f-17` (review follow-ups) |
 | in-progress | 0 | — |
 | review | 0 | — |
 | blocked | 1 | `p0-00-factory-build` — round-2 review FAIL, 2 High; needs Amit |
@@ -71,8 +78,8 @@ start, because one of the two findings deadlocks its first card.
 
 | # | Risk or blocker | Affects | Who decides |
 |---|---|---|---|
-| B1 | **H1:** default session id is `hostname-$$`, changing every invocation, so a claim holder cannot release its own card and it wedges in `in-progress/` | every session that does not export `FACTORY_SESSION` | **Amit** |
-| B2 | **H2:** the Research gate in `definition-of-done.md` still requires `verification-log.md` for every research card, which is produced by a card depending on those cards being done | **Phase 1's first card** | **Amit** |
+| B1 | **H1:** default session id is `hostname-$$`, changing every invocation, so a claim holder cannot release its own card and it wedges in `in-progress/` | every session that does not export `FACTORY_SESSION` | carded: `p0h-01` |
+| B2 | **H2:** the Research gate in `definition-of-done.md` still requires `verification-log.md` for every research card, which is produced by a card depending on those cards being done | **Phase 1's first card** | carded: `p0h-02` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
 Every one of R1–R6 is `UNVERIFIED`. Nothing in the repo may be designed as if any

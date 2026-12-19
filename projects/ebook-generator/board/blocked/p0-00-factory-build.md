@@ -5,7 +5,7 @@ phase: 0
 agent: orchestrator
 status: blocked
 modules: []
-depends_on: []
+depends_on: [p0h-01-stable-session-identity, p0h-02-scope-research-dod-gate]
 repo: both
 created: 2026-12-19
 claimed_by: phase-0-setup
@@ -19,7 +19,7 @@ branch: card/p0-00-factory-build
 1. [Goal](#goal)
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Review](#review) — **round 2 FAILED; escalated**
-4. [What Amit must decide](#what-amit-must-decide)
+4. [Resolution — option A](#resolution--option-a) — **decided 2026-12-19**
 5. [Files to load](#files-to-load)
 6. [Handoff log](#handoff-log)
 
@@ -87,18 +87,39 @@ re-scope `definition-of-done.md` aborted partway on an earlier assertion and the
 remaining edits in it never ran, so **`factory-review.md` recorded a fix that was
 never applied**. Phase 1 still deadlocks on its first card.
 
-## What Amit must decide
+## Resolution — option A
 
-Both findings are small, understood, and have a verified reproduction. The loop
-forbids fixing them in a third round. The decision is **how** they get fixed:
+**Amit chose option A on 2026-12-19:** each surviving finding is fixed under its
+own card, with its own independent review. The two-round limit on *this* card
+stands — it failed, and it is not re-graded.
 
-| Option | Meaning |
-|---|---|
-| **A (recommended)** | Authorise two new cards, each fixed and reviewed on its own. Keeps the rule intact and gives each fix a real review. |
-| **B** | Waive the two-round limit for Phase 0 only, as a one-off, and fix in place. Faster, but the first thing the factory does is break its own core rule. |
-| **C** | Accept Phase 0 as-is and require every session to export `FACTORY_SESSION` and ignore DoD item 4. Not recommended: both are silent traps. |
+| Finding | Fix card | Reviewer |
+|---|---|---|
+| H1 — session identity changes per invocation | `p0h-01-stable-session-identity` | `reviewer-code` |
+| H2 — Research DoD gate unscoped, Phase 1 deadlocks | `p0h-02-scope-research-dod-gate` | `reviewer-spec` |
 
-Phase 1 should not start until this is resolved — H2 deadlocks its first card.
+Both are in `todo/` and claimable now. They are independent: different files,
+different reviewers, no shared module, so they may be claimed concurrently by two
+sessions.
+
+### How this card closes
+
+This card now `depends_on` both, so `claim.sh` will refuse it until both are in
+`done/`. When they are, it is released from `blocked/` to `todo/` with the
+resolution recorded:
+
+```sh
+factory/scripts/release.sh p0-00-factory-build todo   -m "H1 fixed under p0h-01, H2 under p0h-02, each independently reviewed and passed"
+```
+
+Its closing review then grades **one scoped question** — are the two escalated
+findings actually fixed, as the two fix cards' own reviews confirmed — against
+AC7 only. That is a new, narrower contract, not a re-grade of the Phase 0
+artifact, so it is not round 3 in disguise. If a closing reviewer finds either
+finding still live, that is a failure of the fix card, not of this one, and it
+goes back to that card.
+
+Phase 1 must not start before `p0h-02` is done: H2 deadlocks its first card.
 
 ## Files to load
 
@@ -111,6 +132,10 @@ Phase 1 should not start until this is resolved — H2 deadlocks its first card.
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed retroactively for the Phase 0 build.
+- 2026-12-19 phase-0-setup: blocked after round-2 review FAIL (2 High). Escalated.
+- 2026-12-19 phase-0-setup: Amit chose **option A**. Filed `p0h-01` and `p0h-02`;
+  added both to `depends_on`. Next: a session claims either fix card. This card
+  stays in `blocked/` until both reach `done/`.
 - 2026-12-19 phase-0-setup: claimed.
 - 2026-12-19 phase-0-setup: released to review/. Phase 0 build complete; sent for independent review
 - 2026-12-19 phase-0-setup: released to blocked/. round 2 FAIL: 2 High survived (session identity per-invocation; DoD research gate still unscoped). No round 3 per review-loop.md. Amit to choose how the fixes are authorised.
