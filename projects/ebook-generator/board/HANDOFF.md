@@ -15,36 +15,33 @@
 
 ## State right now
 
-**Phase 0 is built and closed. Phase 1 (research) has not started and can start now.**
-No app code exists yet. Nothing is in progress, in review or blocked.
+**Phase 0 is closed. Phase 1 (research) is written: six files in `research/`, each reviewed
+by an independent agent.** `p1-01` to `p1-05` are done. `p1-06` (payments) is in round 1
+review. No app code exists yet, and nothing is blocked.
 
-Both problems that stood in front of Phase 1 are fixed and passed independent review
-in round 1 on 2026-12-19:
-
-- `p0h-01`: a session can release the card it claimed. Each checkout keeps one
-  identity; nothing needs exporting.
-- `p0f-19`: the definition of done accepts all three ways a review can close a card:
-  passed, split, or accepted limitation.
-
-How Phase 0 itself was reviewed, and why a failed review splits a card instead of
-parking it, is in `factory-review.md`.
+The research is **sourced but not yet verified**. `p1-07` checks every claim against its
+source, and specs may cite only verified claims.
 
 ## Next action
 
-1. Start **Phase 1**: claim any of `p1-01`…`p1-06`. They do not depend on each other.
-   Then `p1-07` (independent verification), then `p1-08` (the research index).
-2. Any time: **`p0h-02….f1-stale-ac4-record`**, the only High card left. It corrects an
-   outdated review record and blocks nothing.
+1. If `p1-06` is still in `review/`: read its §Review and continue the loop.
+2. Do the follow-up cards `p1-09` to `p1-13`, and `p1-06`'s once it is filed. They correct the
+   research files. **Do them before `p1-07`**, or it verifies the same clusters twice.
+3. `p1-07`: one `research-verifier` agent per cluster. Its AC4 says the session that wrote a
+   claim may not verify it, so run it from a fresh session. One session wrote all six files.
+4. `p1-08`: the research index. Then Phase 2, the spec.
+5. Any time: **`p0h-02….f1-stale-ac4-record`** (High). It corrects an outdated review record
+   and blocks nothing.
 
 ## Board snapshot
 
-| Column | Count | Cards |
-|---|---|---|
-| todo | 36 | `p1-01`…`p1-08` (Phase 1) · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (follow-ups) |
-| in-progress | 0 | — |
-| review | 0 | — |
-| blocked | 0 | — |
-| done | 4 | `p0-00-factory-build` and `p0h-02-scope-research-dod-gate` (both closed on a split) · `p0h-01-stable-session-identity` and `p0f-19-universal-gate-vs-split` (both PASS) |
+| Column | Cards |
+|---|---|
+| todo | `p1-07`, `p1-08` · `p1-09`…`p1-13` (research follow-ups) · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (factory follow-ups) |
+| in-progress | — |
+| review | `p1-06-research-payments-india` |
+| blocked | — |
+| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0f-19`, `p1-01`…`p1-05` (all PASS) |
 
 ## Done so far
 
@@ -55,6 +52,7 @@ parking it, is in `factory-review.md`.
 | 0 | Board + 8 Phase 1 cards | `board/` | built |
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed; **not verified** (`p1-07`) |
 
 ## Decisions made since KICKOFF
 
@@ -79,7 +77,9 @@ parking it, is in `factory-review.md`.
 | Q1 | **Open question.** May a code card that closes by splitting merge its branch with the known defect in it? | Phase 6 | the owner; carded: `p0f-26` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
-Every one of R1–R6 is `UNVERIFIED`. Nothing in the repo may be designed as if any
+R1 to R5 now have research behind them; R6 (legal) has only the disclaimer conventions in
+`book-design` C5, and no Phase 1 card covers the law itself. Every one of R1–R6 is still
+`UNVERIFIED`. Nothing in the repo may be designed as if any
 of them is settled.
 
 ## Known gaps and deferred work
@@ -92,6 +92,9 @@ of them is settled.
   closure marker that is only mentioned in a card's text).
 - **`p0f-20`, `p0f-21` and `p0f-22` have scrambled frontmatter:** `title` holds the agent
   and `agent` holds the severity. Correct it before claiming one.
+- **Nothing was measured on the real services.** No PDF was made on Vercel, no AI model was
+  called, no image was generated and no payment was made. Each research file lists the tests
+  that would settle its open questions.
 - **One split child** in `todo/`: `p0h-02….f1-stale-ac4-record`, carrying the
   finding that `p0h-02`'s own AC4 record contradicts the files it describes. Its
   AC2 is the general version — a rework invalidates every record a card already

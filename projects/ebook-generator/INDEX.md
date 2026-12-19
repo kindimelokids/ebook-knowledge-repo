@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | 1 | [board/HANDOFF.md](board/HANDOFF.md) | **Every session, first.** Current state and next action. | — | live |
 | 2 | [board/](board/INDEX.md) | Taking, moving, or counting work. | — | live |
-| 3 | research/ | You need a fact about the domain. `research/INDEX.md` first. | 1 | empty |
+| 3 | [research/](research/INDEX.md) | You need a fact about the domain. `research/INDEX.md` first. | 1 | written; not yet verified (`p1-07`) |
 | 4 | specs/ | You need to know what v1 does. `specs/SPEC.md`. | 2 | empty |
 | 5 | design/ | You need the UI or a book theme. | 3 | empty |
 | 6 | adr/ | You need to know why something is built this way. | 4 | empty |
