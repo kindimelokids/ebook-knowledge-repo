@@ -3,7 +3,7 @@ id: zz-split-test.f1-boundary-check
 title: Fix surviving finding — boundary-check
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: zz-split-test
 depth: 2
 source: review of zz-split-test round 2, 2026-12-19
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-split-test
+claimed_at: 2026-12-19T07:19:28+0530
+branch: card/zz-split-test.f1-boundary-check
 ---
 
 # zz-split-test.f1-boundary-check — fix surviving finding: boundary-check
@@ -87,3 +87,4 @@ VERDICT: FAIL
 | # | Severity | Finding |
 |---|---|---|
 | 1 | High | still not checked |
+- 2026-12-19 sess-split-test: claimed.
