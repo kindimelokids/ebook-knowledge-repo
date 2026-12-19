@@ -71,7 +71,27 @@ Collect the concrete layout conventions the deterministic templates must impleme
 ## Review
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/research/book-design.md:105 (C6.1) | "KDP paperbacks: 24 pages minimum; the maximum depends on size, ink and paper" is wrong for standard colour ink. KDP's trim tables give **72-600** pages for "Standard color ink & white paper". The cited page (G201834180) shows this for 5x8. The sister page G201857950 shows it for every size that offers standard colour, including 6x9 and 8.5x11. Only black and premium colour start at 24. G201857950 also lists standard colour as not available at 8.27x11.69 (A4). KDP's prose does say "the minimum page count is 24 pages", but its tables override that for standard colour. The claim is marked Rule / High confidence with no caveat. | A print-export spec takes 24 as the floor. A 24-71 page illustrated colour workbook passes our validation, but falls below KDP's published minimum for standard colour ink. |
+| 2 | High | book-design.md:159, also :22 | An `UNVERIFIED` claim is restated as fact. C4.7 says only that no ratio "was found in two searches" (Low confidence). Line 159 says "Nobody publishes one (C4.7)", and line 22 says "No source gives an image-to-text ratio or a words-per-page figure for visual workbooks". Neither line carries the tag. C4.7 does not support a universal negative. | The brief is marked "read this first". A Phase 3 author reads it and writes "no published norm exists" into a spec as settled. `p1-07` checks claim rows, so it would grade C4.7 and never catch the stronger wording. |
+| 3 | Medium | book-design.md:25 | The words-per-page brief shows the dissenting source only at 6x9. It gives "about 240-260 at 5x8" with no caveat, but C1.4 gives 200 at 5x8. It also omits the observed ranges in C1.2 (170-335 at 5x8, 250-440 at 6x9). | A spec author sizing a 5x8 book from the brief thinks the sources agree, and sets the page-count tolerance too tight. |
+| 4 | Medium | book-design.md:38 (covers C1.5) | "All figures are for pages full of running text. None is for pages with images or boxes" has no source for MakePDFBook. Its page never says what its pages contain. It does say the PDF has a contents page, and its table fits a fixed overhead of about 3 pages plus 100 words per A5 page (5,000 words = 53 pages, 10,000 = 103, 20,000 = 203). Line 25 repeats the framing by listing the figure under "Full text pages". | A template author treats 100 (A5) and 154 (A4) as measured text-only density and compares them directly with the 240-390 figures, though the basis is unknown. |
+| 5 | Medium | book-design.md:22 | The brief says "inner margin about 0.75 in". C4.3 says **at least** 0.75 in for glued workbooks and 0.5 in for wire-bound, from one printer. The minimum, the binding condition and the single-vendor origin are all lost. | A workbook template treats 0.75 in as a typical value that can go lower, and a glued book loses content in the spine. |
+| 6 | Low | book-design.md:108 (C6.4) | "Spine text needs at least 79 pages" cites two KDP pages that disagree, and the claim does not say so. G201953020 says "at least 79 pages"; G201857950 says "more than 79 pages". | Only a book of exactly 79 pages is affected. |
+
+Notes:
+- Opened, supports its claims: Gatekeeper, ebookpbook, BB eBooks, publishing.co.uk, MakePDFBook (C1.5 division is correct: 100, 154, 91, 136); KDP GVBQ3CMEQW3W2VL6, G201953020, G202145060, GDDYZG2C7RVF5N9J, GH4DRT75GWWAGBTU, GZ8BAXASXKB5JVML, G75V4YX5X8GRGXWV; IngramSpark, Pothi, PrintNinja, Hadley House, Inkfluence, Practical Typography (3 pages), Wiley, Perlego, Kindlepreneur, Reedsy, Digitotal text. C1.1-C1.6, C2.1-C2.6, C6.2, C6.3, C6.5-C6.7 and C7.2-C7.4 match. KDP G201834180 and G201857950 gave findings 1 and 6. WebFetch returns a model's extract, so re-read the KDP table when fixing finding 1.
+- C4.7: I have no search tool, so I could not repeat the two searches. None of the three C4 sources gives a ratio or words-per-page figure, which fits "not found" but does not prove "nobody publishes one".
+- Could not check, not graded as wrong: C8, C9, C5.6 and C5.7 describe images. ZebraLearn's fetched text had only title and navigation, so the 270 and 436 page counts and #FF5612 are unchecked. Digitotal's text confirms C3.3 and C9.6 and contradicts nothing in C9. The Pressbooks guide (C5.1, C5.2) returned 403; W3C EPUB (C7.1) was not opened.
+- Contract otherwise met: 54 claims in 9 clusters of 4-7, dated sources, vendor and seen labels, all six questions answered or listed as open, 171 lines. The book-design rows of research/INDEX.md pass: clusters, line count and "read it when" match the file.
+```
+
 - Round 2: pending
 
 ## Handoff log
