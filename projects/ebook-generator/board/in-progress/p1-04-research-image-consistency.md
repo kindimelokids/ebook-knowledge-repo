@@ -3,13 +3,13 @@ id: p1-04-research-image-consistency
 title: Research how to keep AI image style consistent across a whole book
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-19T22:56:11+0530
+branch: card/p1-04-research-image-consistency
 created: 2026-12-19
 ---
 
@@ -77,3 +77,4 @@ KICKOFF §3 commits to per-book style guides (same model, same style prompt, sam
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
