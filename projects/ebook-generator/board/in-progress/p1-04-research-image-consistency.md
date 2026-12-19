@@ -95,6 +95,16 @@ Notes:
 - Not checked: the Midjourney pages, the full text of the C3.5 and DreamBooth papers (abstracts only), the BFL LoRA guide beyond its `llms.txt` entry, the values inside OpenAI's price calculator, and any generated image.
 ```
 
+**Fixes after round 1** (Critical and High only)
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: Ideogram 4.6 is $0.008 in our own C6.5, and Recraft's price page lists V4 Pro at $0.25 | Brief now says $0.008 to $0.25, limited to the models in C6; C6.6 adds V4 Pro and V4.1 Pro | Read every 2K price in C6 and Recraft's full price and size tables |
+| 2 | Yes: the page calls the Imagen endpoints deprecated | C2.1 is marked "Deprecated models only"; Google's current models are described after the table and listed as open | Searched the Gemini image guide, the model page and the API reference for "seed" |
+| 3 | Yes: section 3.4 of the paper says so | C2.4, the note, the brief and the open question now report the partial effect and its limits | Read section 3.4 in the full paper |
+
+Findings 4 to 8 are in `p1-12-image-consistency-follow-ups`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -104,3 +114,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/image-consistency.md (7 clusters, 41 claims) from provider pages and papers. No image was generated. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. image-consistency.md ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing three High findings
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed the three High findings from round 1; the rest are in p1-12. Next: round 2 by a fresh `reviewer-research`.

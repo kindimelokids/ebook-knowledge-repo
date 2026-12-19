@@ -20,11 +20,11 @@
 | Question | Answer | Claims |
 |---|---|---|
 | 1. Which models take a reference or lock a style? | All five providers read (OpenAI, Google, FLUX, Ideogram, Recraft) accept reference images. Recraft and Ideogram 3.0 also have reusable style settings: `style_id` and `style_codes` | C1 |
-| 2. Does a fixed seed keep a style? | Sources promise the same image for the same input, not the same style for different prompts. No provider page read makes the second promise. Two current models document no seed at all | C2 |
+| 2. Does a fixed seed keep a style? | Sources promise the same image for the same input, not the same style for different prompts. No provider page read makes the second promise. One study found that some seeds lean towards a look whatever the prompt, on two older models. The OpenAI and FLUX 3.1 pages read mention no seed, and Google's current image models are an open question | C2 |
 | 3. How do people keep a set consistent? | Make one reference picture and send it with every request, repeating the fixed details; or train a small custom model. OpenAI says consistency can still fail | C3 |
 | 4. Limits and batch cost? | OpenAI and Google offer half-price batch jobs that take up to 24 hours. Published limits run from 20 images a minute to 250, or 24 to 40 jobs at once | C4 |
 | 5. How can uploads be matched to a theme? | AI restyling, tinting, cropping, or upscaling. Each loses something: detail, colour, or edges | C5 |
-| 6. Cost at book quality? | From $0.014 to $0.134 for a 2K image among the models with a listed price. 2K prints about 17 cm wide at 300 DPI | C6, C7 |
+| 6. Cost at book quality? | From $0.008 to $0.25 for a 2K image at standard prices, among the models in C6 with a price per image. 2K prints about 17 cm wide at 300 DPI | C6, C7 |
 
 ## How to read the tables
 
@@ -49,13 +49,17 @@ Midjourney's help pages refused automated reading, so its style options are not 
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C2.1 | Google's Imagen guide: a seed returns the same image each time **the same input values** are used | https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/generate-deterministic-images | Vendor | High |
+| C2.1 | **Deprecated models only.** Google's Imagen guide: a seed returns the same image each time **the same input values** are used. The same page lists the Imagen models as deprecated, with a move to `gemini-2.5-flash-image` due by 30 June 2026 | https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/generate-deterministic-images | Vendor | High |
 | C2.2 | Ideogram (`seed`), Recraft (`random_seed`) and FLUX.2 (`seed`) describe the seed only as making a generation repeatable or reproducible | https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-3.md · https://www.recraft.ai/docs/api-reference/endpoints.md · https://docs.bfl.ai/api-reference/models/generate-or-edit-an-image-with-flux2-%5Bpro%5D.md | Vendor | High |
 | C2.3 | OpenAI's image guide and image edit reference do not mention a seed, and neither does the FLUX 3.1 Image reference | https://developers.openai.com/api/docs/guides/image-generation.md · https://developers.openai.com/api/reference/resources/images/methods/edit.md · https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3-1.md | Vendor | High |
-| C2.4 | A 2024 study of diffusion models found that seeds do leave a mark: some often give grey images, large skies or borders, and seeds affect where objects sit, their size and depth | https://arxiv.org/abs/2405.14828 | Paper | High |
+| C2.4 | A 2024 study of diffusion models found that seeds do leave a mark: some give grey images or borders whatever the prompt, and some tend to give large skies. The authors say seeds show "distinct tendencies in style generation across varying prompts". Seeds also affect where objects sit, their size and depth. Only Stable Diffusion 2.0 and SDXL Turbo were tested | https://arxiv.org/abs/2405.14828 · https://arxiv.org/html/2405.14828v2 (section 3.4) | Paper | High |
 | C2.5 | Hugging Face's Diffusers guide, citing PyTorch, says identical results are not guaranteed even with an identical seed | https://huggingface.co/docs/diffusers/using-diffusers/reusing_seeds | Vendor | High |
 
-None of these pages says that one seed keeps one style across different prompts.
+No provider page here says that one seed keeps one style across different prompts. The study in
+C2.4 found a partial effect, on two older open models, not a style lock.
+**Google's current image models:** the image guide does not mention a seed. Google's general API
+reference has an optional `seed` for "decoding" (https://ai.google.dev/api/generate-content.md.txt)
+but does not say whether it works for images, so this is listed as open.
 
 ## C3 — Methods for a consistent set
 
@@ -104,7 +108,7 @@ Output price for one image, standard speed. Reference images sent in can cost ex
 | C6.3 | The last OpenAI model with a price per image, GPT-Image-2 (now deprecated), cost $0.006 low, $0.053 medium and $0.211 high at 1024×1024 | https://developers.openai.com/api/docs/guides/image-generation.md · https://developers.openai.com/api/docs/models/gpt-image-2.md | Vendor | High |
 | C6.4 | Black Forest Labs list prices at 2K: FLUX 3.1 Image Fast $0.04, Quality $0.06, FLUX 3 Image $0.10, FLUX 3 Image Klein $0.014. Both 3.1 models are 25% off until 31 December | https://bfl.ai/pricing | Vendor | High |
 | C6.5 | Ideogram 4.6, up to 2K with no source images: $0.008 very low, $0.03 low, $0.06 medium, $0.10 high. Ideogram 3.0: $0.03 to $0.09, or $0.10 to $0.20 with a character reference | https://developer.ideogram.ai/v2/ideogram-api/models.md | Vendor | High |
-| C6.6 | Recraft V4 Styles: $0.035 at 1K, $0.10 for the Pro model at 2K, plus $0.005 to create a style. Vector versions: $0.05 and $0.12 | https://www.recraft.ai/docs/api-reference/pricing.md · https://www.recraft.ai/docs/api-reference/appendix.md | Vendor | High |
+| C6.6 | Recraft V4 Styles: $0.035 at 1K, $0.10 for the Pro model at 2K, plus $0.005 to create a style. Vector versions: $0.05 and $0.12. Without a custom style, the 2K models cost more: V4.1 Pro $0.21 and V4 Pro $0.25 | https://www.recraft.ai/docs/api-reference/pricing.md · https://www.recraft.ai/docs/api-reference/appendix.md | Vendor | High |
 
 ## C7 — Print size and file size
 
@@ -121,7 +125,8 @@ Output price for one image, standard speed. Reference images sent in can cost ex
 | Question | Why it is open | What would settle it |
 |---|---|---|
 | Which model holds one style best over a whole book? | Only vendors' claims were found (C1, C3) | Make the same 30 pictures on each of 3 or 4 models with one reference; have people score them blind |
-| Does sharing a seed help when the prompts differ? | No source read says so (C2) | Make 10 prompts with one seed and 10 with random seeds on one model; compare |
+| Does sharing a seed help when the prompts differ? | One study found a partial effect on two older models (C2.4); no provider claims it | Make 10 prompts with one seed and 10 with random seeds on one model; compare |
+| Do Google's Nano Banana models accept a seed, and does it repeat an image? | The image guide is silent and the general reference does not say (C2) | Send the same request twice with one seed; compare the images |
 | How far does style drift by picture 50? | Nobody read measures it (C3) | Make 50 from one reference; compare numbers 1, 25 and 50 |
 | What does a GPT-Image-2.6 picture cost? | Only a token price is given (C6.2) | Make one at each quality and size and read `usage` in the reply |
 | Does restyling an upload damage it when it carries facts, such as a chart or a medical photo? | Only a general warning was found (C5.2) | Restyle 10 real uploads and compare labels and details by eye |
