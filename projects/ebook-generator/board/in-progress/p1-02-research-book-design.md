@@ -3,7 +3,7 @@ id: p1-02-research-book-design
 title: Research ebook interior and cover design conventions for the book types
 phase: 1
 agent: researcher
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -100,3 +100,4 @@ Notes:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/book-design.md (9 clusters, 54 claims) from public pages and the two sites' preview pages. No published image-to-text ratio exists for visual workbooks; it is listed as open. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. book-design.md ready for round 1
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing two High findings
