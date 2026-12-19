@@ -152,7 +152,26 @@ Finding 10 is already `p0f-16`; no duplicate filed.
 
 - Reviewer agent: `reviewer-spec`
 - **Round 1: FAIL** — 2026-12-19. 4 High, 5 Medium, 1 Low. High findings fixed, table above.
-- Round 2: pending (must be a **fresh** reviewer)
+- **Round 2: FAIL** — 2026-12-19, fresh reviewer.
+
+```
+VERDICT: FAIL
+```
+
+1 High, 2 Medium, 2 Low. The High is that **this card's own AC4 record still
+describes the pre-round-1 state** and now contradicts both the files and the
+card's own round-1 fix table: §AC4 still reports "Design | clean", still describes
+a two-way Architecture split with a *conditional* ADR→module-map requirement, and
+the handoff log still says "Architecture ×2". The files say Design ×2,
+Architecture ×4, and that an ADR card is *never* gated on the map.
+
+All four round-1 High fixes were verified present in the files, and the reviewer
+independently redid the AC5 walk and confirmed the deadlock is broken. The defect
+is the record, not the fix — which is precisely the failure mode this card exists
+to prevent, so it is correctly High.
+
+Per `standards/review-loop.md`, this does not park the card: the surviving finding
+splits onto its own card and this one closes with the scope that passed.
 
 ## AC4 — the gate-by-gate sweep
 
