@@ -5,7 +5,7 @@
 
 | # | File | Read it when | Clusters | Lines |
 |---|---|---|---|---|
-| 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C9 | ~175 |
+| 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C9 | 153 |
 
 ## Cluster map
 
