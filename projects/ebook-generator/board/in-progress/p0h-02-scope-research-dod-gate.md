@@ -3,7 +3,7 @@ id: p0h-02-scope-research-dod-gate
 title: Scope the Research definition-of-done gate so Phase 1 cannot deadlock
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -11,9 +11,9 @@ severity: High
 source: factory review rounds 1 and 2, 2026-12-19 (round 1 finding 6, round 2 High finding 2)
 unblocks: p0-00-factory-build
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-p0h02
+claimed_at: 2026-12-19T07:00:16+0530
+branch: card/p0h-02-scope-research-dod-gate
 ---
 
 # p0h-02 — Scope the Research definition-of-done gate so Phase 1 cannot deadlock
@@ -126,3 +126,4 @@ file, not by trusting a record of the change.**
 - 2026-12-19 phase-0-setup: filed under option A, after round 2 of the factory
   review found this round-1 finding still live. Fixed and reviewed as its own
   card so the two-round limit stays intact.
+- 2026-12-19 sess-p0h02: claimed.
