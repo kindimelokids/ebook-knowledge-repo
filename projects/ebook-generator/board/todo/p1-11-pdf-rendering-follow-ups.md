@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: review of p1-03-research-pdf-rendering round 1, 2026-12-19
+source: review of p1-03-research-pdf-rendering rounds 1 and 2, 2026-12-19
 created: 2026-12-19
 claimed_by:
 claimed_at:
@@ -28,7 +28,7 @@ branch:
 
 ## Goal
 
-`research/pdf-rendering.md` had six smaller gaps in round 1 of its review. Closing them
+`research/pdf-rendering.md` had smaller gaps left after both rounds of its review. Closing them
 **before `p1-07` verifies the file** saves verifying the same clusters twice.
 
 ## Acceptance criteria
@@ -44,6 +44,15 @@ branch:
 - [ ] AC5 — C5.3 says that the price assumes the book fits Api2Pdf's 2 GB size.
 - [ ] AC6 — C1.5 gives the condition on 20 MiB requests, and C9.2 says that the event limit
       is for the default Node.js runtime. Both are checked on Vercel's pages.
+- [ ] AC7 — Brief row 4 marks Chrome's page breaks as `UNVERIFIED` (C7.2), and "All" covers
+      only the engines in the C6 table.
+- [ ] AC8 — Row 2 and the open questions use the Vercel figures in the dev.to article already
+      cited in C4.2 (3–6 s cold start, 400–600 MB), and say the article gives no method.
+- [ ] AC9 — C9.5 gives the Hobby monthly quota for daemons and how soon it runs out.
+- [ ] AC10 — C9.2 says that each workflow step keeps the normal function time limit, and C9.3
+      gives the prices for data written and kept.
+- [ ] AC11 — The table separates DocRaptor's page count from Prince's, and WeasyPrint's image
+      cell cites the page that supports it.
 
 ## Files to load
 
@@ -68,4 +77,4 @@ branch:
 
 ## Handoff log
 
-- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of p1-03.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-03.

@@ -108,7 +108,30 @@ Notes:
 
 Findings 5 to 10 are in `p1-11-pdf-rendering-follow-ups`.
 
-- Round 2: pending
+- Round 2: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | pdf-rendering.md:27 | Brief row 4 says "All do page breaks, repeated headers and footers, and page numbers". For Chrome, page breaks rest only on C7.2 (†, `UNVERIFIED`, line 121). The row neither tags that nor cites C7.2; its `UNVERIFIED` covers only the chapter titles and "see page N". The Chrome article behind C6.1 does not mention forced breaks. "All" also takes in Paged.js and PDFShift, which have no table row and no claim on these features. | Someone who reads only the brief takes Chrome's page breaks as sourced, or PDFShift's and Paged.js's as checked. This is what is left of round 1 finding 2. |
+| 2 | Medium | pdf-rendering.md:25, 187 | "No Vercel figure was found" and "Only AWS Lambda figures were found" overlook a source the file already cites. The dev.to article in C4.2 has a "Puppeteer on Vercel" section that says "Cold starts take 3–6 seconds" and "Memory usage peaks at 400–600 MB per invocation". It does not say how either was measured. | Question 2 asks for this figure. A reader concludes that no published figure exists, and the 400–600 MB, which bears on the 2 GB question, goes unused. |
+| 3 | Medium | pdf-rendering.md:175 | C9.5 says "Idle memory is billed" without the Hobby limit. The cited limits page says Hobby pays no fees but has a monthly quota of 5 CPU-hours and 420 GB-hours. One 2 GiB instance uses that up "in about 9 days", and then Vercel stops the team's daemons until the next month. | A Hobby prototype with an always-on worker stops about nine days in. This is Medium because C1.7 already rules Hobby out for commercial use. |
+| 4 | Medium | pdf-rendering.md:172 | C9.2 says "A run has no time limit" but not that each step is bound by the Vercel Functions limits, as the cited pricing page states. C9.1 covers work in functions generally and does not mention workflow steps. | A design puts a whole-book render in one step, expecting no limit, and it is cut off at 300 s or 800 s. |
+| 5 | Medium | pdf-rendering.md:123 | The "Prince, DocRaptor" page count cell says "Yes (C8.4)", but C8.4 is only DocRaptor's API field. C6.5 gives Prince page numbers, not a count returned to the caller. | Someone planning to run Prince themselves assumes it reports the count as DocRaptor does. |
+| 6 | Low | pdf-rendering.md:122 | WeasyPrint "Print-quality images: Yes (C6.4)" is true, but C6.4 says only that image DPI can be capped. The support is on the page cited in C4.3 ("Original high-quality images, faster, but generated PDF is larger"). | `p1-07` checks the cell against C6.4 and finds it thin. |
+| 7 | Low | pdf-rendering.md:173 | C9.3 gives the event price but omits data written ($0.50 per GB) and data retained ($0.50 per GB-month, not available on Hobby). | A workflow that passes large files between steps is under-priced. |
+
+Round 1 High findings: all four are fixed in the file. Apart from #5 and #6, no table cell says more than its claim. No other unlabelled Vercel beta found.
+
+Notes:
+- Closest call: #1. Kept at Medium because the table the row points to carries the tag, and I see no design decision that would come out wrong. If you read the rubric strictly on untagged claims, it is the one to reconsider.
+- Opened as full text: Vercel limits, duration, memory, usage and pricing, fluid compute, Mumbai pricing, background workers, Workflows and its pricing, Queues and its pricing, Daemons and its limits. Opened as model extracts: Chrome print-margins, WeasyPrint (2 pages), Prince (3), react-pdf (3), Typst (4), DocRaptor API, PDFShift pricing, Cloudflare pricing, Sparticuz, Puppeteer PDF options, Paged.js, dev.to.
+- Not opened this round: the Vercel terms, ScrapingBee, Browserless, Api2Pdf, DocRaptor signup, Cloud Run, pdf-lib, Vivliostyle, Gotenberg, the GitHub pages for react-pdf, WeasyPrint, Typst and typst.ts, and react-pdf's image page. The C5 arithmetic was not redone.
+- Could not check: C7 itself, or anything on a real Vercel deployment.
+```
+
 
 ## Handoff log
 
