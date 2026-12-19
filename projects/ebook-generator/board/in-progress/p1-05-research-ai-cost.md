@@ -3,13 +3,13 @@ id: p1-05-research-ai-cost
 title: Research the AI cost drivers for generating one book
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-19T23:01:01+0530
+branch: card/p1-05-research-ai-cost
 created: 2026-12-19
 ---
 
@@ -77,3 +77,4 @@ Assemble the published per-unit prices and the token/image volume a book implies
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
