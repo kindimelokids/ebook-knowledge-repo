@@ -120,7 +120,7 @@ per **successful** payment (C2.1).
 | C7.4 | Razorpay needs a purpose code, and an HS code or Import Export Code depending on it. Its example for software is P0802. The right code for an ebook is `UNVERIFIED`: ask the provider or an accountant | https://razorpay.com/docs/payments/international-payments/purpose-codes.md | Vendor | Medium |
 | C7.5 | Razorpay gives a FIRS certificate from its dashboard, as proof of money received from abroad. The purpose code must be set first | https://razorpay.com/docs/payments/international-payments/firs-automated-process.md | Vendor | High |
 | C7.6 | Razorpay may hold back part of international payments as a reserve, and holds payments above the account's limit. Its example holds them for 60 days, or 90 without 3DS | https://razorpay.com/docs/payments/settlements/reserves.md · https://razorpay.com/docs/payments/international-payments/over-limit-transactions.md | Vendor | High |
-| C7.7 | Razorpay's optional Superior plan covers fraud chargebacks on international cards | https://razorpay.com/docs/payments/international-payments/superior-plan.md | Vendor | High |
+| C7.7 | Razorpay's optional Superior plan (earlier called Chargeback Shield) covers fraud chargebacks on international cards. The blog prices optional chargeback protection at a further 1%, about 4% in all | https://razorpay.com/docs/payments/international-payments/superior-plan.md · https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | Vendor | Medium |
 
 Conversion fees are in C2.5 for Stripe. Razorpay's pages say the processing bank sets the rate
 (C1.6) and give no separate fee or margin.
