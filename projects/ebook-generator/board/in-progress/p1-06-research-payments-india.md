@@ -3,13 +3,13 @@ id: p1-06-research-payments-india
 title: Research payment providers for India plus international
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-19T23:04:00+0530
+branch: card/p1-06-research-payments-india
 created: 2026-12-19
 ---
 
@@ -78,3 +78,4 @@ KICKOFF §9 risk 5: find out, with sources, which provider can take money from I
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
