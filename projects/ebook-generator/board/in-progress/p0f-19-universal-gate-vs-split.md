@@ -3,16 +3,16 @@ id: p0f-19-universal-gate-vs-split
 title: Reconcile the universal gate's "review loop completed with a PASS" with split and accepted closures
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: High
 source: review of p0h-02 round 2, 2026-12-19 (reviewer note; attributed to the review-loop change, not to p0h-02)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-19T22:24:47+0530
+branch: card/p0f-19-universal-gate-vs-split
 ---
 
 # p0f-19 — Reconcile the universal gate with split and accepted closures
@@ -104,3 +104,4 @@ are both in `done/`, both closed on a recorded split, and neither carries a
 
 - 2026-12-19 sess-p0h02: filed from the round-2 review of `p0h-02`, which
   attributed it to the review-loop change rather than to that card.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
