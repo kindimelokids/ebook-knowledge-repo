@@ -34,7 +34,7 @@ branch:
 
 - [ ] AC1 — Filling `task-card.md`'s Review field exactly as the template directs produces a card that `release.sh ... done` accepts.
 - [ ] AC2 — Exactly one place defines how a verdict is recorded on a card, and the template, the review skill and `release.sh` all agree with it.
-- [ ] AC3 — A card carrying only a round-1 `PASS` with no round 2 is still refused, since the loop requires a fresh round-2 reviewer.
+- [ ] AC3 — A card carrying only a round-1 `PASS` with no round 2 is accepted: one passing review is enough (owner's decision, 2026-12-19, replacing this criterion's original wording).
 - [ ] AC4 — A regression test covers an accepted verdict and a template-shaped one.
 
 ## Files to load

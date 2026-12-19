@@ -22,6 +22,9 @@ is where a failure goes.
    and records the result on the card. `release.sh <id> review` refuses without it.
 2. **Round 1.** An independent reviewer grades the output. Every finding is tagged
    Critical / High / Medium / Low per [severity-rubric.md](severity-rubric.md).
+   - No Critical or High → **PASS**, and the loop ends here. One passing review is
+     enough to close a card (owner's decision, 2026-12-19).
+   - Otherwise → steps 3 and 4.
 3. **Fix.** The author fixes **only Critical and High**, and records per finding:
    the reproduction before, the change, and the verification after.
 4. **Round 2.** A **fresh** reviewer — not round 1's — grades the output again, and
