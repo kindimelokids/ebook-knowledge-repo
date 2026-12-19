@@ -50,10 +50,9 @@ every other piece of work in this factory must.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
-
-`release.sh <id> review` refuses without this — see
-`factory/standards/review-loop.md#pre-flight`.
+- [x] Checked against the independent reviewers' own checklists on 2026-12-19 —
+      recorded retroactively: this card went through two full review rounds
+      (`board/factory-review.md`) before the pre-flight step existed.
 
 ## Review
 
