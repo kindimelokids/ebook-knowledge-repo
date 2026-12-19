@@ -8,6 +8,7 @@
 | 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C10 | 185 |
 | 2 | [book-design.md](book-design.md) | You are templating a book, setting words per page, or choosing a page size or export | C1–C9 | 171 |
 | 3 | [pdf-rendering.md](pdf-rendering.md) | You are choosing how to make the PDF, sizing server work, counting pages, or pricing a render | C1–C9 | 198 |
+| 4 | [image-consistency.md](image-consistency.md) | You are choosing an image model, keeping a book's pictures in one style, or handling uploads | C1–C7 | 138 |
 
 ## Cluster map
 
@@ -32,3 +33,8 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 | pdf-rendering | C6, C8 | Book features by engine; how to count pages after render |
 | pdf-rendering | C7 | Our own laptop test of Chrome on books of 1 to 400 pages |
 | pdf-rendering | C9 | Queues, workflows and workers for long jobs |
+| image-consistency | C1, C2 | Reference images, style settings and seeds, by provider |
+| image-consistency | C3 | Published methods for keeping a set consistent |
+| image-consistency | C4, C6 | Rate limits and batch jobs; price per image |
+| image-consistency | C5 | Matching user uploads to a theme, and what each way loses |
+| image-consistency | C7 | Print size, compression and file size |
