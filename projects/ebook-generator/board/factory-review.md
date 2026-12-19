@@ -160,6 +160,36 @@ was accepted, filed as `risk-001`, and closed. `blocked/` ended the exercise emp
 `done/` on its recorded round-2 split onto `p0h-01` and `p0h-02`, with its id,
 handoff log and failing verdict intact.
 
+## Review of the fix cards (option A)
+
+| Card | Round 1 | Round 2 | Outcome |
+|---|---|---|---|
+| `p0h-02-scope-research-dod-gate` | **FAIL** — 4 High, 5 Medium, 1 Low | **FAIL** — 1 High | **SPLIT** onto `p0h-02….f1-stale-ac4-record`; parent closed to `done/` |
+| `p0h-01-stable-session-identity` | not started | — | in `todo/` |
+
+`p0h-02` is the first card to run the new policy end to end. Round 2 verified all
+four round-1 High fixes were present **in the files** and independently redid the
+Phase 1 chain walk: the deadlock that blocked Phase 1's first card is genuinely
+broken. The surviving High was not the gate fix but **the card's own record of it**
+— §AC4's sweep table still described the pre-round-1 state and contradicted both
+the files and the card's own round-1 table.
+
+That is worth stating plainly: on the one card whose thesis is "verify by reading
+the file, not a record of the change", the record disagreed with the file. The
+general lesson — a rework invalidates every record the card already carries, not
+only the section the finding names — is `AC2` of the fix card.
+
+Findings routed, none parked:
+
+| Finding | Severity | Routed to |
+|---|---|---|
+| Stale AC4 record contradicts the files | High | `p0h-02….f1-stale-ac4-record` (split, depth 1) |
+| Universal gate still demands a PASS, while split/accepted closures have none | High | `p0f-19` — attributed by the reviewer to the review-loop change, not to `p0h-02` |
+| Combined test-then-implement card matches both Code gates | Medium | `p0f-20` |
+| No gate fits a Phase 7 e2e card | Medium | `p0f-21` |
+| §Code / §Design cross-references and "the gate rule" naming drift | Low | `p0f-22` |
+| No gate covers a factory/process document | Medium | `p0f-18` |
+
 ## Escalation (superseded)
 
 This section records what happened under the original rule, before the policy

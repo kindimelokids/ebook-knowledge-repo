@@ -1,6 +1,6 @@
 ---
 id: p0h-02-scope-research-dod-gate.f1-stale-ac4-record
-title: Fix surviving finding — stale-ac4-record
+title: Correct the stale AC4 sweep record on p0h-02 so it matches the files
 phase: 0
 agent: spec-writer
 status: todo
@@ -22,35 +22,82 @@ branch:
 ## INDEX
 1. [The finding, verbatim](#the-finding-verbatim) — the contract
 2. [Reproduction](#reproduction)
-3. [Acceptance criteria](#acceptance-criteria)
-4. [Files to load](#files-to-load)
-5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+3. [Why it happened](#why-it-happened)
+4. [Acceptance criteria](#acceptance-criteria)
+5. [Files to load](#files-to-load)
+6. [Out of scope](#out-of-scope)
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
-Paste the reviewer's row and its concrete failure from `p0h-02-scope-research-dod-gate`'s round-2 verdict,
-**unedited**. Rewriting it is how a finding becomes a different, easier problem.
-
-> <finding, verbatim>
+> **High** — `p0h-02-scope-research-dod-gate.md:167,170,173,196-198`
+>
+> AC4's required record — the gate-by-gate sweep and the handoff-log entry — still
+> describes the pre-round-1 state and now contradicts both the file and the card's
+> own round-1 table. §AC4 reports **"Design | clean"** (round-1 High 1 established
+> it was unsatisfiable for a themed-document card, and `definition-of-done.md:82-97`
+> now splits it in two); reports Architecture as **"split into ADR card /
+> module-map-schema-cost card; the ADR gate applies the map requirement only when
+> the card produces or updates it"** (the file has four Architecture gates and says
+> the ADR card is *never* gated on the map, DoD:106 / `reviewer-architecture.md:60`);
+> says "three of the four defects" when five gates were defective; the handoff log
+> says "Research x3, Architecture x2, Code x2" when the file is Research x3,
+> Design x2, Architecture x4, Code x2. AC4 is checked `[x]`.
+>
+> **Concrete failure:** The `p0f-18` author (card explicitly about gates, citing
+> "the three governing rules") reads §AC4 as the record of what was swept and what
+> the gates now say. They take "Design — clean" as evidence the Design gate was
+> verified satisfiable for `design/book-themes/` cards — it was not, it was
+> defective and only fixed after round 1 — and they restate a *conditional*
+> ADR→module-map requirement from the Architecture row, reviving the exact
+> standard-vs-`reviewer-architecture.md` disagreement round 1 raised as High 4. On
+> the one card whose thesis is "verify by reading the file, not a record of the
+> change", the record disagrees with the file.
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+cd ~/projects/ebook/knowledge-repo
+# what the record claims:
+sed -n '/^## AC4/,/^## AC5/p' projects/ebook-generator/board/done/p0h-02-scope-research-dod-gate.md
+# what the files actually say:
+grep '^\*\*' factory/standards/definition-of-done.md
 ```
 
-Observed 2026-12-19: <what happens>
+Observed 2026-12-19: the record says Design is "clean" and Architecture was split
+two ways; the file shows `Design — an app screen card`, `Design — a themed document
+card`, and four `Architecture — ...` gates. The record also says "three of the four
+defects" and "Architecture x2".
+
+## Why it happened
+
+Round 1 was fixed by rewriting the gates and adding a new §"Round 1 findings and
+fixes" table — but the **original** §AC4 sweep table, written before round 1, was
+never corrected. The card ended up carrying two accounts of the same thing, the
+older one checked `[x]` and wrong.
+
+The general lesson, which AC2 is about: when a review forces a rework, every record
+the card already carries about the old state is suspect — not just the section the
+finding names.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — Given the reproduction above, when it is run, then the record and the
+      files agree: §AC4 reports Design as **defective and fixed** (not clean), the
+      Architecture row describes the **four-way** split and that an ADR card is
+      *never* gated on the module map, the defect count matches, and the handoff
+      log reads Research x3, Design x2, Architecture x4, Code x2.
+- [ ] AC2 — **The class, not the instance.** Every other record on `p0h-02`, on
+      `p0-00-factory-build`, and in `factory-review.md` that describes a pre-rework
+      state is checked against the files and corrected or dated. State what was checked.
+- [ ] AC3 — Any `[x]` acceptance criterion whose evidence section was later
+      invalidated is re-verified or un-ticked. A ticked AC pointing at a wrong
+      record is worse than an unticked one.
+- [ ] AC4 — A cheap check exists that would have caught this — for example, the
+      gate headings in `definition-of-done.md` compared against any card that
+      enumerates them — and it is run.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,12 +106,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/board/done/p0h-02-scope-research-dod-gate.md` | the stale §AC4 record and handoff log |
+| `factory/standards/definition-of-done.md` | the gate headings the record must match |
+| `factory/agents/reviewer-architecture.md` | the ADR/module-map condition the record misstates |
+| `projects/ebook-generator/board/factory-review.md` | the other record of the same work (AC2) |
 | `projects/ebook-generator/board/done/p0h-02-scope-research-dod-gate.md` | the parent's round-2 verdict |
 
 ## Out of scope
 
-- The parent card's other scope — it passed and is closed.
+- **The gate fix itself.** Round 2 verified all four round-1 High fixes are present
+  in the files and that the Phase 1 deadlock is genuinely broken. Do not re-open the
+  gates — only the record of them is wrong.
+- `p0f-18`, `p0f-16`, and the Medium/Low findings from round 2, each carded separately.
 
 ## Pre-flight
 
