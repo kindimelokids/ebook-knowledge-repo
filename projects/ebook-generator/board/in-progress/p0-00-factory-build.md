@@ -3,13 +3,13 @@ id: p0-00-factory-build
 title: Build the Phase 0 software factory
 phase: 0
 agent: orchestrator
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: both
 created: 2026-12-19
-claimed_by: 
-claimed_at: 
+claimed_by: sess-loop-redesign
+claimed_at: 2026-12-19T07:18:36+0530
 branch: card/p0-00-factory-build
 ---
 
@@ -186,3 +186,4 @@ This card is the migration case: it is released from `blocked/` and closed to
 verdict all intact. Nothing about the failure is erased — it simply no longer
 stops anything.
 - 2026-12-19 sess-loop-redesign: UNBLOCKED by sess-loop-redesign. policy change 2026-12-19: a review outcome no longer parks a card; this one split onto p0h-01 and p0h-02
+- 2026-12-19 sess-loop-redesign: claimed.
