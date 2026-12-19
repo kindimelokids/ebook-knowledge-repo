@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-19 by session `phase-0-setup`
+> Last updated: 2026-12-19 by session `s-Prashants-MacBook-Pro-312bee73`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -15,51 +15,36 @@
 
 ## State right now
 
-**Phase 0 is built and closed; nothing is parked.** The whole factory exists and works — 7
-standards, 7 templates, 6 skills, 18 agents, 5 scripts, the board, the app-repo
-wiring, and 8 Phase 1 research cards. The dry run passed: two independent
-sessions racing on one remote claimed, finished and cleaned up without conflict,
-and it found four real defects in the load-bearing scripts, all fixed.
+**Phase 0 is built and closed. Phase 1 (research) has not started and can start now.**
+No app code exists yet. Nothing is in progress, in review or blocked.
 
-The independent review then ran under KICKOFF §5. **Round 1 FAILED** (1 Critical,
-5 High) — the Critical would have made every card copied from the task-card
-template permanently unclaimable. All six were fixed and verified by test.
-**Round 2 FAILED** with 2 High surviving. Amit chose option A — fix each under its
-own card — and then replaced the rule that had parked the parent: **a review
-outcome no longer sends any card to `blocked/`.** A surviving Critical/High splits
-onto its own narrower card with a fresh pair of rounds, and the parent closes with
-the scope that passed. At decomposition depth 2 the finding is accepted, recorded
-as a `risk-` card, and work proceeds. `blocked/` now means an external dependency
-only, and `release.sh` refuses a reason that reads like a review result.
+Both problems that stood in front of Phase 1 are fixed and passed independent review
+in round 1 on 2026-12-19:
 
-`p0-00-factory-build` was migrated out of `blocked/` and closed on its split.
-`p0h-02` then ran the new policy end to end: round 2 verified its gate fix was
-genuinely in the files and that **Phase 1's deadlock is broken**, but found the
-card's own AC4 record still describing the pre-fix state — so it split onto
-`p0h-02….f1-stale-ac4-record` and closed. `blocked/` is empty.
+- `p0h-01`: a session can release the card it claimed. Each checkout keeps one
+  identity; nothing needs exporting.
+- `p0f-19`: the definition of done accepts all three ways a review can close a card:
+  passed, split, or accepted limitation.
+
+How Phase 0 itself was reviewed, and why a failed review splits a card instead of
+parking it, is in `factory-review.md`.
 
 ## Next action
 
-1. Finish **`p0h-01-stable-session-identity`** if it is not in `done/`. Its fix is in
-   the scripts: sessions no longer need to export `FACTORY_SESSION`.
-2. Then **`p0f-19`** (High) — the universal gate still demands a review `PASS`
-   while the new split and accepted-limitation closures have none, so as written
-   every card that closes by splitting violates the definition of done at the
-   moment the factory tells it to close.
-
-Phase 1's own deadlock is fixed: `p1-01`…`p1-08` can each be claimed and completed
-in order. The six domain research cards are claimable now and are parallel-safe
-with each other.
+1. Start **Phase 1**: claim any of `p1-01`…`p1-06`. They do not depend on each other.
+   Then `p1-07` (independent verification), then `p1-08` (the research index).
+2. Any time: **`p0h-02….f1-stale-ac4-record`**, the only High card left. It corrects an
+   outdated review record and blocks nothing.
 
 ## Board snapshot
 
 | Column | Count | Cards |
 |---|---|---|
-| todo | 32 | **`p0h-01`** (session identity) · **`p0f-19`** (High: universal gate vs split) · `p0h-02….f1-stale-ac4-record` (the split child) · `p1-01`…`p1-08` (Phase 1 research) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-22` (review follow-ups) |
+| todo | 36 | `p1-01`…`p1-08` (Phase 1) · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (follow-ups) |
 | in-progress | 0 | — |
 | review | 0 | — |
-| **blocked** | **0** | **Empty, and a review can no longer put anything here.** |
-| done | 2 | `p0-00-factory-build` (closed on its split) · `p0h-02-scope-research-dod-gate` (closed on its split) |
+| blocked | 0 | — |
+| done | 4 | `p0-00-factory-build` and `p0h-02-scope-research-dod-gate` (both closed on a split) · `p0h-01-stable-session-identity` and `p0f-19-universal-gate-vs-split` (both PASS) |
 
 ## Done so far
 
@@ -69,14 +54,14 @@ with each other.
 | 0 | App-repo wiring: router, `permissions.additionalDirectories`, agents symlink | `../ebook-app` | built |
 | 0 | Board + 8 Phase 1 cards | `board/` | built |
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
-| 0 | Independent review, 2 rounds | `board/factory-review.md` | **FAILED round 2** → blocked |
+| 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
 
 ## Decisions made since KICKOFF
 
 | Date | Decision | Why | Recorded in |
 |---|---|---|---|
 | 2026-12-19 | Agents and skills authored in `factory/`, surfaced via `.claude/` symlinks | Claude Code only discovers them under `.claude/`; KICKOFF §4 makes `factory/` canonical. Confirmed working — all 18 agents and 6 skills are discovered | `dry-run-report.md` test 16 |
-| 2026-12-19 | A local bare remote `~/projects/ebook/knowledge-repo.git` is `origin` | The claim protocol's safety *is* push rejection, which is untestable without a remote. Swap for GitHub with `git remote set-url` | `dry-run-report.md` §Setup |
+| 2026-12-19 | A local bare remote `~/projects/ebook/knowledge-repo.git` is `origin` | The claim protocol's safety *is* push rejection, which is untestable without a remote. **Since moved to GitHub**, under `kindimelokids` | `dry-run-report.md` §Setup |
 | 2026-12-19 | `settings.json` uses `permissions.additionalDirectories` | KICKOFF §8's top-level spelling is not the actual schema | both `.claude/settings.json` |
 | 2026-12-19 | **One checkout per parallel session**, not two terminals in one | Push rejection cannot separate two processes sharing an index and HEAD | `claim-protocol.md` §One checkout per session |
 | 2026-12-19 | `done/` is reachable only from `review/`, with a recorded verdict | Found in the dry run: the review loop was otherwise a dead end | `claim-protocol.md` §Releasing a card |
@@ -89,7 +74,9 @@ with each other.
 |---|---|---|---|
 | B1 | ~~Session id changed on every command, so a claim holder could not release its own card~~ — **fixed** 2026-12-19: each checkout keeps one identity, and `FACTORY_SESSION` is optional | — | `p0h-01` |
 | B2 | ~~Research gate deadlocked Phase 1's first card~~ — **fixed and independently verified** 2026-12-19 | — | closed under `p0h-02` |
-| B3 | **Open.** The universal gate requires a review `PASS`, but split and accepted-limitation closures have none, so every split-closed card violates the definition of done as written | every card that closes by splitting | carded: `p0f-19` |
+| B3 | ~~The done gate demanded a PASS that split and accepted closures never have~~ — **fixed** 2026-12-19 | — | `p0f-19` |
+| Q1 | **Open question.** May a code card that closes by splitting merge its branch with the known defect in it? | Phase 6 | the owner; carded: `p0f-26` |
+| Q2 | **Open question.** Is a round-1 PASS enough to close a card? README and `claim-protocol.md` send only a FAIL to round 2, and `p0h-01` and `p0f-19` closed that way. `p0f-11` AC3 says a second reviewer is always required | every card | the owner; carded: `p0f-11` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
 Every one of R1–R6 is `UNVERIFIED`. Nothing in the repo may be designed as if any
@@ -97,12 +84,14 @@ of them is settled.
 
 ## Known gaps and deferred work
 
-- **22 follow-up cards** in `todo/` (`p0f-01`…`p0f-22`) hold every Medium and Low
-  finding from all four review rounds, plus one High (`p0f-19`). They are
-  deliberately unfixed: the loop forbids fixing Medium/Low inside it. Worth doing
-  before Phase 6: `p0f-19` (above), `p0f-04` (the two-round limit is still
-  prose-only — nothing counts rounds) and `p0f-06` (module exclusivity is unchecked
-  at claim time, and the bug-card path bypasses the planner entirely).
+- **27 follow-up cards** in `todo/` (`p0f-01`…`p0f-28`, without `p0f-19`) hold Medium
+  and Low findings. They are deliberately unfixed: the loop forbids fixing Medium/Low
+  inside it. Worth doing before Phase 6: `p0f-04` (nothing counts review rounds),
+  `p0f-06` (module exclusivity is unchecked at claim time, and the bug-card path
+  bypasses the planner), `p0f-26` (Q1 above) and `p0f-27` (`release.sh` accepts a
+  closure marker that is only mentioned in a card's text).
+- **`p0f-20`, `p0f-21` and `p0f-22` have scrambled frontmatter:** `title` holds the agent
+  and `agent` holds the severity. Correct it before claiming one.
 - **One split child** in `todo/`: `p0h-02….f1-stale-ac4-record`, carrying the
   finding that `p0h-02`'s own AC4 record contradicts the files it describes. Its
   AC2 is the general version — a rework invalidates every record a card already
