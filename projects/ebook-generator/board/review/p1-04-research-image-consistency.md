@@ -3,7 +3,7 @@ id: p1-04-research-image-consistency
 title: Research how to keep AI image style consistent across a whole book
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -115,3 +115,4 @@ Findings 4 to 8 are in `p1-12-image-consistency-follow-ups`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. image-consistency.md ready for round 1
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing three High findings
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: fixed the three High findings from round 1; the rest are in p1-12. Next: round 2 by a fresh `reviewer-research`.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. round 1 High findings fixed; ready for round 2
