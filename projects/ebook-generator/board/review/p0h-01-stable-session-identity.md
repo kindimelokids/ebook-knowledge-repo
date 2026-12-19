@@ -147,8 +147,27 @@ throwaway remote. Before the fix: 19 failures. After: 44 checks, 0 failures.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 1: **PASS**, 2026-12-19, independent `reviewer-code` agent
+- Round 2: not needed
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Filed as |
+|---|----------|-----------|---------|----------|
+| 1 | Medium | lib.sh:48,78 | Same checkout reached with different letter case is refused as copied or moved | p0f-23 |
+| 2 | Medium | lib.sh:78; claim-protocol.md:136 | A copy at the same absolute path keeps the identity, though the doc says copies are refused | p0f-23 |
+| 3 | Medium | README.md:93 | Session B's clone command only works inside an existing checkout | p0f-24 |
+| 4 | Medium | release.sh:54-58 | The printed recovery command can be one that name validation rejects | p0f-25 |
+| 5 | Low | release.sh:56 | The printed recovery command drops -m and --external | p0f-25 |
+| 6 | Low | lib.sh:66-76 | A failed ln is reported as a damaged file | p0f-23 |
+| 7 | Low | HANDOFF.md:56-58 | Board snapshot stale | fixed by the closing handoff update |
+```
+
+The reviewer ran the suite (44 checks, 0 failures; 19 failures at the tests-only
+commit) and checked AC1-AC6 in isolated clones. Not verified: two real `claude`
+processes, GNU/Linux, a network remote. Findings are summarised here; the concrete
+failures are on the follow-up cards.
 
 ## Handoff log
 

@@ -1,0 +1,74 @@
+---
+id: p0f-23-checkout-identity-edge-cases
+title: Make the copied-checkout check match what it claims to detect
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: review of p0h-01-stable-session-identity round 1, 2026-12-19 (findings 1, 2 and 6)
+created: 2026-12-19
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-23-checkout-identity-edge-cases — Make the copied-checkout check match what it claims to detect
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The check compares path strings, so it errs both ways. The same directory reached
+with different letter case (`.../review1/mv1` and `.../REVIEW1/mv1` on a
+case-insensitive macOS volume) is refused as "copied or moved", and following the
+advice to delete the file strands cards under the old name. A copy that sits at the
+same absolute path, such as a checkout synced to a second Mac with the same username,
+keeps the identity unnoticed, while `claim-protocol.md` says a copy is refused.
+Separately, if `ln` fails because the filesystem has no hard links, the message says
+the identity file is damaged and to delete it, when no file exists.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given one checkout reached through two letter-case spellings, when the
+      identity is resolved through each, then both succeed and match.
+- [ ] AC2 — Given a copy at the same absolute path on another machine, then it is
+      refused, or `claim-protocol.md#session-identity` states plainly that it is not.
+- [ ] AC3 — Given `ln` fails and no identity file exists, then the message says the
+      identity could not be stored and does not call the file damaged.
+- [ ] AC4 — Each behaviour has a check that fails without the fix.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/lib.sh` | `checkout_session_id()` |
+| `factory/scripts/tests/session-identity.sh` | the suite to extend |
+| `factory/standards/claim-protocol.md` | §Session identity |
+
+## Out of scope
+
+- The recovery command printed by `release.sh` → `p0f-25`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
