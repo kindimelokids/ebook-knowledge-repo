@@ -3,7 +3,7 @@ id: p1-01-research-competitors
 title: Research competitor AI ebook generators and their differentiators
 phase: 1
 agent: researcher
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -98,3 +98,4 @@ Notes: Scope was competitors.md (domain gate) and its rows in research/INDEX.md 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/competitors.md (9 clusters, 47 claims) and started research/INDEX.md. Nothing was bought or run; Reddit and Trustpilot blocked automated reading. Next: independent review by `reviewer-research`.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. competitors.md ready for round 1
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the four High findings
