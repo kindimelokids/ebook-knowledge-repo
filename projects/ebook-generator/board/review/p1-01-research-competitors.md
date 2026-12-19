@@ -3,7 +3,7 @@ id: p1-01-research-competitors
 title: Research competitor AI ebook generators and their differentiators
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -79,3 +79,4 @@ Establish what existing AI ebook tools actually do, so the spec can state a diff
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: wrote research/competitors.md (9 clusters, 47 claims) and started research/INDEX.md. Nothing was bought or run; Reddit and Trustpilot blocked automated reading. Next: independent review by `reviewer-research`.
+- 2026-12-19 s-Prashants-MacBook-Pro-312bee73: released to review/. competitors.md ready for round 1
