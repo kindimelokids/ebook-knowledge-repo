@@ -3,7 +3,7 @@ id: p0h-02-scope-research-dod-gate
 title: Scope the Research definition-of-done gate so Phase 1 cannot deadlock
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -174,3 +174,4 @@ all eight sit in `todo/`.
   the agent-file edits are consequences of the gate split, not scope creep —
   leaving them would have made the standard and its reviewers disagree.
 - 2026-12-19 sess-p0h02: claimed.
+- 2026-12-19 sess-p0h02: released to review/. gates split by card kind; AC4 sweep found 3 further instances, all fixed
