@@ -9,6 +9,7 @@
 | 2 | [book-design.md](book-design.md) | You are templating a book, setting words per page, or choosing a page size or export | C1–C9 | 171 |
 | 3 | [pdf-rendering.md](pdf-rendering.md) | You are choosing how to make the PDF, sizing server work, counting pages, or pricing a render | C1–C9 | 200 |
 | 4 | [image-consistency.md](image-consistency.md) | You are choosing an image model, keeping a book's pictures in one style, or handling uploads | C1–C7 | 138 |
+| 5 | [ai-cost.md](ai-cost.md) | You are costing a book, choosing a text model, or testing the ₹20 target | C1–C7 | 160 |
 
 ## Cluster map
 
@@ -38,3 +39,7 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 | image-consistency | C4, C6 | Rate limits and batch jobs; price per image |
 | image-consistency | C5 | Matching user uploads to a theme, and what each way loses |
 | image-consistency | C7 | Print size, compression and file size |
+| ai-cost | C1, C2 | Text and image prices by provider |
+| ai-cost | C3, C4 | Tokens per chapter, and what the validator adds |
+| ai-cost | C5 | A worked 100-page book against ₹20 (calculated, not measured) |
+| ai-cost | C6, C7 | Batch and caching savings; the rupee rate used |
