@@ -6,6 +6,7 @@
 | # | File | Read it when | Clusters | Lines |
 |---|---|---|---|---|
 | 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C10 | 185 |
+| 2 | [book-design.md](book-design.md) | You are templating a book, setting words per page, or choosing a page size or export | C1–C9 | 171 |
 
 ## Cluster map
 
@@ -20,3 +21,8 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 | competitors | C6 | KICKOFF §6 features found and not found |
 | competitors | C7, C8 | Prices: subscriptions; per book or pack |
 | competitors | C9 | Public user complaints |
+| book-design | C1, C2 | Words per page, and what moves the page count |
+| book-design | C3, C4 | Per-case layout in reference books; workbook conventions |
+| book-design | C5 | Front and back matter, disclaimers, back cover |
+| book-design | C6, C7 | Print-on-demand rules; EPUB and Kindle reflow |
+| book-design | C8, C9 | ZebraLearn and Digitotal preview pages, page by page |

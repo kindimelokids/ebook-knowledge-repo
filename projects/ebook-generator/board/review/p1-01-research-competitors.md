@@ -107,7 +107,23 @@ no page covers non-fiction; AIWriteBook has such an option (added C4.5, brief ro
 Findings 5 to 8 (Medium, Low) are left for a follow-up card, as the loop requires.
 KDP Builder's page-count input appears in C10.5 only because finding 3 asked for inputs.
 
-- Round 2: pending
+- Round 2: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | research/competitors.md:132 (C6.6) | C6.6 says restyling uploaded photos or diagrams was "not found on any page cited here" and gives no near match. https://kdpbuilder.com/ai-workbook-creator (cited in C6.2, C6.4, C10.5) lets users "Bring an existing PDF, image or manuscript into the editors" and lists "Move, resize and restyle text and image elements". Not High: the same page says a flattened import "cannot be edited underneath", and it never offers to convert an upload to the book's art style. | The spec calls upload restyling absent from rivals. A p1-07 verifier finds "restyle ... image elements" on a cited page and marks the claim PARTIAL. |
+| 2 | Medium | research/competitors.md:75, :39 | Scrivibe's "Book types" cell points to C1.1, which says only that a content-type field exists. No types are named, and the gap is not under Open questions. | A spec writer comparing book types with Scrivibe finds no answer behind a cell that looks answered. |
+| 3 | Medium | research/competitors.md:23, :85-97 | Round 1 finding 5 is still open and I do not regrade it. C10.5 now records KDP Builder's page-count input, but C3 and brief row 2 do not. | A reader who loads only C3 concludes that MakePDFBook alone lets the buyer choose a page count. |
+| 4 | Medium | research/competitors.md:123-133 | Round 1 finding 6 is still open and I do not regrade it. Tips after each chapter, the back cover and versioned downloads (KICKOFF §6) are neither found, not found nor open. | A spec writer may read the silence as "common" or "unique". |
+| 5 | Low | research/competitors.md:24, :107 (C4.5) | Brief row 3 counts AIWriteBook's illustrated non-fiction option as per-book image consistency for non-fiction. The link to C4.3's reference sheets is the author's inference. | The spec could say a rival promises consistent non-fiction images, which the source does not say. |
+| 6 | Low | research/competitors.md:165, :44 | Round 1 finding 8 is still open: source pages that contradict themselves are not noted. Re-confirmed only for Youbooks ("15k–300k" and "10,000–300,000" words). | p1-07 may mark C1.6 PARTIAL because of the source's own inconsistency. |
+
+Notes: Scope was competitors.md (domain gate) and its rows in research/INDEX.md (index gate, passes). Round 1's four High fixes hold in the file and at source; finding 7 is also resolved. Opened 20+ cited pages, listed in the reviewer's report: aiwritebook, makepdfbook, inkfluenceai, kdpbuilder, inkstantai, youbooks, automateed, designrr, scrivibe, zebralearn, AppSumo. Not certain: C10.7's "12 kinds" (could be 11, the labels run together in the fetched text). Not opened, so C7.3, C7.5, C8.2, C9.4, C9.5 and the dollar pricing in C5.6 were not re-checked this round.
+```
+
 
 ## Handoff log
 
