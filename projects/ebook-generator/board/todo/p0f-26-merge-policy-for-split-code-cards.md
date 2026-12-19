@@ -38,8 +38,8 @@ yet, so nothing is wrong today. Settle it before Phase 6.
 
 - [ ] AC1 — The owner's decision is recorded with its date: merge, hold the branch
       for the fix card, or depend on severity.
-- [ ] AC2 — `definition-of-done.md`, `review-loop.md#the-split` and `implementer.md`
-      state the same rule.
+- [ ] AC2 — `definition-of-done.md`, `review-loop.md#the-split`, `implementer.md`
+      and `skills/cleanup/SKILL.md` state the same rule.
 - [ ] AC3 — Following the rule literally, the parent can close and the fix card can
       start; walked through on paper for a Critical finding.
 
@@ -50,6 +50,7 @@ yet, so nothing is wrong today. Settle it before Phase 6.
 | `factory/standards/definition-of-done.md` | the cleanup item and the three closures |
 | `factory/standards/review-loop.md` | §The split, §Depth guard |
 | `factory/agents/implementer.md` | the merge step |
+| `factory/skills/cleanup/SKILL.md` | §After every card |
 
 ## Out of scope
 

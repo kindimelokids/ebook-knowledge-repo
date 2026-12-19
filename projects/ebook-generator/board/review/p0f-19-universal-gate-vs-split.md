@@ -132,8 +132,24 @@ now agree.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
-- Round 2: pending
+- Round 1: **PASS**, 2026-12-19, independent `reviewer-spec` agent
+- Round 2: not needed
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Filed as |
+|---|----------|-----------|---------|----------|
+| 1 | Medium | definition-of-done.md:33-34 vs review-loop.md:131-157, split.sh:123-124,241 | Gate wants fix cards filled in before done/; the documented split path does it after | p0f-28 |
+| 2 | Medium | review-loop.md:134-135,153,157 | Says split.sh closes the card and updates HANDOFF.md; it does neither | p0f-28 |
+| 3 | Medium | claim-protocol.md:76 vs :74 | Split row names only its closure, not the whole definition of done | p0f-28 |
+| 4 | Medium | definition-of-done.md:10 | "Stays in the column it is in" is false for abandoned or failed cards | p0f-28 |
+| 5 | Low | p0f-26:41-42 | AC2 omits the cleanup skill, which also requires a merge | p0f-26 (AC2 extended) |
+| 6 | Low | this card:101-102 | Evidence credits p0-00 with saying its marker was hand-written; it says so only of the fix cards | p0f-28 |
+```
+
+AC1-AC5 were checked against the files and met. The reviewer has no shell, so it did
+not confirm that the `release.sh` change is comment-only; the diff in 21edc96 shows it.
 
 ## Handoff log
 
