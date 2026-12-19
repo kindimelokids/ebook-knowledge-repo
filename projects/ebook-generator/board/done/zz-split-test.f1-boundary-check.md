@@ -3,7 +3,7 @@ id: zz-split-test.f1-boundary-check
 title: Fix surviving finding — boundary-check
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -102,3 +102,4 @@ rather than parked. This card is closed; the work proceeds.
 
 See standards/review-loop.md#depth-guard. Nothing waits on this.
 - 2026-12-19 sess-split-test: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
+- 2026-12-19 sess-split-test: released to done/. round 2 accepted at depth 2
