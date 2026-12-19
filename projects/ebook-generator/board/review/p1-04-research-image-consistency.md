@@ -71,7 +71,30 @@ KICKOFF §3 commits to per-book style guides (same model, same style prompt, sam
 ## Review
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-19, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | image-consistency.md:27 | The brief's price range, "From $0.014 to $0.134 for a 2K image among the models with a listed price", is wrong at both ends. **Low end:** the file's own C6.5 (line 105) lists Ideogram 4.6 "up to 2K" at $0.008, and the Ideogram models page confirms it. **High end:** Recraft's price page, cited for C6.6, lists V4 Pro at $0.25, and the cited appendix puts V4 Pro in the 2K tier at 2048x2048. C6.6 gives only the V4 Styles prices and does not say the plain V4 Pro price was left out. | A spec or cost card that quotes the brief sets its 2K budget ceiling at $0.134. A book made on Recraft V4 Pro costs almost twice that per image. The floor is also overstated, by 75%. |
+| 2 | High | image-consistency.md:52 (C2.1), also :23 | C2.1 presents "Google's Imagen guide" as live seed behaviour with no deprecation label. The cited page carries a deprecation notice. Its table maps every Imagen 3 and Imagen 4 generate endpoint it lists to `gemini-2.5-flash-image`, and it tells users to move before June 30, 2026, which is before the retrieval date. This is the file's only seed claim for Google. Nothing says whether the Nano Banana models in C1.2 and C6.1 take a seed, and that gap is not in the open questions. | A spec author choosing a Nano Banana model reads C2.1 as "Google supports repeatable seeds" and designs a stored seed around it. The evidence is for a deprecated product line. Card question 2 is unanswered for Google's current models. |
+| 3 | High | image-consistency.md:58, also :55 (C2.4) and :124 | "None of these pages says that one seed keeps one style across different prompts" conflicts with the paper cited for C2.4. Section 3.4 of arXiv 2405.14828v2 says "certain seed groups consistently generate grayscale images irrespective of the prompt" and that "individual seeds exhibit distinct tendencies in style generation across varying prompts". C2.4 reports the grey images, skies and borders but drops the "across prompts" part, which is exactly what question 2 asks. Line 124 repeats "No source read says so (C2)". The paper does not promise a full style lock, and it studied only Stable Diffusion 2.0 and SDXL Turbo. The brief's narrower "no provider page" wording at line 23 is not contradicted. | A spec author concludes there is no published evidence of seed-linked style across prompts and drops the seed test, although a source in the file reports a partial effect. |
+| 4 | Medium | image-consistency.md:53 (C2.2), also :23 | C2.2 says "Ideogram (`seed`)" without a version, but its source is the Ideogram 3.0 endpoint only. The Ideogram 4.5 remix page, cited for C5.1, has no `seed` request parameter; `seed` appears only in the response. | A reader who picks a 4.x model for its price plans to send a seed. I checked only the 4.5 remix page, not 4.5 or 4.6 generate. |
+| 5 | Medium | image-consistency.md:80 (C4.4) | For Black Forest Labs, the file never says whether a batch job or batch discount exists, and the gap is not in the open questions. Every other provider has a batch statement. The cited page also limits `flux-kontext-max` to 6 active tasks, which is not mentioned. | Question 4 asks for batch cost per provider, so a cost card has no answer for FLUX. |
+| 6 | Medium | image-consistency.md:78 (C4.2) | "Finish within 24 hours" reads as a guarantee. OpenAI's batch page says batches "that do not complete in time eventually move to an `expired` state". | A pipeline built on this claim has no path for an expired batch. |
+| 7 | Low | image-consistency.md:89 (C5.1) | The direction of Ideogram's `image_weight` is missing. Higher means closer to the source, the reverse of Recraft's `strength`, which sits beside it. | A reader may set it backwards. |
+| 8 | Low | image-consistency.md:67 (C3.4), :117 (C7.5), :3-5 | Some labels are off. DreamBooth is a paper inside a row marked `Vendor`. C7.5 is the project's own laptop test but is marked `Calc`, while the header says everything here is "not what we saw". C3.4 does not say that Ideogram's custom training sits on the v1 API and, judging by its endpoint paths, applies to Ideogram 3 only. | No failure scenario beyond confusion about the type of evidence. |
+
+Notes:
+- Opened: nearly every page cited in C1 to C7, including the claims listed in the brief. WebFetch returns a model's extract, so quotes are fragments. Google's `ai.google.dev` links now redirect to `aistudio.google.com`, and I followed them there.
+- Matched their sources: C1.1 to C1.6, C2.3, C2.5, C3.1 to C3.4, C3.6, C4.1, C4.3 to C4.7, C5.1 to C5.6, C6.1 to C6.6 and C7.2 to C7.4, apart from the omissions above. The negatives also held: no seed in the OpenAI guide, the OpenAI edit reference or the FLUX 3.1 reference; no Ideogram batch endpoint; 2.6 batch "Not supported" on both model pages while the price list gives batch prices.
+- C7.1 arithmetic is correct: 8.67, 17.34 and 34.68 cm; A5 is 1748×2480 pixels, or 4.34 MP. KDP's "at least 300 DPI" is confirmed. C7.5 matches `pdf-rendering` C7.3 and C7.4 and is honestly tagged `UNVERIFIED`.
+- Structure passes: sources and one retrieval date, clusters of 3 to 7, priority-sorted index, 138 lines, no recommendations. The new rows in `research/INDEX.md` are accurate.
+- Not checked: the Midjourney pages, the full text of the C3.5 and DreamBooth papers (abstracts only), the BFL LoRA guide beyond its `llms.txt` entry, the values inside OpenAI's price calculator, and any generated image.
+```
+
 - Round 2: pending
 
 ## Handoff log
