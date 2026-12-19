@@ -3,15 +3,15 @@ id: zz-split-test
 title: Throwaway card exercising split.sh (delete after)
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 depth: 0
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: sess-split-test
+claimed_at: 2026-12-19T07:19:13+0530
+branch: card/zz-split-test
 ---
 
 # zz-split-test — throwaway
@@ -39,3 +39,4 @@ Exercise split.sh. Deleted when the test is recorded.
 ## Handoff log
 
 - 2026-12-19 test: created.
+- 2026-12-19 sess-split-test: claimed.
