@@ -86,7 +86,18 @@ Filed against `p1-03-research-pdf-rendering`. The evidence is in the row of each
 | 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| – | – | – | none | – |
+
+Notes: all four criteria hold. C4.3 and C9.2 checked on all four cited pages; the correction added nothing that they do not say. 58 ids, 58 rows; counted 43 / 7 / 0 / 8, as the row file and the log say.
+Not checked: who made each commit (no git access); the WeasyPrint and GitHub pages came as extracts.
+```
 - Round 2: pending
 
 ## Handoff log

@@ -85,7 +85,18 @@ Filed against `p1-04-research-image-consistency`. The evidence is in the row of 
 | 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| – | – | – | none | – |
+
+Notes: all four criteria hold. All three abstract pages opened: "training-free" stands only on ConsiStory's, and access to the model on none, as the claim says. 41 ids, 41 rows; counted 32 / 8 / 0 / 1, as the row file and the log say. The row says openly why `CONFIRMED` was lowered to `PARTIAL`.
+Not checked: the full papers; who made each commit (no git access).
+```
 - Round 2: pending
 
 ## Handoff log
