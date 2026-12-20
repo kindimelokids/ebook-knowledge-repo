@@ -3,16 +3,16 @@ id: p0f-10-phase1-card-context-budgets
 title: Fix the Phase 1 cards' Files to load so they obey the factory's own task-sizing rule
 phase: 0
 agent: planner
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Low
 source: factory review round 1, 2026-12-19 (findings 16, 18)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:47:44+0530
+branch: 
 ---
 
 # p0f-10-phase1-card-context-budgets — Fix the Phase 1 cards' Files to load so they obey the factory's own task-sizing rule
@@ -64,3 +64,4 @@ Two problems in the first cards the factory ships. All six domain research cards
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
