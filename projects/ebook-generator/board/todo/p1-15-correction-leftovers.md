@@ -60,6 +60,9 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
       batches finish much sooner than the limit. C5.6 labels 365 words a page as our pick from
       250 to 390. C2.4 cites Recraft's `styles.md`. The brief and C5.4 round the lowest image
       cost the same way. The C3.3 setup says how words are counted and how the JSON is written.
+- [ ] AC10 — `image-consistency.md`: C4.3 adds Google's batch caps (100 batch requests at once,
+      and queued tokens per tier for six image models). Brief row 4 says that Ideogram counts
+      images, not requests, and that OpenAI's figures cover GPT-Image-2.5 only.
 
 ## Files to load
 

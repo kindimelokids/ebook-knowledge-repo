@@ -103,7 +103,24 @@ Findings 2 to 4 are in `p1-15-correction-leftovers`.
 |---|---|---|---|
 | 1 | Yes. Downloaded Google's `rate-limits.md`: the "Gemini Nano Banana 3 rate limits" table gives 100, 1,000 and 5,000 requests a minute and 1,000, 15,000 and unlimited a day | C4.3 gives the three tiers and says what the page leaves out; brief row 4 separates images, requests and jobs | Searched the whole page: Nano Banana 3 is the only image model with such a table. "own console" no longer appears in any research file |
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | image-consistency.md:84 (C4.3) | Right about request limits, but the same page publishes batch caps that C4.3 leaves out: 100 batch requests at once, and a cap on queued tokens per tier for six image models (Tier 1: 2,000,000 for Nano Banana 3). | A spec author planning half-price batch has no queue cap to size against, and may think Google publishes nothing for its other image models. |
+| 2 | Low | image-consistency.md:26 (brief row 4) | "FLUX and Ideogram allow 24 to 40 jobs at once" merges two units. Ideogram counts images and videos, not requests; C4.5 has this right. | Someone sends 40 four-image requests to Ideogram and gets errors. |
+| 3 | Low | image-consistency.md:26 (brief row 4) | The OpenAI range does not say that it covers GPT-Image-2.5 only; C4.1 does. | Someone applies it to a 2.6 model. |
+
+Notes: round 1 finding 1 is fixed; every figure in C4.3 and brief row 4 matches its source. No other
+line became inconsistent. Structure passes. Pages were read through a tool that returns extracts.
+Sources for C3, C5 and C7 were not re-read.
+```
+
+
+All three round 2 findings are in `p1-15-correction-leftovers`.
 
 ## Handoff log
 
