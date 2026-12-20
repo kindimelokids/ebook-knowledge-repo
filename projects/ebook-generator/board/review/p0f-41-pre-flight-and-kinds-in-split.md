@@ -3,7 +3,7 @@ id: p0f-41-pre-flight-and-kinds-in-split
 title: Pre-flight and kinds where a card is split
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T14:58:23+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-41 — Pre-flight and kinds where a card is split
@@ -78,3 +79,4 @@ What round 1 of `p0f-40` left over.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
