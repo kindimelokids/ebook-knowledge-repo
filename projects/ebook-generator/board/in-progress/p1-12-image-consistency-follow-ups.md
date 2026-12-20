@@ -97,6 +97,12 @@ asked for. Structure passes. Every page opened, but through a tool that returns 
 
 Findings 2 to 4 are in `p1-15-correction-leftovers`.
 
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes. Downloaded Google's `rate-limits.md`: the "Gemini Nano Banana 3 rate limits" table gives 100, 1,000 and 5,000 requests a minute and 1,000, 15,000 and unlimited a day | C4.3 gives the three tiers and says what the page leaves out; brief row 4 separates images, requests and jobs | Searched the whole page: Nano Banana 3 is the only image model with such a table. "own console" no longer appears in any research file |
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -106,3 +112,4 @@ Findings 2 to 4 are in `p1-15-correction-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 8 criteria. Google links now use the address they redirect to; every link in the file returned 200. Next: independent review by `reviewer-research`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 8 criteria closed; ready for round 1
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing finding 1
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed finding 1. Next: round 2 by a fresh `reviewer-research` agent.
