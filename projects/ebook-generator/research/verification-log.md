@@ -21,12 +21,12 @@
 | Domain, with its rows | Clusters | Claims | `CONFIRMED` | `PARTIAL` | `CONTRADICTED` | `UNSOURCED` |
 |---|---|---|---|---|---|---|
 | [competitors](verification-competitors.md) | 11 | 69 | 60 | 7 | 0 | 2 |
-| [book-design](verification-book-design.md) | 9 | 54 | 38 | 15 | 0 | 1 |
+| [book-design](verification-book-design.md) | 9 | 54 | 37 | 16 | 0 | 1 |
 | [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 42 | 8 | 0 | 8 |
 | [image-consistency](verification-image-consistency.md) | 7 | 41 | 30 | 10 | 0 | 1 |
 | [ai-cost](verification-ai-cost.md) | 7 | 36 | 18 | 10 | 0 | 8 |
 | [payments-india](verification-payments-india.md) | 8 | 50 | 41 | 9 | 0 | 0 |
-| **All** | **51** | **308** | **229** | **59** | **0** | **20** |
+| **All** | **51** | **308** | **228** | **60** | **0** | **20** |
 
 The first pass ended at 219, 69, 0 and 20. All 20 `UNSOURCED` claims are tagged `UNVERIFIED` in the research
 itself. They are our own tests and counts, our assumption about retries, sums that rest on these, and three
@@ -83,7 +83,7 @@ Some parts of a claim stand on no page in so many words. One rule decides what t
   `pdf-rendering` C3.7 and C9.5, `competitors` C2.5 and C3.6, `ai-cost` C4.1 and C7.1, `book-design` C2.1,
   `image-consistency` C5.1 and C5.2, `payments-india` C1.3.
 - **It becomes `PARTIAL`** too if the claim says more than the page: "must" where the page says "should", "is asked
-  for" where it says "may need". Examples: `book-design` C7.2, `payments-india` C3.6 and C7.5, `ai-cost` C3.6,
+  for" where it says "may need". Examples: `book-design` C6.3 and C7.2, `payments-india` C3.6 and C7.5, `ai-cost` C3.6,
   `pdf-rendering` C6.6.
 - Whether a `PARTIAL` is a finding is a separate question, answered in the row file.
 
@@ -93,7 +93,10 @@ which it lowered to `PARTIAL`. That search missed four rows, which the review of
 and answer found: `image-consistency` C5.1 and C5.2, `book-design` C2.1 and `competitors` C3.6. All four went from
 `CONFIRMED` to `PARTIAL`, none as a finding. Five rows in all broke the rule. For `p1-26` the review of `p1-25` found
 `book-design` C7.2 worded more strongly than its page, and a search of all answers for such wording found
-`payments-india` C3.6 and `ai-cost` C3.6. All three went to `PARTIAL`, none as a finding.
+`payments-india` C3.6 and `ai-cost` C3.6. All three went to `PARTIAL`, none as a finding. For `p1-28` the review of
+`p1-26` found `book-design` C6.3 ("must" where KDP says "should"). The session then set every `CONFIRMED` claim that says
+"must", "only", "always", "never" or the like beside its quote and its verifier's answer; no other row says more than
+its page. C6.3 went to `PARTIAL`, no finding.
 
 ## How the pass was run
 
@@ -107,8 +110,9 @@ and answer found: `image-consistency` C5.1 and C5.2, `book-design` C2.1 and `com
 - **Who set the verdicts.** The verifiers, except for calculations: there they returned `RIGHT` or `WRONG`,
   and the session set the verdict from the rows of the inputs, as the skill says. None was `WRONG`. The
   session also shortened some quotes to 25 words, settled parts that point to a claim the verifier was not
-  given (named in the notes of each row file), and judged which failed parts a spec would rely on. It lowered 11
-  verdicts against its verifier's, under the rule above; their Verifier column says "lowered by the session".
+  given (named in the notes of each row file), and judged which failed parts a spec would rely on. It lowered 12
+  verdicts against its verifier's, under the rule above; their Verifier column says "lowered by the session" and
+  the date it did so. The Date column keeps the verifier's date on every row.
 - **The break.** The plan's usage limit stopped 30 verifiers on 20 December. Each went on from its own
   saved state after midnight.
 - **Second looks.** Six got more later, because the first hand-over fell short: `competitors-C10`,

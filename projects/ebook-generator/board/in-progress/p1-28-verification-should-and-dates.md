@@ -35,14 +35,14 @@ Source: review of p1-26-verification-notes round 1.
 
 ## Acceptance criteria
 
-- [ ] AC1 (Medium) — `book-design` C6.3 says "the whole KDP file must be set up with bleed"; the page
+- [x] AC1 (Medium) — `book-design` C6.3 says "the whole KDP file must be set up with bleed"; the page
       (KDP GVBQ3CMEQW3W2VL6) says "your entire file should be set up with bleed." The row is `PARTIAL` with that part,
       or its note says why "must" holds. The log no longer says that the search for such wording found only two rows.
-- [ ] AC2 (Low) — The note on `book-design` C6.5 no longer says that the claim's "recommended" is not on the page:
+- [x] AC2 (Low) — The note on `book-design` C6.5 no longer says that the claim's "recommended" is not on the page:
       the page says "recommended to be a minimum of 0.5 inches".
-- [ ] AC3 (Low) — In the 11 rows the session lowered, the Date column means the same thing on every row (the
+- [x] AC3 (Low) — In the 11 rows the session lowered, the Date column means the same thing on every row (the
       verifier's date, or the session's), and the row file or the log says which. Now C9.5 shows the session's.
-- [ ] AC4 — The counts in the log and in each changed row file match the rows.
+- [x] AC4 — The counts in the log and in each changed row file match the rows.
 
 ## Files to load
 
@@ -54,13 +54,17 @@ Source: review of p1-26-verification-notes round 1.
 | `research/verification-book-design.md` | C6.3, the note on C6.5 |
 | `research/verification-pdf-rendering.md` | C9.5 |
 
+## Leftovers
+
+None yet.
+
 ## Out of scope
 
 - The claims themselves, which belong to the session that wrote the research.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist (verification card) on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -68,6 +72,14 @@ Source: review of p1-26-verification-notes round 1.
 ## Review
 
 - Reviewer agent: `reviewer-research`
+
+| Criterion | Evidence |
+|---|---|
+| AC1 | `book-design` C6.3 is `PARTIAL`, no finding, quoting "should". Every `CONFIRMED` claim that says "must", "only", "always", "never" or the like was set beside its quote and its verifier's answer: no other says more than its page. The log says so, instead of "found only two rows" |
+| AC2 | The C6.5 note quotes "recommended to be a minimum of 0.5 inches" and says only that the claim leaves out "minimum" |
+| AC3 | The Date column keeps the verifier's date on all 12 lowered rows (C9.5 back to 2026-12-20); the Verifier column carries "lowered by the session, 2026-12-21"; the log's "Who set the verdicts" says which is which |
+| AC4 | Counted by script: 228, 60, 0, 20; 308 rows; each head equals the log |
+
 - Round 1: pending
 - Round 2: pending
 
@@ -75,3 +87,4 @@ Source: review of p1-26-verification-notes round 1.
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-26`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed; all four criteria done. Next: independent review.

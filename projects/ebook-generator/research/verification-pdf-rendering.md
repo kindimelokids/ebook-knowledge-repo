@@ -91,7 +91,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C9.2 | CONFIRMED | pdf-rendering-C9-r2 | 2026-12-21 | "On the default Node.js runtime, the run fails with `MAX_EVENTS_EXCEEDED` at 25,000 events." / "No limit on QuickJS with snapshotting enabled and `workflow` 5.2.3 or later." |
 | C9.3 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "a step that succeeds on its first attempt records three events"; "Workflow Data Retained isn't available on Hobby" |
 | C9.4 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "automatic retries, and at-least-once delivery"; "Consumers still need to handle repeated deliveries." |
-| C9.5 | PARTIAL | pdf-rendering-C9; lowered by the session, 2026-12-21 | 2026-12-21 | Overview page: "An instance can stop at any time, so make jobs idempotent and interrupted jobs safe to retry." |
+| C9.5 | PARTIAL | pdf-rendering-C9; lowered by the session, 2026-12-21 | 2026-12-20 | Overview page: "An instance can stop at any time, so make jobs idempotent and interrupted jobs safe to retry." |
 | C9.6 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "HTTP/1.1 clients and intermediate network layers may still close idle connections. For those cases, stream progress or heartbeat data while work is running." |
 
 ## Notes

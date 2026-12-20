@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 38 `CONFIRMED` · 15 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+**Counts:** 37 `CONFIRMED` · 16 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.2, C5.1, C5.2, C6.5, C7.2, C7.3.
 
@@ -25,6 +25,7 @@
 | C2.1 | PARTIAL | "Type size only": the page does not say that trim, margins and leading stayed the same | The four page counts for 25,000 words at 11 to 12.5 pt | None: the numbers hold |
 | C3.1 | PARTIAL | The page is about another book, *Core Cases*, and says this of the "at a Glance" series, and of chapters, not topics | The double-page spread with diagrams and short text | None: the layout itself holds |
 | C5.7 | PARTIAL | Both covers have four paragraphs, and both carry the website | Logo, quotation, photo and bio on one, app-store links on the other | None: a description of two covers; no rule rests on it |
+| C6.3 | PARTIAL | "Must be set up with bleed": the page says "your entire file should be set up with bleed" | Art to the edge on one page means bleed for the whole file; 0.125 in wider and 0.25 in higher | None: what the claim asks for is what KDP advises |
 | C7.2 | PARTIAL | "Must" for the font colour: the page says "Body text should not have an imposed font color throughout the book" | Default size and line height, no black or white background (both "must"); some colour allowed in sections | None: a check made stricter than KDP's rule rejects nothing KDP needs; KDP removes forced colours itself |
 | C8.1 | PARTIAL | The screenshot is not full-page: two lines of text and a highlighted line share the page | Everything else in (a), and all of (b) | None: a detail of one page seen |
 | C8.3 | PARTIAL | The eleven steps carry no numbers, only white squares on a line | Everything else in (a), and (b) to (d) | None: a detail of one page seen |
@@ -74,7 +75,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C5.7 | PARTIAL | book-design-C5 | 2026-12-21 | 51 Trading Strategies: "Aseem Singhal has been trading for the past 7 years", "www.zebralearn.com". Financial Modeling Handbook: "Download our app", "www.zebralearn.com" |
 | C6.1 | CONFIRMED | book-design-C6 | 2026-12-21 | "The minimum page count is 24 pages, and the maximum page count depends on ink, paper, and trim size options." Table, standard colour: "72 - 600" |
 | C6.2 | CONFIRMED | book-design-C6 | 2026-12-21 | "701 to 828 pages", "0.875 in (22.3 mm)", "at least 0.25 in (6.4 mm)", "at least 0.375 in (9.6 mm)" |
-| C6.3 | CONFIRMED | book-design-C6 | 2026-12-21 | "Even if just one page in your interior requires bleed, then your entire file should be set up with bleed." |
+| C6.3 | PARTIAL | book-design-C6; lowered by the session, 2026-12-21 | 2026-12-21 | "Even if just one page in your interior requires bleed, then your entire file should be set up with bleed." |
 | C6.4 | CONFIRMED | book-design-C6 | 2026-12-21 | "Books need at least 79 pages to have spine text." / "We only print spine text on books with more than 79 pages." |
 | C6.5 | CONFIRMED | book-design-C6-r4 | 2026-12-21 | "Text that is 24 pt. or below, please use 100% black only"; "All images for a black & white interior book should be converted to grayscale." |
 | C6.6 | CONFIRMED | book-design-C6 | 2026-12-21 | "If you are setting gutter, then minimum margin of 0.5" with 0.25" gutter would work." |
@@ -102,8 +103,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C5.1 and C5.2 were judged from a passage copied from a real browser, because the site refuses fetches.
 - C5.6 and C9.1 to C9.5 were judged from still frames of the two animated previews.
 - C6.1: 24 to 828 pages is not for every size. A4 allows 780 in black on white paper, 8.5×11 in 590. KDP does not print A4 in standard colour.
-- C6.5: the page gives 0.5 in as "a minimum"; the claim says "recommended". The four colour rules for interiors are all
-  on the page.
+- C6.5: the page says "recommended to be a minimum of 0.5 inches"; the claim leaves out "minimum". The four colour rules
+  for interiors are all on the page.
 - C9.3 compares the page with C3.3, which is `CONFIRMED`, so the comparison holds.
 - C1.5: its "our reading" is a sum on the page's own rows, and the verifier found it right for 3,000 to 20,000 words.
 - C5.1 and C5.2 are the order as the guide gives it; nobody compared it with the Chicago Manual itself.
