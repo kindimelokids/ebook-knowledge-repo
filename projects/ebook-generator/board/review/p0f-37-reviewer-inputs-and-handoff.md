@@ -3,7 +3,7 @@ id: p0f-37-reviewer-inputs-and-handoff
 title: Reviewers can load and run what their checklists ask for
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T14:32:44+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-37 — Reviewers can load and run what their checklists ask for
@@ -77,3 +78,4 @@ What the round 1 reviews left over in the documents.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
