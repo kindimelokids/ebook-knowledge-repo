@@ -88,8 +88,24 @@ branch: card/p1-11-pdf-rendering-follow-ups
 | 11 | The page-count cell separates Prince (C8.6, new) from DocRaptor (C8.4); C6.4 cites the WeasyPrint guide | Read Prince's scripting page and WeasyPrint's guide |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | pdf-rendering.md:84 | C4.5 gives Prince as "$2,000 a year for start-ups". The purchase page says fees "start around USD $2000 per year for startups" and are "based on the type and volume of documents that you generate". The file drops "start around", then divides the same fee over 10,000 books to get $1 per 1000 pages, so both $10 and $1 are minimums. | A pricing spec takes $1 per 1000 pages as Prince's licence cost at 10,000 books, when the quote at that volume may be higher. |
+| 2 | Medium | pdf-rendering.md:113, 124 | C6.5 quotes "with the highest resolution possible" without its context, and the table turns it into "Print-quality images: Yes, documented for Prince". The setting affects media queries, `srcset` choices and filter resolution. The page does not say whether an ordinary JPEG keeps its full pixels. | A reader takes it as documented that Prince keeps photos at full resolution. |
+| 3 | Low | pdf-rendering.md:74, :26 | C3.7 says "A print API does not render" as a general fact, but the only source is Lulu's specification. | Someone assumes every print API needs a finished PDF without checking the vendor. |
+| 4 | Low | pdf-rendering.md:177 | C9.5 lists both Hobby quotas, then says one 2 GiB instance "uses that up in about 9 days". The 9 days is for memory only; daemons stop when either quota is reached. | A busy daemon could use its 5 CPU-hours well before day 9. |
+
+Notes: All 11 criteria are met; AC2 on wording, subject to #2. All arithmetic redone and matches. Apart from the findings, C1.5, C4.2, C5.3, C5.6, C6.3, C6.4, C8.6, C9.2 and C9.3 match their pages. Structure passes: 202 lines, clusters of 5-7. Not checked: the end of the Cloud Run page, the C7 laptop test, anything on a real Vercel deployment.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+All four findings are in `p1-15-correction-leftovers`.
 
 ## Handoff log
 

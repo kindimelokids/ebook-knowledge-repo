@@ -42,6 +42,11 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
       picks an art style and the studio builds a storyboard for every page.
 - [ ] AC4 — `book-design.md`: the note above C1 says that only C1.2 and C1.3 talk about novels;
       C4.5 adds "unless you leave extra space between the lines".
+- [ ] AC5 — `pdf-rendering.md`: C4.5 says Prince's fee *starts* around $2,000 and depends on
+      volume, so the two figures per 1000 pages are minimums. C6.5 and the table no longer present
+      "highest resolution possible" as proof that photos keep their pixels.
+- [ ] AC6 — `pdf-rendering.md`: C3.7 and brief row 3 speak of Lulu's print API, not of all print
+      APIs. C9.5 says the 9 days is for memory, and that either quota stops the daemons.
 
 ## Files to load
 
@@ -66,4 +71,4 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
 
 ## Handoff log
 
-- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 and p1-10.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 to p1-11.
