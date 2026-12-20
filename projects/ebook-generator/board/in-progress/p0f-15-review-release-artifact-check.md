@@ -3,16 +3,16 @@ id: p0f-15-review-release-artifact-check
 title: Check the artifact is committed before a card can enter review/
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: factory review round 2, 2026-12-19 (finding 7)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:40:25+0530
+branch: card/p0f-15-review-release-artifact-check
 ---
 
 # p0f-15-review-release-artifact-check — Check the artifact is committed before a card can enter review/
@@ -65,3 +65,4 @@ branch:
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
