@@ -3,7 +3,7 @@ id: p1-08-research-index
 title: Assemble research/INDEX.md and close the Phase 1 gate
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-21T05:27:05+0530
 branch: 
 created: 2026-12-19
+review_round: 1
+review_lines: 1
 ---
 
 # p1-08-research-index — Assemble research/INDEX.md and close the Phase 1 gate
@@ -106,3 +108,4 @@ and which still need a Phase 4 prototype.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: AC7 added from round 1 of `p1-28`: two Low findings, no verdict changes.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
