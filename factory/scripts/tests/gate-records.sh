@@ -20,7 +20,7 @@ else echo "usage: gate-records.sh [<definition-of-done.md> <card.md>...]" >&2; e
 
 # "Research=3 Spec=1 Design=2 ..." from the bold headings between the two sections.
 counts="$(awk '/^## Per-card-kind gates/{on=1;next} /^## /{on=0}
-  on && /^\*\*[A-Z]/ { k=$0; sub(/^\*\*/,"",k); sub(/[^A-Za-z].*/,"",k); n[k]++ }
+  on && /^\*\*[A-Z]/ { k=$0; sub(/^\*\*/,"",k); sub(/[^A-Za-z-].*/,"",k); n[k]++ }
   END { for (k in n) printf "%s=%d ", k, n[k] }' "$DOD")"
 [ -n "$counts" ] || { echo "FAIL no gate headings found in $DOD" >&2; exit 1; }
 

@@ -34,10 +34,11 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 
 | Path | Why |
 |---|---|
+| the card | acceptance criteria; for an investigation, its question and time box |
 | the ADR(s) / module map / schema / cost model | the output |
 | `specs/SPEC.md` §NFRs, §Constraints | what must hold |
 | `research/verification-log.md` | which claims were safe to rely on |
-| `prototypes/<slug>/` | the evidence, if any |
+| `prototypes/<slug>/`, or where the card says its results are | the evidence, if any |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -86,7 +87,8 @@ that part with the module-map checklist below — not as an ADR defect.
 
 - [ ] The question, and the number or time box that would end it, were committed **before** the
       results. Check the git history.
-- [ ] Repeat the run, under the same rules as for an ADR's prototype above.
+- [ ] Repeat the run, under the same rules as for an ADR's prototype above. An investigation
+      may have no prototype: then follow the steps on its card.
 - [ ] The answer follows from the raw results: yes, no, or still open, with what was not tested.
 - [ ] No decision is taken here. A prototype informs an ADR; it does not replace one.
 

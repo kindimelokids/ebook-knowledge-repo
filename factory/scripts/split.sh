@@ -26,9 +26,10 @@ loc="$(card_path "$ID" || true)"
 [ -n "$loc" ] || die "no card '$ID' on the board"
 col="${loc%%:*}"; src="${loc#*:}"
 [ "$col" = "review" ] || die "card '$ID' is in $col/; a split happens from review/ after a round-2 FAIL"
+require_closed_fences "$src"                # or the marker written below is never read
 require_countable_verdicts "$src"
 require_lists "$src"
-[ "$(last_verdict "$src")" = "FAIL" ] || die "the last verdict on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
+[ "$(last_verdict "$src")" = "FAIL" ] && case "$(this_round "$src")" in *" FAIL") true ;; *) false ;; esac || die "the last verdict on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
   block pasted into the card's '## Review' section (standards/review-loop.md#the-verdict)"
 
 depth="$(fm_get "$src" depth)"; [ -n "$depth" ] || depth=0
@@ -60,6 +61,14 @@ next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
   say "  $((i+3)). factory/scripts/release.sh $ID done -m '$note'"
 }
 new_cards=()
+# begin_split: name every card before writing the first, and refuse to write over one.
+begin_split() {
+  local c
+  for c in "${new_cards[@]}"; do
+    [ ! -e "$c" ] || die "card '$(basename "$c" .md)' already exists"
+  done
+  kr_begin_move "$src" "${new_cards[@]}"    # undone if anything below fails
+}
 
 # ---------------------------------------------------------------- accept path
 if [ "$ACCEPT" -eq 1 ] || [ "$child_depth" -gt "$MAX_DEPTH" ]; then
@@ -67,10 +76,14 @@ if [ "$ACCEPT" -eq 1 ] || [ "$child_depth" -gt "$MAX_DEPTH" ]; then
     warn "depth $depth is at the limit ($MAX_DEPTH): decomposing again will not help."
     warn "accepting the finding and proceeding, as --accept would have done."
   fi
-  n=0
+  risks="$( { ls "$BOARD"/*/risk-*.md 2>/dev/null || true; } | wc -l | tr -d ' ')"
+  n="$risks"
+  for slug in "$@"; do n=$((n+1)); new_cards+=("$BOARD/todo/risk-$(printf '%03d' "$n")-$slug.md"); done
+  begin_split
+  n="$risks"
   for slug in "$@"; do
     n=$((n+1))
-    rid="risk-$(printf '%03d' $(( $(ls "$BOARD"/*/risk-*.md 2>/dev/null | wc -l | tr -d ' ') + n )))-$slug"
+    rid="risk-$(printf '%03d' "$n")-$slug"
     cat > "$BOARD/todo/$rid.md" <<EOF
 ---
 id: $rid
@@ -143,7 +156,6 @@ This card is claimable by anyone, at any time. It gates nothing.
 - $(today) $SESSION: filed by split.sh --accept from $ID at depth $depth.
 EOF
     kr_git add -- "$BOARD/todo/$rid.md"
-    new_cards+=("$BOARD/todo/$rid.md")
     ok "accepted and filed $rid"
   done
 
@@ -158,7 +170,7 @@ EOF
   } >> "$src"
   handoff_append "$src" "round 2 FAIL at depth $depth; finding(s) accepted and recorded as risk cards. Closed, not parked."
   kr_git add -- "$src"
-  kr_commit_paths "split($ID): accepted at depth $depth, $# risk card(s) filed" "$src" $(for slug in "$@"; do echo "$BOARD/todo"; done)
+  kr_commit_paths "split($ID): accepted at depth $depth, $# risk card(s) filed" "$src" "${new_cards[@]}"
   kr_publish "the accepted limitation on '$ID'"
   next_steps "round 2 accepted at depth $depth" \
     "add each finding to projects/$PROJECT/board/HANDOFF.md under Known gaps" "${new_cards[@]}"
@@ -167,10 +179,12 @@ fi
 
 # ----------------------------------------------------------------- split path
 n=0
+for slug in "$@"; do n=$((n+1)); new_cards+=("$BOARD/todo/$ID.f$n-$slug.md"); done
+begin_split
+n=0
 for slug in "$@"; do
   n=$((n+1))
   cid="$ID.f$n-$slug"
-  [ -e "$BOARD/todo/$cid.md" ] && die "fix card '$cid' already exists"
   cat > "$BOARD/todo/$cid.md" <<EOF
 ---
 id: $cid
@@ -181,7 +195,7 @@ status: todo
 modules: [$modules]
 depends_on: []
 repo: $repo
-severity: High
+severity: <Critical | High, as the reviewer graded it>
 parent: $ID
 depth: $child_depth
 source: review of $ID round 2, $(today)
@@ -255,7 +269,6 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - $(today) $SESSION: created by split.sh from $ID round 2 (depth $child_depth).
 EOF
   kr_git add -- "$BOARD/todo/$cid.md"
-  new_cards+=("$BOARD/todo/$cid.md")
   ok "created fix card $cid"
 done
 
@@ -270,7 +283,7 @@ done
 } >> "$src"
 handoff_append "$src" "round 2 FAIL; split into $n fix card(s). Remaining scope closed, not parked."
 kr_git add -- "$src"
-kr_commit_paths "split($ID): $n fix card(s) from round 2" "$src" "$BOARD/todo"
+kr_commit_paths "split($ID): $n fix card(s) from round 2" "$src" "${new_cards[@]}"
 kr_publish "the split of '$ID'"
 next_steps "round 2 split into $n fix card(s)" "" "${new_cards[@]}"
 exit 0

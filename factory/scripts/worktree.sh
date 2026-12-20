@@ -20,6 +20,9 @@ case "$CMD" in
     # its worktrees need the same neighbour: a link to the checkout that made them.
     # Never point an existing link elsewhere. The worktrees beside it would silently
     # work on another session's checkout, under that session's name.
+    # Before 2026-12-20 one link, shared by all checkouts, stood where the directory is now.
+    [ ! -e "$WT_ROOT/factory/scripts/lib.sh" ] || die "$WT_ROOT is a knowledge-repo checkout, or a link to one, not a directory
+  for worktrees. If it is a link left by an older version of this script, remove the link."
     LINK="$WT_ROOT/knowledge-repo"
     if [ -e "$LINK" ]; then
       [ "$LINK" -ef "$KR_ROOT" ] || die "$WT_ROOT belongs to another checkout: its knowledge-repo is

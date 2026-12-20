@@ -91,7 +91,32 @@ i=0; for v in '
   - part: core/held' '[core/free] core/held' 'core/free core/held' '
   -core/held' '|
   core/held'; do i=$((i+1)); make_card todo "odd-$i" "modules=$v" </dev/null; done
-for c in cap-bold cap-below cap-fence cap-none cap-todo cap-stale; do printf '## Review\n' | make_card todo "$c"; done
+printf '## Review\n' | make_card todo cap-bold
+printf '## Review\n\n- Round 1: pending\n- Round 2: pending\n' | make_card todo cap-below
+for c in again-a again-b late-a late-b extra form-1 form-2 form-3; do printf '## Review\n\n- Round 1: pending\n' | make_card todo "$c"; done
+make_card todo key-space 'modules =' </dev/null
+sed -i.bak 's/^modules :.*/modules : [core\/held]/' "$SEED/$BOARD_REL/todo/key-space.md"; rm "$SEED/$BOARD_REL/todo/key-space.md.bak"
+make_card todo col-zero 'modules=
+[core/held]' </dev/null
+make_card todo dep-zero 'depends_on=
+[kr-1]' </dev/null
+make_card todo wants 'modules=[core/more]' </dev/null
+# p0f-36: a pasted review that has a fence inside, in a fence that is no longer.
+broken='```
+VERDICT: FAIL
+
+```sh
+x
+```
+```'
+twice_failed() { printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; }
+{ printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; } | pasted open-1 1
+{ printf '## Review\n\n'; round 1; printf '```\nVERDICT: FAIL\n```\n'; round 2; printf '%s\n' "$broken"; } | pasted open-2 2
+{ printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf '%s\n' "$broken"; } | pasted open-both 2
+{ printf '## Review\n\nThe test card says\n\nVERDICT: PASS\n\n- Round 1: pending\n'; } | pasted head-pass 1
+for c in late-no late-yes space twice-run; do twice_failed | pasted "$c" 2; done
+for c in idx-keep idx-move add-fails lands; do make_card todo "$c" </dev/null; done
+for c in detached no-app many old-link; do make_card todo "$c" repo=ebook-app </dev/null; done
 for c in no-verdict overlap locked stale-as; do make_card todo "$c" </dev/null; done
 build_sandbox
 
@@ -153,7 +178,7 @@ check "06 AC3 a dependency refusal is exit 1"           exits 1 "$B" claim dep
 check "06 a longer name is a different module"          run "$B" claim mod-c
 run "$A" release mod-a review || abort "release mod-a"
 check "06 a card in review/ still holds its modules"    exits 3 "$B" claim mod-d
-run "$A" release mod-a todo || abort "release mod-a"
+run "$A" release mod-a todo --ungraded -m "another plan" || abort "release mod-a"
 check "06 the module is free again after a release"     run "$B" claim mod-d
 check "33 AC2 modules written as a block list"          run "$A" claim block-a
 check "33 AC2 ... hold the module too"                  exits 3 "$B" claim block-b
@@ -165,6 +190,15 @@ check "33 AC2 a comment before the first item"          exits 3 "$B" claim note-
 check "33 AC2 a comment and a blank line in between"    exits 3 "$B" claim note-middle
 check "33 AC2 a comment in depends_on"                  exits 1 "$B" claim dep-note
 check "33 AC2 ... and the open dependency is named"     says "kr-1"
+for c in key-space col-zero dep-zero; do
+  check "39 AC2 $c is not read as empty"                exits 1 "$B" claim "$c"
+  check "39 AC2 ... and the message says why: $c"       says "cannot be read whole"
+done
+git -C "$B" pull -q --rebase
+printf -- '---\nid: torn\nstatus: in-progress\nmodules: [core/torn,\n  core/more]\nclaimed_by: x\n---\n' > "$B/$BOARD_REL/in-progress/torn.md"; publish "$B" "add torn" || abort torn
+check "39 AC3 a card in flight with a torn list"        exits 1 "$B" claim wants
+check "39 AC3 ... is named"                             says "'torn'"
+git -C "$B" rm -q "$BOARD_REL/in-progress/torn.md" && publish "$B" "remove torn" || abort torn
 for i in 1 2 3 4 5 6 7 8; do
   check "33 AC2 a list in no known form is refused: $i" exits 1 "$B" claim "odd-$i"
   check "33 AC2 ... and the field is named: $i"         says "'modules'"
@@ -215,9 +249,15 @@ rm "$A/.git/hooks/pre-commit"
 refused_git() { ! git -C "$APP" "$@"; }
 
 # --- p0f-04: two rounds, counted -----------------------------------------------
-record() { # record <card> <verdict>: paste a verdict on a card in review/
-  local f="$A/$BOARD_REL/review/$1.md"
-  { printf '\n'; verdict "$2"; } >> "$f"; publish "$A" "verdict $1" || abort "publish $1"; }
+under() { # under <card> <text>: below the last "- Round N:" line of a card in review/
+  local f="$A/$BOARD_REL/review/$1.md" n
+  n="$(grep -nE '^- Round [0-9]+:' "$f" | tail -n 1 | cut -d: -f1)"
+  TEXT="$2" awk -v n="$n" '{ print } NR == n { print "\n" ENVIRON["TEXT"] "\n" }' "$f" > "$TMP/card" && cp "$TMP/card" "$f"
+  publish "$A" "under $1" || abort "under $1"; }
+record() { under "$1" "VERDICT: $2"; } # record <card> <verdict>
+edit() { # edit <column> <card> <sed expression>
+  local f="$A/$BOARD_REL/$1/$2.md"; sed "$3" "$f" > "$TMP/card" && cp "$TMP/card" "$f"
+  publish "$A" "edit $2" || abort "edit $2"; }
 run "$A" claim rounds || abort "claim rounds"
 check "04 AC4 round 1 is released"                      run "$A" release rounds review
 check "04 AC1 ... and counted on the card"              equal "$(field "$A" review rounds review_round)" 1
@@ -236,80 +276,115 @@ run "$A" claim blocked-verdict && run "$A" release blocked-verdict review || abo
 record blocked-verdict BLOCKED
 check "04 a round nobody could grade goes back"         run "$A" release blocked-verdict in-progress
 check "04 ... and is not spent"                         equal "$(field "$A" in-progress blocked-verdict review_round)" 0
-run "$A" claim ungraded && run "$A" release ungraded review && run "$A" release ungraded todo || abort "ungraded"
+run "$A" claim ungraded && run "$A" release ungraded review && run "$A" release ungraded todo --ungraded -m "no time" || abort "ungraded"
 check "04 a round abandoned ungraded is not spent"      equal "$(field "$A" todo ungraded review_round)" 0
-check "33 AC1 ... and the card says so"                 grep -q 'round 1 has no verdict' "$A/$BOARD_REL/todo/ungraded.md"
+check "33 AC1 ... and the card says so"                 grep -q 'VERDICT: BLOCKED' "$A/$BOARD_REL/todo/ungraded.md"
+check "33 AC1 ... and why"                              grep -q 'Not graded: no time' "$A/$BOARD_REL/todo/ungraded.md"
 run "$A" claim no-verdict && run "$A" release no-verdict review || abort "no-verdict"
 check "33 AC1 back to the author needs the verdict"     refused "$A" release no-verdict in-progress
-check "33 AC1 ... and says what to do if none exists"   says "VERDICT: BLOCKED"
+check "33 AC1 ... and says what to do if none exists"   says "--ungraded"
 record no-verdict BLOCKED; run "$A" release no-verdict in-progress || abort "no-verdict back"
 check "33 AC1 ... which gives the round back"           equal "$(field "$A" in-progress no-verdict review_round)" 0
 run "$A" release no-verdict review && record no-verdict FAIL
 check "33 AC1 ... so the first FAIL leaves a fix step"  run "$A" release no-verdict in-progress
 
-# Round 1 of p0f-33: a FAIL that the scripts could not read gave the round back, so
-# a card could be graded any number of times.
-paste() { # paste <card> <text>: at the end of the Review section
-  local f="$A/$BOARD_REL/review/$1.md"
-  TEXT="$2" awk '/^## Handoff log/ { print ENVIRON["TEXT"] "\n" } { print }' "$f" > "$TMP/card" && cp "$TMP/card" "$f"
-  publish "$A" "paste $1" || abort "paste $1"; }
-twice() { # twice <card> <round 1 text> <round 2 text>: up to the end of round 2
-  run "$A" claim "$1" && run "$A" release "$1" review || abort "$1"
-  paste "$1" "$2"; run "$A" release "$1" in-progress && run "$A" release "$1" review || abort "$1 round 2"
-  paste "$1" "$3"; }
-no_third() { # no_third <card> <name>
-  check "33 AC1 no third round: $2"                     refused "$A" release "$1" in-progress
-  check "33 AC1 ... nor through todo/: $2"              refused "$A" release "$1" todo
-  check "33 AC1 ... and both stay counted: $2"          equal "$(field "$A" review "$1" review_round)" 2; }
-fail='```
+# p0f-33: a verdict that the scripts cannot read must not look like "nobody graded it".
+begin() { run "$A" claim "$1" && run "$A" release "$1" review || abort "begin $1"; }
+at_round() { equal "$(field "$A" "$1" "$2" review_round)" "$3"; }
+begin cap-bold
+check "33.f1 the card gets a line for the round"        grep -q '^- Round 1: pending' "$A/$BOARD_REL/review/cap-bold.md"
+under cap-bold '- **Round 1:** FAIL
+
+```
 VERDICT: FAIL
 ```'
-twice cap-bold "- **Round 1:** today
+check "33.f1 a FAIL below a bold line of its own"       run "$A" release cap-bold in-progress
+check "33.f1 ... has spent the round"                   at_round in-progress cap-bold 1
+run "$A" release cap-bold review || abort cap-bold
+for d in in-progress todo; do
+  check "33.f1 round 2 without a verdict stays: $d"     refused "$A" release cap-bold "$d"
+done
+check "33.f1 ... nor can it wait outside"               refused "$A" release cap-bold blocked --external -m "no key yet"
+check "33.f1 ... and the line to fill in is named"      says "'- Round 2:'"
+record cap-bold FAIL
+for d in in-progress todo; do
+  check "33.f1 no third round: $d"                      refused "$A" release cap-bold "$d"
+done
+check "33.f1 a graded round is not called ungraded"     refused "$A" release cap-bold todo --ungraded -m "x"
+check "33.f1 ... and both stay counted"                 at_round review cap-bold 2
+check "33.f1 ... and the card can be split"             run "$A" split cap-bold slug
 
-$fail" "- **Round 2:** today
+begin cap-below
+check "33.f1 the lines of the template are used"        equal "$(grep -c '^- Round' "$A/$BOARD_REL/review/cap-below.md")" 2
+under cap-below 'VERDICT: FAIL'
+check "33.f1 a block under the wrong round is refused"  refused "$A" release cap-below in-progress
+n="$(grep -n '^- Round 1:' "$A/$BOARD_REL/review/cap-below.md" | cut -d: -f1)"
+check "33.f1 ... with the line where it belongs"        says "line $n"
 
-$fail"
-no_third cap-bold "bold round lines"
-twice cap-below "- Round 1: below
-- Round 2: below
+# After a BLOCKED, the same round number comes again.
+for c in again-a again-b; do
+  begin "$c"; record "$c" BLOCKED
+  run "$A" release "$c" in-progress && run "$A" release "$c" review || abort "$c"
+  check "33.f1 $c: still round 1"                       at_round review "$c" 1
+  check "33.f1 $c: with a line of its own"              equal "$(grep -c '^- Round 1:' "$A/$BOARD_REL/review/$c.md")" 2
+  check "33.f1 $c: the old BLOCKED does not count"      refused "$A" release "$c" in-progress
+done
+edit review again-a 's/^VERDICT: BLOCKED$/VERDICT: FAIL/'
+check "33.f1 a FAIL in the place of the old block"      refused "$A" release again-a in-progress
+check "33.f1 ... nor is it given back through todo/"    refused "$A" release again-a todo
+check "33.f1 ... and the advice is to move it"          says "move it"
+edit review again-a '/^VERDICT: FAIL$/d'; record again-a FAIL
+check "33.f1 ... which works"                           run "$A" release again-a in-progress
+check "33.f1 ... and the round is spent"                at_round in-progress again-a 1
+edit review again-b 's/^VERDICT: BLOCKED$/VERDICT: BLOCKED\
+\
+VERDICT: FAIL/'
+check "33.f1 a FAIL below the old block"                refused "$A" release again-b in-progress
+edit review again-b '/^VERDICT: FAIL$/d'; record again-b FAIL
+check "33.f1 ... moved, it is read"                     run "$A" release again-b in-progress
+run "$A" release again-b review && record again-b PASS || abort again-b
+check "33.f1 ... and the card can be closed"            run "$A" release again-b "done"
 
-$fail" "$fail"
-no_third cap-below "both blocks under the last line"
-twice cap-fence '- Round 1: today
+# A FAIL that is found after its round was given back.
+for c in late-a late-b; do
+  begin "$c"
+  check "33.f2 $c: no verdict, no way to todo/"         refused "$A" release "$c" todo
+  check "33.f2 $c: ... the way out needs a reason"      refused "$A" release "$c" todo --ungraded
+  run "$A" release "$c" todo --ungraded -m "reviewer gone" || abort "$c"
+done
+edit todo late-a 's/^VERDICT: BLOCKED$/VERDICT: FAIL/'
+begin late-a
+check "33.f2 a late FAIL counts as a round"             at_round review late-a 2
+record late-a PASS
+check "33.f2 ... and the next PASS closes the card"     run "$A" release late-a "done"
+edit todo late-b 's/^VERDICT: BLOCKED$/VERDICT: BLOCKED\
+\
+VERDICT: FAIL/'
+begin late-b
+check "33.f2 pasted below the BLOCKED it is text"       at_round review late-b 1
+record late-b PASS
+check "33.f2 ... and the next PASS closes the card"     run "$A" release late-b "done"
 
-```
-VERDICT: FAIL
+# More graded verdicts than rounds: the advice must work when it is followed.
+begin extra; under extra 'VERDICT: FAIL
 
-```sh
-x
-```
-```' "- Round 2: today
+- Round 2: quoted
 
-$fail"
-no_third cap-fence "a fence inside the first"
-check "33 AC1 ... and the message speaks of fences"     says "fence"
-twice cap-none "- Round 1: today
+VERDICT: PASS'
+check "33.f2 a PASS too many closes nothing"            refused "$A" release extra "done"
+n="$(grep -n '^VERDICT: PASS' "$A/$BOARD_REL/review/extra.md" | cut -d: -f1)"
+check "33.f2 ... and its line is named"                 says "$n"
+edit review extra 's/^VERDICT: PASS$/It said PASS./'
+check "33.f2 ... as plain text it is out of the way"    run "$A" release extra in-progress
 
-$fail" "- Round 2: pending"
-check "33 AC1 a FAIL not pasted yet stops the move"     refused "$A" release cap-none in-progress
-check "33 AC1 ... and stays counted"                    equal "$(field "$A" review cap-none review_round)" 2
-paste cap-none "$fail"
-check "33 AC1 ... then there is no third round"         refused "$A" release cap-none in-progress
-check "33 AC1 ... and it can be split"                  run "$A" split cap-none slug
-twice cap-todo "- Round 1: today
-
-$fail" "- Round 2: pending"
-check "33 AC1 an ungraded round 2 can be abandoned"     run "$A" release cap-todo todo
-check "33 AC1 ... with a warning"                       says "round 2 has no verdict"
-check "33 AC1 ... and only that round is given back"    equal "$(field "$A" todo cap-todo review_round)" 1
-# A BLOCKED from before does not speak for the round after it.
-run "$A" claim cap-stale && run "$A" release cap-stale review || abort cap-stale
-paste cap-stale '- Round 1: today
-
-VERDICT: BLOCKED'
-run "$A" release cap-stale in-progress && run "$A" release cap-stale review || abort "cap-stale again"
-check "33 AC1 an old BLOCKED gives back nothing"        refused "$A" release cap-stale in-progress
-check "33 AC1 ... and the round stays counted"          equal "$(field "$A" review cap-stale review_round)" 1
+# p0f-39: forms that only a person can read.
+i=0; for t in '- Round 1: FAIL, today' '- Round 1: VERDICT: FAIL, today' '**VERDICT**: FAIL'; do
+  i=$((i+1)); begin "form-$i"
+  case "$t" in -*) edit review "form-$i" "s/^- Round 1: pending\$/$t/" ;; *) under "form-$i" "$t" ;; esac
+  check "39 AC1 a FAIL in another form stays: $i"       refused "$A" release "form-$i" todo
+  check "39 AC1 ... and is not lost to blocked/: $i"    refused "$A" release "form-$i" blocked --external -m "no key yet"
+  check "39 AC1 ... and the round counts: $i"           at_round review "form-$i" 1
+done
 
 # --- p0f-27, p0f-11: what closes a card -----------------------------------------
 export FACTORY_SESSION=me
@@ -322,12 +397,25 @@ done
 for c in ev-fenced ev-plain ev-nested ev-broken; do
   check "31 AC2 a PASS quoted as evidence: $c"          refused "$A" release "$c" "done"
 done
-check "31 AC2 ... more verdicts than rounds is said"    says "quote"
 check "31 AC2 the reviewer's own FAIL can go back"      run "$A" release ev-fenced in-progress
 check "31 AC3 a verdict indented under its bullet"      run "$A" release p-indent "done"
 check "31 AC2 one verdict per round, the last counts"   run "$A" release p-rounds "done"
 check "31 AC3 a bold verdict is refused"                refused "$A" release p-bold "done"
 check "31 AC3 ... and the message says what to change"  says "nothing else on that line"
+for d in in-progress todo "done"; do
+  check "36 AC1 a fence left open stops the card: $d"   refused "$A" release open-1 "$d"
+  check "36 AC1 ... and the message names it: $d"       says "fence"
+done
+check "36 AC1 a split does not start either"            refused "$A" split open-2 slug
+check "36 AC1 ... and the message names the fence"      says "fence"
+check "36 AC1 ... and nothing was written"              equal "$(git -C "$A" status --porcelain)" ""
+check "36 AC1 two open fences hide a round"             refused "$A" release open-both in-progress
+check "36 AC1 ... which is not given back"              equal "$(field "$A" review open-both review_round)" 2
+check "36 AC1 ... and the message names the fence"      says "fence"
+check "36 AC1 a verdict above the rounds closes nothing" refused "$A" release head-pass "done"
+check "36 AC1 a card is split once"                     run "$A" split twice-run slug
+check "36 AC1 ... and not again"                        refused "$A" split twice-run other
+check "36 AC3 a fix card asks for the severity"         equal "$(field "$A" todo twice-run.f1-slug severity)" "<Critical | High, as the reviewer graded it>"
 check "27 AC2 a pasted PASS block is accepted"          run "$A" release passed "done"
 check "27 AC2 FAIL then PASS is accepted"               run "$A" release passed-2 "done"
 check "27 the last verdict counts: PASS then FAIL"      refused "$A" release failed-after "done"
@@ -437,6 +525,22 @@ check "32 AC3 a count of something else is left alone"  silent "lines, not 6"
 check "32 AC3 ... and so is a count in another column"  silent "lines, not 3"
 check "32 AC3 the Lines column counts anywhere"         says "plan-feature-01.md has 1 lines, not 7"
 check "32 AC3 ... for the document the row lists"       silent "b.md has"
+printf '# INDEX\n\n| Read when | File | **Lines** |\n|---|---|---|\n| after [plan-feature-01.md](plan-feature-01.md), always | [b.md](b.md) | 5 |\n| x | `plan-feature-01.md` | 99 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "36 AC2 a link in the text is not the document"   says "b.md has 1 lines, not 5"
+check "36 AC2 a header in bold, a name without a link"  says "plan-feature-01.md has 1 lines, not 99"
+printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [b.md](../b.md) | — |\n| [plan-feature-01.md](plan-feature-01.md) | 99 lines |\n| the plan | 3 |\n| [gone.md](gone.md) | 3 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "36 AC2 a count that is no number is reported"    says "line 6 of projects/ebook-generator/plans/INDEX.md"
+check "36 AC2 ... and one that belongs to no document"  says "line 7 of projects/ebook-generator/plans/INDEX.md"
+check "36 AC2 ... but not a dash"                       silent "line 5 of"
+check "36 AC2 a listed document that is gone"           says "gone.md is listed in"
+check "36 AC2 a file of that name elsewhere"            says "b.md is not listed in"
+for i in 1 2 3 4 5 6 7 8; do echo x; done > "$P/plans/b.md"
+printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [b.md](b.md) | ~08 |\n| [plan-feature-01.md](plan-feature-01.md) | 9 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "36 AC2 ~08 is eight"                             silent "b.md has"
+check "36 AC2 ... and the next row is still read"       says "plan-feature-01.md has 1 lines, not 9"
 rm "$P/plans/b.md"; echo x > "$P/plans/feature-01.md"
 run "$D" cleanup
 check "32 AC4 part of a listed name is not listed"      says "feature-01.md is not listed in"
@@ -519,10 +623,86 @@ check "33 AC5 edits that git cannot put back: refused"  refused "$A" claim overl
 check "33 AC5 ... the file is named"                    says "CLASH"
 check "33 AC5 ... before the card moves"                in_col "$A" todo overlap
 check "33 AC5 ... and the edit is safe"                 test "$(git -C "$A" show stash@{0}:CLASH)" = ours
+check "36 AC4 asked again, it is refused again"         refused "$A" claim overlap
+check "36 AC4 ... for the same reason"                  says "CLASH"
+check "36 AC4 ... which is not the board"               silent "on the board"
 git -C "$A" reset -q --hard; git -C "$A" stash drop -q
 run "$A" claim stale-as || abort stale-as
 check "33 AC4 --claimed-as does not break a claim"      refused "$B" release stale-as todo --claimed-as "$(owner "$A" in-progress stale-as)" --force-stale
 check "33 AC4 ... and the message names both"           says "--force-stale"
+
+# --- p0f-38: commits and worktrees, the unusual cases ---------------------------
+reset_to_origin() { git -C "$1" fetch -q && git -C "$1" reset -q --hard origin/master; }
+reset_to_origin "$A"; reset_to_origin "$B"
+hook() { printf '#!/bin/sh\n%s\n' "$1" > "$A/.git/hooks/pre-commit"; chmod +x "$A/.git/hooks/pre-commit"; }
+hook "echo mine > '$A/$BOARD_REL/todo/draft.md'; exit 1"
+check "38 AC1 a split whose commit is refused"          refused "$A" split late-no slug
+check "38 AC1 ... says so"                              says "nothing was moved"
+check "38 AC1 ... keeps a file saved meanwhile"         test -f "$A/$BOARD_REL/todo/draft.md"
+rm -f "$A/$BOARD_REL/todo/draft.md"
+check "38 AC1 ... and leaves the board as it was"       equal "$(git -C "$A" status --porcelain)" ""
+hook "echo mine > '$A/$BOARD_REL/todo/draft.md'"
+echo mine > "$A/$BOARD_REL/todo/draft.md"; git -C "$A" config status.showUntrackedFiles no
+check "38 AC1 a draft that git was told to hide: refused" refused "$A" split late-yes slug
+git -C "$A" config --unset status.showUntrackedFiles; rm "$A/$BOARD_REL/todo/draft.md"
+check "38 AC1 a split while a draft is being saved"     run "$A" split late-yes slug two
+check "38 AC1 ... files both cards"                     in_col "$A" todo late-yes.f2-two
+check "38 AC1 ... and leaves the draft out"             equal "$(git -C "$A" log --oneline -- "$BOARD_REL/todo/draft.md")" ""
+rm "$A/$BOARD_REL/todo/draft.md" "$A/.git/hooks/pre-commit"
+clone "my repo"
+check "38 AC1 a checkout with a space in its path"      run "$TMP/my repo" split --accept space one two
+check "38 AC1 ... both risk cards are committed"        equal "$(git -C "$TMP/my repo" ls-tree --name-only HEAD "$BOARD_REL/todo/" | grep -cE 'risk-[0-9]+-(one|two)')" 2
+check "38 AC1 ... and nothing is left over"             equal "$(git -C "$TMP/my repo" status --porcelain)" ""
+
+reset_to_origin "$A"; G="$A/factory/INDEX.md"
+run "$B" claim idx-move || abort idx-move
+echo v2 >> "$G"; git -C "$A" add "$G"; echo v3 >> "$G"
+check "38 AC2 a claim with staged edits, when behind"   run "$A" claim idx-keep
+check "38 AC2 ... what was staged stays staged"         equal "$(git -C "$A" show :factory/INDEX.md | tail -n 1)" v2
+check "38 AC2 ... and the newer edit is there"          equal "$(tail -n 1 "$G")" v3
+git -C "$A" reset -q --hard; run "$B" release idx-move todo || abort idx-move
+git -C "$A" commit -q --allow-empty -m own; echo v2 >> "$G"; git -C "$A" add "$G"; echo v3 >> "$G"
+run "$A" release idx-keep todo
+check "38 AC2 with commits of its own, it warns"        says "came back unstaged"
+kept="$(sed -n 's/.* show \([0-9a-f]*\):.*/\1/p' "$TMP/out")"
+check "38 AC2 ... and the staged version can be had"    equal "$(git -C "$A" show "$kept:factory/INDEX.md" 2>/dev/null | tail -n 1)" v2
+reset_to_origin "$A"
+
+# A git that fails, or is overtaken, at one exact moment.
+REAL_GIT="$(command -v git)"; mkdir "$TMP/shim"
+shim() { printf '#!/bin/sh\n%s\nexec "%s" "$@"\n' "$1" "$REAL_GIT" > "$TMP/shim/git"; chmod +x "$TMP/shim/git"; }
+shimmed() { PATH="$TMP/shim:$PATH" run "$@"; }
+not_shimmed() { ! shimmed "$@"; }
+shim 'case " $* " in *" add -- "*) [ -n "${GIT_INDEX_FILE:-}" ] || { echo "index.lock exists" >&2; exit 128; } ;; esac'
+check "38 AC3 git fails after the card has moved"       not_shimmed "$A" claim add-fails
+check "38 AC3 ... and the card is back"                 in_col "$A" todo add-fails
+check "38 AC3 ... with nothing left over"               equal "$(git -C "$A" status --porcelain)" ""
+check "38 AC3 ... and the script says so"               says "nothing was moved"
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed" ]; then
+  : > "'"$TMP"'/landed"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > userwork.txt && "'"$REAL_GIT"'" add userwork.txt && "'"$REAL_GIT"'" commit -qm user -- userwork.txt )
+fi ;; esac'
+check "38 AC3 a commit lands while the claim is built"  shimmed "$A" claim lands
+check "38 AC3 ... and is not taken back"                equal "$(git -C "$A" show HEAD:userwork.txt 2>/dev/null)" x
+check "38 AC3 ... and the claim touches only its card"  equal "$(git -C "$A" show --name-only --no-renames --format= HEAD | grep -cv lands)" 0
+
+for c in detached no-app many old-link; do run "$A" claim "$c" || abort "claim $c"; done
+for c in detached many; do run "$A" worktree create "$c" || abort "worktree $c"; done
+WD="$TMP/ebook-app-wt/a/detached"; git -C "$WD" checkout -q --detach; echo x > "$WD/loose.js"
+check "38 AC4 a worktree with a detached HEAD is found" refused "$A" release detached review
+check "38 AC4 ... and its file is named"                says "loose.js"
+FACTORY_APP_ROOT="$TMP/nowhere" \
+check "38 AC4 with no app repo, a release is refused"   refused "$A" release no-app review
+check "38 AC4 ... naming the setting"                   says "FACTORY_APP_ROOT"
+WM="$TMP/ebook-app-wt/a/many"; echo x > "$WM/loose.js"
+shim 'case " $* " in *" worktree list --porcelain "*) "'"$REAL_GIT"'" "$@"; i=0
+  while [ $i -lt 3000 ]; do printf "worktree /none/%s\nHEAD 0\nbranch refs/heads/x%s\n\n" $i $i; i=$((i+1)); done; exit 0 ;; esac'
+check "38 AC4 a long list of worktrees"                 not_shimmed "$A" release many review
+check "38 AC4 ... is read to its end"                   says "loose.js"
+ln -s "$A" "$TMP/oldlink"
+FACTORY_WT_ROOT="$TMP/oldlink" \
+check "38 AC5 an old shared link is not followed"       refused "$A" worktree create old-link
+check "38 AC5 ... and the message says what it is"      says "knowledge-repo checkout"
+check "38 AC5 ... and nothing was made in this repo"    equal "$(git -C "$A" status --porcelain)" ""
 
 # --- the race itself still has one winner ---------------------------------------
 git -C "$B" pull -q --rebase
@@ -541,6 +721,9 @@ check "35 AC3 a wrong count is found"                   not_gates "Gates: Resear
 check "35 AC3 ... and named"                            says "says Design ×1, the standard has ×2"
 check "35 AC3 also for a kind with one gate"            not_gates "Gates: Spec ×2, Design ×2."
 check "35 AC3 a split gate called clean is found"       not_gates "| **Design** | clean |"
+check "36 AC5 a kind with a hyphen is read whole"       not_gates "Gates: Research ×3, Design ×2, End-to-end ×2."
+check "36 AC5 ... and named"                            says "says End-to-end ×2, the standard has ×1"
+check "36 AC5 ... and its right count is fine"          gates "Gates: Research ×3, End-to-end ×1."
 check "35 AC3 a quoted count is not a record"           gates 'It said "Research ×3, Design ×1".'
 check "35 AC3 the board agrees with the gates"          "$FACTORY_DIR/scripts/tests/gate-records.sh"
 

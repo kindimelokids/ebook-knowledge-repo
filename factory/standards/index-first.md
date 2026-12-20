@@ -39,7 +39,9 @@ Each entry says *when* to load it, not just what it contains:
 For a document that is itself an index of other files (a directory `INDEX.md`),
 use a table with a `Read it when` column and a line count, so a session can
 budget context before opening anything. Write the count exactly, or as `~N` if within 10%
-is enough. `cleanup.sh` reports a wrong count, a document or directory the index does not
+is enough, or `—` for none. Give the document a cell of its own with only its link, or the
+count is checked against the first link in the row. `cleanup.sh` reports a wrong count, one it
+cannot read, a document or directory the index does not
 name, and a project directory that holds documents but has no `INDEX.md`.
 
 ## Size limits and splitting

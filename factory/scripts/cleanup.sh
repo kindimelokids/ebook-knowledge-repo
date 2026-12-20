@@ -155,21 +155,34 @@ kr_git status --porcelain --untracked-files=normal | sed 's/^/  KR  /' || true
 # Not for one card: closing it must not wait for somebody else's index.
 drift=0
 drifted() { say "  drift: $*"; drift=$((drift+1)); }
-# names <INDEX.md> <name> [suffix]: the whole name, not a part of a longer one
+# names <INDEX.md> <name> [suffix]: the whole name of something beside this index, not a
+# part of a longer name, and not a file elsewhere. Of a link, only the target counts.
 names() {
   local esc; esc="$(printf '%s' "$2" | sed 's/[][\.*^$+?(){}|]/\\&/g')"
-  grep -qE "(^|[^A-Za-z0-9_.-])$esc${3:-(\$|[^A-Za-z0-9_-])}" "$1"
+  grep -qE "(^|[^A-Za-z0-9_./-])(\./)?$esc${3:-(\$|[^A-Za-z0-9_-])}" <(sed -E 's/\[[^]]*\]\(/(/g' "$1")
 }
-# line_counts <INDEX.md> -> "<count> <document>" for each row of a table that has a
-# Lines column. The first document linked in a row is the one the row is about.
+# line_counts <INDEX.md> -> for each row with something in a Lines column, "<count>
+# <document>", or "? <line>" if the count is no number or the row names no document.
+# The document is the first cell that holds nothing but a link or a file name; failing
+# that, the first link in the row.
 line_counts() {
   awk '
-    function cell(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function cell(s) { gsub(/^[ \t*`]+|[ \t*`]+$/, "", s); return s }
+    function target(s) { return match(s, /\]\([^)#]+\.md/) ? substr(s, RSTART + 2, RLENGTH - 2) : "" }
     !/^[ \t]*\|/ { table = 0; next }
     { row = $0; gsub(/\\\|/, " ", row); n = split(row, c, "|") }
     !table { table = 1; col = 0; for (i = 2; i < n; i++) if (tolower(cell(c[i])) == "lines") col = i; next }
-    col && cell(c[col]) ~ /^~?[0-9]+$/ && match(row, /\]\([^)#]+\.md/) {
-      print cell(c[col]) " " substr(row, RSTART + 2, RLENGTH - 2) }' "$1"
+    !col || row ~ /^[ \t|:-]+$/ { next }
+    {
+      count = cell(c[col]); doc = ""
+      if (count == "" || count == "-" || count == "—" || count == "n/a") next
+      for (i = 2; i < n && doc == ""; i++) {
+        s = cell(c[i])
+        if (s ~ /^\[[^]]*\]\([^)]*\)$/) doc = target(s); else if (s ~ /^[^ \t]+\.md$/) doc = s
+      }
+      if (doc == "") doc = target(row)
+      if (doc == "" || count !~ /^~?[0-9]+$/) print "? " NR; else print count " " doc
+    }' "$1"
 }
 if [ -z "$ONLY_CARD" ]; then
   say ""
@@ -187,10 +200,11 @@ if [ -z "$ONLY_CARD" ]; then
       names "$idx" "$b" / || drifted "$b/ is not listed in $rel"
     done
     while read -r claimed b; do
-      [ -f "$d/$b" ] || continue
+      [ "$claimed" != "?" ] || { drifted "line $b of $rel has a count that is no number, or names no document"; continue; }
+      [ -f "$d/$b" ] || { drifted "$b is listed in $rel but does not exist"; continue; }
       real="$(wc -l < "$d/$b" | tr -d ' ')"
       case "$claimed" in
-        '~'*) off=$(( real - ${claimed#\~} )); [ $(( (off < 0 ? -off : off) * 10 )) -le "$real" ] && continue ;;
+        '~'*) off=$(( real - 10#${claimed#\~} )); [ $(( (off < 0 ? -off : off) * 10 )) -le "$real" ] && continue ;;
         *)    [ "$claimed" -eq "$real" ] && continue ;;
       esac
       drifted "$b has $real lines, not $claimed, in $rel"

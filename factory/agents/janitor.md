@@ -55,6 +55,7 @@ The card is already in `done/`: the order is in `factory/standards/definition-of
 ## Output
 
 - A sweep report appended to `board/HANDOFF.md` under Known gaps, dated.
+- In that report, the name of everything removed. Nothing else records it.
 - One card per actionable finding, citing the sweep date.
 - A sweep that finds nothing still records that it ran — otherwise nobody can
   tell clean from unswept.

@@ -87,7 +87,8 @@ Environment: <local | preview | production>, <date>, <user/tier if relevant>
 ## Rules
 
 - **No bug card without a reproduction.** If it cannot be reproduced, it is an
-  investigation card, titled as one, with a time box.
+  investigation card, titled as one, with a time box. Its gate is "Prototype card" in
+  `definition-of-done.md`, so its pre-flight and its review name `reviewer-architecture`.
 - **Severity uses the same rubric as reviews.** A Medium bug does not jump the
   queue because it is a bug.
 - **Every fix adds a regression test** that fails without the fix. A fix with no

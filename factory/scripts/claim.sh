@@ -33,6 +33,7 @@ while :; do
 
   # No card in flight may hold one of its modules. The planner keeps such cards
   # apart; a bug card goes straight to todo/ and never met the planner.
+  require_lists_in_flight "$src"
   if holder="$(module_holder "$src")"; then
     held "card '$ID' needs module '${holder#* }', which card '${holder% *}' is working on.
   Wait until that card leaves in-progress/ and review/, or pick a different card."
@@ -45,6 +46,7 @@ while :; do
   BRANCH=""; is_code_card "$src" && BRANCH="card/$ID"
   dst="$BOARD/in-progress/$ID.md"
 
+  kr_begin_move "$src" "$dst"                        # undone if anything below fails
   kr_git mv "$src" "$dst"                            # 3. move
   fm_set "$dst" status      "in-progress"            # 4. stamp
   fm_set "$dst" claimed_by  "$SESSION"

@@ -189,10 +189,11 @@ fm_list() {
     NR==1 && $0=="---" { inside=1; next }
     !inside || $0=="---" { exit }
     /^[ \t]*(#.*)?$/ { next }
+    $0 ~ ("^[\"" q "]?" k "[\"" q "]?[ \t]*:") && index($0, k ":") != 1 { bad = 1 }   # "key :"
     on && /^[ \t]*-([ \t]|$)/ {
       if (inline) bad = 1
       sub(/^[ \t]*-[ \t]*/, ""); sub(/(^|[ \t]+)#.*$/, ""); item($0); next }
-    on && /^[ \t-]/ { bad = 1; next }          # goes on in a form not known here
+    on && !/^[A-Za-z_"][^:]*:/ { bad = 1; next }          # goes on in a form not known here
     { on = (index($0, k ":") == 1) }
     on {
       v = substr($0, length(k) + 2); sub(/(^|[ \t]+)#.*$/, "", v); gsub(/^[ \t]+|[ \t]+$/, "", v)
@@ -203,12 +204,20 @@ fm_list() {
     }
     END { exit bad }' "$1"
 }
-# require_lists <card-file>: a list that cannot be read whole is refused.
+# require_lists <card-file>: a list that cannot be read whole is refused, here and on
+# every card in flight, which may hold a module that this card needs.
 require_lists() {
   local k
   for k in depends_on modules; do
     fm_list "$1" "$k" >/dev/null || die "card '$(basename "$1" .md)': the list in '$k' cannot be read whole.
   Write it as $k: [a, b], closed on its line, or with one '  - a' per line."
+  done
+}
+require_lists_in_flight() { # <card-file>: nothing to compare if it needs no module
+  local f
+  [ -n "$(fm_list "$1" modules)" ] || return 0
+  for f in "$BOARD"/in-progress/*.md "$BOARD"/review/*.md; do
+    [ ! -e "$f" ] || [ "$f" = "$1" ] || require_lists "$f"
   done
 }
 
@@ -245,8 +254,18 @@ module_holder() {
 # "## Review" section, and only the first after that heading or after each
 # "- Round N:" line: whatever follows it in the same round is the reviewer's text,
 # which may quote another card. Headings and rounds inside a code fence are quotes.
+# In a section with "- Round N:" lines, what stands above the first one is evidence.
+# The second argument asks for something else instead:
+#   open      the line of a fence that is never closed
+#   graded    the line of each PASS and FAIL
+#   end       the last line of the last Review section
+#   <number>  "<line> <verdict>" of the last "- Round <number>:" line; "-" for no verdict
 card_verdicts() {
-  awk '
+  awk -v ask="${2:-}" '
+    function out(word) {
+      if (ask == "") print word
+      if (ask == "graded" && word ~ /^(PASS|FAIL)$/) print (word == above ? above_at : NR) }
+    function settle() { if (above != "" && !rounds) out(above); above = "" }
     # The fence on this line: its character, how many, and whether text follows.
     function fence_at(line,   c, n) {
       sub(/^[ \t]+/, "", line); c = substr(line, 1, 1)
@@ -256,40 +275,75 @@ card_verdicts() {
       return (n >= 3 && !(c == "`" && index(F_rest, "`"))) ? n : 0
     }
     { sub(/[ \t\r]+$/, ""); n = fence_at($0) }
-    n && !open { open = n; char = F_char; next }
+    n && !open { open = n; char = F_char; at = NR; next }
     n && F_char == char && n >= open && F_rest == "" { open = 0; next }
-    !open && /^## / { review = /^## Review/; waiting = review }
-    !open && /^## Review — round 2 outcome: SPLIT$/ { print "SPLIT" }
-    !open && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { print "ACCEPTED" }
-    !open && review && /^[ \t]*- Round [0-9]+:/ { waiting = 1 }
-    review && waiting && /^[ \t]*VERDICT: (PASS|FAIL|BLOCKED)$/ { print $2; waiting = 0 }' "$1"
+    !open && /^## / { if (review) end = NR - 1
+                      settle(); review = /^## Review/; waiting = review; rounds = round = 0 }
+    !open && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
+    !open && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
+    !open && review && /^[ \t]*- Round [0-9]+:/ {
+      waiting = rounds = 1; round = $0; sub(/^[ \t]*- Round /, "", round); round += 0
+      if (round == ask) { line = NR; verdict = "-" } }
+    review && waiting && /^[ \t]*VERDICT: (PASS|FAIL|BLOCKED)$/ {
+      if (rounds) out($2); else { above = $2; above_at = NR }
+      if (rounds && round == ask) verdict = $2
+      waiting = 0 }
+    END { settle(); if (ask == "open" && open) print at
+          if (ask == "end") print (review ? NR : end + 0)
+          if (line) print line " " verdict }' "$1"
 }
-# More graded verdicts than rounds means that one of them is a quote, and then
-# nobody can tell which. Cards from before rounds were counted have no number.
+# A fence that is never closed hides every round and marker below it.
+require_closed_fences() {
+  local at; at="$(card_verdicts "$1" open)"
+  [ -z "$at" ] || die "card '$(basename "$1" .md)' has a code fence that is never closed, so nothing after line $at is read.
+  Most often a pasted review has a fence inside it. Put a longer one around the whole
+  review (\`\`\`\`), then commit and push the card. See factory/standards/review-loop.md#the-verdict"
+}
+# More graded verdicts than rounds: one of them is a quote, or was added later to a round
+# that had been given back. Nobody but the author can tell which. Cards from before
+# rounds were counted have no number.
 require_countable_verdicts() {
-  local rounds graded; rounds="$(fm_get "$1" review_round)"; graded="$(graded_rounds "$1")"
+  local rounds lines; rounds="$(fm_get "$1" review_round)"; lines="$(card_verdicts "$1" graded)"
   case "$rounds" in ''|*[!0-9]*) return 0 ;; esac
-  [ "$graded" -le "$rounds" ] || die "card '$(basename "$1" .md)' shows $graded verdicts after $rounds review round(s), so one of them is
-  probably a quote. Put each pasted review in a fence longer than any inside it
-  (\`\`\`\`). See factory/standards/review-loop.md#the-verdict"
+  [ "$(graded_rounds "$1")" -le "$rounds" ] || die "card '$(basename "$1" .md)' shows more graded verdicts than its $rounds review round(s). They are on
+  line(s) $(printf '%s' "$lines" | tr '\n' ' ')
+  One of them is a quote, or belongs to a round that was given back as not graded. Write
+  that one as plain text ('It said FAIL.') and keep the rest of it, then commit and push.
+  See factory/standards/review-loop.md#the-verdict"
 }
 last_verdict()  { card_verdicts "$1" | tail -n 1; }
-review_records() { card_verdicts "$1" | awk '/^(PASS|FAIL|BLOCKED)$/ { n++ } END { print n+0 }'; }
-# this_rounds_verdict <card-file> -> PASS, FAIL or BLOCKED as recorded since the card
-# entered review/, or nothing. release.sh noted on the way in how many records there
-# were; a card without that note is taken to have one for each earlier round.
-this_rounds_verdict() {
-  local had; had="$(fm_get "$1" review_records)"
-  case "$had" in ''|*[!0-9]*) had=$(( $(fm_get "$1" review_round) - 1 )) ;; esac
-  [ "$(review_records "$1")" -le "$had" ] || card_verdicts "$1" | grep -E '^(PASS|FAIL|BLOCKED)$' | tail -n 1
+# this_round <card-file> -> "<line> <verdict>" of the round the card is in. Only what
+# stands under its own line counts, so neither an old verdict nor one that cannot be
+# read is taken for this one. "0 <last verdict>" for a card without such a line.
+this_round() {
+  local n at=""; n="$(fm_get "$1" review_round)"
+  case "$n" in ''|*[!0-9]*) ;; *) at="$(card_verdicts "$1" "$n")" ;; esac
+  [ -n "$at" ] || { at="$(last_verdict "$1")"; at="0 ${at:--}"; }
+  printf '%s' "$at"
 }
-# unread_verdicts <card-file>: are there lines in the Review section that look like a
-# PASS or FAIL to a person, but that card_verdicts does not count?
-unread_verdicts() {
-  local looks
-  looks="$(awk '/^## Review/ { on=1 }
-    on && /^[ \t>*_#|-]*VERDICT:[ \t*_]*(PASS|FAIL)/ { n++ } END { print n+0 }' "$1")"
-  [ "$looks" -gt "$(graded_rounds "$1")" ]
+# insert_after <file> <line> <text>
+insert_after() {
+  local tmp; tmp="$(mktemp)"
+  TEXT="$3" awk -v n="$2" '{ print } NR == n { print ENVIRON["TEXT"] }' "$1" > "$tmp" && cat "$tmp" > "$1"
+  rm -f "$tmp"
+}
+# open_round <card-file> <n>: the card enters round n. See that it has a line for it with
+# no verdict yet: the one from the template, or a new one at the end of the section.
+open_round() {
+  local at; at="$(card_verdicts "$1" "$2")"
+  case "$at" in *' -') return 0 ;; esac
+  at="$(card_verdicts "$1" end)"
+  if [ "$at" -eq 0 ]; then
+    at="$(grep -n '^## Handoff log' "$1" | tail -n 1 | cut -d: -f1 || true)"
+    [ -n "$at" ] && at=$((at-1)) || at="$(wc -l < "$1" | tr -d ' ')"
+    insert_after "$1" "$at" "## Review
+
+- Round $2: pending
+"
+  else
+    insert_after "$1" "$at" "- Round $2: pending
+"
+  fi
 }
 graded_rounds() { card_verdicts "$1" | awk '/^(PASS|FAIL)$/ { n++ } END { print n+0 }'; }
 # card_closure <card-file> -> PASS, SPLIT or ACCEPTED if the last record closes the card
@@ -311,30 +365,53 @@ handoff_append() {
 kr_git() { git -C "$KR_ROOT" "$@"; }
 app_git() { git -C "$APP_ROOT" "$@"; }
 # card_worktree <id> -> the path of the worktree that has card/<id> checked out, in
-# whichever directory it stands; nothing if there is none.
+# whichever directory it stands; nothing if there is none. During a rebase, or with a
+# detached HEAD, no branch is checked out; then the directory named after the card.
 card_worktree() {
-  app_git worktree list --porcelain 2>/dev/null | awk -v b="branch refs/heads/card/$1" '
-    /^worktree / { p = substr($0, 10) } $0 == b { print p; exit }'
+  app_git worktree list --porcelain 2>/dev/null | awk -v b="branch refs/heads/card/$1" -v dir="/$1" '
+    /^worktree / { p = substr($0, 10)
+                   if (substr(p, length(p) - length(dir) + 1) == dir) named = p }
+    $0 == b { found = p }                       # read to the end: closing the pipe is an error
+    END { print (found != "" ? found : named) }'
 }
 kr_branch() { kr_git rev-parse --abbrev-ref HEAD; }
 kr_has_remote() { kr_git remote get-url origin >/dev/null 2>&1; }
 
+# Files that git left in conflict stop every move, also on the second try.
+require_no_conflict() {
+  local files dir; files="$(kr_git diff --name-only --diff-filter=U | sed 's/^/    /')"
+  [ -n "$files" ] || return 0
+  dir="$(kr_git rev-parse --absolute-git-dir)"
+  if [ -d "$dir/rebase-merge" ] || [ -d "$dir/rebase-apply" ]; then
+    die "commits of this checkout and of origin change the same files, and git could not combine them:
+$files
+  Settle these files and 'git add' them, then: git -C $(shquote "$KR_ROOT") rebase --continue"
+  fi
+  die "origin changed files that you are editing, and git could not combine the two:
+$files
+  Your version is safe: git stash list. Settle these files, then run this again."
+}
+
 # Sync the board. No remote => local-only mode, loudly announced once.
 kr_sync() {
-  if kr_has_remote; then
-    kr_git fetch --quiet origin || die "cannot reach origin"
-    if kr_git rev-parse --verify --quiet "origin/$(kr_branch)" >/dev/null; then
-      # --autostash: claiming or abandoning a card must work with edits in progress.
-      kr_git pull --rebase --autostash --quiet origin "$(kr_branch)" \
-        || die "rebase conflict on the board; resolve by hand, then retry"
-      # git calls the pull a success even when it could not put the edits back.
-      [ -z "$(kr_git ls-files --unmerged)" ] || die "origin changed files that you are editing, and git could not combine the two:
-$(kr_git diff --name-only --diff-filter=U | sed 's/^/    /')
-  Your version is safe: git stash list. Settle these files, then run this again."
-    fi
-  else
-    warn "no origin remote: running in LOCAL-ONLY mode; claims are not race-safe"
-  fi
+  local up err staged=""
+  require_no_conflict
+  kr_has_remote || { warn "no origin remote: running in LOCAL-ONLY mode; claims are not race-safe"; return 0; }
+  kr_git fetch --quiet origin || die "cannot reach origin"
+  up="origin/$(kr_branch)"
+  kr_git rev-parse --verify --quiet "$up" >/dev/null || return 0
+  # Claiming or abandoning a card must work with edits in progress. Moving forward
+  # leaves them alone, staged or not. It is not possible when this checkout has
+  # commits of its own, or when origin changed a file that is being edited.
+  kr_git merge --ff-only --quiet "$up" >/dev/null 2>&1 && return 0
+  kr_git diff --cached --quiet || staged="$(kr_git write-tree 2>/dev/null || true)"
+  err="$(kr_git pull --rebase --autostash --quiet origin "$(kr_branch)" 2>&1)" \
+    || { require_no_conflict; die "could not bring in the commits of origin. git said:
+$err"; }
+  # git calls the pull a success even when it could not put the edits back.
+  require_no_conflict
+  [ -z "$staged" ] || warn "edits that were staged came back unstaged. The staged version of a file:
+    git -C $(shquote "$KR_ROOT") show $staged:<path>"
 }
 
 # Look at origin for a reporting tool. Never rebases, never fails the caller, and
@@ -395,33 +472,65 @@ kr_reset_to() {
   kr_git reset --keep --quiet "$sha"
 }
 
-# kr_commit_paths <message> <path>...: commit the board move, and nothing else.
-# The commit is built from HEAD plus these paths, in an index of its own, so whatever
-# else is staged here stays staged and stays out. (`git commit --only -- <paths>`
-# cannot do this: a staged deletion matches no pathspec.) A path may be a directory.
-# If git refuses the commit, the paths go back to what HEAD has: a move is either
-# committed or it did not happen. Callers have checked that the board was clean, so
-# nothing but the move itself is undone.
-kr_commit_paths() {
-  local msg="$1" idx err="" p; shift
-  idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
-  if err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree HEAD \
-            && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
-            && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg"; } 2>&1 )"; then
-    rm -f "$idx"; return 0
-  fi
-  rm -f "$idx" "$idx.lock"
-  kr_git reset --quiet HEAD -- "$@" || true
-  kr_git clean --quiet -fd -- "$@" || true
-  for p in "$@"; do
-    if [ -n "$(kr_git ls-tree HEAD -- "$p")" ]; then kr_git checkout --quiet HEAD -- "$p" || true; fi
+# kr_begin_move <path>...: call this before the first change. Until kr_commit_paths has
+# committed these paths, a script that ends for any reason puts them back to what HEAD
+# has: a move is either committed or it did not happen. Name files, never a directory:
+# whatever else is in it would be undone too. Callers have checked that the board was
+# clean, so nothing but the move itself is lost.
+MOVE_PATHS=()
+kr_begin_move() { MOVE_PATHS=("$@"); trap kr_undo_move EXIT; }
+kr_undo_move() {
+  local code=$? p tries=0
+  trap - EXIT
+  # Another git program may hold the index for a moment, so try for a few seconds.
+  while :; do
+    kr_git reset --quiet HEAD -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
+    kr_git clean --quiet -fd -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
+    for p in "${MOVE_PATHS[@]}"; do
+      [ -z "$(kr_git ls-tree HEAD -- "$p")" ] || kr_git checkout --quiet HEAD -- "$p" 2>/dev/null || true
+    done
+    if [ -z "$(kr_git status --porcelain --untracked-files=all -- "${MOVE_PATHS[@]}")" ]; then
+      warn "nothing was moved: the board is as it was"; break
+    fi
+    tries=$((tries+1))
+    [ "$tries" -lt 5 ] || { warn "the move is half done, and git would not let it be undone. See:
+    git -C $(shquote "$KR_ROOT") status"; break; }
+    sleep 1
   done
-  die "git refused the commit, so nothing was moved. git said:
-$err"
+  [ "$code" -ne 0 ] || code=1
+  exit "$code"
+}
+
+# kr_commit_paths <message> <file>...: commit the board move, and nothing else.
+# The commit is built from HEAD plus these files, in an index of its own, so whatever
+# else is staged here stays staged and stays out. (`git commit --only -- <paths>`
+# cannot do this: a staged deletion matches no pathspec.)
+kr_commit_paths() {
+  local msg="$1" idx err base tries=0; shift
+  idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
+  while :; do
+    base="$(kr_git rev-parse HEAD)"
+    err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
+           && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
+           && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg"; } 2>&1 )" \
+      || { rm -f "$idx" "$idx.lock"; die "git refused the commit. git said:
+$err"; }
+    rm -f "$idx"
+    # If another commit landed since $base was read, this one was built without it and
+    # would take it back. Drop this one, if it is still the newest, and build it again.
+    [ "$(kr_git rev-parse --verify --quiet 'HEAD^')" != "$base" ] \
+      && [ "$(kr_git log -1 --format=%s HEAD)" = "$msg" ] || break
+    tries=$((tries+1))
+    kr_git update-ref HEAD "$(kr_git rev-parse 'HEAD^')" "$(kr_git rev-parse HEAD)"
+    [ "$tries" -lt 5 ] || die "other commits keep landing in this checkout. One checkout per session: see
+  factory/standards/claim-protocol.md#one-checkout-per-session"
+  done
+  trap - EXIT
 }
 
 require_clean_board() {
-  if [ -n "$(kr_git status --porcelain -- "projects/$PROJECT/board")" ]; then
+  # --untracked-files: a setting of the user may hide them, and they matter here.
+  if [ -n "$(kr_git status --porcelain --untracked-files=all -- "projects/$PROJECT/board")" ]; then
     die "board has uncommitted changes; commit or discard them first"
   fi
 }
@@ -437,6 +546,8 @@ require_committed_output() {
       left="$(kr_git status --porcelain --untracked-files=all -- . ":(exclude)projects/$PROJECT/board")" ;;
   esac
   if is_code_card "$file"; then
+    [ -e "$APP_ROOT/.git" ] || die "card '$id' changes the app repo, and there is none at $APP_ROOT,
+  so its output cannot be checked. Clone it there, or set FACTORY_APP_ROOT."
     app="$(card_worktree "$id")"; [ -d "$app" ] || app="$APP_ROOT"
     if [ -e "$app/.git" ]; then
       app="$(git -C "$app" status --porcelain --untracked-files=all)"

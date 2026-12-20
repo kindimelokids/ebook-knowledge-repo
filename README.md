@@ -48,7 +48,7 @@ requires `--external` for it and refuses a reason that reads like a review outco
 ```sh
 factory/scripts/claim.sh    <card-id>                 # todo -> in-progress, pushed
 factory/scripts/release.sh  <card-id> <todo|in-progress|review|blocked|done> [-m "note"]
-                            [--external] [--force-stale] [--claimed-as <name>]
+                            [--external] [--ungraded] [--force-stale] [--claimed-as <name>]
 factory/scripts/split.sh    <card-id> <slug> [<slug> ...]  # round-2 FAIL -> fix cards
 factory/scripts/split.sh    --accept <card-id> <slug>      # at the depth limit
 factory/scripts/worktree.sh create|remove|list <card-id>   # app repo only

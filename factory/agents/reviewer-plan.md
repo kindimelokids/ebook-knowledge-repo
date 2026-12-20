@@ -38,7 +38,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | every card it produced in `board/todo/` | field completeness |
 | the feature file | the behaviours that had to be covered |
 | `architecture/module-map.md` | whether the declared modules are real |
-| operations card, instead of the rows above: the sweep's report, the cards it filed, and `factory/skills/cleanup/SKILL.md` | the output, and what it may touch |
+| operations card, instead of the rows above: the card, the sweep's report, the cards it filed, the file names and titles of the cards in `board/` that are not in `done/`, and `factory/skills/cleanup/SKILL.md` | the output, and what it may touch |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -62,7 +62,9 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - [ ] Each finding somebody can act on has its own card, with a reproduction or the exact path.
       Open two of them and follow it.
 - [ ] One card per cause, not per occurrence, and none that repeats an open card.
-- [ ] Nothing was removed beyond what the cleanup skill allows. Check the git history.
+- [ ] Everything the report says was removed is something the cleanup skill allows. Deleted
+      files that were committed show in the git history: compare. Branches, worktrees and temp
+      files do not; if the report does not say what was removed, that is a finding.
 
 ## Critical by default
 

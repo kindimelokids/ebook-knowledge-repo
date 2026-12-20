@@ -83,7 +83,8 @@ alone. A fix card, a `risk-` card or a correction card has the kind of the thing
 
 The last column is the agent file with the matching checklist, `factory/agents/reviewer-<name>.md`.
 Name that reviewer on the card. A card with two kinds names the reviewer of the larger part,
-and both its pre-flight and its review also walk the checklist of the other.
+with one exception: if any part is a script, it names `code`, because somebody has to run the
+tests and `spec` has no shell. Its pre-flight and its review walk both checklists.
 
 ## The gate rules
 
@@ -254,7 +255,8 @@ Its checks are written after the code and are expected to pass, so neither Code 
 **Operations card** (a monitoring or cleanup sweep)
 - [ ] The report is dated, says what was covered, and exists even when nothing was found.
 - [ ] Each actionable finding has its own card, with a reproduction or the exact path.
-- [ ] Nothing was removed beyond what `factory/skills/cleanup/SKILL.md` allows.
+- [ ] Nothing was removed beyond what `factory/skills/cleanup/SKILL.md` allows, and the report
+      names everything that was: branches, worktrees and temp files leave no commit behind.
 
 ## Not done
 

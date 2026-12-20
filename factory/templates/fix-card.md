@@ -17,7 +17,7 @@ acceptance criteria.
 
 ## The template
 
-```markdown
+````markdown
 ---
 id: <parent-id>.f<n>-<slug>
 title: <the finding, as the thing to fix>
@@ -96,7 +96,7 @@ outcome.
 ## Handoff log
 
 - <YYYY-MM-DD> <session>: created by split.sh from <parent-id> round 2.
-```
+````
 
 ## Rules
 

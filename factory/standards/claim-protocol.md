@@ -83,14 +83,16 @@ card may be unblocked by anyone, since the original session is long gone.
 | From | To | Meaning | Precondition |
 |---|---|---|---|
 | `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Pre-flight done. Output committed: the script checks the repo the card changes. Not a third round |
-| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only. Or BLOCKED: author supplies what was missing | Verdict recorded on the card; the script looks for it. Refused once both rounds are graded: split instead |
+| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only. Or BLOCKED: author supplies what was missing | Verdict recorded on the card. Refused once both rounds are graded: split instead |
 | `review` | `done` | Review passed | `VERDICT: PASS` [recorded on the card](review-loop.md#the-verdict) **and** the whole of [definition-of-done.md](definition-of-done.md) satisfied |
 | `in-progress` or `review` | `blocked` | **An external dependency only** — never a review outcome | `--external` **and** a reason naming the dependency |
 | `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | `round 2 outcome: SPLIT` or `round 2 outcome: ACCEPTED LIMITATION` written on the card by `split.sh`, **and** the whole of [definition-of-done.md](definition-of-done.md) satisfied, including [its closure](definition-of-done.md#the-three-closures) |
 | `in-progress` or `review` | `todo` | Abandoning cleanly: not started, or out of context. Works with uncommitted edits around | Handoff log updated; claim dropped. Refused once both rounds are graded |
 | `blocked` | `todo` | The external dependency cleared; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the original session is long gone |
 
-`done/` is reachable only through `review/`; the script refuses the shortcut.
+`done/` is reachable only through `review/`; the script refuses the shortcut. A card leaves
+`review/` for any column only with a verdict for its round, or with `--ungraded -m '<why>'` if
+nobody graded it: see [review-loop.md](review-loop.md#the-loop).
 
 **A review outcome never sends a card to `blocked/`.** A Critical/High surviving
 round 2 splits into its own card ([review-loop.md](review-loop.md#the-split)); at
@@ -173,9 +175,10 @@ code repo so the scripts resolve `../<app>` correctly. Separate checkouts are al
 what makes session identities distinct. Setting `FACTORY_SESSION` names a session;
 it does not isolate one.
 
-(The scripts commit only the card they move. Anything else that is staged stays staged
-and stays out of the commit. That limits the damage, but does not make a shared
-checkout safe.)
+(The scripts commit only the card they move. Anything else that is staged stays out of the
+commit, and stays staged. One exception: when this checkout has commits of its own and origin
+moved, or origin changed a file you are editing, git puts staged edits back unstaged; the script
+then says how to get the staged version. None of this makes a shared checkout safe.)
 
 ## Worktree rule
 
@@ -186,6 +189,9 @@ knowledge repo.
   branch `card/<card-id>`, worktree `../<app>-wt/<your checkout>/<card-id>`. It prints the path.
 - Inside it, `../knowledge-repo` is a link to the checkout that made it, so the scripts, the
   agents and the skills you reach from there are your own session's.
+- Do not rename or move a checkout that has worktrees: their link would lead nowhere, or to
+  whatever takes the old name. Remove the worktrees first (the branches stay), then create
+  them again.
 - Only cards whose `repo` names the app repo have a branch. Others leave `branch` empty.
 - Remove: `cleanup.sh` does it, as the last step of
   [closing a card](definition-of-done.md#closing-order).

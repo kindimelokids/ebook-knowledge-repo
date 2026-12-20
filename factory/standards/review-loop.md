@@ -38,10 +38,12 @@ There is no round 3 on a card. A third attempt happens on a *new, narrower card*
 with its own fresh pair of rounds.
 
 `release.sh` counts the rounds in the card's `review_round` field and refuses a third.
-A round that ends without a PASS or FAIL was not spent, and is given back: with
-`VERDICT: BLOCKED` on the card, or with no verdict when the card is abandoned to `todo/`,
-which is then noted in its log. Going back to `in-progress/` always needs the verdict on the
-card; if nobody graded the round, write `VERDICT: BLOCKED` yourself and say why.
+On the way in it gives the card a `- Round <n>:` line for the round, if there is no empty one.
+
+A card leaves `review/` with a verdict under that line, whatever column it goes to. PASS and
+FAIL spend the round. BLOCKED gives it back, and the next round has the same number and a new
+line. If nobody graded the card, `release.sh <id> <column> --ungraded -m '<why>'` writes the
+BLOCKED for you. Never use it because a verdict is missing: ask the reviewer for it.
 
 ## Why failure splits instead of blocking
 
@@ -106,16 +108,18 @@ Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you
 - **BLOCKED** = cannot grade; say exactly what is missing.
 
 **Recording it on the card.** Paste the block whole into the card's `## Review` section, under
-the `- Round <n>:` line of its round, with `VERDICT: PASS` (or FAIL, or BLOCKED) alone on its
-line. The scripts read one verdict per round: the **first** such line after the heading or the
-`- Round <n>:` line. What follows is the reviewer's text and may quote another card. A verdict
-anywhere else, in bold, or with more on its line means nothing to them. If the review itself
-contains a code fence, paste it inside a longer one (four backticks).
+the **last** `- Round <n>:` line of its round, with `VERDICT: PASS` (or FAIL, or BLOCKED) alone
+on its line. Only the first such line there counts. What follows it is the reviewer's text, and
+what stands above the first round line is evidence; both may quote another card. A verdict
+anywhere else, in bold, or with more on its line means nothing to the scripts, and they refuse
+the card instead of guessing. If the review itself contains a code fence, paste it inside a
+longer one (four backticks); a fence left open hides everything below it.
 
-`release.sh` allows `done/` when the last record is a PASS, or one of the two markers that
-`split.sh` writes. All three are listed in
+`release.sh` allows `done/` when the current round has a PASS, or after one of the two markers
+that `split.sh` writes. All three are listed in
 [definition-of-done.md](definition-of-done.md#the-three-closures). When a card shows more
-verdicts than it had rounds, both scripts stop and say so.
+graded verdicts than it had rounds, the scripts stop and name the lines: write the one that
+is a quote as plain text.
 
 ## What the author may fix
 
