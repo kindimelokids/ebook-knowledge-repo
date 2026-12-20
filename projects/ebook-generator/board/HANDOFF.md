@@ -15,16 +15,16 @@
 
 ## State right now
 
-**Phase 0 is closed. Phase 1 (research) is written: six files in `research/`, each reviewed
-by an independent agent.** `p1-01` to `p1-06` are done. No app code exists yet. Nothing is in
-progress, in review or blocked.
+**Phase 0 is closed. Phase 1 (research) is written and corrected: six files in `research/`, each
+reviewed by independent agents.** `p1-01` to `p1-06` and the correction cards `p1-09` to `p1-14`
+are done. No app code exists yet. Nothing is in progress, in review or blocked.
 
 The research is **sourced but not yet verified**. `p1-07` checks every claim against its
 source, and specs may cite only verified claims.
 
 ## Next action
 
-1. Do the follow-up cards `p1-09` to `p1-14`. They correct the research files. **Do them before `p1-07`**, or it verifies the same clusters twice.
+1. `p1-15`: ten small points left by the reviews of the correction cards, across all six files. **Do it before `p1-07`**, or it verifies the same clusters twice.
 2. `p1-07`: one `research-verifier` agent per cluster. Its AC4 says the session that wrote a
    claim may not verify it, so run it from a fresh session. One session wrote all six files.
 3. `p1-08`: the research index. Then Phase 2, the spec.
@@ -35,11 +35,11 @@ source, and specs may cite only verified claims.
 
 | Column | Cards |
 |---|---|
-| todo | `p1-07`, `p1-08` · `p1-09`…`p1-14` (research follow-ups) · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (factory follow-ups) |
+| todo | `p1-15` (Medium) · `p1-07`, `p1-08` · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (factory follow-ups) |
 | in-progress | — |
 | review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0f-19`, `p1-01`…`p1-06` (all PASS) |
+| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0f-19`, `p1-01`…`p1-06`, `p1-09`…`p1-14` (all PASS; `p1-12` in round 2) |
 
 ## Done so far
 
@@ -50,7 +50,7 @@ source, and specs may cite only verified claims.
 | 0 | Board + 8 Phase 1 cards | `board/` | built |
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
-| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed; **not verified** (`p1-07`) |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed and corrected; **not verified** (`p1-07`) |
 
 ## Decisions made since KICKOFF
 
@@ -90,6 +90,9 @@ of them is settled.
   closure marker that is only mentioned in a card's text).
 - **`p0f-20`, `p0f-21` and `p0f-22` have scrambled frontmatter:** `title` holds the agent
   and `agent` holds the severity. Correct it before claiming one.
+- **Reviewers read web pages as extracts, not whole pages.** Razorpay's price page also serves
+  them a different text version. The fees that only a browser shows (`payments-india` C2.1, C2.4)
+  rest on the author's reading; `p1-07` should check them in a real browser.
 - **Nothing was measured on the real services.** No PDF was made on Vercel, no AI model was
   called, no image was generated and no payment was made. Each research file lists the tests
   that would settle its open questions.
