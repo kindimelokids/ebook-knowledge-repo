@@ -28,9 +28,9 @@ created: 2026-12-21
 
 ## Goal
 
-Four points from the review of `p1-25`. One may change a verdict (AC1); the others are wording.
+Points from both review rounds of `p1-25`. AC1 and AC5 may change a verdict; the others are wording.
 
-Source: review of p1-25-verification-wording round 1.
+Source: review of p1-25-verification-wording rounds 1 and 2.
 
 ## Acceptance criteria
 
@@ -44,8 +44,12 @@ Source: review of p1-25-verification-wording round 1.
 - [ ] AC3 (Low) — In `verification-log.md` §The second check, the bullet on the third check names the three claims
       that `4320cea` reworded (C5.2, C6.5, C7.4), not "those three".
 - [ ] AC4 (Low) — `pdf-rendering` C9.5: the log's list of pages seen in a real browser names the two Daemons
-      pages; the row quotes the part that fails ("An instance can stop at any time"), and says who set the
-      verdict and when.
+      pages, and the row quotes the part that fails ("An instance can stop at any time"). Every row whose verdict
+      the session set against its verifier's (C9.5; `image-consistency` C5.1, C5.2, C3.5; `book-design` C2.1;
+      `competitors` C3.6; `payments-india` C1.3, C8.1) says so, and the log's "Who set the verdicts" says so too.
+- [ ] AC5 (Medium) — `book-design` C7.2 says Kindle body text "must" have no imposed font colour; the page says
+      "Body text should not have an imposed font color throughout the book." The row is `PARTIAL` with that part, or
+      says why "must" holds. The log's rule says how a claim worded more strongly than its page is judged.
 
 ## Files to load
 
@@ -54,7 +58,7 @@ Source: review of p1-25-verification-wording round 1.
 | `factory/agents/researcher.md` | role |
 | `factory/skills/research-with-verification/SKILL.md` §Pass 2 | what each verdict means, and what becomes a finding |
 | `research/verification-log.md` | §How far a verdict reaches, §How the pass was run, §The second check |
-| `research/verification-book-design.md` | C6.5 and its note |
+| `research/verification-book-design.md` | C6.5, C7.2 and their notes |
 | `research/verification-competitors.md` | the note on C5.2 |
 | `research/verification-pdf-rendering.md` | C9.5 |
 
