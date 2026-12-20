@@ -1,6 +1,6 @@
 # Research — AI cost per book
 
-> Cards `p1-05` and `p1-13`. Sources retrieved **2026-12-19**; those behind the `p1-13` corrections
+> Cards `p1-05`, `p1-13` and `p1-15`. Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). **Nothing here is a measured cost.** No AI model was called. Every
 > rupee figure is arithmetic from list prices and the assumptions in C3. The measured cost
 > model is Phase 4's job.
@@ -24,12 +24,12 @@
 | 2. Image prices? | From $0.007 (Recraft V4.1 Flash V2) to $0.134 (Nano Banana Pro) for one image of about 1K, among the current models with a price per image in C2 | C2 |
 | 3. Tokens per chapter? | By calculation, a 1,000-word chapter in JSON is about 1,620 output tokens on GPT or Gemini and 2,410 on current Claude models, before any thinking. `UNVERIFIED`: both rest on our own sample text (C3.3) | C3 |
 | 4. Validator cost? | By calculation, one AI check of a 10,000-word book costs from ₹0.5 (GPT-6 Luna) to ₹44 (Claude Fable 5.2), or ₹22 on Claude Opus 5.5, before any thinking. `UNVERIFIED`, as it rests on C3.3. Checks done by our own code use no AI tokens | C4 |
-| 5. Savings? | Batch jobs halve the price but are slow: Anthropic and OpenAI cut them off at 24 hours; Google aims for 24 and cuts them off at 48. Cached input costs 90% to 97.5% less. Neither caching nor prompt reuse lowers the cost of output | C6 |
+| 5. Savings? | Batch jobs halve the price but have no promised finish time. Anthropic says most end within 1 hour, and Google says most end well before its 24-hour target. Unfinished jobs are cut off at 24 hours (Anthropic, OpenAI) or 48 (Google). Cached input costs 90% to 97.5% less. Neither caching nor prompt reuse lowers the cost of output | C6 |
 | 6. Rupee rate? | ₹92.31 to the dollar, the European Central Bank rate for 18 December 2026. Over the past year it ran from ₹89.56 to ₹96.83 | C7 |
 
 **On the ₹20 target:** ₹20 is $0.217. In the worked book, with no thinking, text and one
-check cost from ₹1.4 (GPT-6 Luna) to ₹148 (Claude Fable 5.2), over every text model in C1. Ten
-images cost from ₹6 (Recraft V4.1 Flash V2) to ₹124 (Nano Banana Pro). The text figures are
+check cost from ₹1.4 (GPT-6 Luna) to ₹147.5 (Claude Fable 5.2), over every text model in C1. Ten
+images cost from ₹6.5 (Recraft V4.1 Flash V2) to ₹123.7 (Nano Banana Pro). The text figures are
 `UNVERIFIED`, because they rest on our own sample text in C3.3. Some pairs of models come in
 under ₹20 and some do not. The sums leave out thinking, retries, tax and everything that is
 not AI.
@@ -62,7 +62,7 @@ Output price for one image. `image-consistency` C6 has more sizes and models.
 | C2.1 | Google Nano Banana 3: $0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K; half in batch. Nano Banana Pro: $0.134 at 1K or 2K | https://aistudio.google.com/docs/pricing.md | Vendor | High |
 | C2.2 | Black Forest Labs at 1K: FLUX 3 Image Klein $0.009, FLUX 3.1 Image Fast $0.015, Quality $0.03. At 2K: $0.014, $0.04 and $0.06. These leave out a 25% discount on the 3.1 models that ends on 31 December | https://bfl.ai/pricing | Vendor | High |
 | C2.3 | Ideogram 4.6, up to 2K with no source images: $0.008 very low, $0.03 low, $0.06 medium, $0.10 high | https://developer.ideogram.ai/v2/ideogram-api/models.md | Vendor | High |
-| C2.4 | Recraft V4 Styles: $0.035 at 1K, $0.10 for the Pro model at 2K, plus $0.005 each time a style is created, which includes sending reference images with a request. Reusing a saved `style_id` adds nothing. V4.1 Flash V2, which takes no style: $0.007 at 1K | https://www.recraft.ai/docs/api-reference/pricing.md · https://www.recraft.ai/docs/api-reference/appendix.md · https://www.recraft.ai/docs/api-reference/models/recraft-v4-styles.md | Vendor | High |
+| C2.4 | Recraft V4 Styles: $0.035 at 1K, $0.10 for the Pro model at 2K, plus $0.005 each time a style is created, which includes sending reference images with a request. Reusing a saved `style_id` adds nothing. V4.1 Flash V2, which takes no style: $0.007 at 1K | https://www.recraft.ai/docs/api-reference/pricing.md · https://www.recraft.ai/docs/api-reference/appendix.md · https://www.recraft.ai/docs/api-reference/models/recraft-v4-styles.md · https://www.recraft.ai/docs/api-reference/styles.md | Vendor | High |
 | C2.5 | OpenAI's GPT-Image-2.5 and 2.6 are charged by token ($30 per MTok of image output) with no price per image. The older GPT-Image-2, now deprecated, cost $0.006, $0.053 or $0.211 at 1024×1024 for low, medium or high | https://developers.openai.com/api/docs/guides/image-generation.md · https://developers.openai.com/api/docs/models/gpt-image-2.md | Vendor | High |
 
 A 1K image prints 8.7 cm wide at 300 DPI and a 2K image 17.3 cm (`image-consistency` C7.1).
@@ -103,6 +103,8 @@ characters by those of the text a reader sees. The sample paragraph **P** is:
 | Middle case | 4 × 6 | 10, 5, 5 | 2,138 | +19% | +42% |
 | Short blocks, many quizzes | 6 × 2 | 20, 10, 10 | 2,199 | +26% | +56% |
 
+Words are counted by splitting on spaces, so a word cut short by `P[:n]` still counts. The JSON is
+written by Python's `json.dumps`: compact with `separators=(",",":")`, indented with `indent=2`.
 Reader text = every string except `id`, `type`, `image_id` and `chapter_id`, joined by spaces. The
 real book format does not exist yet, so its share will differ.
 
@@ -133,9 +135,9 @@ Every row tagged `UNVERIFIED` rests on C3.3. C5.1 to C5.3 cover every text model
 | C5.1 | `UNVERIFIED` — Text and one check, lowest-priced models: GPT-6 Luna **₹1.4**, Claude Haiku 5.5 **₹1.8**, Gemini 3.1 Flash-Lite **₹4.0**, Gemini 3.5 Flash-Lite **₹6.2** | C1, C3.4, C4 | Calc | Low |
 | C5.2 | `UNVERIFIED` — Middle models: GPT-6.1 Terra **₹14.1**, Gemini 4 Hydrogen **₹21.1**, Gemini 3.8 Flash the same at its 2027 price and **₹10.6** until then, GPT-6.2 Sol **₹28.1**, Claude Sonnet 5.5 **₹36.9** | C1, C3.4, C4 | Calc | Low |
 | C5.3 | `UNVERIFIED` — Higher-priced models: Gemini 4 Neon **₹42.2**, Gemini 4 Carbon **₹56.3**, Claude Opus 5.5 **₹73.8**, GPT-6.3 Astra **₹112.6**, Claude Fable 5.2 **₹147.5** | C1, C3.4, C4 | Calc | Low |
-| C5.4 | Ten images: Recraft V4.1 Flash V2 **₹6.5**, Ideogram 4.6 very low **₹7.4**, FLUX 3 Image Klein 1K **₹8.3**, FLUX 3.1 Fast 1K **₹13.8**, Nano Banana 3 1K **₹31.0** (**₹15.5** in batch), the same at 2K **₹46.5**, Nano Banana Pro **₹123.7** (**₹61.8** in batch) | C2, C7.1 | Calc | High |
+| C5.4 | Ten images: Recraft V4.1 Flash V2 **₹6.5**, Ideogram 4.6 very low **₹7.4**, FLUX 3 Image Klein 1K **₹8.3**, FLUX 3.1 Fast 1K **₹13.8**, Nano Banana 3 1K **₹31.0** (**₹15.5** in batch), the same at 2K **₹46.5**, Nano Banana Pro **₹123.7**. In batch that would be **₹61.8**, which is our inference: the model page lists batch as supported and C6.1 gives half price, but the price page shows no batch price for this model | C2, C6.1, C7.1, https://aistudio.google.com/docs/models/gemini-3-pro-image.md | Calc | Medium |
 | C5.5 | Thinking adds to the text cost: 1,000 thinking tokens a chapter while writing adds ₹0.5 on Luna or Haiku, ₹9.2 on Sonnet 5.5 or GPT-6.2 Sol, and ₹18.5 on Opus 5.5 | C3.5, C7.1 | Calc | Medium |
-| C5.6 | `UNVERIFIED` — Only part of the text cost grows with words: writing the chapters, and the judge reading them. The prompt (2,000 tokens), the judge's instructions (1,000) and its report (500) are fixed per chapter. At about 365 words a page (`book-design` C1, full text at 6×9) the same 100 pages would hold 36,500 words. Kept in 10 chapters, the cost rises to **₹3.8** on GPT-6 Luna and **₹107.7** on Claude Sonnet 5.5, about 2.7 and 2.9 times C5.1 and C5.2 | `book-design` C1, C3.4, C4 | Calc | Low |
+| C5.6 | `UNVERIFIED` — Only part of the text cost grows with words: writing the chapters, and the judge reading them. The prompt (2,000 tokens), the judge's instructions (1,000) and its report (500) are fixed per chapter. At 365 words a page, our pick from the 250 to 390 that the sources in `book-design` C1 give for full text at 6×9, the same 100 pages would hold 36,500 words. Kept in 10 chapters, the cost rises to **₹3.8** on GPT-6 Luna and **₹107.7** on Claude Sonnet 5.5, about 2.7 and 2.9 times C5.1 and C5.2 | `book-design` C1, C3.4, C4 | Calc | Low |
 
 Left out: thinking, retries, the style reference picture, reference images sent with each
 request, tax, payment fees, PDF rendering (`pdf-rendering` C5), storage and hosting.
@@ -144,7 +146,7 @@ request, tax, payment fees, PDF rendering (`pdf-rendering` C5), storage and host
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C6.1 | **Batch:** Anthropic, OpenAI and Google each charge half price for input and output. Anthropic says most batches finish within 1 hour, but a batch can take up to 24 hours and expires after that. OpenAI's window is also 24 hours, then unfinished requests are cancelled. Google's 24 hours is a target; a job expires, with no results, after running or waiting for more than 48 hours | https://platform.claude.com/docs/en/build-with-claude/batch-processing.md · https://developers.openai.com/api/docs/guides/batch.md · https://aistudio.google.com/docs/batch-api.md | Vendor | High |
+| C6.1 | **Batch:** Anthropic, OpenAI and Google each charge half price for input and output. Anthropic says most batches finish within 1 hour, but a batch can take up to 24 hours and expires after that. OpenAI's window is also 24 hours, then unfinished requests are cancelled. Google's 24 hours is a target, and it says most jobs are "much quicker"; a job expires, with no results, after running or waiting for more than 48 hours | https://platform.claude.com/docs/en/build-with-claude/batch-processing.md · https://developers.openai.com/api/docs/guides/batch.md · https://aistudio.google.com/docs/batch-api.md | Vendor | High |
 | C6.2 | **Cached input, price of a repeat read:** Claude Opus and Sonnet 5.5 5% of normal, Fable 5.2 2.5%, Haiku 5.5 10%. GPT-6.1 to 6.3 5%, GPT-6 Luna 10%. Gemini 4 5%, Gemini 3.8 Flash 10% | https://platform.claude.com/docs/en/about-claude/pricing.md · https://developers.openai.com/api/docs/pricing.md · https://aistudio.google.com/docs/caching.md | Vendor | High |
 | C6.3 | **Storing costs extra:** Claude charges 1.25 times the input price to store for 5 minutes, or 2 times for 1 hour. OpenAI charges 1.25 times for 30 minutes. Gemini 4 is free to store until 12 January 2027, then 1.25 times, batch jobs excepted | https://platform.claude.com/docs/en/about-claude/pricing.md · https://developers.openai.com/api/docs/guides/prompt-caching.md · https://aistudio.google.com/docs/caching.md | Vendor | High |
 | C6.4 | **Smallest text that can be cached:** 512 tokens on the Claude 5.5 models, 1,024 on GPT-5.6 and later, 4,096 on Gemini 4 and 3.8 Flash. Only an identical opening part of the prompt is reused | https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md · https://developers.openai.com/api/docs/guides/prompt-caching.md · https://aistudio.google.com/docs/caching.md | Vendor | High |

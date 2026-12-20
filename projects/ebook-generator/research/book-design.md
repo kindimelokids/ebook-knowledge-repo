@@ -1,6 +1,6 @@
 # Research — Ebook interior and cover design conventions
 
-> Cards `p1-02` and `p1-10`. Sources retrieved **2026-12-19**; those behind the `p1-10` corrections
+> Cards `p1-02`, `p1-10` and `p1-15`. Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No book was bought: preview pages were viewed on the sellers' own sites.
 
 ## INDEX
@@ -35,7 +35,7 @@ how clearly the source supports the claim.
 
 ## C1 — Words per page
 
-C1.1 to C1.4 are estimates for ordinary text books. None is stated for pages with images or
+C1.1 to C1.4 are general estimates. Only C1.2 and C1.3 talk about novels. None is stated for pages with images or
 boxes. MakePDFBook (C1.5) does not say what its pages contain.
 
 | id | Claim | Source | Kind | Confidence |
@@ -81,7 +81,7 @@ Two units of repetition were found: a two-page spread per topic (C3.1) and one p
 | C4.2 | PrintNinja also lists 5.5×8.5 in and 8.5×8.5 in for activity books, and calls A4 the safer choice for international distribution | https://printninja.com/workbook-standards/ | Vendor | High |
 | C4.3 | Inner margin of at least 0.75 in for glued (perfect-bound) workbooks, 0.5 in for wire-bound | https://printninja.com/workbook-standards/ | Vendor | High |
 | C4.4 | Writing areas filled with light grey or 10% black are said to work better than blank space for younger users | https://printninja.com/workbook-standards/ | Vendor | High |
-| C4.5 | Left-aligned text, uneven page lengths and flexible spacing are acceptable in workbooks, with generous margins. For children the guide gives 14 to 24 pt type for reading, larger for copying or tracing. For adults it gives no size, only "readable" type and lines of about 5 in at most | https://hadleyhouse.substack.com/p/design-a-workbook | Guide | High |
+| C4.5 | Left-aligned text, uneven page lengths and flexible spacing are acceptable in workbooks, with generous margins. For children the guide gives 14 to 24 pt type for reading, larger for copying or tracing. For adults it gives no size, only "readable" type and lines of about 5 in at most, unless extra space is left between them | https://hadleyhouse.substack.com/p/design-a-workbook | Guide | High |
 | C4.6 | Inkfluence, which sells a workbook generator, advises 30% explanation to 70% exercises | https://www.inkfluenceai.com/workbook-generator | Vendor | High |
 | C4.7 | `UNVERIFIED` — No published image-to-text ratio or words-per-page figure for visual workbooks was found in two searches. Verify by measuring sample pages | none | — | Low |
 

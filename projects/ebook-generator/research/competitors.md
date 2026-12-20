@@ -1,7 +1,7 @@
 # Research — Competitor AI ebook generators
 
-> Cards `p1-01` and `p1-09`. Sources retrieved **2026-12-19**, and re-read on **2026-12-20** for
-> the corrections in `p1-09`. Not yet independently verified (that is `p1-07`). No product was bought or run: everything here comes from public pages.
+> Cards `p1-01`, `p1-09` and `p1-15`. Sources retrieved **2026-12-19**, and re-read on **2026-12-20** for
+> the corrections in `p1-09` and `p1-15`. Not yet independently verified (that is `p1-07`). No product was bought or run: everything here comes from public pages.
 
 ## INDEX
 1. [Answers in brief](#answers-in-brief) — read this first; each line names its claims
@@ -21,7 +21,7 @@
 |---|---|---|
 | 1. What does each tool do? | Nine generators compared. Most take a topic or brief and export PDF, EPUB and DOCX | C1, C2, C10, C7, C8 |
 | 2. Does anyone guarantee a page count? | One does in part: MakePDFBook sells by page count, works out the words from the pages, text size and paper size, and corrects or refunds a book below 90% of the pages ordered. KDP Builder also lets the user choose a page count for workbooks and children's books, with no promise seen. Others sell length bands or page presets | C3 |
-| 3. Per-book image consistency? | Yes, for children's and visual books, by painting pages from a character or reference sheet. For non-fiction, no page read makes that promise. AIWriteBook has an illustrated non-fiction option, but the source does not say how, or whether, its pictures are kept consistent | C4 |
+| 3. Per-book image consistency? | Yes, for children's and visual books, by painting pages from a character or reference sheet. For non-fiction, no page read makes that promise. AIWriteBook has an illustrated non-fiction option where the user picks an art style and the studio plans every page in a storyboard, but the source does not say how, or whether, its pictures are kept consistent | C4 |
 | 4. Who targets India? | MakePDFBook: 9 languages, ₹139 to ₹899 per book in black and white, and ₹99 to ₹199 more for colour | C5 |
 | 5. What do users complain about? | Formatting slips, generic text, invented facts, wrong-language passages, and a language check that stopped one buyer using the tool | C9 |
 | 6. Which KICKOFF §6 features does nobody offer? | No single feature is proven unique. Several were not found on the pages read | C6, C11 |
@@ -54,6 +54,7 @@ source states the claim, not whether the product delivers it.
 | C2.3 | InkStantAI produces an EPUB, a 6×9 print PDF and a Word file, and shows three cover designs before payment | https://inkstantai.com/en | Vendor | High |
 | C2.4 | MakePDFBook takes a topic, readers, page count, text size and paper size (its order form lists A5, B5 and A4), shows the chapter index for approval, and delivers a PDF with a cover, contents page, page numbers and a footer | https://makepdfbook.com/ · https://makepdfbook.com/start?lang=en | Vendor | High |
 | C2.5 | ZebraLearn, named in KICKOFF §10, sells its own visual books and courses in India. Its home page shows no tool for generating a book | https://zebralearn.com/ | Seen | Medium |
+| C2.6 | MakePDFBook has a My Books page: the buyer logs in with their email and a one-time code to download a book again. The finished book and cover are kept for 6 months from the order | https://makepdfbook.com/delivery | Vendor | High |
 
 ## C10 — Inputs, book types and layout control
 
@@ -106,7 +107,7 @@ count "may vary by a few pages depending on layout" (https://makepdfbook.com/sta
 | C4.2 | KDP Builder creates a model sheet per character and says it references that sheet for every page illustration, with one style across all pages | https://kdpbuilder.com/ai-childrens-book-creator | Vendor | High |
 | C4.3 | AIWriteBook's visual books set the art style once and build a reference sheet for each character | https://aiwritebook.com/en/ | Vendor | High |
 | C4.4 | Automateed tells users to review image consistency themselves before sharing an illustrated book | https://www.automateed.com/ | Vendor | High |
-| C4.5 | AIWriteBook's founder says its Visual Book studio has an illustrated non-fiction option. The reply does not mention reference sheets or consistency | https://appsumo.com/products/aiwritebook/reviews/ | Vendor | Medium |
+| C4.5 | AIWriteBook's founder says its Visual Book studio has an illustrated non-fiction option, and that the user picks the trim size and art style and the studio builds a storyboard for every page. The reply does not mention reference sheets or consistency | https://appsumo.com/products/aiwritebook/reviews/ | Vendor | Medium |
 | C4.6 | Inkfluence accepts one uploaded picture of your own characters and draws the character sheet from it, so pages show them in the chosen art style. A picture added with Swap image is used as it is | https://www.inkfluenceai.com/ai-childrens-book-generator | Vendor | High |
 | C4.7 | MakePDFBook's colour edition applies one of three colour themes to the chapter openers, page frame, tip boxes and tables. The form does not say that its AI pictures share a style | https://makepdfbook.com/start?lang=en | Seen | Medium |
 
@@ -140,9 +141,9 @@ C4.1, C4.2, C4.4 and C4.6 are about children's or illustrated story books.
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C11.1 | Boxes at the end of each chapter can be asked for: Scrivibe's example layout requests include an "Action Checklist" and an "Exercise of the Day" there. MakePDFBook's standard and colour books both include tip boxes, with no position stated. No page read offers "tips after each chapter" as a named option | https://www.scrivibe.com/ · https://makepdfbook.com/start?lang=en | Seen | Medium |
+| C11.1 | Boxes at the end of each chapter can be asked for: Scrivibe's example layout requests include an "Action Checklist" and an "Exercise of the Day" there. MakePDFBook's standard and colour books both include tip boxes, with no position stated. Inkfluence's page shows a sample ebook whose introduction promises "practical tips you can apply straight away" in each chapter; that is the sample's text, not a listed feature. No page read offers "tips after each chapter" as a named option | https://www.scrivibe.com/ · https://makepdfbook.com/start?lang=en · https://www.inkfluenceai.com/workbook-generator | Seen | Medium |
 | C11.2 | Back covers exist: MakePDFBook designs one with up to two sections, or takes an upload, at no charge; KDP Builder's children's books get a full-wrap cover with a back-cover blurb; Inkfluence's cover designer has a back-cover blurb | https://makepdfbook.com/start?lang=en · https://kdpbuilder.com/ai-childrens-book-creator · https://www.inkfluenceai.com/ai-childrens-book-generator | Seen / Vendor | High |
-| C11.3 | `UNVERIFIED` — Downloading older versions of a finished book was not found on any page cited here. Near matches: Automateed's editor lets users "compare revisions" and keep one (https://www.automateed.com/), and MakePDFBook keeps a finished book in My Books for 6 months (https://makepdfbook.com/delivery). Verify by signing up and regenerating one book | none | — | Low |
+| C11.3 | `UNVERIFIED` — Downloading older versions of a finished book was not found on any page cited here. Near matches: Automateed's editor lets users "compare revisions" and keep one (https://www.automateed.com/), and MakePDFBook keeps a finished book for 6 months (C2.6). Verify by signing up and regenerating one book | none | — | Low |
 | C11.4 | Pictures inside the book exist: MakePDFBook offers up to 10 AI images at ₹5 each, placed automatically or described by the buyer, and up to 10 of the buyer's own photos free. AIWriteBook charges 15 credits for one AI illustration for a chapter | https://makepdfbook.com/start?lang=en · https://aiwritebook.com/pricing | Seen / Vendor | High |
 | C11.5 | Front covers and contents pages are common: MakePDFBook's PDF has both, AIWriteBook builds a wrap cover and works out the table of contents, and Designrr's plans include a contents generator | https://makepdfbook.com/ · https://aiwritebook.com/en/ · https://designrr.io/pricing/ | Vendor | High |
 | C11.6 | Progress is shown during generation: MakePDFBook has a live progress page and emails the link; Inkfluence shows thumbnails as pages finish; Scrivibe saves each chapter as it completes, so an interrupted book keeps its finished chapters | https://makepdfbook.com/delivery · https://www.inkfluenceai.com/ai-childrens-book-generator · https://www.scrivibe.com/docs | Vendor | High |
@@ -166,9 +167,12 @@ C4.1, C4.2, C4.4 and C4.6 are about children's or illustrated story books.
 | Generation with progress | Found | C11.6 |
 | Content validator | Found in part | C11.7 |
 | Editor | Found | C6.4 |
-| My Library with versioned downloads | Library found; versions not found | C11.3 |
+| My Library with versioned downloads | Library found; versions not found | C2.6, C11.3 |
 | Sign-in and admin view | Not compared: sign-in is ordinary, and an admin view is not public | none |
-| One picture style across the book | Found for children's and visual books | C4 |
+| Look the same on every page; look good; use simple language | Not compared: judging these needs finished books side by side | none |
+| Low cost per book | Prices compared; what a book costs each rival to make is not public | C5, C7, C8 |
+| Reliable generation | Not compared. One vendor says an interrupted book keeps its finished chapters | C11.6 |
+| One picture style across the book (from KICKOFF §3 and §9, not §6) | Found for children's and visual books | C4 |
 
 ## C7 — Prices: subscriptions
 
