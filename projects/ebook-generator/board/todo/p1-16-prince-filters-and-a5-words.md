@@ -15,7 +15,7 @@ claimed_at:
 branch:
 ---
 
-# p1-16-prince-filters-and-a5-words — Close the small points left by the reviews of the correction cards
+# p1-16-prince-filters-and-a5-words — Correct the Prince filter wording and the A5 word count
 
 ## INDEX
 1. [Goal](#goal)
@@ -28,8 +28,8 @@ branch:
 
 ## Goal
 
-The reviews of `p1-09` to `p1-14` passed, or will pass, with a few small points left. They are
-collected here so that **`p1-07` verifies files that no longer change**. Each is a wording fix.
+The review of `p1-15` passed with two small findings. Fix both **before `p1-07`**, so that it
+verifies claims that no longer change.
 
 ## Acceptance criteria
 
@@ -43,7 +43,7 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
 | Path | Why |
 |---|---|
 | the research file named in each criterion | the file to correct |
-| the card it came from, in `board/done/` | §Review holds the finding |
+| `board/done/p1-15-correction-leftovers.md` | §Review holds the finding |
 
 ## Out of scope
 
