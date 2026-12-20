@@ -97,8 +97,25 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
 | 10 | C4.3 gives the batch caps; brief row 4 separates OpenAI 2.5, Recraft, FLUX and Ideogram | Read the batch section of Google's limits page, all three tiers, and Ideogram's limits page |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | pdf-rendering.md:113 (C6.5) | Says Prince's "highest resolution possible" default affects filters. The page says that under the default, filter resolution is 96 DPI "for compatibility reasons"; it rises only when a fixed DPI is set. | Someone leaves the setting alone and gets 96 DPI blurs and shadows in a 300 DPI book. |
+| 2 | Low | ai-cost.md:140 (C5.6) | Applies 365 words a page, picked from the 6×9 range, to "the same 100 pages", which C5 defines as A5. For 5.5×8.5, the nearest size, `book-design` C1 gives averages of 225 to 330. | A reader takes ₹107.7 (Sonnet 5.5) as the cost of 100 full-text A5 pages; 330 words a page gives about ₹98 and 290 about ₹88. |
+
+Notes: all 10 criteria are met, and no other line disagrees with a changed claim. Arithmetic and
+structure pass. Could not verify: the browser version of Razorpay's price page (only the text
+version was served; it matches C2.1 and C2.4), and the end of the AppSumo founder's reply behind
+`competitors` C4.5 (trim size, art style, storyboard), which was cut off at "Read more".
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Both findings are in `p1-16-prince-filters-and-a5-words`.
 
 ## Handoff log
 
