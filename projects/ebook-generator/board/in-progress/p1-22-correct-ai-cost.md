@@ -3,15 +3,15 @@ id: p1-22-correct-ai-cost
 title: Correct the 2 claims on AI cost that the verification did not bear out
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
 severity: Critical
 source: p1-07-verification-pass, findings against p1-05-research-ai-cost, 2026-12-21
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T00:18:37+0530
+branch: 
 created: 2026-12-21
 ---
 
@@ -84,3 +84,4 @@ under the ₹20 target would take it for a fact.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
