@@ -3,7 +3,7 @@ id: p1-24-verification-leftovers
 title: Put right four leftovers in the verification files
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
@@ -118,3 +118,4 @@ All three findings are in `p1-25-verification-wording`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: all four criteria closed; 25 corrected claims checked again by 18 fresh verifiers, two findings still open (`competitors` C5.2, `payments-india` C7.4). Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). four criteria closed, 25 corrected claims checked again; ready for round 1
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 1 PASS, zero Critical or High; 3 Medium filed as `p1-25`.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to done/. round 1 PASS; 25 corrected claims checked again, leftovers in p1-25
