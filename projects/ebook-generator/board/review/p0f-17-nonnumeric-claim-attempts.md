@@ -3,7 +3,7 @@ id: p0f-17-nonnumeric-claim-attempts
 title: Bound the claim retry loop against a non-numeric attempt limit
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:40:44+0530
 branch: card/p0f-17-nonnumeric-claim-attempts
+review_round: 1
 ---
 
 # p0f-17-nonnumeric-claim-attempts — Bound the claim retry loop against a non-numeric attempt limit
@@ -75,3 +76,4 @@ branch: card/p0f-17-nonnumeric-claim-attempts
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
