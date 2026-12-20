@@ -33,25 +33,25 @@ branch: card/p1-14-payments-follow-ups
 
 ## Acceptance criteria
 
-- [ ] AC1 — C8.1 is marked as our reading, not as something RBI says: the cited page covers
+- [x] AC1 — C8.1 is marked as our reading, not as something RBI says: the cited page covers
       recurring payments and does not mention one-time ones.
-- [ ] AC2 — C3.3 adds the papers marked mandatory for a company: a board resolution or power
+- [x] AC2 — C3.3 adds the papers marked mandatory for a company: a board resolution or power
       of attorney, the beneficial owner declaration, and everyone holding more than 10%.
-- [ ] AC3 — C7.5 adds Stripe's payment advice for export payouts, which Standard Chartered
+- [x] AC3 — C7.5 adds Stripe's payment advice for export payouts, which Standard Chartered
       Bank emails.
-- [ ] AC4 — C2.2 lists every exclusion (prepaid cards, Diners, EMI) and says that Razorpay may
+- [x] AC4 — C2.2 lists every exclusion (prepaid cards, Diners, EMI) and says that Razorpay may
       withdraw the offer if credit cards pass 90% of volume.
-- [ ] AC5 — C5.5 gives the ₹1,00,000 limit for certain business categories.
-- [ ] AC6 — C7.3 says that Stripe's account-opening page lists an Import Export Code for
+- [x] AC5 — C5.5 gives the ₹1,00,000 limit for certain business categories.
+- [x] AC6 — C7.3 says that Stripe's account-opening page lists an Import Export Code for
       foreign payments without the exception for services that its India page gives (found by
       the author).
-- [ ] AC7 — C2.1 and C2.4 say that Razorpay's price page differs by reader: a browser shows
+- [x] AC7 — C2.1 and C2.4 say that Razorpay's price page differs by reader: a browser shows
       settlement fees behind a tab, while an automated reader may get a text version without
       them and with other RuPay and corporate rates. C2.1 also gives the EMI rate.
-- [ ] AC8 — C1.3 says that Razorpay's FAQ contradicts its main page on bank transfers.
-- [ ] AC9 — C3.6 lists the Import Export Code and RBI purpose code that Stripe asks for when
+- [x] AC8 — C1.3 says that Razorpay's FAQ contradicts its main page on bank transfers.
+- [x] AC9 — C3.6 lists the Import Export Code and RBI purpose code that Stripe asks for when
       taking foreign payments.
-- [ ] AC10 — The PayPal open question cites Razorpay's PayPal page for its claim on rates.
+- [x] AC10 — The PayPal open question cites Razorpay's PayPal page for its claim on rates.
 
 ## Files to load
 
@@ -66,9 +66,24 @@ branch: card/p1-14-payments-follow-ups
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C8.1 marks the one-time conclusion as our reading, not RBI's words | Searched the RBI page: "one-time" appears only for mandate registration |
+| 2 | C3.3 adds the board resolution or power of attorney, the beneficial-owner declaration and holders above 10% | Read the Private/Public Limited table |
+| 3 | C7.5 adds the payment advice from Standard Chartered Bank | Read "Monthly payment advice for export transactions" |
+| 4 | C2.2 lists every exclusion, one use per PAN or bank account, and the 90% rule | Read the offer terms in the blog |
+| 5 | C5.5 gives ₹1,00,000 and names the categories | Read the FAQ and the list of category codes |
+| 6 | C7.3 notes that the account page gives no exception for services | Read both Stripe pages |
+| 7 | C2.1 and C2.4 describe the text version and its different rates; C2.1 gives the EMI rates, which the sources disagree on, with a new open question | Fetched the price page both ways and compared |
+| 8 | C1.3 notes the FAQ contradiction | Read the FAQ: "No. Currently, we only support international payments made using cards" |
+| 9 | C3.6 lists the Import Export Code and purpose code | Read the account page |
+| 10 | The PayPal open question quotes and links Razorpay's PayPal page | Read the page |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -78,3 +93,4 @@ branch: card/p1-14-payments-follow-ups
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-06.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 10 criteria; every link in the file returned 200. Next: independent review by `reviewer-research`.
