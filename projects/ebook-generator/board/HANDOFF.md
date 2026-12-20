@@ -16,7 +16,8 @@
 ## State right now
 
 **Phase 1 (research) is written, and every claim is now checked by a second party.** 51 agents, one
-per cluster, compared the 308 claims in `research/` with their sources: 219 `CONFIRMED`, 69
+per cluster, compared the 308 claims in `research/` with their sources. The 23 findings were then
+corrected, and 18 fresh agents checked the changed claims again. Now 235 are `CONFIRMED`, 53
 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. The counts and how it was done are in
 `research/verification-log.md`; the rows are in one `research/verification-<domain>.md` per domain.
 **A spec cites by these files, not by the research file alone.** Phase 0 is closed except for `p0f-26`
@@ -27,12 +28,11 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. `p1-18` to `p1-23`: one card per domain file, 23 claims that say more than their source.
-   **Start with `p1-22`** (AI cost): it holds the one Critical finding, C4.4. The six touch
-   different research files, but all update `verification-log.md`, so pull before you push. Each
-   changed claim needs a fresh `research-verifier`; the session that changed it may not check it.
-2. `p1-24`: four small points from the review of `p1-07`, in the verification files themselves.
-   Until it is done, do not cite `payments-india` C8.1 as RBI's rule: its second half is our reading.
+1. `p1-18` to `p1-23`: the corrections are written and checked (`verification-log.md` §The second
+   check). Each card still needs its review. Two small points are open: `competitors` C5.2 (`p1-18`)
+   and `payments-india` C7.4 (`p1-23`). If their text changes, a fresh `research-verifier` must
+   judge it, started by a session that did not write the change.
+2. `p1-25`: three points of wording in the verification files, from the review of `p1-24`.
 3. `p1-08`: finish the research index and close the Phase 1 gate. It depends only on `p1-07`, but do
    it after the corrections, or its list of safe claims must be written twice. Then Phase 2, the spec.
 4. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
@@ -49,11 +49,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p1-18` to `p1-23` (corrections) · `p1-24` (review leftovers) · `p1-08` · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
-| in-progress | — |
+| todo | `p1-25` (wording of the verification files) · `p1-08` · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| in-progress | `p1-18` to `p1-23` (corrections, held by `s-Prashants-MacBook-Pro-312bee73`) |
 | review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-17` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-17`, `p1-24` (all PASS) |
 
 ## Done so far
 
@@ -65,7 +65,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
 | 0 | 46 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | all closed 2026-12-20, each by an independent review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
-| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; corrections in `p1-18` to `p1-23` |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-23` are still to be reviewed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
 
 ## Decisions made since KICKOFF
