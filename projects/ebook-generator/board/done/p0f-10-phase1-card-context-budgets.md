@@ -3,7 +3,7 @@ id: p0f-10-phase1-card-context-budgets
 title: Fix the Phase 1 cards' Files to load so they obey the factory's own task-sizing rule
 phase: 0
 agent: planner
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -94,3 +94,4 @@ Medium and Low findings are carried by `p0f-35-records-and-descriptions-leftover
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-plan`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
