@@ -1,0 +1,251 @@
+#!/usr/bin/env bash
+# Regression tests for claim.sh, release.sh, split.sh and cleanup.sh.
+# Each check is named after the card and criterion it covers.
+# Usage: factory/scripts/tests/board-scripts.sh      exit 0 = all passed
+
+source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
+
+NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
+verdict() { printf '## Review\n\n```\nVERDICT: %s\n\n| # | Severity |\n```\n' "$1"; }
+
+# --- seed cards ----------------------------------------------------------------
+for n in 1 2 3 4 5 6 7 8; do make_card todo "kr-$n" repo=knowledge-repo </dev/null; done
+make_card todo code-1 repo=ebook-app </dev/null
+make_card todo code-2 repo=both </dev/null
+make_card "done" p1-1 repo=ebook-app </dev/null
+make_card in-progress p1-10 repo=ebook-app claimed_by=x "claimed_at=$NOW" </dev/null
+make_card todo mod-a repo=ebook-app 'modules=[core/pdf, core/books]' </dev/null
+make_card todo mod-b repo=ebook-app 'modules=[ui/forms, core/pdf]' </dev/null
+make_card todo mod-c repo=ebook-app 'modules=[core/pdf-extra]' </dev/null
+make_card todo mod-d repo=ebook-app 'modules=[core/books]' </dev/null
+make_card todo dep 'depends_on=[kr-1]' </dev/null
+for c in rounds blocked-verdict ungraded flags dirty dirty-app race push race-x race-y; do make_card todo "$c" </dev/null; done
+make_card todo dirty-code repo=ebook-app </dev/null
+printf '## Goal\n\nThe script looks for\nVERDICT: PASS\nand `round 2 outcome: SPLIT`.\n\n## Review\n\n- Round 1: pending\n' | make_card review prose claimed_by=me "claimed_at=$NOW"
+printf '## Goal\n\n```\n## Review\nVERDICT: PASS\n```\n\n## Review\n\n- Round 1: pending\n' | make_card review fenced claimed_by=me "claimed_at=$NOW"
+verdict PASS | make_card review passed claimed_by=me "claimed_at=$NOW"
+{ verdict FAIL; verdict PASS; } | make_card review passed-2 claimed_by=me "claimed_at=$NOW"
+{ verdict PASS; verdict FAIL; } | make_card review failed-after claimed_by=me "claimed_at=$NOW"
+for c in to-split to-accept; do { verdict FAIL; verdict FAIL; } | make_card review "$c" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0; done
+make_card in-progress used-up claimed_by=me "claimed_at=$NOW" review_round=2 </dev/null
+printf '## Goal\n\nIt failed with VERDICT: FAIL once.\n' | make_card review not-failed claimed_by=me "claimed_at=$NOW"
+# The Review field, filled in exactly as the shipped template says.
+awk '/^## Review/{on=1} /^## Handoff log/{on=0} on' "$FACTORY_DIR/templates/task-card.md" \
+  | sed -e 's/^<the reviewer.s verdict block.*/VERDICT: PASS/' -e 's/<[^>]*>/2026-12-20/g' \
+  | make_card review templated claimed_by=me "claimed_at=$NOW"
+build_sandbox
+
+# --- p0f-02: only code cards get a branch --------------------------------------
+for n in 1 2 3 4 5 6 7 8; do run "$A" claim "kr-$n" || abort "claim kr-$n"; done
+check "02 AC1 a knowledge-repo card gets no branch"     equal "$(field "$A" in-progress kr-1 branch)" ""
+run "$A" cleanup --card kr-1
+check "02 AC1 ... and is not reported as missing one"   says "findings: 0"
+check "02 AC2 an app card is claimed"                   run "$A" claim code-1
+check "02 AC2 ... with a branch"                        equal "$(field "$A" in-progress code-1 branch)" "card/code-1"
+check "02 AC2 a card in both repos gets a branch"       run "$A" claim code-2
+check "02 AC2 ... stamped"                              equal "$(field "$A" in-progress code-2 branch)" "card/code-2"
+run "$A" cleanup --card code-1
+check "02 AC2 a missing code branch is still reported"  says "code-1 (in-progress/) points at missing branch"
+run "$A" cleanup
+check "02 AC3 eight claimed research cards, no noise"   silent "kr-"
+
+# --- p0f-01: a report changes nothing ------------------------------------------
+tree_state() { git -C "$1" rev-parse HEAD; git -C "$1" status --porcelain; shasum < "$1/.git/index"; git -C "$APP" worktree list; }
+git -C "$APP" branch card/p1-1
+git -C "$APP" worktree add -q -b card/p1-10 "$TMP/ebook-app-wt/p1-10" || abort worktree
+git -C "$APP" worktree add -q -b scratch "$TMP/gone" && rm -rf "$TMP/gone"
+before="$(tree_state "$B")"
+run "$B" cleanup
+check "01 AC1 report leaves HEAD, index and tree alone" equal "$before" "$(tree_state "$B")"
+check "01 AC2 report says the board is behind"          says "behind origin/master"
+check "01 AC4 p1-10's worktree does not block p1-1"     says "would delete merged branch card/p1-1"
+run "$B" cleanup --card p1-1 --apply
+check "01 AC4 ... and --apply deletes the branch"       says "deleted card/p1-1"
+check "01 --apply forgets a worktree that is gone"      equal "$(git -C "$APP" worktree list | grep -c "$TMP/gone")" 0
+
+# --- p0f-09: a flag without its value ------------------------------------------
+run "$A" claim flags || abort "claim flags"
+check "09 AC1 release -m with no value is refused"      refused "$A" release flags blocked -m
+check "09 AC1 ... and names the flag"                   says "-m needs"
+check "09 AC1 cleanup --card with no value is refused"  refused "$A" cleanup --card
+check "09 AC1 ... and names the flag"                   says "--card needs"
+check "09 AC1 cleanup --card '' is refused"             refused "$A" cleanup --card ""
+check "09 AC1 release --claimed-as with no value"       refused "$A" release flags todo --claimed-as
+check "09 AC1 ... and names the flag"                   says "--claimed-as needs"
+for s in claim release split worktree; do
+  check "09 AC2 $s with no arguments is refused"        refused "$A" "$s"
+  check "09 AC2 ... and prints its usage"               says "usage: $s.sh"
+done
+
+# --- p0f-06: one module, one card in flight ------------------------------------
+check "06 AC4 the first card claims the module"         run "$A" claim mod-a
+check "06 AC4 a second card on it is refused, exit 3"   exits 3 "$B" claim mod-b
+check "06 AC1 ... naming the card that holds it"        says "mod-a"
+check "06 AC1 ... and the card refused"                 says "mod-b"
+check "06 AC1 ... and the module"                       says "core/pdf"
+check "06 AC3 a dependency refusal is exit 1"           exits 1 "$B" claim dep
+check "06 a longer name is a different module"          run "$B" claim mod-c
+run "$A" release mod-a review || abort "release mod-a"
+check "06 a card in review/ still holds its modules"    exits 3 "$B" claim mod-d
+run "$A" release mod-a todo || abort "release mod-a"
+check "06 the module is free again after a release"     run "$B" claim mod-d
+
+# --- p0f-15: the artifact is committed before review ----------------------------
+run "$A" claim dirty || abort "claim dirty"
+mkdir -p "$A/projects/ebook-generator/research"
+echo x > "$A/projects/ebook-generator/research/new file.md"
+check "15 AC1 an untracked artifact stops the release"  refused "$A" release dirty review
+check "15 AC1 ... and is named"                         says "new file.md"
+check "15 AC1 ... and the card has not moved"           in_col "$A" in-progress dirty
+echo change >> "$A/factory/INDEX.md"
+check "15 AC1 a changed file stops it too"              refused "$A" release dirty review
+check "15 AC1 ... and is named"                         says "factory/INDEX.md"
+check "15 AC3 abandoning works with a messy tree"       run "$A" release dirty todo
+check "15 AC3 ... and keeps the mess"                   grep -q '^change$' "$A/factory/INDEX.md"
+run "$B" cleanup --card p1-1 # fetches only: B moves the board next
+run "$B" claim dirty-app || abort "claim dirty-app"
+check "15 claiming works with a messy tree, when behind" run "$A" claim dirty
+check "15 ... and keeps the mess"                       grep -q '^change$' "$A/factory/INDEX.md"
+check "15 AC2 a code card ignores this repo's mess"     run "$A" claim dirty-code
+git -C "$APP" worktree add -q -b card/dirty-code "$TMP/ebook-app-wt/dirty-code" || abort worktree
+echo x > "$TMP/ebook-app-wt/dirty-code/app.js"
+check "15 AC2 ... but its own worktree must be clean"   refused "$A" release dirty-code review
+check "15 AC2 ... and the file is named"                says "app.js"
+rm "$TMP/ebook-app-wt/dirty-code/app.js"
+check "15 AC2 ... then it is released"                  run "$A" release dirty-code review
+git -C "$A" checkout -q -- factory/INDEX.md; rm -rf "$A/projects/ebook-generator/research"
+
+# --- p0f-04: two rounds, counted -----------------------------------------------
+record() { # record <card> <verdict>: paste a verdict on a card in review/
+  local f="$A/$BOARD_REL/review/$1.md"
+  { printf '\n'; verdict "$2"; } >> "$f"; publish "$A" "verdict $1" || abort "publish $1"; }
+run "$A" claim rounds || abort "claim rounds"
+check "04 AC4 round 1 is released"                      run "$A" release rounds review
+check "04 AC1 ... and counted on the card"              equal "$(field "$A" review rounds review_round)" 1
+record rounds FAIL
+check "04 AC4 round 1 FAIL goes back to the author"     run "$A" release rounds in-progress
+check "04 AC4 round 2 is released"                      run "$A" release rounds review
+check "04 AC3 ... and the card shows round 2"           equal "$(field "$A" review rounds review_round)" 2
+record rounds FAIL
+check "04 AC2 no third attempt after round 2 FAIL"      refused "$A" release rounds in-progress
+check "04 AC2 ... and the message names the split"      says "split.sh rounds"
+check "04 a used-up card cannot leave for todo/"        refused "$A" release rounds todo
+FACTORY_SESSION=me \
+check "04 AC2 a third release to review/ is refused"    refused "$A" release used-up review
+check "04 AC2 ... and the message names the split"      says "split.sh used-up"
+run "$A" claim blocked-verdict && run "$A" release blocked-verdict review || abort "blocked-verdict"
+record blocked-verdict BLOCKED
+check "04 a round nobody could grade goes back"         run "$A" release blocked-verdict in-progress
+check "04 ... and is not spent"                         equal "$(field "$A" in-progress blocked-verdict review_round)" 0
+run "$A" claim ungraded && run "$A" release ungraded review && run "$A" release ungraded todo || abort "ungraded"
+check "04 a round abandoned ungraded is not spent"      equal "$(field "$A" todo ungraded review_round)" 0
+
+# --- p0f-27, p0f-11: what closes a card -----------------------------------------
+export FACTORY_SESSION=me
+check "27 AC1 a marker in the Goal closes nothing"      refused "$A" release prose "done"
+check "27 AC1 ... and the message shows the shape"      says "VERDICT: PASS"
+check "27 AC1 a quoted Review section closes nothing"   refused "$A" release fenced "done"
+check "27 AC2 a pasted PASS block is accepted"          run "$A" release passed "done"
+check "27 AC2 FAIL then PASS is accepted"               run "$A" release passed-2 "done"
+check "27 the last verdict counts: PASS then FAIL"      refused "$A" release failed-after "done"
+check "11 AC1 the filled-in template is accepted"       run "$A" release templated "done"
+check "27 a split needs a verdict, not a mention"       refused "$A" split not-failed slug
+board_done="$FACTORY_DIR/../projects"
+for f in "$board_done"/*/board/done/*.md; do
+  [ -f "$f" ] || continue
+  closed="$(bash -c 'source "$1"; card_closure "$2"' _ "$FACTORY_DIR/scripts/lib.sh" "$f" 2>/dev/null)"
+  [ -n "$closed" ] || check "27 AC2 $(basename "$f") still matches" false
+done
+check "27 AC2 the cards already in done/ were checked"  same "${closed:+yes}" yes
+
+# --- p0f-28: the printed steps are in the right order ---------------------------
+line_of() { grep -nF -m1 -- "$1" "$TMP/out" | cut -d: -f1; }
+before_release() { local a r; a="$(line_of "$1")"; r="$(line_of 'release.sh ')"; [ -n "$a" ] && [ -n "$r" ] && [ "$a" -lt "$r" ]; }
+check "28 a card that failed round 2 is split"          run "$A" split to-split slug
+check "28 AC1 fill in the fix card before the release"  before_release "to-split.f1-slug.md"
+check "28 AC1 commit before the release"                before_release "commit"
+check "27 AC2 the split marker is accepted"             run "$A" release to-split "done"
+check "28 a finding is accepted as a limitation"        run "$A" split --accept to-accept slug
+check "28 AC1 fill in the risk card before the release" before_release "risk-"
+check "28 AC1 Known gaps comes before the release"      before_release "Known gaps"
+check "27 AC2 the accepted marker is accepted"          run "$A" release to-accept "done"
+unset FACTORY_SESSION
+
+# --- p0f-05, p0f-16: the indexes ------------------------------------------------
+clone drift; D="$TMP/drift"
+P="$D/projects/ebook-generator"
+run "$D" cleanup --card none
+check "16 the shipped indexes have no drift"            silent "drift:"
+mkdir -p "$P/plans"; echo x > "$P/plans/plan-feature-01.md"
+printf '# INDEX\n\n| # | Path |\n|---|---|\n| 1 | board/ |\n' > "$P/INDEX.md"
+run "$D" cleanup --card none
+check "05 AC4 a directory nobody lists is reported"     says "plans/ is not listed in"
+printf '| 2 | plans/ |\n' >> "$P/INDEX.md"
+run "$D" cleanup --card none
+check "05 AC4 a directory with files needs an index"    says "plans/ has documents but no INDEX.md"
+printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [plan-feature-01.md](plan-feature-01.md) | 9 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup --card none
+check "16 AC3 a wrong exact line count is reported"     says "plan-feature-01.md has 1 lines, not 9"
+seq 1 100 > "$P/plans/plan-feature-01.md"
+printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [plan-feature-01.md](plan-feature-01.md) | ~95 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup --card none
+check "16 AC1 a rounded count within 10% is fine"      silent "plan-feature-01.md has"
+sed -i.bak 's/~95/~70/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"
+run "$D" cleanup --card none
+check "16 AC1 ... and outside it is reported"           says "plan-feature-01.md has 100 lines, not ~70"
+echo ': "${FACTORY_BRAND_NEW:-1}"' >> "$D/factory/scripts/worktree.sh"
+run "$D" cleanup --card none
+check "16 AC3 an undocumented variable is reported"     says "FACTORY_BRAND_NEW"
+
+# --- p0f-17: numbers from the environment ---------------------------------------
+# A push target with another history, so every push is a genuine non-fast-forward.
+git init -q --bare "$TMP/other.git"
+git init -q -b master "$TMP/other" && git -C "$TMP/other" commit -q --allow-empty -m other \
+  && git -C "$TMP/other" push -q "$TMP/other.git" master || abort "other remote"
+clone stuck; S="$TMP/stuck"; git -C "$S" remote set-url --push origin "$TMP/other.git"
+for bad in 4x "" 0 -1 1.5 99999999999999999999; do
+  FACTORY_CLAIM_ATTEMPTS="$bad" \
+  check "17 AC1 attempts '$bad' is refused"             refused "$S" claim race
+  check "17 AC1 ... and named"                          says "FACTORY_CLAIM_ATTEMPTS"
+done
+claim_4x() { FACTORY_CLAIM_ATTEMPTS=4x run "$S" claim race; }
+within 30 claim_4x; code=$?
+check "17 AC3 a non-numeric limit terminates"           equal "$code" 1
+claim_2() { FACTORY_CLAIM_ATTEMPTS=2 run "$S" claim race; }
+within 30 claim_2; code=$?
+check "17 AC2 the limit holds against rejections"       equal "$code" 2
+check "17 AC2 ... at exactly that many attempts"        says "rejected 2 times"
+check "14 AC2 a real rejection is retried as a race"    says "attempt 1/2"
+for s in "cleanup" "release race todo --force-stale -m x"; do
+  FACTORY_STALE_HOURS=4x \
+  check "17 AC4 stale hours '4x' is refused by ${s%% *}" refused "$S" $s
+  check "17 AC4 ... and named"                          says "FACTORY_STALE_HOURS"
+done
+FACTORY_STALE_HOURS=08 check "17 a leading zero is fine" run "$S" cleanup --card none
+
+# --- p0f-14: say why a push failed ----------------------------------------------
+clone deny; N="$TMP/deny"; before="$(git -C "$N" rev-parse HEAD)"
+git -C "$N" remote set-url --push origin "$TMP/nowhere.git"
+check "14 AC3 an unreachable push target: exit 1"       exits 1 "$N" claim push
+check "14 AC1 ... with git's own words"                 says "does not appear to be a git repository"
+check "14 AC1 ... and no retry"                         silent "re-checking the board"
+check "14 AC1 ... and the claim undone"                 equal "$before" "$(git -C "$N" rev-parse HEAD)"
+git -C "$N" remote set-url --push origin "$REMOTE"
+printf '#!/bin/sh\necho "this account is read-only" >&2\nexit 1\n' > "$REMOTE/hooks/pre-receive"; chmod +x "$REMOTE/hooks/pre-receive"
+check "14 AC3 a refusing hook: exit 1"                  exits 1 "$N" claim push
+check "14 AC1 ... with the remote's own words"          says "this account is read-only"
+check "14 AC1 ... and no retry"                         silent "re-checking the board"
+check "14 AC4 release reports it too"                   refused "$A" release flags todo
+check "14 AC4 ... with the remote's own words"          says "this account is read-only"
+rm "$REMOTE/hooks/pre-receive"
+git -C "$A" push -q || abort "push after the hook"
+
+# --- the race itself still has one winner ---------------------------------------
+git -C "$B" pull -q --rebase
+claim_code() { local r=0; "$1/factory/scripts/claim.sh" "$2" >"$TMP/$3" 2>&1 || r=$?; echo "$r" > "$TMP/$3.code"; }
+claim_code "$A" race r1 & claim_code "$B" race r2 & wait
+check "RACE one card, two sessions: one winner, one 2"  equal "$(sort "$TMP/r1.code" "$TMP/r2.code" | tr '\n' ' ')" "0 2 "
+claim_code "$A" race-x r3 & claim_code "$B" race-y r4 & wait
+check "RACE two cards, two sessions: both win"          equal "$(cat "$TMP/r3.code" "$TMP/r4.code" | tr '\n' ' ')" "0 0 "
+
+finish

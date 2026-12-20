@@ -4,64 +4,15 @@
 # never touches this checkout's board, its remote, or its identity.
 # Usage: factory/scripts/tests/session-identity.sh      exit 0 = all passed
 
-set -uo pipefail
-unset FACTORY_SESSION FACTORY_PROJECT FACTORY_APP_ROOT FACTORY_WT_ROOT \
-      FACTORY_APP_NAME FACTORY_STALE_HOURS FACTORY_CLAIM_ATTEMPTS
-export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.invalid
-export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.invalid
+source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
 
-FACTORY_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-# Checked step by step: an empty TMP would point the cleanup below at the caller's
-# own directory.
-TMP="$(mktemp -d)" && [ -n "$TMP" ] && TMP="$(cd "$TMP" && pwd -P)" && [ -n "$TMP" ] \
-  || { echo "ABORT could not create a temp directory" >&2; exit 1; }
-trap 'chmod -R u+w "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
-
-failures=0
-check() { # check <name> <command...>
-  local name="$1"; shift
-  if "$@"; then printf 'ok   %s\n' "$name"
-  else printf 'FAIL %s\n' "$name"; failures=$((failures+1)); fi
-}
-abort() { printf 'ABORT %s\n' "$*" >&2; exit 1; }
-
-# --- sandbox -----------------------------------------------------------------
-BOARD_REL=projects/ebook-generator/board
-SEED="$TMP/seed"
-mkdir -p "$SEED" && cp -R "$FACTORY_DIR" "$SEED/factory"
-for c in todo in-progress review blocked done; do
-  mkdir -p "$SEED/$BOARD_REL/$c"; : > "$SEED/$BOARD_REL/$c/.gitkeep"
-done
-make_card() { # make_card <id>
-  cat > "$SEED/$BOARD_REL/todo/$1.md" <<CARD
----
-id: $1
-status: todo
-depends_on: []
-claimed_by:
-claimed_at:
-branch:
----
-- [x] Checked against the test checklist
-
-## Handoff log
-CARD
-}
-for c in ac1 ac2-a ac2-b ac4 env-a env-b bad; do make_card "$c"; done
-{ git init -q "$SEED" && git -C "$SEED" add -A && git -C "$SEED" commit -qm seed \
-  && git clone -q --bare "$SEED" "$TMP/remote.git" \
-  && git clone -q "$TMP/remote.git" "$TMP/a" \
-  && git clone -q "$TMP/remote.git" "$TMP/b"; } || abort "could not build the sandbox"
-A="$TMP/a"; B="$TMP/b"
-
-id_in()   { bash -c 'source "$1/factory/scripts/lib.sh"; session_id' _ "$1" 2>/dev/null; }
-run()     { local repo="$1" s="$2"; shift 2; "$repo/factory/scripts/$s.sh" "$@" >"$TMP/out" 2>&1; }
-refused() { ! run "$@"; }
-says()    { grep -qF -- "$1" "$TMP/out"; }
-in_col()  { [ -f "$1/$BOARD_REL/$2/$3.md" ]; }
-owner()   { sed -n 's/^claimed_by: //p' "$1/$BOARD_REL/$2/$3.md"; }
-same()    { [ -n "$1" ] && [ "$1" = "$2" ]; }
-differ()  { [ -n "$1" ] && [ -n "$2" ] && [ "$1" != "$2" ]; }
+NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
+for c in ac1 ac2-a ac2-b ac4 env-a env-b bad; do make_card todo "$c" </dev/null; done
+make_card in-progress spaced 'claimed_by=amit laptop' "claimed_at=$NOW" </dev/null
+make_card in-progress quoted "claimed_by=amit's mac" "claimed_at=$NOW" </dev/null
+make_card in-progress unowned "claimed_at=$NOW" </dev/null
+make_card in-progress external claimed_by=old-name "claimed_at=$NOW" </dev/null
+build_sandbox
 
 # --- AC1: claim then release, as two commands, nothing exported ---------------
 check "AC1 claim with FACTORY_SESSION unset"        run "$A" claim ac1
@@ -133,5 +84,46 @@ check "AC5 refuses in a copied checkout"            refused "$TMP/copy" claim ba
 check "AC5 ... and says copied or moved"            says "copied or moved"
 check "AC5 card 'bad' was never claimed"            in_col "$TMP/copy" todo bad
 
-printf '\n%s failure(s)\n' "$failures"
-[ "$failures" -eq 0 ]
+# --- p0f-23: which checkout is this? ------------------------------------------
+clone CaseTest; id1="$(id_in "$TMP/CaseTest")"
+if [ -d "$TMP/casetest" ]; then
+  check "23 AC1 another letter case is the same checkout" same "$id1" "$(id_in "$TMP/casetest")"
+else echo "skip 23 AC1: this volume tells letter case apart"; fi
+ln -s "$TMP/CaseTest" "$TMP/link"
+check "23 AC1 so is a symlink to it"                same "$id1" "$(id_in "$TMP/link")"
+mv "$TMP/CaseTest" "$TMP/moved"
+check "23 a moved checkout is refused"              refused "$TMP/moved" claim bad
+check "23 ... and says copied or moved"             says "copied or moved"
+check "23 AC2 the limit of this check is written down" \
+  grep -q 'same path on another machine' "$FACTORY_DIR/standards/claim-protocol.md"
+
+clone nolink; mkdir "$TMP/bin"; printf '#!/bin/sh\nexit 1\n' > "$TMP/bin/ln"; chmod +x "$TMP/bin/ln"
+no_links() { PATH="$TMP/bin:$PATH" refused "$TMP/nolink" claim bad; }
+check "23 AC3 refuses when hard links do not work"  no_links
+check "23 AC3 ... says it could not store it"       says "cannot store a session identity"
+check "23 AC3 ... and calls nothing damaged"        silent "damaged"
+check "23 AC3 ... and leaves no temp file"          equal "$(ls "$TMP/nolink/.git" | grep -c factory-session)" 0
+
+# --- p0f-25: the printed recovery command runs as printed ---------------------
+# Runs the last printed release command in the checkout it was printed in.
+follow_advice() {
+  local cmd; cmd="$(grep -E 'factory/scripts/release\.sh' "$TMP/out" | tail -1)"
+  [ -n "$cmd" ] && (cd "$1" && eval "$cmd") >"$TMP/out2" 2>&1
+}
+git -C "$A" pull -q --rebase
+check "25 AC1 a name with a space is refused first" refused "$A" release spaced todo
+check "25 AC1 ... its printed command works"        follow_advice "$A"
+check "25 AC1 ... and the card is released"         in_col "$A" todo spaced
+check "25 AC1 a name with a quote is refused first" refused "$A" release quoted todo -m "it's late"
+check "25 AC1 ... its printed command works"        follow_advice "$A"
+check "25 AC3 ... and kept the note"                grep -qF "it's late" "$A/$BOARD_REL/todo/quoted.md"
+check "25 a wrong name releases nothing"            refused "$A" release external todo --claimed-as someone
+check "25 AC3 a blocked release is refused first"   refused "$A" release external blocked --external -m "waiting on keys"
+check "25 AC3 ... its printed command works"        follow_advice "$A"
+check "25 AC3 ... and the card is in blocked/"      in_col "$A" blocked external
+check "25 AC2 a card nobody holds is refused"       refused "$A" release unowned todo
+check "25 AC2 ... without suggesting an empty name" silent "FACTORY_SESSION=''"
+check "25 AC2 ... nor an empty --claimed-as"        silent "--claimed-as ''"
+check "25 AC2 ... and says it is empty"             says "claimed_by is empty"
+
+finish
