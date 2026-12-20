@@ -32,9 +32,9 @@ The review of `p1-16` passed with two small findings on one claim. Fix both **be
 
 ## Acceptance criteria
 
-- [ ] AC1 — `ai-cost.md`: C5.6 says that 225 to 330 is the spread of the typical figures, and gives
+- [x] AC1 — `ai-cost.md`: C5.6 says that 225 to 330 is the spread of the typical figures, and gives
       the wider common range of `book-design` C1.2 (210 to 400) with its cost.
-- [ ] AC2 — `ai-cost.md`: C5.6 calls 290 an average in C1.2 and a rule of thumb in C1.3.
+- [x] AC2 — `ai-cost.md`: C5.6 calls 290 an average in C1.2 and a rule of thumb in C1.3.
 
 ## Files to load
 
@@ -49,9 +49,16 @@ The review of `p1-16` passed with two small findings on one claim. Fix both **be
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C5.6 says "typical figures" and adds 210 to 400 with ₹66.3 to ₹117.1 | Recomputed by script |
+| 2 | C5.6 names C1.2's average and C1.3's rule of thumb | Compared with `book-design` C1.2 and C1.3 |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -61,3 +68,4 @@ The review of `p1-16` passed with two small findings on one claim. Fix both **be
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p1-16.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed both criteria. Next: independent review by `reviewer-research`.

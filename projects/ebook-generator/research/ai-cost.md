@@ -1,6 +1,6 @@
 # Research — AI cost per book
 
-> Cards `p1-05`, `p1-13`, `p1-15` and `p1-16`. Sources retrieved **2026-12-19**; those behind the later corrections
+> Cards `p1-05`, `p1-13`, `p1-15`, `p1-16` and `p1-17`. Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). **Nothing here is a measured cost.** No AI model was called. Every
 > rupee figure is arithmetic from list prices and the assumptions in C3. The measured cost
 > model is Phase 4's job.
@@ -137,7 +137,7 @@ Every row tagged `UNVERIFIED` rests on C3.3. C5.1 to C5.3 cover every text model
 | C5.3 | `UNVERIFIED` — Higher-priced models: Gemini 4 Neon **₹42.2**, Gemini 4 Carbon **₹56.3**, Claude Opus 5.5 **₹73.8**, GPT-6.3 Astra **₹112.6**, Claude Fable 5.2 **₹147.5** | C1, C3.4, C4 | Calc | Low |
 | C5.4 | Ten images: Recraft V4.1 Flash V2 **₹6.5**, Ideogram 4.6 very low **₹7.4**, FLUX 3 Image Klein 1K **₹8.3**, FLUX 3.1 Fast 1K **₹13.8**, Nano Banana 3 1K **₹31.0** (**₹15.5** in batch), the same at 2K **₹46.5**, Nano Banana Pro **₹123.7**. In batch that would be **₹61.8**, which is our inference: the model page lists batch as supported and C6.1 gives half price, but the price page shows no batch price for this model | C2, C6.1, C7.1, https://aistudio.google.com/docs/models/gemini-3-pro-image.md | Calc | Medium |
 | C5.5 | Thinking adds to the text cost: 1,000 thinking tokens a chapter while writing adds ₹0.5 on Luna or Haiku, ₹9.2 on Sonnet 5.5 or GPT-6.2 Sol, and ₹18.5 on Opus 5.5 | C3.5, C7.1 | Calc | Medium |
-| C5.6 | `UNVERIFIED` — Only part of the text cost grows with words: writing the chapters, and the judge reading them. The prompt (2,000 tokens), the judge's instructions (1,000) and its report (500) are fixed per chapter. `book-design` C1 gives no full-text figure for A5; its nearest size is 5.5×8.5 in, where C1.1 to C1.4 run from 225 to 330 words a page. At 290, our pick and the average in both C1.2 and C1.3, the same 100 pages would hold 29,000 words. Kept in 10 chapters, the cost rises to **₹3.1** on GPT-6 Luna and **₹87.7** on Claude Sonnet 5.5, about 2.2 and 2.4 times C5.1 and C5.2. From 225 to 330 words a page, Sonnet 5.5 runs from ₹70.3 to ₹98.4 | `book-design` C1.1 to C1.4; here C1.1, C1.2, C3.4, C4, C7.1 | Calc | Low |
+| C5.6 | `UNVERIFIED` — Only part of the text cost grows with words: writing the chapters, and the judge reading them. The prompt (2,000 tokens), the judge's instructions (1,000) and its report (500) are fixed per chapter. `book-design` C1 gives no full-text figure for A5; its nearest size is 5.5×8.5 in, where the typical figures in C1.1 to C1.4 run from 225 to 330 words a page. At 290, our pick (the average in C1.2 and the rule of thumb in C1.3), the same 100 pages would hold 29,000 words. Kept in 10 chapters, the cost rises to **₹3.1** on GPT-6 Luna and **₹87.7** on Claude Sonnet 5.5, about 2.2 and 2.4 times C5.1 and C5.2. From 225 to 330 words a page, Sonnet 5.5 runs from ₹70.3 to ₹98.4. Over the wider range that C1.2 calls common, 210 to 400, it runs from ₹66.3 to ₹117.1 | `book-design` C1.1 to C1.4; here C1.1, C1.2, C3.4, C4, C7.1 | Calc | Low |
 
 Left out: thinking, retries, the style reference picture, reference images sent with each
 request, tax, payment fees, PDF rendering (`pdf-rendering` C5), storage and hosting.
