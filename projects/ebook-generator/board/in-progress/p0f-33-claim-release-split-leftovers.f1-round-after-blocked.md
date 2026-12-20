@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers.f1-round-after-blocked
 title: Fix surviving finding — round-after-blocked
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-33-claim-release-split-leftovers
 depth: 1
 source: review of p0f-33-claim-release-split-leftovers round 2, 2026-12-20
 created: 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:41:26+0530
+branch: 
 ---
 
 # p0f-33-claim-release-split-leftovers.f1-round-after-blocked — fix surviving finding: round-after-blocked
@@ -88,3 +88,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p0f-33-claim-release-split-leftovers round 2 (depth 1).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
