@@ -1,0 +1,65 @@
+---
+id: p0f-39-other-forms-of-lists-and-verdicts
+title: Lists and verdicts in forms the scripts do not know
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-33 round 2, 2026-12-20 (findings 3 to 6)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-20
+---
+
+# p0f-39 — Lists and verdicts in forms the scripts do not know
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+What the round 2 review of `p0f-33` left over.
+
+## Acceptance criteria
+
+- [ ] AC1 — A round is never given back because its FAIL is written in a form the scripts do not read, on the way to any column.
+- [ ] AC2 — `modules : [a]`, and a list that goes on at column 0, are read or refused.
+- [ ] AC3 — If the modules of a card in flight cannot be read, a card that needs a module is not claimed, and the message names the card in flight.
+- [ ] AC4 — The documents name every move that gives a round back. Each behaviour of this card has a check that fails without the fix.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/lib.sh` | `fm_list`, `module_holder`, the verdict functions |
+| `factory/scripts/claim.sh`, `release.sh` | where they are used |
+| `factory/standards/review-loop.md` | §The loop |
+| `factory/scripts/tests/board-scripts.sh` | the suite to extend |
+
+## Out of scope
+
+- The two findings that were split off → `p0f-33….f1` and `.f2`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.

@@ -96,9 +96,26 @@ AC1, as it now works: the round is given back on every move out of `review/`, bu
 `in-progress/` first wants `VERDICT: BLOCKED` on the card if nobody graded the round. Otherwise
 "not graded" and "not pasted" look the same to the script, which is finding 1.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | lib.sh:281-285; release.sh:134-150 | "Was this round graded?" is decided only by whether the number of verdict records went up. After a BLOCKED, a FAIL recorded where the template and review-loop.md put it is not recognised. Introduced by this fix | Round 1 is BLOCKED, goes back, and to review again (still round 1). The FAIL replaces the block under the one "Round 1" line, or is pasted below it: `release in-progress` is refused, with advice that is already followed. `release todo` then gives the graded round back, and after the next verdict every exit is refused |
+| 2 | High | release.sh:148; lib.sh:269-275 | Round 1 finding 3 still happens through `todo/`, and the new warning leads the author into it. The dead end was there before; the warning is new | Release an ungraded round 1 to `todo/`; paste the FAIL as the warning says; claim, review, paste the next PASS. `done`, the other columns and `split.sh` all refuse with "probably a quote"; longer fences change nothing |
+| 3 | Medium | lib.sh:287-293; release.sh:138-150 | A FAIL recorded in another common form is given back on the way to `todo/` (older; now with a warning) | "Round 1: FAIL, <date>" with no block, "Round 1: VERDICT: FAIL", or VERDICT in bold: `release todo` sets the round from 1 to 0 |
+| 4 | Medium | lib.sh:180-199 | Some lists are still read as empty (older) | `modules : [ui]`, or `[core]` on the next line at column 0: two checkouts claim one module |
+| 5 | Low | lib.sh:230 | The modules of a card in flight that cannot be read are ignored (older) | A holder edited to an unclosed list: another checkout claims its module |
+| 6 | Low | release.sh:130-151; review-loop.md | The documents name only `todo/` as giving back a round with no verdict; `blocked/` does too | Wording of this fix |
+
+Notes: run at 49575bc: 256, 67 and 0 unexpected. AC3 to AC5 hold; AC2 holds for block lists. The four shapes of round 1 finding 1 are gone.
+```
 
 Findings 4 and 5 are carried by `p0f-36-fences-counts-and-severity`. Finding 3 has the cause of finding 1 and goes with its fix.
+
+Round 2: findings 3 to 6 are carried by `p0f-39-other-forms-of-lists-and-verdicts`.
 
 ## Handoff log
 
