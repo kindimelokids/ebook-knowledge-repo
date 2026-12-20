@@ -1,7 +1,7 @@
 # Verification — book design
 
 > One row for each of the 54 claims in [book-design.md](book-design.md), checked by 9 separate agents, one per
-> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2` or `-r3`. How it was
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`, `-r3` or `-r4`. How it was
 > done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 39 `CONFIRMED` · 14 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+**Counts:** 38 `CONFIRMED` · 15 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.2, C5.1, C5.2, C6.5, C7.2, C7.3.
 
@@ -25,6 +25,7 @@
 | C2.1 | PARTIAL | "Type size only": the page does not say that trim, margins and leading stayed the same | The four page counts for 25,000 words at 11 to 12.5 pt | None: the numbers hold |
 | C3.1 | PARTIAL | The page is about another book, *Core Cases*, and says this of the "at a Glance" series, and of chapters, not topics | The double-page spread with diagrams and short text | None: the layout itself holds |
 | C5.7 | PARTIAL | Both covers have four paragraphs, and both carry the website | Logo, quotation, photo and bio on one, app-store links on the other | None: a description of two covers; no rule rests on it |
+| C7.2 | PARTIAL | "Must" for the font colour: the page says "Body text should not have an imposed font color throughout the book" | Default size and line height, no black or white background (both "must"); some colour allowed in sections | None: a check made stricter than KDP's rule rejects nothing KDP needs; KDP removes forced colours itself |
 | C8.1 | PARTIAL | The screenshot is not full-page: two lines of text and a highlighted line share the page | Everything else in (a), and all of (b) | None: a detail of one page seen |
 | C8.3 | PARTIAL | The eleven steps carry no numbers, only white squares on a line | Everything else in (a), and (b) to (d) | None: a detail of one page seen |
 | C8.4 | PARTIAL | The chapter opener has neither toolbar nor icon strip | The frame on the other five pages seen, and the accent colours | None: a detail of one page seen |
@@ -47,7 +48,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C1.4 | CONFIRMED | book-design-C1 | 2026-12-20 | "about 200 for 5 × 8 in"; "300 for 7 × 10 in"; "about 10 pages for front and back matter" |
 | C1.5 | CONFIRMED | book-design-C1 | 2026-12-20 | "30,000 words ≈ 300 pages A5 (9.5 pt) · ≈ 195 pages A4 (11 pt)"; 30,000÷300 = 100; 30,000÷195 = 154 |
 | C1.6 | CONFIRMED | book-design-C1 | 2026-12-20 | "not know your exact page count until we've completed the layout"; "only ever a range until the book is formatted"; "only the formatted file gives" |
-| C2.1 | PARTIAL | book-design-C2 | 2026-12-20 | "11pt = 100 pages (~25,000 words)"; "11.5pt = 107 pages"; "12pt = 120 pages"; "12.5pt = 128 pages" |
+| C2.1 | PARTIAL | book-design-C2; lowered by the session, 2026-12-21 | 2026-12-20 | "11pt = 100 pages (~25,000 words)"; "11.5pt = 107 pages"; "12pt = 120 pages"; "12.5pt = 128 pages" |
 | C2.2 | CONFIRMED | book-design-C2 | 2026-12-20 | "No leading = 88 pages"; "5% leading = 93 pages"; "10% leading = 97 pages"; "15% leading = 100 pages"; "20% leading = 103 pages" |
 | C2.3 | CONFIRMED | book-design-C2 | 2026-12-20 | Rows, all 5x8”: 0.5” "100 pages"; 0.6” "108 pages"; 0.75” "122 pages"; 0.85” "133 pages"; 1” "158 pages" |
 | C2.4 | CONFIRMED | book-design-C2 | 2026-12-20 | "roughly 240 pages of body text"; "about 330 pages with larger type and more generous spacing"; "about 175 pages with a denser setting" |
@@ -75,11 +76,11 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C6.2 | CONFIRMED | book-design-C6 | 2026-12-21 | "701 to 828 pages", "0.875 in (22.3 mm)", "at least 0.25 in (6.4 mm)", "at least 0.375 in (9.6 mm)" |
 | C6.3 | CONFIRMED | book-design-C6 | 2026-12-21 | "Even if just one page in your interior requires bleed, then your entire file should be set up with bleed." |
 | C6.4 | CONFIRMED | book-design-C6 | 2026-12-21 | "Books need at least 79 pages to have spine text." / "We only print spine text on books with more than 79 pages." |
-| C6.5 | CONFIRMED | book-design-C6-r3 | 2026-12-21 | "Bleed should be 0.125 inches (3mm) on all four sides except case laminate hardcover files, which require a 0.625 inch (16mm) wrap" |
+| C6.5 | CONFIRMED | book-design-C6-r4 | 2026-12-21 | "Text that is 24 pt. or below, please use 100% black only"; "All images for a black & white interior book should be converted to grayscale." |
 | C6.6 | CONFIRMED | book-design-C6 | 2026-12-21 | "If you are setting gutter, then minimum margin of 0.5" with 0.25" gutter would work." |
 | C6.7 | CONFIRMED | book-design-C6 | 2026-12-21 | "Your cover must be a single PDF file that includes the back cover, spine, and front cover as one image." |
 | C7.1 | CONFIRMED | book-design-C7 | 2026-12-20 | "EPUB publications by default are intended to reflow to fit the available screen space." / "designated `pre-paginated` in the package document" |
-| C7.2 | CONFIRMED | book-design-C7-r2 | 2026-12-21 | "Body text must use the default font size (1em) and line height." / "Body text must not have a black or white background color." |
+| C7.2 | PARTIAL | book-design-C7-r2; lowered by the session, 2026-12-21 | 2026-12-21 | "Body text must use the default font size (1em) and line height." / "Body text must not have a black or white background color." |
 | C7.3 | CONFIRMED | book-design-C7-r2 | 2026-12-21 | "Do not render text as images." / "For decorative images, set alt = “” or role = “presentation” in the image tag" |
 | C7.4 | CONFIRMED | book-design-C7 | 2026-12-20 | "less than 100 rows and 10 columns" / "tables should not contain whole paragraphs of text or large pictures in a cell" |
 | C8.1 | PARTIAL | book-design-C8 | 2026-12-21 | FMH sample page 2: "You can notice by looking at the template that each of these sheets and its components is divided into columns" |
@@ -101,9 +102,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C5.1 and C5.2 were judged from a passage copied from a real browser, because the site refuses fetches.
 - C5.6 and C9.1 to C9.5 were judged from still frames of the two animated previews.
 - C6.1: 24 to 828 pages is not for every size. A4 allows 780 in black on white paper, 8.5×11 in 590. KDP does not print A4 in standard colour.
-- C6.5: "only" is about CMYK. The page has two more colour rules for interiors: pictures in black and white books go to
-  grayscale, and no "registration" black.
+- C6.5: the page gives 0.5 in as "a minimum"; the claim says "recommended". The four colour rules for interiors are all
+  on the page.
 - C9.3 compares the page with C3.3, which is `CONFIRMED`, so the comparison holds.
 - C1.5: its "our reading" is a sum on the page's own rows, and the verifier found it right for 3,000 to 20,000 words.
 - C5.1 and C5.2 are the order as the guide gives it; nobody compared it with the Chicago Manual itself.
-- C7.2: for the font colour the page says "should not", not "must not".

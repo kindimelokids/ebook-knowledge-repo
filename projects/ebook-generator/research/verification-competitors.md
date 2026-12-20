@@ -59,7 +59,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C3.3 | CONFIRMED | competitors-C3 | 2026-12-20 | "Short (50-100 pages) Medium (100-200 pages) Long (200-300 pages) Epic (300+ pages)" |
 | C3.4 | CONFIRMED | competitors-C3 | 2026-12-20 | "Up to 50 pages" / "Up to 150 pages" / "Up to 300 pages" / "Up to 500 pages" |
 | C3.5 | CONFIRMED | competitors-C3 | 2026-12-20 | "page count" / "Choose age range and page count" / "24–32 for picture books, 48–64 for early readers" / "10 to 16 story pages, 14 by default" |
-| C3.6 | PARTIAL | competitors-C3 | 2026-12-20 | "Over-delivery is free; under-delivery refunds pro-rata" |
+| C3.6 | PARTIAL | competitors-C3; lowered by the session, 2026-12-21 | 2026-12-20 | "Over-delivery is free; under-delivery refunds pro-rata" |
 | C3.7 | CONFIRMED | competitors-C3 | 2026-12-20 | "The number of words depends on the pages, text size and paper size you choose." / "for example, rebuild or extend the book" |
 | C4.1 | CONFIRMED | competitors-C4 | 2026-12-21 | "it paints a character sheet before anything else, then paints every page and the cover from it." / "one of eight art styles" |
 | C4.2 | CONFIRMED | competitors-C4 | 2026-12-21 | "references it for every page illustration." / "Consistent style across all pages." / "creates a detailed character model sheet" |
@@ -111,7 +111,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C7.6: that $16, $33 and $66 are the annual-billing rates follows from the page's own figures ($190 ÷ 12); no sentence says it.
 - C9.4: the two scores, 4.1 and 4.0, may both be a rounded 4.05.
 - C4.5 and C6.5 rest partly on the end of a reply that only a browser shows.
-- C5.2: the word counts and 9.5 pt stand on the home page only, the comparison of languages on the English page only. That
+- C5.2: the word counts stand on the home page only, the comparison of languages on the English page only; 9.5 pt is on both. That
   Scan to Book is the cheapest follows from the listed prices.
 - C5.3 gives the price formula from the home page. The English page has the same prices, so it holds for English too.
 - C3.1 leaves out that the language moves the price as well; C5.4 says so.

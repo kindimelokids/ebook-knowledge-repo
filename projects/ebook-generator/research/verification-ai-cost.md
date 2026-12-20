@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 19 `CONFIRMED` · 9 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Open findings: 0.
+**Counts:** 18 `CONFIRMED` · 10 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C1.6, C4.4.
 
@@ -23,6 +23,7 @@
 | C1.3 | PARTIAL | $0.25 is for text, image and video; audio input is $0.50 | All other prices | None: the product sends no audio |
 | C3.1 | PARTIAL | Google names no language | About 4 characters a token at both | None: the number holds |
 | C3.5 | PARTIAL | That thinking "cannot be read off a price list" has no source | The three sums; that thinking comes on top (C1.5) | None: only the sums would be used |
+| C3.6 | PARTIAL | "Divide differently": the page says other languages "can have" other ratios. "For English only" is our own conclusion | That the ratio can differ by language | None: it only narrows where the sums may be used |
 | C4.1 | PARTIAL | That the code layer calls no AI model is only implied by "programmatic" | The checks in the code layer; with no call, no token cost | None: KICKOFF §3 sets the code layer against the AI judge, so a spec already has to keep them apart |
 | C5.4 | PARTIAL | ₹61.8 for Nano Banana Pro in batch is our inference | Every other price | None: the claim says so itself |
 | C5.6 | PARTIAL | Every rupee figure rests on C3.4, so on C3.3. C1.5 does give an A5 figure, about 100 words a page | The words a page taken from `book-design` C1.1 to C1.4 | None: tagged |
@@ -52,7 +53,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C3.3 | UNSOURCED | ai-cost-C3 | 2026-12-20 | own test |
 | C3.4 | UNSOURCED | ai-cost-C3 | 2026-12-20 | Right, but rests on C3.3 (5.46, 19%): 5.46 × 1.19 ÷ 4 = 1.62; ÷ 3.5 × 1.3 = 2.41 |
 | C3.5 | PARTIAL | ai-cost-C3 | 2026-12-20 | Right, on C1.1 and C1.5: 0.001 MTok × $0.50, $10, $20. All but "cannot be read off a price list": no source |
-| C3.6 | CONFIRMED | ai-cost-C3 | 2026-12-20 | "other languages can have different relationships between characters, words, and tokens." |
+| C3.6 | PARTIAL | ai-cost-C3; lowered by the session, 2026-12-21 | 2026-12-20 | "other languages can have different relationships between characters, words, and tokens." |
 | C4.1 | PARTIAL | ai-cost-C4 | 2026-12-20 | "programmatic checks (counts, required sections, MCQ answers, readability, disclaimers) + independent LLM judge"; "no AI model" is only implied |
 | C4.2 | UNSOURCED | ai-cost-C4 | 2026-12-20 | Right, but rests on C3.4 (C3.3): 26,244 × $0.10/M + 5,000 × $0.50/M = $0.0051 = ₹0.5 |
 | C4.3 | UNSOURCED | ai-cost-C4 | 2026-12-20 | Right, but rests on C3.4 (C3.3): 34,133 in, 5,000 out = ₹10.9 Sonnet, ₹21.8 Opus, ₹43.7 Fable |

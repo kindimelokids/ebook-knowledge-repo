@@ -2,8 +2,8 @@
 
 > Every claim in the six research files, checked against its source by agents that saw one cluster each.
 > 25 claims were corrected or changed on 21 December, and checked again the same day (`p1-24`); three of them
-> were reworded once more and checked a third time (`p1-25`).
-> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07`, `p1-24` and `p1-25`, 20 and 21 December 2026.
+> were reworded once more and checked a third time (`p1-25`), and two more for `p1-27` (`p1-26`).
+> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07` and `p1-24` to `p1-26`, 20 and 21 December 2026.
 
 ## INDEX
 1. [Counts](#counts) — verdicts per domain, and where the rows are
@@ -12,7 +12,7 @@
 4. [How to cite](#how-to-cite) — what a spec may take from here
 5. [How far a verdict reaches](#how-far-a-verdict-reaches) — parts that no page says in so many words
 6. [How the pass was run](#how-the-pass-was-run) — who checked, with what, and its limits
-7. [The second check](#the-second-check) — the 25 changed claims, and the three checked a third time
+7. [The second check](#the-second-check) — the 25 changed claims, and those checked again later
 8. [The prompt](#the-prompt) — word for word
 9. [The verifiers](#the-verifiers) — one line each: what they got and opened
 
@@ -21,12 +21,12 @@
 | Domain, with its rows | Clusters | Claims | `CONFIRMED` | `PARTIAL` | `CONTRADICTED` | `UNSOURCED` |
 |---|---|---|---|---|---|---|
 | [competitors](verification-competitors.md) | 11 | 69 | 60 | 7 | 0 | 2 |
-| [book-design](verification-book-design.md) | 9 | 54 | 39 | 14 | 0 | 1 |
+| [book-design](verification-book-design.md) | 9 | 54 | 38 | 15 | 0 | 1 |
 | [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 42 | 8 | 0 | 8 |
 | [image-consistency](verification-image-consistency.md) | 7 | 41 | 30 | 10 | 0 | 1 |
-| [ai-cost](verification-ai-cost.md) | 7 | 36 | 19 | 9 | 0 | 8 |
-| [payments-india](verification-payments-india.md) | 8 | 50 | 42 | 8 | 0 | 0 |
-| **All** | **51** | **308** | **232** | **56** | **0** | **20** |
+| [ai-cost](verification-ai-cost.md) | 7 | 36 | 18 | 10 | 0 | 8 |
+| [payments-india](verification-payments-india.md) | 8 | 50 | 41 | 9 | 0 | 0 |
+| **All** | **51** | **308** | **229** | **59** | **0** | **20** |
 
 The first pass ended at 219, 69, 0 and 20. All 20 `UNSOURCED` claims are tagged `UNVERIFIED` in the research
 itself. They are our own tests and counts, our assumption about retries, sums that rest on these, and three
@@ -68,7 +68,7 @@ No finding is open. The second check found two new High points, in the corrected
 - `CONFIRMED`: cite the claim. Vendors are sources for what they promise, not for what happens.
 - `PARTIAL`: cite only what stands under "What holds" in the row file.
 - `UNSOURCED`: do not cite it. Where the row says "own test", a repeat on the real service would settle it.
-- A changed claim needs a new row. The verdicts here are for the text as of commit `4320cea`, 21 December 2026.
+- A changed claim needs a new row. The verdicts here are for the text as of commit `b7808c6`, 21 December 2026.
 
 ## How far a verdict reaches
 
@@ -82,13 +82,18 @@ Some parts of a claim stand on no page in so many words. One rule decides what t
   world, if it needs knowledge from elsewhere, or if the claim calls it our own reading and it is no sum. Examples:
   `pdf-rendering` C3.7 and C9.5, `competitors` C2.5 and C3.6, `ai-cost` C4.1 and C7.1, `book-design` C2.1,
   `image-consistency` C5.1 and C5.2, `payments-india` C1.3.
+- **It becomes `PARTIAL`** too if the claim says more than the page: "must" where the page says "should", "is asked
+  for" where it says "may need". Examples: `book-design` C7.2, `payments-india` C3.6 and C7.5, `ai-cost` C3.6,
+  `pdf-rendering` C6.6.
 - Whether a `PARTIAL` is a finding is a separate question, answered in the row file.
 
 For `p1-25` the session searched, by keyword, all answers of the verifiers for parts they had inferred, and all
 claims for parts marked as our own. It opened both Daemons pages of Vercel in a real browser for C9.5,
 which it lowered to `PARTIAL`. That search missed four rows, which the review of `p1-25` and then a search of every note
 and answer found: `image-consistency` C5.1 and C5.2, `book-design` C2.1 and `competitors` C3.6. All four went from
-`CONFIRMED` to `PARTIAL`, none as a finding. Five rows in all broke the rule.
+`CONFIRMED` to `PARTIAL`, none as a finding. Five rows in all broke the rule. For `p1-26` the review of `p1-25` found
+`book-design` C7.2 worded more strongly than its page, and a search of all answers for such wording found
+`payments-india` C3.6 and `ai-cost` C3.6. All three went to `PARTIAL`, none as a finding.
 
 ## How the pass was run
 
@@ -102,14 +107,16 @@ and answer found: `image-consistency` C5.1 and C5.2, `book-design` C2.1 and `com
 - **Who set the verdicts.** The verifiers, except for calculations: there they returned `RIGHT` or `WRONG`,
   and the session set the verdict from the rows of the inputs, as the skill says. None was `WRONG`. The
   session also shortened some quotes to 25 words, settled parts that point to a claim the verifier was not
-  given (named in the notes of each row file), and judged which failed parts a spec would rely on.
+  given (named in the notes of each row file), and judged which failed parts a spec would rely on. It lowered 11
+  verdicts against its verifier's, under the rule above; their Verifier column says "lowered by the session".
 - **The break.** The plan's usage limit stopped 30 verifiers on 20 December. Each went on from its own
   saved state after midnight.
 - **Second looks.** Six got more later, because the first hand-over fell short: `competitors-C10`,
   `book-design-C5`, `-C8` and `-C9`, `ai-cost-C5`, and `payments-india-C7`, which only repeated two fetches
   cut off by the limit. The rows show the later answer.
 - **Pages seen in a real browser** by the session, and copied: Razorpay's prices, the AppSumo reply, the
-  Maricopa guide, two ZebraLearn book pages, MakePDFBook's English page. A third ZebraLearn page and
+  Maricopa guide, two ZebraLearn book pages, MakePDFBook's English page, Vercel's two Daemons pages and Razorpay's
+  page on purpose codes. A third ZebraLearn page and
   digitotal.store were opened for the picture addresses only. All opened without a login.
 - **Limits.** Most pages reached the verifiers as extracts made by the fetch tool, so a quote is as the tool
   gave it, and "not on the page" means not found after narrower questions. The still frames were cut from the
@@ -129,10 +136,12 @@ and answer found: `image-consistency` C5.1 and C5.2, `book-design` C2.1 and `com
   `image-consistency` C3.5. Their verifiers had confirmed them. A part of each is marked as our own reading, so
   no page says it, and whoever reads only the verdict would take it for a sourced fact. None is a finding.
   C8.1 is from the first pass. The review of `p1-07` found it.
-- **The third check.** Commit `4320cea` reworded those three `PARTIAL` claims. Three fresh verifiers, named `-r3`, got
+- **The third check.** Commit `4320cea` reworded `competitors` C5.2, `book-design` C6.5 and `payments-india` C7.4. Three fresh verifiers, named `-r3`, got
   one claim each and the same prompt. C5.2 and C6.5 came back `CONFIRMED`, C7.4 `PARTIAL`. The same commit changed
   only the date in `payments-india` C2.3, to the day of the session's own browser copy, so no verifier got it.
-- The limits above hold here too. The record of the tool calls shows no repo file opened by any of the 21.
+- **The fourth check.** Commit `b7808c6`, for `p1-27`, reworded `book-design` C6.5 again and `payments-india` C2.2.
+  Two fresh verifiers, named `-r4`, got one claim each and the same prompt. Both came back `CONFIRMED`.
+- The limits above hold here too. The record of the tool calls shows no repo file opened by any of the 23.
 
 ## The prompt
 
@@ -240,3 +249,10 @@ cluster, unless the last column says otherwise. Pages are counted from the recor
 | `competitors-C5-r3` | nothing | 2 of 2 | — |
 | `book-design-C6-r3` | nothing | 1 of 1 | — |
 | `payments-india-C7-r3` | nothing | 1 of 1 | — |
+
+**The fourth check**
+
+| Verifier | Given beyond that | Cited pages opened | Not opened, or opened besides |
+|---|---|---|---|
+| `book-design-C6-r4` | nothing | 1 of 1 | — |
+| `payments-india-C2-r4` | nothing | 1 of 1 | — |

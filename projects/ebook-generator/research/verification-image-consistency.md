@@ -52,7 +52,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C3.2 | CONFIRMED | image-consistency-C3 | 2026-12-21 | "For best results, include previously generated images in subsequent prompts to maintain consistency." |
 | C3.3 | PARTIAL | image-consistency-C3 | 2026-12-21 | "Generate each panel separately while keeping character descriptions consistent:" "Repeat these details in every panel prompt." |
 | C3.4 | CONFIRMED | image-consistency-C3 | 2026-12-21 | "at least 15 images, and can hold up to 100"; "costs $40 at the API pricing rate and usually takes a few hours" |
-| C3.5 | PARTIAL | image-consistency-C3-r2 | 2026-12-21 | 2312.02133: "minimal `attention sharing'"; 2402.03286: "training-free", "sharing the internal activations of the pretrained model"; 2308.06721: "achieve image prompt capability for the pretrained text-to-image diffusion models" |
+| C3.5 | PARTIAL | image-consistency-C3-r2; lowered by the session, 2026-12-21 | 2026-12-21 | 2312.02133: "minimal `attention sharing'"; 2402.03286: "training-free", "sharing the internal activations of the pretrained model"; 2308.06721: "achieve image prompt capability for the pretrained text-to-image diffusion models" |
 | C3.6 | CONFIRMED | image-consistency-C3 | 2026-12-21 | "the model may occasionally struggle to maintain visual consistency for recurring characters or brand elements across multiple generations" |
 | C4.1 | PARTIAL | image-consistency-C4 | 2026-12-21 | 2.5-sunburst table, IPM: Build "20", Launch "150", Grow "250". 2.6-sunburst: "Rate limits vary by usage tier and account." |
 | C4.2 | PARTIAL | image-consistency-C4 | 2026-12-21 | "unfinished requests within that batch are cancelled"; "You will be charged for tokens consumed from any completed requests."; 2.6-sunburst, Batch: "Not supported" |
@@ -61,8 +61,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C4.5 | CONFIRMED | image-consistency-C4 | 2026-12-21 | "The default limit is 40 images and videos."; "A request for 4 images takes 4 places."; "There is no batch submission endpoint." |
 | C4.6 | CONFIRMED | image-consistency-C4 | 2026-12-21 | "The Recraft API allows 100 generated images per minute and 5 requests per second per user, across all API tokens." |
 | C4.7 | CONFIRMED | image-consistency-C4 | 2026-12-21 | "Complex prompts may take up to 2 minutes to process." |
-| C5.1 | PARTIAL | image-consistency-C5 | 2026-12-21 | Google: "Preserve the original composition". Recraft: "`1` is the least similar". Ideogram: "How closely the result should follow the source image, from 1 to 100" |
-| C5.2 | PARTIAL | image-consistency-C5 | 2026-12-21 | "This can help preserve details like a person's face or a product's shape." "Details can still change." |
+| C5.1 | PARTIAL | image-consistency-C5; lowered by the session, 2026-12-21 | 2026-12-21 | Google: "Preserve the original composition". Recraft: "`1` is the least similar". Ideogram: "How closely the result should follow the source image, from 1 to 100" |
+| C5.2 | PARTIAL | image-consistency-C5; lowered by the session, 2026-12-21 | 2026-12-21 | "This can help preserve details like a person's face or a product's shape." "Details can still change." |
 | C5.3 | CONFIRMED | image-consistency-C5 | 2026-12-20 | `style_id`: "V3 only." `style_match`: "Image to image doesn't take V4 / V4.1 styles" |
 | C5.4 | CONFIRMED | image-consistency-C5 | 2026-12-20 | "Tint the image using the provided colour"; "256 shades of grey"; "three (identical) colour channels" |
 | C5.5 | CONFIRMED | image-consistency-C5 | 2026-12-21 | "by cropping/clipping to fit"; "using “letterboxing” where necessary"; "highest luminance frequency, colour saturation and presence of skin tones" |
