@@ -3,7 +3,7 @@ id: p0f-30-links-break-inside-worktrees
 title: Agents, skills and the knowledge repo resolve inside a card's worktree
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: both
@@ -115,3 +115,4 @@ Round 2: all five findings are carried by `p0f-38-commit-and-worktree-edge-cases
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed both High findings. The card now also changes `ebook-app/CLAUDE.md`, which named the old path (branch `card/p0f-30-links-break-inside-worktrees`). Next: round 2, a fresh `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
