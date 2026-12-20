@@ -3,7 +3,7 @@ id: p0f-13-dry-run-report-stale
 title: Re-run the dry run against the fixed scripts and replace the stale evidence
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:48:03+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-13-dry-run-report-stale — Re-run the dry run against the fixed scripts and replace the stale evidence
@@ -71,3 +72,4 @@ branch:
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The dry run is a script now, so the next difference is one command away. Next: independent review by `reviewer-plan`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
