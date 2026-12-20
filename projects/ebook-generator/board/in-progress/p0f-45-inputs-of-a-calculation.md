@@ -85,6 +85,19 @@ VERDICT: FAIL
 Notes: AC3 and AC4 hold, AC1 does not, AC2 in part. 11 calculations walked; 4 of them can end two ways. Read without a shell.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: C5.4 came out as PARTIAL by one sentence and UNSOURCED by the next | One rule: only the results of the sum are judged, never what goes in; each counts as the weakest number it rests on; PARTIAL if some hold and some do not. Gate and reviewer speak of results too | The claims of the review again. `ai-cost` C5.4: PARTIAL, all but ₹61.8. `pdf-rendering` C5.6 and C5.7: every result uses C7.3, so UNSOURCED, and no finding, because the text above the table names C7.3. `ai-cost` C5.6: UNSOURCED through C3.4, tagged. This replaces what the table above says for C5.7 |
+| 2 | Yes | A row for units and standards | `image-consistency` C7.1: verdict of the 300 DPI, `book-design` C6.4 |
+| 3 | Yes | A tag inside a claim covers its own sentence | `payments-india` C7.4: the sourced part is judged as untagged |
+| 4 | Yes | After the pass the log decides what a spec may cite, as `spec-writer`, `p1-08` and the hard rule already said | `ai-cost` C6.6: PARTIAL, all but the totals from C5.2; may be cited in that form |
+| 5 | Yes | A dated line on `p1-07` | Read |
+| 6 | Yes | One table for every verdict, tagged or not, in the skill. Gate, reviewer and AC5 point to it, and the verifier gives no severity | Searched `factory/` and the board for each verdict beside a severity: the table and AC5 only |
+
+2 to 6 are Medium or Low. They are fixed here because AC1 and AC2 do not hold without them.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -94,3 +107,4 @@ Notes: AC3 and AC4 hold, AC1 does not, AC2 in part. 11 calculations walked; 4 of
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 6. Next: round 2, a fresh `reviewer-spec`.

@@ -38,7 +38,7 @@ unverified assertions.
 - [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source, or what the skill puts in its place — never a paraphrase-only verdict.
 - [ ] AC3 — Each cluster was checked by an agent that saw only that cluster, its URLs and what the skill allows for claims without a page (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
 - [ ] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
-- [ ] AC5 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on, unless already tagged `UNVERIFIED`, is filed as a Critical finding against its domain card; a tagged claim that is `CONTRADICTED` as Medium.
+- [ ] AC5 — Every finding is filed against its domain card, with the severity that the skill gives it (§Pass 2, "What becomes a finding"). An untagged claim that a spec would rely on and that is `CONTRADICTED` or `UNSOURCED` is Critical.
 
 ## How to run it
 
@@ -110,3 +110,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became seven named files, and AC3 and AC4 (both about who may verify) became one, for the limit of about five. Nothing was dropped. AC5 and AC6 are now AC4 and AC5.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-42`, AC1 allows one file of rows per domain: 308 rows do not fit in one document of 300 lines. What each row holds is unchanged.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the role became `researcher`, because a verifier may not read the research files or write; AC2, AC3 and AC5 allow for claims without a page; the claims that need a browser moved here from HANDOFF.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-45`, AC5 points to the table in the skill. It said only that a `CONTRADICTED` or `UNSOURCED` claim a spec would rely on, unless tagged, is Critical; new are the severities of the other cases. `pdf-rendering` C4.5 and C5.7 joined the list of calculations, and `KICKOFF.md` §3 the files to load.

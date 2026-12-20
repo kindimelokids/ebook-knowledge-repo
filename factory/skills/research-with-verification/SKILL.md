@@ -62,11 +62,18 @@ one of:
 | `CONTRADICTED` | Source says something else; quote it |
 | `UNSOURCED` | Link dead, paywalled, or does not mention the claim |
 
-**What becomes a finding.** A `CONTRADICTED` or `UNSOURCED` claim that a spec would rely on is
-**Critical**; one that no spec needs is High. A claim tagged `UNVERIFIED` says itself that it has
-no support and no spec may cite it, so `UNSOURCED` is no finding there; `CONTRADICTED` is still
-one, **Medium**, so that the wrong figure gets corrected. The tag counts if it stands on the
-claim, or in the text above its table and names the claim or the input it rests on.
+**What becomes a finding**, filed against the domain card:
+
+| Verdict | Claim not tagged | Claim tagged `UNVERIFIED` |
+|---|---|---|
+| `CONTRADICTED` | Critical if a spec would rely on it, else High | Medium, so that the wrong figure gets corrected |
+| `UNSOURCED` | Critical if a spec would rely on it, else High | none: the claim says itself that it has no support |
+| `PARTIAL` | High if a spec would rely on the part that does not hold and the claim does not say so itself, else none | none |
+
+The tag covers the whole claim if it opens it, and only its own sentence if it stands further
+in. It also counts if the text above the table names the claim, or the input it rests on. After
+the pass the log decides what a spec may cite, not the tag: `CONFIRMED`, or `PARTIAL` in the
+form that holds.
 
 ### Claims without a page
 
@@ -79,22 +86,26 @@ claim, or in the text above its table and names the claim or the input it rests 
 | cites a page that refuses fetches or shows more in a browser | the passage, copied by the session from the page opened in a real browser | as usual | a quote from the passage |
 | describes a picture | the direct URL of the picture, so that the verifier sees it, never a description | as usual | what the picture shows, ≤25 words |
 
-**A calculation is never safer than what it rests on.** `WRONG` becomes `CONTRADICTED`. `RIGHT`
-gets the weakest verdict among the numbers that go into it:
+**A calculation is never safer than what it rests on.** `WRONG` becomes `CONTRADICTED`. If it is
+`RIGHT`, judge its **results**, that is what comes out of the sum. What only goes in, such as a
+unit price, is no result, even if it is true. Each result counts as the weakest number it rests on:
 
 | The number comes from | It counts as |
 |---|---|
 | another claim | the verdict of that claim, also if it is in another file |
-| the claim's own URL, such as a price or a tax rate | what the verifier found: `CONFIRMED` with a quote, else `UNSOURCED` |
-| an example that the claim or its setup states, such as "ten chapters" | nothing; it needs no support. If there are only examples: `CONFIRMED` |
+| the claim's own URL, such as a price or a tax rate | what the verifier found there: `CONFIRMED` with a quote, `PARTIAL` if it has changed, `UNSOURCED` if it is not there |
+| an example that the claim or its setup states, such as "ten chapters" | no weakness; an example needs no support |
+| a unit or a standard that anybody can look up, such as the size of A5 | no weakness; if it is wrong, the sum is `WRONG` |
 | a measurement, estimate or inference of ours | `UNSOURCED`, never an example |
 
-If a statement in the claim holds without the weak number, such as one price in a list, the
-verdict is `PARTIAL`. The row names the weak number and what holds without it, for example
-"right, but rests on C3.3" or "all but the batch price". So whoever reads only the log, such as
-a spec session, never takes an estimate of ours for a confirmed number. A claim that also says
-something a page can show, marked for example `Vendor / Calc`, is judged on both: the weaker
-verdict counts, and the row has the quote as well.
+- All results count the same: that is the verdict. With no weak number at all it is `CONFIRMED`.
+- Some results hold and others do not: `PARTIAL`.
+- Marked with a second kind, such as `Vendor / Calc`: what the claim takes from the page counts
+  as one more result.
+
+The row names the weak number and, for `PARTIAL`, which results hold: "right, but rests on
+C3.3", "all but the batch price". So whoever reads only the log, such as a spec session, never
+takes an estimate of ours for a confirmed number.
 
 If a page or picture cannot be handed over, the session that runs the pass judges the claim
 itself, if it did not write it, and the log names it as the verifier. If it cannot open it

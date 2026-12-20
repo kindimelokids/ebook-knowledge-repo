@@ -57,13 +57,15 @@ One verifier per cluster. A verifier never checks a cluster it helped write.
 
 ## Verdicts
 
-| Verdict | Means | Default severity if a spec would rely on it |
-|---|---|---|
-| `CONFIRMED` | Source says this, as stated | — |
-| `PARTIAL` | A weaker version holds; quoted | High if the gap matters |
-| `CONTRADICTED` | Source says otherwise; quoted | Critical; Medium if the claim is tagged `UNVERIFIED` |
-| `RIGHT` / `WRONG` | Calculations only: the sum comes out as stated, or not | set by the session |
-| `UNSOURCED` | Link dead / silent / paywalled, or no page at all | Critical; none if the claim is tagged `UNVERIFIED` |
+| Verdict | Means |
+|---|---|
+| `CONFIRMED` | Source says this, as stated |
+| `PARTIAL` | A weaker version holds; quoted |
+| `CONTRADICTED` | Source says otherwise; quoted |
+| `UNSOURCED` | Link dead / silent / paywalled, or no page at all |
+| `RIGHT` / `WRONG` | Calculations only: the sum comes out as stated, or not |
+
+You give no severity. The session that started you decides what becomes a finding.
 
 ## Output
 

@@ -81,16 +81,15 @@ finding — at any severity.
 
 - [ ] One row per claim id, with a verdict and an evidence quote of ≤25 words, or what
       `skills/research-with-verification/SKILL.md` §Claims without a page puts in its place.
-- [ ] Every row of a calculation names what it rests on, and its verdict is no stronger than the
-      weakest of them. A number from the claim's own URL has a quote.
+- [ ] In every row of a calculation, no result counts as more than the weakest number it rests on,
+      and the row names that number. A number from the claim's own URL has a quote.
 - [ ] Every verdict is `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, never paraphrase alone.
 - [ ] No claim was verified by the session that wrote it: compare who verified each cluster, as the
       log says, with the handoff log of every card that wrote or corrected its claims.
 - [ ] Each cluster was graded in isolation, not read as part of a whole file: the log quotes the
       prompt and lists what each verifier was given, and what it opened or did not.
-- [ ] Every `CONTRADICTED`/`UNSOURCED` claim a spec would rely on, and that is not already tagged
-      `UNVERIFIED`, is filed as a Critical finding against its domain card; a tagged claim that is
-      `CONTRADICTED` as Medium.
+- [ ] Every finding by the table in that skill (§Pass 2, "What becomes a finding") is filed against
+      its domain card, with that severity.
 
 ### Index or synthesis card
 
