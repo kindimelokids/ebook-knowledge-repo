@@ -3,7 +3,7 @@ id: p0f-42-verifier-isolation-and-log-size
 title: What a verifier may open, and a log of 308 rows
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -97,3 +97,4 @@ Leftovers: carried by `p0f-43-claims-a-verifier-cannot-fetch`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
