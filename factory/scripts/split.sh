@@ -27,9 +27,10 @@ loc="$(card_path "$ID" || true)"
 col="${loc%%:*}"; src="${loc#*:}"
 [ "$col" = "review" ] || die "card '$ID' is in $col/; a split happens from review/ after a round-2 FAIL"
 require_closed_fences "$src"                # or the marker written below is never read
-require_countable_verdicts "$src"
+require_round_line "$src"
 require_lists "$src"
-[ "$(last_verdict "$src")" = "FAIL" ] && case "$(this_round "$src")" in *" FAIL") true ;; *) false ;; esac || die "the last verdict on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
+case "$(last_verdict "$src")" in SPLIT|ACCEPTED) die "card '$ID' was split already; close it with release.sh $ID done" ;; esac
+case "$(this_round "$src")" in *" FAIL") true ;; *) false ;; esac || die "the verdict of this round on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
   block pasted into the card's '## Review' section (standards/review-loop.md#the-verdict)"
 
 depth="$(fm_get "$src" depth)"; [ -n "$depth" ] || depth=0

@@ -108,6 +108,17 @@ VERDICT: FAIL
 Notes: AC1 and AC3 hold; AC2 does not, finding 1 is the same dead end one step later. 11 checks, not 13.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: the split was refused, as the review says | A verdict that comes after the card was given back ungraded is no round, wherever it is pasted. Nothing counts it on the way into `review/`, so nothing can block the card. `--ungraded` writes this on the card, and `review-loop.md` says that it is input for the next round | "33.f2 a late FAIL after the next one": to review as round 2, and a PASS closes it |
+| 2 to 5 (Medium, Low) | Yes | Gone with the counting: `graded_rounds` and `require_countable_verdicts` are removed, and a split asks only for the verdict under the line of this round | "33.f2 given back twice", "33.f2 evidence is no round", "33.f2 a quoted PASS closes nothing" |
+
+The price: a reviewer who answers late has used no round. The cap counts rounds that were graded while the card was in `review/`.
+
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -117,3 +128,4 @@ Notes: AC1 and AC3 hold; AC2 does not, finding 1 is the same dead end one step l
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 5. Next: round 2, a fresh `reviewer-code`.

@@ -104,6 +104,15 @@ VERDICT: FAIL
 Notes: run at 5b4ec63: 357, 67 and 0 unexpected. AC1 and AC3 hold. AC2 does not: finding 1 is the class it names. The same happens with "* Round 1:", "- Round 1 :", a heading, or the line inside the fence.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes, with the steps of the review | `release.sh` notes on the card how many lines its round number has when the card enters `review/` (`review_lines`). If one is missing afterwards, the older line is not taken for it: no release and no split, and the message names the line to write back | `tests/board-scripts.sh` "33.f1 without its line": four other forms of the line, each to five targets and to a split; with the line written back the split works |
+| 2 (Medium, same code) | Yes | The last verdict of an earlier round is never reported as this round's | "33.f1 a PASS is not read as the FAIL before it" |
+
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -113,3 +122,4 @@ Notes: run at 5b4ec63: 357, 67 and 0 unexpected. AC1 and AC3 hold. AC2 does not:
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2. Next: round 2, a fresh `reviewer-code`.

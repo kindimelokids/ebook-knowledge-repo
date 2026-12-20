@@ -81,6 +81,16 @@ VERDICT: FAIL
 Notes: AC2, AC3 and AC4 hold; 22 spellings of the field tried. AC1 does not, by finding 1.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes | One fix with `p0f-33-claim-release-split-leftovers.f1-round-after-blocked`: the number of lines of the round is on the card, and a missing one stops every move | "33.f1 without its line", on cards that already have a BLOCKED for the round |
+
+Findings 2 and 3 (Low): carried by `p0f-44-rare-board-and-cleanup-cases`.
+
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -90,3 +100,4 @@ Notes: AC2, AC3 and AC4 hold; 22 spellings of the field tried. AC1 does not, by 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed finding 1. Next: round 2, a fresh `reviewer-code`.

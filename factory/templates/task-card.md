@@ -95,6 +95,7 @@ If Critical/High survive round 2 the card **splits** rather than blocking:
 | `repo` | Which working tree the session touches. `both` means the card changes docs *and* code. |
 | `claimed_by/at/branch` | Written by `claim.sh`. Never hand-edit. `branch` stays empty on a `knowledge-repo` card. |
 | `review_round` | Written by `release.sh`: the round this card is in, or last had. Absent before the first review. Never hand-edit. A round that nobody graded is given back, so a number can come twice, each time with a `- Round <n>:` line of its own. |
+| `review_lines` | Written by `release.sh`: how many `- Round <n>:` lines of this round the card had on entering `review/`. If one goes missing, nothing moves. Never hand-edit. |
 | Review | How a verdict is recorded is defined once, in [`review-loop.md`](../standards/review-loop.md#the-verdict). |
 | Acceptance criteria | Each must be checkable by someone who did not write the card. "Fast", "clean", "nice" are rejected at plan review. |
 | `Files to load` | The whole context budget. If the real answer is "a directory", the card is too big. |

@@ -43,7 +43,9 @@ On the way in it gives the card a `- Round <n>:` line for the round, if there is
 A card leaves `review/` with a verdict under that line, whatever column it goes to. PASS and
 FAIL spend the round. BLOCKED gives it back, and the next round has the same number and a new
 line. If nobody graded the card, `release.sh <id> <column> --ungraded -m '<why>'` writes the
-BLOCKED for you. Never use it because a verdict is missing: ask the reviewer for it.
+BLOCKED for you. Never use it because a verdict is missing: ask the reviewer for it. If that
+verdict comes after all, it is no round, wherever it stands on the card: paste it below the
+BLOCKED, and treat its findings as input for the next round.
 
 ## Why failure splits instead of blocking
 
@@ -119,9 +121,8 @@ longer one (four backticks); a fence left open hides everything below it.
 
 `release.sh` allows `done/` when the current round has a PASS, or after one of the two markers
 that `split.sh` writes. All three are listed in
-[definition-of-done.md](definition-of-done.md#the-three-closures). When a card shows more
-graded verdicts than it had rounds, the scripts stop and name the lines: write the one that
-is a quote as plain text.
+[definition-of-done.md](definition-of-done.md#the-three-closures). Keep the round line
+as it is and write after its colon: if it is missing, every move and the split are refused.
 
 ## What the author may fix
 

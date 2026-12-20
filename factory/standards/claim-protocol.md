@@ -177,7 +177,7 @@ it does not isolate one.
 
 (The scripts commit only the card they move. Anything else that is staged stays out of the
 commit, and stays staged. One exception: when this checkout has commits of its own and origin
-moved, or origin changed a file you are editing, git puts staged edits back unstaged; the script
+moved, or origin changed a file you are editing or added one you have untracked, git puts staged edits back unstaged; the script
 then says how to get the staged version. None of this makes a shared checkout safe.)
 
 ## Worktree rule

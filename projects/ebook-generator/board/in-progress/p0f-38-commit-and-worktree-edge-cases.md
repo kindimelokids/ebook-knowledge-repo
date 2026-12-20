@@ -91,6 +91,17 @@ VERDICT: FAIL
 Notes: run at 5b4ec63. AC1 and AC3 hold, AC4 for `release.sh`. AC2 does not (1), AC5 in part (4).
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: the staged version was gone after a refused push and after a lost race | Taking a claim back moves the branch back and restores the two paths of the card only. The index is not reset, so staged edits stay staged. Where git itself has to rebase, or an untracked file stops the pull, the script warns if they come back unstaged | "38 AC2": a refused push, a claim that is overtaken, an untracked file in the way |
+| 2 | Yes: the commit was on no branch afterwards | `remove` takes a worktree that it finds only by name from this checkout's own directory and nowhere else. It refuses if HEAD is on no branch, remote or tag, and says how to keep the commit. A branch whose worktree is elsewhere stays | "38 AC4": the other checkout's worktree and branch are left alone; a commit on no branch is refused until it has one |
+
+Findings 3 to 10 (Medium, Low): carried by `p0f-44-rare-board-and-cleanup-cases`.
+
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -100,3 +111,4 @@ Notes: run at 5b4ec63. AC1 and AC3 hold, AC4 for `release.sh`. AC2 does not (1),
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2. Next: round 2, a fresh `reviewer-code`.

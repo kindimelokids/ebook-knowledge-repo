@@ -106,9 +106,10 @@ if [ "$col" != "blocked" ] && [ "$owner" != "${CLAIMED_AS:-$SESSION}" ]; then
 fi
 
 # What the current round came to: its "- Round N:" line and the verdict under it.
-[ "$col" != "review" ] || require_countable_verdicts "$src"
 case "$col:$DEST" in review:*|*:review) require_closed_fences "$src" ;; esac
 round="$(this_round "$src")"; line="${round%% *}"; verdict="${round#* }"
+closing="$(card_closure "$src" || true)"
+case "$col:$closing" in review:SPLIT|review:ACCEPTED) ;; review:*) require_round_line "$src" ;; esac
 where="under its '- Round N:' line"
 [ "$line" -eq 0 ] || where="under the '- Round $(fm_get "$src" review_round):' line at line $line of the card"
 
@@ -116,7 +117,6 @@ where="under its '- Round N:' line"
 # limitation — both of which are closures, not failures left hanging.
 if [ "$DEST" = "done" ]; then
   [ "$col" = "review" ] || die "card '$ID' must pass through review/ before done/ (it is in $col/)"
-  closing="$(card_closure "$src" || true)"
   [ "$closing" = SPLIT ] || [ "$closing" = ACCEPTED ] || [ "$verdict" = PASS ] \
     || die "card '$ID' has no closing record. The verdict of this round: ${verdict/#-/none}.
   If the review passed, paste the reviewer's verdict block into the card's '## Review'
@@ -162,12 +162,6 @@ if [ "$col" = "review" ] && [ "$DEST" != "done" ] && [ "$rounds" -gt 0 ]; then
   esac
 fi
 if [ "$col" = "in-progress" ] && [ "$DEST" = "review" ]; then
-  # A verdict that was added after its round had been given back was a round after all.
-  graded="$(graded_rounds "$src")"
-  if [ "$graded" -gt "$rounds" ]; then
-    warn "the card shows $graded graded verdict(s), on line(s) $(card_verdicts "$src" graded | tr '\n' ' ')so $graded round(s) are spent"
-    rounds="$graded"
-  fi
   [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round"
   rounds=$((rounds+1))
 fi
@@ -208,13 +202,17 @@ kr_begin_move "$src" "$dst"                 # undone if anything below fails
 kr_git mv "$src" "$dst"
 fm_set "$dst" status "$DEST"
 [ "$rounds" = "${rounds_before:-0}" ] || fm_set "$dst" review_round "$rounds"
-if [ "$DEST" = "review" ]; then open_round "$dst" "$rounds"; fi
+if [ "$DEST" = "review" ]; then
+  open_round "$dst" "$rounds"
+  lines="$(card_verdicts "$dst" "$rounds")"; fm_set "$dst" review_lines "${lines##* }"
+fi
 if [ "$UNGRADED" -eq 1 ]; then
   [ "$line" -gt 0 ] || { open_round "$dst" "$rounds_before"; line="$(card_verdicts "$dst" "$rounds_before")"; line="${line%% *}"; }
   insert_after "$dst" "$line" "
 VERDICT: BLOCKED
 
-Not graded: $NOTE"
+Not graded: $NOTE
+A verdict that comes later is no round. Paste it below this line as input for the next one."
 fi
 if [ "$DEST" = "todo" ]; then                 # back to the pool: drop the claim
   fm_set "$dst" claimed_by ""

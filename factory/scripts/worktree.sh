@@ -45,11 +45,16 @@ case "$CMD" in
     ;;
   remove)
     [ -n "$ID" ] || die "usage: worktree.sh remove <card-id>"
-    BRANCH="card/$ID"; DIR="$(card_worktree "$ID")"; DIR="${DIR:-$WT_ROOT/$ID}"
+    BRANCH="card/$ID"; DIR="$(card_worktree "$ID")"
+    # Found by its name alone, not by its branch, it may belong to another checkout.
+    [ -n "$DIR" ] && [ "$(git -C "$DIR" symbolic-ref --quiet HEAD || true)" = "refs/heads/$BRANCH" ] || DIR="$WT_ROOT/$ID"
     if [ -d "$DIR" ]; then
       if [ -n "$(git -C "$DIR" status --porcelain 2>/dev/null)" ]; then
         die "worktree $DIR has uncommitted changes; commit or discard them first"
       fi
+      [ -n "$(git -C "$DIR" for-each-ref --count=1 --contains HEAD refs/heads refs/remotes refs/tags)" ] \
+        || die "worktree $DIR has commits that are on no branch, so removing it would lose them.
+  Put them on one first: git -C $(shquote "$DIR") branch <name>"
       app_git worktree remove "$DIR" || die "could not remove worktree $DIR"
       ok "removed worktree $DIR"
     else
@@ -57,7 +62,10 @@ case "$CMD" in
     fi
     app_git worktree prune
     # Delete the branch only if it is merged. Never force-delete.
-    if app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+    DIR="$(card_worktree "$ID")"
+    if [ -n "$DIR" ]; then
+      warn "branch $BRANCH left in place: $DIR is still there, and not in this checkout's $WT_ROOT"
+    elif app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
       if app_git branch -d "$BRANCH" >/dev/null 2>&1; then
         ok "deleted merged branch $BRANCH"
       else

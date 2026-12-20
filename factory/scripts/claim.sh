@@ -39,10 +39,6 @@ while :; do
   Wait until that card leaves in-progress/ and review/, or pick a different card."
   fi
 
-  # Remember exactly where we were, so a rejected push can be undone without
-  # touching any other local commit this session may be carrying.
-  pre_claim="$(kr_git rev-parse HEAD)"
-
   BRANCH=""; is_code_card "$src" && BRANCH="card/$ID"
   dst="$BOARD/in-progress/$ID.md"
 
@@ -71,7 +67,7 @@ while :; do
   # session claims, releases, or commits. It does not mean we lost this card.
   # Undo our attempt precisely, then look again: if the card is still in todo/,
   # nobody took it and we retry.
-  kr_reset_to "$pre_claim"
+  kr_take_back "$src" "$dst"
   [ "$pushed" -eq 1 ] || die "could not push the claim on '$ID', and not because another session was faster.
   Nothing was claimed. Trying again will not help until this is fixed. git said:
 $KR_PUSH_ERR"
