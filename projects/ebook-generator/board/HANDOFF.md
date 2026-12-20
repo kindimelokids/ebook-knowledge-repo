@@ -17,8 +17,8 @@
 
 **Phase 1 (research) is written, and every claim is now checked by a second party.** 51 agents, one
 per cluster, compared the 308 claims in `research/` with their sources. The 23 findings were then
-corrected, and 18 fresh agents checked the changed claims again. Now 232 are `CONFIRMED`, 56
-`PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. The counts and how it was done are in
+corrected, and fresh agents checked every changed claim again. Now 229 are `CONFIRMED`, 59
+`PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`, with one rule for a part that no page states (`p1-25`). The counts and how it was done are in
 `research/verification-log.md`; the rows are in one `research/verification-<domain>.md` per domain.
 **A spec cites by these files, not by the research file alone.** Phase 0 is closed except for `p0f-26`
 (waits for the owner) and `p0f-46` (nothing waits for it). No app code exists yet.
