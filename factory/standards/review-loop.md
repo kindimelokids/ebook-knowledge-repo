@@ -66,9 +66,11 @@ it is now the whole subject of a card instead of a footnote on one.
 Before releasing to `review/`, the author:
 
 - [ ] opens the reviewer agent file named on the card and walks **its** checklist
-      against the output;
-- [ ] fixes anything that checklist catches;
-- [ ] records on the card: `Pre-flight: <date>, checked against <reviewer>, <n> items fixed`.
+      against the output; if the card delivers two kinds of thing, the checklist for the
+      other kind too ([which gate applies](definition-of-done.md#which-gate-applies));
+- [ ] fixes anything those checklists catch;
+- [ ] ticks the line under the card's Pre-flight heading, with every agent file whose checklist
+      was walked, the date, and how many items were fixed.
 
 This is not a self-review and does not substitute for one. It exists so a review
 round is never spent on something the author could have caught by reading the

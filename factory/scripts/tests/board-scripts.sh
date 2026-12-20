@@ -414,7 +414,9 @@ check "36 AC1 ... which is not given back"              equal "$(field "$A" revi
 check "36 AC1 ... and the message names the fence"      says "fence"
 check "36 AC1 a verdict above the rounds closes nothing" refused "$A" release head-pass "done"
 check "36 AC1 a card is split once"                     run "$A" split twice-run slug
+check "41 AC2 the steps say to check the reviewer"      says "copied from this card"
 check "36 AC1 ... and not again"                        refused "$A" split twice-run other
+check "41 AC1 a fix card asks for every checklist"      grep -q '^- \[ \] Checked against .*(two kinds: name both) on' "$A/$BOARD_REL/todo/twice-run.f1-slug.md"
 check "36 AC3 a fix card asks for the severity"         equal "$(field "$A" todo twice-run.f1-slug severity)" "<Critical | High, as the reviewer graded it>"
 check "27 AC2 a pasted PASS block is accepted"          run "$A" release passed "done"
 check "27 AC2 FAIL then PASS is accepted"               run "$A" release passed-2 "done"

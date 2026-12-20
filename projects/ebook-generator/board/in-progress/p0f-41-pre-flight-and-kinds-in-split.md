@@ -32,11 +32,11 @@ What round 1 of `p0f-40` left over.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `review-loop.md#pre-flight`, `fix-card.md` and the line that `split.sh` writes ask for every checklist that applies, as `task-card.md` does.
-- [ ] AC2 — A fix card names the reviewer of what it changes: `split.sh` tells the author to check the reviewer it copied.
-- [ ] AC3 — The rule for cards of two kinds always gives one reviewer.
-- [ ] AC4 — AC5 of `p1-08` can be judged with the load list of `reviewer-research`.
-- [ ] AC5 — The kind table on `p0f-18` is right for `p0h-01`.
+- [x] AC1 — `review-loop.md#pre-flight`, `fix-card.md` and the line that `split.sh` writes ask for every checklist that applies, as `task-card.md` does.
+- [x] AC2 — A fix card names the reviewer of what it changes: `split.sh` tells the author to check the reviewer it copied.
+- [x] AC3 — The rule for cards of two kinds always gives one reviewer.
+- [x] AC4 — AC5 of `p1-08` can be judged with the load list of `reviewer-research`.
+- [x] AC5 — The kind table on `p0f-18` is right for `p0h-01`.
 
 ## Files to load
 
@@ -55,9 +55,19 @@ What round 1 of `p0f-40` left over.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `review-loop.md`, `fix-card.md` and both cards that `split.sh` writes ask for every checklist that applies | `tests/board-scripts.sh` "41 AC1", which fails on the script before. Walked `reviewer-code` and the document checklist of `reviewer-spec` |
+| 2 | The steps that `split.sh` prints say that the reviewer was copied and where to look up the right one | "41 AC2", which fails on the script before |
+| 3 | If two reviewers are left, the one that comes first in the table | Read the rule for a schema with a script, two documents, and a document with app code: one answer each |
+| 4 | `board/HANDOFF.md` is in the list for an index card that updates it | AC5 of `p1-08` |
+| 5 | `p0h-01` moved to "Both", dated | AC6 of that card. Searched `factory/` and the board for "pre-flight" and "Checked against" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -67,3 +77,4 @@ What round 1 of `p0f-40` left over.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.

@@ -38,7 +38,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the card | the questions it had to answer |
 | `research/verification-*.md` | when the card under review is the **verification card** (it is its output) or an **index/synthesis card** (you must check its reported verdicts and counts against it, row by row). **Not** for a domain card: the log does not exist yet while domain cards are graded |
 | verification card: `skills/research-with-verification/SKILL.md`, the domain files, every card that wrote or corrected their claims, and every card it filed, in whatever column it is now | who wrote each claim, what each row quotes, and the severity and target of each finding |
-| index or synthesis card: every file it lists, and `KICKOFF.md` §9 | its rows, the claim ids behind each label, and the open risks |
+| index or synthesis card: every file it lists, `KICKOFF.md` §9, and `board/HANDOFF.md` if the card updates it | its rows, the claim ids behind each label, the open risks, and the result it reports |
 
 Nothing else, except what the other agent file lists when the card has two kinds
 (`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.

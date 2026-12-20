@@ -54,6 +54,8 @@ next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
   say "  1. fill in every <...> in the new card(s) but the Pre-flight line, which is for whoever"
   say "     takes the card. The finding goes in word for word:"
   for p in "$@"; do say "       ${p#$KR_ROOT/}"; done
+  say "     Their reviewer was copied from this card. Name the one for what the finding is"
+  say "     about: definition-of-done.md, Which gate applies"
   [ -z "$extra" ] || { i=$((i+1)); say "  $i. $extra"; }
   say "  $((i+1)). file any Medium/Low findings as cards in todo/"
   say "  $((i+2)). finish this card by factory/standards/definition-of-done.md: untick what the"
@@ -143,7 +145,7 @@ This card is claimable by anyone, at any time. It gates nothing.
 
 ## Pre-flight
 
-- [ ] Checked against \`factory/agents/$reviewer.md\`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against \`factory/agents/$reviewer.md\`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
 ## Review
 
@@ -256,7 +258,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against \`factory/agents/$reviewer.md\`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against \`factory/agents/$reviewer.md\`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
 ## Review
 

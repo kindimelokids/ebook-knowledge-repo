@@ -85,7 +85,7 @@ outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/<reviewer>.md`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/<reviewer>.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
 ## Review
 

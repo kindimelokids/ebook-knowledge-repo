@@ -93,9 +93,9 @@ none, and the done-clause is unevaluable for that whole class of card.
 | `p1-01` to `p1-06`, `p1-09` to `p1-17` | Research claims, and corrections to them | Research — a domain card |
 | `p1-07` | Verification log | Research — the verification card |
 | `p1-08` | Index | Research — an index or synthesis card |
-| `p0h-01`; `p0f-02`, `04`, `09`, `14`, `15`, `17`, `25`, `27` | Script | Factory — a script card |
+| `p0f-02`, `04`, `09`, `14`, `15`, `17`, `25`, `27` | Script | Factory — a script card |
 | `p0h-02`; `p0f-03`, `07`, `10`, `12`, `18` to `22`, `24`, `26` | Standard, agent, guide, card or record | Factory — a document card |
-| `p0-00`, `p0f-01`, `05`, `06`, `11`, `13`, `16`, `23`, `28` to `30`, the `p0h-02` fix card | Both of the above | Both, each for its part (rule 3) |
+| `p0-00`, `p0h-01`, `p0f-01`, `05`, `06`, `11`, `13`, `16`, `23`, `28` to `30`, the `p0h-02` fix card | Both of the above | Both, each for its part (rule 3) |
 | `p0f-34`, `p0f-37` | Document | Factory — a document card |
 | `p0f-31`, `32`, `33` and its two fix cards, `35`, `36`, `38`, `39` | Both: a script, and the standard, template or skill that describes it | Both |
 | `p0f-08` | One link in the app repo | Code — an implementation card; the items about tests and modules are `n/a` (rule 2) |
@@ -103,7 +103,7 @@ none, and the done-clause is unevaluable for that whole class of card.
 (Corrected 2026-12-20, under `p0f-34`: the table first listed `p0f-13`, `p0f-29` and the `p0h-02`
 fix card as documents only. Each also delivered a script. `p0f-31` to `p0f-39` did not exist yet.
 Corrected again under `p0f-37`: `p0f-31` to `33` were listed as scripts only; and under
-`p0f-40`: so were `p0f-01`, `06`, `23` and `30`.)
+`p0f-40`: so were `p0f-01`, `06`, `23` and `30`; and under `p0f-41`: so was `p0h-01`.)
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: 2026-12-20, independent `reviewer-spec` agent
