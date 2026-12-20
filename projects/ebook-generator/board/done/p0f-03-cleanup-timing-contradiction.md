@@ -3,7 +3,7 @@ id: p0f-03-cleanup-timing-contradiction
 title: Settle when cleanup runs relative to done/
 phase: 0
 agent: janitor
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -93,3 +93,4 @@ Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers` (f
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Whether a split code card merges its branch is still `p0f-26`. Next: independent review by `reviewer-plan`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
