@@ -1,7 +1,7 @@
 # Research — AI cost per book
 
 > Cards `p1-05`, `p1-13`, `p1-15`, `p1-16`, `p1-17` and `p1-22` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
-> were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). **Nothing here is a measured cost.** No AI model was called. Every
+> were re-read on **2026-12-20**. Checked by a second party: the verdict on each claim is in [verification-ai-cost.md](verification-ai-cost.md). **Nothing here is a measured cost.** No AI model was called. Every
 > rupee figure is arithmetic from list prices and the assumptions in C3. The measured cost
 > model is Phase 4's job.
 

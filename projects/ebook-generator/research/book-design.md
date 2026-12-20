@@ -1,7 +1,7 @@
 # Research — Ebook interior and cover design conventions
 
 > Cards `p1-02`, `p1-10`, `p1-15` and `p1-19` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
-> were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No book was bought: preview pages were viewed on the sellers' own sites.
+> were re-read on **2026-12-20**. Checked by a second party: the verdict on each claim is in [verification-book-design.md](verification-book-design.md). No book was bought: preview pages were viewed on the sellers' own sites.
 
 ## INDEX
 1. [Answers in brief](#answers-in-brief) — read this first; each line names its claims

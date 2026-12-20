@@ -1,60 +1,66 @@
 # Verification log — Phase 1 research
 
 > Every claim in the six research files, checked against its source by agents that saw one cluster each.
-> Session `s-Prashants-MacBook-Pro-2bf63931`, card `p1-07`, 20 and 21 December 2026.
+> 25 claims were corrected or changed on 21 December, and checked again the same day (`p1-24`).
+> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07` and `p1-24`, 20 and 21 December 2026.
 
 ## INDEX
 1. [Counts](#counts) — verdicts per domain, and where the rows are
 2. [The most consequential problem](#the-most-consequential-problem) — read it before you use any cost per book
-3. [Findings](#findings) — what was filed, and on which card
+3. [Findings](#findings) — what was filed, and what is still open
 4. [How to cite](#how-to-cite) — what a spec may take from here
 5. [How the pass was run](#how-the-pass-was-run) — who checked, with what, and its limits
-6. [The prompt](#the-prompt) — word for word
-7. [The verifiers](#the-verifiers) — one line each: what they got and opened
+6. [The second check](#the-second-check) — the 25 changed claims
+7. [The prompt](#the-prompt) — word for word
+8. [The verifiers](#the-verifiers) — one line each: what they got and opened
 
 ## Counts
 
 | Domain, with its rows | Clusters | Claims | `CONFIRMED` | `PARTIAL` | `CONTRADICTED` | `UNSOURCED` |
 |---|---|---|---|---|---|---|
-| [competitors](verification-competitors.md) | 11 | 69 | 56 | 11 | 0 | 2 |
-| [book-design](verification-book-design.md) | 9 | 54 | 34 | 19 | 0 | 1 |
-| [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 41 | 9 | 0 | 8 |
+| [competitors](verification-competitors.md) | 11 | 69 | 60 | 7 | 0 | 2 |
+| [book-design](verification-book-design.md) | 9 | 54 | 39 | 14 | 0 | 1 |
+| [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 43 | 7 | 0 | 8 |
 | [image-consistency](verification-image-consistency.md) | 7 | 41 | 32 | 8 | 0 | 1 |
-| [ai-cost](verification-ai-cost.md) | 7 | 36 | 18 | 10 | 0 | 8 |
-| [payments-india](verification-payments-india.md) | 8 | 50 | 38 | 12 | 0 | 0 |
-| **All** | **51** | **308** | **219** | **69** | **0** | **20** |
+| [ai-cost](verification-ai-cost.md) | 7 | 36 | 19 | 9 | 0 | 8 |
+| [payments-india](verification-payments-india.md) | 8 | 50 | 42 | 8 | 0 | 0 |
+| **All** | **51** | **308** | **235** | **53** | **0** | **20** |
 
-All 20 `UNSOURCED` rows but one were tagged `UNVERIFIED` by the research itself. They are our own tests and
-counts, sums that rest on them, and three "not found" statements.
+The first pass ended at 219, 69, 0 and 20. All 20 `UNSOURCED` claims are tagged `UNVERIFIED` in the research
+itself. They are our own tests and counts, our assumption about retries, sums that rest on these, and three
+claims without a source.
 
 ## The most consequential problem
 
 **No figure for what the text of a whole book costs is confirmed.** `ai-cost` C4.2, C4.3, C5.1 to C5.3 and the
 rupees in C5.6 all rest on C3.3: one sample paragraph of our own, counted once. The sums are right, but
-whether a book fits the ₹20 target is still open. The prices (C1, C2) and the costs of images (C5.4) are
-confirmed. One claim hides this: **C4.4**, on the cost of a failed chapter, rests on our own assumption about
-a retry and carries no tag. It is the only Critical finding.
+whether a book fits the ₹20 target is still open. The prices in C1 and C2 hold, except that Gemini 3.1
+Flash-Lite costs $0.50 for audio input (C1.3). The costs of images in C5.4 hold, except ₹61.8 for Nano Banana
+Pro in batch, which is our inference: Google lists no batch price for it. What a failed chapter costs (C4.4)
+rests on our own assumption about a retry. That was the only Critical finding, and the claim now says so.
 
 ## Findings
 
 Severities follow the table "What becomes a finding" in the research skill. Each row file says, for every
 claim that is not `CONFIRMED`, what fails and why it is or is not a finding.
 
-| Filed in | Against | Findings |
-|---|---|---|
-| `p1-18-correct-competitors` | `p1-01-research-competitors` | C3.1 High, C3.2 High, C5.2 High, C11.4 High, C8.1 High |
-| `p1-19-correct-book-design` | `p1-02-research-book-design` | C3.2 High, C5.1 High, C5.2 High, C6.5 High, C7.2 High, C7.3 High |
-| `p1-20-correct-pdf-rendering` | `p1-03-research-pdf-rendering` | C4.3 High, C9.2 High |
-| `p1-21-correct-image-consistency` | `p1-04-research-image-consistency` | C3.5 High |
-| `p1-22-correct-ai-cost` | `p1-05-research-ai-cost` | C1.6 High, C4.4 **Critical** |
-| `p1-23-correct-payments` | `p1-06-research-payments-india` | C1.3 High, C2.2 High, C4.3 High, C4.4 High, C6.5 High, C7.4 High, C7.6 High |
+| Filed in | Against | Findings of the first pass | Still open |
+|---|---|---|---|
+| `p1-18-correct-competitors` | `p1-01-research-competitors` | C3.1, C3.2, C5.2, C8.1, C11.4: High | C5.2 High |
+| `p1-19-correct-book-design` | `p1-02-research-book-design` | C3.2, C5.1, C5.2, C6.5, C7.2, C7.3: High | none |
+| `p1-20-correct-pdf-rendering` | `p1-03-research-pdf-rendering` | C4.3, C9.2: High | none |
+| `p1-21-correct-image-consistency` | `p1-04-research-image-consistency` | C3.5: High | none |
+| `p1-22-correct-ai-cost` | `p1-05-research-ai-cost` | C4.4: **Critical**. C1.6: High | none |
+| `p1-23-correct-payments` | `p1-06-research-payments-india` | C1.3, C2.2, C4.3, C4.4, C6.5, C7.4, C7.6: High | C7.4 High |
+
+The two open ones are what is left of two old findings after the correction. The row files say which part.
 
 ## How to cite
 
 - `CONFIRMED`: cite the claim. Vendors are sources for what they promise, not for what happens.
 - `PARTIAL`: cite only what stands under "What holds" in the row file.
 - `UNSOURCED`: do not cite it. Where the row says "own test", a repeat on the real service would settle it.
-- A changed claim needs a new row: its verdict here is for the text as of 20 December 2026.
+- A changed claim needs a new row. The verdicts here are for the text as of commit `0df3e43`, 21 December 2026.
 
 ## How the pass was run
 
@@ -80,6 +86,22 @@ claim that is not `CONFIRMED`, what fails and why it is or is not a finding.
 - **Limits.** Most pages reached the verifiers as extracts made by the fetch tool, so a quote is as the tool
   gave it, and "not on the page" means not found after narrower questions. The still frames were cut from the
   files that the verifiers' own fetches saved. Nobody opened an account or ran one of our tests again.
+
+## The second check
+
+- The session that wrote the research corrected the 23 findings in `dc5d979` and `0df3e43`. It also added
+  Razorpay's FX charges to `payments-india` C2.3, to which the sum in C2.7 now points.
+- The session that ran the first pass started 18 fresh `research-verifier` agents (Claude Opus 5.5), one per
+  cluster with a changed claim. Each got only the changed claims of its cluster and the same prompt, with the
+  date 2026-12-21. They are named `-r2`. Each gave one answer; none got more later.
+- 21 of the 25 came back with every part `CONFIRMED` or `RIGHT`. `competitors` C5.2, `book-design` C6.5 and
+  `payments-india` C7.4 came back as `PARTIAL`. `ai-cost` C4.4 came back with both sums `RIGHT` and the rule
+  behind them `UNSOURCED`; it stays `UNSOURCED`, because both sums compare with a retry that we assume.
+- **The session then lowered three verdicts to `PARTIAL`:** `payments-india` C1.3 and C8.1, and
+  `image-consistency` C3.5. Their verifiers had confirmed them. A part of each is marked as our own reading, so
+  no page says it, and whoever reads only the verdict would take it for a sourced fact. None is a finding.
+  C8.1 is from the first pass. The review of `p1-07` found it.
+- The limits above hold here too. The record of the tool calls shows no repo file opened by any of the 18.
 
 ## The prompt
 
@@ -156,3 +178,26 @@ cluster, unless the last column says otherwise. Pages are counted from the recor
 | `payments-india-C6` | browser passage for C6.2 (Razorpay prices) | 8 of 8 | — |
 | `payments-india-C7` | the meaning of 3DS | 10 of 10 | — |
 | `payments-india-C8` | nothing | 5 of 5 | — |
+
+**The second check**
+
+| Verifier | Given beyond that | Cited pages opened | Not opened, or opened besides |
+|---|---|---|---|
+| `ai-cost-C1-r2` | one sentence of setup: what the prices are for | 1 of 1 | — |
+| `ai-cost-C4-r2` | the setups of C4 and C5 | 0 of 0 (none cited) | — |
+| `competitors-C3-r2` | nothing | 3 of 3 | — |
+| `competitors-C5-r2` | nothing | 1 of 1 | — |
+| `competitors-C8-r2` | nothing | 1 of 1 | — |
+| `competitors-C11-r2` | nothing | 2 of 2 | — |
+| `book-design-C3-r2` | nothing | 1 of 1 | — |
+| `book-design-C5-r2` | browser passage for C5.1 and C5.2 (Maricopa) | 0 of 1 | Not: open.maricopa.edu, which refuses fetches |
+| `book-design-C6-r2` | nothing | 1 of 1 | — |
+| `book-design-C7-r2` | nothing | 3 of 3 | — |
+| `pdf-rendering-C4-r2` | nothing | 2 of 2 | — |
+| `pdf-rendering-C9-r2` | nothing | 2 of 2 | — |
+| `image-consistency-C3-r2` | nothing | 3 of 3 | — |
+| `payments-india-C1-r2` | the meaning of T+2 | 3 of 3 | — |
+| `payments-india-C2-r2` | browser passage for C2.3 (Razorpay prices); C2.1; C2.5 with its address | 3 of 3 | Besides: the Stripe price page of C2.5, for C2.7 |
+| `payments-india-C4-r2` | the meaning of AFA | 2 of 2 | — |
+| `payments-india-C6-r2` | nothing | 1 of 1 | — |
+| `payments-india-C7-r2` | the meaning of 3DS | 3 of 3 | — |

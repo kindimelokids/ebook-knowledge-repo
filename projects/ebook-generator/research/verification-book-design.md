@@ -1,7 +1,8 @@
 # Verification — book design
 
 > One row for each of the 54 claims in [book-design.md](book-design.md), checked by 9 separate agents, one per
-> cluster. How the pass was run: [verification-log.md](verification-log.md). A spec may cite a claim that is
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
 ## INDEX
@@ -9,7 +10,9 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 34 `CONFIRMED` · 19 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Findings filed: 6, in `p1-19-correct-book-design`.
+**Counts:** 39 `CONFIRMED` · 14 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+
+**Corrected since the first pass, and checked again:** C3.2, C5.1, C5.2, C6.5, C7.2, C7.3.
 
 ## What does not hold
 
@@ -20,13 +23,8 @@
 | C1.2 | PARTIAL | Not from finished books alone: "our own templates, fonts, and finished books" | All averages and ranges | None: the numbers hold |
 | C1.3 | PARTIAL | "For novels": the page gives the chart for any manuscript | The three numbers | None: the numbers hold, and for more books than claimed |
 | C3.1 | PARTIAL | The page is about another book, *Core Cases*, and says this of the "at a Glance" series, and of chapters, not topics | The double-page spread with diagrams and short text | None: the layout itself holds |
-| C3.2 | PARTIAL | Not every condition opens with one sentence: two of the four in the excerpt have two | 200+ conditions, A to Z, the repeated capitalised headings | **High**: a fixed template for reference books would set a one-sentence limit that the book does not keep |
-| C5.1 | PARTIAL | The list is not complete and does not say so. After illustrations come tables, foreword, preface, acknowledgements, introduction, abbreviations, chronology | The order of the items named | **High**: a spec for front matter would leave out foreword, preface and introduction |
-| C5.2 | PARTIAL | Contributors, between bibliography and illustration credits, is missing, and so are the conditions ("if not in front matter") | The order of the items named | **High**: a spec for back matter would place acknowledgements twice or leave out contributors |
 | C5.7 | PARTIAL | Both covers have four paragraphs, and both carry the website | Logo, quotation, photo and bio on one, app-store links on the other | None: a description of two covers; no rule rests on it |
-| C6.5 | PARTIAL | Three-edge bleed is for interior pages only; covers need it on all four sides. CMYK is stated for covers only | 0.5 in margins, 300 ppi, no spot colours or ICC profiles, the barcode page | **High**: a cover made with three-edge bleed would lack it on the fourth side |
-| C7.2 | PARTIAL | Colour is not banned: it may be set "in some sections", if not too light or dark | Default size and line height, no black or white background | **High**: an EPUB rule would strip colour that Amazon allows |
-| C7.3 | PARTIAL | Not every image needs a description: decorative ones should have an empty alt text | Text and tables as HTML, not images; alt text on images that carry content | **High**: an EPUB rule would describe pictures that screen readers should skip |
+| C6.5 | PARTIAL | CMYK "on covers only": for interiors too, "All spot colors must be converted to CMYK" | Margins, 300 ppi, the barcode page, bleed for interiors and for covers | None: the claim also bars spot colours, so there are none to convert |
 | C8.1 | PARTIAL | The screenshot is not full-page: two lines of text and a highlighted line share the page | Everything else in (a), and all of (b) | None: a detail of one page seen |
 | C8.3 | PARTIAL | The eleven steps carry no numbers, only white squares on a line | Everything else in (a), and (b) to (d) | None: a detail of one page seen |
 | C8.4 | PARTIAL | The chapter opener has neither toolbar nor icon strip | The frame on the other five pages seen, and the accent colours | None: a detail of one page seen |
@@ -56,7 +54,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C2.5 | CONFIRMED | book-design-C2 | 2026-12-20 | "optimal point size for body text is 10–12 point"; "between 120% and 145% of the point size"; "45–90 characters, including spaces" |
 | C2.6 | CONFIRMED | book-design-C2 | 2026-12-20 | "Line spacing affects the length of a document more than point size." |
 | C3.1 | PARTIAL | book-design-C3 | 2026-12-21 | "Each bite-sized chapter is covered in a double-page spread with clear, easy-to-follow diagrams, supported by succinct explanatory text" |
-| C3.2 | PARTIAL | book-design-C3 | 2026-12-21 | "Reflux of blood from aorta into left ventricle (LV) during diastole." / "Aortic regurgitation (AR) is also called aortic insufficiency." |
+| C3.2 | CONFIRMED | book-design-C3-r2 | 2026-12-21 | "DEFINITION Narrowing of the left ventricular outflow at the level of the aortic valve."; "over 200 common medical conditions"; "A-Z format" |
 | C3.3 | CONFIRMED | book-design-C3 | 2026-12-21 | "Every Case, Same Format": "Patient Complaints (C/O)", "Most Probable Diagnosis", "Required Investigations", "Exact Prescription + Dosage", "Practical Patient Advice", "Follow-up Timing", "Possible Complications" |
 | C3.4 | CONFIRMED | book-design-C3 | 2026-12-21 | "1 Cardiovascular: Cases and Questions 1", "Answers 9", "2 Respiratory: Cases and Questions 19", "Answers 23" |
 | C4.1 | CONFIRMED | book-design-C4 | 2026-12-20 | "In North America, almost all workbooks are letter size (8.5 × 11″)." |
@@ -66,8 +64,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C4.5 | CONFIRMED | book-design-C4 | 2026-12-20 | "use between 14 and 24 point type for reading, and even larger for copying or tracing"; "For adults, use a size that is readable" |
 | C4.6 | CONFIRMED | book-design-C4 | 2026-12-20 | "A good ratio is 30% explanation and 70% exercises."; "Paid plans add EPUB export and additional projects." |
 | C4.7 | UNSOURCED | book-design-C4 | 2026-12-21 | no source |
-| C5.1 | PARTIAL | book-design-C5 | 2026-12-21 | "(Table of) Contents / (List of) Illustrations / (List of) Tables / Foreword / Preface / Acknowledgments (if not part of preface)" (from the supplied passage) |
-| C5.2 | PARTIAL | book-design-C5 | 2026-12-21 | "Bibliography or References / (List of) Contributors / Illustration Credits (if not in captions or elsewhere) / Index(es)" (from the supplied passage) |
+| C5.1 | CONFIRMED | book-design-C5-r2 | 2026-12-21 | "Preface / Acknowledgments (if not part of preface) / Introduction (if not part of text) / Abbreviations (if not in back matter) / Chronology (if not in back matter)" |
+| C5.2 | CONFIRMED | book-design-C5-r2 | 2026-12-21 | "Notes / Glossary / Bibliography or References / (List of) Contributors / Illustration Credits (if not in captions or elsewhere) / Index(es)" |
 | C5.3 | CONFIRMED | book-design-C5 | 2026-12-21 | "Always falls on a right-facing page"; "Always falls on the first left-facing page after the title page"; "Doesn't contain page numbers or page headers" |
 | C5.4 | CONFIRMED | book-design-C5 | 2026-12-21 | "Chapter one starts on a right-facing page"; "All subsequent chapters start on the next available page" |
 | C5.5 | CONFIRMED | book-design-C5 | 2026-12-21 | Kindlepreneur: "The rest are optional details that publishers sometimes include when they're relevant." Reedsy: "Here are some popular examples of disclaimers:" |
@@ -77,12 +75,12 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C6.2 | CONFIRMED | book-design-C6 | 2026-12-21 | "701 to 828 pages", "0.875 in (22.3 mm)", "at least 0.25 in (6.4 mm)", "at least 0.375 in (9.6 mm)" |
 | C6.3 | CONFIRMED | book-design-C6 | 2026-12-21 | "Even if just one page in your interior requires bleed, then your entire file should be set up with bleed." |
 | C6.4 | CONFIRMED | book-design-C6 | 2026-12-21 | "Books need at least 79 pages to have spine text." / "We only print spine text on books with more than 79 pages." |
-| C6.5 | PARTIAL | book-design-C6 | 2026-12-21 | "Bleed should be added as 0.125 inches (3mm) on the top, bottom, and outside edges of the interior pages only." |
+| C6.5 | PARTIAL | book-design-C6-r2 | 2026-12-21 | Interior Files, Spot Colors: "Do not include spot colors or ICC profiles." ... "All spot colors must be converted to CMYK." |
 | C6.6 | CONFIRMED | book-design-C6 | 2026-12-21 | "If you are setting gutter, then minimum margin of 0.5" with 0.25" gutter would work." |
 | C6.7 | CONFIRMED | book-design-C6 | 2026-12-21 | "Your cover must be a single PDF file that includes the back cover, spine, and front cover as one image." |
 | C7.1 | CONFIRMED | book-design-C7 | 2026-12-20 | "EPUB publications by default are intended to reflow to fit the available screen space." / "designated `pre-paginated` in the package document" |
-| C7.2 | PARTIAL | book-design-C7 | 2026-12-20 | "If you prefer to use imposed font color in some sections of your book, do not use too light or too dark a color." |
-| C7.3 | PARTIAL | book-design-C7 | 2026-12-20 | "For decorative images, set alt = “” or role = “presentation” in the image tag" |
+| C7.2 | CONFIRMED | book-design-C7-r2 | 2026-12-21 | "Body text must use the default font size (1em) and line height." / "Body text must not have a black or white background color." |
+| C7.3 | CONFIRMED | book-design-C7-r2 | 2026-12-21 | "Do not render text as images." / "For decorative images, set alt = “” or role = “presentation” in the image tag" |
 | C7.4 | CONFIRMED | book-design-C7 | 2026-12-20 | "less than 100 rows and 10 columns" / "tables should not contain whole paragraphs of text or large pictures in a cell" |
 | C8.1 | PARTIAL | book-design-C8 | 2026-12-21 | FMH sample page 2: "You can notice by looking at the template that each of these sheets and its components is divided into columns" |
 | C8.2 | CONFIRMED | book-design-C8 | 2026-12-21 | FMH sample pages 4 and 5: "6.2 Filling Profit and Loss Sheet"; "Explainer Video"; "Tip"; "CONSOLIDATED STATEMENT OF PROFIT AND LOSS" |
@@ -105,3 +103,6 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C5.6 and C9.1 to C9.5 were judged from still frames of the two animated previews.
 - C6.1: 24 to 828 pages is not for every size. A4 allows 780 in black on white paper, 8.5×11 in 590. KDP does not print A4 in standard colour.
 - C9.3 compares the page with C3.3, which is `CONFIRMED`, so the comparison holds.
+- C1.5: its "our reading" is a sum on the page's own rows, and the verifier found it right for 3,000 to 20,000 words.
+- C5.1 and C5.2 are the order as the guide gives it; nobody compared it with the Chicago Manual itself.
+- C7.2: for the font colour the page says "should not", not "must not".

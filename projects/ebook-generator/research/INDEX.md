@@ -12,12 +12,12 @@
 | 4 | [image-consistency.md](image-consistency.md) | You are choosing an image model, keeping a book's pictures in one style, or handling uploads | C1–C7 | 144 |
 | 5 | [ai-cost.md](ai-cost.md) | You are costing a book, choosing a text model, or testing the ₹20 target | C1–C7 | 186 |
 | 6 | [payments-india.md](payments-india.md) | You are choosing a payment provider, pricing tiers or credits, or writing the refund policy | C1–C8 | 164 |
-| 7 | [verification-log.md](verification-log.md) | You want the counts, the worst problem found, or how the claims were checked | all | 158 |
-| 8 | [verification-competitors.md](verification-competitors.md) | You are about to cite a claim about a rival tool | C1–C11 | 114 |
-| 9 | [verification-book-design.md](verification-book-design.md) | You are about to cite a claim about book layout, print or export rules | C1–C9 | 107 |
-| 10 | [verification-pdf-rendering.md](verification-pdf-rendering.md) | You are about to cite a claim about rendering or Vercel limits | C1–C9 | 100 |
-| 11 | [verification-image-consistency.md](verification-image-consistency.md) | You are about to cite a claim about image models | C1–C7 | 83 |
-| 12 | [verification-ai-cost.md](verification-ai-cost.md) | You are about to cite a price or a cost per book | C1–C7 | 80 |
+| 7 | [verification-log.md](verification-log.md) | You want the counts, the worst problem found, or how the claims were checked | all | 203 |
+| 8 | [verification-competitors.md](verification-competitors.md) | You are about to cite a claim about a rival tool | C1–C11 | 116 |
+| 9 | [verification-book-design.md](verification-book-design.md) | You are about to cite a claim about book layout, print or export rules | C1–C9 | 108 |
+| 10 | [verification-pdf-rendering.md](verification-pdf-rendering.md) | You are about to cite a claim about rendering or Vercel limits | C1–C9 | 101 |
+| 11 | [verification-image-consistency.md](verification-image-consistency.md) | You are about to cite a claim about image models | C1–C7 | 86 |
+| 12 | [verification-ai-cost.md](verification-ai-cost.md) | You are about to cite a price or a cost per book | C1–C7 | 82 |
 | 13 | [verification-payments-india.md](verification-payments-india.md) | You are about to cite a fee, a payment rule or a refund rule | C1–C8 | 95 |
 
 ## Cluster map

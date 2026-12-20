@@ -1,7 +1,7 @@
 # Research — Keeping image style consistent across a book
 
 > Cards `p1-04`, `p1-12`, `p1-15` and `p1-21` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
-> were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No image was
+> were re-read on **2026-12-20**. Checked by a second party: the verdict on each claim is in [verification-image-consistency.md](verification-image-consistency.md). No image was
 > generated and no account was opened: everything here is what providers and papers say, not what
 > we saw, except C7.5, which is our own laptop test. Prices change often.
 

@@ -1,7 +1,8 @@
 # Verification — PDF rendering
 
 > One row for each of the 58 claims in [pdf-rendering.md](pdf-rendering.md), checked by 9 separate agents, one per
-> cluster. How the pass was run: [verification-log.md](verification-log.md). A spec may cite a claim that is
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
 ## INDEX
@@ -9,7 +10,9 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 41 `CONFIRMED` · 9 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Findings filed: 2, in `p1-20-correct-pdf-rendering`.
+**Counts:** 43 `CONFIRMED` · 7 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Open findings: 0.
+
+**Corrected since the first pass, and checked again:** C4.3, C9.2.
 
 ## What does not hold
 
@@ -18,14 +21,12 @@
 | Claim | Verdict | What does not hold | What holds | Finding |
 |---|---|---|---|---|
 | C3.7 | PARTIAL | "Does not make a PDF" is not stated; nothing in the specification offers it | The rest; a cover file is needed as well | None: nothing is planned on Lulu making a PDF |
-| C4.3 | PARTIAL | Not only large tables are slow: "Tables are known to be slow", most of all across pages | Free (BSD), Python 3.11+, no browser engine | **High**: the choice of engine for workbooks, which are full of tables, would underrate the risk |
 | C4.6 | PARTIAL | "Drafts": the page says standards "published by the W3C" | Free, runs in a browser, adds print features | None: no requirement rests on it |
 | C5.3 | PARTIAL | $0.49, and that nearly all of it is for size, rest on C7.3 | The larger size costs more | None: tagged: the text above the table names C7.3 |
 | C5.6 | PARTIAL | $0.006 and $0.004 rest on C7.3. $0.004 also needs all five books in one start: five starts would cost $0.013 | The 1-minute minimum | None: tagged: the text above the table names C7.3 |
-| C5.7 | PARTIAL | $0.03 rests on C7.3. "A month" is not on the page, which gives no period | $0.025 per GB to store, $0.067 per GB to send | None: tagged: the text above the table names C7.3 |
+| C5.7 | PARTIAL | $0.03 rests on C7.3. "A month" is not on the page, which gives no period | $0.025 per GB to store, $0.067 per GB to send | None: $0.03 is tagged, as the text above the table names C7.3; no spec relies on the period |
 | C6.3 | PARTIAL | Solid borders are converted too. The page also names gradients, filters and blend modes as not converted | RGB from Chromium; photos must be swapped by hand | None: the limit that matters, photos, holds |
 | C6.6 | PARTIAL | Typst only "tries to avoid" widows and orphans | Headers, numbering, bleed, breaks, PDF/A and PDF/UA but no PDF/X | None: no requirement rests on a guarantee |
-| C9.2 | PARTIAL | No event limit only with `workflow` 5.2.3 or later. The 2 GB and 50 MB leave out stream data | Saved steps, resume, no run time limit, 25,000 events on Node.js | **High**: a design for long jobs on an older version would hit a limit it was told is not there |
 
 Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C5.2, C5.4, C5.5, C7.1, C7.2, C7.3, C7.4, C7.5.
 
@@ -56,7 +57,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C3.7 | PARTIAL | pdf-rendering-C3 | 2026-12-21 | "Interior and cover files have to be specified with a URL from which Lulu can download the files." |
 | C4.1 | CONFIRMED | pdf-rendering-C4 | 2026-12-21 | "A Docker-based API for PDF." · "Open source under the MIT license" · "Chromium prints a URL, HTML or Markdown." · "Merge, split, stamp" |
 | C4.2 | CONFIRMED | pdf-rendering-C4 | 2026-12-21 | "wins clearly at under 500ms vs 2–5 seconds for Puppeteer" · "Cold starts take 3–6 seconds" · "Memory usage peaks at 400–600 MB" |
-| C4.3 | PARTIAL | pdf-rendering-C4 | 2026-12-21 | "Tables are known to be slow, especially when they are rendered on multiple pages." · "For Python 3.11+" · "Free software: BSD license" |
+| C4.3 | CONFIRMED | pdf-rendering-C4-r2 | 2026-12-21 | "Tables are known to be slow, especially when they are rendered on multiple pages." |
 | C4.4 | CONFIRMED | pdf-rendering-C4 | 2026-12-21 | "Typst is a new markup-based typesetting system" · "Apache-2.0 license" · typst.ts: "Run Typst in JavaScriptWorld." |
 | C4.5 | CONFIRMED | pdf-rendering-C4 | 2026-12-21 | "start around USD $2000 per year for startups"; right: $2,000 ÷ 200 = $10; $2,000 ÷ 2,000 = $1 |
 | C4.6 | PARTIAL | pdf-rendering-C4 | 2026-12-21 | "a free and open source JavaScript library" · "acts as a polyfill for the CSS modules" · "the Paged Media standards published by the W3C" |
@@ -86,7 +87,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C8.5 | CONFIRMED | pdf-rendering-C8 | 2026-12-21 | "called twice for `<Text />` elements" / "and another one after it's know how many pages the document will have." |
 | C8.6 | CONFIRMED | pdf-rendering-C8 | 2026-12-21 | "The Prince.pageCount property can be accessed after document conversion has finished" / "logged as data for the calling process to access" |
 | C9.1 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "Work in a Function, including `waitUntil`, shares the function's maximum duration." |
-| C9.2 | PARTIAL | pdf-rendering-C9 | 2026-12-20 | "No limit on QuickJS with snapshotting enabled and `workflow` 5.2.3 or later."; on the 2 GB: "excluding stream data" |
+| C9.2 | CONFIRMED | pdf-rendering-C9-r2 | 2026-12-21 | "On the default Node.js runtime, the run fails with `MAX_EVENTS_EXCEEDED` at 25,000 events." / "No limit on QuickJS with snapshotting enabled and `workflow` 5.2.3 or later." |
 | C9.3 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "a step that succeeds on its first attempt records three events"; "Workflow Data Retained isn't available on Hobby" |
 | C9.4 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "automatic retries, and at-least-once delivery"; "Consumers still need to handle repeated deliveries." |
 | C9.5 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "either quota, Vercel stops the team's daemons until the first of the next month (UTC) or until the team upgrades to Pro" |

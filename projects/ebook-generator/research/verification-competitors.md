@@ -1,7 +1,8 @@
 # Verification — competitors
 
 > One row for each of the 69 claims in [competitors.md](competitors.md), checked by 11 separate agents, one per
-> cluster. How the pass was run: [verification-log.md](verification-log.md). A spec may cite a claim that is
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
 ## INDEX
@@ -9,7 +10,9 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 56 `CONFIRMED` · 11 `PARTIAL` · 0 `CONTRADICTED` · 2 `UNSOURCED`. Findings filed: 5, in `p1-18-correct-competitors`.
+**Counts:** 60 `CONFIRMED` · 7 `PARTIAL` · 0 `CONTRADICTED` · 2 `UNSOURCED`. Open findings: 1 (C5.2), in `p1-18-correct-competitors`.
+
+**Corrected since the first pass, and checked again:** C3.1, C3.2, C5.2, C11.4, C8.1.
 
 ## What does not hold
 
@@ -21,13 +24,9 @@
 | C2.1 | PARTIAL | Not every book type gets all three exports: formats "depend on the book workflow" | The six workflows, the layout settings, and PDF, EPUB and DOCX as formats | None: no requirement rests on it |
 | C2.5 | PARTIAL | "In India" and "its own" are inferences; the page states neither | Visual books and courses, priced in rupees; no tool for making a book. KICKOFF §10 does name it | None: no requirement rests on it |
 | C10.2 | PARTIAL | The 20+ templates are on the pricing page, not tied to layout or to workbooks | The form fields; branding by logo, colours and fonts | None: no requirement rests on it |
-| C3.1 | PARTIAL | The price does not follow from the page count alone. It follows the words written, which depend on pages, text size and paper size | 30 to 300 pages to choose from | **High**: a spec for price tiers by page count would copy the wrong model |
-| C3.2 | PARTIAL | Left out: the buyer must write within 7 days of the order, and a refund comes only if the book cannot be corrected | The 90% limit, correct or refund, page counts "approximate" | **High**: a page-count promise and refund policy would copy a more generous rule than the source's |
 | C4.6 | PARTIAL | "Used as it is" for a swapped picture is not stated | The character sheet drawn from one uploaded picture | None: it describes one rival's button; no requirement rests on it |
-| C5.2 | PARTIAL | ₹139 is not the lowest price listed: Scan to Book is "25 pages ₹124". The page counts are for 9.5 pt text, which the claim does not say | All three price points, for an AI-written book | **High**: price tiers for India would be set against a wrong floor, and against pages of unusually small text |
+| C5.2 | PARTIAL | The prices stand under "Custom Tamil PDF book". The claim does not say so, and the page shows no prices for other languages | Every number, for a Tamil book; Scan to Book at ₹124 for 25 pages; 9.5 pt text | **High**: price tiers for English books would be set against the prices of Tamil ones |
 | C5.6 | PARTIAL | "US dollars": the page shows only "$" | The five languages | None: no requirement rests on it |
-| C11.4 | PARTIAL | No limit of 10 is given for AI images; 10 is the limit for the buyer's own photos | ₹5 an image, how images are placed, 10 own photos free, AIWriteBook's 15 credits | **High**: a limit on images per book would cite a limit that the source does not give |
-| C8.1 | PARTIAL | It does not only charge per book: it also offers monthly plans | The four one-time prices and page limits | **High**: the choice between paying per book and a plan would cite it as a pure pay-per-book rival |
 
 Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C6.6, C11.3.
 
@@ -55,8 +54,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C10.5 | CONFIRMED | competitors-C10 | 2026-12-20 | "Choose chapter organization, page count, exercise types, and whether to include answer keys."; "100+ fonts and page-level layout controls" |
 | C10.6 | CONFIRMED | competitors-C10 | 2026-12-21 | "What's your book about?"; "How long?"; "For my business"; "As a gift"; "Children's stories"; "3 cover designs"; "Word file to edit" |
 | C10.7 | CONFIRMED | competitors-C10 | 2026-12-21 | "Self-help", "Memoir", "Stories", "How-to" (each on its own line); "Steps / Lists / Tables"; "Standard book"; "Colour edition" |
-| C3.1 | PARTIAL | competitors-C3 | 2026-12-20 | "Choose the number of pages (30 to 300)?" / "The words depend on the pages, text size and paper size you choose" |
-| C3.2 | PARTIAL | competitors-C3 | 2026-12-20 | "within 7 days of the order" / "has fewer than 90% of the pages you ordered" / "rebuild or extend the book" / "Page counts are approximate" |
+| C3.1 | CONFIRMED | competitors-C3-r2 | 2026-12-21 | "Choose the number of pages (30 to 300)?" … "The words depend on the pages, text size and paper size you choose" |
+| C3.2 | CONFIRMED | competitors-C3-r2 | 2026-12-21 | "within 7 days of the order" … "fewer than 90% of the pages you ordered" … "If we cannot, we will refund" … "Page counts are approximate" |
 | C3.3 | CONFIRMED | competitors-C3 | 2026-12-20 | "Short (50-100 pages) Medium (100-200 pages) Long (200-300 pages) Epic (300+ pages)" |
 | C3.4 | CONFIRMED | competitors-C3 | 2026-12-20 | "Up to 50 pages" / "Up to 150 pages" / "Up to 300 pages" / "Up to 500 pages" |
 | C3.5 | CONFIRMED | competitors-C3 | 2026-12-20 | "page count" / "Choose age range and page count" / "24–32 for picture books, 48–64 for early readers" / "10 to 16 story pages, 14 by default" |
@@ -70,7 +69,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C4.6 | PARTIAL | competitors-C4 | 2026-12-21 | "Add one picture of them on the start screen and the sheet is drawn from it, so every page shows your characters" |
 | C4.7 | CONFIRMED | competitors-C4 | 2026-12-21 | "A full-colour themed book: coloured chapter openers, page frame, tip boxes and tables" / "Choose your colour theme" |
 | C5.1 | CONFIRMED | competitors-C5 | 2026-12-20 | terms: "All prices are in Indian Rupees (INR)." / "There is no subscription and no automatic renewal." / "Backyard Enterprises" (the "seller", "we", "us", "our") |
-| C5.2 | PARTIAL | competitors-C5 | 2026-12-20 | "3,000 words ≈ 33 pages A5 (9.5 pt)" ₹139; Scan to Book: "25 pages ₹124" |
+| C5.2 | PARTIAL | competitors-C5-r2 | 2026-12-21 | "Custom Tamil PDF book — written for you from your idea. One payment per book. No subscription." |
 | C5.3 | CONFIRMED | competitors-C5 | 2026-12-20 | "₹49 plus ₹30 per 1,000 words" / "(₹25 per 1,000 beyond 20,000 words)" |
 | C5.4 | CONFIRMED | competitors-C5 | 2026-12-20 | "Malayalam books cost about twice as much per page and Kannada books about three times as much" / "Books in 9 Indian languages." |
 | C5.5 | CONFIRMED | competitors-C5 | 2026-12-20 | "the text is written with artificial intelligence, and the front cover image is created with an AI image tool." |
@@ -86,7 +85,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C11.1 | CONFIRMED | competitors-C11 | 2026-12-20 | "Include an "Action Checklist" at the end of each chapter" / "chapter headings, tables and tip boxes" |
 | C11.2 | CONFIRMED | competitors-C11 | 2026-12-20 | "Up to 2 sections in a ready-made frame." / "Front cover, spine art, back cover with blurb, barcode zone." |
 | C11.3 | UNSOURCED | competitors-C11 | 2026-12-20 | no source |
-| C11.4 | PARTIAL | competitors-C11 | 2026-12-20 | "₹5 per image" / "How many images?" / "up to 10 photos" / "Generate 1 AI illustration for a chapter" |
+| C11.4 | CONFIRMED | competitors-C11-r2 | 2026-12-21 | makepdfbook: "₹5 per image"; "The AI picks the best places"; "up to 10 photos". aiwritebook: "Generate 1 AI illustration for a chapter", "15 credits" |
 | C11.5 | CONFIRMED | competitors-C11 | 2026-12-20 | "Print-ready PDF: contents page, page numbers and your footer on every page" / "Page Numbering & Table Of Contents Generator" |
 | C11.6 | CONFIRMED | competitors-C11 | 2026-12-20 | "Thumbnails appear as pages finish" / "each chapter is written to the database as it completes" |
 | C11.7 | CONFIRMED | competitors-C11 | 2026-12-20 | "a preflight check lists anything a store would reject" / "check every factual claim, and edit the manuscript before export" |
@@ -96,7 +95,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C7.4 | CONFIRMED | competitors-C7 | 2026-12-20 | "€9.97 /mo"; "€24.97 /mo"; "€199.97 /mo"; "54,000 credits per 50,000 words (~€2.77 Pro, ~€3.30 Fan)" |
 | C7.5 | CONFIRMED | competitors-C7 | 2026-12-20 | "Monthly plans are Standard at $25 for 8 ebook generations and Pro at $50 for 30." |
 | C7.6 | CONFIRMED | competitors-C7 | 2026-12-20 | "$16/mo" "$190/yr — save 17% ($38)" "250 credits"; "$33/mo" "$390/yr" "700 credits/mo"; "$66/mo" "$790/yr" "1,500 credits/mo" |
-| C8.1 | PARTIAL | competitors-C8 | 2026-12-20 | "Pay once when you're happy with it, or pick a plan if you publish every month." |
+| C8.1 | CONFIRMED | competitors-C8-r2 | 2026-12-21 | "50 pages · $4.99" / "150 pages · $9.99" / "300 pages · $14.99" / "500 pages · $19.99" / "pick a plan if you publish every month" |
 | C8.2 | CONFIRMED | competitors-C8 | 2026-12-20 | "≈ 1 complete book" (Basic Package, $9.00, 50,000 tokens; the other packs are $29.00 and $49.00) |
 | C8.3 | CONFIRMED | competitors-C8 | 2026-12-20 | "A complete illustrated storybook typically uses 250–350 credits"; "from ~$15 in credits" |
 | C9.1 | CONFIRMED | competitors-C9 | 2026-12-20 | "Approximately 10-20% of the book is written in English, despite the original language being different." Vendor: "Some inconsistencies do still slip through." |
@@ -107,8 +106,11 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 
 ## Notes
 
-- C5.5 points to C11.4. C11.4 is `PARTIAL`, but the part used here, that the order form offers pictures, holds.
+- C5.5 points to C11.4, which is now `CONFIRMED`.
 - C6.6 and C11.3 say that something was not found. That cannot be confirmed from pages, so a spec may not say "no rival does this".
 - C7.6: that $16, $33 and $66 are the annual-billing rates follows from the page's own figures ($190 ÷ 12); no sentence says it.
 - C9.4: the two scores, 4.1 and 4.0, may both be a rounded 4.05.
 - C4.5 and C6.5 rest partly on the end of a reply that only a browser shows.
+- C5.3 gives the price formula from the same page as C5.2. It may be for Tamil books too; its row is from the first pass, which did not look at that.
+- C3.1 leaves out that the language moves the price as well; C5.4 says so.
+- C11.4: that no limit is stated was read from the form's text; the counter was not tried.

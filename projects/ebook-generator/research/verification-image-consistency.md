@@ -1,7 +1,8 @@
 # Verification — image consistency
 
 > One row for each of the 41 claims in [image-consistency.md](image-consistency.md), checked by 7 separate agents, one per
-> cluster. How the pass was run: [verification-log.md](verification-log.md). A spec may cite a claim that is
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
 ## INDEX
@@ -9,7 +10,9 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 32 `CONFIRMED` · 8 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Findings filed: 1, in `p1-21-correct-image-consistency`.
+**Counts:** 32 `CONFIRMED` · 8 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+
+**Corrected since the first pass, and checked again:** C3.5.
 
 ## What does not hold
 
@@ -22,7 +25,7 @@
 | C2.1 | PARTIAL | The date is for three Imagen 4.0 models, and is "the earliest possible"; others went on 10 November 2025 and 17 February 2026 | The seed rule, the notice, the replacement and its date | None: the claim itself opens with "Shut-down models only" |
 | C2.4 | PARTIAL | A third model, the SD 2.0 inpainting model, was also used, for another experiment | All effects of seeds, and the quotation | None: the finding holds |
 | C3.3 | PARTIAL | The comic example sets no hex colours (they are in another section), and does not repeat the description in every panel | Separate panels; the advice to repeat the details; hex colours in FLUX.2 | None: the method and the hex support both hold |
-| C3.5 | PARTIAL | "So they need access to it" is on none of the pages: it is our inference. "Without training" is explicit for ConsiStory only | Sharing inside the model; what IP-Adapter does | **High**: these methods would be ruled out for hosted models on a ground that reads as sourced |
+| C3.5 | PARTIAL | That the methods need access to the model is our own reading, on none of the pages | Sharing inside the model; ConsiStory without training; what IP-Adapter does | None: the claim marks it as our own reading |
 | C4.1 | PARTIAL | The 2.6 page names the usage tier as well as the account. Only the `sunburst` pages are cited | Build 20, Launch 150, Grow 250 for 2.5 `sunburst` | None: no figure is lost; 2.6 limits stay unknown either way |
 | C4.2 | PARTIAL | "The model pages" is one page, for 2.6 `sunburst`; the `flare` page is not cited | Half price, 24 hours, 2.5 support, and the conflict for 2.6 `sunburst` | None: the claim itself says that the sources disagree on 2.6 |
 
@@ -47,7 +50,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C3.2 | CONFIRMED | image-consistency-C3 | 2026-12-21 | "For best results, include previously generated images in subsequent prompts to maintain consistency." |
 | C3.3 | PARTIAL | image-consistency-C3 | 2026-12-21 | "Generate each panel separately while keeping character descriptions consistent:" "Repeat these details in every panel prompt." |
 | C3.4 | CONFIRMED | image-consistency-C3 | 2026-12-21 | "at least 15 images, and can hold up to 100"; "costs $40 at the API pricing rate and usually takes a few hours" |
-| C3.5 | PARTIAL | image-consistency-C3 | 2026-12-21 | "minimal `attention sharing' during the diffusion process"; "sharing the internal activations of the pretrained model"; "decoupled cross-attention mechanism" |
+| C3.5 | PARTIAL | image-consistency-C3-r2 | 2026-12-21 | 2312.02133: "minimal `attention sharing'"; 2402.03286: "training-free", "sharing the internal activations of the pretrained model"; 2308.06721: "achieve image prompt capability for the pretrained text-to-image diffusion models" |
 | C3.6 | CONFIRMED | image-consistency-C3 | 2026-12-21 | "the model may occasionally struggle to maintain visual consistency for recurring characters or brand elements across multiple generations" |
 | C4.1 | PARTIAL | image-consistency-C4 | 2026-12-21 | 2.5-sunburst table, IPM: Build "20", Launch "150", Grow "250". 2.6-sunburst: "Rate limits vary by usage tier and account." |
 | C4.2 | PARTIAL | image-consistency-C4 | 2026-12-21 | "unfinished requests within that batch are cancelled"; "You will be charged for tokens consumed from any completed requests."; 2.6-sunburst, Batch: "Not supported" |

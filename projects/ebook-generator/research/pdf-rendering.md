@@ -1,7 +1,7 @@
 # Research — PDF rendering under serverless limits
 
 > Cards `p1-03`, `p1-11`, `p1-15`, `p1-16` and `p1-20` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
-> were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No service was signed up to and nothing was deployed to Vercel. One test
+> were re-read on **2026-12-20**. Checked by a second party: the verdict on each claim is in [verification-pdf-rendering.md](verification-pdf-rendering.md). No service was signed up to and nothing was deployed to Vercel. One test
 > was run on a laptop with ordinary desktop Chrome (C7).
 
 ## INDEX

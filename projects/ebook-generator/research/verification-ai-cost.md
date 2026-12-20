@@ -1,7 +1,8 @@
 # Verification — AI cost
 
 > One row for each of the 36 claims in [ai-cost.md](ai-cost.md), checked by 7 separate agents, one per
-> cluster. How the pass was run: [verification-log.md](verification-log.md). A spec may cite a claim that is
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
 ## INDEX
@@ -9,7 +10,9 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 18 `CONFIRMED` · 10 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Findings filed: 2, in `p1-22-correct-ai-cost`.
+**Counts:** 19 `CONFIRMED` · 9 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Open findings: 0.
+
+**Corrected since the first pass, and checked again:** C1.6, C4.4.
 
 ## What does not hold
 
@@ -18,18 +21,16 @@
 | Claim | Verdict | What does not hold | What holds | Finding |
 |---|---|---|---|---|
 | C1.3 | PARTIAL | $0.25 is for text, image and video; audio input is $0.50 | All other prices | None: the product sends no audio |
-| C1.6 | PARTIAL | Paid data is used in the invite-only Contributor tier, which gives 50% off for it | Free-tier data is used; Standard, Batch, Flex and Priority data is not | **High**: a privacy promise to users would rest on it, and the cheaper tier would break that promise |
 | C3.1 | PARTIAL | Google names no language | About 4 characters a token at both | None: the number holds |
 | C3.5 | PARTIAL | That thinking "cannot be read off a price list" has no source | The three sums; that thinking comes on top (C1.5) | None: only the sums would be used |
 | C4.1 | PARTIAL | That the code layer calls no AI model is only implied by "programmatic" | The checks in the code layer; with no call, no token cost | None: KICKOFF §3 sets the code layer against the AI judge, so a spec already has to keep them apart |
-| C4.4 | UNSOURCED | That a failed chapter costs exactly one more writing pass and one more judge pass is our own assumption. C5 sets "One attempt at everything" | Only the sum: one chapter in ten is a tenth | **Critical**: a retry budget under the ₹20 target would take it for a fact; unlike its neighbours, the claim has no tag |
 | C5.4 | PARTIAL | ₹61.8 for Nano Banana Pro in batch is our inference | Every other price | None: the claim says so itself |
 | C5.6 | PARTIAL | Every rupee figure rests on C3.4, so on C3.3. C1.5 does give an A5 figure, about 100 words a page | The words a page taken from `book-design` C1.1 to C1.4 | None: tagged |
 | C6.3 | PARTIAL | OpenAI's 1.25 times is for GPT-5.6 and later; earlier models pay nothing to store | Claude and Gemini 4 | None: C1 prices only GPT-6 and later, for which it holds |
 | C6.6 | PARTIAL | The batch saving of ₹18.4 rests on C5.2, so on C3.3 | The prompt cost with and without reuse, and the ₹3.1 saved | None: tagged |
 | C7.1 | PARTIAL | The response does not name the European Central Bank | The rate, its date, and ₹20 = $0.2167 | None: the rate holds |
 
-Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C3.3, C3.4, C4.2, C4.3, C5.1, C5.2, C5.3.
+Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C3.3, C3.4, C4.2, C4.3, C4.4, C5.1, C5.2, C5.3.
 
 ## Rows
 
@@ -40,7 +41,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C1.3 | PARTIAL | ai-cost-C1 | 2026-12-21 | Gemini 3.1 Flash-Lite input: "$0.25 (text / image / video)"; "$0.50 (audio)" |
 | C1.4 | CONFIRMED | ai-cost-C1 | 2026-12-21 | "$0.75 through December 31, 2026. $1.50 starting January 1, 2027."; "$3.75 through December 31, 2026. $7.50 starting January 1, 2027." |
 | C1.5 | CONFIRMED | ai-cost-C1 | 2026-12-20 | Claude: "Tokens Claude uses while thinking (billed as output tokens)". OpenAI: "are billed as output tokens". Google: "Output price (including thinking tokens)". |
-| C1.6 | PARTIAL | ai-cost-C1 | 2026-12-21 | "In exchange, Google may use your prompts and responses on participating models to improve our products." |
+| C1.6 | CONFIRMED | ai-cost-C1-r2 | 2026-12-21 | "invite-only and gives you 50% off Standard token rates" ... "Google may use your prompts and responses on participating models to improve our products." |
 | C2.1 | CONFIRMED | ai-cost-C2 | 2026-12-21 | "Equivalent to $0.0336 per 1K image," "$0.0504 per 2K image," "$0.113 per 4K image"; batch "$0.0168 per 1K image"; Pro "$0.134 per 1K/2K image" |
 | C2.2 | CONFIRMED | ai-cost-C2 | 2026-12-21 | Klein "$0.009/img", "$0.014/img"; Fast "$0.015", "$0.04"; Quality "$0.03", "$0.06"; "25% off until 31 Dec" |
 | C2.3 | CONFIRMED | ai-cost-C2 | 2026-12-21 | "Ideogram 4.6, no source images"; "$0.008 very low, $0.03 low, $0.06 medium, $0.10 high up to 2K" |
@@ -55,7 +56,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C4.1 | PARTIAL | ai-cost-C4 | 2026-12-20 | "programmatic checks (counts, required sections, MCQ answers, readability, disclaimers) + independent LLM judge"; "no AI model" is only implied |
 | C4.2 | UNSOURCED | ai-cost-C4 | 2026-12-20 | Right, but rests on C3.4 (C3.3): 26,244 × $0.10/M + 5,000 × $0.50/M = $0.0051 = ₹0.5 |
 | C4.3 | UNSOURCED | ai-cost-C4 | 2026-12-20 | Right, but rests on C3.4 (C3.3): 34,133 in, 5,000 out = ₹10.9 Sonnet, ₹21.8 Opus, ₹43.7 Fable |
-| C4.4 | UNSOURCED | ai-cost-C4 | 2026-12-20 | Right (one of ten = a tenth), but rests on our own retry rule: one more writing and judge pass. No source |
+| C4.4 | UNSOURCED | ai-cost-C4-r2 | 2026-12-21 | Right (one of ten = a tenth), but rests on our own retry rule: one more writing and judge pass. No source |
 | C5.1 | UNSOURCED | ai-cost-C5 | 2026-12-21 | Right, but rests on C3.4 (C3.3): Luna ₹1.41, Haiku ₹1.84, Gemini Flash-Lite ₹4.01 and ₹6.18 |
 | C5.2 | UNSOURCED | ai-cost-C5 | 2026-12-21 | Right, but rests on C3.4 (C3.3): Terra ₹14.07, Hydrogen ₹21.11, Flash ₹10.56, Sol ₹28.15, Sonnet ₹36.89 |
 | C5.3 | UNSOURCED | ai-cost-C5 | 2026-12-21 | Right, but rests on C3.4 (C3.3): Neon ₹42.22, Carbon ₹56.30, Opus ₹73.77, Astra ₹112.59, Fable ₹147.55 |
@@ -74,7 +75,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 
 ## Notes
 
-- **Every text cost of a whole book rests on C3.3, a count of one sample paragraph of our own.** A spec may cite the prices (C1, C2) and the image costs (C5.4), not the rupees per book.
+- **Every text cost of a whole book rests on C3.3, a count of one sample paragraph of our own.** A spec may cite the prices (C1, C2) and the image costs (C5.4), but not the rupees per book. Two of those rows are `PARTIAL`: ₹61.8 for Nano Banana Pro in batch is our inference (C5.4), and $0.25 for Gemini 3.1 Flash-Lite is not for audio input (C1.3).
 - C2.3: the cited page copies the prices as of 15 November 2026 and calls another page the current source.
 - C7.2: the mean is a sum over 255 daily values, done again by the verifier.
-- C4.4: if a retry also sends the failed text or the judge's report, it costs more than a tenth.
+- C4.4 is now tagged and marked as our own assumption. The sum is right at any token price, if the chapters are of equal length and the retry passes.
+- C1.6: the page calls the Contributor tier a paid one only through the heading of its column.

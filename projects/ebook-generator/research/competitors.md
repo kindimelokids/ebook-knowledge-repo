@@ -1,7 +1,7 @@
 # Research — Competitor AI ebook generators
 
 > Cards `p1-01`, `p1-09`, `p1-15` and `p1-18` (2026-12-21). Sources retrieved **2026-12-19**, and re-read on **2026-12-20** for
-> the corrections in `p1-09` and `p1-15`. Not yet independently verified (that is `p1-07`). No product was bought or run: everything here comes from public pages.
+> the corrections in `p1-09` and `p1-15`. Checked by a second party: the verdict on each claim is in [verification-competitors.md](verification-competitors.md). No product was bought or run: everything here comes from public pages.
 
 ## INDEX
 1. [Answers in brief](#answers-in-brief) — read this first; each line names its claims
