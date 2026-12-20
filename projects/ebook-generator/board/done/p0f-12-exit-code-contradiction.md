@@ -3,7 +3,7 @@ id: p0f-12-exit-code-contradiction
 title: Fix the claim.sh exit-code contradiction in claim-protocol.md
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -93,3 +93,4 @@ Medium and Low findings are carried by `p0f-15` round 1 (finding 1, the same def
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Code 3 is new, for a condition that had none (`p0f-06`). Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
