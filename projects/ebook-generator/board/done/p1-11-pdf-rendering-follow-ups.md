@@ -3,7 +3,7 @@ id: p1-11-pdf-rendering-follow-ups
 title: Close the Medium and Low gaps left in the PDF rendering research
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -113,3 +113,4 @@ All four findings are in `p1-15-correction-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 11 criteria. Next: independent review by `reviewer-research`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 11 criteria closed; ready for round 1
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
