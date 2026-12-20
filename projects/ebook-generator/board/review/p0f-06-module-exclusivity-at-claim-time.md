@@ -3,7 +3,7 @@ id: p0f-06-module-exclusivity-at-claim-time
 title: Enforce module exclusivity when a card is claimed, not only when it is planned
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:39:48+0530
 branch: card/p0f-06-module-exclusivity-at-claim-time
+review_round: 1
 ---
 
 # p0f-06-module-exclusivity-at-claim-time — Enforce module exclusivity when a card is claimed, not only when it is planned
@@ -76,3 +77,4 @@ branch: card/p0f-06-module-exclusivity-at-claim-time
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Cards in `review/` count as well as `in-progress/`, because a FAIL sends a card back without a new claim. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
