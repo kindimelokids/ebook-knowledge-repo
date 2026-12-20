@@ -3,7 +3,7 @@ id: p0f-13-dry-run-report-stale
 title: Re-run the dry run against the fixed scripts and replace the stale evidence
 phase: 0
 agent: janitor
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Medium and Low findings are carried by `p0f-35-records-and-descriptions-leftover
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The dry run is a script now, so the next difference is one command away. Next: independent review by `reviewer-plan`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
