@@ -99,7 +99,23 @@ Notes: AC3 and AC4 hold, AC1 does not, AC2 in part. 11 calculations walked; 4 of
 
 2 to 6 are Medium or Low. They are fixed here because AC1 and AC2 do not hold without them.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | SKILL.md:89-91, 103-104 | A claim marked just `Calc` can also state a fact that is neither result nor input; no rule covers it | `payments-india` C2.7: "Neither provider's price list shows a fixed amount per payment" reaches the log as CONFIRMED, checked by nobody |
+| 2 | Medium (older text) | reviewer-research.md:106-108 against SKILL.md:69-71, research-verifier.md:43-44 | "Critical by default" keeps severities of its own, also for a changed source and for claims no spec needs | The session files High or nothing, the reviewer calls it Critical |
+| 3 | Medium | SKILL.md:95 | A result takes the verdict of the whole input claim, also if the part it uses holds | One wrong statement in `payments-india` C2.1 makes the supported ₹2.36 in C2.7 count as weak |
+| 4 | Low | SKILL.md:91, 97, 99 | A number of ours that equals a sourced one: estimate or sourced claim? | `ai-cost` C5.6: 29,000 words |
+| 5 | Low | SKILL.md:91 | A number that cancels out is not excluded | `ai-cost` C4.4: "rests on C3.4" would be a false Critical |
+
+Notes: all four criteria hold; the six findings of round 1 are fixed. 12 claims taken through the rules, 8 sums redone. Read without a shell.
+```
+
+All five findings are carried by `p0f-44-rare-board-and-cleanup-cases` (AC7).
 
 ## Handoff log
 

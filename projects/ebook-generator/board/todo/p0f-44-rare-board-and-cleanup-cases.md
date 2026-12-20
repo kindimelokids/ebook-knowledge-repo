@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: reviews of p0f-36, p0f-38, p0f-39 and p0f-41, round 1, 2026-12-20 (Medium and Low findings)
+source: reviews of p0f-36, p0f-38, p0f-39, p0f-41 and p0f-45, 2026-12-20 (Medium and Low findings)
 claimed_by:
 claimed_at:
 branch:
@@ -38,6 +38,7 @@ What these reviews left over. Nearly all need two things to happen in the same m
 - [ ] AC4 — The advice printed for an ungraded card that goes to `blocked/` works as printed, and `claim-protocol.md` names the list of another card under exit code 1.
 - [ ] AC5 — A round hidden by a fence that is closed again is refused, or the limit is described.
 - [ ] AC6 — From `p0f-41`: the steps of `split.sh`, `review-loop.md` §The split and `fix-card.md` say that the reviewer was copied, and to change it in both places of the new card. The `risk-` card has a check. `definition-of-done.md` says whether "first in the table" means the reviewer or the row.
+- [ ] AC7 — From `p0f-45`: the rules for calculations in `research-with-verification` also cover a statement in words, an input of which only a part is used, a number of ours that equals a sourced one, and a number that cancels out. `reviewer-research` takes its severities for the verification card from the table there.
 
 ## Files to load
 
@@ -47,8 +48,9 @@ What these reviews left over. Nearly all need two things to happen in the same m
 | `factory/scripts/claim.sh`, `factory/scripts/release.sh`, `factory/scripts/split.sh`, `factory/scripts/cleanup.sh` | the callers |
 | `factory/standards/claim-protocol.md` | §Exit codes |
 | `factory/standards/review-loop.md`, `factory/standards/definition-of-done.md`, `factory/templates/fix-card.md` | the lines for AC6 |
+| `factory/skills/research-with-verification/SKILL.md`, `factory/agents/reviewer-research.md` | the lines for AC7 |
 | `factory/scripts/tests/board-scripts.sh` | the suite to extend |
-| the cards `p0f-36`, `p0f-38`, `p0f-39`, `p0f-41` | the findings, with their steps |
+| the cards `p0f-36`, `p0f-38`, `p0f-39`, `p0f-41`, `p0f-45` | the findings, with their steps |
 
 ## Out of scope
 
@@ -66,4 +68,4 @@ What these reviews left over. Nearly all need two things to happen in the same m
 
 ## Handoff log
 
-- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-36`, `p0f-38` and `p0f-39`; AC6 added from `p0f-41`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-36`, `p0f-38` and `p0f-39`; AC6 added from `p0f-41`, AC7 from `p0f-45`.
