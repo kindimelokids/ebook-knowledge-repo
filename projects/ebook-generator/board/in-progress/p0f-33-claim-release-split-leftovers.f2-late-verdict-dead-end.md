@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers.f2-late-verdict-dead-end
 title: Fix surviving finding — late-verdict-dead-end
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -116,3 +116,4 @@ Notes: AC1 and AC3 hold; AC2 does not, finding 1 is the same dead end one step l
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
