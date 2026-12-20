@@ -3,16 +3,16 @@ id: p1-15-correction-leftovers
 title: Close the small points left by the reviews of the correction cards
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p1-09 to p1-14, 2026-12-20
 created: 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:18:30+0530
+branch: card/p1-15-correction-leftovers
 ---
 
 # p1-15-correction-leftovers — Close the small points left by the reviews of the correction cards
@@ -88,3 +88,4 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 to p1-14.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
