@@ -68,7 +68,23 @@ What round 2 of `p0f-43` left over. Do it before `p1-07`: it decides which numbe
 | 4 | In the list of `p1-07` and of `reviewer-research` | Read |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | SKILL.md:82-83, 92-97; definition-of-done.md:156-157; reviewer-research.md:84-85 | The new PARTIAL rule conflicts with its neighbours: PARTIAL if a statement holds without the weak number; the weaker verdict if the claim also says something a page shows; and gate and reviewer allow no calculation a stronger verdict than its weakest number. No text says which wins | `ai-cost` C5.4: PARTIAL or UNSOURCED, so no finding or a false Critical. `pdf-rendering` C5.6 and C5.7: either. A session that follows the first rule fails its own gate |
+| 2 | Medium | SKILL.md:85-90 | No row for a definition or standard size | `image-consistency` C7.1 uses A5 = 148 × 210 mm: CONFIRMED, PARTIAL or a false Critical |
+| 3 | Medium | SKILL.md:66-69 | "The tag counts if it stands on the claim" covers the whole claim, even if it is on one sentence | `payments-india` C7.4 tags one sentence; if its sourced part is contradicted, that is filed as Medium or not at all |
+| 4 | Medium | SKILL.md:66-67 against 92-93, 142; spec-writer.md:35; p1-08:38 | No spec may cite a tagged claim, but a tagged calculation can be PARTIAL, and specs may cite every PARTIAL | `ai-cost` C6.6: listed as safe by `p1-08`, forbidden by the skill |
+| 5 | Low | p1-07:107-112 | The log of the card has no line for this change | Nobody can tell why AC5 differs |
+| 6 | Low (looks older) | research-verifier.md:63 | PARTIAL is "High if the gap matters" only here | High findings for them, or none |
+
+Notes: AC3 and AC4 hold, AC1 does not, AC2 in part. 11 calculations walked; 4 of them can end two ways. Read without a shell.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
