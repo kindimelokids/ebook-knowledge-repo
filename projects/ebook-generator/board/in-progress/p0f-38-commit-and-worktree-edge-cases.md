@@ -3,7 +3,7 @@ id: p0f-38-commit-and-worktree-edge-cases
 title: A split touches only its own files; every worktree is found
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -99,3 +99,4 @@ Notes: run at 5b4ec63. AC1 and AC3 hold, AC4 for `release.sh`. AC2 does not (1),
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
