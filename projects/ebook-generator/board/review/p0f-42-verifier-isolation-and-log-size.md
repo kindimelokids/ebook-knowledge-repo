@@ -68,8 +68,28 @@ What round 2 of `p0f-40` left over. To be done before `p1-07` starts: it decides
 | 4 | Changed in all three | Read |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | research-verifier.md:29-31, 43-45; definition-of-done.md:154-155; p1-07:38-39 | 22 of the 308 claims have no URL of their own: calculations, our own tests, or "none" (`ai-cost` C3.3-3.5, C4.1-4.4, C5.1-5.3, C5.5, C5.6, C6.6; `pdf-rendering` C7.1-7.5; `image-consistency` C7.5; `book-design` C4.7; `competitors` C6.6, C11.3). No file says which verdict they get; a dead link has no quote (mostly older) | The verifier of `ai-cost` C5 cannot see the prices in C1; the rows come back UNSOURCED and are filed as false Criticals |
+| 2 | Medium | p1-07:5,53; research-verifier.md:29,58,69 | `p1-07` names `research-verifier` as its agent and role, but that file forbids what the session must do | The session that takes its role from the card may not read the research files or write the log |
+| 3 | Medium | SKILL.md:85-87; research-verifier.md:65 | The verifier reports every URL it opened; the log keeps only the files | A claim confirmed from a page that was not cited goes unseen |
+| 4 | Medium | board/HANDOFF.md:89-95; p1-07:43-65 | Claims that need a real browser are named in HANDOFF only; a verifier has none (older) | `book-design` C5.1 and C5.2 are filed as Critical because their site refuses fetches |
+| 5 | Medium | SKILL.md:85,94; reviewer-research.md:84-85 | The log names verifiers, handoff logs name sessions, and the log does not say which session ran the pass; `C2` exists in six domains | The author runs `p1-07` and the comparison finds nothing |
+| 6 | Low | research-verifier.md:41-42; p1-07:45-46 | Retrieval dates stand in the head of each file, not in the cluster (older) | A changed price is CONTRADICTED instead of PARTIAL |
+| 7 | Low | research-verifier.md:4 | `WebSearch` has no use in the method (older) | A verifier looks for a better source |
+| 8 | Low | p1-08:47,75-79 | A glob again in Files to load, and no line in the log about it | A missing file is not noticed |
+
+Notes: all four criteria hold. 308 claims counted, at most 69 per file. Read without a shell.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Leftovers: carried by `p0f-43-claims-a-verifier-cannot-fetch`.
 
 ## Handoff log
 
