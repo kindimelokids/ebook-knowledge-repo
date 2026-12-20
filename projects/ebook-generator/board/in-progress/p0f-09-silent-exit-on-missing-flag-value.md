@@ -3,15 +3,15 @@ id: p0f-09-silent-exit-on-missing-flag-value
 title: Fail loudly when a script flag is given without its value
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Low
 source: factory review round 1, 2026-12-19 (findings 17)
 created: 2026-12-19
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:39:57+0530
 branch: card/p0f-09-silent-exit-on-missing-flag-value
 ---
 
@@ -66,3 +66,4 @@ branch: card/p0f-09-silent-exit-on-missing-flag-value
 - 2026-12-19 sess-loop-redesign: claimed.
 - 2026-12-19 sess-loop-redesign: released to blocked/. waiting on production credentials that do not exist yet
 - 2026-12-19 sess-loop-redesign: UNBLOCKED by sess-loop-redesign. test complete; credentials question was hypothetical
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
