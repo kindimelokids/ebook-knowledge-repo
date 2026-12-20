@@ -9,7 +9,7 @@
 | 2 | [book-design.md](book-design.md) | You are templating a book, setting words per page, or choosing a page size or export | C1–C9 | 173 |
 | 3 | [pdf-rendering.md](pdf-rendering.md) | You are choosing how to make the PDF, sizing server work, counting pages, or pricing a render | C1–C9 | 202 |
 | 4 | [image-consistency.md](image-consistency.md) | You are choosing an image model, keeping a book's pictures in one style, or handling uploads | C1–C7 | 144 |
-| 5 | [ai-cost.md](ai-cost.md) | You are costing a book, choosing a text model, or testing the ₹20 target | C1–C7 | 160 |
+| 5 | [ai-cost.md](ai-cost.md) | You are costing a book, choosing a text model, or testing the ₹20 target | C1–C7 | 184 |
 | 6 | [payments-india.md](payments-india.md) | You are choosing a payment provider, pricing tiers or credits, or writing the refund policy | C1–C8 | 163 |
 
 ## Cluster map

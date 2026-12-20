@@ -33,20 +33,20 @@ verifies the file**, and before any spec quotes the rupee ranges, saves doing bo
 
 ## Acceptance criteria
 
-- [ ] AC1 — C6.1 and brief row 5 say that Google's 24 hours is a target and that a job
+- [x] AC1 — C6.1 and brief row 5 say that Google's 24 hours is a target and that a job
       expires after 48 hours, checked on https://aistudio.google.com/docs/batch-api.md.
-- [ ] AC2 — The brief's ₹ ranges name the models they cover. C5 adds Fable 5.2, GPT-6.3 Astra
+- [x] AC2 — The brief's ₹ ranges name the models they cover. C5 adds Fable 5.2, GPT-6.3 Astra
       and Gemini Carbon, or says they are left out.
-- [ ] AC3 — Every figure that rests on C3.3 carries `UNVERIFIED` where it appears: brief
+- [x] AC3 — Every figure that rests on C3.3 carries `UNVERIFIED` where it appears: brief
       rows 3 and 4, C4.2, C4.3 and C6.6. 5.46 characters a word is covered too.
-- [ ] AC4 — C2.4 also cites Recraft's `appendix.md` and gives the $0.005 style charge. C2.5
+- [x] AC4 — C2.4 also cites Recraft's `appendix.md` and gives the $0.005 style charge. C2.5
       also cites OpenAI's `models/gpt-image-2.md`.
-- [ ] AC5 — C5.6 separates costs that grow with words from costs fixed per chapter.
-- [ ] AC6 — C5.2 gives the right figure for GPT-6.2 Sol, and C6.6 states the 5-minute
+- [x] AC5 — C5.6 separates costs that grow with words from costs fixed per chapter.
+- [x] AC6 — C5.2 gives the right figure for GPT-6.2 Sol, and C6.6 states the 5-minute
       price and that every later chapter reuses the cache.
-- [ ] AC7 — The C3.3 sample can be repeated from the file, or is replaced by a real chapter.
-- [ ] AC8 — Google links use the address they now redirect to.
-- [ ] AC9 — Brief row 2's image price range is checked against Recraft's full price table,
+- [x] AC7 — The C3.3 sample can be repeated from the file, or is replaced by a real chapter.
+- [x] AC8 — Google links use the address they now redirect to.
+- [x] AC9 — Brief row 2's image price range is checked against Recraft's full price table,
       which lists V4.1 Flash V2 at $0.007 (found by the author, not the reviewer).
 
 ## Files to load
@@ -62,9 +62,23 @@ verifies the file**, and before any spec quotes the rupee ranges, saves doing bo
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C6.1 and brief row 5 say Google's 24 hours is a target and that a job expires after 48 | Read the batch page: target turnaround, and `JOB_STATE_EXPIRED` after more than 48 hours |
+| 2 | Brief ranges name their lowest and highest models; C5.2 and C5.3 now cover every text model in C1 (Hydrogen, Carbon, Astra and Fable 5.2 added); C5.4 adds Nano Banana Pro | Recomputed all 13 models by script |
+| 3 | C3.4, C4.2, C4.3, C5.1 to C5.3, C5.6 and C6.6 and brief rows 3 and 4 each carry `UNVERIFIED`; C3.3 says 5.46 is from our one sample | Read every figure that uses 5.46 or 1.19 |
+| 4 | C2.4 cites `appendix.md` and gives the $0.005 charge; C2.5 cites `models/gpt-image-2.md` | Read the three pages |
+| 5 | C5.6 separates word-driven from per-chapter costs: ₹3.8 and ₹107.7 for 36,500 words in 10 chapters | Recomputed; matches the reviewer's figures |
+| 6 | C5.2 gives ₹28.1 for GPT-6.2 Sol; C6.6 names the 5-minute price, the reuse assumption and the 1-hour figure | Recomputed: 28.148; $0.0068 and $0.0098 |
+| 7 | The full sample paragraph, the JSON layout and a results table are in the file. The old text said "50-word" paragraph; it has 56 words | Rebuilt the sample from the file's text alone: same words, 5.43 to 5.48 characters a word, +13/19/26% and +30/42/56% |
+| 8 | All 10 Google links use aistudio.google.com | Every link in the file returned 200 |
+| 9 | Brief row 2 starts at $0.007, Recraft V4.1 Flash V2, with the price added to C2.4 | Read Recraft's full price table |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -74,3 +88,4 @@ verifies the file**, and before any spec quotes the rupee ranges, saves doing bo
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of p1-05.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 9 criteria. Next: independent review by `reviewer-research`.
