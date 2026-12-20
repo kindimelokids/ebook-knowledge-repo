@@ -1,6 +1,6 @@
 # Research — Keeping image style consistent across a book
 
-> Cards `p1-04`, `p1-12` and `p1-15`. Sources retrieved **2026-12-19**; those behind the later corrections
+> Cards `p1-04`, `p1-12`, `p1-15` and `p1-21` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No image was
 > generated and no account was opened: everything here is what providers and papers say, not what
 > we saw, except C7.5, which is our own laptop test. Prices change often.
@@ -70,7 +70,7 @@ but does not say whether it works for images, so this is listed as open.
 | C3.2 | Google's guide gives the same idea: include earlier generated images in later prompts to keep a character consistent | https://aistudio.google.com/docs/image-generation.md | Vendor | High |
 | C3.3 | **Fixed wording.** Black Forest Labs' comic example generates each panel separately and repeats the full character description every time. It also sets exact colours by hex code | https://docs.bfl.ai/guides/prompting_guide_flux2.md | Vendor | High |
 | C3.4 | **Training a small model.** Ideogram trains one on 15 to 100 of your images for $40, usually in a few hours; this trains an Ideogram 3 model through its older v1 API. Black Forest Labs publishes a guide to training a style LoRA on FLUX 3 Image Klein. The DreamBooth paper on subject training uses "just a few" images | https://developer.ideogram.ai/v1/tutorials/custom-model-training.md · https://docs.bfl.ai/llms.txt · https://arxiv.org/abs/2208.12242 | Vendor / Paper | High |
-| C3.5 | **Sharing inside the model.** StyleAligned and ConsiStory keep a style or subject across a set without training, by sharing the model's internal attention. IP-Adapter adds an image prompt to an existing model. All three work inside the model, so they need access to it | https://arxiv.org/abs/2312.02133 · https://arxiv.org/abs/2402.03286 · https://arxiv.org/abs/2308.06721 | Paper | Medium |
+| C3.5 | **Sharing inside the model.** StyleAligned and ConsiStory keep a style or subject across a set by sharing the model's internal attention or activations; ConsiStory says it needs no training. IP-Adapter adds an image prompt to an existing model. All three work inside the model. That they therefore need access to it, which a hosted model may not give, is our own reading and on none of these pages | https://arxiv.org/abs/2312.02133 · https://arxiv.org/abs/2402.03286 · https://arxiv.org/abs/2308.06721 | Paper | Medium |
 | C3.6 | OpenAI lists consistency as a known limitation: the model "may occasionally struggle to maintain visual consistency for recurring characters or brand elements across multiple generations" | https://developers.openai.com/api/docs/guides/image-generation.md | Vendor | High |
 
 No source read measures how far a style drifts over a set of 50 or more images.

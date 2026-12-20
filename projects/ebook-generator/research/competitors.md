@@ -1,6 +1,6 @@
 # Research — Competitor AI ebook generators
 
-> Cards `p1-01`, `p1-09` and `p1-15`. Sources retrieved **2026-12-19**, and re-read on **2026-12-20** for
+> Cards `p1-01`, `p1-09`, `p1-15` and `p1-18` (2026-12-21). Sources retrieved **2026-12-19**, and re-read on **2026-12-20** for
 > the corrections in `p1-09` and `p1-15`. Not yet independently verified (that is `p1-07`). No product was bought or run: everything here comes from public pages.
 
 ## INDEX
@@ -20,9 +20,9 @@
 | Question | Answer | Claims |
 |---|---|---|
 | 1. What does each tool do? | Nine generators compared. Most take a topic or brief and export PDF, EPUB and DOCX | C1, C2, C10, C7, C8 |
-| 2. Does anyone guarantee a page count? | One does in part: MakePDFBook sells by page count, works out the words from the pages, text size and paper size, and corrects or refunds a book below 90% of the pages ordered. KDP Builder also lets the user choose a page count for workbooks and children's books, with no promise seen. Others sell length bands or page presets | C3 |
+| 2. Does anyone guarantee a page count? | One does in part: MakePDFBook lets the buyer order a page count, works out the words from the pages, text size and paper size, and corrects or, failing that, refunds a book below 90% of the pages ordered, if told within 7 days. KDP Builder also lets the user choose a page count for workbooks and children's books, with no promise seen. Others sell length bands or page presets | C3 |
 | 3. Per-book image consistency? | Yes, for children's and visual books, by painting pages from a character or reference sheet. For non-fiction, no page read makes that promise. AIWriteBook has an illustrated non-fiction option where the user picks an art style and the studio plans every page in a storyboard, but the source does not say how, or whether, its pictures are kept consistent | C4 |
-| 4. Who targets India? | MakePDFBook: 9 languages, ₹139 to ₹899 per book in black and white, and ₹99 to ₹199 more for colour | C5 |
+| 4. Who targets India? | MakePDFBook: 9 languages, ₹139 to ₹899 per AI-written book in black and white, and ₹99 to ₹199 more for colour | C5 |
 | 5. What do users complain about? | Formatting slips, generic text, invented facts, wrong-language passages, and a language check that stopped one buyer using the tool | C9 |
 | 6. Which KICKOFF §6 features does nobody offer? | No single feature is proven unique. Several were not found on the pages read | C6, C11 |
 
@@ -88,8 +88,8 @@ Adds what C1 and C2 leave out, one tool per row.
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C3.1 | MakePDFBook lets the buyer choose 30 to 300 pages and prices the order from that choice | https://makepdfbook.com/english | Vendor | High |
-| C3.2 | MakePDFBook corrects or refunds an order whose book has fewer than 90% of the pages ordered. It also calls its page counts approximate | https://makepdfbook.com/refund · https://makepdfbook.com/ | Vendor | High |
+| C3.1 | MakePDFBook lets the buyer choose 30 to 300 pages. The price does not follow the page count alone: it follows the words written, which depend on the pages, text size and paper size chosen | https://makepdfbook.com/english | Vendor | High |
+| C3.2 | MakePDFBook corrects or refunds an order whose book has fewer than 90% of the pages ordered, if the buyer writes within 7 days of the order. Where possible it first rebuilds or extends the book, and it refunds only if it cannot. It also calls its page counts approximate | https://makepdfbook.com/refund · https://makepdfbook.com/ | Vendor | High |
 | C3.3 | Scrivibe offers four length bands (50–100, 100–200, 200–300 and 300+ pages), not an exact count | https://www.scrivibe.com/ | Seen | High |
 | C3.4 | InkStantAI sells "up to" 50, 150, 300 or 500 pages | https://inkstantai.com/en | Vendor | High |
 | C3.5 | KDP Builder lets the user choose a page count for workbooks and for children's books, and guides the latter to 24–32 pages for picture books or 48–64 for early readers. Inkfluence picture books are set to 10 to 16 pages, 14 by default | https://kdpbuilder.com/ai-workbook-creator · https://kdpbuilder.com/ai-childrens-book-creator · https://www.inkfluenceai.com/ai-childrens-book-generator | Vendor | High |
@@ -118,7 +118,7 @@ C4.1, C4.2, C4.4 and C4.6 are about children's or illustrated story books.
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
 | C5.1 | MakePDFBook prices only in rupees, per book, with no subscription. It is operated by a seller named Backyard Enterprises | https://makepdfbook.com/ · https://makepdfbook.com/terms | Vendor | High |
-| C5.2 | Its listed prices run from ₹139 (3,000 words, about 33 A5 pages) through ₹349 (10,000 words, about 103 A5 pages) to ₹899 (30,000 words, about 300 A5 pages) | https://makepdfbook.com/ | Vendor | High |
+| C5.2 | Its listed prices for a book written by its AI run from ₹139 (3,000 words, about 33 A5 pages) through ₹349 (10,000 words, about 103 A5 pages) to ₹899 (30,000 words, about 300 A5 pages). These page counts are for 9.5 pt text. Its lowest listed price is for another service, Scan to Book, which types out photographed pages: ₹49 plus ₹3 per page, so ₹124 for 25 pages | https://makepdfbook.com/ | Vendor | High |
 | C5.3 | Its formula is ₹49 plus ₹30 per 1,000 words, and ₹25 per 1,000 beyond 20,000 words | https://makepdfbook.com/ | Vendor | High |
 | C5.4 | It writes in Tamil, Hindi, Telugu, English, Marathi, Kannada, Malayalam, Bengali and Urdu. Malayalam and Kannada books cost more per page | https://makepdfbook.com/english | Vendor | High |
 | C5.5 | Its terms describe AI-written text and an AI-made front cover image. They do not mention images inside the book, but its order form offers them (C11.4) | https://makepdfbook.com/terms | Vendor | Medium |
@@ -144,7 +144,7 @@ C4.1, C4.2, C4.4 and C4.6 are about children's or illustrated story books.
 | C11.1 | Boxes at the end of each chapter can be asked for: Scrivibe's example layout requests include an "Action Checklist" and an "Exercise of the Day" there. MakePDFBook's standard and colour books both include tip boxes, with no position stated. Inkfluence's page shows a sample ebook whose introduction promises "practical tips you can apply straight away" in each chapter; that is the sample's text, not a listed feature. No page read offers "tips after each chapter" as a named option | https://www.scrivibe.com/ · https://makepdfbook.com/start?lang=en · https://www.inkfluenceai.com/workbook-generator | Seen | Medium |
 | C11.2 | Back covers exist: MakePDFBook designs one with up to two sections, or takes an upload, at no charge; KDP Builder's children's books get a full-wrap cover with a back-cover blurb; Inkfluence's cover designer has a back-cover blurb | https://makepdfbook.com/start?lang=en · https://kdpbuilder.com/ai-childrens-book-creator · https://www.inkfluenceai.com/ai-childrens-book-generator | Seen / Vendor | High |
 | C11.3 | `UNVERIFIED` — Downloading older versions of a finished book was not found on any page cited here. Near matches: Automateed's editor lets users "compare revisions" and keep one (https://www.automateed.com/), and MakePDFBook keeps a finished book for 6 months (C2.6). Verify by signing up and regenerating one book | none | — | Low |
-| C11.4 | Pictures inside the book exist: MakePDFBook offers up to 10 AI images at ₹5 each, placed automatically or described by the buyer, and up to 10 of the buyer's own photos free. AIWriteBook charges 15 credits for one AI illustration for a chapter | https://makepdfbook.com/start?lang=en · https://aiwritebook.com/pricing | Seen / Vendor | High |
+| C11.4 | Pictures inside the book exist: MakePDFBook offers AI images at ₹5 each, placed automatically or described by the buyer, and up to 10 of the buyer's own photos free. Its form asks how many AI images are wanted and states no limit for them. AIWriteBook charges 15 credits for one AI illustration for a chapter | https://makepdfbook.com/start?lang=en · https://aiwritebook.com/pricing | Seen / Vendor | High |
 | C11.5 | Front covers and contents pages are common: MakePDFBook's PDF has both, AIWriteBook builds a wrap cover and works out the table of contents, and Designrr's plans include a contents generator | https://makepdfbook.com/ · https://aiwritebook.com/en/ · https://designrr.io/pricing/ | Vendor | High |
 | C11.6 | Progress is shown during generation: MakePDFBook has a live progress page and emails the link; Inkfluence shows thumbnails as pages finish; Scrivibe saves each chapter as it completes, so an interrupted book keeps its finished chapters | https://makepdfbook.com/delivery · https://www.inkfluenceai.com/ai-childrens-book-generator · https://www.scrivibe.com/docs | Vendor | High |
 | C11.7 | Automatic checks of the print file exist: AIWriteBook's preflight check lists anything a store would reject, and KDP Builder checks spine width, bleed, trim and safe zones. Checking content: Automateed's editor offers character and factual consistency checks, and tells users to check every factual claim themselves | https://aiwritebook.com/en/ · https://kdpbuilder.com/pricing · https://www.automateed.com/ | Vendor | High |
@@ -189,7 +189,7 @@ C4.1, C4.2, C4.4 and C4.6 are about children's or illustrated story books.
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C8.1 | InkStantAI charges once per book: $4.99, $9.99, $14.99 or $19.99 for up to 50, 150, 300 or 500 pages | https://inkstantai.com/en | Vendor | High |
+| C8.1 | InkStantAI sells a single book for one payment: $4.99, $9.99, $14.99 or $19.99 for up to 50, 150, 300 or 500 pages. It also offers monthly plans, for people who publish every month | https://inkstantai.com/en | Vendor | High |
 | C8.2 | Scrivibe sells token packs at $9, $29 and $49, and equates the $9 pack with about one complete book | https://www.scrivibe.com/buy-tokens | Vendor | High |
 | C8.3 | KDP Builder estimates an illustrated children's book at about 250 to 350 credits, from about $15 | https://kdpbuilder.com/ai-childrens-book-creator | Vendor | High |
 

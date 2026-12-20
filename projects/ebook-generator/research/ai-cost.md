@@ -1,6 +1,6 @@
 # Research — AI cost per book
 
-> Cards `p1-05`, `p1-13`, `p1-15`, `p1-16` and `p1-17`. Sources retrieved **2026-12-19**; those behind the later corrections
+> Cards `p1-05`, `p1-13`, `p1-15`, `p1-16`, `p1-17` and `p1-22` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). **Nothing here is a measured cost.** No AI model was called. Every
 > rupee figure is arithmetic from list prices and the assumptions in C3. The measured cost
 > model is Phase 4's job.
@@ -51,7 +51,7 @@ Standard pay-as-you-go API prices per MTok, in US dollars.
 | C1.3 | Google: Gemini 3.1 Flash-Lite $0.25 / $1.50; 3.5 Flash-Lite $0.30 / $2.50; Gemini 4 Hydrogen $1.50 / $7.50; Neon $3 / $15; Carbon $4 / $20 | https://aistudio.google.com/docs/pricing.md | Vendor | High |
 | C1.4 | **A dated price rise.** Gemini 3.8 Flash is $0.75 / $3.75 until 31 December 2026, then $1.50 / $7.50 | https://aistudio.google.com/docs/pricing.md | Vendor | High |
 | C1.5 | All three charge thinking (reasoning) tokens as output tokens. Claude charges for them even when they are hidden from the reply | https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md · https://developers.openai.com/api/docs/guides/reasoning.md · https://aistudio.google.com/docs/pricing.md | Vendor | High |
-| C1.6 | Google has a free tier for some models, but its batch table says free-tier data is used to improve its products. Paid-tier data is not | https://aistudio.google.com/docs/pricing.md | Vendor | High |
+| C1.6 | Google has a free tier for some models, but its batch table says free-tier data is used to improve its products. Standard, Batch, Flex and Priority data on the paid tier is not. One paid tier is the exception: in the Contributor tier, which is by invitation only and takes 50% off the Standard token rates, Google may use prompts and responses to improve its products | https://aistudio.google.com/docs/pricing.md | Vendor | High |
 
 ## C2 — Image prices
 
@@ -119,7 +119,7 @@ instructions each time, and writes a 500-token report on each of 10 chapters. No
 | C4.1 | The code layer (counts, required sections, quiz answers, disclaimers) calls no AI model, so it adds no token cost | KICKOFF §3 | Calc | High |
 | C4.2 | `UNVERIFIED` — One judge pass over a 10,000-word book, GPT-6 Luna: (16,244 + 10,000) × $0.10 + 5,000 × $0.50, per MTok = $0.0051 = **₹0.5** | C1.2, C3.4, C7.1 | Calc | Low |
 | C4.3 | `UNVERIFIED` — The same on Claude Sonnet 5.5: (24,133 + 10,000) × $2 + 5,000 × $10 = $0.118 = **₹10.9**. On Claude Opus 5.5: $0.237 = **₹21.8**. On Claude Fable 5.2, the dearest here: $0.473 = **₹43.7** | C1.1, C3.4, C7.1 | Calc | Low |
-| C4.4 | Each chapter that fails adds one more writing pass and one more judge pass for that chapter. In the worked book, one failed chapter in ten adds about a tenth to the text cost | C5 setup | Calc | Medium |
+| C4.4 | `UNVERIFIED` — Our own assumption, with no source: each chapter that fails costs one more writing pass and one more judge pass for that chapter. Only if that holds does one failed chapter in ten add about a tenth to the text cost of the worked book. A retry that also sends the failed text or the judge's report costs more | C5 setup | Calc | Low |
 
 ## C5 — A worked 100-page book
 
@@ -171,7 +171,7 @@ load for us, so it was not compared. A card's own rate and fees would come on to
 | What does one real book cost? | C5 is arithmetic on assumptions | In Phase 4, generate 3 books per tier and add up the `usage` figures in every reply |
 | How many thinking tokens does a chapter use? | No price page can say (C3.5) | Write 5 chapters per candidate model at its lowest and default effort; read the output tokens |
 | How large is the JSON share? | C3.3 is a made-up sample | Count tokens for one real chapter in the final book format with each provider's own counter |
-| How often does a chapter fail the judge? | Nothing to base it on (C4.4) | Run the judge on 30 generated chapters |
+| How often does a chapter fail the judge? | Nothing to base it on; what a retry costs is an assumption too (C4.4) | Run the judge on 30 generated chapters |
 | Which model writes well enough for each tier? | Price says nothing about quality | Have people score the same chapter from 4 or 5 models blind |
 | What does a GPT-Image-2.6 picture cost? | Only a token price (C2.5) | Make one at each quality and read `usage` |
 | What tax and card fees apply to these bills in India? | Not researched; `p1-06` covers payments we receive, not bills we pay | Ask an accountant; read the first real invoice |

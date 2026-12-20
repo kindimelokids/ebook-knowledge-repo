@@ -1,6 +1,6 @@
 # Research — Ebook interior and cover design conventions
 
-> Cards `p1-02`, `p1-10` and `p1-15`. Sources retrieved **2026-12-19**; those behind the later corrections
+> Cards `p1-02`, `p1-10`, `p1-15` and `p1-19` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No book was bought: preview pages were viewed on the sellers' own sites.
 
 ## INDEX
@@ -21,7 +21,7 @@
 |---|---|---|
 | 1. Workbook norms? | Letter size (8.5×11 in) in North America, A4 elsewhere; inner margin at least 0.75 in for glued workbooks and 0.5 in for wire-bound, from one printer. Type size: 14–24 pt for children, from one guide; no figure for adult workbooks was found (10–12 pt is general advice for print, C2.5). `UNVERIFIED`: two searches found no image-to-text ratio or words-per-page figure for visual workbooks (C4.7) | C4 |
 | 2. Repeating case layout? | The same headings in the same order for every condition, often one condition per page or per two-page spread. The seven-part order in KICKOFF §3 matches Digitotal's sales page, but not the pages seen: they have no "Investigations" heading, and tests sit under "Advice" (C9.3) | C3, C9 |
-| 3. Front and back matter? | Half title, title, copyright, dedication, contents, then text; then appendix, notes, glossary, references, index, author bio. One guide lists a disclaimer as optional on the copyright page; the one case book seen repeats a short one on every case page seen (C5.5, C5.6) | C5 |
+| 3. Front and back matter? | Half title, title, copyright, dedication, contents, then foreword, preface and introduction if the book has them, then text; then appendix, notes, glossary, references, index, author bio. One guide lists a disclaimer as optional on the copyright page; the one case book seen repeats a short one on every case page seen (C5.5, C5.6) | C5 |
 | 4. Words per page? | The sources disagree. Averages: 200 to 260 at 5×8 in and 250 to 390 at 6×9 in. One formatter's own finished books commonly range from 170 to 335 at 5×8 and 250 to 440 at 6×9. One Indian AI book seller's table works out at about 100 on A5 and 150 on A4, without saying what those pages contain | C1 |
 | 5. Format constraints? | Print: exact page size, embedded fonts, 300 DPI, an inner margin that grows with page count. EPUB: the reader controls type size, so a fixed page count does not carry over | C6, C7 |
 | 6. What do the two sites' pages do? | ZebraLearn mixes short text with annotated screenshots and diagrams. Digitotal puts one full case on one page with icons and a photo | C8, C9 |
@@ -66,7 +66,7 @@ why its figures are so much lower.
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
 | C3.1 | *Medicine at a Glance* presents every topic as a double-page spread, with diagrams supported by short text | https://www.wiley-vch.de/en/areas-interest/medicine-health-care/medicine-at-a-glance-978-1-119-43051-3 | Vendor | High |
-| C3.2 | *Rapid Medicine* covers 200+ conditions from A to Z. In its online excerpt each condition opens with a one-sentence definition, then repeats capitalised headings such as AETIOLOGY and EXAMINATION | https://www.perlego.com/book/1014294/rapid-medicine-pdf | Seen | Medium |
+| C3.2 | *Rapid Medicine* covers 200+ conditions from A to Z. In its online excerpt, which shows four of them, each condition opens with a definition of one or two sentences, then repeats capitalised headings such as AETIOLOGY and EXAMINATION | https://www.perlego.com/book/1014294/rapid-medicine-pdf | Seen | Medium |
 | C3.3 | Digitotal's OPD ebook lists seven parts for every case: patient complaints, most probable diagnosis, investigations, prescription with dosage, patient advice, follow-up timing, possible complications | https://www.digitotal.store/ | Vendor | High |
 | C3.4 | *Medicine at a Glance: Core Cases* does not keep question and answer together: each chapter's cases and questions come first and its answers follow | https://www.wiley-vch.de/en/areas-interest/medicine-health-care/medicine-at-a-glance-978-1-119-43051-3 | Seen | High |
 
@@ -89,8 +89,8 @@ Two units of repetition were found: a two-page spread per topic (C3.1) and one p
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
-| C5.1 | Front matter in the Chicago Manual of Style order, as given by a Pressbooks guide: half title, series title or frontispiece, title page, copyright page, dedication, epigraph, contents, illustrations | https://open.maricopa.edu/modpressguide/chapter/what-is-in-a-book/ | Guide | High |
-| C5.2 | Back matter in the same guide: acknowledgements, appendix, chronology, abbreviations, notes, glossary, bibliography, illustration credits, index | https://open.maricopa.edu/modpressguide/chapter/what-is-in-a-book/ | Guide | High |
+| C5.1 | Front matter in the Chicago Manual of Style order, as given by a Pressbooks guide: half title, series title or frontispiece (or a blank page), title page, copyright page, dedication, epigraph, contents, illustrations, tables, foreword, preface, acknowledgements (if not part of the preface), introduction (if not part of the text), abbreviations and chronology (each if not in the back matter) | https://open.maricopa.edu/modpressguide/chapter/what-is-in-a-book/ | Guide | High |
+| C5.2 | Back matter in the same guide: acknowledgements (if not in the front matter), appendixes, chronology and abbreviations (each if not in the front matter), notes, glossary, bibliography or references, contributors, illustration credits (if not in captions or elsewhere), index | https://open.maricopa.edu/modpressguide/chapter/what-is-in-a-book/ | Guide | High |
 | C5.3 | Amazon KDP's page: half title, title page, dedication and contents fall on right-hand pages, the copyright page on the first left-hand page after the title page. Half title, title, copyright and contents pages carry no page numbers | https://kdp.amazon.com/en_US/help/topic/GDDYZG2C7RVF5N9J | Guide | High |
 | C5.4 | Same page: chapter one starts on a right-hand page and later chapters on the next available page. Back matter lists references, author bio and index | https://kdp.amazon.com/en_US/help/topic/GDDYZG2C7RVF5N9J | Guide | High |
 | C5.5 | A disclaimer is listed as an optional item **on the copyright page** by Kindlepreneur; Reedsy gives disclaimer wordings as part of that page | https://kindlepreneur.com/book-copyright-page-examples-ebook/ · https://reedsy.com/blog/guide/parts-of-a-book/copyright-page | Guide | High |
@@ -107,7 +107,7 @@ Legal wording and Indian rules for medical or financial disclaimers were not res
 | C6.2 | KDP minimum inner margin by page count: 24–150 pages 0.375 in; 151–300 0.5; 301–500 0.625; 501–700 0.75; 701–828 0.875. Outer margins 0.25 in, or 0.375 in with bleed | https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6 | Rule | High |
 | C6.3 | If one page has art to the edge, the whole KDP file must be set up with bleed: 0.125 in wider and 0.25 in higher than the trim size | https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6 | Rule | High |
 | C6.4 | KDP files: fonts embedded, images at least 300 DPI, text at least 7 pt, transparency flattened, PDF/X preferred (PDF/X-1a first). On spine text KDP disagrees with itself: "at least 79 pages" on the manuscript page, "more than 79 pages" in the submission guidelines, and both wordings on the cover page. Its Cover Creator and Cover Studio need 80 | https://kdp.amazon.com/en_US/help/topic/G202145060 · https://kdp.amazon.com/en_US/help/topic/G201857950 · https://kdp.amazon.com/en_US/help/topic/G201953020 | Rule | High |
-| C6.5 | IngramSpark: 0.5 in margins recommended on all sides, 0.125 in bleed on the three outer edges only, 300 ppi, CMYK with no spot colours or ICC profiles, and a barcode page added at the end | https://www.ingramspark.com/blog/file-requirements-for-print-books | Rule | High |
+| C6.5 | IngramSpark: 0.5 in margins recommended on all sides, 300 ppi, no spot colours or ICC profiles, and a barcode page added at the end. Bleed on interior pages is 0.125 in on the three outer edges only. **Covers need 0.125 in on all four sides**, or a 0.625 in wrap for case laminate hardcovers, and CMYK colour, which the page asks for on covers only | https://www.ingramspark.com/blog/file-requirements-for-print-books | Rule | High |
 | C6.6 | Pothi.com (India) lists 5×7, 5×8, 5.5×8.5, 6×9, 7×9 and 8×11 in, plus 5.83×8.26 in (A5) and 8.27×11.69 in (A4). It asks for a 0.6 in margin, or 0.5 in plus a 0.25 in gutter, embedded fonts, and greyscale or CMYK colour | https://pothi.com/print-book-interior-specification | Rule | High |
 | C6.7 | A print cover is one PDF holding back cover, spine and front cover together, and the spine width depends on the page count | https://kdp.amazon.com/en_US/help/topic/G201953020 | Rule | High |
 
@@ -116,8 +116,8 @@ Legal wording and Indian rules for medical or financial disclaimers were not res
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
 | C7.1 | EPUB publications reflow to fit the screen by default. Fixed layouts are possible as a separate, declared mode | https://www.w3.org/TR/epub-33/ | Rule | High |
-| C7.2 | Kindle reflowable books must leave body text at the default size and line height, with no imposed colour or black or white background | https://kdp.amazon.com/en_US/help/topic/GH4DRT75GWWAGBTU | Rule | High |
-| C7.3 | Amazon asks for text and tables as HTML, not as images, and for image descriptions (alt text) on every image | https://kdp.amazon.com/en_US/help/topic/G75V4YX5X8GRGXWV · https://kdp.amazon.com/en_US/help/topic/GZ8BAXASXKB5JVML | Rule | High |
+| C7.2 | Kindle reflowable books must leave body text at the default size and line height, with no black or white background and no imposed font colour throughout the book. A font colour is allowed in some sections, if it is neither too light nor too dark | https://kdp.amazon.com/en_US/help/topic/GH4DRT75GWWAGBTU | Rule | High |
+| C7.3 | Amazon asks for text and tables as HTML, not as images, and for image descriptions (alt text) on images that carry content. Decorative images should have an empty alt text or `role="presentation"`, so that screen readers skip them | https://kdp.amazon.com/en_US/help/topic/G75V4YX5X8GRGXWV · https://kdp.amazon.com/en_US/help/topic/GZ8BAXASXKB5JVML | Rule | High |
 | C7.4 | Amazon advises keeping tables under 100 rows and 10 columns, and says they should not hold whole paragraphs or large pictures | https://kdp.amazon.com/en_US/help/topic/GZ8BAXASXKB5JVML | Rule | High |
 
 ## C8 — ZebraLearn preview pages, as seen
