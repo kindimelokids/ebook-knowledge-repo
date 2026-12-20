@@ -3,7 +3,7 @@ id: p0f-30-links-break-inside-worktrees
 title: Agents, skills and the knowledge repo resolve inside a card's worktree
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: both
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:55:43+0530
 branch: card/p0f-30-links-break-inside-worktrees
 created: 2026-12-20
-review_round: 1
+review_round: 2
 ---
 
 # p0f-30 — Agents, skills and the knowledge repo resolve inside a card's worktree
@@ -98,3 +98,4 @@ Notes: the suite misses both; it checks only that paths exist.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed both High findings. The card now also changes `ebook-app/CLAUDE.md`, which named the old path (branch `card/p0f-30-links-break-inside-worktrees`). Next: round 2, a fresh `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). all criteria closed
