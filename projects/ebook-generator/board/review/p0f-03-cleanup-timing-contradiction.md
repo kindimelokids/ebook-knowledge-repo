@@ -3,7 +3,7 @@ id: p0f-03-cleanup-timing-contradiction
 title: Settle when cleanup runs relative to done/
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:47:16+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-03-cleanup-timing-contradiction — Settle when cleanup runs relative to done/
@@ -77,3 +78,4 @@ Four documents disagree. `definition-of-done.md` makes "branch merged and delete
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Whether a split code card merges its branch is still `p0f-26`. Next: independent review by `reviewer-plan`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
