@@ -79,7 +79,24 @@ branch: card/p1-12-image-consistency-follow-ups
 | 8 | C2.1 gives the Imagen shutdown (17 August 2026) and the replacement's own shutdown and successor | Read Google's deprecations and Imagen pages |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | image-consistency.md:84 (C4.3), repeated at :26 (brief row 4) | C4.3 says "Google shows image limits only inside its own console". The page it cites has a "Gemini Nano Banana 3 rate limits" table: Tier 1 is 100 requests a minute and 1,000 a day, Tier 2 is 1,000 and 15,000, Tier 3 is 5,000 and unlimited, Free is "Not supported". Only an images-per-minute figure is missing. Brief row 4 leaves these out. | A spec author is told Google publishes no limits, sizes the image queue on a false premise, and misses the 1,000-a-day cap on Tier 1, about five 200-image books a day. |
+| 2 | Medium | image-consistency.md:53 (C2.1) | Gives 15 March 2027 as a firm shutdown date. The cited page says its dates are "the earliest possible dates". | A migration plan treats the date as fixed. |
+| 3 | Medium | image-consistency.md:85 (C4.4) | Says no discount was seen for Black Forest Labs. Its pricing page, cited in C6.4, offers Enterprise "Custom pricing, volume discounts". | Someone costing many books does not ask for an enterprise quote. |
+| 4 | Low | image-consistency.md:122 (C7.5) | Says Chrome put JPEGs in "unchanged"; pdf-rendering C7.4 says only that each stayed a JPEG at its full pixels, and the file grew by about their size. | None identified. |
+
+Notes: all 8 criteria are met; finding 1 is in a claim the card changed but is not what a criterion
+asked for. Structure passes. Every page opened, but through a tool that returns short quotes.
+```
+
+Findings 2 to 4 are in `p1-15-correction-leftovers`.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
