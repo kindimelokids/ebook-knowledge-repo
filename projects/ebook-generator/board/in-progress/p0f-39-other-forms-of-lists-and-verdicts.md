@@ -3,15 +3,15 @@ id: p0f-39-other-forms-of-lists-and-verdicts
 title: Lists and verdicts in forms the scripts do not know
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-33 round 2, 2026-12-20 (findings 3 to 6)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:41:45+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -63,3 +63,4 @@ What the round 2 review of `p0f-33` left over.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
