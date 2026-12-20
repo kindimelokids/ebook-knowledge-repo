@@ -3,7 +3,7 @@ id: p0f-40-load-lists-and-both-kind-cards
 title: Load lists that miss a file, and cards of two kinds
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -99,3 +99,4 @@ Notes: AC1, AC3 and AC4 hold. AC2 does not (1, 2, and 3 in part). Read without a
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: two High
