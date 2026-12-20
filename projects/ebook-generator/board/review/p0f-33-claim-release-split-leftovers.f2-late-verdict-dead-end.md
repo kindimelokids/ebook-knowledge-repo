@@ -120,7 +120,23 @@ The price: a reviewer who answers late has used no round. The cap counts rounds 
 
 The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite stops at "ABORT edit lost-1", because the old scripts had already moved that card. In a scratch copy where a failed setup step does not end the run, it has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
 
-- Round 2: pending — fresh
+- Round 2: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium, regression | lib.sh:284, 314; release.sh | In a review pasted without a fence, a quoted round line with the current number and a bare verdict below it replace the real verdict | FAIL, then quoted "Round 1: pending" and a bare PASS: `release done` exits 0. With BLOCKED the graded round is given back |
+| 2 | Medium, regression | split.sh:32 | "Was split already" looks only at the last verdict in the file | A bare FAIL below the SPLIT section: `release done` is refused, and a second split files a second card |
+| 3 | Low | review-loop.md:46-47 | A late verdict "is no round, wherever it stands" is not true under the empty line of the current round | Pasted there, it counts as that round |
+
+Notes: all three criteria hold, the five findings of round 1 are fixed. 1 is Medium because every verdict on the board is fenced and the quote needs both bare lines with the same number. With the old scripts 8 of the "33.f2" checks fail.
+
+Tests: board suite 418 ok, 0 failures; identity 67 ok; dry run 0 unexpected. The new suite on the scripts before the fix: 36 failures, with `abort` made non-fatal in a copy.
+```
+
+Leftovers: All three findings are carried by `p0f-44-rare-board-and-cleanup-cases` (AC9).
 
 ## Handoff log
 

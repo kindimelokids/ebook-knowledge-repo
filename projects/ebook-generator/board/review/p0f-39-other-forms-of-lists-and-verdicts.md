@@ -92,7 +92,21 @@ Findings 2 and 3 (Low): carried by `p0f-44-rare-board-and-cleanup-cases`.
 
 The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite stops at "ABORT edit lost-1", because the old scripts had already moved that card. In a scratch copy where a failed setup step does not end the run, it has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | lib.sh:284, 314 | Finding 1 of `p0f-33….f2`, round 2: the BLOCKED variant also gives a graded round back | As there |
+
+Notes: all four criteria hold. FAIL in an unreadable form refused for every column, also on cards that already have a BLOCKED; six spellings of a list tried, on cards in `in-progress/` and `review/`.
+
+Tests: board suite 418 ok, 0 failures; identity 67 ok; dry run 0 unexpected. The new suite on the scripts before the fix: 36 failures, with `abort` made non-fatal in a copy.
+```
+
+Leftovers: Carried by `p0f-44-rare-board-and-cleanup-cases` (AC9).
 
 ## Handoff log
 

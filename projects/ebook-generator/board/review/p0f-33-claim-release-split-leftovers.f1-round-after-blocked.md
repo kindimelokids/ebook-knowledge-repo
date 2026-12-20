@@ -114,7 +114,23 @@ Notes: run at 5b4ec63: 357, 67 and 0 unexpected. AC1 and AC3 hold. AC2 does not:
 
 The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite stops at "ABORT edit lost-1", because the old scripts had already moved that card. In a scratch copy where a failed setup step does not end the run, it has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
 
-- Round 2: pending — fresh
+- Round 2: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | lib.sh:321 | "Write it back above the reviewer's block" does not say that it must be below the older lines of that number | Written above the old line, a graded round is given back |
+| 2 | Low | lib.sh:312 | Without `review_lines` the count is taken as 1, so a card from before the field keeps the old defect | None on the board is affected |
+| 3 | Low | templates/INDEX.md:21 | The list of keys the scripts read lacks `review_lines` | A reader does not learn that the field matters |
+
+Notes: all three criteria hold, both findings of round 1 are fixed. One card given back five times, then FAIL, FAIL, split, done: every count right. With the old scripts 20 of the "33.f1" checks fail.
+
+Tests: board suite 418 ok, 0 failures; identity 67 ok; dry run 0 unexpected. The new suite on the scripts before the fix: 36 failures, with `abort` made non-fatal in a copy.
+```
+
+Leftovers: All three findings are carried by `p0f-44-rare-board-and-cleanup-cases` (AC9).
 
 ## Handoff log
 
