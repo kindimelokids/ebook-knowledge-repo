@@ -3,15 +3,15 @@ id: p0f-41-pre-flight-and-kinds-in-split
 title: Pre-flight and kinds where a card is split
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-40 round 1, 2026-12-20 (findings 4 to 9, 11)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:58:23+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -66,3 +66,4 @@ What round 1 of `p0f-40` left over.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
