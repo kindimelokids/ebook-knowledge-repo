@@ -33,13 +33,13 @@ verdicts and the answers in brief.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `book-design` C6.5 names every colour rule that IngramSpark's page gives for interiors: 100% black
+- [x] AC1 — `book-design` C6.5 names every colour rule that IngramSpark's page gives for interiors: 100% black
       for text of 24 pt or below, greyscale images in a black-and-white book, no "registration" black, spot
       colours converted to CMYK. It no longer says "only".
-- [ ] AC2 — `payments-india` C2.2 says that GST is worked out on the standard 2% fee during the 0% offer.
-- [ ] AC3 — The answer to question 3 in `book-design.md` agrees with C5.2 and C5.4: contributors and
+- [x] AC2 — `payments-india` C2.2 says that GST is worked out on the standard 2% fee during the 0% offer.
+- [x] AC3 — The answer to question 3 in `book-design.md` agrees with C5.2 and C5.4: contributors and
       illustration credits are in the back matter, and the author bio is said to be KDP's, not the guide's.
-- [ ] AC4 — A fresh `research-verifier`, not run by the session that made the change, checked C6.5 and C2.2,
+- [x] AC4 — A fresh `research-verifier`, not run by the session that made the change, checked C6.5 and C2.2,
       and their rows and the counts in the row files and `verification-log.md` match.
 
 ## Files to load
@@ -58,9 +58,18 @@ verdicts and the answers in brief.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C6.5 names the four interior colour rules and no longer says "only" | IngramSpark's page, read in full |
+| 2 | C2.2 says that GST at 18% is worked out on the standard 2% fee | The offer's conditions on Razorpay's pricing blog |
+| 3 | The answer to question 3 lists contributors and illustration credits, and gives the author bio as KDP's (C5.4) | C5.2 and C5.4 side by side |
+| 4 | Fresh verifiers `book-design-C6-r4` and `payments-india-C2-r4`, run by the session `s-Prashants-MacBook-Pro-2bf63931` under `p1-26`: both `CONFIRMED` | The rows, and the counts in both row files and the log, counted again: 38 / 15 / 0 / 1 and 41 / 9 / 0 / 0 |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -71,3 +80,4 @@ verdicts and the answers in brief.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-19` and `p1-23`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: renumbered from p1-26, which `p1-26-verification-notes` had taken a minute before. AC1 overlaps that card's AC1: the claim is reworded here, and the fresh check of it closes both.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: made the three changes; the check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.
