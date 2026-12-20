@@ -3,7 +3,7 @@ id: p1-14-payments-follow-ups
 title: Close the Medium and Low gaps left in the payments research
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -114,3 +114,4 @@ All four findings are in `p1-15-correction-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 10 criteria; every link in the file returned 200. Next: independent review by `reviewer-research`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 10 criteria closed; ready for round 1
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
