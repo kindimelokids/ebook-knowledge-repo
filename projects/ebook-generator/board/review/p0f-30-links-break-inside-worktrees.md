@@ -3,7 +3,7 @@ id: p0f-30-links-break-inside-worktrees
 title: Agents, skills and the knowledge repo resolve inside a card's worktree
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:55:43+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-30 — Agents, skills and the knowledge repo resolve inside a card's worktree
@@ -75,3 +76,4 @@ exist. Every Phase 6 session works in a worktree, so none of them would find the
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed while working on p0f-08.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
