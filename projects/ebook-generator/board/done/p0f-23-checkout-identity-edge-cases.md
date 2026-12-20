@@ -3,7 +3,7 @@ id: p0f-23-checkout-identity-edge-cases
 title: Make the copied-checkout check match what it claims to detect
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -94,3 +94,4 @@ Notes: tried letter case, symlinks, a symlinked parent, copies, case-only rename
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. A moved checkout is still refused. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
