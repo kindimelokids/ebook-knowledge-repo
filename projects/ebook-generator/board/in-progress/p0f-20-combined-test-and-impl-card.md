@@ -3,16 +3,16 @@ id: p0f-20-combined-test-and-impl-card
 title: A combined test-and-implement card has one clear Code gate
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-02 round 2, 2026-12-19 (finding 2)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:48:22+0530
+branch: 
 ---
 
 # p0f-20 — A combined test-and-implement card has one clear Code gate
@@ -66,3 +66,4 @@ Rule 3 of the gate rules says a card producing several kinds satisfies several g
 
 - 2026-12-19 sess-p0h02: filed from a review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
