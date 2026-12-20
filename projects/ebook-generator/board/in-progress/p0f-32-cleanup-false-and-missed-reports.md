@@ -32,11 +32,11 @@ Step 5 of the closing order is "stop only at `findings: 0`". The report can stay
 
 ## Acceptance criteria
 
-- [ ] AC1 — With `--card`, index drift does not count towards `findings`; the full report still shows it.
-- [ ] AC2 — A git error is not reported as "worktrees that are gone".
-- [ ] AC3 — Line counts are read only from a column headed `Lines`, wherever it stands, and belong to the document the row lists.
-- [ ] AC4 — A project directory that holds any document without an `INDEX.md` is reported, also when the documents are in a subdirectory. A file is listed only if its whole name is.
-- [ ] AC5 — Each has a check that fails without the fix, and one check covers a knowledge-repo card stamped with a branch earlier.
+- [x] AC1 — With `--card`, index drift does not count towards `findings`; the full report still shows it.
+- [x] AC2 — A git error is not reported as "worktrees that are gone".
+- [x] AC3 — Line counts are read only from a column headed `Lines`, wherever it stands, and belong to the document the row lists.
+- [x] AC4 — A project directory that holds any document without an `INDEX.md` is reported, also when the documents are in a subdirectory. A file is listed only if its whole name is.
+- [x] AC5 — Each has a check that fails without the fix, and one check covers a knowledge-repo card stamped with a branch earlier.
 
 ## Files to load
 
@@ -53,9 +53,19 @@ Step 5 of the closing order is "stop only at `findings: 0`". The report can stay
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | With `--card` the index section is left out | `tests/board-scripts.sh` "32 AC1" |
+| 2 | Only lines in which git says it would remove a record count | "32 AC2" with no app repo; "01 a worktree that is gone is reported" |
+| 3 | Tables are read by their header. The first document linked in a row is the one it is about | "32 AC3": a `Cards` column, a `Status` column, `Lines` in the middle, a second link, an escaped `\|` |
+| 4 | Any file at any depth counts; names are compared whole | "32 AC4" |
+| 5 | Each failed before the fix, except the stamped card, which passes on both: the code was right and had no check | "32 AC5" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -65,3 +75,4 @@ Step 5 of the closing order is "stop only at `findings: 0`". The report can stay
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.

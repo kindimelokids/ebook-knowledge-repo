@@ -25,8 +25,8 @@ Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
 
 1. **State lives in files.** Any session can die; the next resumes from the board.
 2. **The commit is the claim.** Never hand-move a card. `claim.sh` retries a
-   rejected push by itself; **exit 2** means the card is genuinely gone — pick
-   another one, and never force-push.
+   rejected push by itself; **exit 2** means the card is gone, or the board too
+   busy to get it — pick another one, and never force-push.
 3. **Load only your card's `Files to load`.** Context budget is a real budget.
 4. **Every document opens with a priority-sorted INDEX**, and stays ≤300 lines.
 5. **No claim without a source URL**, or it is tagged `UNVERIFIED`.

@@ -46,10 +46,10 @@ write, install or commit anything with it in either repo.
 | `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding, record it on the parent, print what to do before closing it; `--accept` at the depth limit. **Review failure never parks a card.** |
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
 | `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
-| `scripts/tests/board-scripts.sh` | regression tests for claim, release, split and cleanup; run after changing any script |
+| `scripts/tests/board-scripts.sh` | regression tests for claim, release, split, worktree, cleanup and `gate-records.sh`; run after changing any script |
 | `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing any script |
 | `scripts/tests/dry-run.sh` | two sessions, one board, start to finish, printing what each step says |
-| `scripts/tests/gate-records.sh` | finds a card that gives a different **number** of gates of one kind ("Design ×1") than `definition-of-done.md`, or calls a since-split gate "clean"; run after adding, splitting or removing a gate. It cannot see a renamed gate or a missing one |
+| `scripts/tests/gate-records.sh` | finds a card that counts two or more kinds of gate in one paragraph ("Research ×3, Design ×1") and has a number wrong, or that calls a since-split gate "clean"; run after adding, splitting or removing a gate. It cannot see a count that stands alone, a renamed gate or a missing one |
 | `scripts/tests/sandbox.sh` | what the tests share; sourced, never run |
 
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,

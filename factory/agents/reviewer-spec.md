@@ -1,6 +1,6 @@
 ---
 name: reviewer-spec
-description: Independently grades a SPEC or feature file: testability of acceptance criteria, traceability, scope clarity, and absence of TBDs or implementation leakage. Read-only. Use for round 1 or round 2 of a Phase 2 card.
+description: Independently grades a SPEC or feature file: testability of acceptance criteria, traceability, scope clarity, and absence of TBDs or implementation leakage. Read-only. Use for round 1 or round 2 of a Phase 2 card, or of a factory document card.
 tools: Read, Grep, Glob
 model: opus
 ---
@@ -38,6 +38,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the card | acceptance criteria for the spec work itself |
 | `research/verification-log.md` | which claims were safe to cite |
 | `KICKOFF.md` §3, §6 | locked decisions the spec must respect |
+| factory document card, instead of the rows above: the card, the files it changed, every file that cites them, and any script they describe | the output, and what must agree with it |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -53,7 +54,7 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - [ ] No contradiction with the KICKOFF Decisions log or an accepted ADR.
 - [ ] Terminology is consistent and defined in the glossary.
 
-### Factory document card (a standard, agent, skill, template or board record)
+### Factory document card (a standard, agent, skill, template, guide, router, index or board record)
 
 Grade it by "Factory — a document card" in `standards/definition-of-done.md`, not by the
 list above, which is for specs.

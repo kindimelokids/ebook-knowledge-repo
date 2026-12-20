@@ -11,9 +11,9 @@
 
 A card may move to `done/` only when the universal gate **and** the gate for its
 kind are both fully satisfied. The only allowance is for
-[a finding that survived round 2](#the-three-closures). A card that is not done goes
-where [claim-protocol.md](claim-protocol.md#releasing-a-card) sends it: back to the
-author after a FAIL, or back to `todo/` when it is abandoned.
+[a finding that survived round 2](#the-three-closures). Where a card goes that is not
+done depends on why; every case is in the table of
+[claim-protocol.md](claim-protocol.md#releasing-a-card).
 
 ## Universal gate
 
@@ -66,20 +66,24 @@ it beside it. Every other item in both gates applies to all three closures uncha
 Go by **what the card delivers**, not by the steps taken to make it, nor by its phase
 alone. A fix card, a `risk-` card or a correction card has the kind of the thing it changes.
 
-| Phase | Card delivers | Gate |
-|---|---|---|
-| any | A standard, agent file, skill, template, guide, or a correction to a board record | Factory — a document card |
-| any | A factory script or its tests | Factory — a script card |
-| any | An answer to "will X work / what does Y cost", by running something | Prototype card |
-| 1 | One domain's claims · the verification log · an index or summary | the three Research gates |
-| 2 | The spec or a feature file | Spec / feature file |
-| 3 | App screens · a rendered book or document theme | the two Design gates |
-| 4 | A decision · the module map · a schema · a cost model | the four Architecture gates |
-| 5 | A phase table and its cards | Plan |
-| 6 | Failing tests only · working code, with or without its own tests | the two Code gates |
-| 7 | A walked flow, sample outputs, validator reports, a launch checklist | End-to-end card |
-| 8 | A bug fix | Code — an implementation card |
-| 8 | A monitoring or cleanup sweep | Operations card |
+| Phase | Card delivers | Gate | Reviewer |
+|---|---|---|---|
+| any | A standard, agent file, skill, template, guide, router (`CLAUDE.md`), an index outside `research/`, or a correction to a board record | Factory — a document card | `spec` |
+| any | A factory script or its tests | Factory — a script card | `code` |
+| any | An answer to "will X work / what does Y cost / why does this happen", by running something. This includes an investigation card for a bug nobody could reproduce | Prototype card | `architecture` |
+| 1 | One domain's claims · the verification log · an index or summary | the three Research gates | `research` |
+| 2 | The spec or a feature file | Spec / feature file | `spec` |
+| 3 | App screens · a rendered book or document theme | the two Design gates | `design` |
+| 4 | A decision · the module map · a schema · a cost model | the four Architecture gates | `architecture` |
+| 5 | A phase table and its cards | Plan | `plan` |
+| 6 | Failing tests only · working code, with or without its own tests | the two Code gates | `code` |
+| 7 | A walked flow, sample outputs, validator reports, a launch checklist | End-to-end card | `code` |
+| 8 | A bug fix, or the removal of dead code | Code — an implementation card | `code` |
+| 8 | A monitoring or cleanup sweep | Operations card | `plan` |
+
+The last column is the agent file with the matching checklist, `factory/agents/reviewer-<name>.md`.
+Name that reviewer on the card. A card with two kinds names the reviewer of the larger part,
+and both its pre-flight and its review also walk the checklist of the other.
 
 ## The gate rules
 
@@ -125,8 +129,9 @@ produce, that is a defect in the gate. Raise it at review; do not quietly violat
 - [ ] Documented flags, exit codes and variables match what the script does.
 - [ ] It runs on the oldest shell in use (bash 3.2 on macOS).
 
-**Prototype card** (a risky assumption, tested)
-- [ ] The question and the number that would settle it were written down **before** the run.
+**Prototype card** (a risky assumption tested, or a bug nobody could reproduce investigated)
+- [ ] Written down **before** the run: the question, and the number that would settle it or,
+      for an investigation, its time box.
 - [ ] What was run, where, and the raw results are committed, and someone else can repeat it.
 - [ ] The answer is stated as yes, no or still open, with what was not tested.
 
@@ -227,6 +232,7 @@ passing one.
 
 **Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
+      (Removing dead code adds no behaviour to test: name the search that found no user of it.)
 - [ ] Full test suite passes locally.
 - [ ] Every bug fix adds a regression test that fails without the fix.
 - [ ] The diff touches only the modules the card declared.
@@ -256,4 +262,5 @@ Its checks are written after the code and are expected to pass, so neither Code 
 - "Reviewed by me." Self-review is not review.
 - "Tests pass but I wrote them after the code." That is a check, not a test-first slice.
 - "Cost looks about right." Unmeasured numbers are `UNVERIFIED`.
-- Branch merged but worktree still on disk, or card still in `in-progress/`.
+- Branch merged, but the card is still in `in-progress/` or `review/`.
+- Card in `done/`, but its worktree is still on disk ([step 5](#closing-order)).

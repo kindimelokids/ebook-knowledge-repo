@@ -15,7 +15,7 @@
 
 ```
 read board/HANDOFF.md  ->  pick a card from board/todo/
-  ->  claim.sh <id>              (commit = claim; exit 2 = somebody else has it)
+  ->  claim.sh <id>              (commit = claim; exit 2 = pick another card)
   ->  read factory/agents/<agent>.md + the card's "Files to load"
   ->  do the work
   ->  pre-flight: walk the reviewer's own checklist, tick it on the card
@@ -24,8 +24,8 @@ read board/HANDOFF.md  ->  pick a card from board/todo/
                reproduced / changed / verified per finding),
                release.sh <id> review again -> a FRESH reviewer grades round 2
   ->  round 2 PASS   ->  release.sh <id> done
-     round 2 FAIL    ->  split.sh <id> <slug>   # surviving findings become their
-                                               # own cards; this one closes
+     round 2 FAIL    ->  split.sh <id> <slug>   # one new card per surviving finding.
+                         Do the steps it prints; the last is release.sh <id> done
   ->  cleanup.sh --card <id> --apply
   ->  update board/HANDOFF.md    ->  stop
 ```
@@ -34,9 +34,9 @@ Where merging a code card fits in, and why cleanup comes after `done`:
 `factory/standards/definition-of-done.md#closing-order`.
 
 **A review never parks work.** Round 2 still failing → `split.sh` moves each
-surviving Critical/High onto its own narrower card with a fresh pair of rounds,
-and closes this card with the scope that passed. At the decomposition limit
-(depth 2) `split.sh --accept` records the finding as an accepted limitation and a
+surviving Critical/High onto its own narrower card with a fresh pair of rounds.
+You then close this card with the scope that passed; `split.sh` prints the steps. At the
+decomposition limit (depth 2) `split.sh --accept` records the finding as an accepted limitation and a
 `risk-` card, and work proceeds. There is no round 3 on a card, and nothing waits
 on a human because a review failed.
 
@@ -56,8 +56,8 @@ factory/scripts/cleanup.sh  [--card <id>] [--apply]   # reports unless --apply
 ```
 
 `claim.sh` exits `0` when the card is yours. What `1`, `2` and `3` mean, and what to do
-about each, is in `factory/standards/claim-protocol.md#exit-codes`. The short version: `2`
-means somebody else has the card, so pick a different one.
+about each, is in `factory/standards/claim-protocol.md#exit-codes`. The short version: on `2`,
+somebody else has the card or the board is too busy; either way, pick a different one.
 
 A rejected push alone is not a loss: origin moves whenever any session commits.
 `claim.sh` rewinds its own attempt, re-reads the board, and retries while the card is

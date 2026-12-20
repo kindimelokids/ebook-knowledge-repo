@@ -56,9 +56,10 @@ process violation, not a judgement call.
 ## Done
 
 Per `factory/standards/definition-of-done.md`, gate "Code — an implementation card",
-also when this card wrote its own tests: tests written first and failed first, full suite green, regression test for any bug fixed, public
-interfaces matching the module map, no dead or commented-out code, no `TODO`
-without a card id, branch and worktree cleaned up.
+also when this card wrote its own tests: tests written first and failed first, full suite
+green, regression test for any bug fixed, public interfaces matching the module map, no dead
+or commented-out code, no `TODO` without a card id. That is when you release to `review/`.
+Merging and cleaning up come after the PASS: Method, step 6.
 
 ## Never
 

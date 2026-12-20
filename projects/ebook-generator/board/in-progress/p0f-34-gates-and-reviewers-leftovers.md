@@ -32,11 +32,11 @@ The new gates work, but some card kinds have no row, some gates have no reviewer
 
 ## Acceptance criteria
 
-- [ ] AC1 — `definition-of-done.md` §Not done and `implementer.md` §Done agree with the closing order.
-- [ ] AC2 — The table "Which gate applies" has a row for an investigation card, for a card that removes dead code, and for indexes and the router. The kind table on `p0f-18` lists the script part of `p0f-13`, `p0f-29` and the `p0h-02` fix card.
-- [ ] AC3 — Each gate in the table names the reviewer whose file has the matching checklist, and that checklist exists, also for prototype and operations cards.
-- [ ] AC4 — `reviewer-code.md` sends a Phase 7 card to the end-to-end list. `reviewer-spec.md` §What you load allows the files that a factory document card needs.
-- [ ] AC5 — `review-loop.md` says what keeps reviewers read-only, and the copy command in `reviewer-architecture.md` keeps the path it made.
+- [x] AC1 — `definition-of-done.md` §Not done and `implementer.md` §Done agree with the closing order.
+- [x] AC2 — The table "Which gate applies" has a row for an investigation card, for a card that removes dead code, and for indexes and the router. The kind table on `p0f-18` lists the script part of `p0f-13`, `p0f-29` and the `p0h-02` fix card.
+- [x] AC3 — Each gate in the table names the reviewer whose file has the matching checklist, and that checklist exists, also for prototype and operations cards.
+- [x] AC4 — `reviewer-code.md` sends a Phase 7 card to the end-to-end list. `reviewer-spec.md` §What you load allows the files that a factory document card needs.
+- [x] AC5 — `review-loop.md` says what keeps reviewers read-only, and the copy command in `reviewer-architecture.md` keeps the path it made.
 
 ## Files to load
 
@@ -53,9 +53,19 @@ The new gates work, but some card kinds have no row, some gates have no reviewer
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | §Not done names the two real cases. The implementer's §Done ends at the release to `review/` | Read; search for `cleaned up` and `worktree` over `CLAUDE.md`, `README.md`, `factory/` and the board documents |
+| 2 | Rows for all three. The prototype gate takes an investigation, with its time box. The table on `p0f-18` is corrected and dated | Read; `monitor.md` points to the gate |
+| 3 | New column "Reviewer". Checklists added: prototype and investigation in `reviewer-architecture.md`, operations in `reviewer-plan.md` | Each row of the table followed to a heading in the named file |
+| 4 | `reviewer-code.md` goes by four kinds. `reviewer-spec.md`, `-code` and `-plan` list what to load for the other kinds they grade | Read |
+| 5 | `review-loop.md` says that four reviewers have Bash and only a rule keeps them read-only. The copy command keeps its path and changes into the copy | The command was not run: no prototype exists yet |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -65,3 +75,4 @@ The new gates work, but some card kinds have no row, some gates have no reviewer
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. The bold gate headings are unchanged, so `gate-records.sh` still agrees. Next: independent review by `reviewer-spec`.

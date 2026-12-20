@@ -41,7 +41,7 @@ factory/scripts/cleanup.sh --card <id> --apply
 
 It reports stale claims (>24h), worktrees whose card is done, merged card branches, code
 cards whose branch is missing, untracked files in both repos, and indexes that no longer
-match their directory. Read the report before applying.
+match their directory (only without `--card`). Read the report before applying.
 
 With `--apply` it removes three things: a clean worktree whose card is in `done/` or no
 longer exists, git's record of a worktree that is already gone, and a **local** `card/*`

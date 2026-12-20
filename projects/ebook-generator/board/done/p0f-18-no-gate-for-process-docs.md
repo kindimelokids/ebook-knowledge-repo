@@ -94,9 +94,13 @@ none, and the done-clause is unevaluable for that whole class of card.
 | `p1-07` | Verification log | Research — the verification card |
 | `p1-08` | Index | Research — an index or synthesis card |
 | `p0h-01`; `p0f-01`, `02`, `04`, `06`, `09`, `14`, `15`, `17`, `23`, `25`, `27`, `30` | Script | Factory — a script card |
-| `p0h-02` and its fix card; `p0f-03`, `07`, `10`, `12`, `13`, `18` to `22`, `24`, `26`, `29` | Standard, agent, guide, card or record | Factory — a document card |
-| `p0-00`, `p0f-05`, `11`, `16`, `28` | Both of the above | Both, each for its part (rule 3) |
+| `p0h-02`; `p0f-03`, `07`, `10`, `12`, `18` to `22`, `24`, `26` | Standard, agent, guide, card or record | Factory — a document card |
+| `p0-00`, `p0f-05`, `11`, `13`, `16`, `28`, `29`, the `p0h-02` fix card | Both of the above | Both, each for its part (rule 3) |
+| `p0f-31` to `33` · `p0f-34` · `p0f-35` | Script · document · both | by the same rows |
 | `p0f-08` | One link in the app repo | Code — an implementation card; the items about tests and modules are `n/a` (rule 2) |
+
+(Corrected 2026-12-20, under `p0f-34`: the table first listed `p0f-13`, `p0f-29` and the `p0h-02`
+fix card as documents only. Each also delivered a script. `p0f-31` to `p0f-35` did not exist yet.)
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: 2026-12-20, independent `reviewer-spec` agent

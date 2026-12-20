@@ -15,31 +15,31 @@
 
 ## State right now
 
-**Phase 0 is closed. Phase 1 (research) is written and corrected: six files in `research/`, each
-reviewed by independent agents.** `p1-01` to `p1-06` and the correction cards `p1-09` to `p1-15`
-are done. No app code exists yet. Nothing is in progress, in review or blocked.
+**Phase 0 is closed; the last of its follow-ups are in review. Phase 1 (research) is written and corrected: six
+files in `research/`, each reviewed by independent agents.** The factory cards `p0f-01` to
+`p0f-35` are done or in review (see the snapshot), except `p0f-26`, which waits for a decision of
+the owner. No app code exists yet.
 
 The research is **sourced but not yet verified**. `p1-07` checks every claim against its
 source, and specs may cite only verified claims.
 
 ## Next action
 
-1. `p1-16`: two small wording fixes, in `pdf-rendering` C6.5 and `ai-cost` C5.6. **Do it before `p1-07`**, or it verifies the same clusters twice.
-2. `p1-07`: one `research-verifier` agent per cluster. Its AC4 says the session that wrote a
-   claim may not verify it, so run it from a fresh session. One session wrote all six files.
-3. `p1-08`: the research index. Then Phase 2, the spec.
-4. Any time: **`p0h-02….f1-stale-ac4-record`** (High). It corrects an outdated review record
-   and blocks nothing.
+1. `p1-07`: one `research-verifier` agent per cluster. Its AC3 says the session that wrote a
+   claim may not verify it, so **run it from a fresh session** in a checkout of its own. The
+   session `s-Prashants-MacBook-Pro-312bee73` wrote all six files.
+2. `p1-08`: the research index. Then Phase 2, the spec.
+3. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 
 ## Board snapshot
 
 | Column | Cards |
 |---|---|
-| todo | `p1-16` (Medium) · `p1-07`, `p1-08` · `p0h-02….f1-stale-ac4-record` (High) · `p0f-01`…`p0f-18`, `p0f-20`…`p0f-28` (factory follow-ups) |
+| todo | `p1-07`, `p1-08` · `p0f-26` (waits for the owner) |
 | in-progress | — |
-| review | — |
+| review | `p0f-15`, `p0f-30` (round 2) · `p0f-31` to `p0f-35` (round 1) |
 | blocked | — |
-| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0f-19`, `p1-01`…`p1-06`, `p1-09`…`p1-15` (all PASS; `p1-12` in round 2) |
+| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-01` to `p0f-29` without `p0f-15` and `p0f-26`, `p1-01` to `p1-06`, `p1-09` to `p1-17` (all PASS) |
 
 ## Done so far
 
@@ -49,6 +49,7 @@ source, and specs may cite only verified claims.
 | 0 | App-repo wiring: router, `permissions.additionalDirectories`, agents symlink | `../ebook-app` | built |
 | 0 | Board + 8 Phase 1 cards | `board/` | built |
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
+| 0 | 34 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | reviewed 2026-12-20; seven still in review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed and corrected; **not verified** (`p1-07`) |
 
@@ -56,14 +57,16 @@ source, and specs may cite only verified claims.
 
 | Date | Decision | Why | Recorded in |
 |---|---|---|---|
-| 2026-12-19 | Agents and skills authored in `factory/`, surfaced via `.claude/` symlinks | Claude Code only discovers them under `.claude/`; KICKOFF §4 makes `factory/` canonical. Confirmed working — all 18 agents and 6 skills are discovered | `dry-run-report.md` test 16 |
-| 2026-12-19 | A local bare remote `~/projects/ebook/knowledge-repo.git` is `origin` | The claim protocol's safety *is* push rejection, which is untestable without a remote. **Since moved to GitHub**, under `kindimelokids` | `dry-run-report.md` §Setup |
+| 2026-12-19 | Agents and skills authored in `factory/`, surfaced via `.claude/` symlinks | Claude Code only discovers them under `.claude/`; KICKOFF §4 makes `factory/` canonical. Confirmed working — all 18 agents and 6 skills are discovered | `dry-run-report.md` test 23 |
+| 2026-12-19 | A local bare remote `~/projects/ebook/knowledge-repo.git` is `origin` | The claim protocol's safety *is* push rejection, which is untestable without a remote. **Since moved to GitHub**, under `kindimelokids`; the local one is no longer used | this row |
 | 2026-12-19 | `settings.json` uses `permissions.additionalDirectories` | KICKOFF §8's top-level spelling is not the actual schema | both `.claude/settings.json` |
 | 2026-12-19 | **One checkout per parallel session**, not two terminals in one | Push rejection cannot separate two processes sharing an index and HEAD | `claim-protocol.md` §One checkout per session |
 | 2026-12-19 | `done/` is reachable only from `review/`, with a recorded verdict | Found in the dry run: the review loop was otherwise a dead end | `claim-protocol.md` §Releasing a card |
 | 2026-12-19 | **A review outcome never parks a card.** Round-2 Critical/High splits onto its own card; at depth 2 it is accepted and recorded. `blocked/` is external dependencies only | Parking stopped the 90% of a card that had passed and made a review result look like an external dependency | `review-loop.md`, `split.sh`, `factory-review.md` §Policy change |
 | 2026-12-19 | **One passing review closes a card.** Round 2 happens only after a round-1 FAIL | Owner's answer; README and `p0f-11` disagreed | `review-loop.md#the-loop`, `p0f-11` AC3 |
 | 2026-12-19 | A card cannot enter `review/` without a completed **pre-flight** against the reviewer's own checklist | There are only two rounds; none should be spent on what the grading criteria would have caught | `review-loop.md#pre-flight`, `release.sh` |
+| 2026-12-20 | **Each checkout has its own directory of worktrees**, `ebook-app-wt/<checkout>/` | Inside a worktree, `../knowledge-repo` must lead to the checkout of the session that works there | `claim-protocol.md` §Worktree rule, `p0f-30` |
+| 2026-12-20 | One verdict counts per review round: the first after its `- Round N:` line | A review that quotes another card could close the card it failed | `review-loop.md#the-verdict`, `p0f-31` |
 
 ## Open risks / blocked
 
@@ -82,14 +85,6 @@ of them is settled.
 
 ## Known gaps and deferred work
 
-- **27 follow-up cards** in `todo/` (`p0f-01`…`p0f-28`, without `p0f-19`) hold Medium
-  and Low findings. They are deliberately unfixed: the loop forbids fixing Medium/Low
-  inside it. Worth doing before Phase 6: `p0f-04` (nothing counts review rounds),
-  `p0f-06` (module exclusivity is unchecked at claim time, and the bug-card path
-  bypasses the planner), `p0f-26` (Q1 above) and `p0f-27` (`release.sh` accepts a
-  closure marker that is only mentioned in a card's text).
-- **`p0f-20`, `p0f-21` and `p0f-22` have scrambled frontmatter:** `title` holds the agent
-  and `agent` holds the severity. Correct it before claiming one.
 - **Reviewers read web pages as extracts, not whole pages.** Razorpay's price page also serves
   them a different text version. The fees that only a browser shows (`payments-india` C2.1, C2.4)
   rest on the author's reading. So does the end of the AppSumo reply behind `competitors` C4.5,
@@ -100,17 +95,10 @@ of them is settled.
 - **Nothing was measured on the real services.** No PDF was made on Vercel, no AI model was
   called, no image was generated and no payment was made. Each research file lists the tests
   that would settle its open questions.
-- **One split child** in `todo/`: `p0h-02….f1-stale-ac4-record`, carrying the
-  finding that `p0h-02`'s own AC4 record contradicts the files it describes. Its
-  AC2 is the general version — a rework invalidates every record a card already
-  carries, not only the section the finding names.
-- **Not verified in Phase 0:** two real `claude` processes in separate checkouts;
-  a network remote; and whether the reviewer agents *grade well* — Phase 1 tests
-  that, not Phase 0. Listed in `dry-run-report.md` §Not verified here.
-- `dry-run-report.md` quotes pre-fix script output in places (`p0f-13`); treat
-  its *verdicts* as current and its *quotes* as historical until that card runs.
-- The app repo has an `agents` symlink but no `skills` symlink (`p0f-08`), so a
-  session started in `ebook-app` cannot invoke the `cleanup` skill by name.
+- **Not verified in Phase 0:** two real `claude` processes in separate checkouts; a race against
+  the GitHub remote; a Claude Code session started in `ebook-app`, to see the agents and skills
+  listed by name. See `dry-run-report.md` §Not verified here.
+- **The scripts were only run on this Mac:** bash 3.2, git 2.31.1. Not on Linux or a newer git.
 
 ## How to start a session
 

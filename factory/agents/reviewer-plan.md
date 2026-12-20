@@ -1,6 +1,6 @@
 ---
 name: reviewer-plan
-description: Independently grades a plan: module exclusivity across parallel cards, vertical slicing, card field completeness, and dependency correctness. Read-only. Use for round 1 or round 2 of a Phase 5 card.
+description: Independently grades a plan: module exclusivity across parallel cards, vertical slicing, card field completeness, and dependency correctness. Read-only. Use for round 1 or round 2 of a Phase 5 card, or of a monitoring or cleanup sweep.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — what you grade
+3. [Checklist](#checklist) — plans, then operations sweeps
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -38,6 +38,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | every card it produced in `board/todo/` | field completeness |
 | the feature file | the behaviours that had to be covered |
 | `architecture/module-map.md` | whether the declared modules are real |
+| operations card, instead of the rows above: the sweep's report, the cards it filed, and `factory/skills/cleanup/SKILL.md` | the output, and what it may touch |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -54,6 +55,14 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - [ ] Dependencies are real — a card depends on another only if it cannot be **tested** without it.
 - [ ] No card is obviously larger than one day.
 - [ ] The plan is a table. Prose plans are rejected outright.
+
+### Operations card (a monitoring or cleanup sweep)
+
+- [ ] The report is dated and says what was covered, also when it found nothing.
+- [ ] Each finding somebody can act on has its own card, with a reproduction or the exact path.
+      Open two of them and follow it.
+- [ ] One card per cause, not per occurrence, and none that repeats an open card.
+- [ ] Nothing was removed beyond what the cleanup skill allows. Check the git history.
 
 ## Critical by default
 

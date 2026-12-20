@@ -1,6 +1,6 @@
 ---
 name: reviewer-code
-description: Independently grades code for a card: correctness against acceptance criteria, test-first evidence, boundary compliance, and error handling. Read-only — may run tests, never edits. Use for round 1 or round 2 of a Phase 6 card.
+description: Independently grades code for a card: correctness against acceptance criteria, test-first evidence, boundary compliance, and error handling. Read-only — may run tests, never edits. Use for round 1 or round 2 of a Phase 6, 7 or bug-fix card, or of a factory script card.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
@@ -38,6 +38,8 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the card | acceptance criteria |
 | the feature file | states and edge cases |
 | `architecture/module-map.md` + the card's ADRs | declared boundaries |
+| end-to-end card: the evidence it committed and the bug cards it filed | the output |
+| factory script card: the whole script, its tests, and every document that describes it | the output |
 
 Nothing else. You never see the author's reasoning, drafts, or chat.
 
@@ -47,9 +49,14 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 deliverable is a **failing** suite; grading it against a passing one produces a
 finding the author must not act on.
 
-Go by what the card delivers. Tests and no implementation: test-first. Working code, even
-if the same card also wrote the tests: implementation, and **only** that list. (The same
-rule: `standards/definition-of-done.md` §Which gate applies.)
+Go by what the card delivers, not by whether it contains tests:
+
+- results of walking the running app, also when the walk is a script: **end-to-end**;
+- a script in `factory/scripts/`, with or without its tests: **factory script**;
+- tests for app behaviour that does not exist yet, and no implementation: **test-first**;
+- working code, even if the same card also wrote the tests: **implementation**, and only that.
+
+(The same rule: `standards/definition-of-done.md` §Which gate applies.)
 
 ### Test-first card (tests written before any implementation exists)
 
@@ -73,6 +80,7 @@ rule: `standards/definition-of-done.md` §Which gate applies.)
 - [ ] Error paths: nothing swallowed, nothing logged-and-continued past data loss; user-entered state survives downstream failure.
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
 - [ ] No new dependency without an ADR.
+- [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
 
 ### End-to-end card (the real app, after the code exists)
 

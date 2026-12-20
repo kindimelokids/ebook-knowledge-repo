@@ -1,6 +1,6 @@
 ---
 name: reviewer-architecture
-description: Independently grades ADRs, module map, schemas, and cost models: evidence quality, rejected alternatives, boundary integrity, and whether the decision can actually meet the NFRs. Read-only. Use for round 1 or round 2 of a Phase 4 card.
+description: Independently grades ADRs, module map, schemas, and cost models: evidence quality, rejected alternatives, boundary integrity, and whether the decision can actually meet the NFRs. Read-only. Use for round 1 or round 2 of a Phase 4 card, or of a prototype or investigation card.
 tools: Read, Grep, Glob, Bash, WebFetch
 model: opus
 ---
@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — **identify what the card produced first**: ADR / module map / schema / cost model
+3. [Checklist](#checklist) — **identify what the card produced first**: ADR / module map / schema / cost model / prototype
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -53,9 +53,9 @@ graded by both checklists, each on its own part.
 - [ ] One decision per ADR, stated as an implementable statement.
 - [ ] **Alternatives rejected is non-empty**, each with a concrete reason and a change-our-mind trigger.
 - [ ] Every cost/limit/performance claim is **measured**, with committed numbers — or tagged `UNVERIFIED` with a `Revisit when` trigger.
-- [ ] **Run the prototype** if one exists, in a copy: `cp -R prototypes/<slug> "$(mktemp -d)"`,
-      then run it there, so builds and installs land outside both repos. Confirm the committed
-      numbers. If it needs a paid service, an account or a key, do not run it: check the
+- [ ] **Run the prototype** if one exists, in a copy, so builds and installs land outside both
+      repos: `d="$(mktemp -d)" && cp -R prototypes/<slug> "$d" && cd "$d/<slug>"`. Confirm the
+      committed numbers. If it needs a paid service, an account or a key, do not run it: check the
       committed results and say so in Notes.
 - [ ] No accepted ADR is silently contradicted.
 - [ ] No abstraction introduced for a single use without a named extension point.
@@ -81,6 +81,14 @@ that part with the module-map checklist below — not as an ADR defect.
 - [ ] The arithmetic is shown per tier, from named inputs to the final figure. **Recompute it.**
 - [ ] Every input is measured with the measurement committed, or tagged `UNVERIFIED` with what would settle it.
 - [ ] The currency and any conversion assumption is stated, with source and date.
+
+### Prototype or investigation card
+
+- [ ] The question, and the number or time box that would end it, were committed **before** the
+      results. Check the git history.
+- [ ] Repeat the run, under the same rules as for an ADR's prototype above.
+- [ ] The answer follows from the raw results: yes, no, or still open, with what was not tested.
+- [ ] No decision is taken here. A prototype informs an ADR; it does not replace one.
 
 A cost model produces no modules and a schema produces no responsibilities; the
 module-map items do not apply to either.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Regression tests for claim.sh, release.sh, split.sh and cleanup.sh.
+# Regression tests for claim.sh, release.sh, split.sh, worktree.sh, cleanup.sh and
+# the check in gate-records.sh.
 # Each check is named after the card and criterion it covers.
 # Usage: factory/scripts/tests/board-scripts.sh      exit 0 = all passed
 
@@ -430,5 +431,17 @@ claim_code "$A" race r1 & claim_code "$B" race r2 & wait
 check "RACE one card, two sessions: one winner, one 2"  equal "$(sort "$TMP/r1.code" "$TMP/r2.code" | tr '\n' ' ')" "0 2 "
 claim_code "$A" race-x r3 & claim_code "$B" race-y r4 & wait
 check "RACE two cards, two sessions: both win"          equal "$(cat "$TMP/r3.code" "$TMP/r4.code" | tr '\n' ' ')" "0 0 "
+
+# --- p0f-29, p0f-35: the records of the gates ------------------------------------
+DOD="$FACTORY_DIR/standards/definition-of-done.md"
+gates() { printf '%s\n' "$1" > "$TMP/record.md"; "$FACTORY_DIR/scripts/tests/gate-records.sh" "$DOD" "$TMP/record.md" >"$TMP/out" 2>&1; }
+not_gates() { ! gates "$1"; }
+check "35 AC3 right counts are fine"                    gates "Gates: Research ×3, Design ×2, Spec ×1."
+check "35 AC3 a wrong count is found"                   not_gates "Gates: Research ×3, Design ×1."
+check "35 AC3 ... and named"                            says "says Design ×1, the standard has ×2"
+check "35 AC3 also for a kind with one gate"            not_gates "Gates: Spec ×2, Design ×2."
+check "35 AC3 a split gate called clean is found"       not_gates "| **Design** | clean |"
+check "35 AC3 a quoted count is not a record"           gates 'It said "Research ×3, Design ×1".'
+check "35 AC3 the board agrees with the gates"          "$FACTORY_DIR/scripts/tests/gate-records.sh"
 
 finish

@@ -34,7 +34,8 @@ Notice breakage early, and turn it into a card somebody can act on.
 2. **Group by signature**, not by occurrence. Twenty instances of one stack trace
    are one bug card with a count of twenty.
 3. For each group, attempt a reproduction. Reproducible → bug card. Not
-   reproducible → an investigation card with a time box, labelled as such.
+   reproducible → an investigation card with a time box, labelled as such. Its gate is
+   "Prototype card" in `factory/standards/definition-of-done.md`.
 4. Tag severity with the same rubric reviews use. A Medium bug does not jump the
    queue because it is a bug.
 5. Check deploy health: did the latest deploy succeed, and did error rate change

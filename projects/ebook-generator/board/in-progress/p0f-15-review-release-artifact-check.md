@@ -81,6 +81,13 @@ VERDICT: FAIL
 | 3 | Medium | lib.sh:249-250 | When autostash cannot reapply the edits, git pull still succeeds and the script stops half-way as in 1 | Reproduced with a conflicting edit; it survives in git stash |
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: new file staged, then `claim` and `release`; both stopped half-way | `kr_commit_paths` builds the commit from HEAD and the card's own paths, in an index of its own. Other staged files stay staged and stay out. If git refuses the commit, the move is undone | Five checks "15 AC3" with a staged file, and five with a commit hook that refuses; they fail on the round 1 scripts |
+| 2 | Yes: with `--hard` the suite passed | None to the script. Two checks added | With `--hard` put back, both checks fail |
+
 - Round 2: pending
 
 Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers` (finding 3, if the fix of finding 1 does not cover it).
@@ -92,3 +99,4 @@ Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers` (f
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The undo of a lost claim now keeps edits in progress (`--keep`, was `--hard`). Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed both High findings. Finding 3 is fixed under `p0f-33`. Next: round 2, a fresh `reviewer-code`.

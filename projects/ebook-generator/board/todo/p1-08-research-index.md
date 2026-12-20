@@ -34,7 +34,7 @@ and which still need a Phase 4 prototype.
 
 - [ ] AC1 — `research/INDEX.md` lists every domain file with a "read it when" clause and a line count, sorted by how likely a spec session is to need it.
 - [ ] AC2 — A cluster map gives, per domain, its cluster ids and the verdict counts from `verification-log.md`.
-- [ ] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label and, for anything that needs a measurement, the Phase 4 prototype that would settle it, as a card suggestion.
+- [ ] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label. A second table lists **everything** the six files say needs a measurement, whether or not a §9 risk covers it, each with the Phase 4 prototype that would settle it, as a card suggestion.
 - [ ] AC4 — Every claim a spec may rely on is listed as `CONFIRMED` or `PARTIAL`; `PARTIAL` entries state the weakened form that is safe to cite.
 - [ ] AC5 — `board/HANDOFF.md` is updated with the Phase 1 gate result and the next action.
 
@@ -46,12 +46,12 @@ and which still need a Phase 4 prototype.
 | `factory/standards/index-first.md` | index shape |
 | `research/verification-log.md` | the verdicts |
 | `research/INDEX.md` | the index to finish; it already has the files, line counts and cluster map |
-| `research/competitors.md` | headings only: `grep '^#'` |
-| `research/book-design.md` | headings only: `grep '^#'` |
-| `research/pdf-rendering.md` | headings only: `grep '^#'` |
-| `research/image-consistency.md` | headings only: `grep '^#'` |
-| `research/ai-cost.md` | headings only: `grep '^#'` |
-| `research/payments-india.md` | headings only: `grep '^#'` |
+| `research/competitors.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
+| `research/book-design.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
+| `research/pdf-rendering.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
+| `research/image-consistency.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
+| `research/ai-cost.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
+| `research/payments-india.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
 | `KICKOFF.md` §9 | the risk list to grade |
 
 ## Out of scope
@@ -76,3 +76,4 @@ and which still need a Phase 4 prototype.
 
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became named files, and AC5 (measurements) moved into AC3 (risks), for the limit of about five. Nothing was dropped. AC6 is now AC5.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: AC3 asks again for every measurement, as the old AC5 did; merging the two had narrowed it (`p0f-35`).

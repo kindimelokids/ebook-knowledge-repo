@@ -3,8 +3,8 @@
 > Evidence for the Phase 0 gate (KICKOFF.md §7): "2 parallel sessions claim,
 > finish, clean up without conflict". First run 2026-12-19 by session `phase-0-setup`:
 > **PASS, after four defects were found and fixed.**
-> Run again 2026-12-20 against the scripts at commit `c9ab4e3`: **PASS, no unexpected step.**
-> Every quote below is from the second run.
+> Run again 2026-12-20 against the scripts at commit `7a26f0a`: **PASS, no unexpected step.**
+> Every quote below is from that run.
 
 ## INDEX
 1. [Result](#result) — read this alone if you only need the outcome
@@ -33,7 +33,7 @@ factory/scripts/tests/board-scripts.sh && factory/scripts/tests/session-identity
 
 They run the real scripts on throwaway clones of a throwaway remote, so they need no setup
 and touch nothing here. If a quote below no longer matches, the scripts have changed since
-`c9ab4e3`: re-run, then update this report.
+`7a26f0a`: re-run, then update this report.
 
 ## Test log
 
@@ -49,7 +49,8 @@ The card names are the dry run's own. `A` won the race, `B` lost it.
 | 6 | Claim a card whose module is in use | 3 | `HELD card 'dry-04' needs module 'dry/two', which card 'dry-02' is working on.` |
 | 7 | Claim a card that does not exist | 1 | `FAIL no card 'dry-99' on the board` |
 | 8 | Push to a remote that is not there | 1 | `FAIL could not push the release of 'dry-02'. git said:` and git's own words |
-| 9 | Two worktrees in the app repo | 0 | Neither sees the other's file |
+| 8a | Claim while another session pushes something else | 0 | `WARN origin moved while claiming 'dry-05' (attempt 1/4); re-checking the board`, then `OK   claimed dry-05`: rejected once, rewound, claimed at the second attempt |
+| 9 | Two worktrees in the app repo, one per checkout's directory | 0 | Neither sees the other's file |
 | 10 | Remove a worktree with uncommitted work | 1 | `... has uncommitted changes; commit or discard them first` |
 | 11 | Release to `review/` with the work uncommitted | 1 | `FAIL card 'dry-01' has output that is not committed, so a reviewer would not see it:` and the file |
 | 12 | `done/` straight from `in-progress/` | 1 | `FAIL card 'dry-01' must pass through review/ before done/ (it is in in-progress/)` |

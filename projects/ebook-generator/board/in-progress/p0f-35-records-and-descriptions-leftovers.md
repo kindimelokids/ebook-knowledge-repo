@@ -32,11 +32,11 @@ Several documents describe the factory less exactly than they should. One of the
 
 ## Acceptance criteria
 
-- [ ] AC1 — `p1-08` again asks for everything that needs a measurement, not only for the KICKOFF §9 risks, and its files row allows reading the "needs measurement" tables.
-- [ ] AC2 — `README.md` and `CLAUDE.md` describe the split and exit code 2 as the scripts behave. The table in `claim-protocol.md` covers a checkout without a remote, and `definition-of-done.md` lists or links every way a card that is not done can go.
-- [ ] AC3 — `factory-review.md` lists every line corrected on 2026-12-20. `factory/INDEX.md` and `gate-records.sh` say which wrong counts the check cannot see, or the check sees them.
-- [ ] AC4 — The dry run shows a rejected push followed by a successful second attempt, and `dry-run-report.md` quotes it.
-- [ ] AC5 — `HANDOFF.md` cites the report and the cards by their current numbers.
+- [x] AC1 — `p1-08` again asks for everything that needs a measurement, not only for the KICKOFF §9 risks, and its files row allows reading the "needs measurement" tables.
+- [x] AC2 — `README.md` and `CLAUDE.md` describe the split and exit code 2 as the scripts behave. The table in `claim-protocol.md` covers a checkout without a remote, and `definition-of-done.md` lists or links every way a card that is not done can go.
+- [x] AC3 — `factory-review.md` lists every line corrected on 2026-12-20. `factory/INDEX.md` and `gate-records.sh` say which wrong counts the check cannot see, or the check sees them.
+- [x] AC4 — The dry run shows a rejected push followed by a successful second attempt, and `dry-run-report.md` quotes it.
+- [x] AC5 — `HANDOFF.md` cites the report and the cards by their current numbers.
 
 ## Files to load
 
@@ -54,9 +54,19 @@ Several documents describe the factory less exactly than they should. One of the
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | A second table for every measurement. The budget includes the section "Open questions / needs measurement" of each file | All six files have a section of that name |
+| 2 | `README.md` and `CLAUDE.md` corrected. Exit 0 without a remote is in the table. `definition-of-done.md` points to the release table, which is the whole list | Search for `split.sh` and `exit 2` over `CLAUDE.md`, `README.md`, `factory/` and the board documents |
+| 3 | The table has five more rows, from a comparison with the version of 2026-12-19; the sentence on `split.sh` is corrected. The check now also sees a wrong count of a kind with one gate; what it cannot see is listed in both places | `tests/board-scripts.sh` "35 AC3" |
+| 4 | A hook publishes another commit at the moment of the push, so the first attempt is always rejected | `tests/dry-run.sh`; row 8a of the report quotes it. All other quotes compared with the new run |
+| 5 | Rewritten at the end of this session, with the board as it then is | See `HANDOFF.md` |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -66,3 +76,4 @@ Several documents describe the factory less exactly than they should. One of the
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.

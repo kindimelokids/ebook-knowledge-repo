@@ -32,10 +32,10 @@ The scripts read the verdict from the card text. Some ways of quoting a card sti
 
 ## Acceptance criteria
 
-- [ ] AC1 — A Review section quoted in a `~~~` fence, an indented fence or a fence of four backticks does not count.
-- [ ] AC2 — A verdict line quoted as evidence inside a pasted review does not count; the reviewer's own verdict does.
-- [ ] AC3 — A verdict block indented under its bullet is either accepted, or refused with a message that names the indentation.
-- [ ] AC4 — Every card now in `done/` still reads as closed. Each case above has a check that fails without the fix.
+- [x] AC1 — A Review section quoted in a `~~~` fence, an indented fence or a fence of four backticks does not count.
+- [x] AC2 — A verdict line quoted as evidence inside a pasted review does not count; the reviewer's own verdict does.
+- [x] AC3 — A verdict block indented under its bullet is either accepted, or refused with a message that names the indentation.
+- [x] AC4 — Every card now in `done/` still reads as closed. Each case above has a check that fails without the fix.
 
 ## Files to load
 
@@ -52,9 +52,18 @@ The scripts read the verdict from the card text. Some ways of quoting a card sti
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Fences are read as Markdown defines them: `` ` `` or `~`, three or more, indented or not, closed by one at least as long | `tests/board-scripts.sh` "31 AC1": the three cases |
+| 2 | One verdict per round: the first after the `## Review` heading or a `- Round N:` line. A card that shows more verdicts than it had rounds is refused by `release.sh` and `split.sh`, because one of them is a quote | "31 AC2": quoted in a longer fence, unfenced, in an inner fence, and after an inner fence that ends the outer one |
+| 3 | Accepted when indented. A bold verdict is refused, and the message names the line, the round and "nothing else on that line" | "31 AC3" |
+| 4 | All cards in `done/` read as closed | "27 AC2", over every card; and each case above failed before the fix |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -64,3 +73,4 @@ The scripts read the verdict from the card text. Some ways of quoting a card sti
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. `review-loop.md#the-verdict` says how to paste. A second verdict without its `- Round 2:` line is not counted; the refusal says so. Next: independent review by `reviewer-code`.

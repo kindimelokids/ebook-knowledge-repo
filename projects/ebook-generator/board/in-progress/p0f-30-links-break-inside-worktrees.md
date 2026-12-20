@@ -81,6 +81,13 @@ VERDICT: FAIL
 Notes: the suite misses both; it checks only that paths exist.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: through the link, uncommitted work was not seen and cleanup found nothing | `lib.sh` works from the real path of the repo, not from the link | The walk "03 / 30" now calls the scripts through the link; with the logical path put back, 8 checks fail |
+| 2 | Yes: with two clones, the second `create` moved the link of the first | Each checkout has its own directory, `<app>-wt/<checkout>/`, with its own link. An existing link is never pointed elsewhere; a directory that belongs to another checkout is refused. `cleanup.sh`, `worktree.sh remove` and `release.sh` find a worktree by its branch, wherever it stands | Checks "30 A's worktree still leads to A" and after; with relinking put back, 3 checks fail. The app repo change of this card was made in a real worktree of the new kind |
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -90,3 +97,4 @@ Notes: the suite misses both; it checks only that paths exist.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed both High findings. The card now also changes `ebook-app/CLAUDE.md`, which named the old path (branch `card/p0f-30-links-break-inside-worktrees`). Next: round 2, a fresh `reviewer-code`.

@@ -108,10 +108,15 @@ says something else than it first did:
 
 | Where | It used to say |
 |---|---|
+| INDEX | five entries; "Correction to this record" and the last three sections were missing |
 | Outcome table | nothing after the Escalation row, as if the card were still in `blocked/` |
-| This section, the sweep | "found the same class of defect in three further gates, not just this one" |
+| Round 1, Medium/Low findings | "became cards in `todo/`" and "are **not** fixed here" |
+| This section, the sweep | "found the same class of defect in three further gates, not just this one", and "see that card's handoff log" |
 | Round 2, findings 1 and 2 | "**Survived** → escalated", and that the gate "is" unchanged |
+| Policy change, `split.sh` | that the script itself closes the parent (corrected under `p0f-35`) |
 | Review of the fix cards, `p0h-01` | "not started", "in `todo/`" |
+| Review of the fix cards, the surviving High | the same text, without "Corrected 2026-12-20" |
+| Findings routed, `p0f-19` | the same text, without "Fixed, in `done/`" |
 | Escalation | the path `board/blocked/p0-00-factory-build.md`, and "the class has never been swept" |
 
 ## Round 2
@@ -157,8 +162,8 @@ what changed is where a failure goes.
 Enforced, not just written down:
 
 - `factory/scripts/split.sh` creates one fix card per surviving finding, stamps
-  `parent` and `depth`, writes the outcome onto the parent, and closes it. It
-  refuses unless the card is in `review/` with a recorded `VERDICT: FAIL`.
+  `parent` and `depth`, and writes the outcome onto the parent, which the steps it
+  prints then close. It refuses unless the card is in `review/` with a recorded `VERDICT: FAIL`.
 - At the depth limit it does not refuse — it accepts, files the `risk-` card, and
   prints the close command. **Nothing waits on a human.**
 - `release.sh ... done` accepts `VERDICT: PASS`, `round 2 outcome: SPLIT`, or

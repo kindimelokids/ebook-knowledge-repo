@@ -76,7 +76,8 @@ A reviewer:
 
 - sees **the output and the card/spec it was written against**, and nothing else;
 - never sees the author's reasoning, drafts, chat, or intermediate notes;
-- never edits any file — review agents have read-only tool sets;
+- never edits any file. No review agent has `Write` or `Edit`. Four have `Bash`, to run tests;
+  there, only the rule in their own `Never` section keeps them read-only;
 - does not propose an implementation, only names the defect and its consequence;
 - grades round 1 or round 2 of a given card, never both.
 
@@ -102,12 +103,17 @@ Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you
 - **FAIL** = one or more Critical/High.
 - **BLOCKED** = cannot grade; say exactly what is missing.
 
-**Recording it on the card.** Paste the block whole into the card's `## Review` section,
-with `VERDICT: PASS` (or FAIL, or BLOCKED) alone on its line. The scripts read only such
-lines in that section, and the last one counts; a verdict mentioned anywhere else on the
-card means nothing to them. `release.sh` allows `done/` when the last record is a PASS, or
-one of the two markers that `split.sh` writes. All three are listed in
-[definition-of-done.md](definition-of-done.md#the-three-closures).
+**Recording it on the card.** Paste the block whole into the card's `## Review` section, under
+the `- Round <n>:` line of its round, with `VERDICT: PASS` (or FAIL, or BLOCKED) alone on its
+line. The scripts read one verdict per round: the **first** such line after the heading or the
+`- Round <n>:` line. What follows is the reviewer's text and may quote another card. A verdict
+anywhere else, in bold, or with more on its line means nothing to them. If the review itself
+contains a code fence, paste it inside a longer one (four backticks).
+
+`release.sh` allows `done/` when the last record is a PASS, or one of the two markers that
+`split.sh` writes. All three are listed in
+[definition-of-done.md](definition-of-done.md#the-three-closures). When a card shows more
+verdicts than it had rounds, both scripts stop and say so.
 
 ## What the author may fix
 

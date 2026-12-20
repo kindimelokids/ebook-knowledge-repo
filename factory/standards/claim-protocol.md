@@ -44,8 +44,8 @@ Never hand-move a card. The script exists so the sequence cannot be reordered.
 
 | Code | Printed as | Means | Do |
 |---|---|---|---|
-| 0 | `OK` | Claimed and pushed. The card is yours | Work on it |
-| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, an unusable setting or session name, or git could not fetch or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
+| 0 | `OK` | Claimed and pushed. The card is yours. (In a checkout with no `origin` it is only committed: the script warns, and no other session can see the claim) | Work on it |
+| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list on the card that cannot be read, an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
 | 2 | `LOST` | The card is not in `todo/`, so somebody else has it. Or origin moved at every attempt | Pick a different card; never retry this one at once |
 | 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules | Wait for the card it names, or pick a different one |
 
@@ -148,7 +148,8 @@ FACTORY_SESSION='<claimed_by value>' factory/scripts/release.sh <card-id> <colum
 
 An old name that `FACTORY_SESSION` would not accept, such as one with a space, is given
 with `--claimed-as '<claimed_by value>'` instead. `release.sh` prints the right command,
-with your own flags in it, whenever it refuses on ownership.
+with your own flags in it, whenever it refuses on ownership. `--claimed-as` is for your own
+card, so it cannot be combined with `--force-stale`.
 
 The identity is a label, not a credential, so nothing but this rule stops you
 using it on another session's card: **never do that.** For an abandoned claim use
