@@ -3,16 +3,16 @@ id: p1-17-words-per-page-range
 title: Say which words-per-page range the A5 cost uses
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p1-16, 2026-12-20
 created: 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:34:24+0530
+branch: card/p1-17-words-per-page-range
 ---
 
 # p1-17-words-per-page-range — Say which words-per-page range the A5 cost uses
@@ -60,3 +60,4 @@ The review of `p1-16` passed with two small findings on one claim. Fix both **be
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p1-16.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
