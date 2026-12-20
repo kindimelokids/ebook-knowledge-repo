@@ -3,7 +3,7 @@ id: p1-25-verification-wording
 title: Say exactly what is open and how far a verdict reaches
 phase: 1
 agent: researcher
-status: review
+status: in-progress
 modules: []
 depends_on: [p1-24-verification-leftovers]
 repo: knowledge-repo
@@ -119,3 +119,4 @@ Findings 2 to 5 (one Medium, three Low) are filed as `p1-26-verification-notes`,
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). three reworded claims checked; rule for unstated parts; counts 236/52/0/20
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 1 FAIL (1 High). Fixed the High; findings 2 to 5 filed as `p1-26`. Next: round 2 by a fresh reviewer.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 2 PASS (0 Critical/High). Its Medium and Low are added to `p1-26`. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to in-progress/. round 1 FAIL; High fixed in 131caf0
