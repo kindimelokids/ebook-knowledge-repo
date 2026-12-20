@@ -3,7 +3,7 @@ id: p0f-45-inputs-of-a-calculation
 title: What a calculation may rest on, and which findings are Critical
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T19:05:23+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-45 — What a calculation may rest on, and which findings are Critical
@@ -75,3 +76,4 @@ What round 2 of `p0f-43` left over. Do it before `p1-07`: it decides which numbe
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from round 2 of `p0f-43`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
