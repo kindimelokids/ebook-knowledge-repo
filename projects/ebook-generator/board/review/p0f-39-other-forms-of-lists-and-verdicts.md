@@ -90,7 +90,7 @@ Notes: AC2, AC3 and AC4 hold; 22 spellings of the field tried. AC1 does not, by 
 
 Findings 2 and 3 (Low): carried by `p0f-44-rare-board-and-cleanup-cases`.
 
-The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite stops at "ABORT edit lost-1", because the old scripts had already moved that card. In a scratch copy where a failed setup step does not end the run, it has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
 
 - Round 2: pending (must be a **fresh** reviewer)
 

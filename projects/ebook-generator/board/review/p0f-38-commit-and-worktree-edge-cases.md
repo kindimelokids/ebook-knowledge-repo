@@ -101,9 +101,30 @@ Notes: run at 5b4ec63. AC1 and AC3 hold, AC4 for `release.sh`. AC2 does not (1),
 
 Findings 3 to 10 (Medium, Low): carried by `p0f-44-rare-board-and-cleanup-cases`.
 
-The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite stops at "ABORT edit lost-1", because the old scripts had already moved that card. In a scratch copy where a failed setup step does not end the run, it has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium, made worse by the fix | lib.sh:473-480, 503-506 | An edit saved to the card while the push runs is deleted without a word when the claim is taken back; the old `reset --keep` refused and kept it | A pre-push hook appends to the card and refuses: the text is in no file, and the output says only "Nothing was claimed" |
+| 2 | Medium (older, was worse) | lib.sh:531-538, 474 | `KR_MOVE_COMMIT` is read after the commit, so it can be the user's commit; taking back then drops that one and keeps the claim | A post-commit hook that commits, and a refused push |
+| 3 | Medium | lib.sh:474-476 | If a user commit lands during the push, "Push both" is wrong after a lost race, git's words are missing, and no check covers it | The printed push is rejected; the next claim stops in a rebase conflict |
+| 4 | Low | lib.sh:538 | The new `rev-parse` runs while the undo is armed | If it fails, "nothing was moved" is false |
+| 5 | Medium | lib.sh:371-375 | Of two directories named after the card, the last in the list wins, not this checkout's own | `release.sh` misses an uncommitted file in its own worktree |
+| 6 | Medium | worktree.sh:50; board-scripts.sh:768-770 | The rule "by name only from this checkout's own directory" has no check of its own | With the old line all "38" checks pass, and another checkout's worktree is deleted |
+| 7 | Medium (older) | worktree.sh:52 | `status` without `--untracked-files=all` | With `status.showUntrackedFiles=no`, `cleanup.sh --apply` deletes an untracked file for good |
+| 8 | Medium (older) | worktree.sh:52-58 | The autostash of a rebase in progress is not noticed | `remove` answers OK; the edit is in a commit that no ref has |
+| 9 | Low | worktree.sh:55-57 | Wrong message for a directory that is no worktree | "has commits that are on no branch" |
+| 10 | Low (older) | worktree.sh:48-58 | Another checkout's clean worktree on its card branch is removed; ignored files such as `.env` go with any removed worktree | No commit is lost |
+
+Notes: all five criteria hold, AC3 and AC4 with the gaps of 2, 4 and 5. Board suite 418 ok, 0 failures; identity 67 ok; dry run 0 unexpected. Undoing parts of the fix made the "38" checks fail, except for 6. The "36 failures before the fix" could not be reproduced as written.
+```
+
+All ten findings are carried by `p0f-44-rare-board-and-cleanup-cases` (AC2, AC8).
 
 ## Handoff log
 

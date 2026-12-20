@@ -112,7 +112,7 @@ Notes: run at 5b4ec63: 357, 67 and 0 unexpected. AC1 and AC3 hold. AC2 does not:
 | 1 | Yes, with the steps of the review | `release.sh` notes on the card how many lines its round number has when the card enters `review/` (`review_lines`). If one is missing afterwards, the older line is not taken for it: no release and no split, and the message names the line to write back | `tests/board-scripts.sh` "33.f1 without its line": four other forms of the line, each to five targets and to a split; with the line written back the split works |
 | 2 (Medium, same code) | Yes | The last verdict of an earlier round is never reported as this round's | "33.f1 a PASS is not read as the FAIL before it" |
 
-The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
+The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected steps. With the scripts before the fix, the same board suite stops at "ABORT edit lost-1", because the old scripts had already moved that card. In a scratch copy where a failed setup step does not end the run, it has 36 failures, all in the new "33.f1", "33.f2", "36 AC1", "38 AC2" and "38 AC4" checks.
 
 - Round 2: pending — fresh
 

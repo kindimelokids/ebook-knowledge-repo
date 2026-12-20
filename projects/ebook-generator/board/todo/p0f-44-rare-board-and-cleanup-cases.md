@@ -39,6 +39,7 @@ What these reviews left over. Nearly all need two things to happen in the same m
 - [ ] AC5 — A round hidden by a fence that is closed again is refused, or the limit is described.
 - [ ] AC6 — From `p0f-41`: the steps of `split.sh`, `review-loop.md` §The split and `fix-card.md` say that the reviewer was copied, and to change it in both places of the new card. The `risk-` card has a check. `definition-of-done.md` says whether "first in the table" means the reviewer or the row.
 - [ ] AC7 — From `p0f-45`: the rules for calculations in `research-with-verification` also cover a statement in words, an input of which only a part is used, a number of ours that equals a sourced one, and a number that cancels out. `reviewer-research` takes its severities for the verification card from the table there.
+- [ ] AC8 — From round 2 of `p0f-38`: an edit saved to the card while the push runs is kept, a commit of the user that lands meanwhile is never dropped, and the advice then printed works. `worktree.sh remove` and `cleanup.sh --apply` delete no untracked file and no autostash, whatever the git settings. Of two worktrees named after the card, a checkout takes its own; that has a check.
 
 ## Files to load
 
@@ -68,4 +69,4 @@ What these reviews left over. Nearly all need two things to happen in the same m
 
 ## Handoff log
 
-- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-36`, `p0f-38` and `p0f-39`; AC6 added from `p0f-41`, AC7 from `p0f-45`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-36`, `p0f-38` and `p0f-39`; AC6 added from `p0f-41`, AC7 from `p0f-45`, AC8 from round 2 of `p0f-38`.
