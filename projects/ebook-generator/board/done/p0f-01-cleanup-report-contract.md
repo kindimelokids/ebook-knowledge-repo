@@ -3,7 +3,7 @@ id: p0f-01-cleanup-report-contract
 title: Make cleanup.sh's report-only promise true, and the cleanup skill's claims accurate
 phase: 0
 agent: janitor
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -89,3 +89,4 @@ Medium and Low findings are carried by `p0f-32-cleanup-false-and-missed-reports`
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. With `--apply` the board is still fast-forwarded first, as before. Also fixed: a live card with no commits yet was reported as a worktree to remove. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
