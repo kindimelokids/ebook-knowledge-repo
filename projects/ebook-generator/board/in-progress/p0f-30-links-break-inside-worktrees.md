@@ -3,7 +3,7 @@ id: p0f-30-links-break-inside-worktrees
 title: Agents, skills and the knowledge repo resolve inside a card's worktree
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -89,3 +89,4 @@ Notes: the suite misses both; it checks only that paths exist.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
