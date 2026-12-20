@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers.f1-round-after-blocked
 title: Fix surviving finding — round-after-blocked
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ Notes: run at 5b4ec63: 357, 67 and 0 unexpected. AC1 and AC3 hold. AC2 does not:
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
