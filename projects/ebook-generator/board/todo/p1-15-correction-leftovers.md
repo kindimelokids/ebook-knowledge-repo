@@ -55,6 +55,11 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
       FAQ's separate limits for a single UPI payment. C2.4 notes that the text version also lists
       payment links as free. C2.1 says how the price page treats Amex and Diners, so the open
       question has a claim behind it. C3.6 adds people with significant control to Stripe's list.
+- [ ] AC9 — `ai-cost.md`: C5.4 shows how the batch price for Nano Banana Pro was worked out
+      (Google's model page and C6.1) and rates it as an inference. Brief row 5 says that most
+      batches finish much sooner than the limit. C5.6 labels 365 words a page as our pick from
+      250 to 390. C2.4 cites Recraft's `styles.md`. The brief and C5.4 round the lowest image
+      cost the same way. The C3.3 setup says how words are counted and how the JSON is written.
 
 ## Files to load
 
@@ -79,4 +84,4 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
 
 ## Handoff log
 
-- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 to p1-12 and p1-14.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 to p1-14.

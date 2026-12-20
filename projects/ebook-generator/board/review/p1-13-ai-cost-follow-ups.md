@@ -81,8 +81,30 @@ verifies the file**, and before any spec quotes the rupee ranges, saves doing bo
 | 9 | Brief row 2 starts at $0.007, Recraft V4.1 Flash V2, with the price added to C2.4 | Read Recraft's full price table |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ai-cost.md:136 (C5.4, against C2.1) | Nano Banana Pro's "₹61.8 in batch" has no stated basis, yet is rated High. C2.1 gives "half in batch" for Nano Banana 3 only, and Google's price page has no batch table for `gemini-3-pro-image`. Probably right: its model page lists Batch as supported, and the batch page says 50% of the standard price. The file shows neither step. | `p1-07` finds no batch price and marks the claim unsourced. A spec quotes an inference as a listed price. |
+| 2 | Medium | ai-cost.md:27 (brief row 5) | "Batch jobs halve the price but are slow" says more than C6.1, which says most Anthropic batches finish within an hour. Google also says the majority are much quicker than 24 hours. | Someone who reads only the brief rules out batch, the largest saving listed. |
+| 3 | Low | ai-cost.md:138 (C5.6) | "About 365 words a page" matches no figure in `book-design` C1, which spans 250 to 390, and is not labelled as our pick. | 36,500 words is taken as typical when the sources span 25,000 to 39,000. |
+| 4 | Low | ai-cost.md:65 (C2.4) | That V4.1 Flash V2 takes no style is true, but it is on Recraft's `styles.md`, which C2.4 does not cite. | The cited pages cannot confirm it. |
+| 5 | Low | ai-cost.md:32 against :136 | The brief says ₹6, C5.4 says ₹6.5; the exact figure is ₹6.46. | The two lines look inconsistent. |
+| 6 | Low | this card, criterion 2 | It says 13 models were recomputed; C1 and C5 hold 14. | Suggests one model was skipped. |
+
+Notes: all 9 criteria are met. All arithmetic was redone and matches, for all 14 text models. The
+C3.3 sample can be repeated from the file, assuming words split on spaces, cut-off words count, and
+JSON in Python `json.dumps` style, none of which the file states. Structure passes. Claims outside
+this card's changes were not re-read.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Findings 1 to 5 are in `p1-15-correction-leftovers`. Finding 6: the table above miscounts; all 14
+models were recomputed.
 
 ## Handoff log
 
