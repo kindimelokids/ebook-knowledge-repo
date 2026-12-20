@@ -3,7 +3,7 @@ id: p0f-28-split-closing-steps-disagree
 title: Make every document describe the same steps for closing a split card
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:41:21+0530
 branch: card/p0f-28-split-closing-steps-disagree
+review_round: 1
 ---
 
 # p0f-28 — Make every document describe the same steps for closing a split card
@@ -94,3 +95,4 @@ the factory describes it differently:
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from the round-1 review of p0f-19.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
