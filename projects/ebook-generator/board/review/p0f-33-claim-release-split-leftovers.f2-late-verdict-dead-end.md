@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers.f2-late-verdict-dead-end
 title: Fix surviving finding — late-verdict-dead-end
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,8 @@ created: 2026-12-20
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T14:41:35+0530
 branch: 
-review_round: 1
+review_round: 2
+review_lines: 1
 ---
 
 # p0f-33-claim-release-split-leftovers.f2-late-verdict-dead-end — fix surviving finding: late-verdict-dead-end
@@ -129,3 +130,4 @@ The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 5. Next: round 2, a fresh `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
