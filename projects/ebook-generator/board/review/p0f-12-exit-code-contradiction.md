@@ -3,7 +3,7 @@ id: p0f-12-exit-code-contradiction
 title: Fix the claim.sh exit-code contradiction in claim-protocol.md
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:47:53+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-12-exit-code-contradiction — Fix the claim.sh exit-code contradiction in claim-protocol.md
@@ -74,3 +75,4 @@ branch:
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Code 3 is new, for a condition that had none (`p0f-06`). Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
