@@ -3,7 +3,7 @@ id: p0f-38-commit-and-worktree-edge-cases
 title: A split touches only its own files; every worktree is found
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -135,3 +135,4 @@ All ten findings are carried by `p0f-44-rare-board-and-cleanup-cases` (AC2, AC8)
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2. Next: round 2, a fresh `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
