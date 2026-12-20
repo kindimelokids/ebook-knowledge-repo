@@ -7,7 +7,7 @@ status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-severity: Low
+severity: Medium
 source: reviews of p1-09 to p1-14, 2026-12-20
 created: 2026-12-20
 claimed_by:

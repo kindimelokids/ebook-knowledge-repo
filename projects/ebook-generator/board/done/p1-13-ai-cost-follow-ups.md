@@ -103,8 +103,9 @@ this card's changes were not re-read.
 
 - Round 2: pending (must be a **fresh** reviewer)
 
-Findings 1 to 5 are in `p1-15-correction-leftovers`. Finding 6: the table above miscounts; all 14
-models were recomputed.
+Findings 1 to 5 are in `p1-15-correction-leftovers`. Finding 6: the author's script
+ran 13 of the 14 models. Gemini 4 Hydrogen was left out because its prices equal Gemini 3.8 Flash's
+2027 prices, which were run; the reviewer recomputed all 14.
 
 ## Handoff log
 
