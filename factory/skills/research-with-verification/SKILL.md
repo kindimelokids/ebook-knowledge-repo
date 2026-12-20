@@ -62,26 +62,39 @@ one of:
 | `CONTRADICTED` | Source says something else; quote it |
 | `UNSOURCED` | Link dead, paywalled, or does not mention the claim |
 
-Any `CONTRADICTED` is a **Critical** finding. Any `UNSOURCED` claim that a spec
-would rely on is **Critical**; otherwise High. A claim that is already tagged `UNVERIFIED`
-says itself that it has no support, so `UNSOURCED` is no finding there. No spec may cite it.
+**What becomes a finding.** A `CONTRADICTED` or `UNSOURCED` claim that a spec would rely on is
+**Critical**; one that no spec needs is High. A claim tagged `UNVERIFIED` says itself that it has
+no support and no spec may cite it, so `UNSOURCED` is no finding there; `CONTRADICTED` is still
+one, **Medium**, so that the wrong figure gets corrected. The tag counts if it stands on the
+claim, or in the text above its table and names the claim or the input it rests on.
 
 ### Claims without a page
 
 | The claim | The verifier also gets | Verdict | In place of the quote |
 |---|---|---|---|
 | rests on a decision in `KICKOFF.md`, also if it is marked `Calc` | the text of that section | as for a page | a quote from it |
-| is any other claim marked `Calc`, with or without a URL | the claims and the setup it is worked out from, and the formula if the file gives one | the verifier returns `RIGHT` or `WRONG`; the session sets the verdict, see below | the calculation, and what it rests on |
+| is any other claim marked `Calc`, with or without a URL | the claims and the setup it is worked out from, the formula if the file gives one, and the claim's own URL if it has one | the verifier returns `RIGHT` or `WRONG`; the session sets the verdict, see below | the calculation, and what it rests on |
 | is a test or count of our own | nothing | `UNSOURCED`: only a repeat can confirm it | "own test" |
 | has no source, or says that nothing was found | the near matches the claim names | `UNSOURCED`, unless a near match contradicts it | "no source" |
 | cites a page that refuses fetches or shows more in a browser | the passage, copied by the session from the page opened in a real browser | as usual | a quote from the passage |
 | describes a picture | the direct URL of the picture, so that the verifier sees it, never a description | as usual | what the picture shows, ≤25 words |
 
 **A calculation is never safer than what it rests on.** `WRONG` becomes `CONTRADICTED`. `RIGHT`
-gets the weakest verdict among its inputs: `CONFIRMED` only if every one of them is, and
-`UNSOURCED` if one is unsupported, contradicted or an assumption of ours. The row names that
-input, for example "right, but rests on C3.3". So whoever reads only the log, such as a spec
-session, never takes an estimate of ours for a confirmed number.
+gets the weakest verdict among the numbers that go into it:
+
+| The number comes from | It counts as |
+|---|---|
+| another claim | the verdict of that claim, also if it is in another file |
+| the claim's own URL, such as a price or a tax rate | what the verifier found: `CONFIRMED` with a quote, else `UNSOURCED` |
+| an example that the claim or its setup states, such as "ten chapters" | nothing; it needs no support. If there are only examples: `CONFIRMED` |
+| a measurement, estimate or inference of ours | `UNSOURCED`, never an example |
+
+If a statement in the claim holds without the weak number, such as one price in a list, the
+verdict is `PARTIAL`. The row names the weak number and what holds without it, for example
+"right, but rests on C3.3" or "all but the batch price". So whoever reads only the log, such as
+a spec session, never takes an estimate of ours for a confirmed number. A claim that also says
+something a page can show, marked for example `Vendor / Calc`, is judged on both: the weaker
+verdict counts, and the row has the quote as well.
 
 If a page or picture cannot be handed over, the session that runs the pass judges the claim
 itself, if it did not write it, and the log names it as the verifier. If it cannot open it

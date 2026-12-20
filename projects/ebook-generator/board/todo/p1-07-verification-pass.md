@@ -38,7 +38,7 @@ unverified assertions.
 - [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source, or what the skill puts in its place — never a paraphrase-only verdict.
 - [ ] AC3 — Each cluster was checked by an agent that saw only that cluster, its URLs and what the skill allows for claims without a page (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
 - [ ] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
-- [ ] AC5 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on, unless already tagged `UNVERIFIED`, is filed as a Critical finding against its domain card.
+- [ ] AC5 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on, unless already tagged `UNVERIFIED`, is filed as a Critical finding against its domain card; a tagged claim that is `CONTRADICTED` as Medium.
 
 ## How to run it
 
@@ -54,9 +54,9 @@ surrounding argument is exactly what the pass is designed to avoid.
 **Claims that need more than a URL** (the skill, §Claims without a page, says what to give):
 
 - every calculation, marked `Calc`: `ai-cost` C3.4, C3.5, C4.2 to C4.4, C5.1 to C5.6, C6.6 ·
-  `pdf-rendering` C5.1 to C5.7 · `image-consistency` C7.1 · `payments-india` C2.7.
+  `pdf-rendering` C4.5, C5.1 to C5.7 · `image-consistency` C7.1 · `payments-india` C2.7.
   Start these clusters as any other, and set the verdicts of these rows last, from the rows
-  of their inputs. `pdf-rendering` C5.2 to C5.6 rest on C7.3, a test of our own;
+  of their inputs. `pdf-rendering` C5.2 to C5.7 rest on C7.3, a test of our own;
 - a decision in KICKOFF §3: `ai-cost` C4.1;
 - our own tests and counts: `ai-cost` C3.3 · `pdf-rendering` C7.1 to C7.5 · `image-consistency` C7.5;
 - no source: `book-design` C4.7 · `competitors` C6.6, C11.3;
@@ -74,6 +74,7 @@ fetches (`book-design` C5.1, C5.2).
 | `factory/agents/research-verifier.md` | what the verifiers are told and return |
 | `factory/skills/research-with-verification/SKILL.md` §Pass 2, §The verification log | method, and the form of the log |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates | the gate "Research — the verification card" |
+| `KICKOFF.md` §3 | the decision behind `ai-cost` C4.1 |
 | `research/INDEX.md` | the cluster map: which clusters to dispatch |
 | `research/competitors.md` | one cluster at a time, copied into a verifier's prompt |
 | `research/book-design.md` | one cluster at a time, copied into a verifier's prompt |

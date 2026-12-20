@@ -37,7 +37,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the research file(s) | the output |
 | the card | the questions it had to answer |
 | `research/verification-*.md` | when the card under review is the **verification card** (it is its output) or an **index/synthesis card** (you must check its reported verdicts and counts against it, row by row). **Not** for a domain card: the log does not exist yet while domain cards are graded |
-| verification card: `skills/research-with-verification/SKILL.md`, the domain files, every card that wrote or corrected their claims, and every card it filed, in whatever column it is now | who wrote each claim, what each row quotes, and the severity and target of each finding |
+| verification card: `skills/research-with-verification/SKILL.md`, `KICKOFF.md` §3, the domain files, every card that wrote or corrected their claims, and every card it filed, in whatever column it is now | who wrote each claim, what each row quotes, and the severity and target of each finding |
 | index or synthesis card: every file it lists, `KICKOFF.md` §9, and `board/HANDOFF.md` if the card updates it | its rows, the claim ids behind each label, the open risks, and the result it reports |
 
 Nothing else, except what the other agent file lists when the card has two kinds
@@ -82,14 +82,15 @@ finding — at any severity.
 - [ ] One row per claim id, with a verdict and an evidence quote of ≤25 words, or what
       `skills/research-with-verification/SKILL.md` §Claims without a page puts in its place.
 - [ ] Every row of a calculation names what it rests on, and its verdict is no stronger than the
-      weakest of those rows.
+      weakest of them. A number from the claim's own URL has a quote.
 - [ ] Every verdict is `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, never paraphrase alone.
 - [ ] No claim was verified by the session that wrote it: compare who verified each cluster, as the
       log says, with the handoff log of every card that wrote or corrected its claims.
 - [ ] Each cluster was graded in isolation, not read as part of a whole file: the log quotes the
       prompt and lists what each verifier was given, and what it opened or did not.
 - [ ] Every `CONTRADICTED`/`UNSOURCED` claim a spec would rely on, and that is not already tagged
-      `UNVERIFIED`, is filed as a Critical finding against its domain card.
+      `UNVERIFIED`, is filed as a Critical finding against its domain card; a tagged claim that is
+      `CONTRADICTED` as Medium.
 
 ### Index or synthesis card
 

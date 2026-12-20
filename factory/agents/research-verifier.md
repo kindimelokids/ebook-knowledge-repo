@@ -47,6 +47,8 @@ One verifier per cluster. A verifier never checks a cluster it helped write.
 5. A calculation: redo it from the inputs you were given, and return `RIGHT` or `WRONG` instead
    of a verdict, with the calculation in place of the quote. Never `CONFIRMED`: you cannot know
    whether the inputs hold. The session sets the verdict when it has the rows of the inputs.
+   If the claim cites a URL, open it: quote each number or statement the claim takes from that
+   page, or write "not on the page".
 6. A test of the researcher's own, or no source at all: `UNSOURCED`, with `own test` or
    `no source` in place of the quote. If near matches are cited, open them first: one that
    says otherwise makes the claim `CONTRADICTED`.
@@ -59,9 +61,9 @@ One verifier per cluster. A verifier never checks a cluster it helped write.
 |---|---|---|
 | `CONFIRMED` | Source says this, as stated | — |
 | `PARTIAL` | A weaker version holds; quoted | High if the gap matters |
-| `CONTRADICTED` | Source says otherwise; quoted | Critical |
+| `CONTRADICTED` | Source says otherwise; quoted | Critical; Medium if the claim is tagged `UNVERIFIED` |
 | `RIGHT` / `WRONG` | Calculations only: the sum comes out as stated, or not | set by the session |
-| `UNSOURCED` | Link dead / silent / paywalled, or no page at all | Critical, unless the claim is already tagged `UNVERIFIED` |
+| `UNSOURCED` | Link dead / silent / paywalled, or no page at all | Critical; none if the claim is tagged `UNVERIFIED` |
 
 ## Output
 
