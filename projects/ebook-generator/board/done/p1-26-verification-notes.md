@@ -3,7 +3,7 @@ id: p1-26-verification-notes
 title: Notes in the verification files that say less, or more, than the pages
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-25-verification-wording]
 repo: knowledge-repo
@@ -118,3 +118,4 @@ Findings 1 to 3 are filed as `p1-28-verification-should-and-dates`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed; C6.5 and C2.2 checked by fresh verifiers for `p1-27`; all five criteria done. Next: independent review.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). C6.5 and C2.2 checked; notes; 229/59/0/20
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 1 PASS (0 Critical/High). Its Medium and two Lows filed as `p1-28`. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to done/. round 1 PASS; leftovers in p1-28
