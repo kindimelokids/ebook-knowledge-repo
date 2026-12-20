@@ -3,15 +3,15 @@ id: p0f-36-fences-counts-and-severity
 title: Broken fences, line counts and a lost severity
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-31, p0f-32, p0f-33 and p0f-35 round 1, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:32:34+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -66,3 +66,4 @@ What the round 1 reviews left over in the scripts. None of it is wrong on the bo
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
