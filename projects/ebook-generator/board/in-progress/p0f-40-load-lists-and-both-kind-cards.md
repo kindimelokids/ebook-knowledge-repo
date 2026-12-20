@@ -91,6 +91,16 @@ VERDICT: FAIL
 Notes: AC1, AC3 and AC4 hold. AC2 does not (1, 2, and 3 in part). Read without a shell.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: "ADR" stood in the checklist and nowhere in the list | Every accepted ADR is in the list, beside the KICKOFF decisions | Walked the list again, item by item |
+| 2 | Yes: a title shows neither severity nor domain card | The reviewer loads every card that was filed, in any column, and every card that wrote or corrected the claims (with it finding 10) | AC5 of `p1-07`: severity and source are in the frontmatter of a filed card |
+| 3, because AC2 says "every item" | Yes: no file named in the list shows what a verifier was given | The log has to quote the prompt and list what each verifier got: in the gate, the research skill and the checklist | AC3 of `p1-07` can be judged from the log. Searched `factory/` and the board for `verification-log`: the other mentions do not describe its contents |
+
+Findings 4 to 9, 11: carried by `p0f-41-pre-flight-and-kinds-in-split`. Finding 12: the final HANDOFF.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -100,3 +110,4 @@ Notes: AC1, AC3 and AC4 hold. AC2 does not (1, 2, and 3 in part). Read without a
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: two High
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 3 and 10. Next: round 2, a fresh `reviewer-spec`.

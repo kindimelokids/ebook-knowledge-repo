@@ -1,0 +1,68 @@
+---
+id: p0f-41-pre-flight-and-kinds-in-split
+title: Pre-flight and kinds where a card is split
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-40 round 1, 2026-12-20 (findings 4 to 9, 11)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-20
+---
+
+# p0f-41 — Pre-flight and kinds where a card is split
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+What round 1 of `p0f-40` left over.
+
+## Acceptance criteria
+
+- [ ] AC1 — `review-loop.md#pre-flight`, `fix-card.md` and the line that `split.sh` writes ask for every checklist that applies, as `task-card.md` does.
+- [ ] AC2 — A fix card names the reviewer of what it changes: `split.sh` tells the author to check the reviewer it copied.
+- [ ] AC3 — The rule for cards of two kinds always gives one reviewer.
+- [ ] AC4 — AC5 of `p1-08` can be judged with the load list of `reviewer-research`.
+- [ ] AC5 — The kind table on `p0f-18` is right for `p0h-01`.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/split.sh` | the cards it writes, the steps it prints |
+| `factory/scripts/tests/board-scripts.sh` | the suite to extend |
+| `factory/standards/review-loop.md` | §Pre-flight |
+| `factory/standards/definition-of-done.md` | §Which gate applies |
+| `factory/templates/fix-card.md`, `factory/agents/reviewer-research.md` | the lines to change |
+| `projects/ebook-generator/board/done/p0f-18-*.md` | the kind table |
+
+## Out of scope
+
+- Pre-flight lines of closed cards stay as they are.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.

@@ -37,7 +37,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | `specs/SPEC.md` and/or the feature file | the output |
 | the card | acceptance criteria for the spec work itself |
 | `research/verification-log.md` | which claims were safe to cite |
-| `KICKOFF.md` §3, §6 | locked decisions the spec must respect |
+| `KICKOFF.md` §3, §6, and every accepted ADR | locked decisions the spec must respect |
 | factory document card, instead of the rows above: the card, the files it changed, every file that cites them, and any script they describe | the output, and what must agree with it |
 | factory document card: `KICKOFF.md` §3, `standards/definition-of-done.md`, `standards/index-first.md` | locked decisions, the gate, and the shape of a document |
 

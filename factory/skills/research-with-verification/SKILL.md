@@ -78,6 +78,10 @@ research/
 |---|---|---|---|---|
 | C2.3 | PARTIAL | session-b | 2026-12-20 | "...limit applies per invocation, not per request" |
 
+Above the rows, the log says how the pass was run, because nobody can see it afterwards: the
+prompt the verifiers got, word for word, and one line per verifier with its name, its cluster
+and anything it was given beyond that cluster's claims and URLs (normally "nothing").
+
 ## Hard rules
 
 - **No claim without a source URL or an `UNVERIFIED` tag.** Not "generally",
