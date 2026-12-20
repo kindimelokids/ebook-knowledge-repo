@@ -33,25 +33,25 @@ branch: card/p1-11-pdf-rendering-follow-ups
 
 ## Acceptance criteria
 
-- [ ] AC1 — Brief row 3 says which options the cost range covers. The cost of running
+- [x] AC1 — Brief row 3 says which options the cost range covers. The cost of running
       Prince, WeasyPrint, Typst and react-pdf ourselves is calculated or listed as open, and
       the card's "print API" option is answered or listed as open.
-- [ ] AC2 — The Prince and DocRaptor row says what https://www.princexml.com/doc/prince-output/
+- [x] AC2 — The Prince and DocRaptor row says what https://www.princexml.com/doc/prince-output/
       says on embedded fonts and image resolution.
-- [ ] AC3 — C6.3 says that Vivliostyle's step does not convert photos (JPEG, PNG), which
+- [x] AC3 — C6.3 says that Vivliostyle's step does not convert photos (JPEG, PNG), which
       must be supplied in CMYK.
-- [ ] AC4 — C5.6 names the Cloud Run billing type it uses, or uses the request-based rate.
-- [ ] AC5 — C5.3 says that the price assumes the book fits Api2Pdf's 2 GB size.
-- [ ] AC6 — C1.5 gives the condition on 20 MiB requests, and C9.2 says that the event limit
+- [x] AC4 — C5.6 names the Cloud Run billing type it uses, or uses the request-based rate.
+- [x] AC5 — C5.3 says that the price assumes the book fits Api2Pdf's 2 GB size.
+- [x] AC6 — C1.5 gives the condition on 20 MiB requests, and C9.2 says that the event limit
       is for the default Node.js runtime. Both are checked on Vercel's pages.
-- [ ] AC7 — Brief row 4 marks Chrome's page breaks as `UNVERIFIED` (C7.2), and "All" covers
+- [x] AC7 — Brief row 4 marks Chrome's page breaks as `UNVERIFIED` (C7.2), and "All" covers
       only the engines in the C6 table.
-- [ ] AC8 — Row 2 and the open questions use the Vercel figures in the dev.to article already
+- [x] AC8 — Row 2 and the open questions use the Vercel figures in the dev.to article already
       cited in C4.2 (3–6 s cold start, 400–600 MB), and say the article gives no method.
-- [ ] AC9 — C9.5 gives the Hobby monthly quota for daemons and how soon it runs out.
-- [ ] AC10 — C9.2 says that each workflow step keeps the normal function time limit, and C9.3
+- [x] AC9 — C9.5 gives the Hobby monthly quota for daemons and how soon it runs out.
+- [x] AC10 — C9.2 says that each workflow step keeps the normal function time limit, and C9.3
       gives the prices for data written and kept.
-- [ ] AC11 — The table separates DocRaptor's page count from Prince's, and WeasyPrint's image
+- [x] AC11 — The table separates DocRaptor's page count from Prince's, and WeasyPrint's image
       cell cites the page that supports it.
 
 ## Files to load
@@ -67,9 +67,25 @@ branch: card/p1-11-pdf-rendering-follow-ups
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Brief row 3 names what the range covers; the server cost of Prince, WeasyPrint, Typst and react-pdf is an open question, with the licence part of Prince worked out in C4.5; C3.7 answers "print API" | Read Lulu's API specification; recomputed $2,000 over 1,000 and 10,000 books |
+| 2 | C6.5 and the table say what the Prince page says on fonts and resolution | Re-read the Prince output page |
+| 3 | C6.3 says photos are not converted and must be supplied in CMYK | Re-read the Vivliostyle guide |
+| 4 | C5.6 gives both Cloud Run billing types, $0.006 and $0.004 | Re-read the price table, recomputed both |
+| 5 | C5.3 states the 2 GB and 90 s assumption | Re-read the pricing page |
+| 6 | C1.5 gives the 4 GB and fluid compute conditions; C9.2 names the runtime | Re-read both Vercel pages |
+| 7 | Brief row 4 tags Chrome's page breaks and covers only the five engines in the table | Compared with the C6 table |
+| 8 | Brief row 2, C4.2 and the open question use the article's Vercel figures and say it gives no method | Re-read the article |
+| 9 | C9.5 gives the quota and the 9 days | Re-read the Daemons limits page; 420 ÷ 2 ÷ 24 = 8.75 |
+| 10 | C9.2 and C9.3 | Re-read the Workflows pricing page |
+| 11 | The page-count cell separates Prince (C8.6, new) from DocRaptor (C8.4); C6.4 cites the WeasyPrint guide | Read Prince's scripting page and WeasyPrint's guide |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -79,3 +95,4 @@ branch: card/p1-11-pdf-rendering-follow-ups
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-03.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 11 criteria. Next: independent review by `reviewer-research`.
