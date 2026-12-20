@@ -3,7 +3,7 @@ id: p1-09-competitors-follow-ups
 title: Close the Medium and Low gaps left in the competitor research
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ branch: card/p1-09-competitors-follow-ups
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from the two reviews of p1-01.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 7 criteria. The live MakePDFBook order form (https://makepdfbook.com/start?lang=en), not read for p1-01, also offers inside images, photo uploads, a back cover and a colour edition, so C2.4, C4.7, C5.5, C5.7, C10.7, C11.2 and C11.4 now use it. It was read without signing in. Next: independent review by `reviewer-research`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 7 criteria closed; ready for round 1
