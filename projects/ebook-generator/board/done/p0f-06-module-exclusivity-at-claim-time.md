@@ -3,7 +3,7 @@ id: p0f-06-module-exclusivity-at-claim-time
 title: Enforce module exclusivity when a card is claimed, not only when it is planned
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -90,3 +90,4 @@ Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Cards in `review/` count as well as `in-progress/`, because a FAIL sends a card back without a new claim. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
