@@ -3,7 +3,7 @@ id: p0f-29-record-correction-leftovers
 title: Date the last stale records, and describe the gate check exactly
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:48:59+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-29 — Date the last stale records, and describe the gate check exactly
@@ -78,3 +79,4 @@ check is described as doing more than it does.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p0h-02.f1.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
