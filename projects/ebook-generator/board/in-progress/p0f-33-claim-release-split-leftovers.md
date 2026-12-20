@@ -3,15 +3,15 @@ id: p0f-33-claim-release-split-leftovers
 title: Small leftovers in claim.sh, release.sh and split.sh
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-04, p0f-06, p0f-14, p0f-15, p0f-25 and p0f-28 round 1, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T10:30:31+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -65,3 +65,4 @@ Six places where a script does the wrong thing in a less common case, or prints 
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
