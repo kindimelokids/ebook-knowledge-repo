@@ -1,0 +1,71 @@
+---
+id: p1-26-colour-gst-and-back-matter
+title: Interior colour rules, GST in the 0% offer, and back matter in the brief
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: [p1-19-correct-book-design, p1-23-correct-payments]
+repo: knowledge-repo
+severity: Medium
+source: review of p1-19-correct-book-design and p1-23-correct-payments round 1, 2026-12-21
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-21
+---
+
+# p1-26-colour-gst-and-back-matter — Interior colour rules, GST in the 0% offer, and back matter in the brief
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Three Medium findings of the reviews of `p1-19` and `p1-23`. Do this **before `p1-08`**, which copies
+verdicts and the answers in brief.
+
+## Acceptance criteria
+
+- [ ] AC1 — `book-design` C6.5 names every colour rule that IngramSpark's page gives for interiors: 100% black
+      for text of 24 pt or below, greyscale images in a black-and-white book, no "registration" black, spot
+      colours converted to CMYK. It no longer says "only".
+- [ ] AC2 — `payments-india` C2.2 says that GST is worked out on the standard 2% fee during the 0% offer.
+- [ ] AC3 — The answer to question 3 in `book-design.md` agrees with C5.2 and C5.4: contributors and
+      illustration credits are in the back matter, and the author bio is said to be KDP's, not the guide's.
+- [ ] AC4 — A fresh `research-verifier`, not run by the session that made the change, checked C6.5 and C2.2,
+      and their rows and the counts in the row files and `verification-log.md` match.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/researcher.md` | role |
+| `factory/skills/research-with-verification/SKILL.md` | how claims are written and verified |
+| `research/book-design.md` (answers in brief, C5, C6) | AC1, AC3 |
+| `research/payments-india.md` (C2) | AC2 |
+| `research/verification-book-design.md`, `research/verification-payments-india.md`, `research/verification-log.md` | AC4 |
+
+## Out of scope
+
+- Any other claim.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-19` and `p1-23`.

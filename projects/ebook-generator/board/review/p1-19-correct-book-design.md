@@ -90,7 +90,21 @@ Filed against `p1-02-research-book-design`. The evidence is in the row of each c
 | 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | research/book-design.md:110 | C6.5 says that for interiors the page says "only" that spot colours must be converted to CMYK. It also asks for 100% black on text of 24 pt or below, greyscale images in black-and-white books, and no "registration" black | A spec for the interior export cites C6.5 as the whole set of colour rules and sets small text in rich black |
+| 2 | Medium | research/book-design.md:24 | The answer to question 3 lists back matter without contributors and illustration credits, the omission C5.2 was corrected for, and puts the author bio after the index | A reader of the brief builds a back-matter order without contributors |
+
+Notes: all four criteria hold for the claims. C5.1 and C5.2 judged from the passage in their rows, as open.maricopa.edu refuses fetches; the heads of both lists are not in the 25-word quotes. 54 ids, unchanged; counted 40 / 13 / 0 / 1, as the row file and the log say.
+Not checked: who authored the commit with the last rewording.
+```
+
+Leftovers: Both findings are carried by `p1-26-colour-gst-and-back-matter`.
 - Round 2: pending
 
 ## Handoff log

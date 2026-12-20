@@ -89,7 +89,18 @@ Filed against `p1-01-research-competitors`. The evidence is in the row of each c
 | 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| – | – | – | none | – |
+
+Notes: all four criteria hold. Every cited page fetched; none of the corrections adds anything the source does not say. 69 ids, unchanged; counted 61 / 6 / 0 / 2, as the row file and the log say.
+Not checked: who authored the commit with the last rewording (no git access); which pages the verifiers opened.
+```
 - Round 2: pending
 
 ## Handoff log

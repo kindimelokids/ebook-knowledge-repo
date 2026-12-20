@@ -95,7 +95,20 @@ from our banking and network partners". C2.3 is the place for it.
 | 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | research/payments-india.md:55 | C2.2 says only "GST still applies". The blog adds "calculated on the standard 2% rate" | A plan for the first 90 days takes GST on a 0% fee as zero; the real cost is 0.36% of sales, at most about ₹1,800 under the ₹5 lakh cap |
+
+Notes: all four criteria hold. Every cited page fetched apart from the International tab of the price page, judged from the passage in the row. C2.7 recomputed: 2.36 and 3.54. C7.4 is rightly `PARTIAL` without a finding: no list of papers changes because of where the question appears. 50 ids, unchanged; counted 42 / 8 / 0 / 0, as the row file and the log say.
+Not checked: who authored the commit with the last rewording; which pages the verifiers opened.
+```
+
+Leftovers: The finding is carried by `p1-26-colour-gst-and-back-matter`.
 - Round 2: pending
 
 ## Handoff log
