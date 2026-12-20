@@ -5,7 +5,7 @@
 
 | # | File | Read it when | Clusters | Lines |
 |---|---|---|---|---|
-| 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C10 | 185 |
+| 1 | [competitors.md](competitors.md) | You need to know what rival tools do, charge, or fail at | C1–C11 | 223 |
 | 2 | [book-design.md](book-design.md) | You are templating a book, setting words per page, or choosing a page size or export | C1–C9 | 171 |
 | 3 | [pdf-rendering.md](pdf-rendering.md) | You are choosing how to make the PDF, sizing server work, counting pages, or pricing a render | C1–C9 | 200 |
 | 4 | [image-consistency.md](image-consistency.md) | You are choosing an image model, keeping a book's pictures in one style, or handling uploads | C1–C7 | 143 |
@@ -22,7 +22,7 @@ Cluster ids repeat across files, so always cite the file too: `competitors C3.2`
 | competitors | C3 | Page-count promises |
 | competitors | C4 | Image style consistency |
 | competitors | C5 | Tools and prices aimed at India |
-| competitors | C6 | KICKOFF §6 features found and not found |
+| competitors | C6, C11 | KICKOFF §6 features found and not found, with a table of every item |
 | competitors | C7, C8 | Prices: subscriptions; per book or pack |
 | competitors | C9 | Public user complaints |
 | book-design | C1, C2 | Words per page, and what moves the page count |
