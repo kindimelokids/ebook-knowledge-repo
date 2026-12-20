@@ -3,14 +3,14 @@ id: p1-28-verification-should-and-dates
 title: One more "must" for "should", and what the Date column means
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-26-verification-notes]
 repo: knowledge-repo
 severity: Medium
 source: review of p1-26-verification-notes round 1, 2026-12-21
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-2bf63931
+claimed_at: 2026-12-21T05:22:25+0530
 branch: 
 created: 2026-12-21
 ---
@@ -74,3 +74,4 @@ Source: review of p1-26-verification-notes round 1.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-26`.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed.
