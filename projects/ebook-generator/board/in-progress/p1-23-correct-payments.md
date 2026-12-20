@@ -52,12 +52,12 @@ from our banking and network partners". C2.3 is the place for it.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
+- [x] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
       an `UNVERIFIED` tag, or is marked as our own reading.
-- [ ] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
-- [ ] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
+- [x] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
+- [x] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
       session that made the change. The row in `research/verification-payments-india.md` shows the new verdict.
-- [ ] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
+- [x] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
 
 ## Files to load
 
@@ -76,12 +76,21 @@ from our banking and network partners". C2.3 is the place for it.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C1.3 PayPal is a must for individuals; what it means for cards is marked as our reading. C2.2 new merchants only. C2.3 the FX charges, and C2.7 points to them. C4.3 the first payment. C4.4 the purpose. C6.5 both fees. C7.4 who is asked for the Import Export Code. C7.6 the whole payment, and the ceiling | Razorpay's pages and RBI's direction; the FX charges from the passage that the verification session copied in a browser |
+| 2 | The answers to questions 2, 3 and 5 under "Answers in brief", the note on conversion fees in C7 and the open question on them. No claim id changed | Searched the file for each corrected fact |
+| 3 | Fresh `research-verifier` agents, run by the session `s-Prashants-MacBook-Pro-2bf63931`, which wrote none of the claims. C7.4 was reworded once more and checked a third time. It stays `PARTIAL`, without a finding: new users meet the question when they turn on international payments, not while signing up; the row says what holds | `research/verification-payments-india.md`, and the second check in `verification-log.md` |
+| 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -91,3 +100,4 @@ from our banking and network partners". C2.3 is the place for it.
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: corrected the claims; the second check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.

@@ -46,12 +46,12 @@ Filed against `p1-01-research-competitors`. The evidence is in the row of each c
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
+- [x] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
       an `UNVERIFIED` tag, or is marked as our own reading.
-- [ ] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
-- [ ] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
+- [x] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
+- [x] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
       session that made the change. The row in `research/verification-competitors.md` shows the new verdict.
-- [ ] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
+- [x] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
 
 ## Files to load
 
@@ -70,12 +70,21 @@ Filed against `p1-01-research-competitors`. The evidence is in the row of each c
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C3.1 the price follows the words written. C3.2 the 7 days, and a refund only if the book cannot be corrected. C5.2 AI-written books only, 9.5 pt, the same price in seven languages, Scan to Book at ₹124. C8.1 monthly plans. C11.4 no limit stated for AI images | MakePDFBook's English, home, refund and order pages and InkStantAI's page, read in full |
+| 2 | The answers to questions 2 and 4 under "Answers in brief". No claim id changed | Searched the file for each corrected fact |
+| 3 | Fresh `research-verifier` agents, run by the session `s-Prashants-MacBook-Pro-2bf63931`, which wrote none of the claims. C5.2 was reworded once more after its second check and then checked again | `research/verification-competitors.md`, and the second check in `verification-log.md` |
+| 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -85,3 +94,4 @@ Filed against `p1-01-research-competitors`. The evidence is in the row of each c
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: corrected the claims; the second check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.
