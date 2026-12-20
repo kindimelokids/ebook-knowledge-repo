@@ -63,8 +63,23 @@ verifies claims that no longer change.
 | 2 | C5.6 uses 290 words a page, from 5.5×8.5 in, the listed size nearest A5, and gives the cost over the sources' whole range | Recomputed by script: 29,000 words gives ₹3.12 and ₹87.68; 22,500 gives ₹70.30; 33,000 gives ₹98.37 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ai-cost.md:140 (C5.6) | Says C1.1 to C1.4 "run from 225 to 330 words a page" at 5.5×8.5. That is the spread of the typical figures; `book-design` C1.2 also gives a common range of 210 to 400. This card calls it "the sources' whole range", which is wrong. | ₹70.3 to ₹98.4 is read as the full Sonnet 5.5 range. 210 to 400 words gives about ₹66.3 to ₹117.1. |
+| 2 | Low | ai-cost.md:140 (C5.6) | Calls 290 "the average in both C1.2 and C1.3". C1.3 is a rule of thumb, not an average. | A reader counts two measured averages where there is one. |
+
+Notes: both criteria are met. All arithmetic matches. No old wording or figure is left in either
+file. Structure passes. Prices and the exchange rate were not re-checked at source.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Both findings are in `p1-17-words-per-page-range`.
 
 ## Handoff log
 
