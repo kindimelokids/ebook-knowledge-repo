@@ -3,16 +3,16 @@ id: p0f-24-readme-second-session-clone
 title: Make the README's second-session clone command work in a new terminal
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-01-stable-session-identity round 1, 2026-12-19 (finding 3)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:48:50+0530
+branch: 
 ---
 
 # p0f-24-readme-second-session-clone — Make the README's second-session clone command work in a new terminal
@@ -62,3 +62,4 @@ second sessions to this block.
 ## Handoff log
 
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
