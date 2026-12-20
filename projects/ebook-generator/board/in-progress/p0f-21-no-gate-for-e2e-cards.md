@@ -3,16 +3,16 @@ id: p0f-21-no-gate-for-e2e-cards
 title: End-to-end test cards have a gate they can satisfy
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-02 round 2, 2026-12-19 (finding 3)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:48:31+0530
+branch: 
 ---
 
 # p0f-21 — End-to-end test cards have a gate they can satisfy
@@ -67,3 +67,4 @@ Neither Code gate fits a Phase 7 e2e card (KICKOFF §7: `e2e/` tests, validator 
 
 - 2026-12-19 sess-p0h02: filed from a review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
