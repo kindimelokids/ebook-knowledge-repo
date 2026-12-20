@@ -3,7 +3,7 @@ id: p1-28-verification-should-and-dates
 title: One more "must" for "should", and what the Date column means
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-26-verification-notes]
 repo: knowledge-repo
@@ -114,3 +114,4 @@ The date question in the notes: `image-consistency-C5` gave 2026-12-21 itself, i
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed; all four criteria done. Next: independent review.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). C6.3 PARTIAL; dates; 228/60/0/20
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 1 PASS (0 Critical/High). Its two Lows are AC7 of `p1-08`. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to done/. round 1 PASS; leftovers are AC7 of p1-08
