@@ -71,8 +71,25 @@ What round 1 of `p0f-40` left over.
 | 5 | `p0h-01` moved to "Both", dated | AC6 of that card. Searched `factory/` and the board for "pre-flight" and "Checked against" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | split.sh:54-58, 148, 261 | The copied reviewer stands in two places of the new card, the Pre-flight line and "Reviewer agent:". The printed step says to name the right one, and also to leave the Pre-flight line alone | Split a `reviewer-code` card whose finding is about a guide and follow step 1: Review says `reviewer-spec`, Pre-flight still says `reviewer-code.md`, and `release.sh` accepts it |
+| 2 | Medium | tests/board-scripts.sh:419 | The same change to the `risk-` card (split.sh:148) has no check | With line 148 alone reverted the suite still passes |
+| 3 | Medium | this card, Pre-flight | It delivers a script and documents, but the line names one checklist | Reads as half checked; only the evidence for AC1 names the other |
+| 4 | Low | definition-of-done.md:87-88 | "The one that comes first in the table" can mean the reviewer's name or the row of the part | A schema with app code: `code` by name, `architecture` by row |
+| 5 | Low | review-loop.md:152-160; fix-card.md:14-16, 92 | Neither says that the reviewer is copied from the parent and has to be checked | A card filled in later from the template keeps the wrong reviewer |
+
+Notes: AC1 to AC5 hold. Board suite 359 ok, 0 failures; identity 67 ok; dry run 0 unexpected; gate records agree. With the old `split.sh` exactly the two new checks fail.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Findings 1, 2, 4 and 5 are carried by `p0f-44-rare-board-and-cleanup-cases`. Finding 3 is about this card only and stays as recorded.
 
 ## Handoff log
 

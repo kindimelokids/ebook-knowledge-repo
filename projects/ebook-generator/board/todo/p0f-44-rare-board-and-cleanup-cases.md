@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: reviews of p0f-36, p0f-38 and p0f-39, round 1, 2026-12-20 (Medium and Low findings)
+source: reviews of p0f-36, p0f-38, p0f-39 and p0f-41, round 1, 2026-12-20 (Medium and Low findings)
 claimed_by:
 claimed_at:
 branch:
@@ -37,6 +37,7 @@ What these reviews left over. Nearly all need two things to happen in the same m
 - [ ] AC3 — `cleanup.sh` finds the worktree of a card on a detached HEAD, and reports no false drift or stray directory for the rows and the link named in the findings.
 - [ ] AC4 — The advice printed for an ungraded card that goes to `blocked/` works as printed, and `claim-protocol.md` names the list of another card under exit code 1.
 - [ ] AC5 — A round hidden by a fence that is closed again is refused, or the limit is described.
+- [ ] AC6 — From `p0f-41`: the steps of `split.sh`, `review-loop.md` §The split and `fix-card.md` say that the reviewer was copied, and to change it in both places of the new card. The `risk-` card has a check. `definition-of-done.md` says whether "first in the table" means the reviewer or the row.
 
 ## Files to load
 
@@ -45,8 +46,9 @@ What these reviews left over. Nearly all need two things to happen in the same m
 | `factory/scripts/lib.sh` | `kr_begin_move`, `kr_undo_move`, `kr_commit_paths`, `require_no_conflict`, `card_verdicts` |
 | `factory/scripts/claim.sh`, `factory/scripts/release.sh`, `factory/scripts/split.sh`, `factory/scripts/cleanup.sh` | the callers |
 | `factory/standards/claim-protocol.md` | §Exit codes |
+| `factory/standards/review-loop.md`, `factory/standards/definition-of-done.md`, `factory/templates/fix-card.md` | the lines for AC6 |
 | `factory/scripts/tests/board-scripts.sh` | the suite to extend |
-| the cards `p0f-36`, `p0f-38`, `p0f-39` | the findings, with their steps |
+| the cards `p0f-36`, `p0f-38`, `p0f-39`, `p0f-41` | the findings, with their steps |
 
 ## Out of scope
 
@@ -64,4 +66,4 @@ What these reviews left over. Nearly all need two things to happen in the same m
 
 ## Handoff log
 
-- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-36`, `p0f-38` and `p0f-39`; AC6 added from `p0f-41`.
