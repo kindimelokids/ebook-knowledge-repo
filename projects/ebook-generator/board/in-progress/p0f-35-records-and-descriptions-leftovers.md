@@ -3,15 +3,15 @@ id: p0f-35-records-and-descriptions-leftovers
 title: Records and descriptions that are incomplete or out of date
 phase: 0
 agent: janitor
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-10, p0f-12, p0f-13, p0f-28 and p0f-29 round 1, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T10:30:50+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -65,3 +65,4 @@ Several documents describe the factory less exactly than they should. One of the
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
