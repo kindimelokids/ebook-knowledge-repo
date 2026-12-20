@@ -3,13 +3,13 @@ id: p1-07-verification-pass
 title: Independently verify every research claim cluster
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-01-research-competitors, p1-02-research-book-design, p1-03-research-pdf-rendering, p1-04-research-image-consistency, p1-05-research-ai-cost, p1-06-research-payments-india]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2bf63931
+claimed_at: 2026-12-20T20:08:31+0530
+branch: 
 created: 2026-12-19
 ---
 
@@ -111,3 +111,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-42`, AC1 allows one file of rows per domain: 308 rows do not fit in one document of 300 lines. What each row holds is unchanged.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the role became `researcher`, because a verifier may not read the research files or write; AC2, AC3 and AC5 allow for claims without a page; the claims that need a browser moved here from HANDOFF.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-45`, AC5 points to the table in the skill. It said only that a `CONTRADICTED` or `UNSOURCED` claim a spec would rely on, unless tagged, is Critical; new are the severities of the other cases. `pdf-rendering` C4.5 and C5.7 joined the list of calculations, and `KICKOFF.md` §3 the files to load.
+- 2026-12-20 s-Prashants-MacBook-Pro-2bf63931: claimed.
