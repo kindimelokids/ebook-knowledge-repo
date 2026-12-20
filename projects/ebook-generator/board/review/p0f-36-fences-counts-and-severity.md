@@ -3,7 +3,7 @@ id: p0f-36-fences-counts-and-severity
 title: Broken fences, line counts and a lost severity
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T14:32:34+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-36 — Broken fences, line counts and a lost severity
@@ -78,3 +79,4 @@ What the round 1 reviews left over in the scripts. None of it is wrong on the bo
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Found on the way: the template in `fix-card.md` had a fence inside a fence of the same length. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
