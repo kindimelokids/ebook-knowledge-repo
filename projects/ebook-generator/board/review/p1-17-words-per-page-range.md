@@ -3,7 +3,7 @@ id: p1-17-words-per-page-range
 title: Say which words-per-page range the A5 cost uses
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -69,3 +69,4 @@ The review of `p1-16` passed with two small findings on one claim. Fix both **be
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p1-16.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed both criteria. Next: independent review by `reviewer-research`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. both criteria closed
