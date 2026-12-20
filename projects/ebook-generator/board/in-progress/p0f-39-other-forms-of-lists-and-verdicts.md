@@ -3,7 +3,7 @@ id: p0f-39-other-forms-of-lists-and-verdicts
 title: Lists and verdicts in forms the scripts do not know
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -89,3 +89,4 @@ Notes: AC2, AC3 and AC4 hold; 22 spellings of the field tried. AC1 does not, by 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
