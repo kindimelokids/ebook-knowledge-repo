@@ -3,16 +3,16 @@ id: p1-11-pdf-rendering-follow-ups
 title: Close the Medium and Low gaps left in the PDF rendering research
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p1-03-research-pdf-rendering rounds 1 and 2, 2026-12-19
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:06:18+0530
+branch: card/p1-11-pdf-rendering-follow-ups
 ---
 
 # p1-11-pdf-rendering-follow-ups — Close the Medium and Low gaps left in the PDF rendering research
@@ -78,3 +78,4 @@ branch:
 ## Handoff log
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-03.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
