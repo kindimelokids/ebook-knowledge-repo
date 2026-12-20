@@ -1,32 +1,80 @@
 # Phase 0 Dry Run — Report
 
 > Evidence for the Phase 0 gate (KICKOFF.md §7): "2 parallel sessions claim,
-> finish, clean up without conflict". Run 2026-12-19 by session `phase-0-setup`.
-> **Result: PASS, after four defects were found and fixed.**
+> finish, clean up without conflict". First run 2026-12-19 by session `phase-0-setup`:
+> **PASS, after four defects were found and fixed.**
+> Run again 2026-12-20 against the scripts at commit `c9ab4e3`: **PASS, no unexpected step.**
+> Every quote below is from the second run.
 
 ## INDEX
 1. [Result](#result) — read this alone if you only need the outcome
-2. [Defects found and fixed](#defects-found-and-fixed) — the point of the exercise
-3. [Setup](#setup) — how the two sessions were simulated
-4. [Test log](#test-log) — 16 tests, what each proved
-5. [Not verified here](#not-verified-here) — honest gaps
-6. [Reproducing it](#reproducing-it)
+2. [Reproducing it](#reproducing-it) — one command
+3. [Test log](#test-log) — what each step proved, and what the script said
+4. [Defects found and fixed](#defects-found-and-fixed) — the first run, 2026-12-19
+5. [Setup](#setup) — how the two sessions were simulated
+6. [Not verified here](#not-verified-here) — honest gaps
 
 ## Result
 
 | Gate requirement | Result |
 |---|---|
-| Two parallel sessions can claim work without conflict | **PASS** — concurrent claims on one card: one exit 0, one exit 2 |
-| The loser recovers cleanly and takes other work | **PASS** — local state reset to `origin/master`, claimed a different card |
+| Two parallel sessions can claim work without conflict | **PASS** — both claim one card at the same moment: one exit 0, one exit 2 |
+| The loser recovers cleanly and takes other work | **PASS** — nothing uncommitted, no commit ahead of origin, then claims a different card |
 | Cards finish through the review loop | **PASS** — `todo → in-progress → review → in-progress (FAIL) → review → done` |
-| Cleanup leaves no residue | **PASS** — branches deleted, worktrees removed, no claims left, both trees clean |
-| Guards refuse the unsafe moves | **PASS** — 9 refusal paths, each with the right exit code |
+| Cleanup leaves no residue | **PASS** — worktree and branch gone, then `findings: 0` |
+| Guards refuse the unsafe moves | **PASS** — each refusal below, with its exit code |
 
-Four defects were found by the dry run and fixed before it passed. That is the
-value of the exercise: all four were in the scripts the whole factory depends on,
-and none would have been visible from reading the code.
+## Reproducing it
+
+```sh
+factory/scripts/tests/dry-run.sh      # the steps below, printing what each script says
+factory/scripts/tests/board-scripts.sh && factory/scripts/tests/session-identity.sh
+```
+
+They run the real scripts on throwaway clones of a throwaway remote, so they need no setup
+and touch nothing here. If a quote below no longer matches, the scripts have changed since
+`c9ab4e3`: re-run, then update this report.
+
+## Test log
+
+The card names are the dry run's own. `A` won the race, `B` lost it.
+
+| # | Step | Exit | The script said |
+|---|---|---|---|
+| 1 | Both claim `dry-01` at the same moment | 0 and 2 | winner `OK   claimed dry-01 on branch card/dry-01`; loser `WARN origin moved while claiming 'dry-01' (attempt 1/4); re-checking the board`, then `LOST card 'dry-01' is in in-progress/, not todo/ — somebody else has it` |
+| 2 | The loser's checkout afterwards | — | 0 files uncommitted, 0 commits ahead of origin: its attempt was rewound |
+| 3 | The loser claims `dry-02` | 0 | `OK   claimed dry-02 on branch card/dry-02` |
+| 4 | Claim a card whose dependency is open | 1 | `FAIL dependency 'dry-01' is in in-progress/, not done/` |
+| 5 | Claim a card already taken | 2 | `LOST card 'dry-01' is in in-progress/, not todo/ — somebody else has it` |
+| 6 | Claim a card whose module is in use | 3 | `HELD card 'dry-04' needs module 'dry/two', which card 'dry-02' is working on.` |
+| 7 | Claim a card that does not exist | 1 | `FAIL no card 'dry-99' on the board` |
+| 8 | Push to a remote that is not there | 1 | `FAIL could not push the release of 'dry-02'. git said:` and git's own words |
+| 9 | Two worktrees in the app repo | 0 | Neither sees the other's file |
+| 10 | Remove a worktree with uncommitted work | 1 | `... has uncommitted changes; commit or discard them first` |
+| 11 | Release to `review/` with the work uncommitted | 1 | `FAIL card 'dry-01' has output that is not committed, so a reviewer would not see it:` and the file |
+| 12 | `done/` straight from `in-progress/` | 1 | `FAIL card 'dry-01' must pass through review/ before done/ (it is in in-progress/)` |
+| 13 | Release somebody else's card | 1 | `FAIL card 'dry-02' is claimed by '<B>', not you (<A>).` |
+| 14 | `blocked/` without a reason; because of a review | 1, 1 | `FAIL blocked/ requires a reason: ...`; `FAIL that reason reads like a review outcome, which never parks a card.` |
+| 15 | A column that does not exist | 1 | `FAIL destination must be todo\|in-progress\|review\|blocked\|done` |
+| 16 | `done/` with no verdict on the card | 1 | `FAIL card 'dry-01' has no closing record. The last verdict on it: none.` |
+| 17 | Round 1 FAIL, round 2 PASS, merge, done | 0 | `OK   released dry-01 -> done/` |
+| 18 | `cleanup.sh`, report only | 0 | `orphan: ... — card is in done/`, `findings: 2`; the worktree is still there |
+| 19 | `cleanup.sh --apply`, one pass | 0 | `OK   removed worktree ...`, `OK   deleted merged branch card/dry-01`; run again: `findings: 0` |
+| 20 | Claim `dry-03`, now that `dry-01` is done | 0 | `OK   claimed dry-03 on branch card/dry-03` |
+| 21 | Old claims: 3 days old; no date at all | 0 | `STALE dry-old (claimed_by sess-gone, at ...)`; `UNDATED dry-hand is in in-progress/ with no parseable claimed_at ('')` |
+| 22 | Break a live claim; break a stale one | 1, 0 | `... is only 0 minute(s) old, not stale (>24h). Refusing to break a live claim.`; on the card, `STALE CLAIM BROKEN by <A> (was 'sess-gone'). session is gone` |
+
+Checked outside the script:
+
+| # | Check | Result |
+|---|---|---|
+| 23 | Claude Code finds the factory's agents and skills through the `.claude/` links | All 18 agents and 6 skills were listed by name in a knowledge-repo session (2026-12-19) |
+| 24 | The same files can be read from the app repo | 18 agents and, since 2026-12-20 (`p0f-08`), 6 skills, through `ebook-app/.claude/`; and from a card's worktree (`p0f-30`) |
 
 ## Defects found and fixed
+
+Found by the first run, 2026-12-19. The commits are the fixes as first made; later cards
+changed some of them again.
 
 | # | Defect | Why it mattered | Fix (commit) |
 |---|---|---|---|
@@ -37,45 +85,10 @@ and none would have been visible from reading the code.
 
 ## Setup
 
-Two sessions were simulated as **two independent clones of the same bare remote**,
-not two terminals on one checkout. That is a stricter test: race safety comes from
-git rejecting a non-fast-forward push, which only one clone can win.
-
-```sh
-git init --bare ~/projects/ebook/knowledge-repo.git      # flag B, approved
-git clone ~/projects/ebook/knowledge-repo.git <scratch>/sess-a
-git clone ~/projects/ebook/knowledge-repo.git <scratch>/sess-b
-# each invocation: FACTORY_SESSION=sess-a FACTORY_APP_ROOT=... <script>
-```
-
-Three dummy cards were used and then deleted: `dry-01-dummy`, `dry-02-dummy`
-(independent, different modules), and `dry-03-dependent` (`depends_on: dry-01-dummy`,
-sharing module `dry/module-01` with it, to exercise both guards).
-
-## Test log
-
-| # | Test | Expected | Observed |
-|---|---|---|---|
-| 1 | Both sessions claim `dry-01` **concurrently** | exactly one wins | `sess-a` exit 0; `sess-b` exit 2 "push rejected — pick a different card" |
-| 2 | Loser's local state after losing | clean, matching the remote | no uncommitted changes; `HEAD == origin/master`; board shows the winner's claim |
-| 3 | Loser claims a different card | succeeds | `sess-b` claimed `dry-02` |
-| 4 | Claim a card whose dependency is not `done/` | refused | exit 1 "dependency 'dry-01-dummy' is in in-progress/, not done/" |
-| 5 | Claim a card already in `in-progress/` | refused as lost | exit 2 "somebody else has it" |
-| 6 | Claim a card id that does not exist | refused | exit 1 "no card on the board" |
-| 7 | Two concurrent worktrees in the app repo | isolated | separate branches and directories; neither saw the other's file |
-| 8 | Remove a worktree with uncommitted changes | refused | exit 1 "has uncommitted changes" |
-| 9 | Four release guards | all refused | no `VERDICT: PASS` → refused; non-owner release → refused; `blocked` without `-m` → refused; invalid destination → refused |
-| 10 | Full loop incl. a round-1 FAIL | completes | `review → in-progress → review → done` for `dry-01`; `review → done` for `dry-02`; `in-progress → done` shortcut refused |
-| 11 | Stale claim: live / stale / undated | correct in all three | live at 24h → none; `claimed_at` 3 days old (with mtime = now) → STALE; no `claimed_at` → UNDATED/hand-moved |
-| 12 | `cleanup.sh` report-only | changes nothing | both branches and worktrees still present afterwards |
-| 13 | `cleanup.sh --apply`, one pass | removes everything | 2 worktrees removed, 2 merged branches deleted, `card/*` empty, `worktree list` clean |
-| 14 | `INDEX.md` drift | detected | an unlisted file in `factory/standards/` was reported; clean afterwards |
-| 15 | Symlinked `.claude/agents` and `.claude/skills` | readable | 18 agents readable through the links **from both repos**; 6 skills readable **from the knowledge repo only** — the app repo has no `skills` symlink (round-1 finding 15, carded as `p0f-08`). All 18 agents have well-formed `name`/`description`/`tools`/`model` with `name` matching the filename; all 6 reviewers carry no `Write`/`Edit` |
-| 16 | Claude Code actually **discovers** them through the symlinks | all 18 + 6 registered | PASS — the host refreshed its agent registry and listed all 18 factory agents and all 6 skills by name; see "Not verified here" item 1 |
-
-Also checked: breaking a stale claim with `--force-stale` records the break on the
-card (`STALE CLAIM BROKEN by sess-a (was 'sess-b')`) and clears `claimed_by` /
-`claimed_at` when a card returns to `todo/`.
+The two sessions are **two independent clones of one bare remote**, not two terminals on one
+checkout. That is the stricter test: race safety comes from git rejecting a non-fast-forward
+push, which only one clone can win. No session name is set, so each clone makes its own
+identity, as a real session does. `factory/scripts/tests/sandbox.sh` builds it.
 
 ## Not verified here
 
@@ -87,19 +100,10 @@ Stated plainly, because a passing gate should not imply more than it tested:
    `.claude/agents` → `../factory/agents` and `.claude/skills` → `../factory/skills`
    symlinks. Symlinked discovery works; the fallback (real files in `.claude/`) is
    not needed. Flag A is closed.
-2. **Two real terminals.** Two clones racing on one remote is a stronger test of
-   the claim protocol, but it does not exercise two `claude` processes sharing one
-   checkout. Sessions must each use their own clone or their own `FACTORY_SESSION`.
-3. **A network remote.** The bare remote is local (flag B). GitHub adds latency
-   and auth, not different push-rejection semantics. Swap with
-   `git remote set-url origin <url> && git push -u origin master`.
-4. **Real review quality.** The verdicts in the dry run were hand-written
-   placeholders. Whether the reviewer agents grade well is tested by Phase 1, not here.
-
-## Reproducing it
-
-```sh
-cd ~/projects/ebook/knowledge-repo
-factory/scripts/cleanup.sh          # expect: findings: 0
-# then create two dummy cards, clone the remote twice, and race claim.sh
-```
+2. **Two `claude` processes.** The dry run races the scripts, not two running sessions.
+   Each session needs its own clone; `FACTORY_SESSION` names a session and isolates nothing.
+3. **A network remote, under contention.** `origin` is on GitHub since 2026-12-19 and one
+   session has claimed and released through it many times, but the race itself was only run
+   against a local remote. What a rejection looks like could differ there.
+4. **Agents and skills in an app-repo session.** Test 24 shows that the links resolve. No
+   Claude Code session was started there to see them listed by name.
