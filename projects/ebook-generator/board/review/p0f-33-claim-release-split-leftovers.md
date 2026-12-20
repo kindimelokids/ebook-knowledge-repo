@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers
 title: Small leftovers in claim.sh, release.sh and split.sh
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,7 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T10:30:31+0530
 branch: 
 created: 2026-12-20
-review_round: 1
+review_round: 2
+review_records: 1
 ---
 
 # p0f-33 — Small leftovers in claim.sh, release.sh and split.sh
@@ -107,3 +108,4 @@ Findings 4 and 5 are carried by `p0f-36-fences-counts-and-severity`. Finding 3 h
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing findings 1 and 2
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2, and 3 with them. Next: round 2, a fresh `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). findings 1, 2 and 3 fixed
