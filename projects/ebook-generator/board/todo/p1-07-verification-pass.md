@@ -2,7 +2,7 @@
 id: p1-07-verification-pass
 title: Independently verify every research claim cluster
 phase: 1
-agent: research-verifier
+agent: researcher
 status: todo
 modules: []
 depends_on: [p1-01-research-competitors, p1-02-research-book-design, p1-03-research-pdf-rendering, p1-04-research-image-consistency, p1-05-research-ai-cost, p1-06-research-payments-india]
@@ -35,22 +35,37 @@ unverified assertions.
 ## Acceptance criteria
 
 - [ ] AC1 — `research/verification-log.md` and one `research/verification-<domain>.md` per domain file exist, with **one row per claim id** across all six: claim, verdict, verifier, date, evidence quote (≤25 words).
-- [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source — never a paraphrase-only verdict.
-- [ ] AC3 — Each cluster was checked by an agent that saw only that cluster and its URLs (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
+- [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source, or what the skill puts in its place — never a paraphrase-only verdict.
+- [ ] AC3 — Each cluster was checked by an agent that saw only that cluster, its URLs and what the skill allows for claims without a page (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
 - [ ] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
-- [ ] AC5 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on is filed as a Critical finding against its domain card.
+- [ ] AC5 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on, unless already tagged `UNVERIFIED`, is filed as a Critical finding against its domain card.
 
 ## How to run it
 
+The session that claims this card runs the pass itself, as `researcher`: it starts the
+verifiers, collects their answers and writes the log. Do not pass the card on to one agent,
+because a subagent cannot both start others and write files.
+
 One `research-verifier` subagent **per cluster**, launched with only that
-cluster's claims and URLs in its prompt. Do not hand a verifier a whole file —
-seeing the surrounding argument is exactly what the pass is designed to avoid.
+cluster's claims, URLs and retrieval dates in its prompt. The dates are in the head of
+each file. Do not hand a verifier a whole file — seeing the surrounding argument is
+exactly what the pass is designed to avoid.
+
+**Claims without a page of their own** (22; see the skill, §Claims without a page): `ai-cost`
+C3.3 to C3.5, C4.1 to C4.4, C5.1 to C5.3, C5.5, C5.6, C6.6 · `pdf-rendering` C7.1 to C7.5 ·
+`image-consistency` C7.5 · `book-design` C4.7 · `competitors` C6.6, C11.3.
+
+**Pages to open in a real browser first:** the Razorpay price page (`payments-india` C2.1,
+C2.4) · the end of the AppSumo reply (`competitors` C4.5) · `open.maricopa.edu`, which refuses
+fetches (`book-design` C5.1, C5.2) · the previews behind `book-design` C8 and C9 if a fetch
+does not show them.
 
 ## Files to load
 
 | Path | Why |
 |---|---|
-| `factory/agents/research-verifier.md` | role |
+| `factory/agents/researcher.md` | role |
+| `factory/agents/research-verifier.md` | what the verifiers are told and return |
 | `factory/skills/research-with-verification/SKILL.md` §Pass 2, §The verification log | method, and the form of the log |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates | the gate "Research — the verification card" |
 | `research/INDEX.md` | the cluster map: which clusters to dispatch |
@@ -87,3 +102,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became seven named files, and AC3 and AC4 (both about who may verify) became one, for the limit of about five. Nothing was dropped. AC5 and AC6 are now AC4 and AC5.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-42`, AC1 allows one file of rows per domain: 308 rows do not fit in one document of 300 lines. What each row holds is unchanged.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the role became `researcher`, because a verifier may not read the research files or write; AC2, AC3 and AC5 allow for claims without a page; the claims that need a browser moved here from HANDOFF.

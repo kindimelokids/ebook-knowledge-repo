@@ -44,7 +44,13 @@ and which still need a Phase 4 prototype.
 |---|---|
 | `factory/agents/researcher.md` | role |
 | `factory/standards/index-first.md` | index shape |
-| `research/verification-*.md` | the counts in `verification-log.md`, the verdicts in one file per domain |
+| `research/verification-log.md` | the counts, and how the pass was run |
+| `research/verification-competitors.md` | the verdicts |
+| `research/verification-book-design.md` | the verdicts |
+| `research/verification-pdf-rendering.md` | the verdicts |
+| `research/verification-image-consistency.md` | the verdicts |
+| `research/verification-ai-cost.md` | the verdicts |
+| `research/verification-payments-india.md` | the verdicts |
 | `research/INDEX.md` | the index to finish; it already has the files, line counts and cluster map |
 | `research/competitors.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
 | `research/book-design.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
@@ -77,3 +83,4 @@ and which still need a Phase 4 prototype.
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became named files, and AC5 (measurements) moved into AC3 (risks), for the limit of about five. Nothing was dropped. AC6 is now AC5.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: AC3 asks again for every measurement, as the old AC5 did; merging the two had narrowed it (`p0f-35`).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the one log in Files to load became seven files by name, as `p0f-42` split it.

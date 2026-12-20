@@ -32,11 +32,11 @@ What the review of `p0f-42` left over. To be done before `p1-07` starts.
 
 ## Acceptance criteria
 
-- [ ] AC1 — For a claim that is a calculation, a test of our own, or has no source, and for a page that cannot be fetched, the method says what the verifier gets, which verdict follows and what stands in place of the quote. The gate and `p1-07` allow it.
-- [ ] AC2 — `p1-07` names a role that may do its work, and lists the claims that need a browser.
-- [ ] AC3 — The log shows the session that ran the pass, and per verifier the domain, the cluster, everything it was given and everything it opened.
-- [ ] AC4 — The verifier gets the retrieval date of each claim, and has no tool that its method forbids.
-- [ ] AC5 — `p1-08` lists the files of the log by name, and its log records the change.
+- [x] AC1 — For a claim that is a calculation, a test of our own, or has no source, and for a page that cannot be fetched, the method says what the verifier gets, which verdict follows and what stands in place of the quote. The gate and `p1-07` allow it.
+- [x] AC2 — `p1-07` names a role that may do its work, and lists the claims that need a browser.
+- [x] AC3 — The log shows the session that ran the pass, and per verifier the domain, the cluster, everything it was given and everything it opened.
+- [x] AC4 — The verifier gets the retrieval date of each claim, and has no tool that its method forbids.
+- [x] AC5 — `p1-08` lists the files of the log by name, and its log records the change.
 
 ## Files to load
 
@@ -54,9 +54,19 @@ What the review of `p0f-42` left over. To be done before `p1-07` starts.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | The skill has a table for four kinds of claim: what the verifier also gets, the verdict, and what replaces the quote. The verifier, the gate, `reviewer-research` and `p1-07` follow it. UNSOURCED is no finding on a claim already tagged `UNVERIFIED` | Walked the 22 claims of finding 1 through the table; each has one row |
+| 2 | Role `researcher`, run by the session itself. The claims that need a browser are listed on the card | Compared with `researcher.md`: it may read the research files and write in `research/` |
+| 3 | The log names the session, and per verifier the domain, the cluster, what it was given and every page it opened that the cluster does not cite | Read the gate, the skill and `reviewer-research` together |
+| 4 | Dates are in the prompt, with where to find them. `WebSearch` and the repo search tools are gone | Tools in the frontmatter against each step of §Method |
+| 5 | Seven names, and a line in its log | Read. Searched `factory/`, `research/` and `board/todo/` for `verification-` and `verifier` |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -66,3 +76,4 @@ What the review of `p0f-42` left over. To be done before `p1-07` starts.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.

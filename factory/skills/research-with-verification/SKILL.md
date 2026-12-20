@@ -48,7 +48,8 @@ Each claim gets a stable id: `C2.3` = cluster 2, claim 3.
 Verification is done by **fresh, independent agents** (`research-verifier`), one
 per cluster, that see:
 
-- the cluster's claims and their cited URLs,
+- the cluster's claims, their cited URLs and the date each was retrieved,
+- for a claim without a page of its own, what the table below allows,
 - nothing else from the researcher — no notes, no reasoning, no other clusters.
 
 Each verifier independently re-checks every claim against its source and returns
@@ -62,7 +63,19 @@ one of:
 | `UNSOURCED` | Link dead, paywalled, or does not mention the claim |
 
 Any `CONTRADICTED` is a **Critical** finding. Any `UNSOURCED` claim that a spec
-would rely on is **Critical**; otherwise High.
+would rely on is **Critical**; otherwise High. A claim that is already tagged `UNVERIFIED`
+says itself that it has no support, so `UNSOURCED` is no finding there. No spec may cite it.
+
+### Claims without a page
+
+| The claim | The verifier also gets | Verdict |
+|---|---|---|
+| is calculated from other claims | the text of those claims, and the formula if the file gives one | by redoing the calculation. It says nothing about the inputs: those have their own rows, and the result is no safer than the weakest of them |
+| is a test of our own | nothing | `UNSOURCED`, "own test": only a repeat can confirm it |
+| has no source, or says that nothing was found | the near matches the claim names | `UNSOURCED`, "no source", unless a near match contradicts it |
+| cites a page that refuses fetches or shows more in a browser | the passage, copied by the session that runs the pass from the page opened in a real browser | as usual. If nobody can open the page: `UNSOURCED`, with what came back |
+
+Never get around a login, a CAPTCHA or a block to read a page.
 
 ## Output files
 
@@ -81,17 +94,18 @@ text; the session that runs the pass writes the files, and adds each to `researc
 
 **`verification-log.md`** says how the pass was run, because nobody can see it afterwards:
 
+- the session that ran the pass, by the id it claimed the card with, and the date;
 - the prompt the verifiers got, word for word, with a placeholder for the cluster;
-- one line per verifier: its name, its cluster, what it was given beyond that cluster's claims
-  and URLs (normally "nothing"), and any file it opened. A verifier that opened a file of this
-  repo is replaced by a fresh one;
+- one line per verifier: its name, the domain and cluster, what it was given beyond the claims,
+  URLs and dates (normally "nothing"), and every page it opened that the cluster does not cite.
+  A verifier that opened a file of this repo is replaced by a fresh one;
 - the counts per verdict and domain, and a link to each file with rows.
 
 **`verification-<domain>.md`** has one row per claim of that domain file:
 
 | Claim | Verdict | Verifier | Date | Evidence quote (≤25 words) |
 |---|---|---|---|---|
-| C2.3 | PARTIAL | verifier-C2 | 2026-12-20 | "...limit applies per invocation, not per request" |
+| C2.3 | PARTIAL | ai-cost-C2 | 2026-12-20 | "...limit applies per invocation, not per request" |
 
 ## Hard rules
 
