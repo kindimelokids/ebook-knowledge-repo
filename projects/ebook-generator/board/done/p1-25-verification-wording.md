@@ -3,7 +3,7 @@ id: p1-25-verification-wording
 title: Say exactly what is open and how far a verdict reaches
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-24-verification-leftovers]
 repo: knowledge-repo
@@ -139,3 +139,4 @@ Findings 1 and 2 of round 2 are added to `p1-26-verification-notes` (AC5, and AC
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to in-progress/. round 1 FAIL; High fixed in 131caf0
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 2). round 2: the fix of 131caf0
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: the card had stayed in review/ after the round 1 FAIL, so the script still counted round 1. Moved it to in-progress/ and back to open round 2; the reviewer graded the fix of `131caf0`, which is what stands. Round 2 PASS pasted again.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to done/. round 2 PASS; leftovers in p1-26
