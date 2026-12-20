@@ -28,7 +28,8 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. `p1-26`: in review, held by `s-Prashants-MacBook-Pro-2bf63931`. Only that checkout closes it.
+1. `p1-28`: one more "must" for "should" (`book-design` C6.3) and two notes, from the review of `p1-26`. Do it
+   before `p1-08`, which copies verdicts.
 2. `p1-18` to `p1-23` and `p1-27`, the corrections, are reviewed and closed. No finding on a claim is open.
 3. `p1-08`: finish the research index and close the Phase 1 gate. It depends only on `p1-07`, but do
    it after the corrections, or its list of safe claims must be written twice. Then Phase 2, the spec.
@@ -46,11 +47,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p1-08` (now with AC6) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p1-28` (one verdict and two notes) · `p1-08` (now with AC6) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
-| review | `p1-26` (held by `s-Prashants-MacBook-Pro-2bf63931`) |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-25`, `p1-27` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-27` (all PASS) |
 
 ## Done so far
 
@@ -62,7 +63,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
 | 0 | 46 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | all closed 2026-12-20, each by an independent review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
-| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-23` are still to be reviewed |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-27` closed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
 
 ## Decisions made since KICKOFF
