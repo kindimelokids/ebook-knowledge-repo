@@ -109,7 +109,24 @@ Notes: I graded the working tree of the `-verify` checkout. HEAD is 66b345c (mas
 
 Findings 2 to 5 (one Medium, three Low) are filed as `p1-26-verification-notes`, not fixed in this loop.
 
-- Round 2: pending
+- Round 2:
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/research/verification-book-design.md:82 and :109 | `book-design` C7.2 is `CONFIRMED`, but its claim says Kindle body text "must" have "no imposed font colour throughout the book". The row's own note says the page uses "should not" for font colour. I opened the page (KDP GH4DRT75GWWAGBTU), which says: "Body text should not have an imposed font color throughout the book." By the skill's verdict table, when the source supports only a weaker version the verdict is `PARTIAL`. The log's new rule covers only parts on which the pages are silent, so this row slips past it. | A spec cites C7.2 as a confirmed KDP "must" and makes a whole-book font colour a hard reject. The page also says forced colours "will be removed", so the only cost is a needlessly strict check. This violates a standard, with no material failure, so Medium. |
+| 2 | Low | projects/ebook-generator/research/verification-log.md:102-105; verification-image-consistency.md:64-65; verification-book-design.md:50; verification-competitors.md:62 | The four rows lowered in the fix still name the verifiers that returned `CONFIRMED` (`image-consistency-C5`, `book-design-C2`, `competitors-C3`) and those verifiers' dates. The log's "Who set the verdicts" still says the verifiers set every verdict except for calculations. This is round 1 finding 5, now on four more rows, but `p1-26` AC4 covers C9.5 only. | Someone auditing who judged `image-consistency` C5.1 credits `PARTIAL` to a verifier that confirmed it, and no row or bullet says the session lowered it on 21 December. |
+
+Notes: Graded the working tree of knowledge-repo-verify. Finding 1 fix, checked in the files: C5.1, C5.2 (image-consistency :31-32, :64-65), C2.1 (book-design :25, :50) and C3.6 (competitors :26, :62) are `PARTIAL`, each with what fails, what holds and a finding verdict. Their old notes are gone. The log rule lists them (:81-84), and :87-91 says how the first keyword search missed them. My scan of every note in all six row files found no other `CONFIRMED` row resting on a part the pages are silent about. C6.3, C7.6, C1.5, C11.4 and C2.3 fall under the rule's "follows" cases, and payments C4.3 "whatever the amount" follows from a rule that has no threshold.
+AC1-AC4 hold. I counted the verdicts by hand: 232/56/0/20, 308 rows, each file head equal to the log. The claims were corrected by 312bee73 (handoff logs of p1-18, p1-19, p1-23) and verified by 2bf63931.
+Sources I opened: Ideogram remix (`image_weight` gives no direction, so C5.1 `PARTIAL` is right); Youbooks pricing (never measures length in pages, so C3.6 `PARTIAL` is right); bbebooksthailand (does not say trim, margins or leading were kept the same, so C2.1 `PARTIAL` is right); Vercel daemons ("An instance can stop at any time" is there, so C9.5 `PARTIAL` is right); KDP GH4DRT75GWWAGBTU (finding 1); KDP G75V4YX5X8GRGXWV (C7.3 holds); Scrivibe docs (C11.6 holds).
+open.maricopa.edu returned 403. I did not get around it, so the "Chicago order" in book-design C5.1 and C5.2 is unchecked.
+I had no Bash, so no git and no wc. INDEX.md gives one line fewer than Read shows for each of the six row files, and the same number for the log. That pattern fits a missing final newline, but I did not confirm it.
+```
+
+Findings 1 and 2 of round 2 are added to `p1-26-verification-notes` (AC5, and AC4 widened).
 
 ## Handoff log
 
@@ -121,3 +138,4 @@ Findings 2 to 5 (one Medium, three Low) are filed as `p1-26-verification-notes`,
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 2 PASS (0 Critical/High). Its Medium and Low are added to `p1-26`. Closing.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to in-progress/. round 1 FAIL; High fixed in 131caf0
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 2). round 2: the fix of 131caf0
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: the card had stayed in review/ after the round 1 FAIL, so the script still counted round 1. Moved it to in-progress/ and back to open round 2; the reviewer graded the fix of `131caf0`, which is what stands. Round 2 PASS pasted again.
