@@ -3,15 +3,15 @@ id: p0f-40-load-lists-and-both-kind-cards
 title: Load lists that miss a file, and cards of two kinds
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-37 round 1, 2026-12-20 (findings 1 to 7, 10, 11)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:53:53+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -64,3 +64,4 @@ What the review of `p0f-37` left over. The second criterion should be met before
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
