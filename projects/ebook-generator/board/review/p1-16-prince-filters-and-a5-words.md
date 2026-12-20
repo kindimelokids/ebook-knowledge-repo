@@ -3,7 +3,7 @@ id: p1-16-prince-filters-and-a5-words
 title: Correct the Prince filter wording and the A5 word count
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -71,3 +71,4 @@ verifies claims that no longer change.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p1-15.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed both criteria. Next: independent review by `reviewer-research`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. both criteria closed; ready for round 1
