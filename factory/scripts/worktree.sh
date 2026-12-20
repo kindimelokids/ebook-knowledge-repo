@@ -16,10 +16,19 @@ case "$CMD" in
     [ -n "$ID" ] || die "usage: worktree.sh create <card-id>"
     BRANCH="card/$ID"; DIR="$WT_ROOT/$ID"
     [ -e "$DIR" ] && die "worktree already exists: $DIR"
-    mkdir -p "$WT_ROOT"
-    # The app repo reaches this one as ../knowledge-repo (.claude/ links, settings).
-    # Worktrees sit one directory away from it, so give them the same neighbour.
-    ln -sfn "$KR_ROOT" "$WT_ROOT/knowledge-repo"
+    # The app repo reaches this one as ../knowledge-repo (.claude/ links, settings), so
+    # its worktrees need the same neighbour: a link to the checkout that made them.
+    # Never point an existing link elsewhere. The worktrees beside it would silently
+    # work on another session's checkout, under that session's name.
+    LINK="$WT_ROOT/knowledge-repo"
+    if [ -e "$LINK" ]; then
+      [ "$LINK" -ef "$KR_ROOT" ] || die "$WT_ROOT belongs to another checkout: its knowledge-repo is
+  $(cd "$LINK" 2>/dev/null && pwd -P || echo "not a directory")
+  Set FACTORY_WT_ROOT to a directory that only this checkout uses, or unset it."
+    else
+      mkdir -p "$WT_ROOT"
+      ln -sfn "$KR_ROOT" "$LINK"
+    fi
     base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
     if app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
       app_git worktree add "$DIR" "$BRANCH" >/dev/null
@@ -33,7 +42,7 @@ case "$CMD" in
     ;;
   remove)
     [ -n "$ID" ] || die "usage: worktree.sh remove <card-id>"
-    BRANCH="card/$ID"; DIR="$WT_ROOT/$ID"
+    BRANCH="card/$ID"; DIR="$(card_worktree "$ID")"; DIR="${DIR:-$WT_ROOT/$ID}"
     if [ -d "$DIR" ]; then
       if [ -n "$(git -C "$DIR" status --porcelain 2>/dev/null)" ]; then
         die "worktree $DIR has uncommitted changes; commit or discard them first"

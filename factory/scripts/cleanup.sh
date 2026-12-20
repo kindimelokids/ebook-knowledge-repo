@@ -53,34 +53,40 @@ done
 [ "$n" -eq 0 ] && say "  none"
 
 # 2. orphaned worktrees (first: a merged branch cannot be deleted while checked out) ------------------------------------------------------
+# Every card worktree git knows, whichever checkout made it and wherever it stands.
 say ""
 say "## worktrees"
 n=0
-if [ -d "$WT_ROOT" ]; then
+while IFS= read -r line; do
+  d="${line#* }"; id="${line%% *}"
+  [ -d "$d" ] || continue                          # gone: counted below
+  [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
+  col="$(card_column "$id" || echo none)"
+  dirty=""; [ -n "$(git -C "$d" status --porcelain 2>/dev/null)" ] && dirty=" (DIRTY)"
+  case "$col" in
+    done|none)
+      say "  orphan: $d — card is in ${col}/${dirty}"
+      if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
+        "$LIB_DIR/worktree.sh" remove "$id" || warn "  could not remove $d"
+      elif [ -n "$dirty" ]; then
+        warn "  refusing to remove a dirty worktree: $d"
+      else
+        say "        -> worktree.sh remove $id"
+      fi
+      n=$((n+1)); findings=$((findings+1)) ;;
+    *) say "  live: $d (card in $col/)"; n=$((n+1)) ;;
+  esac
+done < <(app_git worktree list --porcelain 2>/dev/null \
+  | awk '/^worktree / { p = substr($0, 10) } /^branch refs\/heads\/card\// { print substr($0, 24) " " p }')
+if [ -z "$ONLY_CARD" ]; then
   for d in "$WT_ROOT"/*; do
-    [ -d "$d" ] && [ ! -L "$d" ] || continue         # the link is worktree.sh's
-    id="$(basename "$d")"
-    [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
-    col="$(card_column "$id" || echo none)"
-    dirty=""; [ -n "$(git -C "$d" status --porcelain 2>/dev/null)" ] && dirty=" (DIRTY)"
-    case "$col" in
-      done|none)
-        say "  orphan: $d — card is in ${col}/${dirty}"
-        if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
-          "$LIB_DIR/worktree.sh" remove "$id" || warn "  could not remove $d"
-        elif [ -n "$dirty" ]; then
-          warn "  refusing to remove a dirty worktree: $d"
-        else
-          say "        -> worktree.sh remove $id"
-        fi
-        n=$((n+1)); findings=$((findings+1)) ;;
-      *) say "  live: $d (card in $col/)"; n=$((n+1)) ;;
-    esac
+    [ -d "$d" ] && [ ! -L "$d" ] || continue       # the link is worktree.sh's
+    case "$(git -C "$d" symbolic-ref --quiet HEAD 2>/dev/null || true)" in refs/heads/card/*) continue ;; esac
+    say "  stray: $d — no card branch is checked out there; look at it by hand"
+    n=$((n+1)); findings=$((findings+1))
   done
-  [ "$n" -eq 0 ] && say "  none"
-else
-  say "  none"
 fi
+[ "$n" -eq 0 ] && say "  none"
 # Records of worktrees whose directory is already gone.
 gone="$(app_git worktree prune --dry-run --verbose 2>&1 || true)"
 if [ "$APPLY" -eq 1 ]; then app_git worktree prune 2>/dev/null || true

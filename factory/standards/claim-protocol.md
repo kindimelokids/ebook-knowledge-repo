@@ -172,9 +172,9 @@ code repo so the scripts resolve `../<app>` correctly. Separate checkouts are al
 what makes session identities distinct. Setting `FACTORY_SESSION` names a session;
 it does not isolate one.
 
-(`claim.sh` and `release.sh` commit only the card paths they touched, rather than
-the whole board, which limits the damage — but it does not make a shared checkout
-safe.)
+(The scripts commit only the card they move. Anything else that is staged stays staged
+and stays out of the commit. That limits the damage, but does not make a shared
+checkout safe.)
 
 ## Worktree rule
 
@@ -182,7 +182,9 @@ One session = one git worktree = one branch, in the **code repo**, never in the
 knowledge repo.
 
 - Create: `factory/scripts/worktree.sh create <card-id>` →
-  branch `card/<card-id>`, worktree `../<app>-wt/<card-id>`.
+  branch `card/<card-id>`, worktree `../<app>-wt/<your checkout>/<card-id>`. It prints the path.
+- Inside it, `../knowledge-repo` is a link to the checkout that made it, so the scripts, the
+  agents and the skills you reach from there are your own session's.
 - Only cards whose `repo` names the app repo have a branch. Others leave `branch` empty.
 - Remove: `cleanup.sh` does it, as the last step of
   [closing a card](definition-of-done.md#closing-order).

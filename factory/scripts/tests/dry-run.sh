@@ -59,7 +59,7 @@ git -C "$B" remote set-url --push origin "$REMOTE"; git -C "$B" reset -q --hard 
 printf '\n== working ==\n'
 step 0 A "a worktree for dry-01"                      worktree create dry-01
 step 0 B "a worktree for dry-02"                      worktree create dry-02
-W1="$TMP/ebook-app-wt/dry-01"; W2="$TMP/ebook-app-wt/dry-02"
+W1="$TMP/ebook-app-wt/$(basename "$A")/dry-01"; W2="$TMP/ebook-app-wt/$(basename "$B")/dry-02"
 echo one > "$W1/one.txt"
 printf '\n   dry-02 sees dry-01'"'"'s file: %s\n' "$([ -e "$W2/one.txt" ] && echo yes || echo no)"
 step 1 A "removing a worktree with uncommitted work"  worktree remove dry-01

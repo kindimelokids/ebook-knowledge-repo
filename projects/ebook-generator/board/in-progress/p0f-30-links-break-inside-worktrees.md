@@ -6,12 +6,12 @@ agent: implementer
 status: in-progress
 modules: []
 depends_on: []
-repo: knowledge-repo
+repo: both
 severity: Medium
 source: found while working on p0f-08, 2026-12-20
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:55:43+0530
-branch: 
+branch: card/p0f-30-links-break-inside-worktrees
 created: 2026-12-20
 review_round: 1
 ---

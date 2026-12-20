@@ -5,11 +5,14 @@
 set -euo pipefail
 
 # --- paths -------------------------------------------------------------------
-LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# -P: a worktree reaches this repo through a link. Everything below is found relative
+# to where the repo really is, not to where the link stands.
+LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 KR_ROOT="$(cd "$LIB_DIR/../.." && pwd)"                      # knowledge-repo
 APP_NAME="${FACTORY_APP_NAME:-ebook-app}"
 APP_ROOT="${FACTORY_APP_ROOT:-$(cd "$KR_ROOT/.." && pwd)/$APP_NAME}"
-WT_ROOT="${FACTORY_WT_ROOT:-$(cd "$KR_ROOT/.." && pwd)/${APP_NAME}-wt}"
+# One directory of worktrees per checkout, because each holds a link to its checkout.
+WT_ROOT="${FACTORY_WT_ROOT:-$(cd "$KR_ROOT/.." && pwd)/${APP_NAME}-wt/$(basename "$KR_ROOT")}"
 PROJECT="${FACTORY_PROJECT:-ebook-generator}"
 BOARD="$KR_ROOT/projects/$PROJECT/board"
 COLUMNS="todo in-progress review blocked done"
@@ -237,6 +240,12 @@ handoff_append() {
 # --- git ---------------------------------------------------------------------
 kr_git() { git -C "$KR_ROOT" "$@"; }
 app_git() { git -C "$APP_ROOT" "$@"; }
+# card_worktree <id> -> the path of the worktree that has card/<id> checked out, in
+# whichever directory it stands; nothing if there is none.
+card_worktree() {
+  app_git worktree list --porcelain 2>/dev/null | awk -v b="branch refs/heads/card/$1" '
+    /^worktree / { p = substr($0, 10) } $0 == b { print p; exit }'
+}
 kr_branch() { kr_git rev-parse --abbrev-ref HEAD; }
 kr_has_remote() { kr_git remote get-url origin >/dev/null 2>&1; }
 
@@ -308,39 +317,29 @@ kr_reset_to() {
   kr_git reset --keep --quiet "$sha"
 }
 
-# Commit the staged board move, after asserting the index holds nothing else.
-# `git commit --only -- <paths>` cannot be used (a staged deletion matches no
-# pathspec), so instead: every path in the index must be one this operation
-# touched. If another session shares this checkout, this fails loudly rather
-# than sweeping that session's staged board move into our commit.
-# Note git reports a detected rename as its destination path only, so the index
-# is a SUBSET of the paths we pass, not an exact match. A passed path may be a
-# directory, which allows anything staged beneath it.
+# kr_commit_paths <message> <path>...: commit the board move, and nothing else.
+# The commit is built from HEAD plus these paths, in an index of its own, so whatever
+# else is staged here stays staged and stays out. (`git commit --only -- <paths>`
+# cannot do this: a staged deletion matches no pathspec.) A path may be a directory.
+# If git refuses the commit, the paths go back to what HEAD has: a move is either
+# committed or it did not happen. Callers have checked that the board was clean, so
+# nothing but the move itself is undone.
 kr_commit_paths() {
-  local msg="$1"; shift
-  local allowed=" " p rel extra=""
-  for p in "$@"; do allowed="$allowed${p#$KR_ROOT/} "; done
-  local staged
-  staged="$(kr_git diff --cached --name-only)"
-  [ -n "$staged" ] || die "nothing staged to commit for: $msg"
-  while IFS= read -r rel; do
-    [ -n "$rel" ] || continue
-    local okpath=0 a
-    for a in $allowed; do
-      # exact match, or the staged path sits under an allowed directory
-      case "$rel" in "$a"|"$a"/*) okpath=1; break ;; esac
-    done
-    [ "$okpath" -eq 1 ] || extra="$extra  $rel
-"
-  done <<EOF
-$staged
-EOF
-  if [ -n "$extra" ]; then
-    die "refusing to commit: the index holds paths this operation did not stage:
-$extra  Another session is probably sharing this checkout — see
-  factory/standards/claim-protocol.md#one-checkout-per-session"
+  local msg="$1" idx err="" p; shift
+  idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
+  if err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree HEAD \
+            && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
+            && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg"; } 2>&1 )"; then
+    rm -f "$idx"; return 0
   fi
-  kr_git commit --quiet -m "$msg"
+  rm -f "$idx" "$idx.lock"
+  kr_git reset --quiet HEAD -- "$@" || true
+  kr_git clean --quiet -fd -- "$@" || true
+  for p in "$@"; do
+    if [ -n "$(kr_git ls-tree HEAD -- "$p")" ]; then kr_git checkout --quiet HEAD -- "$p" || true; fi
+  done
+  die "git refused the commit, so nothing was moved. git said:
+$err"
 }
 
 require_clean_board() {
@@ -360,7 +359,7 @@ require_committed_output() {
       left="$(kr_git status --porcelain --untracked-files=all -- . ":(exclude)projects/$PROJECT/board")" ;;
   esac
   if is_code_card "$file"; then
-    app="$WT_ROOT/$id"; [ -d "$app" ] || app="$APP_ROOT"
+    app="$(card_worktree "$id")"; [ -d "$app" ] || app="$APP_ROOT"
     if [ -e "$app/.git" ]; then
       app="$(git -C "$app" status --porcelain --untracked-files=all)"
       left="$left${left:+${app:+

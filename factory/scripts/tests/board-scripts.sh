@@ -20,6 +20,8 @@ make_card todo mod-c repo=ebook-app 'modules=[core/pdf-extra]' </dev/null
 make_card todo mod-d repo=ebook-app 'modules=[core/books]' </dev/null
 make_card todo dep 'depends_on=[kr-1]' </dev/null
 for c in rounds blocked-verdict ungraded flags dirty dirty-app race push race-x race-y; do make_card todo "$c" </dev/null; done
+make_card todo staged </dev/null
+for c in link-a link-b link-c; do make_card todo "$c" repo=ebook-app </dev/null; done
 make_card todo dirty-code repo=ebook-app </dev/null
 printf '## Review\n' | make_card todo walk repo=ebook-app
 printf '## Goal\n\nThe script looks for\nVERDICT: PASS\nand `round 2 outcome: SPLIT`.\n\n## Review\n\n- Round 1: pending\n' | make_card review prose claimed_by=me "claimed_at=$NOW"
@@ -115,6 +117,23 @@ check "15 AC2 ... and the file is named"                says "app.js"
 rm "$TMP/ebook-app-wt/dirty-code/app.js"
 check "15 AC2 ... then it is released"                  run "$A" release dirty-code review
 git -C "$A" checkout -q -- factory/INDEX.md; rm -rf "$A/projects/ebook-generator/research"
+# Round 1: a new file that is already staged stopped the move half-way.
+staged() { git -C "$A" diff --cached --name-only; }
+echo x > "$A/factory/staged.md"; git -C "$A" add factory/staged.md
+check "15 AC3 claiming works with a new file staged"    run "$A" claim staged
+check "15 AC3 ... and so does abandoning"               run "$A" release staged todo
+check "15 AC3 ... the file is still there, and staged"  equal "$(staged)" "factory/staged.md"
+check "15 AC3 ... and in no commit"                     equal "$(git -C "$A" log --oneline -- factory/staged.md)" ""
+check "15 AC3 ... and the move is published"            equal "$(git -C "$A" rev-list --count origin/master..HEAD)" 0
+git -C "$A" rm -qf --cached factory/staged.md; rm "$A/factory/staged.md"
+# Whatever stops the commit, the card must be where it was.
+printf '#!/bin/sh\necho "commit hook says no" >&2\nexit 1\n' > "$A/.git/hooks/pre-commit"; chmod +x "$A/.git/hooks/pre-commit"
+check "15 a commit that fails stops the claim"          refused "$A" claim staged
+check "15 ... with git's own words"                     says "commit hook says no"
+check "15 ... and the board as it was"                  equal "$(git -C "$A" status --porcelain)" ""
+check "15 ... and stops a release too"                  refused "$A" release dirty todo
+check "15 ... and the board as it was"                  equal "$(git -C "$A" status --porcelain)" ""
+rm "$A/.git/hooks/pre-commit"
 
 refused_git() { ! git -C "$APP" "$@"; }
 
@@ -175,28 +194,55 @@ check "27 AC2 the accepted marker is accepted"          run "$A" release to-acce
 unset FACTORY_SESSION
 
 # --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
-WT="$TMP/ebook-app-wt/walk"
+# A session works inside its worktree and calls the scripts as ../knowledge-repo/...,
+# so this walk does the same wherever the app repo's CLAUDE.md says so.
+worktree_of() { git -C "$APP" worktree list --porcelain | awk -v b="branch refs/heads/card/$1" '/^worktree /{p=substr($0,10)} $0==b{print p}'; }
 run "$A" claim walk && run "$A" worktree create walk || abort "walk"
-check "30 AC1 the knowledge repo is beside the worktree" test -f "$WT/../knowledge-repo/factory/INDEX.md"
+WT="$(worktree_of walk)"; [ -d "$WT" ] || abort "walk has no worktree"; LINK="$WT/../knowledge-repo"
+check "30 AC1 the knowledge repo is beside the worktree" test "$LINK" -ef "$A"
 mkdir "$WT/.claude"      # git leaves it out: the sandbox app has none
 check "30 AC1 a link written for the app repo resolves"  test -d "$WT/.claude/../../knowledge-repo/factory/skills"
-echo x > "$WT/app.js"; git -C "$WT" add -A && git -C "$WT" commit -qm walk || abort "walk commit"
+echo x > "$WT/app.js"
+check "30 uncommitted work is seen through the link"    refused "$LINK" release walk review
+check "30 ... and named"                                says "app.js"
+git -C "$WT" add -A && git -C "$WT" commit -qm walk || abort "walk commit"
 run "$A" cleanup --card walk
 check "03 AC3 the worktree is live in in-progress/"     says "(card in in-progress/)"
 check "03 AC3 ... and not reported as something to remove" says "findings: 0"
-run "$A" release walk review || abort "walk review"
-run "$A" cleanup --card walk --apply
+check "30 a release through the link works"             run "$LINK" release walk review
+run "$LINK" cleanup --card walk --apply
 check "03 AC3 ... and live in review/, even on --apply" test -d "$WT"
+check "30 ... seen through the link"                    says "(card in review/)"
 record walk PASS
 git -C "$APP" merge -q card/walk || abort "walk merge"
 check "03 AC2 the card reaches done/"                   run "$A" release walk "done"
-run "$A" cleanup --card walk --apply
+run "$LINK" cleanup --card walk --apply
 check "03 AC2 cleanup then removes the worktree"        test ! -d "$WT"
 check "03 AC2 ... and the branch"                       refused_git show-ref --verify --quiet refs/heads/card/walk
 run "$A" cleanup --card walk
 check "03 AC2 ... and nothing is left to report"        says "findings: 0"
+# Two checkouts: each worktree belongs to the one that made it.
+run "$A" claim link-a && run "$A" worktree create link-a || abort "link-a"
+run "$B" claim link-b && run "$B" worktree create link-b || abort "link-b"
+WA="$(worktree_of link-a)"; WB="$(worktree_of link-b)"
+check "30 A's worktree still leads to A"                test "$WA/../knowledge-repo" -ef "$A"
+check "30 B's worktree leads to B"                      test "$WB/../knowledge-repo" -ef "$B"
+headb="$(git -C "$B" rev-parse HEAD)"
+check "30 A claims from inside its worktree"            run "$WA/../knowledge-repo" claim link-c
+check "30 ... under its own name"                       same "$(owner "$A" in-progress link-c)" "$(id_in "$A")"
+check "30 ... and B's checkout does not move"           equal "$headb" "$(git -C "$B" rev-parse HEAD)"
+check "30 a worktree made from its own worktree"        run "$WA/../knowledge-repo" worktree create link-c
+check "30 ... stands beside the first"                  same "$(dirname "$(worktree_of link-c)")" "$(dirname "$WA")"
 run "$A" cleanup
-check "30 AC2 the link is not taken for a worktree"     silent "ebook-app-wt/knowledge-repo"
+check "30 AC2 the link is not taken for a worktree"     silent "/knowledge-repo/knowledge-repo"
+check "30 the full report sees every checkout's worktrees" says "$WB (card in"
+mkdir "$(dirname "$WA")/left over"; run "$A" cleanup
+check "30 a directory that is no card's worktree"       says "stray: $(dirname "$WA")/left over"
+rmdir "$(dirname "$WA")/left over"
+FACTORY_WT_ROOT="$(dirname "$WA")" \
+check "30 a directory in use by another checkout"       refused "$B" worktree create link-b2
+check "30 ... is refused, naming the variable"          says "FACTORY_WT_ROOT"
+check "30 ... and its link is left alone"               test "$WA/../knowledge-repo" -ef "$A"
 
 # --- p0f-05, p0f-16: the indexes ------------------------------------------------
 clone drift; D="$TMP/drift"
@@ -239,11 +285,15 @@ done
 claim_4x() { FACTORY_CLAIM_ATTEMPTS=4x run "$S" claim race; }
 within 30 claim_4x; code=$?
 check "17 AC3 a non-numeric limit terminates"           equal "$code" 1
+echo edit >> "$S/factory/INDEX.md"; echo new > "$S/factory/new.md"; git -C "$S" add factory/new.md
 claim_2() { FACTORY_CLAIM_ATTEMPTS=2 run "$S" claim race; }
 within 30 claim_2; code=$?
 check "17 AC2 the limit holds against rejections"       equal "$code" 2
 check "17 AC2 ... at exactly that many attempts"        says "rejected 2 times"
 check "14 AC2 a real rejection is retried as a race"    says "attempt 1/2"
+check "15 undoing a lost claim keeps an edited file"    grep -q '^edit$' "$S/factory/INDEX.md"
+check "15 ... and a new one that was staged"            test -f "$S/factory/new.md"
+git -C "$S" reset -q; git -C "$S" checkout -q -- factory/INDEX.md; rm "$S/factory/new.md"
 for s in "cleanup" "release race todo --force-stale -m x"; do
   FACTORY_STALE_HOURS=4x \
   check "17 AC4 stale hours '4x' is refused by ${s%% *}" refused "$S" $s
