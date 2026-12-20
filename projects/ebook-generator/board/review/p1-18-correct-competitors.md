@@ -3,7 +3,7 @@ id: p1-18-correct-competitors
 title: Correct the 5 claims on competitors that the verification did not bear out
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-21T00:18:44+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-18-correct-competitors — Correct the 5 claims on competitors that the verification did not bear out
@@ -95,3 +97,4 @@ Filed against `p1-01-research-competitors`. The evidence is in the row of each c
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: corrected the claims; the second check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
