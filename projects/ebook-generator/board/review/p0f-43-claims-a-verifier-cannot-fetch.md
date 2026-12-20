@@ -101,7 +101,24 @@ Notes: AC4 and AC5 hold, AC1 does not, AC2 and AC3 in part. All 22 claims looked
 
 2 to 7 are Medium or Low. They are fixed here because AC1 to AC3 do not hold without them.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | p1-07:59 | `pdf-rendering` C5.7 also rests on C7.3 (472.5 MB), but the card names only C5.2 to C5.6 | Logged as CONFIRMED; `p1-08` then lists a figure from our own laptop test as safe |
+| 2 | Medium | SKILL.md:74, 80-84; research-verifier.md:47-49; p1-07:57-58 | Some calculations use a number from a URL that is no claim of its own: the GST rate in `payments-india` C2.7, prices in `pdf-rendering` C5.6, C5.7. No rule says who checks it | CONFIRMED with the 18% checked by nobody, or a false Critical |
+| 3 | Medium | SKILL.md:81-82, 66-67; p1-07:41 | "An assumption of ours" does not separate a stated example (ten chapters) from an unsupported input, and the exemption needs a tag that these rows lack: `ai-cost` C4.4, C5.4, C5.5, `pdf-rendering` C5.2 to C5.6 | C5.5 is right, and filed as Critical or confirmed depending on the session. One inferred price in C5.4 makes all its prices unusable |
+| 4 | Medium | definition-of-done.md:162-163; reviewer-research.md:91-92; p1-07:41 against SKILL.md:65-67, research-verifier.md:62 | Every CONTRADICTED is Critical in the skill; the gate, the reviewer and AC5 exempt a tagged claim | A wrong sum in `ai-cost` C5.1 is filed by nobody |
+| 5 | Low | p1-07:56-57 | `pdf-rendering` C4.5, marked `Vendor / Calc`, is not on the list. 23 claims are marked `Calc`, not 22 | With RIGHT, no quote for the $2,000 reaches the log |
+| 6 | Low | p1-07:69-83; reviewer-research.md:40 | `KICKOFF.md` §3 is in neither load list, but `ai-cost` C4.1 needs its text | The session loads a file outside its list |
+
+Notes: AC1 to AC5 hold, AC1 with the gaps of 2 to 4. Round 1: 1, 2, 4 to 7 fixed, 3 mostly. Read without a shell.
+```
+
+All six findings are carried by `p0f-45-inputs-of-a-calculation`.
 
 ## Handoff log
 
