@@ -29,7 +29,7 @@ col="${loc%%:*}"; src="${loc#*:}"
 require_closed_fences "$src"                # or the marker written below is never read
 require_round_line "$src"
 require_lists "$src"
-case "$(last_verdict "$src")" in SPLIT|ACCEPTED) die "card '$ID' was split already; close it with release.sh $ID done" ;; esac
+case "$(card_closure "$src" || true)" in SPLIT|ACCEPTED) die "card '$ID' was split already; close it with release.sh $ID done" ;; esac
 case "$(this_round "$src")" in *" FAIL") true ;; *) false ;; esac || die "the verdict of this round on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
   block pasted into the card's '## Review' section (standards/review-loop.md#the-verdict)"
 
@@ -52,11 +52,12 @@ next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
   local note="$1" extra="$2" p i=1; shift 2
   say ""
   say "next, in this order:"
-  say "  1. fill in every <...> in the new card(s) but the Pre-flight line, which is for whoever"
-  say "     takes the card. The finding goes in word for word:"
+  say "  1. fill in every <...> in the new card(s) but the date and count of the Pre-flight line,"
+  say "     which are for whoever takes the card. The finding goes in word for word:"
   for p in "$@"; do say "       ${p#$KR_ROOT/}"; done
   say "     Their reviewer was copied from this card. Name the one for what the finding is"
-  say "     about: definition-of-done.md, Which gate applies"
+  say "     about, in both places, the Pre-flight line and 'Reviewer agent:':"
+  say "     definition-of-done.md, Which gate applies"
   [ -z "$extra" ] || { i=$((i+1)); say "  $i. $extra"; }
   say "  $((i+1)). file any Medium/Low findings as cards in todo/"
   say "  $((i+2)). finish this card by factory/standards/definition-of-done.md: untick what the"

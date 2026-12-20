@@ -85,7 +85,7 @@ The last column is the agent file with the matching checklist, `factory/agents/r
 Name that reviewer on the card. A card with two kinds names the reviewer of the larger part,
 with one exception: if any part can be run (app code, a script, a schema, a prototype), it
 names the reviewer of that part, because `spec` and `research` have no shell. If that still
-leaves two, take the one that comes first in the table. Its pre-flight
+leaves two, take the part whose row comes first in the table. Its pre-flight
 and its review walk both checklists, and the reviewer may load what both agent files list. The
 pre-flight line names every checklist walked; the reviewer reports one that is missing.
 

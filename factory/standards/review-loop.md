@@ -44,8 +44,8 @@ A card leaves `review/` with a verdict under that line, whatever column it goes 
 FAIL spend the round. BLOCKED gives it back, and the next round has the same number and a new
 line. If nobody graded the card, `release.sh <id> <column> --ungraded -m '<why>'` writes the
 BLOCKED for you. Never use it because a verdict is missing: ask the reviewer for it. If that
-verdict comes after all, it is no round, wherever it stands on the card: paste it below the
-BLOCKED, and treat its findings as input for the next round.
+verdict comes after all, it is no round: paste it below the BLOCKED, and treat its findings as
+input for the next round. Not under the new line of that next round, where it would count.
 
 ## Why failure splits instead of blocking
 
@@ -113,11 +113,13 @@ Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you
 
 **Recording it on the card.** Paste the block whole into the card's `## Review` section, under
 the **last** `- Round <n>:` line of its round, with `VERDICT: PASS` (or FAIL, or BLOCKED) alone
-on its line. Only the first such line there counts. What follows it is the reviewer's text, and
-what stands above the first round line is evidence; both may quote another card. A verdict
-anywhere else, in bold, or with more on its line means nothing to the scripts, and they refuse
-the card instead of guessing. If the review itself contains a code fence, paste it inside a
-longer one (four backticks); a fence left open hides everything below it.
+on its line. `release.sh` has put that line there: fill it in, and do not add another. Only the
+first such line there counts. What follows it is the reviewer's text, and what stands above the
+first round line is evidence; both may quote another card. A verdict anywhere else, in bold, or
+with more on its line means nothing to the scripts, and they refuse the card instead of
+guessing. So paste the review in a fence: without one, a round line that it quotes looks like a
+line of this card, and the scripts refuse that too. If the review itself contains a code fence,
+paste it inside a longer one (four backticks); a fence left open hides everything below it.
 
 `release.sh` allows `done/` when the current round has a PASS, or after one of the two markers
 that `split.sh` writes. All three are listed in
@@ -158,6 +160,10 @@ It:
 3. writes the split outcome onto the parent and lists the children;
 4. prints what is left for you, in order: fill in the new cards, file the Medium and Low
    findings, then release the parent to `done/`.
+
+The script copies the reviewer from the parent. Name the one for what the finding is about
+([which gate applies](definition-of-done.md#which-gate-applies)), in both places of the new
+card: the Pre-flight line and `Reviewer agent:`.
 
 The parent closes with the scope that passed; the surviving findings are no longer in it.
 

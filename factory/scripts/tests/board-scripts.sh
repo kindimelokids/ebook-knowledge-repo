@@ -119,6 +119,18 @@ twice_failed() { printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round
 { printf '## Review\n\nThe test card says\n\nVERDICT: PASS\n\n- Round 1: pending\n'; } | pasted head-pass 1
 for c in late-no late-yes space twice-run; do twice_failed | pasted "$c" 2; done
 for c in to-split to-accept; do twice_failed | make_card review "$c" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0 'modules=[core/split, ui/split]'; done
+# p0f-44: a fence that is closed again can still hide a round.
+{ printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf 'VERDICT: PASS\n\n```sh\nx\n```\n'; } | pasted hidden-2 2
+twice_failed | pasted there 2; make_card todo there.f1-slug </dev/null; twice_failed | pasted risky 2
+for c in c44-a c44-b c44-c c44-d c44-e c44-f c44-g; do make_card todo "$c" </dev/null; done
+make_card todo park <<'EOF'
+## Review
+
+- Round 1: pending
+EOF
+make_card todo loose-live repo=ebook-app </dev/null
+for c in quote-a quote-b; do printf '## Review\n\n- Round 1: pending\n' | make_card todo "$c"; done
+twice_failed | pasted stays 2
 for c in idx-keep idx-move add-fails lands; do make_card todo "$c" </dev/null; done
 for c in detached no-app many old-link; do make_card todo "$c" repo=ebook-app </dev/null; done
 for c in no-verdict overlap locked stale-as; do make_card todo "$c" </dev/null; done
@@ -613,6 +625,15 @@ check "16 AC1 a rounded count within 10% is fine"      silent "plan-feature-01.m
 sed -i.bak 's/~95/~70/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"
 run "$D" cleanup
 check "16 AC1 ... and outside it is reported"           says "plan-feature-01.md has 100 lines, not ~70"
+seq 1 7 > "$P/plans/my plan.md"
+printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [plan](plan-feature-01.md) | ~95 |\n| [my plan](<my plan.md>) | 7 |\n| [a web page](https://example.com/guide.md) | 12 |\n\n```\n| File | Lines |\n|---|---|\n| [x](example.md) | 5 |\n```\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "44 AC3 a name with a space in angle brackets"    silent "my plan.md"
+check "44 AC3 a web page with a count is no document"   silent "guide.md"
+check "44 AC3 a table in a fence is an example"         silent "example.md"
+sed -i.bak 's/| 7 |/| 8 |/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"; run "$D" cleanup
+check "44 AC3 ... and a wrong count is still reported"  says "my plan.md has 7 lines, not 8"
+rm "$P/plans/my plan.md"
 echo ': "${FACTORY_BRAND_NEW:-1}"' >> "$D/factory/scripts/worktree.sh"
 run "$D" cleanup
 check "16 AC3 an undocumented variable is reported"     says "FACTORY_BRAND_NEW"
@@ -724,7 +745,7 @@ check "38 AC2 ... and the staged version can be had"    equal "$(git -C "$A" sho
 reset_to_origin "$A"
 
 # A git that fails, or is overtaken, at one exact moment.
-REAL_GIT="$(command -v git)"; mkdir "$TMP/shim"
+G_REL=factory/INDEX.md; REAL_GIT="$(command -v git)"; mkdir "$TMP/shim"
 shim() { printf '#!/bin/sh\n%s\nexec "%s" "$@"\n' "$1" "$REAL_GIT" > "$TMP/shim/git"; chmod +x "$TMP/shim/git"; }
 shimmed() { PATH="$TMP/shim:$PATH" run "$@"; }
 not_shimmed() { ! shimmed "$@"; }
@@ -773,6 +794,176 @@ check "38 AC4 ... and the message says how to keep it"  says "branch"
 git -C "$WO" branch keep-loose
 check "38 AC4 ... once it is on one, it is removed"     run "$B" worktree remove w-other
 
+# --- p0f-44: two things at the same moment, and other rare cases -----------------
+reset_to_origin "$A"; reset_to_origin "$B"
+H="$BOARD_REL/INDEX.md"
+echo theirs >> "$B/$H"; publish "$B" theirs || abort theirs
+echo ours >> "$A/$H"; git -C "$A" commit -qam ours
+check "44 AC1 commits that cannot be combined: refused" refused "$A" claim c44-a
+check "44 AC1 ... and what is left to do is named"      says "rebase --continue"
+check "44 AC1 a second try is refused as well"          refused "$A" claim c44-a
+check "44 AC1 ... for the same reason"                  says "rebase --continue"
+check "44 AC1 ... with git add"                         says "git add"
+check "44 AC1 ... and not as an unclean board"          silent "commit or discard"
+check "44 AC1 the same for a release"                   refused "$A" release c44-a todo
+check "44 AC1 ... says it too"                          says "rebase --continue"
+git -C "$A" rebase --abort; reset_to_origin "$A"
+echo theirs >> "$B/$G_REL"; publish "$B" theirs-2 || abort theirs-2
+echo ours >> "$A/$G_REL"
+check "44 AC1 edits that cannot be put back: refused"   refused "$A" claim c44-a
+check "44 AC1 ... with git add"                         says "git add"
+check "44 AC1 ... on the second try too"                refused "$A" claim c44-a
+check "44 AC1 ... with git add as well"                 says "git add"
+printf 'both\n' > "$A/$G_REL"; git -C "$A" add "$G_REL"
+check "44 AC1 and following it works"                   run "$A" claim c44-a
+git -C "$A" reset -q --hard; git -C "$A" stash drop -q
+
+# The card is edited while the script works.
+T44="$A/$BOARD_REL/todo"
+shim 'case " $* " in *" fetch "*) echo "note while fetching" >> "'"$T44"'/c44-b.md" ;; esac'
+check "44 AC2 a card edited during the fetch: refused"  not_shimmed "$A" claim c44-b
+check "44 AC2 ... and the edit is kept"                 grep -q "note while fetching" "$T44/c44-b.md"
+reset_to_origin "$A"
+shim 'case " $* " in *" read-tree "*) [ -e "'"$T44"'/c44-c.md" ] || echo "saved at the old place" > "'"$T44"'/c44-c.md" ;; esac'
+check "44 AC2 a card saved again where it was: refused" not_shimmed "$A" claim c44-c
+check "44 AC2 ... it is in one column"                  in_col "$A" todo c44-c
+check "44 AC2 ... the text is kept, and the place said" grep -q "saved at the old place" "$(sed -n 's/^ *kept: //p' "$TMP/out" | head -n 1)"
+check "44 AC2 ... with nothing left over"               equal "$(git -C "$A" status --porcelain)" ""
+
+# "nothing was moved" must be true.
+hook 'if [ -n "$GIT_INDEX_FILE" ] && case "$GIT_INDEX_FILE" in *factory-index*) true ;; *) false ;; esac; then
+  unset GIT_INDEX_FILE; git commit -q --no-verify -m "everything that is staged"; exit 1; fi'
+check "44 AC2 a commit takes the move along: refused"   refused "$A" claim c44-d
+check "44 AC2 ... and it is not called unmoved"         silent "nothing was moved"
+check "44 AC2 ... but committed and not pushed"         says "not pushed"
+rm -f "$A/.git/hooks/pre-commit"; reset_to_origin "$A"
+
+# Our own commit, also when a hook rewrites its subject.
+printf '#!/bin/sh\nsed "1s/^/[x] /" "$1" > "$1.n" && mv "$1.n" "$1"\n' > "$A/.git/hooks/commit-msg"; chmod +x "$A/.git/hooks/commit-msg"
+rm -f "$TMP/landed"
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed" ]; then
+  : > "'"$TMP"'/landed"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > userwork-2.txt && "'"$REAL_GIT"'" add userwork-2.txt && "'"$REAL_GIT"'" commit -qm user -- userwork-2.txt )
+fi ;; esac'
+check "44 AC2 a commit lands, and a hook edits subjects" shimmed "$A" claim c44-e
+check "44 AC2 ... the user's commit is not taken back"  equal "$(git -C "$A" show HEAD:userwork-2.txt 2>/dev/null)" x
+rm "$A/.git/hooks/commit-msg"
+
+# An edit, or a commit, while the push runs.
+pre_push() { printf '#!/bin/sh\n%s\nexit 1\n' "$1" > "$A/.git/hooks/pre-push"; chmod +x "$A/.git/hooks/pre-push"; }
+kept_has() { grep -q -- "$1" "$(sed -n 's/^ *kept: //p' "$TMP/out" | head -n 1)"; }
+reset_to_origin "$A"
+pre_push "echo typed-while-pushing >> '$A/$BOARD_REL/in-progress/c44-g.md'"
+check "44 AC8 an edit during a push that is refused"    refused "$A" claim c44-g
+check "44 AC8 ... is kept, and the place is said"       kept_has typed-while-pushing
+check "44 AC8 ... and the claim is undone"              in_col "$A" todo c44-g
+check "44 AC8 ... with nothing left over"               equal "$(git -C "$A" status --porcelain)" ""
+pre_push "unset GIT_DIR GIT_INDEX_FILE; cd '$A' && echo x > mine-3.txt && git add mine-3.txt && git commit -qm mine-3 -- mine-3.txt"
+check "44 AC8 a commit during a push that is refused"   refused "$A" claim c44-g
+check "44 AC8 ... is not dropped"                       equal "$(git -C "$A" show HEAD:mine-3.txt 2>/dev/null)" x
+check "44 AC8 ... and the claim is not called undone"   silent "othing was claimed"
+rm "$A/.git/hooks/pre-push"
+give_up="$(sed -n 's/^ *To give the move up: //p' "$TMP/out")"
+check "44 AC8 ... the printed way to give it up works"  bash -c "${give_up:-false}"
+check "44 AC8 ... the card is back"                     in_col "$A" todo c44-g
+check "44 AC8 ... and the commit is still there"        equal "$(git -C "$A" show HEAD:mine-3.txt 2>/dev/null)" x
+reset_to_origin "$A"
+printf '#!/bin/sh\n[ -e mine-4.txt ] && exit 0\nunset GIT_INDEX_FILE\necho x > mine-4.txt; git add mine-4.txt; git commit -qm mine-4 -- mine-4.txt\n' > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+pre_push :
+check "44 AC8 a commit right after ours"                refused "$A" claim c44-g
+check "44 AC8 ... is not dropped either"                equal "$(git -C "$A" show HEAD:mine-4.txt 2>/dev/null)" x
+rm "$A/.git/hooks/pre-push" "$A/.git/hooks/post-commit"; reset_to_origin "$A"; rm -f "$A/mine-4.txt"
+
+# The undo is tried again when another git holds the index.
+rm -f "$TMP/held"
+shim 'case " $* " in *" add -- "*) [ -n "${GIT_INDEX_FILE:-}" ] || exit 128 ;;
+  *" reset --quiet HEAD -- "*|*" checkout --quiet HEAD -- "*|*" clean "*) n=$(cat "'"$TMP"'/held" 2>/dev/null || echo 0)
+    echo $((n+1)) > "'"$TMP"'/held"; [ "$n" -ge 4 ] || exit 128 ;; esac'
+check "44 AC2 the undo is blocked for a moment"         not_shimmed "$A" claim c44-f
+check "44 AC2 ... and succeeds in the end"              says "nothing was moved"
+check "44 AC2 ... with the card back"                   in_col "$A" todo c44-f
+check "44 AC2 ... and nothing left over"                equal "$(git -C "$A" status --porcelain)" ""
+check "44 AC2 a split never writes over a card"         refused "$A" split there slug
+check "44 AC2 ... and says which"                       says "already exists"
+check "44 AC2 ... and leaves the board as it was"       equal "$(git -C "$A" status --porcelain)" ""
+echo '*.f1-*' > "$A/.git/info/exclude"
+check "44 AC2 a new card that git ignores: refused"     refused "$A" split risky slug
+check "44 AC2 ... and is not left on disk"              test ! -e "$T44/risky.f1-slug.md"
+: > "$A/.git/info/exclude"
+check "44 AC2 ... so the split works afterwards"        run "$A" split --accept risky slug
+check "44 AC6 a risk card asks for every checklist"     grep -q 'Checked against .*(two kinds: name both) on' "$(ls "$T44"/risk-*-slug.md | tail -n 1)"
+check "44 AC6 the steps name both places"               says "in both places"
+
+my() { FACTORY_SESSION=me "$@"; }            # the owner named on the seeded cards
+check "44 AC5 a round hidden by a closed fence: todo"   my refused "$A" release hidden-2 todo
+check "44 AC5 ... and the message names the line"       says "'- Round 2:'"
+check "44 AC5 ... and no split"                         my refused "$A" split hidden-2 slug
+
+# A review pasted without a fence quotes the line of its own round, and a verdict.
+for v in PASS BLOCKED; do
+  c=quote-a; [ $v = PASS ] || c=quote-b
+  begin $c; under $c "VERDICT: FAIL
+
+It accepts this card:
+- Round 1: x
+
+VERDICT: $v"
+  for d in "done" in-progress todo; do
+    check "44 AC9 a quoted round line with $v: $d"      refused "$A" release $c "$d"
+  done
+  check "44 AC9 ... and the message speaks of a quote"  says "quotes"
+  check "44 AC9 ... and the round stays counted"        at_round review $c 1
+  edit review $c 's/^- Round 1: x$/> - Round 1: x/'
+  check "44 AC9 ... out of the way, the FAIL counts"    refused "$A" release $c "done"
+  check "44 AC9 ... and the card goes back with it"     run "$A" release $c in-progress
+  check "44 AC9 ... as a spent round"                   at_round in-progress $c 1
+done
+check "44 AC9 a card is split"                          run "$A" split stays slug
+printf '\nVERDICT: FAIL\n' >> "$A/$BOARD_REL/review/stays.md"; publish "$A" stays || abort stays
+check "44 AC9 ... and stays split, whatever is below"   refused "$A" split stays two
+check "44 AC9 ... says so"                              says "split already"
+check "44 AC9 ... and can close"                        my run "$A" release stays "done"
+
+{ run "$A" claim park && run "$A" release park review; } || abort park
+check "44 AC4 blocked without a verdict: refused"       refused "$A" release park blocked --external -m "waiting on the bank"
+check "44 AC4 ... and the command has both flags"       says "blocked --external --ungraded -m"
+check "44 AC4 ... which works, whatever the reason says" run "$A" release park blocked --external --ungraded -m "no review yet: waiting on the bank"
+
+# cleanup.sh and a worktree on a detached HEAD.
+run "$A" claim loose-live && run "$A" worktree create loose-live || abort loose-live
+WL="$TMP/ebook-app-wt/a/loose-live"; git -C "$WL" checkout -q --detach; echo x > "$WL/new.js"
+run "$A" cleanup
+check "44 AC3 a worktree on a detached HEAD is found"   says "live: $WL"
+check "44 AC3 ... and is not called stray"              silent "stray: $WL"
+check "44 AC3 the branch of a live card stays"          silent "delete merged branch card/loose-live"
+
+# remove deletes nothing that exists nowhere else.
+git -C "$APP" config status.showUntrackedFiles no
+check "44 AC8 an untracked file that git was told to hide" refused "$A" worktree remove loose-live
+check "44 AC8 ... is still there"                       test -f "$WL/new.js"
+git -C "$APP" config --unset status.showUntrackedFiles; rm "$WL/new.js"
+for i in 1 2; do echo $i > "$WL/f.txt"; git -C "$WL" add f.txt; git -C "$WL" commit -qm "f$i"; done
+git -C "$WL" branch keep-f; echo edit >> "$WL/f.txt"
+GIT_SEQUENCE_EDITOR="sed -i.bak '1s/^pick/edit/'" git -C "$WL" -c rebase.autoStash=true rebase -i HEAD~2 >/dev/null 2>&1
+check "44 AC8 a rebase in progress: not removed"        refused "$A" worktree remove loose-live
+check "44 AC8 ... and the message says why"             says "rebase"
+git -C "$WL" rebase --abort
+check "44 AC8 ... and the edit comes back"              equal "$(tail -n 1 "$WL/f.txt")" edit
+git -C "$WL" checkout -q -- f.txt
+# Two worktrees named after the card, neither on its branch: each checkout takes its own.
+WM="$TMP/ebook-app-wt/b/loose-live"; git -C "$APP" worktree add -q --detach "$WM" keep-f || abort loose-live-2
+echo x > "$WL/own.js"
+check "44 AC8 a release looks at its own worktree"      refused "$A" release loose-live review
+check "44 AC8 ... and names the file there"             says "own.js"
+rm "$WL/own.js"
+check "44 AC8 remove takes its own"                     run "$A" worktree remove loose-live
+check "44 AC8 ... and only that"                        test ! -d "$WL" -a -d "$WM"
+check "44 AC8 asked again, it leaves the other alone"   run "$A" worktree remove loose-live
+check "44 AC8 ... which is still there"                 test -d "$WM"
+mkdir "$WL"
+check "44 AC8 a directory that is no worktree"          refused "$A" worktree remove loose-live
+check "44 AC8 ... is called that"                       says "not a worktree"
+rmdir "$WL"; git -C "$APP" worktree remove "$WM"
+
 for c in detached no-app many old-link; do run "$A" claim "$c" || abort "claim $c"; done
 for c in detached many; do run "$A" worktree create "$c" || abort "worktree $c"; done
 WD="$TMP/ebook-app-wt/a/detached"; git -C "$WD" checkout -q --detach; echo x > "$WD/loose.js"
@@ -787,6 +978,9 @@ shim 'case " $* " in *" worktree list --porcelain "*) "'"$REAL_GIT"'" "$@"; i=0
 check "38 AC4 a long list of worktrees"                 not_shimmed "$A" release many review
 check "38 AC4 ... is read to its end"                   says "loose.js"
 ln -s "$A" "$TMP/oldlink"
+FACTORY_WT_ROOT="$TMP/oldlink" run "$A" cleanup
+check "44 AC3 an old shared link: its files are no strays" silent "stray:"
+check "44 AC3 ... and the link is named"                says "old link"
 FACTORY_WT_ROOT="$TMP/oldlink" \
 check "38 AC5 an old shared link is not followed"       refused "$A" worktree create old-link
 check "38 AC5 ... and the message says what it is"      says "knowledge-repo checkout"

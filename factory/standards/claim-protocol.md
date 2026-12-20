@@ -45,7 +45,7 @@ Never hand-move a card. The script exists so the sequence cannot be reordered.
 | Code | Printed as | Means | Do |
 |---|---|---|---|
 | 0 | `OK` | Claimed and pushed. The card is yours. (In a checkout with no `origin` it is only committed: the script warns, and no other session can see the claim) | Work on it |
-| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list on the card that cannot be read, an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
+| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list that cannot be read on this card or on one in flight, an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
 | 2 | `LOST` | The card is not in `todo/`, so somebody else has it. Or origin moved at every attempt | Pick a different card; never retry this one at once |
 | 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules | Wait for the card it names, or pick a different one |
 
@@ -194,7 +194,8 @@ knowledge repo.
   them again.
 - Only cards whose `repo` names the app repo have a branch. Others leave `branch` empty.
 - Remove: `cleanup.sh` does it, as the last step of
-  [closing a card](definition-of-done.md#closing-order).
+  [closing a card](definition-of-done.md#closing-order). Files that git ignores, such as
+  `.env`, go with the worktree; everything else has to be committed first.
 - The knowledge repo is edited on `master` directly: it is the shared board, and
   board moves must be visible to every session immediately.
 

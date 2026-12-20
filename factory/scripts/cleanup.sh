@@ -56,13 +56,16 @@ done
 # Every card worktree git knows, whichever checkout made it and wherever it stands.
 say ""
 say "## worktrees"
-n=0
+n=0; by_name=""
 while IFS= read -r line; do
   d="${line#* }"; id="${line%% *}"
+  # On a detached HEAD (marked by a space at the end) only the directory names the card.
+  case "$d" in *' ') d="${d% }"; card_column "$id" >/dev/null || continue; by_name="$by_name$d
+" ;; esac
   [ -d "$d" ] || continue                          # gone: counted below
   [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
   col="$(card_column "$id" || echo none)"
-  dirty=""; [ -n "$(git -C "$d" status --porcelain 2>/dev/null)" ] && dirty=" (DIRTY)"
+  dirty=""; [ -n "$(git -C "$d" status --porcelain --untracked-files=all 2>/dev/null)" ] && dirty=" (DIRTY)"
   case "$col" in
     done|none)
       say "  orphan: $d — card is in ${col}/${dirty}"
@@ -77,10 +80,15 @@ while IFS= read -r line; do
     *) say "  live: $d (card in $col/)"; n=$((n+1)) ;;
   esac
 done < <(app_git worktree list --porcelain 2>/dev/null \
-  | awk '/^worktree / { p = substr($0, 10) } /^branch refs\/heads\/card\// { print substr($0, 24) " " p }')
-if [ -z "$ONLY_CARD" ]; then
+  | awk '/^worktree / { p = substr($0, 10) } /^branch refs\/heads\/card\// { print substr($0, 24) " " p }
+         /^detached$/ { n = p; sub(/.*\//, "", n); if (n !~ / /) print n " " p " " }')
+if [ -z "$ONLY_CARD" ] && [ -e "$WT_ROOT/factory/scripts/lib.sh" ]; then
+  say "  old link: $WT_ROOT leads to a knowledge-repo checkout, not to worktrees; remove the link"
+  n=$((n+1)); findings=$((findings+1))
+elif [ -z "$ONLY_CARD" ]; then
   for d in "$WT_ROOT"/*; do
     [ -d "$d" ] && [ ! -L "$d" ] || continue       # the link is worktree.sh's
+    ! grep -qxF -- "$d" <<<"$by_name" || continue
     case "$(git -C "$d" symbolic-ref --quiet HEAD 2>/dev/null || true)" in refs/heads/card/*) continue ;; esac
     say "  stray: $d — no card branch is checked out there; look at it by hand"
     n=$((n+1)); findings=$((findings+1))
@@ -105,9 +113,9 @@ if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null
   for b in $(app_git branch --merged "$base" --format='%(refname:short)' | grep '^card/' || true); do
     id="${b#card/}"
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
+    # A live card's branch counts as merged until its first commit. Leave it alone.
+    case "$(card_column "$id" || echo none)" in done|none) ;; *) continue ;; esac
     if grep -qxF "branch refs/heads/$b" <<<"$in_worktrees"; then
-      # A live card's branch counts as merged until its first commit. Leave it alone.
-      case "$(card_column "$id" || echo none)" in done|none) ;; *) continue ;; esac
       say "  $b is merged but still checked out in a worktree -> remove the worktree first"
       n=$((n+1)); findings=$((findings+1)); continue
     fi
@@ -168,7 +176,11 @@ names() {
 line_counts() {
   awk '
     function cell(s) { gsub(/^[ \t*`]+|[ \t*`]+$/, "", s); return s }
-    function target(s) { return match(s, /\]\([^)#]+\.md/) ? substr(s, RSTART + 2, RLENGTH - 2) : "" }
+    function target(s) {
+      if (!match(s, /\]\([^)#]+\.md/)) return ""
+      s = substr(s, RSTART + 2, RLENGTH - 2); sub(/^</, "", s); return s }
+    /^[ \t]*(```|~~~)/ { fence = !fence }
+    fence { table = 0; next }
     !/^[ \t]*\|/ { table = 0; next }
     { row = $0; gsub(/\\\|/, " ", row); n = split(row, c, "|") }
     !table { table = 1; col = 0; for (i = 2; i < n; i++) if (tolower(cell(c[i])) == "lines") col = i; next }
@@ -181,6 +193,7 @@ line_counts() {
         if (s ~ /^\[[^]]*\]\([^)]*\)$/) doc = target(s); else if (s ~ /^[^ \t]+\.md$/) doc = s
       }
       if (doc == "") doc = target(row)
+      if (doc ~ /^[a-z]+:\/\// || row ~ /\]\([a-z]+:\/\// && doc == "") next   # a web page
       if (doc == "" || count !~ /^~?[0-9]+$/) print "? " NR; else print count " " doc
     }' "$1"
 }

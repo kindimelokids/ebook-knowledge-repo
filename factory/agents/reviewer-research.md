@@ -102,6 +102,9 @@ finding — at any severity.
 
 ## Critical by default
 
+For a domain card. On the verification card, the table in the research skill ("What becomes a
+finding") gives the severities.
+
 - A claim stated as fact with no source, that a spec would then rely on.
 - A `CONTRADICTED` claim still presented as true.
 - A source that does not support the claim it is cited for (you checked, it does not).

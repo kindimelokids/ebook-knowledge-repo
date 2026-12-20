@@ -105,6 +105,7 @@ if [ "$col" != "blocked" ] && [ "$owner" != "${CLAIMED_AS:-$SESSION}" ]; then
   [ -n "$NOTE" ] || die "--force-stale requires a reason: -m 'why this claim is being broken'"
 fi
 
+ungraded_asked="$UNGRADED"
 # What the current round came to: its "- Round N:" line and the verdict under it.
 case "$col:$DEST" in review:*|*:review) require_closed_fences "$src" ;; esac
 round="$(this_round "$src")"; line="${round%% *}"; verdict="${round#* }"
@@ -156,7 +157,7 @@ if [ "$col" = "review" ] && [ "$DEST" != "done" ] && [ "$rounds" -gt 0 ]; then
   with the verdict alone on its line; if it stands elsewhere on the card, move it. In a
   fence, that fence must be longer than any inside it. Commit, push, and release again.
   If nobody graded it:
-    factory/scripts/release.sh $ID $DEST --ungraded -m 'why'
+    factory/scripts/release.sh $ID $DEST$([ "$DEST" != blocked ] || echo " --external") --ungraded -m 'why'
   See factory/standards/review-loop.md#the-verdict"
       rounds=$((rounds-1)) ;;
   esac
@@ -179,7 +180,8 @@ if [ "$DEST" = "blocked" ]; then
     factory/scripts/split.sh --accept $ID <slug>
   See factory/standards/review-loop.md#the-split"
   fi
-  case "$NOTE" in
+  # With --ungraded there is no outcome that the reason could be about.
+  [ "$ungraded_asked" -eq 1 ] || case "$NOTE" in
     *review*|*round*|*Critical*|*High*|*finding*)
       die "that reason reads like a review outcome, which never parks a card.
   Use split.sh instead — see factory/standards/review-loop.md#the-split" ;;

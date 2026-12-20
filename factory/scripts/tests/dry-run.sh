@@ -24,8 +24,8 @@ step() { # step <expected exit> <session> <what> <script> <args...>
   printf '\n[%s] %s\n   $ %s   -> exit %s\n' "$who" "$what" "$*" "$got"; show
   [ "$got" -eq "$want" ] || { printf '   UNEXPECTED: wanted exit %s\n' "$want"; failures=$((failures+1)); }
 }
-record() { # record <card> <round> <verdict>, by A: paste it at the end of the Review section
-  awk -v n="$2" -v v="$3" '/^## Handoff log/ { printf "- Round %s: today\n\n```\nVERDICT: %s\n```\n\n", n, v } { print }' \
+record() { # record <card> <round> <verdict>, by A: fill in the line of the round
+  awk -v n="$2" -v v="$3" 'index($0, "- Round " n ": pending") == 1 { $0 = "- Round " n ": today\n\n```\nVERDICT: " v "\n```" } { print }' \
     "$A/$BOARD_REL/review/$1.md" > "$TMP/card" && cp "$TMP/card" "$A/$BOARD_REL/review/$1.md"
   publish "$A" "verdict $1" || abort "record $1"; }
 

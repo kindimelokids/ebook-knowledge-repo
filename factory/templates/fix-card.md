@@ -13,7 +13,8 @@ passed; this card carries the one finding that did not.
 
 It is not written from scratch — the script stamps the frontmatter and the
 skeleton. The author fills in the finding verbatim, its reproduction, and the
-acceptance criteria.
+acceptance criteria. The reviewer is copied from the parent: name the one for what the finding
+is about, in the Pre-flight line and at `Reviewer agent:`.
 
 ## The template
 

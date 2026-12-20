@@ -92,12 +92,16 @@ unit price, is no result, even if it is true. Each result counts as the weakest 
 
 | The number comes from | It counts as |
 |---|---|
-| another claim | the verdict of that claim, also if it is in another file |
+| another claim | the verdict of that claim, also if it is in another file; if its row is `PARTIAL` and the part used here holds, no weakness |
 | the claim's own URL, such as a price or a tax rate | what the verifier found there: `CONFIRMED` with a quote, `PARTIAL` if it has changed, `UNSOURCED` if it is not there |
 | an example that the claim or its setup states, such as "ten chapters" | no weakness; an example needs no support |
 | a unit or a standard that anybody can look up, such as the size of A5 | no weakness; if it is wrong, the sum is `WRONG` |
-| a measurement, estimate or inference of ours | `UNSOURCED`, never an example |
+| a measurement, estimate or inference of ours | `UNSOURCED`, never an example. If it only repeats a number from a claim it names, it counts as that claim |
 
+- A number that cancels out, so that the result is the same whatever it is, does not count.
+- A statement in words that is neither a result nor an input, such as "no fixed fee", is looked
+  up like any other claim, on the pages cited here or by the claims named. It counts as one more
+  result.
 - All results count the same: that is the verdict. With no weak number at all it is `CONFIRMED`.
 - Some results hold and others do not: `PARTIAL`.
 - Marked with a second kind, such as `Vendor / Calc`: what the claim takes from the page counts

@@ -49,7 +49,14 @@ case "$CMD" in
     # Found by its name alone, not by its branch, it may belong to another checkout.
     [ -n "$DIR" ] && [ "$(git -C "$DIR" symbolic-ref --quiet HEAD || true)" = "refs/heads/$BRANCH" ] || DIR="$WT_ROOT/$ID"
     if [ -d "$DIR" ]; then
-      if [ -n "$(git -C "$DIR" status --porcelain 2>/dev/null)" ]; then
+      [ "$(git -C "$DIR" rev-parse --show-toplevel 2>/dev/null)" -ef "$DIR" ] \
+        || die "$DIR is not a worktree of the app repo; look at it by hand"
+      gitdir="$(git -C "$DIR" rev-parse --absolute-git-dir)"
+      # An edit that a rebase has put aside is in no status and on no branch.
+      [ ! -d "$gitdir/rebase-merge" ] && [ ! -d "$gitdir/rebase-apply" ] \
+        || die "a rebase is in progress in worktree $DIR; finish it or abort it first"
+      # --untracked-files: a setting of the user may hide them, and they would be deleted.
+      if [ -n "$(git -C "$DIR" status --porcelain --untracked-files=all)" ]; then
         die "worktree $DIR has uncommitted changes; commit or discard them first"
       fi
       [ -n "$(git -C "$DIR" for-each-ref --count=1 --contains HEAD refs/heads refs/remotes refs/tags)" ] \

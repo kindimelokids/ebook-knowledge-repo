@@ -302,23 +302,31 @@ last_verdict()  { card_verdicts "$1" | tail -n 1; }
 # stands under its own line counts, so neither an old verdict nor one that cannot be
 # read is taken for this one. A number can have several lines: a round that was given
 # back comes again. release.sh notes on the card how many there were on entering review/
-# (review_lines). If one is gone, the last line left belongs to an older round, so the
+# (review_lines). If one is gone, the last line left belongs to an older round; if there is
+# one more, a pasted review quotes it, and what follows is no verdict of this card. So the
 # answer is "0 ?". "0 <last verdict>" for a card from before rounds were counted.
 this_round() {
   local n want at; n="$(fm_get "$1" review_round)"
   case "$n" in
     ''|0|*[!0-9]*) at="$(last_verdict "$1")"; printf '0 %s' "${at:--}"; return 0 ;;
   esac
-  want="$(fm_get "$1" review_lines)"; case "$want" in ''|*[!0-9]*) want=1 ;; esac
+  want="$(fm_get "$1" review_lines)"; case "$want" in *[!0-9]*) want="" ;; esac
   at="$(card_verdicts "$1" "$n")"
-  [ -n "$at" ] && [ "${at##* }" -ge "$want" ] || at="0 ? 0"
+  [ -n "$at" ] && [ "${at##* }" -eq "${want:-${at##* }}" ] || at="0 ? 0"
   printf '%s' "${at% *}"
 }
 require_round_line() {
-  local n; n="$(fm_get "$1" review_round)"
-  [ "$(this_round "$1")" != "0 ?" ] || die "a line '- Round $n:' is missing on card '$(basename "$1" .md)'. It was there when the card entered
+  local n want have; n="$(fm_get "$1" review_round)"
+  [ "$(this_round "$1")" = "0 ?" ] || return 0
+  want="$(fm_get "$1" review_lines)"; have="$(card_verdicts "$1" "$n")"; have="${have##* }"
+  [ "${have:-0}" -le "${want:-1}" ] || die "card '$(basename "$1" .md)' has $have lines '- Round $n:', and had $want when it entered review/.
+  So it is not clear which verdict is the one of this round. If the pasted review quotes such a
+  line, put the whole review in a code fence that is longer than any inside it (\`\`\`\`). If you
+  added a line for the round, delete the empty one. Then commit and push.
+  See factory/standards/review-loop.md#the-verdict"
+  die "a line '- Round $n:' is missing on card '$(basename "$1" .md)'. It was there when the card entered
   review/, and the verdict of this round is read under the last one, so nothing is moved.
-  Write it back above the reviewer's block, outside every code fence, beginning exactly with
+  Write it back above the reviewer's block and below every older '- Round N:' line, outside every code fence, beginning exactly with
 - Round $n:
   then commit and push. See factory/standards/review-loop.md#the-verdict"
 }
@@ -348,8 +356,9 @@ open_round() {
 }
 # card_closure <card-file> -> PASS, SPLIT or ACCEPTED if the last record closes the card
 card_closure() {
-  case "$(last_verdict "$1")" in
-    PASS) printf PASS ;; SPLIT) printf SPLIT ;; ACCEPTED) printf ACCEPTED ;; *) return 1 ;;
+  # A split or an accepted finding closes the card for good, whatever is written below it.
+  case "$(card_verdicts "$1" | grep -E '^(SPLIT|ACCEPTED)$' | tail -n 1; last_verdict "$1")" in
+    SPLIT*) printf SPLIT ;; ACCEPTED*) printf ACCEPTED ;; PASS) printf PASS ;; *) return 1 ;;
   esac
 }
 
@@ -366,11 +375,12 @@ kr_git() { git -C "$KR_ROOT" "$@"; }
 app_git() { git -C "$APP_ROOT" "$@"; }
 # card_worktree <id> -> the path of the worktree that has card/<id> checked out, in
 # whichever directory it stands; nothing if there is none. During a rebase, or with a
-# detached HEAD, no branch is checked out; then the directory named after the card.
+# detached HEAD, no branch is checked out; then the directory named after the card, this
+# checkout's own before any other.
 card_worktree() {
-  app_git worktree list --porcelain 2>/dev/null | awk -v b="branch refs/heads/card/$1" -v dir="/$1" '
+  app_git worktree list --porcelain 2>/dev/null | OWN="$WT_ROOT/$1" awk -v b="branch refs/heads/card/$1" -v dir="/$1" '
     /^worktree / { p = substr($0, 10)
-                   if (substr(p, length(p) - length(dir) + 1) == dir) named = p }
+                   if (substr(p, length(p) - length(dir) + 1) == dir && named != ENVIRON["OWN"]) named = p }
     $0 == b { found = p }                       # read to the end: closing the pipe is an error
     END { print (found != "" ? found : named) }'
 }
@@ -389,7 +399,7 @@ $files
   fi
   die "origin changed files that you are editing, and git could not combine the two:
 $files
-  Your version is safe: git stash list. Settle these files, then run this again."
+  Your version is safe: git stash list. Settle these files and 'git add' them, then run this again."
 }
 
 # Sync the board. No remote => local-only mode, loudly announced once.
@@ -472,9 +482,12 @@ $KR_PUSH_ERR
 KR_MOVE_COMMIT=""
 kr_take_back() {
   kr_git update-ref HEAD "$KR_MOVE_COMMIT^" "$KR_MOVE_COMMIT" 2>/dev/null \
-    || die "the move is committed in this checkout but not pushed, and another commit stands on it. Push both:
-    git -C $(shquote "$KR_ROOT") push"
-  kr_begin_move "$@"
+    || die "the move is committed in this checkout but not pushed, and another commit was made on top of it.
+  Nothing is lost. git said: $KR_PUSH_ERR
+  To keep both: git -C $(shquote "$KR_ROOT") push
+  To give the move up: git -C $(shquote "$KR_ROOT") rebase --quiet --autostash --onto $KR_MOVE_COMMIT^ $KR_MOVE_COMMIT
+  If origin has moved, somebody may have the card: look there before you choose."
+  MOVE_PATHS=("$@"); MOVE_BASE="$(kr_git rev-parse HEAD)"; trap kr_undo_move EXIT
   kr_put_back || exit 1                      # the trap tries again, and reports
   trap - EXIT
 }
@@ -484,12 +497,21 @@ kr_take_back() {
 # has: a move is either committed or it did not happen. Name files, never a directory:
 # whatever else is in it would be undone too. Callers have checked that the board was
 # clean, so nothing but the move itself is lost.
-MOVE_PATHS=()
-kr_begin_move() { MOVE_PATHS=("$@"); trap kr_undo_move EXIT; }
+MOVE_PATHS=(); MOVE_BASE=""
+kr_begin_move() {
+  # The board was clean when the script started. Somebody may have saved a file since.
+  [ -z "$(kr_git status --porcelain --untracked-files=all -- "$@")" ] \
+    || die "a card of this move was edited while the script was running. Commit or discard that, then try again"
+  MOVE_PATHS=("$@"); MOVE_BASE="$(kr_git rev-parse HEAD)"; trap kr_undo_move EXIT
+}
 kr_undo_move() {
   local code=$?
   trap - EXIT
-  if kr_put_back; then warn "nothing was moved: the board is as it was"
+  if ! kr_git diff --quiet "$MOVE_BASE" HEAD -- "${MOVE_PATHS[@]}"; then
+    warn "the move is committed in this checkout, by this script or with another commit, but not pushed.
+  To keep it: git -C $(shquote "$KR_ROOT") push
+  To drop it, undo that commit first: git -C $(shquote "$KR_ROOT") log -2"
+  elif kr_put_back; then warn "nothing was moved: the board is as it was"
   else warn "the move is half done, and git would not let it be undone. See:
     git -C $(shquote "$KR_ROOT") status"; fi
   [ "$code" -ne 0 ] || code=1
@@ -498,10 +520,19 @@ kr_undo_move() {
 # Give MOVE_PATHS the state they have in HEAD. Another git program may hold the index
 # for a moment, so try for a few seconds.
 kr_put_back() {
-  local p tries=0
+  local p copy tries=0
+  # What the script wrote is in the index. Anything else on disk was saved by somebody
+  # meanwhile, so keep a copy before it is replaced.
+  for p in "${MOVE_PATHS[@]}"; do
+    [ -f "$p" ] || continue
+    [ "$(kr_git hash-object -- "$p")" != "$(kr_git ls-files -s -- "$p" | awk '{ print $2 }')" ] || continue
+    copy="$(kr_git rev-parse --absolute-git-dir)/factory-kept.$$.$(basename "$(dirname "$p")").$(basename "$p")"
+    [ ! -e "$copy" ] && cp "$p" "$copy" && warn "$(basename "$p") was not as this script staged it. A copy is
+    kept: $copy"
+  done
   while :; do
     kr_git reset --quiet HEAD -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
-    kr_git clean --quiet -fd -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
+    kr_git clean --quiet -fdx -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
     for p in "${MOVE_PATHS[@]}"; do
       [ -z "$(kr_git ls-tree HEAD -- "$p")" ] || kr_git checkout --quiet HEAD -- "$p" 2>/dev/null || true
     done
@@ -515,31 +546,44 @@ kr_put_back() {
 # The commit is built from HEAD plus these files, in an index of its own, so whatever
 # else is staged here stays staged and stays out. (`git commit --only -- <paths>`
 # cannot do this: a staged deletion matches no pathspec.)
+moved_once() { # an editor that saves a card where it was would put it in two columns
+  local p
+  for p in "$@"; do
+    [ ! -e "$p" ] || [ -n "$(kr_git ls-files -- "$p")" ] \
+      || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
+  done
+}
 kr_commit_paths() {
-  local msg="$1" idx err base tries=0; shift
+  local msg="$1" idx err base tree head p tries=0; shift
   idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
   while :; do
     base="$(kr_git rev-parse HEAD)"
     err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
-           && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
+           && moved_once "$@" && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
+           && GIT_INDEX_FILE="$idx" kr_git write-tree > "$idx.tree" \
            && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg"; } 2>&1 )" \
-      || { rm -f "$idx" "$idx.lock"; die "git refused the commit. git said:
+      || { rm -f "$idx" "$idx.lock" "$idx.tree"; die "git refused the commit. git said:
 $err"; }
-    rm -f "$idx"
+    tree="$(cat "$idx.tree")"; rm -f "$idx" "$idx.tree"
     # If another commit landed since $base was read, this one was built without it and
     # would take it back. Drop this one, if it is still the newest, and build it again.
-    [ "$(kr_git rev-parse --verify --quiet 'HEAD^')" != "$base" ] \
-      && [ "$(kr_git log -1 --format=%s HEAD)" = "$msg" ] || break
+    # Its files tell it apart: a hook may have changed its subject.
+    head="$(kr_git rev-parse HEAD)"
+    [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break
+    if [ "$(kr_git rev-parse "$head^{tree}")" != "$tree" ]; then
+      head="$(kr_git rev-parse "$head^")"; break     # theirs stands on ours
+    fi
     tries=$((tries+1))
-    kr_git update-ref HEAD "$(kr_git rev-parse 'HEAD^')" "$(kr_git rev-parse HEAD)"
+    kr_git update-ref HEAD "$head^" "$head"
     [ "$tries" -lt 5 ] || die "other commits keep landing in this checkout. One checkout per session: see
   factory/standards/claim-protocol.md#one-checkout-per-session"
   done
-  KR_MOVE_COMMIT="$(kr_git rev-parse HEAD)"
+  KR_MOVE_COMMIT="$head"
   trap - EXIT
 }
 
 require_clean_board() {
+  require_no_conflict                         # it says what to do; "discard" would be bad advice
   # --untracked-files: a setting of the user may hide them, and they matter here.
   if [ -n "$(kr_git status --porcelain --untracked-files=all -- "projects/$PROJECT/board")" ]; then
     die "board has uncommitted changes; commit or discard them first"
