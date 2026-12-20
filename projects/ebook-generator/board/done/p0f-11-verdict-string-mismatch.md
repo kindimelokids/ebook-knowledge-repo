@@ -3,7 +3,7 @@ id: p0f-11-verdict-string-mismatch
 title: Make the card template's Review field satisfy the done gate it is checked against
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -87,3 +87,4 @@ Notes: a filled-in Review section from the bug-card and fix-card templates is ac
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The bug-card template and the `risk-` card had no Review section at all; both have one now. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
