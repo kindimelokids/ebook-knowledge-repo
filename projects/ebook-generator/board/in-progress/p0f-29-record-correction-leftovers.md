@@ -33,13 +33,13 @@ check is described as doing more than it does.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `p0-00` §H1 and `p0h-02`'s Goal and round 2 summary say that they describe the state
+- [x] AC1 — `p0-00` §H1 and `p0h-02`'s Goal and round 2 summary say that they describe the state
       before the fix.
-- [ ] AC2 — `factory-review.md` says which of its lines were corrected on 2026-12-20, and what they
+- [x] AC2 — `factory-review.md` says which of its lines were corrected on 2026-12-20, and what they
       said before.
-- [ ] AC3 — `factory/INDEX.md` and the header of `gate-records.sh` say exactly what the script
+- [x] AC3 — `factory/INDEX.md` and the header of `gate-records.sh` say exactly what the script
       compares, and what it cannot see.
-- [ ] AC4 — The wrong reviewer name in `p0h-02….f1`'s log has a correcting line below it.
+- [x] AC4 — The wrong reviewer name in `p0h-02….f1`'s log has a correcting line below it.
 
 ## Files to load
 
@@ -56,9 +56,18 @@ check is described as doing more than it does.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Dated notes in both cards | Read |
+| 2 | A table of what changed and what each line said before | Compared with the first version in git |
+| 3 | Both say: it compares numbers, and cannot see a renamed or missing gate. The rule that guessed at missing gates is gone | Run on today's board and on the first `p0h-02`, which still fails twice |
+| 4 | A correcting line | Read |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -68,3 +77,4 @@ check is described as doing more than it does.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p0h-02.f1.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.

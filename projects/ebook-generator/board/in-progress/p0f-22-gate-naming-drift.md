@@ -32,10 +32,10 @@ Naming drift after the gate split. `implementer.md` and `ui-designer.md` still c
 
 ## Acceptance criteria
 
-- [ ] AC1 — Every cross-reference to a definition-of-done section names a section that exists; verified by grepping every `§` reference against the headings.
-- [ ] AC2 — "The gate rule" either names a defined thing or is replaced by the rule numbers.
-- [ ] AC3 — The section heading and its own first line agree on whether gates are per artifact or per card kind.
-- [ ] AC4 — A `ui-designer` loading the gate for `design/book-themes/` is told which of the two Design gates governs.
+- [x] AC1 — Every cross-reference to a definition-of-done section names a section that exists; verified by grepping every `§` reference against the headings.
+- [x] AC2 — "The gate rule" either names a defined thing or is replaced by the rule numbers.
+- [x] AC3 — The section heading and its own first line agree on whether gates are per artifact or per card kind.
+- [x] AC4 — A `ui-designer` loading the gate for `design/book-themes/` is told which of the two Design gates governs.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ Naming drift after the gate split. `implementer.md` and `ui-designer.md` still c
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `implementer.md` and `ui-designer.md` name gates that exist | Script over every link and § reference in `factory/`, `CLAUDE.md`, `README.md` and the board documents: 334 checked; the only misses are two samples and one template anchor, which are placeholders |
+| 2 | Replaced by "rule 1"; the rules have their own section | Search for "gate rule" in `factory/`: only the section itself |
+| 3 | "Per-card-kind gates", and "go by what the card delivers" | Read |
+| 4 | `ui-designer.md` maps each of its two directories to its gate | Read |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -67,3 +76,4 @@ Naming drift after the gate split. `implementer.md` and `ui-designer.md` still c
 - 2026-12-19 sess-p0h02: filed from a review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.

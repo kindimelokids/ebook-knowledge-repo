@@ -32,10 +32,10 @@ Two problems in the first cards the factory ships. All six domain research cards
 
 ## Acceptance criteria
 
-- [ ] AC1 — No card lists a file that does not exist when the card becomes claimable, unless the row says it is optional and why.
-- [ ] AC2 — No card lists a directory or glob in `Files to load`; `p1-07` and `p1-08` name what they actually read.
-- [ ] AC3 — `reviewer-plan`'s smell checklist run against all eight Phase 1 cards produces no findings.
-- [ ] AC4 — Each card's context budget is still sufficient to do the work; stated in the handoff log.
+- [x] AC1 — No card lists a file that does not exist when the card becomes claimable, unless the row says it is optional and why.
+- [x] AC2 — No card lists a directory or glob in `Files to load`; `p1-07` and `p1-08` name what they actually read.
+- [x] AC3 — `reviewer-plan`'s smell checklist run against all eight Phase 1 cards produces no findings.
+- [x] AC4 — Each card's context budget is still sufficient to do the work; stated in the handoff log.
 
 ## Files to load
 
@@ -50,12 +50,21 @@ Two problems in the first cards the factory ships. All six domain research cards
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Every file exists, except `verification-log.md` for `p1-08`, which depends on the card that writes it | Script over the eight cards |
+| 2 | `p1-07` and `p1-08` name the six files and `research/INDEX.md` | Same script: no glob, no directory |
+| 3 | `p1-07` and `p1-08` had 6 criteria each, over the limit of about 5. Two were merged on each; nothing was dropped | `reviewer-plan.md` and `task-sizing.md` §Smells, card by card. `p1-01` to `p1-06` are closed and needed nothing |
+| 4 | `p1-07` reads one cluster at a time (about 1,100 lines in all, never loaded whole). `p1-08` reads headings, the index and the log | Stated on both cards |
 
 - Reviewer agent: `reviewer-plan`
 - Round 1: pending
@@ -65,3 +74,4 @@ Two problems in the first cards the factory ships. All six domain research cards
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-plan`.

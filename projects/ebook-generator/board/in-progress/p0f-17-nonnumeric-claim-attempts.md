@@ -32,10 +32,10 @@ branch: card/p0f-17-nonnumeric-claim-attempts
 
 ## Acceptance criteria
 
-- [ ] AC1 — A non-numeric or empty `FACTORY_CLAIM_ATTEMPTS` is rejected at startup with a usage error, or coerced to the default with a warning.
-- [ ] AC2 — The retry loop cannot iterate more than the resolved limit under any input.
-- [ ] AC3 — A test runs the script with a non-numeric value against a rejecting remote and asserts it terminates.
-- [ ] AC4 — Any other numeric comparison on an environment variable gets the same validation; `FACTORY_STALE_HOURS` is checked too.
+- [x] AC1 — A non-numeric or empty `FACTORY_CLAIM_ATTEMPTS` is rejected at startup with a usage error, or coerced to the default with a warning.
+- [x] AC2 — The retry loop cannot iterate more than the resolved limit under any input.
+- [x] AC3 — A test runs the script with a non-numeric value against a rejecting remote and asserts it terminates.
+- [x] AC4 — Any other numeric comparison on an environment variable gets the same validation; `FACTORY_STALE_HOURS` is checked too.
 
 ## Files to load
 
@@ -50,12 +50,21 @@ branch: card/p0f-17-nonnumeric-claim-attempts
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Checked at the start: a whole number from 1 up, or a refusal that names the variable | `tests/board-scripts.sh` "17 AC1": 4x, empty, 0, -1, 1.5 and a number too long |
+| 2 | — | "17 AC2": limit 2 against a remote that always rejects gives exactly 2 attempts |
+| 3 | The old script loops until it is killed; the check gives up after 10 seconds | "17 AC3" |
+| 4 | `FACTORY_STALE_HOURS` and `FACTORY_MAX_SPLIT_DEPTH` use the same function | "17 AC4" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -65,3 +74,4 @@ branch: card/p0f-17-nonnumeric-claim-attempts
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-code`.

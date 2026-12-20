@@ -40,17 +40,17 @@ none, and the done-clause is unevaluable for that whole class of card.
 
 ## Acceptance criteria
 
-- [ ] AC1 — A gate exists for a factory/process-document card, and a reviewer
+- [x] AC1 — A gate exists for a factory/process-document card, and a reviewer
       grading `p0h-02` or any `p0f-*` card can name which gate applies.
-- [ ] AC2 — It covers at minimum: the rule is enforced rather than only described;
+- [x] AC2 — It covers at minimum: the rule is enforced rather than only described;
       every file that cites it agrees with it; the change is verified by reading
       the file rather than a record of the change.
-- [ ] AC3 — A gate exists, or is explicitly pointed at, for a **script** card —
+- [x] AC3 — A gate exists, or is explicitly pointed at, for a **script** card —
       scripts are tested differently from prose and `syntax OK` is not a gate.
-- [ ] AC4 — The three governing rules still hold: no circular gate, a gate applies
+- [x] AC4 — The three governing rules still hold: no circular gate, a gate applies
       only to what the card produced, and a card producing several kinds satisfies
       several gates.
-- [ ] AC5 — No card kind in use anywhere on the board is left with no applicable gate;
+- [x] AC5 — No card kind in use anywhere on the board is left with no applicable gate;
       enumerate the board and show the mapping.
 
 ## Files to load
@@ -68,12 +68,34 @@ none, and the done-clause is unevaluable for that whole class of card.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `definition-of-done.md` has "Factory — a document card", and a table from card kind to gate | `p0h-02` and the `p0f-*` cards find their row |
+| 2 | All three are items of that gate | Read |
+| 3 | "Factory — a script card"; "`bash -n` is not a test" | Read |
+| 4 | The three rules are unchanged, with one named exception to rule 3 (`p0f-20`) | Each new gate checked against the three rules |
+| 5 | See the table below | Every card on the board, by kind |
+
+**AC5: every kind on the board**
+
+| Cards | Kind | Gate |
+|---|---|---|
+| `p1-01` to `p1-06`, `p1-09` to `p1-17` | Research claims, and corrections to them | Research — a domain card |
+| `p1-07` | Verification log | Research — the verification card |
+| `p1-08` | Index | Research — an index or synthesis card |
+| `p0h-01`; `p0f-01`, `02`, `04`, `06`, `09`, `14`, `15`, `17`, `23`, `25`, `27`, `30` | Script | Factory — a script card |
+| `p0h-02` and its fix card; `p0f-03`, `07`, `10`, `12`, `13`, `18` to `22`, `24`, `26`, `29` | Standard, agent, guide, card or record | Factory — a document card |
+| `p0-00`, `p0f-05`, `11`, `16`, `28` | Both of the above | Both, each for its part (rule 3) |
+| `p0f-08` | One link in the app repo | Code — an implementation card; the items about tests and modules are `n/a` (rule 2) |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -84,3 +106,4 @@ none, and the done-clause is unevaluable for that whole class of card.
 - 2026-12-19 sess-p0h02: filed from round 1 of `p0h-02`. Medium findings are never
   fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. `reviewer-spec.md` and `reviewer-code.md` have the matching checklists. Next: independent review by `reviewer-spec`.

@@ -32,10 +32,10 @@ Rule 3 of the gate rules says a card producing several kinds satisfies several g
 
 ## Acceptance criteria
 
-- [ ] AC1 — A combined test-then-implement card has exactly one unambiguous applicable Code gate, stated in the standard rather than inferred.
-- [ ] AC2 — A separate test-first card still has a gate whose central item is a failing suite.
-- [ ] AC3 — `reviewer-code.md` and the standard pick the card kind the same way; neither relies on the other.
-- [ ] AC4 — Rule 3 is still correct for every other multi-kind card, or it gains a stated exception with the reason.
+- [x] AC1 — A combined test-then-implement card has exactly one unambiguous applicable Code gate, stated in the standard rather than inferred.
+- [x] AC2 — A separate test-first card still has a gate whose central item is a failing suite.
+- [x] AC3 — `reviewer-code.md` and the standard pick the card kind the same way; neither relies on the other.
+- [x] AC4 — Rule 3 is still correct for every other multi-kind card, or it gains a stated exception with the reason.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ Rule 3 of the gate rules says a card producing several kinds satisfies several g
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Rule 3 has one exception: a card that writes tests and the code for them meets only the implementation gate. The gate's heading says so too | Read |
+| 2 | Unchanged | Read: "The tests **fail**" |
+| 3 | Both say: go by what the card delivers. `reviewer-code.md` states it itself | Read side by side |
+| 4 | Stated as "the one exception", with the reason | The other multi-kind cards in the table: each gate still covers a separate artifact |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -67,3 +76,4 @@ Rule 3 of the gate rules says a card producing several kinds satisfies several g
 - 2026-12-19 sess-p0h02: filed from a review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. `plan-feature/SKILL.md` and `implementer.md` agree. Next: independent review by `reviewer-code`.

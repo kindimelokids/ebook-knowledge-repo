@@ -32,10 +32,10 @@ Four documents disagree. `definition-of-done.md` makes "branch merged and delete
 
 ## Acceptance criteria
 
-- [ ] AC1 — One ordering is chosen and stated in exactly one place, with the other three documents pointing at it rather than restating it.
-- [ ] AC2 — Following the chosen ordering literally, a card can reach `done/` with every DoD item satisfiable; demonstrated by walking one card through.
-- [ ] AC3 — `cleanup.sh`'s treatment of a card's worktree matches the chosen ordering at every column the card passes through.
-- [ ] AC4 — No document still implies a different ordering; verified by grepping for the cleanup step in all four.
+- [x] AC1 — One ordering is chosen and stated in exactly one place, with the other three documents pointing at it rather than restating it.
+- [x] AC2 — Following the chosen ordering literally, a card can reach `done/` with every DoD item satisfiable; demonstrated by walking one card through.
+- [x] AC3 — `cleanup.sh`'s treatment of a card's worktree matches the chosen ordering at every column the card passes through.
+- [x] AC4 — No document still implies a different ordering; verified by grepping for the cleanup step in all four.
 
 ## Files to load
 
@@ -52,12 +52,21 @@ Four documents disagree. `definition-of-done.md` makes "branch merged and delete
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `definition-of-done.md` §Closing order is the one place. `README.md`, `board/INDEX.md`, `implementer.md`, `janitor.md`, `claim-protocol.md`, the cleanup skill and `ebook-app/CLAUDE.md` point to it. Order: merge, finish the gate, `done/`, cleanup | Search for `cleanup` and `worktree.sh remove` in both repos |
+| 2 | The gate item is now "ready to clean up", which can be true before `done/` | `tests/board-scripts.sh` "03 AC2" walks one code card from claim to `findings: 0` |
+| 3 | None needed: the script already treated a worktree as live until `done/` | "03 AC3": live in `in-progress/`, live in `review/` even with `--apply`, removed from `done/` |
+| 4 | — | Same search: no other order is left. The line in `ebook-app/CLAUDE.md` is on the branch of `p0f-08` |
 
 - Reviewer agent: `reviewer-plan`
 - Round 1: pending
@@ -67,3 +76,4 @@ Four documents disagree. `definition-of-done.md` makes "branch merged and delete
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Whether a split code card merges its branch is still `p0f-26`. Next: independent review by `reviewer-plan`.

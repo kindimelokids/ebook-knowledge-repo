@@ -36,12 +36,12 @@ that command and the card waits out the 24h stale limit. An empty `claimed_by` p
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a card whose `claimed_by` fails name validation, when its owner
+- [x] AC1 — Given a card whose `claimed_by` fails name validation, when its owner
       follows the printed advice, then the card is released without waiting 24h.
-- [ ] AC2 — Given an empty `claimed_by`, then the message does not suggest an empty name.
-- [ ] AC3 — Given a refused call with `-m` or `--external`, then the printed command
+- [x] AC2 — Given an empty `claimed_by`, then the message does not suggest an empty name.
+- [x] AC3 — Given a refused call with `-m` or `--external`, then the printed command
       keeps them, or says to repeat them.
-- [ ] AC4 — Each behaviour has a check that fails without the fix.
+- [x] AC4 — Each behaviour has a check that fails without the fix.
 
 ## Files to load
 
@@ -57,9 +57,18 @@ that command and the card waits out the 24h stale limit. An empty `claimed_by` p
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | New `--claimed-as '<name>'` for a name that `FACTORY_SESSION` would refuse. The message prints the command that fits | `tests/session-identity.sh` "25 AC1" runs the printed command as printed, for a name with a space and one with a quote |
+| 2 | Says that `claimed_by` is empty and what to do | "25 AC2" |
+| 3 | `-m` and `--external` are in the printed command, quoted | "25 AC3" |
+| 4 | 8 checks fail on the old scripts | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -69,3 +78,4 @@ that command and the card waits out the 24h stale limit. An empty `claimed_by` p
 
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. `--claimed-as` grants nothing new: an identity is a label, and `claim-protocol.md` says so. Next: independent review by `reviewer-code`.

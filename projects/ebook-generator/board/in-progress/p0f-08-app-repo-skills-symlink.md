@@ -32,10 +32,10 @@ branch: card/p0f-08-app-repo-skills-symlink
 
 ## Acceptance criteria
 
-- [ ] AC1 — A session whose working directory is `ebook-app` can invoke all six factory skills by name.
-- [ ] AC2 — The mechanism matches how agents are already shared, so there is one pattern rather than two.
-- [ ] AC3 — The knowledge repo's own skills continue to resolve.
-- [ ] AC4 — `board/dry-run-report.md`'s statement about what is readable from each repo matches reality after the change.
+- [x] AC1 — A session whose working directory is `ebook-app` can invoke all six factory skills by name.
+- [x] AC2 — The mechanism matches how agents are already shared, so there is one pattern rather than two.
+- [x] AC3 — The knowledge repo's own skills continue to resolve.
+- [x] AC4 — `board/dry-run-report.md`'s statement about what is readable from each repo matches reality after the change.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ branch: card/p0f-08-app-repo-skills-symlink
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `ebook-app/.claude/skills` links to the factory skills (branch `card/p0f-08-app-repo-skills-symlink`) | All 6 can be read through the link. **No Claude Code session was started in `ebook-app` to see them listed by name** |
+| 2 | Same relative link as `agents` | `ls -la .claude` |
+| 3 | Not touched | The 6 skills are listed in this knowledge-repo session |
+| 4 | Report tests 23 and 24, and "Not verified here" item 4, say what was and was not seen | Read |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +75,4 @@ branch: card/p0f-08-app-repo-skills-symlink
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria, with the limit named under AC1. The same links broke inside worktrees: `p0f-30`. Next: independent review by `reviewer-code`.

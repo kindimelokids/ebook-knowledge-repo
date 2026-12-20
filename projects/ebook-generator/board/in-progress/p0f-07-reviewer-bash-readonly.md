@@ -32,10 +32,10 @@ branch:
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each of the four Bash-carrying reviewers states the read-only-Bash constraint in its own `Never` section.
-- [ ] AC2 — `reviewer-architecture.md` says how to run a prototype without writing into the author's tree, or stops requiring it.
-- [ ] AC3 — `factory/INDEX.md`'s claim matches what the agent files actually say; verified by grep.
-- [ ] AC4 — The six reviewers still carry no `Write` or `Edit` tool.
+- [x] AC1 — Each of the four Bash-carrying reviewers states the read-only-Bash constraint in its own `Never` section.
+- [x] AC2 — `reviewer-architecture.md` says how to run a prototype without writing into the author's tree, or stops requiring it.
+- [x] AC3 — `factory/INDEX.md`'s claim matches what the agent files actually say; verified by grep.
+- [x] AC4 — The six reviewers still carry no `Write` or `Edit` tool.
 
 ## Files to load
 
@@ -50,12 +50,21 @@ branch:
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | The rule is in the `Never` section of all four | Script over the six reviewer files |
+| 2 | It says to copy the prototype to a temp directory and run it there, and not to run one that needs a paid service, an account or a key | Read |
+| 3 | `factory/INDEX.md` says each is told so under its own `Never` heading | Same script |
+| 4 | None | Same script: no `Write` or `Edit` in any of the six |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -65,3 +74,4 @@ branch:
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.

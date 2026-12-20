@@ -32,10 +32,10 @@ branch: card/p0f-14-push-errors-swallowed
 
 ## Acceptance criteria
 
-- [ ] AC1 — A push failure that is not a non-fast-forward rejection is reported with git's own error text and is not retried as contention.
-- [ ] AC2 — A genuine non-fast-forward rejection still drives the retry loop silently as it does now.
-- [ ] AC3 — The distinction is verified against both cases: a rejecting `pre-receive` hook and an unreachable or read-only remote.
-- [ ] AC4 — `release.sh`'s push path gets the same treatment.
+- [x] AC1 — A push failure that is not a non-fast-forward rejection is reported with git's own error text and is not retried as contention.
+- [x] AC2 — A genuine non-fast-forward rejection still drives the retry loop silently as it does now.
+- [x] AC3 — The distinction is verified against both cases: a rejecting `pre-receive` hook and an unreachable or read-only remote.
+- [x] AC4 — `release.sh`'s push path gets the same treatment.
 
 ## Files to load
 
@@ -50,12 +50,21 @@ branch: card/p0f-14-push-errors-swallowed
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `kr_push` keeps git's words and tells the two cases apart; `claim.sh` undoes the claim and exits 1 | `tests/board-scripts.sh` "14 AC1" |
+| 2 | Unchanged | "14 AC2" |
+| 3 | — | "14 AC3": a refusing `pre-receive` hook, and a push address that does not exist |
+| 4 | `release.sh` and `split.sh` share one function for it | "14 AC4" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -65,3 +74,4 @@ branch: card/p0f-14-push-errors-swallowed
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Two pushes that land at the same instant ("cannot lock ref") count as a race too. Next: independent review by `reviewer-code`.

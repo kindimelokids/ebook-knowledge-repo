@@ -32,10 +32,10 @@ Neither Code gate fits a Phase 7 e2e card (KICKOFF §7: `e2e/` tests, validator 
 
 ## Acceptance criteria
 
-- [ ] AC1 — A Phase 7 e2e card has an applicable gate whose items it can satisfy, named in the standard.
-- [ ] AC2 — The gate covers what actually matters for e2e work: evidence committed per criterion, error paths walked deliberately, persistence checked after reload, and generated artifacts inspected by content rather than by first page.
-- [ ] AC3 — `e2e-tester.md` and the standard agree on it; neither relies on the other.
-- [ ] AC4 — **The class:** every phase in KICKOFF §7 is checked for a card kind with no applicable gate, and the result is listed phase by phase.
+- [x] AC1 — A Phase 7 e2e card has an applicable gate whose items it can satisfy, named in the standard.
+- [x] AC2 — The gate covers what actually matters for e2e work: evidence committed per criterion, error paths walked deliberately, persistence checked after reload, and generated artifacts inspected by content rather than by first page.
+- [x] AC3 — `e2e-tester.md` and the standard agree on it; neither relies on the other.
+- [x] AC4 — **The class:** every phase in KICKOFF §7 is checked for a card kind with no applicable gate, and the result is listed phase by phase.
 
 ## Files to load
 
@@ -52,12 +52,21 @@ Neither Code gate fits a Phase 7 e2e card (KICKOFF §7: `e2e/` tests, validator 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | "End-to-end card" in `definition-of-done.md` | Read |
+| 2 | One item each | Read |
+| 3 | `e2e-tester.md` §Done states the same in its own words; `reviewer-code.md` has a checklist for it | Read side by side |
+| 4 | The table "Which gate applies" goes phase by phase. Phase 0: factory. 1: research. 2: spec. 3: design. 4: architecture, prototype. 5: plan. 6: code. 7: end-to-end. 8: code for a bug fix, operations for a sweep. **Missing until now:** 0, 7, the sweeps of 8, and prototypes (4) | KICKOFF §7, row by row |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -68,3 +77,4 @@ Neither Code gate fits a Phase 7 e2e card (KICKOFF §7: `e2e/` tests, validator 
 - 2026-12-19 sess-p0h02: filed from a review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.

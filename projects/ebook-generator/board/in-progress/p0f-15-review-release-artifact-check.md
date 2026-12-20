@@ -32,10 +32,10 @@ branch: card/p0f-15-review-release-artifact-check
 
 ## Acceptance criteria
 
-- [ ] AC1 — Releasing to `review/` is refused while the repo has uncommitted or untracked changes outside the board, naming the paths.
-- [ ] AC2 — The refusal does not fire for a card whose output legitimately lives in the app repo; that case is handled or explicitly excluded with a reason.
-- [ ] AC3 — The other transitions (`todo`, `blocked`, `in-progress`) are unaffected, since abandoning a card must stay possible with a messy tree.
-- [ ] AC4 — A regression test releases with an uncommitted artifact and asserts the refusal.
+- [x] AC1 — Releasing to `review/` is refused while the repo has uncommitted or untracked changes outside the board, naming the paths.
+- [x] AC2 — The refusal does not fire for a card whose output legitimately lives in the app repo; that case is handled or explicitly excluded with a reason.
+- [x] AC3 — The other transitions (`todo`, `blocked`, `in-progress`) are unaffected, since abandoning a card must stay possible with a messy tree.
+- [x] AC4 — A regression test releases with an uncommitted artifact and asserts the refusal.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ branch: card/p0f-15-review-release-artifact-check
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `release.sh` lists the uncommitted and untracked paths and refuses | `tests/board-scripts.sh` "15 AC1" |
+| 2 | For a card that changes the app repo, its worktree is checked instead; for `both`, both. Another repo's mess does not stop it | "15 AC2" |
+| 3 | Abandoning failed with an edited file around, because the pull refused. It now keeps the edits | "15 AC3" |
+| 4 | 9 checks fail on the old scripts | "15 AC1" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +75,4 @@ branch: card/p0f-15-review-release-artifact-check
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The undo of a lost claim now keeps edits in progress (`--keep`, was `--hard`). Next: independent review by `reviewer-code`.

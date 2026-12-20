@@ -32,10 +32,10 @@ branch: card/p0f-11-verdict-string-mismatch
 
 ## Acceptance criteria
 
-- [ ] AC1 — Filling `task-card.md`'s Review field exactly as the template directs produces a card that `release.sh ... done` accepts.
-- [ ] AC2 — Exactly one place defines how a verdict is recorded on a card, and the template, the review skill and `release.sh` all agree with it.
-- [ ] AC3 — A card carrying only a round-1 `PASS` with no round 2 is accepted: one passing review is enough (owner's decision, 2026-12-19, replacing this criterion's original wording).
-- [ ] AC4 — A regression test covers an accepted verdict and a template-shaped one.
+- [x] AC1 — Filling `task-card.md`'s Review field exactly as the template directs produces a card that `release.sh ... done` accepts.
+- [x] AC2 — Exactly one place defines how a verdict is recorded on a card, and the template, the review skill and `release.sh` all agree with it.
+- [x] AC3 — A card carrying only a round-1 `PASS` with no round 2 is accepted: one passing review is enough (owner's decision, 2026-12-19, replacing this criterion's original wording).
+- [x] AC4 — A regression test covers an accepted verdict and a template-shaped one.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ branch: card/p0f-11-verdict-string-mismatch
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | The template has a place to paste the block, with the verdict on its own line | `tests/board-scripts.sh` "11 AC1" fills in the shipped template and releases it |
+| 2 | `review-loop.md#the-verdict` defines it. The template, the review skill and the message of `release.sh` point there | Read |
+| 3 | — | "27 AC2 a pasted PASS block": one round, accepted |
+| 4 | Both cases | "11 AC1" and "27 AC2" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +75,4 @@ branch: card/p0f-11-verdict-string-mismatch
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The bug-card template and the `risk-` card had no Review section at all; both have one now. Next: independent review by `reviewer-code`.

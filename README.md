@@ -96,7 +96,10 @@ cd ~/projects/ebook/knowledge-repo
 claude --add-dir ../ebook-app
 
 # session B — its own clone, beside the first (the scripts find ../ebook-app from it)
-git clone "$(git -C ~/projects/ebook/knowledge-repo remote get-url origin)" ~/projects/ebook/kr-sess-b
+# (same remote as the main checkout, and the same SSH key setting if it has one)
+main=~/projects/ebook/knowledge-repo
+git clone -c core.sshCommand="$(git -C "$main" config core.sshCommand || echo ssh)" \
+  "$(git -C "$main" remote get-url origin)" ~/projects/ebook/kr-sess-b
 cd ~/projects/ebook/kr-sess-b
 claude --add-dir ../ebook-app
 ```

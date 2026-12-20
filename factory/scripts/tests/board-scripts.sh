@@ -231,8 +231,9 @@ git init -q -b master "$TMP/other" && git -C "$TMP/other" commit -q --allow-empt
   && git -C "$TMP/other" push -q "$TMP/other.git" master || abort "other remote"
 clone stuck; S="$TMP/stuck"; git -C "$S" remote set-url --push origin "$TMP/other.git"
 for bad in 4x "" 0 -1 1.5 99999999999999999999; do
-  FACTORY_CLAIM_ATTEMPTS="$bad" \
-  check "17 AC1 attempts '$bad' is refused"             refused "$S" claim race
+  claim_bad() { FACTORY_CLAIM_ATTEMPTS="$bad" run "$S" claim race; }
+  within 10 claim_bad; code=$?          # the defect was an endless loop
+  check "17 AC1 attempts '$bad' is refused"             equal "$code" 1
   check "17 AC1 ... and named"                          says "FACTORY_CLAIM_ATTEMPTS"
 done
 claim_4x() { FACTORY_CLAIM_ATTEMPTS=4x run "$S" claim race; }

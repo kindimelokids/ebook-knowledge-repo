@@ -32,10 +32,10 @@ Agents write to and load from `projects/<project>/plans/`, `e2e/`, `prototypes/`
 
 ## Acceptance criteria
 
-- [ ] AC1 — Every directory any agent file writes to or loads from has a row in `projects/ebook-generator/INDEX.md` with a "read it when" clause.
-- [ ] AC2 — `design/book-themes/` versus `design/themes/` is settled to one spelling, matching KICKOFF section 7, and `ui-designer.md` uses it.
-- [ ] AC3 — A grep for directory paths across `factory/agents/*.md` finds no path absent from the project index.
-- [ ] AC4 — The index-drift check reports a directory that exists but has no `INDEX.md`, not just files missing from an existing one.
+- [x] AC1 — Every directory any agent file writes to or loads from has a row in `projects/ebook-generator/INDEX.md` with a "read it when" clause.
+- [x] AC2 — `design/book-themes/` versus `design/themes/` is settled to one spelling, matching KICKOFF section 7, and `ui-designer.md` uses it.
+- [x] AC3 — A grep for directory paths across `factory/agents/*.md` finds no path absent from the project index.
+- [x] AC4 — The index-drift check reports a directory that exists but has no `INDEX.md`, not just files missing from an existing one.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ Agents write to and load from `projects/<project>/plans/`, `e2e/`, `prototypes/`
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `prototypes/`, `plans/` and `e2e/` have rows in the project INDEX; `design/` names `design/app/` and `design/book-themes/` | Read |
+| 2 | `ui-designer.md` writes `design/book-themes/`, as KICKOFF §7 says | Search for `design/themes`: none left outside this card |
+| 3 | — | Script over every path in `factory/agents/*.md`: research, specs, design, adr, architecture, prototypes, plans, e2e, board. All nine are in the index |
+| 4 | `cleanup.sh` reports a directory that its parent index does not name, and a project directory that holds documents but has no `INDEX.md`. An empty directory, or one the parent index lists file by file, is not reported | `tests/board-scripts.sh` "05 AC4" |
 
 - Reviewer agent: `reviewer-plan`
 - Round 1: pending
@@ -66,3 +75,4 @@ Agents write to and load from `projects/<project>/plans/`, `e2e/`, `prototypes/`
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-plan`.

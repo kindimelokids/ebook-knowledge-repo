@@ -32,10 +32,10 @@ branch: card/p0f-04-enforce-two-round-limit
 
 ## Acceptance criteria
 
-- [ ] AC1 — A card carries a machine-readable round count that `release.sh` increments on each `in-progress -> review` transition.
-- [ ] AC2 — A third `-> review` release is refused, and the message names `blocked/` as the correct destination.
-- [ ] AC3 — The count is visible on the card, so a reviewer can see which round they are grading without reading git history.
-- [ ] AC4 — Regression tests cover rounds 1, 2, and the refused 3.
+- [x] AC1 — A card carries a machine-readable round count that `release.sh` increments on each `in-progress -> review` transition.
+- [x] AC2 — A third `-> review` release is refused, and the message names `split.sh` (owner's decision, 2026-12-19, replacing this criterion's original `blocked/`).
+- [x] AC3 — The count is visible on the card, so a reviewer can see which round they are grading without reading git history.
+- [x] AC4 — Regression tests cover rounds 1, 2, and the refused 3.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ branch: card/p0f-04-enforce-two-round-limit
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `release.sh` writes `review_round` on each `in-progress` to `review` move | `tests/board-scripts.sh` "04 AC1" |
+| 2 | A third release to `review/` is refused. So is leaving `review/` for `in-progress/`, `todo/` or `blocked/` once both rounds are graded, because the card could then never be reviewed or split | "04 AC2" |
+| 3 | The field is in the frontmatter, and the log line says "(round 2)" | "04 AC3" |
+| 4 | 9 checks fail on the old scripts | "04 AC4" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +75,4 @@ branch: card/p0f-04-enforce-two-round-limit
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. AC2 named `blocked/`, which the owner's decision of 2026-12-19 replaced with the split, so the message names `split.sh`. A round that ends without PASS or FAIL is given back (`review-loop.md`: BLOCKED means "I cannot grade this"). Next: independent review by `reviewer-code`.

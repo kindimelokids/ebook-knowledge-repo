@@ -32,9 +32,9 @@ branch: card/p0f-16-index-line-counts-and-env-list
 
 ## Acceptance criteria
 
-- [ ] AC1 — Every line count in `standards/INDEX.md` matches the file, within a stated tolerance.
-- [ ] AC2 — Every `FACTORY_*` variable any script reads appears in `factory/INDEX.md`'s list; verified by grepping the scripts.
-- [ ] AC3 — A check that catches both kinds of drift is added to `cleanup.sh`'s drift section, or the counts are replaced by something that cannot go stale.
+- [x] AC1 — Every line count in `standards/INDEX.md` matches the file, within a stated tolerance.
+- [x] AC2 — Every `FACTORY_*` variable any script reads appears in `factory/INDEX.md`'s list; verified by grepping the scripts.
+- [x] AC3 — A check that catches both kinds of drift is added to `cleanup.sh`'s drift section, or the counts are replaced by something that cannot go stale.
 
 ## Files to load
 
@@ -50,12 +50,20 @@ branch: card/p0f-16-index-line-counts-and-env-list
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | The seven counts are right, as `~N`, meaning within 10% | `cleanup.sh`: no drift |
+| 2 | `factory/INDEX.md` lists all eight variables | `cleanup.sh`, which searches the scripts |
+| 3 | `cleanup.sh` checks both, for every `INDEX.md` with a line-count column | `tests/board-scripts.sh` "16 AC1" and "16 AC3" |
 
 - Reviewer agent: `reviewer-plan`
 - Round 1: pending
@@ -65,3 +73,4 @@ branch: card/p0f-16-index-line-counts-and-env-list
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. `FACTORY_CLAIM_ATTEMPTS` had already been listed before this card was started. Next: independent review by `reviewer-plan`.

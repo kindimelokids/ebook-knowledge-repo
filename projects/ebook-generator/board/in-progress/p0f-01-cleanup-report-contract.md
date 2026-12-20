@@ -32,10 +32,10 @@ Three claims about cleanup are false as written. `cleanup.sh` says "Reports by d
 
 ## Acceptance criteria
 
-- [ ] AC1 — A report-only `cleanup.sh` run leaves `HEAD`, the index, and the working tree byte-identical; verified by capturing `git rev-parse HEAD` and `git status --porcelain` before and after while the checkout is behind origin.
-- [ ] AC2 — The report still tells the reader when the local board is behind origin, so a report is never silently stale.
-- [ ] AC3 — `skills/cleanup/SKILL.md` describes only what the scripts actually do; any remote-branch or temp-file deletion is either implemented or removed from the checklist.
-- [ ] AC4 — A worktree on `card/p1-10` is not reported as blocking the deletion of merged branch `card/p1-1`; covered by a test with both branches present.
+- [x] AC1 — A report-only `cleanup.sh` run leaves `HEAD`, the index, and the working tree byte-identical; verified by capturing `git rev-parse HEAD` and `git status --porcelain` before and after while the checkout is behind origin.
+- [x] AC2 — The report still tells the reader when the local board is behind origin, so a report is never silently stale.
+- [x] AC3 — `skills/cleanup/SKILL.md` describes only what the scripts actually do; any remote-branch or temp-file deletion is either implemented or removed from the checklist.
+- [x] AC4 — A worktree on `card/p1-10` is not reported as blocking the deletion of merged branch `card/p1-1`; covered by a test with both branches present.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ Three claims about cleanup are false as written. `cleanup.sh` says "Reports by d
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `kr_sync_report` no longer merges in a report. `git worktree prune` also ran in a report; now only with `--apply` | `tests/board-scripts.sh` "01 AC1": HEAD, status, a checksum of the index file and the worktree list, before and after, while behind origin |
+| 2 | The report still fetches and warns how many commits behind it is | "01 AC2" |
+| 3 | `skills/cleanup/SKILL.md` split into what you do by hand and what the script does. It says that no script touches remote branches or temp files. `janitor.md` made the same claim and was corrected | Read against `cleanup.sh` |
+| 4 | Whole-line match on the branch name | "01 AC4", with both branches present |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +75,4 @@ Three claims about cleanup are false as written. `cleanup.sh` says "Reports by d
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. With `--apply` the board is still fast-forwarded first, as before. Also fixed: a live card with no commits yet was reported as a worktree to remove. Next: independent review by `reviewer-code`.

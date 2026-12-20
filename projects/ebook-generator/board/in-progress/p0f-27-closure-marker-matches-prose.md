@@ -34,11 +34,11 @@ mentions one can be released to `done/` with no review at all. On 2026-12-19,
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given an unreviewed card in `review/` whose Goal mentions a marker, when
+- [x] AC1 — Given an unreviewed card in `review/` whose Goal mentions a marker, when
       it is released to `done/`, then it is refused.
-- [ ] AC2 — Given a real pasted verdict block, or a marker written by `split.sh`, then
+- [x] AC2 — Given a real pasted verdict block, or a marker written by `split.sh`, then
       the release is accepted. Every card already in `done/` still matches.
-- [ ] AC3 — Both have a check that fails without the fix.
+- [x] AC3 — Both have a check that fails without the fix.
 
 ## Files to load
 
@@ -54,9 +54,17 @@ mentions one can be released to `done/` with no review at all. On 2026-12-19,
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Only a line of its own in a `## Review` section counts, and the last one decides | `tests/board-scripts.sh` "27 AC1": in the Goal, and in a quoted Review section |
+| 2 | — | "27 AC2": a pasted block, both markers of `split.sh`, and every card now in `done/` |
+| 3 | The checks of AC1 fail on the old scripts | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +74,4 @@ mentions one can be released to `done/` with no review at all. On 2026-12-19,
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed while working p0f-19.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. `split.sh` reads the verdict the same way. A PASS followed by a FAIL no longer closes a card. Next: independent review by `reviewer-code`.

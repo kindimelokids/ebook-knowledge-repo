@@ -32,9 +32,9 @@ branch: card/p0f-09-silent-exit-on-missing-flag-value
 
 ## Acceptance criteria
 
-- [ ] AC1 — Every flag that takes a value reports a usage error naming the flag when the value is missing.
-- [ ] AC2 — No argument-parsing path exits without output.
-- [ ] AC3 — A test covers each value-taking flag with its value omitted.
+- [x] AC1 — Every flag that takes a value reports a usage error naming the flag when the value is missing.
+- [x] AC2 — No argument-parsing path exits without output.
+- [x] AC3 — A test covers each value-taking flag with its value omitted.
 
 ## Files to load
 
@@ -49,12 +49,20 @@ branch: card/p0f-09-silent-exit-on-missing-flag-value
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `cleanup.sh --card` and `release.sh -m` name the flag; so does the new `--claimed-as` | `tests/board-scripts.sh` "09 AC1" |
+| 2 | — | "09 AC2": every script with no arguments. Found on the way: `split.sh` ended without a word on a card that names no reviewer; fixed |
+| 3 | 3 checks fail on the old scripts | "09 AC1" covers all three flags |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -67,3 +75,4 @@ branch: card/p0f-09-silent-exit-on-missing-flag-value
 - 2026-12-19 sess-loop-redesign: released to blocked/. waiting on production credentials that do not exist yet
 - 2026-12-19 sess-loop-redesign: UNBLOCKED by sess-loop-redesign. test complete; credentials question was hypothetical
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. `release.sh -m` had already been fixed before this card was started. Next: independent review by `reviewer-code`.

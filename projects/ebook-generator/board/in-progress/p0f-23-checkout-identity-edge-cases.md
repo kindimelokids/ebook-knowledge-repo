@@ -39,13 +39,13 @@ the identity file is damaged and to delete it, when no file exists.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given one checkout reached through two letter-case spellings, when the
+- [x] AC1 — Given one checkout reached through two letter-case spellings, when the
       identity is resolved through each, then both succeed and match.
-- [ ] AC2 — Given a copy at the same absolute path on another machine, then it is
+- [x] AC2 — Given a copy at the same absolute path on another machine, then it is
       refused, or `claim-protocol.md#session-identity` states plainly that it is not.
-- [ ] AC3 — Given `ln` fails and no identity file exists, then the message says the
+- [x] AC3 — Given `ln` fails and no identity file exists, then the message says the
       identity could not be stored and does not call the file damaged.
-- [ ] AC4 — Each behaviour has a check that fails without the fix.
+- [x] AC4 — Each behaviour has a check that fails without the fix.
 
 ## Files to load
 
@@ -61,9 +61,18 @@ the identity file is damaged and to delete it, when no file exists.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Compares the directories themselves (`-ef`), not their spelling | `tests/session-identity.sh` "23 AC1", and through a symlink |
+| 2 | Stated in `claim-protocol.md#session-identity`, with what to delete | "23 AC2" |
+| 3 | Says it could not store the identity, and leaves no file behind | "23 AC3", with a stand-in `ln` that always fails |
+| 4 | 3 checks fail on the old scripts | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -73,3 +82,4 @@ the identity file is damaged and to delete it, when no file exists.
 
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. A moved checkout is still refused. Next: independent review by `reviewer-code`.

@@ -32,10 +32,10 @@ branch: card/p0f-06-module-exclusivity-at-claim-time
 
 ## Acceptance criteria
 
-- [ ] AC1 — Claiming a card whose `modules` intersect those of a card in `in-progress/` is refused, naming both card ids and the shared module.
-- [ ] AC2 — Cards with `modules: []` (research, docs, planning) are unaffected.
-- [ ] AC3 — The refusal is distinguishable from a dependency refusal, so a session knows whether to wait or to pick another card.
-- [ ] AC4 — A regression test claims two cards sharing a module and asserts the second is refused.
+- [x] AC1 — Claiming a card whose `modules` intersect those of a card in `in-progress/` is refused, naming both card ids and the shared module.
+- [x] AC2 — Cards with `modules: []` (research, docs, planning) are unaffected.
+- [x] AC3 — The refusal is distinguishable from a dependency refusal, so a session knows whether to wait or to pick another card.
+- [x] AC4 — A regression test claims two cards sharing a module and asserts the second is refused.
 
 ## Files to load
 
@@ -51,12 +51,21 @@ branch: card/p0f-06-module-exclusivity-at-claim-time
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `claim.sh` refuses, naming both cards and the module | `tests/board-scripts.sh` "06 AC1" |
+| 2 | An empty list matches nothing | The 8 cards of "02 AC3" are claimed side by side |
+| 3 | Exit 3, printed as `HELD`; a dependency is exit 1. In `claim-protocol.md#exit-codes` | "06 AC3" |
+| 4 | 5 checks fail on the old scripts | "06 AC4" |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +75,4 @@ branch: card/p0f-06-module-exclusivity-at-claim-time
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Cards in `review/` count as well as `in-progress/`, because a FAIL sends a card back without a new claim. Next: independent review by `reviewer-code`.
