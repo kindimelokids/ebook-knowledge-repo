@@ -25,7 +25,7 @@ prototypes, and draw module boundaries that make everything else cheap to change
 |---|---|
 | the card | the decision in scope |
 | `specs/SPEC.md` §NFRs and §Constraints | what must hold |
-| `research/verification-log.md` | which claims you may rely on |
+| `research/verification-*.md` | which claims you may rely on |
 | `factory/skills/write-adr/SKILL.md` | the ADR method |
 | `factory/standards/design-principles.md` | boundary rules |
 | existing `adr/` | do not contradict an accepted ADR silently |

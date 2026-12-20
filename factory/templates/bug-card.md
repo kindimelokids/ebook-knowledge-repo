@@ -71,7 +71,7 @@ Environment: <local | preview | production>, <date>, <user/tier if relevant>
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
 ## Review
 

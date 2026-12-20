@@ -44,7 +44,7 @@ and which still need a Phase 4 prototype.
 |---|---|
 | `factory/agents/researcher.md` | role |
 | `factory/standards/index-first.md` | index shape |
-| `research/verification-log.md` | the verdicts |
+| `research/verification-*.md` | the counts in `verification-log.md`, the verdicts in one file per domain |
 | `research/INDEX.md` | the index to finish; it already has the files, line counts and cluster map |
 | `research/competitors.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
 | `research/book-design.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |

@@ -38,7 +38,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the ADR(s) / module map / schema / cost model | the output |
 | the other accepted ADRs; for a schema, the fixture it is checked with | what the output must agree with |
 | `specs/SPEC.md` §NFRs, §Constraints | what must hold |
-| `research/verification-log.md` | which claims were safe to rely on |
+| `research/verification-*.md` | which claims were safe to rely on |
 | `prototypes/<slug>/`, or where the card says its results are | the evidence, if any |
 
 Nothing else, except what the other agent file lists when the card has two kinds

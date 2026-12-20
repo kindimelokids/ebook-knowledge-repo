@@ -34,7 +34,7 @@ unverified assertions.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `research/verification-log.md` exists and has **one row per claim id** across all six domain files: claim, verdict, verifier, date, evidence quote (≤25 words).
+- [ ] AC1 — `research/verification-log.md` and one `research/verification-<domain>.md` per domain file exist, with **one row per claim id** across all six: claim, verdict, verifier, date, evidence quote (≤25 words).
 - [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source — never a paraphrase-only verdict.
 - [ ] AC3 — Each cluster was checked by an agent that saw only that cluster and its URLs (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
 - [ ] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
@@ -51,7 +51,7 @@ seeing the surrounding argument is exactly what the pass is designed to avoid.
 | Path | Why |
 |---|---|
 | `factory/agents/research-verifier.md` | role |
-| `factory/skills/research-with-verification/SKILL.md` §Pass-2 | method |
+| `factory/skills/research-with-verification/SKILL.md` §Pass 2, §The verification log | method, and the form of the log |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates | the gate "Research — the verification card" |
 | `research/INDEX.md` | the cluster map: which clusters to dispatch |
 | `research/competitors.md` | one cluster at a time, copied into a verifier's prompt |
@@ -86,3 +86,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 
 - 2026-12-19 phase-0-setup: card created.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became seven named files, and AC3 and AC4 (both about who may verify) became one, for the limit of about five. Nothing was dropped. AC5 and AC6 are now AC4 and AC5.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-42`, AC1 allows one file of rows per domain: 308 rows do not fit in one document of 300 lines. What each row holds is unchanged.

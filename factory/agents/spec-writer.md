@@ -24,7 +24,7 @@ what v1 does — with no guesses and no TBDs.
 | Path | Why |
 |---|---|
 | `KICKOFF.md` §3 and §6 | locked decisions and product requirements |
-| `research/INDEX.md`, `research/verification-log.md` | what is actually known |
+| `research/INDEX.md`, `research/verification-*.md` | what is actually known |
 | `factory/skills/spec-interview/SKILL.md` | the interview rules |
 | `factory/templates/{spec,feature}.md` | the shapes |
 | existing `specs/SPEC.md` | do not contradict it silently |

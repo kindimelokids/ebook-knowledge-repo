@@ -11,7 +11,8 @@ description: Produce cited research for one domain, then have independent agents
 3. [Claim clusters](#claim-clusters) — the unit of verification
 4. [Pass 2 — verify](#pass-2--verify) — independent agents
 5. [Output files](#output-files)
-6. [Hard rules](#hard-rules)
+6. [The verification log](#the-verification-log) — its files and what each holds
+7. [Hard rules](#hard-rules)
 
 ## When to use
 
@@ -69,18 +70,28 @@ would rely on is **Critical**; otherwise High.
 research/
 ├── INDEX.md              # priority-sorted index of domain files + cluster map
 ├── <domain>.md           # claims with ids, sources, retrieval dates
-└── verification-log.md   # one row per claim id: verdict, verifier, date, quote
+├── verification-log.md        # how the pass was run, the counts, links to the rows
+└── verification-<domain>.md   # one row per claim id: verdict, verifier, date, quote
 ```
 
-`verification-log.md` row shape:
+## The verification log
+
+Several files, because one row per claim passes the 300-line limit. Verifiers only return
+text; the session that runs the pass writes the files, and adds each to `research/INDEX.md`.
+
+**`verification-log.md`** says how the pass was run, because nobody can see it afterwards:
+
+- the prompt the verifiers got, word for word, with a placeholder for the cluster;
+- one line per verifier: its name, its cluster, what it was given beyond that cluster's claims
+  and URLs (normally "nothing"), and any file it opened. A verifier that opened a file of this
+  repo is replaced by a fresh one;
+- the counts per verdict and domain, and a link to each file with rows.
+
+**`verification-<domain>.md`** has one row per claim of that domain file:
 
 | Claim | Verdict | Verifier | Date | Evidence quote (≤25 words) |
 |---|---|---|---|---|
-| C2.3 | PARTIAL | session-b | 2026-12-20 | "...limit applies per invocation, not per request" |
-
-Above the rows, the log says how the pass was run, because nobody can see it afterwards: the
-prompt the verifiers got, word for word, and one line per verifier with its name, its cluster
-and anything it was given beyond that cluster's claims and URLs (normally "nothing").
+| C2.3 | PARTIAL | verifier-C2 | 2026-12-20 | "...limit applies per invocation, not per request" |
 
 ## Hard rules
 

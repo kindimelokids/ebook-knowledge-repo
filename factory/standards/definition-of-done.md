@@ -150,11 +150,11 @@ separate card that depends on the domain cards, so gating them on its output
 would deadlock the phase (rule 1).
 
 **Research — the verification card** (the independent second pass)
-- [ ] One row per claim id in `verification-log.md`: verdict, verifier, date, evidence quote (≤25 words).
+- [ ] One row per claim id in `verification-<domain>.md`: verdict, verifier, date, evidence quote (≤25 words).
 - [ ] Every verdict is `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, each with a quote, never paraphrase alone.
 - [ ] Each cluster was checked by an agent that saw only that cluster and its URLs.
-- [ ] No claim was verified by the session that wrote it. The log quotes the prompt the verifiers
-      got, and lists what each was given.
+- [ ] No claim was verified by the session that wrote it. `verification-log.md` quotes the
+      prompt the verifiers got, and lists what each was given and opened.
 - [ ] Every `CONTRADICTED` or `UNSOURCED` claim a spec would rely on is filed as a Critical finding against its domain card.
 
 **Research — an index or synthesis card** (an `INDEX.md`, a cluster map, a phase summary)
