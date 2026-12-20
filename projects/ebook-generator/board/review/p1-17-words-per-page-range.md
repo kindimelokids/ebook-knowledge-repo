@@ -61,7 +61,17 @@ The review of `p1-16` passed with two small findings on one claim. Fix both **be
 | 2 | C5.6 names C1.2's average and C1.3's rule of thumb | Compared with `book-design` C1.2 and C1.3 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+No findings.
+
+Notes: both criteria met. The reviewer opened all four cited pages and recomputed every rupee figure
+by hand. Model prices and the exchange rate were not re-checked at source; this card did not change them.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log

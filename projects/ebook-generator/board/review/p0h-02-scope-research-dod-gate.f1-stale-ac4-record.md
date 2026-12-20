@@ -135,8 +135,25 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | 4 | New `factory/scripts/tests/gate-records.sh`, listed in `factory/INDEX.md` | Fails with 3 findings on the old `p0h-02` (from git), passes on all 52 board files now |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p0h-02-scope-research-dod-gate`
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | done/p0-00-factory-build.md:87-91 | The author's triage text under H1 still describes the old session identity as current ("The default is `hostname-$$`"); H2 was dated, H1 was not | A session reading H1 believes it must export `FACTORY_SESSION` or its card will wedge |
+| 2 | Medium | factory/INDEX.md:49; scripts/tests/gate-records.sh:4,44 | The INDEX row claims more than the script does: it compares only `Gate ×N` counts and "clean" rows, and reports a missing gate only when three or more are named | Someone renames a heading so the count is unchanged, runs the script and gets "ok" while cards still describe the old gate |
+| 3 | Low | done/p0h-02-scope-research-dod-gate.md:38-42, 71-72, 161-166 | Undated present-tense text about the old gate in the Goal and the round 2 summary | A reader who opens only the Goal takes the deadlock as live |
+| 4 | Low | factory-review.md:28, 102, 113-114, 173, 192 | Corrections made there are not dated and do not show what they replaced | A reader of that file alone cannot tell that the sweep count was corrected on 2026-12-20 |
+| 5 | Low | this card's handoff log | Says "Next: independent review by `reviewer-research`"; the card names `reviewer-spec` | A session resuming from the log loads the wrong checklist |
+
+Notes: all four criteria met. The reviewer has no shell, so it read the check and did not run it.
+```
+
 - Round 2: pending — fresh
+
+All five findings are in `p0f-29-record-correction-leftovers`.
 
 ## Handoff log
 
