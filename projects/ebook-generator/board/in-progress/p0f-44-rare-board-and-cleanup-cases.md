@@ -3,15 +3,15 @@ id: p0f-44-rare-board-and-cleanup-cases
 title: Rare cases in the board scripts and the cleanup report
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-36, p0f-38, p0f-39, p0f-41 and p0f-45, 2026-12-20 (Medium and Low findings)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T19:22:47+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -71,3 +71,4 @@ What these reviews left over. Nearly all need two things to happen in the same m
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-36`, `p0f-38` and `p0f-39`; AC6 added from `p0f-41`, AC7 from `p0f-45`, AC8 from round 2 of `p0f-38`, AC9 from round 2 of `p0f-33….f1`, `….f2` and `p0f-39`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
