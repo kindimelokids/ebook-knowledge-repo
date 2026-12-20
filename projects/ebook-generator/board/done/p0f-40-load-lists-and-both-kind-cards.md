@@ -3,7 +3,7 @@ id: p0f-40-load-lists-and-both-kind-cards
 title: Load lists that miss a file, and cards of two kinds
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -129,3 +129,4 @@ Leftovers of round 2: carried by `p0f-42-verifier-isolation-and-log-size`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: two High
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 3 and 10. Next: round 2, a fresh `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
