@@ -74,7 +74,20 @@ verdicts and the answers in brief.
 | 4 | Fresh verifiers `book-design-C6-r4` and `payments-india-C2-r4`, run by the session `s-Prashants-MacBook-Pro-2bf63931` under `p1-26`: both `CONFIRMED` | The rows, and the counts in both row files and the log, counted again: 38 / 15 / 0 / 1 and 41 / 9 / 0 / 0 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | research/book-design.md:24 | The answer to question 3 lists "illustration credits" without C5.2's condition "(if not in captions or elsewhere)", and its one citation "(C5.2)" follows the front matter too, which comes from C5.1 | An illustration-credits page is added to every book; someone checking the front-matter order looks in C5.2 |
+
+Notes: all four criteria hold. IngramSpark's page has five colour rules for interiors and C6.5 names all five; C2.2 matches the blog's "calculated on the standard 2% rate". Rows r4 for both, by the session that changed neither; counted 38 / 15 / 0 / 1 and 41 / 9 / 0 / 0, as the row files and the log say.
+Not checked: the commit itself (no git history in the copy); what the verifiers were given, beyond the log.
+```
+
+Leftovers: finding 1 is AC6 of `p1-08-research-index`, which reads the answers in brief anyway.
 - Round 2: pending
 
 ## Handoff log

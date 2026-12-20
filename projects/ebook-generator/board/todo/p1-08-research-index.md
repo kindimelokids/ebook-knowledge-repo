@@ -37,6 +37,9 @@ and which still need a Phase 4 prototype.
 - [ ] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label. A second table lists **everything** the six files say needs a measurement, whether or not a §9 risk covers it, each with the Phase 4 prototype that would settle it, as a card suggestion.
 - [ ] AC4 — Every claim a spec may rely on is listed as `CONFIRMED` or `PARTIAL`; `PARTIAL` entries state the weakened form that is safe to cite.
 - [ ] AC5 — `board/HANDOFF.md` is updated with the Phase 1 gate result and the next action.
+- [ ] AC6 — From the review of `p1-27`: in `book-design.md`, the answer to question 3 gives illustration credits
+      with their condition ("if not in captions or elsewhere") and cites C5.1 for the front matter. The heads
+      of `book-design.md` and `payments-india.md` name `p1-27`.
 
 ## Files to load
 
@@ -84,3 +87,4 @@ and which still need a Phase 4 prototype.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became named files, and AC5 (measurements) moved into AC3 (risks), for the limit of about five. Nothing was dropped. AC6 is now AC5.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: AC3 asks again for every measurement, as the old AC5 did; merging the two had narrowed it (`p0f-35`).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the one log in Files to load became seven files by name, as `p0f-42` split it.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC6 added from round 1 of `p1-27`: one Low finding, and the heads of two files.
