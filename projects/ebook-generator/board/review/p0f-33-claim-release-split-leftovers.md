@@ -126,3 +126,17 @@ Round 2: findings 3 to 6 are carried by `p0f-39-other-forms-of-lists-and-verdict
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing findings 1 and 2
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2, and 3 with them. Next: round 2, a fresh `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). findings 1, 2 and 3 fixed
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| round-after-blocked | `p0f-33-claim-release-split-leftovers.f1-round-after-blocked` |
+| late-verdict-dead-end | `p0f-33-claim-release-split-leftovers.f2-late-verdict-dead-end` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
