@@ -3,7 +3,7 @@ id: p1-21-correct-image-consistency
 title: Correct the claim on image consistency that the verification did not bear out
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
@@ -105,3 +105,4 @@ Not checked: the full papers; who made each commit (no git access).
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: corrected the claims; the second check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
