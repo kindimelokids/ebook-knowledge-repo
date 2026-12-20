@@ -3,7 +3,7 @@ id: p0f-31-verdict-reading-edge-cases
 title: Quoted verdicts never close a card, and pasted ones are understood
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Both findings are carried by `p0f-36-fences-counts-and-severity`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. `review-loop.md#the-verdict` says how to paste. A second verdict without its `- Round 2:` line is not counted; the refusal says so. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
