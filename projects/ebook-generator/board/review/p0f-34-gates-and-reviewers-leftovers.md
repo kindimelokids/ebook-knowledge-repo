@@ -3,7 +3,7 @@ id: p0f-34-gates-and-reviewers-leftovers
 title: Gates and reviewer checklists cover every card kind
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T10:30:41+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-34 — Gates and reviewer checklists cover every card kind
@@ -76,3 +77,4 @@ The new gates work, but some card kinds have no row, some gates have no reviewer
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. The bold gate headings are unchanged, so `gate-records.sh` still agrees. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
