@@ -3,16 +3,16 @@ id: p0f-12-exit-code-contradiction
 title: Fix the claim.sh exit-code contradiction in claim-protocol.md
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: factory review round 2, 2026-12-19 (finding 4)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:47:53+0530
+branch: 
 ---
 
 # p0f-12-exit-code-contradiction — Fix the claim.sh exit-code contradiction in claim-protocol.md
@@ -64,3 +64,4 @@ branch:
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
