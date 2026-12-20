@@ -3,7 +3,7 @@ id: p0f-25-recovery-command-always-runnable
 title: Make the recovery command release.sh prints always runnable
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:41:02+0530
 branch: card/p0f-25-recovery-command-always-runnable
+review_round: 1
 ---
 
 # p0f-25-recovery-command-always-runnable — Make the recovery command release.sh prints always runnable
@@ -79,3 +80,4 @@ that command and the card waits out the 24h stale limit. An empty `claimed_by` p
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. `--claimed-as` grants nothing new: an identity is a label, and `claim-protocol.md` says so. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
