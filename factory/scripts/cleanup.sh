@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Report, then optionally remove, the residue a finished card leaves behind.
-# Reports by default. Changes nothing without --apply.
+# Reports by default. Without --apply it changes no file, commit, branch or worktree;
+# it only fetches, so that it can say how far behind this board is.
 # Usage: cleanup.sh [--card <id>] [--apply]
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -9,18 +10,19 @@ APPLY=0; ONLY_CARD=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --apply) APPLY=1; shift ;;
-    --card) ONLY_CARD="${2:-}"; shift 2 ;;
+    --card) [ $# -ge 2 ] && [ -n "$2" ] || die "--card needs a card id: --card <id>"; ONLY_CARD="$2"; shift 2 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
 MODE="report"; [ "$APPLY" -eq 1 ] && MODE="apply"
-STALE_HOURS="${FACTORY_STALE_HOURS:-24}"
+STALE_HOURS="$(env_int FACTORY_STALE_HOURS 24 0)"
+export GIT_OPTIONAL_LOCKS=0      # so that even git status leaves the index file alone
 findings=0; n=0
 
-# Report on the real board, not a stale local copy. This is read-only and never
+# Compare with the real board, so a stale report says that it is one. Never
 # rebases: cleanup.sh is exactly what you run when the tree is messy, so it must
 # not refuse to run on a dirty working tree.
-kr_sync_report
+kr_sync_report "$MODE"
 
 say "cleanup ($MODE) — project: $PROJECT"
 say "  knowledge-repo: $KR_ROOT"
@@ -79,7 +81,13 @@ if [ -d "$WT_ROOT" ]; then
 else
   say "  none"
 fi
-app_git worktree prune 2>/dev/null || true
+# Records of worktrees whose directory is already gone.
+gone="$(app_git worktree prune --dry-run --verbose 2>&1 || true)"
+if [ "$APPLY" -eq 1 ]; then app_git worktree prune 2>/dev/null || true
+elif [ -n "$gone" ]; then
+  say "  git still lists worktrees that are gone -> --apply forgets them"
+  findings=$((findings+1))
+fi
 
 # 3. merged branches ---------------------------------------------------------
 say ""
@@ -87,10 +95,11 @@ say "## merged card branches in the app repo"
 n=0
 if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null; then
   base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
+  in_worktrees="$(app_git worktree list --porcelain)"
   for b in $(app_git branch --merged "$base" --format='%(refname:short)' | grep '^card/' || true); do
     id="${b#card/}"
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
-    if app_git worktree list --porcelain | grep -q "branch refs/heads/$b"; then
+    if grep -qxF "branch refs/heads/$b" <<<"$in_worktrees"; then
       say "  $b is merged but still checked out in a worktree -> remove the worktree first"
       n=$((n+1)); findings=$((findings+1)); continue
     fi
@@ -107,6 +116,7 @@ else
 fi
 
 # 4. cards pointing at a branch that is gone ---------------------------------
+# Code cards only: a knowledge-repo card never has a branch.
 say ""
 say "## cards whose branch no longer exists"
 n=0
@@ -115,6 +125,7 @@ for col in in-progress review; do
     [ -e "$f" ] || continue
     id="$(basename "$f" .md)"; br="$(fm_get "$f" branch)"
     [ -z "$br" ] && continue
+    is_code_card "$f" || continue
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
     if ! app_git show-ref --verify --quiet "refs/heads/$br" 2>/dev/null; then
       say "  $id ($col/) points at missing branch '$br'"
@@ -131,18 +142,45 @@ kr_git status --porcelain --untracked-files=normal | sed 's/^/  KR  /' || true
 [ -d "$APP_ROOT/.git" ] && { app_git status --porcelain --untracked-files=normal | sed 's/^/  APP /' || true; }
 
 # 6. index drift -------------------------------------------------------------
+# An INDEX.md must name every document beside it and every directory below it, and
+# a line count it gives must be right: exactly, or within 10% when written ~N.
 say ""
 say "## INDEX.md drift"
 drift=0
+drifted() { say "  drift: $*"; drift=$((drift+1)); }
 while IFS= read -r idx; do
-  d="$(dirname "$idx")"
+  d="$(dirname "$idx")"; rel="${idx#$KR_ROOT/}"
   for f in "$d"/*.md; do
     [ -e "$f" ] || continue
     b="$(basename "$f")"
     [ "$b" = "INDEX.md" ] && continue
-    grep -q "$b" "$idx" || { say "  $idx does not list $b"; drift=$((drift+1)); }
+    grep -qF "$b" "$idx" || drifted "$b is not listed in $rel"
   done
+  for f in "$d"/*/; do
+    [ -d "$f" ] || continue
+    b="$(basename "$f")"
+    grep -qE "(^|[^A-Za-z0-9_-])$b/" "$idx" || drifted "$b/ is not listed in $rel"
+  done
+  # Table rows that end in a line count and link to a document.
+  while read -r b claimed; do
+    [ -f "$d/$b" ] || continue
+    real="$(wc -l < "$d/$b" | tr -d ' ')"
+    case "$claimed" in
+      '~'*) off=$(( real - ${claimed#\~} )); [ $(( (off < 0 ? -off : off) * 10 )) -le "$real" ] && continue ;;
+      *)    [ "$claimed" -eq "$real" ] && continue ;;
+    esac
+    drifted "$b has $real lines, not $claimed, in $rel"
+  done < <(sed -nE 's/^\|.*\]\(([^)#]+\.md)\).*\|[[:space:]]*(~?[0-9]+)[[:space:]]*\|[[:space:]]*$/\1 \2/p' "$idx")
 done < <(find "$KR_ROOT/factory" "$KR_ROOT/projects" -name INDEX.md 2>/dev/null)
+# A project directory that holds documents needs an index of its own.
+for d in "$KR_ROOT"/projects/*/*/; do
+  [ -d "$d" ] && [ ! -e "$d/INDEX.md" ] && ls "$d"*.md >/dev/null 2>&1 || continue
+  d="${d%/}"; drifted "${d##*/}/ has documents but no INDEX.md (${d#$KR_ROOT/})"
+done
+# Every setting a script reads is documented in one place.
+for v in $(grep -ohE 'FACTORY_[A-Z_]+' "$LIB_DIR"/*.sh | sort -u); do
+  grep -qwF "$v" "$KR_ROOT/factory/INDEX.md" || drifted "$v is read by a script but not listed in factory/INDEX.md"
+done
 [ "$drift" -eq 0 ] && say "  none"
 findings=$((findings+drift))
 

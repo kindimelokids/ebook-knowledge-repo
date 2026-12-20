@@ -2,13 +2,13 @@
 # Claim a card: todo/ -> in-progress/, stamped, committed, pushed.
 # The commit is the claim. A rejected push means you lost — pick another card.
 # Usage: claim.sh <card-id>
-#   exit 0 = claimed | exit 1 = refused (dependency/state) | exit 2 = lost the race
+# Exit codes: factory/standards/claim-protocol.md#exit-codes
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 [ $# -eq 1 ] || die "usage: claim.sh <card-id>"
 ID="$1"; SESSION="$(session_id)"
-ATTEMPTS="${FACTORY_CLAIM_ATTEMPTS:-4}"
+ATTEMPTS="$(env_int FACTORY_CLAIM_ATTEMPTS 4 1)"
 
 require_clean_board
 
@@ -30,11 +30,18 @@ while :; do
     [ "$dcol" = "done" ] || die "dependency '$dep' is in ${dcol:-nowhere}/, not done/"
   done
 
+  # No card in flight may hold one of its modules. The planner keeps such cards
+  # apart; a bug card goes straight to todo/ and never met the planner.
+  if holder="$(module_holder "$src")"; then
+    held "card '$ID' needs module '${holder#* }', which card '${holder% *}' is working on.
+  Wait until that card leaves in-progress/ and review/, or pick a different card."
+  fi
+
   # Remember exactly where we were, so a rejected push can be undone without
   # touching any other local commit this session may be carrying.
   pre_claim="$(kr_git rev-parse HEAD)"
 
-  BRANCH="card/$ID"
+  BRANCH=""; is_code_card "$src" && BRANCH="card/$ID"
   dst="$BOARD/in-progress/$ID.md"
 
   kr_git mv "$src" "$dst"                            # 3. move
@@ -50,9 +57,10 @@ while :; do
   kr_git add -- "$dst"
   kr_commit_paths "claim($ID): $SESSION" "$src" "$dst"
 
-  if kr_push; then                                   # 5. the claim is published
-    ok "claimed $ID on branch $BRANCH"
-    say "next: factory/scripts/worktree.sh create $ID   (code cards only)"
+  pushed=0; kr_push || pushed=$?
+  if [ "$pushed" -eq 0 ]; then                       # 5. the claim is published
+    ok "claimed $ID${BRANCH:+ on branch $BRANCH}"
+    [ -z "$BRANCH" ] || say "next: factory/scripts/worktree.sh create $ID"
     exit 0
   fi
 
@@ -61,6 +69,9 @@ while :; do
   # Undo our attempt precisely, then look again: if the card is still in todo/,
   # nobody took it and we retry.
   kr_reset_to "$pre_claim"
+  [ "$pushed" -eq 1 ] || die "could not push the claim on '$ID', and not because another session was faster.
+  Nothing was claimed. Trying again will not help until this is fixed. git said:
+$KR_PUSH_ERR"
   if [ "$attempt" -ge "$ATTEMPTS" ]; then
     lost "push rejected $attempt times while claiming '$ID'; the board is busy. Pick a different card or retry later."
   fi

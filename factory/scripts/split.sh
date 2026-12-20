@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # A Critical/High survived round 2. Split it out instead of parking the card.
+# Files the new cards and records the outcome on the parent. It does not close the
+# parent and does not touch HANDOFF.md: the steps it prints at the end do.
 #
-#   split.sh <card-id> <slug> [<slug> ...]   one fix card per surviving finding,
-#                                            then close the parent to done/
+#   split.sh <card-id> <slug> [<slug> ...]   one fix card per surviving finding
 #   split.sh --accept <card-id> <slug>       at the depth limit: accept the finding,
-#                                            record it, file a risk- card, proceed
+#                                            record it, file a risk- card
 #
 # No review outcome ever sends a card to blocked/. See
 # factory/standards/review-loop.md#the-split and #depth-guard.
@@ -16,7 +17,7 @@ if [ "${1:-}" = "--accept" ]; then ACCEPT=1; shift; fi
 [ $# -ge 2 ] || die "usage: split.sh [--accept] <card-id> <slug> [<slug> ...]"
 ID="$1"; shift
 SESSION="$(session_id)"
-MAX_DEPTH="${FACTORY_MAX_SPLIT_DEPTH:-2}"
+MAX_DEPTH="$(env_int FACTORY_MAX_SPLIT_DEPTH 2 0)"
 
 require_clean_board
 kr_sync
@@ -25,7 +26,8 @@ loc="$(card_path "$ID" || true)"
 [ -n "$loc" ] || die "no card '$ID' on the board"
 col="${loc%%:*}"; src="${loc#*:}"
 [ "$col" = "review" ] || die "card '$ID' is in $col/; a split happens from review/ after a round-2 FAIL"
-grep -q 'VERDICT: FAIL' "$src" || die "card '$ID' carries no 'VERDICT: FAIL'; a split needs the failing round-2 verdict recorded on it"
+[ "$(last_verdict "$src")" = "FAIL" ] || die "the last verdict on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
+  block pasted into the card's '## Review' section (standards/review-loop.md#the-verdict)"
 
 depth="$(fm_get "$src" depth)"; [ -n "$depth" ] || depth=0
 case "$depth" in ''|*[!0-9]*) die "card '$ID' has a non-numeric depth ('$depth')" ;; esac
@@ -34,8 +36,24 @@ child_depth=$(( depth + 1 ))
 phase="$(fm_get "$src" phase)";  [ -n "$phase" ] || phase=0
 repo="$(fm_get "$src" repo)";    [ -n "$repo" ] || repo=knowledge-repo
 agent="$(fm_get "$src" agent)";  [ -n "$agent" ] || agent=implementer
-reviewer="$(grep -m1 'Reviewer agent:' "$src" | sed -e 's/.*`\(.*\)`.*/\1/')"
+# "|| true": a card that names no reviewer must reach the default below, not end
+# the script without a word.
+reviewer="$(grep -m1 'Reviewer agent:' "$src" | sed -e 's/.*`\(.*\)`.*/\1/' || true)"
 [ -n "$reviewer" ] || reviewer=reviewer-code
+
+# What is left to do by hand, in the order that keeps the parent honest.
+next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
+  local note="$1" extra="$2" p i=1; shift 2
+  say ""
+  say "next, in this order:"
+  say "  1. fill in every <...> in the new card(s), with the finding word for word:"
+  for p in "$@"; do say "       ${p#$KR_ROOT/}"; done
+  [ -z "$extra" ] || { i=$((i+1)); say "  $i. $extra"; }
+  say "  $((i+1)). file any Medium/Low findings as cards in todo/, then commit and push"
+  say "  $((i+2)). factory/scripts/release.sh $ID done -m '$note'"
+  say "The rest of definition-of-done.md applies to this card as to any other."
+}
+new_cards=()
 
 # ---------------------------------------------------------------- accept path
 if [ "$ACCEPT" -eq 1 ] || [ "$child_depth" -gt "$MAX_DEPTH" ]; then
@@ -103,6 +121,7 @@ This card is claimable by anyone, at any time. It gates nothing.
 - $(today) $SESSION: filed by split.sh --accept from $ID at depth $depth.
 EOF
     kr_git add -- "$BOARD/todo/$rid.md"
+    new_cards+=("$BOARD/todo/$rid.md")
     ok "accepted and filed $rid"
   done
 
@@ -118,15 +137,14 @@ EOF
   handoff_append "$src" "round 2 FAIL at depth $depth; finding(s) accepted and recorded as risk cards. Closed, not parked."
   kr_git add -- "$src"
   kr_commit_paths "split($ID): accepted at depth $depth, $# risk card(s) filed" "$src" $(for slug in "$@"; do echo "$BOARD/todo"; done)
-  if ! kr_push; then kr_sync; kr_push || die "could not push the accept; resolve by hand"; fi
-  say ""
-  say "next: factory/scripts/release.sh $ID done -m 'round 2 accepted at depth $depth'"
-  say "then: add the finding to board/HANDOFF.md under Known gaps"
+  kr_publish "the accepted limitation on '$ID'"
+  next_steps "round 2 accepted at depth $depth" \
+    "add each finding to projects/$PROJECT/board/HANDOFF.md under Known gaps" "${new_cards[@]}"
   exit 0
 fi
 
 # ----------------------------------------------------------------- split path
-n=0; children=""
+n=0
 for slug in "$@"; do
   n=$((n+1))
   cid="$ID.f$n-$slug"
@@ -215,8 +233,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - $(today) $SESSION: created by split.sh from $ID round 2 (depth $child_depth).
 EOF
   kr_git add -- "$BOARD/todo/$cid.md"
-  children="$children  - \`$cid\`
-"
+  new_cards+=("$BOARD/todo/$cid.md")
   ok "created fix card $cid"
 done
 
@@ -232,11 +249,6 @@ done
 handoff_append "$src" "round 2 FAIL; split into $n fix card(s). Remaining scope closed, not parked."
 kr_git add -- "$src"
 kr_commit_paths "split($ID): $n fix card(s) from round 2" "$src" "$BOARD/todo"
-if ! kr_push; then kr_sync; kr_push || die "could not push the split; resolve by hand"; fi
-
-say ""
-say "fix cards in todo/:"
-printf '%s' "$children"
-say ""
-say "next: factory/scripts/release.sh $ID done -m 'round 2 split into $n fix card(s)'"
+kr_publish "the split of '$ID'"
+next_steps "round 2 split into $n fix card(s)" "" "${new_cards[@]}"
 exit 0

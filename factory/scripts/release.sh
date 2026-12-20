@@ -2,9 +2,13 @@
 # Move a claimed card to its next column. Only the claim holder may do this,
 # unless the claim is stale and --force-stale is given.
 # Valid sources: in-progress/, review/, and blocked/ (Amit resolved the blocker).
-# Usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m "note"] [--force-stale]
+# Usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m "note"] [options]
+#   --external            blocked/ only: the card waits on something outside the factory
+#   --force-stale         break a claim older than FACTORY_STALE_HOURS; needs -m
+#   --claimed-as <name>   release your own card under the exact name in claimed_by
 #   in-progress -> review       author work complete, awaiting a reviewer
-#   review      -> in-progress  round-1 FAIL; author fixes Critical/High
+#   review      -> in-progress  round-1 FAIL; author fixes Critical/High. Refused once
+#                               both rounds are graded: split instead
 #   review      -> done         PASS, split or accepted limitation recorded on the card
 #   in-progress|review -> blocked   EXTERNAL dependency only (--external); never a
 #                               review outcome — a failed round 2 splits instead,
@@ -14,20 +18,23 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--force-stale]"
+[ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--force-stale] [--claimed-as name]"
 ID="$1"; DEST="$2"; shift 2
-NOTE=""; FORCE_STALE=0; EXTERNAL=0
+NOTE=""; FORCE_STALE=0; EXTERNAL=0; CLAIMED_AS=""
 while [ $# -gt 0 ]; do
   case "$1" in
     -m) [ $# -ge 2 ] || die "-m needs a note: -m \"why\""; NOTE="$2"; shift 2 ;;
     --force-stale) FORCE_STALE=1; shift ;;
     --external) EXTERNAL=1; shift ;;
+    --claimed-as) [ $# -ge 2 ] && [ -n "$2" ] || die "--claimed-as needs the name in claimed_by: --claimed-as '<name>'"
+      CLAIMED_AS="$2"; shift 2 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
 case "$DEST" in todo|in-progress|review|blocked|done) ;; *) die "destination must be todo|in-progress|review|blocked|done" ;; esac
 
 SESSION="$(session_id)"
+STALE_HOURS="$(env_int FACTORY_STALE_HOURS 24 0)"
 require_clean_board
 kr_sync
 
@@ -49,23 +56,37 @@ if [ "$col" = "blocked" ]; then
 fi
 
 owner="$(fm_get "$src" claimed_by)"
-if [ "$col" != "blocked" ] && [ "$owner" != "$SESSION" ]; then
+if [ "$col" != "blocked" ] && [ "$owner" != "${CLAIMED_AS:-$SESSION}" ]; then
   if [ "$FORCE_STALE" -ne 1 ]; then
-    die "card '$ID' is claimed by '$owner', not you ($SESSION).
-  If this session made that claim under its earlier name, release it with that name:
-    FACTORY_SESSION='$owner' factory/scripts/release.sh $ID $DEST
-  Never do that to another session's card. If its session is gone, use
-  --force-stale, which only works on a claim older than ${FACTORY_STALE_HOURS:-24}h."
+    if [ -z "$owner" ]; then
+      die "card '$ID' is in $col/ but its claimed_by is empty, so it was moved by hand.
+  Nobody can release it as its owner. Break the claim and say why:
+    --force-stale -m 'why'   (works once claimed_at is ${STALE_HOURS}h old, or missing)"
+    fi
+    # Print a command that works as it stands: FACTORY_SESSION takes only names
+    # this factory would accept, and the caller's own flags have to survive.
+    rest="$ID $DEST"
+    [ "$EXTERNAL" -ne 1 ] || rest="$rest --external"
+    [ -z "$NOTE" ] || rest="$rest -m $(shquote "$NOTE")"
+    if valid_session_id "$owner"; then
+      again="FACTORY_SESSION=$(shquote "$owner") factory/scripts/release.sh $rest"
+    else
+      again="factory/scripts/release.sh $rest --claimed-as $(shquote "$owner")"
+    fi
+    die "card '$ID' is claimed by '$owner', not you (${CLAIMED_AS:-$SESSION}).
+  Never release another session's card. If its session is gone, use --force-stale,
+  which only works on a claim older than ${STALE_HOURS}h.
+  If this session made that claim under its earlier name, run:
+    $again"
   fi
   # --force-stale breaks someone else's claim. Prove it is actually stale first:
   # without this check any session can evict a live claim and two sessions end up
   # working the same card.
-  stale_hours="${FACTORY_STALE_HOURS:-24}"
   at="$(fm_get "$src" claimed_at)"
   claimed_epoch="$(epoch_of "$at" || true)"
   if [ -n "$claimed_epoch" ]; then
-    if [ "$claimed_epoch" -ge $(( $(date +%s) - stale_hours*3600 )) ]; then
-      die "claim on '$ID' by '$owner' is only $(( ( $(date +%s) - claimed_epoch ) / 60 )) minute(s) old, not stale (>${stale_hours}h). Refusing to break a live claim."
+    if [ "$claimed_epoch" -ge $(( $(date +%s) - STALE_HOURS*3600 )) ]; then
+      die "claim on '$ID' by '$owner' is only $(( ( $(date +%s) - claimed_epoch ) / 60 )) minute(s) old, not stale (>${STALE_HOURS}h). Refusing to break a live claim."
     fi
   else
     warn "card '$ID' has no parseable claimed_at ('$at'); treating it as hand-moved"
@@ -77,15 +98,40 @@ fi
 # limitation — both of which are closures, not failures left hanging.
 if [ "$DEST" = "done" ]; then
   [ "$col" = "review" ] || die "card '$ID' must pass through review/ before done/ (it is in $col/)"
-  if ! grep -q 'VERDICT: PASS' "$src" \
-     && ! grep -q 'round 2 outcome: SPLIT' "$src" \
-     && ! grep -q 'round 2 outcome: ACCEPTED LIMITATION' "$src"; then
-    die "card '$ID' has no recorded 'VERDICT: PASS', and no split or accepted
-  limitation. If round 2 failed, run:
+  closing="$(last_verdict "$src")"
+  card_closure "$src" >/dev/null || die "card '$ID' has no closing record. The last verdict on it: ${closing:-none}.
+  If the review passed, paste the reviewer's verdict block into the card's
+  '## Review' section, with this on a line of its own:
+VERDICT: PASS
+  If round 2 failed, run:
     factory/scripts/split.sh $ID <slug-per-surviving-finding>
-  See factory/standards/review-loop.md"
-  fi
+  See factory/standards/review-loop.md#the-verdict"
 fi
+
+# Two rounds per card, counted on the card. A round that ends without a PASS or
+# FAIL (the reviewer could not grade it, or the card was abandoned first) was not
+# spent, so it is given back. Once both are graded the only ways out are done/ and
+# split.sh, which works from review/; leaving review/ any other way would strand
+# the card, since no third round can start.
+rounds="$(fm_get "$src" review_round)"; [ -n "$rounds" ] || rounds=0
+rounds_before="$rounds"
+case "$rounds" in *[!0-9]*) die "card '$ID' has a review_round that is not a number: '$rounds'" ;; esac
+no_third_round="card '$ID' has used both review rounds, and there is no third.
+  Split what still fails into its own card; the rest of this one closes:
+    factory/scripts/split.sh $ID <slug-per-surviving-finding>
+  See factory/standards/review-loop.md#the-split"
+if [ "$col" = "review" ] && [ "$DEST" != "done" ]; then
+  graded="$(graded_rounds "$src")"
+  if [ "$graded" -lt "$rounds" ]; then
+    if [ "$DEST" != "in-progress" ] || [ "$(last_verdict "$src")" = "BLOCKED" ]; then rounds="$graded"; fi
+  fi
+  [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round"
+fi
+if [ "$col" = "in-progress" ] && [ "$DEST" = "review" ]; then
+  [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round"
+  rounds=$((rounds+1))
+fi
+
 # blocked/ is for dependencies outside the factory's reach, never for a review
 # result. A round-2 failure splits into narrower cards (split.sh) or, at the
 # decomposition limit, is accepted and recorded. Work never parks on a review.
@@ -114,11 +160,13 @@ if [ "$DEST" = "review" ] && [ "$col" = "in-progress" ]; then
   Walk the checklist in the reviewer agent file this card names, fix what it
   catches, then tick the card's Pre-flight item. See
   factory/standards/review-loop.md#pre-flight"
+  require_committed_output "$ID" "$src"
 fi
 
 dst="$BOARD/$DEST/$ID.md"
 kr_git mv "$src" "$dst"
 fm_set "$dst" status "$DEST"
+[ "$rounds" = "${rounds_before:-0}" ] || fm_set "$dst" review_round "$rounds"
 if [ "$DEST" = "todo" ]; then                 # back to the pool: drop the claim
   fm_set "$dst" claimed_by ""
   fm_set "$dst" claimed_at ""
@@ -128,17 +176,16 @@ if [ "$col" = "blocked" ]; then
 elif [ "$FORCE_STALE" -eq 1 ] && [ "$owner" != "$SESSION" ]; then
   handoff_append "$dst" "STALE CLAIM BROKEN by $SESSION (was '$owner'). $NOTE"
 else
-  handoff_append "$dst" "released to $DEST/. ${NOTE:-}"
+  what="released to $DEST/"
+  [ "$DEST" != "review" ] || what="$what (round $rounds)"
+  [ -z "$CLAIMED_AS" ] || what="$what, claimed as '$CLAIMED_AS'"
+  handoff_append "$dst" "$what. ${NOTE:-}"
 fi
 
 kr_git add -- "$dst"
 kr_commit_paths "release($ID): -> $DEST ($SESSION)" "$src" "$dst"
 
-# Releases do not race: only the holder releases. Retry once on a stale ref.
-if ! kr_push; then
-  kr_sync
-  kr_push || die "could not push the release; resolve by hand"
-fi
+kr_publish "the release of '$ID'"           # releases do not race: only the holder releases
 ok "released $ID -> $DEST/"
 [ "$DEST" = "done" ] && say "next: factory/scripts/cleanup.sh --card $ID --apply"
 exit 0
