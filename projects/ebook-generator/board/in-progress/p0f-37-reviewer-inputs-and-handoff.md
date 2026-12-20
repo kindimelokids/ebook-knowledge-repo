@@ -3,15 +3,15 @@ id: p0f-37-reviewer-inputs-and-handoff
 title: Reviewers can load and run what their checklists ask for
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-34 and p0f-35 round 1, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:32:44+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -65,3 +65,4 @@ What the round 1 reviews left over in the documents.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
