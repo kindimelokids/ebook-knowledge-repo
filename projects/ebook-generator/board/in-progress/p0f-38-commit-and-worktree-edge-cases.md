@@ -3,15 +3,15 @@ id: p0f-38-commit-and-worktree-edge-cases
 title: A split touches only its own files; every worktree is found
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-15 and p0f-30 round 2, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T14:32:53+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -65,3 +65,4 @@ What the round 2 reviews left over. The first criterion goes first: it is the on
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
