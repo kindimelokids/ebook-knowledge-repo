@@ -33,23 +33,23 @@ branch: card/p1-10-book-design-follow-ups
 
 ## Acceptance criteria
 
-- [ ] AC1 — Brief row 4 shows that the sources disagree at 5×8 too (C1.4 gives 200), and
+- [x] AC1 — Brief row 4 shows that the sources disagree at 5×8 too (C1.4 gives 200), and
       gives the observed ranges from C1.2.
-- [ ] AC2 — The note above C1 and brief row 4 no longer say that MakePDFBook's figures are
+- [x] AC2 — The note above C1 and brief row 4 no longer say that MakePDFBook's figures are
       for pages full of text. Its page does not say what its pages contain, and its table
       fits about 3 fixed pages plus 100 words per A5 page.
-- [ ] AC3 — Brief row 1 gives the inner margin as C4.3 does: at least 0.75 in for glued
+- [x] AC3 — Brief row 1 gives the inner margin as C4.3 does: at least 0.75 in for glued
       workbooks, 0.5 in for wire-bound, from one printer.
-- [ ] AC4 — C6.4 says that two KDP pages disagree on spine text: "at least 79" and "more
+- [x] AC4 — C6.4 says that two KDP pages disagree on spine text: "at least 79" and "more
       than 79" pages.
-- [ ] AC5 — Line 158 (open question on words per page) drops "C1 covers text-only pages",
+- [x] AC5 — Line 158 (open question on words per page) drops "C1 covers text-only pages",
       for the same reason as AC2.
-- [ ] AC6 — Brief row 2 says that the Digitotal pages seen differ from its sales page:
+- [x] AC6 — Brief row 2 says that the Digitotal pages seen differ from its sales page:
       no "Investigations" heading, and tests under "Advice" (C9.3).
-- [ ] AC7 — Brief row 1 does not present 10–12 pt as a workbook norm. C2.5 is general
+- [x] AC7 — Brief row 1 does not present 10–12 pt as a workbook norm. C2.5 is general
       advice; the workbook guide behind C4.1 and C4.5 gives 14–24 pt for children. Add the
       workbook figure as a claim, or list workbook type size as open.
-- [ ] AC8 — Brief row 3 says no more than C5.5 and C5.6 do: a disclaimer is optional on
+- [x] AC8 — Brief row 3 says no more than C5.5 and C5.6 do: a disclaimer is optional on
       the copyright page, and the case book seen repeats one on every case page.
 
 ## Files to load
@@ -65,9 +65,22 @@ branch: card/p1-10-book-design-follow-ups
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Brief row 4 gives the averages (200–260 at 5×8, 250–390 at 6×9) and C1.2's common ranges | Recomputed from C1.1 to C1.4 |
+| 2 | The note above C1 and brief row 4 say that MakePDFBook does not state what its pages contain; C1.5 adds the 3-page-plus-100-words fit, marked as our reading | Re-read the price table: 33, 53, 103, 153 and 203 pages for 3,000 to 20,000 words |
+| 3 | Brief row 1 gives 0.75 in glued and 0.5 in wire-bound, from one printer | Compared with C4.3 |
+| 4 | C6.4 gives both wordings, page by page, and the 80-page rule of KDP's cover tools | Re-read the three KDP pages |
+| 5 | The open question no longer says "text-only pages"; its "three times" is now "two times", for similar page sizes | Recomputed: about 100 on A5 against 225 to 330 at 5.5×8.5 |
+| 6 | Brief row 2 says the pages seen have no "Investigations" heading and put tests under "Advice" | Compared with C9.3 |
+| 7 | C4.5 adds the guide's 14–24 pt for children and that it gives no adult size; the brief separates that from C2.5; adult type size is an open question | Re-read the workbook guide |
+| 8 | Brief row 3 says no more than C5.5 and C5.6 | Compared with both claims |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -77,3 +90,4 @@ branch: card/p1-10-book-design-follow-ups
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-02.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 8 criteria. Next: independent review by `reviewer-research`.

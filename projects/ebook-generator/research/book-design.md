@@ -1,7 +1,7 @@
 # Research — Ebook interior and cover design conventions
 
-> Card `p1-02`. All sources retrieved **2026-12-19**. Not yet independently verified
-> (that is `p1-07`). No book was bought: preview pages were viewed on the sellers' own sites.
+> Cards `p1-02` and `p1-10`. Sources retrieved **2026-12-19**; those behind the `p1-10` corrections
+> were re-read on **2026-12-20**. Not yet independently verified (that is `p1-07`). No book was bought: preview pages were viewed on the sellers' own sites.
 
 ## INDEX
 1. [Answers in brief](#answers-in-brief) — read this first; each line names its claims
@@ -19,10 +19,10 @@
 
 | Question | Answer | Claims |
 |---|---|---|
-| 1. Workbook norms? | Letter size (8.5×11 in) in North America, A4 elsewhere; inner margin about 0.75 in; body type in print 10–12 pt. `UNVERIFIED`: two searches found no image-to-text ratio or words-per-page figure for visual workbooks (C4.7) | C4, C2.5 |
-| 2. Repeating case layout? | The same headings in the same order for every condition, often one condition per page or per two-page spread. The seven-part order in KICKOFF §3 matches Digitotal's sales page | C3, C9 |
-| 3. Front and back matter? | Half title, title, copyright, dedication, contents, then text; then appendix, notes, glossary, references, index, author bio. Disclaimers usually sit on the copyright page | C5 |
-| 4. Words per page? | Full text pages: about 240–260 at 5×8 in and 340–390 at 6×9 in at 11–11.5 pt, though one calculator says 250 at 6×9. One Indian AI book seller's own table works out at about 100 on A5 and 150 on A4 | C1 |
+| 1. Workbook norms? | Letter size (8.5×11 in) in North America, A4 elsewhere; inner margin at least 0.75 in for glued workbooks and 0.5 in for wire-bound, from one printer. Type size: 14–24 pt for children, from one guide; no figure for adult workbooks was found (10–12 pt is general advice for print, C2.5). `UNVERIFIED`: two searches found no image-to-text ratio or words-per-page figure for visual workbooks (C4.7) | C4 |
+| 2. Repeating case layout? | The same headings in the same order for every condition, often one condition per page or per two-page spread. The seven-part order in KICKOFF §3 matches Digitotal's sales page, but not the pages seen: they have no "Investigations" heading, and tests sit under "Advice" (C9.3) | C3, C9 |
+| 3. Front and back matter? | Half title, title, copyright, dedication, contents, then text; then appendix, notes, glossary, references, index, author bio. One guide lists a disclaimer as optional on the copyright page; the one case book seen repeats a short one on every case page seen (C5.5, C5.6) | C5 |
+| 4. Words per page? | The sources disagree. Averages: 200 to 260 at 5×8 in and 250 to 390 at 6×9 in. One formatter's own finished books commonly range from 170 to 335 at 5×8 and 250 to 440 at 6×9. One Indian AI book seller's table works out at about 100 on A5 and 150 on A4, without saying what those pages contain | C1 |
 | 5. Format constraints? | Print: exact page size, embedded fonts, 300 DPI, an inner margin that grows with page count. EPUB: the reader controls type size, so a fixed page count does not carry over | C6, C7 |
 | 6. What do the two sites' pages do? | ZebraLearn mixes short text with annotated screenshots and diagrams. Digitotal puts one full case on one page with icons and a photo | C8, C9 |
 
@@ -35,7 +35,8 @@ how clearly the source supports the claim.
 
 ## C1 — Words per page
 
-All figures are for pages full of running text. None is for pages with images or boxes.
+C1.1 to C1.4 are estimates for ordinary text books. None is stated for pages with images or
+boxes. MakePDFBook (C1.5) does not say what its pages contain.
 
 | id | Claim | Source | Kind | Confidence |
 |---|---|---|---|---|
@@ -43,7 +44,7 @@ All figures are for pages full of running text. None is for pages with images or
 | C1.2 | Ebookpbook, from its own finished books: average 240 at 5×8 (common range 170–335), 290 at 5.5×8.5 (210–400), 345 at 6×9 (250–440) | https://www.ebookpbook.com/2026/06/30/estimate-book-page-count/ | Vendor | High |
 | C1.3 | BB eBooks' rule of thumb for novels: 250 at 5×8, 290 at 5.5×8.5, 340 at 6×9 | https://bbebooksthailand.com/blog/print-page-count.html | Vendor | High |
 | C1.4 | A UK calculator assumes fewer: 200 at 5×8, 225 at 5.5×8.5, 250 at 6×9, 300 at 7×10, plus about 10 pages of front and back matter | https://publishing.co.uk/tools/word-count-to-page-count/ | Vendor | High |
-| C1.5 | MakePDFBook equates 30,000 words with about 300 A5 pages at 9.5 pt, or about 195 A4 pages at 11 pt. Dividing gives about **100 words per A5 page** and **154 per A4 page** (30,000÷300; 30,000÷195). Its 3,000-word row gives 91 and 136 | https://makepdfbook.com/ | Vendor | High |
+| C1.5 | MakePDFBook equates 30,000 words with about 300 A5 pages at 9.5 pt, or about 195 A4 pages at 11 pt. Dividing gives about **100 words per A5 page** and **154 per A4 page** (30,000÷300; 30,000÷195). Its 3,000-word row gives 91 and 136. Our reading, not the page's: its A5 rows up to 20,000 words all fit 3 fixed pages plus 1 page per 100 words | https://makepdfbook.com/ | Vendor | High |
 | C1.6 | Three of these sources call their figures estimates only: the exact count is known only after the book is laid out | https://kb.gatekeeperpress.com/help/how-many-pages-will-my-book-be · https://www.ebookpbook.com/2026/06/30/estimate-book-page-count/ · https://publishing.co.uk/tools/word-count-to-page-count/ | Vendor | High |
 
 At 6×9 the published averages run from 250 to 390 words. MakePDFBook's page does not say
@@ -80,7 +81,7 @@ Two units of repetition were found: a two-page spread per topic (C3.1) and one p
 | C4.2 | PrintNinja also lists 5.5×8.5 in and 8.5×8.5 in for activity books, and calls A4 the safer choice for international distribution | https://printninja.com/workbook-standards/ | Vendor | High |
 | C4.3 | Inner margin of at least 0.75 in for glued (perfect-bound) workbooks, 0.5 in for wire-bound | https://printninja.com/workbook-standards/ | Vendor | High |
 | C4.4 | Writing areas filled with light grey or 10% black are said to work better than blank space for younger users | https://printninja.com/workbook-standards/ | Vendor | High |
-| C4.5 | Left-aligned text, uneven page lengths and flexible spacing are acceptable in workbooks, with generous margins | https://hadleyhouse.substack.com/p/design-a-workbook | Guide | High |
+| C4.5 | Left-aligned text, uneven page lengths and flexible spacing are acceptable in workbooks, with generous margins. For children the guide gives 14 to 24 pt type for reading, larger for copying or tracing. For adults it gives no size, only "readable" type and lines of about 5 in at most | https://hadleyhouse.substack.com/p/design-a-workbook | Guide | High |
 | C4.6 | Inkfluence, which sells a workbook generator, advises 30% explanation to 70% exercises | https://www.inkfluenceai.com/workbook-generator | Vendor | High |
 | C4.7 | `UNVERIFIED` — No published image-to-text ratio or words-per-page figure for visual workbooks was found in two searches. Verify by measuring sample pages | none | — | Low |
 
@@ -105,7 +106,7 @@ Legal wording and Indian rules for medical or financial disclaimers were not res
 | C6.1 | KDP paperback page limits depend on ink, paper and size. Black or premium colour: 24 pages minimum, up to 828. **Standard colour: 72 to 600**, and not offered at A4 (8.27×11.69 in). KDP's text states a flat 24-page minimum; its size tables give 72 for standard colour. Custom sizes run from 4 to 8.5 in wide and 6 to 11.69 in high. 6×9 in is the most common US size | https://kdp.amazon.com/en_US/help/topic/G201834180 · https://kdp.amazon.com/en_US/help/topic/G201857950 | Rule | High |
 | C6.2 | KDP minimum inner margin by page count: 24–150 pages 0.375 in; 151–300 0.5; 301–500 0.625; 501–700 0.75; 701–828 0.875. Outer margins 0.25 in, or 0.375 in with bleed | https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6 | Rule | High |
 | C6.3 | If one page has art to the edge, the whole KDP file must be set up with bleed: 0.125 in wider and 0.25 in higher than the trim size | https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6 | Rule | High |
-| C6.4 | KDP files: fonts embedded, images at least 300 DPI, text at least 7 pt, transparency flattened, PDF/X preferred (PDF/X-1a first). Spine text needs at least 79 pages | https://kdp.amazon.com/en_US/help/topic/G202145060 · https://kdp.amazon.com/en_US/help/topic/G201857950 · https://kdp.amazon.com/en_US/help/topic/G201953020 | Rule | High |
+| C6.4 | KDP files: fonts embedded, images at least 300 DPI, text at least 7 pt, transparency flattened, PDF/X preferred (PDF/X-1a first). On spine text KDP disagrees with itself: "at least 79 pages" on the manuscript page, "more than 79 pages" in the submission guidelines, and both wordings on the cover page. Its Cover Creator and Cover Studio need 80 | https://kdp.amazon.com/en_US/help/topic/G202145060 · https://kdp.amazon.com/en_US/help/topic/G201857950 · https://kdp.amazon.com/en_US/help/topic/G201953020 | Rule | High |
 | C6.5 | IngramSpark: 0.5 in margins recommended on all sides, 0.125 in bleed on the three outer edges only, 300 ppi, CMYK with no spot colours or ICC profiles, and a barcode page added at the end | https://www.ingramspark.com/blog/file-requirements-for-print-books | Rule | High |
 | C6.6 | Pothi.com (India) lists 5×7, 5×8, 5.5×8.5, 6×9, 7×9 and 8×11 in, plus 5.83×8.26 in (A5) and 8.27×11.69 in (A4). It asks for a 0.6 in margin, or 0.5 in plus a 0.25 in gutter, embedded fonts, and greyscale or CMYK colour | https://pothi.com/print-book-interior-specification | Rule | High |
 | C6.7 | A print cover is one PDF holding back cover, spine and front cover together, and the spine width depends on the page count | https://kdp.amazon.com/en_US/help/topic/G201953020 | Rule | High |
@@ -155,7 +156,8 @@ They are low resolution, so small text is partly unreadable.
 
 | Question | Why it is open | What would settle it |
 |---|---|---|
-| How many words fit on **our** pages, per book type? | C1 covers text-only pages, and its sources differ by more than three times | Render one sample chapter per book type in our template, count words and PDF pages, repeat at 3 type sizes |
+| How many words fit on **our** pages, per book type? | C1's sources differ by more than two times for similar page sizes, and none describes pages like ours | Render one sample chapter per book type in our template, count words and PDF pages, repeat at 3 type sizes |
+| Type size for an adult workbook | The one workbook guide read gives a size for children only (C4.5) | Measure the type in 2 or 3 bought workbooks |
 | Image-to-text ratio of a visual workbook page | Two searches found none (C4.7, `UNVERIFIED`) | Measure image area on 20 sample pages from 2 or 3 bought workbooks |
 | ZebraLearn's printed size, type size and words per page | Not stated; previews are too small to read | Buy one book and measure it |
 | Do case pages stay on one page when the text is long? | Only short cases were seen (C9.1) | Render the longest real case in a one-page template and check for overflow |
