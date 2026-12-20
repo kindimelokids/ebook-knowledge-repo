@@ -3,7 +3,7 @@ id: p0f-24-readme-second-session-clone
 title: Make the README's second-session clone command work in a new terminal
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:48:50+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-24-readme-second-session-clone — Make the README's second-session clone command work in a new terminal
@@ -71,3 +72,4 @@ second sessions to this block.
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed both criteria. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
