@@ -22,7 +22,8 @@
 Exact model ids are confirmed at the Phase 4 gate (KICKOFF.md §4). Reviewers are
 read-only by construction: no `Write` or `Edit` in their tool lists. `reviewer-code`,
 `reviewer-plan`, `reviewer-design` and `reviewer-architecture` have `Bash` for
-running tests and inspecting output, and are told explicitly never to write with it.
+running tests and inspecting output, and each is told under its own `Never` heading not to
+write, install or commit anything with it in either repo.
 
 ## Skills
 
@@ -40,13 +41,16 @@ running tests and inspecting output, and are told explicitly never to write with
 | Script | Does |
 |---|---|
 | `scripts/lib.sh` | shared helpers; sourced, never run |
-| `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit 2 = lost the race |
-| `scripts/release.sh` | moves a claimed card between columns (`done/` only from `review/`, with a recorded `VERDICT: PASS`, split, or accepted limitation) |
-| `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding and close the parent; `--accept` at the depth limit. **Review failure never parks a card.** |
+| `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit codes in `standards/claim-protocol.md#exit-codes` |
+| `scripts/release.sh` | moves a claimed card between columns (`done/` only from `review/`, with a recorded `VERDICT: PASS`, split, or accepted limitation); counts review rounds and refuses a third |
+| `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding, record it on the parent, print what to do before closing it; `--accept` at the depth limit. **Review failure never parks a card.** |
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
 | `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
-| `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing `lib.sh`, `claim.sh` or `release.sh` |
-| `scripts/tests/gate-records.sh` | finds cards whose record of the gates no longer matches `definition-of-done.md`; run after changing a gate heading |
+| `scripts/tests/board-scripts.sh` | regression tests for claim, release, split and cleanup; run after changing any script |
+| `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing any script |
+| `scripts/tests/dry-run.sh` | two sessions, one board, start to finish, printing what each step says |
+| `scripts/tests/gate-records.sh` | finds a card that gives a different **number** of gates of one kind ("Design ×1") than `definition-of-done.md`, or calls a since-split gate "clean"; run after adding, splitting or removing a gate. It cannot see a renamed gate or a missing one |
+| `scripts/tests/sandbox.sh` | what the tests share; sourced, never run |
 
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
 `FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,

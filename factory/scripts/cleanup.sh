@@ -58,7 +58,7 @@ say "## worktrees"
 n=0
 if [ -d "$WT_ROOT" ]; then
   for d in "$WT_ROOT"/*; do
-    [ -d "$d" ] || continue
+    [ -d "$d" ] && [ ! -L "$d" ] || continue         # the link is worktree.sh's
     id="$(basename "$d")"
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
     col="$(card_column "$id" || echo none)"
@@ -100,6 +100,8 @@ if [ -d "$APP_ROOT/.git" ] && app_git rev-parse --verify --quiet HEAD >/dev/null
     id="${b#card/}"
     [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
     if grep -qxF "branch refs/heads/$b" <<<"$in_worktrees"; then
+      # A live card's branch counts as merged until its first commit. Leave it alone.
+      case "$(card_column "$id" || echo none)" in done|none) ;; *) continue ;; esac
       say "  $b is merged but still checked out in a worktree -> remove the worktree first"
       n=$((n+1)); findings=$((findings+1)); continue
     fi

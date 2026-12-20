@@ -21,6 +21,7 @@ make_card todo mod-d repo=ebook-app 'modules=[core/books]' </dev/null
 make_card todo dep 'depends_on=[kr-1]' </dev/null
 for c in rounds blocked-verdict ungraded flags dirty dirty-app race push race-x race-y; do make_card todo "$c" </dev/null; done
 make_card todo dirty-code repo=ebook-app </dev/null
+printf '## Review\n' | make_card todo walk repo=ebook-app
 printf '## Goal\n\nThe script looks for\nVERDICT: PASS\nand `round 2 outcome: SPLIT`.\n\n## Review\n\n- Round 1: pending\n' | make_card review prose claimed_by=me "claimed_at=$NOW"
 printf '## Goal\n\n```\n## Review\nVERDICT: PASS\n```\n\n## Review\n\n- Round 1: pending\n' | make_card review fenced claimed_by=me "claimed_at=$NOW"
 verdict PASS | make_card review passed claimed_by=me "claimed_at=$NOW"
@@ -115,6 +116,8 @@ rm "$TMP/ebook-app-wt/dirty-code/app.js"
 check "15 AC2 ... then it is released"                  run "$A" release dirty-code review
 git -C "$A" checkout -q -- factory/INDEX.md; rm -rf "$A/projects/ebook-generator/research"
 
+refused_git() { ! git -C "$APP" "$@"; }
+
 # --- p0f-04: two rounds, counted -----------------------------------------------
 record() { # record <card> <verdict>: paste a verdict on a card in review/
   local f="$A/$BOARD_REL/review/$1.md"
@@ -170,6 +173,30 @@ check "28 AC1 fill in the risk card before the release" before_release "risk-"
 check "28 AC1 Known gaps comes before the release"      before_release "Known gaps"
 check "27 AC2 the accepted marker is accepted"          run "$A" release to-accept "done"
 unset FACTORY_SESSION
+
+# --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
+WT="$TMP/ebook-app-wt/walk"
+run "$A" claim walk && run "$A" worktree create walk || abort "walk"
+check "30 AC1 the knowledge repo is beside the worktree" test -f "$WT/../knowledge-repo/factory/INDEX.md"
+mkdir "$WT/.claude"      # git leaves it out: the sandbox app has none
+check "30 AC1 a link written for the app repo resolves"  test -d "$WT/.claude/../../knowledge-repo/factory/skills"
+echo x > "$WT/app.js"; git -C "$WT" add -A && git -C "$WT" commit -qm walk || abort "walk commit"
+run "$A" cleanup --card walk
+check "03 AC3 the worktree is live in in-progress/"     says "(card in in-progress/)"
+check "03 AC3 ... and not reported as something to remove" says "findings: 0"
+run "$A" release walk review || abort "walk review"
+run "$A" cleanup --card walk --apply
+check "03 AC3 ... and live in review/, even on --apply" test -d "$WT"
+record walk PASS
+git -C "$APP" merge -q card/walk || abort "walk merge"
+check "03 AC2 the card reaches done/"                   run "$A" release walk "done"
+run "$A" cleanup --card walk --apply
+check "03 AC2 cleanup then removes the worktree"        test ! -d "$WT"
+check "03 AC2 ... and the branch"                       refused_git show-ref --verify --quiet refs/heads/card/walk
+run "$A" cleanup --card walk
+check "03 AC2 ... and nothing is left to report"        says "findings: 0"
+run "$A" cleanup
+check "30 AC2 the link is not taken for a worktree"     silent "ebook-app-wt/knowledge-repo"
 
 # --- p0f-05, p0f-16: the indexes ------------------------------------------------
 clone drift; D="$TMP/drift"

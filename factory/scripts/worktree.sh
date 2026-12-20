@@ -17,6 +17,9 @@ case "$CMD" in
     BRANCH="card/$ID"; DIR="$WT_ROOT/$ID"
     [ -e "$DIR" ] && die "worktree already exists: $DIR"
     mkdir -p "$WT_ROOT"
+    # The app repo reaches this one as ../knowledge-repo (.claude/ links, settings).
+    # Worktrees sit one directory away from it, so give them the same neighbour.
+    ln -sfn "$KR_ROOT" "$WT_ROOT/knowledge-repo"
     base="$(app_git symbolic-ref --quiet --short HEAD || echo master)"
     if app_git show-ref --verify --quiet "refs/heads/$BRANCH"; then
       app_git worktree add "$DIR" "$BRANCH" >/dev/null

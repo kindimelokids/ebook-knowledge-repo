@@ -90,7 +90,9 @@ branch:
 1. [What was accepted](#what-was-accepted)
 2. [Why it was accepted](#why-it-was-accepted)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Handoff log](#handoff-log)
+4. [Pre-flight](#pre-flight)
+5. [Review](#review)
+6. [Handoff log](#handoff-log)
 
 ## What was accepted
 
@@ -115,6 +117,16 @@ State here: what it costs to live with, and what would change the decision.
 - [ ] AC3 — \`board/HANDOFF.md\` no longer lists it under Known gaps.
 
 This card is claimable by anyone, at any time. It gates nothing.
+
+## Pre-flight
+
+- [ ] Checked against \`factory/agents/$reviewer.md\`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: \`$reviewer\`
+- Round 1: pending
+- Round 2: pending — fresh
 
 ## Handoff log
 
