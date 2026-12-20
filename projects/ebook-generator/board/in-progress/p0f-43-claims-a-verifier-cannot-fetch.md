@@ -3,15 +3,15 @@ id: p0f-43-claims-a-verifier-cannot-fetch
 title: Claims a verifier cannot fetch, and who runs the pass
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-42 round 1, 2026-12-20 (findings 1 to 8)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T15:04:26+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -65,3 +65,4 @@ What the review of `p0f-42` left over. To be done before `p1-07` starts.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
