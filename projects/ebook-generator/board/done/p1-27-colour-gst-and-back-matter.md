@@ -3,7 +3,7 @@ id: p1-27-colour-gst-and-back-matter
 title: Interior colour rules, GST in the 0% offer, and back matter in the brief
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-19-correct-book-design, p1-23-correct-payments]
 repo: knowledge-repo
@@ -97,3 +97,4 @@ Leftovers: finding 1 is AC6 of `p1-08-research-index`, which reads the answers i
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: renumbered from p1-26, which `p1-26-verification-notes` had taken a minute before. AC1 overlaps that card's AC1: the claim is reworded here, and the fresh check of it closes both.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: made the three changes; the check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
