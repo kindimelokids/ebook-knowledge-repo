@@ -86,8 +86,27 @@ branch: card/p1-14-payments-follow-ups
 | 10 | The PayPal open question quotes and links Razorpay's PayPal page | Read the page |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | payments-india.md:96 | C5.5 gives ₹1,00,000 as the upper UPI limit. The cited FAQ also says, in another answer, that any one UPI transaction may be up to ₹1,00,000, or ₹2,00,000 for banking and insurance sellers. C5.5 does not mention it. | `p1-07` may open that answer first and grade C5.5 PARTIAL. No product decision changes. |
+| 2 | Low | payments-india.md:57 | C2.4 says the text version of the price page leaves out the settlement fees, but not that it also lists payment links, pages, buttons and invoices "at No Extra Cost". Elsewhere that text gives 0.2% for pages and buttons. | A verifier checking "payment links 0.2%" finds links listed as free. |
+| 3 | Low | payments-india.md:150 | The open question says the price page gives no separate online rate for Amex, Diners or corporate cards and cites C2.1, which says so only of corporate cards. | The Amex and Diners half has no claim behind it. |
+| 4 | Low | payments-india.md:71 | C3.6 says Stripe wants details of everyone who owns more than 10%. The page also includes those "who are in a position to exercise significant control", such as a director or CFO. | A company preparing papers from C3.6 would miss them. |
+
+Notes: all 10 criteria are met. Structure passes. The reviewer read the pages through a summarising
+tool and got only the text version of Razorpay's price page, which matches C2.1 and C2.4. It could
+not check the browser-only statements (RuPay 2.15%, corporate cards without a rate, the tabs, the
+settlement fees); those rest on the author's reading. Pages cited only by unchanged claims were not opened.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+All four findings are in `p1-15-correction-leftovers`.
 
 ## Handoff log
 

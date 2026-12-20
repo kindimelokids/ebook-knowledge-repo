@@ -51,6 +51,10 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
       date. C4.4 limits "no discount" to batch jobs and adds that Black Forest Labs' enterprise
       plan offers volume discounts. C7.5 says no more than `pdf-rendering` C7.4: each photo stayed
       a JPEG at its full pixel size.
+- [ ] AC8 — `payments-india.md`: C5.5 says ₹15,000 is the limit for subscriptions and notes the
+      FAQ's separate limits for a single UPI payment. C2.4 notes that the text version also lists
+      payment links as free. C2.1 says how the price page treats Amex and Diners, so the open
+      question has a claim behind it. C3.6 adds people with significant control to Stripe's list.
 
 ## Files to load
 
@@ -75,4 +79,4 @@ collected here so that **`p1-07` verifies files that no longer change**. Each is
 
 ## Handoff log
 
-- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 to p1-12.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 to p1-12 and p1-14.
