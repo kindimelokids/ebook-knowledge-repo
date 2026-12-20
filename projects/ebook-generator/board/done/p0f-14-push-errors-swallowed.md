@@ -3,7 +3,7 @@ id: p0f-14-push-errors-swallowed
 title: Stop attributing every push failure to board contention
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Two pushes that land at the same instant ("cannot lock ref") count as a race too. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
