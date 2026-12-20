@@ -3,7 +3,7 @@ id: p0f-35-records-and-descriptions-leftovers
 title: Records and descriptions that are incomplete or out of date
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T10:30:50+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-35 — Records and descriptions that are incomplete or out of date
@@ -77,3 +78,4 @@ Several documents describe the factory less exactly than they should. One of the
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
