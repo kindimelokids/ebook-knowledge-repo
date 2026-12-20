@@ -1,5 +1,5 @@
 ---
-id: p1-26-colour-gst-and-back-matter
+id: p1-27-colour-gst-and-back-matter
 title: Interior colour rules, GST in the 0% offer, and back matter in the brief
 phase: 1
 agent: researcher
@@ -15,7 +15,7 @@ branch:
 created: 2026-12-21
 ---
 
-# p1-26-colour-gst-and-back-matter — Interior colour rules, GST in the 0% offer, and back matter in the brief
+# p1-27-colour-gst-and-back-matter — Interior colour rules, GST in the 0% offer, and back matter in the brief
 
 ## INDEX
 1. [Goal](#goal)
@@ -70,3 +70,4 @@ verdicts and the answers in brief.
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-19` and `p1-23`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: renumbered from p1-26, which `p1-26-verification-notes` had taken a minute before. AC1 overlaps that card's AC1: the claim is reworded here, and the fresh check of it closes both.

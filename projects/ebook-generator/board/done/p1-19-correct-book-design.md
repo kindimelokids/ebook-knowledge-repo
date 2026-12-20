@@ -104,7 +104,7 @@ Notes: all four criteria hold for the claims. C5.1 and C5.2 judged from the pass
 Not checked: who authored the commit with the last rewording.
 ```
 
-Leftovers: Both findings are carried by `p1-26-colour-gst-and-back-matter`.
+Leftovers: Both findings are carried by `p1-27-colour-gst-and-back-matter`.
 - Round 2: pending
 
 ## Handoff log

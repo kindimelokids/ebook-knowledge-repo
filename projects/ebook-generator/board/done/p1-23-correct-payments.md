@@ -108,7 +108,7 @@ Notes: all four criteria hold. Every cited page fetched apart from the Internati
 Not checked: who authored the commit with the last rewording; which pages the verifiers opened.
 ```
 
-Leftovers: The finding is carried by `p1-26-colour-gst-and-back-matter`.
+Leftovers: The finding is carried by `p1-27-colour-gst-and-back-matter`.
 - Round 2: pending
 
 ## Handoff log
