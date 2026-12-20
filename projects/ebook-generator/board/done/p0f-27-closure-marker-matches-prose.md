@@ -3,7 +3,7 @@ id: p0f-27-closure-marker-matches-prose
 title: Stop release.sh accepting a closure marker that is only mentioned in prose
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -92,3 +92,4 @@ Medium and Low findings are carried by `p0f-31-verdict-reading-edge-cases`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. `split.sh` reads the verdict the same way. A PASS followed by a FAIL no longer closes a card. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
