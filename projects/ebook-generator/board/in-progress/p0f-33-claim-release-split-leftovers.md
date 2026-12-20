@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers
 title: Small leftovers in claim.sh, release.sh and split.sh
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -94,3 +94,4 @@ Findings 4 and 5 are carried by `p0f-36-fences-counts-and-severity`. Finding 3 h
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing findings 1 and 2
