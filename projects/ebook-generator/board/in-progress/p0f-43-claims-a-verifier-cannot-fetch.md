@@ -3,7 +3,7 @@ id: p0f-43-claims-a-verifier-cannot-fetch
 title: Claims a verifier cannot fetch, and who runs the pass
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -96,3 +96,4 @@ Notes: AC4 and AC5 hold, AC1 does not, AC2 and AC3 in part. All 22 claims looked
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
