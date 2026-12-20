@@ -15,32 +15,41 @@
 
 ## State right now
 
-**Phase 0 is closed; the last six of its follow-ups are in review. Phase 1 (research) is
-written and corrected: six files in `research/`, each reviewed by independent agents.** Of the
-factory cards only `p0f-26` is open; it waits for a decision of the owner. No app code exists yet.
+**Phase 0 and all its follow-up cards but two are closed. Phase 1 (research) is written and
+corrected: six files in `research/`, each reviewed by independent agents.** Open on the
+factory: `p0f-26` waits for a decision of the owner, and `p0f-46` holds nine rare leftovers in the
+board scripts that nothing waits for. Nothing is in review or in progress. No app code exists yet.
 
 The research is **sourced but not yet verified**. `p1-07` checks every claim against its
-source, and specs may cite only verified claims.
+source. After that its log, not the research file, says what a spec may cite.
 
 ## Next action
 
-1. **The review queue first.** The six cards in `review/` need their round 1, each by the
-   reviewer named on the card, in an agent that has not seen it. Then close or fix them. Only the checkout that claimed them can move them: see `claimed_by`.
-2. `p1-07`: one `research-verifier` agent per cluster. Its AC3 says the session that wrote a
-   claim may not verify it, so **run it from a fresh session** in a checkout of its own. The
-   session `s-Prashants-MacBook-Pro-312bee73` wrote all six files.
-3. `p1-08`: the research index. Then Phase 2, the spec.
-4. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+1. `p1-07`: one `research-verifier` agent per cluster. Its AC3 says the session that wrote a
+   claim may not verify it, so **run it from a fresh session**, in a checkout of its own. The
+   session `s-Prashants-MacBook-Pro-312bee73` wrote all six files; that is the checkout
+   `~/projects/ebook/knowledge-repo` (the id stands in its `.git/factory-session`). The card
+   lists the claims that need more than a URL, and the pages that need a real browser.
+2. `p1-08`: the research index. Then Phase 2, the spec.
+3. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+   changes files in this repo.
+
+If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
+checkout with that id can move it. If nobody works there any more and the claim is older than
+24 hours, [claim-protocol.md](../../../factory/standards/claim-protocol.md#stale-claims) says how
+to break it. A card leaves `review/` only with a verdict under its round line, or with
+`--ungraded -m "why"`.
 
 ## Board snapshot
 
 | Column | Cards |
 |---|---|
-| todo | `p1-07`, `p1-08` · `p0f-26` (waits for the owner) |
+| todo | `p1-07`, `p1-08` · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
-| review | `p0f-33….f1`, `p0f-33….f2`, `p0f-36` to `p0f-39` (all round 1) |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-01` to `p0f-35` without `p0f-26` and `p0f-33`, `p1-01` to `p1-06`, `p1-09` to `p1-17` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-06`, `p1-09` to `p1-17` (all PASS) |
 
 ## Done so far
 
@@ -50,7 +59,7 @@ source, and specs may cite only verified claims.
 | 0 | App-repo wiring: router, `permissions.additionalDirectories`, agents symlink | `../ebook-app` | built |
 | 0 | Board + 8 Phase 1 cards | `board/` | built |
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
-| 0 | 40 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | reviewed 2026-12-20; six still in review |
+| 0 | 46 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | all closed 2026-12-20, each by an independent review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed and corrected; **not verified** (`p1-07`) |
 
@@ -68,6 +77,8 @@ source, and specs may cite only verified claims.
 | 2026-12-19 | A card cannot enter `review/` without a completed **pre-flight** against the reviewer's own checklist | There are only two rounds; none should be spent on what the grading criteria would have caught | `review-loop.md#pre-flight`, `release.sh` |
 | 2026-12-20 | **Each checkout has its own directory of worktrees**, `ebook-app-wt/<checkout>/` | Inside a worktree, `../knowledge-repo` must lead to the checkout of the session that works there | `claim-protocol.md` §Worktree rule, `p0f-30` |
 | 2026-12-20 | One verdict counts per review round: the first after its `- Round N:` line | A review that quotes another card could close the card it failed | `review-loop.md#the-verdict`, `p0f-31` |
+| 2026-12-20 | A round is graded or ungraded, never guessed: no card leaves `review/` without a verdict under its round line or `--ungraded -m`. A verdict that comes after that is input for the next round, not a round | The scripts took a missing or misplaced verdict for "not graded", which allowed a third round | `review-loop.md#the-loop`, `p0f-33` and its two fix cards |
+| 2026-12-20 | A calculation is judged by its results, each no safer than the weakest number it rests on | An estimate from our own sample text could have reached the spec as a confirmed cost | the research skill §Claims without a page, `p0f-43`, `p0f-45` |
 
 ## Open risks / blocked
 
@@ -89,7 +100,7 @@ of them is settled.
 - **Reviewers read web pages as extracts, not whole pages.** Razorpay's price page also serves
   them a different text version. The fees that only a browser shows (`payments-india` C2.1, C2.4)
   rest on the author's reading. So does the end of the AppSumo reply behind `competitors` C4.5,
-  which is cut off at "Read more". `p1-07` should check both in a real browser.
+  which is cut off at "Read more". `p1-07` lists both among the pages to open in a real browser.
 - **One source now refuses automated requests:** `open.maricopa.edu`, the only source for
   `book-design` C5.1 and C5.2 (order of front and back matter). Open it in a browser during
   `p1-07`, or find a second source.
