@@ -3,7 +3,7 @@ id: p1-15-correction-leftovers
 title: Close the small points left by the reviews of the correction cards
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -123,3 +123,4 @@ Both findings are in `p1-16-prince-filters-and-a5-words`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 10 criteria. All links returned 200 except open.maricopa.edu (`book-design` C5.1, C5.2, not changed here), which now refuses automated requests. Next: independent review by `reviewer-research`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 10 criteria closed; ready for round 1
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
