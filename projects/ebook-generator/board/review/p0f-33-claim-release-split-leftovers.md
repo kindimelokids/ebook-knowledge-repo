@@ -3,7 +3,7 @@ id: p0f-33-claim-release-split-leftovers
 title: Small leftovers in claim.sh, release.sh and split.sh
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T10:30:31+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-33 — Small leftovers in claim.sh, release.sh and split.sh
@@ -77,3 +78,4 @@ Six places where a script does the wrong thing in a less common case, or prints 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
