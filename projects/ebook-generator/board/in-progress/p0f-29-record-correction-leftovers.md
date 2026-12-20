@@ -3,15 +3,15 @@ id: p0f-29-record-correction-leftovers
 title: Date the last stale records, and describe the gate check exactly
 phase: 0
 agent: janitor
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-02.f1 round 1, 2026-12-20 (findings 1 to 5)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:48:59+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -67,3 +67,4 @@ check is described as doing more than it does.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p0h-02.f1.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
