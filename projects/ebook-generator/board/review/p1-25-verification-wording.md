@@ -3,7 +3,7 @@ id: p1-25-verification-wording
 title: Say exactly what is open and how far a verdict reaches
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-24-verification-leftovers]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-2bf63931
 claimed_at: 2026-12-21T00:31:30+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-25-verification-wording — Say exactly what is open and how far a verdict reaches
@@ -93,3 +95,4 @@ Source: review of p1-24-verification-leftovers round 1.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-24`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: three reworded claims checked by fresh verifiers, all four criteria done. Next: independent review.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). three reworded claims checked; rule for unstated parts; counts 236/52/0/20
