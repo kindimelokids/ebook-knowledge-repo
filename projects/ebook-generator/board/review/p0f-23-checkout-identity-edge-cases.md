@@ -3,7 +3,7 @@ id: p0f-23-checkout-identity-edge-cases
 title: Make the copied-checkout check match what it claims to detect
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:40:53+0530
 branch: card/p0f-23-checkout-identity-edge-cases
+review_round: 1
 ---
 
 # p0f-23-checkout-identity-edge-cases — Make the copied-checkout check match what it claims to detect
@@ -83,3 +84,4 @@ the identity file is damaged and to delete it, when no file exists.
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. A moved checkout is still refused. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
