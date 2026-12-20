@@ -67,7 +67,20 @@ What the round 2 review of `p0f-33` left over.
 | 4 | `review-loop.md#the-loop` names one rule for every column; `claim-protocol.md` points there | Read |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | lib.sh:318-322; release.sh:152 | Finding 1 of `p0f-33….f1`, one fix for both: a round is given back because its FAIL is in a form the scripts do not read | As there. The checks try three forms, never on a card that already has a BLOCKED for the round |
+| 2 | Low | release.sh:154-160, 188-192 | The command printed for `blocked/` lacks `--external`, and a reason with "review" in it is refused | The advice does not work as printed |
+| 3 | Low | claim.sh:36; claim-protocol.md, exit code 1 | The table does not name a list that cannot be read on another card in flight | Exit 1 is not found in the table |
+
+Notes: AC2, AC3 and AC4 hold; 22 spellings of the field tried. AC1 does not, by finding 1.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log

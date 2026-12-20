@@ -42,7 +42,19 @@ Paste the reviewer's row and its concrete failure from `p0f-33-claim-release-spl
 ## Reproduction
 
 ```sh
-# in a sandbox clone, on a card with "- Round 1: pending"
+# in a sandbox clone, on a card with "- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | lib.sh:318-322; release.sh:152 | After a BLOCKED the same round number has two "Round N" lines. If the new one is not in the exact form, the older line is used and its old BLOCKED is taken for this round's verdict: a graded round is given back, exit 0, no warning. Regression | FAIL in round 1; BLOCKED in round 2; to review again; replace the new "Round 2" line by a bold one with the FAIL block below it; `release in-progress` exits 0 with round 1. Then round 2 again: FAIL, FAIL, PASS on one card |
+| 2 | Medium | lib.sh:321; release.sh:120, 150; split.sh:32 | If the round has no readable line at all, the last verdict of an earlier round is reported as this round's | Round 1 FAIL, then "- **Round 2:** PASS": `split.sh` splits a card that passed |
+
+Notes: run at 5b4ec63: 357, 67 and 0 unexpected. AC1 and AC3 hold. AC2 does not: finding 1 is the class it names. The same happens with "* Round 1:", "- Round 1 :", a heading, or the line inside the fence.
+```
+
 release.sh X review;  write "VERDICT: BLOCKED" under "- Round 1:", commit
 release.sh X in-progress;  release.sh X review
 replace the block by "VERDICT: FAIL" (or paste it below), commit

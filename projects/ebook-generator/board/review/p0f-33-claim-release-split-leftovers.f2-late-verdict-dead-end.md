@@ -92,7 +92,22 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | 3 | 13 checks | As for `.f1` |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-33-claim-release-split-leftovers`
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | release.sh:164-171, 143-146; split.sh:28 | A late FAIL that arrives after the next round was graded leaves the card in `in-progress/` with no way to close; the advice is refused when followed. Regression | `--ungraded`; round 1 again, FAIL; then the first reviewer's FAIL replaces the old BLOCKED: `release review` says to split, `split.sh` says the card is not in `review/` |
+| 2 | Medium | split.sh:32 | Wants the last verdict in the file to be a FAIL, but lines of a repeated round 1 stand below the template's "Round 2" line | Round 1 given back twice, then a late FAIL: told to split, and the split is refused |
+| 3 | Medium | lib.sh:305-312 | Following the advice to write one true verdict as plain text gives a graded round back | Late FAIL and a new FAIL: a third graded round becomes possible |
+| 4 | Medium | lib.sh:268; release.sh:166-170 | Evidence in a section without round lines counts as a spent round | The first review starts as round 2 |
+| 5 | Low | review-loop.md#the-loop | Does not say that a late FAIL counts if it replaces the BLOCKED and is text below it | No effect and no message |
+
+Notes: AC1 and AC3 hold; AC2 does not, finding 1 is the same dead end one step later. 11 checks, not 13.
+```
+
 - Round 2: pending — fresh
 
 ## Handoff log
