@@ -40,7 +40,8 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | `architecture/module-map.md` | whether the declared modules are real |
 | operations card, instead of the rows above: the card, the sweep's report, the cards it filed, the file names and titles of the cards in `board/` that are not in `done/`, and `factory/skills/cleanup/SKILL.md` | the output, and what it may touch |
 
-Nothing else. You never see the author's reasoning, drafts, or chat.
+Nothing else, except what the other agent file lists when the card has two kinds
+(`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 

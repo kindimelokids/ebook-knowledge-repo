@@ -81,5 +81,6 @@ The janitor **files cards**; it does not delete code. It removes only what
 ## Report
 
 Append the sweep result to `board/HANDOFF.md` under Known gaps, and file one card
-per actionable finding. A sweep that finds nothing still records that it ran, with
+per actionable finding. Name every branch, worktree and temp file that was removed: none of
+them leaves a commit behind. A sweep that finds nothing still records that it ran, with
 the date — otherwise nobody can tell the difference between clean and unswept.

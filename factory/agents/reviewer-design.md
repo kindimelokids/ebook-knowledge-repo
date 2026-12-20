@@ -38,7 +38,8 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | `specs/SPEC.md` §flows + the feature files | every required user action |
 | the card | how many directions, which screens |
 
-Nothing else. You never see the author's reasoning, drafts, or chat.
+Nothing else, except what the other agent file lists when the card has two kinds
+(`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 

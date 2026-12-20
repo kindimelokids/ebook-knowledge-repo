@@ -32,10 +32,10 @@ What the review of `p0f-37` left over. The second criterion should be met before
 
 ## Acceptance criteria
 
-- [ ] AC1 — A card with any part that can be run, not only a factory script, names a reviewer with a shell, and the pre-flight line names every checklist that was walked.
-- [ ] AC2 — Every item in the checklists of `reviewer-research`, `reviewer-spec`, `reviewer-code` (document part) and `reviewer-architecture` can be checked with the files in its load list.
-- [ ] AC3 — `board/INDEX.md` says what a card needs to leave `review/`, and the cleanup skill asks for the names of what was removed.
-- [ ] AC4 — The kind table on `p0f-18` is right for `p0f-01`, `06`, `23` and `30`.
+- [x] AC1 — A card with any part that can be run, not only a factory script, names a reviewer with a shell, and the pre-flight line names every checklist that was walked.
+- [x] AC2 — Every item in the checklists of `reviewer-research`, `reviewer-spec`, `reviewer-code` (document part) and `reviewer-architecture` can be checked with the files in its load list.
+- [x] AC3 — `board/INDEX.md` says what a card needs to leave `review/`, and the cleanup skill asks for the names of what was removed.
+- [x] AC4 — The kind table on `p0f-18` is right for `p0f-01`, `06`, `23` and `30`.
 
 ## Files to load
 
@@ -53,9 +53,18 @@ What the review of `p0f-37` left over. The second criterion should be met before
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | The rule covers everything that can be run. The pre-flight line names every checklist walked and the reviewer reports one that is missing; `task-card.md` asks for both | Read `definition-of-done.md` with the six agent files: each allows the second list for a card of two kinds |
+| 2 | `reviewer-research`: the domain files and cards, the board titles, KICKOFF §9. `reviewer-spec`: KICKOFF §3, the gate, `index-first.md`. `reviewer-code`: every file that cites the document. `reviewer-architecture`: the other ADRs and the fixture | Walked each checklist item by item against its list |
+| 3 | Both say so; the board index also names BLOCKED | Compared with `review-loop.md#the-loop` and `release.sh`; the gate in `definition-of-done.md` |
+| 4 | Four cards moved to "Both", dated | The change tables of those four cards, and of the other eight script cards: `p0f-15` points to a line in `claim-protocol.md`, the rest name no document |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -65,3 +74,4 @@ What the review of `p0f-37` left over. The second criterion should be met before
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.

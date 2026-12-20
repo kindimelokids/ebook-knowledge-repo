@@ -61,7 +61,7 @@ they could not before. Not how.>
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-<kind>.md`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-<kind>.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
 
 `release.sh <id> review` refuses without this. A review round is expensive and
 there are only two — see `standards/review-loop.md#pre-flight`.

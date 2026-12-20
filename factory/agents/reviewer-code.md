@@ -39,10 +39,11 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the feature file | states and edge cases |
 | `architecture/module-map.md` + the card's ADRs | declared boundaries |
 | end-to-end card: the evidence it committed and the bug cards it filed | the output |
-| a card that also delivers documents: those files, and the document checklist in `reviewer-spec.md` | you grade both parts |
+| a card that also delivers documents: those files, every file that cites them, and the document checklist and document-card row in `reviewer-spec.md` | you grade both parts |
 | factory script card: the whole script, its tests, and every document that describes it | the output |
 
-Nothing else. You never see the author's reasoning, drafts, or chat.
+Nothing else, except what the other agent file lists when the card has two kinds
+(`standards/definition-of-done.md` §Which gate applies). You never see the author's reasoning, drafts, or chat.
 
 ## Checklist
 

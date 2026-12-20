@@ -19,7 +19,7 @@
 | Column | Means | Entered by |
 |---|---|---|
 | `todo/` | Available. Dependencies may still be unmet — `claim.sh` checks. | planner, orchestrator, `release.sh ... todo` |
-| `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh`, or `release.sh ... in-progress` after a round-1 FAIL |
+| `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh`, or `release.sh ... in-progress` after a round-1 FAIL or a BLOCKED |
 | `review/` | Author work complete, awaiting an independent reviewer. | `release.sh ... review` |
 | `blocked/` | **An external dependency only** — never a review outcome. | `release.sh ... blocked --external -m "reason"` |
 | `done/` | Review PASS, **or** a recorded split / accepted limitation. Definition of done met; cleanup follows at once ([closing order](../../../factory/standards/definition-of-done.md#closing-order)). | `release.sh ... done`, from `review/` only |
@@ -36,6 +36,7 @@ todo -> in-progress -> review -> done
   +-- blocked        EXTERNAL dependency only; resolved: release.sh <id> todo -m "..."
 
   in-progress | review -> todo      abandoned cleanly; claim dropped
+  review -> in-progress             also after BLOCKED: the round is given back
 ```
 
 **No review outcome reaches `blocked/`.** A Critical/High surviving round 2 becomes
@@ -50,7 +51,9 @@ demands `--external` to enter it.
   They enforce the order of operations that makes the claim safe.
 - `claim.sh` refuses a card whose `depends_on` ids are not all in `done/`, and one whose
   `modules` are held by a card in `in-progress/` or `review/`.
-- `release.sh` counts review rounds on the card (`review_round`) and refuses a third.
+- `release.sh` counts review rounds on the card (`review_round`) and refuses a third. A card
+  leaves `review/`, for any column, only with a verdict for its round or with
+  `--ungraded -m "why"` if nobody graded it ([review-loop.md](../../../factory/standards/review-loop.md#the-loop)).
 - `release.sh ... done` refuses any card that is not in `review/` carrying either a
   recorded `VERDICT: PASS`, a `round 2 outcome: SPLIT`, or a
   `round 2 outcome: ACCEPTED LIMITATION`. There is no path from `in-progress/`
