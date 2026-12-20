@@ -3,7 +3,7 @@ id: p0f-35-records-and-descriptions-leftovers
 title: Records and descriptions that are incomplete or out of date
 phase: 0
 agent: janitor
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -95,3 +95,4 @@ Finding 2 is carried by `p0f-36-fences-counts-and-severity`, the others by `p0f-
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
