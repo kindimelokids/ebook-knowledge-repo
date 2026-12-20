@@ -3,7 +3,7 @@ id: p1-24-verification-leftovers
 title: Put right four leftovers in the verification files
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-2bf63931
 claimed_at: 2026-12-21T00:21:35+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-24-verification-leftovers — Put right four leftovers in the verification files
@@ -94,3 +96,4 @@ says how it was run. So the counts moved by more than AC1 says: from 219/69/0/20
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-07`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: all four criteria closed; 25 corrected claims checked again by 18 fresh verifiers, two findings still open (`competitors` C5.2, `payments-india` C7.4). Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). four criteria closed, 25 corrected claims checked again; ready for round 1
