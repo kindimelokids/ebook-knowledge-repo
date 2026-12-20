@@ -3,7 +3,7 @@ id: p0f-15-review-release-artifact-check
 title: Check the artifact is committed before a card can enter review/
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -91,3 +91,4 @@ Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers` (f
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The undo of a lost claim now keeps edits in progress (`--keep`, was `--hard`). Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
