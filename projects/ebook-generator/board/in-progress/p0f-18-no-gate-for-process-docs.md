@@ -3,16 +3,16 @@ id: p0f-18-no-gate-for-process-docs
 title: Add a definition-of-done gate for factory and process documents
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-02 round 1, 2026-12-19 (finding 9)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:48:12+0530
+branch: 
 ---
 
 # p0f-18 — Add a definition-of-done gate for factory and process documents
@@ -83,3 +83,4 @@ none, and the done-clause is unevaluable for that whole class of card.
 
 - 2026-12-19 sess-p0h02: filed from round 1 of `p0h-02`. Medium findings are never
   fixed inside the review loop (standards/review-loop.md).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
