@@ -3,16 +3,16 @@ id: p0f-25-recovery-command-always-runnable
 title: Make the recovery command release.sh prints always runnable
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-01-stable-session-identity round 1, 2026-12-19 (findings 4 and 5)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:41:02+0530
+branch: card/p0f-25-recovery-command-always-runnable
 ---
 
 # p0f-25-recovery-command-always-runnable — Make the recovery command release.sh prints always runnable
@@ -68,3 +68,4 @@ that command and the card waits out the 24h stale limit. An empty `claimed_by` p
 ## Handoff log
 
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
