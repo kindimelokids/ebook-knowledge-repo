@@ -31,6 +31,9 @@ while [ $# -gt 0 ]; do
     *) die "unknown argument: $1" ;;
   esac
 done
+# An owner needs no force, and force has checks that an owner would skip.
+[ -z "$CLAIMED_AS" ] || [ "$FORCE_STALE" -eq 0 ] || die "--claimed-as and --force-stale exclude each other: the first is for your own
+  card under its earlier name, the second breaks somebody else's old claim"
 case "$DEST" in todo|in-progress|review|blocked|done) ;; *) die "destination must be todo|in-progress|review|blocked|done" ;; esac
 
 SESSION="$(session_id)"
@@ -69,9 +72,9 @@ if [ "$col" != "blocked" ] && [ "$owner" != "${CLAIMED_AS:-$SESSION}" ]; then
     [ "$EXTERNAL" -ne 1 ] || rest="$rest --external"
     [ -z "$NOTE" ] || rest="$rest -m $(shquote "$NOTE")"
     if valid_session_id "$owner"; then
-      again="FACTORY_SESSION=$(shquote "$owner") factory/scripts/release.sh $rest"
+      again="FACTORY_SESSION=$(shquote "$owner") $(shquote "$LIB_DIR/release.sh") $rest"
     else
-      again="factory/scripts/release.sh $rest --claimed-as $(shquote "$owner")"
+      again="$(shquote "$LIB_DIR/release.sh") $rest --claimed-as $(shquote "$owner")"
     fi
     die "card '$ID' is claimed by '$owner', not you (${CLAIMED_AS:-$SESSION}).
   Never release another session's card. If its session is gone, use --force-stale,
@@ -94,6 +97,8 @@ if [ "$col" != "blocked" ] && [ "$owner" != "${CLAIMED_AS:-$SESSION}" ]; then
   [ -n "$NOTE" ] || die "--force-stale requires a reason: -m 'why this claim is being broken'"
 fi
 
+[ "$col" != "review" ] || require_countable_verdicts "$src"
+
 # done/ is reached by passing review, or by a recorded split / accepted
 # limitation — both of which are closures, not failures left hanging.
 if [ "$DEST" = "done" ]; then
@@ -101,7 +106,8 @@ if [ "$DEST" = "done" ]; then
   closing="$(last_verdict "$src")"
   card_closure "$src" >/dev/null || die "card '$ID' has no closing record. The last verdict on it: ${closing:-none}.
   If the review passed, paste the reviewer's verdict block into the card's
-  '## Review' section, with this on a line of its own:
+  '## Review' section, under its '- Round N:' line, so that the first verdict there is
+  this, with nothing else on that line:
 VERDICT: PASS
   If round 2 failed, run:
     factory/scripts/split.sh $ID <slug-per-surviving-finding>
@@ -122,9 +128,7 @@ no_third_round="card '$ID' has used both review rounds, and there is no third.
   See factory/standards/review-loop.md#the-split"
 if [ "$col" = "review" ] && [ "$DEST" != "done" ]; then
   graded="$(graded_rounds "$src")"
-  if [ "$graded" -lt "$rounds" ]; then
-    if [ "$DEST" != "in-progress" ] || [ "$(last_verdict "$src")" = "BLOCKED" ]; then rounds="$graded"; fi
-  fi
+  [ "$graded" -ge "$rounds" ] || rounds="$graded"
   [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round"
 fi
 if [ "$col" = "in-progress" ] && [ "$DEST" = "review" ]; then

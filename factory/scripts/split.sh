@@ -26,6 +26,7 @@ loc="$(card_path "$ID" || true)"
 [ -n "$loc" ] || die "no card '$ID' on the board"
 col="${loc%%:*}"; src="${loc#*:}"
 [ "$col" = "review" ] || die "card '$ID' is in $col/; a split happens from review/ after a round-2 FAIL"
+require_countable_verdicts "$src"
 [ "$(last_verdict "$src")" = "FAIL" ] || die "the last verdict on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
   block pasted into the card's '## Review' section (standards/review-loop.md#the-verdict)"
 
@@ -36,6 +37,8 @@ child_depth=$(( depth + 1 ))
 phase="$(fm_get "$src" phase)";  [ -n "$phase" ] || phase=0
 repo="$(fm_get "$src" repo)";    [ -n "$repo" ] || repo=knowledge-repo
 agent="$(fm_get "$src" agent)";  [ -n "$agent" ] || agent=implementer
+# The defect is in what the parent changed, so the new card holds the same modules.
+modules="$(fm_list "$src" modules | tr -s ' \n' '  ' | sed -e 's/^ *//' -e 's/ *$//' -e 's/  */, /g')"
 # "|| true": a card that names no reviewer must reach the default below, not end
 # the script without a word.
 reviewer="$(grep -m1 'Reviewer agent:' "$src" | sed -e 's/.*`\(.*\)`.*/\1/' || true)"
@@ -46,12 +49,14 @@ next_steps() { # next_steps <note> <extra step or ""> <new card paths...>
   local note="$1" extra="$2" p i=1; shift 2
   say ""
   say "next, in this order:"
-  say "  1. fill in every <...> in the new card(s), with the finding word for word:"
+  say "  1. fill in every <...> in the new card(s) but the Pre-flight line, which is for whoever"
+  say "     takes the card. The finding goes in word for word:"
   for p in "$@"; do say "       ${p#$KR_ROOT/}"; done
   [ -z "$extra" ] || { i=$((i+1)); say "  $i. $extra"; }
-  say "  $((i+1)). file any Medium/Low findings as cards in todo/, then commit and push"
-  say "  $((i+2)). factory/scripts/release.sh $ID done -m '$note'"
-  say "The rest of definition-of-done.md applies to this card as to any other."
+  say "  $((i+1)). file any Medium/Low findings as cards in todo/"
+  say "  $((i+2)). finish this card by factory/standards/definition-of-done.md: untick what the"
+  say "     finding breaks, with the new card's id beside it. Then commit and push"
+  say "  $((i+3)). factory/scripts/release.sh $ID done -m '$note'"
 }
 new_cards=()
 
@@ -72,10 +77,10 @@ title: Accepted limitation — $slug
 phase: $phase
 agent: $agent
 status: todo
-modules: []
+modules: [$modules]
 depends_on: []
 repo: $repo
-severity: accepted
+severity: <Critical | High, as the reviewer graded it>
 parent: $ID
 source: review of $ID round 2, $(today) — accepted at the decomposition limit
 created: $(today)
@@ -97,10 +102,13 @@ branch:
 ## What was accepted
 
 A Critical/High finding on \`$ID\` survived three bounded review loops on
-progressively narrower cards. Paste the finding verbatim here, with its
-reproduction, from \`$ID\`'s round-2 verdict.
+progressively narrower cards. From \`$ID\`'s round-2 verdict:
 
 > <finding, verbatim>
+
+\`\`\`sh
+<the exact command or steps that show the defect>
+\`\`\`
 
 ## Why it was accepted
 
@@ -108,7 +116,8 @@ Decomposition reached depth $MAX_DEPTH. Further splitting was judged not to help
 Work proceeded deliberately with this defect known and recorded — it was not
 dismissed, and it keeps its original severity.
 
-State here: what it costs to live with, and what would change the decision.
+- Cost of living with it: <what it costs, and whom>
+- What would change the decision: <what would change it>
 
 ## Acceptance criteria
 
@@ -168,7 +177,7 @@ title: Fix surviving finding — $slug
 phase: $phase
 agent: $agent
 status: todo
-modules: []
+modules: [$modules]
 depends_on: []
 repo: $repo
 severity: High

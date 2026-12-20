@@ -105,21 +105,21 @@ check "23 AC3 ... and calls nothing damaged"        silent "damaged"
 check "23 AC3 ... and leaves no temp file"          equal "$(ls "$TMP/nolink/.git" | grep -c factory-session)" 0
 
 # --- p0f-25: the printed recovery command runs as printed ---------------------
-# Runs the last printed release command in the checkout it was printed in.
+# Runs the last printed release command, from a directory that is no checkout at all.
 follow_advice() {
   local cmd; cmd="$(grep -E 'factory/scripts/release\.sh' "$TMP/out" | tail -1)"
-  [ -n "$cmd" ] && (cd "$1" && eval "$cmd") >"$TMP/out2" 2>&1
+  [ -n "$cmd" ] && (cd "$TMP" && eval "$cmd") >"$TMP/out2" 2>&1
 }
 git -C "$A" pull -q --rebase
 check "25 AC1 a name with a space is refused first" refused "$A" release spaced todo
-check "25 AC1 ... its printed command works"        follow_advice "$A"
+check "25 AC1 ... its printed command works"        follow_advice
 check "25 AC1 ... and the card is released"         in_col "$A" todo spaced
 check "25 AC1 a name with a quote is refused first" refused "$A" release quoted todo -m "it's late"
-check "25 AC1 ... its printed command works"        follow_advice "$A"
+check "25 AC1 ... its printed command works"        follow_advice
 check "25 AC3 ... and kept the note"                grep -qF "it's late" "$A/$BOARD_REL/todo/quoted.md"
 check "25 a wrong name releases nothing"            refused "$A" release external todo --claimed-as someone
 check "25 AC3 a blocked release is refused first"   refused "$A" release external blocked --external -m "waiting on keys"
-check "25 AC3 ... its printed command works"        follow_advice "$A"
+check "25 AC3 ... its printed command works"        follow_advice
 check "25 AC3 ... and the card is in blocked/"      in_col "$A" blocked external
 check "25 AC2 a card nobody holds is refused"       refused "$A" release unowned todo
 check "25 AC2 ... without suggesting an empty name" silent "FACTORY_SESSION=''"

@@ -24,7 +24,7 @@ title: <the finding, as the thing to fix>
 phase: <parent's phase>
 agent: <agent>
 status: todo
-modules: []
+modules: <the parent's>
 depends_on: []
 repo: <parent's repo>
 severity: <Critical | High>

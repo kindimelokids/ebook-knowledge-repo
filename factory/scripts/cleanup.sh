@@ -88,7 +88,7 @@ if [ -z "$ONLY_CARD" ]; then
 fi
 [ "$n" -eq 0 ] && say "  none"
 # Records of worktrees whose directory is already gone.
-gone="$(app_git worktree prune --dry-run --verbose 2>&1 || true)"
+gone="$(LC_ALL=C app_git worktree prune --dry-run --verbose 2>&1 | grep '^Removing ' || true)"
 if [ "$APPLY" -eq 1 ]; then app_git worktree prune 2>/dev/null || true
 elif [ -n "$gone" ]; then
   say "  git still lists worktrees that are gone -> --apply forgets them"
@@ -151,45 +151,63 @@ kr_git status --porcelain --untracked-files=normal | sed 's/^/  KR  /' || true
 
 # 6. index drift -------------------------------------------------------------
 # An INDEX.md must name every document beside it and every directory below it, and
-# a line count it gives must be right: exactly, or within 10% when written ~N.
-say ""
-say "## INDEX.md drift"
+# a number in its Lines column must be right: exactly, or within 10% when written ~N.
+# Not for one card: closing it must not wait for somebody else's index.
 drift=0
 drifted() { say "  drift: $*"; drift=$((drift+1)); }
-while IFS= read -r idx; do
-  d="$(dirname "$idx")"; rel="${idx#$KR_ROOT/}"
-  for f in "$d"/*.md; do
-    [ -e "$f" ] || continue
-    b="$(basename "$f")"
-    [ "$b" = "INDEX.md" ] && continue
-    grep -qF "$b" "$idx" || drifted "$b is not listed in $rel"
+# names <INDEX.md> <name> [suffix]: the whole name, not a part of a longer one
+names() {
+  local esc; esc="$(printf '%s' "$2" | sed 's/[][\.*^$+?(){}|]/\\&/g')"
+  grep -qE "(^|[^A-Za-z0-9_.-])$esc${3:-(\$|[^A-Za-z0-9_-])}" "$1"
+}
+# line_counts <INDEX.md> -> "<count> <document>" for each row of a table that has a
+# Lines column. The first document linked in a row is the one the row is about.
+line_counts() {
+  awk '
+    function cell(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    !/^[ \t]*\|/ { table = 0; next }
+    { row = $0; gsub(/\\\|/, " ", row); n = split(row, c, "|") }
+    !table { table = 1; col = 0; for (i = 2; i < n; i++) if (tolower(cell(c[i])) == "lines") col = i; next }
+    col && cell(c[col]) ~ /^~?[0-9]+$/ && match(row, /\]\([^)#]+\.md/) {
+      print cell(c[col]) " " substr(row, RSTART + 2, RLENGTH - 2) }' "$1"
+}
+if [ -z "$ONLY_CARD" ]; then
+  say ""
+  say "## INDEX.md drift"
+  while IFS= read -r idx; do
+    d="$(dirname "$idx")"; rel="${idx#$KR_ROOT/}"
+    for f in "$d"/*.md; do
+      [ -e "$f" ] || continue
+      b="$(basename "$f")"
+      [ "$b" = "INDEX.md" ] || names "$idx" "$b" || drifted "$b is not listed in $rel"
+    done
+    for f in "$d"/*/; do
+      [ -d "$f" ] || continue
+      b="$(basename "$f")"
+      names "$idx" "$b" / || drifted "$b/ is not listed in $rel"
+    done
+    while read -r claimed b; do
+      [ -f "$d/$b" ] || continue
+      real="$(wc -l < "$d/$b" | tr -d ' ')"
+      case "$claimed" in
+        '~'*) off=$(( real - ${claimed#\~} )); [ $(( (off < 0 ? -off : off) * 10 )) -le "$real" ] && continue ;;
+        *)    [ "$claimed" -eq "$real" ] && continue ;;
+      esac
+      drifted "$b has $real lines, not $claimed, in $rel"
+    done < <(line_counts "$idx")
+  done < <(find "$KR_ROOT/factory" "$KR_ROOT/projects" -name INDEX.md 2>/dev/null)
+  # A project directory that holds any document, at any depth, needs an index.
+  for d in "$KR_ROOT"/projects/*/*/; do
+    [ -d "$d" ] && [ ! -e "$d/INDEX.md" ] || continue
+    [ -n "$(find "$d" -type f ! -name '.*' 2>/dev/null)" ] || continue
+    d="${d%/}"; drifted "${d##*/}/ has documents but no INDEX.md (${d#$KR_ROOT/})"
   done
-  for f in "$d"/*/; do
-    [ -d "$f" ] || continue
-    b="$(basename "$f")"
-    grep -qE "(^|[^A-Za-z0-9_-])$b/" "$idx" || drifted "$b/ is not listed in $rel"
+  # Every setting a script reads is documented in one place.
+  for v in $(grep -ohE 'FACTORY_[A-Z_]+' "$LIB_DIR"/*.sh | sort -u); do
+    grep -qwF "$v" "$KR_ROOT/factory/INDEX.md" || drifted "$v is read by a script but not listed in factory/INDEX.md"
   done
-  # Table rows that end in a line count and link to a document.
-  while read -r b claimed; do
-    [ -f "$d/$b" ] || continue
-    real="$(wc -l < "$d/$b" | tr -d ' ')"
-    case "$claimed" in
-      '~'*) off=$(( real - ${claimed#\~} )); [ $(( (off < 0 ? -off : off) * 10 )) -le "$real" ] && continue ;;
-      *)    [ "$claimed" -eq "$real" ] && continue ;;
-    esac
-    drifted "$b has $real lines, not $claimed, in $rel"
-  done < <(sed -nE 's/^\|.*\]\(([^)#]+\.md)\).*\|[[:space:]]*(~?[0-9]+)[[:space:]]*\|[[:space:]]*$/\1 \2/p' "$idx")
-done < <(find "$KR_ROOT/factory" "$KR_ROOT/projects" -name INDEX.md 2>/dev/null)
-# A project directory that holds documents needs an index of its own.
-for d in "$KR_ROOT"/projects/*/*/; do
-  [ -d "$d" ] && [ ! -e "$d/INDEX.md" ] && ls "$d"*.md >/dev/null 2>&1 || continue
-  d="${d%/}"; drifted "${d##*/}/ has documents but no INDEX.md (${d#$KR_ROOT/})"
-done
-# Every setting a script reads is documented in one place.
-for v in $(grep -ohE 'FACTORY_[A-Z_]+' "$LIB_DIR"/*.sh | sort -u); do
-  grep -qwF "$v" "$KR_ROOT/factory/INDEX.md" || drifted "$v is read by a script but not listed in factory/INDEX.md"
-done
-[ "$drift" -eq 0 ] && say "  none"
+  [ "$drift" -eq 0 ] && say "  none"
+fi
 findings=$((findings+drift))
 
 say ""

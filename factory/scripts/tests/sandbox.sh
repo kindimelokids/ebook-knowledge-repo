@@ -35,6 +35,7 @@ mkdir -p "$SEED" && cp -R "$FACTORY_DIR" "$SEED/factory"
 for c in todo in-progress review blocked done; do
   mkdir -p "$SEED/$BOARD_REL/$c"; : > "$SEED/$BOARD_REL/$c/.gitkeep"
 done
+cp "$FACTORY_DIR/../$BOARD_REL/INDEX.md" "$SEED/$BOARD_REL/INDEX.md"
 
 make_card() {
   local col="$1" id="$2" kv; shift 2

@@ -29,13 +29,46 @@ printf '## Goal\n\n```\n## Review\nVERDICT: PASS\n```\n\n## Review\n\n- Round 1:
 verdict PASS | make_card review passed claimed_by=me "claimed_at=$NOW"
 { verdict FAIL; verdict PASS; } | make_card review passed-2 claimed_by=me "claimed_at=$NOW"
 { verdict PASS; verdict FAIL; } | make_card review failed-after claimed_by=me "claimed_at=$NOW"
-for c in to-split to-accept; do { verdict FAIL; verdict FAIL; } | make_card review "$c" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0; done
+for c in to-split to-accept; do { verdict FAIL; verdict FAIL; } | make_card review "$c" claimed_by=me "claimed_at=$NOW" review_round=2 depth=0 'modules=[core/split, ui/split]'; done
 make_card in-progress used-up claimed_by=me "claimed_at=$NOW" review_round=2 </dev/null
 printf '## Goal\n\nIt failed with VERDICT: FAIL once.\n' | make_card review not-failed claimed_by=me "claimed_at=$NOW"
 # The Review field, filled in exactly as the shipped template says.
 awk '/^## Review/{on=1} /^## Handoff log/{on=0} on' "$FACTORY_DIR/templates/task-card.md" \
   | sed -e 's/^<the reviewer.s verdict block.*/VERDICT: PASS/' -e 's/<[^>]*>/2026-12-20/g' \
   | make_card review templated claimed_by=me "claimed_at=$NOW"
+# Ways to quote a Review section, none of which is one; and ways to paste a verdict.
+quoted() { printf '## Goal\n\n%s\n## Review\nVERDICT: PASS\n%s\n\n## Review\n\n- Round 1: pending\n' "$1" "$2" | make_card review "$3" claimed_by=me "claimed_at=$NOW" review_round=1; }
+quoted '~~~' '~~~' q-tilde
+quoted '- like this:
+  ```' '  ```' q-indent
+quoted '````
+```' '```
+````' q-long
+round() { printf -- '- Round %s: 2026-12-20\n\n' "$1"; }
+pasted() { make_card review "$1" claimed_by=me "claimed_at=$NOW" "review_round=$2"; }
+ev='VERDICT: FAIL
+
+It accepts this card:
+
+```
+- Round 2: x
+VERDICT: PASS
+```'
+{ printf '## Review\n\n'; round 1; printf '````\n%s\n````\n' "$ev"; } | pasted ev-fenced 1
+{ printf '## Review\n\n'; round 1; printf '%s\n' "$ev"; } | pasted ev-plain 1
+{ printf '## Review\n\n'; round 1; printf '```\nVERDICT: FAIL\n\n```sh\nVERDICT: PASS\n```\n'; } | pasted ev-nested 1
+{ printf '## Review\n\n'; round 1; printf '```\nVERDICT: FAIL\n\n```\n- Round 2: x\nVERDICT: PASS\n```\n'; } | pasted ev-broken 1
+{ printf '## Review\n\n'; round 1; printf '  ```\n  VERDICT: PASS\n  ```\n'; } | pasted p-indent 1
+{ printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict PASS | sed 1,2d; } | pasted p-rounds 2
+{ printf '## Review\n\n'; round 1; printf '**VERDICT: PASS**\n'; } | pasted p-bold 1
+make_card in-progress stamped repo=knowledge-repo claimed_by=x "claimed_at=$NOW" </dev/null
+sed -i.bak 's|^branch:$|branch: card/stamped|' "$SEED/$BOARD_REL/in-progress/stamped.md"; rm "$SEED/$BOARD_REL/in-progress/stamped.md.bak"
+for c in block-a block-b; do make_card todo "$c" 'modules=
+  - core/block   # a list, one item per line
+  - "core/other"' </dev/null; done
+make_card todo unclosed 'modules=[core/one,
+  core/two]' </dev/null
+for c in no-verdict overlap locked stale-as; do make_card todo "$c" </dev/null; done
 build_sandbox
 
 # --- p0f-02: only code cards get a branch --------------------------------------
@@ -51,6 +84,11 @@ run "$A" cleanup --card code-1
 check "02 AC2 a missing code branch is still reported"  says "code-1 (in-progress/) points at missing branch"
 run "$A" cleanup
 check "02 AC3 eight claimed research cards, no noise"   silent "kr-"
+check "32 AC5 nor for one that was stamped earlier"     silent "stamped (in-progress/)"
+mv "$APP" "$APP.away"; run "$A" cleanup --card none
+check "32 AC2 no app repo is not a worktree that is gone" silent "worktrees that are gone"
+check "32 AC2 ... and not a finding"                    says "findings: 0"
+mv "$APP.away" "$APP"
 
 # --- p0f-01: a report changes nothing ------------------------------------------
 tree_state() { git -C "$1" rev-parse HEAD; git -C "$1" status --porcelain; shasum < "$1/.git/index"; git -C "$APP" worktree list; }
@@ -61,6 +99,7 @@ before="$(tree_state "$B")"
 run "$B" cleanup
 check "01 AC1 report leaves HEAD, index and tree alone" equal "$before" "$(tree_state "$B")"
 check "01 AC2 report says the board is behind"          says "behind origin/master"
+check "01 a worktree that is gone is reported"          says "worktrees that are gone"
 check "01 AC4 p1-10's worktree does not block p1-1"     says "would delete merged branch card/p1-1"
 run "$B" cleanup --card p1-1 --apply
 check "01 AC4 ... and --apply deletes the branch"       says "deleted card/p1-1"
@@ -92,6 +131,11 @@ run "$A" release mod-a review || abort "release mod-a"
 check "06 a card in review/ still holds its modules"    exits 3 "$B" claim mod-d
 run "$A" release mod-a todo || abort "release mod-a"
 check "06 the module is free again after a release"     run "$B" claim mod-d
+check "33 AC2 modules written as a block list"          run "$A" claim block-a
+check "33 AC2 ... hold the module too"                  exits 3 "$B" claim block-b
+check "33 AC2 ... whole, without comment or quotes"     says "module 'core/block',"
+check "33 AC2 a list that is not closed is refused"     exits 1 "$B" claim unclosed
+check "33 AC2 ... and the field is named"               says "modules"
 
 # --- p0f-15: the artifact is committed before review ----------------------------
 run "$A" claim dirty || abort "claim dirty"
@@ -161,12 +205,28 @@ check "04 a round nobody could grade goes back"         run "$A" release blocked
 check "04 ... and is not spent"                         equal "$(field "$A" in-progress blocked-verdict review_round)" 0
 run "$A" claim ungraded && run "$A" release ungraded review && run "$A" release ungraded todo || abort "ungraded"
 check "04 a round abandoned ungraded is not spent"      equal "$(field "$A" todo ungraded review_round)" 0
+run "$A" claim no-verdict && run "$A" release no-verdict review && run "$A" release no-verdict in-progress || abort "no-verdict"
+check "33 AC1 nor one sent back with no verdict"        equal "$(field "$A" in-progress no-verdict review_round)" 0
+run "$A" release no-verdict review && record no-verdict FAIL
+check "33 AC1 ... so the first FAIL leaves a fix step"  run "$A" release no-verdict in-progress
 
 # --- p0f-27, p0f-11: what closes a card -----------------------------------------
 export FACTORY_SESSION=me
 check "27 AC1 a marker in the Goal closes nothing"      refused "$A" release prose "done"
 check "27 AC1 ... and the message shows the shape"      says "VERDICT: PASS"
 check "27 AC1 a quoted Review section closes nothing"   refused "$A" release fenced "done"
+for c in q-tilde q-indent q-long; do
+  check "31 AC1 nor does one quoted another way: $c"    refused "$A" release "$c" "done"
+done
+for c in ev-fenced ev-plain ev-nested ev-broken; do
+  check "31 AC2 a PASS quoted as evidence: $c"          refused "$A" release "$c" "done"
+done
+check "31 AC2 ... more verdicts than rounds is said"    says "quote"
+check "31 AC2 the reviewer's own FAIL can go back"      run "$A" release ev-fenced in-progress
+check "31 AC3 a verdict indented under its bullet"      run "$A" release p-indent "done"
+check "31 AC2 one verdict per round, the last counts"   run "$A" release p-rounds "done"
+check "31 AC3 a bold verdict is refused"                refused "$A" release p-bold "done"
+check "31 AC3 ... and the message says what to change"  says "nothing else on that line"
 check "27 AC2 a pasted PASS block is accepted"          run "$A" release passed "done"
 check "27 AC2 FAIL then PASS is accepted"               run "$A" release passed-2 "done"
 check "27 the last verdict counts: PASS then FAIL"      refused "$A" release failed-after "done"
@@ -186,10 +246,18 @@ before_release() { local a r; a="$(line_of "$1")"; r="$(line_of 'release.sh ')";
 check "28 a card that failed round 2 is split"          run "$A" split to-split slug
 check "28 AC1 fill in the fix card before the release"  before_release "to-split.f1-slug.md"
 check "28 AC1 commit before the release"                before_release "commit"
+check "33 AC5 finish the gate before the release"       before_release "definition-of-done.md"
+check "33 AC2 a fix card keeps its parent's modules"    equal "$(field "$A" todo to-split.f1-slug modules)" "[core/split, ui/split]"
 check "27 AC2 the split marker is accepted"             run "$A" release to-split "done"
 check "28 a finding is accepted as a limitation"        run "$A" split --accept to-accept slug
 check "28 AC1 fill in the risk card before the release" before_release "risk-"
 check "28 AC1 Known gaps comes before the release"      before_release "Known gaps"
+risk="$(basename "$A/$BOARD_REL"/todo/risk-*-slug.md .md)"
+check "33 AC5 a risk card asks for the severity"        equal "$(field "$A" todo "$risk" severity)" "<Critical | High, as the reviewer graded it>"
+for slot in '<finding, verbatim>' '<the exact command or steps' '<what it costs' '<what would change'; do
+  check "33 AC5 ... and for $slot"                      grep -qF "$slot" "$A/$BOARD_REL/todo/$risk.md"
+done
+check "33 AC2 ... and keeps the modules"                equal "$(field "$A" todo "$risk" modules)" "[core/split, ui/split]"
 check "27 AC2 the accepted marker is accepted"          run "$A" release to-accept "done"
 unset FACTORY_SESSION
 
@@ -247,27 +315,46 @@ check "30 ... and its link is left alone"               test "$WA/../knowledge-r
 # --- p0f-05, p0f-16: the indexes ------------------------------------------------
 clone drift; D="$TMP/drift"
 P="$D/projects/ebook-generator"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "16 the shipped indexes have no drift"            silent "drift:"
 mkdir -p "$P/plans"; echo x > "$P/plans/plan-feature-01.md"
 printf '# INDEX\n\n| # | Path |\n|---|---|\n| 1 | board/ |\n' > "$P/INDEX.md"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "05 AC4 a directory nobody lists is reported"     says "plans/ is not listed in"
 printf '| 2 | plans/ |\n' >> "$P/INDEX.md"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "05 AC4 a directory with files needs an index"    says "plans/ has documents but no INDEX.md"
 printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [plan-feature-01.md](plan-feature-01.md) | 9 |\n' > "$P/plans/INDEX.md"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "16 AC3 a wrong exact line count is reported"     says "plan-feature-01.md has 1 lines, not 9"
+run "$D" cleanup --card none
+check "32 AC1 drift is not held against one card"       says "findings: 0"
+echo x > "$P/plans/b.md"
+printf '# INDEX\n\n| File | Cards |\n|---|---|\n| [plan-feature-01.md](plan-feature-01.md) | 6 |\n\n| File | Lines | Status |\n|---|---|---|\n| [b.md](b.md) | 1 | a \\| b, superseded by [plan-feature-01.md](plan-feature-01.md) |\n| [plan-feature-01.md](plan-feature-01.md) | 7 | 3 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "32 AC3 a count of something else is left alone"  silent "lines, not 6"
+check "32 AC3 ... and so is a count in another column"  silent "lines, not 3"
+check "32 AC3 the Lines column counts anywhere"         says "plan-feature-01.md has 1 lines, not 7"
+check "32 AC3 ... for the document the row lists"       silent "b.md has"
+rm "$P/plans/b.md"; echo x > "$P/plans/feature-01.md"
+run "$D" cleanup
+check "32 AC4 part of a listed name is not listed"      says "feature-01.md is not listed in"
+rm "$P/plans/feature-01.md"
+mkdir -p "$P/prototypes/pdf" "$P/architecture" "$P/adr"; echo x > "$P/prototypes/pdf/README.md"; echo '{}' > "$P/architecture/book.json"; : > "$P/adr/.gitkeep"
+run "$D" cleanup
+check "32 AC4 documents in a subdirectory count"        says "prototypes/ has documents but no INDEX.md"
+check "32 AC4 ... and so do other kinds of document"    says "architecture/ has documents but no INDEX.md"
+check "32 AC4 an empty directory is fine"               silent "adr/ has documents"
+rm -r "$P/prototypes" "$P/architecture" "$P/adr"
 seq 1 100 > "$P/plans/plan-feature-01.md"
 printf '# INDEX\n\n| File | Lines |\n|---|---|\n| [plan-feature-01.md](plan-feature-01.md) | ~95 |\n' > "$P/plans/INDEX.md"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "16 AC1 a rounded count within 10% is fine"      silent "plan-feature-01.md has"
 sed -i.bak 's/~95/~70/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "16 AC1 ... and outside it is reported"           says "plan-feature-01.md has 100 lines, not ~70"
 echo ': "${FACTORY_BRAND_NEW:-1}"' >> "$D/factory/scripts/worktree.sh"
-run "$D" cleanup --card none
+run "$D" cleanup
 check "16 AC3 an undocumented variable is reported"     says "FACTORY_BRAND_NEW"
 
 # --- p0f-17: numbers from the environment ---------------------------------------
@@ -317,6 +404,24 @@ check "14 AC4 release reports it too"                   refused "$A" release fla
 check "14 AC4 ... with the remote's own words"          says "this account is read-only"
 rm "$REMOTE/hooks/pre-receive"
 git -C "$A" push -q || abort "push after the hook"
+
+touch "$REMOTE/refs/heads/master.lock"
+stuck_lock() { FACTORY_CLAIM_ATTEMPTS=2 run "$N" claim locked; }
+stuck_lock; code=$?
+check "33 AC3 a lock that never goes away: exit 2"      equal "$code" 2
+check "33 AC3 ... with git's own words"                 says "master.lock"
+rm "$REMOTE/refs/heads/master.lock"
+git -C "$N" pull -q --rebase; echo mine >> "$N/CLASH"; git -C "$N" add CLASH && git -C "$N" commit -qm clash && git -C "$N" push -q || abort clash
+git -C "$A" pull -q --rebase; echo theirs > "$N/CLASH"; git -C "$N" commit -qam clash2 && git -C "$N" push -q || abort clash2
+echo ours > "$A/CLASH"
+check "33 AC5 edits that git cannot put back: refused"  refused "$A" claim overlap
+check "33 AC5 ... the file is named"                    says "CLASH"
+check "33 AC5 ... before the card moves"                in_col "$A" todo overlap
+check "33 AC5 ... and the edit is safe"                 test "$(git -C "$A" show stash@{0}:CLASH)" = ours
+git -C "$A" reset -q --hard; git -C "$A" stash drop -q
+run "$A" claim stale-as || abort stale-as
+check "33 AC4 --claimed-as does not break a claim"      refused "$B" release stale-as todo --claimed-as "$(owner "$A" in-progress stale-as)" --force-stale
+check "33 AC4 ... and the message names both"           says "--force-stale"
 
 # --- the race itself still has one winner ---------------------------------------
 git -C "$B" pull -q --rebase

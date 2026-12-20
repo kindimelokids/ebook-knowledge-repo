@@ -175,9 +175,27 @@ fm_set() {
     { print }' "$file" > "$tmp"
   mv "$tmp" "$file"
 }
-# depends_on: [a, b] -> "a b"   (fm_get has already removed any inline comment)
+# fm_list <card-file> <key> -> the items of a list, separated by blanks. Reads both
+# "modules: [a, b]" and one "  - a" per line. (fm_get has dropped inline comments.)
 fm_list() {
-  fm_get "$1" "$2" | sed -e 's/^\[//' -e 's/\]$//' -e 's/,/ /g' -e "s/['\"]//g"
+  local v; v="$(fm_get "$1" "$2")"
+  [ -n "$v" ] || v="$(awk -v k="$2" '
+    NR==1 && $0=="---" { inside=1; next }
+    inside && $0=="---" { exit }
+    on && /^[ \t]*-[ \t]/ { sub(/^[ \t]*-[ \t]+/, ""); sub(/[ \t]+#.*$/, ""); print; next }
+    { on = (inside && index($0, k ":") == 1) }' "$1")"
+  printf '%s\n' "$v" | sed -e 's/^\[//' -e 's/\]$//' -e 's/,/ /g' -e "s/['\"]//g"
+}
+# require_lists <card-file>: a list that fm_list would read only in part is refused.
+require_lists() {
+  local k
+  for k in depends_on modules; do
+    case "$(fm_get "$1" "$k")" in
+      '['*']') ;;
+      '['*) die "card '$(basename "$1" .md)': the list in '$k' is not closed on its line.
+  Write it as $k: [a, b], or with one '  - a' per line." ;;
+    esac
+  done
 }
 
 # A card that changes the app repo has a branch and a worktree there. A
@@ -208,17 +226,38 @@ module_holder() {
 
 # --- review record -----------------------------------------------------------
 # card_verdicts <card-file> -> one word per line, in order: PASS, FAIL or BLOCKED
-# for each pasted verdict block, SPLIT or ACCEPTED for split.sh's markers.
-# Only a line of its own inside a "## Review" section counts, so a card that merely
-# talks about a marker does not carry one. Headings inside a code fence are quotes.
+# for each review round, SPLIT or ACCEPTED for split.sh's markers.
+# A verdict counts only on a line of its own (it may be indented) inside a
+# "## Review" section, and only the first after that heading or after each
+# "- Round N:" line: whatever follows it in the same round is the reviewer's text,
+# which may quote another card. Headings and rounds inside a code fence are quotes.
 card_verdicts() {
   awk '
-    { sub(/[ \t\r]+$/, "") }
-    /^```/ { fence = !fence; next }
-    !fence && /^## / { review = /^## Review/ }
-    !fence && /^## Review — round 2 outcome: SPLIT$/ { print "SPLIT" }
-    !fence && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { print "ACCEPTED" }
-    review && /^VERDICT: (PASS|FAIL|BLOCKED)$/ { print $2 }' "$1"
+    # The fence on this line: its character, how many, and whether text follows.
+    function fence_at(line,   c, n) {
+      sub(/^[ \t]+/, "", line); c = substr(line, 1, 1)
+      if (c != "`" && c != "~") return 0
+      for (n = 1; substr(line, n + 1, 1) == c; n++) ;
+      F_char = c; F_rest = substr(line, n + 1)
+      return (n >= 3 && !(c == "`" && index(F_rest, "`"))) ? n : 0
+    }
+    { sub(/[ \t\r]+$/, ""); n = fence_at($0) }
+    n && !open { open = n; char = F_char; next }
+    n && F_char == char && n >= open && F_rest == "" { open = 0; next }
+    !open && /^## / { review = /^## Review/; waiting = review }
+    !open && /^## Review — round 2 outcome: SPLIT$/ { print "SPLIT" }
+    !open && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { print "ACCEPTED" }
+    !open && review && /^[ \t]*- Round [0-9]+:/ { waiting = 1 }
+    review && waiting && /^[ \t]*VERDICT: (PASS|FAIL|BLOCKED)$/ { print $2; waiting = 0 }' "$1"
+}
+# More graded verdicts than rounds means that one of them is a quote, and then
+# nobody can tell which. Cards from before rounds were counted have no number.
+require_countable_verdicts() {
+  local rounds graded; rounds="$(fm_get "$1" review_round)"; graded="$(graded_rounds "$1")"
+  case "$rounds" in ''|*[!0-9]*) return 0 ;; esac
+  [ "$graded" -le "$rounds" ] || die "card '$(basename "$1" .md)' shows $graded verdicts after $rounds review round(s), so one of them is
+  probably a quote. Put each pasted review in a fence longer than any inside it
+  (\`\`\`\`). See factory/standards/review-loop.md#the-verdict"
 }
 last_verdict()  { card_verdicts "$1" | tail -n 1; }
 graded_rounds() { card_verdicts "$1" | awk '/^(PASS|FAIL)$/ { n++ } END { print n+0 }'; }
@@ -257,6 +296,10 @@ kr_sync() {
       # --autostash: claiming or abandoning a card must work with edits in progress.
       kr_git pull --rebase --autostash --quiet origin "$(kr_branch)" \
         || die "rebase conflict on the board; resolve by hand, then retry"
+      # git calls the pull a success even when it could not put the edits back.
+      [ -z "$(kr_git ls-files --unmerged)" ] || die "origin changed files that you are editing, and git could not combine the two:
+$(kr_git diff --name-only --diff-filter=U | sed 's/^/    /')
+  Your version is safe: git stash list. Settle these files, then run this again."
     fi
   else
     warn "no origin remote: running in LOCAL-ONLY mode; claims are not race-safe"
@@ -300,7 +343,11 @@ kr_push() {
 kr_publish() {
   local rc=0
   kr_push || rc=$?
-  if [ "$rc" -eq 1 ]; then kr_sync; rc=0; kr_push || rc=$?; fi
+  if [ "$rc" -eq 1 ]; then
+    ( kr_sync ) || die "$1 is committed in this checkout but not pushed. After settling the above:
+    git -C $(shquote "$KR_ROOT") push"
+    rc=0; kr_push || rc=$?
+  fi
   [ "$rc" -eq 0 ] || die "could not push $1. git said:
 $KR_PUSH_ERR
   It is committed in this checkout but nobody else can see it. Fix the cause, then:

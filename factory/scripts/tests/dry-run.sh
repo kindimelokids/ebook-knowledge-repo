@@ -12,6 +12,7 @@ review | make_card todo dry-01 repo=ebook-app 'modules=[dry/one]'
 review | make_card todo dry-02 repo=ebook-app 'modules=[dry/two]'
 review | make_card todo dry-03 repo=ebook-app 'depends_on=[dry-01]'
 review | make_card todo dry-04 repo=ebook-app 'modules=[dry/two]'
+make_card todo dry-05 </dev/null
 make_card in-progress dry-old claimed_by=sess-gone "claimed_at=$OLD" </dev/null
 make_card in-progress dry-hand claimed_by=sess-gone </dev/null
 build_sandbox
@@ -23,8 +24,8 @@ step() { # step <expected exit> <session> <what> <script> <args...>
   printf '\n[%s] %s\n   $ %s   -> exit %s\n' "$who" "$what" "$*" "$got"; show
   [ "$got" -eq "$want" ] || { printf '   UNEXPECTED: wanted exit %s\n' "$want"; failures=$((failures+1)); }
 }
-record() { # record <card> <verdict>, by A: paste it at the end of the Review section
-  awk -v v="$2" '/^## Handoff log/ { printf "```\nVERDICT: %s\n```\n\n", v } { print }' \
+record() { # record <card> <round> <verdict>, by A: paste it at the end of the Review section
+  awk -v n="$2" -v v="$3" '/^## Handoff log/ { printf "- Round %s: today\n\n```\nVERDICT: %s\n```\n\n", n, v } { print }' \
     "$A/$BOARD_REL/review/$1.md" > "$TMP/card" && cp "$TMP/card" "$A/$BOARD_REL/review/$1.md"
   publish "$A" "verdict $1" || abort "record $1"; }
 
@@ -56,6 +57,12 @@ git -C "$A" pull -q --rebase
 step 1 B "no access to the remote"                    release dry-02 todo
 git -C "$B" remote set-url --push origin "$REMOTE"; git -C "$B" reset -q --hard "$before"
 
+printf '\n== a push that is rejected, and tried again ==\n'
+# The moment before B's claim is pushed, A publishes something else.
+printf '#!/bin/sh\nunset GIT_DIR\nrm -- "$0"\ngit -C "%s" pull -q --rebase && git -C "%s" commit -q --allow-empty -m other && git -C "%s" push -q\n' "$A" "$A" "$A" \
+  > "$B/.git/hooks/pre-push" && chmod +x "$B/.git/hooks/pre-push"
+step 0 B "origin moves while claiming"                claim dry-05
+
 printf '\n== working ==\n'
 step 0 A "a worktree for dry-01"                      worktree create dry-01
 step 0 B "a worktree for dry-02"                      worktree create dry-02
@@ -76,10 +83,10 @@ step 1 A "a column that does not exist"               release dry-01 finished
 printf '\n== the review loop ==\n'
 step 0 A "round 1"                                    release dry-01 review
 step 1 A "done, with no verdict"                      release dry-01 "done"
-record dry-01 FAIL
+record dry-01 1 FAIL
 step 0 A "round 1 failed"                             release dry-01 in-progress
 step 0 A "round 2"                                    release dry-01 review
-record dry-01 PASS
+record dry-01 2 PASS
 git -C "$APP" merge -q card/dry-01
 step 0 A "round 2 passed, branch merged"              release dry-01 "done"
 

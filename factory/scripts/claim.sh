@@ -24,6 +24,7 @@ while :; do
   [ "$col" = "todo" ] || lost "card '$ID' is in $col/, not todo/ — somebody else has it"
 
   # 2. dependencies must all be in done/
+  require_lists "$src"
   for dep in $(fm_list "$src" depends_on); do
     [ -n "$dep" ] || continue
     dcol="$(card_column "$dep" || true)"
@@ -73,7 +74,8 @@ while :; do
   Nothing was claimed. Trying again will not help until this is fixed. git said:
 $KR_PUSH_ERR"
   if [ "$attempt" -ge "$ATTEMPTS" ]; then
-    lost "push rejected $attempt times while claiming '$ID'; the board is busy. Pick a different card or retry later."
+    lost "push rejected $attempt times while claiming '$ID'; the board is busy. Pick a different card or retry later. git said:
+$KR_PUSH_ERR"
   fi
   warn "origin moved while claiming '$ID' (attempt $attempt/$ATTEMPTS); re-checking the board"
 done
