@@ -3,7 +3,7 @@ id: p0f-11-verdict-string-mismatch
 title: Make the card template's Review field satisfy the done gate it is checked against
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:40:06+0530
 branch: card/p0f-11-verdict-string-mismatch
+review_round: 1
 ---
 
 # p0f-11-verdict-string-mismatch — Make the card template's Review field satisfy the done gate it is checked against
@@ -76,3 +77,4 @@ branch: card/p0f-11-verdict-string-mismatch
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. The bug-card template and the `risk-` card had no Review section at all; both have one now. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
