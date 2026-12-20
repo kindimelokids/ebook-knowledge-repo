@@ -84,6 +84,17 @@ VERDICT: FAIL
 | 5 | Low | lib.sh:297-298 | Running a command again before settling the files gives a wrong reason | "rebase conflict on the board", while the conflict is in the author's file |
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1, and 3 with it | Yes, all four shapes: with the new checks on the round 1 scripts, each card got a third round | "No verdict" no longer counts as "not graded". `release.sh` notes on the card how many verdicts it had on entering `review/` (`review_records`), so it knows whether this round has one. Back to `in-progress/` needs it: PASS or FAIL spends the round, BLOCKED gives it back, none is refused with what to write. To `todo/` or `blocked/` a round with none is given back, with a warning and a line in the log, unless the section holds text that looks like an unread verdict | "33 AC1": bold round lines, both blocks under the last line, a fence inside round 1, a FAIL not pasted yet, an old BLOCKED, an abandoned round 2 |
+| 2 | Yes: both cards claimed, and a card claimed with its dependency open | One reader for all lists. Comments and blank lines are skipped; any form it does not know makes `claim.sh` and `split.sh` refuse the card and name the field | "33 AC2": three cards with comments, eight in other forms. Every card on the board is still read |
+
+AC1, as it now works: the round is given back on every move out of `review/`, but the move to
+`in-progress/` first wants `VERDICT: BLOCKED` on the card if nobody graded the round. Otherwise
+"not graded" and "not pasted" look the same to the script, which is finding 1.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 Findings 4 and 5 are carried by `p0f-36-fences-counts-and-severity`. Finding 3 has the cause of finding 1 and goes with its fix.
@@ -95,3 +106,4 @@ Findings 4 and 5 are carried by `p0f-36-fences-counts-and-severity`. Finding 3 h
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing findings 1 and 2
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2, and 3 with them. Next: round 2, a fresh `reviewer-code`.

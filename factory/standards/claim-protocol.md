@@ -83,7 +83,7 @@ card may be unblocked by anyone, since the original session is long gone.
 | From | To | Meaning | Precondition |
 |---|---|---|---|
 | `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Pre-flight done. Output committed: the script checks the repo the card changes. Not a third round |
-| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only. Or BLOCKED: author supplies what was missing | Verdict recorded on the card. Refused once both rounds are graded: split instead |
+| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only. Or BLOCKED: author supplies what was missing | Verdict recorded on the card; the script looks for it. Refused once both rounds are graded: split instead |
 | `review` | `done` | Review passed | `VERDICT: PASS` [recorded on the card](review-loop.md#the-verdict) **and** the whole of [definition-of-done.md](definition-of-done.md) satisfied |
 | `in-progress` or `review` | `blocked` | **An external dependency only** — never a review outcome | `--external` **and** a reason naming the dependency |
 | `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | `round 2 outcome: SPLIT` or `round 2 outcome: ACCEPTED LIMITATION` written on the card by `split.sh`, **and** the whole of [definition-of-done.md](definition-of-done.md) satisfied, including [its closure](definition-of-done.md#the-three-closures) |

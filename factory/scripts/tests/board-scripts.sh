@@ -69,6 +69,29 @@ for c in block-a block-b; do make_card todo "$c" 'modules=
   - "core/other"' </dev/null; done
 make_card todo unclosed 'modules=[core/one,
   core/two]' </dev/null
+# The ways a block list went wrong: read as empty, or only in part.
+make_card todo hold-1 'modules=[core/held]' </dev/null
+make_card todo note-first 'modules=
+  # what this card edits
+  - core/held' </dev/null
+make_card todo note-middle 'modules=
+  - core/free
+
+  # and
+  - core/held' </dev/null
+make_card todo dep-note 'depends_on=
+  # first
+  - kr-1' </dev/null
+i=0; for v in '
+  [core/held]' '
+  - core/free
+  core/held' '
+  - core/free, core/held
+  - [core/x]' '
+  - part: core/held' '[core/free] core/held' 'core/free core/held' '
+  -core/held' '|
+  core/held'; do i=$((i+1)); make_card todo "odd-$i" "modules=$v" </dev/null; done
+for c in cap-bold cap-below cap-fence cap-none cap-todo cap-stale; do printf '## Review\n' | make_card todo "$c"; done
 for c in no-verdict overlap locked stale-as; do make_card todo "$c" </dev/null; done
 build_sandbox
 
@@ -137,6 +160,15 @@ check "33 AC2 ... hold the module too"                  exits 3 "$B" claim block
 check "33 AC2 ... whole, without comment or quotes"     says "module 'core/block',"
 check "33 AC2 a list that is not closed is refused"     exits 1 "$B" claim unclosed
 check "33 AC2 ... and the field is named"               says "modules"
+run "$A" claim hold-1 || abort "claim hold-1"
+check "33 AC2 a comment before the first item"          exits 3 "$B" claim note-first
+check "33 AC2 a comment and a blank line in between"    exits 3 "$B" claim note-middle
+check "33 AC2 a comment in depends_on"                  exits 1 "$B" claim dep-note
+check "33 AC2 ... and the open dependency is named"     says "kr-1"
+for i in 1 2 3 4 5 6 7 8; do
+  check "33 AC2 a list in no known form is refused: $i" exits 1 "$B" claim "odd-$i"
+  check "33 AC2 ... and the field is named: $i"         says "'modules'"
+done
 
 # --- p0f-15: the artifact is committed before review ----------------------------
 run "$A" claim dirty || abort "claim dirty"
@@ -206,10 +238,78 @@ check "04 a round nobody could grade goes back"         run "$A" release blocked
 check "04 ... and is not spent"                         equal "$(field "$A" in-progress blocked-verdict review_round)" 0
 run "$A" claim ungraded && run "$A" release ungraded review && run "$A" release ungraded todo || abort "ungraded"
 check "04 a round abandoned ungraded is not spent"      equal "$(field "$A" todo ungraded review_round)" 0
-run "$A" claim no-verdict && run "$A" release no-verdict review && run "$A" release no-verdict in-progress || abort "no-verdict"
-check "33 AC1 nor one sent back with no verdict"        equal "$(field "$A" in-progress no-verdict review_round)" 0
+check "33 AC1 ... and the card says so"                 grep -q 'round 1 has no verdict' "$A/$BOARD_REL/todo/ungraded.md"
+run "$A" claim no-verdict && run "$A" release no-verdict review || abort "no-verdict"
+check "33 AC1 back to the author needs the verdict"     refused "$A" release no-verdict in-progress
+check "33 AC1 ... and says what to do if none exists"   says "VERDICT: BLOCKED"
+record no-verdict BLOCKED; run "$A" release no-verdict in-progress || abort "no-verdict back"
+check "33 AC1 ... which gives the round back"           equal "$(field "$A" in-progress no-verdict review_round)" 0
 run "$A" release no-verdict review && record no-verdict FAIL
 check "33 AC1 ... so the first FAIL leaves a fix step"  run "$A" release no-verdict in-progress
+
+# Round 1 of p0f-33: a FAIL that the scripts could not read gave the round back, so
+# a card could be graded any number of times.
+paste() { # paste <card> <text>: at the end of the Review section
+  local f="$A/$BOARD_REL/review/$1.md"
+  TEXT="$2" awk '/^## Handoff log/ { print ENVIRON["TEXT"] "\n" } { print }' "$f" > "$TMP/card" && cp "$TMP/card" "$f"
+  publish "$A" "paste $1" || abort "paste $1"; }
+twice() { # twice <card> <round 1 text> <round 2 text>: up to the end of round 2
+  run "$A" claim "$1" && run "$A" release "$1" review || abort "$1"
+  paste "$1" "$2"; run "$A" release "$1" in-progress && run "$A" release "$1" review || abort "$1 round 2"
+  paste "$1" "$3"; }
+no_third() { # no_third <card> <name>
+  check "33 AC1 no third round: $2"                     refused "$A" release "$1" in-progress
+  check "33 AC1 ... nor through todo/: $2"              refused "$A" release "$1" todo
+  check "33 AC1 ... and both stay counted: $2"          equal "$(field "$A" review "$1" review_round)" 2; }
+fail='```
+VERDICT: FAIL
+```'
+twice cap-bold "- **Round 1:** today
+
+$fail" "- **Round 2:** today
+
+$fail"
+no_third cap-bold "bold round lines"
+twice cap-below "- Round 1: below
+- Round 2: below
+
+$fail" "$fail"
+no_third cap-below "both blocks under the last line"
+twice cap-fence '- Round 1: today
+
+```
+VERDICT: FAIL
+
+```sh
+x
+```
+```' "- Round 2: today
+
+$fail"
+no_third cap-fence "a fence inside the first"
+check "33 AC1 ... and the message speaks of fences"     says "fence"
+twice cap-none "- Round 1: today
+
+$fail" "- Round 2: pending"
+check "33 AC1 a FAIL not pasted yet stops the move"     refused "$A" release cap-none in-progress
+check "33 AC1 ... and stays counted"                    equal "$(field "$A" review cap-none review_round)" 2
+paste cap-none "$fail"
+check "33 AC1 ... then there is no third round"         refused "$A" release cap-none in-progress
+check "33 AC1 ... and it can be split"                  run "$A" split cap-none slug
+twice cap-todo "- Round 1: today
+
+$fail" "- Round 2: pending"
+check "33 AC1 an ungraded round 2 can be abandoned"     run "$A" release cap-todo todo
+check "33 AC1 ... with a warning"                       says "round 2 has no verdict"
+check "33 AC1 ... and only that round is given back"    equal "$(field "$A" todo cap-todo review_round)" 1
+# A BLOCKED from before does not speak for the round after it.
+run "$A" claim cap-stale && run "$A" release cap-stale review || abort cap-stale
+paste cap-stale '- Round 1: today
+
+VERDICT: BLOCKED'
+run "$A" release cap-stale in-progress && run "$A" release cap-stale review || abort "cap-stale again"
+check "33 AC1 an old BLOCKED gives back nothing"        refused "$A" release cap-stale in-progress
+check "33 AC1 ... and the round stays counted"          equal "$(field "$A" review cap-stale review_round)" 1
 
 # --- p0f-27, p0f-11: what closes a card -----------------------------------------
 export FACTORY_SESSION=me

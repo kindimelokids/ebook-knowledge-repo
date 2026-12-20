@@ -116,7 +116,10 @@ fi
 
 # Two rounds per card, counted on the card. A round that ends without a PASS or
 # FAIL (the reviewer could not grade it, or the card was abandoned first) was not
-# spent, so it is given back. Once both are graded the only ways out are done/ and
+# spent, so it is given back. But "no verdict here" can also mean a FAIL that is not
+# pasted, or not where the scripts read it, and giving that round back would allow a
+# third. So a card goes back to its author only with a record, and text that looks
+# like an unread verdict stops every move. Once both are graded the only ways out are done/ and
 # split.sh, which works from review/; leaving review/ any other way would strand
 # the card, since no third round can start.
 rounds="$(fm_get "$src" review_round)"; [ -n "$rounds" ] || rounds=0
@@ -126,10 +129,25 @@ no_third_round="card '$ID' has used both review rounds, and there is no third.
   Split what still fails into its own card; the rest of this one closes:
     factory/scripts/split.sh $ID <slug-per-surviving-finding>
   See factory/standards/review-loop.md#the-split"
-if [ "$col" = "review" ] && [ "$DEST" != "done" ]; then
-  graded="$(graded_rounds "$src")"
-  [ "$graded" -ge "$rounds" ] || rounds="$graded"
-  [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round"
+back=""
+if [ "$col" = "review" ] && [ "$DEST" != "done" ] && [ "$rounds" -gt 0 ]; then
+  case "$(this_rounds_verdict "$src")" in
+    PASS|FAIL) [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round" ;;
+    BLOCKED) rounds=$((rounds-1)) ;;
+    *)
+      if [ "$DEST" = "in-progress" ] || unread_verdicts "$src"; then
+        die "no verdict for round $rounds can be read on card '$ID'.
+  If it was graded, paste the reviewer's block under its own '- Round $rounds:' line, with
+  the verdict alone on its line, in a fence longer than any inside it. Check the block of
+  the round before too: one that is not closed hides what follows.
+  If nobody graded it, write this under that line instead, and the round is given back:
+VERDICT: BLOCKED
+  Commit and push the card, then release again. See factory/standards/review-loop.md#the-verdict"
+      fi
+      back="round $rounds has no verdict on this card and is given back. "
+      warn "${back}If it was graded, the verdict belongs on the card."
+      rounds=$((rounds-1)) ;;
+  esac
 fi
 if [ "$col" = "in-progress" ] && [ "$DEST" = "review" ]; then
   [ "$rounds" -lt "$MAX_ROUNDS" ] || die "$no_third_round"
@@ -171,6 +189,7 @@ dst="$BOARD/$DEST/$ID.md"
 kr_git mv "$src" "$dst"
 fm_set "$dst" status "$DEST"
 [ "$rounds" = "${rounds_before:-0}" ] || fm_set "$dst" review_round "$rounds"
+[ "$DEST" != "review" ] || fm_set "$dst" review_records "$(review_records "$dst")"
 if [ "$DEST" = "todo" ]; then                 # back to the pool: drop the claim
   fm_set "$dst" claimed_by ""
   fm_set "$dst" claimed_at ""
@@ -178,12 +197,12 @@ fi
 if [ "$col" = "blocked" ]; then
   handoff_append "$dst" "UNBLOCKED by $SESSION. $NOTE"
 elif [ "$FORCE_STALE" -eq 1 ] && [ "$owner" != "$SESSION" ]; then
-  handoff_append "$dst" "STALE CLAIM BROKEN by $SESSION (was '$owner'). $NOTE"
+  handoff_append "$dst" "STALE CLAIM BROKEN by $SESSION (was '$owner'). $back$NOTE"
 else
   what="released to $DEST/"
   [ "$DEST" != "review" ] || what="$what (round $rounds)"
   [ -z "$CLAIMED_AS" ] || what="$what, claimed as '$CLAIMED_AS'"
-  handoff_append "$dst" "$what. ${NOTE:-}"
+  handoff_append "$dst" "$what. $back${NOTE:-}"
 fi
 
 kr_git add -- "$dst"

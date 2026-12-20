@@ -175,26 +175,40 @@ fm_set() {
     { print }' "$file" > "$tmp"
   mv "$tmp" "$file"
 }
-# fm_list <card-file> <key> -> the items of a list, separated by blanks. Reads both
-# "modules: [a, b]" and one "  - a" per line. (fm_get has dropped inline comments.)
+# fm_list <card-file> <key> -> the items of a list, one per line. Reads "[a, b]", a
+# single name, and one "  - a" per line with comments and blank lines between. Returns 1
+# if anything under the key has another form, after printing the items it could read.
 fm_list() {
-  local v; v="$(fm_get "$1" "$2")"
-  [ -n "$v" ] || v="$(awk -v k="$2" '
+  awk -v k="$2" -v q="'" '
+    function item(s) {
+      gsub(/^[ \t]+|[ \t]+$/, "", s)
+      if (s ~ /^".*"$/ || (substr(s, 1, 1) == q && substr(s, length(s)) == q)) s = substr(s, 2, length(s) - 2)
+      if (s == "" || s ~ /[][{}:,|>&*!"# \t]/ || index(s, q)) bad = 1; else print s
+    }
+    { sub(/\r$/, "") }
     NR==1 && $0=="---" { inside=1; next }
-    inside && $0=="---" { exit }
-    on && /^[ \t]*-[ \t]/ { sub(/^[ \t]*-[ \t]+/, ""); sub(/[ \t]+#.*$/, ""); print; next }
-    { on = (inside && index($0, k ":") == 1) }' "$1")"
-  printf '%s\n' "$v" | sed -e 's/^\[//' -e 's/\]$//' -e 's/,/ /g' -e "s/['\"]//g"
+    !inside || $0=="---" { exit }
+    /^[ \t]*(#.*)?$/ { next }
+    on && /^[ \t]*-([ \t]|$)/ {
+      if (inline) bad = 1
+      sub(/^[ \t]*-[ \t]*/, ""); sub(/(^|[ \t]+)#.*$/, ""); item($0); next }
+    on && /^[ \t-]/ { bad = 1; next }          # goes on in a form not known here
+    { on = (index($0, k ":") == 1) }
+    on {
+      v = substr($0, length(k) + 2); sub(/(^|[ \t]+)#.*$/, "", v); gsub(/^[ \t]+|[ \t]+$/, "", v)
+      inline = (v != "")
+      if (v ~ /^\[.*\]$/) v = substr(v, 2, length(v) - 2); else if (v ~ /^\[/) { bad = 1; v = "" }
+      n = split(v, part, ",")
+      for (i = 1; i <= n; i++) if (part[i] !~ /^[ \t]*$/) item(part[i])
+    }
+    END { exit bad }' "$1"
 }
-# require_lists <card-file>: a list that fm_list would read only in part is refused.
+# require_lists <card-file>: a list that cannot be read whole is refused.
 require_lists() {
   local k
   for k in depends_on modules; do
-    case "$(fm_get "$1" "$k")" in
-      '['*']') ;;
-      '['*) die "card '$(basename "$1" .md)': the list in '$k' is not closed on its line.
-  Write it as $k: [a, b], or with one '  - a' per line." ;;
-    esac
+    fm_list "$1" "$k" >/dev/null || die "card '$(basename "$1" .md)': the list in '$k' cannot be read whole.
+  Write it as $k: [a, b], closed on its line, or with one '  - a' per line."
   done
 }
 
@@ -260,6 +274,23 @@ require_countable_verdicts() {
   (\`\`\`\`). See factory/standards/review-loop.md#the-verdict"
 }
 last_verdict()  { card_verdicts "$1" | tail -n 1; }
+review_records() { card_verdicts "$1" | awk '/^(PASS|FAIL|BLOCKED)$/ { n++ } END { print n+0 }'; }
+# this_rounds_verdict <card-file> -> PASS, FAIL or BLOCKED as recorded since the card
+# entered review/, or nothing. release.sh noted on the way in how many records there
+# were; a card without that note is taken to have one for each earlier round.
+this_rounds_verdict() {
+  local had; had="$(fm_get "$1" review_records)"
+  case "$had" in ''|*[!0-9]*) had=$(( $(fm_get "$1" review_round) - 1 )) ;; esac
+  [ "$(review_records "$1")" -le "$had" ] || card_verdicts "$1" | grep -E '^(PASS|FAIL|BLOCKED)$' | tail -n 1
+}
+# unread_verdicts <card-file>: are there lines in the Review section that look like a
+# PASS or FAIL to a person, but that card_verdicts does not count?
+unread_verdicts() {
+  local looks
+  looks="$(awk '/^## Review/ { on=1 }
+    on && /^[ \t>*_#|-]*VERDICT:[ \t*_]*(PASS|FAIL)/ { n++ } END { print n+0 }' "$1")"
+  [ "$looks" -gt "$(graded_rounds "$1")" ]
+}
 graded_rounds() { card_verdicts "$1" | awk '/^(PASS|FAIL)$/ { n++ } END { print n+0 }'; }
 # card_closure <card-file> -> PASS, SPLIT or ACCEPTED if the last record closes the card
 card_closure() {

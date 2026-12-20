@@ -38,8 +38,10 @@ There is no round 3 on a card. A third attempt happens on a *new, narrower card*
 with its own fresh pair of rounds.
 
 `release.sh` counts the rounds in the card's `review_round` field and refuses a third.
-A round that ends without a PASS or FAIL (a BLOCKED verdict, or a card abandoned before
-it was graded) was not spent, and is given back.
+A round that ends without a PASS or FAIL was not spent, and is given back: with
+`VERDICT: BLOCKED` on the card, or with no verdict when the card is abandoned to `todo/`,
+which is then noted in its log. Going back to `in-progress/` always needs the verdict on the
+card; if nobody graded the round, write `VERDICT: BLOCKED` yourself and say why.
 
 ## Why failure splits instead of blocking
 

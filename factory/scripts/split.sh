@@ -27,6 +27,7 @@ loc="$(card_path "$ID" || true)"
 col="${loc%%:*}"; src="${loc#*:}"
 [ "$col" = "review" ] || die "card '$ID' is in $col/; a split happens from review/ after a round-2 FAIL"
 require_countable_verdicts "$src"
+require_lists "$src"
 [ "$(last_verdict "$src")" = "FAIL" ] || die "the last verdict on card '$ID' is not a FAIL; a split needs the failing round-2 verdict
   block pasted into the card's '## Review' section (standards/review-loop.md#the-verdict)"
 
