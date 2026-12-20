@@ -40,6 +40,9 @@ and which still need a Phase 4 prototype.
 - [ ] AC6 — From the review of `p1-27`: in `book-design.md`, the answer to question 3 gives illustration credits
       with their condition ("if not in captions or elsewhere") and cites C5.1 for the front matter. The heads
       of `book-design.md` and `payments-india.md` name `p1-27`.
+- [ ] AC7 — From the review of `p1-28` (two Lows): the opening lines of `verification-log.md` name every card that
+      set a verdict, `p1-28` included; the "What holds" of `book-design` C6.3 keeps KDP's "should" ("KDP advises
+      bleed for the whole file if one page has art to the edge").
 
 ## Files to load
 
@@ -88,3 +91,4 @@ and which still need a Phase 4 prototype.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: AC3 asks again for every measurement, as the old AC5 did; merging the two had narrowed it (`p0f-35`).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the one log in Files to load became seven files by name, as `p0f-42` split it.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC6 added from round 1 of `p1-27`: one Low finding, and the heads of two files.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: AC7 added from round 1 of `p1-28`: two Low findings, no verdict changes.

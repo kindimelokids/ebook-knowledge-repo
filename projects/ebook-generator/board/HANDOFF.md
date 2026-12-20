@@ -17,7 +17,7 @@
 
 **Phase 1 (research) is written, and every claim is now checked by a second party.** 51 agents, one
 per cluster, compared the 308 claims in `research/` with their sources. The 23 findings were then
-corrected, and fresh agents checked every changed claim again. Now 229 are `CONFIRMED`, 59
+corrected, and fresh agents checked every changed claim again. Now 228 are `CONFIRMED`, 60
 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`, with one rule for a part that no page states (`p1-25`). The counts and how it was done are in
 `research/verification-log.md`; the rows are in one `research/verification-<domain>.md` per domain.
 **A spec cites by these files, not by the research file alone.** Phase 0 is closed except for `p0f-26`
@@ -28,13 +28,11 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. `p1-28`: one more "must" for "should" (`book-design` C6.3) and two notes, from the review of `p1-26`. Do it
-   before `p1-08`, which copies verdicts.
-2. `p1-18` to `p1-23` and `p1-27`, the corrections, are reviewed and closed. No finding on a claim is open.
-3. `p1-08`: finish the research index and close the Phase 1 gate. It depends only on `p1-07`, but do
-   it after the corrections, or its list of safe claims must be written twice. Then Phase 2, the spec.
-4. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-5. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+1. **`p1-08`**: finish the research index and close the Phase 1 gate, from the final verdicts in
+   `research/verification-log.md` (228, 60, 0, 20). Every correction and verification card is closed, and no
+   finding on a claim is open. AC6 and AC7 are small leftovers of `p1-27` and `p1-28`. Then Phase 2, the spec.
+2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+3. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
    changes files in this repo.
 
 If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
@@ -47,11 +45,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p1-28` (one verdict and two notes) · `p1-08` (now with AC6) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p1-08` (next; with AC6 and AC7) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
 | review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-27` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-28` (all PASS) |
 
 ## Done so far
 
