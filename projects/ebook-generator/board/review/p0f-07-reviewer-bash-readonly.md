@@ -3,7 +3,7 @@ id: p0f-07-reviewer-bash-readonly
 title: Make the reviewers' read-only Bash constraint real for all four, not one
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:47:25+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-07-reviewer-bash-readonly — Make the reviewers' read-only Bash constraint real for all four, not one
@@ -75,3 +76,4 @@ branch:
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
