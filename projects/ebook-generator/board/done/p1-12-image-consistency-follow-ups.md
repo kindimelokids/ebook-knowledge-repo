@@ -3,7 +3,7 @@ id: p1-12-image-consistency-follow-ups
 title: Close the Medium and Low gaps left in the image consistency research
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -131,3 +131,4 @@ All three round 2 findings are in `p1-15-correction-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing finding 1
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed finding 1. Next: round 2 by a fresh `reviewer-research` agent.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. finding 1 fixed; ready for round 2
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
