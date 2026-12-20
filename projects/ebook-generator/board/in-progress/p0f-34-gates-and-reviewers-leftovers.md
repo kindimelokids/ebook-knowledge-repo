@@ -3,15 +3,15 @@ id: p0f-34-gates-and-reviewers-leftovers
 title: Gates and reviewer checklists cover every card kind
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: reviews of p0f-03, p0f-07, p0f-18, p0f-20, p0f-21 and p0f-22 round 1, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T10:30:41+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -64,3 +64,4 @@ The new gates work, but some card kinds have no row, some gates have no reviewer
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
