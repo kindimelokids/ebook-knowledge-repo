@@ -3,13 +3,13 @@ id: p1-08-research-index
 title: Assemble research/INDEX.md and close the Phase 1 gate
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T05:27:05+0530
+branch: 
 created: 2026-12-19
 ---
 
@@ -92,3 +92,4 @@ and which still need a Phase 4 prototype.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-43`, the one log in Files to load became seven files by name, as `p0f-42` split it.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC6 added from round 1 of `p1-27`: one Low finding, and the heads of two files.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: AC7 added from round 1 of `p1-28`: two Low findings, no verdict changes.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
