@@ -3,15 +3,15 @@ id: p1-19-correct-book-design
 title: Correct the 6 claims on book design that the verification did not bear out
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
 severity: High
 source: p1-07-verification-pass, findings against p1-02-research-book-design, 2026-12-21
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T00:18:50+0530
+branch: 
 created: 2026-12-21
 ---
 
@@ -85,3 +85,4 @@ Filed against `p1-02-research-book-design`. The evidence is in the row of each c
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
