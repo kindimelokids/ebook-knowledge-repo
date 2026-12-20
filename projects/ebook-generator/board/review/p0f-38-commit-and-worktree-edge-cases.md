@@ -3,7 +3,7 @@ id: p0f-38-commit-and-worktree-edge-cases
 title: A split touches only its own files; every worktree is found
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,7 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T14:32:53+0530
 branch: 
 created: 2026-12-20
-review_round: 1
+review_round: 2
+review_lines: 1
 ---
 
 # p0f-38 — A split touches only its own files; every worktree is found
@@ -112,3 +113,4 @@ The suites on the fix: `board-scripts.sh` 418 ok, 0 failures; `session-identity.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 and 2. Next: round 2, a fresh `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
