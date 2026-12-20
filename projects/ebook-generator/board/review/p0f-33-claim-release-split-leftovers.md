@@ -70,8 +70,23 @@ Six places where a script does the wrong thing in a less common case, or prints 
 | 5 | A `risk-` card has a slot for the finding, the reproduction, the severity, the cost and what would change the decision. The gate is a step before the release. When git cannot combine your edits with origin's, the script stops before the card moves and names the files | "33 AC5" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | release.sh:129-133; lib.sh:250-251 | A graded round is given back, silently, when its FAIL is on the card but not in the counted form, or not pasted yet. The cap of two rounds does not hold; the scripts before this card refused these cases | Two FAILs under bold round lines: `release in-progress` sets the round to 1 and a third graded round starts. The same with both blocks below the two round lines, a fence inside round 1, or round 2 not pasted |
+| 2 | High | lib.sh:182-199 | AC2 does not hold: a comment after the key empties a block list, a comment or blank line in the middle drops the rest, `[a, b]` on the next line reads as empty; also for `depends_on` | Two checkouts claim two cards on one module, both exit 0. A card is claimed while its dependency is open. No card uses a block list today |
+| 3 | Medium | release.sh:129-133 | Same cause as 1: a FAIL pasted after the card went back makes the card impossible to close | "2 verdicts after 1 review round(s) ... probably a quote", and neither is |
+| 4 | Medium | split.sh:183 | A fix card always gets `severity: High` (older than this card) | A Critical that survives round 2 is filed as High |
+| 5 | Low | lib.sh:297-298 | Running a command again before settling the files gives a wrong reason | "rebase conflict on the board", while the conflict is in the author's file |
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Findings 4 and 5 are carried by `p0f-36-fences-counts-and-severity`. Finding 3 has the cause of finding 1 and goes with its fix.
 
 ## Handoff log
 

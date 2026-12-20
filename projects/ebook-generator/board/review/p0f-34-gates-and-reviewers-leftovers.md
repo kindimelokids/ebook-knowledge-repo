@@ -69,8 +69,23 @@ The new gates work, but some card kinds have no row, some gates have no reviewer
 | 5 | `review-loop.md` says that four reviewers have Bash and only a rule keeps them read-only. The copy command keeps its path and changes into the copy | The command was not run: no prototype exists yet |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | definition-of-done.md:85-86; reviewer-spec.md:4 | On a card with two kinds the named reviewer also walks the other checklist, but `reviewer-spec` has no shell to run the script tests | `p0f-35` itself: its script part could reach `done/` with no independent test run |
+| 2 | Low | reviewer-architecture.md:35-42, 85-90 | What it may load names neither the card nor an investigation's results | The reviewer must check the time box and raw results, and may load neither |
+| 3 | Low | reviewer-plan.md:41, 64-65 | Two operations items cannot be done as written | A removed temp file leaves no git history; open cards may not be loaded |
+| 4 | Low | bug-card.md:74, 78, 89-90 | An investigation card is named without its gate or reviewer | It keeps `reviewer-code`, which has no matching checklist |
+| 5 | Low | done/p0f-18:99 | `p0f-31` to `33` are listed as scripts only, but also changed standards | `p0f-31` would close without the document gate |
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+All five findings are carried by `p0f-37-reviewer-inputs-and-handoff`.
 
 ## Handoff log
 

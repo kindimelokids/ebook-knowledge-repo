@@ -67,8 +67,20 @@ The scripts read the verdict from the card text. Some ways of quoting a card sti
 | 4 | All cards in `done/` read as closed | "27 AC2", over every card; and each case above failed before the fix |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | lib.sh:245-251; release.sh:107-114 | A review with a fenced block inside, pasted in an ordinary three-backtick fence, hides every later round and marker, and the refusal does not mention fences | Round 2 FAIL pasted that way: `split.sh` writes SPLIT, then `release done` is refused and says to run `split.sh`; a second run files a second fix card and the parent still cannot close |
+| 2 | Medium | lib.sh:247, 255-261 | A bare verdict line before the first round line counts as the round's verdict | Evidence that quotes a PASS, then "Round 1: pending": `release done` succeeds with no review (the old scripts did the same) |
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Both findings are carried by `p0f-36-fences-counts-and-severity`.
 
 ## Handoff log
 

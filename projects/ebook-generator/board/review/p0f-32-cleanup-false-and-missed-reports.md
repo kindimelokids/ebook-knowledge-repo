@@ -69,8 +69,22 @@ Step 5 of the closing order is "stop only at `findings: 0`". The report can stay
 | 5 | Each failed before the fix, except the stamped card, which passes on both: the code was right and had no check | "32 AC5" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | cleanup.sh:171 | The count is tied to the first link in the row, which may not be the document listed | `after [a.md], always`, `[b.md]`, `3`: reports a.md. No index has this layout today |
+| 2 | Medium | cleanup.sh:170-171 | Some wrong counts in a Lines column are skipped silently | A row with no link; a header in bold; a cell `99 lines` |
+| 3 | Low | cleanup.sh:161 | A link to a file of the same name elsewhere counts as listing the local one | `../other/a.md` hides an unlisted `a.md` |
+| 4 | Low | cleanup.sh:193 | `~08` is read as octal | "value too great for base"; later counts of that index may go unchecked |
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+All four findings are carried by `p0f-36-fences-counts-and-severity`.
 
 ## Handoff log
 

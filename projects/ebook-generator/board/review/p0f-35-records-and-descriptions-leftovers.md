@@ -70,8 +70,24 @@ Several documents describe the factory less exactly than they should. One of the
 | 5 | Rewritten at the end of this session, with the board as it then is | See `HANDOFF.md` |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | HANDOFF.md:18-32 | Seven cards are in review, and "Next action" does not say what they need | A new session starts `p1-07` and the seven stay in `review/` |
+| 2 | Medium | gate-records.sh:4-35; factory/INDEX.md:52 | "End-to-end" is cut to "End", so a wrong count of it is never seen, and no description says so | "Research ×3, Design ×2, End-to-end ×2" gives ok. Reproduced by the author |
+| 3 | Low | this card | It delivers documents and scripts, but its pre-flight names one checklist | A missed script item has nobody to catch it |
+| 4 | Low | HANDOFF.md:48 | "7 templates"; there are eight | Two records disagree |
+
+Notes: no shell. Read, not run: the script tests, which somebody with a shell should run before this card closes.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Finding 2 is carried by `p0f-36-fences-counts-and-severity`, the others by `p0f-37-reviewer-inputs-and-handoff`. The note is answered: `reviewer-code`, who graded `p0f-31` to `33` at the same commit, ran `board-scripts.sh` (214 ok, with the seven "35 AC3" checks) and `session-identity.sh` (67 ok), 0 failures.
 
 ## Handoff log
 

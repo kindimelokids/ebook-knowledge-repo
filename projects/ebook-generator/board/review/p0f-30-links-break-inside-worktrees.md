@@ -88,7 +88,23 @@ Notes: the suite misses both; it checks only that paths exist.
 | 1 | Yes: through the link, uncommitted work was not seen and cleanup found nothing | `lib.sh` works from the real path of the repo, not from the link | The walk "03 / 30" now calls the scripts through the link; with the logical path put back, 8 checks fail |
 | 2 | Yes: with two clones, the second `create` moved the link of the first | Each checkout has its own directory, `<app>-wt/<checkout>/`, with its own link. An existing link is never pointed elsewhere; a directory that belongs to another checkout is refused. `cleanup.sh`, `worktree.sh remove` and `release.sh` find a worktree by its branch, wherever it stands | Checks "30 A's worktree still leads to A" and after; with relinking put back, 3 checks fail. The app repo change of this card was made in a real worktree of the new kind |
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | lib.sh:284-287, 409 | A worktree is found only by its checked-out branch; during a rebase or with a detached HEAD the check looks at the main app checkout instead | `release review` exits 0 with uncommitted work in that worktree |
+| 2 | Medium | lib.sh:285, 409 | With no app repo to be found, releasing a code card ends without a word | Exit 128, empty output, nothing moved |
+| 3 | Low | lib.sh:286 | A long worktree list ends the script silently | From about 100 worktrees: exit 141 |
+| 4 | Low | worktree.sh:23-31 | `create` follows the old shared link that round 1's version made | The worktree lands inside the knowledge repo. The old link is gone on this machine |
+| 5 | Low | lib.sh:15; worktree.sh:24 | The directory is tied to the checkout's name | After a rename, `../knowledge-repo` in older worktrees leads nowhere |
+
+Round 1: both High findings are gone, checked by reproduction and by undoing each fix. AC1 to AC3 met. The app branch is right and not merged yet.
+```
+
+Round 2: all five findings are carried by `p0f-38-commit-and-worktree-edge-cases`.
 
 ## Handoff log
 
