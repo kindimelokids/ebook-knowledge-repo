@@ -81,7 +81,31 @@ What these reviews left over. Nearly all need two things to happen in the same m
 | 9 | One round line more than on entry is refused like one less, and the message says why. A SPLIT or ACCEPTED marker counts wherever it stands | "44 AC9": a quoted PASS and a quoted BLOCKED, each to three columns; a FAIL below a split |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium, regression | lib.sh:360; split.sh:32; release.sh:113, 121 | A quoted SPLIT or ACCEPTED heading counts wherever it stands | An unfenced round 1 review quotes the heading `## Review — round 2 outcome: SPLIT` on a line of its own. After a FAIL in round 2, `split.sh` is refused as "split already" and `release.sh <id> done` exits 0, with no fix card |
+| 2 | Medium, regression | lib.sh:573-574 | Our own commit is recognised by its tree. If a pre-commit hook changes files and a user commit lands just before ours, ours is taken for the user's | The user's file is gone from HEAD and origin, with exit 0. The content is still in history. The old script kept it |
+| 3 | Medium, older | lib.sh:528 | `kr_put_back` compares the disk with the index, not with what the script wrote | A pre-push hook appends a line to the claimed card, stages it and exits 1: the line is in no file, only in a dangling blob, and no message names it |
+| 4 | Medium | lib.sh:574, 485-488 | If two commits land on ours before HEAD is read, the first is taken for the claim | The printed "give the move up" command drops the first user commit and keeps the claim |
+| 5 | Medium | lib.sh:530, 535 | A failed copy is ignored, and the file is then replaced | With a `cp` that fails, the edit made during the push is gone without a warning |
+| 6 | Low | lib.sh:400-402 | A conflict from the user's own `git merge` gets the message about edits | It points to an empty stash |
+| 7 | Low, older | worktree.sh:56 | `MERGE_AUTOSTASH` is not looked for | After `git merge --autostash --no-commit`, `remove` takes the edit that was put aside with it |
+| 8 | Low | lib.sh:379, 383; cleanup.sh:91 | Paths are compared as text | With a `FACTORY_WT_ROOT` through a symlink, one worktree is both live and stray, and an uncommitted file is missed |
+| 9 | Low | lib.sh:529-531 | Copies are also made of the script's own half-written card, and nothing lists or removes them | `.git/factory-kept.*` stays, and no document says so |
+
+Criteria: 1 to 7 and 9 hold as worded; 8 holds in part (findings 2, 3, 4, 7). Ordinary cards do not get stuck and finished worktrees still go away. 1 is Medium because `review-loop.md` requires a fence, and every verdict on the board is in one. 2 needs an active hook; the repo has none.
+
+Tests: board suite 514 ok, 0 failures; identity 67 ok; dry run 0 unexpected; 72 records agree. New suite on the old scripts: 54 checks fail (the card says 55; the difference was not looked into).
+
+Not checked: Linux or another git or bash; a full disk and two real sessions racing (hooks and wrappers were used); `cleanup.sh` on the real app repo.
+````
+
+Leftovers: all nine findings are carried by `p0f-46-quoted-markers-and-kept-copies`.
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
