@@ -88,6 +88,19 @@ VERDICT: FAIL
 Notes: AC4 and AC5 hold, AC1 does not, AC2 and AC3 in part. All 22 claims looked up. Read without a shell.
 ```
 
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: followed C5.1 through the old rules to CONFIRMED | A verifier returns only RIGHT or WRONG for a calculation. The session sets the verdict, never stronger than the weakest input, and the row names that input. So the log itself carries the caveat, for readers who do not load the skill. In the skill, the verifier's file, the gate and `reviewer-research` | Took the eight claims through the new rule: all rest on C3.3, so all are UNSOURCED. C3.5 rests on prices only and can be CONFIRMED |
+| 2 | Yes | A row of its own for a claim that rests on KICKOFF | C4.1 |
+| 3 | Yes | The list on `p1-07` has every claim marked `Calc`, with or without a URL, and says that `pdf-rendering` C5.2 to C5.6 rest on C7.3 | Searched the six files for `Calc`: 22 claims, all 22 on the list |
+| 4 | Yes | A row for pictures: the verifier gets the direct URL, not a description. C5.6 and C5.7 added | Read |
+| 5 | Yes | The log lists the cited pages that a verifier did not open, and every other page it did open | Gate, skill and `reviewer-research` say the same |
+| 6, 7 | Yes | A column for what replaces the quote; where a file gives two dates, both go into the prompt | Read |
+
+2 to 7 are Medium or Low. They are fixed here because AC1 to AC3 do not hold without them.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
@@ -97,3 +110,4 @@ Notes: AC4 and AC5 hold, AC1 does not, AC2 and AC3 in part. All 22 claims looked
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 7. Next: round 2, a fresh `reviewer-spec`.

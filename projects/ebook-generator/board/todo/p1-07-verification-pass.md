@@ -48,17 +48,23 @@ because a subagent cannot both start others and write files.
 
 One `research-verifier` subagent **per cluster**, launched with only that
 cluster's claims, URLs and retrieval dates in its prompt. The dates are in the head of
-each file. Do not hand a verifier a whole file — seeing the surrounding argument is
-exactly what the pass is designed to avoid.
+each file; where it has two, give both. Do not hand a verifier a whole file — seeing the
+surrounding argument is exactly what the pass is designed to avoid.
 
-**Claims without a page of their own** (22; see the skill, §Claims without a page): `ai-cost`
-C3.3 to C3.5, C4.1 to C4.4, C5.1 to C5.3, C5.5, C5.6, C6.6 · `pdf-rendering` C7.1 to C7.5 ·
-`image-consistency` C7.5 · `book-design` C4.7 · `competitors` C6.6, C11.3.
+**Claims that need more than a URL** (the skill, §Claims without a page, says what to give):
+
+- every calculation, marked `Calc`: `ai-cost` C3.4, C3.5, C4.2 to C4.4, C5.1 to C5.6, C6.6 ·
+  `pdf-rendering` C5.1 to C5.7 · `image-consistency` C7.1 · `payments-india` C2.7.
+  Start these clusters as any other, and set the verdicts of these rows last, from the rows
+  of their inputs. `pdf-rendering` C5.2 to C5.6 rest on C7.3, a test of our own;
+- a decision in KICKOFF §3: `ai-cost` C4.1;
+- our own tests and counts: `ai-cost` C3.3 · `pdf-rendering` C7.1 to C7.5 · `image-consistency` C7.5;
+- no source: `book-design` C4.7 · `competitors` C6.6, C11.3;
+- pictures: `book-design` C5.6, C5.7, C8 and C9.
 
 **Pages to open in a real browser first:** the Razorpay price page (`payments-india` C2.1,
 C2.4) · the end of the AppSumo reply (`competitors` C4.5) · `open.maricopa.edu`, which refuses
-fetches (`book-design` C5.1, C5.2) · the previews behind `book-design` C8 and C9 if a fetch
-does not show them.
+fetches (`book-design` C5.1, C5.2).
 
 ## Files to load
 

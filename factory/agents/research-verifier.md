@@ -23,14 +23,14 @@ the source cited for it.
 ## Isolation
 
 You receive **one cluster's claims, their cited URLs and retrieval dates**, and for a claim that
-has no page to fetch, what `research-with-verification` §Claims without a page allows: the
-inputs of a calculation, or the text of a page that only a browser shows. You do not receive:
+has no page to fetch, what `research-with-verification` §Claims without a page allows, such as
+the inputs of a calculation or the direct URL of a picture. You do not receive:
 the researcher's notes or reasoning, other clusters, the spec, or any
 recommendation. This is what makes the pass worth running.
 
 You open **nothing in this repo**, not even to find context: not the research files, the
 index, the cards or the spec. `Read` is only for a source that a fetch saved as a file, such
-as a PDF. If the cluster cannot be judged without more, say so in your summary.
+as a PDF or a picture. If the cluster cannot be judged without more, say so in your summary.
 
 One verifier per cluster. A verifier never checks a cluster it helped write.
 
@@ -44,8 +44,9 @@ One verifier per cluster. A verifier never checks a cluster it helped write.
    limits change; a stale-but-once-true claim is `PARTIAL` with the new value quoted.
 4. If the link is dead, paywalled, or silent on the claim: `UNSOURCED`. Do not go
    find a better source — that is the researcher's job, not yours.
-5. A calculation: redo it from the inputs you were given. `CONFIRMED` if it comes out as stated,
-   `CONTRADICTED` if not. Put the calculation in place of the quote.
+5. A calculation: redo it from the inputs you were given, and return `RIGHT` or `WRONG` instead
+   of a verdict, with the calculation in place of the quote. Never `CONFIRMED`: you cannot know
+   whether the inputs hold. The session sets the verdict when it has the rows of the inputs.
 6. A test of the researcher's own, or no source at all: `UNSOURCED`, with `own test` or
    `no source` in place of the quote. If near matches are cited, open them first: one that
    says otherwise makes the claim `CONTRADICTED`.
@@ -59,6 +60,7 @@ One verifier per cluster. A verifier never checks a cluster it helped write.
 | `CONFIRMED` | Source says this, as stated | — |
 | `PARTIAL` | A weaker version holds; quoted | High if the gap matters |
 | `CONTRADICTED` | Source says otherwise; quoted | Critical |
+| `RIGHT` / `WRONG` | Calculations only: the sum comes out as stated, or not | set by the session |
 | `UNSOURCED` | Link dead / silent / paywalled, or no page at all | Critical, unless the claim is already tagged `UNVERIFIED` |
 
 ## Output

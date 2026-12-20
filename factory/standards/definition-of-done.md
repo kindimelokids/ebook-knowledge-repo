@@ -153,11 +153,12 @@ would deadlock the phase (rule 1).
 **Research — the verification card** (the independent second pass)
 - [ ] One row per claim id in `verification-<domain>.md`: verdict, verifier, date, evidence quote (≤25 words).
 - [ ] Every verdict is `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, each with a quote, never paraphrase alone.
-      Where there is no page to quote, it has what the research skill puts in its place.
+      Where there is no page to quote, it has what the research skill puts in its place. No
+      calculation has a stronger verdict than the weakest claim it rests on.
 - [ ] Each cluster was checked by an agent that saw only that cluster and its URLs, and what the
       skill allows for claims without a page.
 - [ ] No claim was verified by the session that wrote it. `verification-log.md` names the session
-      that ran the pass, quotes the prompt, and lists what each verifier was given and opened.
+      that ran the pass, quotes the prompt, and lists what each verifier was given, and what it opened or did not.
 - [ ] Every `CONTRADICTED` or `UNSOURCED` claim a spec would rely on, and that is not already
       tagged `UNVERIFIED`, is filed as a Critical finding against its domain card.
 

@@ -68,12 +68,24 @@ says itself that it has no support, so `UNSOURCED` is no finding there. No spec 
 
 ### Claims without a page
 
-| The claim | The verifier also gets | Verdict |
-|---|---|---|
-| is calculated from other claims | the text of those claims, and the formula if the file gives one | by redoing the calculation. It says nothing about the inputs: those have their own rows, and the result is no safer than the weakest of them |
-| is a test of our own | nothing | `UNSOURCED`, "own test": only a repeat can confirm it |
-| has no source, or says that nothing was found | the near matches the claim names | `UNSOURCED`, "no source", unless a near match contradicts it |
-| cites a page that refuses fetches or shows more in a browser | the passage, copied by the session that runs the pass from the page opened in a real browser | as usual. If nobody can open the page: `UNSOURCED`, with what came back |
+| The claim | The verifier also gets | Verdict | In place of the quote |
+|---|---|---|---|
+| rests on a decision in `KICKOFF.md`, also if it is marked `Calc` | the text of that section | as for a page | a quote from it |
+| is any other claim marked `Calc`, with or without a URL | the claims and the setup it is worked out from, and the formula if the file gives one | the verifier returns `RIGHT` or `WRONG`; the session sets the verdict, see below | the calculation, and what it rests on |
+| is a test or count of our own | nothing | `UNSOURCED`: only a repeat can confirm it | "own test" |
+| has no source, or says that nothing was found | the near matches the claim names | `UNSOURCED`, unless a near match contradicts it | "no source" |
+| cites a page that refuses fetches or shows more in a browser | the passage, copied by the session from the page opened in a real browser | as usual | a quote from the passage |
+| describes a picture | the direct URL of the picture, so that the verifier sees it, never a description | as usual | what the picture shows, ≤25 words |
+
+**A calculation is never safer than what it rests on.** `WRONG` becomes `CONTRADICTED`. `RIGHT`
+gets the weakest verdict among its inputs: `CONFIRMED` only if every one of them is, and
+`UNSOURCED` if one is unsupported, contradicted or an assumption of ours. The row names that
+input, for example "right, but rests on C3.3". So whoever reads only the log, such as a spec
+session, never takes an estimate of ours for a confirmed number.
+
+If a page or picture cannot be handed over, the session that runs the pass judges the claim
+itself, if it did not write it, and the log names it as the verifier. If it cannot open it
+either: `UNSOURCED`, with what came back.
 
 Never get around a login, a CAPTCHA or a block to read a page.
 
@@ -97,7 +109,8 @@ text; the session that runs the pass writes the files, and adds each to `researc
 - the session that ran the pass, by the id it claimed the card with, and the date;
 - the prompt the verifiers got, word for word, with a placeholder for the cluster;
 - one line per verifier: its name, the domain and cluster, what it was given beyond the claims,
-  URLs and dates (normally "nothing"), and every page it opened that the cluster does not cite.
+  URLs and dates (normally "nothing"), the cited pages it did **not** open, and every other page
+  it did open.
   A verifier that opened a file of this repo is replaced by a fresh one;
 - the counts per verdict and domain, and a link to each file with rows.
 
