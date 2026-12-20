@@ -33,9 +33,9 @@ verifies claims that no longer change.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `pdf-rendering.md`: C6.5 says that with Prince's default setting filters are drawn at
+- [x] AC1 — `pdf-rendering.md`: C6.5 says that with Prince's default setting filters are drawn at
       96 DPI, and that the default rises only when a fixed DPI is set.
-- [ ] AC2 — `ai-cost.md`: C5.6 uses a words-per-page figure for a size close to A5, or says that its
+- [x] AC2 — `ai-cost.md`: C5.6 uses a words-per-page figure for a size close to A5, or says that its
       100 pages are 6×9 and not the A5 of C5, and every figure in the claim is recomputed.
 
 ## Files to load
@@ -51,9 +51,16 @@ verifies claims that no longer change.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C6.5 says filters default to 96 DPI and rise only with a fixed DPI or their own setting | Re-read Prince's output page: `--pdf-dpi=auto` gives "-prince-filter-resolution defaults to 96dpi"; "filter resolution can be changed independently" |
+| 2 | C5.6 uses 290 words a page, from 5.5×8.5 in, the listed size nearest A5, and gives the cost over the sources' whole range | Recomputed by script: 29,000 words gives ₹3.12 and ₹87.68; 22,500 gives ₹70.30; 33,000 gives ₹98.37 |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -63,3 +70,4 @@ verifies claims that no longer change.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p1-15.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed both criteria. Next: independent review by `reviewer-research`.
