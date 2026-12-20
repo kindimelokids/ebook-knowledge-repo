@@ -3,7 +3,7 @@ id: p0f-04-enforce-two-round-limit
 title: Enforce the two-round review limit instead of only asserting it
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:39:29+0530
 branch: card/p0f-04-enforce-two-round-limit
+review_round: 1
 ---
 
 # p0f-04-enforce-two-round-limit — Enforce the two-round review limit instead of only asserting it
@@ -76,3 +77,4 @@ branch: card/p0f-04-enforce-two-round-limit
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. AC2 named `blocked/`, which the owner's decision of 2026-12-19 replaced with the split, so the message names `split.sh`. A round that ends without PASS or FAIL is given back (`review-loop.md`: BLOCKED means "I cannot grade this"). Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
