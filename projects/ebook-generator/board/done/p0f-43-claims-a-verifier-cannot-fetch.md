@@ -3,7 +3,7 @@ id: p0f-43-claims-a-verifier-cannot-fetch
 title: Claims a verifier cannot fetch, and who runs the pass
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -129,3 +129,4 @@ All six findings are carried by `p0f-45-inputs-of-a-calculation`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 7. Next: round 2, a fresh `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
