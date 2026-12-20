@@ -101,7 +101,24 @@ Notes: AC1, AC3 and AC4 hold. AC2 does not (1, 2, and 3 in part). Read without a
 
 Findings 4 to 9, 11: carried by `p0f-41-pre-flight-and-kinds-in-split`. Finding 12: the final HANDOFF.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | research-verifier.md:4, 25-27; research-with-verification/SKILL.md:81-83 | The log records what a verifier was given; the gate and `p1-07` ask what it saw. Verifiers have Read, Grep and Glob, and nothing forbids them to open the research files (older) | A verifier opens a research file for context; the log says "nothing" extra and the item passes |
+| 2 | Medium | research-verifier.md:52-60; p1-07:54 | The head of the log is described in §Output files, but `p1-07` loads §Pass-2. The verifier is told to append to the log and has no tool to write (older) | The prompt has to be recovered after some 51 verifiers have run |
+| 3 | Low | reviewer-research.md:84-85 | The item still names only the domain card, not every card that corrected the claims | `p1-09` to `p1-17` are not compared |
+| 4 | Low | reviewer-code.md:42 | "the document-card row" is now two rows | The second one is skipped |
+| 5 | Medium | definition-of-done.md:153; p1-07:37; index-first.md:49 | 308 claims, one row each in one file, pass the 300-line limit (mostly older) | `p1-07` breaks the limit, or splits the log and the load lists miss a part |
+| 6 | Low | bug-card.md:74 | Pre-flight names only `reviewer-code` (older) | A bug fix that changes a guide is half checked |
+
+Notes: round 1 findings 1, 2, 3 and 10 are fixed; all four criteria hold. Read without a shell.
+```
+
+Leftovers of round 2: carried by `p0f-42-verifier-isolation-and-log-size`.
 
 ## Handoff log
 
