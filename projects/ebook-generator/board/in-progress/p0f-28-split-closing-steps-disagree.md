@@ -3,16 +3,16 @@ id: p0f-28-split-closing-steps-disagree
 title: Make every document describe the same steps for closing a split card
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-19-universal-gate-vs-split round 1, 2026-12-19 (findings 1-4 and 6)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:41:21+0530
+branch: card/p0f-28-split-closing-steps-disagree
 ---
 
 # p0f-28 — Make every document describe the same steps for closing a split card
@@ -82,3 +82,4 @@ the factory describes it differently:
 ## Handoff log
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from the round-1 review of p0f-19.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
