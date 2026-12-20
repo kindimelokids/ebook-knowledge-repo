@@ -3,7 +3,7 @@ id: p0f-20-combined-test-and-impl-card
 title: A combined test-and-implement card has one clear Code gate
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:48:22+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-20 — A combined test-and-implement card has one clear Code gate
@@ -77,3 +78,4 @@ Rule 3 of the gate rules says a card producing several kinds satisfies several g
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. `plan-feature/SKILL.md` and `implementer.md` agree. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
