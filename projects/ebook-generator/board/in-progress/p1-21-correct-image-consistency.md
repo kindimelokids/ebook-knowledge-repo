@@ -3,15 +3,15 @@ id: p1-21-correct-image-consistency
 title: Correct the claim on image consistency that the verification did not bear out
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
 severity: High
 source: p1-07-verification-pass, findings against p1-04-research-image-consistency, 2026-12-21
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T00:19:03+0530
+branch: 
 created: 2026-12-21
 ---
 
@@ -80,3 +80,4 @@ Filed against `p1-04-research-image-consistency`. The evidence is in the row of 
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
