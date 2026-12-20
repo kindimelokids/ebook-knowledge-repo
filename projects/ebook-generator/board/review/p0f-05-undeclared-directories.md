@@ -3,7 +3,7 @@ id: p0f-05-undeclared-directories
 title: Declare the directories agents write to, and settle design/book-themes naming
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:39:39+0530
 branch: card/p0f-05-undeclared-directories
+review_round: 1
 ---
 
 # p0f-05-undeclared-directories — Declare the directories agents write to, and settle design/book-themes naming
@@ -76,3 +77,4 @@ Agents write to and load from `projects/<project>/plans/`, `e2e/`, `prototypes/`
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-plan`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
