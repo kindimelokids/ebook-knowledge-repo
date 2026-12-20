@@ -3,7 +3,7 @@ id: p0f-01-cleanup-report-contract
 title: Make cleanup.sh's report-only promise true, and the cleanup skill's claims accurate
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:39:11+0530
 branch: card/p0f-01-cleanup-report-contract
+review_round: 1
 ---
 
 # p0f-01-cleanup-report-contract — Make cleanup.sh's report-only promise true, and the cleanup skill's claims accurate
@@ -76,3 +77,4 @@ Three claims about cleanup are false as written. `cleanup.sh` says "Reports by d
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. With `--apply` the board is still fast-forwarded first, as before. Also fixed: a live card with no commits yet was reported as a worktree to remove. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
