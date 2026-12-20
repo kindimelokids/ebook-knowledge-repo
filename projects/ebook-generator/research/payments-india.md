@@ -122,8 +122,8 @@ per **successful** payment (C2.1).
 | C7.6 | Razorpay may hold back a percentage of each international payment as a reserve, or the whole payment. Where it has turned on over-limit payments, it also holds card payments above the account's limit; its example holds them for 60 days, or 90 without 3DS. Above a higher ceiling, payments are **declined**, not held | https://razorpay.com/docs/payments/settlements/reserves.md · https://razorpay.com/docs/payments/international-payments/over-limit-transactions.md | Vendor | High |
 | C7.7 | Razorpay's optional Superior plan (earlier called Chargeback Shield) covers fraud chargebacks on international cards. The blog prices optional chargeback protection at a further 1%, about 4% in all | https://razorpay.com/docs/payments/international-payments/superior-plan.md · https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | Vendor | Medium |
 
-Conversion fees are in C2.5 for Stripe, and C2.3 has the FX charges of Razorpay. Its pages say the processing bank sets the rate
-(C1.6) and give no separate fee or margin.
+Conversion fees are in C2.5 for Stripe. Razorpay's docs say the processing bank sets the rate
+(C1.6), and its price page adds FX charges without saying how much (C2.3).
 
 ## C8 — Credits and one-time packs
 
