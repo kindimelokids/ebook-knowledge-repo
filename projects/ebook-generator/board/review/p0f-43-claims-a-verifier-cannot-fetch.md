@@ -70,7 +70,24 @@ What the review of `p0f-42` left over. To be done before `p1-07` starts.
 | 5 | Seven names, and a line in its log | Read. Searched `factory/`, `research/` and `board/todo/` for `verification-` and `verifier` |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | research-verifier.md:47-48; research-with-verification/SKILL.md:66-67, 73, 116; p1-08:38 | A calculation is CONFIRMED when the arithmetic comes out, even if an input has no support. Eight claims that rest on our own sample (`ai-cost` C3.3) would get it: C3.4, C4.2, C4.3, C5.1-5.3, C5.6, C6.6. The caveat stands only in the skill | `p1-08` lists C5.1 (₹1.4 a book) as safe; `spec-writer` and `reviewer-spec` load the log, not the skill. The cost target of the spec then rests on one made-up paragraph |
+| 2 | Medium | SKILL.md:71-76; p1-07:54-56 | `ai-cost` C4.1 rests on KICKOFF §3 and fits no row | UNSOURCED and a false Critical, or the session breaks AC3 |
+| 3 | Medium | p1-07:54-56 | Calculations that also cite a URL are not listed: `ai-cost` C5.4, `pdf-rendering` C5.2-5.6 (on C7.3, untagged) | No inputs are given; a false Critical, or CONFIRMED with no sign of C7.3 |
+| 4 | Medium | p1-07:58-61; SKILL.md:76 | `book-design` C5.6 and C5.7 also describe pictures; "the passage, copied" does not fit a picture | A false Critical, or the verifier confirms what the session says it saw |
+| 5 | Medium | SKILL.md:99-100 | The log keeps only the pages that the cluster does not cite; gate and reviewer expect what was opened | A claim confirmed without opening its page goes unseen |
+| 6 | Low | SKILL.md:73 | For a calculation the skill does not say what replaces the quote | The reviewer finds no rule |
+| 7 | Low | p1-07:50-51 | The heads of the files give two dates (older) | The session guesses; one day apart |
+
+Notes: AC4 and AC5 hold, AC1 does not, AC2 and AC3 in part. All 22 claims looked up. Read without a shell.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
