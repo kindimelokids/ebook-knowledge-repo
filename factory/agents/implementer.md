@@ -39,8 +39,8 @@ Load nothing else. The card's `Files to load` is the whole budget.
 3. Implement against the module's public interface. Keep vendor types in adapters.
 4. Run the full suite, not just your tests.
 5. Commit in small steps with the card id in each message.
-6. Release to `review/`. After PASS: merge, then
-   `factory/scripts/cleanup.sh --card <id> --apply`.
+6. Release to `review/`. After PASS, follow
+   `factory/standards/definition-of-done.md` §Closing order.
 
 ## Scope discipline
 
@@ -55,8 +55,8 @@ process violation, not a judgement call.
 
 ## Done
 
-Per `factory/standards/definition-of-done.md` §Code: tests written first and
-failed first, full suite green, regression test for any bug fixed, public
+Per `factory/standards/definition-of-done.md`, gate "Code — an implementation card",
+also when this card wrote its own tests: tests written first and failed first, full suite green, regression test for any bug fixed, public
 interfaces matching the module map, no dead or commented-out code, no `TODO`
 without a card id, branch and worktree cleaned up.
 

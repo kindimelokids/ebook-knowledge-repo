@@ -22,7 +22,7 @@
 | `in-progress/` | Claimed by exactly one session; `claimed_by` says who. | `claim.sh`, or `release.sh ... in-progress` after a round-1 FAIL |
 | `review/` | Author work complete, awaiting an independent reviewer. | `release.sh ... review` |
 | `blocked/` | **An external dependency only** — never a review outcome. | `release.sh ... blocked --external -m "reason"` |
-| `done/` | Review PASS, **or** a recorded split / accepted limitation. Definition of done met, cleanup complete. | `release.sh ... done`, from `review/` only |
+| `done/` | Review PASS, **or** a recorded split / accepted limitation. Definition of done met; cleanup follows at once ([closing order](../../../factory/standards/definition-of-done.md#closing-order)). | `release.sh ... done`, from `review/` only |
 
 Legal transitions:
 
@@ -48,7 +48,9 @@ demands `--external` to enter it.
 
 - **Never move a card by hand.** Use `factory/scripts/claim.sh` / `release.sh`.
   They enforce the order of operations that makes the claim safe.
-- `claim.sh` refuses a card whose `depends_on` ids are not all in `done/`.
+- `claim.sh` refuses a card whose `depends_on` ids are not all in `done/`, and one whose
+  `modules` are held by a card in `in-progress/` or `review/`.
+- `release.sh` counts review rounds on the card (`review_round`) and refuses a third.
 - `release.sh ... done` refuses any card that is not in `review/` carrying either a
   recorded `VERDICT: PASS`, a `round 2 outcome: SPLIT`, or a
   `round 2 outcome: ACCEPTED LIMITATION`. There is no path from `in-progress/`

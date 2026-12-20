@@ -30,8 +30,9 @@ Keep both repos free of residue, so the next session's `git status` tells the tr
 ## Per-card cleanup
 
 Run `factory/scripts/cleanup.sh --card <id>` (report), read it, then `--apply`.
-Confirms: branch merged and deleted, worktree removed, temp files gone, claim
-released, handoff log updated, no `TODO` without a card id.
+The card is already in `done/`: the order is in `factory/standards/definition-of-done.md`
+§Closing order. Check by eye what no script does: temp files gone, handoff log updated, no
+`TODO` without a card id.
 
 ## Weekly sweep
 
@@ -40,12 +41,12 @@ released, handoff log updated, no `TODO` without a card id.
    by a later ADR; handoffs from an older phase.
 3. **Stale claims** — `in-progress/` cards older than 24h, with owner and last commit.
 4. **Orphans** — worktrees with no card, branches with no card, cards whose branch is gone.
-5. **Index drift** — any `INDEX.md` that does not list every file in its directory.
+5. **Index drift** — whatever `cleanup.sh` lists under that heading.
 
 ## Safety rules
 
-- Only ever delete, directly: **merged** branches, orphaned worktrees, and
-  untracked files under known scratch paths.
+- Only ever delete, directly: what `cleanup.sh --apply` removes (**merged** local branches and
+  orphaned worktrees), and temp files you made yourself.
 - Never delete code, an ADR, a card, or a handoff. File a card instead.
 - Never force-push, rewrite history, or delete an unmerged branch.
 - Never break a live claim. Stale claims are released with a recorded reason.

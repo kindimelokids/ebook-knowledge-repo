@@ -3,13 +3,14 @@
 ## INDEX
 1. [Why](#why) — the race condition this prevents
 2. [Claiming a card](#claiming-a-card) — the only safe sequence
-3. [Losing the race](#losing-the-race) — what to do when push is rejected
-4. [Releasing a card](#releasing-a-card) — the five exits
-5. [Stale claims](#stale-claims) — reclaiming abandoned work
-6. [Session identity](#session-identity) — who holds a claim, and releasing one made under an old name
-7. [One checkout per session](#one-checkout-per-session) — never share a working tree
-8. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
-9. [Module exclusivity](#module-exclusivity) — the planner's job
+3. [Exit codes](#exit-codes) — what `claim.sh` told you, and what to do about it
+4. [Losing the race](#losing-the-race) — what to do when push is rejected
+5. [Releasing a card](#releasing-a-card) — every legal move
+6. [Stale claims](#stale-claims) — reclaiming abandoned work
+7. [Session identity](#session-identity) — who holds a claim, and releasing one made under an old name
+8. [One checkout per session](#one-checkout-per-session) — never share a working tree
+9. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
+10. [Module exclusivity](#module-exclusivity) — the planner's job, checked again at claim time
 
 ## Why
 
@@ -27,14 +28,26 @@ Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 1. `git pull --rebase` — get the current board.
 2. Verify the card is still in `todo/`. If not, **abort: somebody else has it** (exit 2).
 3. Verify the card's `depends_on` cards are all in `done/`. If not, abort (exit 1).
-4. Record the current HEAD, so the attempt can be undone precisely.
-5. `git mv` the card to `in-progress/`.
-6. Stamp the frontmatter: `status`, `claimed_by`, `claimed_at`, `branch`.
-7. Commit **only this card's two paths**, as `claim(<card-id>): <session-id>`.
-8. `git push`. Success means the claim is yours. Rejection means only that origin
-   moved — see below.
+4. Verify no card in `in-progress/` or `review/` holds one of its `modules`. If one does,
+   abort (exit 3).
+5. Record the current HEAD, so the attempt can be undone precisely.
+6. `git mv` the card to `in-progress/`.
+7. Stamp the frontmatter: `status`, `claimed_by`, `claimed_at`, and `branch` if the card
+   changes the app repo.
+8. Commit **only this card's two paths**, as `claim(<card-id>): <session-id>`.
+9. `git push`. Success means the claim is yours. A rejection means only that origin
+   moved; see below.
 
 Never hand-move a card. The script exists so the sequence cannot be reordered.
+
+## Exit codes
+
+| Code | Printed as | Means | Do |
+|---|---|---|---|
+| 0 | `OK` | Claimed and pushed. The card is yours | Work on it |
+| 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, an unusable setting or session name, or git could not fetch or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
+| 2 | `LOST` | The card is not in `todo/`, so somebody else has it. Or origin moved at every attempt | Pick a different card; never retry this one at once |
+| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules | Wait for the card it names, or pick a different one |
 
 ## Losing the race
 
@@ -44,21 +57,21 @@ this card.
 
 So `claim.sh` does not guess. On a rejected push it:
 
-1. rewinds to the HEAD it recorded in step 4 — undoing only its own claim commit,
+1. rewinds to the HEAD it recorded in step 5 — undoing only its own claim commit,
    never any other local commit this session was carrying;
 2. re-syncs and looks at the board again;
 3. if the card is **still in `todo/`**, nobody took it, and it retries
    (up to `FACTORY_CLAIM_ATTEMPTS`, default 4);
 4. if the card has **left `todo/`**, you genuinely lost: exit 2.
 
+A push can also fail for a reason that is no race: no access, a refusing hook, no network.
+Then nothing is retried. The script undoes the claim, prints git's own words, and exits 1.
+
 What you do about exit 2:
 
 - Do **not** retry that card. Do **not** force-push. Ever.
 - Pick a different card from `todo/` and claim that one.
 - If `todo/` is empty, write what you observed to `board/HANDOFF.md` and stop.
-
-Exit 1 is different: the card exists but the claim was *refused* (wrong column,
-or an unmet dependency). Read the message; it names the reason.
 
 ## Releasing a card
 
@@ -69,12 +82,12 @@ card may be unblocked by anyone, since the original session is long gone.
 
 | From | To | Meaning | Precondition |
 |---|---|---|---|
-| `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Output committed |
-| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only | Findings recorded on the card |
-| `review` | `done` | Review passed | `VERDICT: PASS` recorded on the card **and** `definition-of-done.md` satisfied |
+| `in-progress` | `review` | Author work complete, awaiting an independent reviewer | Pre-flight done. Output committed: the script checks the repo the card changes. Not a third round |
+| `review` | `in-progress` | Round-1 FAIL: author fixes Critical/High only. Or BLOCKED: author supplies what was missing | Verdict recorded on the card. Refused once both rounds are graded: split instead |
+| `review` | `done` | Review passed | `VERDICT: PASS` [recorded on the card](review-loop.md#the-verdict) **and** the whole of [definition-of-done.md](definition-of-done.md) satisfied |
 | `in-progress` or `review` | `blocked` | **An external dependency only** — never a review outcome | `--external` **and** a reason naming the dependency |
-| `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | `round 2 outcome: SPLIT` or `round 2 outcome: ACCEPTED LIMITATION` written on the card by `split.sh`, **and** [its closure](definition-of-done.md#the-three-closures) satisfied |
-| `in-progress` or `review` | `todo` | Abandoning cleanly — not started, or out of context | Handoff log updated; claim dropped |
+| `review` | `done` | Round 2 failed and the card **split**, or the finding was accepted at the depth limit | `round 2 outcome: SPLIT` or `round 2 outcome: ACCEPTED LIMITATION` written on the card by `split.sh`, **and** the whole of [definition-of-done.md](definition-of-done.md) satisfied, including [its closure](definition-of-done.md#the-three-closures) |
+| `in-progress` or `review` | `todo` | Abandoning cleanly: not started, or out of context. Works with uncommitted edits around | Handoff log updated; claim dropped. Refused once both rounds are graded |
 | `blocked` | `todo` | The external dependency cleared; the card returns to the pool | Resolution required (`-m`); no ownership needed, since the original session is long gone |
 
 `done/` is reachable only through `review/`; the script refuses the shortcut.
@@ -88,9 +101,13 @@ the decomposition limit it is accepted and recorded. `release.sh` requires
 not exist yet, a vendor decision, an owner choice with no sane default. Even then,
 prefer proceeding under a stated assumption. A blocked card returns to `todo/`
 with the resolution recorded, keeping its id and handoff log.
+
 Release always appends to the card's **Handoff log** (`done X, next Y`), commits,
-and pushes. If that push is rejected, it pulls --rebase and pushes again —
-releases do not race, because only the claim holder can release.
+and pushes. If origin moved, it pulls --rebase and pushes again: releases do not race,
+because only the claim holder can release. Any other push failure is printed in git's words.
+
+The order of closing a card, with merge and cleanup, is in
+[definition-of-done.md](definition-of-done.md#closing-order).
 
 ## Stale claims
 
@@ -129,12 +146,19 @@ of the two commands), release it under the name in `claimed_by`. No 24h wait:
 FACTORY_SESSION='<claimed_by value>' factory/scripts/release.sh <card-id> <column>
 ```
 
+An old name that `FACTORY_SESSION` would not accept, such as one with a space, is given
+with `--claimed-as '<claimed_by value>'` instead. `release.sh` prints the right command,
+with your own flags in it, whenever it refuses on ownership.
+
 The identity is a label, not a credential, so nothing but this rule stops you
 using it on another session's card: **never do that.** For an abandoned claim use
 [`--force-stale`](#stale-claims).
 
 **A copied or moved checkout** is refused, because a copy would share the
-original's identity. The message names the file to delete.
+original's identity. The message names the file to delete. Reaching one checkout by
+another spelling of its path, or through a symlink, is fine. **One copy is not noticed:** a
+checkout synced or restored to the same path on another machine keeps the identity. Delete
+`.git/factory-session` in the copy before using it.
 
 ## One checkout per session
 
@@ -159,7 +183,9 @@ knowledge repo.
 
 - Create: `factory/scripts/worktree.sh create <card-id>` →
   branch `card/<card-id>`, worktree `../<app>-wt/<card-id>`.
-- Remove: `factory/scripts/worktree.sh remove <card-id>` — after merge, as part of cleanup.
+- Only cards whose `repo` names the app repo have a branch. Others leave `branch` empty.
+- Remove: `cleanup.sh` does it, as the last step of
+  [closing a card](definition-of-done.md#closing-order).
 - The knowledge repo is edited on `master` directly: it is the shared board, and
   board moves must be visible to every session immediately.
 
@@ -169,6 +195,10 @@ Every card declares `Modules touched:`. The planner must never place two cards
 that touch the same module in a position where they can be claimed concurrently.
 If two cards overlap, they belong in sequential phases of the plan table, with
 the later one declaring `Depends on:` the earlier.
+
+`claim.sh` checks it again (exit 3), because a bug card goes straight to `todo/` without
+meeting the planner. A card in `review/` still holds its modules: a FAIL sends it back to
+its author without a new claim.
 
 A session that discovers it needs to edit a module its card did not declare must
 stop, release the card to `todo/` with the discovery in the handoff log, and let

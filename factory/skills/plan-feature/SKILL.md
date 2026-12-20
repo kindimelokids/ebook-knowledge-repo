@@ -50,7 +50,9 @@ Each card is a vertical slice with:
 - `Modules touched` and `Depends on` filled in.
 
 Pair a `test-writer` card before the `implementer` card for any behaviour with
-non-obvious invariants; the implementer card then depends on it.
+non-obvious invariants; the implementer card then depends on it. Without such a pair, the
+implementer card writes its own failing tests first and is still **an implementation
+card**: only that Code gate applies to it.
 
 ## Module exclusivity
 

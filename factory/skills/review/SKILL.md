@@ -39,8 +39,9 @@ say what is missing. Do not invent a standard to grade against.
 
 1. Check each **acceptance criterion** against the output. Unmet criteria are
    Critical or High by default.
-2. Check the artifact's gate in
-   [`standards/definition-of-done.md`](../../standards/definition-of-done.md).
+2. Find the card's kind in
+   [`definition-of-done.md`](../../standards/definition-of-done.md#which-gate-applies) and
+   check that gate.
 3. For each suspected defect, write the **concrete failure**: the input, state, or
    reader, and the wrong outcome. No failure scenario → it is Medium at most.
 4. Tag severity. Apply the anti-inflation rules: taste is not a defect, and
@@ -66,6 +67,9 @@ Notes: <=5 lines. What you reviewed, and anything you could not verify.
 - **BLOCKED** = cannot grade. Name the missing input.
 
 Findings are ordered most severe first. One finding per row — do not bundle.
+
+The author pastes this block onto the card, unchanged. How, and what the scripts read:
+[`review-loop.md`](../../standards/review-loop.md#the-verdict).
 
 ## Round 2
 

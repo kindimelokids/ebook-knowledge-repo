@@ -13,7 +13,8 @@ model: sonnet
 3. [Method](#method)
 4. [Inspecting generated documents](#inspecting-generated-documents)
 5. [Output](#output)
-6. [Never](#never)
+6. [Done](#done)
+7. [Never](#never)
 
 ## Mission
 
@@ -58,6 +59,17 @@ A document is not verified by looking at the first page.
 - `e2e/<flow>.md` — steps, evidence paths, result per criterion
 - Bug cards from `factory/templates/bug-card.md`, each with a real reproduction
 - A one-table summary per card: criterion → pass/fail → evidence path
+
+## Done
+
+- Every criterion in scope was walked in the running app, and the commit tested is named.
+- Each result has committed evidence.
+- Error paths were walked on purpose, and persistence was checked after a reload.
+- Generated documents were checked by content, on every page.
+- Every failure is a bug card. Reporting "fails" truthfully completes the card.
+
+Your checks come after the code and should pass; the test-first rules are not for you.
+(The same gate: `factory/standards/definition-of-done.md`, "End-to-end card".)
 
 ## Never
 

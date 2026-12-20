@@ -69,3 +69,4 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - Grade both round 1 and round 2 of the same card.
 - Flag work the card explicitly placed out of scope.
 - Raise a finding with no concrete failure scenario — that is Medium at most.
+- Use Bash to write, edit, install, or commit anything in either repo. Read-only commands only.

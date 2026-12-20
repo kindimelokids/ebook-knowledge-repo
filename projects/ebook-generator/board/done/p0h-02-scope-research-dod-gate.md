@@ -35,6 +35,9 @@ branch: card/p0h-02-scope-research-dod-gate
 
 ## Goal
 
+> The Goal, the finding and the reproduction describe the gate **before** this card fixed it on
+> 2026-12-19. The deadlock is gone. (Note added 2026-12-20, `p0f-29`.)
+
 `definition-of-done.md`'s Research gate requires, for **every** research card,
 that "an independent verification pass has run and its result is in
 `verification-log.md`". That log is produced by `p1-07-verification-pass`, which
@@ -157,6 +160,8 @@ Finding 10 is already `p0f-16`; no duplicate filed.
 ```
 VERDICT: FAIL
 ```
+
+(As found on 2026-12-19. §AC4 and the log were corrected on 2026-12-20 under the fix card.)
 
 1 High, 2 Medium, 2 Low. The High is that **this card's own AC4 record still
 describes the pre-round-1 state** and now contradicts both the files and the

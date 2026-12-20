@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation
+3. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation / end-to-end / factory script
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -45,8 +45,11 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 
 **First, identify which kind of code card you are grading.** A test-first card's
 deliverable is a **failing** suite; grading it against a passing one produces a
-finding the author must not act on (see `standards/definition-of-done.md`
-§Per-artifact gates).
+finding the author must not act on.
+
+Go by what the card delivers. Tests and no implementation: test-first. Working code, even
+if the same card also wrote the tests: implementation, and **only** that list. (The same
+rule: `standards/definition-of-done.md` §Which gate applies.)
 
 ### Test-first card (tests written before any implementation exists)
 
@@ -71,6 +74,20 @@ finding the author must not act on (see `standards/definition-of-done.md`
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
 - [ ] No new dependency without an ADR.
 
+### End-to-end card (the real app, after the code exists)
+
+- [ ] Every criterion has a result and committed evidence. Open the evidence.
+- [ ] Error paths, reload, and whole generated documents were covered, not just the happy path.
+- [ ] Each failure has a bug card that reproduces it. A recorded failure is **not** a finding
+      against this card; a failure the evidence shows and the card does not mention is.
+
+### Factory script card
+
+- [ ] **Run every script in `factory/scripts/tests/`.** They use throwaway copies of the repo.
+- [ ] Each changed behaviour has a check that fails without the fix. Test that on a scratch copy.
+- [ ] Refusals change nothing and name the way out; documented flags, exit codes and settings
+      match the script.
+
 ## Critical by default
 
 - Wrong behaviour on a realistic input — name the input and the wrong output.
@@ -85,4 +102,5 @@ finding the author must not act on (see `standards/definition-of-done.md`
 - Grade both round 1 and round 2 of the same card.
 - Flag work the card explicitly placed out of scope.
 - Raise a finding with no concrete failure scenario — that is Medium at most.
-- Use Bash to write, edit, or commit anything. Read-only commands and test runs only.
+- Use Bash to write, edit, install, or commit anything in either repo. Read-only commands
+  and test runs only.

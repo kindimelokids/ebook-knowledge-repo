@@ -98,7 +98,8 @@ table in `definition-of-done.md#the-three-closures` uses the same three strings.
 cards, and neither needs a PASS. Two details are grandfathered, because both cards
 closed before this gate existed:
 
-- `p0-00-factory-build`: its marker and fix cards were made by hand, because
+- `p0-00-factory-build`: its fix cards were made by hand (it records that; it does not say who
+  wrote its marker, which this line first claimed; corrected 2026-12-20, `p0f-28`), because
   `split.sh` did not exist yet. The card says so.
 - `p0h-02-scope-research-dod-gate`: its AC4 is ticked although the surviving finding
   is about AC4's record. Correcting that belongs to

@@ -33,7 +33,8 @@ created: <YYYY-MM-DD>
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
 5. [Pre-flight](#pre-flight)
-6. [Handoff log](#handoff-log)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -68,10 +69,12 @@ there are only two — see `standards/review-loop.md#pre-flight`.
 ## Review
 
 - Reviewer agent: `reviewer-<kind>`
-- Round 1: <verdict + date> — paste the reviewer's verdict block, including the
-  literal `VERDICT: PASS` line, which is what `release.sh` greps for
-- Fix: one row per Critical/High — reproduced / changed / verified
-- Round 2: <verdict + date, fresh reviewer>
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+<the reviewer's verdict block, pasted whole: standards/review-loop.md#the-verdict>
+
+- Fix: <one row per Critical/High: reproduced / changed / verified>
+- Round 2: <only after a round-1 FAIL: the same again, from a fresh reviewer>
 
 If Critical/High survive round 2 the card **splits** rather than blocking:
 `factory/scripts/split.sh <id> <slug-per-finding>`.
@@ -87,10 +90,12 @@ If Critical/High survive round 2 the card **splits** rather than blocking:
 | Field | Rule |
 |---|---|
 | `id` | `<phase>-<nn>-<slug>`, e.g. `p1-03-research-pdf-rendering`. Unique forever; ids are never reused. |
-| `modules` | Every module the card may edit. The planner schedules on this. Under-declaring it is a process violation, not an oversight. |
+| `modules` | Every module the card may edit. The planner schedules on this, and `claim.sh` refuses a card whose module is in use. Under-declaring it is a process violation, not an oversight. |
 | `depends_on` | `claim.sh` refuses to claim until each listed id is in `done/`. |
 | `repo` | Which working tree the session touches. `both` means the card changes docs *and* code. |
-| `claimed_by/at/branch` | Written by `claim.sh`. Never hand-edit. |
+| `claimed_by/at/branch` | Written by `claim.sh`. Never hand-edit. `branch` stays empty on a `knowledge-repo` card. |
+| `review_round` | Written by `release.sh`: the round this card is in, or last had. Absent before the first review. Never hand-edit. |
+| Review | How a verdict is recorded is defined once, in [`review-loop.md`](../standards/review-loop.md#the-verdict). |
 | Acceptance criteria | Each must be checkable by someone who did not write the card. "Fast", "clean", "nice" are rejected at plan review. |
 | `Files to load` | The whole context budget. If the real answer is "a directory", the card is too big. |
 | Handoff log | Append-only. Never rewrite history here; a wrong earlier line gets a correcting line below it. |

@@ -10,7 +10,7 @@ model: opus
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — what you grade
+3. [Checklist](#checklist) — specs, then factory documents
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -52,6 +52,16 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 - [ ] No implementation choices (libraries, schemas, API shapes).
 - [ ] No contradiction with the KICKOFF Decisions log or an accepted ADR.
 - [ ] Terminology is consistent and defined in the glossary.
+
+### Factory document card (a standard, agent, skill, template or board record)
+
+Grade it by "Factory — a document card" in `standards/definition-of-done.md`, not by the
+list above, which is for specs.
+
+- [ ] Read the changed file itself. The card's account of the change is not evidence.
+- [ ] Search for every file that cites the changed text; each agrees with it.
+- [ ] A rule is enforced by a script, or says who checks it. Where a script is named, read it.
+- [ ] A corrected record is dated and shows what it said before.
 
 ## Critical by default
 

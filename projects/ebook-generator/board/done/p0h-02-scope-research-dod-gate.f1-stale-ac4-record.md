@@ -162,3 +162,4 @@ All five findings are in `p0f-29-record-correction-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-research`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 4 criteria closed; ready for round 1
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: correction: the reviewer named in the entry that closed the 4 criteria should read `reviewer-spec`, as in §Review. It did the review. (`p0f-29`)

@@ -37,6 +37,10 @@ is where a failure goes.
 There is no round 3 on a card. A third attempt happens on a *new, narrower card*
 with its own fresh pair of rounds.
 
+`release.sh` counts the rounds in the card's `review_round` field and refuses a third.
+A round that ends without a PASS or FAIL (a BLOCKED verdict, or a card abandoned before
+it was graded) was not spent, and is given back.
+
 ## Why failure splits instead of blocking
 
 The two-round cap exists to stop a review becoming an unbounded negotiation. The
@@ -98,9 +102,11 @@ Notes: <= 10 lines. Scope reviewed, what you verified yourself, and anything you
 - **FAIL** = one or more Critical/High.
 - **BLOCKED** = cannot grade; say exactly what is missing.
 
-Paste the verdict block onto the card. `release.sh` allows `done/` only when it
-finds the literal string `VERDICT: PASS`, or the split or accepted-limitation marker
-that `split.sh` writes. All three are listed in
+**Recording it on the card.** Paste the block whole into the card's `## Review` section,
+with `VERDICT: PASS` (or FAIL, or BLOCKED) alone on its line. The scripts read only such
+lines in that section, and the last one counts; a verdict mentioned anywhere else on the
+card means nothing to them. `release.sh` allows `done/` when the last record is a PASS, or
+one of the two markers that `split.sh` writes. All three are listed in
 [definition-of-done.md](definition-of-done.md#the-three-closures).
 
 ## What the author may fix
@@ -131,12 +137,14 @@ factory/scripts/split.sh <card-id> <slug-for-finding-1> [<slug-for-finding-2> ..
 
 It:
 
-1. refuses unless the card is in `review/` and carries a round-2 `VERDICT: FAIL`;
-2. creates one fix card per surviving finding, `<card-id>.f<n>-<slug>`, in `todo/`,
-   from `factory/templates/fix-card.md`, stamped with the parent id and the depth;
+1. refuses unless the card is in `review/` and its last recorded verdict is a FAIL;
+2. creates one fix card per surviving finding, `<card-id>.f<n>-<slug>`, in `todo/`, in the
+   shape of `factory/templates/fix-card.md`, stamped with the parent id and the depth;
 3. writes the split outcome onto the parent and lists the children;
-4. closes the parent to `done/` — the scope that passed is finished, and the
-   surviving findings are no longer in its scope.
+4. prints what is left for you, in order: fill in the new cards, file the Medium and Low
+   findings, then release the parent to `done/`.
+
+The parent closes with the scope that passed; the surviving findings are no longer in it.
 
 Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
 round of the parent. The author fills in the finding verbatim, its reproduction,
@@ -151,15 +159,15 @@ A fix card carries `depth`. Decomposition stops at **depth 2**: three bounded
 loops on progressively narrower statements of one problem means further splitting
 will not help.
 
-At that point the work still does **not** park. `split.sh --accept <card-id>`:
+At that point the work still does **not** park. `split.sh --accept <card-id> <slug>`
+files a `risk-<nnn>-<slug>` card in `todo/`, writes the `ACCEPTED LIMITATION` record onto
+the parent, and prints the steps that are yours, in order:
 
-1. closes the card to `done/` with an `ACCEPTED LIMITATION` record naming the
-   surviving finding verbatim, its severity, and what it costs to live with;
-2. files a `risk-<nnn>-<slug>` card in `todo/` carrying the finding, so it stays
-   visible and claimable whenever someone wants to take another run at it;
-3. appends it to `board/HANDOFF.md` under Known gaps, so every future session
-   reads it when it orients;
-4. flags it for the owner — as information, not as a gate. **Nothing waits.**
+1. fill in the `risk-` card: the finding word for word, its severity, its reproduction, and
+   what it costs to live with. Anyone may claim it later;
+2. add it to `board/HANDOFF.md` under Known gaps, so every future session reads it. That
+   is also how the owner hears of it, as information and not as a gate. **Nothing waits.**
+3. file the Medium and Low findings, then release the parent to `done/`.
 
 An accepted limitation is a deliberate, recorded decision to proceed with a known
 defect. It is not the finding being dismissed: it keeps its severity, it keeps its

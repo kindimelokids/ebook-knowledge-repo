@@ -15,7 +15,7 @@ phase: 8
 agent: implementer
 status: todo
 severity: <Critical | High | Medium | Low>    # per standards/severity-rubric.md
-modules: []
+modules: []             # name the module: claim.sh uses this to keep two sessions apart
 depends_on: []
 repo: ebook-app
 found_by: <monitor | e2e-tester | amit | session-id>
@@ -31,7 +31,9 @@ created: <YYYY-MM-DD>
 3. [Evidence](#evidence)
 4. [Acceptance criteria](#acceptance-criteria)
 5. [Files to load](#files-to-load)
-6. [Handoff log](#handoff-log)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Reproduction
 
@@ -70,6 +72,12 @@ Environment: <local | preview | production>, <date>, <user/tier if relevant>
 ## Pre-flight
 
 - [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
 

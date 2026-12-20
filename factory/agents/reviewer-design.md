@@ -79,4 +79,6 @@ against it.
 - Grade both round 1 and round 2 of the same card.
 - Flag work the card explicitly placed out of scope.
 - Raise a finding with no concrete failure scenario — that is Medium at most.
+- Use Bash to write, edit, install, or commit anything in either repo. Render a
+  sample only into a temp directory outside both repos.
 - Grade on taste. "I prefer direction 2" is not a finding; Amit picks.

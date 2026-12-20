@@ -17,7 +17,8 @@
 ## Conventions shared by all templates
 
 - **Frontmatter is machine-read.** `factory/scripts/*` parse `id`, `status`,
-  `claimed_by`, `claimed_at`, `branch`, `depends_on`, `modules`. Keep the keys exact.
+  `claimed_by`, `claimed_at`, `branch`, `depends_on`, `modules`, `repo`, `phase`, `agent`,
+  `depth`, `review_round`. Keep the keys exact.
 - **Dates are absolute** (`2026-12-19`), never "today" or "last week".
 - **Every claim that came from research cites it**: `[^src]` → source URL + retrieval date.
 - **Unverified things are tagged** `UNVERIFIED`, visibly, in the body.

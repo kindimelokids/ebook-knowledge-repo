@@ -5,7 +5,7 @@
 
 ## INDEX
 1. [The loop](#the-loop) — what every session does, in order
-2. [Commands](#commands) — the five scripts
+2. [Commands](#commands) — the scripts
 3. [Where things live](#where-things-live)
 4. [Running two sessions at once](#running-two-sessions-at-once)
 5. [The rules that are not negotiable](#the-rules-that-are-not-negotiable)
@@ -30,6 +30,9 @@ read board/HANDOFF.md  ->  pick a card from board/todo/
   ->  update board/HANDOFF.md    ->  stop
 ```
 
+Where merging a code card fits in, and why cleanup comes after `done`:
+`factory/standards/definition-of-done.md#closing-order`.
+
 **A review never parks work.** Round 2 still failing → `split.sh` moves each
 surviving Critical/High onto its own narrower card with a fresh pair of rounds,
 and closes this card with the scope that passed. At the decomposition limit
@@ -45,20 +48,23 @@ requires `--external` for it and refuses a reason that reads like a review outco
 ```sh
 factory/scripts/claim.sh    <card-id>                 # todo -> in-progress, pushed
 factory/scripts/release.sh  <card-id> <todo|in-progress|review|blocked|done> [-m "note"]
+                            [--external] [--force-stale] [--claimed-as <name>]
 factory/scripts/split.sh    <card-id> <slug> [<slug> ...]  # round-2 FAIL -> fix cards
 factory/scripts/split.sh    --accept <card-id> <slug>      # at the depth limit
 factory/scripts/worktree.sh create|remove|list <card-id>   # app repo only
 factory/scripts/cleanup.sh  [--card <id>] [--apply]   # reports unless --apply
 ```
 
-Exit codes from `claim.sh`: `0` claimed · `1` refused (unmet dependency, or the
-card does not exist) · `2` **somebody else has the card — pick a different one,
-never retry this one.**
+`claim.sh` exits `0` when the card is yours. What `1`, `2` and `3` mean, and what to do
+about each, is in `factory/standards/claim-protocol.md#exit-codes`. The short version: `2`
+means somebody else has the card, so pick a different one.
 
 A rejected push alone is not a loss: origin moves whenever any session commits.
-`claim.sh` rewinds its own attempt, re-reads the board, and retries while the
-card is still in `todo/`. It reports exit 2 only once the card has actually left
-`todo/` (or after `FACTORY_CLAIM_ATTEMPTS` rejections, default 4).
+`claim.sh` rewinds its own attempt, re-reads the board, and retries while the card is
+still in `todo/` (up to `FACTORY_CLAIM_ATTEMPTS` times, default 4).
+
+After changing a script, run every file in `factory/scripts/tests/` except `sandbox.sh`,
+which they share.
 
 ## Where things live
 
@@ -70,7 +76,7 @@ card is still in `todo/`. It reports exit 2 only once the card has actually left
 | `factory/skills/` | playbooks: research, spec interview, ADRs, planning, review, cleanup |
 | `factory/standards/` | the non-negotiable rules |
 | `factory/templates/` | copy the fenced block out of these |
-| `factory/scripts/` | the four commands above, plus `lib.sh` |
+| `factory/scripts/` | the commands above, plus `lib.sh` and `tests/` |
 | `projects/ebook-generator/board/` | `todo in-progress review blocked done` + `HANDOFF.md` |
 | `../ebook-app` | all application code |
 
@@ -90,7 +96,7 @@ cd ~/projects/ebook/knowledge-repo
 claude --add-dir ../ebook-app
 
 # session B — its own clone, beside the first (the scripts find ../ebook-app from it)
-git clone "$(git remote get-url origin)" ~/projects/ebook/kr-sess-b
+git clone "$(git -C ~/projects/ebook/knowledge-repo remote get-url origin)" ~/projects/ebook/kr-sess-b
 cd ~/projects/ebook/kr-sess-b
 claude --add-dir ../ebook-app
 ```

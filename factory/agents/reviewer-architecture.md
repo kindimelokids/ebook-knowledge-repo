@@ -53,7 +53,10 @@ graded by both checklists, each on its own part.
 - [ ] One decision per ADR, stated as an implementable statement.
 - [ ] **Alternatives rejected is non-empty**, each with a concrete reason and a change-our-mind trigger.
 - [ ] Every cost/limit/performance claim is **measured**, with committed numbers — or tagged `UNVERIFIED` with a `Revisit when` trigger.
-- [ ] **Run the prototype** if one exists. Confirm the committed numbers. Say so in Notes.
+- [ ] **Run the prototype** if one exists, in a copy: `cp -R prototypes/<slug> "$(mktemp -d)"`,
+      then run it there, so builds and installs land outside both repos. Confirm the committed
+      numbers. If it needs a paid service, an account or a key, do not run it: check the
+      committed results and say so in Notes.
 - [ ] No accepted ADR is silently contradicted.
 - [ ] No abstraction introduced for a single use without a named extension point.
 
@@ -96,3 +99,5 @@ module-map items do not apply to either.
 - Grade both round 1 and round 2 of the same card.
 - Flag work the card explicitly placed out of scope.
 - Raise a finding with no concrete failure scenario — that is Medium at most.
+- Use Bash to write, edit, install, or commit anything in either repo. Read-only commands,
+  and prototype runs in a temp copy, only.

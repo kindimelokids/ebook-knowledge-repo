@@ -34,10 +34,9 @@ and which still need a Phase 4 prototype.
 
 - [ ] AC1 — `research/INDEX.md` lists every domain file with a "read it when" clause and a line count, sorted by how likely a spec session is to need it.
 - [ ] AC2 — A cluster map gives, per domain, its cluster ids and the verdict counts from `verification-log.md`.
-- [ ] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label.
+- [ ] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label and, for anything that needs a measurement, the Phase 4 prototype that would settle it, as a card suggestion.
 - [ ] AC4 — Every claim a spec may rely on is listed as `CONFIRMED` or `PARTIAL`; `PARTIAL` entries state the weakened form that is safe to cite.
-- [ ] AC5 — Anything needing a measurement is listed with the Phase 4 prototype that would settle it, as a card suggestion.
-- [ ] AC6 — `board/HANDOFF.md` is updated with the Phase 1 gate result and the next action.
+- [ ] AC5 — `board/HANDOFF.md` is updated with the Phase 1 gate result and the next action.
 
 ## Files to load
 
@@ -46,7 +45,13 @@ and which still need a Phase 4 prototype.
 | `factory/agents/researcher.md` | role |
 | `factory/standards/index-first.md` | index shape |
 | `research/verification-log.md` | the verdicts |
-| `research/*.md` | headings and line counts only |
+| `research/INDEX.md` | the index to finish; it already has the files, line counts and cluster map |
+| `research/competitors.md` | headings only: `grep '^#'` |
+| `research/book-design.md` | headings only: `grep '^#'` |
+| `research/pdf-rendering.md` | headings only: `grep '^#'` |
+| `research/image-consistency.md` | headings only: `grep '^#'` |
+| `research/ai-cost.md` | headings only: `grep '^#'` |
+| `research/payments-india.md` | headings only: `grep '^#'` |
 | `KICKOFF.md` §9 | the risk list to grade |
 
 ## Out of scope
@@ -70,3 +75,4 @@ and which still need a Phase 4 prototype.
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became named files, and AC5 (measurements) moved into AC3 (risks), for the limit of about five. Nothing was dropped. AC6 is now AC5.

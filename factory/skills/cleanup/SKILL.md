@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Leave the repos clean after a card, and sweep weekly. Use at the end of every card before releasing it to done, and for the scheduled janitor sweep. Covers branches, worktrees, temp files, stale claims, dead code, and stale docs.
+description: Leave the repos clean after a card, and sweep weekly. Use right after releasing a card to done, and for the scheduled janitor sweep. Covers branches, worktrees, temp files, stale claims, dead code, and stale docs.
 ---
 
 # Skill: Cleanup
@@ -14,16 +14,22 @@ description: Leave the repos clean after a card, and sweep weekly. Use at the en
 
 ## After every card
 
-Cleanup is part of the [definition of done](../../standards/definition-of-done.md).
-A card with a merged branch and a worktree still on disk is not done.
+When it runs, relative to the review, the merge and `done/`:
+[definition-of-done.md](../../standards/definition-of-done.md#closing-order).
 
-- [ ] Branch merged into the app repo's main branch, then **deleted** (local and remote).
-- [ ] Worktree removed: `factory/scripts/worktree.sh remove <card-id>`.
-- [ ] Temp files, scratch scripts, and generated artifacts not meant to be committed: deleted.
-- [ ] Claim released: card moved out of `in-progress/` via `release.sh`.
-- [ ] Card handoff log updated with what was done and what is next.
+**Before `release.sh <id> done`, by hand:**
+
+- [ ] Code card: branch merged into the app repo's main branch and pushed.
+- [ ] Temp files, scratch scripts and generated files not meant to be committed: deleted. No
+      script does this; `cleanup.sh` only lists untracked files.
+- [ ] Debug logging, commented-out code and dead branches of code: removed.
 - [ ] No `TODO` left without a card id next to it.
-- [ ] Debug logging, commented-out code, and dead branches of code: removed.
+- [ ] Card handoff log says what was done and what is next.
+
+**Right after, by script:** `factory/scripts/cleanup.sh --card <id> --apply`
+
+- [ ] Run again without `--apply`, it ends with `findings: 0`. (The run that removes things
+      counts them as findings.)
 
 ## The script
 
@@ -33,9 +39,18 @@ factory/scripts/cleanup.sh --apply    # performs the safe removals
 factory/scripts/cleanup.sh --card <id> --apply
 ```
 
-It reports: merged branches, orphaned worktrees, stale claims (>24h),
-untracked scratch files, and cards in `in-progress/` whose branch is gone.
-Without `--apply` it only prints. Read the report before applying.
+It reports stale claims (>24h), worktrees whose card is done, merged card branches, code
+cards whose branch is missing, untracked files in both repos, and indexes that no longer
+match their directory. Read the report before applying.
+
+With `--apply` it removes three things: a clean worktree whose card is in `done/` or no
+longer exists, git's record of a worktree that is already gone, and a **local** `card/*`
+branch that is merged. It also brings a clean board up to date first. It never touches a
+remote branch. Nothing here pushes card branches, so there is one only if you pushed it;
+then delete it yourself, after the merge.
+
+A plain report fetches from origin and changes nothing else. If the board is behind, it
+says by how many commits.
 
 ## Weekly sweep
 
@@ -49,14 +64,15 @@ Run by the `janitor` agent, producing one report card, never silent edits.
    session id and the last commit on their branch.
 4. **Orphans** — worktrees with no card, branches with no card, cards pointing at
    deleted branches.
-5. **Index drift** — directories whose `INDEX.md` does not list every file present.
+5. **Index drift** — what `cleanup.sh` lists: a file or directory an `INDEX.md` does not name,
+   a wrong line count, a setting missing from `factory/INDEX.md`.
 
-The janitor **files cards**; it does not delete code. The only things it removes
-directly are merged branches, orphaned worktrees, and untracked temp files.
+The janitor **files cards**; it does not delete code. It removes only what
+`cleanup.sh --apply` removes, and temp files it made itself.
 
 ## What cleanup may never do
 
-- Delete anything untracked that it did not create, outside known scratch paths.
+- Delete anything untracked that it did not create.
 - Force-push, rewrite history, or delete an unmerged branch.
 - Break a live claim (see [claim-protocol](../../standards/claim-protocol.md#stale-claims)).
 - Delete an ADR, a card, or a handoff — superseded records stay, with pointers.

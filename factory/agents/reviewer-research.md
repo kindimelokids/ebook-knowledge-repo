@@ -44,7 +44,7 @@ Nothing else. You never see the author's reasoning, drafts, or chat.
 
 **First, identify which kind of research card you are grading** — the gates
 differ, and applying the wrong one produces findings the author cannot act on
-(see `standards/definition-of-done.md` §Per-artifact gates):
+(see `standards/definition-of-done.md` §Per-card-kind gates):
 
 | Card produces | Gate to apply |
 |---|---|

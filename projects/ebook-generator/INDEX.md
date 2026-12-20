@@ -8,10 +8,16 @@
 | 1 | [board/HANDOFF.md](board/HANDOFF.md) | **Every session, first.** Current state and next action. | — | live |
 | 2 | [board/](board/INDEX.md) | Taking, moving, or counting work. | — | live |
 | 3 | [research/](research/INDEX.md) | You need a fact about the domain. `research/INDEX.md` first. | 1 | written; not yet verified (`p1-07`) |
-| 4 | specs/ | You need to know what v1 does. `specs/SPEC.md`. | 2 | empty |
-| 5 | design/ | You need the UI or a book theme. | 3 | empty |
+| 4 | specs/ | You need to know what v1 does. `specs/SPEC.md`, then `specs/features/`. | 2 | empty |
+| 5 | design/ | You need the UI (`design/app/`) or a book theme (`design/book-themes/`). | 3 | empty |
 | 6 | adr/ | You need to know why something is built this way. | 4 | empty |
 | 7 | architecture/ | Module boundaries, schemas, measured cost model. | 4 | empty |
+| 8 | prototypes/ | You need the evidence behind an ADR, or want to re-run it. | 4 | not created yet |
+| 9 | plans/ | You need a feature's phase table, or which cards may run side by side. | 5 | not created yet |
+| 10 | e2e/ | You need which flows were walked in the real app, and the evidence. | 7 | not created yet |
+
+Each directory gets its own `INDEX.md` with its first document; `cleanup.sh` reports one
+without it.
 
 ## Product in one paragraph
 

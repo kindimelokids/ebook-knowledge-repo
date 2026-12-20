@@ -36,10 +36,9 @@ unverified assertions.
 
 - [ ] AC1 — `research/verification-log.md` exists and has **one row per claim id** across all six domain files: claim, verdict, verifier, date, evidence quote (≤25 words).
 - [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source — never a paraphrase-only verdict.
-- [ ] AC3 — Each cluster was checked by an agent that saw only that cluster and its URLs: no researcher notes, no other clusters, no spec.
-- [ ] AC4 — No claim was verified by the session that wrote it.
-- [ ] AC5 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
-- [ ] AC6 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on is filed as a Critical finding against its domain card.
+- [ ] AC3 — Each cluster was checked by an agent that saw only that cluster and its URLs (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
+- [ ] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
+- [ ] AC5 — Every `CONTRADICTED` and every `UNSOURCED` claim a spec would rely on is filed as a Critical finding against its domain card.
 
 ## How to run it
 
@@ -53,7 +52,17 @@ seeing the surrounding argument is exactly what the pass is designed to avoid.
 |---|---|
 | `factory/agents/research-verifier.md` | role |
 | `factory/skills/research-with-verification/SKILL.md` §Pass-2 | method |
-| `research/*.md` | the clusters to dispatch (ids only; do not reason about content yourself) |
+| `factory/standards/definition-of-done.md` §Per-card-kind gates | the gate "Research — the verification card" |
+| `research/INDEX.md` | the cluster map: which clusters to dispatch |
+| `research/competitors.md` | one cluster at a time, copied into a verifier's prompt |
+| `research/book-design.md` | one cluster at a time, copied into a verifier's prompt |
+| `research/pdf-rendering.md` | one cluster at a time, copied into a verifier's prompt |
+| `research/image-consistency.md` | one cluster at a time, copied into a verifier's prompt |
+| `research/ai-cost.md` | one cluster at a time, copied into a verifier's prompt |
+| `research/payments-india.md` | one cluster at a time, copied into a verifier's prompt |
+
+The six files are about 1,100 lines. Do not read them whole: take the cluster list from
+`research/INDEX.md`, then copy each cluster out by its heading.
 
 ## Out of scope
 
@@ -76,3 +85,4 @@ seeing the surrounding argument is exactly what the pass is designed to avoid.
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: card created.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-10`, the glob in Files to load became seven named files, and AC3 and AC4 (both about who may verify) became one, for the limit of about five. Nothing was dropped. AC5 and AC6 are now AC4 and AC5.

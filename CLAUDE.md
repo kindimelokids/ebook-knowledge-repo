@@ -12,7 +12,7 @@
 | **Doing the work** | your card → `factory/agents/<agent>.md` → only the card's `Files to load` |
 | **Reviewing** | `factory/standards/review-loop.md` + `severity-rubric.md` → `factory/agents/reviewer-<kind>.md` |
 | **Round 2 failed** | `factory/standards/review-loop.md#the-split` → `factory/scripts/split.sh <id> <slug>` — never `blocked/` |
-| **Finishing** | `factory/standards/definition-of-done.md` (read its 3 gate rules) → `release.sh` → `cleanup.sh --apply` |
+| **Finishing** | `factory/standards/definition-of-done.md` (§Which gate applies, then §Closing order) |
 | **Stopping for any reason** | `factory/templates/handoff.md` → update `board/HANDOFF.md` |
 | **Writing a document** | `factory/standards/index-first.md` + the matching `factory/templates/*.md` |
 | **Planning a feature** | `factory/skills/plan-feature/SKILL.md` |

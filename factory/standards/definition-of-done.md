@@ -2,13 +2,18 @@
 
 ## INDEX
 1. [Universal gate](#universal-gate) — applies to every card
-2. [The three closures](#the-three-closures) — passed, split, accepted; what each must leave behind
-3. [Per-artifact gates](#per-artifact-gates) — by **card kind**, not just artifact type; read [the gate rule](#per-artifact-gates) first
-4. [Not done](#not-done) — common false positives
+2. [Closing order](#closing-order) — what happens before `done/`, and what right after
+3. [The three closures](#the-three-closures) — passed, split, accepted; what each must leave behind
+4. [Which gate applies](#which-gate-applies) — find your card kind here
+5. [The gate rules](#the-gate-rules) — read once before using any gate below
+6. [Per-card-kind gates](#per-card-kind-gates)
+7. [Not done](#not-done) — common false positives
 
-A card may only move to `done/` when the universal gate **and** its artifact gate
-are both fully satisfied. Until then it stays in the column it is in. The only
-allowance is for [a finding that survived round 2](#the-three-closures).
+A card may move to `done/` only when the universal gate **and** the gate for its
+kind are both fully satisfied. The only allowance is for
+[a finding that survived round 2](#the-three-closures). A card that is not done goes
+where [claim-protocol.md](claim-protocol.md#releasing-a-card) sends it: back to the
+author after a FAIL, or back to `todo/` when it is abandoned.
 
 ## Universal gate
 
@@ -17,10 +22,26 @@ allowance is for [a finding that survived round 2](#the-three-closures).
 - [ ] The review loop ended in one of [the three closures](#the-three-closures), and
       the card carries that closure's marker.
 - [ ] Medium/Low findings filed as **new cards in `todo/`**.
-- [ ] **Cleanup** done: branch merged and deleted, worktree removed, temp files gone,
-      claim released. (`factory/scripts/cleanup.sh`)
+- [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and
+      pushed, its worktree has nothing uncommitted, and temp files are gone.
 - [ ] The card's **handoff log** records what was done and what the next session needs.
 - [ ] Any document created opens with a priority-sorted **INDEX** ([index-first.md](index-first.md)).
+
+## Closing order
+
+This is the only place that states the order; other documents point here.
+
+1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
+2. Code card: merge `card/<id>` into the app's main branch and push.
+3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
+4. `factory/scripts/release.sh <id> done -m '<closure>'`
+5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the
+   worktree and deletes the merged local branch. Run it once more without `--apply`: stop
+   only when that says `findings: 0`.
+
+Cleanup comes last because `cleanup.sh` treats a worktree as live until its card is in
+`done/`, so running it earlier removes nothing. A card in `done/` whose worktree still
+exists is an unfinished step 5, and `cleanup.sh` reports it.
 
 ## The three closures
 
@@ -40,11 +61,27 @@ criterion or gate item that fails *only* because of a surviving finding does not
 hold the card back. Leave it unticked and write the id of the card that now carries
 it beside it. Every other item in both gates applies to all three closures unchanged.
 
-## Per-artifact gates
+## Which gate applies
 
-Apply the gate for **the kind of card**, not merely the kind of artifact. One
-artifact type is often produced by several card kinds, and a gate written for only
-one of them is unsatisfiable for the rest.
+Go by **what the card delivers**, not by the steps taken to make it, nor by its phase
+alone. A fix card, a `risk-` card or a correction card has the kind of the thing it changes.
+
+| Phase | Card delivers | Gate |
+|---|---|---|
+| any | A standard, agent file, skill, template, guide, or a correction to a board record | Factory — a document card |
+| any | A factory script or its tests | Factory — a script card |
+| any | An answer to "will X work / what does Y cost", by running something | Prototype card |
+| 1 | One domain's claims · the verification log · an index or summary | the three Research gates |
+| 2 | The spec or a feature file | Spec / feature file |
+| 3 | App screens · a rendered book or document theme | the two Design gates |
+| 4 | A decision · the module map · a schema · a cost model | the four Architecture gates |
+| 5 | A phase table and its cards | Plan |
+| 6 | Failing tests only · working code, with or without its own tests | the two Code gates |
+| 7 | A walked flow, sample outputs, validator reports, a launch checklist | End-to-end card |
+| 8 | A bug fix | Code — an implementation card |
+| 8 | A monitoring or cleanup sweep | Operations card |
+
+## The gate rules
 
 > **Rule 1 — no circular gate.** A gate may never require an artifact that is
 > produced by a card which depends on the gated card. Such a gate is circular: the
@@ -62,11 +99,36 @@ one of them is unsatisfiable for the rest.
 > domain file *and* adds rows to an index meets the domain gate for its claims and
 > the index gate for its rows; neither gate judges the other's part.
 
-Together these mean the gate list below never has to enumerate every card shape
-that exists. If a gate seems unsatisfiable for a legitimate card, apply rule 2
-before concluding the card is wrong — and if the gate genuinely demands something
-no card of that kind can produce, that is a defect in the gate. Raise it at
-review; do not quietly violate it.
+> **The one exception to rule 3:** a card that writes tests *and* the code that makes
+> them pass delivers working code, so it meets only the implementation gate. The
+> test-first gate asks for a suite that still fails at the end, which such a card can
+> never show. That the tests failed first is an item of the implementation gate.
+
+If a gate seems unsatisfiable for a legitimate card, apply rule 2 before concluding
+the card is wrong. If the gate genuinely demands something no card of that kind can
+produce, that is a defect in the gate. Raise it at review; do not quietly violate it.
+
+## Per-card-kind gates
+
+**Factory — a document card** (a standard, agent, skill, template, guide or board record)
+- [ ] A rule it states is **enforced** by a script, or the text says who checks it and when.
+- [ ] Every file that cites the changed text agrees with it. The card names the search used.
+- [ ] The result was checked by **reading the file**, not a record of the change.
+- [ ] It follows [index-first.md](index-first.md), and links and section names it uses exist.
+- [ ] It contradicts no locked decision; a superseded one is named, with date and source.
+- [ ] A corrected record is dated and says what it used to say.
+
+**Factory — a script card**
+- [ ] Each behaviour changed has a check in `factory/scripts/tests/` that fails without the fix.
+- [ ] Every script test passes, not only the new ones. `bash -n` is not a test.
+- [ ] Refusals change nothing, exit non-zero, and name the way out.
+- [ ] Documented flags, exit codes and variables match what the script does.
+- [ ] It runs on the oldest shell in use (bash 3.2 on macOS).
+
+**Prototype card** (a risky assumption, tested)
+- [ ] The question and the number that would settle it were written down **before** the run.
+- [ ] What was run, where, and the raw results are committed, and someone else can repeat it.
+- [ ] The answer is stated as yes, no or still open, with what was not tested.
 
 **Research — a domain card** (one sourced domain file)
 - [ ] Every claim carries a source URL and a retrieval date, or is tagged `UNVERIFIED`.
@@ -77,7 +139,7 @@ review; do not quietly violate it.
 
 A domain card is **not** gated on `verification-log.md`. Verification is a
 separate card that depends on the domain cards, so gating them on its output
-would deadlock the phase — see the gate rule above.
+would deadlock the phase (rule 1).
 
 **Research — the verification card** (the independent second pass)
 - [ ] One row per claim id in `verification-log.md`: verdict, verifier, date, evidence quote (≤25 words).
@@ -163,7 +225,7 @@ rule 2, the module-map items do not apply to either.
 A test-first card's deliverable is a **failing** suite. Do not gate it on a
 passing one.
 
-**Code — an implementation card**
+**Code — an implementation card** (working code, whether or not this card wrote its tests)
 - [ ] Tests were written **before** the code and failed first — by this card or by the test-first card it depends on.
 - [ ] Full test suite passes locally.
 - [ ] Every bug fix adds a regression test that fails without the fix.
@@ -171,6 +233,22 @@ passing one.
 - [ ] Public interfaces match what the module map declares.
 - [ ] No dead code, no commented-out code, no `TODO` without a card id.
 - [ ] No new dependency without an ADR.
+
+**End-to-end card** (the real app, walked after the code exists)
+- [ ] Every criterion in scope was walked in the running app; the commit tested is named.
+- [ ] Each result has **committed evidence**: screenshot, log, response or produced file.
+- [ ] Error paths were walked on purpose: bad input, a provider failure, an interrupted run.
+- [ ] Persistence was checked after a reload.
+- [ ] Generated documents were checked by content and across all pages, not by the first page.
+- [ ] Every failure found is a bug card with a reproduction. A truthful "fails" completes the
+      card; it does not complete the phase.
+
+Its checks are written after the code and are expected to pass, so neither Code gate applies.
+
+**Operations card** (a monitoring or cleanup sweep)
+- [ ] The report is dated, says what was covered, and exists even when nothing was found.
+- [ ] Each actionable finding has its own card, with a reproduction or the exact path.
+- [ ] Nothing was removed beyond what `factory/skills/cleanup/SKILL.md` allows.
 
 ## Not done
 

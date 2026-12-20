@@ -88,7 +88,8 @@ returned `…-82137`, `…-82146`, `…-82155`. The default is `hostname-$$`, an
 is the PID of each script run. **Every dry-run and fix test set `FACTORY_SESSION`
 explicitly, which is exactly why neither the dry run nor round 1 caught this.**
 A first-time user who follows the documented commands gets a card wedged in
-`in-progress/` on their first claim.
+`in-progress/` on their first claim. (True at round 2. Since `p0h-01`, the same day, each
+checkout keeps one identity and `FACTORY_SESSION` is optional.)
 
 **H2 — `factory/standards/definition-of-done.md:24-28`: round-1 finding 6
 survives here. The Research gate still requires `verification-log.md` for every

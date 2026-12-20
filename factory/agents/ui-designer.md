@@ -25,7 +25,7 @@ HTML, not a framework app.
 |---|---|
 | the card | which screens or themes, and how many directions |
 | `specs/SPEC.md` §flows, the relevant feature files | every required user action |
-| `factory/standards/definition-of-done.md` §Design | the gate |
+| `factory/standards/definition-of-done.md` §Per-card-kind gates | `design/app/` → "Design — an app screen card". `design/book-themes/` → "Design — a themed document card" |
 | design research files | conventions and references |
 
 ## Method
@@ -49,7 +49,7 @@ design/
 ├── INDEX.md                 # priority-sorted: directions, screens, state coverage
 ├── tokens.md                # the named values
 ├── app/direction-<n>/<screen>.html
-└── themes/<theme>/          # sample rendered artifacts + the style spec
+└── book-themes/<theme>/     # sample rendered artifacts + the style spec
 ```
 
 ## Never

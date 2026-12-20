@@ -28,8 +28,8 @@
 | Closure | The rule changed; `p0-00` was split onto `p0h-01` and `p0h-02` and closed to `done/` | 2026-12-19 |
 
 Per `factory/standards/review-loop.md`, only Critical and High were fixed inside
-the loop. All 14 Medium/Low findings became cards in `todo/` (`p0f-01`…`p0f-10`)
-and are **not** fixed here.
+the loop. All 14 Medium/Low findings became cards (`p0f-01`…`p0f-10`) and were
+**not** fixed here. Those cards were worked on 2026-12-20; the board has their state.
 
 ## Round 1 findings
 
@@ -102,6 +102,17 @@ split by card kind, and the sweep that card required (AC4) found the same class 
 defect in three further places, not just this one; its round 1 then found a fifth, the Design
 gate. See that card's §AC4 for the gate-by-gate result. Verified by reading the file, not by trusting a record of
 the change; that is the mistake this note exists to prevent.
+
+**Corrected again on 2026-12-20**, under `p0h-02….f1-stale-ac4-record`. Each line below now
+says something else than it first did:
+
+| Where | It used to say |
+|---|---|
+| Outcome table | nothing after the Escalation row, as if the card were still in `blocked/` |
+| This section, the sweep | "found the same class of defect in three further gates, not just this one" |
+| Round 2, findings 1 and 2 | "**Survived** → escalated", and that the gate "is" unchanged |
+| Review of the fix cards, `p0h-01` | "not started", "in `todo/`" |
+| Escalation | the path `board/blocked/p0-00-factory-build.md`, and "the class has never been swept" |
 
 ## Round 2
 
