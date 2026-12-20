@@ -3,7 +3,7 @@ id: p0f-42-verifier-isolation-and-log-size
 title: What a verifier may open, and a log of 308 rows
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T15:00:34+0530
 branch: 
 created: 2026-12-20
+review_round: 1
 ---
 
 # p0f-42 — What a verifier may open, and a log of 308 rows
@@ -75,3 +76,4 @@ What round 2 of `p0f-40` left over. To be done before `p1-07` starts: it decides
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
