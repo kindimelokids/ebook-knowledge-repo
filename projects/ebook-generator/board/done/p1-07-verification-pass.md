@@ -3,7 +3,7 @@ id: p1-07-verification-pass
 title: Independently verify every research claim cluster
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-01-research-competitors, p1-02-research-book-design, p1-03-research-pdf-rendering, p1-04-research-image-consistency, p1-05-research-ai-cost, p1-06-research-payments-india]
 repo: knowledge-repo
@@ -139,3 +139,4 @@ All four findings are in `p1-24-verification-leftovers`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: all 51 verifiers answered; 308 rows: 219 `CONFIRMED`, 69 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. 23 findings (1 Critical, 22 High) filed as `p1-18` to `p1-23`, one card per domain. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). 308 claims checked, 23 findings filed; ready for round 1
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 1 PASS, zero Critical or High; 2 Medium and 2 Low filed as `p1-24`.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to done/. round 1 PASS; 308 claims verified, 23 findings in p1-18 to p1-23, leftovers in p1-24
