@@ -3,16 +3,16 @@ id: p0f-01-cleanup-report-contract
 title: Make cleanup.sh's report-only promise true, and the cleanup skill's claims accurate
 phase: 0
 agent: janitor
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: factory review round 1, 2026-12-19 (findings 7, 19, 20)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:39:11+0530
+branch: card/p0f-01-cleanup-report-contract
 ---
 
 # p0f-01-cleanup-report-contract — Make cleanup.sh's report-only promise true, and the cleanup skill's claims accurate
@@ -65,3 +65,4 @@ Three claims about cleanup are false as written. `cleanup.sh` says "Reports by d
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
