@@ -3,7 +3,7 @@ id: p0h-02-scope-research-dod-gate.f1-stale-ac4-record
 title: Correct the stale AC4 sweep record on p0h-02 so it matches the files
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0h-02-scope-research-dod-gate
 depth: 1
 source: review of p0h-02-scope-research-dod-gate round 2, 2026-12-19
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:31:41+0530
+branch: card/p0h-02-scope-research-dod-gate.f1-stale-ac4-record
 ---
 
 # p0h-02-scope-research-dod-gate.f1-stale-ac4-record — fix surviving finding: stale-ac4-record
@@ -132,3 +132,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-19 sess-p0h02: created by split.sh from p0h-02-scope-research-dod-gate round 2 (depth 1).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
