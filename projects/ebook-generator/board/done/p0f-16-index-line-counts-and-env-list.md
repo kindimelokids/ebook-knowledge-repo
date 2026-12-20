@@ -3,7 +3,7 @@ id: p0f-16-index-line-counts-and-env-list
 title: Refresh the standards index line counts and document every environment variable
 phase: 0
 agent: janitor
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -90,3 +90,4 @@ Medium and Low findings are carried by `p0f-32-cleanup-false-and-missed-reports`
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. `FACTORY_CLAIM_ATTEMPTS` had already been listed before this card was started. Next: independent review by `reviewer-plan`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
