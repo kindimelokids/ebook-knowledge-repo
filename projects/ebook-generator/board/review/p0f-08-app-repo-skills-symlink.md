@@ -3,7 +3,7 @@ id: p0f-08-app-repo-skills-symlink
 title: Give the app repo access to the skills its own standards require
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: both
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:47:35+0530
 branch: card/p0f-08-app-repo-skills-symlink
+review_round: 1
 ---
 
 # p0f-08-app-repo-skills-symlink — Give the app repo access to the skills its own standards require
@@ -76,3 +77,4 @@ branch: card/p0f-08-app-repo-skills-symlink
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria, with the limit named under AC1. The same links broke inside worktrees: `p0f-30`. Next: independent review by `reviewer-code`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
