@@ -3,7 +3,7 @@ id: p0f-44-rare-board-and-cleanup-cases
 title: Rare cases in the board scripts and the cleanup report
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -114,3 +114,4 @@ Leftovers: all nine findings are carried by `p0f-46-quoted-markers-and-kept-copi
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 9 criteria. Both checklists walked, `reviewer-code` and `reviewer-spec`. `board-scripts.sh` 514 ok, 0 failures; `session-identity.sh` 67 ok; `dry-run.sh` 0 unexpected. On the scripts before, 55 of the new checks fail, counted in a scratch copy where a failed setup step does not end the run. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
