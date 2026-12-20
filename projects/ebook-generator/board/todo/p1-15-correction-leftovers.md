@@ -1,0 +1,69 @@
+---
+id: p1-15-correction-leftovers
+title: Close the small points left by the reviews of the correction cards
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Low
+source: reviews of p1-09 to p1-14, 2026-12-20
+created: 2026-12-20
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p1-15-correction-leftovers — Close the small points left by the reviews of the correction cards
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The reviews of `p1-09` to `p1-14` passed, or will pass, with a few small points left. They are
+collected here so that **`p1-07` verifies files that no longer change**. Each is a wording fix.
+
+## Acceptance criteria
+
+- [ ] AC1 — `competitors.md`: the §6 table gains rows or a "not compared" note for the §6 NFRs
+      (page-wide consistency, appeal, simple language, cost, reliability), and the picture-style
+      row is credited to KICKOFF §3 and §9.
+- [ ] AC2 — `competitors.md`: C11.1 adds Inkfluence's "practical tips you can apply straight
+      away"; MakePDFBook's My Books has a sourced claim of its own, and the table points to it.
+- [ ] AC3 — `competitors.md`: C4.5 and brief row 3 add that AIWriteBook's founder says the user
+      picks an art style and the studio builds a storyboard for every page.
+- [ ] AC4 — `book-design.md`: the note above C1 says that only C1.2 and C1.3 talk about novels;
+      C4.5 adds "unless you leave extra space between the lines".
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| the research file named in each criterion | the file to correct |
+| the card it came from, in `board/done/` | §Review holds the finding |
+
+## Out of scope
+
+- New sources beyond what each fix needs.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of p1-09 and p1-10.

@@ -80,8 +80,28 @@ branch: card/p1-09-competitors-follow-ups
 | 7 | C10.7 names all 12. They are on the English page; the order form has no field for the kind of book, so the old wording "form offers" was wrong | Counted in the page source, then read the order form |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | competitors.md:151-171 | The table is headed "Every KICKOFF §6 item", but the §6 NFR line has no row or "not compared" note: consistency across all pages (fonts, colours, spacing, format), visually appealing, simple human-readable content, low cost per book, reliable under serverless limits. The row "One picture style across the book" is not a §6 item; it comes from KICKOFF §3 and §9. | A spec writer takes "every" literally and concludes that page-wide consistency was checked against rivals, or cites picture style as a §6 requirement. AC2 is met if "item" means feature. |
+| 2 | Low | competitors.md:143 | C11.1's near matches leave out one on a page the file already cites: Inkfluence's workbook page says "Each chapter focuses on a specific skill, with practical tips you can apply straight away." | A reader judging how new "tips after each chapter" is does not learn that Inkfluence mentions tips in its chapters. |
+| 3 | Low | competitors.md:145, 169 | The table says "Library found", but points only to C11.3, which is tagged UNVERIFIED as a whole with source "none". The supporting fact (My Books, kept 6 months) is sourced inline. | Specs may cite only verified claims, so a spec writer cannot cite the library finding. |
+
+Notes: All 7 criteria are met, with the AC2 caveat in finding 1. Pages were read through a fetch tool that returns a model's extracts, so "not found" checks are weaker than a source search. No page failed to open. Not confirmed: C10.7's count of 12 (labels run together in the extract; the tool counted 11), and C4.5's "does not mention reference sheets or consistency" (the founder's reply was cut off at "Read more"). Structure passes: clusters of 3-7, 223 lines, INDEX.md row matches.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+**The two points the reviewer could not confirm, checked by the author on 2026-12-20.** The
+raw page source of makepdfbook.com/english holds 12 separate labels, so 12 stands. The full text
+of the founder's reply is in the AppSumo page source: it does not mention reference sheets or
+consistency, so C4.5 stands, but it adds "You pick the trim size and art style and it builds a
+storyboard for every page". That addition, and findings 1 to 3, are in
+`p1-15-correction-leftovers`.
 
 ## Handoff log
 

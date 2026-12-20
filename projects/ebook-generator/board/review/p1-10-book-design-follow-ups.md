@@ -83,8 +83,22 @@ branch: card/p1-10-book-design-follow-ups
 | 8 | Brief row 3 says no more than C5.5 and C5.6 | Compared with both claims |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | book-design.md:38 | The note says "C1.1 to C1.4 are estimates for ordinary text books". Gatekeeper (C1.1) and the UK calculator (C1.4) do not say so; C1.2 and C1.3 do talk about novels. The next sentence is accurate. | The same kind of unsupported attribution that AC2 removed for MakePDFBook. No figure changes. |
+| 2 | Low | book-design.md:84 | C4.5 gives adult "lines of about 5 in at most" but drops the source's exception: "unless you leave extra space between the lines (leading)". | A template author could treat 5 in as a hard cap. |
+
+Notes: All 8 criteria are met in the file itself. C1.5's arithmetic, the brief's averages and "more than two times" recompute correctly. C6.4 confirmed on all three KDP pages; C4.3 and C4.5 confirmed. Structure passes: 173 lines, clusters of 4-7. Limits: WebFetch returns extracts; the Digitotal preview images could not be viewed, so C5.6 and C9.3 were checked only against the brief.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Both findings are in `p1-15-correction-leftovers`.
 
 ## Handoff log
 
