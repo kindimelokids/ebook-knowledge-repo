@@ -3,7 +3,7 @@
 > Evidence for the Phase 0 gate (KICKOFF.md §7): "2 parallel sessions claim,
 > finish, clean up without conflict". First run 2026-12-19 by session `phase-0-setup`:
 > **PASS, after four defects were found and fixed.**
-> Run again 2026-12-20 against the scripts at commit `7f946c7`: **PASS, no unexpected step.**
+> Run again 2026-12-20 against the scripts at commit `beeb657`: **PASS, no unexpected step.**
 > Every quote below is from that run.
 
 ## INDEX
@@ -33,7 +33,7 @@ factory/scripts/tests/board-scripts.sh && factory/scripts/tests/session-identity
 
 They run the real scripts on throwaway clones of a throwaway remote, so they need no setup
 and touch nothing here. If a quote below no longer matches, the scripts have changed since
-`7f946c7`: re-run, then update this report.
+`beeb657`: re-run, then update this report.
 
 ## Test log
 
