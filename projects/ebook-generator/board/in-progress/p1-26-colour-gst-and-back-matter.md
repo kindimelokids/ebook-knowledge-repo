@@ -3,15 +3,15 @@ id: p1-26-colour-gst-and-back-matter
 title: Interior colour rules, GST in the 0% offer, and back matter in the brief
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-19-correct-book-design, p1-23-correct-payments]
 repo: knowledge-repo
 severity: Medium
 source: review of p1-19-correct-book-design and p1-23-correct-payments round 1, 2026-12-21
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T05:10:43+0530
+branch: 
 created: 2026-12-21
 ---
 
@@ -69,3 +69,4 @@ verdicts and the answers in brief.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-19` and `p1-23`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
