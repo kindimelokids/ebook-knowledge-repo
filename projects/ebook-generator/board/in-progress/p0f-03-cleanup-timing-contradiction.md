@@ -3,16 +3,16 @@ id: p0f-03-cleanup-timing-contradiction
 title: Settle when cleanup runs relative to done/
 phase: 0
 agent: janitor
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: factory review round 1, 2026-12-19 (findings 10)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:47:16+0530
+branch: 
 ---
 
 # p0f-03-cleanup-timing-contradiction — Settle when cleanup runs relative to done/
@@ -66,3 +66,4 @@ Four documents disagree. `definition-of-done.md` makes "branch merged and delete
 ## Handoff log
 
 - 2026-12-19 phase-0-setup: filed from the round-1 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
