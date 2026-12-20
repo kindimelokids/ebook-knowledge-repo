@@ -3,7 +3,7 @@ id: p0f-40-load-lists-and-both-kind-cards
 title: Load lists that miss a file, and cards of two kinds
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T14:53:53+0530
 branch: 
 created: 2026-12-20
-review_round: 1
+review_round: 2
 ---
 
 # p0f-40 — Load lists that miss a file, and cards of two kinds
@@ -111,3 +111,4 @@ Findings 4 to 9, 11: carried by `p0f-41-pre-flight-and-kinds-in-split`. Finding 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: two High
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 3 and 10. Next: round 2, a fresh `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
