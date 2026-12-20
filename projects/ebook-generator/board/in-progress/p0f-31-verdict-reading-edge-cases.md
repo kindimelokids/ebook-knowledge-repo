@@ -3,15 +3,15 @@ id: p0f-31-verdict-reading-edge-cases
 title: Quoted verdicts never close a card, and pasted ones are understood
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-27 round 1, 2026-12-20 (findings 1 to 3)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T10:30:13+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -63,3 +63,4 @@ The scripts read the verdict from the card text. Some ways of quoting a card sti
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the round 1 reviews of the factory cards.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
