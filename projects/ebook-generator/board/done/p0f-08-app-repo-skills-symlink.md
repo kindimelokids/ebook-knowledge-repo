@@ -3,7 +3,7 @@ id: p0f-08-app-repo-skills-symlink
 title: Give the app repo access to the skills its own standards require
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: both
@@ -87,3 +87,4 @@ Notes: 18 agents and 6 skills readable from the worktree. No Claude Code session
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria, with the limit named under AC1. The same links broke inside worktrees: `p0f-30`. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
