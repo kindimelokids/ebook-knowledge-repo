@@ -3,7 +3,7 @@ id: p0h-02-scope-research-dod-gate.f1-stale-ac4-record
 title: Correct the stale AC4 sweep record on p0h-02 so it matches the files
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -161,3 +161,4 @@ All five findings are in `p0f-29-record-correction-leftovers`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-research`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 4 criteria closed; ready for round 1
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
