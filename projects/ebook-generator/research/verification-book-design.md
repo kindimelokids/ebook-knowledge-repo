@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 40 `CONFIRMED` · 13 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+**Counts:** 39 `CONFIRMED` · 14 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.2, C5.1, C5.2, C6.5, C7.2, C7.3.
 
@@ -22,6 +22,7 @@
 |---|---|---|---|---|
 | C1.2 | PARTIAL | Not from finished books alone: "our own templates, fonts, and finished books" | All averages and ranges | None: the numbers hold |
 | C1.3 | PARTIAL | "For novels": the page gives the chart for any manuscript | The three numbers | None: the numbers hold, and for more books than claimed |
+| C2.1 | PARTIAL | "Type size only": the page does not say that trim, margins and leading stayed the same | The four page counts for 25,000 words at 11 to 12.5 pt | None: the numbers hold |
 | C3.1 | PARTIAL | The page is about another book, *Core Cases*, and says this of the "at a Glance" series, and of chapters, not topics | The double-page spread with diagrams and short text | None: the layout itself holds |
 | C5.7 | PARTIAL | Both covers have four paragraphs, and both carry the website | Logo, quotation, photo and bio on one, app-store links on the other | None: a description of two covers; no rule rests on it |
 | C8.1 | PARTIAL | The screenshot is not full-page: two lines of text and a highlighted line share the page | Everything else in (a), and all of (b) | None: a detail of one page seen |
@@ -46,7 +47,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C1.4 | CONFIRMED | book-design-C1 | 2026-12-20 | "about 200 for 5 × 8 in"; "300 for 7 × 10 in"; "about 10 pages for front and back matter" |
 | C1.5 | CONFIRMED | book-design-C1 | 2026-12-20 | "30,000 words ≈ 300 pages A5 (9.5 pt) · ≈ 195 pages A4 (11 pt)"; 30,000÷300 = 100; 30,000÷195 = 154 |
 | C1.6 | CONFIRMED | book-design-C1 | 2026-12-20 | "not know your exact page count until we've completed the layout"; "only ever a range until the book is formatted"; "only the formatted file gives" |
-| C2.1 | CONFIRMED | book-design-C2 | 2026-12-20 | "11pt = 100 pages (~25,000 words)"; "11.5pt = 107 pages"; "12pt = 120 pages"; "12.5pt = 128 pages" |
+| C2.1 | PARTIAL | book-design-C2 | 2026-12-20 | "11pt = 100 pages (~25,000 words)"; "11.5pt = 107 pages"; "12pt = 120 pages"; "12.5pt = 128 pages" |
 | C2.2 | CONFIRMED | book-design-C2 | 2026-12-20 | "No leading = 88 pages"; "5% leading = 93 pages"; "10% leading = 97 pages"; "15% leading = 100 pages"; "20% leading = 103 pages" |
 | C2.3 | CONFIRMED | book-design-C2 | 2026-12-20 | Rows, all 5x8”: 0.5” "100 pages"; 0.6” "108 pages"; 0.75” "122 pages"; 0.85” "133 pages"; 1” "158 pages" |
 | C2.4 | CONFIRMED | book-design-C2 | 2026-12-20 | "roughly 240 pages of body text"; "about 330 pages with larger type and more generous spacing"; "about 175 pages with a denser setting" |
@@ -97,7 +98,6 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 
 ## Notes
 
-- C2.1: the page does not say that the other settings stayed the same while the type size changed.
 - C5.1 and C5.2 were judged from a passage copied from a real browser, because the site refuses fetches.
 - C5.6 and C9.1 to C9.5 were judged from still frames of the two animated previews.
 - C6.1: 24 to 828 pages is not for every size. A4 allows 780 in black on white paper, 8.5×11 in 590. KDP does not print A4 in standard colour.

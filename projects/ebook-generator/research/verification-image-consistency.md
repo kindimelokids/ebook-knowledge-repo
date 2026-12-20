@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 32 `CONFIRMED` · 8 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+**Counts:** 30 `CONFIRMED` · 10 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.5.
 
@@ -28,6 +28,8 @@
 | C3.5 | PARTIAL | That the methods need access to the model is our own reading, on none of the pages | Sharing inside the model; ConsiStory without training; what IP-Adapter does | None: the claim marks it as our own reading |
 | C4.1 | PARTIAL | The 2.6 page names the usage tier as well as the account. Only the `sunburst` pages are cited | Build 20, Launch 150, Grow 250 for 2.5 `sunburst` | None: no figure is lost; 2.6 limits stay unknown either way |
 | C4.2 | PARTIAL | "The model pages" is one page, for 2.6 `sunburst`; the `flare` page is not cited | Half price, 24 hours, 2.5 support, and the conflict for 2.6 `sunburst` | None: the claim itself says that the sources disagree on 2.6 |
+| C5.1 | PARTIAL | "Higher stays closer": Ideogram gives `image_weight` as "How closely the result should follow the source image, from 1 to 100" and does not say which end is closer | Google's restyling that keeps the composition; Recraft's `strength` from 0 to 1; Ideogram's `image_weight` from 1 to 100 | None: a parameter to look up when coding; one test call shows the direction |
+| C5.2 | PARTIAL | "Restyling": the page speaks of a mode for repeated edits of one image, which "can help preserve" details, not of restyling | "Details can still change" in that mode | None: a caution only; no setting or figure rests on it |
 
 Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C7.5.
 
@@ -59,8 +61,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C4.5 | CONFIRMED | image-consistency-C4 | 2026-12-21 | "The default limit is 40 images and videos."; "A request for 4 images takes 4 places."; "There is no batch submission endpoint." |
 | C4.6 | CONFIRMED | image-consistency-C4 | 2026-12-21 | "The Recraft API allows 100 generated images per minute and 5 requests per second per user, across all API tokens." |
 | C4.7 | CONFIRMED | image-consistency-C4 | 2026-12-21 | "Complex prompts may take up to 2 minutes to process." |
-| C5.1 | CONFIRMED | image-consistency-C5 | 2026-12-21 | Google: "Preserve the original composition". Recraft: "`1` is the least similar". Ideogram: "How closely the result should follow the source image, from 1 to 100" |
-| C5.2 | CONFIRMED | image-consistency-C5 | 2026-12-21 | "This can help preserve details like a person's face or a product's shape." "Details can still change." |
+| C5.1 | PARTIAL | image-consistency-C5 | 2026-12-21 | Google: "Preserve the original composition". Recraft: "`1` is the least similar". Ideogram: "How closely the result should follow the source image, from 1 to 100" |
+| C5.2 | PARTIAL | image-consistency-C5 | 2026-12-21 | "This can help preserve details like a person's face or a product's shape." "Details can still change." |
 | C5.3 | CONFIRMED | image-consistency-C5 | 2026-12-20 | `style_id`: "V3 only." `style_match`: "Image to image doesn't take V4 / V4.1 styles" |
 | C5.4 | CONFIRMED | image-consistency-C5 | 2026-12-20 | "Tint the image using the provided colour"; "256 shades of grey"; "three (identical) colour channels" |
 | C5.5 | CONFIRMED | image-consistency-C5 | 2026-12-21 | "by cropping/clipping to fit"; "using “letterboxing” where necessary"; "highest luminance frequency, colour saturation and presence of skin tones" |
@@ -81,6 +83,4 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 
 - C2.3 says that a word is missing from three pages, so there is nothing to quote. Each page was read to its end.
 - C3.2: the sentence is about views of one character from several angles, not about scenes of a story.
-- C5.1: that a higher Ideogram `image_weight` stays closer to the source is read from the wording, and it works only if the output keeps the source's shape.
-- C5.2: the mode is made for repeated edits of one image; the page does not speak of restyling.
 - C6.3: "the last OpenAI model with a price per image" follows from the price tables, which list the newer models by token; no page says it.

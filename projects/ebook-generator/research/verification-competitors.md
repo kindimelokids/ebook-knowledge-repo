@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 61 `CONFIRMED` · 6 `PARTIAL` · 0 `CONTRADICTED` · 2 `UNSOURCED`. Open findings: 0.
+**Counts:** 60 `CONFIRMED` · 7 `PARTIAL` · 0 `CONTRADICTED` · 2 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.1, C3.2, C5.2, C11.4, C8.1.
 
@@ -23,6 +23,7 @@
 | C1.3 | PARTIAL | PDF import and ePub/Kindle export start at the Pro plan, transcription and web export at Premium; Standard lists no export | Every part, for the product as a whole | None: no requirement rests on a rival's plan limits |
 | C2.1 | PARTIAL | Not every book type gets all three exports: formats "depend on the book workflow" | The six workflows, the layout settings, and PDF, EPUB and DOCX as formats | None: no requirement rests on it |
 | C2.5 | PARTIAL | "In India" and "its own" are inferences; the page states neither | Visual books and courses, priced in rupees; no tool for making a book. KICKOFF §10 does name it | None: no requirement rests on it |
+| C3.6 | PARTIAL | "Not pages": the pricing page does not speak of pages at all | Extra words are free; a shortfall is refunded pro rata | None: no requirement rests on a rival's refund terms |
 | C10.2 | PARTIAL | The 20+ templates are on the pricing page, not tied to layout or to workbooks | The form fields; branding by logo, colours and fonts | None: no requirement rests on it |
 | C4.6 | PARTIAL | "Used as it is" for a swapped picture is not stated | The character sheet drawn from one uploaded picture | None: it describes one rival's button; no requirement rests on it |
 | C5.6 | PARTIAL | "US dollars": the page shows only "$" | The five languages | None: no requirement rests on it |
@@ -58,7 +59,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C3.3 | CONFIRMED | competitors-C3 | 2026-12-20 | "Short (50-100 pages) Medium (100-200 pages) Long (200-300 pages) Epic (300+ pages)" |
 | C3.4 | CONFIRMED | competitors-C3 | 2026-12-20 | "Up to 50 pages" / "Up to 150 pages" / "Up to 300 pages" / "Up to 500 pages" |
 | C3.5 | CONFIRMED | competitors-C3 | 2026-12-20 | "page count" / "Choose age range and page count" / "24–32 for picture books, 48–64 for early readers" / "10 to 16 story pages, 14 by default" |
-| C3.6 | CONFIRMED | competitors-C3 | 2026-12-20 | "Over-delivery is free; under-delivery refunds pro-rata" |
+| C3.6 | PARTIAL | competitors-C3 | 2026-12-20 | "Over-delivery is free; under-delivery refunds pro-rata" |
 | C3.7 | CONFIRMED | competitors-C3 | 2026-12-20 | "The number of words depends on the pages, text size and paper size you choose." / "for example, rebuild or extend the book" |
 | C4.1 | CONFIRMED | competitors-C4 | 2026-12-21 | "it paints a character sheet before anything else, then paints every page and the cover from it." / "one of eight art styles" |
 | C4.2 | CONFIRMED | competitors-C4 | 2026-12-21 | "references it for every page illustration." / "Consistent style across all pages." / "creates a detailed character model sheet" |

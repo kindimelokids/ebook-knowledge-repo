@@ -20,13 +20,13 @@
 
 | Domain, with its rows | Clusters | Claims | `CONFIRMED` | `PARTIAL` | `CONTRADICTED` | `UNSOURCED` |
 |---|---|---|---|---|---|---|
-| [competitors](verification-competitors.md) | 11 | 69 | 61 | 6 | 0 | 2 |
-| [book-design](verification-book-design.md) | 9 | 54 | 40 | 13 | 0 | 1 |
+| [competitors](verification-competitors.md) | 11 | 69 | 60 | 7 | 0 | 2 |
+| [book-design](verification-book-design.md) | 9 | 54 | 39 | 14 | 0 | 1 |
 | [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 42 | 8 | 0 | 8 |
-| [image-consistency](verification-image-consistency.md) | 7 | 41 | 32 | 8 | 0 | 1 |
+| [image-consistency](verification-image-consistency.md) | 7 | 41 | 30 | 10 | 0 | 1 |
 | [ai-cost](verification-ai-cost.md) | 7 | 36 | 19 | 9 | 0 | 8 |
 | [payments-india](verification-payments-india.md) | 8 | 50 | 42 | 8 | 0 | 0 |
-| **All** | **51** | **308** | **236** | **52** | **0** | **20** |
+| **All** | **51** | **308** | **232** | **56** | **0** | **20** |
 
 The first pass ended at 219, 69, 0 and 20. All 20 `UNSOURCED` claims are tagged `UNVERIFIED` in the research
 itself. They are our own tests and counts, our assumption about retries, sums that rest on these, and three
@@ -80,11 +80,15 @@ Some parts of a claim stand on no page in so many words. One rule decides what t
   ("the form states no limit"), if the page was read for it.
 - **It becomes `PARTIAL`** if the pages are silent on the part and it says something about the product or the
   world, if it needs knowledge from elsewhere, or if the claim calls it our own reading and it is no sum. Examples:
-  `pdf-rendering` C3.7 and C9.5, `competitors` C2.5, `ai-cost` C4.1 and C7.1, `payments-india` C1.3.
+  `pdf-rendering` C3.7 and C9.5, `competitors` C2.5 and C3.6, `ai-cost` C4.1 and C7.1, `book-design` C2.1,
+  `image-consistency` C5.1 and C5.2, `payments-india` C1.3.
 - Whether a `PARTIAL` is a finding is a separate question, answered in the row file.
 
 For `p1-25` the session searched, by keyword, all answers of the verifiers for parts they had inferred, and all
-claims for parts marked as our own. It opened both Daemons pages of Vercel in a real browser for C9.5. Only `pdf-rendering` C9.5 broke the rule; it went from `CONFIRMED` to `PARTIAL`.
+claims for parts marked as our own. It opened both Daemons pages of Vercel in a real browser for C9.5,
+which it lowered to `PARTIAL`. That search missed four rows, which the review of `p1-25` and then a search of every note
+and answer found: `image-consistency` C5.1 and C5.2, `book-design` C2.1 and `competitors` C3.6. All four went from
+`CONFIRMED` to `PARTIAL`, none as a finding. Five rows in all broke the rule.
 
 ## How the pass was run
 
