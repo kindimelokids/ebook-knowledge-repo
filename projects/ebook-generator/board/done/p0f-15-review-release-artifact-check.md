@@ -3,7 +3,7 @@ id: p0f-15-review-release-artifact-check
 title: Check the artifact is committed before a card can enter review/
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -117,3 +117,4 @@ Round 2: all five findings are carried by `p0f-38-commit-and-worktree-edge-cases
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL, fixing
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed both High findings. Finding 3 is fixed under `p0f-33`. Next: round 2, a fresh `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
