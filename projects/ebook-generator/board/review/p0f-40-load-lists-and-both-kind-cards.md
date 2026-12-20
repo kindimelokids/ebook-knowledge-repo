@@ -68,7 +68,29 @@ What the review of `p0f-37` left over. The second criterion should be met before
 | 4 | Four cards moved to "Both", dated | The change tables of those four cards, and of the other eight script cards: `p0f-15` points to a line in `claim-protocol.md`, the rest name no document |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | reviewer-spec.md:56 against 35-45 | The checklist asks for no contradiction with an accepted ADR, but no ADR is in the load list. The row was missing before; the ticked criterion is this card's | A feature split after Phase 4 contradicts an ADR and passes |
+| 2 | High | reviewer-research.md:40 against 87 | The list gives only titles in `board/todo/`; severity and the domain card are in the frontmatter, and a filed card may have left `todo/` | `p1-07` files a CONTRADICTED cost claim as Medium, or against the wrong card; the reviewer passes AC5 |
+| 3 | Medium | reviewer-research.md:86; research-verifier.md:56 | "Graded in isolation" has no evidence in any listed file: the log names a verifier and a date only (older) | A verifier is given a whole file; the log looks the same |
+| 4 | Medium | reviewer-research.md:37,41 | `board/HANDOFF.md`, an output of `p1-08`, is not in the index row (older) | AC5 of `p1-08` cannot be judged |
+| 5 | Medium | review-loop.md:68-71; fix-card.md:88; split.sh:146,259 | Still describe a pre-flight against one checklist | A fix card of two kinds reaches review half checked |
+| 6 | Medium | split.sh:46,150,263 | Copies the parent's reviewer, though a fix card has the kind of what it changes (older) | A document fix stamped `reviewer-code` |
+| 7 | Medium | pre-flight of `p0f-36`, `38`, `39` and the two `p0f-33` fix cards | Name only the code checklist, and are still open | A finding under the new rule on each |
+| 8 | Medium | p0f-40 card:61-68 | Does not name the search for files that cite the changed text | It would have shown finding 5 |
+| 9 | Low | definition-of-done.md:85-87 | No tie-break for two parts that can be run, or equal parts | A schema with a script fits two reviewers |
+| 10 | Low | reviewer-research.md:40,84 | Does not say that `p1-09` to `p1-17` count as authors (older) | Authorship compared with six cards only |
+| 11 | Low | done/p0f-18:96 | `p0h-01` also changed documents (older) | The kind table is wrong for it |
+| 12 | Low | board/HANDOFF.md:41,43 | Snapshot is behind: `p0f-37` and `p0f-40` | Looks for a card in the wrong column |
+
+Notes: AC1, AC3 and AC4 hold. AC2 does not (1, 2, and 3 in part). Read without a shell.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
