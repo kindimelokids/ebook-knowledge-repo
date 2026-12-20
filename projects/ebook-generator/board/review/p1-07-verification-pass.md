@@ -3,7 +3,7 @@ id: p1-07-verification-pass
 title: Independently verify every research claim cluster
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-01-research-competitors, p1-02-research-book-design, p1-03-research-pdf-rendering, p1-04-research-image-consistency, p1-05-research-ai-cost, p1-06-research-payments-india]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-2bf63931
 claimed_at: 2026-12-20T20:08:31+0530
 branch: 
 created: 2026-12-19
+review_round: 1
+review_lines: 1
 ---
 
 # p1-07-verification-pass — Independently verify every research claim cluster
@@ -114,3 +116,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 - 2026-12-20 s-Prashants-MacBook-Pro-2bf63931: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-2bf63931: the three browser pages were opened (all load normally) and their passages copied. 51 verifiers started, one per cluster; the plan's usage limit stopped part of them. The session resumes them after the limit resets at 00:00 IST on 21 December. Nothing is written to `research/` yet.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: all 51 verifiers answered; 308 rows: 219 `CONFIRMED`, 69 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. 23 findings (1 Critical, 22 High) filed as `p1-18` to `p1-23`, one card per domain. Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). 308 claims checked, 23 findings filed; ready for round 1
