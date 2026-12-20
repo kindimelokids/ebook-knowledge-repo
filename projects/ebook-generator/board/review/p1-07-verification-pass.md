@@ -103,8 +103,29 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 ## Review
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent (paths shortened to the repo)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/research/verification-payments-india.md:83 (note at :93) | C8.1 is `CONFIRMED`, but its second half ("a credit pack bought one at a time … needs no mandate or 24-hour notice") is our own reading. I opened RBI 13374: it covers "recurring transactions" and has no sentence on one-time payments. The skill defines `CONFIRMED` as "Source says this, as stated", so this should be `PARTIAL`, with no finding because the claim says so itself. The same pass marked `ai-cost` C5.4 `PARTIAL` for a self-declared inference. | The log's "How to cite" says "`CONFIRMED`: cite the claim". A spec that reads only the verdict would record "credit packs need no e-mandate" as a verified RBI rule. Medium, not High, because the claim and the note at line 93 both say it is our reading. |
+| 2 | Medium | projects/ebook-generator/research/verification-log.md:34-35; also verification-ai-cost.md:77 | The log says "The prices (C1, C2) and the costs of images (C5.4) are confirmed", and the ai-cost note says a spec may cite them. The rows differ: C5.4 is `PARTIAL` (₹61.8 for Nano Banana Pro in batch is our inference), and C1.3 and C1.6 are `PARTIAL` too. | The log tells readers to read this section before using any cost per book. A cost session that stops there would take ₹61.8 as a confirmed price, although Google's price page shows no batch price for that model. |
+| 3 | Low | projects/ebook-generator/research/verification-pdf-rendering.md:25 | C5.7 gives "None: tagged" as the reason for no finding. That tag covers only the input from C7.3 (file size). The other failed part, "a month", does not rest on C7.3. Vercel's bom1 page says only "$0.025 per GB", with no period. | No failure scenario identified: "What holds" already leaves the period out. Only the stated reason is wrong. |
+| 4 | Low | projects/ebook-generator/research/ai-cost.md:4, and the same head line in the other five domain files | The heads still say "Not yet independently verified (that is `p1-07`)". Fixing the research is out of scope here, but none of `p1-18` to `p1-23` asks for this line to be updated. | A session that opens a domain file directly is told no check exists, and is not pointed to its row file. |
+
+Notes:
+- **Read in full:** all 308 rows, the log, the new part of `INDEX.md` and the six filed cards. Ids, verdict counts (219/69/0/20), line counts and cited-page totals match. All 23 findings match their cards and the skill's severity table; C4.4 as the only Critical is right. I recomputed most of the main sums in the calculation rows, and they hold. Every p1-01 to p1-06 and p1-09 to p1-17 card was claimed by `312bee73`, not by this session.
+- **Sources opened, about 55 pages; none contradicts its row.** Competitors: MakePDFBook (home, start, refund), InkStantAI, Inkfluence, Youbooks, KDP Builder, Automateed, AIWriteBook, Scrivibe docs, AppSumo (Inkfluence). Book design: six KDP pages, IngramSpark, Pothi, PrintNinja, BB eBooks, Gatekeeper, Kindlepreneur. PDF: four Vercel pages, WeasyPrint, Prince, Browserless, Api2Pdf, Vivliostyle, dev.to.
+- **Sources, continued.** Images: OpenAI guide and 2.6 page, Google image guide (first 200,000 of 357,000 characters) and rate limits, Ideogram, Recraft (3), BFL, two arXiv abstracts. AI cost: Claude, OpenAI and Google prices, Google caching, OpenAI and Google batch, Frankfurter. Payments: RBI 13374 and 13760, seven Razorpay pages, three Stripe pages.
+- **Not checked:** open.maricopa.edu returned 403 and I did not get around it, so C5.1 and C5.2 rest on the log's browser passage. I did not view the pictures behind C5.6, C5.7, C8 and C9, or the browser-only Razorpay and AppSumo passages. Most pages reached me as tool extracts.
+- **Taken on the log's word:** what each verifier was given or opened, that none opened a repo file, the verifier model, and the 20 December break. No file in the repo shows these.
+```
+
 - Round 2: pending
+
+All four findings are in `p1-24-verification-leftovers`.
 
 ## Handoff log
 
@@ -117,3 +138,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 - 2026-12-20 s-Prashants-MacBook-Pro-2bf63931: the three browser pages were opened (all load normally) and their passages copied. 51 verifiers started, one per cluster; the plan's usage limit stopped part of them. The session resumes them after the limit resets at 00:00 IST on 21 December. Nothing is written to `research/` yet.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: all 51 verifiers answered; 308 rows: 219 `CONFIRMED`, 69 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. 23 findings (1 Critical, 22 High) filed as `p1-18` to `p1-23`, one card per domain. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). 308 claims checked, 23 findings filed; ready for round 1
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: round 1 PASS, zero Critical or High; 2 Medium and 2 Low filed as `p1-24`.

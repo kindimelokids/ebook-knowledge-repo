@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-20 by session `s-Prashants-MacBook-Pro-312bee73`
+> Last updated: 2026-12-21 by session `s-Prashants-MacBook-Pro-2bf63931`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -15,24 +15,28 @@
 
 ## State right now
 
-**Phase 0 and all its follow-up cards but two are closed. Phase 1 (research) is written and
-corrected: six files in `research/`, each reviewed by independent agents.** Open on the
-factory: `p0f-26` waits for a decision of the owner, and `p0f-46` holds nine rare leftovers in the
-board scripts that nothing waits for. Nothing is in review or in progress. No app code exists yet.
+**Phase 1 (research) is written, and every claim is now checked by a second party.** 51 agents, one
+per cluster, compared the 308 claims in `research/` with their sources: 219 `CONFIRMED`, 69
+`PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. The counts and how it was done are in
+`research/verification-log.md`; the rows are in one `research/verification-<domain>.md` per domain.
+**A spec cites by these files, not by the research file alone.** Phase 0 is closed except for `p0f-26`
+(waits for the owner) and `p0f-46` (nothing waits for it). No app code exists yet.
 
-The research is **sourced but not yet verified**. `p1-07` checks every claim against its
-source. After that its log, not the research file, says what a spec may cite.
+The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of
+a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 ## Next action
 
-1. `p1-07`: one `research-verifier` agent per cluster. Its AC3 says the session that wrote a
-   claim may not verify it, so **run it from a fresh session**, in a checkout of its own. The
-   session `s-Prashants-MacBook-Pro-312bee73` wrote all six files; that is the checkout
-   `~/projects/ebook/knowledge-repo` (the id stands in its `.git/factory-session`). The card
-   lists the claims that need more than a URL, and the pages that need a real browser.
-2. `p1-08`: the research index. Then Phase 2, the spec.
-3. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+1. `p1-18` to `p1-23`: one card per domain file, 23 claims that say more than their source.
+   **Start with `p1-22`** (AI cost): it holds the one Critical finding, C4.4. The six touch
+   different research files, but all update `verification-log.md`, so pull before you push. Each
+   changed claim needs a fresh `research-verifier`; the session that changed it may not check it.
+2. `p1-24`: four small points from the review of `p1-07`, in the verification files themselves.
+   Until it is done, do not cite `payments-india` C8.1 as RBI's rule: its second half is our reading.
+3. `p1-08`: finish the research index and close the Phase 1 gate. It depends only on `p1-07`, but do
+   it after the corrections, or its list of safe claims must be written twice. Then Phase 2, the spec.
+4. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+5. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
    changes files in this repo.
 
 If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
@@ -45,11 +49,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p1-07`, `p1-08` · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p1-18` to `p1-23` (corrections) · `p1-24` (review leftovers) · `p1-08` · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
 | review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-06`, `p1-09` to `p1-17` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-17` (all PASS) |
 
 ## Done so far
 
@@ -61,7 +65,8 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
 | 0 | 46 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | all closed 2026-12-20, each by an independent review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
-| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed and corrected; **not verified** (`p1-07`) |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; corrections in `p1-18` to `p1-23` |
+| 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
 
 ## Decisions made since KICKOFF
 
@@ -91,19 +96,16 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
 R1 to R5 now have research behind them; R6 (legal) has only the disclaimer conventions in
-`book-design` C5, and no Phase 1 card covers the law itself. Every one of R1–R6 is still
-`UNVERIFIED`. Nothing in the repo may be designed as if any
-of them is settled.
+`book-design` C5, and no Phase 1 card covers the law itself. The pass checked that the sources say
+what we wrote; it settled none of R1–R6. `p1-08` grades them one by one. Until then, nothing in the
+repo may be designed as if any of them is settled.
 
 ## Known gaps and deferred work
 
-- **Reviewers read web pages as extracts, not whole pages.** Razorpay's price page also serves
-  them a different text version. The fees that only a browser shows (`payments-india` C2.1, C2.4)
-  rest on the author's reading. So does the end of the AppSumo reply behind `competitors` C4.5,
-  which is cut off at "Read more". `p1-07` lists both among the pages to open in a real browser.
-- **One source now refuses automated requests:** `open.maricopa.edu`, the only source for
-  `book-design` C5.1 and C5.2 (order of front and back matter). Open it in a browser during
-  `p1-07`, or find a second source.
+- **Verifiers and reviewers read most web pages as extracts.** "Not on the page" in a row means not
+  found after narrower questions. The pages that only a browser shows (Razorpay's prices, the end
+  of the AppSumo reply, `open.maricopa.edu`, which refuses automated requests) were opened in a
+  real browser on 2026-12-20 and bear out the claims, as far as their rows say.
 - **Nothing was measured on the real services.** No PDF was made on Vercel, no AI model was
   called, no image was generated and no payment was made. Each research file lists the tests
   that would settle its open questions.

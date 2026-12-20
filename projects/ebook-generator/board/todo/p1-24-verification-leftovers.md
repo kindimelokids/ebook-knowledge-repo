@@ -1,0 +1,81 @@
+---
+id: p1-24-verification-leftovers
+title: Put right four leftovers in the verification files
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: [p1-07-verification-pass]
+repo: knowledge-repo
+severity: Medium
+source: review of p1-07-verification-pass round 1, 2026-12-21
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-21
+---
+
+# p1-24-verification-leftovers — Put right four leftovers in the verification files
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The verification files say nothing that their own rows do not bear out. Do this **before `p1-08`**,
+which copies verdicts and counts from them.
+
+Source: review of p1-07-verification-pass round 1.
+
+## Acceptance criteria
+
+- [ ] AC1 (Medium) — `payments-india` C8.1 is `PARTIAL`, without a finding: that a credit pack bought
+      one at a time needs no mandate or 24-hour notice is our own reading, as the claim says, and not
+      on RBI's page. The counts in `verification-payments-india.md` and `verification-log.md` match
+      (one `CONFIRMED` fewer, one `PARTIAL` more), and the note on C8.1 fits the new verdict.
+- [ ] AC2 (Medium) — `verification-log.md` §The most consequential problem and the first note in
+      `verification-ai-cost.md` no longer call all of C1, C2 and C5.4 confirmed. They name what does
+      not hold: ₹61.8 for Nano Banana Pro in batch (C5.4), audio input (C1.3), the Contributor tier (C1.6).
+- [ ] AC3 (Low) — In `verification-pdf-rendering.md`, C5.7 gives the right reason for "a month": no
+      spec relies on the period. The tag covers only the file size from C7.3.
+- [ ] AC4 (Low) — The heads of the six domain files no longer say "Not yet independently verified".
+      They point to their row file.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/researcher.md` | role |
+| `factory/skills/research-with-verification/SKILL.md` §Pass 2 | what each verdict means |
+| `research/verification-log.md` | the counts and the section of AC2 |
+| `research/verification-payments-india.md` | AC1 |
+| `research/verification-ai-cost.md` | AC2 |
+| `research/verification-pdf-rendering.md` | AC3 |
+| the head of each of the six domain files in `research/` | AC4 |
+
+## Out of scope
+
+- The claims themselves: `p1-18` to `p1-23` correct those.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-07`.
