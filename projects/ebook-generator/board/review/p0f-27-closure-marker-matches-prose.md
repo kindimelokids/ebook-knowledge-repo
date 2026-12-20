@@ -68,8 +68,23 @@ mentions one can be released to `done/` with no review at all. On 2026-12-19,
 | 3 | The checks of AC1 fail on the old scripts | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | lib.sh:214 | Only a line starting with three backticks is a fence | A Goal quoting a Review section in a `~~~`, indented or four-backtick fence closes an unreviewed card (3 cases reproduced) |
+| 2 | Medium | lib.sh:218 | In the Review section, a PASS line quoted as evidence counts, and the last one wins | A pasted FAIL that quotes a card with a PASS line closes the failed card; split.sh then refuses |
+| 3 | Medium | lib.sh:218; release.sh:102-105 | A verdict block indented under its bullet is not seen, and the refusal does not say why | The author is told to put it on a line of its own, where it already is |
+
+Notes: eight single reverts each made the matching check fail.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Medium and Low findings are carried by `p0f-31-verdict-reading-edge-cases`.
 
 ## Handoff log
 

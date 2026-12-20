@@ -70,8 +70,22 @@ Four documents disagree. `definition-of-done.md` makes "branch merged and delete
 | 4 | — | Same search: no other order is left. The line in `ebook-app/CLAUDE.md` is on the branch of `p0f-08` |
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-plan` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | definition-of-done.md:259; agents/implementer.md:61 | Two documents still imply the old order: "Branch merged but worktree still on disk" is listed as not done, and the implementer's Done list asks for cleanup | At step 4 of the closing order every code card is in the state called not done; an implementer cleans up while the card is in review/ |
+| 2 | Medium | definition-of-done.md:38-40; cleanup.sh:146-187 | "Stop only at `findings: 0`", but `--card` still counts index drift anywhere in the repo | Reproduced: one drifting plans/INDEX.md, and no other card can finish step 5 |
+
+Notes: AC4 is not literally met until finding 1 is fixed; graded Medium because recovery is cheap.
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers` (finding 1) and `p0f-32-cleanup-false-and-missed-reports` (finding 2).
 
 ## Handoff log
 

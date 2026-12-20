@@ -67,8 +67,25 @@ review_round: 1
 | 3 | — | Observed with `tests/dry-run.sh` on 2026-12-20. 0: claimed. 1: no such card, unmet dependency. 2: card already taken, and the loser of a race. 3: module in use. With `tests/board-scripts.sh`. 1: unreachable remote, refusing hook, bad setting. 2: origin moved at every attempt |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | claim-protocol.md:48; claim.sh:47-58; lib.sh:338-342 | Exit 1 row omits one cause: the commit refused because other paths are staged. It comes after the move and the stamps, and nothing undoes them | "Nothing was claimed", but the card sits in in-progress/, stamped and uncommitted; the next claim refuses |
+| 2 | Low | README.md:18, 59-60; CLAUDE.md:28 | Give exit 2 one meaning; the table and claim.sh give a second, origin moved at every attempt | A card still in todo/ is treated as taken |
+| 3 | Low | claim-protocol.md:47; lib.sh:252-253, 279 | Code 0 is "Claimed and pushed"; with no origin nothing is pushed, only a warning | Exit 0 reads as a published claim |
+
+Notes: every exit walked. Not listed in the table: wrong number of arguments, rebase conflict, finding 1. Finding 1 is from reading the code, not reproduced.
+```
+
 - Round 2: pending
+
+Search for text that cites this change (asked for by finding 2 of `p0f-18`), run 2026-12-20: `grep -rniE "exit (code )?[0-3]|exit code"` over `CLAUDE.md`, `README.md`, `factory/` and the project and board documents.
+
+Medium and Low findings are carried by `p0f-15` round 1 (finding 1, the same defect) and `p0f-35-records-and-descriptions-leftovers` (findings 2 and 3).
 
 ## Handoff log
 

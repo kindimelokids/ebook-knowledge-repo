@@ -68,8 +68,22 @@ review_round: 1
 | 4 | None | Same script: no `Write` or `Edit` in any of the six |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | standards/review-loop.md:79 | Still says review agents "have read-only tool sets"; four of the six have Bash | Someone auditing this from review-loop.md gets the false answer the card was filed to remove |
+| 2 | Low | agents/reviewer-architecture.md:56 | `cp -R ... "$(mktemp -d)"` neither prints nor keeps the temp path | The reviewer runs it and does not know where the copy is |
+
+Notes: all four criteria met. No reviewer has Write or Edit.
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers`.
 
 ## Handoff log
 

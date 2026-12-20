@@ -87,8 +87,26 @@ the factory describes it differently:
 | 5 | Corrected and dated | Read |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | README.md:27-29, 36-38 | Still says split.sh "closes this card with the scope that passed" and goes straight to cleanup | A session following README never releases the parent |
+| 2 | Medium | split.sh:49, 97-111, 123 | "Fill in every <...>", but a `risk-` card's reproduction and cost are plain prose, and its severity is `accepted` | The parent closes while the risk card has no cost, reproduction or severity |
+| 3 | Low | definition-of-done.md:14-16 | After the colon only two of the release table's moves are listed | A reader misses the external-dependency move |
+| 4 | Low | split.sh:53-54 | The reminder about the rest of the gate is printed after the release command | The parent is released before its broken criteria are unticked |
+
+Notes: both printed orders walked on paper and right; release.sh accepts both markers.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Search for text that cites this change (asked for by finding 2 of `p0f-18`), run 2026-12-20: `grep -rn "split.sh"` over `CLAUDE.md`, `README.md`, `factory/` and the project and board documents; it finds `README.md:27-39`, which finding 1 covers.
+
+Medium and Low findings are carried by `p0f-35-records-and-descriptions-leftovers` (findings 1 and 3) and `p0f-33-claim-release-split-leftovers` (findings 2 and 4).
 
 ## Handoff log
 

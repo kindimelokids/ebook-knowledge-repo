@@ -71,8 +71,24 @@ check is described as doing more than it does.
 | 4 | A correcting line | Read |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | factory-review.md:106-115 | The table of corrected lines is incomplete: the p0f-19 row and the missing INDEX entries are not in it | A reader takes "Fixed, in done/" as the text of 2026-12-19 |
+| 2 | Medium | factory/INDEX.md:52; tests/gate-records.sh:4, 36-38 | Still claim more than the script does: it needs two kinds counted in one paragraph and skips kinds with a single gate | A card saying only "Design x1" passes with "ok" |
+
+Notes: the reviewer has no shell; it could not compare with git and judged from the cards.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Search for text that cites this change (asked for by finding 2 of `p0f-18`), run 2026-12-20: `grep -rnE "gate-records|×[0-9]"` over `CLAUDE.md`, `README.md`, `factory/` and the project and board documents; one description outside the script, in `factory/INDEX.md`.
+
+Medium and Low findings are carried by `p0f-35-records-and-descriptions-leftovers`.
 
 ## Handoff log
 

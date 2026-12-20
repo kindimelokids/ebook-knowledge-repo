@@ -68,8 +68,19 @@ review_round: 1
 | 4 | `release.sh` and `split.sh` share one function for it | "14 AC4" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | lib.sh:284 | Every "cannot lock ref" counts as a race, permanent causes too, and claim.sh never prints git's text | A leftover lock or a read-only refs/ on a local remote: "the board is busy", exit 2 |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers`.
 
 ## Handoff log
 

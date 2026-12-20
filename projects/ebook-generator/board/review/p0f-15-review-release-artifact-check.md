@@ -69,8 +69,21 @@ review_round: 1
 | 4 | 9 checks fail on the old scripts | "15 AC1" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | lib.sh:249; release.sh:167/186; claim.sh:47/58 | AC3 does not hold when a new file is staged: the commit is refused after the card has moved. A regression; the old script refused at the pull and changed nothing | Reproduced: exit 1, the card staged in todo/ here and still in in-progress/ on origin; every later claim or release refuses; discarding with a hard reset would delete the staged file |
+| 2 | High | lib.sh:308; tests/board-scripts.sh | No check covers that a lost claim's undo keeps uncommitted edits | With `--keep` put back to `--hard` the suite still passes, and an edit is erased |
+| 3 | Medium | lib.sh:249-250 | When autostash cannot reapply the edits, git pull still succeeds and the script stops half-way as in 1 | Reproduced with a conflicting edit; it survives in git stash |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers` (finding 3, if the fix of finding 1 does not cover it).
 
 ## Handoff log
 

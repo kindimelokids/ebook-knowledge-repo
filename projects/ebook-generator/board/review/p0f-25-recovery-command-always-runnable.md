@@ -72,8 +72,22 @@ that command and the card waits out the 24h stale limit. An empty `claimed_by` p
 | 4 | 8 checks fail on the old scripts | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | release.sh:72,74 | The printed recovery command starts with a relative path | Run from the app repo, the pasted command gives "No such file or directory" |
+| 2 | Low | release.sh:176 | `--claimed-as <owner>` with `--force-stale` skips the age check and the reason, and logs a broken stale claim | A claim made seconds earlier reads "STALE CLAIM BROKEN" with no reason |
+
+Notes: the printed command worked for 13 of 14 odd names; `#1 mac` reads as empty and gets that message.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers`.
 
 ## Handoff log
 

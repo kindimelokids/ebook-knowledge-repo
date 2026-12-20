@@ -76,7 +76,16 @@ the identity file is damaged and to delete it, when no file exists.
 | 4 | 3 checks fail on the old scripts | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+No findings.
+
+Notes: tried letter case, symlinks, a symlinked parent, copies, case-only renames, new and moved git worktrees.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log

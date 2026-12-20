@@ -69,8 +69,19 @@ Three claims about cleanup are false as written. `cleanup.sh` says "Reports by d
 | 4 | Whole-line match on the branch name | "01 AC4", with both branches present |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | cleanup.sh:85-90 | Any git error counts as "git still lists worktrees that are gone" (stderr is captured) | With no app repo the report says so, `--apply` does not help, and `findings: 0` is never reached |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-32-cleanup-false-and-missed-reports`.
 
 ## Handoff log
 

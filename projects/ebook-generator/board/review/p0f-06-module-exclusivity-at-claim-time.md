@@ -69,8 +69,20 @@ review_round: 1
 | 4 | 5 checks fail on the old scripts | "06 AC4" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | split.sh:171; templates/fix-card.md:27 | Fix cards always get `modules: []`, whatever the parent declares | Two fix cards of a `core/pdf` card were claimed by two sessions at once |
+| 2 | Low | lib.sh, fm_list | `modules` as a YAML block list reads as empty, without a warning | Two cards with the same module both claimed |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers`.
 
 ## Handoff log
 

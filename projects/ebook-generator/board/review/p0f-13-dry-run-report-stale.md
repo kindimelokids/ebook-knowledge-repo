@@ -64,8 +64,23 @@ review_round: 1
 | 4 | The old table is gone. The test that edited file dates by hand is replaced by a claim dated 3 days back | Read |
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-plan` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | dry-run-report.md test 1; tests/dry-run.sh | AC2 names the retry path; no step records a rejected push followed by another attempt | If claim.sh gave up on every rejected push, the report would not show it (board-scripts.sh would) |
+| 2 | Medium | HANDOFF.md:59, 60, 110-111 | Cites the old numbering and section of the report, and calls its quotes historical | "Test 16" now leads to something else |
+| 3 | Low | dry-run-report.md test 24 | True only once the p0f-08 branch is merged | master holds only `agents` today |
+
+Notes: dry-run.sh run 5 times, 0 unexpected steps; every quote of tests 1 to 22 matches.
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-35-records-and-descriptions-leftovers`.
 
 ## Handoff log
 

@@ -67,8 +67,22 @@ review_round: 1
 | 3 | `cleanup.sh` checks both, for every `INDEX.md` with a line-count column | `tests/board-scripts.sh` "16 AC1" and "16 AC3" |
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-plan` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | cleanup.sh:166-175 | The line-count check never looks at the column header: any number in the last column counts, and a row with two links measures the last one | Three false alarms reproduced: a `Cards` column, a `Failures` column, a "superseded by" link |
+| 2 | Low | cleanup.sh:175 | A `Lines` column that is not last is never checked | Reproduced |
+
+Notes: five of the 05 and 16 checks fail on the earlier cleanup.sh.
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-32-cleanup-false-and-missed-reports`.
 
 ## Handoff log
 

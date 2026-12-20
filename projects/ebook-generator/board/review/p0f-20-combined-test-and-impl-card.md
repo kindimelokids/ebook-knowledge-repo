@@ -69,8 +69,19 @@ Rule 3 of the gate rules says a card producing several kinds satisfies several g
 | 4 | Stated as "the one exception", with the reason | The other multi-kind cards in the table: each gate still covers a separate artifact |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | agents/reviewer-code.md:50 | "Go by what the card delivers" sorts cards into two kinds; the file has four checklists | A Phase 7 card that commits only walk scripts reads as test-first, though the gates say neither Code gate applies |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers`.
 
 ## Handoff log
 

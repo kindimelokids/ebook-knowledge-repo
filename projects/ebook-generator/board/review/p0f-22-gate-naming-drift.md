@@ -69,8 +69,21 @@ Naming drift after the gate split. `implementer.md` and `ui-designer.md` still c
 | 4 | `ui-designer.md` maps each of its two directories to its gate | Read |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | agents/implementer.md:58-61 | Lists "branch and worktree cleaned up" as part of the gate; the gate has no such item and cleanup comes after done/ | An implementer removes the worktree before review |
+
+Notes: all four criteria met; every reference names a heading that exists.
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers`.
 
 ## Handoff log
 

@@ -69,8 +69,19 @@ review_round: 1
 | 4 | 9 checks fail on the old scripts | "04 AC4" |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | release.sh:123-129 | An ungraded round is given back on review -> todo, not on review -> in-progress, unless a BLOCKED verdict is pasted | Release to review, back to in-progress with no verdict, to review again: round 2. The first FAIL then forces a split with no fix step |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-33-claim-release-split-leftovers`.
 
 ## Handoff log
 

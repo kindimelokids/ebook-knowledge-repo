@@ -69,8 +69,20 @@ Agents write to and load from `projects/<project>/plans/`, `e2e/`, `prototypes/`
 | 4 | `cleanup.sh` reports a directory that its parent index does not name, and a project directory that holds documents but has no `INDEX.md`. An empty directory, or one the parent index lists file by file, is not reported | `tests/board-scripts.sh` "05 AC4" |
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-plan` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | cleanup.sh:178-181; project INDEX.md:19-20 | The missing-index check sees only `*.md` directly inside a directory; the index promises more | Reproduced: prototypes/<slug>/README.md, specs/features/, design/app/, architecture/book-schema.json, none reported |
+| 2 | Low | cleanup.sh:159 | A file counts as listed if its name is part of a listed name | Reproduced: design.md hidden by book-design.md |
+```
+
 - Round 2: pending
+
+Medium and Low findings are carried by `p0f-32-cleanup-false-and-missed-reports`.
 
 ## Handoff log
 

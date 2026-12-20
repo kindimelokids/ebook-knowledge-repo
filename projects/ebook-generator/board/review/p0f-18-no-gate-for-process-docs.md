@@ -99,8 +99,27 @@ none, and the done-clause is unevaluable for that whole class of card.
 | `p0f-08` | One link in the app repo | Code — an implementation card; the items about tests and modules are `n/a` (rule 2) |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | this card, AC5 table | `p0f-13`, `p0f-29` and the p0h-02 fix card are listed as document only; all three also delivered a factory script | `p0f-29` closes without the script gate's check that fails without the fix |
+| 2 | Medium | definition-of-done.md:115 | The gate asks that the card names the search used; `p0f-12`, `18`, `21`, `28`, `29` name none | These five do not meet their gate yet, and README.md:36-38 was missed |
+| 3 | Medium | definition-of-done.md:69-82 | The table names a gate but not the reviewer whose checklist matches it | `p0f-03`, `13`, `05`, `16`, `20`, `24` name a reviewer without the matching factory checklist |
+| 4 | Low | agents/reviewer-spec.md:35-42, 61-62 | "What you load" lists only spec files and ends "Nothing else" | A reviewer who obeys it cannot do the factory checklist |
+| 5 | Low | definition-of-done.md:71 | The document row omits indexes and the router | An author changing factory/INDEX.md lands on the research index gate |
+
+Notes: both gates exist, none is circular, the three rules hold.
+```
+
 - Round 2: pending
+
+Search for text that cites this change (asked for by finding 2 of `p0f-18`), run 2026-12-20: `grep -rnE "definition-of-done|Which gate applies|Per-card-kind"` over `CLAUDE.md`, `README.md`, `factory/` and the project and board documents.
+
+Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers`.
 
 ## Handoff log
 

@@ -68,7 +68,19 @@ exist. Every Phase 6 session works in a worktree, so none of them would find the
 | 3 | 2 checks fail on the old scripts; AC2 cannot fail there, because the old script made no link | Finished suite run on both versions |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | worktree.sh:22; lib.sh:8-12 | Scripts run through the new link keep the link's path, so they look for the app repo at `ebook-app-wt/ebook-app` | Reproduced: `release.sh <id> review` with uncommitted work exits 0; `cleanup.sh --card <id> --apply` says `findings: 0` and removes nothing; `worktree.sh create` fails |
+| 2 | High | worktree.sh:22 | All worktrees share one link, and every `create` points it at the checkout that ran it | Reproduced with two checkouts: A's worktree switches to B's; A's release is refused, A's claim is stamped and committed as B, B's HEAD and staged edits move |
+
+Notes: the suite misses both; it checks only that paths exist.
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log

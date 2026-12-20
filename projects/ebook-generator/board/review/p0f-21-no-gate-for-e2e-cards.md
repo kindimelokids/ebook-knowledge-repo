@@ -70,8 +70,24 @@ Neither Code gate fits a Phase 7 e2e card (KICKOFF §7: `e2e/` tests, validator 
 | 4 | The table "Which gate applies" goes phase by phase. Phase 0: factory. 1: research. 2: spec. 3: design. 4: architecture, prototype. 5: plan. 6: code. 7: end-to-end. 8: code for a bug fix, operations for a sweep. **Missing until now:** 0, 7, the sweeps of 8, and prototypes (4) | KICKOFF §7, row by row |
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | definition-of-done.md:79-82; this card, AC4 | Two kinds the factory names are missing: the investigation card, and the cleanup card that deletes dead code | A dead-code card fits neither likely gate; a bug that cannot be reproduced has no row |
+| 2 | Low | definition-of-done.md:128-131, 248-251 | No reviewer file has a checklist for the Prototype or Operations gate | The author of a sweep card has nothing that fits to pre-flight against |
+
+Notes: AC1 to AC3 met; the end-to-end gate can be satisfied.
+```
+
 - Round 2: pending
+
+Search for text that cites this change (asked for by finding 2 of `p0f-18`), run 2026-12-20: `grep -rnE "definition-of-done|Which gate applies|Per-card-kind"` over `CLAUDE.md`, `README.md`, `factory/` and the project and board documents.
+
+Medium and Low findings are carried by `p0f-34-gates-and-reviewers-leftovers`.
 
 ## Handoff log
 

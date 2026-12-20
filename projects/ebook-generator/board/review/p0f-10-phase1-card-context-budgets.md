@@ -68,8 +68,25 @@ Two problems in the first cards the factory ships. All six domain research cards
 | 4 | `p1-07` reads one cluster at a time (about 1,100 lines in all, never loaded whole). `p1-08` reads headings, the index and the log | Stated on both cards |
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-plan` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | p1-08, AC3 | The old AC5 ("Anything needing a measurement is listed with the Phase 4 prototype that would settle it") became a clause about the KICKOFF section 9 risks only | A measurement that belongs to no such risk is no longer required, though the card says nothing was dropped |
+| 2 | Medium | p1-08, Files to load | Budget "headings only", but the measurements are in the body of each "Open questions / needs measurement" table | A session that keeps to the budget cannot meet AC3 |
+| 3 | Low | HANDOFF.md:28 | Names AC4 of `p1-07`; the rule is in AC3 now | A session looks at the wrong criterion |
+
+Notes: each of p1-01 to p1-08 has 5 criteria and names no directory or glob.
+```
+
 - Round 2: pending
+
+Correction, 2026-12-20: the note on AC3 above says nothing was dropped. Finding 1 shows that one criterion was narrowed.
+
+Medium and Low findings are carried by `p0f-35-records-and-descriptions-leftovers`.
 
 ## Handoff log
 
