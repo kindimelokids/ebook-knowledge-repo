@@ -62,7 +62,7 @@ What these reviews left over. Nearly all need two things to happen in the same m
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
+- [x] Checked against the checklists of `factory/agents/reviewer-code.md` and `factory/agents/reviewer-spec.md` on 2026-12-20, 0 items fixed.
 
 ## Review
 
