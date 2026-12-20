@@ -3,15 +3,15 @@ id: p0f-42-verifier-isolation-and-log-size
 title: What a verifier may open, and a log of 308 rows
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-40 round 2, 2026-12-20 (findings 1 to 6)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T15:00:34+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -64,3 +64,4 @@ What round 2 of `p0f-40` left over. To be done before `p1-07` starts: it decides
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
