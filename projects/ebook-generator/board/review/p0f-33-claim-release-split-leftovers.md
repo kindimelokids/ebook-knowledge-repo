@@ -34,8 +34,8 @@ Six places where a script does the wrong thing in a less common case, or prints 
 
 ## Acceptance criteria
 
-- [x] AC1 — A review round that ends with no verdict is given back on every move out of `review/`.
-- [x] AC2 — A fix card starts with its parent's `modules`, and `modules` written as a block list is read or refused, never treated as empty.
+- [ ] AC1 — A review round that ends with no verdict is given back on every move out of `review/`. → `p0f-33-claim-release-split-leftovers.f1-round-after-blocked` and `.f2-late-verdict-dead-end`
+- [x] AC2 — A fix card starts with its parent's `modules`, and `modules` written as a block list is read or refused, never treated as empty. (two forms that are not block lists → `p0f-39`)
 - [x] AC3 — When git keeps refusing a push with "cannot lock ref", the last message shows git's own words.
 - [x] AC4 — The printed recovery command runs from any directory. `--claimed-as` with `--force-stale` is refused.
 - [x] AC5 — `split.sh` marks every part of a `risk-` card that has to be filled in, keeps the severity, and prints the reminder about the gate before the release command. If git cannot put uncommitted edits back, the scripts stop before they move the card. Each behaviour of this card has a check.

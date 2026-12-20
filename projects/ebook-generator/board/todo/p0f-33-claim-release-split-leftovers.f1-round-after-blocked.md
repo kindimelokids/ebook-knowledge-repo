@@ -34,20 +34,26 @@ branch:
 Paste the reviewer's row and its concrete failure from `p0f-33-claim-release-split-leftovers`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | # | Severity | File:line | Finding | Concrete failure |
+> |---|---|---|---|---|
+> | 1 | High | lib.sh:281-285; release.sh:134-150 | "Was this round graded?" is decided only by whether the number of verdict records went up. After a BLOCKED, a FAIL recorded where the template and review-loop.md put it is not recognised. Introduced by this fix | Round 1 is BLOCKED, goes back, and to review again (still round 1). The FAIL replaces the block under the one "Round 1" line, or is pasted below it: `release in-progress` is refused, with advice that is already followed. `release todo` then gives the graded round back, and after the next verdict every exit is refused |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+# in a sandbox clone, on a card with "- Round 1: pending"
+release.sh X review;  write "VERDICT: BLOCKED" under "- Round 1:", commit
+release.sh X in-progress;  release.sh X review
+replace the block by "VERDICT: FAIL" (or paste it below), commit
+release.sh X in-progress;  release.sh X todo
 ```
 
-Observed 2026-12-20: <what happens>
+Observed 2026-12-20: the first release is refused although the FAIL is where it belongs; the second gives the round back
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing a move to `in-progress/` with the round spent, or a refusal whose advice works when it is followed.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +65,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/scripts/lib.sh` | `this_rounds_verdict`, `require_countable_verdicts` |
+| `factory/scripts/release.sh` | the rounds |
+| `factory/standards/review-loop.md` | §The loop, §The verdict |
+| `factory/scripts/tests/board-scripts.sh` | the suite to extend |
 | `projects/ebook-generator/board/done/p0f-33-claim-release-split-leftovers.md` | the parent's round-2 verdict |
 
 ## Out of scope
