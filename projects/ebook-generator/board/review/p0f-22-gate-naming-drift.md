@@ -3,7 +3,7 @@ id: p0f-22-gate-naming-drift
 title: Every reference to a gate names a section that exists
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:48:40+0530
 branch: 
+review_round: 1
 ---
 
 # p0f-22 — Every reference to a gate names a section that exists
@@ -77,3 +78,4 @@ Naming drift after the gate split. `implementer.md` and `ui-designer.md` still c
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: repaired the card. Each field had been written one place too late, so the title held the agent and the Goal held the criteria. No wording changed except the title.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
