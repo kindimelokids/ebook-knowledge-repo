@@ -3,16 +3,16 @@ id: p0f-27-closure-marker-matches-prose
 title: Stop release.sh accepting a closure marker that is only mentioned in prose
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: found while working p0f-19-universal-gate-vs-split, 2026-12-19
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:41:12+0530
+branch: card/p0f-27-closure-marker-matches-prose
 ---
 
 # p0f-27-closure-marker-matches-prose — Stop release.sh accepting a closure marker that is only mentioned in prose
@@ -65,3 +65,4 @@ mentions one can be released to `done/` with no review at all. On 2026-12-19,
 ## Handoff log
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed while working p0f-19.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
