@@ -3,7 +3,7 @@ id: p0f-45-inputs-of-a-calculation
 title: What a calculation may rest on, and which findings are Critical
 phase: 0
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -93,3 +93,4 @@ Notes: AC3 and AC4 hold, AC1 does not, AC2 in part. 11 calculations walked; 4 of
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
