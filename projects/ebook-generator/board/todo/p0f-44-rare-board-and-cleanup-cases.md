@@ -1,0 +1,67 @@
+---
+id: p0f-44-rare-board-and-cleanup-cases
+title: Rare cases in the board scripts and the cleanup report
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: reviews of p0f-36, p0f-38 and p0f-39, round 1, 2026-12-20 (Medium and Low findings)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-20
+---
+
+# p0f-44 — Rare cases in the board scripts and the cleanup report
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+What these reviews left over. Nearly all need two things to happen in the same moment, or a card edited by hand. None loses committed work.
+
+## Acceptance criteria
+
+- [ ] AC1 — After a conflict between commits on a board file, and after an edit conflict, the second run names what is left to do, with `git add` where it is needed; each message has a check.
+- [ ] AC2 — A failed move says "nothing was moved" only when that is true, loses no edit that was saved to the card meanwhile, and leaves no second copy of it. The retries and the refusal to write over a card have a check.
+- [ ] AC3 — `cleanup.sh` finds the worktree of a card on a detached HEAD, and reports no false drift or stray directory for the rows and the link named in the findings.
+- [ ] AC4 — The advice printed for an ungraded card that goes to `blocked/` works as printed, and `claim-protocol.md` names the list of another card under exit code 1.
+- [ ] AC5 — A round hidden by a fence that is closed again is refused, or the limit is described.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/scripts/lib.sh` | `kr_begin_move`, `kr_undo_move`, `kr_commit_paths`, `require_no_conflict`, `card_verdicts` |
+| `factory/scripts/claim.sh`, `factory/scripts/release.sh`, `factory/scripts/split.sh`, `factory/scripts/cleanup.sh` | the callers |
+| `factory/standards/claim-protocol.md` | §Exit codes |
+| `factory/scripts/tests/board-scripts.sh` | the suite to extend |
+| the cards `p0f-36`, `p0f-38`, `p0f-39` | the findings, with their steps |
+
+## Out of scope
+
+- The High findings of those reviews: fixed on their own cards.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.

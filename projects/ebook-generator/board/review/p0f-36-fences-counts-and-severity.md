@@ -71,8 +71,25 @@ What the round 1 reviews left over in the scripts. None of it is wrong on the bo
 | 5 | Names may have a hyphen | "36 AC5". Each group failed on the scripts before |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | claim.sh:13, release.sh:43, split.sh:22 | The board check runs before the conflict check | A conflict between commits on `HANDOFF.md`: the second run says "board has uncommitted changes; commit or discard them". Following that ends on a detached HEAD; nothing is lost |
+| 2 | Medium | lib.sh:381 | The message for an unfinished rebase has no check | With it disabled the suite passes |
+| 3 | Medium | lib.sh card_verdicts; split.sh:29 | A fence can hide a round and still be balanced (older) | `split.sh` splits a card whose hidden round 2 is a PASS. Seeded by hand, hard to reach |
+| 4 | Medium | lib.sh:381 | The edit-conflict message leaves out `git add` | The author settles the file, runs again, and gets the same refusal |
+| 5 | Low | cleanup.sh:168-186, 204 | "does not exist" for valid rows: a name with a space in angle brackets, a web link with a count, a table in a fence | False drift; none in the real indexes |
+
+Notes: run at 5b4ec63, all suites pass. AC4 holds for uncommitted edits, not for a conflict between commits (1).
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
+
+Leftovers: carried by `p0f-44-rare-board-and-cleanup-cases`.
 
 ## Handoff log
 

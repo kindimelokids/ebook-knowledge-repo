@@ -70,7 +70,27 @@ What the round 2 reviews left over. The first criterion goes first: it is the on
 | 5 | `create` refuses a directory that is a knowledge-repo checkout. Renaming is described in `claim-protocol.md`, not handled | "38 AC5". Each group failed on the scripts before |
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-20, independent `reviewer-code` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | lib.sh:469, at claim.sh:74; claim-protocol.md | Staged edits are silently unstaged when the push of a claim is rejected or refused, against the text of AC2 | Two sessions claim at once: the loser's staged version is gone from the index in 6 of 6 tries, no warning. Also when a hook refuses the push, and when the pull stops at an untracked file |
+| 2 | High | lib.sh:370; worktree.sh:48-53 | `worktree.sh remove` now finds another checkout's worktree by its name and deletes it, with commits that no branch has. New | From checkout b: claim, create, `git checkout --detach`, commit. From checkout a: `worktree.sh remove`: "OK removed worktree", commit unreachable |
+| 3 | Medium | lib.sh:493 | "nothing was moved" can be false | A plain `git commit` lands while the claim is built, or TERM during a slow hook: HEAD holds the unpushed claim |
+| 4 | Medium | lib.sh kr_undo_move; split.sh:68 | Two behaviours have no check: the retries of the undo, and "already exists" | Both can be removed unnoticed |
+| 5 | Medium | cleanup.sh:79-87, 105-119 | A worktree on a detached HEAD is not found by `cleanup.sh` (older) | "worktrees: none" over a dirty worktree; a merged branch of a live card deleted |
+| 6 | Medium | claim.sh:13-18 | An edit saved to the card during the fetch is lost if the move fails (older) | The text is in no file afterwards |
+| 7 | Medium | lib.sh kr_commit_paths | An editor that saves the card at its old path before the commit puts it in two columns (older) | `todo/` and `in-progress/` both hold it. A window of milliseconds |
+| 8 | Low | lib.sh kr_commit_paths | The check for a commit that landed compares subjects | A commit-msg hook that rewrites subjects |
+| 9 | Low | split.sh, kr_undo_move | Card files that git ignores are left on disk by the undo | The next split with that slug is refused |
+| 10 | Low | cleanup.sh:82 | With the old shared link, the repo's own directories are "stray" (older) | Two false lines |
+
+Notes: run at 5b4ec63. AC1 and AC3 hold, AC4 for `release.sh`. AC2 does not (1), AC5 in part (4).
+```
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
