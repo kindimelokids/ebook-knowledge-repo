@@ -1,0 +1,87 @@
+---
+id: p1-19-correct-book-design
+title: Correct the 6 claims on book design that the verification did not bear out
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: [p1-07-verification-pass]
+repo: knowledge-repo
+severity: High
+source: p1-07-verification-pass, findings against p1-02-research-book-design, 2026-12-21
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-21
+---
+
+# p1-19-correct-book-design — Correct the 6 claims on book design that the verification did not bear out
+
+## INDEX
+1. [Goal](#goal)
+2. [Findings](#findings) — what to correct
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`research/book-design.md` says what its sources say in C3.2, C5.1, C5.2, C6.5, C7.2, C7.3. Until then a spec has to cite
+`research/verification-book-design.md`, which lists the part that holds, and not the claim itself.
+
+## Findings
+
+Filed against `p1-02-research-book-design`. The evidence is in the row of each claim in `research/verification-book-design.md`.
+
+| Claim | Severity | Verdict | What does not hold | Concrete failure |
+|---|---|---|---|---|
+| C3.2 | High | PARTIAL | Not every condition opens with one sentence: two of the four in the excerpt have two | A fixed template for reference books would set a one-sentence limit that the book does not keep |
+| C5.1 | High | PARTIAL | The list is not complete and does not say so. After illustrations come tables, foreword, preface, acknowledgements, introduction, abbreviations, chronology | A spec for front matter would leave out foreword, preface and introduction |
+| C5.2 | High | PARTIAL | Contributors, between bibliography and illustration credits, is missing, and so are the conditions ("if not in front matter") | A spec for back matter would place acknowledgements twice or leave out contributors |
+| C6.5 | High | PARTIAL | Three-edge bleed is for interior pages only; covers need it on all four sides. CMYK is stated for covers only | A cover made with three-edge bleed would lack it on the fourth side |
+| C7.2 | High | PARTIAL | Colour is not banned: it may be set "in some sections", if not too light or dark | An EPUB rule would strip colour that Amazon allows |
+| C7.3 | High | PARTIAL | Not every image needs a description: decorative ones should have an empty alt text | An EPUB rule would describe pictures that screen readers should skip |
+
+## Acceptance criteria
+
+- [ ] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
+      an `UNVERIFIED` tag, or is marked as our own reading.
+- [ ] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
+- [ ] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
+      session that made the change. The row in `research/verification-book-design.md` shows the new verdict.
+- [ ] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/researcher.md` | role |
+| `factory/skills/research-with-verification/SKILL.md` | how claims are written and verified |
+| `research/book-design.md` (C3, C5, C6, C7) | the claims to correct |
+| `research/verification-book-design.md` | what holds, what does not, and the quotes |
+| `research/verification-log.md` | the prompt for a verifier, and the counts to update |
+
+## Out of scope
+
+- Claims that the row file lists as `PARTIAL` without a finding. They may be put right on the way, under AC3 and AC4.
+- New research, and any decision or recommendation.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.

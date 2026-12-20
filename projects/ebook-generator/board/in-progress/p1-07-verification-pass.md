@@ -34,11 +34,11 @@ unverified assertions.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `research/verification-log.md` and one `research/verification-<domain>.md` per domain file exist, with **one row per claim id** across all six: claim, verdict, verifier, date, evidence quote (≤25 words).
-- [ ] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source, or what the skill puts in its place — never a paraphrase-only verdict.
-- [ ] AC3 — Each cluster was checked by an agent that saw only that cluster, its URLs and what the skill allows for claims without a page (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
-- [ ] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
-- [ ] AC5 — Every finding is filed against its domain card, with the severity that the skill gives it (§Pass 2, "What becomes a finding"). An untagged claim that a spec would rely on and that is `CONTRADICTED` or `UNSOURCED` is Critical.
+- [x] AC1 — `research/verification-log.md` and one `research/verification-<domain>.md` per domain file exist, with **one row per claim id** across all six: claim, verdict, verifier, date, evidence quote (≤25 words).
+- [x] AC2 — Every verdict is one of `CONFIRMED` / `PARTIAL` / `CONTRADICTED` / `UNSOURCED`, with a quote from the source, or what the skill puts in its place — never a paraphrase-only verdict.
+- [x] AC3 — Each cluster was checked by an agent that saw only that cluster, its URLs and what the skill allows for claims without a page (no researcher notes, no other clusters, no spec), and not by the session that wrote the claim.
+- [x] AC4 — A summary table gives counts per verdict per domain, and names the single most consequential problem found.
+- [x] AC5 — Every finding is filed against its domain card, with the severity that the skill gives it (§Pass 2, "What becomes a finding"). An untagged claim that a spec would rely on and that is `CONTRADICTED` or `UNSOURCED` is Critical.
 
 ## How to run it
 
@@ -93,7 +93,7 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 1 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -113,3 +113,4 @@ The six files are about 1,100 lines. Do not read them whole: take the cluster li
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: under `p0f-45`, AC5 points to the table in the skill. It said only that a `CONTRADICTED` or `UNSOURCED` claim a spec would rely on, unless tagged, is Critical; new are the severities of the other cases. `pdf-rendering` C4.5 and C5.7 joined the list of calculations, and `KICKOFF.md` §3 the files to load.
 - 2026-12-20 s-Prashants-MacBook-Pro-2bf63931: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-2bf63931: the three browser pages were opened (all load normally) and their passages copied. 51 verifiers started, one per cluster; the plan's usage limit stopped part of them. The session resumes them after the limit resets at 00:00 IST on 21 December. Nothing is written to `research/` yet.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: all 51 verifiers answered; 308 rows: 219 `CONFIRMED`, 69 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`. 23 findings (1 Critical, 22 High) filed as `p1-18` to `p1-23`, one card per domain. Next: independent review by `reviewer-research`.
