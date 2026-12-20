@@ -3,15 +3,15 @@ id: p0f-30-links-break-inside-worktrees
 title: Agents, skills and the knowledge repo resolve inside a card's worktree
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: found while working on p0f-08, 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:55:43+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -65,3 +65,4 @@ exist. Every Phase 6 session works in a worktree, so none of them would find the
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed while working on p0f-08.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
