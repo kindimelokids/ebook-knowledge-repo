@@ -3,7 +3,7 @@ id: p0f-34-gates-and-reviewers-leftovers
 title: Gates and reviewer checklists cover every card kind
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -93,3 +93,4 @@ All five findings are carried by `p0f-37-reviewer-inputs-and-handoff`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. The bold gate headings are unchanged, so `gate-records.sh` still agrees. Next: independent review by `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
