@@ -3,15 +3,15 @@ id: p0f-45-inputs-of-a-calculation
 title: What a calculation may rest on, and which findings are Critical
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-43 round 2, 2026-12-20 (findings 1 to 6)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T19:05:23+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -64,3 +64,4 @@ What round 2 of `p0f-43` left over. Do it before `p1-07`: it decides which numbe
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from round 2 of `p0f-43`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
