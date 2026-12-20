@@ -3,7 +3,7 @@ id: p0f-41-pre-flight-and-kinds-in-split
 title: Pre-flight and kinds where a card is split
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -97,3 +97,4 @@ Findings 1, 2, 4 and 5 are carried by `p0f-44-rare-board-and-cleanup-cases`. Fin
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
