@@ -3,7 +3,7 @@ id: p1-28-verification-should-and-dates
 title: One more "must" for "should", and what the Date column means
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-26-verification-notes]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-2bf63931
 claimed_at: 2026-12-21T05:22:25+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-28-verification-should-and-dates — One more "must" for "should", and what the Date column means
@@ -88,3 +90,4 @@ None yet.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-26`.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed; all four criteria done. Next: independent review.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: released to review/ (round 1). C6.3 PARTIAL; dates; 228/60/0/20
