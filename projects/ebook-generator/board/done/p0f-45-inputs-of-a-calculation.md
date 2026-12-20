@@ -3,7 +3,7 @@ id: p0f-45-inputs-of-a-calculation
 title: What a calculation may rest on, and which findings are Critical
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -126,3 +126,4 @@ All five findings are carried by `p0f-44-rare-board-and-cleanup-cases` (AC7).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: fixed findings 1 to 6. Next: round 2, a fresh `reviewer-spec`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 1 findings fixed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
