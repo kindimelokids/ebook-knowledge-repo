@@ -3,15 +3,15 @@ id: p1-25-verification-wording
 title: Say exactly what is open and how far a verdict reaches
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-24-verification-leftovers]
 repo: knowledge-repo
 severity: Medium
 source: review of p1-24-verification-leftovers round 1, 2026-12-21
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2bf63931
+claimed_at: 2026-12-21T00:31:30+0530
+branch: 
 created: 2026-12-21
 ---
 
@@ -82,3 +82,4 @@ Source: review of p1-24-verification-leftovers round 1.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from round 1 of `p1-24`.
+- 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: claimed.
