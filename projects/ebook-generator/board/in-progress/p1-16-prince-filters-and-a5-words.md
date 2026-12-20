@@ -3,16 +3,16 @@ id: p1-16-prince-filters-and-a5-words
 title: Correct the Prince filter wording and the A5 word count
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p1-15, 2026-12-20
 created: 2026-12-20
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:30:58+0530
+branch: card/p1-16-prince-filters-and-a5-words
 ---
 
 # p1-16-prince-filters-and-a5-words — Correct the Prince filter wording and the A5 word count
@@ -62,3 +62,4 @@ verifies claims that no longer change.
 ## Handoff log
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the review of p1-15.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
