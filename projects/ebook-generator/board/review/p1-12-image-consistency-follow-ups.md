@@ -3,7 +3,7 @@ id: p1-12-image-consistency-follow-ups
 title: Close the Medium and Low gaps left in the image consistency research
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -87,3 +87,4 @@ branch: card/p1-12-image-consistency-follow-ups
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed from rounds 1 and 2 of p1-04.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 8 criteria. Google links now use the address they redirect to; every link in the file returned 200. Next: independent review by `reviewer-research`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/. all 8 criteria closed; ready for round 1
