@@ -15,24 +15,26 @@
 
 ## State right now
 
-**Phase 1 (research) is written, and every claim is now checked by a second party.** 51 agents, one
-per cluster, compared the 308 claims in `research/` with their sources. The 23 findings were then
-corrected, and fresh agents checked every changed claim again. Now 228 are `CONFIRMED`, 60
-`PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`, with one rule for a part that no page states (`p1-25`). The counts and how it was done are in
-`research/verification-log.md`; the rows are in one `research/verification-<domain>.md` per domain.
-**A spec cites by these files, not by the research file alone.** Phase 0 is closed except for `p0f-26`
-(waits for the owner) and `p0f-46` (nothing waits for it). No app code exists yet.
+**Phase 1 (research) is done, pending the review of `p1-08`.** 308 claims in six files were checked by 51
+agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
+Now 228 are `CONFIRMED`, 60 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`, and no finding is open.
+**[research/INDEX.md](../research/INDEX.md) is the way in:** which claims a spec may cite (a `PARTIAL` one only
+in its safe form), the six KICKOFF §9 risks graded, and 43 open questions, each with the Phase 4 test or the
+person that would settle it. Phase 0 is closed except for `p0f-26` (waits for the owner) and `p0f-46`
+(nothing waits for it). No app code exists yet.
 
 The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of
 a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 ## Next action
 
-1. **`p1-08`**: finish the research index and close the Phase 1 gate, from the final verdicts in
-   `research/verification-log.md` (228, 60, 0, 20). Every correction and verification card is closed, and no
-   finding on a claim is open. AC6 and AC7 are small leftovers of `p1-27` and `p1-28`. Then Phase 2, the spec.
-2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-3. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+1. **`p1-08`** is in review. When it passes, the Phase 1 gate has passed: mark it so in Done so far.
+2. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
+   the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner by
+   `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
+   review and the owner's sign-off.
+3. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
    changes files in this repo.
 
 If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
@@ -45,9 +47,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p1-08` (next; with AC6 and AC7) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
-| review | — |
+| review | `p1-08` (held by `s-Prashants-MacBook-Pro-312bee73`) |
 | blocked | — |
 | done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-28` (all PASS) |
 
@@ -61,8 +63,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
 | 0 | 46 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | all closed 2026-12-20, each by an independent review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
-| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-27` closed |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-28` closed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
+| 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate**: `p1-08` in review |
 
 ## Decisions made since KICKOFF
 
@@ -91,10 +94,10 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | Q1 | **Open question.** May a code card that closes by splitting merge its branch with the known defect in it? | Phase 6 | the owner; carded: `p0f-26` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
-R1 to R5 now have research behind them; R6 (legal) has only the disclaimer conventions in
-`book-design` C5, and no Phase 1 card covers the law itself. The pass checked that the sources say
-what we wrote; it settled none of R1–R6. `p1-08` grades them one by one. Until then, nothing in the
-repo may be designed as if any of them is settled.
+Graded in [research/INDEX.md](../research/INDEX.md#kickoff-9-risks-after-phase-1) (`p1-08`): R1 serverless
+limits, R2 PDF on Vercel and R5 payments are **narrowed**; R3 ₹20 per book, R4 image consistency and R6 legal
+are **still open**. None is settled. Nothing may be designed as if one were; Phase 4 prototypes settle R1 to R4,
+and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 

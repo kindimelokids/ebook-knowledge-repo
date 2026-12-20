@@ -1,6 +1,6 @@
 # Research — Taking payments in India and abroad
 
-> Cards `p1-06`, `p1-14`, `p1-15` and `p1-23` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
+> Cards `p1-06`, `p1-14`, `p1-15`, `p1-23` and `p1-27` (2026-12-21). Sources retrieved **2026-12-19**; those behind the later corrections
 > were re-read on **2026-12-20**. Checked by a second party: the verdict on each claim is in [verification-payments-india.md](verification-payments-india.md). These are published terms, **not what we saw**: no account was opened
 > and no payment was made. This is not tax or legal advice. Points that need an accountant
 > or a lawyer are marked `UNVERIFIED` and listed under Open questions.

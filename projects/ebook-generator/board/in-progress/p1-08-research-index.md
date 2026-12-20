@@ -32,15 +32,15 @@ and which still need a Phase 4 prototype.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `research/INDEX.md` lists every domain file with a "read it when" clause and a line count, sorted by how likely a spec session is to need it.
-- [ ] AC2 — A cluster map gives, per domain, its cluster ids and the verdict counts from `verification-log.md`.
-- [ ] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label. A second table lists **everything** the six files say needs a measurement, whether or not a §9 risk covers it, each with the Phase 4 prototype that would settle it, as a card suggestion.
-- [ ] AC4 — Every claim a spec may rely on is listed as `CONFIRMED` or `PARTIAL`; `PARTIAL` entries state the weakened form that is safe to cite.
-- [ ] AC5 — `board/HANDOFF.md` is updated with the Phase 1 gate result and the next action.
-- [ ] AC6 — From the review of `p1-27`: in `book-design.md`, the answer to question 3 gives illustration credits
+- [x] AC1 — `research/INDEX.md` lists every domain file with a "read it when" clause and a line count, sorted by how likely a spec session is to need it.
+- [x] AC2 — A cluster map gives, per domain, its cluster ids and the verdict counts from `verification-log.md`.
+- [x] AC3 — A table maps each KICKOFF §9 risk to `settled` / `narrowed` / `still open`, with the claim ids that justify the label. A second table lists **everything** the six files say needs a measurement, whether or not a §9 risk covers it, each with the Phase 4 prototype that would settle it, as a card suggestion.
+- [x] AC4 — Every claim a spec may rely on is listed as `CONFIRMED` or `PARTIAL`; `PARTIAL` entries state the weakened form that is safe to cite.
+- [x] AC5 — `board/HANDOFF.md` is updated with the Phase 1 gate result and the next action.
+- [x] AC6 — From the review of `p1-27`: in `book-design.md`, the answer to question 3 gives illustration credits
       with their condition ("if not in captions or elsewhere") and cites C5.1 for the front matter. The heads
       of `book-design.md` and `payments-india.md` name `p1-27`.
-- [ ] AC7 — From the review of `p1-28` (two Lows): the opening lines of `verification-log.md` name every card that
+- [x] AC7 — From the review of `p1-28` (two Lows): the opening lines of `verification-log.md` name every card that
       set a verdict, `p1-28` included; the "What holds" of `book-design` C6.3 keeps KDP's "should" ("KDP advises
       bleed for the whole file if one page has art to the edge").
 
@@ -73,12 +73,24 @@ and which still need a Phase 4 prototype.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `research/INDEX.md`: the file table keeps every domain and verification file with "read it when" and exact line counts; a list of the five sections, most needed first | `cleanup.sh`: INDEX.md drift none, findings 0 |
+| 2 | §Verdict counts gives per file the clusters, claims and four verdicts from the log, beside the cluster map | Script `idx08.py` counts the verdicts in every row file and asserts they equal the log's line for that file; totals 51 / 308 / 228 / 60 / 0 / 20 |
+| 3 | §KICKOFF §9 risks after Phase 1 grades R1–R6 (R1, R2, R5 narrowed; R3, R4, R6 still open) with claim ids. §What still needs a measurement lists all 43 questions of the six "Open questions" sections in 42 rows (one asked by two files), each with a suggested Phase 4 card P4-a to P4-f or the person to ask | Each cited id read against its row: all `CONFIRMED`, or `PARTIAL` cited as "safe form"; the questions counted per file: 5, 6, 6, 8, 7, 11 |
+| 4 | §What a spec may cite: `CONFIRMED` ids per file, the `UNSOURCED` ones not to cite, and all 60 `PARTIAL` claims with what does not hold and the safe form, copied from each row file's "What does not hold" | `idx08.py` asserts the claim ids in each domain file equal its rows, and the `PARTIAL` set equals the "What does not hold" set |
+| 5 | `HANDOFF.md`: state, next action (Phase 2 by `spec-interview`), board, Done so far with the gate row, and the risks paragraph from the grades | Read; 125 lines |
+| 6 | `book-design.md` question 3: credits "if they are not in captions", and C5.1 cited for the front matter; both heads name `p1-27` | `git diff` |
+| 7 | `verification-log.md` head names `p1-28`; C6.3's "What holds" says KDP "advises" bleed ("should") | `git diff` |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -93,3 +105,4 @@ and which still need a Phase 4 prototype.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC6 added from round 1 of `p1-27`: one Low finding, and the heads of two files.
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: AC7 added from round 1 of `p1-28`: two Low findings, no verdict changes.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.

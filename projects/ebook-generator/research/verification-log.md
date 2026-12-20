@@ -3,7 +3,7 @@
 > Every claim in the six research files, checked against its source by agents that saw one cluster each.
 > 25 claims were corrected or changed on 21 December, and checked again the same day (`p1-24`); three of them
 > were reworded once more and checked a third time (`p1-25`), and two more for `p1-27` (`p1-26`).
-> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07` and `p1-24` to `p1-26`, 20 and 21 December 2026.
+> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07`, `p1-24` to `p1-26` and `p1-28`, 20 and 21 December 2026.
 
 ## INDEX
 1. [Counts](#counts) — verdicts per domain, and where the rows are
