@@ -53,11 +53,11 @@ Observed 2026-12-20: refused, and so is every other way out
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing a card that can be closed without removing a true verdict or editing `review_round`.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -78,9 +78,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | An ungraded card cannot leave without saying so, and the warning that led there is gone. A FAIL written in later counts as a spent round when the card next enters `review/`; below a BLOCKED it is text. Either way the next PASS closes the card | Both sequences of the review replayed on the scripts before and after; `tests/board-scripts.sh` "33.f2" |
+| 2 | The other way in was "more verdicts than rounds", whose advice did not help. The message now names the lines and says to write the quote as plain text | "33.f2 ... as plain text it is out of the way" |
+| 3 | 13 checks | As for `.f1` |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending — **not** a reviewer who graded either round of `p0f-33-claim-release-split-leftovers`
@@ -90,3 +98,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p0f-33-claim-release-split-leftovers round 2 (depth 1).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.

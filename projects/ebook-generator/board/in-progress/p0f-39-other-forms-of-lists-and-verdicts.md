@@ -32,10 +32,10 @@ What the round 2 review of `p0f-33` left over.
 
 ## Acceptance criteria
 
-- [ ] AC1 — A round is never given back because its FAIL is written in a form the scripts do not read, on the way to any column.
-- [ ] AC2 — `modules : [a]`, and a list that goes on at column 0, are read or refused.
-- [ ] AC3 — If the modules of a card in flight cannot be read, a card that needs a module is not claimed, and the message names the card in flight.
-- [ ] AC4 — The documents name every move that gives a round back. Each behaviour of this card has a check that fails without the fix.
+- [x] AC1 — A round is never given back because its FAIL is written in a form the scripts do not read, on the way to any column.
+- [x] AC2 — `modules : [a]`, and a list that goes on at column 0, are read or refused.
+- [x] AC3 — If the modules of a card in flight cannot be read, a card that needs a module is not claimed, and the message names the card in flight.
+- [x] AC4 — The documents name every move that gives a round back. Each behaviour of this card has a check that fails without the fix.
 
 ## Files to load
 
@@ -52,9 +52,18 @@ What the round 2 review of `p0f-33` left over.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Nothing but a verdict under the round line or `--ungraded` lets a card leave | `tests/board-scripts.sh` "39 AC1": three forms |
+| 2 | Both refused | "39 AC2"; failed on the scripts before |
+| 3 | Every card in flight must have readable modules before a card that needs one is claimed | "39 AC3"; failed on the scripts before |
+| 4 | `review-loop.md#the-loop` names one rule for every column; `claim-protocol.md` points there | Read |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -64,3 +73,4 @@ What the round 2 review of `p0f-33` left over.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-code`.

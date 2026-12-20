@@ -32,11 +32,11 @@ What the round 1 reviews left over in the scripts. None of it is wrong on the bo
 
 ## Acceptance criteria
 
-- [ ] AC1 — A card whose Review section has a fence that hides a later round or marker is refused by `split.sh` before it writes anything, and by `release.sh`, with a message that names the fence. A verdict line above the first `- Round N:` line closes nothing on a card that has such lines.
-- [ ] AC2 — In an index, `cleanup.sh` ties a count to the document the row lists, and reports a count it cannot read or tie to a document. A link to a file of the same name elsewhere does not list the local one. `~08` is the number eight.
-- [ ] AC3 — A fix card asks for the severity of its finding, as a `risk-` card does.
-- [ ] AC4 — After an edit conflict, running the command again names the author's files, not the board.
-- [ ] AC5 — `gate-records.sh` reads "End-to-end" whole. Each behaviour of this card has a check that fails without the fix.
+- [x] AC1 — A card whose Review section has a fence that hides a later round or marker is refused by `split.sh` before it writes anything, and by `release.sh`, with a message that names the fence. A verdict line above the first `- Round N:` line closes nothing on a card that has such lines.
+- [x] AC2 — In an index, `cleanup.sh` ties a count to the document the row lists, and reports a count it cannot read or tie to a document. A link to a file of the same name elsewhere does not list the local one. `~08` is the number eight.
+- [x] AC3 — A fix card asks for the severity of its finding, as a `risk-` card does.
+- [x] AC4 — After an edit conflict, running the command again names the author's files, not the board.
+- [x] AC5 — `gate-records.sh` reads "End-to-end" whole. Each behaviour of this card has a check that fails without the fix.
 
 ## Files to load
 
@@ -55,9 +55,19 @@ What the round 1 reviews left over in the scripts. None of it is wrong on the bo
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `release.sh` and `split.sh` refuse a card with a fence left open, before they change anything, and name the line. In a section with round lines, a verdict above the first one is evidence | `tests/board-scripts.sh` "36 AC1" |
+| 2 | The document of a row is the first cell that holds only a link or a file name. Counts that cannot be read, rows without a document and listed documents that are gone are reported. Of a link only the target counts. `index-first.md` says so | "36 AC2"; the real indexes show no drift |
+| 3 | A slot, as on a `risk-` card | "36 AC3" |
+| 4 | The conflict is looked for first, before anything is fetched; an unfinished rebase has its own message | "36 AC4" |
+| 5 | Names may have a hyphen | "36 AC5". Each group failed on the scripts before |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -67,3 +77,4 @@ What the round 1 reviews left over in the scripts. None of it is wrong on the bo
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Found on the way: the template in `fix-card.md` had a fence inside a fence of the same length. Next: independent review by `reviewer-code`.

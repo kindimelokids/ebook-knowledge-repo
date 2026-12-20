@@ -52,11 +52,11 @@ Observed 2026-12-20: the first release is refused although the FAIL is where it 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing a move to `in-progress/` with the round spent, or a refusal whose advice works when it is followed.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -77,9 +77,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | On the way into `review/`, `release.sh` makes sure the card has an empty `- Round N:` line for the round. Only the verdict under the last line of that number counts. A FAIL elsewhere is refused, and the message names the line and says to move it | Both sequences of the review replayed on the scripts before and after; `tests/board-scripts.sh` "33.f1", where the advice is followed and works |
+| 2 | The class is "a missing record is taken for a fact". The scripts no longer infer it anywhere: no card leaves `review/` without a verdict for its round or `--ungraded -m`, which writes a BLOCKED. Also covered: bold round lines, a block under the wrong round, a fence left open (`p0f-36`), FAIL in other words (`p0f-39`). The field `review_records` is gone | "33.f1", "39 AC1"; read every use of the verdict functions |
+| 3 | 35 checks | The replay shows the defect on the old scripts. The suite itself cannot run on them past this point, because its steps use `--ungraded` |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending — **not** a reviewer who graded either round of `p0f-33-claim-release-split-leftovers`
@@ -89,3 +97,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p0f-33-claim-release-split-leftovers round 2 (depth 1).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. Next: independent review by `reviewer-code`.

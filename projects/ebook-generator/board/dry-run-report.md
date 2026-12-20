@@ -3,7 +3,7 @@
 > Evidence for the Phase 0 gate (KICKOFF.md §7): "2 parallel sessions claim,
 > finish, clean up without conflict". First run 2026-12-19 by session `phase-0-setup`:
 > **PASS, after four defects were found and fixed.**
-> Run again 2026-12-20 against the scripts at commit `7a26f0a`: **PASS, no unexpected step.**
+> Run again 2026-12-20 against the scripts at commit `7f946c7`: **PASS, no unexpected step.**
 > Every quote below is from that run.
 
 ## INDEX
@@ -33,7 +33,7 @@ factory/scripts/tests/board-scripts.sh && factory/scripts/tests/session-identity
 
 They run the real scripts on throwaway clones of a throwaway remote, so they need no setup
 and touch nothing here. If a quote below no longer matches, the scripts have changed since
-`7a26f0a`: re-run, then update this report.
+`7f946c7`: re-run, then update this report.
 
 ## Test log
 
@@ -57,7 +57,7 @@ The card names are the dry run's own. `A` won the race, `B` lost it.
 | 13 | Release somebody else's card | 1 | `FAIL card 'dry-02' is claimed by '<B>', not you (<A>).` |
 | 14 | `blocked/` without a reason; because of a review | 1, 1 | `FAIL blocked/ requires a reason: ...`; `FAIL that reason reads like a review outcome, which never parks a card.` |
 | 15 | A column that does not exist | 1 | `FAIL destination must be todo\|in-progress\|review\|blocked\|done` |
-| 16 | `done/` with no verdict on the card | 1 | `FAIL card 'dry-01' has no closing record. The last verdict on it: none.` |
+| 16 | `done/` with no verdict on the card | 1 | `FAIL card 'dry-01' has no closing record. The verdict of this round: none.` |
 | 17 | Round 1 FAIL, round 2 PASS, merge, done | 0 | `OK   released dry-01 -> done/` |
 | 18 | `cleanup.sh`, report only | 0 | `orphan: ... — card is in done/`, `findings: 2`; the worktree is still there |
 | 19 | `cleanup.sh --apply`, one pass | 0 | `OK   removed worktree ...`, `OK   deleted merged branch card/dry-01`; run again: `findings: 0` |

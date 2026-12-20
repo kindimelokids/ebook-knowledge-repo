@@ -96,11 +96,13 @@ none, and the done-clause is unevaluable for that whole class of card.
 | `p0h-01`; `p0f-01`, `02`, `04`, `06`, `09`, `14`, `15`, `17`, `23`, `25`, `27`, `30` | Script | Factory — a script card |
 | `p0h-02`; `p0f-03`, `07`, `10`, `12`, `18` to `22`, `24`, `26` | Standard, agent, guide, card or record | Factory — a document card |
 | `p0-00`, `p0f-05`, `11`, `13`, `16`, `28`, `29`, the `p0h-02` fix card | Both of the above | Both, each for its part (rule 3) |
-| `p0f-31` to `33` · `p0f-34` · `p0f-35` | Script · document · both | by the same rows |
+| `p0f-34`, `p0f-37` | Document | Factory — a document card |
+| `p0f-31`, `32`, `33` and its two fix cards, `35`, `36`, `38`, `39` | Both: a script, and the standard, template or skill that describes it | Both |
 | `p0f-08` | One link in the app repo | Code — an implementation card; the items about tests and modules are `n/a` (rule 2) |
 
 (Corrected 2026-12-20, under `p0f-34`: the table first listed `p0f-13`, `p0f-29` and the `p0h-02`
-fix card as documents only. Each also delivered a script. `p0f-31` to `p0f-35` did not exist yet.)
+fix card as documents only. Each also delivered a script. `p0f-31` to `p0f-39` did not exist yet.
+Corrected again under `p0f-37`: `p0f-31` to `33` were listed as scripts only.)
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: 2026-12-20, independent `reviewer-spec` agent

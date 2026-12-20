@@ -32,11 +32,11 @@ What the round 2 reviews left over. The first criterion goes first: it is the on
 
 ## Acceptance criteria
 
-- [ ] AC1 — `split.sh` commits and undoes only the cards it wrote, by name, also in a checkout whose path has a space. Another file in `todo/` is never deleted or committed.
-- [ ] AC2 — What `claim-protocol.md` says about staged work is what happens to it: staged edits stay staged, or the text says they come back unstaged.
-- [ ] AC3 — If a git command fails after the card has moved, the move is undone. A commit that lands while the script builds its own is not reverted by it.
-- [ ] AC4 — A card's worktree is found during a rebase and with a detached HEAD, and in a list of any length. With no app repo to be found, the refusal says so.
-- [ ] AC5 — `worktree.sh create` does not follow an old shared link, and a renamed checkout is either handled or described. Each behaviour of this card has a check that fails without the fix.
+- [x] AC1 — `split.sh` commits and undoes only the cards it wrote, by name, also in a checkout whose path has a space. Another file in `todo/` is never deleted or committed.
+- [x] AC2 — What `claim-protocol.md` says about staged work is what happens to it: staged edits stay staged, or the text says they come back unstaged.
+- [x] AC3 — If a git command fails after the card has moved, the move is undone. A commit that lands while the script builds its own is not reverted by it.
+- [x] AC4 — A card's worktree is found during a rebase and with a detached HEAD, and in a list of any length. With no app repo to be found, the refusal says so.
+- [x] AC5 — `worktree.sh create` does not follow an old shared link, and a renamed checkout is either handled or described. Each behaviour of this card has a check that fails without the fix.
 
 ## Files to load
 
@@ -54,9 +54,19 @@ What the round 2 reviews left over. The first criterion goes first: it is the on
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `split.sh` names every card before it writes one, refuses to write over one, and hands over those files only | `tests/board-scripts.sh` "38 AC1": a draft saved during the commit, a draft hidden by a git setting, a path with a space |
+| 2 | The scripts now move forward without touching edits, staged or not. Where git has to rebase, staged edits come back unstaged and the script says how to get the staged version; `claim-protocol.md` says the same | "38 AC2" |
+| 3 | An exit for any reason undoes the move and says whether it worked. A commit that lands meanwhile is noticed, and the move is committed again on top of it | "38 AC3", with a `git` that fails or is overtaken at that moment |
+| 4 | By branch, else by the directory named after the card; the list is read to its end; no app repo is said | "38 AC4" |
+| 5 | `create` refuses a directory that is a knowledge-repo checkout. Renaming is described in `claim-protocol.md`, not handled | "38 AC5". Each group failed on the scripts before |
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -66,3 +76,4 @@ What the round 2 reviews left over. The first criterion goes first: it is the on
 
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from the reviews of `p0f-31` to `p0f-35`.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 5 criteria. Next: independent review by `reviewer-code`.

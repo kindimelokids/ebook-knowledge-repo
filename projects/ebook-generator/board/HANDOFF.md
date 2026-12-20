@@ -15,21 +15,22 @@
 
 ## State right now
 
-**Phase 0 is closed; the last of its follow-ups are in review. Phase 1 (research) is written and corrected: six
-files in `research/`, each reviewed by independent agents.** The factory cards `p0f-01` to
-`p0f-35` are done or in review (see the snapshot), except `p0f-26`, which waits for a decision of
-the owner. No app code exists yet.
+**Phase 0 is closed; the last six of its follow-ups are in review. Phase 1 (research) is
+written and corrected: six files in `research/`, each reviewed by independent agents.** Of the
+factory cards only `p0f-26` is open; it waits for a decision of the owner. No app code exists yet.
 
 The research is **sourced but not yet verified**. `p1-07` checks every claim against its
 source, and specs may cite only verified claims.
 
 ## Next action
 
-1. `p1-07`: one `research-verifier` agent per cluster. Its AC3 says the session that wrote a
+1. **The review queue first.** The six cards in `review/` need their round 1, each by the
+   reviewer named on the card, in an agent that has not seen it. Then close or fix them. Only the checkout that claimed them can move them: see `claimed_by`.
+2. `p1-07`: one `research-verifier` agent per cluster. Its AC3 says the session that wrote a
    claim may not verify it, so **run it from a fresh session** in a checkout of its own. The
    session `s-Prashants-MacBook-Pro-312bee73` wrote all six files.
-2. `p1-08`: the research index. Then Phase 2, the spec.
-3. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+3. `p1-08`: the research index. Then Phase 2, the spec.
+4. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 
 ## Board snapshot
 
@@ -37,19 +38,19 @@ source, and specs may cite only verified claims.
 |---|---|
 | todo | `p1-07`, `p1-08` · `p0f-26` (waits for the owner) |
 | in-progress | — |
-| review | `p0f-15`, `p0f-30` (round 2) · `p0f-31` to `p0f-35` (round 1) |
+| review | `p0f-33….f1`, `p0f-33….f2`, `p0f-36` to `p0f-39` (all round 1) |
 | blocked | — |
-| done | `p0-00`, `p0h-02` (both closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-01` to `p0f-29` without `p0f-15` and `p0f-26`, `p1-01` to `p1-06`, `p1-09` to `p1-17` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-01` to `p0f-35` without `p0f-26` and `p0f-33`, `p1-01` to `p1-06`, `p1-09` to `p1-17` (all PASS) |
 
 ## Done so far
 
 | Phase | Output | Where | Gate status |
 |---|---|---|---|
-| 0 | Router, 7 standards, 7 templates, 6 skills, 18 agents, 5 scripts | `CLAUDE.md`, `README.md`, `factory/` | built |
+| 0 | Router, 7 standards, 8 templates, 6 skills, 18 agents, 5 scripts | `CLAUDE.md`, `README.md`, `factory/` | built |
 | 0 | App-repo wiring: router, `permissions.additionalDirectories`, agents symlink | `../ebook-app` | built |
 | 0 | Board + 8 Phase 1 cards | `board/` | built |
 | 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
-| 0 | 34 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | reviewed 2026-12-20; seven still in review |
+| 0 | 40 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | reviewed 2026-12-20; six still in review |
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed and corrected; **not verified** (`p1-07`) |
 
