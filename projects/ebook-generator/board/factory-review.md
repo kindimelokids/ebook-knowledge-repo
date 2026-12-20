@@ -11,7 +11,11 @@
 2. [Round 1 findings](#round-1-findings) — 1 Critical, 5 High, 11 Medium, 3 Low
 3. [What was fixed](#what-was-fixed) — Critical and High only
 4. [Follow-up cards](#follow-up-cards) — every Medium and Low
-5. [Round 2](#round-2)
+5. [Correction to this record](#correction-to-this-record)
+6. [Round 2](#round-2)
+7. [Policy change](#policy-change--a-review-never-parks-work-2026-12-19) — why a failed round 2 splits
+8. [Review of the fix cards](#review-of-the-fix-cards-option-a)
+9. [Escalation](#escalation-superseded) — history only
 
 ## Outcome
 
@@ -21,6 +25,7 @@
 | Fix | Critical + all 5 High fixed and verified by test | 2026-12-19 |
 | 2 | **FAIL** — 2 High survived | 2026-12-19 |
 | Escalation | Card `p0-00-factory-build` moved to `blocked/`. **No round 3.** | 2026-12-19 |
+| Closure | The rule changed; `p0-00` was split onto `p0h-01` and `p0h-02` and closed to `done/` | 2026-12-19 |
 
 Per `factory/standards/review-loop.md`, only Critical and High were fixed inside
 the loop. All 14 Medium/Low findings became cards in `todo/` (`p0f-01`…`p0f-10`)
@@ -94,8 +99,8 @@ that shows it.
 
 **Landed 2026-12-19 under `p0h-02-scope-research-dod-gate`.** The gate is now
 split by card kind, and the sweep that card required (AC4) found the same class of
-defect in three further gates, not just this one — see that card's handoff log for
-the gate-by-gate result. Verified by reading the file, not by trusting a record of
+defect in three further places, not just this one; its round 1 then found a fifth, the Design
+gate. See that card's §AC4 for the gate-by-gate result. Verified by reading the file, not by trusting a record of
 the change; that is the mistake this note exists to prevent.
 
 ## Round 2
@@ -105,8 +110,8 @@ graded the artifact as it stood.
 
 | # | Severity | Finding | Status |
 |---|---|---|---|
-| 1 | **High** | The default session identity is `hostname-$$`, so it changes on every script invocation: a claim holder can never release its own card, and the card cannot leave `in-progress/` at all | **Survived** → escalated |
-| 2 | **High** | Round-1 finding 6 survives in `definition-of-done.md`: the Research gate still requires `verification-log.md` for every research card, so Phase 1 deadlocks on its first card | **Survived** → escalated |
+| 1 | **High** | The default session identity is `hostname-$$`, so it changes on every script invocation: a claim holder can never release its own card, and the card cannot leave `in-progress/` at all | **Survived** → split; fixed under `p0h-01` |
+| 2 | **High** | Round-1 finding 6 survives in `definition-of-done.md`: the Research gate still requires `verification-log.md` for every research card, so Phase 1 deadlocks on its first card | **Survived** → split; fixed under `p0h-02` |
 | 3 | Medium | The card template's Review field cannot produce the `VERDICT: PASS` string the `done` gate greps for | carded `p0f-11` |
 | 4 | Medium | `claim-protocol.md` contradicts itself and the script on exit codes | carded `p0f-12` |
 | 5 | Medium | `dry-run-report.md` records pre-fix behaviour | carded `p0f-13` |
@@ -117,7 +122,7 @@ graded the artifact as it stood.
 
 Both High findings were independently reproduced while triaging, not taken on
 trust: three consecutive `session_id()` calls returned `…-82137`, `…-82146`,
-`…-82155`; and the Research gate in `definition-of-done.md` is verbatim unchanged.
+`…-82155`; and the Research gate in `definition-of-done.md` was verbatim unchanged at that point.
 
 The reviewer could not verify three of the round-1 fixes (the rewind preserving
 unpushed commits, the `kr_commit_paths` index assertion, and any live
@@ -165,14 +170,14 @@ handoff log and failing verdict intact.
 | Card | Round 1 | Round 2 | Outcome |
 |---|---|---|---|
 | `p0h-02-scope-research-dod-gate` | **FAIL** — 4 High, 5 Medium, 1 Low | **FAIL** — 1 High | **SPLIT** onto `p0h-02….f1-stale-ac4-record`; parent closed to `done/` |
-| `p0h-01-stable-session-identity` | not started | — | in `todo/` |
+| `p0h-01-stable-session-identity` | **PASS** | not needed | in `done/` |
 
 `p0h-02` is the first card to run the new policy end to end. Round 2 verified all
 four round-1 High fixes were present **in the files** and independently redid the
 Phase 1 chain walk: the deadlock that blocked Phase 1's first card is genuinely
 broken. The surviving High was not the gate fix but **the card's own record of it**
 — §AC4's sweep table still described the pre-round-1 state and contradicted both
-the files and the card's own round-1 table.
+the files and the card's own round-1 table. (Corrected 2026-12-20, under the fix card.)
 
 That is worth stating plainly: on the one card whose thesis is "verify by reading
 the file, not a record of the change", the record disagreed with the file. The
@@ -184,7 +189,7 @@ Findings routed, none parked:
 | Finding | Severity | Routed to |
 |---|---|---|
 | Stale AC4 record contradicts the files | High | `p0h-02….f1-stale-ac4-record` (split, depth 1) |
-| Universal gate still demands a PASS, while split/accepted closures have none | High | `p0f-19` — attributed by the reviewer to the review-loop change, not to `p0h-02` |
+| Universal gate still demands a PASS, while split/accepted closures have none | High | `p0f-19` — attributed by the reviewer to the review-loop change, not to `p0h-02`. Fixed, in `done/` |
 | Combined test-then-implement card matches both Code gates | Medium | `p0f-20` |
 | No gate fits a Phase 7 e2e card | Medium | `p0f-21` |
 | §Code / §Design cross-references and "the gate rule" naming drift | Low | `p0f-22` |
@@ -199,7 +204,7 @@ audit trail, not an assertion. It has since been closed to `done/` on its split;
 nothing is parked.
 
 The two findings verbatim, and how the card closes, are in
-`board/blocked/p0-00-factory-build.md`.
+`board/done/p0-00-factory-build.md`.
 
 **Resolved 2026-12-19: Amit chose option A** — each surviving finding is fixed
 under its own card with its own independent review, so the two-round limit on
@@ -212,4 +217,5 @@ under its own card with its own independent review, so the two-round limit on
 
 `p0h-02` carries an extra criterion the original finding did not ask for: every
 *other* per-artifact gate in `definition-of-done.md` must be checked for the same
-circular dependency. The instance was found twice; the class has never been swept.
+circular dependency. At that point the instance had been found twice and the class never swept;
+`p0h-02` swept it.

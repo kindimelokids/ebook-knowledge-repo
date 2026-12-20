@@ -46,6 +46,7 @@ running tests and inspecting output, and are told explicitly never to write with
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
 | `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
 | `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing `lib.sh`, `claim.sh` or `release.sh` |
+| `scripts/tests/gate-records.sh` | finds cards whose record of the gates no longer matches `definition-of-done.md`; run after changing a gate heading |
 
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
 `FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,

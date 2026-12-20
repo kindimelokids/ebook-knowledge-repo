@@ -84,18 +84,18 @@ finding names.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction above, when it is run, then the record and the
+- [x] AC1 — Given the reproduction above, when it is run, then the record and the
       files agree: §AC4 reports Design as **defective and fixed** (not clean), the
       Architecture row describes the **four-way** split and that an ADR card is
       *never* gated on the module map, the defect count matches, and the handoff
       log reads Research x3, Design x2, Architecture x4, Code x2.
-- [ ] AC2 — **The class, not the instance.** Every other record on `p0h-02`, on
+- [x] AC2 — **The class, not the instance.** Every other record on `p0h-02`, on
       `p0-00-factory-build`, and in `factory-review.md` that describes a pre-rework
       state is checked against the files and corrected or dated. State what was checked.
-- [ ] AC3 — Any `[x]` acceptance criterion whose evidence section was later
+- [x] AC3 — Any `[x]` acceptance criterion whose evidence section was later
       invalidated is re-verified or un-ticked. A ticked AC pointing at a wrong
       record is worse than an unticked one.
-- [ ] AC4 — A cheap check exists that would have caught this — for example, the
+- [x] AC4 — A cheap check exists that would have caught this — for example, the
       gate headings in `definition-of-done.md` compared against any card that
       enumerates them — and it is run.
 
@@ -121,9 +121,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-20, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `p0h-02` §AC4: Design is defective and fixed, Architecture is four gates with an ADR card never gated on the map, and five rows are counted. The log reads Research ×3, Design ×2, Architecture ×4, Code ×2 | The reproduction, re-run: the gate headings in `definition-of-done.md` match the record |
+| 2 | **`p0h-02`:** §AC5 "sit in `todo/`" dated. **`p0-00`:** the counts in AC2, AC3 and AC6 dated, the superseded closing plan marked as history, "still deadlocks" dated. **`factory-review.md`:** the closure added, the two "escalated" rows, the `p0h-01` "not started" row, the `p0f-19` row, the `blocked/` path, the "three further gates" count and the missing INDEX entries corrected | Read all three files from top to bottom against the files, the board columns and git history. Findings quoted from a review were left as they were |
+| 3 | `p0h-02` AC4 was the one ticked criterion whose evidence had been invalidated. It was checked again and stays ticked, with a dated note. `p0-00` AC1 to AC7 and `p0h-02` AC1 to AC6 were each re-read | AC4: every gate heading compared with the table. AC1 to AC3, AC5: `definition-of-done.md`, `reviewer-research.md`, and the Phase 1 cards, six of which have since closed through these gates |
+| 4 | New `factory/scripts/tests/gate-records.sh`, listed in `factory/INDEX.md` | Fails with 3 findings on the old `p0h-02` (from git), passes on all 52 board files now |
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending — **not** a reviewer who graded either round of `p0h-02-scope-research-dod-gate`
@@ -133,3 +142,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-19 sess-p0h02: created by split.sh from p0h-02-scope-research-dod-gate round 2 (depth 1).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 4 criteria. Next: independent review by `reviewer-research`.

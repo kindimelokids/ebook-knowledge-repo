@@ -36,11 +36,12 @@ every other piece of work in this factory must.
 ## Acceptance criteria
 
 - [x] AC1 — File tree proposed and approved before writing.
-- [x] AC2 — `CLAUDE.md` is a router under 60 lines (51).
+- [x] AC2 — `CLAUDE.md` is a router under 60 lines (51 when built; 55 on 2026-12-20).
 - [x] AC3 — All 7 standards, 7 templates, 6 skills, 18 agents, 5 scripts exist.
+      (As built. The review-loop change later that day added `fix-card.md` and `split.sh`.)
 - [x] AC4 — `ebook-app` wired: `CLAUDE.md` + `permissions.additionalDirectories` + agents symlink.
 - [x] AC5 — Dry run with 2 parallel sessions passed; evidence in `dry-run-report.md`.
-- [x] AC6 — 8 Phase 1 cards in `todo/`.
+- [x] AC6 — 8 Phase 1 cards in `todo/` (at the time of the build).
 - [x] AC7 — **The review loop ran to completion and its surviving findings are
       carded.** Round 1 FAIL (1 Critical, 5 High) → fixed and verified. Round 2
       FAIL: 2 High survived → **split** onto `p0h-01` and `p0h-02`, each with its
@@ -102,7 +103,8 @@ research card.**
 Confirmed: only `reviewer-research.md` was re-scoped. The patch that was meant to
 re-scope `definition-of-done.md` aborted partway on an earlier assertion and the
 remaining edits in it never ran, so **`factory-review.md` recorded a fix that was
-never applied**. Phase 1 still deadlocks on its first card.
+never applied**. Phase 1 still deadlocks on its first card. (True at round 2; fixed the same day
+under `p0h-02`.)
 
 ## Resolution — option A
 
@@ -114,6 +116,11 @@ stands — it failed, and it is not re-graded.
 |---|---|---|
 | H1 — session identity changes per invocation | `p0h-01-stable-session-identity` | `reviewer-code` |
 | H2 — Research DoD gate unscoped, Phase 1 deadlocks | `p0h-02-scope-research-dod-gate` | `reviewer-spec` |
+
+> **History from here to the end of this section.** It describes the plan of 2026-12-19, before
+> the review rule changed the same day. What happened instead is in
+> [the split](#review--round-2-outcome-split): this card closed at once, without `depends_on` and
+> without a closing review. Both fix cards are now in `done/`. (Note added 2026-12-20.)
 
 Both are in `todo/` and claimable now. They are independent: different files,
 different reviewers, no shared module, so they may be claimed concurrently by two
@@ -188,3 +195,4 @@ stops anything.
 - 2026-12-19 sess-loop-redesign: claimed.
 - 2026-12-19 sess-loop-redesign: released to review/. closing on the recorded round-2 split
 - 2026-12-19 sess-loop-redesign: released to done/. round 2 split into p0h-01 and p0h-02; remaining scope passed
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: dated the records above that describe an earlier state, under `p0h-02….f1-stale-ac4-record`. No criterion changed.

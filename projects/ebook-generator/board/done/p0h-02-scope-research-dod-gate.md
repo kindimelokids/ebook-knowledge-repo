@@ -179,17 +179,22 @@ Every per-artifact gate checked against the gate rule: *a gate may never require
 an artifact produced by a card which depends on the gated card*, and more broadly,
 *a gate must be satisfiable by every legitimate card of its kind*.
 
+> Corrected 2026-12-20 under `p0h-02….f1-stale-ac4-record`. As first written, this table
+> called Design clean and described Architecture as a two-way split with a conditional
+> module-map item. Round 1 proved both wrong, and the fix changed the files but not this table.
+
 | Gate | Result | Detail |
 |---|---|---|
 | **Research** | **DEFECT — the reported one** | Required `verification-log.md`, produced by `p1-07`, which `depends_on` the six domain cards. Circular. **Fixed:** split into domain / verification / index-synthesis card kinds |
 | **Research, applied to `p1-08`** | **DEFECT — found by this sweep** | `p1-08` produces `research/INDEX.md`, not claims, yet the gate demanded "every claim carries a source URL". Unsatisfiable for an index card, which introduces no claims. **Fixed:** third card kind added, stating the sourcing checklist does not apply |
-| **Architecture** | **DEFECT — found by this sweep** | "Module map names each module's responsibility and its public interface" gated an **ADR-only** card on an artifact a different card produces — and since boundaries follow from decisions, the map card normally depends on the ADR cards, making it circular. **Fixed:** split into ADR card / module-map-schema-cost card; the ADR gate applies the map requirement only when the card produces or updates it |
+| **Architecture** | **DEFECT — found by this sweep** | "Module map names each module's responsibility and its public interface" gated an **ADR-only** card on an artifact a different card produces — and since boundaries follow from decisions, the map card normally depends on the ADR cards, making it circular. **Fixed, in round 1, as four gates:** ADR card / module map card / schema card / cost model card. An ADR card is **never** gated on the module map; if it also updates the map, the module-map gate grades that part (rule 3). The sweep's own first attempt, a two-way split, was itself defective (round 1 finding 2) |
 | **Code** | **DEFECT — found by this sweep** | "Full test suite passes locally" is **unsatisfiable for a test-first card**, whose entire deliverable is a failing suite — `test-writer.md` requires "Run the tests. Confirm they fail". **Fixed:** split into test-first card / implementation card |
 | **Spec / feature file** | clean | Cites verified research, produced in an earlier phase the spec card depends on. Forward dependency, not circular |
-| **Design** | clean | Cites the SPEC (earlier phase); `tokens.md` is produced by the design card itself |
+| **Design** | **DEFECT — missed by this sweep, found by round 1** | Demanded screens and per-screen states from a themed-document card, whose output is a PDF. Unsatisfiable. **Fixed:** split into app screen card / themed document card |
 | **Plan** | clean | Cites the module map (earlier phase) and the feature file; the phase table is self-produced |
 
-Three of the four defects were not in the original finding. The instance had been
+Five rows are defective, in four gates (Research counts twice). Four of the five were not in
+the original finding: the sweep found three, and round 1 found Design. The instance had been
 reported twice; the class had never been swept.
 
 ## AC5 — Phase 1 dependency chain, walked
@@ -203,7 +208,7 @@ reported twice; the class had never been swept.
 The cycle is broken at step 1→2: the domain cards' gate no longer reaches forward
 into step 2's output. Verified mechanically that the chain's shape is as assumed:
 `p1-01`…`p1-06` carry 0 dependencies, `p1-07` carries 6, `p1-08` carries 1, and
-all eight sit in `todo/`.
+all eight sat in `todo/` on 2026-12-19, when this was walked.
 
 ## Handoff log
 
@@ -213,8 +218,9 @@ all eight sit in `todo/`.
 - 2026-12-19 sess-p0h02: claimed.
 - 2026-12-19 sess-p0h02: done — `definition-of-done.md` §Per-artifact gates
   rewritten around an explicit **gate rule** and split by card kind (Research ×3,
-  Architecture ×2, Code ×2). The AC4 sweep found the same class of defect in
-  three further gates beyond the reported one; all four fixed, table above.
+  Design ×2, Architecture ×4, Code ×2; counts corrected 2026-12-20, they first left out
+  Design and gave Architecture two). The AC4 sweep found the same class of defect in
+  three further places beyond the reported one, and round 1 a fifth, Design; all fixed, table above.
   `reviewer-research.md` gained the three-way card-kind split so it and the
   standard state the same thing independently (AC3) — neither now relies on the
   other being right, which is how the original fix went missing.
@@ -241,3 +247,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-19 sess-p0h02: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-19 sess-p0h02: released to done/. round 2 split into 1 fix card; the gate fix itself was verified present
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: §AC4, §AC5 and the entry above corrected to match the files, under `p0h-02….f1-stale-ac4-record`. AC4 was re-verified against `definition-of-done.md` before it was left ticked.
