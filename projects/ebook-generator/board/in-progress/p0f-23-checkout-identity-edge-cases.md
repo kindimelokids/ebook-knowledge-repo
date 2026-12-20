@@ -3,16 +3,16 @@ id: p0f-23-checkout-identity-edge-cases
 title: Make the copied-checkout check match what it claims to detect
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0h-01-stable-session-identity round 1, 2026-12-19 (findings 1, 2 and 6)
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-20T09:40:53+0530
+branch: card/p0f-23-checkout-identity-edge-cases
 ---
 
 # p0f-23-checkout-identity-edge-cases — Make the copied-checkout check match what it claims to detect
@@ -72,3 +72,4 @@ the identity file is damaged and to delete it, when no file exists.
 ## Handoff log
 
 - 2026-12-19 sess-p0h01: filed from the round-1 review of p0h-01.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
