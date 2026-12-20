@@ -3,7 +3,7 @@ id: p0f-16-index-line-counts-and-env-list
 title: Refresh the standards index line counts and document every environment variable
 phase: 0
 agent: janitor
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-20T09:40:35+0530
 branch: card/p0f-16-index-line-counts-and-env-list
+review_round: 1
 ---
 
 # p0f-16-index-line-counts-and-env-list — Refresh the standards index line counts and document every environment variable
@@ -74,3 +75,4 @@ branch: card/p0f-16-index-line-counts-and-env-list
 - 2026-12-19 phase-0-setup: filed from the round-2 factory review. Medium/Low findings are never fixed inside the review loop (standards/review-loop.md).
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: closed all 3 criteria. `FACTORY_CLAIM_ATTEMPTS` had already been listed before this card was started. Next: independent review by `reviewer-plan`.
+- 2026-12-20 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). all criteria closed
