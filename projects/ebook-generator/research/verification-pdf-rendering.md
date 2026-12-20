@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 43 `CONFIRMED` · 7 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Open findings: 0.
+**Counts:** 42 `CONFIRMED` · 8 `PARTIAL` · 0 `CONTRADICTED` · 8 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C4.3, C9.2.
 
@@ -27,6 +27,7 @@
 | C5.7 | PARTIAL | $0.03 rests on C7.3. "A month" is not on the page, which gives no period | $0.025 per GB to store, $0.067 per GB to send | None: $0.03 is tagged, as the text above the table names C7.3; no spec relies on the period |
 | C6.3 | PARTIAL | Solid borders are converted too. The page also names gradients, filters and blend modes as not converted | RGB from Chromium; photos must be swapped by hand | None: the limit that matters, photos, holds |
 | C6.6 | PARTIAL | Typst only "tries to avoid" widows and orphans | Headers, numbering, bleed, breaks, PDF/A and PDF/UA but no PDF/X | None: no requirement rests on a guarantee |
+| C9.5 | PARTIAL | "Without a request time limit": neither page speaks of a time limit. One says "An instance can stop at any time" | It runs "continuously"; sizes, both quotas, the 9 days, what stops a daemon | None: a spec may plan on long jobs, if each job can be repeated after a stop |
 
 Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C5.2, C5.4, C5.5, C7.1, C7.2, C7.3, C7.4, C7.5.
 
@@ -90,12 +91,13 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C9.2 | CONFIRMED | pdf-rendering-C9-r2 | 2026-12-21 | "On the default Node.js runtime, the run fails with `MAX_EVENTS_EXCEEDED` at 25,000 events." / "No limit on QuickJS with snapshotting enabled and `workflow` 5.2.3 or later." |
 | C9.3 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "a step that succeeds on its first attempt records three events"; "Workflow Data Retained isn't available on Hobby" |
 | C9.4 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "automatic retries, and at-least-once delivery"; "Consumers still need to handle repeated deliveries." |
-| C9.5 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "either quota, Vercel stops the team's daemons until the first of the next month (UTC) or until the team upgrades to Pro" |
+| C9.5 | PARTIAL | pdf-rendering-C9 | 2026-12-20 | "either quota, Vercel stops the team's daemons until the first of the next month (UTC) or until the team upgrades to Pro" |
 | C9.6 | CONFIRMED | pdf-rendering-C9 | 2026-12-20 | "HTTP/1.1 clients and intermediate network layers may still close idle connections. For those cases, stream progress or heartbeat data while work is running." |
 
 ## Notes
 
 - C5.3: the book of C7.3 used 2.4 GB, above the 2 GB that the sum assumes.
 - C1.5: the 20 MiB beta also needs a setting in the project and a new deployment.
-- C9.5: that a daemon has no time limit is read from "runs without stopping"; no page says it in those words.
+- C9.5: the verifier had confirmed it, and read the missing limit from "runs without stopping". The session lowered it under
+  the rule in the log, §How far a verdict reaches.
 - C2.5 and C2.6 are measurements on AWS Lambda, not on Vercel.

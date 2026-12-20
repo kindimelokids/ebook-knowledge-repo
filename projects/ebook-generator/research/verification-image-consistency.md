@@ -83,4 +83,4 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C3.2: the sentence is about views of one character from several angles, not about scenes of a story.
 - C5.1: that a higher Ideogram `image_weight` stays closer to the source is read from the wording, and it works only if the output keeps the source's shape.
 - C5.2: the mode is made for repeated edits of one image; the page does not speak of restyling.
-- C6.3: "the last OpenAI model with a price per image" follows from two price tables; no page says it.
+- C6.3: "the last OpenAI model with a price per image" follows from the price tables, which list the newer models by token; no page says it.

@@ -1,30 +1,32 @@
 # Verification log — Phase 1 research
 
 > Every claim in the six research files, checked against its source by agents that saw one cluster each.
-> 25 claims were corrected or changed on 21 December, and checked again the same day (`p1-24`).
-> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07` and `p1-24`, 20 and 21 December 2026.
+> 25 claims were corrected or changed on 21 December, and checked again the same day (`p1-24`); three of them
+> were reworded once more and checked a third time (`p1-25`).
+> Session `s-Prashants-MacBook-Pro-2bf63931`, cards `p1-07`, `p1-24` and `p1-25`, 20 and 21 December 2026.
 
 ## INDEX
 1. [Counts](#counts) — verdicts per domain, and where the rows are
 2. [The most consequential problem](#the-most-consequential-problem) — read it before you use any cost per book
 3. [Findings](#findings) — what was filed, and what is still open
 4. [How to cite](#how-to-cite) — what a spec may take from here
-5. [How the pass was run](#how-the-pass-was-run) — who checked, with what, and its limits
-6. [The second check](#the-second-check) — the 25 changed claims
-7. [The prompt](#the-prompt) — word for word
-8. [The verifiers](#the-verifiers) — one line each: what they got and opened
+5. [How far a verdict reaches](#how-far-a-verdict-reaches) — parts that no page says in so many words
+6. [How the pass was run](#how-the-pass-was-run) — who checked, with what, and its limits
+7. [The second check](#the-second-check) — the 25 changed claims, and the three checked a third time
+8. [The prompt](#the-prompt) — word for word
+9. [The verifiers](#the-verifiers) — one line each: what they got and opened
 
 ## Counts
 
 | Domain, with its rows | Clusters | Claims | `CONFIRMED` | `PARTIAL` | `CONTRADICTED` | `UNSOURCED` |
 |---|---|---|---|---|---|---|
-| [competitors](verification-competitors.md) | 11 | 69 | 60 | 7 | 0 | 2 |
-| [book-design](verification-book-design.md) | 9 | 54 | 39 | 14 | 0 | 1 |
-| [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 43 | 7 | 0 | 8 |
+| [competitors](verification-competitors.md) | 11 | 69 | 61 | 6 | 0 | 2 |
+| [book-design](verification-book-design.md) | 9 | 54 | 40 | 13 | 0 | 1 |
+| [pdf-rendering](verification-pdf-rendering.md) | 9 | 58 | 42 | 8 | 0 | 8 |
 | [image-consistency](verification-image-consistency.md) | 7 | 41 | 32 | 8 | 0 | 1 |
 | [ai-cost](verification-ai-cost.md) | 7 | 36 | 19 | 9 | 0 | 8 |
 | [payments-india](verification-payments-india.md) | 8 | 50 | 42 | 8 | 0 | 0 |
-| **All** | **51** | **308** | **235** | **53** | **0** | **20** |
+| **All** | **51** | **308** | **236** | **52** | **0** | **20** |
 
 The first pass ended at 219, 69, 0 and 20. All 20 `UNSOURCED` claims are tagged `UNVERIFIED` in the research
 itself. They are our own tests and counts, our assumption about retries, sums that rest on these, and three
@@ -46,21 +48,43 @@ claim that is not `CONFIRMED`, what fails and why it is or is not a finding.
 
 | Filed in | Against | Findings of the first pass | Still open |
 |---|---|---|---|
-| `p1-18-correct-competitors` | `p1-01-research-competitors` | C3.1, C3.2, C5.2, C8.1, C11.4: High | C5.2 High |
+| `p1-18-correct-competitors` | `p1-01-research-competitors` | C3.1, C3.2, C5.2, C8.1, C11.4: High | none |
 | `p1-19-correct-book-design` | `p1-02-research-book-design` | C3.2, C5.1, C5.2, C6.5, C7.2, C7.3: High | none |
 | `p1-20-correct-pdf-rendering` | `p1-03-research-pdf-rendering` | C4.3, C9.2: High | none |
 | `p1-21-correct-image-consistency` | `p1-04-research-image-consistency` | C3.5: High | none |
 | `p1-22-correct-ai-cost` | `p1-05-research-ai-cost` | C4.4: **Critical**. C1.6: High | none |
-| `p1-23-correct-payments` | `p1-06-research-payments-india` | C1.3, C2.2, C4.3, C4.4, C6.5, C7.4, C7.6: High | C7.4 High |
+| `p1-23-correct-payments` | `p1-06-research-payments-india` | C1.3, C2.2, C4.3, C4.4, C6.5, C7.4, C7.6: High | none |
 
-The two open ones are what is left of two old findings after the correction. The row files say which part.
+No finding is open. The second check found two new High points, in the corrected text of `competitors` C5.2 and
+`payments-india` C7.4. They were no remains of the old findings. Both are closed:
+
+- C5.2: the row said that the prices were for Tamil books only. That was wrong: MakePDFBook's English page, which the claim
+  did not cite then, has the same prices. The claim now cites it and is `CONFIRMED`.
+- C7.4: the claim tied the Import Export Code to certain purpose codes for everyone. It now tells new from existing
+  users. It stays `PARTIAL` for a smaller point, which is no finding (row file).
 
 ## How to cite
 
 - `CONFIRMED`: cite the claim. Vendors are sources for what they promise, not for what happens.
 - `PARTIAL`: cite only what stands under "What holds" in the row file.
 - `UNSOURCED`: do not cite it. Where the row says "own test", a repeat on the real service would settle it.
-- A changed claim needs a new row. The verdicts here are for the text as of commit `0df3e43`, 21 December 2026.
+- A changed claim needs a new row. The verdicts here are for the text as of commit `4320cea`, 21 December 2026.
+
+## How far a verdict reaches
+
+Some parts of a claim stand on no page in so many words. One rule decides what they do to the verdict:
+
+- **It stays `CONFIRMED`** if the part follows from what the cited pages do say, with nothing added: a sum, a comparison
+  of listed figures, or a price list that names the model and charges it another way. Examples: `image-consistency`
+  C6.3, `competitors` C7.6, and the page formula in `book-design` C1.5. So does a statement about a page itself
+  ("the form states no limit"), if the page was read for it.
+- **It becomes `PARTIAL`** if the pages are silent on the part and it says something about the product or the
+  world, if it needs knowledge from elsewhere, or if the claim calls it our own reading and it is no sum. Examples:
+  `pdf-rendering` C3.7 and C9.5, `competitors` C2.5, `ai-cost` C4.1 and C7.1, `payments-india` C1.3.
+- Whether a `PARTIAL` is a finding is a separate question, answered in the row file.
+
+For `p1-25` the session searched, by keyword, all answers of the verifiers for parts they had inferred, and all
+claims for parts marked as our own. It opened both Daemons pages of Vercel in a real browser for C9.5. Only `pdf-rendering` C9.5 broke the rule; it went from `CONFIRMED` to `PARTIAL`.
 
 ## How the pass was run
 
@@ -101,7 +125,10 @@ The two open ones are what is left of two old findings after the correction. The
   `image-consistency` C3.5. Their verifiers had confirmed them. A part of each is marked as our own reading, so
   no page says it, and whoever reads only the verdict would take it for a sourced fact. None is a finding.
   C8.1 is from the first pass. The review of `p1-07` found it.
-- The limits above hold here too. The record of the tool calls shows no repo file opened by any of the 18.
+- **The third check.** Commit `4320cea` reworded those three `PARTIAL` claims. Three fresh verifiers, named `-r3`, got
+  one claim each and the same prompt. C5.2 and C6.5 came back `CONFIRMED`, C7.4 `PARTIAL`. The same commit changed
+  only the date in `payments-india` C2.3, to the day of the session's own browser copy, so no verifier got it.
+- The limits above hold here too. The record of the tool calls shows no repo file opened by any of the 21.
 
 ## The prompt
 
@@ -201,3 +228,11 @@ cluster, unless the last column says otherwise. Pages are counted from the recor
 | `payments-india-C4-r2` | the meaning of AFA | 2 of 2 | — |
 | `payments-india-C6-r2` | nothing | 1 of 1 | — |
 | `payments-india-C7-r2` | the meaning of 3DS | 3 of 3 | — |
+
+**The third check**
+
+| Verifier | Given beyond that | Cited pages opened | Not opened, or opened besides |
+|---|---|---|---|
+| `competitors-C5-r3` | nothing | 2 of 2 | — |
+| `book-design-C6-r3` | nothing | 1 of 1 | — |
+| `payments-india-C7-r3` | nothing | 1 of 1 | — |

@@ -1,7 +1,7 @@
 # Verification — payments in India
 
 > One row for each of the 50 claims in [payments-india.md](payments-india.md), checked by 8 separate agents, one per
-> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2` or `-r3`. How it was
 > done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 42 `CONFIRMED` · 8 `PARTIAL` · 0 `CONTRADICTED` · 0 `UNSOURCED`. Open findings: 1 (C7.4), in `p1-23-correct-payments`.
+**Counts:** 42 `CONFIRMED` · 8 `PARTIAL` · 0 `CONTRADICTED` · 0 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C1.3, C2.2, C2.3, C2.7, C4.3, C4.4, C6.5, C7.4, C7.6.
 
@@ -25,7 +25,7 @@
 | C3.5 | PARTIAL | Razorpay asks for the page links of a website only; for an app it asks for the app address and test login | Everything for a website; Stripe's list | None: the product is a website |
 | C4.2 | PARTIAL | Not before each debit that tops up FASTag or NCMC balances | 24 hours, sent by the issuer, with a way to opt out | None: the exception does not touch an ebook seller |
 | C5.5 | PARTIAL | The ₹1,00,000 list also has MCC 6012, Financial Institutions | INR only, ₹15,000, the FAQ's other answer, no UPI from Stripe (C1.5) | None: the limit for an ebook seller, ₹15,000, holds |
-| C7.4 | PARTIAL | The Import Export Code "only with certain purpose codes" is from a note for existing users. New users meet the question while signing up, and can answer "not applicable" | A purpose code is a must; HS or Import Export Code by business requirements; P0802 for software | **High**: our account is new, so the list of steps for onboarding would leave that question out |
+| C7.4 | PARTIAL | "While signing up": a new user meets the question later, when activating international payments in the Dashboard | A purpose code is a must; HS or Import Export Code by business requirements; new users can answer "not applicable", existing ones see the field with certain codes only; P0802 for software | None: the question and its answer hold, so a list of steps loses nothing; only its place differs |
 | C7.5 | PARTIAL | "Must be set first": the page says only that it is "important" to set it | The certificate, and Stripe's bank email | None: setting it first does no harm |
 | C8.1 | PARTIAL | That a credit pack bought one at a time needs no mandate or 24-hour notice is our own reading. RBI's page neither says nor denies it | The rules cover recurring payments; one-time ones are not mentioned | None: the claim marks it as our own reading |
 
@@ -75,7 +75,7 @@
 | C7.1 | CONFIRMED | payments-india-C7 | 2026-12-20 | "International card payments require 2-factor authentication using 3D Secure (3DS)." / "When selling to international customers, 3D Secure isn't mandatory" |
 | C7.2 | CONFIRMED | payments-india-C7 | 2026-12-20 | "Razorpay supports 3D Secure 2.0" / "can either accept or reject your request" / "Razorpay does not take the responsibility and the liability lies with the seller." |
 | C7.3 | CONFIRMED | payments-india-C7 | 2026-12-20 | "can only have a single transaction purpose code"; "providing an IEC is optional, unless"; support page: "IEC code from DGFT" |
-| C7.4 | PARTIAL | payments-india-C7-r2 | 2026-12-21 | "The IEC code input screen appears for specific purpose codes, (P0103) being one of them." / "If you have an IE code, select Yes." |
+| C7.4 | PARTIAL | payments-india-C7-r3 | 2026-12-21 | New user: "Log in to the Dashboard." "Navigate to Account & Settings → International payments (under Payment methods)." |
 | C7.5 | PARTIAL | payments-india-C7 | 2026-12-21 | "It is important to update your Purpose code to generate FIRS Certificates." / SCB: "the same day your export payout is processed" |
 | C7.6 | CONFIRMED | payments-india-C7-r2 | 2026-12-21 | "We hold either a percentage of each payment in scope, for example 30%, or the whole payment." / "We decline any payment above your ceiling" |
 | C7.7 | CONFIRMED | payments-india-C7 | 2026-12-20 | "Superior was earlier called Chargeback Shield." / "covers fraud chargebacks on your international card payments" / "Optional chargeback protection: Additional 1% (approx. total 4%)" |
@@ -90,6 +90,8 @@
 - C3.6 points to C7.3, which is `CONFIRMED`.
 - C4.6 is what Razorpay says. RBI's own page (C4.1) covers "domestic or cross-border" payments.
 - C6.5: 3 days is for the first stage; pre-arbitration allows 2 and arbitration 1.
+- C7.4: the sentence "Based on your business requirements" stands under the steps for existing users. There is a third
+  answer, to apply for a code.
 - C2.3: "+FX charges" was judged from the passage copied on 20 December 2026. A fetch of the page does not show it.
 - C4.3: "whatever the amount" is read from a rule that names no threshold.
 - C2.7: "no fixed amount" is for cards and standard domestic payments. Razorpay's text version lists ₹1,000 flat for bank transfers from abroad below ₹1,00,000.

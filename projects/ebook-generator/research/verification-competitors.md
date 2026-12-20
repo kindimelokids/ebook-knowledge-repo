@@ -1,7 +1,7 @@
 # Verification — competitors
 
 > One row for each of the 69 claims in [competitors.md](competitors.md), checked by 11 separate agents, one per
-> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2` or `-r3`. How it was
 > done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 60 `CONFIRMED` · 7 `PARTIAL` · 0 `CONTRADICTED` · 2 `UNSOURCED`. Open findings: 1 (C5.2), in `p1-18-correct-competitors`.
+**Counts:** 61 `CONFIRMED` · 6 `PARTIAL` · 0 `CONTRADICTED` · 2 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.1, C3.2, C5.2, C11.4, C8.1.
 
@@ -25,7 +25,6 @@
 | C2.5 | PARTIAL | "In India" and "its own" are inferences; the page states neither | Visual books and courses, priced in rupees; no tool for making a book. KICKOFF §10 does name it | None: no requirement rests on it |
 | C10.2 | PARTIAL | The 20+ templates are on the pricing page, not tied to layout or to workbooks | The form fields; branding by logo, colours and fonts | None: no requirement rests on it |
 | C4.6 | PARTIAL | "Used as it is" for a swapped picture is not stated | The character sheet drawn from one uploaded picture | None: it describes one rival's button; no requirement rests on it |
-| C5.2 | PARTIAL | The prices stand under "Custom Tamil PDF book". The claim does not say so, and the page shows no prices for other languages | Every number, for a Tamil book; Scan to Book at ₹124 for 25 pages; 9.5 pt text | **High**: price tiers for English books would be set against the prices of Tamil ones |
 | C5.6 | PARTIAL | "US dollars": the page shows only "$" | The five languages | None: no requirement rests on it |
 
 Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C6.6, C11.3.
@@ -69,7 +68,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C4.6 | PARTIAL | competitors-C4 | 2026-12-21 | "Add one picture of them on the start screen and the sheet is drawn from it, so every page shows your characters" |
 | C4.7 | CONFIRMED | competitors-C4 | 2026-12-21 | "A full-colour themed book: coloured chapter openers, page frame, tip boxes and tables" / "Choose your colour theme" |
 | C5.1 | CONFIRMED | competitors-C5 | 2026-12-20 | terms: "All prices are in Indian Rupees (INR)." / "There is no subscription and no automatic renewal." / "Backyard Enterprises" (the "seller", "we", "us", "our") |
-| C5.2 | PARTIAL | competitors-C5-r2 | 2026-12-21 | "Custom Tamil PDF book — written for you from your idea. One payment per book. No subscription." |
+| C5.2 | CONFIRMED | competitors-C5-r3 | 2026-12-21 | "3,000 words ≈ 33 pages A5 (9.5 pt)"; "it is the same per page in Tamil, Hindi, Telugu, English, Marathi, Bengali and Urdu." |
 | C5.3 | CONFIRMED | competitors-C5 | 2026-12-20 | "₹49 plus ₹30 per 1,000 words" / "(₹25 per 1,000 beyond 20,000 words)" |
 | C5.4 | CONFIRMED | competitors-C5 | 2026-12-20 | "Malayalam books cost about twice as much per page and Kannada books about three times as much" / "Books in 9 Indian languages." |
 | C5.5 | CONFIRMED | competitors-C5 | 2026-12-20 | "the text is written with artificial intelligence, and the front cover image is created with an AI image tool." |
@@ -111,6 +110,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C7.6: that $16, $33 and $66 are the annual-billing rates follows from the page's own figures ($190 ÷ 12); no sentence says it.
 - C9.4: the two scores, 4.1 and 4.0, may both be a rounded 4.05.
 - C4.5 and C6.5 rest partly on the end of a reply that only a browser shows.
-- C5.3 gives the price formula from the same page as C5.2. It may be for Tamil books too; its row is from the first pass, which did not look at that.
+- C5.2: the word counts and 9.5 pt stand on the home page only, the comparison of languages on the English page only. That
+  Scan to Book is the cheapest follows from the listed prices.
+- C5.3 gives the price formula from the home page. The English page has the same prices, so it holds for English too.
 - C3.1 leaves out that the language moves the price as well; C5.4 says so.
 - C11.4: that no limit is stated was read from the form's text; the counter was not tried.

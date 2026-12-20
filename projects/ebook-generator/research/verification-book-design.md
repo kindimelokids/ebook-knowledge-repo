@@ -1,7 +1,7 @@
 # Verification — book design
 
 > One row for each of the 54 claims in [book-design.md](book-design.md), checked by 9 separate agents, one per
-> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2`. How it was
+> cluster. The claims corrected on 21 December 2026 were checked again by fresh agents, named `-r2` or `-r3`. How it was
 > done: [verification-log.md](verification-log.md). A spec may cite a claim that is
 > `CONFIRMED`, or `PARTIAL` in the form that holds. Nothing else.
 
@@ -10,7 +10,7 @@
 2. [Rows](#rows) — verdict and evidence per claim
 3. [Notes](#notes) — limits of rows that passed
 
-**Counts:** 39 `CONFIRMED` · 14 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
+**Counts:** 40 `CONFIRMED` · 13 `PARTIAL` · 0 `CONTRADICTED` · 1 `UNSOURCED`. Open findings: 0.
 
 **Corrected since the first pass, and checked again:** C3.2, C5.1, C5.2, C6.5, C7.2, C7.3.
 
@@ -24,7 +24,6 @@
 | C1.3 | PARTIAL | "For novels": the page gives the chart for any manuscript | The three numbers | None: the numbers hold, and for more books than claimed |
 | C3.1 | PARTIAL | The page is about another book, *Core Cases*, and says this of the "at a Glance" series, and of chapters, not topics | The double-page spread with diagrams and short text | None: the layout itself holds |
 | C5.7 | PARTIAL | Both covers have four paragraphs, and both carry the website | Logo, quotation, photo and bio on one, app-store links on the other | None: a description of two covers; no rule rests on it |
-| C6.5 | PARTIAL | CMYK "on covers only": for interiors too, "All spot colors must be converted to CMYK" | Margins, 300 ppi, the barcode page, bleed for interiors and for covers | None: the claim also bars spot colours, so there are none to convert |
 | C8.1 | PARTIAL | The screenshot is not full-page: two lines of text and a highlighted line share the page | Everything else in (a), and all of (b) | None: a detail of one page seen |
 | C8.3 | PARTIAL | The eleven steps carry no numbers, only white squares on a line | Everything else in (a), and (b) to (d) | None: a detail of one page seen |
 | C8.4 | PARTIAL | The chapter opener has neither toolbar nor icon strip | The frame on the other five pages seen, and the accent colours | None: a detail of one page seen |
@@ -75,7 +74,7 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 | C6.2 | CONFIRMED | book-design-C6 | 2026-12-21 | "701 to 828 pages", "0.875 in (22.3 mm)", "at least 0.25 in (6.4 mm)", "at least 0.375 in (9.6 mm)" |
 | C6.3 | CONFIRMED | book-design-C6 | 2026-12-21 | "Even if just one page in your interior requires bleed, then your entire file should be set up with bleed." |
 | C6.4 | CONFIRMED | book-design-C6 | 2026-12-21 | "Books need at least 79 pages to have spine text." / "We only print spine text on books with more than 79 pages." |
-| C6.5 | PARTIAL | book-design-C6-r2 | 2026-12-21 | Interior Files, Spot Colors: "Do not include spot colors or ICC profiles." ... "All spot colors must be converted to CMYK." |
+| C6.5 | CONFIRMED | book-design-C6-r3 | 2026-12-21 | "Bleed should be 0.125 inches (3mm) on all four sides except case laminate hardcover files, which require a 0.625 inch (16mm) wrap" |
 | C6.6 | CONFIRMED | book-design-C6 | 2026-12-21 | "If you are setting gutter, then minimum margin of 0.5" with 0.25" gutter would work." |
 | C6.7 | CONFIRMED | book-design-C6 | 2026-12-21 | "Your cover must be a single PDF file that includes the back cover, spine, and front cover as one image." |
 | C7.1 | CONFIRMED | book-design-C7 | 2026-12-20 | "EPUB publications by default are intended to reflow to fit the available screen space." / "designated `pre-paginated` in the package document" |
@@ -102,6 +101,8 @@ Also `UNSOURCED`, and tagged `UNVERIFIED` in the research file, so no finding: C
 - C5.1 and C5.2 were judged from a passage copied from a real browser, because the site refuses fetches.
 - C5.6 and C9.1 to C9.5 were judged from still frames of the two animated previews.
 - C6.1: 24 to 828 pages is not for every size. A4 allows 780 in black on white paper, 8.5×11 in 590. KDP does not print A4 in standard colour.
+- C6.5: "only" is about CMYK. The page has two more colour rules for interiors: pictures in black and white books go to
+  grayscale, and no "registration" black.
 - C9.3 compares the page with C3.3, which is `CONFIRMED`, so the comparison holds.
 - C1.5: its "our reading" is a sum on the page's own rows, and the verifier found it right for 3,000 to 20,000 words.
 - C5.1 and C5.2 are the order as the guide gives it; nobody compared it with the Chicago Manual itself.
