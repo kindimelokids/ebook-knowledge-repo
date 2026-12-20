@@ -43,12 +43,12 @@ Filed against `p1-03-research-pdf-rendering`. The evidence is in the row of each
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
+- [x] AC1 — Each claim in the table says only what its source says, with the missing condition added, or carries
       an `UNVERIFIED` tag, or is marked as our own reading.
-- [ ] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
-- [ ] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
+- [x] AC2 — No claim id changes. Every other place in the file that repeats a corrected part agrees with it.
+- [x] AC3 — A fresh `research-verifier` checked each changed claim by the skill's method. It is not run by the
       session that made the change. The row in `research/verification-pdf-rendering.md` shows the new verdict.
-- [ ] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
+- [x] AC4 — The counts and findings in `research/verification-log.md` and in the row file match the new rows.
 
 ## Files to load
 
@@ -67,12 +67,21 @@ Filed against `p1-03-research-pdf-rendering`. The evidence is in the row of each
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | C4.3 all tables are slow, most of all over several pages. C9.2 no event limit only with `workflow` 5.2.3 or later and snapshotting; the two limits leave out stream data | WeasyPrint's page of common use cases and Vercel's page of workflow limits |
+| 2 | Nothing else in the file repeats them. No claim id changed | Searched the file for each corrected fact |
+| 3 | Fresh `research-verifier` agents, run by the session `s-Prashants-MacBook-Pro-2bf63931`, which wrote none of the claims. Both are `CONFIRMED` | `research/verification-pdf-rendering.md`, and the second check in `verification-log.md` |
+| 4 | The same session updated the rows, the counts and the findings | Counted the rows of the file and compared them with both |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -82,3 +91,4 @@ Filed against `p1-03-research-pdf-rendering`. The evidence is in the row of each
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed from the verification pass, `p1-07`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: corrected the claims; the second check was run by the session `s-Prashants-MacBook-Pro-2bf63931`. Next: independent review by `reviewer-research`.
