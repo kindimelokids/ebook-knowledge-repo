@@ -3,7 +3,7 @@ id: p1-31-index-p4-runs
 title: Separate runs in P4-c, and generated rival books in P4-d
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-30-index-card-scope]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-21T05:46:06+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-31-index-p4-runs — Separate runs in P4-c, and generated rival books in P4-d
@@ -85,3 +87,4 @@ Source: review of p1-30-index-card-scope round 1.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC3 added from round 2 of `p1-30` (one Low); AC4, a full pass over every card, so the wording is settled once.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
