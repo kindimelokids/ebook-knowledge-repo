@@ -3,13 +3,13 @@ id: p2-16-spec-leftovers-2
 title: "SPEC.md: the Medium and Low findings of p2-14 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-14-spec-leftovers]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-22T01:20:31+0530
+branch: 
 severity: Medium
 source: review of p2-14-spec-leftovers rounds 1 and 2, 2026-12-22
 created: 2026-12-22
@@ -84,3 +84,4 @@ change what the feature writers load or trace to.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-14` (5 Medium, 1 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC7 to AC11 added from round 2 of `p2-14` (4 Medium; SPEC.md is at 298 lines).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
