@@ -3,7 +3,7 @@ id: p2-14-spec-leftovers
 title: "SPEC.md: the Medium and Low findings of round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-01-spec]
 repo: knowledge-repo
@@ -174,3 +174,4 @@ Notes: round 1's High is gone: one failure path each for orders (F3), rewrites a
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Correction to the fix table (round 2 finding 3): the glossary gained only
   "Attempt"; there is no "Failure path" entry, and each flow spells the path out. Mediums 1, 2, 4, 5 are AC7 to AC10
   of `p2-16`. Closing.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: back for the High fix (move missed earlier)
