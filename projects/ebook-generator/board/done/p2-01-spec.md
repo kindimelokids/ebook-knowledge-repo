@@ -3,7 +3,7 @@ id: p2-01-spec
 title: Write SPEC.md from the verified research and the owner's answers
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
@@ -166,3 +166,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL (1 High). Split onto `p2-01-spec.f1-unticked-sensitive-wait`; AC1 and AC4 unticked for it. Its Mediums and Low are AC10 to AC13 of `p2-14`.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 1 fix card(s)
