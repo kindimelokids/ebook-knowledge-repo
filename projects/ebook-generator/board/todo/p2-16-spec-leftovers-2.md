@@ -11,7 +11,7 @@ claimed_by:
 claimed_at:
 branch:
 severity: Medium
-source: review of p2-14-spec-leftovers round 1, 2026-12-22
+source: review of p2-14-spec-leftovers rounds 1 and 2, 2026-12-22
 created: 2026-12-22
 ---
 
@@ -44,6 +44,15 @@ change what the feature writers load or trace to.
       and C7.2.
 - [ ] AC5 (6) — C6 states R36: the AI judge adds the page to an unticked book it finds sensitive.
 - [ ] AC6 (7) — HANDOFF's board snapshot lists `p2-01-spec` and its fix card in its done row.
+- [ ] AC7 (p2-14 round 2: 1) — N2's fix target and N4 agree with R39: a fix that needs more attempts is held
+      to 24 hours, and that limit has a verification.
+- [ ] AC8 (p2-14 round 2: 2) — The glossary's "Attempt" covers "check with AI", and SPEC.md says what a failed
+      check is (it could not run), as opposed to a check that reports problems.
+- [ ] AC9 (p2-14 round 2: 4) — F10 says whether a version made by "rewrite with AI" restarts the 7 days (ask).
+- [ ] AC10 (p2-14 round 2: 5) — A rewrite or check with AI has a time after which an attempt counts as failed,
+      and the user is told (ask).
+- [ ] AC11 — SPEC.md stays within 300 lines; if these changes push it over, move a section (such as
+      Traceability) into its own file under `specs/` with its own INDEX, and link it.
 
 ## Files to load
 
@@ -74,3 +83,4 @@ change what the feature writers load or trace to.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-14` (5 Medium, 1 Low).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC7 to AC11 added from round 2 of `p2-14` (4 Medium; SPEC.md is at 298 lines).

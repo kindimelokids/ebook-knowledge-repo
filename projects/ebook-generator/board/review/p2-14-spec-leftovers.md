@@ -143,7 +143,21 @@ Finding 1 needed the owner: asked 2026-12-22 (2 questions), recorded as R38 and 
 
 Findings 2 to 7 (Medium and Low) are filed as `p2-16-spec-leftovers-2`, before the feature cards.
 
-- Round 2: pending
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | specs/SPEC.md:202 (N2), 204 (N4) vs 157-161 (F10), R35, R39 | N2's 30-minute fix has no first-attempt limit, though R39 lets a failing fix run 24 hours; N4 covers orders only | A fix needing a second attempt fails N2 though F10 allows it |
+| 2 | Medium | specs/SPEC.md:251 (Attempt), 131 (F7), R38 | "Check with AI" gets attempts, but the glossary omits it and a failed check is undefined (could not run vs found a problem) | Every check reporting a problem retried and refunded |
+| 3 | Medium | this card's fix table vs specs/SPEC.md:236-252 | The fix table names a glossary entry "Failure path" that does not exist; SPEC.md itself has no gap | Readers trust a change not in the file |
+| 4 | Medium | specs/SPEC.md:155 (F10), 252 (Fix) | Whether a rewritten version restarts the 7 days is not said | A fix on day 20 refunds the original payment |
+| 5 | Medium | specs/SPEC.md:131-132 (F7), R38 | A rewrite or check with AI has no time limit or delayed notice | A hanging rewrite keeps credits spent and the user is never told |
+
+Notes: round 1's High is gone: one failure path each for orders (F3), rewrites and checks (F7), fixes (F10); F4, F5, F6, F12 route correctly; no reading refunds a delivered book's payment for a failed rewrite. AC1-AC15 hold; 298 lines, INDEX, no TBD. Not checked: the interview, a diff against round 1, wc.
+```
 
 ## Handoff log
 
@@ -157,3 +171,6 @@ Findings 2 to 7 (Medium and Low) are filed as `p2-16-spec-leftovers-2`, before t
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 15 criteria done; `p2-15` filed. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High). Owner asked; fixed (R38, R39). Mediums and Low are `p2-16`. Next: round 2, fresh reviewer.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Correction to the fix table (round 2 finding 3): the glossary gained only
+  "Attempt"; there is no "Failure path" entry, and each flow spells the path out. Mediums 1, 2, 4, 5 are AC7 to AC10
+  of `p2-16`. Closing.
