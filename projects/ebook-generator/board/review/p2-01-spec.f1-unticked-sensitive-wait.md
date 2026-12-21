@@ -3,7 +3,7 @@ id: p2-01-spec.f1-unticked-sensitive-wait
 title: "What happens to an unticked book judged sensitive when the user does not answer"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-22T00:53:17+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-01-spec.f1-unticked-sensitive-wait — fix surviving finding: unticked-sensitive-wait
@@ -93,3 +95,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p2-01-spec round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner answered; SPEC.md fixed; evidence recorded. Next: independent review by `reviewer-spec`, a reviewer who graded neither round of `p2-01`.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
