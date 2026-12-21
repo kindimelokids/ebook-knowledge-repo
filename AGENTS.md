@@ -1,8 +1,7 @@
 # AGENTS.md — Router
 
 > This file is a router, not a manual. Load only what your row points to.
-> Every agentic tool reads it: Codex reads `AGENTS.md` itself, Claude Code reaches it through
-> `CLAUDE.md` (which imports this file), and any other tool is told to read it first.
+> Every agentic tool reads it: Codex by itself, Claude Code through `CLAUDE.md`'s import of it.
 > Factory rules: `factory/standards/` · Project: `projects/ebook-generator/`
 
 ## INDEX — find your situation, load only those files
@@ -19,7 +18,7 @@
 | **Writing a document** | `factory/standards/index-first.md` + the matching `factory/templates/*.md` |
 | **Planning a feature** | `factory/skills/plan-feature/SKILL.md` |
 | **What was decided already** | `KICKOFF.md` §3, then HANDOFF.md §Decisions made since KICKOFF — **never re-ask anything in them** |
-| **Your tool is not Claude Code** | [Working in any tool](#working-in-any-tool) below, then your row above |
+| **Your tool is not Claude Code** | `factory/INDEX.md` §Working in any tool, then your row above; starting it: `README.md` §First time setup |
 
 Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
 `factory/templates/INDEX.md` · `projects/ebook-generator/INDEX.md`
@@ -40,21 +39,6 @@ Directory indexes: `factory/INDEX.md` · `factory/standards/INDEX.md` ·
    dependencies only.
 7. **Clean up before you stop:** branch, worktree, claim, temp files, handoff log.
 
-## Working in any tool
-
-The board, cards, standards and scripts need only a shell, git and file access. Five things
-are named after Claude Code's features; here is what each needs, in any tool.
-
-| The factory says | What it needs | One way to do it |
-|---|---|---|
-| act as `factory/agents/<role>.md` | Read the file and follow its body. Its front matter is Claude Code's: take the role's tier from its heading, and treat a role with no `Write` or `Edit` in `tools:` as read-only | Claude Code: a subagent of that name |
-| use the skill `<name>` | Read `factory/skills/<name>/SKILL.md` as instructions | Claude Code: the skill loader |
-| ask the owner | A question that waits for the answer, with 2–4 options: [spec-interview §The one rule](factory/skills/spec-interview/SKILL.md#the-one-rule) | Claude Code: `AskUserQuestion` |
-| an independent reviewer or verifier | A fresh session or agent of any tool that sees only the output, its card or spec, and its reviewer file: [review-loop §Reviewer constraints](factory/standards/review-loop.md#reviewer-constraints) | Claude Code: a subagent (the `Agent` tool) |
-| a model tier (strong, mid, cheap) | The model for that tier in your tool: [factory/INDEX.md §Models by tier](factory/INDEX.md#models-by-tier) | Claude Code: the role's `model:` |
-
-How to start a session with both repos in reach, per tool: `README.md` §First time setup.
-
 ## Repos
 
 | Repo | Holds | Branching |
@@ -71,4 +55,4 @@ Code is written by an agentic coding tool working inside `../ebook-app`, never p
 - Mark a gate passed without a committed artifact proving it.
 - Edit an accepted ADR — supersede it with a new one.
 - Guess an answer a spec needs: ask Amit (in Claude Code, with `AskUserQuestion`).
-- Edit `CLAUDE.md` to change the routing: it only imports this file.
+- Route anything in `CLAUDE.md`: it only imports this file.

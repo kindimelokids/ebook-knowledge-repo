@@ -11,10 +11,25 @@
 | 4 | [templates/](templates/INDEX.md) | You are creating an artifact | `templates/INDEX.md` |
 | 5 | [skills/](skills/) | You need the method, not just the rule | `skills/<name>/SKILL.md`, read as instructions in any tool |
 
+## Working in any tool
+
+The board, cards, standards and scripts need only a shell, git and file access. Five things
+are named after Claude Code's features; here is what each needs, in any tool.
+
+| The factory says | What it needs | One way to do it |
+|---|---|---|
+| act as `factory/agents/<role>.md` | Read the file and follow its body. Its front matter is Claude Code's: take the role's tier from its heading, and treat a role with no `Write` or `Edit` in `tools:` as read-only | Claude Code: a subagent of that name |
+| use the skill `<name>` | Read `factory/skills/<name>/SKILL.md` as instructions | Claude Code: the skill loader |
+| ask the owner | A question that waits for the answer, with 2–4 options: [spec-interview §The one rule](skills/spec-interview/SKILL.md#the-one-rule) | Claude Code: `AskUserQuestion` |
+| an independent reviewer or verifier | A fresh session or agent of any tool that sees only the output, its card or spec, and its reviewer file: [review-loop §Reviewer constraints](standards/review-loop.md#reviewer-constraints) | Claude Code: a subagent (the `Agent` tool) |
+| a model tier (strong, mid, cheap) | The model for that tier in your tool: [§Models by tier](#models-by-tier) | Claude Code: the role's `model:` |
+
+How to start a session with both repos in reach, per tool: `README.md` §First time setup.
+
 ## Agents, by tier
 
 Each `agents/<role>.md` is a plain role prompt: any tool's session follows it by reading
-it (how: `AGENTS.md` §Working in any tool). Its front matter is for Claude Code: leave it.
+it (how: [§Working in any tool](#working-in-any-tool)). Its front matter is for Claude Code: leave it.
 Claude Code lists the roles as subagents from the `.claude/agents` link.
 
 | Tier | Agents |

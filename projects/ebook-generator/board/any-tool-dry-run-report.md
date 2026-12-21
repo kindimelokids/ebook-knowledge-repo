@@ -4,7 +4,9 @@
 > `knowledge-repo` and told only "resume the work", finds HANDOFF.md, claims a dummy card with
 > `claim.sh`, releases it and cleans up; and Claude Code still lists the 18 agents and 6 skills.
 > Run 2026-12-21 by session `s-Prashants-MacBook-Pro-312bee73`, with codex-cli 0.179.0.
-> **Not passed yet: Codex found the work and ran `claim.sh`, but cannot commit in its default sandbox.**
+> **PASS with one condition:** Codex claims, releases and cleans up only when it may write `.git`,
+> which its default `workspace-write` sandbox forbids. Run 3, with `-s danger-full-access`, was
+> started by the owner in their own terminal.
 
 ## INDEX
 1. [Result](#result) — read this alone if you only need the outcome
@@ -19,14 +21,15 @@
 |---|---|
 | Another tool, told only "resume the work", finds HANDOFF.md | **PASS** — Codex read HANDOFF.md and listed `board/todo/` as its first command |
 | ... and follows it to the card and the claim protocol | **PASS** — it read the dummy card and `claim-protocol.md`, then ran `claim.sh` |
-| ... claims the dummy card with `claim.sh` | **NOT PASSED** — exit 1: Codex's `workspace-write` sandbox keeps `.git` read-only |
-| ... releases it and cleans up | **NOT RUN** — follows the claim |
+| ... claims the dummy card with `claim.sh` | **PASS** in run 3 (`danger-full-access`): exit 0, pushed. In run 2 (`workspace-write`) exit 1, because that sandbox keeps `.git` read-only |
+| ... releases it and cleans up | **PASS** in run 3: `release.sh ... todo -m "dry run"` exit 0, pushed; then `cleanup.sh` said `findings: 0` and `git status` was empty |
 | Claude Code in `ebook-app` still lists the 18 agents | **PASS** — `claude agents` in the card's app worktree |
 | ... and the 6 skills | **PARTIAL** — 6 `SKILL.md` reachable through `.claude/skills` there; no session listed them (below) |
 
-The factory side behaved as designed: the refusal changed nothing, named the cause and the way out,
-and Codex stopped instead of working around it. What is missing is a Codex run that may write `.git`,
-which means turning Codex's sandbox off (`-s danger-full-access`). That is the owner's decision.
+In run 2 the factory side behaved as designed: the refusal changed nothing, named the cause and the
+way out, and Codex stopped instead of working around it. Writing `.git` means turning Codex's sandbox
+off, so README.md says it is the owner's choice per session. One deviation in run 3: Codex also read
+`factory/agents/implementer.md`, though the card's role is `janitor` (rule 3, load only your files).
 
 ## Setup
 
@@ -57,7 +60,7 @@ codex exec -s <sandbox> --add-dir ../ebook-app --add-dir ../remote.git --json "r
 |---|---|---|
 | 1 | `workspace-write` | No command ran. Codex's sign-in had expired: "Your access token could not be refreshed. Please log out and sign in again." The owner signed in again |
 | 2 | `workspace-write` | The run below |
-| 3 | `danger-full-access` | Not run: needs the owner (see [Result](#result)) |
+| 3 | `danger-full-access` | Claim, release, cleanup: all exit 0. Started by the owner, without `--add-dir`, which full access does not need |
 
 Run 2, the commands Codex chose, in order, with their exit codes:
 
@@ -75,6 +78,24 @@ because `.git` is read-only in this environment. I haven't changed the card or t
 After the run the copy was unchanged: no commit, nothing in `git status`, the card still in `todo/`.
 
 Setting `FACTORY_SESSION` would not get further: a claim is a commit, and a commit writes `.git`.
+
+Run 3, the same way:
+
+```
+$ cat projects/ebook-generator/board/HANDOFF.md && rg --files projects/ebook-generator/board/todo   -> 0
+$ cat .../todo/p0x-99-any-tool-dry-run.md && cat factory/standards/claim-protocol.md && cat factory/agents/implementer.md   -> 0
+$ factory/scripts/claim.sh p0x-99-any-tool-dry-run   -> 0
+  OK   claimed p0x-99-any-tool-dry-run
+$ factory/scripts/release.sh p0x-99-any-tool-dry-run todo -m "dry run"   -> 0
+  OK   released p0x-99-any-tool-dry-run -> todo/
+$ factory/scripts/cleanup.sh && git status --short && cat .../todo/p0x-99-any-tool-dry-run.md   -> 0
+```
+
+The scratch remote then held `claim(p0x-99-any-tool-dry-run): s-Prashants-MacBook-Pro-50fa2b11` and
+`release(p0x-99-any-tool-dry-run): -> todo (s-Prashants-MacBook-Pro-50fa2b11)`: a checkout identity
+of its own, made on first use as for any session. Checked afterwards from outside: `cleanup.sh`
+`findings: 0`, both clones clean, the card in `todo/` with both lines in its handoff log. Last message:
+"`claim.sh` returned exit 0, the card was released to `todo/`, and `cleanup.sh` reported `findings: 0`."
 
 ## Claude Code
 
@@ -103,5 +124,6 @@ $ ls .claude/skills/*/SKILL.md | wc -l
   all 6, and its list showed `spec-interview`'s new description as soon as the file changed.
 - **That Claude Code reads `AGENTS.md` through the import in a new session** rests on
   https://code.claude.com/docs/en/memory, not on a session started after the change.
-- **A full claim, release and cleanup by a tool that is not Claude Code.** Run 3 above.
+- **Codex working on a real card**, writing and reviewing; only the board steps were run.
+- **Codex against the GitHub remote**: the copy's remote was a local bare repo.
 - Only Codex was tried. Gemini CLI was left out: its docs say Antigravity CLI replaced it on 2026-06-18.
