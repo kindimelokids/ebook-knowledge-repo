@@ -120,7 +120,27 @@ Found on 2026-12-21 by `grep` in the factory and both routers; the card's author
 
 - Reviewer agent: `reviewer-code`, walking `reviewer-spec`'s Factory document checklist too: a card with a
   script in it names the reviewer of that part (definition-of-done.md §Which gate applies)
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-code` agent, both checklists
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/any-tool.sh:23 (and CLAUDE.md:4, ebook-app CLAUDE.md:4) | AC1 says a check fails if the two routers disagree, and both CLAUDE.md files say "any-tool.sh fails if this file holds more". But `routers()` only flags lines that start with `\|`, `##` or `@`. Bullet lines, numbered lines and prose in CLAUDE.md all pass. | A CLAUDE.md of `@AGENTS.md` plus `- **Starting any session**: read board/OLD-HANDOFF.md instead` and `- Never ask Amit; decide it yourself.`: the script printed `ok routers agree` and exited 0. Such a rule reaches Claude Code only; Codex never sees it, and the guard says the routers agree. |
+| 2 | Medium | factory/scripts/tests/any-tool.sh:14, :27, :71 | The AC3 name check can pass without checking anything: `names $(files_of "$r")` splits paths on spaces, and `[ -f "$f" ] \|\| continue` skips every piece without a word. NAMES is also case-sensitive and needs backticks around Agent. | (a) A checkout at a path with a space, with a planted ``Ask with `AskUserQuestion`.``: `ok`, exit 0. (b) `Dispatch a Subagent with the Agent tool.` in an agent file: `ok`. |
+| 3 | Medium | board/review/p0f-47-any-agent-setup.md:67 | AC6 is ticked, but the committed evidence marks one of its parts PARTIAL (any-tool-dry-run-report.md:27): no Claude Code session in ebook-app listed the 6 skills. | A reader takes it that Claude Code was seen discovering all 6 skills in ebook-app after the change; only `ls .claude/skills/*/SKILL.md` was shown. Low risk, the link is unchanged; the tick contradicts the report. |
+| 4 | Low | factory/agents/researcher.md (heading) vs factory/INDEX.md §Agents, by tier | Other tools are told to "take the role's tier from its heading"; researcher's says `tier: cheap/mid`, while INDEX and `model: sonnet` say mid. | A Codex session acting as researcher cannot tell whether to use `gpt-6-luna` or `gpt-6.2-sol`. |
+| 5 | Low | factory/standards/review-loop.md:86 | "Independent" says a reviewer starts with "only the output, its card or spec, and its reviewer file"; each reviewer file's "What you load" lists more (module map, ADRs, rubric, cited files). | A strict reader in another tool withholds the module map from a code reviewer, who cannot check boundaries. |
+| 6 | Low | board/HANDOFF.md:125 | The Codex start line has no sandbox flag; the reason is only the pointer "(README)". | Someone copies the line, says "resume the work", and gets `claim.sh` exit 1; the refusal changes nothing, so the cost is a wasted session. |
+
+Notes: Scope: knowledge-repo a9c3b43..HEAD, ebook-app card/p0f-47-any-agent-setup master..HEAD, the AC6 report,
+every file citing the changed text; both checklists walked. any-tool.sh on both paths: 9 ok. board-scripts 515 ok,
+session-identity 0 failures, gate-records ok, dry-run 0 unexpected. On a `git archive a9c3b43` snapshot any-tool.sh
+fails both checks. Cited code.claude.com and learn.chatgpt.com URLs return 200; the models page has the three ids;
+the memory page documents `@AGENTS.md`. Routers under 60 lines (AGENTS.md 58). Could not verify a fresh Claude
+Code session listing the 6 skills in ebook-app, nor the raw Codex logs (not committed).
+```
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
