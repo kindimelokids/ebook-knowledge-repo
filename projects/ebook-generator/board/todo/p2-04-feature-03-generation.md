@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 status: todo
 modules: []
-depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2]
+depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3]
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -48,6 +48,7 @@ test-writer can write failing tests from it without asking anyone.
 | `specs/SPEC.md` | F3, its R-ids, NFRs and constraints |
 | `specs/TRACEABILITY.md` | the R-ids the flow cites, with their sources |
 | `KICKOFF.md` §3, §6 | settled decisions the criteria trace to |
+| `research/payments-india.md` C6.1 | refund times in F3's failure message (R40); read its verification verdict |
 | `research/pdf-rendering.md` C1.1, C9.2 | the research rows F3 cites; read the matching `verification-*.md` verdicts |
 
 ## Out of scope

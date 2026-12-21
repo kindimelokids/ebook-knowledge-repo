@@ -84,7 +84,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   times (R32). A book not delivered at the 30-minute mark is reported to the user as delayed, by email and in the
   app, to arrive or be refunded within 24 hours. When every attempt has failed, or 24 hours have passed, the
   credits spent return at once and a per-book payment's refund is issued automatically, with no action from the
-  user; the user is told their bank may take up to 2 weeks to show it (R12, R32, R40).
+  user; the user is told their bank may take up to 12 working days to show it (R12, R32, R40).
 
 ### F4 — Validate the content → `features/feature-04-validator.md`
 - **Trigger:** a generated book, and every version made by "rewrite with AI". A user's own edit gets only the

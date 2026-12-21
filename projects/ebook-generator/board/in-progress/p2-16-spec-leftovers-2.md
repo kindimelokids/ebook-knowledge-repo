@@ -119,6 +119,15 @@ VERDICT: FAIL
 
 Notes: AC2-AC11 hold. Not checked: the interview; wc and cleanup.sh; the Razorpay pages; a diff; eight feature cards beyond their load lists.
 ```
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: F3 said "up to 2 weeks" and R40 cited C6.1, which gives 3-5 working days then 5-7: up to 12 working days. The owner chose "issued in 24 hours, and say the bank time"; the "2 weeks" was the question's rough figure, not the source's | F3 (and F10, "issued as in F3") now say "up to 12 working days"; R40 gives C6.1's split and separates what the owner chose (issued, bank time told) from what the research gives (the days) | `grep -n 'working days'` over SPEC.md and TRACEABILITY.md against payments-india.md:105 |
+
+Findings 2 to 9 (Medium and Low) are filed as `p2-17-spec-leftovers-3`, before the feature cards. Finding 7
+(p2-04 loads C6.1) was a one-line load-list change made with finding 1, since finding 1's check depends on it.
+
 - Round 2: pending
 
 ## Handoff log
@@ -129,3 +138,4 @@ Notes: AC2-AC11 hold. Not checked: the interview; wc and cleanup.sh; the Razorpa
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 11 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High): fixed from C6.1. Mediums and Lows are `p2-17`. Next: round 2, fresh reviewer.

@@ -52,7 +52,7 @@
 | R37 A failed plan renewal pauses the plan until a payment succeeds; pack credits and books untouched | owner 2026-12-22 | yes |
 | R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts, then its credits back; the version and the book's payment untouched | owner 2026-12-22 | yes |
 | R39 A failing fix: up to 3 more attempts, delayed notice at 30 minutes, fixed or refunded within 24 hours | owner 2026-12-22 | yes |
-| R40 A refund is issued within 24 hours of the order or fix failing; the user is told their bank may take up to 2 weeks to show it; credits return at once | owner 2026-12-22; `payments-india` C6.1 | yes |
+| R40 A refund is issued, not received, within N4's 24 hours; the user is told their bank may take up to 12 working days to show it (3-5 at the provider, then 5-7 at the bank); credits return at once | owner 2026-12-22 (issued, and the bank time told); `payments-india` C6.1 (the days) | yes |
 | R41 A part rewritten with AI has its own 7-day fix window; a failed fix of it returns that rewrite's credits, not the book's price | owner 2026-12-22 | yes |
 | R42 A rewrite or check with AI: done within 5 minutes, "taking longer" after 5, credits back if not done by 30 | owner 2026-12-22 | yes |
 | R43 The free readability limits are set from 5 sample chapters per reader level and language: 90% of chapters scored 4+ pass, 90% scored 2 or less fail | owner 2026-12-22; KICKOFF §3 Content validator | yes |
