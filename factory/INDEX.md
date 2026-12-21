@@ -14,8 +14,8 @@
 ## Agents, by tier
 
 Each `agents/<role>.md` is a plain role prompt: any tool's session follows it by reading
-it (how: `AGENTS.md` §Working in any tool). Its front matter is for Claude Code, which
-lists the roles as subagents from the `.claude/agents` link; leave it in place.
+it (how: `AGENTS.md` §Working in any tool). Its front matter is for Claude Code: leave it.
+Claude Code lists the roles as subagents from the `.claude/agents` link.
 
 | Tier | Agents |
 |---|---|
