@@ -149,7 +149,29 @@ Code session listing the 6 skills in ebook-app, nor the raw Codex logs (not comm
 
 Medium and Low findings filed: 2 → `p0f-48`, 3 → `p0f-49`, 4–6 → `p0f-50`.
 
-- Round 2: pending (must be a **fresh** reviewer)
+- Round 2: 2026-12-22, a fresh independent `reviewer-code` agent, both checklists
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/any-tool.sh:18-25 | `routers()` reads only `<repo>/CLAUDE.md`. Claude Code also loads `./.claude/CLAUDE.md`, `CLAUDE.local.md` and `.claude/rules/*.md` (code.claude.com/docs/en/memory). Both repos have a committed `.claude/`. p0f-48 covers only the name check. | Scratch repo: `CLAUDE.md` = `@AGENTS.md`, and `.claude/CLAUDE.md`, `.claude/rules/x.md` and `CLAUDE.local.md` each say "Never ask Amit."; the script prints `ok routers agree`, exit 0. Claude Code gets the rule, Codex never sees it. |
+| 2 | Low | factory/scripts/tests/any-tool.sh:23-24 | The router check matches bytes exactly, so a CRLF `CLAUDE.md` counts as having no import. | `@AGENTS.md\r\n` fails with "no '@AGENTS.md' line of its own"; a Windows checkout with `core.autocrlf=true` fails falsely. |
+| 3 | Low | board/any-tool-dry-run-report.md:102-103 | The report says `claude agents` ran "where `CLAUDE.md` now holds only `@AGENTS.md`"; at the time the app `CLAUDE.md` was 6 lines (a heading, a paragraph, the import); one line only since 7947fba. | A reader takes the 18-agent listing as seen with the one-line `CLAUDE.md`. Nothing breaks (the agent listing does not depend on it), but the evidence describes the wrong state. |
+
+Notes: Scope: knowledge-repo a9c3b43..HEAD (p2-* excluded), ebook-app card/p0f-47-any-agent-setup master..HEAD, the
+AC6 report, p0f-48..50, files citing the change; both checklists walked. Round-1 finding 1 fixed, checked in the
+files: both CLAUDE.md are the 11 bytes `@AGENTS.md\n`; with the old routers() line back, all 4 new self-tests fail;
+round 1's repro and further cases (second import, text on the import line, indented import, no final newline) fail.
+bash 3.2.57: any-tool.sh on both paths 13 ok; with no arguments it fails only on the unmerged main ebook-app, as
+recorded. board-scripts 515 ok, session-identity 0 failures, gate-records ok, dry-run 0 unexpected; repos clean.
+Every Claude-only name is in `tools:` front matter or on a Claude Code line; CLAUDE.md citations agree; anchors
+resolve; AGENTS.md 58 lines. Could not verify: a fresh Claude Code session loading AGENTS.md through the import or
+listing the 6 skills in ebook-app (p0f-49); the raw Codex logs.
+```
+
+Round 2 Medium and Low findings filed: 1, 2 → `p0f-51`; 3 → added to `p0f-49` as AC4.
 
 ## Handoff log
 

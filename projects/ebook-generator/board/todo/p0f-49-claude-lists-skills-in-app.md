@@ -8,7 +8,7 @@ modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
-source: review of p0f-47 round 1, 2026-12-21 (finding 3, Medium)
+source: review of p0f-47 round 1, 2026-12-21 (finding 3, Medium), and round 2 (finding 3, Low)
 claimed_by:
 claimed_at:
 branch:
@@ -35,6 +35,8 @@ created: 2026-12-22
 - [ ] AC1 — A Claude Code session started in `ebook-app` (after `card/p0f-47-any-agent-setup` is merged) lists the six factory skills by name; the commands and output are added to `board/any-tool-dry-run-report.md`.
 - [ ] AC2 — The same session shows it loaded `AGENTS.md` through the import, for example by quoting its first heading; recorded the same way.
 - [ ] AC3 — `p0f-47`'s AC6 and the report's Result row say what was seen, dated, and what they said before.
+- [ ] AC4 — (p0f-47 round 2, finding 3, Low) The report says `claude agents` ran "where `CLAUDE.md` now holds only
+  `@AGENTS.md`"; then it was 6 lines (heading, paragraph, import), one line only since 7947fba. The report says which.
 
 ## Files to load
 

@@ -1,0 +1,69 @@
+---
+id: p0f-51-router-check-other-claude-files
+title: The router check reads every file Claude Code loads, and tolerates CRLF
+phase: 0
+agent: implementer
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-47 round 2, 2026-12-22 (finding 1, Medium; finding 2, Low)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-22
+---
+
+# p0f-51 — The router check reads every file Claude Code loads, and tolerates CRLF
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`factory/scripts/tests/any-tool.sh` makes sure `CLAUDE.md` holds only `@AGENTS.md`, so that Claude Code
+and other tools follow one router. But Claude Code also loads `.claude/CLAUDE.md`, `CLAUDE.local.md` and
+`.claude/rules/*.md` (https://code.claude.com/docs/en/memory), and both repos have a committed `.claude/`.
+Reproduced by the reviewer: each of those three saying "Never ask Amit." passes the check. And a CRLF
+`CLAUDE.md` (`@AGENTS.md\r\n`, as a Windows checkout with `core.autocrlf=true` writes) fails it falsely.
+
+## Acceptance criteria
+
+- [ ] AC1 — A rule in `.claude/CLAUDE.md`, `CLAUDE.local.md` or any `.claude/rules/*.md` makes the check
+  fail, each shown by a self-test case; the source URL for the list of files is in the script.
+- [ ] AC2 — A `CLAUDE.md` of `@AGENTS.md` with CRLF line ends passes; a self-test case shows it.
+- [ ] AC3 — `AGENTS.md` §Never names every file the check reads.
+- [ ] AC4 — Every file in `factory/scripts/tests/` passes, under bash 3.2.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/scripts/tests/any-tool.sh` | the script |
+| `factory/standards/definition-of-done.md` §Factory — a script card | the gate |
+
+## Out of scope
+
+- Anything else in `p0f-47`'s review; each finding has its own card.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 2. No card waits for it.
