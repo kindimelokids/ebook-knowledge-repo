@@ -87,6 +87,14 @@ Notes: AC1 and AC3 hold, and the handoff. AC2 holds for every row but 14.
 Not checked: the diff (no shell); source URLs.
 ```
 
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | `grep '^| \*\*P4-d'` on INDEX.md: "the same 30 to 50 pictures ... compare early and late pictures" | P4-d: "Make the same 50 pictures on each of 3 or 4 models from one reference; score 30 of them blind, and compare numbers 1, 25 and 50 for drift" (rows 13 and 14 as their sources give them) | The same grep shows "compare numbers 1, 25 and 50" |
+
+Findings 2 (Medium) and 3 (Low) are not fixed in the loop: filed as `p1-31-index-p4-runs`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -97,3 +105,4 @@ Not checked: the diff (no shell); source URLs.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the High
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL (1 High, 1 Medium, 1 Low). Fixed the High; the others are `p1-31`. Next: round 2 by a fresh reviewer.
