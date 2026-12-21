@@ -72,7 +72,21 @@ Source: review of p1-29-index-leftovers round 1.
 | 3 | Row 34: "*Desk*, after row 31", and it needs a Razorpay account whose international payments the banks have approved (C1.3, in its safe form "bank approval") | `git diff`; `cleanup.sh` findings 0 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | research/INDEX.md:135 (P4-d), row 14 at :155; AC2 and its evidence | "30 to 50 pictures ... compare early and late pictures" does not ensure a picture 50, which row 14 and image-consistency.md:131 ("Make 50 ... compare numbers 1, 25 and 50") need | A planner scopes P4-d at 30 pictures; drift by picture 50 stays unanswered; the card closes with a false tick |
+| 2 | Medium | research/INDEX.md:134 (P4-c) | "From the same runs" is a way of working no source row gives; rows 9, 11 and 12 are settled by separate runs | Thinking tokens at the second effort level and GPT-Image-2.6 at every quality and size never come out of the book runs |
+| 3 | Low | research/INDEX.md:135 (P4-d, row 18) | "Set one book from each rival beside ours" drops generating a book in each tool and adds "ours" | A planner waits for our book, or buys a sample instead of generating one |
+
+Notes: AC1 and AC3 hold, and the handoff. AC2 holds for every row but 14.
+Not checked: the diff (no shell); source URLs.
+```
+
 - Round 2: pending
 
 ## Handoff log
