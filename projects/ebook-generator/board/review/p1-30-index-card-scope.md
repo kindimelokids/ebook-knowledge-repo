@@ -50,6 +50,10 @@ Source: review of p1-29-index-leftovers round 1.
 | `factory/agents/researcher.md` | role |
 | `research/INDEX.md` | §What still needs a measurement or an answer |
 
+## Leftovers
+
+Round 1's Medium and Low are `p1-31`; round 2's Low is AC3 of `p1-31`.
+
 ## Out of scope
 
 - Any claim or verdict.
@@ -95,7 +99,19 @@ Not checked: the diff (no shell); source URLs.
 
 Findings 2 (Medium) and 3 (Low) are not fixed in the loop: filed as `p1-31-index-p4-runs`.
 
-- Round 2: pending
+- Round 2: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | research/INDEX.md:136 (P4-e, row 20) | "test JPEG quality on paper" leaves out the source's "Print one page at quality 60, 75, 85 and 95 and compare" (image-consistency.md:134) | A planner prints at one quality and "how low can it go" stays open |
+
+Notes: round 1's High checked in the file: P4-d makes 50 pictures per model and compares 1, 25 and 50; the fix went no further. AC1-AC3 hold, all 21 card rows read against their sources; 43 questions in 42 rows; handoff right.
+Not checked: the diff (no shell); source URLs.
+```
+
 
 ## Handoff log
 
@@ -107,3 +123,4 @@ Findings 2 (Medium) and 3 (Low) are not fixed in the loop: filed as `p1-31-index
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the High
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL (1 High, 1 Medium, 1 Low). Fixed the High; the others are `p1-31`. Next: round 2 by a fresh reviewer.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 2: fix of the High
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 2 PASS (0 Critical/High). Its Low is AC3 of `p1-31`. Closing.

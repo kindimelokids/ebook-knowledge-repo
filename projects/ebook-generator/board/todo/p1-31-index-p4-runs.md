@@ -40,6 +40,11 @@ Source: review of p1-30-index-card-scope round 1.
 - [ ] AC2 (Low) — P4-d's row 18 part says to generate one book in each rival tool and compare the images side
       by side, as `competitors.md` gives it, without "ours".
 
+- [ ] AC3 (Low, round 2 of `p1-30`) — P4-e prints one page at JPEG quality 60, 75, 85 and 95 and compares them,
+      as `image-consistency.md` gives it.
+- [ ] AC4 — Every suggested card's "What it does" is checked part by part against the "How to settle" of each row
+      given to it, and says no more than those rows (so no further wording card is needed).
+
 ## Files to load
 
 | Path | Why |
@@ -68,3 +73,4 @@ Source: review of p1-30-index-card-scope round 1.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-30` (one Medium, one Low).
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC3 added from round 2 of `p1-30` (one Low); AC4, a full pass over every card, so the wording is settled once.
