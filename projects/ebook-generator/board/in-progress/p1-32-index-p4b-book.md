@@ -3,14 +3,14 @@ id: p1-32-index-p4b-book
 title: P4-b names the C7 book and how to price it
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-31-index-p4-runs]
 repo: knowledge-repo
 severity: Medium
 source: review of p1-31-index-p4-runs round 1, 2026-12-21
-claimed_by:
-claimed_at:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T05:48:56+0530
 branch: 
 created: 2026-12-21
 ---
@@ -65,3 +65,4 @@ Source: review of p1-31-index-p4-runs round 1.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-31` (one Medium).
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
