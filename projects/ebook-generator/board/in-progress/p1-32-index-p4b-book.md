@@ -34,7 +34,7 @@ Source: review of p1-31-index-p4-runs round 1.
 
 ## Acceptance criteria
 
-- [ ] AC1 (Medium) — P4-b's row 7 step builds the `pdf-rendering` C7 book in Prince, WeasyPrint, Typst and
+- [x] AC1 (Medium) — P4-b's row 7 step builds the `pdf-rendering` C7 book in Prince, WeasyPrint, Typst and
       react-pdf, times each, and prices it at C5.5's rates, as `pdf-rendering.md`'s open question says.
 
 ## Files to load
@@ -51,12 +51,18 @@ Source: review of p1-31-index-p4-runs round 1.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | P4-b row 7: "build the `pdf-rendering` C7 book in Prince, WeasyPrint, Typst and react-pdf and time each; price it at C5.5's rates (every 100 s for five books adds about $0.009), per 1000 pages" | Read against `pdf-rendering.md`'s open question on engine speed; `cleanup.sh` findings 0 |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -66,3 +72,4 @@ Source: review of p1-31-index-p4-runs round 1.
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-31` (one Medium).
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
