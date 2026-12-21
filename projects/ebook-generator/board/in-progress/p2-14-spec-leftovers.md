@@ -3,13 +3,13 @@ id: p2-14-spec-leftovers
 title: "SPEC.md: the Medium and Low findings of round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-01-spec]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-22T01:00:03+0530
+branch: 
 severity: Medium
 source: review of p2-01-spec rounds 1 and 2, 2026-12-22
 created: 2026-12-22
@@ -98,3 +98,4 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
   order is retried up to 3 times, then the money is refunded automatically; AC2 — QnA is open questions with
   model answers, separate from MCQs; AC3 — ₹20 is the buyer's price of a Basic book, not our cost. AC14 added.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC15 added from `p2-01-spec.f1`. Note for AC13: R24 now acts at order time only.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
