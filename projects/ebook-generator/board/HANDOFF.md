@@ -28,7 +28,6 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-   Nothing in Phase 2 waits for it.
 1. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
    the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner by
    `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
