@@ -87,7 +87,32 @@ the per-type default reader levels are left to the book-types feature file, not 
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Critical | specs/SPEC.md:85-88, 103-105; KICKOFF.md:55 | F4 runs an AI judge and regenerates failing parts on every edited version; F7 and C5 say a text edit costs no AI; nothing says what happens when a user's edit fails, or pushes the book past N+2 pages | A user's own rewrite is replaced by AI and an AI call is paid; feature-04 and feature-07 write criteria that break each other |
+| 2 | High | specs/SPEC.md:146-156; KICKOFF.md:132 | KICKOFF §6's NFR "visually appealing ('visual & practical' style)" is absent | Phase 7 never checks visual appeal; a plain text-only book passes |
+| 3 | High | specs/SPEC.md:155 | N6 has no number for any reader level or language | Any threshold satisfies N6; it cannot fail |
+| 4 | High | specs/SPEC.md:152, 154, 109 | N3 and N5 check pages of every file, but text EPUBs reflow and have no fixed pages | A page check on a reflowing EPUB has no result; every text book could fail |
+| 5 | High | specs/SPEC.md:167 vs 156, 225 | C6 (KICKOFF: disclaimer mandatory) vs R24/N7 (only when ticked); not reconciled | An unticked diabetes book fails under C6 and passes under N7 |
+| 6 | Medium | specs/SPEC.md:81-82, 118-119 | Failure returns only credits; a per-book buyer paid money | F3 returns nothing to a per-book buyer |
+| 7 | Medium | specs/SPEC.md:67-68 | KICKOFF's "QnA" input missing from F2 | Order form may leave out open questions |
+| 8 | Medium | specs/SPEC.md:150 vs 169 | N1 reads ₹20 as cost, C8 as price | ₹19.90 cost meets N1 but loses money at ≈ ₹20 price |
+| 9 | Medium | specs/SPEC.md:165, 99; HANDOFF decisions | Two owner answers narrow KICKOFF §3 but are not recorded as decisions; C4 lacks the exception | Later phases design restyling for every upload |
+| 10 | Medium | specs/SPEC.md:178-179 | "R1", "R2" in Left to Phase 4 mean INDEX risks, but clash with SPEC's own R-ids | A reader follows the wrong R1 |
+| 11 | Medium | specs/SPEC.md:168 | C7's "retried, then paused" is one provider's behaviour | feature-09 encodes one provider's retry rule |
+| 12 | Medium | specs/SPEC.md:92-127 | F5–F12 have no Trigger / Steps / Success / Failure modes | Feature cards must invent error paths |
+| 13 | Medium | board/todo/p2-02…p2-13 | Cards load only SPEC.md; all edit the feature index in parallel; none updates specs/INDEX.md | p2-06 guesses templates; merge conflicts |
+| 14 | Low | specs/SPEC.md:40 vs 162 | "the hosting" left to Phase 4 while C1 locks Vercel | A hosting ADR re-opens a locked decision |
+| 15 | Low | board/HANDOFF.md:57-58 | p2-01 listed in in-progress and review | Next session misreads the board |
+| 16 | Low | specs/SPEC.md:189, 193 | Tier names and the four reader levels not traced | Possible guesses reach the form |
+
+Notes: research ids all CONFIRMED or PARTIAL in safe form; 12 cards match the feature index. Not checkable: the interview itself; feature.md template.
+```
 - Round 2: pending
 
 ## Handoff log
