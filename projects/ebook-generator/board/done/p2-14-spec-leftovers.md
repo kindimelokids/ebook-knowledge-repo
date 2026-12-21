@@ -3,7 +3,7 @@ id: p2-14-spec-leftovers
 title: "SPEC.md: the Medium and Low findings of round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec]
 repo: knowledge-repo
@@ -178,3 +178,4 @@ Notes: round 1's High is gone: one failure path each for orders (F3), rewrites a
   of `p2-16`. Closing.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: back for the High fix (move missed earlier)
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix (already reviewed: PASS)
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 PASS
