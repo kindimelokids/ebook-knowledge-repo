@@ -11,7 +11,7 @@ claimed_by:
 claimed_at:
 branch:
 severity: Medium
-source: review of p2-16-spec-leftovers-2 round 1, 2026-12-22
+source: review of p2-16-spec-leftovers-2 rounds 1 and 2, 2026-12-22
 created: 2026-12-22
 ---
 
@@ -32,7 +32,7 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 
 ## Acceptance criteria
 
-- [ ] AC1 (2) — R40 agrees with F3 and N4 on when a refund is issued (at once when an order or fix finally
+- [ ] AC1 (2; partly done by `p2-16`'s fix: grade the current R40) — R40 agrees with F3 and N4 on when a refund is issued (at once when an order or fix finally
       fails, and always within 24 hours of the order or fix request).
 - [ ] AC2 (3) — N2's rewrite and check target is for a first attempt; N4's 5-minute notice covers checks too;
       N4's forced failures include a check with AI.
@@ -44,6 +44,9 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 - [ ] AC6 (8) — `factory/agents/spec-writer.md`, `factory/skills/spec-interview/SKILL.md` and
       `factory/templates/spec.md` allow the traceability table in its own file, as `specs/TRACEABILITY.md` is.
 - [ ] AC7 (9) — HANDOFF's Phase 2 gate cell matches the board.
+- [ ] AC8 (p2-16 round 2: 1) — The refund-time message does not promise one provider's figure: it tells the
+      user the time the chosen provider publishes, with Razorpay's (C6.1) as the researched case, and Phase 4
+      confirms it for each provider chosen.
 
 ## Files to load
 
@@ -73,3 +76,4 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-16` (findings 2 to 6, 8, 9; finding 7 was fixed with 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC8 added from round 2 of `p2-16`; AC1 noted as partly done.

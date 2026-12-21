@@ -128,7 +128,19 @@ Notes: AC2-AC11 hold. Not checked: the interview; wc and cleanup.sh; the Razorpa
 Findings 2 to 9 (Medium and Low) are filed as `p2-17-spec-leftovers-3`, before the feature cards. Finding 7
 (p2-04 loads C6.1) was a one-line load-list change made with finding 1, since finding 1's check depends on it.
 
-- Round 2: pending
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | specs/SPEC.md:87 (F3); TRACEABILITY.md:55 (R40) vs SPEC.md:232 | "Up to 12 working days" is Razorpay's figure (C6.1); the provider is left to Phase 4 and no Stripe refund time is researched | Phase 4 picks Stripe; users get a refund-time promise no source supports |
+| 2 | Low | TRACEABILITY.md:55 vs p2-17 AC1 | The fix already changed R40's timing to "within N4's 24 hours", outside the High and not in the fixes table | p2-17's author looks for a mismatch that may be gone |
+
+Notes: round 1's High is gone: every user-facing refund time agrees with C6.1 (CONFIRMED); R40 separates the owner's choice from the research. The fix went beyond the finding in two harmless places (p2-04 loads C6.1; R40's timing clause). AC1-AC11 hold; SPEC.md 261 and TRACEABILITY.md 58 lines, INDEX, no TBD.
+Not checked: a diff; the interview; Razorpay's pages; cleanup.sh; most feature cards beyond their load lists.
+```
 
 ## Handoff log
 
@@ -140,3 +152,5 @@ Findings 2 to 9 (Medium and Low) are filed as `p2-17-spec-leftovers-3`, before t
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High): fixed from C6.1. Mediums and Lows are `p2-17`. Next: round 2, fresh reviewer.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. The fixes table left out one change: R40's timing became "within N4's
+  24 hours" (round 2 finding 2). Finding 1 is AC8 of `p2-17`. Closing.

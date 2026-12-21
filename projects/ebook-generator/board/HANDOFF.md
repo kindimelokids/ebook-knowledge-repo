@@ -33,8 +33,8 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **Phase 2:** `p2-01-spec`, its fix card and `p2-14` are done. `p2-16` is in round 2 of review; then `p2-17`
-   (its Medium and Low findings). Then the 12 feature-file cards `p2-02` to `p2-13`, which may run side by side, then `p2-15`
+1. **Phase 2:** `p2-01-spec`, its fix card and `p2-14` are done. `p2-16` is done; `p2-17` (its Medium and Low
+   findings) is next. Then the 12 feature-file cards `p2-02` to `p2-13`, which may run side by side, then `p2-15`
    (feature index and `specs/INDEX.md`, one writer). Then the owner's sign-off of SPEC.md, which with the reviews
    is the Phase 2 gate.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
@@ -56,9 +56,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 |---|---|
 | todo | `p2-17` (spec leftovers 3, first) · `p2-02` to `p2-13` (feature files) · `p2-15` (spec index, last) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
 | in-progress | — |
-| review | `p2-16` (spec leftovers 2, round 2, held by `s-Prashants-MacBook-Pro-fad310b9`) |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14` (spec) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14`, `p2-16` (spec) |
 
 ## Done so far
 
