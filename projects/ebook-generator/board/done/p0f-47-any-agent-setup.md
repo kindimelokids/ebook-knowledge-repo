@@ -3,7 +3,7 @@ id: p0f-47-any-agent-setup
 title: Let any agentic coding tool run the factory, not only Claude Code
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: both
@@ -211,3 +211,4 @@ Round 2 Medium and Low findings filed: 1, 2 → `p0f-51`; 3 → added to `p0f-49
   `card/p0f-47-any-agent-setup` merged into `ebook-app` master (fast-forward to 7947fba) and pushed; there
   `any-tool.sh` with no arguments now passes. HANDOFF updated (decisions, board, gaps, how to start).
   The dry run's throwaway copy is deleted. Next: nothing on this card.
+- 2026-12-22 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
