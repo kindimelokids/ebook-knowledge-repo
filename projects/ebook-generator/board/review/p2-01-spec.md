@@ -3,7 +3,7 @@ id: p2-01-spec
 title: Write SPEC.md from the verified research and the owner's answers
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-22T00:05:34+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -137,3 +137,4 @@ Findings 6 to 16 (Medium and Low) are not fixed in the loop: filed as `p2-14-spe
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing Critical and High
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 Critical, 4 High). Asked the owner 6 questions; fixed all five. Mediums and Lows are `p2-14`. Next: round 2 by a fresh reviewer.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: fixes of the Critical and Highs
