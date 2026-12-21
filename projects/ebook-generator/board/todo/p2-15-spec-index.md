@@ -32,9 +32,9 @@ feature cards never edit the same file.
 ## Acceptance criteria
 
 - [ ] AC1 — SPEC.md's feature index marks each passed feature file written, with its link.
-- [ ] AC2 — Every owner answer recorded on a feature card is in SPEC.md's Traceability, and any flow, NFR or
+- [ ] AC2 — Every owner answer recorded on a feature card is in `specs/TRACEABILITY.md`, and any flow, NFR or
       constraint it changes says so.
-- [ ] AC3 — `specs/INDEX.md` lists SPEC.md and every feature file with its line count; `cleanup.sh` reports no
+- [ ] AC3 — `specs/INDEX.md` lists SPEC.md, TRACEABILITY.md and every feature file with its line count; `cleanup.sh` reports no
       drift.
 
 ## Files to load
@@ -42,7 +42,7 @@ feature cards never edit the same file.
 | Path | Why |
 |---|---|
 | `factory/agents/spec-writer.md` | role |
-| `specs/SPEC.md` | the feature index and Traceability |
+| `specs/SPEC.md`, `specs/TRACEABILITY.md` | the feature index and the requirements |
 | `board/done/p2-02-…` to `p2-13-…` | owner answers recorded on the feature cards |
 
 ## Out of scope

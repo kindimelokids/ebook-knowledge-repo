@@ -1,7 +1,7 @@
 # SPEC — AI ebook generator
 
 > The single source of truth for what v1 is. Behaviour only; no implementation.
-> Status: draft (`p2-01-spec`, `p2-14`); sign-off by the owner is the Phase 2 gate
+> Status: draft (`p2-01-spec`, `p2-14`, `p2-16`); sign-off by the owner is the Phase 2 gate
 > Last updated: 2026-12-22 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
@@ -13,7 +13,7 @@
 6. [Constraints and decisions](#constraints-and-decisions)
 7. [Left to Phase 4](#left-to-phase-4) — decided later, on purpose, with what they rest on
 8. [Glossary](#glossary)
-9. [Traceability](#traceability) — requirement → source
+9. [Traceability](#traceability) — requirement → source, in `TRACEABILITY.md`
 
 ## Scope
 
@@ -83,8 +83,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Failure modes:** an attempt that cannot finish or does not pass the validator is made again, up to 3 more
   times (R32). A book not delivered at the 30-minute mark is reported to the user as delayed, by email and in the
   app, to arrive or be refunded within 24 hours. When every attempt has failed, or 24 hours have passed, the
-  credits spent return at once and a per-book payment is refunded automatically, with no action from the user
-  (R12, R32).
+  credits spent return at once and a per-book payment's refund is issued automatically, with no action from the
+  user; the user is told their bank may take up to 2 weeks to show it (R12, R32, R40).
 
 ### F4 — Validate the content → `features/feature-04-validator.md`
 - **Trigger:** a generated book, and every version made by "rewrite with AI". A user's own edit gets only the
@@ -128,8 +128,10 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** a new version, with its three files, in the library (F8).
 - **Failure modes:** an edit that takes the book outside N to N+2 pages cannot be saved; the editor shows the
   page count while the user edits (R18, R28). Any other failed check is listed as a warning, and the user may
-  fix it or save anyway (R28). A "rewrite with AI" or "check with AI" that fails gets up to 3 more attempts; if all fail, its
-  credits return at once and the version stays as it was; the book's own payment is never touched (R38). Too few credits offers a pack or the plan.
+  fix it or save anyway (R28). A "rewrite with AI" or "check with AI" is done within 5 minutes; after 5 the
+  user sees that it is taking longer. One that fails (cannot finish; a check that reports problems has not failed)
+  gets up to 3 more attempts; if it is not done by 30 minutes, its credits return at once and the version stays as
+  it was; the book's own payment is never touched (R38, R42). Too few credits offers a pack or the plan.
 
 ### F8 — Library and downloads → `features/feature-08-library.md`
 - **Trigger:** the user opens "My Library" or downloads a file.
@@ -152,13 +154,15 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   pay or change the payment method; pack credits and books are untouched (R37).
 
 ### F10 — Fix or refund → `features/feature-10-fixes-refunds.md`
-- **Trigger:** within 7 days of delivery, the user asks for a fix of a version, saying what is wrong.
+- **Trigger:** within 7 days of delivery, or for a part rewritten with AI within 7 days of that rewrite (R41),
+  the user asks for a fix of a version, saying what is wrong.
 - **Steps:** the book is regenerated or corrected free and validated (F4), as a new version (R12).
 - **Success:** the fixed version is in the library within 30 minutes of the request (R35), and the user is told.
 - **Failure modes:** a request after 7 days is refused with the reason (the admin may still trigger a fix, F11).
   A failing fix gets up to 3 more attempts; one not done at 30 minutes is reported to the user as delayed; within
   24 hours it ends fixed, or the book cannot be fixed and gets back what was paid for it: the credits spent, or
-  the per-book payment (R12, R39). A failed order is refunded by F3, not here.
+  the per-book payment, issued as in F3 (R12, R39, R40). A failed fix of a part rewritten with AI returns that
+  rewrite's credits instead (R41). A failed order is refunded by F3, not here.
 
 ### F11 — Admin → `features/feature-11-admin.md`
 - **Trigger:** the owner signs in and opens the admin view.
@@ -199,9 +203,9 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | # | NFR | Measurable target | How it will be verified |
 |---|---|---|---|
 | N1 | Cost of making a Basic book | ≤ ₹10 to make a 50-page Basic book (AI text, images and rendering), which sells at about ₹20 (R34) | Phase 4 cost model: 3 measured books per tier, adding up the usage of every reply (`research/INDEX.md` P4-c) |
-| N2 | Time to a finished book | ≤ 30 minutes from the accepted (paid) order to files, for every book up to 300 pages that passes on its first attempt; the free contents page and chapter 1 within 5 minutes; a fix within 30 minutes of the request (R35) | Phase 7: 10 sample books across types, tiers and lengths, 3 free previews and 3 fixes, timed end to end |
+| N2 | Time to a finished book | ≤ 30 minutes from the accepted (paid) order to files, for every book up to 300 pages that passes on its first attempt; the free contents page and chapter 1 within 5 minutes; a fix that passes on its first attempt within 30 minutes of the request (R35); a rewrite or check with AI within 5 minutes (R42) | Phase 7: 10 sample books across types, tiers and lengths, 3 free previews, 3 fixes and 3 rewrites, timed end to end |
 | N3 | Page count | Pages from N to N+2 for N ordered, in 100% of versions, in the screen PDF, the print-ready PDF and a fixed-layout EPUB. A reflowing EPUB has no fixed pages: it carries the same content as the PDF | The validator counts the pages of those files and compares the reflowing EPUB's content with the PDF's |
-| N4 | No order left hanging | 100% of accepted orders end delivered, or refunded (credits or per-book payment), within 24 hours; an order not delivered at 30 minutes is reported to the user as delayed; no step after acceptance waits for the user (R32) | Phase 7: the 10 sample books plus forced failures; the admin view lists any order older than 30 minutes |
+| N4 | Nothing left hanging | 100% of accepted orders and fixes end delivered, or refunded (credits returned, or the per-book refund issued), within 24 hours; 100% of rewrites and checks with AI end, or return their credits, within 30 minutes; one not done at 30 minutes (5 for a rewrite) is reported to the user; no step after acceptance waits for the user (R32, R39, R40, R42) | Phase 7: the sample books plus forced failures of an order, a fix and a rewrite; the admin view lists any order or fix older than 30 minutes |
 | N5 | Consistency | 0 pages of the PDFs and fixed-layout EPUBs whose fonts, colours or spacing differ from the type's template. In a reflowing EPUB: 0 text styles whose fonts differ from the template, body text at the reading app's default size and line height, and no font colour or background imposed on body text (`book-design` C7.2) | The validator compares each page, or each style, with the template's values and with C7.2 |
 | N6 | Readability | Each chapter scores 4 or more out of 5 for simplicity at the reader level chosen (or the type's default), in all nine languages | The AI judge (F4) on every generated or AI-rewritten version; on a user's own edit, only through the paid "check with AI" (R29) |
 | N7 | Disclaimer | 100% of ticked books carry the disclaimer page with the admin's wording; 100% of orders whose topic the topic check judges sensitive carry the tick or the user's recorded confirmation before payment; 100% of unticked books the AI judge finds sensitive carry the page, unless the user confirmed they are not (R36) | The validator, on every version; Phase 7 sample orders include an unticked medical topic and an unflagged topic with a medical chapter |
@@ -216,8 +220,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | C3 | The AI produces content only; fixed templates do all layout | KICKOFF §3 Layout principle |
 | C4 | One style guide per book for every image; uploads follow it, except one the user marks "keep original" (R19), which narrows KICKOFF and is recorded in HANDOFF's decisions | KICKOFF §3 Images; owner 2026-12-22 |
 | C5 | Editable parts as in F7; cover and page layout fixed; text edits re-render free; AI rewrite is paid | KICKOFF §3 Editable by users |
-| C6 | Medical, legal and financial topics allowed, with a disclaimer page the validator checks. The page is added by the user's tick; an unticked order whose topic the order-time check judges sensitive cannot be paid for until the user ticks or confirms (R24); this narrows KICKOFF's "mandatory" and is recorded in HANDOFF's decisions | KICKOFF §3 Sensitive topics; owner 2026-12-22 |
-| C7 | A monthly plan is a recurring payment under RBI's e-mandate rules: registration with extra authentication, and a notice from the issuer 24 hours before each debit with a way to opt out. A renewal that fails pauses the plan (R37) | `payments-india` C4.1, C4.2 (safe form), C5.1 |
+| C6 | Medical, legal and financial topics allowed, with a disclaimer page the validator checks. The page is added by the user's tick; an unticked order whose topic the order-time check judges sensitive cannot be paid for until the user ticks or confirms (R24); the AI judge also adds the page to an unticked book it finds sensitive, unless the user confirmed it is not (R36); this narrows KICKOFF's "mandatory" and is recorded in HANDOFF's decisions | KICKOFF §3 Sensitive topics; owner 2026-12-22 |
+| C7 | A monthly plan is a recurring payment under RBI's e-mandate rules: registration with extra authentication, and a notice from the issuer 24 hours before each debit with a way to opt out. A renewal that fails pauses the plan (R37) | `payments-india` C4.1, C4.2 (safe form); owner 2026-12-22 |
 | C8 | Prices set from measured costs; a Basic book sells at about ₹20 and costs at most ₹10 to make (N1, R34) | KICKOFF §3 Pricing; owner 2026-12-22 |
 | C9 | The factory works with any agentic tool | HANDOFF decisions, 2026-12-21 |
 
@@ -229,7 +233,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | AI models per tier, image counts per tier, and Standard's maximum length (between Basic's 50 and Premium's 300) | research risks R3, R4 and checks P4-c, P4-d (`research/INDEX.md`; not this file's R-ids) |
 | How long generation runs beyond one server request | research risk R1; `pdf-rendering` C1.1, C9.2 |
 | How PDFs, print files and EPUBs are made | research risk R2; checks P4-a, P4-b, P4-e |
-| The free readability check's sentence and word length limits per reader level and language: set so that the chapters of the Phase 4 measured books that the AI judge scores 4 or more pass | KICKOFF §3 Content validator; N6 |
+| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
 | Disclaimer wording per topic: drafted from common practice, approved by the owner before launch; not legal advice | owner 2026-12-22; `book-design` C5.5 |
 | Whether credits may expire, and GST: for a lawyer and an accountant | `research/INDEX.md` questions 39, 41 |
 
@@ -248,51 +252,10 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | AI judge | F4's independent AI check of a generated or AI-rewritten version; also what the paid "check with AI" runs |
 | Topic check | The check of an order's topic before payment, for refused topics (R16) and medical, legal or financial content (R24) |
 | Check with AI | A paid action: the AI judge on a version the user chooses. It reports and changes nothing; it never adds a disclaimer page (R29) |
-| Attempt | One run of generation for an order, a rewrite or a fix; a failed one gets up to 3 more (R32, R38, R39) |
+| Attempt | One run for an order, a fix, a rewrite or a check with AI; a failed one (it could not finish, or a generated version did not pass the validator) gets up to 3 more (R32, R38, R39) |
 | Fix | A free regeneration or correction of a delivered book, asked for within 7 days |
 
 ## Traceability
 
-"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card and `p2-14`.
-
-| Requirement | Source | Verified? |
-|---|---|---|
-| R1 Public app with accounts and payments; admin for the owner | KICKOFF §3 Users, §6 | yes |
-| R2 Order form fields and optional extras, QnA included (R33) | KICKOFF §6 Form inputs | yes |
-| R3 Four book types | KICKOFF §3 Book types; owner 2026-12-22 | yes |
-| R4 Nine book languages | owner 2026-12-22; `competitors` C5.2 | yes |
-| R5 App screens and emails in the nine languages | owner 2026-12-22 | yes |
-| R6 Three tiers: model, images, length; Basic ≤ 50 pages, Premium ≤ 300 | owner 2026-12-22; KICKOFF §3 Pricing | yes |
-| R7 Per-book price shown before ordering, packs and a monthly plan; low launch prices, raised later by the admin | owner 2026-12-22 | yes |
-| R8 Rupees in India, US dollars elsewhere | owner 2026-12-22 | yes |
-| R9 Screen PDF, print-ready PDF and EPUB per version | owner 2026-12-22; `book-design` C6.1, C6.5 | yes |
-| R10 Two-layer validator | KICKOFF §3 Content validator | yes |
-| R11 Pages 24 to 300 | owner 2026-12-22; `book-design` C6.1 (24-page minimum) | yes |
-| R12 Credits back on failure (after R32's attempts); free fix within 7 days, money back only if unfixable | owner 2026-12-22; `competitors` C3.2; `payments-india` C6.1 | yes |
-| R13 Disclaimer wording drafted, approved by the owner, editable by the admin | owner 2026-12-22 | yes |
-| R14 Account and all books deleted on request | owner 2026-12-22 | yes |
-| R15 Free contents page and chapter 1; free sign-up credits | owner 2026-12-22 | yes |
-| R16 Illegal activity, sexual content, hate and harassment refused; public list | owner 2026-12-22 | yes |
-| R17 Progress page, email and in-app notice; ≤ 30 minutes | owner 2026-12-22; KICKOFF §6 | yes |
-| R18 N to N+2 pages | owner 2026-12-22; KICKOFF §3 Page count | yes |
-| R19 Optional "keep original" for uploads | owner 2026-12-22; `image-consistency` C5.2 (safe form) | yes |
-| R20 EPUB reflows, fixed for picture books | owner 2026-12-22; `book-design` C7.1 | yes |
-| R21 The user owns the book and may sell it | owner 2026-12-22 | yes |
-| R22 Pack credits never expire; plan allowance resets monthly | owner 2026-12-22 | yes |
-| R23 Admin powers in F11 | owner 2026-12-22; KICKOFF §6 | yes |
-| R24 Disclaimer added when the user ticks the box. If the order-time topic check judges an unticked topic medical, legal or financial, the user must tick the box or confirm it is not, before paying; the choice is recorded with the order. Generation never waits for the user | owner 2026-12-22 (three answers); KICKOFF §3 Sensitive topics | yes |
-| R25 Reader level child, teen, adult or expert, chosen by the user; else the type's default: child for picture books, expert for reference / case books, adult for the rest | owner 2026-12-22 (three answers) | yes |
-| R26 Sign-in by Google, email and password, phone code, email link | owner 2026-12-22 | yes |
-| R27 Three tiers: Basic, Standard, Premium | owner 2026-12-22 | yes |
-| R28 After a user's own edit: free checks only; must fit N to N+2 pages to save, with the page count shown while editing; other failures are warnings | owner 2026-12-22; KICKOFF §3 Editable by users | yes |
-| R29 Optional paid "check with AI" on any version; it reports and changes nothing | owner 2026-12-22 | yes |
-| R30 Visual appeal scored by 5 people on 10 sample books (N8) | owner 2026-12-22; KICKOFF §6 NFRs | yes |
-| R31 Readability by the AI judge, 4 of 5 or more, in all nine languages (N6); the free checks also check readability | owner 2026-12-22; KICKOFF §3 Content validator | yes |
-| R32 A failed order gets up to 3 more attempts; at 30 minutes the user is told it is delayed; it ends delivered or refunded within 24 hours; a per-book payment is refunded automatically | owner 2026-12-22 (three answers) | yes |
-| R33 QnA: open questions with model answers after each chapter, separate from MCQs | owner 2026-12-22; KICKOFF §6 Form inputs | yes |
-| R34 A Basic book sells at about ₹20 and costs at most ₹10 to make | owner 2026-12-22 (two answers); KICKOFF §3 Pricing | yes |
-| R35 Free contents page and chapter 1 within 5 minutes; a fix within 30 minutes of the request | owner 2026-12-22 | yes |
-| R36 The AI judge finds medical, legal or financial content in an unticked book: the disclaimer page is added before delivery and the user told; if the user confirmed at order time it is not, delivered as is, the finding recorded and shown to the admin | owner 2026-12-22 (two answers) | yes |
-| R37 A failed plan renewal pauses the plan until a payment succeeds; pack credits and books untouched | owner 2026-12-22 | yes |
-| R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts, then its credits back; the version and the book's payment untouched | owner 2026-12-22 | yes |
-| R39 A failing fix: up to 3 more attempts, delayed notice at 30 minutes, fixed or refunded within 24 hours | owner 2026-12-22 | yes |
+Every requirement R1 to R43, with its source, is in [TRACEABILITY.md](TRACEABILITY.md); the flows, NFRs and
+constraints above cite them by id.

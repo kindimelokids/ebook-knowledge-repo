@@ -46,8 +46,9 @@ test-writer can write failing tests from it without asking anyone.
 | `factory/agents/spec-writer.md` | role |
 | `factory/templates/feature.md` | the shape |
 | `specs/SPEC.md` | F5, its R-ids, NFRs and constraints |
+| `specs/TRACEABILITY.md` | the R-ids the flow cites, with their sources |
 | `KICKOFF.md` §3, §6 | settled decisions the criteria trace to |
-| `research/book-design.md` C6.1 | the research rows F5 cites; read the matching `verification-*.md` verdicts |
+| `research/book-design.md` C3.3, C5, C6.1, C7.2, C8, C9 | the template research and the rows F5 and N5 cite; read the matching `verification-*.md` verdicts |
 
 ## Out of scope
 

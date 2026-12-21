@@ -46,6 +46,7 @@ test-writer can write failing tests from it without asking anyone.
 | `factory/agents/spec-writer.md` | role |
 | `factory/templates/feature.md` | the shape |
 | `specs/SPEC.md` | F7, its R-ids, NFRs and constraints |
+| `specs/TRACEABILITY.md` | the R-ids the flow cites, with their sources |
 | `KICKOFF.md` §3, §6 | settled decisions the criteria trace to |
 
 ## Out of scope
