@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-21 by session `s-Prashants-MacBook-Pro-312bee73`
+> Last updated: 2026-12-21 by session `s-Prashants-MacBook-Pro-2bf63931`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -33,7 +33,9 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
    `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
    review and the owner's sign-off.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-3. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+3. Any time, before or beside Phase 2: `p0f-47`, so that Codex or another agentic tool can run the factory
+   as Claude Code does. No card waits for it.
+4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
    changes files in this repo.
 
 If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
@@ -46,7 +48,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-47` (any agentic tool, not only Claude Code) |
 | in-progress | — |
 | review | — |
 | blocked | — |
@@ -82,6 +84,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-20 | One verdict counts per review round: the first after its `- Round N:` line | A review that quotes another card could close the card it failed | `review-loop.md#the-verdict`, `p0f-31` |
 | 2026-12-20 | A round is graded or ungraded, never guessed: no card leaves `review/` without a verdict under its round line or `--ungraded -m`. A verdict that comes after that is input for the next round, not a round | The scripts took a missing or misplaced verdict for "not graded", which allowed a third round | `review-loop.md#the-loop`, `p0f-33` and its two fix cards |
 | 2026-12-20 | A calculation is judged by its results, each no safer than the weakest number it rests on | An estimate from our own sample text could have reached the spec as a confirmed cost | the research skill §Claims without a page, `p0f-43`, `p0f-45` |
+| 2026-12-21 | **The factory must work with any agentic tool**, not only Claude Code. This replaces KICKOFF §3 "Coding environment" | The owner: "i want the project to work with any agentic model setup" | `p0f-47` |
 
 ## Open risks / blocked
 
