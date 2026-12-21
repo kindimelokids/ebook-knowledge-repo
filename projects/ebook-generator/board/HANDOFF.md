@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-21 by session `s-Prashants-MacBook-Pro-2bf63931`
+> Last updated: 2026-12-21 by session `s-Prashants-MacBook-Pro-312bee73`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Phase 1 (research) is done, pending the review of `p1-08`.** 308 claims in six files were checked by 51
+**Phase 1 (research) is done: its gate passed on 2026-12-21 (`p1-08`, round 1 PASS).** 308 claims in six files were checked by 51
 agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
 Now 228 are `CONFIRMED`, 60 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`, and no finding is open.
 **[research/INDEX.md](../research/INDEX.md) is the way in:** which claims a spec may cite (a `PARTIAL` one only
@@ -28,7 +28,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **`p1-08`** is in review. When it passes, the Phase 1 gate has passed: mark it so in Done so far.
+1. **`p1-29`**: one Medium and four Lows on the index from the review of `p1-08`. Do it before a spec cites R1 or R5.
 2. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
    the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner by
    `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
@@ -47,11 +47,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p1-29` (index leftovers) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
-| review | `p1-08` (held by `s-Prashants-MacBook-Pro-312bee73`) |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-07`, `p1-09` to `p1-28` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-28` (all PASS) |
 
 ## Done so far
 
@@ -65,7 +65,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-28` closed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
-| 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate**: `p1-08` in review |
+| 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate passed** 2026-12-21 (`p1-08`, round 1 PASS) |
 
 ## Decisions made since KICKOFF
 

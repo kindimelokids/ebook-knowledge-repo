@@ -68,6 +68,10 @@ and which still need a Phase 4 prototype.
 | `research/payments-india.md` | headings (`grep '^#'`), and the whole section "Open questions / needs measurement" |
 | `KICKOFF.md` §9 | the risk list to grade |
 
+## Leftovers
+
+One Medium and four Lows, none a verdict: filed as `p1-29-index-leftovers`.
+
 ## Out of scope
 
 - Writing any new research. If a gap appears, file a card for it.
@@ -95,7 +99,23 @@ and which still need a Phase 4 prototype.
 | 7 | `verification-log.md` head names `p1-28`; C6.3's "What holds" says KDP "advises" bleed ("should") | `git diff` |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | research/INDEX.md:117 | R1 says AI batch jobs "can take up to 24 hours" (ai-cost C6.1); C6.1 says Google's 24 h is a target and a job expires after 48 h | A batch wait set at 24 h fails Google jobs still running, which are retried and paid twice |
+| 2 | Low | research/book-design.md:24 | The credits condition drops "or elsewhere" (C5.2) | A credits page is added when the credits are on the copyright page |
+| 3 | Low | research/INDEX.md:131, 144-145, 161-168 | Rows 5 and 6 go to P4-a, whose description does not cover a render per book type at 3 type sizes; rows 22-29 have neither a card nor *ask* | The words-per-page measurement is left out of Phase 4; rows 22-29 get no card |
+| 4 | Low | research/INDEX.md:121 | R5's "business type decides foreign cards" rests on the part of C1.3 that does not hold; C3.7 (CONFIRMED) is not cited | A spec cites the failing part of a PARTIAL claim |
+| 5 | Low | board/HANDOFF.md:4 | "Last updated by" names the other session | The next session asks the wrong checkout |
+
+Notes: AC1-AC7 hold. All six files checked id by id: CONFIRMED and UNSOURCED lists, all 60 PARTIAL rows word for word, counts against the log. Labels justified; 43 questions in 42 rows, none missing.
+Not checked: git diff (no shell); verdicts against web sources (upstream reviews own that).
+```
+
 - Round 2: pending
 
 ## Handoff log

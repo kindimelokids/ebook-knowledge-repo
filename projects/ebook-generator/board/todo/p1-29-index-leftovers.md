@@ -1,0 +1,75 @@
+---
+id: p1-29-index-leftovers
+title: Batch wait, Phase 4 card scope and two citations in the research index
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: [p1-08-research-index]
+repo: knowledge-repo
+severity: Medium
+source: review of p1-08-research-index round 1, 2026-12-21
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-21
+---
+
+# p1-29-index-leftovers — Batch wait, Phase 4 card scope and two citations in the research index
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`research/INDEX.md` says no more than its cited claims, and every open question it lists has somewhere to go.
+
+Source: review of p1-08-research-index round 1.
+
+## Acceptance criteria
+
+- [ ] AC1 (Medium) — R1 no longer says AI batch jobs take "up to 24 hours": it gives 24 hours for Anthropic and
+      OpenAI, and for Google a 24-hour target with expiry after 48 hours, as `ai-cost` C6.1 says.
+- [ ] AC2 (Low) — R5 cites `payments-india` C3.7 for what the business type decides, and uses C1.3 only in its
+      safe form.
+- [ ] AC3 (Low) — Every row of the questions table has a suggested card or *ask*, and each card's "What it does"
+      covers the rows given to it (words per page by book type and type size; long case pages).
+- [ ] AC4 (Low) — `book-design.md`'s answer to question 3 keeps C5.2's whole condition ("if not in captions or
+      elsewhere"), and `board/HANDOFF.md`'s "Last updated" names the session that last changed it.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/researcher.md` | role |
+| `research/INDEX.md` | §KICKOFF §9 risks, §What still needs a measurement |
+| `research/ai-cost.md` | C6.1 |
+| `research/payments-india.md` | C1.3, C3.7 |
+| `research/book-design.md` | C5.2, the answer to question 3 |
+
+## Out of scope
+
+- Any verdict, and any claim's own text other than the answer in AC4.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-08` (one Medium, four Lows).
