@@ -34,13 +34,13 @@ Source: review of p1-08-research-index round 1.
 
 ## Acceptance criteria
 
-- [ ] AC1 (Medium) — R1 no longer says AI batch jobs take "up to 24 hours": it gives 24 hours for Anthropic and
+- [x] AC1 (Medium) — R1 no longer says AI batch jobs take "up to 24 hours": it gives 24 hours for Anthropic and
       OpenAI, and for Google a 24-hour target with expiry after 48 hours, as `ai-cost` C6.1 says.
-- [ ] AC2 (Low) — R5 cites `payments-india` C3.7 for what the business type decides, and uses C1.3 only in its
+- [x] AC2 (Low) — R5 cites `payments-india` C3.7 for what the business type decides, and uses C1.3 only in its
       safe form.
-- [ ] AC3 (Low) — Every row of the questions table has a suggested card or *ask*, and each card's "What it does"
+- [x] AC3 (Low) — Every row of the questions table has a suggested card or *ask*, and each card's "What it does"
       covers the rows given to it (words per page by book type and type size; long case pages).
-- [ ] AC4 (Low) — `book-design.md`'s answer to question 3 keeps C5.2's whole condition ("if not in captions or
+- [x] AC4 (Low) — `book-design.md`'s answer to question 3 keeps C5.2's whole condition ("if not in captions or
       elsewhere"), and `board/HANDOFF.md`'s "Last updated" names the session that last changed it.
 
 ## Files to load
@@ -59,12 +59,21 @@ Source: review of p1-08-research-index round 1.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-research.md`'s checklist on 2026-12-21, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | R1: "AI batch jobs run up to 24 hours at Anthropic and OpenAI; Google aims for 24 hours and expires a job after 48" | Read against `ai-cost` C6.1 (`CONFIRMED`) |
+| 2 | R5: the business type "decides foreign payments: Stripe serves individuals for domestic payments only, and Razorpay needs PayPal for an individual's"; cites C3.7 (and C4.4 for stored cards) | C3.7 and C4.4 `CONFIRMED`; "PayPal as a must for individuals" is in C1.3's safe form |
+| 3 | New card P4-g (page fill) takes rows 4 to 6, with a description that covers them; rows 22 to 29 are marked *desk*, a kind the intro now defines | Every row of the questions table read: each ends in P4-a to P4-g, *ask* or *desk* |
+| 4 | `book-design.md`: "if they are not in captions or elsewhere" (C5.2). `HANDOFF.md` "Last updated" names `312bee73`, done when `p1-08` closed | `git diff`; `cleanup.sh` findings 0 |
 
 - Reviewer agent: `reviewer-research`
 - Round 1: pending
@@ -74,3 +83,4 @@ Source: review of p1-08-research-index round 1.
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-08` (one Medium, four Lows).
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.

@@ -114,17 +114,18 @@ test can say whether it works for us; `still open` = the research cannot answer 
 
 | # | Risk in KICKOFF §9 | Label | What the research says | Claims |
 |---|---|---|---|---|
-| R1 | Long generation vs Vercel function time limits | **narrowed** | One function stops at 300 s, or 800 s on Pro, with a 504. Vercel Workflows has no limit on a run, saves each finished step and resumes after a crash; each step keeps the function limit, and a run on Node.js ends at 25,000 events. AI batch jobs can take up to 24 hours. Whether one book's steps fit is untested | `pdf-rendering` C1.1, C1.2, C9.1, C9.2, C9.3; `ai-cost` C6.1 |
+| R1 | Long generation vs Vercel function time limits | **narrowed** | One function stops at 300 s, or 800 s on Pro, with a 504. Vercel Workflows has no limit on a run, saves each finished step and resumes after a crash; each step keeps the function limit, and a run on Node.js ends at 25,000 events. AI batch jobs run up to 24 hours at Anthropic and OpenAI; Google aims for 24 hours and expires a job after 48. Whether one book's steps fit is untested | `pdf-rendering` C1.1, C1.2, C9.1, C9.2, C9.3; `ai-cost` C6.1 |
 | R2 | Headless-Chrome PDF rendering on Vercel | **narrowed** | Vercel documents Chrome in a function with a compressed build of 50 MB or more that unpacks to 209 MB. Cold start was measured only on AWS Lambda. Hosted services and engines to run elsewhere are priced. Our own render test ran on a laptop and is `UNSOURCED` | `pdf-rendering` C1.3, C2.1, C2.2, C2.5, C3.1, C4.1 |
 | R3 | ≈ ₹20 per book for the Basic tier | **still open** | Image prices are confirmed: ten images cost from ₹6.5 to ₹46.5 at list price, more for the dearest model. No text cost of a whole book is confirmed: every one rests on one sample paragraph of ours. Razorpay takes ₹2.36 of each ₹100 domestic sale | `ai-cost` C2.1, C5.4 (safe form), C6.1, C6.2; `payments-india` C2.7 |
 | R4 | Image style consistency across a whole book | **still open** | OpenAI, Google, Black Forest Labs and Ideogram take reference images, and OpenAI's and Google's guides advise sending an earlier picture with every new one. OpenAI itself lists consistency as a known limitation. Nobody read measures drift over a book | `image-consistency` C1.1, C1.2, C1.3 (safe form), C1.4, C3.1, C3.2, C3.4, C3.6 |
-| R5 | Payment provider fit for India and abroad | **narrowed** | Razorpay takes sign-ups, individuals included; Stripe is invite only. Fees, RBI's rules on mandates and stored cards, and one-time payments are confirmed. Open: which business type we sell as, which decides foreign cards; GST; the FX charges; whether our credits are a closed-system instrument | `payments-india` C1.1, C1.2, C1.3 (safe form), C2.1, C2.7, C4.1, C8.2, C8.4 |
+| R5 | Payment provider fit for India and abroad | **narrowed** | Razorpay takes sign-ups, individuals included; Stripe is invite only. Fees, RBI's rules on mandates and stored cards, and one-time payments are confirmed. Open: which business type we sell as. It decides foreign payments: Stripe serves individuals for domestic payments only, and Razorpay needs PayPal for an individual's; GST; the FX charges; whether our credits are a closed-system instrument | `payments-india` C1.1, C1.2, C1.3 (safe form), C2.1, C2.7, C3.7, C4.1, C4.4, C8.2, C8.4 |
 | R6 | Legal and disclaimer requirements for AI-written medical, legal and financial content | **still open** | Only conventions: a disclaimer on the copyright page, one at the foot of each case page in one book seen, and rivals that add one. No Phase 1 card covered the law | `book-design` C5.5, C5.6; `competitors` C6.3 |
 
 ## What still needs a measurement or an answer
 
 Every row of the six files' "Open questions" sections. The last column suggests the Phase 4 card that would
-settle it; rows marked *ask* need a person, not a prototype. The cards are suggestions: Phase 4 plans them.
+settle it. Rows marked *ask* need an answer from a person or company; rows marked *desk* need a person to buy,
+sign up or read in a browser. Neither needs a prototype. The cards are suggestions: Phase 4 plans them.
 
 | Suggested card | What it does | Risk |
 |---|---|---|
@@ -134,15 +135,16 @@ settle it; rows marked *ask* need a person, not a prototype. The cards are sugge
 | **P4-d** Image consistency | Make the same 30 to 50 pictures on 3 or 4 models from one reference, score them blind, compare early and late pictures | R4 |
 | **P4-e** Print files | Convert one rendered book to CMYK, test JPEG quality on paper, and pass a printer's file check | R2 |
 | **P4-f** Writing quality | Score the same chapter from 4 or 5 models blind | R3 |
+| **P4-g** Page fill | Render one sample chapter per book type in our template at 3 type sizes and count words and pages; render the longest real case in the one-page template; run the adjust loop on 10 sample books and count re-renders | page count |
 
 | # | File | Question | Settled by |
 |---|---|---|---|
 | 1 | pdf-rendering | Does Chrome on Vercel finish a 200-page illustrated book, and on which plan? | P4-a |
 | 2 | pdf-rendering | Cold start and memory of Chrome on Vercel | P4-a |
 | 3 | pdf-rendering | Does rendering chapters apart and merging them cut memory and keep page numbers right? | P4-a |
-| 4 | pdf-rendering | How many re-renders does hitting a page count take? | P4-a |
-| 5 | book-design | How many words fit on our pages, per book type? | P4-a |
-| 6 | book-design | Do case pages stay on one page when the text is long? | P4-a |
+| 4 | pdf-rendering | How many re-renders does hitting a page count take? | P4-g |
+| 5 | book-design | How many words fit on our pages, per book type? | P4-g |
+| 6 | book-design | Do case pages stay on one page when the text is long? | P4-g |
 | 7 | pdf-rendering | How fast are Prince, WeasyPrint, Typst and react-pdf on 200 illustrated pages, and what does each cost? | P4-b |
 | 8 | ai-cost | What does one real book cost? | P4-c |
 | 9 | ai-cost | How many thinking tokens does a chapter use? | P4-c |
@@ -158,14 +160,14 @@ settle it; rows marked *ask* need a person, not a prototype. The cards are sugge
 | 19 | pdf-rendering | Will Indian print services accept Chrome's RGB files? | P4-e |
 | 20 | image-consistency | How low can JPEG quality go before print suffers? | P4-e |
 | 21 | ai-cost | Which model writes well enough for each tier? | P4-f |
-| 22 | competitors | How close do rivals get to the page count ordered? | Order one book from MakePDFBook and InkStantAI and count its pages |
-| 23 | competitors | Are the C6.6 and C11.3 features truly missing? | Sign up to each tool and check |
-| 24 | competitors | What do Reddit and Trustpilot users say first-hand? | A person opens the threads in a browser |
-| 25 | competitors | Is MakePDFBook the only rupee-priced generator? | Search Indian app stores and Product Hunt |
-| 26 | book-design | Type size for an adult workbook | Measure 2 or 3 bought workbooks |
-| 27 | book-design | Image-to-text ratio of a visual workbook page | Measure 20 pages of 2 or 3 bought workbooks |
-| 28 | book-design | ZebraLearn's printed size, type size and words per page | Buy one book and measure it |
-| 29 | image-consistency | Midjourney's style options and API access | Read its pages in a browser |
+| 22 | competitors | How close do rivals get to the page count ordered? | *Desk*: order one book from MakePDFBook and InkStantAI and count its pages |
+| 23 | competitors | Are the C6.6 and C11.3 features truly missing? | *Desk*: sign up to each tool and check |
+| 24 | competitors | What do Reddit and Trustpilot users say first-hand? | *Desk*: a person opens the threads in a browser |
+| 25 | competitors | Is MakePDFBook the only rupee-priced generator? | *Desk*: search Indian app stores and Product Hunt |
+| 26 | book-design | Type size for an adult workbook | *Desk*: measure 2 or 3 bought workbooks |
+| 27 | book-design | Image-to-text ratio of a visual workbook page | *Desk*: measure 20 pages of 2 or 3 bought workbooks |
+| 28 | book-design | ZebraLearn's printed size, type size and words per page | *Desk*: buy one book and measure it |
+| 29 | image-consistency | Midjourney's style options and API access | *Desk*: read its pages in a browser |
 | 30 | book-design | What must a medical or financial disclaimer say in India? | *Ask* a lawyer (R6) |
 | 31 | payments-india | Which business type will sell? | *Ask* the owner: it decides foreign cards (R5) |
 | 32 | payments-india | Would Stripe invite us? | *Ask* Stripe, once the business exists |
