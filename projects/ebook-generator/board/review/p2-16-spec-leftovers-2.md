@@ -100,7 +100,25 @@ Pre-flight fix: N4's name became "Nothing left hanging", since it now covers fix
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | specs/SPEC.md:87 (F3), 164 (F10); specs/TRACEABILITY.md:55 (R40) vs research/payments-india.md:105 (C6.1) | Users are told the bank may take "up to 2 weeks", citing C6.1, which says 3-5 working days then 5-7 more: up to 12 working days | A buyer told 14 days sees the money after about 18 |
+| 2 | Medium | TRACEABILITY.md:55 (R40) vs SPEC.md:208 (N4), 85-87 (F3) | R40 says "within 24 hours of the order or fix failing"; F3 and N4 say issued at once, within 24 hours of the order | Feature-10 allows up to 47 hours after the order |
+| 3 | Medium | SPEC.md:206 (N2), 208 (N4) vs 131-134 (F7), R42 | N2's 5 minutes lacks "first attempt"; N4's notice omits the check; no forced check failure | A retried rewrite at 8 minutes fails N2 |
+| 4 | Medium | SPEC.md:171 (F11) vs 208 (N4) | N4's verification lists overdue fixes in the admin view; F11 lists only orders | Nothing for N4 to read |
+| 5 | Medium | SPEC.md:236; R43 | Nothing says where chapters scored 2 or less come from | The "90% fail" clause is empty; lax limits pass |
+| 6 | Medium | SPEC.md:157-165 (F10), 256 (Fix) | Overlapping windows: what a failed fix of a version with both rewritten and original parts returns; Steps say "the book"; glossary "Fix" says only 7 days | Day-5 whole-book fix returns only rewrite credits, or day-20 rewrite opens a whole-book fix |
+| 7 | Medium | board/todo/p2-04-feature-03-generation.md:51 | F3 carries R40's bank-time message but p2-04 does not load C6.1 | Feature-03 cannot check the claim |
+| 8 | Low | factory/agents/spec-writer.md:45,50; skills/spec-interview/SKILL.md:66; templates/spec.md:73-77 | These still put traceability inside SPEC.md | A later session splits the table |
+| 9 | Low | board/HANDOFF.md:76 | Phase 2 gate cell says "p2-14 next" | Conflicting status |
+
+Notes: AC2-AC11 hold. Not checked: the interview; wc and cleanup.sh; the Razorpay pages; a diff; eight feature cards beyond their load lists.
+```
 - Round 2: pending
 
 ## Handoff log
