@@ -3,7 +3,7 @@ id: p1-30-index-card-scope
 title: Suggested Phase 4 cards that cover every question given to them
 phase: 1
 agent: researcher
-status: review
+status: in-progress
 modules: []
 depends_on: [p1-29-index-leftovers]
 repo: knowledge-repo
@@ -96,3 +96,4 @@ Not checked: the diff (no shell); source URLs.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the High
