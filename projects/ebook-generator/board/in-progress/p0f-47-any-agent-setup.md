@@ -3,7 +3,7 @@ id: p0f-47-any-agent-setup
 title: Let any agentic coding tool run the factory, not only Claude Code
 phase: 0
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: both
@@ -175,3 +175,4 @@ Code session listing the 6 skills in ebook-app, nor the raw Codex logs (not comm
   `any-tool.sh` with no arguments fails on the main `ebook-app` checkout until `card/p0f-47-any-agent-setup`
   is merged there (closing order step 2). Next: review by `reviewer-spec` and `reviewer-code`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix finding 1
