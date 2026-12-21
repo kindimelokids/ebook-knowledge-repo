@@ -3,7 +3,7 @@ id: p2-16-spec-leftovers-2
 title: "SPEC.md: the Medium and Low findings of p2-14 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-14-spec-leftovers]
 repo: knowledge-repo
@@ -128,3 +128,4 @@ Notes: AC2-AC11 hold. Not checked: the interview; wc and cleanup.sh; the Razorpa
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 11 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
