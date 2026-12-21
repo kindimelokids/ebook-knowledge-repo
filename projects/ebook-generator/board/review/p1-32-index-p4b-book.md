@@ -67,7 +67,18 @@ Source: review of p1-31-index-p4-runs round 1.
 | 1 | P4-b row 7: "build the `pdf-rendering` C7 book in Prince, WeasyPrint, Typst and react-pdf and time each; price it at C5.5's rates (every 100 s for five books adds about $0.009), per 1000 pages" | Read against `pdf-rendering.md`'s open question on engine speed; `cleanup.sh` findings 0 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+
+Notes: P4-b row 7 matches pdf-rendering.md:191 with nothing dropped or added; "$0.009" checked from C5.5's rates (C1.6 and C1.3, CONFIRMED); C7 and C5.5 are named as setup and rates, not cited as results. Handoff right.
+Not checked: cleanup.sh and the diff (no shell).
+```
+
 - Round 2: pending
 
 ## Handoff log
@@ -76,3 +87,4 @@ Source: review of p1-31-index-p4-runs round 1.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 PASS, no findings. Closing.

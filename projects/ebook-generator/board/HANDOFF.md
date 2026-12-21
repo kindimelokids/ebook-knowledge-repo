@@ -28,14 +28,13 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **`p1-32`** is in review: P4-b in research/INDEX.md names the book to time and how to price it.
    Nothing in Phase 2 waits for it.
-2. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
+1. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
    the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner by
    `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
    review and the owner's sign-off.
-3. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+3. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
    changes files in this repo.
 
 If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
@@ -50,9 +49,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 |---|---|
 | todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
-| review | `p1-32` (held by `s-Prashants-MacBook-Pro-312bee73`) |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-31` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-32` (all PASS) |
 
 ## Done so far
 
