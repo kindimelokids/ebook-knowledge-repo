@@ -55,6 +55,10 @@ Source: review of p1-30-index-card-scope round 1.
 | `research/INDEX.md` | §What still needs a measurement or an answer, P4-c and P4-d |
 | `research/ai-cost.md`, `research/image-consistency.md`, `research/competitors.md` | their "Open questions" rows |
 
+## Leftovers
+
+The Medium is `p1-32-index-p4b-book`.
+
 ## Out of scope
 
 - Any claim or verdict.
@@ -78,7 +82,19 @@ Source: review of p1-30-index-card-scope round 1.
 | 4 | All seven descriptions rewritten as the "How to settle" step of each row given to the card, labelled "Row n:". Dropped what no row asked for: "as a workflow" and "page count" (P4-a), Chrome among the engines (P4-b), 50 pictures on every model and 30 of them scored (P4-d) | `fix31.py` asserts each card names exactly the rows that point to it (P4-a 1-3, P4-b 7, P4-c 8-12, P4-d 13-18, P4-e 19-20, P4-f 21, P4-g 4-6); each step read against its source row; `cleanup.sh` findings 0 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | research/INDEX.md:133 (P4-b, row 7) | "Build the same book in Prince, WeasyPrint, Typst and react-pdf" drops the source's "the C7 book" and how to price it ("At C5.5's rates, every 100 s for five books adds about $0.009", pdf-rendering.md:191) | P4-b times another book; its results cannot be compared with the C7 timings or P4-a |
+
+Notes: AC1-AC4 hold. Each card has a "Row n:" step for exactly its rows; all 21 steps match their source rows; no new claim. Handoff right. 236 lines.
+Not checked: fix31.py and cleanup.sh (no shell); the diff.
+```
+
 - Round 2: pending
 
 ## Handoff log
@@ -88,3 +104,4 @@ Source: review of p1-30-index-card-scope round 1.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 PASS (0 Critical/High). Its Medium is `p1-32`. Closing.
