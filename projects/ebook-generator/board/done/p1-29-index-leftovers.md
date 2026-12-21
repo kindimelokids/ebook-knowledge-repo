@@ -3,7 +3,7 @@ id: p1-29-index-leftovers
 title: Batch wait, Phase 4 card scope and two citations in the research index
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
@@ -128,3 +128,4 @@ Not checked: the diff (no shell); source URLs.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL (1 High, 1 Medium). Fixed the High; the Medium is `p1-30`. Next: round 2 by a fresh reviewer.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 2: fix of the High
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 2 PASS (0 Critical/High). Its Low is AC3 of `p1-30`. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
