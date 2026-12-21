@@ -143,6 +143,8 @@ Finding 1 needed the owner: asked 2026-12-22 (2 questions), recorded as R38 and 
 
 Findings 2 to 7 (Medium and Low) are filed as `p2-16-spec-leftovers-2`, before the feature cards.
 
+- Round 2: started 2026-12-22 while the card stayed in review/ (it was not moved back after round 1); its verdict is under the next Round 2 line
+
 - Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh)
 
 ```
@@ -158,8 +160,6 @@ VERDICT: PASS
 
 Notes: round 1's High is gone: one failure path each for orders (F3), rewrites and checks (F7), fixes (F10); F4, F5, F6, F12 route correctly; no reading refunds a delivered book's payment for a failed rewrite. AC1-AC15 hold; 298 lines, INDEX, no TBD. Not checked: the interview, a diff against round 1, wc.
 ```
-
-- Round 2: pending
 
 ## Handoff log
 
