@@ -35,31 +35,31 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
 
 ## Acceptance criteria
 
-- [ ] AC1 (6) — The owner's 3 retries fit N4's 30 minutes (ask how, if they cannot). When generation fails, a buyer who paid the per-book price gets back what they paid, as the owner
+- [x] AC1 (6) — The owner's 3 retries fit N4's 30 minutes (ask how, if they cannot). When generation fails, a buyer who paid the per-book price gets back what they paid, as the owner
       decides (ask); F3 and F10 agree.
-- [ ] AC2 (7) — KICKOFF §6's "QnA" input is in F2, or the owner says it is the MCQs (ask).
-- [ ] AC3 (8) — N1 and C8 say whether ₹20 is the cost or the price of a Basic book, as the owner decides (ask).
-- [ ] AC4 (9) — HANDOFF's decisions record the "keep original" exception for uploads, and C4 states it.
-- [ ] AC5 (10) — "Left to Phase 4" names `research/INDEX.md`'s risks so they cannot be read as SPEC.md's R-ids.
-- [ ] AC6 (11) — C7 keeps RBI's rules and drops one provider's retry schedule.
-- [ ] AC7 (12) — F5 to F12 each have Trigger, Steps, Success and Failure modes, as F1 to F4 do; every failure
+- [x] AC2 (7) — KICKOFF §6's "QnA" input is in F2, or the owner says it is the MCQs (ask).
+- [x] AC3 (8) — N1 and C8 say whether ₹20 is the cost or the price of a Basic book, as the owner decides (ask).
+- [x] AC4 (9) — HANDOFF's decisions record the "keep original" exception for uploads, and C4 states it.
+- [x] AC5 (10) — "Left to Phase 4" names `research/INDEX.md`'s risks so they cannot be read as SPEC.md's R-ids.
+- [x] AC6 (11) — C7 keeps RBI's rules and drops one provider's retry schedule.
+- [x] AC7 (12) — F5 to F12 each have Trigger, Steps, Success and Failure modes, as F1 to F4 do; every failure
       mode is the owner's answer or follows from one (ask where it does not).
-- [ ] AC8 (13) — Each feature card loads what its criteria must trace to (KICKOFF §3 and §6, and the research
+- [x] AC8 (13) — Each feature card loads what its criteria must trace to (KICKOFF §3 and §6, and the research
       rows its flow cites); the feature index and `specs/INDEX.md` are updated by one card at the end, not by
       each feature card in parallel.
-- [ ] AC9 (14, 15, 16) — "the hosting" leaves Scope's Phase 4 list (C1 locks it); HANDOFF's board lists each card
+- [x] AC9 (14, 15, 16) — "the hosting" leaves Scope's Phase 4 list (C1 locks it); HANDOFF's board lists each card
       once; the tier names and the four reader levels trace to an owner answer (ask if they do not).
-- [ ] AC10 (round 2: 2) — N5's rule for a reflowing EPUB's text styles agrees with KDP's rule for reflowable
+- [x] AC10 (round 2: 2) — N5's rule for a reflowing EPUB's text styles agrees with KDP's rule for reflowable
       body text (`book-design` C7.2, safe form).
-- [ ] AC11 (round 2: 3) — SPEC.md says whether readability has a free programmatic check (KICKOFF §3), and if
+- [x] AC11 (round 2: 3) — SPEC.md says whether readability has a free programmatic check (KICKOFF §3), and if
       not, HANDOFF's decisions record that narrowing.
-- [ ] AC12 (round 2: 4) — "The editor shows the page count while the user edits" traces to an owner answer, or
+- [x] AC12 (round 2: 4) — "The editor shows the page count while the user edits" traces to an owner answer, or
       goes.
-- [ ] AC13 (round 2: 5) — The glossary defines the AI judge, the AI check for sensitive content and the paid
+- [x] AC13 (round 2: 5) — The glossary defines the AI judge, the AI check for sensitive content and the paid
       "check with AI", and says whether the paid check can set off R24.
-- [ ] AC14 (from `p2-01-spec.f1`) — SPEC.md says how long the free outline and chapter 1, and a 7-day fix, may
+- [x] AC14 (from `p2-01-spec.f1`) — SPEC.md says how long the free outline and chapter 1, and a 7-day fix, may
       take, as the owner decides (ask).
-- [ ] AC15 (from round 1 of `p2-01-spec.f1`) — F4 says what happens when the AI judge finds medical, legal or
+- [x] AC15 (from round 1 of `p2-01-spec.f1`) — F4 says what happens when the AI judge finds medical, legal or
       financial content in a book whose topic the order-time check did not flag (no confirmation exists), as the
       owner decides (ask); F4's reason no longer claims a confirmation that may not exist.
 
@@ -79,12 +79,39 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+Owner asked 2026-12-22, `AskUserQuestion`, three rounds (11 questions, some with the fix card); answers are
+R25, R27, R32 to R37 in SPEC.md's Traceability.
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | F3: up to 3 more attempts; delayed notice at 30 minutes; delivered or refunded within 24 hours; a per-book payment refunded automatically (R32). N4 now 24 hours; N2 counts first-attempt books | Read F3, F10, N2, N4, R12, R32 together |
+| 2 | QnA (open questions with model answers) in F2, F4, F7 and R2, R33 | `grep -n QnA` |
+| 3 | N1 ≤ ₹10 to make; C8 and R34: sells at about ₹20 | `grep -n '₹'` |
+| 4 | C4 states the "keep original" exception; HANDOFF's decisions record it | Read C4, HANDOFF row |
+| 5 | "Left to Phase 4" says "research risk R1…R4" and "checks P4-…", not SPEC's R-ids | Read the table |
+| 6 | C7 keeps RBI's rules; the provider's retry rule is gone; a failed renewal pauses the plan (R37) | `grep -n 'retried, then'` finds nothing |
+| 7 | F5 to F12 have Trigger, Steps, Success and Failure modes; each failure mode is an owner answer (R32, R36, R37) or follows from one (R12, R16, C2, R14) | `grep -c 'Failure modes'` = 12 |
+| 8 | The 12 feature cards load KICKOFF §3, §6 and the research rows their flow cites; they no longer edit SPEC.md or `specs/INDEX.md`; `p2-15` does, once, after them | Read each card's load list and AC4 |
+| 9 | "the hosting" left Scope's Phase 4 list; HANDOFF lists each card once; tier names (R27) and the four reader levels with defaults (R25) trace to owner answers | Read Scope, R25, R27, HANDOFF board |
+| 10 | N5: a reflowing EPUB keeps the template's fonts, but body text stays at the default size and line height with no imposed colour or background (`book-design` C7.2) | Read N5 against C7.2 |
+| 11 | The free checks keep a readability check, as KICKOFF §3 says, so nothing is narrowed; its limits are calibrated in Phase 4 against the AI judge's scores (Left to Phase 4) | Read F4, R31, Left to Phase 4 |
+| 12 | The live page count traces to the owner's answer (the option chosen said so); R28 now says it | Read R28 |
+| 13 | Glossary: free checks, AI judge, topic check, check with AI, attempt. The paid check never adds a disclaimer page and R24 acts only at order time | Read the glossary |
+| 14 | Free preview ≤ 5 minutes, fix ≤ 30 minutes (R35, N2, F10) | Read N2, F10 |
+| 15 | F4: an unticked book the AI judge finds sensitive gets the page added, unless the user confirmed it is not (then recorded and shown to the admin) (R36, N7, F11) | Read F4, N7, R36, F11 |
+
+Pre-flight fix: "remove a disclaimer they ticked" in Users and roles became "remove a disclaimer page", since a
+page may now be added without a tick.
+
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -99,3 +126,4 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
   model answers, separate from MCQs; AC3 — ₹20 is the buyer's price of a Basic book, not our cost. AC14 added.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC15 added from `p2-01-spec.f1`. Note for AC13: R24 now acts at order time only.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 15 criteria done; `p2-15` filed. Next: review by `reviewer-spec`.

@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 status: todo
 modules: []
-depends_on: [p2-01-spec]
+depends_on: [p2-01-spec, p2-14-spec-leftovers]
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -36,7 +36,8 @@ test-writer can write failing tests from it without asking anyone.
 - [ ] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
 - [ ] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
-- [ ] AC4 — No implementation choice; SPEC.md's feature index marks the file written.
+- [ ] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
+      A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
 
 ## Files to load
 
@@ -45,6 +46,8 @@ test-writer can write failing tests from it without asking anyone.
 | `factory/agents/spec-writer.md` | role |
 | `factory/templates/feature.md` | the shape |
 | `specs/SPEC.md` | F8, its R-ids, NFRs and constraints |
+| `KICKOFF.md` §3, §6 | settled decisions the criteria trace to |
+| `research/book-design.md` C6.1, C6.5, C7.1, C7.2 | the research rows F8 cites; read the matching `verification-*.md` verdicts |
 
 ## Out of scope
 
@@ -66,3 +69,4 @@ test-writer can write failing tests from it without asking anyone.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
