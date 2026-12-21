@@ -3,7 +3,7 @@ id: p2-16-spec-leftovers-2
 title: "SPEC.md: the Medium and Low findings of p2-14 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-14-spec-leftovers]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ branch:
 severity: Medium
 source: review of p2-14-spec-leftovers rounds 1 and 2, 2026-12-22
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-16-spec-leftovers-2 — SPEC.md: the Medium and Low findings of p2-14 round 1, before any feature file
@@ -107,3 +109,4 @@ Pre-flight fix: N4's name became "Nothing left hanging", since it now covers fix
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC7 to AC11 added from round 2 of `p2-14` (4 Medium; SPEC.md is at 298 lines).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 11 criteria done. Next: review by `reviewer-spec`.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
