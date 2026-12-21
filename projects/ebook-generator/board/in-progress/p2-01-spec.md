@@ -3,7 +3,7 @@ id: p2-01-spec
 title: Write SPEC.md from the verified research and the owner's answers
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
@@ -121,3 +121,4 @@ Notes: research ids all CONFIRMED or PARTIAL in safe form; 12 cards match the fe
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed in the new checkout `knowledge-repo-spec` (the main checkout held another session's uncommitted work). Interview done, SPEC.md written, evidence recorded. Next: independent review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing Critical and High
