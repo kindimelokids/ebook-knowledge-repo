@@ -33,9 +33,10 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **Phase 2:** `p2-01-spec` is in review (held by `s-Prashants-MacBook-Pro-fad310b9`, checkout
+1. **Phase 2:** `p2-01-spec` is in round 2 of review (held by `s-Prashants-MacBook-Pro-fad310b9`, checkout
    `knowledge-repo-spec`). When it passes, the owner signs SPEC.md off (the Phase 2 gate needs both). Then the
-   12 feature-file cards `p2-02` to `p2-13`, which may run side by side; any gap goes to the owner as a question.
+   `p2-14` (round 1's Medium and Low findings: three need the owner), and only then the 12 feature-file cards
+   `p2-02` to `p2-13`, which may run side by side; any gap goes to the owner as a question.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
    `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
@@ -53,9 +54,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p2-02` to `p2-13` (feature files) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
+| todo | `p2-14` (spec leftovers, first) · `p2-02` to `p2-13` (feature files) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
 | in-progress | `p2-01-spec` (another session) |
-| review | `p2-01` (SPEC.md, held by `s-Prashants-MacBook-Pro-fad310b9`) |
+| review | `p2-01` (SPEC.md, round 2, held by `s-Prashants-MacBook-Pro-fad310b9`) |
 | blocked | — |
 | done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) |
 
@@ -91,6 +92,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-20 | A round is graded or ungraded, never guessed: no card leaves `review/` without a verdict under its round line or `--ungraded -m`. A verdict that comes after that is input for the next round, not a round | The scripts took a missing or misplaced verdict for "not graded", which allowed a third round | `review-loop.md#the-loop`, `p0f-33` and its two fix cards |
 | 2026-12-20 | A calculation is judged by its results, each no safer than the weakest number it rests on | An estimate from our own sample text could have reached the spec as a confirmed cost | the research skill §Claims without a page, `p0f-43`, `p0f-45` |
 | 2026-12-21 | **The factory must work with any agentic tool**, not only Claude Code. This replaces KICKOFF §3 "Coding environment" | The owner: "i want the project to work with any agentic model setup" | `p0f-47` |
+| 2026-12-22 | **The disclaimer page follows the user's tick.** If the AI check judges an unticked book medical, legal or financial, the user must tick or confirm it is not. This narrows KICKOFF §3 "mandatory disclaimer pages" | The owner's answers in the spec interview | `specs/SPEC.md` R24, C6; `p2-01` |
 | 2026-12-22 | **`AGENTS.md` is the router** in both repos; each `CLAUDE.md` is the one line `@AGENTS.md`. A tool other than Claude Code reads `factory/INDEX.md` §Working in any tool | Codex reads `AGENTS.md` itself; Claude Code documents the import; nothing to keep in step by hand. `factory/scripts/tests/any-tool.sh` checks it | `p0f-47`, `board/any-tool-dry-run-report.md` |
 | 2026-12-22 | **Codex claims only with `.git` writable**, so with its sandbox off (`-s danger-full-access`): the owner's choice per session, not a default | Its `workspace-write` sandbox keeps `.git` read-only; `claim.sh` exits 1. Seen with codex-cli 0.179.0 | README §First time setup |
 

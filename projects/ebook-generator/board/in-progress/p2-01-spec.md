@@ -113,6 +113,20 @@ VERDICT: FAIL
 
 Notes: research ids all CONFIRMED or PARTIAL in safe form; 12 cards match the feature index. Not checkable: the interview itself; feature.md template.
 ```
+**Fixes before round 2**
+
+Findings 1, 2, 3 and 5 needed the owner: asked on 2026-12-22 in two rounds of `AskUserQuestion` (6 questions).
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 Critical | F4's trigger said "every edited or rewritten version" and regenerated failing parts; F7 and C5 say edits cost no AI | F4 runs in full only on generated and AI-rewritten versions. F7: a user's own edit gets the free checks only; it must stay within N to N+2 pages to save; other failures are warnings; the app never replaces the user's text; an optional paid "check with AI" reports and changes nothing (R28, R29, owner) | Read F4, F7, C5, N3, N6 together: no part runs AI on a free edit |
+| 2 High | No NFR for KICKOFF §6 "visually appealing" | N8: 5 people score 10 sample books for looks, average ≥ 4 of 5, none under 3 (R30, owner) | `grep '^| N8'` |
+| 3 High | N6 had no number | N6: the AI judge scores simplicity at the reader level, 4 of 5 or more, in all nine languages (R31, owner) | `grep '^| N6'` |
+| 4 High | N3 and N5 checked pages of every file, including reflowing EPUBs | N3 and N5 count pages in the two PDFs and a fixed-layout EPUB; a reflowing EPUB is checked for the same content (N3) and the template's text styles (N5) | `grep '^| N[35]'` |
+| 5 High | C6 (mandatory) vs R24 and N7 (tick only) | Owner chose: the tick adds the page; if the AI check judges an unticked book sensitive, the user must tick or confirm, and the confirmation is recorded (R24). C6 and N7 say so, and HANDOFF's decisions record that this narrows KICKOFF §3 | Read C6, R24, N7, HANDOFF decisions 2026-12-22 |
+
+Findings 6 to 16 (Medium and Low) are not fixed in the loop: filed as `p2-14-spec-leftovers`, to be done before the feature-file cards.
+
 - Round 2: pending
 
 ## Handoff log
@@ -122,3 +136,4 @@ Notes: research ids all CONFIRMED or PARTIAL in safe form; 12 cards match the fe
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed in the new checkout `knowledge-repo-spec` (the main checkout held another session's uncommitted work). Interview done, SPEC.md written, evidence recorded. Next: independent review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing Critical and High
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 Critical, 4 High). Asked the owner 6 questions; fixed all five. Mediums and Lows are `p2-14`. Next: round 2 by a fresh reviewer.
