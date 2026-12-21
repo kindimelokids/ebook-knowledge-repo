@@ -3,7 +3,7 @@ id: p2-01-spec.f1-unticked-sensitive-wait
 title: "What happens to an unticked book judged sensitive when the user does not answer"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ Not checked: the interview; the HANDOFF row's earlier text; no research cited.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner answered; SPEC.md fixed; evidence recorded. Next: independent review by `reviewer-spec`, a reviewer who graded neither round of `p2-01`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 PASS (0 Critical/High). Its Medium is AC15 of `p2-14`. Closing.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 1 PASS
