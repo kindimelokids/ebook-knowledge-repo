@@ -57,6 +57,8 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
       goes.
 - [ ] AC13 (round 2: 5) — The glossary defines the AI judge, the AI check for sensitive content and the paid
       "check with AI", and says whether the paid check can set off R24.
+- [ ] AC14 (from `p2-01-spec.f1`) — SPEC.md says how long the free outline and chapter 1, and a 7-day fix, may
+      take, as the owner decides (ask).
 
 ## Files to load
 
@@ -89,3 +91,6 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-01` (8 Medium, 3 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC10 to AC13 added from round 2 of `p2-01` (3 Medium, 1 Low).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: owner answers already given (asked with the fix card, to ask once): AC1 — a failed per-book
+  order is retried up to 3 times, then the money is refunded automatically; AC2 — QnA is open questions with
+  model answers, separate from MCQs; AC3 — ₹20 is the buyer's price of a Basic book, not our cost. AC14 added.

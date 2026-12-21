@@ -65,7 +65,9 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Trigger:** a signed-in user starts a new book.
 - **Steps:** 1. Fills in topic, book type, language, tier and pages (24 to 300, within the tier's maximum).
   2. Optionally: reader level, MCQs with answers, a "how much did you learn" check, tips and worksheets after each
-  chapter, uploaded images, and a "this book is medical, legal or financial" tick (R24). 3. Sees the price before
+  chapter, uploaded images, and a "this book is medical, legal or financial" tick. If the box is not ticked and
+  the topic check judges the topic medical, legal or financial, the user must tick it or confirm that the book is
+  not, before paying; the choice is recorded with the order (R24). 3. Sees the price before
   ordering: in credits, and as a fixed price per book (R7). 4. May first get the table of contents and chapter 1
   free (R15). 5. Pays or spends credits.
 - **Success:** the order is accepted and generation starts.
@@ -86,16 +88,19 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   free checks (F7).
 - **Steps:** free programmatic checks (counts, required sections per type, MCQ answers, the disclaimer page when
   ticked, page count), then an independent AI judge (accuracy, simplicity at the reader level, repetition, fit to
-  the topic, and whether the content is medical, legal or financial). A failing part is regenerated before the
+  the topic, and whether the content is medical, legal or financial, which is recorded with the book). A failing
+  part is regenerated before the
   book is delivered.
 - **Success:** a pass recorded with the book; the user sees that it passed.
 - **Failure modes:** still failing after regeneration → F3's failure path. Content judged medical, legal or
-  financial in a book without the tick → R24.
+  financial in a book without the tick does not stop the book: the user already confirmed at order time (R24),
+  and the judgement is recorded with the book.
 
 ### F5 — Lay out the book by its type → `features/feature-05-book-types.md`
 - Each type has a fixed section template and fixed layout; the AI supplies content only (R3, C3). A book has a
   front cover, back cover, contents page, the chapters in its type's order, images where the template puts them,
-  and the disclaimer page when ticked. The four templates are defined in the feature file.
+  and the disclaimer page when ticked, which counts toward the N to N+2 pages (N3). The four templates are
+  defined in the feature file.
 
 ### F6 — Make and place the images → `features/feature-06-images.md`
 - Every AI image in a book follows the book's one style guide: one model, one style prompt, one reference
@@ -155,12 +160,12 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | # | NFR | Measurable target | How it will be verified |
 |---|---|---|---|
 | N1 | Cost of making a Basic book | ≤ ₹20 for a 50-page Basic book (AI text, images and rendering) | Phase 4 cost model: 3 measured books per tier, adding up the usage of every reply (`research/INDEX.md` P4-c) |
-| N2 | Time to a finished book | ≤ 30 minutes from order to files, for every book up to 300 pages | Phase 7: 10 sample books across types, tiers and lengths, timed end to end |
+| N2 | Time to a finished book | ≤ 30 minutes from the accepted (paid) order to files, for every book up to 300 pages | Phase 7: 10 sample books across types, tiers and lengths, timed end to end |
 | N3 | Page count | Pages from N to N+2 for N ordered, in 100% of versions, in the screen PDF, the print-ready PDF and a fixed-layout EPUB. A reflowing EPUB has no fixed pages: it carries the same content as the PDF | The validator counts the pages of those files and compares the reflowing EPUB's content with the PDF's |
-| N4 | No order left hanging | 100% of orders end delivered, or failed with credits returned, within 30 minutes | Phase 7: the 10 sample books plus forced failures; the admin view lists any order older than 30 minutes |
+| N4 | No order left hanging | 100% of accepted orders end delivered, or failed with credits returned, within 30 minutes; no step after acceptance waits for the user | Phase 7: the 10 sample books plus forced failures; the admin view lists any order older than 30 minutes |
 | N5 | Consistency | 0 pages of the PDFs and fixed-layout EPUBs, and 0 text styles of a reflowing EPUB, whose fonts, colours or spacing differ from the type's template | The validator compares each page, or each style, with the template's values |
 | N6 | Readability | Each chapter scores 4 or more out of 5 for simplicity at the reader level chosen (or the type's default), in all nine languages | The AI judge (F4) on every generated or AI-rewritten version; on a user's own edit, only through the paid "check with AI" (R29) |
-| N7 | Disclaimer | 100% of ticked books carry the disclaimer page with the admin's wording; 100% of books the AI check judges sensitive carry the tick or the user's recorded confirmation | The validator, on every version; Phase 7 sample books include an unticked medical one |
+| N7 | Disclaimer | 100% of ticked books carry the disclaimer page with the admin's wording; 100% of orders whose topic the order-time check judges sensitive carry the tick or the user's recorded confirmation before payment | The validator, on every version; Phase 7 sample orders include an unticked medical topic |
 | N8 | Visually appealing ("visual & practical") | 5 people score 10 sample books, covering every type and tier, for looks from 1 to 5: an average of 4 or more, and no book under 3 | Before launch (Phase 7); the owner may be one of the five |
 
 ## Constraints and decisions
@@ -172,7 +177,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | C3 | The AI produces content only; fixed templates do all layout | KICKOFF §3 Layout principle |
 | C4 | One style guide per book for every image; uploads follow it | KICKOFF §3 Images |
 | C5 | Editable parts as in F7; cover and page layout fixed; text edits re-render free; AI rewrite is paid | KICKOFF §3 Editable by users |
-| C6 | Medical, legal and financial topics allowed, with a disclaimer page the validator checks. The page is added by the user's tick, and the AI check stops an unticked book it judges sensitive until the user ticks or confirms (R24); this narrows KICKOFF's "mandatory" and is recorded in HANDOFF's decisions | KICKOFF §3 Sensitive topics; owner 2026-12-22 |
+| C6 | Medical, legal and financial topics allowed, with a disclaimer page the validator checks. The page is added by the user's tick; an unticked order whose topic the order-time check judges sensitive cannot be paid for until the user ticks or confirms (R24); this narrows KICKOFF's "mandatory" and is recorded in HANDOFF's decisions | KICKOFF §3 Sensitive topics; owner 2026-12-22 |
 | C7 | A monthly plan is a recurring payment under RBI's e-mandate rules: registration with extra authentication, and a notice from the issuer 24 hours before each debit with a way to opt out; renewals that fail are retried, then paused | `payments-india` C4.1, C4.2 (safe form), C5.1 |
 | C8 | Price set from measured costs; Basic ≈ ₹20 | KICKOFF §3 Pricing |
 | C9 | The factory works with any agentic tool | HANDOFF decisions, 2026-12-21 |
@@ -230,7 +235,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | R21 The user owns the book and may sell it | owner 2026-12-22 | yes |
 | R22 Pack credits never expire; plan allowance resets monthly | owner 2026-12-22 | yes |
 | R23 Admin powers in F11 | owner 2026-12-22; KICKOFF §6 | yes |
-| R24 Disclaimer added when the user ticks the box. If the AI check judges an unticked book medical, legal or financial, the user must tick the box or confirm it is not; the confirmation is recorded with the book | owner 2026-12-22 (two answers); KICKOFF §3 Sensitive topics | yes |
+| R24 Disclaimer added when the user ticks the box. If the order-time topic check judges an unticked topic medical, legal or financial, the user must tick the box or confirm it is not, before paying; the choice is recorded with the order. Generation never waits for the user | owner 2026-12-22 (three answers); KICKOFF §3 Sensitive topics | yes |
 | R25 Reader level chosen by the user, else the type's default | owner 2026-12-22 | yes |
 | R26 Sign-in by Google, email and password, phone code, email link | owner 2026-12-22 | yes |
 | R27 Three tiers | owner 2026-12-22 | yes |

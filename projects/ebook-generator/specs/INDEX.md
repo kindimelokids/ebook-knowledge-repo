@@ -5,4 +5,4 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs, or where a requirement comes from | 240 |
+| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs, or where a requirement comes from | 245 |

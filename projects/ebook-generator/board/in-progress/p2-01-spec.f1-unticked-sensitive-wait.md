@@ -46,12 +46,12 @@ nor how a tick after rendering keeps the page count within N+2.
 
 ## Acceptance criteria
 
-- [ ] AC1 — SPEC.md says what happens to an unticked book the AI judges sensitive, when the user answers and when
+- [x] AC1 — SPEC.md says what happens to an unticked book the AI judges sensitive, when the user answers and when
       they do not by the 30-minute mark, as the owner decides (asked with `spec-interview`); C6, R24, F3, F4, N2, N4
       and N7 agree with it.
-- [ ] AC2 — Adding the disclaimer page keeps the book within N to N+2 pages (N3), or SPEC.md says how the page
+- [x] AC2 — Adding the disclaimer page keeps the book within N to N+2 pages (N3), or SPEC.md says how the page
       is counted.
-- [ ] AC3 — The class: every other place in SPEC.md where a flow waits for the user (payment, the free outline,
+- [x] AC3 — The class: every other place in SPEC.md where a flow waits for the user (payment, the free outline,
       the 7-day fix) is checked against N2 and N4, and the result is recorded on this card.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -71,9 +71,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Owner asked (2026-12-22, `AskUserQuestion`): "Ask at order time". F2: an unticked topic the order-time check judges sensitive must be ticked or confirmed before paying, recorded with the order. F4: the judge's finding on content is recorded and never stops the book. C6, R24, N4 ("no step after acceptance waits for the user"), N7 and HANDOFF's decision row agree | `grep -nE 'stops|until the user'` finds no wait after acceptance; C6, R24, F2, F4, N4, N7 read together |
+| 2 | F5: the disclaimer page counts toward the N to N+2 pages; since the tick is known at order time, the page is in the layout from the start | Read F5 against N3 |
+| 3 | Other waits checked against N2 and N4. Payment: before acceptance, and N2 now runs from the accepted (paid) order. Free outline and chapter 1: before payment, so outside N2; its own time is not stated. 7-day fix: a regeneration after delivery; no time is stated. Both added to `p2-14` as AC14 | `grep -nE 'free|outline|fix'` over SPEC.md |
+
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending — **not** a reviewer who graded either round of `p2-01-spec`
@@ -83,3 +92,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p2-01-spec round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner answered; SPEC.md fixed; evidence recorded. Next: independent review by `reviewer-spec`, a reviewer who graded neither round of `p2-01`.
