@@ -1,0 +1,68 @@
+---
+id: p1-30-index-card-scope
+title: Suggested Phase 4 cards that cover every question given to them
+phase: 1
+agent: researcher
+status: todo
+modules: []
+depends_on: [p1-29-index-leftovers]
+repo: knowledge-repo
+severity: Medium
+source: review of p1-29-index-leftovers round 1, 2026-12-21
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-21
+---
+
+# p1-30-index-card-scope — Suggested Phase 4 cards that cover every question given to them
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+A Phase 4 planner who scopes a card from its "What it does" in `research/INDEX.md` covers every question the
+table gives that card.
+
+Source: review of p1-29-index-leftovers round 1.
+
+## Acceptance criteria
+
+- [ ] AC1 (Medium) — P4-d's "What it does" covers the seed questions (rows 15 and 16) and restyling uploads that
+      carry facts (row 17); P4-c's covers counting judge failures on 30 chapters (row 11).
+- [ ] AC2 — Every suggested card P4-a to P4-g covers each row given to it, checked row by row.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/researcher.md` | role |
+| `research/INDEX.md` | §What still needs a measurement or an answer |
+
+## Out of scope
+
+- Any claim or verdict.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-research.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-research`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-29` (one Medium).

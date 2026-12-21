@@ -171,8 +171,8 @@ sign up or read in a browser. Neither needs a prototype. The cards are suggestio
 | 30 | book-design | What must a medical or financial disclaimer say in India? | *Ask* a lawyer (R6) |
 | 31 | payments-india | Which business type will sell? | *Ask* the owner: it decides foreign cards (R5) |
 | 32 | payments-india | Would Stripe invite us? | *Ask* Stripe, once the business exists |
-| 33 | payments-india | What would PayPal cost an unregistered individual selling abroad? | Read PayPal's India fees, only if we sell as an individual |
-| 34 | payments-india | What does Razorpay's currency conversion really cost? | One small foreign payment, settled amount against that day's rate |
+| 33 | payments-india | What would PayPal cost an unregistered individual selling abroad? | *Desk*: read PayPal's India fees, only if we sell as an individual |
+| 34 | payments-india | What does Razorpay's currency conversion really cost? | *Desk*: take one small foreign payment and compare the settled amount with that day's rate |
 | 35 | payments-india | When does Stripe charge 3%, and when 4.3%? | *Ask* Stripe |
 | 36 | payments-india | Razorpay's fee for a domestic Amex, Diners or corporate card | *Ask* Razorpay |
 | 37 | payments-india | Razorpay's fee for EMI | *Ask* Razorpay, only if we offer EMI |

@@ -92,6 +92,14 @@ Notes: AC1, AC2 and AC4 hold; R5 now rests only on parts that hold. All 43 sourc
 Not checked: the diff (no shell); source URLs.
 ```
 
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | A script that reads every row of the questions table and lists those not ending in P4-a to P4-g, *ask* or *desk*: rows 33 and 34 | Both rows marked *desk*: read PayPal's India fees; take one small foreign payment and compare the settled amount with that day's rate | The same script lists no row |
+
+Finding 2 (Medium) is not fixed in the loop: filed as `p1-30-index-card-scope`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -101,3 +109,4 @@ Not checked: the diff (no shell); source URLs.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the High
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL (1 High, 1 Medium). Fixed the High; the Medium is `p1-30`. Next: round 2 by a fresh reviewer.
