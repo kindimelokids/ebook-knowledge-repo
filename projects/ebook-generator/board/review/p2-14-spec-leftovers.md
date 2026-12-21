@@ -3,7 +3,7 @@ id: p2-14-spec-leftovers
 title: "SPEC.md: the Medium and Low findings of round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec]
 repo: knowledge-repo
@@ -13,8 +13,8 @@ branch:
 severity: Medium
 source: review of p2-01-spec rounds 1 and 2, 2026-12-22
 created: 2026-12-22
-review_round: 1
-review_lines: 1
+review_round: 2
+review_lines: 2
 ---
 
 # p2-14-spec-leftovers — SPEC.md: the Medium and Low findings of round 1, before any feature file
@@ -159,6 +159,8 @@ VERDICT: PASS
 Notes: round 1's High is gone: one failure path each for orders (F3), rewrites and checks (F7), fixes (F10); F4, F5, F6, F12 route correctly; no reading refunds a delivered book's payment for a failed rewrite. AC1-AC15 hold; 298 lines, INDEX, no TBD. Not checked: the interview, a diff against round 1, wc.
 ```
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-01` (8 Medium, 3 Low).
@@ -175,3 +177,4 @@ Notes: round 1's High is gone: one failure path each for orders (F3), rewrites a
   "Attempt"; there is no "Failure path" entry, and each flow spells the path out. Mediums 1, 2, 4, 5 are AC7 to AC10
   of `p2-16`. Closing.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: back for the High fix (move missed earlier)
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix (already reviewed: PASS)
