@@ -3,7 +3,7 @@ id: p1-30-index-card-scope
 title: Suggested Phase 4 cards that cover every question given to them
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-29-index-leftovers]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-21T05:39:51+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-30-index-card-scope — Suggested Phase 4 cards that cover every question given to them
@@ -79,3 +81,4 @@ Source: review of p1-29-index-leftovers round 1.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC3 added from round 2 of `p1-29` (one Low).
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
