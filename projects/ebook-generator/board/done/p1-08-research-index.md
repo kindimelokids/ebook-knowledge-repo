@@ -3,7 +3,7 @@ id: p1-08-research-index
 title: Assemble research/INDEX.md and close the Phase 1 gate
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-07-verification-pass]
 repo: knowledge-repo
@@ -129,3 +129,4 @@ Not checked: git diff (no shell); verdicts against web sources (upstream reviews
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
