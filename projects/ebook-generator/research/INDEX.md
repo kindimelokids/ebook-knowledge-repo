@@ -129,13 +129,13 @@ sign up or read in a browser. Neither needs a prototype. The cards are suggestio
 
 | Suggested card | What it does | Risk |
 |---|---|---|
-| **P4-a** Render on Vercel | Deploy one 200-page illustrated book to a Vercel function at 2 GB and 4 GB, and as a workflow; record time, memory, size and page count, and cold start over 20 calls spaced apart; render it again in 25-page parts merged with `pdf-lib`, and compare memory, size and page numbers | R1, R2 |
-| **P4-b** Engines compared | Build the same book in Chrome, Prince, WeasyPrint, Typst and react-pdf; time each and price it per 1000 pages | R2 |
-| **P4-c** Real book cost | Generate 3 books per tier with candidate models and add up the `usage` of every reply. From the same runs: thinking tokens per chapter at the lowest and the default effort; the JSON share of one real chapter, by each provider's token counter; the judge run on 30 chapters, counting failures and what the retries cost; one GPT-Image-2.6 picture at each quality and size | R3 |
-| **P4-d** Image consistency | Make the same 50 pictures on each of 3 or 4 models from one reference; score 30 of them blind, and compare numbers 1, 25 and 50 for drift. Seeds: 10 prompts with one seed against 10 with random seeds, and one Nano Banana request sent twice with a seed. Restyle 10 real uploads that carry facts (charts, medical photos) and compare labels and details by eye. Set one book from each rival beside ours | R4 |
-| **P4-e** Print files | Convert one rendered book to CMYK, test JPEG quality on paper, and pass a printer's file check | R2 |
-| **P4-f** Writing quality | Score the same chapter from 4 or 5 models blind | R3 |
-| **P4-g** Page fill | Render one sample chapter per book type in our template at 3 type sizes and count words and pages; render the longest real case in the one-page template; run the adjust loop on 10 sample books and count re-renders | page count |
+| **P4-a** Render on Vercel | Row 1: deploy the `pdf-rendering` C7 book to a Vercel function at 2 GB and 4 GB; record time, memory, cold start and file size. Row 2: on the same deployment, 20 calls spaced far enough apart to start cold. Row 3: render the book in 25-page parts, merge, and compare memory, size and numbering | R1, R2 |
+| **P4-b** Engines compared | Row 7: build the same book in Prince, WeasyPrint, Typst and react-pdf, time each, and price each per 1000 pages | R2 |
+| **P4-c** Real book cost | Row 8: generate 3 books per tier and add up the `usage` in every reply. Row 9: write 5 chapters per candidate model at its lowest and its default effort; read the output tokens. Row 10: count tokens for one real chapter in the final book format with each provider's own counter. Row 11: run the judge on 30 generated chapters. Row 12: make one GPT-Image-2.6 picture at each quality and size; read `usage` | R3 |
+| **P4-d** Image consistency | Row 13: make the same 30 pictures on each of 3 or 4 models with one reference; have people score them blind. Row 14: make 50 from one reference; compare numbers 1, 25 and 50. Row 15: on one model, 10 prompts with one seed and 10 with random seeds; compare. Row 16: send the same Nano Banana request twice with one seed; compare. Row 17: restyle 10 real uploads; compare labels and details by eye. Row 18: generate one book in each rival tool; compare the images side by side | R4 |
+| **P4-e** Print files | Row 19: convert one file to CMYK and submit it to a printer's checker. Row 20: print one page at JPEG quality 60, 75, 85 and 95 and compare | R2 |
+| **P4-f** Writing quality | Row 21: have people score the same chapter from 4 or 5 models blind | R3 |
+| **P4-g** Page fill | Row 4: run the adjust loop on 10 sample books and count re-renders. Row 5: render one sample chapter per book type in our template, count words and PDF pages, and repeat at 3 type sizes. Row 6: render the longest real case in a one-page template and check for overflow | page count |
 
 | # | File | Question | Settled by |
 |---|---|---|---|
