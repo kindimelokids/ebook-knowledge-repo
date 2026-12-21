@@ -3,13 +3,13 @@ id: p2-17-spec-leftovers-3
 title: "SPEC.md: the Medium and Low findings of p2-16 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-16-spec-leftovers-2]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-22T02:10:33+0530
+branch: 
 severity: Medium
 source: review of p2-16-spec-leftovers-2 rounds 1 and 2, 2026-12-22
 created: 2026-12-22
@@ -77,3 +77,4 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-16` (findings 2 to 6, 8, 9; finding 7 was fixed with 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC8 added from round 2 of `p2-16`; AC1 noted as partly done.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
