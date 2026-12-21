@@ -35,7 +35,7 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
 
 ## Acceptance criteria
 
-- [ ] AC1 (6) — When generation fails, a buyer who paid the per-book price gets back what they paid, as the owner
+- [ ] AC1 (6) — The owner's 3 retries fit N4's 30 minutes (ask how, if they cannot). When generation fails, a buyer who paid the per-book price gets back what they paid, as the owner
       decides (ask); F3 and F10 agree.
 - [ ] AC2 (7) — KICKOFF §6's "QnA" input is in F2, or the owner says it is the MCQs (ask).
 - [ ] AC3 (8) — N1 and C8 say whether ₹20 is the cost or the price of a Basic book, as the owner decides (ask).
@@ -59,6 +59,9 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
       "check with AI", and says whether the paid check can set off R24.
 - [ ] AC14 (from `p2-01-spec.f1`) — SPEC.md says how long the free outline and chapter 1, and a 7-day fix, may
       take, as the owner decides (ask).
+- [ ] AC15 (from round 1 of `p2-01-spec.f1`) — F4 says what happens when the AI judge finds medical, legal or
+      financial content in a book whose topic the order-time check did not flag (no confirmation exists), as the
+      owner decides (ask); F4's reason no longer claims a confirmation that may not exist.
 
 ## Files to load
 
@@ -94,3 +97,4 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: owner answers already given (asked with the fix card, to ask once): AC1 — a failed per-book
   order is retried up to 3 times, then the money is refunded automatically; AC2 — QnA is open questions with
   model answers, separate from MCQs; AC3 — ₹20 is the buyer's price of a Basic book, not our cost. AC14 added.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC15 added from `p2-01-spec.f1`. Note for AC13: R24 now acts at order time only.

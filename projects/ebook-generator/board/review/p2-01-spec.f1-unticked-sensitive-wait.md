@@ -67,6 +67,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | `factory/skills/spec-interview/SKILL.md` | the owner decides |
 | `projects/ebook-generator/board/done/p2-01-spec.md` | the parent's round-2 verdict |
 
+## Leftovers
+
+The Medium is AC15 of `p2-14-spec-leftovers`.
+
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
@@ -87,7 +91,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-01-spec`
+- Round 1: 2026-12-22, independent `reviewer-spec` agent (graded neither round of `p2-01`)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | specs/SPEC.md:95-97 | F4's reason "the user already confirmed at order time (R24)" is false when the topic check did not flag the topic; the behaviour (not stopped, judgement recorded) is clear | "Healthy lunchboxes for kids" passes the topic check; the judge flags a diabetic-diet chapter; the book ships with no disclaimer, no confirmation and no message; feature-04 may look up a confirmation that does not exist |
+
+Notes: the finding is gone: no step after a paid order waits for the user (C6, R24, F2-F5, N2-N4, N7 read together); the disclaimer page counts toward N to N+2; AC3's account of the other waits is accurate. p2-14 AC13 is now partly answered by R24 (order time only); p2-14 AC1's 3 retries must fit N4.
+Not checked: the interview; the HANDOFF row's earlier text; no research cited.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -96,3 +111,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner answered; SPEC.md fixed; evidence recorded. Next: independent review by `reviewer-spec`, a reviewer who graded neither round of `p2-01`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 PASS (0 Critical/High). Its Medium is AC15 of `p2-14`. Closing.
