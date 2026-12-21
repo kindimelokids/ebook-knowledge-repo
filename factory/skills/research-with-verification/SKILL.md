@@ -46,7 +46,9 @@ Each claim gets a stable id: `C2.3` = cluster 2, claim 3.
 ## Pass 2 — verify
 
 Verification is done by **fresh, independent agents** (`research-verifier`), one
-per cluster, that see:
+per cluster: a fresh session or agent of any tool, as
+[review-loop §Reviewer constraints](../../standards/review-loop.md#reviewer-constraints)
+defines independent. Each sees:
 
 - the cluster's claims, their cited URLs and the date each was retrieved,
 - for a claim without a page of its own, what the table below allows,

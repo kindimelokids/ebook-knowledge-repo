@@ -9,7 +9,7 @@
 3. [Where things live](#where-things-live)
 4. [Running two sessions at once](#running-two-sessions-at-once)
 5. [The rules that are not negotiable](#the-rules-that-are-not-negotiable)
-6. [First time setup](#first-time-setup)
+6. [First time setup](#first-time-setup) — and how to start a session in each tool
 
 ## The loop
 
@@ -70,7 +70,7 @@ which they share.
 
 | Path | What |
 |---|---|
-| `CLAUDE.md` | the router — which files to load for your situation |
+| `AGENTS.md` | the router — which files to load for your situation; `CLAUDE.md` only imports it |
 | `KICKOFF.md` | the original brief; §3 is the locked Decisions log |
 | `factory/agents/` | one file per role; load yours and nothing else |
 | `factory/skills/` | playbooks: research, spec interview, ADRs, planning, review, cleanup |
@@ -91,9 +91,9 @@ rejection of a non-fast-forward push, and two processes in one checkout share on
 index and one HEAD, so neither ever pushes against the other.
 
 ```sh
-# session A — the main checkout
+# session A — the main checkout (start your tool as First time setup says)
 cd ~/projects/ebook/knowledge-repo
-claude --add-dir ../ebook-app
+claude --add-dir ../ebook-app        # or: codex --add-dir ../ebook-app
 
 # session B — its own clone, beside the first (the scripts find ../ebook-app from it)
 # (same remote as the main checkout, and the same SSH key setting if it has one)
@@ -101,8 +101,10 @@ main=~/projects/ebook/knowledge-repo
 git clone -c core.sshCommand="$(git -C "$main" config core.sshCommand || echo ssh)" \
   "$(git -C "$main" remote get-url origin)" ~/projects/ebook/kr-sess-b
 cd ~/projects/ebook/kr-sess-b
-claude --add-dir ../ebook-app
+claude --add-dir ../ebook-app        # or: codex --add-dir ../ebook-app
 ```
+
+The two sessions may be different tools: the claim is a git push, whoever makes it.
 
 Both read the same board through the same remote. Safety comes from one thing: a
 card is claimed by a **pushed commit**, so exactly one session can win. Code cards
@@ -135,3 +137,32 @@ git -C ~/projects/ebook/knowledge-repo remote -v     # expect 'origin'
 
 Swapping the local bare remote for GitHub later: `git remote set-url origin <url>`
 then `git push -u origin master`. Nothing else changes.
+
+### Starting a session, in any tool
+
+Every tool needs the same four things: the router read first, read and write access to
+**both** repos (the scripts in one move cards and worktrees in the other), a shell, and the
+network for `git push`. Then tell it "resume the work".
+
+| Tool | In `knowledge-repo` | In an `ebook-app` worktree | Reads the router by itself |
+|---|---|---|---|
+| Claude Code | `claude --add-dir ../ebook-app` | `claude`: `.claude/settings.json` already adds `../knowledge-repo` | `CLAUDE.md`, which imports `AGENTS.md` |
+| Codex | `codex --add-dir ../ebook-app` | `codex --add-dir ../knowledge-repo` | `AGENTS.md` |
+| any other | give it both directories, as its own docs say | the same | no: say "read AGENTS.md first, then resume the work" |
+
+Inside a worktree, `../knowledge-repo` is a link to your own checkout (`worktree.sh` makes it).
+
+Sources, read 2026-12-21:
+- Claude Code: `--add-dir` adds "working directories for Claude to read and edit files", and
+  `permissions.additionalDirectories` keeps them (https://code.claude.com/docs/en/cli-reference);
+  a `CLAUDE.md` holding `@AGENTS.md` is the way to share one router
+  (https://code.claude.com/docs/en/memory). Agents and skills are found under `.claude/agents` and
+  `.claude/skills` (https://code.claude.com/docs/en/sub-agents, https://code.claude.com/docs/en/skills),
+  which in both repos are links to `factory/`.
+- Codex: "Codex reads `AGENTS.md` files before doing any work", from the Git root down to the
+  working directory, up to 32 KiB in all (https://learn.chatgpt.com/docs/agent-configuration/agents-md);
+  `--add-dir` grants "additional directories write access alongside the main workspace"
+  (https://learn.chatgpt.com/docs/developer-commands?surface=cli). Both pages are where
+  `developers.openai.com/codex/...` redirects, and were read as extracts. `UNVERIFIED`: whether
+  Codex's default sandbox lets `git push` reach the network; if it refuses, `claim.sh` exits 1
+  and undoes the claim, and the session needs network access for its sandbox.

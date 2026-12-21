@@ -68,7 +68,7 @@ alone. A fix card, a `risk-` card or a correction card has the kind of the thing
 
 | Phase | Card delivers | Gate | Reviewer |
 |---|---|---|---|
-| any | A standard, agent file, skill, template, guide, router (`CLAUDE.md`), an index outside `research/`, or a correction to a board record | Factory — a document card | `spec` |
+| any | A standard, agent file, skill, template, guide, router (`AGENTS.md`, or the `CLAUDE.md` that imports it), an index outside `research/`, or a correction to a board record | Factory — a document card | `spec` |
 | any | A factory script or its tests | Factory — a script card | `code` |
 | any | An answer to "will X work / what does Y cost / why does this happen", by running something. This includes an investigation card for a bug nobody could reproduce | Prototype card | `architecture` |
 | 1 | One domain's claims · the verification log · an index or summary | the three Research gates | `research` |
@@ -174,7 +174,7 @@ would deadlock the phase (rule 1).
 - [ ] At least one error-path criterion per feature.
 - [ ] Out-of-scope is stated explicitly, so reviewers cannot flag deferred work.
 - [ ] No implementation choices leak into the spec (those belong in ADRs).
-- [ ] No `TBD`: open questions were asked with `AskUserQuestion` and answered.
+- [ ] No `TBD`: open questions were asked of the owner (spec-interview §The one rule) and answered.
 
 **Design — an app screen card** (mockups of interactive surfaces)
 - [ ] Every required user action has a path on some screen.

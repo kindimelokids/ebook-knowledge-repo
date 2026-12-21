@@ -9,28 +9,50 @@
 | 2 | [agents/](agents/) | You are about to act as a role | `agents/<role>.md` |
 | 3 | [scripts/](scripts/) | Claiming, releasing, worktrees, cleanup | `scripts/claim.sh` |
 | 4 | [templates/](templates/INDEX.md) | You are creating an artifact | `templates/INDEX.md` |
-| 5 | [skills/](skills/) | You need the method, not just the rule | `skills/<name>/SKILL.md` |
+| 5 | [skills/](skills/) | You need the method, not just the rule | `skills/<name>/SKILL.md`, read as instructions in any tool |
 
 ## Agents, by tier
 
+Each `agents/<role>.md` is a plain role prompt: any tool's session follows it by reading
+it (how: `AGENTS.md` §Working in any tool). Its front matter is Claude Code's, which lists
+the roles as subagents from the `.claude/agents` link; leave it in place.
+
 | Tier | Agents |
 |---|---|
-| strong (`opus`) | orchestrator, research-verifier, spec-writer, architect, planner, reviewer-{research,spec,design,architecture,plan,code} |
-| mid (`sonnet`) | researcher, ui-designer, test-writer, implementer, e2e-tester |
-| cheap (`haiku`) | monitor, janitor |
+| strong | orchestrator, research-verifier, spec-writer, architect, planner, reviewer-{research,spec,design,architecture,plan,code} |
+| mid | researcher, ui-designer, test-writer, implementer, e2e-tester |
+| cheap | monitor, janitor |
 
-Exact model ids are confirmed at the Phase 4 gate (KICKOFF.md §4). Reviewers are
-read-only by construction: no `Write` or `Edit` in their tool lists. `reviewer-code`,
+Reviewers are read-only by their role: no `Write` or `Edit` in their tool lists, which only
+Claude Code enforces, and in any tool their own `Never` heading. `reviewer-code`,
 `reviewer-plan`, `reviewer-design` and `reviewer-architecture` have `Bash` for
 running tests and inspecting output, and each is told under its own `Never` heading not to
 write, install or commit anything with it in either repo.
+
+## Models by tier
+
+The one place a tier becomes a model. Read 2026-12-21; exact ids are confirmed at the
+Phase 4 gate (KICKOFF.md §4), and a tool not listed here uses its own strongest,
+everyday and cheapest models in the same way.
+
+| Tier | Claude Code (the role's `model:`) | Codex |
+|---|---|---|
+| strong | `opus` | `gpt-6.3-astra` |
+| mid | `sonnet` | `gpt-6.2-sol` |
+| cheap | `haiku` | `gpt-6-luna` |
+
+Sources: Claude Code's `model:` takes `sonnet`, `opus`, `haiku`, `fable`, a full id or `inherit`
+(https://code.claude.com/docs/en/sub-agents). Codex: `gpt-6.3-astra` "for demanding work",
+`gpt-6.2-sol` "for everyday coding", `gpt-6-luna` "our most efficient model"
+(https://learn.chatgpt.com/docs/models, which https://developers.openai.com/codex/models redirects
+to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone opens the page).
 
 ## Skills
 
 | Skill | Use for |
 |---|---|
 | [research-with-verification](skills/research-with-verification/SKILL.md) | Phase 1 research + the independent verification pass |
-| [spec-interview](skills/spec-interview/SKILL.md) | Phase 2 specs; AskUserQuestion only, no guesses |
+| [spec-interview](skills/spec-interview/SKILL.md) | Phase 2 specs; ask the owner, no guesses |
 | [write-adr](skills/write-adr/SKILL.md) | Any decision that is expensive to reverse |
 | [plan-feature](skills/plan-feature/SKILL.md) | Phase 5 planning; one feature per session |
 | [review](skills/review/SKILL.md) | Every review round |
@@ -50,6 +72,7 @@ write, install or commit anything with it in either repo.
 | `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing any script |
 | `scripts/tests/dry-run.sh` | two sessions, one board, start to finish, printing what each step says |
 | `scripts/tests/gate-records.sh` | finds a card that counts two or more kinds of gate in one paragraph ("Research ×3, Design ×1") and has a number wrong, or that calls a since-split gate "clean"; run after adding, splitting or removing a gate. It cannot see a count that stands alone, a renamed gate or a missing one |
+| `scripts/tests/any-tool.sh` | `CLAUDE.md` only imports `AGENTS.md`, in both repos, and no rule names a Claude-only tool except as Claude Code's way to do it; run after editing a router, agent, skill or standard |
 | `scripts/tests/sandbox.sh` | what the tests share; sourced, never run |
 
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,

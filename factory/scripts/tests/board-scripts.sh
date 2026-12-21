@@ -524,8 +524,9 @@ worktree_of() { git -C "$APP" worktree list --porcelain | awk -v b="branch refs/
 run "$A" claim walk && run "$A" worktree create walk || abort "walk"
 WT="$(worktree_of walk)"; [ -d "$WT" ] || abort "walk has no worktree"; LINK="$WT/../knowledge-repo"
 check "30 AC1 the knowledge repo is beside the worktree" test "$LINK" -ef "$A"
-mkdir "$WT/.claude"      # git leaves it out: the sandbox app has none
-check "30 AC1 a link written for the app repo resolves"  test -d "$WT/.claude/../../knowledge-repo/factory/skills"
+mkdir "$WT/.tool"        # a tool's settings directory, as .claude/ is for Claude Code
+check "30 AC1 a link written for the app repo resolves"  test -d "$WT/.tool/../../knowledge-repo/factory/skills"
+check "47 AC5 ... and so does a directory given to a tool" test -d "$WT/../knowledge-repo/factory/agents"
 echo x > "$WT/app.js"
 check "30 uncommitted work is seen through the link"    refused "$LINK" release walk review
 check "30 ... and named"                                says "app.js"

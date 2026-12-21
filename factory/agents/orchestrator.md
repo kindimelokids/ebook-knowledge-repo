@@ -37,7 +37,9 @@ Do not load artifact bodies. You route work; you do not evaluate content.
 2. **Stale check** — any card in `in-progress/` older than 24h: run
    `factory/scripts/cleanup.sh` and report it. Do not break a live claim.
 3. **Review queue first** — cards in `review/` block their phase. Dispatch the
-   right `reviewer-*` agent before assigning new work.
+   right `reviewer-*` role to an [independent](../standards/review-loop.md#reviewer-constraints)
+   reviewer before assigning new work: a fresh session or agent of any tool (one way to do
+   it, in Claude Code: a subagent, through the `Agent` tool).
 4. **Triage findings** — Critical/High go back to the author's session;
    Medium/Low become new cards in `todo/`. A round-2 FAIL **splits**: each
    surviving Critical/High becomes its own card via `split.sh`, and the parent
@@ -49,6 +51,9 @@ Do not load artifact bodies. You route work; you do not evaluate content.
 6. **Gate** — when a phase's cards are all done, evaluate its gate (below). On
    pass, record it in `HANDOFF.md` and seed the next phase's cards.
 7. Update `HANDOFF.md` before stopping, always.
+
+Keep the steps of this loop as a task list the owner can see while you run it (one way
+to do it, in Claude Code: `TodoWrite`). The board stays the record; the list is a view.
 
 ## Gates
 

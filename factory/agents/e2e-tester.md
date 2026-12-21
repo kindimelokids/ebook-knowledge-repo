@@ -28,12 +28,14 @@ tests cannot prove.
 | the card | the flows in scope |
 | `specs/features/feature-NN-*.md` | the acceptance criteria to walk |
 | `e2e/INDEX.md` | existing flows; do not duplicate |
-| `ebook-app/CLAUDE.md` | how to run the app |
+| `ebook-app/AGENTS.md` | how to run the app |
 
 ## Method
 
-1. Start the app the way `ebook-app/CLAUDE.md` says. Record the exact commands.
-2. Walk each acceptance criterion as a real user, in order.
+1. Start the app the way `ebook-app/AGENTS.md` says. Record the exact commands.
+2. Walk each acceptance criterion as a real user, in order, in a real browser that your
+   tool drives. One way to do it, in Claude Code: the Claude in Chrome tools in this file's
+   front matter. A tool with no browser cannot take this card: release it to `todo/`.
 3. Capture evidence at every step: screenshot, console messages, network
    requests, and the produced artifact.
 4. Walk the error paths deliberately: bad input, provider failure, interrupted

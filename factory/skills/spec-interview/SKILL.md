@@ -1,12 +1,12 @@
 ---
 name: spec-interview
-description: Turn verified research plus the owner's intent into a SPEC and feature files, asking every open question with AskUserQuestion and never guessing. Use when a card asks for a spec, a feature file, or scope clarification.
+description: Turn verified research plus the owner's intent into a SPEC and feature files, asking the owner every open question and never guessing. Use when a card asks for a spec, a feature file, or scope clarification.
 ---
 
 # Skill: Spec Interview
 
 ## INDEX
-1. [The one rule](#the-one-rule) — AskUserQuestion only
+1. [The one rule](#the-one-rule) — ask the owner, never guess; what "ask" means in any tool
 2. [Before you ask anything](#before-you-ask-anything)
 3. [Question design](#question-design)
 4. [Batching and order](#batching-and-order)
@@ -15,9 +15,18 @@ description: Turn verified research plus the owner's intent into a SPEC and feat
 
 ## The one rule
 
-**Every open question goes to Amit through `AskUserQuestion`.** Not prose
-questions in a message, not a list at the end of a document, not a `TBD` in the
-spec, and never a guess dressed as a default.
+**Every open question goes to Amit as a question that waits for the answer.** Not
+questions buried in a long message, not a list at the end of a document, not a `TBD`
+in the spec, and never a guess dressed as a default.
+
+What that means in any tool:
+
+- **One way to do it, in Claude Code:** `AskUserQuestion`, up to 4 questions per call.
+- **Any other tool:** its own form for asking the user, if it has one. Otherwise end the
+  turn with the questions alone: each with its header and numbered options, as in
+  [Question design](#question-design), and nothing written until Amit answers.
+- **A session with nobody to answer** (a script, a scheduled run) asks nothing: it records
+  the questions in the card's handoff log, releases the card to `todo/`, and stops.
 
 A `TBD` surviving into a reviewed spec or feature file is a **Critical** finding.
 
@@ -32,7 +41,7 @@ A `TBD` surviving into a reviewed spec or feature file is a **Critical** finding
 
 ## Question design
 
-Each `AskUserQuestion` question must have:
+Each question must have:
 
 - a **header** of ≤12 characters naming the decision ("Page limit", "Refunds");
 - 2–4 **mutually exclusive options**, each with a consequence in its description

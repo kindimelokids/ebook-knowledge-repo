@@ -29,8 +29,8 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 ## Next action
 
 1. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
-   the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner by
-   `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
+   the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner as a question
+   that waits for the answer (in Claude Code, `AskUserQuestion`); several already wait in research/INDEX.md (business type, legal, GST). The gate is a
    review and the owner's sign-off.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 3. Any time, before or beside Phase 2: `p0f-47`, so that Codex or another agentic tool can run the factory
@@ -117,11 +117,17 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## How to start a session
 
+Any agentic tool can run the factory (`p0f-47`). Start it in this checkout, with `../ebook-app` in reach:
+
 ```sh
 cd ~/projects/ebook/knowledge-repo
-claude --add-dir ../ebook-app
+claude --add-dir ../ebook-app     # Claude Code: reads CLAUDE.md, which imports AGENTS.md
+codex --add-dir ../ebook-app      # Codex: reads AGENTS.md itself
 ```
 
-Then read this file, list `board/todo/`, and follow `CLAUDE.md`. For a second
+Any other tool: give it both directories, a shell and the network, and say "read AGENTS.md first,
+then resume the work". Each tool's way of doing it, with sources: `README.md` §First time setup.
+
+Then read this file, list `board/todo/`, and follow `AGENTS.md`. For a second
 parallel session, clone the remote beside `ebook-app` first — see
 `README.md` §Running two sessions at once.

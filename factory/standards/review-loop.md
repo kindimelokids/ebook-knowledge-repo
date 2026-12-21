@@ -82,10 +82,15 @@ grading criteria — a round is expensive and there are only two.
 
 A reviewer:
 
+- is **independent**: a fresh session or agent, of any tool, started for this review with
+  only the output, its card or spec, and its `factory/agents/reviewer-<kind>.md`. The
+  author's own session asking itself is not a reviewer. In another tool: a new session.
+  One way to do it, in Claude Code: a subagent through the `Agent` tool;
 - sees **the output and the card/spec it was written against**, and nothing else;
 - never sees the author's reasoning, drafts, chat, or intermediate notes;
-- never edits any file. No review agent has `Write` or `Edit`. Four have `Bash`, to run tests;
-  there, only the rule in their own `Never` section keeps them read-only;
+- never edits any file. No review agent has `Write` or `Edit` in its `tools:`, which only
+  Claude Code enforces; in any tool, the role's own `Never` section keeps it read-only. Four
+  have `Bash`, to run tests;
 - does not propose an implementation, only names the defect and its consequence;
 - grades round 1 or round 2 of a given card, never both.
 

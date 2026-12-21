@@ -66,7 +66,7 @@ Numbered, observable, independently checkable. These become the test names.
 
 ## Open questions
 
-| # | Question | Blocks | Asked via AskUserQuestion on <date> | Answer |
+| # | Question | Blocks | Asked of Amit on <date> | Answer |
 |---|---|---|---|---|
 
 An open question still unanswered at review time means status stays `draft`.
@@ -86,7 +86,7 @@ An open question still unanswered at review time means status stays `draft`.
   a High finding.
 - No implementation choices. "Stores the draft" is behaviour; "stores the draft
   in Postgres" is an ADR.
-- Open questions are resolved with AskUserQuestion during the spec interview, not
+- Open questions are asked of Amit during the spec interview (spec-interview §The one rule), not
   guessed. A `TBD` surviving into a reviewed feature file is **Critical**.
 
 ## Writing good criteria

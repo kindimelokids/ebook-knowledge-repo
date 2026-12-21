@@ -120,3 +120,15 @@ Found on 2026-12-21 by `grep` in the factory and both routers; the card's author
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed at the owner's request ("yes file a card to fix it").
   No card waits for this one; Phase 2 can go first or in parallel.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed. Done: AC1 (`AGENTS.md` is the source in both repos,
+  moved from `CLAUDE.md` so history follows; `CLAUDE.md` only holds `@AGENTS.md`, the way
+  https://code.claude.com/docs/en/memory recommends, chosen over a symlink because it needs no symlink
+  support and is what Claude Code documents for Windows; `factory/scripts/tests/any-tool.sh` fails if a
+  `CLAUDE.md` routes anything itself), AC2 (`factory/INDEX.md` §Models by tier), AC3 (the same check finds
+  no Claude-only name off a "Claude Code" line), AC4 (router row; the six skills have no loader-only
+  syntax), AC5 (README §Starting a session, in any tool; `worktree.sh` comment and test 30 no longer
+  `.claude/`-only), AC7. Gemini CLI left out: its docs say it was replaced by Antigravity CLI on
+  2026-06-18. AC6 open: `codex` 0.114.0 is installed but macOS kills it at launch ("The signature on
+  the file is invalid", amfid); its package is root-owned, so reinstalling needs the owner.
+  `claude agents` in the app worktree lists all 18; a headless `claude -p` could not run
+  ("Credit balance is too low"). App side: branch `card/p0f-47-any-agent-setup`.

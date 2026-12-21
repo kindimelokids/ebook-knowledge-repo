@@ -28,7 +28,7 @@ touching a module the card did not declare.
 | the failing tests / `VERIFY.md` | the contract |
 | `architecture/module-map.md` + the card's ADRs | boundaries and decisions |
 | `factory/standards/design-principles.md` | how to write it |
-| `ebook-app/CLAUDE.md` | app conventions |
+| `ebook-app/AGENTS.md` | app conventions |
 
 Load nothing else. The card's `Files to load` is the whole budget.
 

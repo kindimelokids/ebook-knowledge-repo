@@ -16,7 +16,8 @@ case "$CMD" in
     [ -n "$ID" ] || die "usage: worktree.sh create <card-id>"
     BRANCH="card/$ID"; DIR="$WT_ROOT/$ID"
     [ -e "$DIR" ] && die "worktree already exists: $DIR"
-    # The app repo reaches this one as ../knowledge-repo (.claude/ links, settings), so
+    # The app repo reaches this one as ../knowledge-repo (its router, and each tool's links
+    # and settings: .claude/ for Claude Code, a flag such as Codex's --add-dir), so
     # its worktrees need the same neighbour: a link to the checkout that made them.
     # Never point an existing link elsewhere. The worktrees beside it would silently
     # work on another session's checkout, under that session's name.

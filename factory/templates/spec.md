@@ -83,8 +83,8 @@ Every NFR needs a number and a verification method, or it is not an NFR.
 - **Every requirement traces** to verified research or an explicit decision by
   Amit, in the traceability table. Untraceable requirements are **Critical**.
 - **Out-of-scope is explicit**, so review cannot flag deferred work as a gap.
-- Written through the `spec-interview` skill: open questions are asked with
-  AskUserQuestion, never guessed and never left as "TBD" in the final doc.
+- Written through the `spec-interview` skill: open questions are asked of
+  the owner (spec-interview §The one rule), never guessed and never left as "TBD" in the final doc.
 - Target ≤ 300 lines. The SPEC is an index over feature files, not a container
   for them.
 

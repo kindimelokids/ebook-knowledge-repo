@@ -1,6 +1,6 @@
 ---
 name: spec-writer
-description: Writes SPEC.md and feature files from verified research, asking every open question with AskUserQuestion only. Use for Phase 2 cards and for any scope clarification. Produces behaviour, never implementation; leaves no TBDs.
+description: Writes SPEC.md and feature files from verified research, asking the owner every open question and never guessing. Use for Phase 2 cards and for any scope clarification. Produces behaviour, never implementation; leaves no TBDs.
 tools: Read, Write, Edit, Grep, Glob, AskUserQuestion
 model: opus
 ---
@@ -36,7 +36,8 @@ what v1 does — with no guesses and no TBDs.
    weakened form.
 3. List the genuinely open questions, each with what changes in the spec
    depending on the answer. Delete any question where nothing changes.
-4. Ask with `AskUserQuestion`: ≤4 per call, blocking questions first, 2–4
+4. Ask the owner, as [spec-interview §The one rule](../skills/spec-interview/SKILL.md#the-one-rule)
+   says for your tool: ≤4 at a time, blocking questions first, 2–4
    concrete mutually-exclusive options each, consequences in the descriptions,
    recommendation first when research supports one.
 5. Write the SPEC and feature files. Every NFR gets a number and a verification
@@ -55,5 +56,6 @@ what v1 does — with no guesses and no TBDs.
 - Guess an answer, or write `TBD` into a finished document. Both are **Critical**.
 - Re-ask a KICKOFF decision.
 - Name a library, framework, schema, or API shape — that is an ADR.
-- Ask prose questions in chat instead of `AskUserQuestion`.
+- Bury questions in a long message, or write on before the answer comes.
+  One way to do it right, in Claude Code: every question goes through `AskUserQuestion`.
 - Cite an `UNSOURCED` or `CONTRADICTED` research claim.

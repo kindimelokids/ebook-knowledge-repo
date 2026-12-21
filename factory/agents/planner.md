@@ -40,7 +40,10 @@ Follow `factory/skills/plan-feature/SKILL.md`:
    **tested** without another.
 4. Build the phase table, then the module exclusivity map, then run the collision
    check: two cards touching one module may never share a phase.
-5. Write one card per row into `board/todo/`, every required field filled.
+5. Write one card per row into `board/todo/`, every required field filled. Keep the
+   rows still to write as a task list the owner can see, so a session that dies mid-plan
+   leaves a trace (one way to do it, in Claude Code: `TodoWrite`); the cards themselves
+   are the record.
 6. Pair a `test-writer` card ahead of any `implementer` card with non-obvious
    invariants, and make the implementer card depend on it.
 
