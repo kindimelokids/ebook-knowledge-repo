@@ -1,0 +1,63 @@
+---
+id: p0f-49-claude-lists-skills-in-app
+title: See a Claude Code session in ebook-app list the six skills, and correct p0f-47's AC6 record
+phase: 0
+agent: e2e-tester
+status: todo
+modules: []
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-47 round 1, 2026-12-21 (finding 3, Medium)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-22
+---
+
+# p0f-49 — See a Claude Code session in ebook-app list the six skills, and correct p0f-47's AC6 record
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`p0f-47` AC6 asks that a Claude Code session in `ebook-app` still lists the 18 agents and 6 skills after `CLAUDE.md` became an import of `AGENTS.md`. `claude agents` listed the 18; the 6 skills were only shown to be reachable through `.claude/skills`, because a headless `claude -p` stopped at "Credit balance is too low". The card ticked AC6 anyway, and its report says PARTIAL.
+
+## Acceptance criteria
+
+- [ ] AC1 — A Claude Code session started in `ebook-app` (after `card/p0f-47-any-agent-setup` is merged) lists the six factory skills by name; the commands and output are added to `board/any-tool-dry-run-report.md`.
+- [ ] AC2 — The same session shows it loaded `AGENTS.md` through the import, for example by quoting its first heading; recorded the same way.
+- [ ] AC3 — `p0f-47`'s AC6 and the report's Result row say what was seen, dated, and what they said before.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/e2e-tester.md` | role |
+| `projects/ebook-generator/board/any-tool-dry-run-report.md` | the record to complete |
+| `projects/ebook-generator/board/done/p0f-47-any-agent-setup.md` | the AC6 tick to correct |
+
+## Out of scope
+
+- Anything else in `p0f-47`'s review; each finding has its own card.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.

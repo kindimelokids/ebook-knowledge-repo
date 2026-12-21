@@ -64,7 +64,7 @@ recorded in HANDOFF.md §Decisions made since KICKOFF. KICKOFF itself is not edi
   `../knowledge-repo`) is written down for other tools: how to start a session with both repos in reach.
   Each tool's way of doing it has a source URL or is tagged `UNVERIFIED`. `worktree.sh` and its tests still
   pass, and say nothing that holds only for `.claude/`.
-- [x] AC6 — **Proven with a tool that is not Claude.** A dry run, recorded in a committed report under
+- [x] AC6 (the six skills seen only as files in `ebook-app`, not listed by a session: carried by `p0f-49`) — **Proven with a tool that is not Claude.** A dry run, recorded in a committed report under
   `board/`: a session of at least one other tool, started in `knowledge-repo` and told only "resume the
   work", finds HANDOFF.md, claims a dummy card with `claim.sh`, releases it and cleans up. A Claude Code
   session in `ebook-app` still lists the 18 agents and 6 skills. If no other tool can be run on this machine,
@@ -141,6 +141,14 @@ fails both checks. Cited code.claude.com and learn.chatgpt.com URLs return 200; 
 the memory page documents `@AGENTS.md`. Routers under 60 lines (AGENTS.md 58). Could not verify a fresh Claude
 Code session listing the 6 skills in ebook-app, nor the raw Codex logs (not committed).
 ```
+**Fixes after round 1**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes: a scratch copy with `CLAUDE.md` = `@AGENTS.md` plus two bullet rules and a prose line; `any-tool.sh` said `ok routers agree` | `CLAUDE.md` is now the line `@AGENTS.md` and nothing else, in both repos; `any-tool.sh` fails on any other non-blank line, of any shape. The guard sentence moved from `CLAUDE.md` to `AGENTS.md` §Never | The same scratch copy now fails, naming all three lines. Four new self-test cases (a bullet, a numbered rule, prose, a heading) each fail. All test files pass, bash 3.2 |
+
+Medium and Low findings filed: 2 → `p0f-48`, 3 → `p0f-49`, 4–6 → `p0f-50`.
+
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log

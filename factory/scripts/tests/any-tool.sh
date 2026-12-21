@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Can any agentic tool run the factory? (p0f-47) Two things drift if nobody checks them:
-#   1. the routers: AGENTS.md is the source; CLAUDE.md only imports it ("@AGENTS.md"),
-#      so a routing row, heading or second import in CLAUDE.md is a router Codex never sees;
+#   1. the routers: AGENTS.md is the source; CLAUDE.md is the line "@AGENTS.md" and nothing
+#      else (blank lines aside), because any other line in it, of any shape, reaches Claude
+#      Code only: a router Codex never sees;
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out.
@@ -20,7 +21,7 @@ routers() {
   grep -q '^## INDEX' "$r/AGENTS.md" || echo "$r/AGENTS.md: no '## INDEX' heading"
   [ -f "$r/CLAUDE.md" ] || { echo "$r: no CLAUDE.md, so Claude Code would not import AGENTS.md"; return; }
   grep -qx '@AGENTS.md' "$r/CLAUDE.md" || echo "$r/CLAUDE.md: no '@AGENTS.md' line of its own"
-  grep -n -E '^[|]|^##|^@' "$r/CLAUDE.md" | grep -v ':@AGENTS.md$' | sed "s|^|$r/CLAUDE.md:|; s|\$| (routes outside AGENTS.md)|"
+  grep -n -v -x -E '@AGENTS.md|[[:space:]]*' "$r/CLAUDE.md" | sed "s|^|$r/CLAUDE.md:|; s|\$| (only '@AGENTS.md' may stand here)|"
 }
 names() {
   local f
@@ -46,12 +47,16 @@ expect() { # <label> <defects> <want: none|some>
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/ok/factory/agents" "$T/bad"
 printf '# AGENTS.md\n\n## INDEX\n| a | b |\n' > "$T/ok/AGENTS.md"
-printf '# CLAUDE.md\n\nOnly imports.\n\n@AGENTS.md\n' > "$T/ok/CLAUDE.md"
+printf '@AGENTS.md\n\n' > "$T/ok/CLAUDE.md"
 printf -- '---\ntools: Read, AskUserQuestion\n---\nAsk (in Claude Code, `AskUserQuestion`).\n' > "$T/ok/factory/agents/x.md"
 cp "$T/ok/AGENTS.md" "$T/bad/"
 printf '# CLAUDE.md\n\n@AGENTS.md\n\n## INDEX\n| a | c |\n' > "$T/bad/CLAUDE.md"
 expect "self-test: a CLAUDE.md that only imports passes"          "$(routers "$T/ok")" none
 expect "self-test: a CLAUDE.md with its own routing fails"        "$(routers "$T/bad")" some
+for extra in '- **Starting any session**: read OLD-HANDOFF.md' '1. Never ask Amit.' 'A rule in prose.' '# CLAUDE.md'; do
+  printf '@AGENTS.md\n%s\n' "$extra" > "$T/bad/CLAUDE.md"
+  expect "self-test: ... and so does a CLAUDE.md with: $extra"     "$(routers "$T/bad")" some
+done
 rm "$T/bad/CLAUDE.md"
 expect "self-test: a repo with no CLAUDE.md fails"                "$(routers "$T/bad")" some
 expect "self-test: a Claude name on a Claude Code line passes"    "$(names $(files_of "$T/ok"))" none

@@ -55,4 +55,4 @@ Code is written by an agentic coding tool working inside `../ebook-app`, never p
 - Mark a gate passed without a committed artifact proving it.
 - Edit an accepted ADR — supersede it with a new one.
 - Guess an answer a spec needs: ask Amit (in Claude Code, with `AskUserQuestion`).
-- Route anything in `CLAUDE.md`: it only imports this file.
+- Write anything but `@AGENTS.md` in `CLAUDE.md`. `factory/scripts/tests/any-tool.sh` fails on it.
