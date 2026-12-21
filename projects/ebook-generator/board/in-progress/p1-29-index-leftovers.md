@@ -3,7 +3,7 @@ id: p1-29-index-leftovers
 title: Batch wait, Phase 4 card scope and two citations in the research index
 phase: 1
 agent: researcher
-status: review
+status: in-progress
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
@@ -100,3 +100,4 @@ Not checked: the diff (no shell); source URLs.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the High
