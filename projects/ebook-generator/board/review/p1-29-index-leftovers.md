@@ -3,7 +3,7 @@ id: p1-29-index-leftovers
 title: Batch wait, Phase 4 card scope and two citations in the research index
 phase: 1
 agent: researcher
-status: in-progress
+status: review
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-21T05:33:38+0530
 branch: 
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p1-29-index-leftovers — Batch wait, Phase 4 card scope and two citations in the research index
@@ -84,3 +86,4 @@ Source: review of p1-08-research-index round 1.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-08` (one Medium, four Lows).
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
