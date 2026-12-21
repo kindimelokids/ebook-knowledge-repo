@@ -3,15 +3,15 @@ id: p1-29-index-leftovers
 title: Batch wait, Phase 4 card scope and two citations in the research index
 phase: 1
 agent: researcher
-status: todo
+status: in-progress
 modules: []
 depends_on: [p1-08-research-index]
 repo: knowledge-repo
 severity: Medium
 source: review of p1-08-research-index round 1, 2026-12-21
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T05:33:38+0530
+branch: 
 created: 2026-12-21
 ---
 
@@ -73,3 +73,4 @@ Source: review of p1-08-research-index round 1.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-08` (one Medium, four Lows).
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
