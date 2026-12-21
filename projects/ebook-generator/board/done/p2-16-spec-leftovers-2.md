@@ -3,7 +3,7 @@ id: p2-16-spec-leftovers-2
 title: "SPEC.md: the Medium and Low findings of p2-14 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-14-spec-leftovers]
 repo: knowledge-repo
@@ -154,3 +154,4 @@ Not checked: a diff; the interview; Razorpay's pages; cleanup.sh; most feature c
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. The fixes table left out one change: R40's timing became "within N4's
   24 hours" (round 2 finding 2). Finding 1 is AC8 of `p2-17`. Closing.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 PASS
