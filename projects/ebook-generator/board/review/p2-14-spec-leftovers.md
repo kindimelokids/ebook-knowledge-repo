@@ -159,8 +159,6 @@ VERDICT: PASS
 Notes: round 1's High is gone: one failure path each for orders (F3), rewrites and checks (F7), fixes (F10); F4, F5, F6, F12 route correctly; no reading refunds a delivered book's payment for a failed rewrite. AC1-AC15 hold; 298 lines, INDEX, no TBD. Not checked: the interview, a diff against round 1, wc.
 ```
 
-- Round 2: pending
-
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-01` (8 Medium, 3 Low).
