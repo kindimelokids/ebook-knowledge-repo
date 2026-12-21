@@ -28,8 +28,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **`p1-29`** (in round 2) and **`p1-30`**: small fixes to research/INDEX.md from the reviews of `p1-08` and `p1-29`.
-   Do them before a spec cites R1 or R5, or Phase 4 plans its cards.
+1. **`p1-30`** is in review: the suggested Phase 4 cards in research/INDEX.md now cover every question given to them.
 2. **Phase 2, the spec** (`specs/SPEC.md` and `features/feature-NN-*.md`). No card exists yet: plan it with
    the `spec-interview` skill and the `spec-writer` agent. Every open question goes to the owner by
    `AskUserQuestion`; several already wait in research/INDEX.md (business type, legal, GST). The gate is a
@@ -48,11 +47,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p1-30` (index card scope, Medium) · `p0f-26` (waits for the owner) · `p0f-46` (optional) |
+| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) |
 | in-progress | — |
-| review | `p1-29` (round 2, held by `s-Prashants-MacBook-Pro-312bee73`) |
+| review | `p1-30` (held by `s-Prashants-MacBook-Pro-312bee73`) |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-28` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-29` (all PASS) |
 
 ## Done so far
 

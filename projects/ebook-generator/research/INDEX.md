@@ -129,10 +129,10 @@ sign up or read in a browser. Neither needs a prototype. The cards are suggestio
 
 | Suggested card | What it does | Risk |
 |---|---|---|
-| **P4-a** Render on Vercel | Deploy one 200-page illustrated book to a Vercel function at 2 GB and 4 GB, and as a workflow; record time, memory, cold start, size and page count | R1, R2 |
+| **P4-a** Render on Vercel | Deploy one 200-page illustrated book to a Vercel function at 2 GB and 4 GB, and as a workflow; record time, memory, size and page count, and cold start over 20 calls spaced apart; render it again in 25-page parts merged with `pdf-lib`, and compare memory, size and page numbers | R1, R2 |
 | **P4-b** Engines compared | Build the same book in Chrome, Prince, WeasyPrint, Typst and react-pdf; time each and price it per 1000 pages | R2 |
-| **P4-c** Real book cost | Generate 3 books per tier with candidate models and add up the `usage` of every reply | R3 |
-| **P4-d** Image consistency | Make the same 30 to 50 pictures on 3 or 4 models from one reference, score them blind, compare early and late pictures | R4 |
+| **P4-c** Real book cost | Generate 3 books per tier with candidate models and add up the `usage` of every reply. From the same runs: thinking tokens per chapter at the lowest and the default effort; the JSON share of one real chapter, by each provider's token counter; the judge run on 30 chapters, counting failures and what the retries cost; one GPT-Image-2.6 picture at each quality and size | R3 |
+| **P4-d** Image consistency | Make the same 30 to 50 pictures on 3 or 4 models from one reference, score them blind, compare early and late pictures. Seeds: 10 prompts with one seed against 10 with random seeds, and one Nano Banana request sent twice with a seed. Restyle 10 real uploads that carry facts (charts, medical photos) and compare labels and details by eye. Set one book from each rival beside ours | R4 |
 | **P4-e** Print files | Convert one rendered book to CMYK, test JPEG quality on paper, and pass a printer's file check | R2 |
 | **P4-f** Writing quality | Score the same chapter from 4 or 5 models blind | R3 |
 | **P4-g** Page fill | Render one sample chapter per book type in our template at 3 type sizes and count words and pages; render the longest real case in the one-page template; run the adjust loop on 10 sample books and count re-renders | page count |
@@ -172,7 +172,7 @@ sign up or read in a browser. Neither needs a prototype. The cards are suggestio
 | 31 | payments-india | Which business type will sell? | *Ask* the owner: it decides foreign cards (R5) |
 | 32 | payments-india | Would Stripe invite us? | *Ask* Stripe, once the business exists |
 | 33 | payments-india | What would PayPal cost an unregistered individual selling abroad? | *Desk*: read PayPal's India fees, only if we sell as an individual |
-| 34 | payments-india | What does Razorpay's currency conversion really cost? | *Desk*: take one small foreign payment and compare the settled amount with that day's rate |
+| 34 | payments-india | What does Razorpay's currency conversion really cost? | *Desk*, after row 31: take one small foreign payment and compare the settled amount with that day's rate. It needs a Razorpay account whose international payments the banks have approved (`payments-india` C1.3) |
 | 35 | payments-india | When does Stripe charge 3%, and when 4.3%? | *Ask* Stripe |
 | 36 | payments-india | Razorpay's fee for a domestic Amex, Diners or corporate card | *Ask* Razorpay |
 | 37 | payments-india | Razorpay's fee for EMI | *Ask* Razorpay, only if we offer EMI |
