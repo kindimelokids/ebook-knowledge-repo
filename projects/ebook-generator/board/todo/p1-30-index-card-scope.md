@@ -38,6 +38,8 @@ Source: review of p1-29-index-leftovers round 1.
 - [ ] AC1 (Medium) — P4-d's "What it does" covers the seed questions (rows 15 and 16) and restyling uploads that
       carry facts (row 17); P4-c's covers counting judge failures on 30 chapters (row 11).
 - [ ] AC2 — Every suggested card P4-a to P4-g covers each row given to it, checked row by row.
+- [ ] AC3 (Low, round 2 of `p1-29`) — Row 34 (one real foreign payment) says it waits on row 31, the business
+      type, since it needs a Razorpay account approved for international payments (`payments-india` C1.3).
 
 ## Files to load
 
@@ -66,3 +68,4 @@ Source: review of p1-29-index-leftovers round 1.
 ## Handoff log
 
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p1-29` (one Medium).
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: AC3 added from round 2 of `p1-29` (one Low).

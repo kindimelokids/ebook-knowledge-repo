@@ -55,6 +55,10 @@ Source: review of p1-08-research-index round 1.
 | `research/payments-india.md` | C1.3, C3.7 |
 | `research/book-design.md` | C5.2, the answer to question 3 |
 
+## Leftovers
+
+Round 1's Medium is `p1-30`; round 2's Low is AC3 of `p1-30`.
+
 ## Out of scope
 
 - Any verdict, and any claim's own text other than the answer in AC4.
@@ -100,7 +104,19 @@ Not checked: the diff (no shell); source URLs.
 
 Finding 2 (Medium) is not fixed in the loop: filed as `p1-30-index-card-scope`.
 
-- Round 2: pending
+- Round 2: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | research/INDEX.md:175 (with 127-128) | Row 34 is *desk*, but taking a real foreign payment needs a Razorpay account with international payments approved (C1.3), which waits on row 31 (business type); *desk* is defined as buy, sign up or read | Someone picks up row 34 before row 31 is answered and finds no account that can take the payment |
+
+Notes: round 1's High checked in the file: all 42 rows end in P4-a to P4-g, *ask* or *desk*. AC1-AC4 hold; nothing says more than its claims; the fix did not go beyond the finding.
+Not checked: the diff (no shell); source URLs.
+```
+
 
 ## Handoff log
 
@@ -111,3 +127,4 @@ Finding 2 (Medium) is not fixed in the loop: filed as `p1-30-index-card-scope`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL; fixing the High
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL (1 High, 1 Medium). Fixed the High; the Medium is `p1-30`. Next: round 2 by a fresh reviewer.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 2: fix of the High
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 2 PASS (0 Critical/High). Its Low is AC3 of `p1-30`. Closing.
