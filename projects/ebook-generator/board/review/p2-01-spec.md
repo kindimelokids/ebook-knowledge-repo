@@ -152,3 +152,16 @@ Notes: round 1's findings 1-4 are gone in the file; finding 5's wording is recon
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing Critical and High
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 Critical, 4 High). Asked the owner 6 questions; fixed all five. Mediums and Lows are `p2-14`. Next: round 2 by a fresh reviewer.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: fixes of the Critical and Highs
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| unticked-sensitive-wait | `p2-01-spec.f1-unticked-sensitive-wait` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
