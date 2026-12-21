@@ -127,7 +127,21 @@ Findings 1, 2, 3 and 5 needed the owner: asked on 2026-12-22 in two rounds of `A
 
 Findings 6 to 16 (Medium and Low) are not fixed in the loop: filed as `p2-14-spec-leftovers`, to be done before the feature-file cards.
 
-- Round 2: pending
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | specs/SPEC.md:175 (C6), 233 (R24), 92-93 (F4) vs 158 (N2), 160 (N4), 77-80 (F3) | The AI check "stops an unticked book it judges sensitive until the user ticks or confirms", with no time limit and nothing for a user who never answers; N2 and N4 promise every order ends within 30 minutes; a tick after rendering adds a page and can break N3 | An unticked diabetes book is flagged at minute 12 while the user is away; at minute 30 N4 wants it ended and C6 says it is stopped; p2-04 and p2-05 choose different outcomes |
+| 2 | Medium | specs/SPEC.md:161 (N5); research/book-design.md:119 (C7.2) | N5 makes a reflowing EPUB's text styles match the template; KDP wants default font size and line height in reflowable books | Either KDP uploads break its rule or N5 fails every text EPUB |
+| 3 | Medium | specs/SPEC.md:87-88, 162, 240; KICKOFF.md:60 | Readability moved to the AI judge only; KICKOFF §3 lists it among programmatic checks; not recorded as a narrowing | A later phase builds a free readability check the spec lacks, or flags a contradiction |
+| 4 | Low | specs/SPEC.md:109 | "The editor shows the page count while the user edits" is not in R28 | feature-07 writes an unsourced criterion |
+| 5 | Medium | specs/SPEC.md:163, 175, 233 vs 111, 238 | "the AI check", the paid "check with AI" and "the AI judge" are not distinguished; whether the paid check triggers R24's stop is undefined | p2-05 and p2-08 write opposite criteria |
+
+Notes: round 1's findings 1-4 are gone in the file; finding 5's wording is reconciled but its fix produced finding 1. AC2, AC3, AC5 hold; AC1 and AC4 fail on finding 1. Not checkable: the interview; feature.md.
+```
 
 ## Handoff log
 
