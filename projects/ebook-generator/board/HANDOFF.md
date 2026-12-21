@@ -23,8 +23,8 @@ in its safe form), the six KICKOFF §9 risks graded, and 43 open questions, each
 person that would settle it. Phase 0 is closed except for `p0f-26` (waits for the owner) and `p0f-46`
 (nothing waits for it). No app code exists yet.
 
-**Phase 2 (spec) has started.** The owner answered 21 product questions on 2026-12-22 (`p2-01-spec`):
-[specs/SPEC.md](../specs/SPEC.md) is drafted and in review, and the 12 feature files each have a card
+**Phase 2 (spec) is under way.** The owner answered 21 product questions on 2026-12-22 (`p2-01-spec`):
+[specs/SPEC.md](../specs/SPEC.md) is drafted (`p2-01` closed on a split), and the 12 feature files each have a card
 (`p2-02` to `p2-13`). Still undecided by the owner, and needed before Phase 4 picks a payment provider: the
 business type (it decides how foreign payments work).
 
@@ -33,10 +33,11 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **Phase 2:** `p2-01-spec` is in round 2 of review (held by `s-Prashants-MacBook-Pro-fad310b9`, checkout
-   `knowledge-repo-spec`). When it passes, the owner signs SPEC.md off (the Phase 2 gate needs both). Then the
-   `p2-14` (round 1's Medium and Low findings: three need the owner), and only then the 12 feature-file cards
-   `p2-02` to `p2-13`, which may run side by side; any gap goes to the owner as a question.
+1. **Phase 2:** `p2-01-spec` closed on a split (round 2 found one High). Before any feature file, and in this order:
+   `p2-01-spec.f1-unticked-sensitive-wait` (what happens to an unticked book judged sensitive when the user is
+   away; needs the owner), then `p2-14` (the Medium and Low findings; three need the owner). Then the 12
+   feature-file cards `p2-02` to `p2-13`, which may run side by side. The owner's sign-off of SPEC.md comes after
+   the two fix cards pass; it is the Phase 2 gate, with the review.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
    `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
@@ -54,9 +55,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p2-14` (spec leftovers, first) · `p2-02` to `p2-13` (feature files) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
-| in-progress | `p2-01-spec` (another session) |
-| review | `p2-01` (SPEC.md, round 2, held by `s-Prashants-MacBook-Pro-fad310b9`) |
+| todo | `p2-01-spec.f1-…` (first) · `p2-14` (spec leftovers, second) · `p2-02` to `p2-13` (feature files) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
+| in-progress | — |
+| review | — |
 | blocked | — |
 | done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) |
 
@@ -73,7 +74,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-28` closed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
 | 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate passed** 2026-12-21 (`p1-08`, round 1 PASS) |
-| 2 | SPEC.md from 21 owner answers; 12 feature cards | `specs/SPEC.md` | `p2-01` in review |
+| 2 | SPEC.md from 21 owner answers; 12 feature cards | `specs/SPEC.md` | `p2-01` closed on a split; fix card and `p2-14` next |
 
 ## Decisions made since KICKOFF
 

@@ -1,13 +1,13 @@
 ---
 id: p2-01-spec.f1-unticked-sensitive-wait
-title: Fix surviving finding — unticked-sensitive-wait
+title: "What happens to an unticked book judged sensitive when the user does not answer"
 phase: 2
 agent: spec-writer
 status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p2-01-spec
 depth: 1
 source: review of p2-01-spec round 2, 2026-12-22
@@ -34,23 +34,25 @@ branch:
 Paste the reviewer's row and its concrete failure from `p2-01-spec`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | specs/SPEC.md:175 (C6), 233 (R24), 92-93 (F4) vs 158 (N2), 160 (N4), 77-80 (F3) | The AI check "stops an unticked book it judges sensitive until the user ticks or confirms", with no time limit and nothing for a user who never answers; N2 and N4 promise every order ends within 30 minutes; a tick after rendering adds a page and can break N3 | An unticked diabetes book is flagged at minute 12 while the user is away; at minute 30 N4 wants it ended and C6 says it is stopped; p2-04 and p2-05 choose different outcomes |
 
 ## Reproduction
 
-```sh
-<the exact command or steps that show the defect>
-```
+Read together, in `specs/SPEC.md`: C6, R24 and F4's failure mode (the book is stopped until the user acts),
+F3 step 2 (the user may leave), N2 and N4 (every order ends within 30 minutes), N3 (N to N+2 pages).
 
-Observed 2026-12-22: <what happens>
+Observed 2026-12-22: no line says what happens to a stopped book when the user has not answered by minute 30,
+nor how a tick after rendering keeps the page count within N+2.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — SPEC.md says what happens to an unticked book the AI judges sensitive, when the user answers and when
+      they do not by the 30-minute mark, as the owner decides (asked with `spec-interview`); C6, R24, F3, F4, N2, N4
+      and N7 agree with it.
+- [ ] AC2 — Adding the disclaimer page keeps the book within N to N+2 pages (N3), or SPEC.md says how the page
+      is counted.
+- [ ] AC3 — The class: every other place in SPEC.md where a flow waits for the user (payment, the free outline,
+      the 7-day fix) is checked against N2 and N4, and the result is recorded on this card.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,7 +61,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/specs/SPEC.md` | the defect |
+| `factory/skills/spec-interview/SKILL.md` | the owner decides |
 | `projects/ebook-generator/board/done/p2-01-spec.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +71,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 

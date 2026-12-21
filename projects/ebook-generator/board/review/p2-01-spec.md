@@ -34,7 +34,7 @@ answered; nothing is guessed. The feature files follow on their own cards, one p
 
 ## Acceptance criteria
 
-- [x] AC1 — Every open product question is asked of the owner (`spec-interview` skill, up to 4 at a time), and
+- [ ] AC1 (split: `p2-01-spec.f1-unticked-sensitive-wait`) — Every open product question is asked of the owner (`spec-interview` skill, up to 4 at a time), and
       every answer is recorded in SPEC.md's Traceability table as `owner <date>`. Nothing in KICKOFF §3, or in
       HANDOFF's decisions since KICKOFF, is asked again.
 - [x] AC2 — `specs/SPEC.md` follows `factory/templates/spec.md`: scope (in and out of v1), roles, the main flows,
@@ -42,7 +42,7 @@ answered; nothing is guessed. The feature files follow on their own cards, one p
 - [x] AC3 — Every NFR has a number and a way to verify it. Every requirement traces to a KICKOFF §3 or §6 line,
       a research claim that `research/INDEX.md` lets a spec cite (a `PARTIAL` one only in its safe form), or an
       owner answer with its date.
-- [x] AC4 — No `TBD`, no open question, and no implementation choice (no library, provider or service named as
+- [ ] AC4 (split: `p2-01-spec.f1-unticked-sensitive-wait`) — No `TBD`, no open question, and no implementation choice (no library, provider or service named as
       the way to build it). Anything Phase 4 must decide is listed as such, with the research row it rests on.
 - [x] AC5 — One card per feature file is filed in `board/todo/`, and `board/HANDOFF.md` gives the next action.
 
@@ -165,3 +165,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL (1 High). Split onto `p2-01-spec.f1-unticked-sensitive-wait`; AC1 and AC4 unticked for it. Its Mediums and Low are AC10 to AC13 of `p2-14`.

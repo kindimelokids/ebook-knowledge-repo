@@ -11,7 +11,7 @@ claimed_by:
 claimed_at:
 branch:
 severity: Medium
-source: review of p2-01-spec round 1, 2026-12-22
+source: review of p2-01-spec rounds 1 and 2, 2026-12-22
 created: 2026-12-22
 ---
 
@@ -49,6 +49,14 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
       each feature card in parallel.
 - [ ] AC9 (14, 15, 16) — "the hosting" leaves Scope's Phase 4 list (C1 locks it); HANDOFF's board lists each card
       once; the tier names and the four reader levels trace to an owner answer (ask if they do not).
+- [ ] AC10 (round 2: 2) — N5's rule for a reflowing EPUB's text styles agrees with KDP's rule for reflowable
+      body text (`book-design` C7.2, safe form).
+- [ ] AC11 (round 2: 3) — SPEC.md says whether readability has a free programmatic check (KICKOFF §3), and if
+      not, HANDOFF's decisions record that narrowing.
+- [ ] AC12 (round 2: 4) — "The editor shows the page count while the user edits" traces to an owner answer, or
+      goes.
+- [ ] AC13 (round 2: 5) — The glossary defines the AI judge, the AI check for sensitive content and the paid
+      "check with AI", and says whether the paid check can set off R24.
 
 ## Files to load
 
@@ -80,3 +88,4 @@ Source: review of p2-01-spec round 1 (findings 6 to 16).
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-01` (8 Medium, 3 Low).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC10 to AC13 added from round 2 of `p2-01` (3 Medium, 1 Low).
