@@ -3,7 +3,7 @@ id: p1-30-index-card-scope
 title: Suggested Phase 4 cards that cover every question given to them
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-29-index-leftovers]
 repo: knowledge-repo
@@ -124,3 +124,4 @@ Not checked: the diff (no shell); source URLs.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL (1 High, 1 Medium, 1 Low). Fixed the High; the others are `p1-31`. Next: round 2 by a fresh reviewer.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round 2: fix of the High
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 2 PASS (0 Critical/High). Its Low is AC3 of `p1-31`. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 PASS
