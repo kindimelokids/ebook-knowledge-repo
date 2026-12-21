@@ -13,6 +13,7 @@
 | 6 | History / what is finished | `done/` |
 | 7 | Phase 0 dry-run evidence | [dry-run-report.md](dry-run-report.md) |
 | 8 | Phase 0 factory review (both rounds) | [factory-review.md](factory-review.md) |
+| 9 | Whether a tool other than Claude Code can run the factory (`p0f-47`) | [any-tool-dry-run-report.md](any-tool-dry-run-report.md) |
 
 ## Columns
 

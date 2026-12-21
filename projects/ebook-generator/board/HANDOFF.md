@@ -122,7 +122,7 @@ Any agentic tool can run the factory (`p0f-47`). Start it in this checkout, with
 ```sh
 cd ~/projects/ebook/knowledge-repo
 claude --add-dir ../ebook-app     # Claude Code: reads CLAUDE.md, which imports AGENTS.md
-codex --add-dir ../ebook-app      # Codex: reads AGENTS.md itself
+codex --add-dir ../ebook-app      # Codex: reads AGENTS.md itself; needs .git writable (README)
 ```
 
 Any other tool: give it both directories, a shell and the network, and say "read AGENTS.md first,

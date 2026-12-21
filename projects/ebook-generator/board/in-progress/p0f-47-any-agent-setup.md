@@ -132,3 +132,8 @@ Found on 2026-12-21 by `grep` in the factory and both routers; the card's author
   the file is invalid", amfid); its package is root-owned, so reinstalling needs the owner.
   `claude agents` in the app worktree lists all 18; a headless `claude -p` could not run
   ("Credit balance is too low"). App side: branch `card/p0f-47-any-agent-setup`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: the owner reinstalled Codex (0.179.0) and signed in again.
+  AC6 runs in a throwaway copy, in `board/any-tool-dry-run-report.md`: Codex, told only "resume the work",
+  found HANDOFF.md and the dummy card and ran `claim.sh`, which exited 1 because Codex's `workspace-write`
+  sandbox keeps `.git` read-only. README now says so. A run with `-s danger-full-access` was blocked by this
+  session's permission mode and waits for the owner. Next: that run, then pre-flight and review.

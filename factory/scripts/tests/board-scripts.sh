@@ -519,7 +519,7 @@ unset FACTORY_SESSION
 
 # --- p0f-03: the closing order, walked; p0f-30: links out of a worktree ----------
 # A session works inside its worktree and calls the scripts as ../knowledge-repo/...,
-# so this walk does the same wherever the app repo's CLAUDE.md says so.
+# so this walk does the same wherever the app repo's AGENTS.md says so.
 worktree_of() { git -C "$APP" worktree list --porcelain | awk -v b="branch refs/heads/card/$1" '/^worktree /{p=substr($0,10)} $0==b{print p}'; }
 run "$A" claim walk && run "$A" worktree create walk || abort "walk"
 WT="$(worktree_of walk)"; [ -d "$WT" ] || abort "walk has no worktree"; LINK="$WT/../knowledge-repo"

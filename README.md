@@ -147,7 +147,7 @@ network for `git push`. Then tell it "resume the work".
 | Tool | In `knowledge-repo` | In an `ebook-app` worktree | Reads the router by itself |
 |---|---|---|---|
 | Claude Code | `claude --add-dir ../ebook-app` | `claude`: `.claude/settings.json` already adds `../knowledge-repo` | `CLAUDE.md`, which imports `AGENTS.md` |
-| Codex | `codex --add-dir ../ebook-app` | `codex --add-dir ../knowledge-repo` | `AGENTS.md` |
+| Codex | `codex --add-dir ../ebook-app`, with `.git` writable (below) | `codex --add-dir ../knowledge-repo`, the same | `AGENTS.md` |
 | any other | give it both directories, as its own docs say | the same | no: say "read AGENTS.md first, then resume the work" |
 
 Inside a worktree, `../knowledge-repo` is a link to your own checkout (`worktree.sh` makes it).
@@ -163,6 +163,9 @@ Sources, read 2026-12-21:
   working directory, up to 32 KiB in all (https://learn.chatgpt.com/docs/agent-configuration/agents-md);
   `--add-dir` grants "additional directories write access alongside the main workspace"
   (https://learn.chatgpt.com/docs/developer-commands?surface=cli). Both pages are where
-  `developers.openai.com/codex/...` redirects, and were read as extracts. `UNVERIFIED`: whether
-  Codex's default sandbox lets `git push` reach the network; if it refuses, `claim.sh` exits 1
-  and undoes the claim, and the session needs network access for its sandbox.
+  `developers.openai.com/codex/...` redirects, and were read as extracts.
+- **Codex cannot claim in its `workspace-write` sandbox**, seen 2026-12-21 with codex-cli 0.179.0
+  (`board/any-tool-dry-run-report.md`): it keeps `.git` read-only, so `claim.sh` exits 1 ("cannot
+  store a session identity") and no commit can be made. A Codex session that runs the factory
+  needs a sandbox mode that lets it write `.git`, such as `-s danger-full-access`. That removes
+  Codex's sandbox, so it is the owner's choice per session, not a default here.
