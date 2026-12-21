@@ -3,7 +3,7 @@ id: p1-31-index-p4-runs
 title: Separate runs in P4-c, and generated rival books in P4-d
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-30-index-card-scope]
 repo: knowledge-repo
@@ -105,3 +105,4 @@ Not checked: fix31.py and cleanup.sh (no shell); the diff.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 PASS (0 Critical/High). Its Medium is `p1-32`. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
