@@ -3,7 +3,7 @@ id: p0f-47-any-agent-setup
 title: Let any agentic coding tool run the factory, not only Claude Code
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: both
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-21T09:05:55+0530
 branch: card/p0f-47-any-agent-setup
 created: 2026-12-21
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-47 — Let any agentic coding tool run the factory, not only Claude Code
@@ -151,3 +153,4 @@ Found on 2026-12-21 by `grep` in the factory and both routers; the card's author
   test files pass; AC6 `board/any-tool-dry-run-report.md`; AC7 README and HANDOFF §How to start a session.
   `any-tool.sh` with no arguments fails on the main `ebook-app` checkout until `card/p0f-47-any-agent-setup`
   is merged there (closing order step 2). Next: review by `reviewer-spec` and `reviewer-code`.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
