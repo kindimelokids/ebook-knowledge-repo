@@ -78,7 +78,20 @@ Source: review of p1-08-research-index round 1.
 | 4 | `book-design.md`: "if they are not in captions or elsewhere" (C5.2). `HANDOFF.md` "Last updated" names `312bee73`, done when `p1-08` closed | `git diff`; `cleanup.sh` findings 0 |
 
 - Reviewer agent: `reviewer-research`
-- Round 1: pending
+- Round 1: 2026-12-21, independent `reviewer-research` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | research/INDEX.md:174-175; card AC3 and its evidence | AC3 is ticked, but rows 33 (PayPal's India fees) and 34 (Razorpay's real FX cost) end in neither a card, *ask* nor *desk* | Sessions that hand out the *ask* and *desk* rows skip both; R5's FX charges and R3's cost are never settled; the card would close with a false tick |
+| 2 | Medium | research/INDEX.md:134-135; rows 11, 15-17 | P4-d's "What it does" does not cover the seed rows 15-16 or row 17 (restyling uploads that carry facts); P4-c's does not cover row 11 (judge failures on 30 chapters) | A planner scoping P4-d from its description never tests restyling a chart or medical photo |
+
+Notes: AC1, AC2 and AC4 hold; R5 now rests only on parts that hold. All 43 source questions are in the 42 rows. Nothing says more than its claims.
+Not checked: the diff (no shell); source URLs.
+```
+
 - Round 2: pending
 
 ## Handoff log
