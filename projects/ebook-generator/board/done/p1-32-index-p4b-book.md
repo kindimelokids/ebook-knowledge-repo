@@ -3,7 +3,7 @@ id: p1-32-index-p4b-book
 title: P4-b names the C7 book and how to price it
 phase: 1
 agent: researcher
-status: review
+status: done
 modules: []
 depends_on: [p1-31-index-p4-runs]
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Not checked: cleanup.sh and the diff (no shell).
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: evidence per criterion recorded. Next: independent review by `reviewer-research`.
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). evidence per criterion
 - 2026-12-21 s-Prashants-MacBook-Pro-312bee73: round 1 PASS, no findings. Closing.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: released to done/. round 1 PASS
