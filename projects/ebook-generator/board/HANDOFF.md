@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-21 by session `s-Prashants-MacBook-Pro-2bf63931`
+> Last updated: 2026-12-22 by session `s-Prashants-MacBook-Pro-312bee73`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -33,8 +33,9 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
    that waits for the answer (in Claude Code, `AskUserQuestion`); several already wait in research/INDEX.md (business type, legal, GST). The gate is a
    review and the owner's sign-off.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-3. Any time, before or beside Phase 2: `p0f-47`, so that Codex or another agentic tool can run the factory
-   as Claude Code does. No card waits for it.
+3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
+   `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
+   document gaps. No card waits for them.
 4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
    changes files in this repo.
 
@@ -48,11 +49,11 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-47` (any agentic tool, not only Claude Code) |
-| in-progress | — |
+| todo | `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
+| in-progress | `p2-01-spec` (another session) |
 | review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p1-01` to `p1-32` (all PASS) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) |
 
 ## Done so far
 
@@ -85,6 +86,8 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-20 | A round is graded or ungraded, never guessed: no card leaves `review/` without a verdict under its round line or `--ungraded -m`. A verdict that comes after that is input for the next round, not a round | The scripts took a missing or misplaced verdict for "not graded", which allowed a third round | `review-loop.md#the-loop`, `p0f-33` and its two fix cards |
 | 2026-12-20 | A calculation is judged by its results, each no safer than the weakest number it rests on | An estimate from our own sample text could have reached the spec as a confirmed cost | the research skill §Claims without a page, `p0f-43`, `p0f-45` |
 | 2026-12-21 | **The factory must work with any agentic tool**, not only Claude Code. This replaces KICKOFF §3 "Coding environment" | The owner: "i want the project to work with any agentic model setup" | `p0f-47` |
+| 2026-12-22 | **`AGENTS.md` is the router** in both repos; each `CLAUDE.md` is the one line `@AGENTS.md`. A tool other than Claude Code reads `factory/INDEX.md` §Working in any tool | Codex reads `AGENTS.md` itself; Claude Code documents the import; nothing to keep in step by hand. `factory/scripts/tests/any-tool.sh` checks it | `p0f-47`, `board/any-tool-dry-run-report.md` |
+| 2026-12-22 | **Codex claims only with `.git` writable**, so with its sandbox off (`-s danger-full-access`): the owner's choice per session, not a default | Its `workspace-write` sandbox keeps `.git` read-only; `claim.sh` exits 1. Seen with codex-cli 0.179.0 | README §First time setup |
 
 ## Open risks / blocked
 
@@ -103,6 +106,9 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 
+- **Codex has run only the board steps, in a throwaway copy** with a local remote (`p0f-47` AC6): claim,
+  release, cleanup. It has not yet done a real card or pushed to GitHub. No Claude Code session has yet
+  listed the six skills from `ebook-app` (`p0f-49`).
 - **Verifiers and reviewers read most web pages as extracts.** "Not on the page" in a row means not
   found after narrower questions. The pages that only a browser shows (Razorpay's prices, the end
   of the AppSumo reply, `open.maricopa.edu`, which refuses automated requests) were opened in a
