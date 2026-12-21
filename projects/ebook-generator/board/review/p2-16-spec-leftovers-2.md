@@ -3,7 +3,7 @@ id: p2-16-spec-leftovers-2
 title: "SPEC.md: the Medium and Low findings of p2-14 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-14-spec-leftovers]
 repo: knowledge-repo
@@ -13,7 +13,7 @@ branch:
 severity: Medium
 source: review of p2-14-spec-leftovers rounds 1 and 2, 2026-12-22
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -139,3 +139,4 @@ Findings 2 to 9 (Medium and Low) are filed as `p2-17-spec-leftovers-3`, before t
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High): fixed from C6.1. Mediums and Lows are `p2-17`. Next: round 2, fresh reviewer.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix
