@@ -118,7 +118,8 @@ Found on 2026-12-21 by `grep` in the factory and both routers; the card's author
 
 ## Review
 
-- Reviewer agent: `reviewer-spec` (and `reviewer-code` if a script or test changes)
+- Reviewer agent: `reviewer-code`, walking `reviewer-spec`'s Factory document checklist too: a card with a
+  script in it names the reviewer of that part (definition-of-done.md §Which gate applies)
 - Round 1: pending
 - Round 2: pending (must be a **fresh** reviewer)
 
