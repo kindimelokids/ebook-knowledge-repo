@@ -7,8 +7,8 @@
 |---|---|---|---|---|
 | 1 | [board/HANDOFF.md](board/HANDOFF.md) | **Every session, first.** Current state and next action. | — | live |
 | 2 | [board/](board/INDEX.md) | Taking, moving, or counting work. | — | live |
-| 3 | [research/](research/INDEX.md) | You need a fact about the domain. `research/INDEX.md` first. | 1 | written; not yet verified (`p1-07`) |
-| 4 | specs/ | You need to know what v1 does. `specs/SPEC.md`, then `specs/features/`. | 2 | empty |
+| 3 | [research/](research/INDEX.md) | You need a fact about the domain. `research/INDEX.md` first. | 1 | verified; Phase 1 gate passed 2026-12-21 |
+| 4 | [specs/](specs/INDEX.md) | You need to know what v1 does. `specs/SPEC.md`, then `specs/features/`. | 2 | SPEC.md drafted (`p2-01`) |
 | 5 | design/ | You need the UI (`design/app/`) or a book theme (`design/book-themes/`). | 3 | empty |
 | 6 | adr/ | You need to know why something is built this way. | 4 | empty |
 | 7 | architecture/ | Module boundaries, schemas, measured cost model. | 4 | empty |
