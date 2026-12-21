@@ -116,7 +116,33 @@ page may now be added without a tick.
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | specs/SPEC.md:109-110 (F5), 97 (F4), 118 (F6), 177 (F12) vs 131-132 (F7), 83-87 (F3), 158-160 (F10), 270 (R12), 290 (R32) | F3's failure path (3 more attempts, delayed notice, 24 hours, refund of credits or the per-book payment) was written for orders, and R32 covers only orders; F4/F5 route AI rewrites and fixes to it, while F7 says a failed rewrite returns its credits at once. No owner answer covers rewrites or fixes | feature-05 and feature-07 write contradictory criteria; read literally, a failed rewrite refunds the original per-book payment of a delivered book |
+| 2 | Medium | specs/SPEC.md:203 (N4), 84-87 (F3); payments-india C6.1 | "Refunded within 24 hours" vs a refund taking 3-5 working days plus bank time; "refund issued" not said | Phase 7 fails N4, or the email promises money in 24 hours |
+| 3 | Medium | specs/SPEC.md:219 (C7 Source); p2-10 card | C7 still cites payments-india C5.1 (the provider's retry schedule), and p2-10 loads it | feature-09 reintroduces the retry schedule beside R37 |
+| 4 | Medium | specs/SPEC.md:231 | The readability-limit calibration only bounds strictness and 9 measured books cannot cover 36 level-language pairs | Loose limits; free readability check never fails |
+| 5 | Medium | p2-06 card:50 | p2-06 loads only book-design C6.1, not the template research (C3.3, C5, C8, C9) or C7.2 | feature-05 written without the template research or the EPUB rule |
+| 6 | Medium | specs/SPEC.md:218 (C6) | C6 omits R36 (the AI judge adds the page) | Phase 4 designs disclaimer insertion at order time only |
+| 7 | Low | board/HANDOFF.md:61 | Done row omits p2-01-spec and its f1 card | Next session cannot see p2-01 closed on a split |
+
+Notes: the other 14 criteria hold, some with the Mediums above. Not checked: the interview; cleanup.sh and wc (no shell); the KDP and Razorpay pages.
+```
+**Fixes before round 2**
+
+Finding 1 needed the owner: asked 2026-12-22 (2 questions), recorded as R38 and R39.
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: F4, F5, F6 and F12 sent every failure to "F3's failure path", which refunds an order, while F7 returned a rewrite's credits at once | Owner: a rewrite or "check with AI" gets up to 3 more attempts, then its own credits return and the book stays as it was; the book's payment is never touched (R38). A fix gets up to 3 more attempts, a delayed notice at 30 minutes, and ends within 24 hours fixed or with what was paid for the book returned (R39). F4, F5, F6 and F12 now send a failure to "the failure path of what made the version: F3 for an order, F7 for a rewrite, F10 for a fix"; F7 and F10 state their paths; glossary "Attempt" and "Failure path" cover all three | `grep "F3's failure path"` finds only F3's own uses for orders; read F3, F7, F10, R32, R38, R39 together |
+
+Findings 2 to 7 (Medium and Low) are filed as `p2-16-spec-leftovers-2`, before the feature cards.
+
 - Round 2: pending
 
 ## Handoff log
@@ -130,3 +156,4 @@ page may now be added without a tick.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 15 criteria done; `p2-15` filed. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High). Owner asked; fixed (R38, R39). Mediums and Low are `p2-16`. Next: round 2, fresh reviewer.

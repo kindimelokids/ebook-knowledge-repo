@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 status: todo
 modules: []
-depends_on: [p2-01-spec, p2-14-spec-leftovers]
+depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2]
 repo: knowledge-repo
 claimed_by:
 claimed_at:

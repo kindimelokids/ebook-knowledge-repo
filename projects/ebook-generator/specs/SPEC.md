@@ -94,7 +94,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   the AI judge (accuracy, simplicity at the reader level (N6), repetition, fit to the topic, and whether the
   content is medical, legal or financial). A failing part is regenerated before the book is delivered.
 - **Success:** a pass recorded with the book; the user sees that it passed.
-- **Failure modes:** still failing after regeneration → F3's failure path. The AI judge finds medical, legal or
+- **Failure modes:** still failing after regeneration → the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix). The AI judge finds medical, legal or
   financial content in an unticked book → the disclaimer page is added before delivery, within the page count,
   and the user is told why; unless the user confirmed at order time that the book is not, in which case it is
   delivered as it is and the finding is recorded and shown to the admin (R36).
@@ -107,7 +107,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   toward the N to N+2 pages (N3). The four templates are defined in the feature file.
 - **Success:** every page matches its type's template (N5), and the page count is N to N+2 (N3).
 - **Failure modes:** a generated or AI-rewritten version outside N to N+2 pages has parts regenerated (F4), then
-  F3's failure path; a user's edit outside it cannot be saved (F7).
+  the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix); a user's edit outside it cannot be saved (F7).
 
 ### F6 — Make and place the images → `features/feature-06-images.md`
 - **Trigger:** a book being generated or rewritten with AI, or a user uploading or swapping an image.
@@ -115,7 +115,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   reference image (C4). Uploads are restyled to that style unless the user marks one "keep original", which then
   gets only the theme's frame and caption style (R19). The tier sets how many images and at what quality (R6).
 - **Success:** every image is in the place the template gives it, in the book's style or marked "keep original".
-- **Failure modes:** an image that cannot be made is made again (F4), then F3's failure path. An upload the app
+- **Failure modes:** an image that cannot be made is made again (F4), then the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix). An upload the app
   cannot read, or one showing refused content (R16), is refused with the reason, before any charge.
 
 ### F7 — Edit a book → `features/feature-07-editor.md`
@@ -128,8 +128,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** a new version, with its three files, in the library (F8).
 - **Failure modes:** an edit that takes the book outside N to N+2 pages cannot be saved; the editor shows the
   page count while the user edits (R18, R28). Any other failed check is listed as a warning, and the user may
-  fix it or save anyway (R28). A "rewrite with AI" or "check with AI" that fails returns its credits at once and
-  leaves the version unchanged (R12). Too few credits offers a pack or the plan.
+  fix it or save anyway (R28). A "rewrite with AI" or "check with AI" that fails gets up to 3 more attempts; if all fail, its
+  credits return at once and the version stays as it was; the book's own payment is never touched (R38). Too few credits offers a pack or the plan.
 
 ### F8 — Library and downloads → `features/feature-08-library.md`
 - **Trigger:** the user opens "My Library" or downloads a file.
@@ -156,8 +156,9 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Steps:** the book is regenerated or corrected free and validated (F4), as a new version (R12).
 - **Success:** the fixed version is in the library within 30 minutes of the request (R35), and the user is told.
 - **Failure modes:** a request after 7 days is refused with the reason (the admin may still trigger a fix, F11).
-  A book that cannot be fixed gets back what was paid for it: the credits spent, or the per-book payment (R12).
-  A failed order is refunded by F3, not here.
+  A failing fix gets up to 3 more attempts; one not done at 30 minutes is reported to the user as delayed; within
+  24 hours it ends fixed, or the book cannot be fixed and gets back what was paid for it: the credits spent, or
+  the per-book payment (R12, R39). A failed order is refunded by F3, not here.
 
 ### F11 — Admin → `features/feature-11-admin.md`
 - **Trigger:** the owner signs in and opens the admin view.
@@ -174,7 +175,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Steps:** every screen, email and book page renders in the language chosen, one of the nine, Urdu right to
   left (R4, R5).
 - **Success:** no missing or broken characters, and every page passes N5.
-- **Failure modes:** a book page that cannot show its characters fails the validator (F4), then F3's failure path.
+- **Failure modes:** a book page that cannot show its characters fails the validator (F4), then the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix).
 
 ## Feature index
 
@@ -247,7 +248,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | AI judge | F4's independent AI check of a generated or AI-rewritten version; also what the paid "check with AI" runs |
 | Topic check | The check of an order's topic before payment, for refused topics (R16) and medical, legal or financial content (R24) |
 | Check with AI | A paid action: the AI judge on a version the user chooses. It reports and changes nothing; it never adds a disclaimer page (R29) |
-| Attempt | One run of generation for an order; a failed order gets up to 3 more (R32) |
+| Attempt | One run of generation for an order, a rewrite or a fix; a failed one gets up to 3 more (R32, R38, R39) |
 | Fix | A free regeneration or correction of a delivered book, asked for within 7 days |
 
 ## Traceability
@@ -293,3 +294,5 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | R35 Free contents page and chapter 1 within 5 minutes; a fix within 30 minutes of the request | owner 2026-12-22 | yes |
 | R36 The AI judge finds medical, legal or financial content in an unticked book: the disclaimer page is added before delivery and the user told; if the user confirmed at order time it is not, delivered as is, the finding recorded and shown to the admin | owner 2026-12-22 (two answers) | yes |
 | R37 A failed plan renewal pauses the plan until a payment succeeds; pack credits and books untouched | owner 2026-12-22 | yes |
+| R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts, then its credits back; the version and the book's payment untouched | owner 2026-12-22 | yes |
+| R39 A failing fix: up to 3 more attempts, delayed notice at 30 minutes, fixed or refunded within 24 hours | owner 2026-12-22 | yes |
