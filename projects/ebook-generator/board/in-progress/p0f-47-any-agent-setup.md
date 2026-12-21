@@ -3,15 +3,15 @@ id: p0f-47-any-agent-setup
 title: Let any agentic coding tool run the factory, not only Claude Code
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: both
 severity: Medium
 source: the owner, 2026-12-21: "i want the project to work with any agentic model setup"
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-21T09:05:55+0530
+branch: card/p0f-47-any-agent-setup
 created: 2026-12-21
 ---
 
@@ -119,3 +119,4 @@ Found on 2026-12-21 by `grep` in the factory and both routers; the card's author
 
 - 2026-12-21 s-Prashants-MacBook-Pro-2bf63931: filed at the owner's request ("yes file a card to fix it").
   No card waits for this one; Phase 2 can go first or in parallel.
+- 2026-12-21 s-Prashants-MacBook-Pro-312bee73: claimed.
