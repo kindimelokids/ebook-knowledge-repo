@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f1-pending-payment-that-fails
 title: "Feature 9: a pending payment that fails after another payment applied"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -146,3 +146,4 @@ Not verified: I had no shell, so I did not run the git diff against e038e83 or c
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 FAIL (1 High); fixed (AC20 widened, Q14 covers cancel and decline too); released to review for round 2.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 2). round-1 High fixed: AC20 two cases, AC21 to AC20, states row, Q14 widened
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 PASS; its Medium and Low filed as `p2-10-feature-09-payments.f1-pending-payment-that-fails.m1` and `.m2`.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to done/. round 2 PASS
