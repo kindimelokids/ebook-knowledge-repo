@@ -52,19 +52,27 @@ which part of a rewritten version the validator judges.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction's scenario, when the feature file is read, then it says one behaviour:
+- [x] AC1 — Given the reproduction's scenario, when the feature file is read, then it says one behaviour:
       what a rewrite's validator judges (the whole version, or the rewritten part and what AC17 remakes) and
       what happens to a part the user wrote that fails it. It is the owner's choice (spec-interview), or
       "owner-delegated 2026-12-22: recommended option" if the owner's delegation still holds, recorded on this
       card for `p2-15`; AC16, AC18 and AC21 can then all be met at once.
-- [ ] AC2 — The **class** is addressed, not only this instance: say where else an AI step meets text the user
+- [x] AC2 — The **class** is addressed, not only this instance: say where else an AI step meets text the user
       wrote that only the free checks saw (a fix of a user-edited version, F10; a paid image swap, AC28; the
       disclaimer page added by AC20), and what was found.
-- [ ] AC3 — A regression check fails without the fix: a criterion, traced to the answer, whose test passes
+- [x] AC3 — A regression check fails without the fix: a criterion, traced to the answer, whose test passes
       on the reproduction's scenario only under the chosen behaviour.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+### What changed, per criterion
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `specs/features/feature-07-editor.md`: AC18 now says what a rewrite's validator judges (free checks on the whole version, AI judge on the rewritten part and what AC17 remakes); AC21 regenerates only the rewritten part; new AC38 says a part the user wrote is neither judged, regenerated nor changed, and its free-check failure is a warning that does not fail the attempt; AC36 points at AC38. Not a new choice: feature-04's AC2 and D1 ("owner-delegated 2026-12-22: recommended option", made in `p2-05`, on `master` at 158f6ba) already decided it, and this file follows it as Q13 | The reproduction's scenario now has one answer: chapter 3 stays as the user wrote it, the AI judge does not score it, a free readability failure there is a warning, and the chapter 5 rewrite succeeds or fails on chapter 5 and the page count; AC16, AC18, AC21 and AC38 all hold together |
+| AC2 | The class, everywhere an AI step meets text only the free checks saw: (1) a fix of a user-edited version (F10): feature-10's answer 5 and D1 leave untouched parts unjudged and unchanged unless the request names them, the same rule; (2) a paid image swap (AC28): free checks only, no text is judged or regenerated; (3) a disclaimer page added by the AI judge (AC20): it adds a page and changes no user text; if it pushes the book past N+2, AC21 shortens only the rewritten part; (4) a chapter rewrite remakes that chapter's MCQs and checklist even if the user hand-edited them (Q1, Q2): the user asked for that chapter, so it is the rewritten part, not text the app replaces unasked; (5) check with AI: reports only (AC30). No other instance found | Read feature-04 AC2-AC4, feature-10's owner answers (shared notes, p2-11), feature-07 AC17, AC20, AC28, AC30 |
+| AC3 | AC38 is the regression criterion: its test (the reproduction) fails on the round-2 file, where AC21 regenerated "the failing part" of any kind, and passes only under the chosen behaviour | Read AC38 against the round-2 text of AC21 (in the parent's verdict) |
 
 ## Files to load
 
@@ -80,7 +88,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed (AC36 still said "does not pass the validator" without AC38's limit).
 
 ## Review
 
@@ -92,3 +100,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: created by split.sh from p2-08-feature-07-editor round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: claimed; fixed in feature-07 (AC18, AC21, AC36, new AC38, Q13). Next: review.
+  **Owner answers for p2-15:**
+  13. Q13 (delegated, not made here): in a rewrite, only the rewritten part (with what a chapter rewrite remakes)
+     is judged by the AI judge and may be regenerated; a check failing only on another part, the user's own text
+     included, is a warning and does not fail the attempt. "owner-delegated 2026-12-22: recommended option",
+     decided in `p2-05` as feature-04's D1. Options weighed there (p2-05's handoff log, answer 5): (a) a warning,
+     recommended; (b) regenerate that part too; (c) the rewrite fails. Why (a), as p2-05 gives it: (b) replaces
+     the user's own text, which F7 forbids; (c) blocks every later rewrite of a book saved with a warning (R28
+     allows that). feature-07 follows it; no new choice was made on this card.
+  **Needs for p2-15 (not edited here):** SPEC N6's "on every generated or AI-rewritten version" reads as every
+  chapter of a rewritten version; for a rewrite it should be the rewritten part (feature-04 AC2, D1). SPEC F7's
+  "validated as in F4" likewise. No other feature file needs a change: feature-04 AC2 and feature-10's D1 agree.
+  feature-04's D2 (disclaimer wording in force when the book was ordered) also answers card
+  `p2-08-feature-07-editor.m6-disclaimer-wording-version`; feature-07's AC15 should then say so.

@@ -16,7 +16,7 @@ created: 2026-12-22
    - [A. Open, draft, save](#a-open-draft-save) AC1–AC6
    - [B. What the user may edit](#b-what-the-user-may-edit) AC7–AC10
    - [C. Checks after a user's own edit](#c-checks-after-a-users-own-edit) AC11–AC15
-   - [D. Rewrite with AI](#d-rewrite-with-ai) AC16–AC22
+   - [D. Rewrite with AI](#d-rewrite-with-ai) AC16–AC22, AC38
    - [E. Swap an image](#e-swap-an-image) AC23–AC28
    - [F. Check with AI](#f-check-with-ai) AC29–AC32
    - [G. Every paid AI action: cost, time, failure, notice](#g-every-paid-ai-action-cost-time-failure-notice) AC33–AC37
@@ -96,9 +96,10 @@ version.
 - **AC17** — Given a chapter rewrite of a book whose order included MCQs or the checklist, when it succeeds, then
   that chapter's MCQs and checklist in the new version are remade to match the new chapter text, at no extra
   cost; that chapter's tips, worksheet and QnA are as in V.
-- **AC18** — Given a rewrite that succeeds, then its version has passed the full validator, the free checks and
-  the AI judge (F4), is laid out in its type's template (F5), and appears in My Library as a new version with its
-  three files, made from V; the user sees that it passed.
+- **AC18** — Given a rewrite that succeeds, then its version has passed the validator as feature-04 AC2 says: the
+  free checks on the whole version, and the AI judge on the rewritten part (with the MCQs and checklist AC17
+  remakes), its repetition judged against the rest of the book; it is laid out in its type's template (F5) and
+  appears in My Library as a new version with its three files, made from V; the user sees that it passed.
 - **AC19** — Given a rewrite running on V, when the user meanwhile edits and saves V or another version, then
   that save succeeds as in AC2, and the rewrite still ends as its own new version made from V, without the edits
   saved meanwhile; every version stays in My Library.
@@ -106,10 +107,16 @@ version.
   rewritten version, then the disclaimer page is added, within N to N+2 pages, and the user is told why; but if
   the user confirmed at order time that the book is not, the version is delivered as it is and the finding is
   recorded and shown to the admin.
-- **AC21** — Given a rewritten version that is outside N to N+2 pages or fails a check, then the failing part is
-  regenerated up to 2 times within the attempt; if it still fails, the attempt has failed (AC36).
+- **AC21** — Given a rewritten version whose rewritten part (with what AC17 remakes) fails a check, or that is
+  outside N to N+2 pages, when the attempt continues, then only the rewritten part is regenerated, lengthened
+  or shortened, up to 2 times within the attempt; if it still fails, the attempt has failed (AC36).
 - **AC22** — Given a rewrite that succeeds, then the user's balance is lower by the cost shown (AC33) and by
   nothing else; the book's own payment is not touched.
+- **AC38** — Given V with a part the user wrote that fails a free check (saved past a warning, AC13) or that the
+  AI judge would score low, when the user rewrites a different part with AI, then that part is not judged by
+  the AI judge, not regenerated and not changed; a free check that fails only on it is shown to the user as a
+  warning, as after their own edit, and does not fail the attempt; the rewrite succeeds or fails on its own
+  part and the page count alone.
 
 ### E. Swap an image
 
@@ -151,7 +158,7 @@ version.
 - **AC35** — Given a paid AI action that succeeds on its first attempt, then it ends within 5 minutes of the user's
   confirmation; given one not ended at 5 minutes, then the user sees that it is taking longer.
 - **AC36** — Error path: Given an attempt that fails (it cannot finish; or, for a rewrite, its version does not
-  pass the validator after AC21), then up to 3 more attempts are made. When they are used up, or at 30 minutes
+  pass the validator after AC21, as AC38 limits it), then up to 3 more attempts are made. When they are used up, or at 30 minutes
   from confirmation if that is sooner: the action's credits return to the balance at once, and returned plan
   allowance credits never expire; no new version is made, then or later; the version it started from is
   unchanged; and the book's own payment is not touched.
@@ -211,7 +218,8 @@ round-1 fix: its price is the owner's answer Q3, and where the swap goes is Q12.
 Q1-Q11 were asked of the owner on 2026-12-22 through the spec interview, and the owner picked each answer;
 where the label alone is short, the option's own words are quoted. Q12 is "owner-delegated 2026-12-22:
 recommended option": the owner told the coordinating session to take the recommended option, and reviews it
-at the Phase 2 sign-off. None is open.
+at the Phase 2 sign-off. Q13 was not asked here: `p2-05` settled it for feature-04 the same way (its D1), and
+this file follows it. None is open.
 
 | # | Question | Blocks | Asked of the owner on | Answer |
 |---|---|---|---|---|
@@ -227,6 +235,7 @@ at the Phase 2 sign-off. None is open.
 | Q10 | May the user swap the front cover's image? | AC7, AC23 | 2026-12-22 | Yes, like any image; the cover layout stays |
 | Q11 | Is a check with AI's report kept? | AC31 | 2026-12-22 | Kept with the version it checked |
 | Q12 | Does a free "keep original" swap join the user's unsaved edits, or become its own version at once? | AC23 | 2026-12-22 (delegated) | owner-delegated 2026-12-22: recommended option: it joins the unsaved edits and is saved with them |
+| Q13 | In a rewrite, are parts that were not rewritten (the user's own text included) judged, and may they be regenerated? | AC18, AC21, AC38 | not asked here: settled by feature-04 D1 | owner-delegated 2026-12-22: recommended option, decided in `p2-05` (feature-04 AC2, D1): only the rewritten part is judged and regenerated; a check failing only elsewhere is a warning |
 
 ## Traceability
 
@@ -249,10 +258,10 @@ at the Phase 2 sign-off. None is open.
 | AC15 | N7, N3, R13; S6 |
 | AC16 | R47; C5; SPEC glossary "Rewrite with AI" |
 | AC17 | owner 2026-12-22 (Q1); card AC5 (`p2-19` round 1, finding 5) |
-| AC18 | SPEC F7 steps and success; F4 trigger; F5; R10 |
+| AC18 | SPEC F7 steps and success; F4 trigger; F5; R10; feature-04 AC2 and D1 (owner-delegated 2026-12-22, Q13) |
 | AC19 | owner 2026-12-22 (Q4) |
 | AC20 | R36; F4 failure modes; N7 |
-| AC21 | R49; F4; F5 failure modes |
+| AC21 | R49, R47; F4; F5 failure modes; feature-04 AC2, AC19 and D1 (owner-delegated 2026-12-22, Q13) |
 | AC22 | R38 (the book's payment untouched); S3 |
 | AC23 | R19; C4; owner 2026-12-22 (Q3: "'keep original' for free"; Q10); owner-delegated 2026-12-22 (Q12) |
 | AC24 | owner 2026-12-22 (Q3, Q9); C4 |
@@ -269,3 +278,4 @@ at the Phase 2 sign-off. None is open.
 | AC35 | R42; N2; owner 2026-12-22 (Q5, for image swaps) |
 | AC36 | R38, R42, R44; N4; SPEC F7 failure modes; owner 2026-12-22 (Q5, for image swaps) |
 | AC37 | owner 2026-12-22 (Q8); R5; R17 (the same notice for a finished book) |
+| AC38 | feature-04 AC2 and D1 (owner-delegated 2026-12-22, Q13); SPEC F7 ("the app never replaces the user's text"); R28, R47 |
