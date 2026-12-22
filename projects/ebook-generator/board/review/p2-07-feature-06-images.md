@@ -33,8 +33,9 @@ test-writer can write failing tests from it without asking anyone.
 
 ## Acceptance criteria
 
-- [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
-      mode of F6 in SPEC.md, and every requirement (R-id) and NFR that F6 names.
+- [ ] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
+      mode of F6 in SPEC.md, and every requirement (R-id) and NFR that F6 names. → carried by
+      `p2-07-feature-06-images.f1-model-across-versions` (C4's one model per book across versions; round 2 finding 1).
 - [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
 - [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
@@ -164,3 +165,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: fix card `.f1-model-across-versions` filled in (finding verbatim, reproduction, ACs); round-2 Medium/Low filed as `.m8`–`.m10`; AC1 unticked, carried by `.f1`.
