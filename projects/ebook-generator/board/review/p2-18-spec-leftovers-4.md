@@ -81,7 +81,26 @@ Owner asked 2026-12-22 (2 questions): R41 and R43 in `specs/TRACEABILITY.md`.
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Medium | specs/SPEC.md:86 (F3), 147-148 (F9, R22), 164-165 (F10) | Returned credits that came from a plan's allowance after it has reset | F3 keeps them, F9 drops them |
+| 2 | Medium | specs/SPEC.md:71-72 (F2), R15 | Whether the paid book keeps the free preview; how many free previews | Different chapter 1, or unlimited free AI spend |
+| 3 | Medium | specs/SPEC.md:68 (F2) | "How much did you learn" check defined nowhere | F2 and F5 define it differently |
+| 4 | Medium | specs/SPEC.md:124-125 (F7), 157-160 (F10), R41 | What one "rewrite with AI" acts on | A whole-book rewrite opens a whole-book fix window |
+| 5 | Medium | specs/SPEC.md:60-62 (F1), 153-154 (F9), R14 | Account deletion with an active plan or running order, fix or refund | The mandate keeps charging; a refund has no account |
+| 6 | Low | specs/SPEC.md:95, 97 (F4) vs 83-84 (F3) | Part regenerations per attempt, and whether they count as retries | Refund after 3 part regenerations, or unlimited regeneration |
+| 7 | Low | specs/SPEC.md:132 (F7) vs glossary 257 | F7's "fails" omits a version that did not pass the validator | A failing rewrite is delivered |
+| 8 | Low | specs/SPEC.md:238, R43 | No rule when fewer than 5 at-level chapters score 4 or more | Limits rest on hard samples alone |
+| 9 | Low | specs/SPEC.md:165-166 (F10), R41 | Whether a rewrite whose own window has ended counts in "every rewrite the fix covered" | One or both rewrites' credits returned |
+
+Notes: AC1-AC6 hold; no requirement credited to the owner reads as the author's; 263 and 58 lines, INDEX, no TBD. No gap is Critical or High; findings 1 and 5 cross parallel feature cards (F3/F9/F10, F1/F9) and are best settled once before them.
+Not checked: the interview; a diff; cleanup.sh.
+```
 - Round 2: pending
 
 ## Handoff log
@@ -91,3 +110,4 @@ Owner asked 2026-12-22 (2 questions): R41 and R43 in `specs/TRACEABILITY.md`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 6 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 PASS. The nine Medium and Low findings are `p2-19`. Closing.
