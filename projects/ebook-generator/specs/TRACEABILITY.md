@@ -9,7 +9,7 @@
 
 ## Requirements
 
-"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card, `p2-14`, `p2-16` and `p2-17`.
+"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card, `p2-14`, `p2-16`, `p2-17` and `p2-18`.
 
 | Requirement | Source | Verified? |
 |---|---|---|
@@ -50,9 +50,9 @@
 | R35 Free contents page and chapter 1 within 5 minutes; a fix within 30 minutes of the request | owner 2026-12-22 | yes |
 | R36 The AI judge finds medical, legal or financial content in an unticked book: the disclaimer page is added before delivery and the user told; if the user confirmed at order time it is not, delivered as is, the finding recorded and shown to the admin | owner 2026-12-22 (two answers) | yes |
 | R37 A failed plan renewal pauses the plan until a payment succeeds; pack credits and books untouched | owner 2026-12-22 | yes |
-| R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts, then its credits back; the version and the book's payment untouched | owner 2026-12-22 | yes |
+| R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts; its credits back when they are used up, and at the latest at 30 minutes (R42); the version and the book's payment untouched | owner 2026-12-22 (two answers) | yes |
 | R39 A failing fix: up to 3 more attempts, delayed notice at 30 minutes, fixed or refunded within 24 hours | owner 2026-12-22 | yes |
 | R40 A refund is issued at once when an order or fix finally fails, so always within N4's 24 hours; the user is told how long their bank may take to show it, as the chosen provider publishes it (for Razorpay, up to 12 working days: 3-5 at Razorpay, then 5-7 at the bank; confirmed per provider in Phase 4); credits return at once | owner 2026-12-22 (issued, and the bank time told); `payments-india` C6.1 (Razorpay's days) | yes |
-| R41 Within the book's 7 days a fix covers the whole book and an unfixable book returns its price; after them, a part rewritten with AI has its own 7-day window, covering only that part, and a failed fix of it returns that rewrite's credits | owner 2026-12-22 (two answers) | yes |
+| R41 Within the book's 7 days a fix covers the whole book and an unfixable book returns its price; after them, a part rewritten with AI has its own 7-day window, covering only that part, and a failed fix returns the credits of every rewrite it covered | owner 2026-12-22 (three answers) | yes |
 | R42 A rewrite or check with AI: done within 5 minutes, "taking longer" after 5, credits back if not done by 30 | owner 2026-12-22 | yes |
-| R43 The free readability limits are set from 5 sample chapters per reader level and language written for that level and 5 written for the next level up (for expert, 5 written over-dense on purpose): 90% of chapters scored 4+ pass, 90% scored 2 or less fail | owner 2026-12-22 (three answers); KICKOFF §3 Content validator | yes |
+| R43 The free readability limits are set from 5 sample chapters per reader level and language written for that level and 5 written for the next level up (for expert, 5 written over-dense on purpose); where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do: 90% of chapters scored 4+ pass, 90% scored 2 or less fail | owner 2026-12-22 (four answers); KICKOFF §3 Content validator | yes |

@@ -32,16 +32,16 @@ Close the Medium and Low findings of `p2-17`'s round 1 before any feature card i
 
 ## Acceptance criteria
 
-- [ ] AC1 (2) — R43 says what Phase 4 does when too few of a pair's harder chapters score 2 or less (ask the
+- [x] AC1 (2) — R43 says what Phase 4 does when too few of a pair's harder chapters score 2 or less (ask the
       owner if it is a choice), so no pair's fail bound is empty.
-- [ ] AC2 (3) — F11 and N4 say the admin view lists orders and fixes older than 30 minutes that have not yet
+- [x] AC2 (3) — F11 and N4 say the admin view lists orders and fixes older than 30 minutes that have not yet
       ended.
-- [ ] AC3 (4) — F7 and R38 agree on when a failed rewrite's or check's credits return: when its attempts are
+- [x] AC3 (4) — F7 and R38 agree on when a failed rewrite's or check's credits return: when its attempts are
       used up, and at the latest at 30 minutes.
-- [ ] AC4 (5) — F10 and R41 say what a failed fix returns when the part fixed was changed by more than one
+- [x] AC4 (5) — F10 and R41 say what a failed fix returns when the part fixed was changed by more than one
       rewrite in its window (ask the owner if it is a choice).
-- [ ] AC5 (p2-17 round 2: 1) — `factory/agents/reviewer-spec.md` loads `specs/TRACEABILITY.md` when it exists.
-- [ ] AC6 (p2-17 round 2: 2) — HANDOFF's decisions point to `specs/TRACEABILITY.md` for R19 and R24.
+- [x] AC5 (p2-17 round 2: 1) — `factory/agents/reviewer-spec.md` loads `specs/TRACEABILITY.md` when it exists.
+- [x] AC6 (p2-17 round 2: 2) — HANDOFF's decisions point to `specs/TRACEABILITY.md` for R19 and R24.
 
 ## Files to load
 
@@ -57,12 +57,26 @@ Close the Medium and Low findings of `p2-17`'s round 1 before any feature card i
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+Owner asked 2026-12-22 (2 questions): R41 and R43 in `specs/TRACEABILITY.md`.
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Owner: where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do (Left to Phase 4, R43) | Read the row and R43 |
+| 2 | F11 and N4: orders and fixes "not yet ended after 30 minutes" | `grep 'older than 30'` finds nothing |
+| 3 | F7 and R38: credits return when the attempts are used up, at the latest at 30 minutes | Read F7, R38, R42 |
+| 4 | Owner: a failed fix returns the credits of every rewrite it covered (F10, R41) | Read F10, R41 |
+| 5 | `reviewer-spec.md` loads `specs/TRACEABILITY.md` when it exists | Read "What you load" |
+| 6 | HANDOFF's decisions point to `specs/TRACEABILITY.md` for R19 and R24 | Read the two rows |
+
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -73,3 +87,4 @@ Close the Medium and Low findings of `p2-17`'s round 1 before any feature card i
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-17` (1 Medium, 3 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 and AC6 added from round 2 of `p2-17` (2 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 6 criteria done. Next: review by `reviewer-spec`.

@@ -35,6 +35,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | Path | Why |
 |---|---|
 | `specs/SPEC.md` and/or the feature file | the output |
+| `specs/TRACEABILITY.md`, when it exists | every requirement's source, if the table lives outside SPEC.md |
 | the card | acceptance criteria for the spec work itself |
 | `research/verification-*.md` | which claims were safe to cite |
 | `KICKOFF.md` §3, §6, and every accepted ADR | locked decisions the spec must respect |
