@@ -3,13 +3,13 @@ id: p2-15-spec-index
 title: "SPEC.md feature index, specs/INDEX.md and owner answers from the feature files"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-02-feature-01-accounts, p2-03-feature-02-order, p2-04-feature-03-generation, p2-05-feature-04-validator, p2-06-feature-05-book-types, p2-07-feature-06-images, p2-08-feature-07-editor, p2-09-feature-08-library, p2-10-feature-09-payments, p2-11-feature-10-fixes-refunds, p2-12-feature-11-admin, p2-13-feature-12-languages]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T01:14:04+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -65,3 +65,4 @@ feature cards never edit the same file.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-14` (round 1 finding 13 of `p2-01`).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
