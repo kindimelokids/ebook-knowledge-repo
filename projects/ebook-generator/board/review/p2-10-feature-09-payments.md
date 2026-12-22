@@ -120,7 +120,23 @@ Findings 2 and 4 have one real answer each, stated as assumptions A11 and A12.
 
 Findings 5 to 12 (Medium, Low) are filed as cards `p2-10-feature-09-payments.m1` to `.m8` in `board/todo/`.
 
-- Round 2: pending
+- Round 2: 2026-12-22, a fresh independent `reviewer-spec` agent, on a pinned copy at e038e83
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | feature-09-payments.md:120-125 (with :116-119) | New defect from the round-1 fix for finding 1. AC21 lets the user pay again while a payment is pending, yet still says, with no exception, that when the pending payment "finally fails, AC20 applies and the user is told the same way": no order accepted, nothing added, "did not go through", try again. AC21:124-125 and AC22 say the first payment confirmed applies; when that is the other payment, the criteria contradict each other | A UPI payment is pending; the user pays by card, confirmed, order accepted; the UPI payment then fails. AC21 → AC20 says no order is accepted and tells the user to try again; a user who follows it pays a third time and is refunded under AC22 |
+| 2 | High | feature-09-payments.md:123-125, :126-131, :81-84 (glossary :38) | New defect from fixes 1 and 3 together. A user may pay again for a pending plan month "with the same or another method"; AC10 registers a mandate for each subscription payment; AC22 refunds the payment confirmed second but says nothing of its mandate. The glossary says every plan has one mandate; AC14 debits "under the registered mandate"; AC17 cancels only "its mandate" | Subscribe by UPI (mandate, pending), then by card (second mandate, confirmed first); the UPI payment confirms and is refunded, its mandate still registered. At renewal no one can tell which mandate is debited; after a cancel (Q2) or deletion (R48) one mandate is still live |
+| 3 | Medium | feature-09-payments.md:140-143 with :137-139 | AC25 registers a new method when a paused plan is paid, without saying the old mandate is replaced or that AC24's remaining retries stop | Paused day 0, paid with a new card day 1; the day-2 retry runs under the old mandate and, a different plan month under A11, is not refunded |
+| 4 | Medium | feature-09-payments.md:241 | AC10's trace cites C4.6 as a source, though C4.6 (a vendor: the rules apply only to domestic cards) argues against AC10's all-methods rule; the real sources are delegated Q13 and C4.1 | A Phase 4 reader follows the trace and drops extra authentication for foreign cards |
+| 5 | Low | feature-09-payments.md:93 | AC14's Given is "an active plan", but the retries it covers (AC24) run on a paused plan | A test for the notice before a retry has no matching Given |
+
+Notes: Round-1 findings 2, 3 and 4 are fixed; finding 1's fix is in place but adds findings 1 and 2 above.
+Passed: card AC1–AC4; F9 steps, success, both failure modes, R7, R8, R22, R37, R44, C7; no TBD; no provider named; C4.2 and C8.1 PARTIAL, C4.6 as a vendor's; no contradiction with KICKOFF §3/§6 or TRACEABILITY.
+Not re-raised: round-1 findings 5–12 (cards m1–m8). Not verified: whether a provider can mandate foreign methods (Phase 4); p2-12's file.
+```
 
 ## Handoff log
 
