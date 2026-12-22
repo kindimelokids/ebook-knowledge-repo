@@ -104,7 +104,17 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 
   Notes: Read the file in full (226 lines, INDEX first, no TBD, no implementation), card AC1-AC6, SPEC F1, F3, F4, F7-F11, N2-N7, glossary, TRACEABILITY, KICKOFF §3/§6, the template, competitors C3.2 and payments-india C6.1 (both CONFIRMED). Every step, success and failure mode of F10 and R12, R35, R39, R40, R41, R50, N2, N4 has a criterion; 9 error paths. O1-O12 used as recorded; differences from SPEC are O1/O2 answers on the card for p2-15. Card AC5 settled; AC6 settled for "at the request" (AC26), finding 2 leaves its "closed at the request" half untestable.
   ```
-- Round 2: pending
+- Round 2: FAIL (reviewer-spec, fresh, pinned copy at 566d6f9, 2026-12-22)
+  ```
+  VERDICT: FAIL
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | High | feature-10-fixes-refunds.md:71-75 (AC13) against :76-80 (AC33), :191 (D1), :66-68 (AC11) | Round 1's finding 1 only partly fixed: AC13 still applies "the required sections" (a free check) to the whole version; F7 lets a user save an edit failing any free check but page count, with a warning. A protected part can still fail a whole-book check the fix may not repair; D1 says untouched parts' failures are warnings, contradicting AC13 here; AC33 covers only readability | A user empties chapter 3's worksheet (saved with a warning), asks for a fix naming chapter 5; every attempt fails required sections on chapter 3; AC20 refunds the full price, repeatable. Under D1/AC33 the same input passes with a warning: no single expected outcome |
+  | 2 | Medium | feature-10-fixes-refunds.md:71-75 (AC13) | F4's free check "counts" is in neither of AC13's lists | An untouched part failing a count check during a fix of another part has no expected outcome |
+
+  Notes: Read the whole file (242 lines, INDEX first, no TBD, no implementation), card AC1-AC6, round-1 verdict and fix table, SPEC F1, F3, F4, F7-F11, N2-N7, glossary, TRACEABILITY R9-R50, KICKOFF §3/§6, template, C3.2 and C6.1 (CONFIRMED). Round 1 finding 2 fixed; card AC6 settled (O2) with AC25/AC26; AC5 settled by O1. Every step, success, failure of F10 and R12, R35, R39, R40, R41, R50, N2, N4 covered; 11 error paths; A1-A6 labelled the author's, D1 kept apart as delegated. Did not read feature-07: if it forbids saving an edit that drops a required section, finding 1 drops to Medium. Findings 3-5 filed as .m1-.m3, not re-raised.
+  ```
 
 ## Handoff log
 
