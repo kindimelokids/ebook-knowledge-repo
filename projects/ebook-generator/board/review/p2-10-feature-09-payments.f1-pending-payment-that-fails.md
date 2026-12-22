@@ -92,7 +92,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 No other feature file needs a change: none on `master` speaks of pending or repeated payments.
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-10-feature-09-payments`
+- Round 1: 2026-12-22, a fresh independent `reviewer-spec` agent, on a pinned copy at a90311e (an earlier reviewer stopped at the usage limit with no verdict)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-09-payments.md:116-119 (with :125-129; card AC2, card :89) | The class is fixed only where AC21 sends a failure to AC20. AC20 still applies to "any pay screen" with no exception: when the payment fails or the user cancels it, "no order is accepted", the user is told it "did not go through" and "may try again from the same order". The new branch in AC21 covers only "a pending payment [that] finally fails". It does not cover a payment the user **cancels**, or a pay-screen attempt that fails after another payment for the same purchase was confirmed during it. Card AC2 names AC20 as a criterion to read for this case. The card's review row 2 reports nothing found for AC20. | A UPI payment for an order is pending. The user opens the pay screen again and starts a card payment (AC21 allows this). During the card's extra-authentication step the UPI payment is confirmed, so the order is accepted and generation starts. The user then cancels the card step, or the card is declined. AC20 alone governs a cancel: "no order is accepted", the payment "did not go through", "try again from the same order". That contradicts AC21/AC22, under which the order stands. AC21's new text says there is "no offer to pay again". A user who follows AC20's message pays a third time and is refunded under AC22 only after the bank's refund time. If the card is declined, it is pending by the glossary (:40), so AC20 ("may try again") and AC21 ("no offer to pay again") both apply to the same event, and tests written from each disagree. |
+
+Notes: I read the AC21 rewrite (:120-129), AC5/AC7/AC22 ("first confirmed", "later adds nothing"), Q14 (:231), its trace (:257) and the Q14 record on the card. The finding's exact case, where a pending UPI payment fails after the card payment was confirmed, is now resolved within AC21. AC3's regression holds against the old AC21 wording.
+Smaller point (Medium, no Critical/High failure on its own): the States table (:184) still lists every failed or cancelled payment with "try again", and there is no row for "extra payment failed, purchase already paid".
+Not raised (other cards cover them): the paused-plan retry overlap (.m9) and the second mandate (.f2).
+Not verified: the git diff against e038e83, because no shell was available. I worked from the current file and the card's change table.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
