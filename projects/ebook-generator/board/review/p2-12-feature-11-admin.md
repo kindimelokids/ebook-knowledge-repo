@@ -3,7 +3,7 @@ id: p2-12-feature-11-admin
 title: "Feature file 11: Run the app from the admin view"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-6c0b6972
 claimed_at: 2026-12-22T10:39:03+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-12-feature-11-admin — Feature file 11: Run the app from the admin view
@@ -98,3 +100,4 @@ All owner 2026-12-22, asked by this card; SPEC.md F11 and TRACEABILITY.md (R23 o
 9. A book's cost in the admin view is every AI, image and rendering cost tied to it (preview, attempts, fixes, rewrites, checks), per item and totalled, next to what the user paid (AC16).
 10. A per-book payment the provider can no longer refund is returned as credits (what the book would cost in credits that day), the user told why (AC24).
 11. The admin may open any version of any user's book and download its files, read-only (AC14).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 1). AC1: F11 steps, success, failure, R-ids and NFRs covered by AC1-AC32; AC2: G/W/T, 9 error paths; AC3: every AC traced, 11 owner answers, no TBD; AC4: no implementation, SPEC untouched, answers listed for p2-15
