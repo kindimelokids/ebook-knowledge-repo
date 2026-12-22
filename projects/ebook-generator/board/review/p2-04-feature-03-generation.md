@@ -3,7 +3,7 @@ id: p2-04-feature-03-generation
 title: "Feature file 03: Generate a book with progress, or return the credits"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-4a0dce5d
 claimed_at: 2026-12-22T10:36:48+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -135,3 +135,4 @@ The only High is finding 1. Findings 2-9 are Medium or Low and go to new cards u
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 1). AC1 F3 steps/success/failures + R/N ids in AC1-AC19; AC2 G/W/T, 8 error paths; AC3 every AC traced, 8 owner answers, no TBD; AC4 no impl, only feature file + card changed; AC5 R44 applied (A2, AC14), noted for p2-15
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to in-progress/. round 1 FAIL: fix finding 1 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 1 FAIL; finding 1 fixed (AC12, and the same defect in AC15); findings 2–9 filed as `.m1`–`.m8`; to review for round 2.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 2). round 1 finding 1 fixed: AC12 excludes ended orders; AC15 fires once
