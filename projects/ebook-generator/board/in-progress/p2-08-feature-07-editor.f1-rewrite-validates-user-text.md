@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text
 title: "Fix surviving finding — a rewrite's validator and the user's own text"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -134,3 +134,4 @@ Not checked: git history and commit 158f6ba, and KICKOFF §3 beyond what the fea
   feature-04's D2 (disclaimer wording in force when the book was ordered) also answers card
   `p2-08-feature-07-editor.m6-disclaimer-wording-version`; feature-07's AC15 should then say so.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 AC18/AC21/AC38 follow feature-04 D1; AC2 class walked (F10, swap, disclaimer, AC17, check); AC3 AC38 regression criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to in-progress/. round 1 FAIL: fix finding 1 (High)
