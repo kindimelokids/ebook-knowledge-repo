@@ -32,19 +32,19 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 
 ## Acceptance criteria
 
-- [ ] AC1 (2; partly done by `p2-16`'s fix: grade the current R40) — R40 agrees with F3 and N4 on when a refund is issued (at once when an order or fix finally
+- [x] AC1 (2; partly done by `p2-16`'s fix: grade the current R40) — R40 agrees with F3 and N4 on when a refund is issued (at once when an order or fix finally
       fails, and always within 24 hours of the order or fix request).
-- [ ] AC2 (3) — N2's rewrite and check target is for a first attempt; N4's 5-minute notice covers checks too;
+- [x] AC2 (3) — N2's rewrite and check target is for a first attempt; N4's 5-minute notice covers checks too;
       N4's forced failures include a check with AI.
-- [ ] AC3 (4) — F11's admin view lists overdue fixes as well as orders, as N4's verification needs.
-- [ ] AC4 (5) — R43 says where chapters scored 2 or less come from (for example, written on purpose for a
+- [x] AC3 (4) — F11's admin view lists overdue fixes as well as orders, as N4's verification needs.
+- [x] AC4 (5) — R43 says where chapters scored 2 or less come from (for example, written on purpose for a
       harder level), so the "90% fail" bound cannot be empty (ask the owner if it is a choice).
-- [ ] AC5 (6) — F10 says what a failed fix returns when the book's and a rewrite's windows overlap, and what a
+- [x] AC5 (6) — F10 says what a failed fix returns when the book's and a rewrite's windows overlap, and what a
       fix through a rewrite's window may regenerate; the glossary's "Fix" agrees (ask).
-- [ ] AC6 (8) — `factory/agents/spec-writer.md`, `factory/skills/spec-interview/SKILL.md` and
+- [x] AC6 (8) — `factory/agents/spec-writer.md`, `factory/skills/spec-interview/SKILL.md` and
       `factory/templates/spec.md` allow the traceability table in its own file, as `specs/TRACEABILITY.md` is.
-- [ ] AC7 (9) — HANDOFF's Phase 2 gate cell matches the board.
-- [ ] AC8 (p2-16 round 2: 1) — The refund-time message does not promise one provider's figure: it tells the
+- [x] AC7 (9) — HANDOFF's Phase 2 gate cell matches the board.
+- [x] AC8 (p2-16 round 2: 1) — The refund-time message does not promise one provider's figure: it tells the
       user the time the chosen provider publishes, with Razorpay's (C6.1) as the researched case, and Phase 4
       confirms it for each provider chosen.
 
@@ -62,12 +62,31 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+Owner asked 2026-12-22 (2 questions): R41 and R43 in `specs/TRACEABILITY.md`.
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | R40 and F3: a refund is issued at once when an order or fix finally fails, so within N4's 24 hours | Read F3, N4, R40 |
+| 2 | N2: a rewrite or check that passes on its first attempt within 5 minutes; N4: the 5-minute notice covers checks; forced failures include a check | Read N2, N4 |
+| 3 | F11 lists orders and fixes older than 30 minutes | Read F11 |
+| 4 | R43 and Left to Phase 4: 5 chapters per pair written for the next level up supply the chapters scored 2 or less; expert, with none above, by the pass rule only | Read R43 and the row |
+| 5 | F10's Steps and failure modes, R41 and the glossary's "Fix": within the book's 7 days a fix covers the whole book and an unfixable one returns its price; after them only a rewritten part, returning that rewrite's credits | Read F10, R41, glossary |
+| 6 | `spec-writer.md`, the `spec-interview` skill and `templates/spec.md` allow the table in `specs/TRACEABILITY.md` | Read the three |
+| 7 | HANDOFF's Phase 2 gate cell matches the board | Read HANDOFF |
+| 8 | F3 tells the user the bank time "as the payment provider publishes it"; R40 gives Razorpay's 12 working days as the researched case; Left to Phase 4 has each provider's refund time | Read F3, R40, Left to Phase 4 |
+
+Pre-flight fix: the decision that expert's limits are bounded by the pass rule only (there is no harder level
+to write up to) is stated in R43 rather than left implicit.
+
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -78,3 +97,4 @@ Close the Medium and Low findings of `p2-16`'s round 1 before any feature card i
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-16` (findings 2 to 6, 8, 9; finding 7 was fixed with 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC8 added from round 2 of `p2-16`; AC1 noted as partly done.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 8 criteria done. Next: review by `reviewer-spec`.

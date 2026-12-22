@@ -9,7 +9,7 @@
 
 ## Requirements
 
-"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card, `p2-14` and `p2-16`.
+"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card, `p2-14`, `p2-16` and `p2-17`.
 
 | Requirement | Source | Verified? |
 |---|---|---|
@@ -52,7 +52,7 @@
 | R37 A failed plan renewal pauses the plan until a payment succeeds; pack credits and books untouched | owner 2026-12-22 | yes |
 | R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts, then its credits back; the version and the book's payment untouched | owner 2026-12-22 | yes |
 | R39 A failing fix: up to 3 more attempts, delayed notice at 30 minutes, fixed or refunded within 24 hours | owner 2026-12-22 | yes |
-| R40 A refund is issued, not received, within N4's 24 hours; the user is told their bank may take up to 12 working days to show it (3-5 at the provider, then 5-7 at the bank); credits return at once | owner 2026-12-22 (issued, and the bank time told); `payments-india` C6.1 (the days) | yes |
-| R41 A part rewritten with AI has its own 7-day fix window; a failed fix of it returns that rewrite's credits, not the book's price | owner 2026-12-22 | yes |
+| R40 A refund is issued at once when an order or fix finally fails, so always within N4's 24 hours; the user is told how long their bank may take to show it, as the chosen provider publishes it (for Razorpay, up to 12 working days: 3-5 at Razorpay, then 5-7 at the bank; confirmed per provider in Phase 4); credits return at once | owner 2026-12-22 (issued, and the bank time told); `payments-india` C6.1 (Razorpay's days) | yes |
+| R41 Within the book's 7 days a fix covers the whole book and an unfixable book returns its price; after them, a part rewritten with AI has its own 7-day window, covering only that part, and a failed fix of it returns that rewrite's credits | owner 2026-12-22 (two answers) | yes |
 | R42 A rewrite or check with AI: done within 5 minutes, "taking longer" after 5, credits back if not done by 30 | owner 2026-12-22 | yes |
-| R43 The free readability limits are set from 5 sample chapters per reader level and language: 90% of chapters scored 4+ pass, 90% scored 2 or less fail | owner 2026-12-22; KICKOFF §3 Content validator | yes |
+| R43 The free readability limits are set from 5 sample chapters per reader level and language written for that level and 5 written for the next level up: 90% of chapters scored 4+ pass, 90% scored 2 or less fail; expert, with no level above, by the pass rule only | owner 2026-12-22 (two answers); KICKOFF §3 Content validator | yes |

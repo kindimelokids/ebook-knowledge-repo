@@ -43,11 +43,13 @@ what v1 does — with no guesses and no TBDs.
 5. Write the SPEC and feature files. Every NFR gets a number and a verification
    method. Every feature gets at least one error-path acceptance criterion.
 6. Fill the traceability table: every requirement → research claim id or
-   `amit <date>`.
+   `amit <date>`. It may live in its own `specs/TRACEABILITY.md` (with its own INDEX) when SPEC.md would pass
+   300 lines; SPEC.md's Traceability section then links it, and new requirements go there.
 
 ## Output
 
-- `specs/SPEC.md` — scope, roles, flows, NFRs, constraints, feature index, traceability
+- `specs/SPEC.md` — scope, roles, flows, NFRs, constraints, feature index, traceability (or a link to
+  `specs/TRACEABILITY.md`)
 - `specs/features/feature-NN-<slug>.md` — one per flow, acceptance criteria in
   `Given / when / then`
 

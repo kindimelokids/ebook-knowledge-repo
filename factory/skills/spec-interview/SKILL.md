@@ -63,7 +63,8 @@ concrete options, you do not yet understand the question — go back to research
 1. Copy `factory/templates/spec.md` → `specs/SPEC.md` and
    `factory/templates/feature.md` → `specs/features/feature-NN-<slug>.md`.
 2. Fill scope, roles, flows, NFRs. Every NFR gets a number and a verification method.
-3. Record every answer in the **Traceability** table as `amit <date>`.
+3. Record every answer in the **Traceability** table as `amit <date>` — in SPEC.md, or in
+   `specs/TRACEABILITY.md` when the table lives there.
 4. Acceptance criteria use the `Given / when / then` shape and include at least
    one error path per feature.
 5. Keep implementation out. If you catch yourself naming a library, stop and

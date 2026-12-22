@@ -1,7 +1,7 @@
 # SPEC — AI ebook generator
 
 > The single source of truth for what v1 is. Behaviour only; no implementation.
-> Status: draft (`p2-01-spec`, `p2-14`, `p2-16`); sign-off by the owner is the Phase 2 gate
+> Status: draft (`p2-01-spec`, `p2-14`, `p2-16`, `p2-17`); sign-off by the owner is the Phase 2 gate
 > Last updated: 2026-12-22 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
@@ -83,8 +83,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Failure modes:** an attempt that cannot finish or does not pass the validator is made again, up to 3 more
   times (R32). A book not delivered at the 30-minute mark is reported to the user as delayed, by email and in the
   app, to arrive or be refunded within 24 hours. When every attempt has failed, or 24 hours have passed, the
-  credits spent return at once and a per-book payment's refund is issued automatically, with no action from the
-  user; the user is told their bank may take up to 12 working days to show it (R12, R32, R40).
+  credits spent return at once and a per-book payment's refund is issued at once, with no action from the user;
+  the user is told how long their bank may take to show it, as the payment provider publishes it (R12, R32, R40).
 
 ### F4 — Validate the content → `features/feature-04-validator.md`
 - **Trigger:** a generated book, and every version made by "rewrite with AI". A user's own edit gets only the
@@ -156,18 +156,19 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 ### F10 — Fix or refund → `features/feature-10-fixes-refunds.md`
 - **Trigger:** within 7 days of delivery, or for a part rewritten with AI within 7 days of that rewrite (R41),
   the user asks for a fix of a version, saying what is wrong.
-- **Steps:** the book is regenerated or corrected free and validated (F4), as a new version (R12).
+- **Steps:** within the book's 7 days the whole book may be fixed; after them, only a part rewritten with AI in
+  the last 7 days. It is regenerated or corrected free and validated (F4), as a new version (R12, R41).
 - **Success:** the fixed version is in the library within 30 minutes of the request (R35), and the user is told.
 - **Failure modes:** a request after 7 days is refused with the reason (the admin may still trigger a fix, F11).
   A failing fix gets up to 3 more attempts; one not done at 30 minutes is reported to the user as delayed; within
   24 hours it ends fixed, or the book cannot be fixed and gets back what was paid for it: the credits spent, or
-  the per-book payment, issued as in F3 (R12, R39, R40). A failed fix of a part rewritten with AI returns that
-  rewrite's credits instead (R41). A failed order is refunded by F3, not here.
+  the per-book payment, issued as in F3 (R12, R39, R40). A failed fix made through a rewrite's window, after the book's
+  7 days, returns that rewrite's credits, not the book's price (R41). A failed order is refunded by F3, not here.
 
 ### F11 — Admin → `features/feature-11-admin.md`
 - **Trigger:** the owner signs in and opens the admin view.
 - **Steps:** the admin sets and changes prices, packs, plans and free sign-up credits at any time; sees every
-  user, book, payment and the cost of making each book; sees orders older than 30 minutes and sensitive content
+  user, book, payment and the cost of making each book; sees orders and fixes older than 30 minutes and sensitive content
   found in confirmed-not books (R36); grants or returns credits and triggers fixes and refunds; and edits the
   disclaimer wording per topic (R13, R23).
 - **Success:** a change applies to orders placed after it; a user is charged the price they saw before ordering
@@ -203,9 +204,9 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | # | NFR | Measurable target | How it will be verified |
 |---|---|---|---|
 | N1 | Cost of making a Basic book | ≤ ₹10 to make a 50-page Basic book (AI text, images and rendering), which sells at about ₹20 (R34) | Phase 4 cost model: 3 measured books per tier, adding up the usage of every reply (`research/INDEX.md` P4-c) |
-| N2 | Time to a finished book | ≤ 30 minutes from the accepted (paid) order to files, for every book up to 300 pages that passes on its first attempt; the free contents page and chapter 1 within 5 minutes; a fix that passes on its first attempt within 30 minutes of the request (R35); a rewrite or check with AI within 5 minutes (R42) | Phase 7: 10 sample books across types, tiers and lengths, 3 free previews, 3 fixes and 3 rewrites, timed end to end |
+| N2 | Time to a finished book | ≤ 30 minutes from the accepted (paid) order to files, for every book up to 300 pages that passes on its first attempt; the free contents page and chapter 1 within 5 minutes; a fix that passes on its first attempt within 30 minutes of the request (R35); a rewrite or check with AI that passes on its first attempt within 5 minutes (R42) | Phase 7: 10 sample books across types, tiers and lengths, 3 free previews, 3 fixes and 3 rewrites, timed end to end |
 | N3 | Page count | Pages from N to N+2 for N ordered, in 100% of versions, in the screen PDF, the print-ready PDF and a fixed-layout EPUB. A reflowing EPUB has no fixed pages: it carries the same content as the PDF | The validator counts the pages of those files and compares the reflowing EPUB's content with the PDF's |
-| N4 | Nothing left hanging | 100% of accepted orders and fixes end delivered, or refunded (credits returned, or the per-book refund issued), within 24 hours; 100% of rewrites and checks with AI end, or return their credits, within 30 minutes; one not done at 30 minutes (5 for a rewrite) is reported to the user; no step after acceptance waits for the user (R32, R39, R40, R42) | Phase 7: the sample books plus forced failures of an order, a fix and a rewrite; the admin view lists any order or fix older than 30 minutes |
+| N4 | Nothing left hanging | 100% of accepted orders and fixes end delivered, or refunded (credits returned, or the per-book refund issued), within 24 hours; 100% of rewrites and checks with AI end, or return their credits, within 30 minutes; one not done at 30 minutes (5 for a rewrite or a check with AI) is reported to the user; no step after acceptance waits for the user (R32, R39, R40, R42) | Phase 7: the sample books plus forced failures of an order, a fix, a rewrite and a check with AI; the admin view lists any order or fix older than 30 minutes |
 | N5 | Consistency | 0 pages of the PDFs and fixed-layout EPUBs whose fonts, colours or spacing differ from the type's template. In a reflowing EPUB: 0 text styles whose fonts differ from the template, body text at the reading app's default size and line height, and no font colour or background imposed on body text (`book-design` C7.2) | The validator compares each page, or each style, with the template's values and with C7.2 |
 | N6 | Readability | Each chapter scores 4 or more out of 5 for simplicity at the reader level chosen (or the type's default), in all nine languages | The AI judge (F4) on every generated or AI-rewritten version; on a user's own edit, only through the paid "check with AI" (R29) |
 | N7 | Disclaimer | 100% of ticked books carry the disclaimer page with the admin's wording; 100% of orders whose topic the topic check judges sensitive carry the tick or the user's recorded confirmation before payment; 100% of unticked books the AI judge finds sensitive carry the page, unless the user confirmed they are not (R36) | The validator, on every version; Phase 7 sample orders include an unticked medical topic and an unflagged topic with a medical chapter |
@@ -229,11 +230,12 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 
 | What | Rests on |
 |---|---|
+| Each chosen provider's published refund time, for F3's message (R40) | `payments-india` C6.1 (Razorpay only) |
 | Payment provider(s), and the business type the owner sells as (not decided yet; it decides how foreign payments work) | `payments-india` C1.1, C1.3 (safe form), C3.7; owner 2026-12-22 |
 | AI models per tier, image counts per tier, and Standard's maximum length (between Basic's 50 and Premium's 300) | research risks R3, R4 and checks P4-c, P4-d (`research/INDEX.md`; not this file's R-ids) |
 | How long generation runs beyond one server request | research risk R1; `pdf-rendering` C1.1, C9.2 |
 | How PDFs, print files and EPUBs are made | research risk R2; checks P4-a, P4-b, P4-e |
-| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
+| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair written for that level and 5 written for the next level up: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail. Expert has no level above it, so its limits are bounded by the pass rule only (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
 | Disclaimer wording per topic: drafted from common practice, approved by the owner before launch; not legal advice | owner 2026-12-22; `book-design` C5.5 |
 | Whether credits may expire, and GST: for a lawyer and an accountant | `research/INDEX.md` questions 39, 41 |
 
@@ -253,7 +255,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | Topic check | The check of an order's topic before payment, for refused topics (R16) and medical, legal or financial content (R24) |
 | Check with AI | A paid action: the AI judge on a version the user chooses. It reports and changes nothing; it never adds a disclaimer page (R29) |
 | Attempt | One run for an order, a fix, a rewrite or a check with AI; a failed one (it could not finish, or a generated version did not pass the validator) gets up to 3 more (R32, R38, R39) |
-| Fix | A free regeneration or correction of a delivered book, asked for within 7 days |
+| Fix | A free regeneration or correction: of the whole book within 7 days of delivery, or of a part rewritten with AI within 7 days of the rewrite (R41) |
 
 ## Traceability
 

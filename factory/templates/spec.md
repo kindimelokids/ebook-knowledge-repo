@@ -72,6 +72,9 @@ Every NFR needs a number and a verification method, or it is not an NFR.
 
 ## Traceability
 
+<!-- If this table would take SPEC.md past 300 lines, move it to specs/TRACEABILITY.md with its own INDEX and
+     leave a one-line link here. -->
+
 | Requirement | Source | Verified? |
 |---|---|---|
 | <R id> | research/<file>#<claim> / amit decision <date> | yes / UNVERIFIED |
