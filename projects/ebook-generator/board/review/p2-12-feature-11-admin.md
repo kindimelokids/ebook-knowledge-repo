@@ -3,7 +3,7 @@ id: p2-12-feature-11-admin
 title: "Feature file 11: Run the app from the admin view"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-6c0b6972
 claimed_at: 2026-12-22T10:39:03+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -138,3 +138,4 @@ All owner 2026-12-22, asked by this card; SPEC.md F11 and TRACEABILITY.md (R23 o
 13. (delegated) A book already refunded may still be fixed (by the admin, or by the user under F10), but a fix of it that ends unfixed returns nothing, and the user is told it was already refunded (AC25, AC26). Weighed: refunded books cannot be fixed at all, against fixable with no second refund. Recommended the second: the user keeps the book (Q1), so a fix still helps them, and nothing is paid twice. owner-delegated 2026-12-22.
 14. (delegated) A book keeps the disclaimer wording in force when it was ordered, in every later version (rewrite, edit, fix); a wording change reaches only books ordered after it (AC29, AC31). Weighed: against every new version taking the current wording. Recommended order-date wording: it is what SPEC F11 Success says ("applies to orders placed after it"), and a longer wording could push a user's own edit outside N to N+2 pages, which F7/R28 would then refuse. owner-delegated 2026-12-22.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 1 FAIL (4 High). Fixed all four; 12-14 above decided by the owner's delegation of 2026-12-22 (relayed by the coordinating session); Mediums and Low filed as .m1-.m6.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 2). round-1 Highs 1-4 fixed: no double refund, order-date disclaimer wording, history removed, price > 0 delegated
