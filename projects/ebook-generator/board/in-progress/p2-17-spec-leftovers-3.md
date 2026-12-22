@@ -106,6 +106,16 @@ VERDICT: FAIL
 
 Notes: AC1-AC3 and AC5-AC8 hold; 263 and 58 lines, INDEX, no TBD. Not checked: the interview; a diff; cleanup.sh; Razorpay's pages.
 ```
+**Fixes before round 2**
+
+Finding 1 needed the owner: asked 2026-12-22 (1 question), "too-dense samples".
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: R43 said expert was bounded "by the pass rule only", the author's decision cited as the owner's | Owner chose: Phase 4 writes 5 chapters per language over-dense on purpose for expert, which the judge must score 2 or less, so expert gets a real fail bound. Left to Phase 4 and R43 say so; R43 now cites three owner answers, all asked | Read R43 and the Left to Phase 4 row; `grep 'pass rule only'` finds nothing |
+
+Findings 2 to 5 (Medium and Low) are filed as `p2-18-spec-leftovers-4`, before the feature cards.
+
 - Round 2: pending
 
 ## Handoff log
@@ -116,3 +126,4 @@ Notes: AC1-AC3 and AC5-AC8 hold; 263 and 58 lines, INDEX, no TBD. Not checked: t
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 8 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High): I had decided expert's rule myself. Owner asked; fixed. Mediums and Lows are `p2-18`.

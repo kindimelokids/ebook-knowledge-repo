@@ -235,7 +235,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | AI models per tier, image counts per tier, and Standard's maximum length (between Basic's 50 and Premium's 300) | research risks R3, R4 and checks P4-c, P4-d (`research/INDEX.md`; not this file's R-ids) |
 | How long generation runs beyond one server request | research risk R1; `pdf-rendering` C1.1, C9.2 |
 | How PDFs, print files and EPUBs are made | research risk R2; checks P4-a, P4-b, P4-e |
-| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair written for that level and 5 written for the next level up: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail. Expert has no level above it, so its limits are bounded by the pass rule only (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
+| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair written for that level and 5 written for the next level up: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail. Expert, with no level above it, is tested against 5 chapters per language written over-dense on purpose (very long sentences, heavy jargon) (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
 | Disclaimer wording per topic: drafted from common practice, approved by the owner before launch; not legal advice | owner 2026-12-22; `book-design` C5.5 |
 | Whether credits may expire, and GST: for a lawyer and an accountant | `research/INDEX.md` questions 39, 41 |
 
