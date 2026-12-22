@@ -27,7 +27,7 @@ I get my books at the price I was shown and never lose money or credits to a pay
 
 "Owner Qn" below is the owner's answer of 2026-12-22 to question n of the
 [Open questions](#open-questions) table (Q1–Q11); "delegated Qn" is a choice the owner delegated on 2026-12-22:
-the recommended option was taken (Q12–Q15). The payment provider is chosen in Phase 4 (SPEC §Left to Phase 4);
+the recommended option was taken (Q12–Q16). The payment provider is chosen in Phase 4 (SPEC §Left to Phase 4);
 nothing here depends on which. Terms this file adds to SPEC's glossary:
 
 | Term | Means exactly |
@@ -112,14 +112,23 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   the plan does not end; a user who subscribes after the change gets the new terms.
 - **AC28** — Given a mandate registered for a plan (subscribing, AC10; undoing a cancel, AC18; paying a paused
   plan, AC25), when the payment taken with it is confirmed or ends, then: if it ends unconfirmed (AC20, AC21), the
-  mandate is cancelled at once; if it is the first payment confirmed for that purchase, the mandate becomes the
-  plan's kept mandate and any earlier kept mandate is cancelled at once; if it is confirmed after another for the
-  same purchase applied, the payment is refunded (AC22) and the mandate cancelled at once; one registered with no
-  payment (AC18) becomes the kept mandate when it is registered. Renewals and retries register no mandate and are
-  debited only under the kept mandate (AC14, AC24). Once every payment made with a mandate has ended, the plan has
-  at most that one live mandate, and the user sees that one payment method on it. When the user cancels the plan
-  (AC17, AC26), when a subscription attempt ends with no payment confirmed, or when the account is deleted (F1,
-  R48), no mandate registered for the plan or the attempt stays live (delegated Q15).
+  mandate is cancelled at once; if it is the first payment confirmed for that purchase and the plan has not been
+  cancelled meanwhile (else AC29), the mandate becomes the plan's kept mandate and any earlier kept mandate is
+  cancelled at once; if it is confirmed after another for the same purchase applied, the payment is refunded
+  (AC22) and the mandate cancelled at once; one registered with no payment (AC18) becomes the kept mandate when it
+  is registered. Renewals and retries register no mandate and are debited only under the kept mandate (AC14,
+  AC24). Once every payment made with a mandate has ended, the plan has at most that one live mandate, and the
+  user sees that one payment method on it. When the user cancels the plan (AC17, AC26), when a subscription
+  attempt ends with no payment confirmed, or when the account is deleted (F1, R48), no mandate registered for the
+  plan or the attempt stays live (delegated Q15).
+- **AC29** — Error path: Given a plan payment that was started before the user cancelled the plan (AC17, AC26) or
+  deleted the account (F1, R48): a subscription's first payment (AC10, only an account deletion can come before
+  it), the user's own payment for a paused plan (AC25), a retry (AC24) or a renewal (AC14), still pending at that
+  moment, when it is confirmed after the cancellation or deletion, then it does not revive or extend the plan: no
+  new month starts, no allowance is added, the renewal date does not move, its mandate is cancelled at once
+  (AC28), and the payment is refunded in full at once, with no action from the user, who is told by email, and in
+  the app while the account exists, with how long their bank may take to show it, as the payment provider
+  publishes it. An ending plan keeps running to its end date with the allowance it had (AC17) (delegated Q16).
 
 ### When a payment fails
 
@@ -155,11 +164,11 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   again once a day, at most 3 times, each after the notice of AC14; once one succeeds no more are tried and
   the plan resumes (AC25); once the user's own payment resumes it, none is tried (A13); after a third failure
   no debit is tried again by itself.
-- **AC25** — Given a paused plan, when the user pays (with the same or a new payment method), then that payment
-  is taken with extra authentication and registers the method for the plan's renewals, as at subscription
-  (AC10, A12); once it applies, that mandate replaces the plan's earlier one, which is cancelled (AC28). When
-  that payment, or a retry (AC24), is confirmed, a new month starts that day with the full allowance, the
-  renewal date moves to that day (AC11), and the user gets a receipt.
+- **AC25** — Given a paused plan, when the user pays (with the same or a new payment method), then that payment is
+  taken with extra authentication and registers the method for the plan's renewals, as at subscription (AC10,
+  A12); once it applies, that mandate replaces the plan's earlier one, which is cancelled (AC28). When that
+  payment, or a retry (AC24), is confirmed while the plan is not cancelled (else AC29), a new month starts that
+  day with the full allowance, the renewal date moves to that day (AC11), and the user gets a receipt.
 - **AC26** — Error path: Given a paused plan whose retries are over, when any time passes with no payment,
   then it stays paused, with no allowance and no debit, until the user pays (AC25) or cancels; cancelling a
   paused plan ends it at once, with nothing refunded, and every mandate registered for it is cancelled (AC28).
@@ -227,7 +236,7 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 
 All asked of the owner on 2026-12-22 by this card's session; all answered.
 
-Q1–Q11: the owner's own answers. Q12–Q15: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`), after the owner delegated open choices
+Q1–Q11: the owner's own answers. Q12–Q16: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`, Q16 in `.f2.f1`), after the owner delegated open choices
 on 2026-12-22; each records the recommended option, for the owner to review at the Phase 2 sign-off.
 
 | # | Question | Blocks | Answer |
@@ -247,6 +256,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner-delegated 2026-12-22: recommended option. Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
 | Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
 | Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner-delegated 2026-12-22: recommended option. Only the mandate registered with the payment that applied; every other is cancelled at once, including one whose payment ends unconfirmed or is refunded, so no failed or abandoned attempt leaves a live mandate |
+| Q16 | A plan payment still pending when the user cancels the plan (or deletes the account) is confirmed afterwards: what happens? | AC25, AC28, AC29 | owner-delegated 2026-12-22: recommended option. It is refunded in full at once and its mandate cancelled; the plan is not revived or extended |
 
 ## Traceability
 
@@ -280,3 +290,4 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC26 | R37; owner Q3, Q2; assumption A6; AC28 |
 | AC27 | `payments-india` C4.4, C4.5 (both CONFIRMED) |
 | AC28 | delegated Q15; C7; owner Q2; R48; `payments-india` C4.1 (a mandate can be withdrawn) |
+| AC29 | delegated Q16; owner Q2 (a cancel takes no further debit); R48; R40 (telling the bank's time) |

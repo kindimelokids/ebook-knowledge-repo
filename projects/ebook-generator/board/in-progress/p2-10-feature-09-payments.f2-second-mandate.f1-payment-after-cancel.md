@@ -50,16 +50,16 @@ Observed 2026-12-22: AC28 makes M3 the plan's kept, live mandate and AC25 starts
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
+- [x] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
       is gone: a payment for a plan that has ended (cancelled, or its account deleted) does not revive it or its
       mandate, and the file says what happens to that payment and its mandate. Any choice with more than one real
       answer is asked of the owner (`spec-interview`) or, while the owner's delegation stands, recorded as
       "owner-delegated <date>", and listed on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are
       not edited here.
-- [ ] AC2 — The **class** is addressed, not only this instance: every payment for a plan that can be confirmed
+- [x] AC2 — The **class** is addressed, not only this instance: every payment for a plan that can be confirmed
       after the plan's state changed (a subscription attempt, undo cancel, paying a paused plan, a retry, a
       renewal) is checked against a plan that has ended meanwhile, and what was found is stated.
-- [ ] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and reading the old AC25, AC26, AC28 (afeadf4) for it gives a live mandate on a cancelled plan.
+- [x] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and reading the old AC25, AC26, AC28 (afeadf4) for it gives a live mandate on a cancelled plan.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -80,9 +80,21 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 2 items fixed.
 
 ## Review
+
+**What changed, per criterion** (`specs/features/feature-09-payments.md`, 293 lines)
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | New AC29: a plan payment started before the user cancelled the plan or deleted the account, and confirmed after, revives or extends nothing (no month, no allowance, renewal date unchanged); its mandate is cancelled at once and the payment refunded in full at once, the user told with the bank's time (delegated Q16). AC28's "becomes the kept mandate" branch now holds only for a plan not cancelled meanwhile (else AC29); AC25's new month only while the plan is not cancelled | Replayed the finding's case (paused, M0; pay-now by UPI, M3 pending; cancel; UPI confirmed): M3 cancelled, refunded, no month; AC26 and AC28 leave no mandate |
+| 2 | Class: every plan payment that can be confirmed after the plan's state changed. Subscription's first payment: only an account deletion can come first, covered by AC29. Undo cancel (AC18): takes no payment, nothing to check. Paying a paused plan (AC25), a retry (AC24), a renewal pending when an active plan is cancelled (AC17): all in AC29's Given; an ending plan keeps its paid month (AC17) | Read AC10, AC14, AC17, AC18, AC24–AC26, AC28, AC29 |
+| 3 | Regression: AC29 is a Given / when / then for the case; read with the old AC25, AC26, AC28 (afeadf4), the same case makes M3 the live kept mandate and starts a month on a cancelled plan | Diff against afeadf4 |
+
+Pre-flight fixes: AC25's condition first sat on "that payment is taken", which would skip extra authentication;
+moved onto the sentence that starts the month. AC29 first said "after the cancellation" and "in the app" for a
+deleted account; now "cancellation or deletion", and the app only while the account exists.
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending — **not** a reviewer who graded either round of `p2-10-feature-09-payments.f2-second-mandate`
@@ -92,3 +104,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: created by split.sh from p2-10-feature-09-payments.f2-second-mandate round 2 (depth 2).
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fixed; released to review.
+
+  **Owner answers for p2-15:**
+  16. Q16 (delegated) — A plan payment still pending when the user cancels the plan or deletes the account, and
+      confirmed after, is refunded in full at once and its mandate cancelled; it revives or extends nothing.
+      Weighed: (a) this; (b) apply it, undoing the cancellation (the plan resumes or renews); (c) keep the money as
+      credits. Recommended (a): the cancellation is the user's later and clearer act; (b) charges for a plan the
+      user ended, and (c) turns money into credits the user did not ask for, which a deleted account cannot use.
+
+  **For p2-15 and feature-01 (not edited here):** account deletion with a plan payment still pending: AC29
+  refunds it and cancels its mandate; F1 and R48 should say so, and how a deleted user is told (by email).
