@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator
 title: "Feature file 04: Validate every version of a book"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-7e030123
 claimed_at: 2026-12-22T10:37:06+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -164,3 +164,4 @@ one real answer. Differences from SPEC recorded for p2-15 are not counted as con
      they change. Why (a): the owner's Q2 answer says the previewed parts are never regenerated, and judging
      them again with no way to act would only fail paid books on a judge's run-to-run variance; (b) breaks R45's
      "the paid book keeps them as previewed". Touches F2, R45. (AC1, AC7)
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 2). round-1 findings 1-3 fixed (AC2, AC3, AC7, AC12; D1-D3 delegated); m1-m4 filed
