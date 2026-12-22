@@ -81,7 +81,30 @@ Pre-flight fix: the file used terms SPEC's glossary lacks (balance, allowance, b
 renewal, pending, active / ending / paused); they are now defined at the top of the file.
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent, on a pinned copy at e040ed8
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | feature-09-payments.md:122-125 (with :118-121) | AC22 refunds the second payment when the first is only **pending**, not confirmed. Owner Q8 covers a second payment for the same thing; the "pending" part is the author's addition, not listed as an assumption. It clashes with F9 Success (SPEC.md:155) and AC5. AC21 does not say whether a user may pay again while a payment is pending | A UPI payment for an order hangs as pending; the user pays again by card, confirmed; AC22 refunds the card payment; the UPI payment then fails. The user paid twice, holds a refund and has no book |
+| 2 | High | feature-09-payments.md:122 | AC22 does not define "the same thing" for a pack: the same purchase attempt or the same pack product | A user buys the same pack on Monday and on Friday; read literally, Friday's is refunded and its credits never added |
+| 3 | High | feature-09-payments.md:80-81, 92-94, 106-107 (glossary :37) | C7 says every plan is a recurring payment under RBI's e-mandate rules (SPEC.md:231). The file narrows this to "a payment method issued in India" with no owner answer, assumption or cited claim; C4.6 is not cited and C4.1 covers "domestic or cross-border". More than one reasonable answer, not asked | A US user subscribes with a foreign card: SPEC C7 requires registration with extra authentication, AC10 requires none, and AC14's 24-hour notice never applies. One test suite cannot satisfy both |
+| 4 | High | feature-09-payments.md:134-136 (with :126-127) | AC25 resumes a paused plan when the user pays, without the mandate registration with extra authentication that AC10 and AC18 require (C7); AC23 itself names "mandate withdrawn at the bank" as a cause of the pause | The user withdrew the mandate, then pays to resume; a new month starts with no mandate; the next renewal fails and the plan pauses again |
+| 5 | Medium | feature-09-payments.md:131-133 | AC24 requires up to 3 automatic retries even when the mandate was withdrawn (AC23, A4) | A test expecting 3 retries after a withdrawn mandate cannot pass under C7 |
+| 6 | Medium | feature-09-payments.md:105-107 | AC18 has no outcome for a failed re-registration when a cancel is undone | Unspecified whether the plan stays "ending" or becomes active with no mandate |
+| 7 | Medium | feature-09-payments.md:84-85, 153 | A1's short-month rule moves the anchor day for good (31 Jan → 28 Feb → 28 Mar); keeping day 31, or 30-day cycles, are also reasonable: should have been asked | A subscriber from the 31st renews on the 28th from February on |
+| 8 | Medium | feature-09-payments.md:34, 193 vs :73-74, :95-97 | The glossary's "Balance" makes every non-allowance credit (sign-up, admin-granted) one that "never expires"; R22 says this only of packs, and expiry is out of scope | One reader says sign-up credits never expire, another that it is undecided |
+| 9 | Medium | feature-09-payments.md:92-94 | AC14's observable is the issuer's notification, which the app cannot see | A test-writer cannot write a failing test for it without asking |
+| 10 | Medium | feature-09-payments.md:118-121 | AC21 has no end for a pending payment that never resolves | A purchase shows "pending" forever |
+| 11 | Medium | feature-09-payments.md:57 | AC4 hands how long a shown price holds to F2 step 3, which says nothing about it, and the gap is not in the hand-off for p2-15 | The pay screen never refreshes a price, or at an arbitrary moment |
+| 12 | Low | feature-09-payments.md:168, 180-181 | The "empty" state shows a balance of 0 though F1 gives sign-up credits (R15); the split balance display in "Out" has no criterion | A new user never sees the "empty" state; no test covers the split display |
+
+Notes: Card AC1–AC4; the feature file against SPEC F9 and its touches on F1, F2, F3, F7, F10, F11, C7, Left to Phase 4, glossary; TRACEABILITY R7, R8, R22, R37, R40, R44, R48; KICKOFF §3, §6; template; payments-india C4.1–C4.6, C6.1, C8.1 with verdicts.
+Passed: no TBD, no provider named; 244 lines, INDEX first; error paths; C4.2 and C8.1 cited as PARTIAL; Q1–Q11 match the card.
+Not checked: p2-12's admin file for agreement with Q5 and Q7. Findings 3 and 4 both come from applying C7 unevenly.
+```
 - Round 2: pending
 
 ## Handoff log
