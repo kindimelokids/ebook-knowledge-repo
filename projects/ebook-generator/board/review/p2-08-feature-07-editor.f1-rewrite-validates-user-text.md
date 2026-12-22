@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text
 title: "Fix surviving finding — a rewrite's validator and the user's own text"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-2e1539d7
 claimed_at: 2026-12-22T11:08:28+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -145,3 +145,4 @@ Not checked: git history and commit 158f6ba, and KICKOFF §3 beyond what the fea
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 AC18/AC21/AC38 follow feature-04 D1; AC2 class walked (F10, swap, disclaimer, AC17, check); AC3 AC38 regression criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to in-progress/. round 1 FAIL: fix finding 1 (High)
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 1 FAIL (1 High); fixed AC21, AC38; finding 2 and a note filed as m1, m2.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 2). round 2: finding 1 fixed (AC21, AC38 with feature-04 AC2/A9)
