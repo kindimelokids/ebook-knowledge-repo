@@ -20,7 +20,9 @@ created: 2026-12-22
 7. [Open questions](#open-questions) — all answered by the owner
 8. [Traceability](#traceability) — every AC to its source
 
-"Owner 2026-12-22" and "owner 2026-12-23" are answers given in this card's interview (`p2-03`); other R-ids are in
+"Owner 2026-12-22" and "owner 2026-12-23" are answers given in this card's interview (`p2-03`); "owner-delegated
+2026-12-22: recommended option" is a choice the owner delegated that day ("go ahead with your recommended approach"):
+the option recommended here was taken, and the owner reviews it at the Phase 2 sign-off. Other R-ids are in
 [TRACEABILITY.md](../TRACEABILITY.md). "The tier's maximum" is 50 pages for Basic, 300 for Premium, and for Standard
 the number Phase 4 sets (SPEC [Left to Phase 4](../SPEC.md#left-to-phase-4)).
 
@@ -91,17 +93,18 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
 
 ### Free preview: contents page and chapter 1
 
-- **AC18** — Given a complete order within range that passed the topic check, and fewer than 3 previews taken by the
-  account this calendar month (India time), when the user asks for a preview, then they are shown the contents page
+- **AC18** — Given a complete order within range that passed the topic check, and fewer than 3 previews counted for
+  the account this calendar month (India time), when the user asks for a preview, then it counts as one of the 3 from
+  that moment (AC21 gives a failed one back), and they are shown the contents page
   and chapter 1, with the extras ordered after it and its images at the tier's quality, within 5 minutes (AC20 when
   it takes longer); no credits or money are taken; and the number of previews left this month is shown.
-- **AC19 (error)** — Given the account has taken 3 previews this calendar month (India time), when the user asks
-  for another, then it is refused, the user is told that previews reset on the 1st of next month, and they may still
+- **AC19 (error)** — Given the account has 3 previews counted this calendar month (India time), whether shown or
+  still being made, when the user asks for another, in any order or browser tab, then it is refused, the user is told that previews reset on the 1st of next month, and they may still
   order without a preview.
 - **AC20** — Given a preview not done at 5 minutes, when the user is waiting, then they are told it is taking
-  longer; given it is done before 30 minutes, then it is shown and counts as one of the 3.
+  longer; given it is done before 30 minutes, then it is shown and stays counted as one of the 3.
 - **AC21 (error)** — Given a preview that fails, or is not done at 30 minutes, when it ends, then the user is told
-  it could not be made, it does not count toward the 3, and they may ask again or order without a preview.
+  it could not be made, it no longer counts toward the 3, and they may ask again or order without a preview.
 - **AC22** — Given an order that was previewed and not changed afterwards, when it is paid and delivered, then the
   book has the same chapter titles in the same order as the previewed contents page, and chapter 1 with the same
   text, extras and images as previewed; any change made to fit N to N+2 pages is made in other chapters.
@@ -111,7 +114,8 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
 - **AC24** — Given an order that was previewed, when the user changes any field of it (topic, type, language, tier,
   pages, reader level or an extra) before paying, then they are told, before paying, that the book will not keep the
   preview; the paid book is made whole; the preview already taken still counts toward the 3; and a new preview of the
-  changed order, if asked for, counts as another.
+  changed order, if asked for, counts as another. Ticking the sensitive box, or giving AC11's confirmation that the
+  book is not sensitive, is not a change here: the order keeps its preview.
 
 ### Paying, and the order accepted
 
@@ -193,7 +197,7 @@ Points with one real answer, stated here rather than asked:
 
 ## Open questions
 
-All were asked of the owner with `AskUserQuestion` and answered; none is open.
+Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were delegated by the owner; none is open.
 
 | # | Question | Blocks | Asked of the owner on | Answer |
 |---|---|---|---|---|
@@ -206,6 +210,8 @@ All were asked of the owner with `AskUserQuestion` and answered; none is open.
 | Q7 | Which month for 3 previews a month | AC18, AC19 | 2026-12-22 | Calendar month, India time |
 | Q8 | Does the preview's chapter 1 include its extras? | AC18, AC22 | 2026-12-23 | Yes, and the paid book keeps them |
 | Q9 | Does the preview's chapter 1 include its images? | AC18, AC22 | 2026-12-23 | Yes, at the tier's quality, and the paid book keeps them |
+| D1 | Does the sensitive tick, or AC11's confirmation, after a preview drop the preview? (round 1, finding 1) | AC24 | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: neither drops it |
+| D2 | When does a preview count toward the 3? (round 1, finding 2) | AC18, AC19, AC21 | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: from when it is asked for; a failed one is given back |
 
 ## Traceability
 
@@ -228,13 +234,13 @@ All were asked of the owner with `AskUserQuestion` and answered; none is open.
 | AC15 | R7; owner 2026-12-22 (Q5) |
 | AC16 | R7; SPEC F11 success; owner 2026-12-22 (Q6) |
 | AC17 | R7; owner 2026-12-22 (Q6) |
-| AC18 | SPEC F2 step 4; R15, R35, R45; N2; owner 2026-12-22 (Q7); owner 2026-12-23 (Q8, Q9) |
-| AC19 | R45; owner 2026-12-22 (Q7); assumption A7 |
+| AC18 | SPEC F2 step 4; R15, R35, R45; N2; owner 2026-12-22 (Q7); owner 2026-12-23 (Q8, Q9); owner-delegated 2026-12-22 (D2) |
+| AC19 | R45; owner 2026-12-22 (Q7); owner-delegated 2026-12-22 (D2); assumption A7 |
 | AC20 | N2; owner 2026-12-22 (Q3) |
-| AC21 | owner 2026-12-22 (Q3) |
+| AC21 | owner 2026-12-22 (Q3); owner-delegated 2026-12-22 (D2) |
 | AC22 | R45; SPEC F5; N3; owner 2026-12-22 (Q1); owner 2026-12-23 (Q8, Q9); assumption A6 |
 | AC23 | R45, R49; SPEC F4; owner 2026-12-22 (Q1) |
-| AC24 | R45; owner 2026-12-22 (Q2) |
+| AC24 | R45; R24; N7; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (D1) |
 | AC25 | SPEC F2 step 5 and success; R7, R24 ("generation never waits for the user"); N4 |
 | AC26 | SPEC F2 step 5 and success; SPEC F9 success; R7; N4 |
 | AC27 | SPEC F2 failure modes (too few credits); R7; assumptions A4, A5 |

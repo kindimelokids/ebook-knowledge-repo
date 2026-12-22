@@ -1,0 +1,63 @@
+---
+id: p2-03-feature-02-order.m3-topic-check-unavailable
+title: "Feature 02: the topic check cannot run"
+phase: 2
+agent: spec-writer
+status: todo
+modules: []
+depends_on: [p2-03-feature-02-order]
+repo: knowledge-repo
+severity: Medium
+source: review of p2-03-feature-02-order round 1, 2026-12-23 (finding 5, Medium)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p2-03-feature-02-order.m3-topic-check-unavailable — Feature 02: the topic check cannot run
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Nothing says what happens when the topic check itself errors or times out, though it gates the price, the preview and payment (R16, N7).
+
+## Acceptance criteria
+
+- [ ] AC1 — The owner chooses (spec-interview, or "owner-delegated" if the owner has delegated) what the user sees and may do when the topic check cannot run; the feature file gets an error-path criterion for it, traced to that answer.
+- [ ] AC2 — Any answer is recorded on this card for `p2-15` to carry into SPEC.md.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `specs/features/feature-02-order.md` | the file to change |
+| `specs/SPEC.md` F2 | the flow |
+| `specs/TRACEABILITY.md` | the requirements |
+
+## Out of scope
+
+- Anything else in `p2-03`'s review; each finding has its own card. SPEC.md itself (`p2-15` carries answers in).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: filed from `p2-03` round 1 (finding 5). No card waits for it.

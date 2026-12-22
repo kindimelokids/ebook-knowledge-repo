@@ -23,9 +23,10 @@ review_lines: 1
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
 5. [What changed, per criterion](#what-changed-per-criterion)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+6. [Fixes before round 2](#fixes-before-round-2)
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -60,7 +61,7 @@ test-writer can write failing tests from it without asking anyone.
 
 ## What changed, per criterion
 
-File: `specs/features/feature-02-order.md` (242 lines).
+File: `specs/features/feature-02-order.md` (242 lines at round 1).
 
 | AC | Change | Checked by |
 |---|---|---|
@@ -70,6 +71,15 @@ File: `specs/features/feature-02-order.md` (242 lines).
 | AC4 | No library, schema or API shape; SPEC.md, TRACEABILITY.md and specs/INDEX.md not edited; the owner answers are listed below for `p2-15` | `git diff --stat` shows only the feature file and this card |
 | AC5 | AC22-AC24 (preview kept unless a previewed part fails the validator; any order change drops it; told before paying), AC20-AC21 (a late or failed preview) | Owner answers Q1-Q3, Q8, Q9 |
 | AC6 | AC7: the checklist is not offered on picture-book orders, and is dropped when the type switches to it | Owner answer Q4 |
+
+## Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High): the sensitive tick after a preview counted as a change that drops it | Yes: AC6 lists the tick among the extras, AC24 drops the preview on any extra changed, AC11 asks for the tick only at payment | AC24: ticking the box, or AC11's confirmation, is not a change; the order keeps its preview. Delegated choice D1 | Feature file AC24; Open questions D1; Traceability AC24 |
+| 2 (High): previews still being made were not counted, so the cap of 3 could be passed | Yes: AC18 checked "taken", AC20 counted only a shown preview | AC18: a preview counts from when it is asked for; AC19: 3 counted, shown or still being made, refuses another in any order or tab; AC20/AC21: a failed one is given back. Delegated choice D2 | Feature file AC18-AC21; Open questions D2; Traceability AC18, AC19, AC21 |
+
+Findings 3-8 (Medium, Low) are filed as cards `p2-03-feature-02-order.m1` to `.m6` in `board/todo/`.
 
 ## Pre-flight
 
@@ -127,5 +137,12 @@ To carry into SPEC.md (F2, F11, Glossary) and TRACEABILITY.md; asked with `AskUs
 | Q7 | 2026-12-22 | "3 free previews a month": which month | Calendar month, India time | F2 step 4, R45 |
 | Q8 | 2026-12-23 | Does the preview's chapter 1 include its extras? | Yes, and the paid book keeps them | F2 step 4, R45 |
 | Q9 | 2026-12-23 | Does the preview's chapter 1 include its images? | Yes, at the tier's quality, and the paid book keeps them | F2 step 4, R45, N1 cost |
+| D1 (delegated) | 2026-12-22 | After a preview, does ticking the sensitive box, or confirming the book is not sensitive, drop the preview? | owner-delegated 2026-12-22: recommended option: neither is a change; the order keeps its preview. Weighed: (a) not a change (recommended); (b) ask the tick-or-confirm before any preview; (c) the tick drops the preview. Why (a): the tick adds only the disclaimer page, which changes neither the chapter titles nor chapter 1, and a user never gains by confirming falsely (N7); (b) would move SPEC's "before paying" earlier for every order | F2 step 4, R24, R45, N7 |
+| D2 (delegated) | 2026-12-22 | When does a preview count toward the 3 a month? | owner-delegated 2026-12-22: recommended option: from when it is asked for; one that fails or is not done at 30 minutes is given back. Weighed: (a) counts on request, failed ones given back (recommended); (b) one preview at a time per account; (c) counts only once shown. Why (a): it holds the cap of R45 against previews asked for side by side, keeps Q3's "a failed one is not counted", and does not make a user wait for one preview to ask for another order's | F2 step 4, R45 |
+
+Wording of Q5-Q7: "page range set by the admin" (Q5), "while the order is open and unchanged" (Q6) and "India time" (Q7)
+are from the description of the option the owner chose, shown with it in the question.
+
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to review/ (round 1). AC1-AC4: feature-02-order.md from the template, 29 Given/when/then ACs, 10 error paths, traced, no TBD, SPEC untouched; AC5: AC20-AC24; AC6: AC7; owner answers Q1-Q9 in the handoff log
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to in-progress/. round 1 FAIL: fixing findings 1-2 (High)
+- 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: round 1 FAIL; findings 1-2 fixed by delegated choices D1-D2 (the owner's delegation, relayed by the coordinating session); findings 3-8 filed as `.m1`-`.m6`.
