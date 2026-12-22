@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all answered by the owner on 2026-12-22
+7. [Open questions](#open-questions) — all answered by the owner on 2026-12-22, three by delegation
 8. [Traceability](#traceability)
 
 ## User story
@@ -41,8 +41,8 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
   change, a grant, a refund, a fix, a wording change) is sent on their behalf by any means, then it is refused and
   nothing changes.
 - **AC4** — Given the admin is signed in, when they open the admin view, then it opens with every part of this
-  file: prices, users, books, payments, costs, the overdue list (AC17), the findings list (AC18), disclaimer
-  wording and the history (AC32).
+  file: prices, users, books, payments, costs, the overdue list (AC17), the findings list (AC18), and
+  disclaimer wording.
 
 ### Prices, packs, plans and free credits (step 1; success rule; R7, R8, R15, R22)
 
@@ -53,7 +53,9 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
   for the same order while the price shown to them still holds (feature-02 says for how long), then the user is
   charged P, not the new price (R7).
 - **AC7** — Error path: Given the price form, when the admin saves a price with either amount missing, zero,
-  negative or not a number, then the save is refused, naming the field, and the old price stays in force.
+  negative or not a number, then the save is refused, naming the field, and the old price stays in force. Every
+  price is greater than zero; a free book reaches new visitors through the free sign-up credits (AC11) and anyone
+  through a grant (AC20) (owner-delegated 2026-12-22: recommended option).
 - **AC8** — Given the credit packs on sale, when the admin adds a pack, changes a pack's credits or price, or stops
   offering a pack, then purchases made afterwards follow the change, and credits already bought are unchanged and
   never expire (R22).
@@ -114,11 +116,13 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
   the refund came as credits because the payment is too old to return (owner 2026-12-22).
 - **AC25** — Error path: Given a book already refunded (by F3, F10 or the admin), or one of the admin's own books,
   when the admin tries to refund it, then the refund is refused with the reason, and nothing is paid or returned
-  again. The same holds for returning credits already returned (AC22).
+  again. The same holds for returning credits already returned (AC22). A refunded book can still be fixed (AC26, or
+  the user's own request under F10), but a fix of it that ends unfixed returns nothing, and the user is told the
+  book was already refunded (owner-delegated 2026-12-22: recommended option).
 - **AC26** — Given a delivered version of any book, at any time, including after its 7 days, when the admin triggers
   a fix and says what is wrong, then it runs as a fix under F10: a new version within 30 minutes of the trigger,
   up to 3 more attempts, the delayed notice at 30 minutes, and within 24 hours either fixed or, if the book cannot be
-  fixed, what was paid for it returned as F10 and F3 say; the user is told at each of those points (R12, R35, R39,
+  fixed, what was paid for it returned as F10 and F3 say, unless the book was already refunded (AC25); the user is told at each of those points (R12, R35, R39,
   R40, F10; owner 2026-12-22).
 - **AC27** — Error path: Given any user, when the admin uses any part of the admin view, then nothing in it lowers a
   user's credit balance or charges a user (SPEC §Users and roles: the admin cannot take money back outside F10).
@@ -128,20 +132,16 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
 - **AC28** — Given the three topics (medical, legal, financial) and the nine languages, when the admin opens the
   wording, then there is one wording for each topic in each language, 27 in all, each editable on its own; none is
   made by translating another (owner 2026-12-22).
-- **AC29** — Given the admin changes the medical wording in Tamil and saves, when a version of a Tamil book with a
-  medical disclaimer page is made afterwards (by an order, a rewrite, a user's edit or a fix), then its page carries
-  the new wording; versions made before the change keep the page they were made with (C2), and books in other
-  languages are unaffected.
+- **AC29** — Given the admin changes the medical wording in Tamil and saves, when a Tamil book ordered afterwards
+  gets a medical disclaimer page, then that page carries the new wording. Every version of a Tamil book ordered
+  before the change, including one made afterwards by a rewrite, a user's edit or a fix, carries the wording in force
+  when that book was ordered, so a wording change never moves an existing book's page count; books in other
+  languages are unaffected (SPEC F11 Success; owner-delegated 2026-12-22: recommended option).
 - **AC30** — Error path: Given any of the 27 wordings, when the admin saves it empty, then the save is refused and
   the previous wording stays in force.
 - **AC31** — Given the wording at the time a version is made, when the validator checks that version's disclaimer
-  page, then it passes only if the page carries that topic's wording in the book's language as it stood then (N7).
-
-### A record of every admin change
-
-- **AC32** — Given any change the admin saves (a price, pack, plan, free sign-up credits, wording) or action they
-  take (grant, return, refund, fix), when the admin opens the history, then it is listed with its date and time and
-  what it changed from and to, or acted on; nothing in the admin view removes an entry.
+  page, then it passes only if the page carries that topic's wording in the book's language as it stood when the
+  book was ordered (N7, AC29).
 
 ## Assumptions
 
@@ -150,13 +150,11 @@ Each has one real answer, so it is stated here rather than asked.
 | # | Assumption | Rests on |
 |---|---|---|
 | A1 | There is one admin, the owner's account; v1 has no way to add another | SPEC §Users and roles; KICKOFF §3 Users |
-| A2 | Every price is greater than zero; a free book comes from granted credits (AC20), not a zero price | F11 step 3; R7 |
 | A3 | A change applies from the moment it is saved; nothing already bought, shown (AC6) or delivered changes | F11 Success; R7, R22 |
 | A4 | Credits are whole numbers | SPEC §Glossary "Credit" |
 | A5 | Credits the admin returns (AC22) behave like granted ones: they never expire | owner 2026-12-22 (granted credits); R22, R44 |
-| A6 | A disclaimer change reaches only versions made after it; a made version never changes (C2) | F11 Success; C2 |
+| A6 | A version already made never changes, whatever the admin changes later | C2 |
 | A7 | Costs are shown in rupees, the currency N1 and C8 use | N1, C8 |
-| A8 | The history (AC32) records the admin's own actions so a price a user saw (AC6) can be checked afterwards | R7 |
 
 ## States and edge cases
 
@@ -167,7 +165,7 @@ Each has one real answer, so it is stated here rather than asked.
 | partial / in progress | An overdue order or fix shows its attempt number and time elapsed (AC17); a refund in progress shows as issued, with the bank time (AC23) | |
 | error (recoverable) | A refused save names the field and keeps the old value (AC7, AC12, AC21, AC30); a refused refund says why (AC25) | |
 | error (fatal) | Anyone but the admin: sign-in or refusal, no data (AC1–AC3) | |
-| success | The saved value is shown as current and appears in the history (AC32); the user is told of grants, returns, refunds and fixes | |
+| success | The saved value is shown as current; the user is told of grants, returns, refunds and fixes | |
 
 ## Data in / data out
 
@@ -176,9 +174,9 @@ not); plans (monthly allowance, rupee and dollar price, on sale or not); free si
 a grant (user, whole number > 0, note); a credit return (a rewrite or check); a refund (a book); a fix (a version,
 what is wrong); 27 disclaimer wordings (non-empty text).
 **Out:** the users, books, payments, costs, overdue and findings lists; book files for download; notices to users
-of grants, returns, refunds and fixes; the history.
+of grants, returns, refunds and fixes.
 **Persisted:** every price, pack, plan and wording with the date it took effect; every plan's terms per subscriber
-(AC9); every admin action (AC32); every cost item per book (AC16).
+(AC9); every cost item per book (AC16).
 
 ## Out of scope
 
@@ -188,6 +186,8 @@ of grants, returns, refunds and fixes; the history.
 - How refunds reach the bank, and the provider's refund time → F3, F9 and Phase 4 (SPEC §Left to Phase 4).
 - The disclaimer wording itself → drafted and approved by the owner before launch (SPEC §Left to Phase 4).
 - Several admins, admin roles, or reports beyond the lists above → not yet carded.
+- A history of the admin's own changes and actions, beyond the payments list (AC15) → not in F11; removed after
+  round 1 (finding 3), not yet carded.
 
 ## Open questions
 
@@ -204,6 +204,9 @@ of grants, returns, refunds and fixes; the history.
 | 9 | What goes into a book's cost? | AC16 | yes | Every cost tied to it, per item and total, next to what was paid |
 | 10 | A payment too old to refund? | AC24 | yes | Returned as credits, the user told why |
 | 11 | How much of a user's book may the admin see? | AC14 | yes | Open and download any version, read-only |
+| 12 | May a price be zero? | AC7 | delegated | No: every price > 0 (owner-delegated 2026-12-22) |
+| 13 | Can a refunded book be paid back again by a failed fix? | AC25, AC26 | delegated | No: it may be fixed, but nothing returns twice (owner-delegated 2026-12-22) |
+| 14 | Does a wording change reach later versions of older books? | AC29, AC31 | delegated | No: a book keeps the wording of its order date (owner-delegated 2026-12-22) |
 
 ## Traceability
 
@@ -211,8 +214,8 @@ of grants, returns, refunds and fixes; the history.
 |---|---|
 | AC1–AC4 | SPEC F11 Trigger, Failure modes; SPEC §Users and roles; R1, R23; A1 |
 | AC5 | SPEC F11 step 1, Success; R7, R8; owner 2026-12-22 (Q6) |
-| AC6 | SPEC F11 Success; R7; A8 |
-| AC7 | R7, R8; A2 |
+| AC6 | SPEC F11 Success; R7 |
+| AC7 | R7, R8, R15; owner-delegated 2026-12-22 (Q12) |
 | AC8 | SPEC F11 step 1; R7, R22; A3 |
 | AC9, AC10 | SPEC F11 step 1; R7; C7; owner 2026-12-22 (Q4) |
 | AC11, AC12 | SPEC F1 step 3, F11 step 1; R15; A4 |
@@ -227,8 +230,7 @@ of grants, returns, refunds and fixes; the history.
 | AC22 | SPEC F11 step 3; R38, R44; A5 |
 | AC23 | SPEC F11 step 3; R12, R40; `payments-india` C6.4; owner 2026-12-22 (Q1) |
 | AC24 | `payments-india` C6.1, C6.4; owner 2026-12-22 (Q10) |
-| AC25 | SPEC F3, F10, F11 step 3; R12 |
-| AC26 | SPEC F10 Failure modes, F11 step 3; R12, R35, R39, R40, R41; owner 2026-12-22 (Q2) |
+| AC25 | SPEC F3, F10, F11 step 3; R12; owner-delegated 2026-12-22 (Q13) |
+| AC26 | SPEC F10 Failure modes, F11 step 3; R12, R35, R39, R40, R41; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (Q13) |
 | AC27 | SPEC §Users and roles (Admin cannot) |
-| AC28–AC31 | SPEC F11 step 4, C6; R13, R24, N7; C2; owner 2026-12-22 (Q5); A6 |
-| AC32 | R7; A8 |
+| AC28–AC31 | SPEC F11 step 4, Success, C6; R13, R24, N7; C2; owner 2026-12-22 (Q5); owner-delegated 2026-12-22 (Q14); A6 |

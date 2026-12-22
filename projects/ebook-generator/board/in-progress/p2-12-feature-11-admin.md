@@ -45,10 +45,21 @@ test-writer can write failing tests from it without asking anyone.
 
 | AC | Change | Checked by |
 |---|---|---|
-| AC1 | `specs/features/feature-11-admin.md` (234 lines, INDEX first) from `factory/templates/feature.md`: AC1-AC32 cover F11's trigger, its four steps (prices; seeing users, books, payments, costs, overdue orders and fixes, R36 findings; credits, refunds, fixes; disclaimer wording), its success (a change applies to later orders, the price seen is charged) and its failure mode (anyone but the admin refused), and R7, R8, R12, R13, R15, R22-R24, R36, R40 and N1, N4, N7 | Read F11 in SPEC.md line by line against the AC groups |
+| AC1 | `specs/features/feature-11-admin.md` (236 lines after round-1 fixes, INDEX first) from `factory/templates/feature.md`: AC1-AC31 cover F11's trigger, its four steps (prices; seeing users, books, payments, costs, overdue orders and fixes, R36 findings; credits, refunds, fixes; disclaimer wording), its success (a change applies to later orders, the price seen is charged) and its failure mode (anyone but the admin refused), and R7, R8, R12, R13, R15, R22-R24, R36, R40 and N1, N4, N7 | Read F11 in SPEC.md line by line against the AC groups |
 | AC2 | Every AC is Given / when / then; 9 are marked error paths (AC1-AC3, AC7, AC12, AC21, AC25, AC27, AC30) | `grep -c 'Given'` and read each |
 | AC3 | Traceability table: every AC to SPEC flow/step, R-ids, `payments-india` C6.1/C6.4 (both CONFIRMED), owner 2026-12-22 (Q1-Q11), or an assumption A1-A8 with its source. 11 questions asked with AskUserQuestion; no TBD | `grep -i tbd` finds nothing; Open questions table all answered |
 | AC4 | No library, schema or API named; SPEC.md, TRACEABILITY.md, specs/INDEX.md untouched; owner answers listed below for p2-15 | `git diff --stat` shows only the feature file and this card |
+
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High: a refunded book could be paid back again by a failed fix | Yes: AC25 blocked only a second admin refund; AC26 returned "what was paid" for any book | AC25: a refunded book can still be fixed, but a fix that ends unfixed returns nothing, and the user is told; AC26 points to it (owner-delegated, Q13) | Read AC23, AC25, AC26 together: no path pays a book twice |
+| 2 High: new disclaimer wording reached later versions of older books, against F11 Success | Yes: AC29 named "a user's edit or a fix" of any book made after the change | AC29, AC31: a book keeps the wording in force when it was ordered, in every later version; A6 now rests only on C2 (owner-delegated, Q14) | `grep -n 'when that book was ordered\|when the\s*book was ordered'`; read SPEC.md:180 |
+| 3 High: the admin-action history was new scope, traced to nothing | Yes: AC32 and A8 cited only R7 | AC32 and A8 removed; AC4, the states table, Data in/out and the trace table no longer name a history; Out of scope records it as not in F11 | `grep -n 'AC32\|A8\|history'` finds only the out-of-scope line |
+| 4 High: "every price > 0" was a choice stated as an assumption | Yes: A2 | A2 removed; AC7 records it as owner-delegated 2026-12-22 (Q12), naming the free sign-up credits (AC11) and grants (AC20) as the ways to give free books | Read AC7, the Open questions table and the trace row |
+
+Findings 5-10 (Medium, Low) are filed as cards `p2-12-feature-11-admin.m1` to `.m6` in `board/todo/`.
 
 ## Files to load
 
@@ -123,3 +134,7 @@ All owner 2026-12-22, asked by this card; SPEC.md F11 and TRACEABILITY.md (R23 o
 11. The admin may open any version of any user's book and download its files, read-only (AC14).
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 1). AC1: F11 steps, success, failure, R-ids and NFRs covered by AC1-AC32; AC2: G/W/T, 9 error paths; AC3: every AC traced, 11 owner answers, no TBD; AC4: no implementation, SPEC untouched, answers listed for p2-15
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to in-progress/. round 1 FAIL: 4 High to fix
+12. (delegated) Every price (per book, pack, plan) is greater than zero (AC7). Weighed: zero allowed for promotions, against > 0. Recommended > 0 because the free sign-up credits (AC11) already give every new visitor free books and grants (AC20) reach anyone, while a zero-priced tier or plan would let anyone order books that cost up to ₹10 each to make (N1) without limit. owner-delegated 2026-12-22.
+13. (delegated) A book already refunded may still be fixed (by the admin, or by the user under F10), but a fix of it that ends unfixed returns nothing, and the user is told it was already refunded (AC25, AC26). Weighed: refunded books cannot be fixed at all, against fixable with no second refund. Recommended the second: the user keeps the book (Q1), so a fix still helps them, and nothing is paid twice. owner-delegated 2026-12-22.
+14. (delegated) A book keeps the disclaimer wording in force when it was ordered, in every later version (rewrite, edit, fix); a wording change reaches only books ordered after it (AC29, AC31). Weighed: against every new version taking the current wording. Recommended order-date wording: it is what SPEC F11 Success says ("applies to orders placed after it"), and a longer wording could push a user's own edit outside N to N+2 pages, which F7/R28 would then refuse. owner-delegated 2026-12-22.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 1 FAIL (4 High). Fixed all four; 12-14 above decided by the owner's delegation of 2026-12-22 (relayed by the coordinating session); Mediums and Low filed as .m1-.m6.
