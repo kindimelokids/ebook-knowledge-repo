@@ -3,7 +3,7 @@ id: p2-12-feature-11-admin.f1-rewrite-credits-twice
 title: "Fix surviving finding — a rewrite's credits returned twice (feature 11)"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-6c0b6972
 claimed_at: 2026-12-22T11:09:42+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-12-feature-11-admin.f1-rewrite-credits-twice — fix surviving finding: rewrite-credits-twice
@@ -127,3 +129,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   book refunded under its AC20; an admin refund (feature-11 AC23, AC24) should close the windows the same way (O11).
 - SPEC N4 ("every fix ends delivered or refunded") should count a fix of an already-refunded book that ends unfixed,
   with nothing returned, as ended (also card `.m7-n4-refunded-fix`).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 1). AC1: AC32 gives 5 credits back; AC2: AC33 at-most-once across F3/F7/F10/admin; AC3: AC32/AC33 absent at e147b4e
