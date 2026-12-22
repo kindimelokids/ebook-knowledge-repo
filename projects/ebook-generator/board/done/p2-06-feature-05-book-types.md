@@ -3,7 +3,7 @@ id: p2-06-feature-05-book-types
 title: "Feature file 05: Lay out a book by its type"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -196,3 +196,4 @@ Not verified: that SPEC.md, TRACEABILITY.md and INDEX.md are untouched, since th
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: round 1 FAIL (2 High); back to in-progress; findings 1–2 fixed; 3–9 filed as `.m1`–`.m7`.
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to review/ (round 2). round-1 Highs fixed: AC30 a warning per R28 and feature-07 AC13 (D3 re-scoped); AC22 and A5 make the tier count the book total (feature-06 AC7)
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: round 2 PASS; its findings 1–4 (2 Medium, 2 Low) filed as `.m8`–`.m11`.
+- 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to done/. round 2 PASS
