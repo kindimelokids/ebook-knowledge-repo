@@ -3,7 +3,7 @@ id: p2-19-spec-leftovers-5
 title: "SPEC.md: the last gaps before the feature files (p2-18 round 1)"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-18-spec-leftovers-4]
 repo: knowledge-repo
@@ -122,3 +122,4 @@ Notes: AC1-AC10 hold as written; findings 1 and 2 are defects in what AC5 put in
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 10 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
