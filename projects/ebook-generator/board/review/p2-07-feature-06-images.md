@@ -151,3 +151,16 @@ Notes: Graded the pinned copy only: card (AC1–AC4, round-1 findings, fix table
   - O19 (delegated) — Low-resolution warning for an upload whose place is unknown before paying (no preview, or moved by AC17). Weighed: (a, recommended) measure against the largest image place in the book's template, cover included, warn "may print blurred if placed that large"; (b) warn after delivery, in the book-ready notice, naming the upload and its place; (c) no warning for those uploads. Chose (a): it keeps O7's "warned before paying" for every upload, and an over-cautious warning costs the user nothing, as nothing is refused. → SPEC F2/F6 (with O7).
   - O20 (delegated) — A no-preview upload whose words fit several chapters or none. Weighed: (a, recommended) several → the first in book order, none → the first chapter with a free image place, the user told where each went; (b) none → the cover; (c) none → the upload is left out and the user told. Chose (a): every upload paid for appears in the book (AC8), the cover is too prominent to fill by guess, and telling the user lets them move it free (AC35). → SPEC F2 step 2 (with O16).
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 2). round-1 Highs fixed: AC2 model is the tier (assumption), AC14 unknown place (O19 delegated), AC16 several/none (O20 delegated)
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| model-across-versions | `p2-07-feature-06-images.f1-model-across-versions` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
