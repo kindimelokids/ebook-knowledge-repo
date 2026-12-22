@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewrit
 title: "Fix surviving finding — previewed-vs-not-rewritten: AC7 vs AC2/D1/D4 for a previewed part not rewritten"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-05-feature-04-validator.f1-preview-free-checks]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-05-feature-04-validator.f1-preview-free-checks
 depth: 2
 source: review of p2-05-feature-04-validator.f1-preview-free-checks round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7e030123
+claimed_at: 2026-12-22T12:34:16+0530
+branch: 
 ---
 
 # p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten — fix surviving finding: previewed-vs-not-rewritten
@@ -90,3 +90,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: created by split.sh from p2-05-feature-04-validator.f1-preview-free-checks round 2 (depth 2).
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: claimed.
