@@ -184,3 +184,17 @@ Not re-raised: round-1 findings 5–12 (cards m1–m8). Not verified: whether a 
       (a) gives every subscriber the same protection, and the app's own notice is the one a test can observe.
       For SPEC C7: it should say the app's own 24-hour notice applies to every plan.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 2). round-1 Highs fixed: AC21/AC22 (Q12 delegated, A11), AC10/AC14/AC18/AC24 (Q13 delegated), AC25 (A12)
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| pending-payment-that-fails | `p2-10-feature-09-payments.f1-pending-payment-that-fails` |
+| second-mandate | `p2-10-feature-09-payments.f2-second-mandate` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
