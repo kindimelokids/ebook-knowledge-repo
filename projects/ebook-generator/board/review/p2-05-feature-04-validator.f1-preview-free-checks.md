@@ -53,7 +53,7 @@ do not run on the contents page and chapter 1 of the paid version, whose files a
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [ ] AC1 (open in `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten`: AC7 vs AC2/D1/D4 for a previewed part not rewritten) — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing criteria under which every free check that
       concerns a version's pages or files (AC13 to AC15 at least) runs on every page of the paid version, the
       previewed contents and chapter 1 included, and which say what a failure on a previewed page leads to, given
@@ -182,3 +182,6 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL (1 High, 1 Medium). High split to `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten` (depth 2; not taken by
+  this session); Medium filed as `p2-05-feature-04-validator.f1-preview-free-checks.m3-ac4-characters-block-save`. D4 (delegated) and the D1/D3 narrowings above stand
+  for `p2-15`.
