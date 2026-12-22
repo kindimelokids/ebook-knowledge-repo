@@ -3,7 +3,7 @@ id: p2-04-feature-03-generation
 title: "Feature file 03: Generate a book with progress, or return the credits"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-4a0dce5d
 claimed_at: 2026-12-22T10:36:48+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-04-feature-03-generation — Feature file 03: Generate a book with progress, or return the credits
@@ -101,3 +103,4 @@ test-writer can write failing tests from it without asking anyone.
 
   Not an owner answer (author's reading, for `p2-15`, AC5): R44 already covers F3's returned allowance credits;
   SPEC F3 (and F7, F10) could cite it.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 1). AC1 F3 steps/success/failures + R/N ids in AC1-AC19; AC2 G/W/T, 8 error paths; AC3 every AC traced, 8 owner answers, no TBD; AC4 no impl, only feature file + card changed; AC5 R44 applied (A2, AC14), noted for p2-15
