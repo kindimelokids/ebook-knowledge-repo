@@ -91,7 +91,21 @@ to write up to) is stated in R43 rather than left implicit.
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | High | specs/TRACEABILITY.md:58 (R43); specs/SPEC.md:238; card AC4 | "Expert, by the pass rule only" was the author's decision, cited as the owner's; it has more than one real answer and leaves expert's fail bound empty, against AC4 and R31 | Loose expert limits; a user's edit into 80-word sentences in a reference book gets no warning, an outcome the owner never chose |
+| 2 | Medium | specs/SPEC.md:238; R43 | Chapters written a level up are not guaranteed to score 2 or less; no minimum or fallback | Adult-Tamil gets loose limits when no chapter scores 2 or less |
+| 3 | Low | specs/SPEC.md:171 (F11), 209 (N4) | "Orders and fixes older than 30 minutes" does not say "not yet ended" | The list holds every delivered order; N4's check proves nothing |
+| 4 | Low | specs/SPEC.md:132-134 (F7) vs R38 | F7 returns credits "if not done by 30 minutes"; R38 when the attempts are used up | Credits back at minute 10 or 30 |
+| 5 | Low | specs/SPEC.md:165-166 (F10); R41 | "That rewrite's credits" assumes one rewrite | A failed fix covering two rewrites: one or both returned |
+
+Notes: AC1-AC3 and AC5-AC8 hold; 263 and 58 lines, INDEX, no TBD. Not checked: the interview; a diff; cleanup.sh; Razorpay's pages.
+```
 - Round 2: pending
 
 ## Handoff log
