@@ -16,7 +16,7 @@ created: 2026-12-22
 3. [States and edge cases](#states-and-edge-cases)
 4. [Data in / data out](#data-in--data-out)
 5. [Out of scope](#out-of-scope)
-6. [Open questions](#open-questions) — all twelve answered by the owner on 2026-12-22
+6. [Open questions](#open-questions) — twelve answered by the owner, one delegated (D1), 2026-12-22
 7. [Assumptions](#assumptions) — points with one real answer, stated by the author, not the owner
 8. [Traceability](#traceability)
 
@@ -68,9 +68,16 @@ Times run from the fix request (A6).
   the request names chapter 3, then the fix may change it.
 - **AC12** — Given a fix through rewrite windows (AC2, AC3), when the fixed version is made, then only the parts
   the request covers differ from the chosen version; every other part is identical.
-- **AC13** — Given the fix's new version, when it is validated, then it gets the free checks and the AI judge
-  (F4): its pages are N to N+2 in the screen PDF, the print-ready PDF and a fixed-layout EPUB, each page matches the type's template, every chapter scores 4 or
-  more for simplicity, and the disclaimer page is present where F4 requires it.
+- **AC13** — Given the fix's new version, when it is validated (F4), then the checks of the whole book apply to
+  the whole version: N to N+2 pages in the screen PDF, the print-ready PDF and a fixed-layout EPUB, each page
+  matching the type's template, the required sections, and the disclaimer page where F4 requires it; the content
+  checks (the free checks' readability and MCQ and QnA answers, and the AI judge, every chapter 4 or more for
+  simplicity) apply to the parts the fix changed (D1).
+- **AC33** — *Error path.* Given a version whose chapter 3 the user edited into text that fails the readability
+  check (saved with a warning, F7), when a fix naming chapter 5 only is validated, then chapter 3 is not judged
+  and cannot make the fix fail: the fix passes or fails on chapter 5 and the whole-book checks, and chapter 3's
+  failed check is listed to the user as a warning, as after an edit. The same holds for every part outside a
+  rewrite-window fix (AC12) (D1).
 - **AC14** — Given the fixed version passes F4, when it is ready, then it is in My Library with its screen PDF,
   print-ready PDF and EPUB, the user is told it is fixed, and the request is ended as fixed, with nothing
   refunded.
@@ -103,10 +110,11 @@ Times run from the fix request (A6).
 - **AC24** — Given a book refunded under AC20, when the user opens My Library, then every version is there,
   downloadable and editable; and when the user asks for any fix of that book, in its window or a rewrite's,
   then it is refused with the reason that the book was refunded.
-- **AC25** — *Error path.* Given a fix after the book's window covering the rewrites of chapter 2 (window open at
-  the request) and chapter 4 (window closed at the request, so not covered), when every attempt has failed or 24
-  hours have passed, then chapter 2's rewrite credits return at once and the user is told; chapter 4's do not;
-  the book's price is not returned; no new version is made.
+- **AC25** — *Error path.* Given a book whose window has ended and chapter 2 rewritten with AI twice, the first
+  rewrite's window closed at the request and the second's open, when a fix naming chapter 2 has every attempt
+  fail, or 24 hours pass, then the second rewrite's credits return at once and the user is told; the first
+  rewrite's do not, the book's price is not returned, and no new version is made. A fix covers the rewrites of
+  the parts it names whose windows are open at the request (R50, O2).
 - **AC26** — Given a covered rewrite whose window was open at the request and closes while the fix runs, when
   the fix finally fails, then that rewrite's credits are returned.
 - **AC27** — Given a chapter that was rewritten twice with AI, both rewrites' windows open at the request, when a
@@ -175,6 +183,13 @@ All asked of the owner on 2026-12-22 with `AskUserQuestion`; every answer is rec
 | O11 | Does a book refund close the rewrites' windows? | AC24 | Yes, every window on the book |
 | O12 | Does returning a rewrite's credits close its window? | AC28 | Yes; other rewrites' windows untouched |
 
+Delegated choice: the owner said on 2026-12-22 "go ahead with your recommended approach" for questions raised
+after the interview; this one is recorded as owner-delegated, not as the owner's own pick.
+
+| # | Choice | Blocks | Answer |
+|---|---|---|---|
+| D1 | A fix may not touch some parts (AC11, AC12): are they judged? | AC13, AC33 | owner-delegated 2026-12-22: recommended option. Whole-book checks on the whole version; content checks only on the parts the fix changed; untouched parts' failures are warnings, as in F7 |
+
 ## Assumptions
 
 Points with one real answer, stated here by the author; not owner answers.
@@ -204,7 +219,7 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC10 | SPEC F10 Steps ("as a new version"); C2; F8; R18; A3 |
 | AC11 | O5; R28; SPEC F7 ("the app never replaces the user's text") |
 | AC12 | R41; O1 |
-| AC13 | SPEC F10 Steps ("validated (F4)"); R10; N3, N5, N6, N7 |
+| AC13 | SPEC F10 Steps ("validated (F4)"); R10; N3, N5, N6, N7; D1 (owner-delegated 2026-12-22) |
 | AC14 | SPEC F10 Success; R9; O3; A5 |
 | AC15 | R35; N2 |
 | AC16 | O3, O4 |
@@ -224,3 +239,4 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC30 | SPEC F10 Failure ("the admin may still trigger a fix, F11"); R23; O10 |
 | AC31 | R14, R48; SPEC F1 Failure |
 | AC32 | N4; R39, R40 |
+| AC33 | D1 (owner-delegated 2026-12-22); R28; SPEC F7 (failed free checks after an edit are warnings); O5 |

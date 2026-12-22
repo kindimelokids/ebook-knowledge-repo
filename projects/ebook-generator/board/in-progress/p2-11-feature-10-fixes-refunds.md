@@ -49,12 +49,20 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 
 | AC | Change | Checked by |
 |---|---|---|
-| 1 | `specs/features/feature-10-fixes-refunds.md` (226 lines, INDEX first) from `factory/templates/feature.md`: AC1–AC32 cover F10's trigger (AC1–AC3), steps (AC10–AC13), success (AC14–AC15), every failure mode (AC4, AC18–AC20, AC25, AC29, AC30), and R12, R35, R39, R40, R41, R50, N2, N4 | Read F10 line by line against the Traceability table |
-| 2 | Every AC is Given / when / then; 9 are marked *Error path* (AC4–AC8, AC18–AC20, AC25) | Read each AC |
+| 1 | `specs/features/feature-10-fixes-refunds.md` (242 lines after round 1's fixes, INDEX first) from `factory/templates/feature.md`: AC1–AC32 cover F10's trigger (AC1–AC3), steps (AC10–AC13), success (AC14–AC15), every failure mode (AC4, AC18–AC20, AC25, AC29, AC30), and R12, R35, R39, R40, R41, R50, N2, N4 | Read F10 line by line against the Traceability table |
+| 2 | Every AC is Given / when / then; 10 are marked *Error path* (AC4–AC8, AC18–AC20, AC25, AC33) | Read each AC |
 | 3 | Traceability table: every AC to an R-id, SPEC flow, research claim (`competitors` C3.2, `payments-india` C6.1, both CONFIRMED) or owner 2026-12-22 (O1–O12); six author assumptions A1–A6 marked as not the owner's; no TBD | `grep -i tbd` empty; read the table |
 | 4 | No library, schema or API; SPEC.md, TRACEABILITY.md and INDEX.md untouched; answers for `p2-15` in the handoff log | `git diff --stat` shows the feature file and this card only |
 | 5 | A rewrite of tips, worksheet or QnA opens a window over only that part (O1): the window definition, AC2, AC5, AC12 | Read the Acceptance criteria preamble |
 | 6 | R50's "window still open" is judged at the request (O2): AC9, AC25, AC26 | Read AC25, AC26 |
+
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) protected parts judged by F4 | Yes: AC11/AC12 forbid touching a part AC13 required to pass | AC13 now applies whole-book checks to the whole version and content checks to the parts the fix changed; new AC33 (error path): an untouched failing part cannot fail the fix and is listed as a warning. A choice, so D1, owner-delegated 2026-12-22 | Read AC11–AC13, AC33, D1 row, Traceability AC13/AC33 |
+| 2 (High) AC25 contradicts itself and AC5 | Yes: its request names a part with no open window, which AC5 refuses | AC25 rewritten: chapter 2 rewritten twice, first window closed at the request, second open; only the second's credits return. A fix covers the rewrites of the named parts whose windows are open at the request (R50, O2; one real answer, no new choice) | Read AC5 against AC25 |
+| 3, 4 (Medium), 5 (Low) | Not fixed in the loop | Filed as `p2-11-feature-10-fixes-refunds.m1-book-window-request-count`, `.m2-rewrite-after-refund`, `.m3-request-names-no-part` in `board/todo/` | `ls board/todo` |
 
 ## Files to load
 
@@ -122,3 +130,5 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 12. O12 — Returning a rewrite's credits (R50) closes that rewrite's window; other windows stay.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to review/ (round 1). AC1-AC6: feature-10 file, 32 ACs traced; owner answers O1-O12 (AC5=O1, AC6=O2)
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to in-progress/. round 1 FAIL: fixing findings 1 and 2
+13. D1 (delegated) — Parts a fix may not touch (the user's own edits it was not asked to change, O5; parts outside a rewrite-window fix, O1) are not judged by the content checks; the whole-book checks (pages N to N+2, template, required sections, disclaimer) apply to the whole version; an untouched part's failed free check is a warning, as in F7. Options weighed: (a, recommended) this; (b) judge the whole version, letting the fix change protected parts if they fail, against O5; (c) judge the whole version and refund when a protected part fails, which lets a user win a refund with their own bad edit. Recommended (a): it keeps O5 and F7's "the app never replaces the user's text", and refunds stay tied to what the fix itself made. Under the owner's 2026-12-22 "go ahead with your recommended approach", relayed by the coordinating session.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 1 FAIL (2 High); both fixed (D1 delegated), Mediums/Low filed as .m1–.m3; back to review.

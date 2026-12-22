@@ -1,0 +1,63 @@
+---
+id: p2-11-feature-10-fixes-refunds.m3-request-names-no-part
+title: "Fix request after the book's 7 days that names no part; Open questions column"
+phase: 2
+agent: spec-writer
+status: todo
+modules: []
+depends_on: [p2-11-feature-10-fixes-refunds]
+repo: knowledge-repo
+severity: Low
+source: review of p2-11-feature-10-fixes-refunds round 1, 2026-12-22 (finding 5, Low)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-22
+---
+
+# p2-11-feature-10-fixes-refunds.m3-request-names-no-part — Fix request after the book's 7 days that names no part; Open questions column
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The Data-in rule of `specs/features/feature-10-fixes-refunds.md` says a request after the book's 7 days names at least one part with an open window, but no criterion says what a request naming none sees. The Open questions table also lacks the template's "Asked of Amit on <date>" column (the date is in the header instead).
+
+## Acceptance criteria
+
+- [ ] AC1 — A Given/when/then error-path criterion: a request after the book's 7 days that names no part is refused, with the parts that may still be fixed and until when (or that none may), traced to F10 and R41.
+- [ ] AC2 — The Open questions table has the column `factory/templates/feature.md` gives it.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `specs/features/feature-10-fixes-refunds.md` | the file to change |
+| `specs/SPEC.md` F7, F10 | the flows |
+| `specs/TRACEABILITY.md` R41, R50 | the requirements |
+
+## Out of scope
+
+- Anything else in `p2-11`'s review; each finding has its own card. SPEC.md itself (`p2-15` carries answers in).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: filed from `p2-11` round 1. No card waits for it.
