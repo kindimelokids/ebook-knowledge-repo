@@ -108,7 +108,22 @@ Notes: Read F11 against SPEC (roles, F3, F9, F10, N1, N4, N7, C2, C6-C8, Left to
 Owner answers treated as given; option wording not checked. Finding 4 is the weakest High (graded High under the unasked-choice rule). Feature-02's price-hold rule left out of scope.
 ```
 
-- Round 2: pending
+- Round 2: FAIL (fresh reviewer-spec, pinned copy at 5b3af80; 1 High, 1 Medium, 1 Low)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | feature-11-admin.md:106-108, 117-126 (AC22, AC25, AC26) | The round-1 finding-1 fix stops a book being paid back twice, but not a rewrite's credits. AC25 refuses an admin return of credits already returned (AC22) in one direction only. After an admin return, a failed fix through the rewrite's own 7-day window still returns those credits under F10/R41/R50. AC25's "returns nothing" and AC26's "unless" cover only a refunded book, so Q13's "nothing is paid twice" does not hold | Day 10: 5-credit rewrite of chapter 3. Day 11: the admin returns the 5 credits (AC22). Day 12, after the book's 7 days: a fix of chapter 3 within the rewrite's window fails. F10/R50 returns the 5 credits again: 10 credits for a 5-credit rewrite |
+| 2 | Medium | feature-11-admin.md:117-121 (AC25) vs SPEC.md:215 (N4) | AC25: a fix of a refunded book that ends unfixed returns nothing; N4 still says every fix ends delivered or refunded. When p2-15 carries Q13 into SPEC, N4 must count this case as ended | Phase 7's N4 forced-failure check counts it as a failure; N4's test and AC25's disagree |
+| 3 | Low | board/review/p2-12-feature-11-admin.md:50, 135-136 | The card's AC3 evidence row still says "Q1-Q11, or an assumption A1-A8" (A2, A8 removed; Q12-Q14 added); two handoff-log lines sit between answers 11 and 12 | p2-15 stops at the log lines and misses delegated answers 12-14 |
+
+Notes: Every requested input was read; each round-1 High was checked against the file, not the fix table. Fixes 2, 3 and 4 hold with no new Critical/High. Fix 1 holds for books in all four directions (F3, F10, admin refund, AC24) but leaves the rewrite-credit path open (finding 1).
+Answers 12-14 are recorded as owner-delegated in AC7, AC25, AC29, the Open questions table and the card, distinguishable from 1-11. 236 lines, INDEX first, no TBD, no implementation choice; every F11 step, success, failure mode, R7, R13, R23, R36, N1, N4, N7 covered; error paths present.
+Findings 5-10 (cards m1-m6) not raised again, none worse. Feature-02's price-hold rule and the owner's choices not graded.
+```
+
 
 ## Handoff log
 
