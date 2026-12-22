@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments
 title: "Feature file 09: Pay per book, by pack or by monthly plan"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
 claimed_at: 2026-12-22T10:38:30+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -167,3 +167,4 @@ Findings 5 to 12 (Medium, Low) are filed as cards `p2-10-feature-09-payments.m1`
       but no notice from the app. Recommended (a): SPEC C7 calls every plan a recurring payment under these rules;
       (a) gives every subscriber the same protection, and the app's own notice is the one a test can observe.
       For SPEC C7: it should say the app's own 24-hour notice applies to every plan.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 2). round-1 Highs fixed: AC21/AC22 (Q12 delegated, A11), AC10/AC14/AC18/AC24 (Q13 delegated), AC25 (A12)
