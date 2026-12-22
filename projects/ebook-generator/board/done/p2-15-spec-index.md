@@ -3,7 +3,7 @@ id: p2-15-spec-index
 title: "SPEC.md feature index, specs/INDEX.md and owner answers from the feature files"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-02-feature-01-accounts, p2-03-feature-02-order, p2-04-feature-03-generation, p2-05-feature-04-validator, p2-06-feature-05-book-types, p2-07-feature-06-images, p2-08-feature-07-editor, p2-09-feature-08-library, p2-10-feature-09-payments, p2-11-feature-10-fixes-refunds, p2-12-feature-11-admin, p2-13-feature-12-languages]
 repo: knowledge-repo
@@ -126,3 +126,4 @@ Notes: X9–X11 offer real options, recommendations marked as p2-15's; no answer
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High); findings 1–3 fixed (X9, X10, X11, X5 reworded); 4–6 filed as `.m1`–`.m3`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 Highs fixed: X9 preview regeneration, X10 email after deletion, X11 template check in a fix; Medium/Low filed as m1-m3
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its Medium and two Lows filed as `.m4-both-sides-of-x9-x11`, `.m5-x11-one-chapter-only`, `.m6-card-x-count`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 PASS
