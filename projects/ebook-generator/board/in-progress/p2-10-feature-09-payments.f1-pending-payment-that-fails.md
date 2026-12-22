@@ -106,6 +106,12 @@ Smaller point (Medium, no Critical/High failure on its own): the States table (:
 Not raised (other cards cover them): the paused-plan retry overlap (.m9) and the second mandate (.f2).
 Not verified: the git diff against e038e83, because no shell was available. I worked from the current file and the card's change table.
 ```
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: a card payment cancelled or declined on the pay screen after the pending UPI payment was confirmed fell under AC20 alone ("no order is accepted", "try again") | AC20 now has two cases: a purchase with no confirmed payment (as before, "try again"), and any payment that ends unconfirmed (fails, is declined, or is cancelled, on the pay screen or after pending) for a purchase already paid: the purchase stands, the payment takes nothing, the user is told it is already paid, no offer to pay again (Q14, widened to these cases). AC21 now sends every pending failure to AC20. States table: a row "extra payment ended". Q14's question and AC20's trace widened to match | Replayed the reviewer's case (UPI pending, card started, UPI confirmed, card cancelled / declined) and the card finding's case through AC20–AC22: one outcome each, the order stands |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -115,11 +121,12 @@ Not verified: the git diff against e038e83, because no shell was available. I wo
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fixed; released to review.
 
   **Owner answers for p2-15:**
-  14. Q14 (delegated) — A pending payment that fails after another payment for the same purchase was confirmed
-      takes nothing; the purchase stands; the user is told by email and in the app that this extra payment failed,
+  14. Q14 (delegated) — A payment that ends unconfirmed (fails, is declined, or is cancelled by the user, on the
+      pay screen or after pending) after another payment for the same purchase was confirmed takes nothing; the purchase stands; the user is told by email and in the app that this extra payment failed,
       took nothing and the purchase is already paid, with no offer to pay again. Weighed: (a) this; (b) tell the
       user nothing; (c) AC20's message as it was (did not go through, try again). Recommended (a): the user saw two
       payments in flight and should learn how the second ended; (c) invites a third payment, (b) leaves a payment
       shown pending in their bank app unexplained.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC21 fail-after-other-applied case (Q14 delegated); AC2: AC5, AC7, AC22 first-confirmed; AC3: old AC21 contradiction shown
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 FAIL (1 High); fixed (AC20 widened, Q14 covers cancel and decline too); released to review for round 2.

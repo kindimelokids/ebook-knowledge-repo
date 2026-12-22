@@ -113,20 +113,23 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
 
 ### When a payment fails
 
-- **AC20** — Error path: Given any pay screen, when the payment fails or the user cancels it, then nothing is
-  charged, no order is accepted and no credits or allowance are added; the user sees that the payment did not go
-  through, with the reason where the payment's answer gives one, and may try again from the same order or
-  purchase without filling it in again.
+- **AC20** — Error path: Given a pay screen for a purchase for which no payment is confirmed, when the payment
+  fails, is declined or the user cancels it, then nothing is charged, no order is accepted and no credits or
+  allowance are added; the user sees that the payment did not go through, with the reason where the payment's
+  answer gives one, and may try again from the same order or purchase without filling it in again. Given a
+  payment for a purchase for which another payment is already confirmed, however it ends without being
+  confirmed (it fails, is declined, or the user cancels it, on the pay screen or after being pending), then
+  the purchase stands as it is, that payment takes nothing, and the user is told by email and in the app that
+  this extra payment did not go through and took nothing and that the purchase is already paid, with no offer
+  to pay again (delegated Q14).
 - **AC21** — Error path: Given a payment whose result is not known yet, when the user waits or leaves the page,
   then, while no payment for that purchase is confirmed, the purchase shows as "pending" in the app, and no order
   is accepted and nothing is added. While it is pending the user may pay again for the same purchase, with the
   same or another method (delegated Q12). When the first payment for the purchase is confirmed, the order is
   accepted (or the credits or allowance added), and the user is told by email and in the app, with the receipt;
-  any payment for it confirmed later is refunded (AC22). When a pending payment finally fails: if no payment for
-  the purchase has been confirmed, AC20 applies and the user is told the same way; if one has, the purchase
-  stands as it is, the failed payment takes nothing, and the user is told by email and in the app that this
-  extra payment failed and took nothing and that the purchase is already paid, with no offer to pay again
-  (delegated Q14).
+  any payment for it confirmed later is refunded (AC22). When a pending payment finally fails, AC20 applies,
+  by whether another payment for the purchase is already confirmed, and the user is told by email and in the
+  app.
 - **AC22** — Error path: Given one purchase (one order, one pack bought from one pay screen, or one plan month)
   for which a payment is already confirmed, when another payment for that same purchase is confirmed, then the
   later one is refunded in full at once, with no action from the user, and the user is told by email and in
@@ -182,6 +185,7 @@ Each is the one real answer to a point SPEC.md leaves open; this file states it,
 | loading | The pay screen, while the payment is in progress | AC5, AC7, AC10 |
 | partial / in progress | "Pending" on the purchase; nothing accepted or added | AC21 |
 | error (recoverable) | A payment that failed or was cancelled, with "try again"; a paused plan, with "pay now" | AC20, AC23–AC26 |
+| extra payment ended | A payment that did not go through for a purchase already paid: "took nothing, already paid", no "try again" | AC20, AC21 |
 | error (fatal) | None: every failed payment may be tried again, and a paused plan resumes when paid | AC20, AC26 |
 | success | A receipt; the order accepted, or the credits or allowance in the balance | AC5–AC7, AC13, AC25 |
 | plan ending | The end date, the allowance usable until then, "undo cancel" | AC17, AC18 |
@@ -228,7 +232,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q11 | Does a failed renewal debit get tried again automatically? | AC24 | Once a day for up to 3 days; then the plan waits for the user |
 | Q12 | While a payment is pending, may the user pay again for the same purchase, and which payment stands? | AC21, AC22 | owner-delegated 2026-12-22: recommended option. Yes; the first payment confirmed applies, and any later one for the same purchase is refunded in full |
 | Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner-delegated 2026-12-22: recommended option. Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
-| Q14 | A pending payment fails after another payment for the same purchase was confirmed: what is the user told? | AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
+| Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
 
 ## Traceability
 
@@ -253,7 +257,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC17 | owner Q2; R22; `payments-india` C4.1 (the mandate can be withdrawn) |
 | AC18 | owner Q10, Q7; C7; delegated Q13; `payments-india` C4.1 |
 | AC19 | owner Q7; R7; assumption A5 |
-| AC20 | SPEC F9 Failure modes; assumption A7 |
+| AC20 | SPEC F9 Failure modes; delegated Q14; assumption A7 |
 | AC21 | owner Q8; delegated Q12, Q14; assumption A10 |
 | AC22 | owner Q8; delegated Q12; R40; assumptions A9, A11 |
 | AC23 | R37; R22; C7; `payments-india` C4.2; assumption A4 |
