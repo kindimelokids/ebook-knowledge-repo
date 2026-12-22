@@ -3,7 +3,7 @@ id: p2-07-feature-06-images
 title: "Feature file 06: Make and place images in one style"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-41ad84a8
 claimed_at: 2026-12-22T10:37:37+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -137,3 +137,4 @@ Notes: Reviewed the pinned copy only: feature file (255 lines, INDEX, no TBD), S
   with the recommended approach; recorded as "owner-delegated 2026-12-22: recommended option"):
   - O19 (delegated) — Low-resolution warning for an upload whose place is unknown before paying (no preview, or moved by AC17). Weighed: (a, recommended) measure against the largest image place in the book's template, cover included, warn "may print blurred if placed that large"; (b) warn after delivery, in the book-ready notice, naming the upload and its place; (c) no warning for those uploads. Chose (a): it keeps O7's "warned before paying" for every upload, and an over-cautious warning costs the user nothing, as nothing is refused. → SPEC F2/F6 (with O7).
   - O20 (delegated) — A no-preview upload whose words fit several chapters or none. Weighed: (a, recommended) several → the first in book order, none → the first chapter with a free image place, the user told where each went; (b) none → the cover; (c) none → the upload is left out and the user told. Chose (a): every upload paid for appears in the book (AC8), the cover is too prominent to fill by guess, and telling the user lets them move it free (AC35). → SPEC F2 step 2 (with O16).
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 2). round-1 Highs fixed: AC2 model is the tier (assumption), AC14 unknown place (O19 delegated), AC16 several/none (O20 delegated)
