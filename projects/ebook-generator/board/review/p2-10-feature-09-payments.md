@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments
 title: "Feature file 09: Pay per book, by pack or by monthly plan"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
 claimed_at: 2026-12-22T10:38:30+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-10-feature-09-payments — Feature file 09: Pay per book, by pack or by monthly plan
@@ -111,3 +113,4 @@ renewal, pending, active / ending / paused); they are now defined at the top of 
   11. Q11 — A failed renewal debit is retried once a day for up to 3 days; then the plan waits for the user.
   Also for p2-15's glossary: balance, allowance, billing country, mandate, renewal, pending, active / ending /
   paused (defined in the feature file).
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: F9 steps, success, both failure modes, R7/R8/R22/R37/R44/C7 in AC1-AC27; AC2: Given/when/then, error paths AC20-AC23, AC26; AC3: traceability table, owner Q1-Q11, assumptions A1-A10, no TBD; AC4: no provider named, SPEC untouched, gaps for p2-15 in handoff log
