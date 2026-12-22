@@ -3,7 +3,7 @@ id: p2-03-feature-02-order
 title: "Feature file 02: Order a book, with its price shown first"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-81d7f14d
 claimed_at: 2026-12-22T10:36:34+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -146,3 +146,4 @@ are from the description of the option the owner chose, shown with it in the que
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to review/ (round 1). AC1-AC4: feature-02-order.md from the template, 29 Given/when/then ACs, 10 error paths, traced, no TBD, SPEC untouched; AC5: AC20-AC24; AC6: AC7; owner answers Q1-Q9 in the handoff log
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to in-progress/. round 1 FAIL: fixing findings 1-2 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: round 1 FAIL; findings 1-2 fixed by delegated choices D1-D2 (the owner's delegation, relayed by the coordinating session); findings 3-8 filed as `.m1`-`.m6`.
+- 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to review/ (round 2). round 2: finding 1 fixed in AC24 (D1), finding 2 in AC18-AC21 (D2); Medium/Low filed as m1-m6
