@@ -23,11 +23,12 @@ branch:
 1. [The finding, verbatim](#the-finding-verbatim) — the contract
 2. [Reproduction](#reproduction)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Files to load](#files-to-load)
-5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+4. [What changed, per criterion](#what-changed-per-criterion)
+5. [Files to load](#files-to-load)
+6. [Out of scope](#out-of-scope)
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -49,20 +50,36 @@ or one-chapter fix of a previewed book, chapter 1 is both, and nothing says whic
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing criteria that say, for a rewrite with AI or a
       one-chapter fix of a book whose contents and chapter 1 were previewed, which of AC7 and AC2/D1/D4 governs a
       failing check on a previewed part that was not rewritten, so that only one test can be written for it.
       A product choice takes the recommended option, recorded as "owner-delegated 2026-12-22: recommended option"
       and listed "(delegated)" on this card for `p2-15`.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found (every pair of criteria that both apply to one part: AC2/AC3 with AC7,
       AC4 with AC7, AC7 with AC19 and AC20).
-- [ ] AC3 — A regression check fails without the fix: on the parent's version of the file, the reproduction still
+- [x] AC3 — A regression check fails without the fix: on the parent's version of the file, the reproduction still
       shows AC7 and AC2/D1/D4 both applying, with no order.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+## What changed, per criterion
+
+File: `specs/features/feature-04-validator.md` (252 lines).
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | AC7 now governs only the version made for a paid order (all its attempts); every later version (rewrite, fix, the user's edit) treats previewed parts like any other part, under AC2 to AC4. So in a rewrite or one-chapter fix, a previewed part not rewritten is a part not rewritten: D1 and D4 decide, one test. A product choice (a whole-book fix may regenerate a previewed part): delegated D5, recommended option | Feature file AC7, AC3, §Open questions D5 |
+| AC2 | Class: AC2/AC3 with AC7 — settled by D5 (AC7 order-only; AC3's whole-book fix includes previewed parts). AC4 with AC7 — a user's edit is a later version, AC4 governs. AC7 with AC19 — AC19 now says it never lengthens or shortens an order's previewed parts, nor any part but the rewritten one in a rewrite. AC7 with AC20 — AC7 already sends its failure to AC20; no clash. AC18 lists AC2, AC3, AC7 as exceptions; with D5 no part falls under two of them | Feature file AC7, AC19, AC18 |
+| AC3 | On the parent's version (`git show f17f223:…/feature-04-validator.md`), AC7 starts "Given a paid book whose contents and chapter 1 were previewed, when it is validated" with no limit to the order, and AC2 governs parts not rewritten: both apply. The fixed AC7 starts "Given the version made for a paid order" and hands later versions to AC2 to AC4 | `git show` vs the file |
+
+feature-07 (as on `master` now): its AC21 and AC38 stay true. They regenerate only the rewritten part and make a
+failure elsewhere a warning except the page count and characters (D1, D4), which D5 now applies to a previewed part
+not rewritten. A user may rewrite chapter 1 itself with AI, as F7 allows; D5 permits it. Nothing in feature-07 must change.
+For `p2-15`: feature-02 (preview) should say the preview is kept as previewed in the version made for the order;
+feature-10 (fixes) should say a whole-book fix may regenerate the previewed parts.
 
 ## Files to load
 
@@ -79,7 +96,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed (AC3's whole-book fix
+      pointed to AC1, whose note sends previewed parts to AC7; it now says previewed parts are included, D5).
 
 ## Review
 
@@ -91,3 +109,13 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: created by split.sh from p2-05-feature-04-validator.f1-preview-free-checks round 2 (depth 2).
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: fixed. **Owner answers for p2-15 — (delegated)**, for the owner's review
+  at the Phase 2 sign-off:
+  9. (delegated) D5 — the owner's Q2 ("the paid book keeps the previewed parts; never regenerated") governs only the
+     version made for the order, in all its attempts. Every later version treats the previewed parts like any other
+     part: in a rewrite or one-chapter fix they are parts not rewritten (D1, D4); a whole-book fix may regenerate
+     them; the user may rewrite or edit them. Weighed: (a) order-only, recommended; (b) AC7 governs every version,
+     previewed parts never change; (c) AC7 governs the order and whole-book fixes, not rewrites or edits. Why (a):
+     (b) would forbid the user rewriting chapter 1 with AI, which F7 allows, and would fail every later rewrite on a
+     warning the user saved past (R28); (c) would stop a free fix (R12) from fixing chapter 1 when that is what the
+     user says is wrong. Touches F2, F10, R45. (feature-04 AC3, AC7, AC19)
