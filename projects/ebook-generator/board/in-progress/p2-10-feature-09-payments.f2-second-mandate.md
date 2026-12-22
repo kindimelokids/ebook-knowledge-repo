@@ -108,6 +108,12 @@ Medium, not filed as rows: (a) read literally, AC28 also fires on a later renewa
 AC26's cancel of a paused plan not cancelling M0 was already a gap before this change. The new part is the second mandate from AC25.
 Could not run git diff (no shell). I reviewed the file as it is now, against the parent's round-2 text.
 ```
+**Fixes before round 2**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: a paused plan holding M0, paid with a new card whose mandate M3 is registered and then declined, kept M0 and M3 live; cancelling it (AC26) cancelled neither; two declined subscription tries left two mandates and no plan | AC28 now covers every outcome of the payment a mandate was registered with: ends unconfirmed, cancelled at once; first confirmed, becomes the kept mandate and replaces any earlier one; confirmed later, refunded and cancelled; registered with no payment (AC18), kept at once. Renewals and retries register none and use the kept one. Cancelling (AC17, AC26), a subscription attempt that ends unpaid, or deletion leaves no mandate live. AC26 now cancels every mandate. Glossary and Q15 say the same. The reviewer's two Medium notes (AC28 firing on a renewal; a pending payment's mandate briefly live) are answered by the same rewrite: AC28 is about the payment a mandate was registered with, and the glossary says another mandate lives only until its payment ends | Replayed: M0 + M3 declined (M3 cancelled, M0 kept; cancel leaves none); UPI then card subscription both declined (both cancelled); the parent's case (UPI refunded, its mandate cancelled) |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -123,6 +129,8 @@ Could not run git diff (no shell). I reviewed the file as it is now, against the
       registered mandate; (c) keep all and debit the first registered. Recommended (a): the payment that applied
       shows that method works, and a single mandate keeps renewals (AC14), cancelling (AC17) and deletion (R48)
       unambiguous; (b) may keep the mandate of a payment that failed, (c) leaves live mandates the user cannot see.
+      Widened after round 1: a mandate whose payment ends unconfirmed or is refunded is cancelled at once, so no
+      failed or abandoned attempt leaves a live mandate.
   Assumption stated in the file (not the owner's): A13, no retry after the user's own payment resumes a paused plan.
 
   **For p2-15 and feature-01 (not edited here):** SPEC F1 and R48 say account deletion cancels "an active plan and
@@ -130,3 +138,4 @@ Could not run git diff (no shell). I reviewed the file as it is now, against the
   still pending at deletion.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC28 one live mandate (Q15 delegated), AC17; AC2: AC10, AC18, AC24/AC25 (A13) checked; AC3: old wording leaves two mandates
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 FAIL (1 High); fixed (AC28 covers every outcome, AC26); released to review for round 2.

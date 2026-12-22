@@ -35,7 +35,7 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
 | Balance | All of a user's credits: the allowance plus the credits that never expire |
 | Allowance | The credits the plan adds each month; what is left of it is removed when the month ends (R22) |
 | Billing country | India or another country, picked by the user once (AC2); it sets rupees or US dollars (R8) |
-| Mandate | A payment method's registration, with extra authentication, for the plan's recurring debits (C7); every plan has one, whatever the method or currency (delegated Q13), and keeps one live mandate (AC28) |
+| Mandate | A payment method's registration, with extra authentication, for the plan's recurring debits (C7); every plan has one, whatever the method or currency (delegated Q13), and keeps one: any other registered for it lives only until its payment ends (AC28) |
 | Renewal | The plan's debit for its next month, on its renewal date |
 | Pending | A payment whose result the app has not yet received |
 | Active / ending / paused | A plan that renews on its date / one the user cancelled, running to its end date / one whose renewal failed, with no allowance until paid (R37) |
@@ -110,13 +110,16 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
 - **AC19** — Given a user with an active, paused or ending plan, when the admin changes the plan's price or
   allowance (F11), then that user's renewals keep the price and allowance they subscribed at for as long as
   the plan does not end; a user who subscribes after the change gets the new terms.
-- **AC28** — Given a plan for which more than one payment registers a mandate (a plan month paid again while a
-  payment for it is pending, AC21; a paused plan paid with a new registration, AC25), when a payment for it
-  applies, then the plan keeps only the mandate registered with the payment that applied, and every other
-  mandate registered for it is cancelled at once: when its payment ends unconfirmed (AC20), when it is refunded
-  as a later payment (AC22), or when it is replaced by the one that applied (AC25). The user sees one payment
-  method on the plan; renewals (AC14) are debited only under that mandate; a cancel (AC17) or the account's
-  deletion (F1, R48) leaves no mandate registered for the plan (delegated Q15).
+- **AC28** — Given a mandate registered for a plan (subscribing, AC10; undoing a cancel, AC18; paying a paused
+  plan, AC25), when the payment taken with it is confirmed or ends, then: if it ends unconfirmed (AC20, AC21), the
+  mandate is cancelled at once; if it is the first payment confirmed for that purchase, the mandate becomes the
+  plan's kept mandate and any earlier kept mandate is cancelled at once; if it is confirmed after another for the
+  same purchase applied, the payment is refunded (AC22) and the mandate cancelled at once; one registered with no
+  payment (AC18) becomes the kept mandate when it is registered. Renewals and retries register no mandate and are
+  debited only under the kept mandate (AC14, AC24). Once every payment made with a mandate has ended, the plan has
+  at most that one live mandate, and the user sees that one payment method on it. When the user cancels the plan
+  (AC17, AC26), when a subscription attempt ends with no payment confirmed, or when the account is deleted (F1,
+  R48), no mandate registered for the plan or the attempt stays live (delegated Q15).
 
 ### When a payment fails
 
@@ -159,7 +162,7 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   renewal date moves to that day (AC11), and the user gets a receipt.
 - **AC26** — Error path: Given a paused plan whose retries are over, when any time passes with no payment,
   then it stays paused, with no allowance and no debit, until the user pays (AC25) or cancels; cancelling a
-  paused plan ends it at once, with nothing refunded.
+  paused plan ends it at once, with nothing refunded, and every mandate registered for it is cancelled (AC28).
 
 ### Card details
 
@@ -243,7 +246,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q12 | While a payment is pending, may the user pay again for the same purchase, and which payment stands? | AC21, AC22 | owner-delegated 2026-12-22: recommended option. Yes; the first payment confirmed applies, and any later one for the same purchase is refunded in full |
 | Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner-delegated 2026-12-22: recommended option. Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
 | Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
-| Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner-delegated 2026-12-22: recommended option. Only the mandate registered with the payment that applied; every other is cancelled at once |
+| Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner-delegated 2026-12-22: recommended option. Only the mandate registered with the payment that applied; every other is cancelled at once, including one whose payment ends unconfirmed or is refunded, so no failed or abandoned attempt leaves a live mandate |
 
 ## Traceability
 
@@ -274,6 +277,6 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC23 | R37; R22; C7; `payments-india` C4.2; assumption A4 |
 | AC24 | owner Q11; C7; delegated Q13; assumption A13 |
 | AC25 | R37; owner Q3; C7; `payments-india` C4.3; delegated Q15; assumption A12 |
-| AC26 | R37; owner Q3, Q2; assumption A6 |
+| AC26 | R37; owner Q3, Q2; assumption A6; AC28 |
 | AC27 | `payments-india` C4.4, C4.5 (both CONFIRMED) |
 | AC28 | delegated Q15; C7; owner Q2; R48; `payments-india` C4.1 (a mandate can be withdrawn) |
