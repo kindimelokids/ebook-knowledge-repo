@@ -3,7 +3,7 @@ id: p2-03-feature-02-order
 title: "Feature file 02: Order a book, with its price shown first"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -162,3 +162,4 @@ are from the description of the option the owner chose, shown with it in the que
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: round 1 FAIL; findings 1-2 fixed by delegated choices D1-D2 (the owner's delegation, relayed by the coordinating session); findings 3-8 filed as `.m1`-`.m6`.
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to review/ (round 2). round 2: finding 1 fixed in AC24 (D1), finding 2 in AC18-AC21 (D2); Medium/Low filed as m1-m6
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: round 2 PASS; its two Lows filed as `.m7`, `.m8`. D1-D2 are dated 2026-12-22, the day the owner gave the delegation; they were applied on 2026-12-23.
+- 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to done/. round 2 PASS
