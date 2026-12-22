@@ -143,3 +143,16 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 13. D1 (delegated) — Parts a fix may not touch (the user's own edits it was not asked to change, O5; parts outside a rewrite-window fix, O1) are not judged by the content checks; the whole-book checks (pages N to N+2, template, required sections, disclaimer) apply to the whole version; an untouched part's failed free check is a warning, as in F7. Options weighed: (a, recommended) this; (b) judge the whole version, letting the fix change protected parts if they fail, against O5; (c) judge the whole version and refund when a protected part fails, which lets a user win a refund with their own bad edit. Recommended (a): it keeps O5 and F7's "the app never replaces the user's text", and refunds stay tied to what the fix itself made. Under the owner's 2026-12-22 "go ahead with your recommended approach", relayed by the coordinating session.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 1 FAIL (2 High); both fixed (D1 delegated), Mediums/Low filed as .m1–.m3; back to review.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to review/ (round 2). round 1 findings 1-2 fixed; 3-5 filed as .m1-.m3
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| untouched-parts-whole-book-checks | `p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
