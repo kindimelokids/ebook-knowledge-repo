@@ -3,7 +3,7 @@ id: p2-07-feature-06-images.f1-model-across-versions
 title: "Feature 06: one image model per book across its versions"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-07-feature-06-images]
 repo: knowledge-repo
@@ -143,3 +143,4 @@ Notes: Graded the pinned copy only: fix card (finding vs the parent's round-2 bl
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 1 FAIL (1 High); back to in-progress; finding 1 fixed ("Retired model" defined; no new choice: O21 was decided on the provider-retired case); findings 2–4 filed as `.m1`–`.m3`.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 2). round-1 High fixed: Retired model defined (provider no longer serves it); AC3 keeps M when no tier uses it
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 2 PASS; its Medium and Low filed as `.m4` and `.m5`.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to done/. round 2 PASS
