@@ -76,7 +76,28 @@ test-writer can write failing tests from it without asking anyone.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent, on a pinned copy at cdb7e8a
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-07-editor.md:116-118, 196, 217 | The file says two different things about who decided that a "keep original" image swap is free. The Q3 row (l.217) and the card's handoff log (answer 3, for p2-15) say it is the owner's answer: "restyled for credits, or 'keep original' free". S4 (l.196) says it is an assumption, and l.189 says "none is an owner answer". The owner's answer as recorded is "Upload or AI, both paid", which on its face makes uploads paid. S4's sources don't cover it either: R19 only creates the "keep original" option, and C5 makes *text* edits free, not uploads. Whether to charge for a keep-original upload has more than one real answer (free, or a fee), so it had to be the owner's answer, not the author's. | p2-15 carries "owner 2026-12-22: keep-original uploads free" into SPEC.md and TRACEABILITY.md as an owner decision. If the owner meant every upload swap costs credits ("both paid"), then AC23 and its test-writer tests make users pay nothing for a swap the owner priced. If the owner did say it, SPEC still ends up with S4 calling an owner decision an assumption. Either way, one record is false about a rule that moves money. |
+| 2 | Medium | specs/features/feature-07-editor.md:49, 61, 66, 70, 84, 99, 111, 129, 138, 140, 142 | About twelve criteria are "Given ... then" with no "when", although card AC2 requires Given/when/then and the card's "What changed" row says every AC has it. They include AC3, AC7, AC8, AC10, AC14, AC18, AC22, AC28 and AC30-AC32. The second sentence of AC15 (l.87-89) has neither "when" nor "then". | A test-writer has to work out the triggering action, for example for AC14 or AC28. The ACs can still be tested, so no wrong behaviour follows. This breaks the card's form rule. |
+| 3 | Medium | specs/features/feature-07-editor.md:102 | AC19 (owner Q4) covers editing while a rewrite runs. It does not cover starting a second paid AI action on the same version while one is still running: a second rewrite, a paid image swap, or a check. This has more than one real answer (allow, queue or refuse), and it was not asked. | A user starts a chapter rewrite and then a paid image swap on V. Nothing in the file says whether the second one starts, waits or is refused, so the implementer decides it. |
+| 4 | Medium | specs/features/feature-07-editor.md:185 | "a rewrite's version starts its own 7-day fix window" reads as a window for the whole version. R41 limits it to "a chapter rewritten with AI ... covering only that chapter". The file is also silent on whether a paid image swap (a new paid action from Q3) opens any fix window or is covered by R50. The answers about image swaps are routed to p2-07 but not to F10. | Someone writing feature-10 from this line allows a free fix of the whole book after the book's 7 days. A user who pays for an AI image they dislike has no rule saying whether F10 applies. |
+| 5 | Low | specs/features/feature-07-editor.md:153-160 | AC37 says how a user who is away learns that a paid action ended. No AC says what a user still in the app sees when an action fails and its credits return. AC18 covers success only. | A user waiting in the editor sees the balance go back up with no message about why. |
+| 6 | Low | specs/features/feature-07-editor.md:206-207 | Account deletion while a paid AI action is running is sent to feature-01. R48 and F1 cover only "an order or fix still running", and nothing records this as a gap for p2-15. | feature-01's author finds no rule for a rewrite still running at deletion. |
+
+Notes: I read the feature file (268 lines, opens with an INDEX, follows the template plus an Assumptions section) and graded card AC1-AC5. I walked F7 step by step: every step, success and failure mode, plus R18, R28, R29, R38, R42 and R47, maps to an AC. N2, N3, N4, N6 and N7 are cited where they apply.
+- Error paths are present: AC6, AC12, AC26, AC27, AC34 and AC36.
+- There is no TBD and no implementation choice (no library, schema or API).
+- I found no contradiction with KICKOFF §3 or with HANDOFF's decisions. The extensions beyond SPEC (MCQ and checklist edits, image swap pricing) are owner answers recorded for p2-15.
+- S1, S2, S3, S5 and S6 do each have one real answer from SPEC.
+- I could check only the short labels of the 11 owner answers (they match AC5, 7, 9, 17, 19, 24, 31, 36 and 37), not the full text of the options the owner was shown. If Q3's option said keep-original uploads are free, finding 1 drops to Medium (S4's wrong attribution only). Q1's "at no extra cost" also can't be checked against the label "Remade with it".
+- No research file is cited, so none was loaded.
+```
 - Round 2: pending
 
 ## Handoff log
