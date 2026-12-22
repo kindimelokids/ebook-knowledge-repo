@@ -1,13 +1,13 @@
 ---
 id: p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks
-title: Fix surviving finding — untouched-parts-whole-book-checks
+title: "Fix surviving finding — a fix's whole-book checks against parts it may not touch"
 phase: 2
 agent: spec-writer
 status: todo
 modules: []
-depends_on: []
+depends_on: [p2-11-feature-10-fixes-refunds]
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p2-11-feature-10-fixes-refunds
 depth: 1
 source: review of p2-11-feature-10-fixes-refunds round 2, 2026-12-22
@@ -34,23 +34,35 @@ branch:
 Paste the reviewer's row and its concrete failure from `p2-11-feature-10-fixes-refunds`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | projects/ebook-generator/specs/features/feature-10-fixes-refunds.md:71-75 (AC13) against :76-80 (AC33), :191 (D1 row), :66-68 (AC11) | Round 1's finding 1 is only partly fixed. AC13 now applies the content checks (readability, MCQ and QnA answers, AI judge) only to the parts the fix changed. It still applies "the required sections" to the whole version, and that is one of F4's free checks. SPEC F7 (SPEC.md:132-133) lets a user save any edit that fails a free check other than page count, with a warning. So a protected part can still fail a whole-book check that the fix is not allowed to repair. D1 says "untouched parts' failures are warnings", which contradicts AC13 for this check. AC33 covers only readability. | A user empties chapter 3's worksheet text, and the edit is saved with a warning. Inside the book's window they ask for a fix naming chapter 5 only. Under AC13 the required-sections check fails on chapter 3, which AC11 forbids the fix to touch. Every attempt fails, AC20 refunds the full price and AC24 lets the user keep the book, so the user can win a refund through their own edit, again and again. Under D1 and AC33's "every part outside", the same input should pass with a warning. A test-writer cannot write one expected outcome. |
+>
+> Reviewer's note: "I did not read feature-07 (outside the load list): if it forbids saving an edit that leaves out a required section, finding 1 drops to Medium."
 
 ## Reproduction
 
-```sh
-<the exact command or steps that show the defect>
+```text
+1. Read feature-10-fixes-refunds.md AC11, AC13, AC33 and the D1 row of Open questions.
+2. Take the case: chapter 3's worksheet emptied by the user (saved with a warning, F7); a fix in the book's
+   window names chapter 5 only.
+3. Ask what the fix's validation returns for the required-sections check.
 ```
 
-Observed 2026-12-22: <what happens>
+Observed 2026-12-22: AC13 makes it fail (whole-book check on the whole version, so every attempt fails and AC20
+refunds the book), while D1 and AC33 make it a warning (the fix passes). Two expected outcomes for one input.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+      is gone — shown by that same reproduction now producing one expected outcome, written as a Given/when/then
+      criterion of the feature file, that AC13, AC33 and D1 all agree with. If the answer is a choice, it is
+      asked of the owner (or taken under the owner's delegation and marked so), never guessed. First read
+      feature-07 (`p2-08`): if F7 forbids saving an edit that drops a required section, say so with the line.
+- [ ] AC2 — The **class** is addressed, not only this instance: every one of F4's free checks (counts,
+      required sections, MCQ and QnA answers, readability, the disclaimer page, page count) and the AI judge is
+      placed either on the whole version or on the parts the fix changed, with what an untouched part's failure
+      does; this also settles `p2-11-feature-10-fixes-refunds.m4-counts-check-in-a-fix`.
+- [ ] AC3 — A regression check fails without the fix: an error-path criterion whose Given is the
+      reproduction's case, which the round-2 text of AC13 contradicts.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,7 +71,9 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/specs/features/feature-10-fixes-refunds.md` | the defect |
+| `projects/ebook-generator/specs/SPEC.md` F4, F7 | the free checks; what a user's edit may save |
+| `projects/ebook-generator/specs/features/feature-07-editor.md`, if written | whether an edit may drop a required section |
 | `projects/ebook-generator/board/done/p2-11-feature-10-fixes-refunds.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +82,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 

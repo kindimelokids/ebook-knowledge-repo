@@ -35,7 +35,7 @@ test-writer can write failing tests from it without asking anyone.
 
 - [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F10 in SPEC.md, and every requirement (R-id) and NFR that F10 names.
-- [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
+- [ ] AC2 (open in `p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks`: AC13 and D1/AC33 give two outcomes for an untouched part failing a whole-book free check) — Every criterion is `Given / when / then` and observable; at least one is an error path.
 - [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [x] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
@@ -156,3 +156,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: split filled in; round 2 Medium filed as `.m4-counts-check-in-a-fix`; AC2 unticked for `.f1`. Closing to done.
