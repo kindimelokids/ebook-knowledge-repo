@@ -3,13 +3,13 @@ id: p2-05-feature-04-validator
 title: "Feature file 04: Validate every version of a book"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7e030123
+claimed_at: 2026-12-22T10:37:06+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -75,3 +75,4 @@ test-writer can write failing tests from it without asking anyone.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 added from `p2-19`'s review (finding 7), as HANDOFF's decision of 2026-12-22 says.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC6 added from `p2-19`'s review (finding 11), as HANDOFF's decision of 2026-12-22 says.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: claimed.
