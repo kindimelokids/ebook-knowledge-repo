@@ -3,13 +3,13 @@ id: p2-19-spec-leftovers-5
 title: "SPEC.md: the last gaps before the feature files (p2-18 round 1)"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-18-spec-leftovers-4]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-22T09:19:44+0530
+branch: 
 severity: Medium
 source: review of p2-18-spec-leftovers-4 round 1, 2026-12-22
 created: 2026-12-22
@@ -76,3 +76,4 @@ flow's feature card as a criterion, not onto another spec card.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-18` (5 Medium, 4 Low).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
