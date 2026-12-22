@@ -33,7 +33,7 @@ test-writer can write failing tests from it without asking anyone.
 
 ## Acceptance criteria
 
-- [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
+- [ ] AC1 (split to `p2-12-feature-11-admin.f1-rewrite-credits-twice`: a rewrite's credits can be returned twice) — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F11 in SPEC.md, and every requirement (R-id) and NFR that F11 names.
 - [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
 - [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
@@ -167,3 +167,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 FAIL (1 High, a rewrite's credits returned twice): split to `.f1-rewrite-credits-twice`; Medium 2 and Low 3 filed as `.m7-n4-refunded-fix` and `.m8-card-record`. Closing with the scope that passed.
