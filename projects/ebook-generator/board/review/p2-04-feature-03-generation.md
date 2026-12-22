@@ -33,9 +33,9 @@ test-writer can write failing tests from it without asking anyone.
 
 ## Acceptance criteria
 
-- [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
+- [ ] AC1 (→ `p2-04-feature-03-generation.f1-retry-after-ended-order`) — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F3 in SPEC.md, and every requirement (R-id) and NFR that F3 names.
-- [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
+- [ ] AC2 (→ `p2-04-feature-03-generation.f1-retry-after-ended-order`) — Every criterion is `Given / when / then` and observable; at least one is an error path.
 - [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [x] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
@@ -165,3 +165,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: AC1 and AC2 unticked for the split: AC11 contradicts AC16 for an order already ended, so F3's failure modes are not yet covered without contradiction (→ `.f1-retry-after-ended-order`). Round 2's Medium/Low findings 2–4 filed as `.m9`–`.m11`. Owner answers for p2-15 are listed in the entry of 2026-12-23 above; no choice was delegated.
