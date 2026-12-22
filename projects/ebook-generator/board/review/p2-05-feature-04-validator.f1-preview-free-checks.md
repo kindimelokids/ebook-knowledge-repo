@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks
 title: "Fix surviving finding — preview-free-checks: free checks on previewed pages of the paid book"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-05-feature-04-validator]
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-7e030123
 claimed_at: 2026-12-22T11:08:42+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -153,3 +153,4 @@ INDEX, no TBD, no implementation, error paths AC20-AC22, every AC traced). Findi
      F10, N5. (feature-04 AC2, AC3)
   D1 (delegated) is narrowed by D4; D3 (delegated) is narrowed to the AI judge (A8). p2-15 should carry both
   narrowings with D1 and D3.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 2). round-1 findings 1-2 fixed: D4 delegated, A9 withdrawn, D1 row narrowed; m1-m2 filed
