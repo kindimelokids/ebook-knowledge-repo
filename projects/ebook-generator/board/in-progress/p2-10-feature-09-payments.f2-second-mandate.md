@@ -50,12 +50,12 @@ Observed 2026-12-22: Nothing says what happens to the refunded payment's mandate
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
+- [x] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
       is gone: whenever a plan month is paid twice, the file says which mandate the plan keeps and what happens to the other, so that a plan has exactly one live mandate and a cancel or account deletion leaves none. Any choice with more than one real answer is asked of the owner
       (`spec-interview`) or, while the owner's delegation stands, recorded as "owner-delegated <date>", and
       listed on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
-- [ ] AC2 — The **class** is addressed, not only this instance: every path that registers a mandate (AC10, AC18, AC25, and paying a paused plan while a retry is due, round-2 finding 3) is checked for leaving a second mandate, and what was found is stated.
-- [ ] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and reading the old AC10, AC21, AC22 for it leaves two live mandates.
+- [x] AC2 — The **class** is addressed, not only this instance: every path that registers a mandate (AC10, AC18, AC25, and paying a paused plan while a retry is due, round-2 finding 3) is checked for leaving a second mandate, and what was found is stated.
+- [x] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and reading the old AC10, AC21, AC22 for it leaves two live mandates.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -76,9 +76,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed.
 
 ## Review
+
+**What changed, per criterion** (`specs/features/feature-09-payments.md`, 279 lines)
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | New AC28: when more than one payment registers a mandate for a plan, the plan keeps only the mandate of the payment that applied; every other is cancelled at once (its payment ended unconfirmed, was refunded as a later payment, or was replaced); renewals are debited only under the kept one; a cancel or deletion leaves none (delegated Q15). AC17 cancels every mandate registered for the plan. Glossary "Mandate": one live mandate | Replayed the finding's case (UPI subscription pending, card subscription confirmed first, UPI confirmed and refunded): the UPI mandate is cancelled with the refund; AC14 debits the card mandate; AC17 leaves none |
+| 2 | Class: every path that registers a mandate. AC10 (subscribe) and a plan month paid twice: AC28. AC18 (undo cancel): the old mandate was already cancelled by AC17, so one is registered; nothing found. AC25 (paying a paused plan): the new mandate replaces the earlier one, which is cancelled (AC28), and AC24 tries no retry after the user's own payment resumes the plan (A13). This settles the mandate half of parent round-2 finding 3 (`.m9`); a retry already in flight as the user pays is left to `.m9` | Read AC10, AC17, AC18, AC24, AC25, AC28 |
+| 3 | Regression: AC28 is a Given / when / then for the case; read with the old AC10, AC21, AC22 (e038e83), the same case leaves two live mandates and no rule for which AC14 debits | Diff against e038e83 |
+
+Pre-flight fix: AC24's new clause first read "once the user's payment resumes the plan … no more are tried and
+the plan resumes", which made the user's payment also resume the plan through AC24; split into two clauses.
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending — **not** a reviewer who graded either round of `p2-10-feature-09-payments`
@@ -88,3 +99,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: created by split.sh from p2-10-feature-09-payments round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fixed; released to review.
+
+  **Owner answers for p2-15:**
+  15. Q15 (delegated) — When a plan ends up with more than one mandate (a plan month paid twice while one payment
+      was pending, or a paused plan paid with a new registration), it keeps only the mandate registered with the
+      payment that applied; every other is cancelled at once. Weighed: (a) this; (b) keep the most recently
+      registered mandate; (c) keep all and debit the first registered. Recommended (a): the payment that applied
+      shows that method works, and a single mandate keeps renewals (AC14), cancelling (AC17) and deletion (R48)
+      unambiguous; (b) may keep the mandate of a payment that failed, (c) leaves live mandates the user cannot see.
+  Assumption stated in the file (not the owner's): A13, no retry after the user's own payment resumes a paused plan.
+
+  **For p2-15 and feature-01 (not edited here):** SPEC F1 and R48 say account deletion cancels "an active plan and
+  its mandate"; with AC28 it must cancel every mandate registered for the plan, including one whose payment is
+  still pending at deletion.

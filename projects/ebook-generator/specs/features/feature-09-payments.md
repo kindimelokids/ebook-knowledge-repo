@@ -27,7 +27,7 @@ I get my books at the price I was shown and never lose money or credits to a pay
 
 "Owner Qn" below is the owner's answer of 2026-12-22 to question n of the
 [Open questions](#open-questions) table (Q1–Q11); "delegated Qn" is a choice the owner delegated on 2026-12-22:
-the recommended option was taken (Q12–Q14). The payment provider is chosen in Phase 4 (SPEC §Left to Phase 4);
+the recommended option was taken (Q12–Q15). The payment provider is chosen in Phase 4 (SPEC §Left to Phase 4);
 nothing here depends on which. Terms this file adds to SPEC's glossary:
 
 | Term | Means exactly |
@@ -35,7 +35,7 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
 | Balance | All of a user's credits: the allowance plus the credits that never expire |
 | Allowance | The credits the plan adds each month; what is left of it is removed when the month ends (R22) |
 | Billing country | India or another country, picked by the user once (AC2); it sets rupees or US dollars (R8) |
-| Mandate | A payment method's registration, with extra authentication, for the plan's recurring debits (C7); every plan has one, whatever the method or currency (delegated Q13) |
+| Mandate | A payment method's registration, with extra authentication, for the plan's recurring debits (C7); every plan has one, whatever the method or currency (delegated Q13), and keeps one live mandate (AC28) |
 | Renewal | The plan's debit for its next month, on its renewal date |
 | Pending | A payment whose result the app has not yet received |
 | Active / ending / paused | A plan that renews on its date / one the user cancelled, running to its end date / one whose renewal failed, with no allowance until paid (R37) |
@@ -102,14 +102,21 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   from the other credits. The spend is refused as "too few credits" (F2, F7) only when C is more than A + P.
 - **AC17** — Given an active plan, when the user asks to cancel it, then they are shown its end date, that the
   allowance stays usable until then, and that nothing is refunded, and they confirm. After confirming, no further
-  debit is ever taken for it and its mandate is cancelled; the allowance is removed at the end date; pack
-  credits, returned allowance credits and books are untouched.
+  debit is ever taken for it and every mandate registered for it is cancelled (AC28); the allowance is removed
+  at the end date; pack credits, returned allowance credits and books are untouched.
 - **AC18** — Given a cancelled plan before its end date, when the user chooses "undo cancel", then no payment is
   taken then; the plan renews on its renewal date, at the price and allowance it had. The method, whose mandate
   was cancelled, is first registered again with extra authentication (C7, delegated Q13).
 - **AC19** — Given a user with an active, paused or ending plan, when the admin changes the plan's price or
   allowance (F11), then that user's renewals keep the price and allowance they subscribed at for as long as
   the plan does not end; a user who subscribes after the change gets the new terms.
+- **AC28** — Given a plan for which more than one payment registers a mandate (a plan month paid again while a
+  payment for it is pending, AC21; a paused plan paid with a new registration, AC25), when a payment for it
+  applies, then the plan keeps only the mandate registered with the payment that applied, and every other
+  mandate registered for it is cancelled at once: when its payment ends unconfirmed (AC20), when it is refunded
+  as a later payment (AC22), or when it is replaced by the one that applied (AC25). The user sees one payment
+  method on the plan; renewals (AC14) are debited only under that mandate; a cancel (AC17) or the account's
+  deletion (F1, R48) leaves no mandate registered for the plan (delegated Q15).
 
 ### When a payment fails
 
@@ -142,12 +149,14 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   email and in the app that the plan is paused, why where known, and that they may pay or change the payment
   method. Pack credits, returned allowance credits and books are untouched.
 - **AC24** — Given a plan paused by a failed renewal, when the next three days pass, then the debit is tried
-  again once a day, at most 3 times, each after the notice of AC14; once one succeeds no
-  more are tried and the plan resumes (AC25); after a third failure no debit is tried again by itself.
+  again once a day, at most 3 times, each after the notice of AC14; once one succeeds no more are tried and
+  the plan resumes (AC25); once the user's own payment resumes it, none is tried (A13); after a third failure
+  no debit is tried again by itself.
 - **AC25** — Given a paused plan, when the user pays (with the same or a new payment method), then that payment
   is taken with extra authentication and registers the method for the plan's renewals, as at subscription
-  (AC10, A12). When that payment, or a retry (AC24), is confirmed, a new month starts that day with the full allowance, the renewal date moves to that day (AC11),
-  and the user gets a receipt.
+  (AC10, A12); once it applies, that mandate replaces the plan's earlier one, which is cancelled (AC28). When
+  that payment, or a retry (AC24), is confirmed, a new month starts that day with the full allowance, the
+  renewal date moves to that day (AC11), and the user gets a receipt.
 - **AC26** — Error path: Given a paused plan whose retries are over, when any time passes with no payment,
   then it stays paused, with no allowance and no debit, until the user pays (AC25) or cancels; cancelling a
   paused plan ends it at once, with nothing refunded.
@@ -176,6 +185,7 @@ Each is the one real answer to a point SPEC.md leaves open; this file states it,
 | A10 | A pending payment that finally fails is told like one that is confirmed (AC21) | Owner Q8 tells the user by email and in the app; nothing else would tell them it ended |
 | A11 | "The same purchase" is one order, one pack bought from one pay screen, or one plan month (AC22) | Counting a later purchase of the same pack as a duplicate would stop anyone buying a pack twice |
 | A12 | Paying a paused plan registers the payment method for its renewals with extra authentication (AC25) | C7: every plan renews under a mandate, and a mandate's first payment needs extra authentication (`payments-india` C4.3); a resumed plan renews too, and its old mandate may be withdrawn (AC23) |
+| A13 | No retry is tried after the user's own payment resumes a paused plan (AC24) | Retries exist only to resume a paused plan (owner Q11); once it is active, a retry would charge for a month already paid |
 
 ## States and edge cases
 
@@ -214,7 +224,7 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 
 All asked of the owner on 2026-12-22 by this card's session; all answered.
 
-Q1–Q11: the owner's own answers. Q12–Q14: arose in the review (Q14 in fix card `.f1`), after the owner delegated open choices
+Q1–Q11: the owner's own answers. Q12–Q15: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`), after the owner delegated open choices
 on 2026-12-22; each records the recommended option, for the owner to review at the Phase 2 sign-off.
 
 | # | Question | Blocks | Answer |
@@ -233,6 +243,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q12 | While a payment is pending, may the user pay again for the same purchase, and which payment stands? | AC21, AC22 | owner-delegated 2026-12-22: recommended option. Yes; the first payment confirmed applies, and any later one for the same purchase is refunded in full |
 | Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner-delegated 2026-12-22: recommended option. Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
 | Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
+| Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner-delegated 2026-12-22: recommended option. Only the mandate registered with the payment that applied; every other is cancelled at once |
 
 ## Traceability
 
@@ -254,14 +265,15 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC14 | C7; delegated Q13; `payments-india` C4.2 (PARTIAL: its exception, FASTag and NCMC top-ups, does not touch this app) |
 | AC15 | R44 |
 | AC16 | owner Q1; SPEC F2, F7 failure modes; assumption A3 |
-| AC17 | owner Q2; R22; `payments-india` C4.1 (the mandate can be withdrawn) |
+| AC17 | owner Q2; R22; `payments-india` C4.1 (the mandate can be withdrawn); AC28 |
 | AC18 | owner Q10, Q7; C7; delegated Q13; `payments-india` C4.1 |
 | AC19 | owner Q7; R7; assumption A5 |
 | AC20 | SPEC F9 Failure modes; delegated Q14; assumption A7 |
 | AC21 | owner Q8; delegated Q12, Q14; assumption A10 |
 | AC22 | owner Q8; delegated Q12; R40; assumptions A9, A11 |
 | AC23 | R37; R22; C7; `payments-india` C4.2; assumption A4 |
-| AC24 | owner Q11; C7; delegated Q13 |
-| AC25 | R37; owner Q3; C7; `payments-india` C4.3; assumption A12 |
+| AC24 | owner Q11; C7; delegated Q13; assumption A13 |
+| AC25 | R37; owner Q3; C7; `payments-india` C4.3; delegated Q15; assumption A12 |
 | AC26 | R37; owner Q3, Q2; assumption A6 |
 | AC27 | `payments-india` C4.4, C4.5 (both CONFIRMED) |
+| AC28 | delegated Q15; C7; owner Q2; R48; `payments-india` C4.1 (a mandate can be withdrawn) |
