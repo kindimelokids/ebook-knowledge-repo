@@ -35,13 +35,14 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
 ### A. When the validator runs
 
 - **AC1** — Given an accepted order, when an attempt has written the book, then the free checks and then the AI
-  judge run on it (on previewed parts, as AC7 says) before any file is delivered; no version made for an order
+  judge run on it (the AI judge on previewed parts as AC7 says) before any file is delivered; no version made for an order
   reaches the library unchecked.
 - **AC2** — Given a "rewrite with AI" of one part, when the rewritten version is made, then the free checks run on
   the whole version and the AI judge runs on the rewritten part, judging its repetition against the rest of the
   book; only the rewritten part may be regenerated. A check that fails only on a part that was not rewritten
-  does not fail the attempt: it is shown to the user as a warning, as after their own edit (AC4). The page count
-  and every failure in the rewritten part decide the result, as in AC18 to AC20 (D1).
+  does not fail the attempt: it is shown to the user as a warning, as after their own edit (AC4). The page count,
+  every failure in the rewritten part, and every page or file check (AC13 to AC15) on any page decide the result,
+  as in AC18 to AC20 (D1, A9).
 - **AC3** — Given a fix (F10), when the fixed version is made, then it is validated as in AC1 when the whole book
   was fixed, and as in AC2, the fixed chapter in the place of the rewritten part, when one chapter was fixed.
 - **AC4** — Given a user's own edit, when the user saves it, then only the free checks run: no AI judge and no
@@ -55,9 +56,10 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   the 3 free previews a month.
 - **AC7** — Given a paid book whose contents and chapter 1 were previewed, when it is validated, then those parts
   are never regenerated: a repetition between them and a later chapter is fixed by regenerating the later chapter.
-  They are not judged again: the results of their preview checks stand and are recorded with the book. A check
-  over the whole book (page count, repetition) is met by changing other parts; a failure that only a change to a
-  previewed part could fix fails the attempt, as in AC20 (D3).
+  The AI judge does not judge them again: its preview results stand and are recorded with the book (D3). Every
+  free check (AC8 to AC15) runs on the whole paid version, the previewed parts and their pages included, as on any
+  version. A check over the whole book (page count, repetition) is met by changing other parts; a failure on a
+  previewed part's own content or pages fails the attempt, as in AC20, since that part is never regenerated (A8).
 
 ### B. Free checks — each fails the version when its condition is not met
 
@@ -153,6 +155,8 @@ Points with one real answer, stated by this file's author; not owner answers.
 | A5 | Withdrawn after round 1 (finding 2): it was a choice, now D2 | — |
 | A6 | A disclaimer page stays in every later version (AC27) | SPEC roles: a user cannot remove a disclaimer page |
 | A7 | Extras are judged with their chapter (AC16) | N6 scores "each chapter" |
+| A8 | Every free check runs on the previewed parts of the paid version, and a failure on them fails the attempt (AC7): the only reading that keeps the owner's Q2 (never regenerated), SPEC's glossary (free checks run on every version), N5 (0 pages differ) and F12 (no broken characters) together | Q2; SPEC glossary "Free checks", N5, F12; `p2-05-…f1` |
+| A9 | A page or file check (AC13 to AC15) failing on a page not rewritten fails a rewrite's or one-chapter fix's attempt, not a warning (AC2): N3, N5 and F12 hold for 100% of versions, and the user's own edit cannot leave such a page (AC4's page count; feature-12's characters) | SPEC N3, N5, F12; `p2-05-…f1` AC2 |
 
 ## States and edge cases
 
@@ -204,19 +208,19 @@ for the owner's review at the Phase 2 sign-off.
 |---|---|---|---|---|
 | D1 | In a rewrite or a one-chapter fix, what does a failing part that was not rewritten do? | AC2, AC3 | owner-delegated 2026-12-22: recommended option | It is a warning, as after the user's own edit; it does not fail the attempt |
 | D2 | Which disclaimer wording does a later version of an older book carry? | AC12 | owner-delegated 2026-12-22: recommended option | The wording in force when the book was ordered; an admin's change applies only to books ordered after it |
-| D3 | Are previewed parts judged again in the paid book? | AC1, AC7 | owner-delegated 2026-12-22: recommended option | No: their preview results stand; book-wide checks are met in other parts, or the attempt fails |
+| D3 | Are previewed parts judged again in the paid book? | AC1, AC7 | owner-delegated 2026-12-22: recommended option | No: the AI judge's preview results stand; book-wide checks are met in other parts, or the attempt fails. Scope narrowed to the AI judge by `p2-05-…f1` (A8) |
 
 ## Traceability
 
 | AC | Source |
 |---|---|
-| AC1 | SPEC F3 step 3, F4 trigger; R10; KICKOFF §3 Content validator; owner-delegated 2026-12-22 (D3) |
-| AC2 | SPEC F4 trigger, F7; R28, R47; A4; owner-delegated 2026-12-22 (D1) |
+| AC1 | SPEC F3 step 3, F4 trigger, glossary "Free checks"; R10; KICKOFF §3 Content validator; owner-delegated 2026-12-22 (D3) |
+| AC2 | SPEC F4 trigger, F7, N3, N5, F12; R28, R47; A4, A9; owner-delegated 2026-12-22 (D1) |
 | AC3 | SPEC F10 steps; R12, R41; owner-delegated 2026-12-22 (D1) |
 | AC4 | SPEC F4 trigger, F7; R28 |
 | AC5 | SPEC F7, glossary "Check with AI"; R29 |
 | AC6 | owner 2026-12-22 (Q2); R15, R35, R45 |
-| AC7 | owner 2026-12-22 (Q2); R45; owner-delegated 2026-12-22 (D3) |
+| AC7 | owner 2026-12-22 (Q2); R45; SPEC glossary "Free checks", N5, F12; owner-delegated 2026-12-22 (D3); A8 |
 | AC8 | SPEC F4 steps ("counts"); R2, R33, R46; KICKOFF §3 Content validator, §6 Form inputs |
 | AC9 | SPEC F4 steps, F5; R3; KICKOFF §3 Book types, §6 Book contains |
 | AC10 | SPEC F4 steps; R33; KICKOFF §3 Content validator |

@@ -23,11 +23,12 @@ branch:
 1. [The finding, verbatim](#the-finding-verbatim) — the contract
 2. [Reproduction](#reproduction)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Files to load](#files-to-load)
-5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+4. [What changed, per criterion](#what-changed-per-criterion)
+5. [Files to load](#files-to-load)
+6. [Out of scope](#out-of-scope)
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -49,21 +50,35 @@ do not run on the contents page and chapter 1 of the paid version, whose files a
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing criteria under which every free check that
       concerns a version's pages or files (AC13 to AC15 at least) runs on every page of the paid version, the
       previewed contents and chapter 1 included, and which say what a failure on a previewed page leads to, given
       that those parts are never regenerated (owner 2026-12-22, Q2). Where that outcome is a choice, it is asked of
       the owner, or taken as the recommended option under the owner's delegation of 2026-12-22 and recorded as
       "owner-delegated 2026-12-22: recommended option".
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found (every other place where a criterion exempts parts from checks: AC2's
       warnings on parts not rewritten, AC3's one-chapter fix, AC4's user edit, AC5's check with AI).
-- [ ] AC3 — A regression check fails without the fix: the reproduction, run on the parent's version of the file,
+- [x] AC3 — A regression check fails without the fix: the reproduction, run on the parent's version of the file,
       still shows AC14 and AC15 skipped for previewed pages.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+## What changed, per criterion
+
+File: `specs/features/feature-04-validator.md` (246 lines).
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | AC7 now says the AI judge does not judge previewed parts again (D3), but every free check (AC8 to AC15) runs on the whole paid version, previewed parts and their pages included; a failure on a previewed part's own content or pages fails the attempt (AC20), since the part is never regenerated. AC1 says only the AI judge defers to AC7. Not a choice: the one reading that keeps Q2, the glossary, N5 and F12 together, so stated as assumption A8, not delegated. D3's answer row says its scope is the AI judge | `sed -n 37,62p` of the feature file: AC1 and AC7 |
+| AC2 | Class searched: every criterion that exempts parts from checks. AC2 (rewrite) had the same shape: a page or file check failing on a page not rewritten was a warning under D1, so a rewritten version could be delivered with broken characters or off-template pages. Fixed: AC13 to AC15 on any page decide the result (A9). AC3 (one-chapter fix) follows AC2. AC4 (user's edit) runs every free check: no skip. AC5 (check with AI) makes no version and no files: nothing to skip | AC2 and §Assumptions A9 |
+| AC3 | The reproduction on the parent's version (`git show 357ad66:…/feature-04-validator.md`, lines 56–60) still reads "the results of their preview checks stand", with page count and repetition the only exceptions; the fixed file runs AC8 to AC15 on previewed pages | `git show` of the parent's commit vs the file |
+
+For `p2-15` and the other feature files (not edited here):
+- feature-02 (preview, `p2-03`): the paid book's previewed parts must pass every free check, and their preview AI-judge results stand (A8, D3).
+- feature-12 (`p2-13`, owner answer 2): a user's edit with characters the book's language cannot show cannot be saved. That narrows R28, and feature-04's AC4 still says only the page count blocks a save; p2-15 should carry feature-12's answer into AC4's wording or SPEC F7.
 
 ## Files to load
 
@@ -80,7 +95,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed (AC1's trace did not
+      cite the glossary entry the fix rests on).
 
 ## Review
 
@@ -92,3 +108,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: created by split.sh from p2-05-feature-04-validator round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: fixed (AC7, AC1, AC2; assumptions A8, A9). No owner or delegated choice
+  was needed. **Owner answers for p2-15:** none new; D3 (delegated) is narrowed to the AI judge.
