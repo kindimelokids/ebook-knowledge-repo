@@ -3,7 +3,7 @@ id: p2-17-spec-leftovers-3
 title: "SPEC.md: the Medium and Low findings of p2-16 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-16-spec-leftovers-2]
 repo: knowledge-repo
@@ -141,3 +141,4 @@ Not checked: the interview; a diff; cleanup.sh.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High): I had decided expert's rule myself. Owner asked; fixed. Mediums and Lows are `p2-18`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Lows are AC5 and AC6 of `p2-18`. Closing.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 PASS
