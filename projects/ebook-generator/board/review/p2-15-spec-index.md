@@ -69,7 +69,22 @@ feature cards never edit the same file.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: FAIL (2026-12-23, `reviewer-spec`, pinned copy at 152fbfa)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/SIGN-OFF.md:42-51 (§2); specs/SPEC.md:54-55, :82 | Two owner answers contradict each other and §2 does not list it: feature-02 Q1 (AC23) and feature-03 Q4 (AC10) regenerate a previewed part that fails the validator in the paid book and tell the user; feature-04 Q2 with AC7 never regenerates previewed parts, and a failure on them fails the attempt. A p2-15 note asked for this (p2-05…f1-preview-free-checks.md:83). SPEC F2's "Changed by" lists both, and SPEC :54-55 says "the answer holds" | A paid previewed chapter 1 fails a free check: feature-02/03 tests expect it regenerated and the user told; a feature-04 test expects every attempt to fail and the order refunded. p2-20 makes only §3 edits, so the owner signs off with the contradiction |
+| 2 | High | specs/SIGN-OFF.md:68-69 (§3 F1/R48), :85-93 (no feature-01 edit) | §3 copies feature-09 Q16 / AC29 (delegated) into SPEC F1: "a plan payment confirmed after deletion is refunded and the user told by email", against the owner's feature-01 Q10 and AC22/AC28 (no address kept after the final message; D2 exists because of it). §2 does not list it; the p2-15 notes asked for feature-01 to change too, yet §3 names no feature-01 edit (AC19/AC21 still say "the plan and its mandate") | A plan payment pending at deletion is confirmed the next day: F1 as p2-20 would write it plus feature-09 AC29 demand an email; feature-01 AC28 and Q10 have no address. A second pending mandate is not covered by feature-01 AC21 |
+| 3 | High | specs/SIGN-OFF.md:48 (X5), :62-63 (§3 N5) | A conflict raised for p2-15 is missing (p2-08…f1-template-check-not-rewritten.md:113-115): in a one-chapter fix, feature-04 AC3 → AC2 and D4 make a template difference on an untouched page a warning; feature-10 AC13 lets "every page matching the type's template" decide over the whole version. §3's N5 bullet credits feature-10 D1 with not counting untouched pages, which D1 does not say; X5 mis-describes AC13 as judging "only the parts the fix may change", so X5 (a) would adopt the template rule against D4 | A user saves chapter 3 past a template warning, then asks for a fix of chapter 5: a feature-04 test delivers with a warning, a feature-10 test fails every attempt and refunds. After p2-20, SPEC N5 and feature-10 AC13 disagree |
+| 4 | Medium | specs/SIGN-OFF.md:53-93 (§3); board/review/p2-15-spec-index.md:83 | Other edits the cards' p2-15 notes ask for are missing from §3, though the log says "all in §2 or §3": (a) feature-05 print title page, blank last page, wrap cover and spine; feature-12 Urdu wrap-cover side; (b) feature-02 preview kept in the order's version only; feature-10 whole-book fix may regenerate previewed parts; (c) feature-04 AC4 or SPEC F7: an unshowable character blocks a save; (d) R49's wording; (e) feature-05 Q5 into HANDOFF's decisions | After sign-off feature-05 still has no wrap cover or blank page, feature-02 keeps the preview in every version, feature-04 AC4 lets an edit with an unshowable character be saved against feature-12 AC23 |
+| 5 | Medium | specs/SPEC.md:236-237, :185; specs/ANSWERS-F07-F12.md:98, :128; specs/ANSWERS-F01-F06.md:65, :97 | Some "Changes in SPEC.md" entries, and so "Changed by" lines, miss items: N4 lacks 11 #13; N5 lacks 10 D1; F10 lacks 10 O2 (narrows R50, worded in F10's failure modes); 04 D4 leaves out F5 (success: every page matches the template); 02 D1 drops N7 | p2-20 removes each "Changed by" line once its text matches the listed answers, so O2 never reaches F10 and N4/N5 readers find no pointer |
+| 6 | Low | specs/SIGN-OFF.md:82-83; specs/ANSWERS-F01-F06.md:122, :134, :135, :139, :143 | §3 says answers cite their ANSWERS id "instead of a new R-id"; ANSWERS rows for 05 D5, 06 O1, O2, O6, O10 say "a new R-id" | A p2-20 author from ANSWERS adds R51+; one from §3 does not |
+
+Notes: All 177 ids present (134 owner, 43 delegated), matching TRACEABILITY's counts; attribution and dates correct in every row checked; no summary changes an answer's meaning; no writer's choice credited to the owner. "Changed by" lines match the ANSWERS columns exactly. X1–X8 real and correctly sourced apart from X5's description. No TBD; every new document opens with an INDEX and is under 300 lines. Could not run cleanup.sh (no shell) or see a git diff. Accepted AC2's answers in files TRACEABILITY.md links, as the card explains (300-line limit).
+```
 - Round 2: pending
 
 ## Handoff log
