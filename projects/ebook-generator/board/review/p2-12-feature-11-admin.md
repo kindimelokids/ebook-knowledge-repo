@@ -75,7 +75,28 @@ test-writer can write failing tests from it without asking anyone.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: FAIL (reviewer-spec, pinned copy at 4b3b28d; 4 High, 5 Medium, 1 Low)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | feature-11-admin.md:107-122 | Nothing stops a book being paid back twice: AC25 blocks only a second admin refund; AC26 lets the admin fix "a delivered version of any book" and a failed fix returns "what was paid", with no exclusion of an already-refunded book | Admin refunds a ₹200 book on day 2 (user keeps it); on day 20 an admin fix fails; AC26 refunds ₹200 again. Same for an F10 fix after an admin refund |
+| 2 | High | feature-11-admin.md:131-134, 157 (AC29, A6) | New disclaimer wording applies to every later version of old books; SPEC F11 Success says a change applies to orders placed after it, and A6 cites that line. More than one real answer; not asked | Longer Tamil wording; a user's typo fix on last month's book gains a page, falls outside N to N+2, F7/R28 refuses the edit; SPEC-based and file-based tests contradict |
+| 3 | High | feature-11-admin.md:142-144, 159, 234 (AC32, A8); AC4:43-45 | Admin-action history is new scope not in F11, traced only to "R7; A8"; "nothing removes an entry" clashes with R14/F1 deletion | After account deletion the history still shows the user's email and refunded book |
+| 4 | High | feature-11-admin.md:55-56, 153 (AC7, A2) | A2 / AC7 refuse a zero price: whether a tier, pack or plan may be free is a choice with more than one answer, stated as an assumption | Owner sets Basic to ₹0/$0 for a launch week; AC7 refuses |
+| 5 | Medium | feature-11-admin.md:57-64 (AC8, AC9) | "Charged the price they saw" has no counterpart for packs and plans | Pack raised from ₹99 to ₹149 during checkout: tests disagree |
+| 6 | Medium | feature-11-admin.md:63-64 (AC10) | Withdrawing a plan carries Q4 (price/allowance change) to stopping a plan; ending subscriptions is another real answer | Subscribers of a withdrawn plan renew indefinitely |
+| 7 | Medium | feature-11-admin.md:104-110, 155-156 (A4, A5, AC22, AC23) | A4 "whole numbers" not in the glossary cited; A5 covers only AC22; AC23 silent on refunded plan-allowance credits' expiry | Allowance credits refunded on the 30th: vanish at reset or never expire? |
+| 8 | Medium | feature-11-admin.md:118-122 (AC26) | "returned as F10 and F3 say" ambiguous after 7 days, where F10 returns open-window rewrite credits, not the book's price (R41, R50) | Admin fix of a day-8 rewrite fails on day 10: price back, or rewrite credits? |
+| 9 | Medium | feature-11-admin.md:229 (AC24 trace) | C6.4 (refund to original method unless payer asks) cited for a credits refund the payer did not ask for; tension unrecorded | A credits refund is taken as RBI-compliant; never reaches the Phase 4 lawyer review |
+| 10 | Low | feature-11-admin.md:128-130 (AC28) | "none is made by translating another" is not observable | A tester cannot pass or fail it |
+
+Notes: Read F11 against SPEC (roles, F3, F9, F10, N1, N4, N7, C2, C6-C8, Left to Phase 4, glossary), TRACEABILITY, KICKOFF §3 §6, payments-india C6.1, C6.4 (CONFIRMED), the template. 235 lines, INDEX first, no TBD, no implementation choice; every F11 step, success, failure mode, R7/R13/R23/R36, N1/N4/N7 covered; error paths present.
+Owner answers treated as given; option wording not checked. Finding 4 is the weakest High (graded High under the unasked-choice rule). Feature-02's price-hold rule left out of scope.
+```
+
 - Round 2: pending
 
 ## Handoff log
