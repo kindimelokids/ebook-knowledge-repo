@@ -51,21 +51,29 @@ credits back for a 5-credit rewrite.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing exactly 5 credits back in all, with the criterion
       that says so cited by AC number in `feature-11-admin.md`.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found. Walk every path that gives credits or money back for one thing — F3's
       failed order, F7's failed rewrite or check (R38, R42), F10's failed fix (R12, R41, R50), and the admin's AC22,
       AC23 and AC24 — in every order, and show each pays at most once. Any choice with more than one real answer is
       asked of the owner (`spec-interview`), or taken as the recommended option under the owner's delegation of
       2026-12-22 and recorded as "owner-delegated 2026-12-22", and listed for `p2-15`.
-- [ ] AC3 — A regression check fails without the fix: a Given/when/then criterion in `feature-11-admin.md`
+- [x] AC3 — A regression check fails without the fix: a Given/when/then criterion in `feature-11-admin.md`
       that states the reproduction's scenario and its outcome, and that the file as it stood at the parent's
       round 2 does not satisfy.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+### What changed, per criterion
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `feature-11-admin.md` AC32 walks the day 0/10/11/12 scenario: the admin's return (AC22) closes the rewrite's window, so the user's day-12 fix request is refused, and an admin-triggered fix that ends unfixed returns nothing for the rewrite: 5 credits back in all | Read AC22, AC25, AC26 and AC32 against the reproduction |
+| AC2 | AC33 states the class: one thing paid for (an order, a rewrite, a check) is paid back at most once across F3, F7 (R38), F10 (R12, R41, R50) and the admin's AC22-AC24, in any order; the first return stands, a later automatic one returns nothing, a later admin one is refused (AC25). Walked every pair: order refund then admin refund (AC25 refuses); admin refund then F10 fix (windows closed, feature-10 O7/O11) or admin fix (returns nothing); F7 or F10 credit return then admin return (AC25 refuses); admin return then F10 fix (window closed, Q15) or admin fix (returns nothing); book refund vs rewrite credits (never cross, feature-10 O8, AC23); AC24 credits refund (treated as AC23). One delegated choice (Q15); Q13 revised to the owner's feature-10 answers | Read AC22-AC26, AC32, AC33; feature-10 AC20-AC30 and O7, O8, O11, O12 on master |
+| AC3 | AC32 and AC33 are Given/when/then error paths; the parent's round-2 file had neither, and its AC25/AC26 named only a refunded book, so the 10-credit outcome satisfied it | `git show e147b4e:projects/ebook-generator/specs/features/feature-11-admin.md \| grep -c 'AC32\|AC33'` gives 0 |
 
 ## Files to load
 
@@ -81,7 +89,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 0 items fixed.
 
 ## Review
 
@@ -93,3 +101,29 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: created by split.sh from p2-12-feature-11-admin round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: fixed in `feature-11-admin.md` (AC22, AC25, AC26, new AC32, AC33; 252 lines); pre-flight done.
+
+### Owner answers for p2-15
+
+13. (delegated, revised) Q13 of the parent said a refunded book could still be fixed by the user's own request. The
+    owner had already answered in feature-10 (O7, O11, owner 2026-12-22) that a book refund closes every fix window,
+    so AC25 now follows that: the user's own fix requests for a refunded book are refused; the admin may still
+    trigger a fix of it, and one that ends unfixed returns nothing. owner-delegated 2026-12-22 for the admin part only.
+15. (delegated) The admin returning a rewrite's credits (AC22) closes that rewrite's fix window; the book's other
+    windows are untouched. Weighed: (a) close the window, as feature-10 O12 does when a failed fix returns a
+    rewrite's credits; (b) keep the window open but have a later failed fix return nothing for that rewrite.
+    Recommended (a): one rule for every return of a rewrite's credits, and the user gets a clear refusal instead of a
+    fix that can never pay anything. owner-delegated 2026-12-22.
+
+### Notes for p2-15 (other feature files and SPEC)
+
+- **Conflict between two owner answers.** `p2-12` Q2 (owner 2026-12-22): an admin-triggered fix after the book's
+  7 days that fails follows F10, so what was paid returns (feature-11 AC26). `p2-11` O10 (owner 2026-12-22): an admin
+  fix after the windows that fails returns nothing automatically; the admin decides (feature-10 AC30). Both were
+  picked by the owner themself; this card does not choose between them. p2-15 should ask the owner. Card
+  `p2-12-feature-11-admin.m4-admin-fix-after-7-days` touches the same criterion.
+- feature-10 AC28 refuses a fix of a rewrite whose credits a failed fix returned (O12). With Q15, it should also
+  refuse one whose credits the admin returned (feature-11 AC22, AC32). feature-10 AC24 already refuses fixes of a
+  book refunded under its AC20; an admin refund (feature-11 AC23, AC24) should close the windows the same way (O11).
+- SPEC N4 ("every fix ends delivered or refunded") should count a fix of an already-refunded book that ends unfixed,
+  with nothing returned, as ended (also card `.m7-n4-refunded-fix`).
