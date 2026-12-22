@@ -3,7 +3,7 @@ id: p2-17-spec-leftovers-3
 title: "SPEC.md: the Medium and Low findings of p2-16 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-16-spec-leftovers-2]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ branch:
 severity: Medium
 source: review of p2-16-spec-leftovers-2 rounds 1 and 2, 2026-12-22
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-17-spec-leftovers-3 — SPEC.md: the Medium and Low findings of p2-16 round 1, before any feature file
@@ -98,3 +100,4 @@ to write up to) is stated in R43 rather than left implicit.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC8 added from round 2 of `p2-16`; AC1 noted as partly done.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 8 criteria done. Next: review by `reviewer-spec`.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
