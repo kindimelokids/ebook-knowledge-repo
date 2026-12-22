@@ -84,7 +84,29 @@ test-writer can write failing tests from it without asking anyone.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: FAIL (3 High), reviewer-spec on pinned copy of f913d9f
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | feature-01-accounts.md:151 (with :55-58, :63-66) | Edge case "pending email-and-password sign-up, then Google with the same address → one account" does not say what happens to the pending sign-up's password; AC6 makes it usable when its link is opened, AC9 says email and password then reaches the same account; Q5 says "verified" email, but the pending password was never verified by the address owner | A signs up with V's address and A's password; V signs in with Google (merged, AC9); V opens the still-valid verify email (AC6); A's password now opens V's account |
+| 2 | High | feature-01-accounts.md:108-110 vs :111-112, :128-130 | AC22 refunds an announced debit "taken anyway" and tells the user the bank time; AC23 deletes at once when nothing runs; AC28 keeps no address after the final message — the user cannot be told | Notice at T-24h, deletion at T-10h with nothing running, address dropped; issuer debits at T; nobody can be told; AC22 and AC28 tests cannot both pass |
+| 3 | High | feature-01-accounts.md:48-49 vs :51-52 | AC3 gives the sign-up credits set "at that moment" the account becomes usable; AC4 says only accounts created after a change get the new amount; AC6 creates first, usable later | Admin changes 10→20 while a sign-up waits for its link; link opened after: AC3 expects 20, AC4 expects 10 |
+| 4 | Medium | feature-01-accounts.md:116-117 | Stopping a running free preview is a product choice, not an assumption; R45 count unclear | Confirm with preview running, then cancel (AC27): preview gone, monthly count unspecified |
+| 5 | Medium | feature-01-accounts.md:118-121 | AC25 does not say whether free text edits, image swaps or a free preview are refused while waiting | Test-writer cannot tell if a free edit saves a version |
+| 6 | Medium | feature-01-accounts.md:125-127 | AC27 does not say whether this month's remaining allowance survives a cancelled deletion | 40 allowance credits, confirm, cancel: 40 or 0 both fit |
+| 7 | Medium | feature-01-accounts.md:67-69 vs :75-76 | AC10's assumption reveals an account exists; AC12 is neutral; account enumeration is a choice | Anyone can test whether an address has an account via sign-up |
+| 8 | Medium | feature-01-accounts.md:101 | "No delivered book is refunded because of a deletion" is only screen text, not a behaviour criterion | A build refunding books inside their 7 days on deletion passes |
+| 9 | Low | feature-01-accounts.md:83-85 | AC15 offers a password reset to a phone-only account | Locked-out phone user is offered an inapplicable reset |
+| 10 | Low | feature-01-accounts.md:47 | AC3 does not cover a visitor who never touches the picker | Account language left to inference |
+| 11 | Low | feature-01-accounts.md:61-62, :55-58 | No criterion for malformed phone or email, nor how long an unverified sign-up lasts | No expected outcome to test |
+| 12 | Low | feature-01-accounts.md:88, :129, :144, :136 | Term drift: phone-code/phone-only account; "app language" not in glossary; AC30 "its payment records" | Reader cannot tell if they name the same thing |
+
+Notes: Pinned copy only (228 lines, INDEX first, template followed, no TBD) against card AC1-AC7, SPEC F1/F3/F7/F10/F11, C7, N4, glossary, TRACEABILITY, KICKOFF §3/§6, HANDOFF decisions. Card AC5-AC7 each settled by an owner answer; every criterion traced; 5 error paths; no implementation choice or KICKOFF/HANDOFF conflict. AC4, AC27, AC29 assumptions each have one real answer. Q1-Q12 checked only against the card's record. AC28's legality is deferred to a lawyer (Out of scope), not flagged.
+```
+
 - Round 2: pending
 
 ## Handoff log
