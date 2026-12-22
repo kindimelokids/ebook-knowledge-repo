@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text
 title: "Fix surviving finding — a rewrite's validator and the user's own text"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-08-feature-07-editor
 depth: 1
 source: review of p2-08-feature-07-editor round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2e1539d7
+claimed_at: 2026-12-22T11:08:28+0530
+branch: 
 ---
 
 # p2-08-feature-07-editor.f1-rewrite-validates-user-text — fix surviving finding: rewrite-validates-user-text
@@ -91,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: created by split.sh from p2-08-feature-07-editor round 2 (depth 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: claimed.
