@@ -83,7 +83,27 @@ File: `specs/features/feature-04-validator.md` (224 lines, opens with an INDEX).
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1:
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-04-validator.md:39-43 (AC2, AC3) with :91-98 (AC18, AC20) and :44-46 (AC4) | AC2 runs the free checks on the whole version but lets only the rewritten part be regenerated. No criterion says what happens when a part that was not rewritten fails. Under AC18 and AC20 that part "still fails", so the attempt fails. AC3 inherits the same gap for a one-chapter fix. | A user saves chapter 3 despite a warning (AC4, R28), then rewrites chapter 5 with AI: the whole-version free checks fail on chapter 3, AC2 forbids regenerating it, all 4 attempts fail and the credits come back. The user can never rewrite another chapter, and a one-chapter fix fails the same way. |
+| 2 | High | projects/ebook-generator/specs/features/feature-04-validator.md:68-70 (AC12), :145 (A5) | AC12 checks the disclaimer page against the wording "in force when the order, rewrite or fix was placed". A5 calls this a one-answer assumption resting on F11, but F11 says only that a change applies to orders placed after it; taking the wording from a later rewrite or fix goes beyond F11. A choice, not asked. A5 also leaves out a user's own edit. | The admin changes the medical wording on day 3; a book ordered on day 1 is rewritten on day 4: AC12 requires the new wording, AC2 forbids changing the page, every attempt fails. If the implementer swaps the wording in, an old order receives the change. A plain edit after the change shows a false warning. |
+| 3 | High | projects/ebook-generator/specs/features/feature-04-validator.md:53-54 (AC7) vs :91-93 (AC18), :96-98 (AC20) | AC7 says the previewed contents page and chapter 1 are never regenerated in the paid book, but AC1 and AC16 still have the AI judge score every chapter and AC18 regenerates any part that fails. Nothing says whether previewed parts are judged again, or what happens when they fail. | Chapter 1 passed in the preview; in the paid book the judge scores it 3 for accuracy. AC18 says regenerate it, AC7 says never; following AC20, a paid book whose preview passed is refunded. |
+| 4 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:63-64 (AC10) | "Exactly one answer marked correct" traces to no source. | An MCQ with two correct options fails the version on a rule nobody decided. |
+| 5 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:114-116 (AC26), :86-87 (AC17) | AC26's "kinds the AI judge found" does not say which run of the judge counts; in a rewrite the judge sees only the rewritten part. | A rewritten chapter is found financial in a book whose page exists: one test-writer adds the financial wording, another keeps the page. |
+| 6 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:32-33, :56-79 | An image is a part and F6 sends an unmade image to F4, but no check fails a missing or unmade image. | Chapter 4's image cannot be made; the version passes every criterion and is delivered without it. |
+| 7 | Low | projects/ebook-generator/specs/features/feature-04-validator.md:49-50 (AC6) | "The free checks that apply to those parts" does not say which. | The test-writer cannot tell whether counts, sections or page count apply to a preview. |
+
+Notes: Reviewed the card's AC1-AC6, the reviewer-spec checklist, and the feature file (225 lines, INDEX present, no TBD, no
+library, schema or API named, three error paths) against SPEC F2-F12, N2-N7, C2/C6, the glossary, TRACEABILITY R10-R50,
+KICKOFF §3/§6, HANDOFF decisions, and book-design C5.5, C7.2 with their verdicts. Q1-Q4 match the owner answers on the card;
+could not verify that Q2's and Q3's extra detail was part of the options the owner chose. AC5 (A1: 4 attempts) accepted as
+one real answer. Differences from SPEC recorded for p2-15 are not counted as contradictions.
+```
 - Round 2: pending
 
 ## Handoff log
