@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator
 title: "Feature file 04: Validate every version of a book"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-7e030123
 claimed_at: 2026-12-22T10:37:06+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-05-feature-04-validator — Feature file 04: Validate every version of a book
@@ -107,3 +109,4 @@ File: `specs/features/feature-04-validator.md` (224 lines, opens with an INDEX).
      its readability. Touches "Left to Phase 4" and R43. (AC30)
   Also for `p2-15` (not owner answers): R49's wording per AC5 above (assumption A1); "part" and "kind" are defined
   in the feature file and could join SPEC's glossary.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1-AC4: feature-04-validator.md, 30 Given/when/then ACs traced, 3 error paths; AC5: assumption A1 (4 attempts); AC6: owner answer Q4 -> AC30
