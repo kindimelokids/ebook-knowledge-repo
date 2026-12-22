@@ -52,20 +52,28 @@ refunds the book), while D1 and AC33 make it a warning (the fix passes). Two exp
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing one expected outcome, written as a Given/when/then
       criterion of the feature file, that AC13, AC33 and D1 all agree with. If the answer is a choice, it is
       asked of the owner (or taken under the owner's delegation and marked so), never guessed. First read
       feature-07 (`p2-08`): if F7 forbids saving an edit that drops a required section, say so with the line.
-- [ ] AC2 — The **class** is addressed, not only this instance: every one of F4's free checks (counts,
+- [x] AC2 — The **class** is addressed, not only this instance: every one of F4's free checks (counts,
       required sections, MCQ and QnA answers, readability, the disclaimer page, page count) and the AI judge is
       placed either on the whole version or on the parts the fix changed, with what an untouched part's failure
       does; this also settles `p2-11-feature-10-fixes-refunds.m4-counts-check-in-a-fix`.
-- [ ] AC3 — A regression check fails without the fix: an error-path criterion whose Given is the
+- [x] AC3 — A regression check fails without the fix: an error-path criterion whose Given is the
       reproduction's case, which the round-2 text of AC13 contradicts.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+**What changed, per criterion**
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | Finding real: feature-07 AC13 (`specs/features/feature-07-editor.md:80-83`) lets a user save "a required section left empty" or "an MCQ with no marked answer" with a warning. feature-10 AC13 now places every free-check failure by the part it is found in: only in a part the fix may not change → warning, never fails the fix (D1); in a changed part, or a whole-book check → decides. The reproduction's case (worksheet emptied in chapter 3, fix names chapter 5) now has one outcome: warning, fix decided on chapter 5. AC13, AC33 and the D1 row say the same. No new choice: D1 already said untouched parts' failures are warnings; the whole-book checks must hold for 100% of versions (N3, N5, N7), so they cannot be warnings | Read AC11–AC13, AC33, D1 row against feature-07 AC13 and feature-04 AC2 |
+| 2 | Class: AC13 names every free check by kind. Per-part checks (counts, required sections, MCQ and QnA answers, readability): warning when only in an untouched part. Whole-book checks (N to N+2 pages, template, disclaimer page): decide, met by changing only the parts the fix may change. AI judge: on the parts the fix may change, with repetition against the rest (as feature-04 AC2). This settles `.m4-counts-check-in-a-fix` (left for whoever takes it to close with this evidence) | Read AC13 |
+| 3 | AC33 (error path) now has the reproduction's Given (worksheet emptied, readability failing, fix names chapter 5); under round 2's AC13 that case failed the fix, so AC33 contradicts the old text | Read AC33 against round 2's AC13 at `566d6f9` |
 
 ## Files to load
 
@@ -82,7 +90,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 0 items fixed.
 
 ## Review
 
@@ -94,3 +102,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: created by split.sh from p2-11-feature-10-fixes-refunds round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: claimed; AC13 and AC33 of feature-10 rewritten; released to review.
+
+**Owner answers for p2-15:** none new. D1 (delegated, from `p2-11`) is restated per check, same choice.
+
+**Notes for p2-15: other feature files that must change (not edited here)**
+1. `feature-04-validator.md` AC3 validates a whole-book fix "as in AC1" (every part judged, failing parts
+   regenerated) and a one-chapter fix with "the fixed chapter". To agree with feature-10 (O1, O5, D1, AC13), a fix
+   is validated as in feature-04 AC2, with "the parts the fix may change" in place of the rewritten part, for a
+   whole-book fix too: text the user edited and the request does not name is never regenerated.
+2. Owner answers in conflict, both "owner 2026-12-22": `feature-11-admin.md` Q2 (row at line 197: a failed
+   admin-triggered fix after the 7 days returns what was paid, as in F10) against feature-10 O10 (nothing
+   returns automatically; the admin decides). The owner must pick one at the Phase 2 sign-off.
+3. `feature-11-admin.md` delegated 13 (line 208: a refunded book may still be fixed, nothing returns twice)
+   against feature-10 O11, an owner answer (a book refund closes every fix window on the book). An owner answer
+   outranks a delegated one; feature-11 AC26 follows O11 unless the owner says otherwise.

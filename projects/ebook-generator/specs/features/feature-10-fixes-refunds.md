@@ -68,16 +68,20 @@ Times run from the fix request (A6).
   the request names chapter 3, then the fix may change it.
 - **AC12** — Given a fix through rewrite windows (AC2, AC3), when the fixed version is made, then only the parts
   the request covers differ from the chosen version; every other part is identical.
-- **AC13** — Given the fix's new version, when it is validated (F4), then the checks of the whole book apply to
-  the whole version: N to N+2 pages in the screen PDF, the print-ready PDF and a fixed-layout EPUB, each page
-  matching the type's template, the required sections, and the disclaimer page where F4 requires it; the content
-  checks (the free checks' readability and MCQ and QnA answers, and the AI judge, every chapter 4 or more for
-  simplicity) apply to the parts the fix changed (D1).
-- **AC33** — *Error path.* Given a version whose chapter 3 the user edited into text that fails the readability
-  check (saved with a warning, F7), when a fix naming chapter 5 only is validated, then chapter 3 is not judged
-  and cannot make the fix fail: the fix passes or fails on chapter 5 and the whole-book checks, and chapter 3's
-  failed check is listed to the user as a warning, as after an edit. The same holds for every part outside a
-  rewrite-window fix (AC12) (D1).
+- **AC13** — Given the fix's new version, when it is validated (F4), then the free checks run on the whole
+  version and the AI judge on the parts the fix may change, judging their repetition against the rest of the
+  book (feature-04 AC2). Each failure belongs to the part it is found in: a failure of any free check (counts,
+  required sections, MCQ and QnA answers, readability) found only in a part the fix may not change (AC11, AC12)
+  is listed to the user as a warning, as after their own edit (F7), and does not fail the attempt (D1). A
+  failure in a part the fix may change, and the checks of the whole book (N to N+2 pages in the screen PDF, the
+  print-ready PDF and a fixed-layout EPUB; every page matching the type's template; the disclaimer page where F4
+  requires it), decide the result: the fix meets them by changing only the parts it may change, and an attempt
+  that cannot fails (AC18).
+- **AC33** — *Error path.* Given a version in which the user's own edits left chapter 3's worksheet empty and
+  chapter 3's text failing the readability check (both saved with warnings, F7), when a fix naming chapter 5 only
+  is validated, then the required-sections, counts and readability failures on chapter 3 are listed as warnings
+  and do not fail the attempt: the fix passes or fails on chapter 5 and the checks of the whole book, and no
+  refund (AC20) can come from chapter 3. The same holds for every part outside a rewrite-window fix (AC12) (D1).
 - **AC14** — Given the fixed version passes F4, when it is ready, then it is in My Library with its screen PDF,
   print-ready PDF and EPUB, the user is told it is fixed, and the request is ended as fixed, with nothing
   refunded.
@@ -188,7 +192,7 @@ after the interview; this one is recorded as owner-delegated, not as the owner's
 
 | # | Choice | Blocks | Answer |
 |---|---|---|---|
-| D1 | A fix may not touch some parts (AC11, AC12): are they judged? | AC13, AC33 | owner-delegated 2026-12-22: recommended option. Whole-book checks on the whole version; content checks only on the parts the fix changed; untouched parts' failures are warnings, as in F7 |
+| D1 | A fix may not touch some parts (AC11, AC12): are they judged? | AC13, AC33 | owner-delegated 2026-12-22: recommended option. A failure of any free check found only in a part the fix may not change is a warning, as in F7, and never fails the fix; failures in the parts it may change, and the whole-book checks (pages, template, disclaimer), decide. Stated per check by `.f1` (round 2 of `p2-11`): same choice, no new one |
 
 ## Assumptions
 
@@ -219,7 +223,7 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC10 | SPEC F10 Steps ("as a new version"); C2; F8; R18; A3 |
 | AC11 | O5; R28; SPEC F7 ("the app never replaces the user's text") |
 | AC12 | R41; O1 |
-| AC13 | SPEC F10 Steps ("validated (F4)"); R10; N3, N5, N6, N7; D1 (owner-delegated 2026-12-22) |
+| AC13 | SPEC F10 Steps ("validated (F4)"); R10; N3, N5, N6, N7 (whole-book checks hold for 100% of versions); D1 (owner-delegated 2026-12-22); feature-04 AC2, AC8–AC11 |
 | AC14 | SPEC F10 Success; R9; O3; A5 |
 | AC15 | R35; N2 |
 | AC16 | O3, O4 |
@@ -239,4 +243,4 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC30 | SPEC F10 Failure ("the admin may still trigger a fix, F11"); R23; O10 |
 | AC31 | R14, R48; SPEC F1 Failure |
 | AC32 | N4; R39, R40 |
-| AC33 | D1 (owner-delegated 2026-12-22); R28; SPEC F7 (failed free checks after an edit are warnings); O5 |
+| AC33 | D1 (owner-delegated 2026-12-22); R28; SPEC F7 (failed free checks after an edit are warnings); feature-07 AC13 (an empty required section may be saved with a warning); O5 |
