@@ -3,13 +3,13 @@ id: p2-12-feature-11-admin
 title: "Feature file 11: Run the app from the admin view"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-6c0b6972
+claimed_at: 2026-12-22T10:39:03+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -70,3 +70,4 @@ test-writer can write failing tests from it without asking anyone.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: claimed.
