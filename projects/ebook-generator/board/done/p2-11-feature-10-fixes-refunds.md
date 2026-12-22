@@ -3,7 +3,7 @@ id: p2-11-feature-10-fixes-refunds
 title: "Feature file 10: Fix a delivered book within 7 days, or refund it"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -157,3 +157,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: split filled in; round 2 Medium filed as `.m4-counts-check-in-a-fix`; AC2 unticked for `.f1`. Closing to done.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to done/. round 2 split into 1 fix card(s)
