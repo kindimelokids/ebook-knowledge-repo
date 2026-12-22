@@ -3,7 +3,7 @@ id: p2-19-spec-leftovers-5
 title: "SPEC.md: the last gaps before the feature files (p2-18 round 1)"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-18-spec-leftovers-4]
 repo: knowledge-repo
@@ -13,7 +13,7 @@ branch:
 severity: Medium
 source: review of p2-18-spec-leftovers-4 round 1, 2026-12-22
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -136,3 +136,4 @@ Findings 3 to 11 (Medium and Low) went onto the feature cards for their flows, a
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High, both about deletion; finding 1 was my own decision). Owner asked; fixed. Findings 3-11 to feature cards.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the two High fixes
