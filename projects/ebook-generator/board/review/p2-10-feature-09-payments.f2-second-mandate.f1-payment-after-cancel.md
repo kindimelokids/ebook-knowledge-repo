@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel
 title: "Feature 9: a paused plan's payment confirmed after the plan was cancelled"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
 claimed_at: 2026-12-22T12:36:57+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel — fix surviving finding: payment-after-cancel
@@ -115,3 +117,4 @@ deleted account; now "cancellation or deletion", and the app only while the acco
 
   **For p2-15 and feature-01 (not edited here):** account deletion with a plan payment still pending: AC29
   refunds it and cancels its mandate; F1 and R48 should say so, and how a deleted user is told (by email).
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC29 refund and cancel mandate (Q16 delegated), AC25/AC28 limited; AC2: every late plan payment checked; AC3: old wording revives the plan
