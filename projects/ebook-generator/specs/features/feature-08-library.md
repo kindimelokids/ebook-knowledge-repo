@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — points with one real answer, stated by the writer, not the owner
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — answered by the owner on 2026-12-22; one choice delegated (D1)
+7. [Open questions](#open-questions) — answered by the owner on 2026-12-22; five choices delegated (D1–D5)
 8. [Traceability](#traceability)
 
 "Owner Qn" below is the answer to question n in [Open questions](#open-questions), given on 2026-12-22.
@@ -73,9 +73,11 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
   the same content: the content stored for that version (title, subtitle, author, chapters, extras, images and
   the disclaimer page when there is one).
 - **AC15** — Given a version of a book ordered at N pages, when its screen PDF and, for a picture book, its
-  EPUB are opened, then each has N to N+2 pages (N3). The print interior PDF holds every page of the screen
-  PDF, the front and back covers included, in the same order and no other page, so it too has N to N+2 pages
-  and never fewer than 24 (R11); the wrap cover repeats the front and back covers for the outside (A4).
+  EPUB are opened, then each has N to N+2 pages (N3). The print interior PDF has as many pages as the screen
+  PDF, so also N to N+2 and never fewer than 24 (R11), and page for page it is the screen PDF, except two: the
+  front cover's page is a title page with the book's title, subtitle and author and no cover art, and the back
+  cover's page is blank. The front and back covers are printed only on the wrap cover (owner-delegated
+  2026-12-22: recommended option, D3).
 - **AC16** — Given a version of a course / workbook, reference / case book or how-to / guide, when its EPUB is
   opened in a reading app and the reader's font size is changed, then the text reflows to fit; body text uses
   the reading app's default size and line height, with no black or white background and no font colour
@@ -158,12 +160,11 @@ Points with one real answer, stated by the writer of this file, not decided by t
 
 | # | Assumption | Rests on |
 |---|---|---|
-| A1 | Downloading costs nothing and has no limit on how many times | KICKOFF §3 Book storage ("downloadable any time"); F8 |
 | A2 | A remade file needs no AI call and costs nothing, since it comes from the stored content | C2, C3; KICKOFF §3 Editable by users (re-render with no AI cost) |
-| A3 | A version saved with warnings (R28) downloads like any other | R28; F8 ("every version") |
-| A4 | The print interior holds every page of the screen PDF, covers included, because N3 already gives the print-ready PDF N to N+2 pages and R11's 24-page floor is KDP's minimum; the wrap cover is the outside cover printers ask for | N3; R11 (`book-design` C6.1); owner Q1; `book-design` C6.7 |
-| A5 | A request after AC23's "not available yet" starts the remake again, so nothing stays out of reach | F8 ("downloadable any time") |
-| A6 | Each version shows when and by what it was made, so the user can tell versions apart | SPEC glossary "Version"; F7, F10 |
+| A3 | A version saved with warnings (R28) downloads like any other | R28 (the user may save anyway); SPEC F8 ("every version … each downloadable any time") |
+
+A1, A4, A5 and A6 of earlier drafts had more than one real answer; they are now the delegated choices D2 to
+D5 in [Open questions](#open-questions) (`p2-09-feature-08-library.f1-print-interior-covers`, AC2).
 
 ## Out of scope
 
@@ -198,38 +199,45 @@ All asked of the owner with `AskUserQuestion` on 2026-12-22, and answered the sa
 | Q15 | Black-and-white print files too | AC19 | Colour only |
 | Q16 | May the admin download a user's files | AC13 | Yes, from the admin view, with the same 15-minute links |
 
-**Owner-delegated choice** (the owner asked on 2026-12-22 for the recommended option, without waiting):
+**Owner-delegated choices** (the owner asked on 2026-12-22 for the recommended option, without waiting;
+each is recorded as "owner-delegated 2026-12-22: recommended option", and the owner reviews them at the Phase 2
+sign-off):
 
 | # | Choice | Taken (recommended) | Weighed against |
 |---|---|---|---|
 | D1 | What goes on the wrap cover's spine (`book-design` C6.4: KDP prints spine text only above 79 pages, or from 79, by two wordings; its Cover Creator needs 80) | Title and author when the interior has 80 pages or more; no spine text below 80 | No spine text ever (thick books look bare on a shelf); spine text from 79 pages (refused under KDP's "more than 79" wording) |
+| D2 | Whether downloading costs anything or is limited (AC8) | Free, any number of times | A small charge per download (every download becomes a payment, against KICKOFF's "downloadable any time"); a daily cap (limits serving costs, but may refuse a user their own book) |
+| D3 | What the print interior holds where the screen PDF has its front and back covers, as the covers are printed on the wrap cover (Q1) (AC15) | The same page count as the screen PDF: a title page (title, subtitle, author, no cover art) in the front cover's place and a blank page in the back cover's; covers only on the wrap cover | Covers repeated inside the interior (every printed copy shows each cover twice); covers left out (the interior has N-2 to N pages: under KDP's 24-page minimum, `book-design` C6.1, at N = 24, and N3 and feature-04's page count would change). Recommended: keeps N3, R11's floor and KDP's minimum, and prints like an ordinary book |
+| D4 | What a later download request does after AC23's "not available yet" (AC23) | It starts the remake again (AC22) | The file stays unavailable until the admin acts (the user waits on a person); a retry only after a set wait (one more timer rule) |
+| D5 | What each version shows in My Library (AC1) | When it was made and what made it: the order, an edit, a rewrite with AI or a fix | Date and time only (versions harder to tell apart); names the user gives (one more editable field and its checks) |
 
 **For `p2-15` to carry into SPEC.md and TRACEABILITY.md:** Scope ("Three files per book"), R9, F3 step 4
 ("All three files are made"), F7 Success ("with its three files"), F8 and the glossary's "Version" say three
 files; Q1 makes them four (screen PDF, print interior PDF, print wrap cover PDF, EPUB). N3's "print-ready PDF"
-is the print interior (AC15, A4). F5 names only a front and a back cover: it gains the wrap cover, its spine
-and D1's spine text. F11 gains Q6's list of files not made and Q16's downloads. F1 and R14 gain Q4, Q8, Q10
+is the print interior, with D3's title page and blank page in the covers' places (AC15). F5 names only a front
+and a back cover: it gains the wrap cover, its spine, D1's spine text, and D3's print title page and blank last
+page (feature-05 defines their layout). F11 gains Q6's list of files not made and Q16's downloads. F1 and R14 gain Q4, Q8, Q10
 and Q11 for one book. The Users and roles row of a User gains "delete a book".
 
 ## Traceability
 
 | AC | Source |
 |---|---|
-| AC1 | SPEC F8 Steps; KICKOFF §3 Book storage ("versioned", "My Library"); R9; A6 |
+| AC1 | SPEC F8 Steps; KICKOFF §3 Book storage ("versioned", "My Library"); R9; owner-delegated 2026-12-22 (D5) |
 | AC2 | SPEC F8 Steps ("every version … stays"); C2; F7, F10 |
 | AC3 | owner 2026-12-22 (Q5); F3 |
 | AC4 | owner 2026-12-22 (Q5); F3; R32 |
 | AC5 | owner 2026-12-22 (Q5); R15, R45 |
 | AC6 | owner 2026-12-22 (Q3); R12, F10 |
 | AC7 | SPEC F8 Success; R9; owner 2026-12-22 (Q1) |
-| AC8 | KICKOFF §3 Book storage ("downloadable any time"); R37 ("books untouched"); A1 |
+| AC8 | KICKOFF §3 Book storage ("downloadable any time"); R37 ("books untouched"); owner-delegated 2026-12-22 (D2) |
 | AC9 | owner 2026-12-22 (Q9, Q12); KICKOFF §3 Book storage ("via signed links") |
 | AC10 | owner 2026-12-22 (Q9, Q12) |
 | AC11 | SPEC Users and roles (a user cannot see another user's books); owner 2026-12-22 (Q9) |
 | AC12 | SPEC Users and roles (a visitor generates nothing); R1; owner 2026-12-22 (Q9) |
 | AC13 | owner 2026-12-22 (Q16); R23, F11 |
 | AC14 | C2; R9; KICKOFF §3 Layout principle |
-| AC15 | N3, R18, R11; owner 2026-12-22 (Q1); `book-design` C6.1, C6.7; A4 |
+| AC15 | N3, R18, R11; owner 2026-12-22 (Q1); `book-design` C6.1, C6.7; owner-delegated 2026-12-22 (D3) |
 | AC16 | R20; `book-design` C7.1; N5; `book-design` C7.2 (PARTIAL, used in its safe form: "must" for size, line height and background, a stricter check for font colour) |
 | AC17 | R20; `book-design` C7.1; N3 |
 | AC18 | owner 2026-12-22 (Q2); R9, R11; `book-design` C6.1, C6.2, C6.4, C6.5 (IngramSpark's 0.5 in is a recommended minimum, applied here as a rule) |
@@ -237,7 +245,7 @@ and Q11 for one book. The Users and roles row of a User gains "delete a book".
 | AC20 | owner 2026-12-22 (Q14) |
 | AC21 | R21; owner 2026-12-22 (Q7) |
 | AC22 | SPEC F8 Failure modes; C2; owner 2026-12-22 (Q6); A2 |
-| AC23 | owner 2026-12-22 (Q6, Q13); A5 |
+| AC23 | owner 2026-12-22 (Q6, Q13); owner-delegated 2026-12-22 (D4) |
 | AC24 | owner 2026-12-22 (Q4, Q11); R48 |
 | AC25 | owner 2026-12-22 (Q4) |
 | AC26 | owner 2026-12-22 (Q8); R38, R39 |

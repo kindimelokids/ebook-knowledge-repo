@@ -50,19 +50,31 @@ then applying to the interior), none asked of the owner or taken as an owner-del
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing a rule for the covers in the print interior
       traced to an owner answer (`AskUserQuestion`), or, if the owner has delegated, an "owner-delegated
       <date>: recommended option" with the options weighed; A4 is no longer in Assumptions, and AC15, AC18 and
       the file's "For `p2-15`" paragraph agree with the answer (interior page count, KDP's 24-page minimum, N3).
-- [ ] AC2 — The **class** is addressed, not only this instance: every other writer's assumption in the
+- [x] AC2 — The **class** is addressed, not only this instance: every other writer's assumption in the
       file (A1–A6) is checked for having more than one real answer; any that does is asked (or delegated) the
       same way; state what was found.
-- [ ] AC3 — A regression check fails without the fix: the reproduction's grep, run on the parent's
+- [x] AC3 — A regression check fails without the fix: the reproduction's grep, run on the parent's
       version of the file, shows A4 as an assumption; run on the fixed file, it shows a sourced rule.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+### What changed, per criterion
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `feature-08-library.md` AC15: the print interior has the screen PDF's page count (N to N+2, never under 24), page for page the same except a title page (title, subtitle, author, no cover art) in the front cover's place and a blank page in the back cover's; the covers are printed only on the wrap cover. Recorded as owner-delegated D3 with the options weighed; A4 removed; the "For `p2-15`" paragraph says what N3's print-ready PDF and F5 gain. AC18's 24-page minimum and 301-page margin note agree (the interior's count is the screen PDF's) | the reproduction's grep (no "repeats the front and back", no A4 row); AC15, AC18 and the p2-15 paragraph read together against N3, R11, `book-design` C6.1, C6.7, and feature-04 AC13 on `master` (print-ready PDF N to N+2, unchanged by D3) |
+| AC2 | A1–A6 checked. A2 (a remade file needs no AI call: C2, C3) and A3 (a version saved with warnings downloads: R28, F8 "every version … any time") have one answer and stay. A1 (free, unlimited downloads), A5 (a later request restarts the remake) and A6 (what a version shows) had alternatives: now delegated D2, D4, D5, with options weighed; traceability rows AC1, AC8, AC23 cite them | `grep -n "\bA[1456]\b"` finds only the note saying where they went |
+| AC3 | Regression: `git show <parent commit>:…/feature-08-library.md \| grep -n "A4\|repeats the front and back"` gives 4 hits (AC15, the A4 row, the p2-15 paragraph, AC15's trace); the same grep on the fixed file gives only the note line naming A4's move | both greps run 2026-12-22 |
+
+**Needs a different feature file (for `p2-15`, not edited here):** feature-05 defines the print title page and
+the blank last page that D3 puts in the covers' places, and the wrap cover with its spine (D1). Feature-12's
+Urdu books (binding on the right) should say which side of the wrap cover the front is on.
 
 ## Files to load
 
@@ -80,7 +92,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 0 items fixed.
 
 ## Review
 
@@ -92,3 +104,15 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: created by split.sh from p2-09-feature-08-library round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: fixed (D3), A1/A5/A6 delegated as D2/D4/D5; released to review.
+
+### Owner answers for p2-15
+
+All owner-delegated 2026-12-22 (the owner asked for the recommended option, without waiting); the owner reviews them at the Phase 2 sign-off.
+
+| # | Answer | Options weighed, and why this one | Changes in SPEC.md / TRACEABILITY.md |
+|---|---|---|---|
+| D3 (delegated) | The print interior has the screen PDF's page count; a title page (title, subtitle, author, no art) replaces the front cover's page and a blank page the back cover's; covers only on the wrap cover | Covers repeated inside (each cover printed twice); covers left out (interior N-2 to N pages, under KDP's 24 at N = 24; N3 and feature-04 AC13 change). Recommended: keeps N3, R11 and KDP's minimum, prints like an ordinary book | N3 ("print-ready PDF" = this interior); F5 gains the print title page and blank last page |
+| D2 (delegated) | Downloads are free and unlimited | Per-download charge (against "downloadable any time"); daily cap (may refuse a user their own book). Recommended: matches KICKOFF §3 Book storage | F8 |
+| D4 (delegated) | After "not available yet", a later download request starts the remake again | Wait for the admin (the user depends on a person); retry after a set wait (one more timer). Recommended: nothing stays out of reach, no new rule | F8 failure modes |
+| D5 (delegated) | Each version shows when it was made and what made it (order, edit, rewrite with AI, fix) | Date only (versions hard to tell apart); user-named versions (an extra field). Recommended: tells versions apart with no new input | F8 steps |
