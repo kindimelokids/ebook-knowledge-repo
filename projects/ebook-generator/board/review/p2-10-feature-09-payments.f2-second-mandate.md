@@ -152,3 +152,16 @@ The same race already existed before this change (AC25 resuming a plan that AC26
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 FAIL (1 High); fixed (AC28 covers every outcome, AC26); released to review for round 2.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 2). round-1 High fixed: AC28 every outcome, AC26 cancels every mandate, glossary, Q15
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| payment-after-cancel | `p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
