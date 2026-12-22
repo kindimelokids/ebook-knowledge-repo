@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel
 title: "Feature 9: a paused plan's payment confirmed after the plan was cancelled"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-10-feature-09-payments.f2-second-mandate
 depth: 2
 source: review of p2-10-feature-09-payments.f2-second-mandate round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
+claimed_at: 2026-12-22T12:36:57+0530
+branch: 
 ---
 
 # p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel — fix surviving finding: payment-after-cancel
@@ -91,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: created by split.sh from p2-10-feature-09-payments.f2-second-mandate round 2 (depth 2).
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: claimed.
