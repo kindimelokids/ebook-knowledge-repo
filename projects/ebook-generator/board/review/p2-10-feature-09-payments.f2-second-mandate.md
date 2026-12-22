@@ -114,7 +114,19 @@ Could not run git diff (no shell). I reviewed the file as it is now, against the
 |---|---|---|---|
 | 1 High | Yes: a paused plan holding M0, paid with a new card whose mandate M3 is registered and then declined, kept M0 and M3 live; cancelling it (AC26) cancelled neither; two declined subscription tries left two mandates and no plan | AC28 now covers every outcome of the payment a mandate was registered with: ends unconfirmed, cancelled at once; first confirmed, becomes the kept mandate and replaces any earlier one; confirmed later, refunded and cancelled; registered with no payment (AC18), kept at once. Renewals and retries register none and use the kept one. Cancelling (AC17, AC26), a subscription attempt that ends unpaid, or deletion leaves no mandate live. AC26 now cancels every mandate. Glossary and Q15 say the same. The reviewer's two Medium notes (AC28 firing on a renewal; a pending payment's mandate briefly live) are answered by the same rewrite: AC28 is about the payment a mandate was registered with, and the glossary says another mandate lives only until its payment ends | Replayed: M0 + M3 declined (M3 cancelled, M0 kept; cancel leaves none); UPI then card subscription both declined (both cancelled); the parent's case (UPI refunded, its mandate cancelled) |
 
-- Round 2: pending — fresh
+- Round 2: 2026-12-22, a fresh independent `reviewer-spec` agent, on a pinned copy at afeadf4
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-09-payments.md:113-122 (AC28), :163-165 (AC26), :158-162 (AC25), glossary :38 | The card's class is every path that registers a mandate, on every outcome of its payment. One outcome of AC25's path is still not handled: the user's payment is confirmed after the paused plan it was for has been cancelled. AC26 and AC28 say a cancel cancels every mandate and leaves none live. But AC28's second branch makes the mandate of the "first payment confirmed for that purchase" the plan's kept mandate, which AC28 itself calls the plan's one live mandate. AC25 then starts a new month with the full allowance. Nothing limits either rule to a plan that has not been cancelled, so AC28 contradicts itself and the card's AC1 ("a cancel … leaves none") is broken. | The plan is paused and holds M0, and its retries are over. The user taps "pay now" and pays by UPI, which registers M3; the payment shows pending (AC21). The user then cancels the paused plan (AC26): the plan ends at once, nothing is refunded, and M0 and M3 are cancelled. The UPI payment is then confirmed. By AC28 branch 2, M3 becomes the plan's kept, live mandate. By AC25, a new month starts on the cancelled plan. A test-writer cannot tell which result is right: M3 live and renewals resumed on a plan the user cancelled, or no mandate and the user charged for a plan that has ended, with no refund rule for that payment. Both outcomes lose money or break "a cancel leaves none". |
+
+Notes: I reviewed card AC1–AC3, round-1 finding 1, AC10, AC14, AC17, AC18, AC20–AC26, AC28, the glossary, Q15, A12, A13, the trace rows, SPEC C7 and F1/R48, and the m-card titles. I had no shell, so I could not run git diff; I graded the current text.
+The parent's finding is fixed: the refunded UPI payment's mandate is cancelled, AC14 debits only the kept mandate, and AC17 leaves no mandate. Round-1 finding 1 is fixed too: a declined M3 is cancelled, M0 is kept, AC26 cancels every mandate, and two declined subscription attempts leave no mandate live. AC3's Given/When/Then exists (AC28). Q15 is delegated correctly. A13 has one real answer.
+The same race already existed before this change (AC25 resuming a plan that AC26 had ended). What is new is AC28's claim that it covers every outcome, which now contradicts its own cancel clause. The same late confirmation after account deletion belongs to feature-01/p2-15 under the card's hand-off note, so it is not raised here.
+```
 
 ## Handoff log
 
