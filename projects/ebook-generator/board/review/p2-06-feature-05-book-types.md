@@ -107,7 +107,26 @@ Other checks passed: page order against page count and blank pages (AC1/AC2/AC25
 Not verified: the card's claim that `git diff --stat` shows only the feature file and the card. This review has no Bash, so SPEC.md, TRACEABILITY.md and INDEX.md being untouched is unchecked.
 ````
 
-- Round 2: pending
+- Round 2:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-05-book-types.md:43-45 (preamble), :88-90 (AC12), :105-107 (AC15), :128-129 (AC21) against :162-164 (AC30) | This is new with the round-1 fix. AC30/D3 now let a user's edit, saved past its warning, make a case run over two pages and a picture-book page continue onto the next page. But the preamble says every criterion holds for every version, the user's edits included. That covers AC12 (a case "fills exactly one page"), AC15 (every content page holds one large picture) and AC21 (every required place is filled). The file does not say whether the continuation page counts as a content page that needs a picture. A free text edit cannot make an AI image, and T caps the count. This is close to m6 ("content page" is not defined), but the fix created this new kind of page. | Take a picture-book version that was saved anyway with an overflowing page. A test written from AC21 or AC15 fails its continuation page, which has no picture. A test written from AC30 passes it. The test-writer has to ask which one holds. This is Medium, not High: AC30 is the specific exception, and R28 / feature-07 AC13 already let a user save past any free-check failure. |
+| 2 | Medium | specs/features/feature-05-book-types.md:243-245 (A5); board/review/p2-06-feature-05-book-types.md:135-137 (handoff Q11) | The fix added an upper bound to A5: T ≤ required + optional places. Case books and picture books have no optional places (AC12, AC15, AC21). So for them T must equal the required count. That count changes with N and with the number of cases, and it comes out the same in every tier. A5's way of reaching T ("written with enough sections and steps") does not work for these two types. The handoff to p2-15 and Phase 4 passes on only the lower bound ("at least the required places"). This is not covered by m3, which is about cost. | Phase 4 sets one count per tier, say Premium T = 60. A 50-page case book has about 46 required places and no optional ones. A test from feature-06 AC7 expects 60 images, but AC22 stops at 46. Nothing given to p2-15 or Phase 4 warns of this. |
+| 3 | Low | board/review/p2-06-feature-05-book-types.md:48 (What changed, AC1) | The card's record still gives the file as 274 lines. After the fixes it is 281. | Wording only. The record no longer matches the file. |
+| 4 | Low | specs/features/feature-05-book-types.md:219-221, :227, :279 | The new D3 was chosen in the round-1 fix, on 2026-12-23. It still carries the label "owner-delegated 2026-12-22: recommended option". The paragraph above it does say the owner repeated the delegation on 2026-12-23. | Someone dating this decision for the Phase 2 sign-off gets the wrong day. |
+
+Notes: I graded only the pinned copy: the card, feature-05 in full (281 lines, INDEX first, no TBD or placeholder), SPEC F2–F7, F10, N1/N3/N5, C3/C5/C6, the glossary, TRACEABILITY R2–R49 as cited, KICKOFF §3 and §6, the verification-book-design verdicts, feature-04 AC7–AC9, AC14, AC18–AC20, feature-06 AC6–AC9 and O9, feature-07 AC7, AC9, AC10–AC13, AC21, feature-08 AC15, AC18, AC19, feature-12 AC14, AC17, and m3.
+Round-1 finding 1 is fixed in the file. AC30 (:160-164) is now a warning the user may save past, which matches feature-07 AC13, R28 and SPEC F7. AC29 still refuses a save outside N to N+2. A4 (:240-242), the State table (:175), the AC30 trace (:279) and the D3 rows (card :150-156, file :227) are updated. D3 still lists the options weighed and no longer re-decides R28.
+Round-1 finding 2 is fixed in the file. Terms (:38) make T the book's total. AC22 (:130-133) fills required places first, then optional ones until the book holds T. The example of 6 required, 8 optional and T = 10 now gives 10, which matches feature-06 AC7 and AC8.
+Coverage: every F5 trigger, step, success state and failure mode maps to a criterion. Every criterion is Given/when/then, AC28–AC31 are error paths, and every criterion has a trace. Owner answers Q1–Q12 and delegated choices D1–D9 are kept apart, and assumptions A1–A7 are listed on their own. I found no implementation choice and no re-decided KICKOFF §3 or SPEC decision. Every research claim cited is CONFIRMED, or PARTIAL in its safe form.
+The fix step added nothing at Critical or High. Findings 1 and 2 above are side effects of the two fixes, rated Medium.
+Not verified: that SPEC.md, TRACEABILITY.md and INDEX.md are untouched, since this review has no Bash for git diff. Of the follow-up cards m1–m7, I read only m3 in full.
+````
+
 
 ## Handoff log
 
@@ -176,3 +195,4 @@ Not verified: the card's claim that `git diff --stat` shows only the feature fil
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to in-progress/. round 1 FAIL: fixing findings 1-2 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: round 1 FAIL (2 High); back to in-progress; findings 1–2 fixed; 3–9 filed as `.m1`–`.m7`.
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to review/ (round 2). round-1 Highs fixed: AC30 a warning per R28 and feature-07 AC13 (D3 re-scoped); AC22 and A5 make the tier count the book total (feature-06 AC7)
+- 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: round 2 PASS; its findings 1–4 (2 Medium, 2 Low) filed as `.m8`–`.m11`.
