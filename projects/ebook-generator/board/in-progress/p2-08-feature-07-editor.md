@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor
 title: "Feature file 07: Edit a book and make a new version"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -126,3 +126,4 @@ Notes: I read the feature file (268 lines, opens with an INDEX, follows the temp
   11. Q11: a "check with AI" report is kept with the version it checked. (F7, R29)
   For F6's file (`p2-07`): answers 3, 5, 9 and 10 concern image swaps.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 F7 covered by AC1-AC37; AC2 Given/when/then, 6 error paths; AC3 every AC traced, 11 owner answers, S1-S6 assumptions; AC4 no implementation, SPEC untouched; AC5 AC17 (owner Q1)
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to in-progress/. round 1 FAIL: fix finding 1 (High)
