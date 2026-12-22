@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f2-second-mandate
 title: "Feature 9: a second mandate from paying a plan month twice"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -166,3 +166,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fix card filled in; round 2 had no Medium or Low rows. Owner answer Q15 (delegated) above stands for p2-15, as does the feature-01 note.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to done/. round 2 split into 1 fix card(s)
