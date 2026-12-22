@@ -3,7 +3,7 @@ id: p2-09-feature-08-library.f1-print-interior-covers
 title: "Feature 08: whether the front and back covers are also inside the print interior"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-09-feature-08-library]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-09-feature-08-library
 depth: 1
 source: review of p2-09-feature-08-library round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-5d7be287
+claimed_at: 2026-12-22T11:09:37+0530
+branch: 
 ---
 
 # p2-09-feature-08-library.f1-print-interior-covers — fix surviving finding: print-interior-covers
@@ -91,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: created by split.sh from p2-09-feature-08-library round 2 (depth 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: claimed.
