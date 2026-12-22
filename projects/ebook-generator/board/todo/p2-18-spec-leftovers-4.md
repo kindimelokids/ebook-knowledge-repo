@@ -11,7 +11,7 @@ claimed_by:
 claimed_at:
 branch:
 severity: Medium
-source: review of p2-17-spec-leftovers-3 round 1, 2026-12-22
+source: review of p2-17-spec-leftovers-3 rounds 1 and 2, 2026-12-22
 created: 2026-12-22
 ---
 
@@ -40,6 +40,8 @@ Close the Medium and Low findings of `p2-17`'s round 1 before any feature card i
       used up, and at the latest at 30 minutes.
 - [ ] AC4 (5) — F10 and R41 say what a failed fix returns when the part fixed was changed by more than one
       rewrite in its window (ask the owner if it is a choice).
+- [ ] AC5 (p2-17 round 2: 1) — `factory/agents/reviewer-spec.md` loads `specs/TRACEABILITY.md` when it exists.
+- [ ] AC6 (p2-17 round 2: 2) — HANDOFF's decisions point to `specs/TRACEABILITY.md` for R19 and R24.
 
 ## Files to load
 
@@ -69,3 +71,4 @@ Close the Medium and Low findings of `p2-17`'s round 1 before any feature card i
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-17` (1 Medium, 3 Low).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 and AC6 added from round 2 of `p2-17` (2 Low).

@@ -116,7 +116,19 @@ Finding 1 needed the owner: asked 2026-12-22 (1 question), "too-dense samples".
 
 Findings 2 to 5 (Medium and Low) are filed as `p2-18-spec-leftovers-4`, before the feature cards.
 
-- Round 2: pending
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|---|---|---|---|
+| 1 | Low | factory/agents/reviewer-spec.md "What you load" | Names specs/SPEC.md but not specs/TRACEABILITY.md | A spec reviewer cannot check every requirement's source |
+| 2 | Low | board/HANDOFF.md:95-96 | "Recorded in" still says SPEC.md R24 and R19, which now live in TRACEABILITY.md | A reader opens SPEC.md and finds only the id |
+
+Notes: round 1's High is gone: expert's readability rule is the owner's answer ("too-dense samples") and gives expert a fail bound; R43, the Left to Phase 4 row, R31, N6 and F4 agree; no other requirement reads as the author's decision. AC1-AC8 hold; 263 and 58 lines, INDEX, no TBD; the three factory files agree.
+Not checked: the interview; a diff; cleanup.sh.
+```
 
 ## Handoff log
 
@@ -128,3 +140,4 @@ Findings 2 to 5 (Medium and Low) are filed as `p2-18-spec-leftovers-4`, before t
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High): I had decided expert's rule myself. Owner asked; fixed. Mediums and Lows are `p2-18`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the High fix
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Lows are AC5 and AC6 of `p2-18`. Closing.
