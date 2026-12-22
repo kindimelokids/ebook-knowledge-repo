@@ -120,7 +120,21 @@ The finding itself is fixed: AC32 ends at 5 credits in all; every other order tr
 Could not run git, so the AC3 claim (AC32/AC33 absent at e147b4e) is unverified; the parent's round 2 was pinned at 5b3af80. AC32's "5 in all" assumes an admin fix after 7 days returns no book price: the Q2/O10 conflict on card .m4, not raised again.
 ```
 
-- Round 2: pending — fresh
+- Round 2: PASS (fresh reviewer-spec, graded no earlier round; pinned copy at eed3856; 1 Medium)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | feature-11-admin.md:144-147 (AC34) | AC34 reads two ways when the admin returns a rewrite's credits while a fix in the book's window is running: its rule ("a run that may itself pay a thing back") lets the return go ahead, since by feature-10 O8 a book-window fix never returns rewrite credits; its list ("a fix covering the book or the rewrite") refuses it. Either reading pays at most once | Day 3: a book-window fix running; the admin returns the day-2 rewrite's 5 credits. One test-writer expects a refusal, another success; the amount paid back is right either way |
+
+Notes: Read the pinned copy only: the loop documents, the fix card, the parent card, all of feature-11 (264 lines, INDEX first, no TBD, no implementation choice), feature-10 AC1-AC33, O1-O12, D1, feature-07 AC29-AC37, SPEC F3/F7/F10/F11/N4, TRACEABILITY R12/R32/R38-R42/R44/R50, KICKOFF §3.
+Original finding fixed (AC22 closes the window; AC32 ends at 5 credits). Round-1 High fixed: AC34 refuses the admin mid-run; the 09:00/09:05/11:00 scenario gives 5 in all; SPEC F10 and feature-10 AC9/AC20/AC26 unchanged. Walked F3, F7, F10, AC22-AC24 in every order, mid-run included: no double payment, none wrongly lost beyond the owner's recorded choices.
+Q15, Q16 recorded as owner-delegated and distinguishable; the Q2/O10 conflict recorded for p2-15. Feature-10 AC2/AC28/AC24 not yet refusing a fix after an admin return or refund is recorded for p2-15, so not a finding.
+Could not run git (AC3's claim unverified). Medium 2 / Low 3 (.m1/.m2) not raised again; row order 13, 15, 16, 14 is the same Low, no worse.
+```
+
 
 ## Handoff log
 
@@ -165,3 +179,4 @@ Could not run git, so the AC3 claim (AC32/AC33 absent at e147b4e) is unverified;
   its own failure, and the admin's refund or return is refused until then.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 1 FAIL (1 High); fixed by AC34 (Q16, delegated); Medium and Low filed.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 2). round-1 High fixed: AC34 refuses admin pay-back while a run may pay it back; AC33 no longer contradicts SPEC F10
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 PASS; its Medium filed as `.m3-ac34-book-window-return`. Closing.
