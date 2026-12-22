@@ -3,7 +3,7 @@ id: p2-12-feature-11-admin.f1-rewrite-credits-twice
 title: "Fix surviving finding — a rewrite's credits returned twice (feature 11)"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -180,3 +180,4 @@ Could not run git (AC3's claim unverified). Medium 2 / Low 3 (.m1/.m2) not raise
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 1 FAIL (1 High); fixed by AC34 (Q16, delegated); Medium and Low filed.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 2). round-1 High fixed: AC34 refuses admin pay-back while a run may pay it back; AC33 no longer contradicts SPEC F10
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 PASS; its Medium filed as `.m3-ac34-book-window-return`. Closing.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to done/. round 2 PASS
