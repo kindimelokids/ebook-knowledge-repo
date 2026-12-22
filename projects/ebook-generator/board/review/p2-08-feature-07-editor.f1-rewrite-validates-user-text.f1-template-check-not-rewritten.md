@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not
 title: Fix surviving finding — template-check-not-rewritten
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-2e1539d7
 claimed_at: 2026-12-22T12:32:04+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not-rewritten — fix surviving finding: template-check-not-rewritten
@@ -94,3 +96,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   **For p2-15:** Q13 (delegated, p2-05's D1 narrowed by D4) as feature-07 now words it. feature-10 AC13 and its D1 still let
   "every page matching the type's template" decide a one-chapter fix, against feature-04 AC3/D4 (the parent's round-2
   reviewer's note); feature-10 is another session's file, not edited here.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 AC21/AC38/Q13 = feature-04 D4; AC2 scenarios a and b; AC3 AC38 test
