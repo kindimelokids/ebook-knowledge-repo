@@ -50,7 +50,7 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 | AC | Change | Checked by |
 |---|---|---|
 | 1 | `specs/features/feature-10-fixes-refunds.md` (226 lines, INDEX first) from `factory/templates/feature.md`: AC1–AC32 cover F10's trigger (AC1–AC3), steps (AC10–AC13), success (AC14–AC15), every failure mode (AC4, AC18–AC20, AC25, AC29, AC30), and R12, R35, R39, R40, R41, R50, N2, N4 | Read F10 line by line against the Traceability table |
-| 2 | Every AC is Given / when / then; 14 are marked *Error path* | Read each AC |
+| 2 | Every AC is Given / when / then; 9 are marked *Error path* (AC4–AC8, AC18–AC20, AC25) | Read each AC |
 | 3 | Traceability table: every AC to an R-id, SPEC flow, research claim (`competitors` C3.2, `payments-india` C6.1, both CONFIRMED) or owner 2026-12-22 (O1–O12); six author assumptions A1–A6 marked as not the owner's; no TBD | `grep -i tbd` empty; read the table |
 | 4 | No library, schema or API; SPEC.md, TRACEABILITY.md and INDEX.md untouched; answers for `p2-15` in the handoff log | `git diff --stat` shows the feature file and this card only |
 | 5 | A rewrite of tips, worksheet or QnA opens a window over only that part (O1): the window definition, AC2, AC5, AC12 | Read the Acceptance criteria preamble |
