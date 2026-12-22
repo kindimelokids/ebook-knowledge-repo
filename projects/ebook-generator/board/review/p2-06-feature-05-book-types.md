@@ -3,7 +3,7 @@ id: p2-06-feature-05-book-types
 title: "Feature file 05: Lay out a book by its type"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-68a4addf
 claimed_at: 2026-12-22T10:37:21+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-06-feature-05-book-types — Feature file 05: Lay out a book by its type
@@ -135,3 +137,4 @@ test-writer can write failing tests from it without asking anyone.
     app; (b) also "made with" the app. Chose (a): R21, the user owns and sells the book. → SPEC F5.
   - D9 (delegated) — Case book contents page. Weighed: (a, recommended) chapters and every case; (b) chapters
     only. Chose (a): a reference book is looked up by case. → SPEC F5.
+- 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to review/ (round 1). AC1: F5 trigger, steps, success, failures and R3/R6/R18/R46/N3/N5 in AC1-AC31, templates in B-E; AC2: all GWT, error paths AC28-AC31; AC3: traceability row per AC, Q1-Q12 owner 2026-12-22, D1-D9 delegated, no TBD; AC4: no implementation, SPEC untouched, gaps recorded for p2-15
