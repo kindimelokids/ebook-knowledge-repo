@@ -3,7 +3,7 @@ id: p2-18-spec-leftovers-4
 title: "SPEC.md: the Medium and Low findings of p2-17 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-17-spec-leftovers-3]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ branch:
 severity: Medium
 source: review of p2-17-spec-leftovers-3 rounds 1 and 2, 2026-12-22
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-18-spec-leftovers-4 — SPEC.md: the Medium and Low findings of p2-17 round 1, before any feature file
@@ -88,3 +90,4 @@ Owner asked 2026-12-22 (2 questions): R41 and R43 in `specs/TRACEABILITY.md`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 and AC6 added from round 2 of `p2-17` (2 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 6 criteria done. Next: review by `reviewer-spec`.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
