@@ -93,7 +93,27 @@ without it, F1's refund rule read as if credits were refunded too.
 
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: 2026-12-22, independent `reviewer-spec` agent
+
+```
+VERDICT: FAIL
+
+| # | Severity | Flow | File:line | Finding | Concrete failure |
+|---|---|---|---|---|---|
+| 1 | High | cross-flow (F1, F3, N4) | specs/SPEC.md:60-62 (F1); R14, R48 | "Loses ... credits" was the author's decision credited to R14; forfeiting paid credits has more than one answer and touches the lawyer question on credits | Paid credits forfeited without an owner decision; a credit-paid running order stopped and lost, breaking N4 |
+| 2 | High | cross-flow (F1, F10) | specs/SPEC.md:63-64 (F1); R48 vs F10, R12 | "A running ... fix ... stopped and any per-book payment for it refunded": the only payment is the book's; an issued refund cannot be stopped | A delivered ₹20 book is refunded because a fix was running at deletion; F1 and F10 writers build opposite rules |
+| 3 | Medium | F2, F4, F5 | (see card) | The paid book "keeps the preview" with no precedence over F4 regenerating a failing part or F5 fitting N to N+2; nothing for a preview whose order is changed before paying; no failure path for the preview | F4 must regenerate a repeated chapter 1, breaking R45, or a fixable book is refunded |
+| 4 | Medium | F7, F10 | (see card) | A rewrite of a chapter's tips, worksheet or QnA opens a window that F10's steps, R41 and the glossary call "a chapter" but F10's trigger calls "a part" | A worksheet rewrite lets the whole chapter be regenerated free, or not |
+| 5 | Medium | F7 | (see card) | A chapter rewrite says nothing of the chapter's MCQs and "how much did you learn" checklist | Questions about text that is gone ship |
+| 6 | Low | F2 | (see card) | The checklist is "not in picture books" but F2 offers it on every order | The form accepts it and the book lacks it, or the picture template gets one |
+| 7 | Low | F3, F4 | (see card) | "The attempt fails and counts as one of the 3 retries" can read as 3 attempts in all; F3 says up to 3 more (4) | F3 and F4 writers allow 4 and 3 |
+| 8 | Low | F3, F7, F10 | (see card) | R44 (returned allowance credits never expire) is stated only in F9 | F3 returns allowance credits into the resetting allowance |
+| 9 | Low | F1 | (see card) | Nothing for a renewal debit already announced (C7) when the account is deleted | A debit goes through after deletion with no refund path |
+| 10 | Low | F10 | (see card) | R50's "window still open" does not say at the request or at the final failure | A window closes during a running fix; refund undecided |
+| 11 | Low | F4 | (see card) | The at-level rule writes chapters until 5 score 4+, with no stop and no record of the failure rate | A 75% judge failure rate for a level and language is never reported |
+
+Notes: AC1-AC10 hold as written; findings 1 and 2 are defects in what AC5 put in. The author's R43 rule has one real answer; F1's credit loss did not. 271 and 65 lines, INDEX, no TBD. Not checked: the interview; a diff.
+```
 - Round 2: pending
 
 ## Handoff log
