@@ -154,3 +154,16 @@ All owner 2026-12-22, asked by this card; SPEC.md F11 and TRACEABILITY.md (R23 o
 14. (delegated) A book keeps the disclaimer wording in force when it was ordered, in every later version (rewrite, edit, fix); a wording change reaches only books ordered after it (AC29, AC31). Weighed: against every new version taking the current wording. Recommended order-date wording: it is what SPEC F11 Success says ("applies to orders placed after it"), and a longer wording could push a user's own edit outside N to N+2 pages, which F7/R28 would then refuse. owner-delegated 2026-12-22.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 1 FAIL (4 High). Fixed all four; 12-14 above decided by the owner's delegation of 2026-12-22 (relayed by the coordinating session); Mediums and Low filed as .m1-.m6.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 2). round-1 Highs 1-4 fixed: no double refund, order-date disclaimer wording, history removed, price > 0 delegated
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| rewrite-credits-twice | `p2-12-feature-11-admin.f1-rewrite-credits-twice` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
