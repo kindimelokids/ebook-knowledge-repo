@@ -26,11 +26,12 @@ review_lines: 1
 2. [Reproduction](#reproduction)
 3. [Acceptance criteria](#acceptance-criteria)
 4. [What changed, per criterion](#what-changed-per-criterion)
-5. [Files to load](#files-to-load)
-6. [Out of scope](#out-of-scope)
-7. [Pre-flight](#pre-flight)
-8. [Review](#review)
-9. [Handoff log](#handoff-log)
+5. [Fixes before round 2](#fixes-before-round-2)
+6. [Files to load](#files-to-load)
+7. [Out of scope](#out-of-scope)
+8. [Pre-flight](#pre-flight)
+9. [Review](#review)
+10. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -70,7 +71,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## What changed, per criterion
 
-File: `specs/features/feature-04-validator.md` (246 lines).
+File: `specs/features/feature-04-validator.md` (247 lines after the round-1 fixes).
 
 | AC | Change | Checked by |
 |---|---|---|
@@ -81,6 +82,15 @@ File: `specs/features/feature-04-validator.md` (246 lines).
 For `p2-15` and the other feature files (not edited here):
 - feature-02 (preview, `p2-03`): the paid book's previewed parts must pass every free check, and their preview AI-judge results stand (A8, D3).
 - feature-12 (`p2-13`, owner answer 2): a user's edit with characters the book's language cannot show cannot be saved. That narrows R28, and feature-04's AC4 still says only the page count blocks a save; p2-15 should carry feature-12's answer into AC4's wording or SPEC F7.
+
+## Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) — A9 was a product choice for AC14, filed as an assumption, reversing part of D1 | Yes: AC4 lets a user save with an AC14 warning (R28), and A9 then failed every later rewrite on that page | A9 withdrawn. Delegated choice D4: the page count (AC13) and a character that cannot be shown (AC15) on any page decide a rewrite's or one-chapter fix's result; an AC14 difference on a page not rewritten is a warning, as D1. AC2's wording and the traces of AC2 and AC3 changed | Feature file AC2, §Assumptions A9, §Open questions D4 |
+| 2 (High) — D1's answer row still said every failure on a part not rewritten is a warning, against AC2; p2-15's record named only D3 | Yes: D1 row unlimited, AC2 limited | D1's row now says it is narrowed by D4; the handoff log below lists D4 (delegated) and D1's narrowing for p2-15 | Feature file D1 row; handoff log |
+
+Findings 3 and 4 (Medium) are filed as `p2-05-feature-04-validator.f1-preview-free-checks.m1-feature-12-regeneration` and `.m2-ac2-fail-at-once` in `board/todo/`.
 
 ## Files to load
 
@@ -131,3 +141,15 @@ INDEX, no TBD, no implementation, error paths AC20-AC22, every AC traced). Findi
   was needed. **Owner answers for p2-15:** none new; D3 (delegated) is narrowed to the AI judge.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1: AC7/AC1 run every free check on previewed pages (A8); AC2: AC2 class fix (A9); AC3: parent text shows the skip
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to in-progress/. round 1 FAIL: fixing findings 1-2
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 1 FAIL (2 High), fixed. The earlier line's "none new" is
+  superseded. **Owner answers for p2-15 — (delegated)**, for the owner's review at the Phase 2 sign-off:
+  8. (delegated) D4 — in a rewrite with AI or a one-chapter fix, the page count and a character that cannot be shown,
+     on any page, decide the result; an AC14 difference from the template on a page not rewritten is a warning.
+     Weighed: (a) AC13 and AC15 decide, AC14 a warning, recommended; (b) all three decide; (c) all three are
+     warnings. Why (a): a user's edit cannot leave a wrong page count (it cannot be saved, AC4) or, under
+     feature-12's owner answer 2, an unshowable character, so a failure there is the new files' fault and F12 and
+     N3 hold for every version; a user's edit can be saved with an AC14 warning (R28), and (b) would then fail
+     every later rewrite and fix of that book; (c) would deliver broken characters, against F12. Touches F7,
+     F10, N5. (feature-04 AC2, AC3)
+  D1 (delegated) is narrowed by D4; D3 (delegated) is narrowed to the AI judge (A8). p2-15 should carry both
+  narrowings with D1 and D3.

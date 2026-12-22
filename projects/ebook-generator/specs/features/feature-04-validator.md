@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D3), 2026-12-22
+7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D4), 2026-12-22
 8. [Traceability](#traceability)
 
 ## User story
@@ -40,9 +40,9 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
 - **AC2** — Given a "rewrite with AI" of one part, when the rewritten version is made, then the free checks run on
   the whole version and the AI judge runs on the rewritten part, judging its repetition against the rest of the
   book; only the rewritten part may be regenerated. A check that fails only on a part that was not rewritten
-  does not fail the attempt: it is shown to the user as a warning, as after their own edit (AC4). The page count,
-  every failure in the rewritten part, and every page or file check (AC13 to AC15) on any page decide the result,
-  as in AC18 to AC20 (D1, A9).
+  does not fail the attempt: it is shown to the user as a warning, as after their own edit (AC4). The page count
+  (AC13), every failure in the rewritten part, and a character that cannot be shown (AC15) on any page decide the
+  result, as in AC18 to AC20; an AC14 difference on a page not rewritten is a warning (D1, D4).
 - **AC3** — Given a fix (F10), when the fixed version is made, then it is validated as in AC1 when the whole book
   was fixed, and as in AC2, the fixed chapter in the place of the rewritten part, when one chapter was fixed.
 - **AC4** — Given a user's own edit, when the user saves it, then only the free checks run: no AI judge and no
@@ -156,7 +156,7 @@ Points with one real answer, stated by this file's author; not owner answers.
 | A6 | A disclaimer page stays in every later version (AC27) | SPEC roles: a user cannot remove a disclaimer page |
 | A7 | Extras are judged with their chapter (AC16) | N6 scores "each chapter" |
 | A8 | Every free check runs on the previewed parts of the paid version, and a failure on them fails the attempt (AC7): the only reading that keeps the owner's Q2 (never regenerated), SPEC's glossary (free checks run on every version), N5 (0 pages differ) and F12 (no broken characters) together | Q2; SPEC glossary "Free checks", N5, F12; `p2-05-…f1` |
-| A9 | A page or file check (AC13 to AC15) failing on a page not rewritten fails a rewrite's or one-chapter fix's attempt, not a warning (AC2): N3, N5 and F12 hold for 100% of versions, and the user's own edit cannot leave such a page (AC4's page count; feature-12's characters) | SPEC N3, N5, F12; `p2-05-…f1` AC2 |
+| A9 | Withdrawn in `p2-05-…f1` round 1 (finding 1): it was a choice, now D4 | — |
 
 ## States and edge cases
 
@@ -206,17 +206,18 @@ for the owner's review at the Phase 2 sign-off.
 
 | # | Question | Blocks | Decided | Answer |
 |---|---|---|---|---|
-| D1 | In a rewrite or a one-chapter fix, what does a failing part that was not rewritten do? | AC2, AC3 | owner-delegated 2026-12-22: recommended option | It is a warning, as after the user's own edit; it does not fail the attempt |
+| D1 | In a rewrite or a one-chapter fix, what does a failing part that was not rewritten do? | AC2, AC3 | owner-delegated 2026-12-22: recommended option | It is a warning, as after the user's own edit; it does not fail the attempt. Narrowed by D4: the page count and a character that cannot be shown, on any page, still decide the result |
 | D2 | Which disclaimer wording does a later version of an older book carry? | AC12 | owner-delegated 2026-12-22: recommended option | The wording in force when the book was ordered; an admin's change applies only to books ordered after it |
 | D3 | Are previewed parts judged again in the paid book? | AC1, AC7 | owner-delegated 2026-12-22: recommended option | No: the AI judge's preview results stand; book-wide checks are met in other parts, or the attempt fails. Scope narrowed to the AI judge by `p2-05-…f1` (A8) |
+| D4 | In a rewrite or a one-chapter fix, does a page or file check (AC13 to AC15) failing on a page not rewritten decide the result? | AC2, AC3 | owner-delegated 2026-12-22: recommended option | The page count (AC13) and a character that cannot be shown (AC15) decide it, on any page; an AC14 difference from the template on a page not rewritten is a warning, as D1 |
 
 ## Traceability
 
 | AC | Source |
 |---|---|
 | AC1 | SPEC F3 step 3, F4 trigger, glossary "Free checks"; R10; KICKOFF §3 Content validator; owner-delegated 2026-12-22 (D3) |
-| AC2 | SPEC F4 trigger, F7, N3, N5, F12; R28, R47; A4, A9; owner-delegated 2026-12-22 (D1) |
-| AC3 | SPEC F10 steps; R12, R41; owner-delegated 2026-12-22 (D1) |
+| AC2 | SPEC F4 trigger, F7, N3, N5, F12; R28, R47; A4; owner-delegated 2026-12-22 (D1, D4) |
+| AC3 | SPEC F10 steps; R12, R41; owner-delegated 2026-12-22 (D1, D4) |
 | AC4 | SPEC F4 trigger, F7; R28 |
 | AC5 | SPEC F7, glossary "Check with AI"; R29 |
 | AC6 | owner 2026-12-22 (Q2); R15, R35, R45 |
