@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks
 title: "Fix surviving finding — preview-free-checks: free checks on previewed pages of the paid book"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-05-feature-04-validator]
 repo: knowledge-repo
@@ -130,3 +130,4 @@ INDEX, no TBD, no implementation, error paths AC20-AC22, every AC traced). Findi
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: fixed (AC7, AC1, AC2; assumptions A8, A9). No owner or delegated choice
   was needed. **Owner answers for p2-15:** none new; D3 (delegated) is narrowed to the AI judge.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1: AC7/AC1 run every free check on previewed pages (A8); AC2: AC2 class fix (A9); AC3: parent text shows the skip
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to in-progress/. round 1 FAIL: fixing findings 1-2
