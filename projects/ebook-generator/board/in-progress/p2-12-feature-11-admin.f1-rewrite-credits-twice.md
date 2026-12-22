@@ -77,6 +77,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC2 | AC33 states the class: one thing paid for (an order, a rewrite, a check) is paid back at most once across F3, F7 (R38), F10 (R12, R41, R50) and the admin's AC22-AC24, in any order; the first return stands, a later automatic one returns nothing, a later admin one is refused (AC25). Walked every pair: order refund then admin refund (AC25 refuses); admin refund then F10 fix (windows closed, feature-10 O7/O11) or admin fix (returns nothing); F7 or F10 credit return then admin return (AC25 refuses); admin return then F10 fix (window closed, Q15) or admin fix (returns nothing); book refund vs rewrite credits (never cross, feature-10 O8, AC23); AC24 credits refund (treated as AC23). One delegated choice (Q15); Q13 revised to the owner's feature-10 answers | Read AC22-AC26, AC32, AC33; feature-10 AC20-AC30 and O7, O8, O11, O12 on master |
 | AC3 | AC32 and AC33 are Given/when/then error paths; the parent's round-2 file had neither, and its AC25/AC26 named only a refunded book, so the 10-credit outcome satisfied it | `git show e147b4e:projects/ebook-generator/specs/features/feature-11-admin.md \| grep -c 'AC32\|AC33'` gives 0 |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High: an admin return or refund during a fix already running, then that fix failing, pays twice under feature-10 AC26 / AC9+AC20 and SPEC F10, while AC33 said the later return gives nothing | Yes: AC25 refused only after a return; nothing stopped the admin mid-run, and AC33 contradicted SPEC F10 for that order | New AC34: the admin cannot refund or return while a run that may pay the same thing back (an order, a rewrite or check, a fix, the admin's own fix included) is still going; refused with the reason, and possible once the run ends. AC33 no longer says an automatic return "returns nothing"; it points to AC34, so F3, F7 and F10 keep their own returns unchanged. AC34 walks the reviewer's 09:00 / 09:05 / 11:00 scenario to 5 credits in all. Delegated choice Q16 | Read AC33, AC34 against feature-10 AC9, AC20, AC26 and SPEC F10: F10 still returns at its failure, and the admin's return is refused first |
+
+Findings 2 (Medium) and 3 (Low) are filed as cards `p2-12-feature-11-admin.f1-rewrite-credits-twice.m1-…` and `.m2-…`.
+
 ## Files to load
 
 | Path | Why |
@@ -132,6 +140,13 @@ Could not run git, so the AC3 claim (AC32/AC33 absent at e147b4e) is unverified;
     Recommended (a): one rule for every return of a rewrite's credits, and the user gets a clear refusal instead of a
     fix that can never pay anything. owner-delegated 2026-12-22.
 
+16. (delegated) The admin may not refund a book or return a rewrite's or check's credits while a run that may pay the
+    same thing back is still going (an order, a rewrite or check with AI, a fix, the admin's own fix included); it
+    is refused with the reason and may be done once the run ends (AC34). Weighed: (a) refuse until the run ends;
+    (b) let the admin's return stand and have the run's later failure return nothing. Recommended (a): it leaves
+    SPEC F10 and feature-10 AC9, AC20, AC26 exactly as they are, and the wait is at most 24 hours (N4).
+    owner-delegated 2026-12-22.
+
 ### Notes for p2-15 (other feature files and SPEC)
 
 - **Conflict between two owner answers.** `p2-12` Q2 (owner 2026-12-22): an admin-triggered fix after the book's
@@ -146,3 +161,6 @@ Could not run git, so the AC3 claim (AC32/AC33 absent at e147b4e) is unverified;
   with nothing returned, as ended (also card `.m7-n4-refunded-fix`).
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to review/ (round 1). AC1: AC32 gives 5 credits back; AC2: AC33 at-most-once across F3/F7/F10/admin; AC3: AC32/AC33 absent at e147b4e
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to in-progress/. round 1 FAIL: 1 High to fix
+- With Q16 (AC34) nothing in feature-10 or SPEC F10 changes for a fix running when the admin acts: F10 pays at
+  its own failure, and the admin's refund or return is refused until then.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 1 FAIL (1 High); fixed by AC34 (Q16, delegated); Medium and Low filed.

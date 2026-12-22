@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all answered by the owner on 2026-12-22, four by delegation
+7. [Open questions](#open-questions) — all answered by the owner on 2026-12-22, five by delegation
 8. [Traceability](#traceability)
 
 ## User story
@@ -136,9 +136,18 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
 - **AC33** — Error path: Given one thing paid for — a book's order, a rewrite with AI or a check with AI — and more
   than one path that could give its credits or payment back (F3's failed order; F7's failed rewrite or check, R38;
   F10's failed fix, R12, R41, R50; the admin's AC22, AC23, AC24), when those paths happen in any order, then the
-  thing is paid back at most once: the first return stands, a later automatic one returns nothing for it, and a
-  later admin one is refused (AC25). A book's refund never returns its rewrites' credits, nor a rewrite's return the
-  book's price (feature-10 O8, owner 2026-12-22; AC23).
+  thing is paid back at most once: the first return stands, a later admin refund or return is refused (AC25), a
+  fix the admin triggers afterwards returns nothing for it (AC25, AC32), and the admin cannot pay back while a run
+  that may itself pay it back is still going (AC34), so F3's, F7's and F10's own returns are never undercut. A
+  book's refund never returns its rewrites' credits, nor a rewrite's return the book's price (feature-10 O8, owner
+  2026-12-22; AC23).
+- **AC34** — Error path: Given a run not yet ended that may itself pay a thing back — an order (F3), a rewrite or
+  check with AI (F7), or a fix covering the book or the rewrite (F10, including one the admin triggered) — when the
+  admin tries to refund that book (AC23, AC24) or return that rewrite's or check's credits (AC22), then it is
+  refused with the reason that the run may pay it back itself, and nothing changes; once the run has ended, the
+  admin may act on what it did not pay back. So, with chapter 3 rewritten on day 10 for 5 credits and a fix of it
+  asked for on day 12 at 09:00, the admin's return at 09:05 is refused, and when the fix fails at 11:00, F10 returns
+  the 5 credits (feature-10 AC26): 5 in all (owner-delegated 2026-12-22: recommended option).
 
 ### Disclaimer wording (step 4; R13, N7)
 
@@ -220,6 +229,7 @@ of grants, returns, refunds and fixes.
 | 12 | May a price be zero? | AC7 | delegated | No: every price > 0 (owner-delegated 2026-12-22) |
 | 13 | Can a refunded book be paid back again by a failed fix? | AC25, AC26 | delegated | No: the admin may still fix it, but nothing returns twice; the user's own fix requests are refused, per feature-10 O7, O11 (owner-delegated 2026-12-22) |
 | 15 | Does the admin returning a rewrite's credits close its fix window? | AC22, AC32 | delegated | Yes, as feature-10 O12 does for a failed fix's return (owner-delegated 2026-12-22) |
+| 16 | May the admin pay back while a run that may pay it back itself is still going? | AC34 | delegated | No: refused until the run ends (owner-delegated 2026-12-22) |
 | 14 | Does a wording change reach later versions of older books? | AC29, AC31 | delegated | No: a book keeps the wording of its order date (owner-delegated 2026-12-22) |
 
 ## Traceability
@@ -249,4 +259,5 @@ of grants, returns, refunds and fixes.
 | AC27 | SPEC §Users and roles (Admin cannot) |
 | AC32 | Round 2 finding 1 of `p2-12`; AC22, AC25, AC26; R41, R50; feature-10 O12; owner-delegated 2026-12-22 (Q15) |
 | AC33 | SPEC F3, F7, F10, F11 step 3; R12, R32, R38, R40, R41, R50; feature-10 O8; owner 2026-12-22 (Q1) |
+| AC34 | SPEC F3, F7, F10 Failure modes; R32, R38, R39, R41, R50; feature-10 AC9, AC20, AC26, O2; round 1 finding 1 of `.f1`; owner-delegated 2026-12-22 (Q16) |
 | AC28–AC31 | SPEC F11 step 4, Success, C6; R13, R24, N7; C2; owner 2026-12-22 (Q5); owner-delegated 2026-12-22 (Q14); A6 |
