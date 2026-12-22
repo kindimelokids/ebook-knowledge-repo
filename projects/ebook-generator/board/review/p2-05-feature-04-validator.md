@@ -181,3 +181,16 @@ TRACEABILITY.md and specs/INDEX.md are untouched.
      them again with no way to act would only fail paid books on a judge's run-to-run variance; (b) breaks R45's
      "the paid book keeps them as previewed". Touches F2, R45. (AC1, AC7)
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 2). round-1 findings 1-3 fixed (AC2, AC3, AC7, AC12; D1-D3 delegated); m1-m4 filed
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| preview-free-checks | `p2-05-feature-04-validator.f1-preview-free-checks` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
