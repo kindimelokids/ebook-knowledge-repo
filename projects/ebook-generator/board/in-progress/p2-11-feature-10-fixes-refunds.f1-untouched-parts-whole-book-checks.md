@@ -3,7 +3,7 @@ id: p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks
 title: "Fix surviving finding — a fix's whole-book checks against parts it may not touch"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-11-feature-10-fixes-refunds]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-11-feature-10-fixes-refunds
 depth: 1
 source: review of p2-11-feature-10-fixes-refunds round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-0f3aead8
+claimed_at: 2026-12-22T11:08:35+0530
+branch: 
 ---
 
 # p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks — fix surviving finding: untouched-parts-whole-book-checks
@@ -93,3 +93,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: created by split.sh from p2-11-feature-10-fixes-refunds round 2 (depth 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: claimed.
