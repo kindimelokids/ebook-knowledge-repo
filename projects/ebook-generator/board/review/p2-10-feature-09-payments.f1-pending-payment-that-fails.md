@@ -112,7 +112,21 @@ Not verified: the git diff against e038e83, because no shell was available. I wo
 |---|---|---|---|
 | 1 High | Yes: a card payment cancelled or declined on the pay screen after the pending UPI payment was confirmed fell under AC20 alone ("no order is accepted", "try again") | AC20 now has two cases: a purchase with no confirmed payment (as before, "try again"), and any payment that ends unconfirmed (fails, is declined, or is cancelled, on the pay screen or after pending) for a purchase already paid: the purchase stands, the payment takes nothing, the user is told it is already paid, no offer to pay again (Q14, widened to these cases). AC21 now sends every pending failure to AC20. States table: a row "extra payment ended". Q14's question and AC20's trace widened to match | Replayed the reviewer's case (UPI pending, card started, UPI confirmed, card cancelled / declined) and the card finding's case through AC20–AC22: one outcome each, the order stands |
 
-- Round 2: pending — fresh
+- Round 2: 2026-12-22, a fresh independent `reviewer-spec` agent, on a pinned copy at f96b56f
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/specs/features/feature-09-payments.md:189 (with :188) | The States table's "error (fatal)" row still says "every failed payment may be tried again". The new "extra payment ended" row (:188) and AC20's second case say there is no offer to pay again. | A designer who builds the error states from the table puts "try again" on every failed payment, including an extra payment for a purchase that is already paid. That invites the user to pay a third time. AC20 itself is clear, so a reader who checks the AC sees which rule wins. |
+| 2 | Low | projects/ebook-generator/specs/features/feature-09-payments.md:173 | Assumption A7 ("a failed or cancelled payment keeps the order or purchase for another try") is unchanged. It now matches only AC20's first case. | A reader who follows A7 to AC20 finds a second case where no other try is offered. The wording drifts, but the outcome is the same. |
+
+Notes: Both findings are fixed. The parent's round-2 finding 1 is fixed: a pending UPI payment that fails after the card payment was confirmed goes from AC21 (:130-132) to AC20's second case (:119-124), so the order stands and the user gets no "try again". Round 1's finding 1 is fixed: a card payment cancelled or declined on the pay screen after the UPI payment is confirmed falls only under AC20's second case. Under the usual reading that a Given holds just before the When, the first case does not apply.
+Card AC1–AC3 hold. Q14 is recorded as owner-delegated and listed on the card for p2-15. The class of outcomes is covered: a payment that is confirmed (AC22), ends without being confirmed (AC20), or stays pending (AC21); AC5, AC7 and AC10 now apply to the first payment confirmed. The new text has no TBD and does not conflict with SPEC F9's failure modes or KICKOFF.
+Not raised because other cards cover them: .m9 (paused-plan retry overlap), .f2 (second mandate), and a pending payment that never resolves (an earlier m-card).
+Not verified: I had no shell, so I did not run the git diff against e038e83 or confirm that SPEC.md and TRACEABILITY.md are unedited. TRACEABILITY.md has no feature-09 entries.
+```
 
 ## Handoff log
 
@@ -131,3 +145,4 @@ Not verified: the git diff against e038e83, because no shell was available. I wo
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 FAIL (1 High); fixed (AC20 widened, Q14 covers cancel and decline too); released to review for round 2.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 2). round-1 High fixed: AC20 two cases, AC21 to AC20, states row, Q14 widened
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 PASS; its Medium and Low filed as `p2-10-feature-09-payments.f1-pending-payment-that-fails.m1` and `.m2`.
