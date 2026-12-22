@@ -104,7 +104,22 @@ feature-10 (fixes) should say a whole-book fix may regenerate the previewed part
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-05-feature-04-validator.f1-preview-free-checks`
+- Round 1:
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:203 (Q2 row), :215 (D3 row), :162 (A8) | D5 now limits Q2 and D3 to the version made for the order, but three records still say "in the paid book" or "the paid version" with no limit, and carry no note that D5 narrows them (D1's and D3's rows carry such notes elsewhere). A paid rewrite also produces a paid version. The criteria (AC3, AC7's last sentence) settle the case, so Medium. | p2-15 copies Q2 and D3 into SPEC F2/R45 next to D5; one test-writer working from Q2 or D3 expects a whole-book fix to leave chapter 1 unchanged, another, from AC3 or D5, lets it be regenerated. |
+| 2 | Low | projects/ebook-generator/specs/features/feature-04-validator.md:107-109 (AC19) | AC19's new parenthetical gives limits for an order's version and a rewrite, and leaves out the one-chapter fix, reachable only through AC3's "as in AC2". | A test-writer reading AC19 alone lengthens a chapter that was not fixed in a one-chapter fix outside N to N+2 pages, which AC3 and AC2 forbid. |
+
+Notes: The verbatim finding is gone: AC7 applies only to the version made for the order, in all its attempts; in a rewrite or
+one-chapter fix a previewed part not rewritten falls under AC2/D1/D4 alone. Class pairs checked: AC2/AC3 and AC4 with AC7
+apply to different versions; AC18's exceptions no longer overlap; AC19 aligned; AC20 unchanged. feature-07 AC16-AC22 and
+AC36-AC38 stay consistent. AC3 regression confirmed against the saved parent file (git not runnable from the copy). D5
+labelled delegated with 3 options, apart from Q1-Q4 and A1-A9. Checklist met: 252 lines, INDEX, no TBD, no implementation.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -122,3 +137,4 @@ feature-10 (fixes) should say a whole-book fix may regenerate the previewed part
      warning the user saved past (R28); (c) would stop a free fix (R12) from fixing chapter 1 when that is what the
      user says is wrong. Touches F2, F10, R45. (feature-04 AC3, AC7, AC19)
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1: AC7 order-only, D5 delegated; AC2: class pairs checked, AC19 and AC3 aligned; AC3: parent AC7 unlimited
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 1 PASS (1 Medium, 1 Low filed as `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten.m1-d5-narrows-q2-d3` and `.m2-ac19-one-chapter-fix`).
