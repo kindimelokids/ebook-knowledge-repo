@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f1-pending-payment-that-fails
 title: "Feature 9: a pending payment that fails after another payment applied"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
 claimed_at: 2026-12-22T11:08:20+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-10-feature-09-payments.f1-pending-payment-that-fails — fix surviving finding: pending-payment-that-fails
@@ -106,3 +108,4 @@ No other feature file needs a change: none on `master` speaks of pending or repe
       user nothing; (c) AC20's message as it was (did not go through, try again). Recommended (a): the user saw two
       payments in flight and should learn how the second ended; (c) invites a third payment, (b) leaves a payment
       shown pending in their bank app unexplained.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC21 fail-after-other-applied case (Q14 delegated); AC2: AC5, AC7, AC22 first-confirmed; AC3: old AC21 contradiction shown
