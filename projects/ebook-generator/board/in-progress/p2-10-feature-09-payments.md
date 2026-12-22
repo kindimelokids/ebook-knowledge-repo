@@ -72,7 +72,7 @@ Owner asked 2026-12-22 (12 questions, three calls; one asked again because two o
 
 | AC | Change | Checked by |
 |---|---|---|
-| 1 | `specs/features/feature-09-payments.md` (244 lines, INDEX first) from `factory/templates/feature.md`: AC1–AC27 cover F9's three ways to pay (AC5–AC19), its success state with a receipt (AC5–AC7, AC13, AC25), both failure modes (AC20–AC26), R7, R8, R22, R37, R44 and C7; F9 names no NFR | Read F9 line by line against the Traceability table |
+| 1 | `specs/features/feature-09-payments.md` (258 lines after the round-1 fixes, INDEX first) from `factory/templates/feature.md`: AC1–AC27 cover F9's three ways to pay (AC5–AC19), its success state with a receipt (AC5–AC7, AC13, AC25), both failure modes (AC20–AC26), R7, R8, R22, R37, R44 and C7; F9 names no NFR | Read F9 line by line against the Traceability table |
 | 2 | Every AC is Given / when / then; AC20–AC23 and AC26 are error paths | Read each AC |
 | 3 | Each AC traced to an R-id, C7, a `payments-india` claim (C4.1, C4.3–C4.5 CONFIRMED; C4.2 and C8.1 PARTIAL, cited in their weak form), an owner answer Q1–Q11, or an assumption A1–A10 stated as this file's; no TBD | Traceability table; `grep TBD` |
 | 4 | No provider, library or schema named; SPEC.md, TRACEABILITY.md and specs/INDEX.md untouched; the gaps SPEC leaves are in the handoff log below for `p2-15` | `grep -i` for provider names; `git diff --stat` |
@@ -105,6 +105,21 @@ Notes: Card AC1–AC4; the feature file against SPEC F9 and its touches on F1, F
 Passed: no TBD, no provider named; 244 lines, INDEX first; error paths; C4.2 and C8.1 cited as PARTIAL; Q1–Q11 match the card.
 Not checked: p2-12's admin file for agreement with Q5 and Q7. Findings 3 and 4 both come from applying C7 unevenly.
 ```
+**Fixes before round 2**
+
+Findings 1 and 3 were choices: the owner had delegated open choices on 2026-12-22 (relayed by the coordinating
+session), so the recommended option was taken and recorded as "owner-delegated 2026-12-22" (Q12, Q13).
+Findings 2 and 4 have one real answer each, stated as assumptions A11 and A12.
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: AC22 refunded a confirmed card payment because an earlier one was only pending | AC21: while pending, the user may pay again; the first payment confirmed applies. AC22: only a payment confirmed after another for the same purchase is refunded; the first confirmed never is (delegated Q12) | Replayed the reviewer's UPI-then-card case against AC21, AC22 |
+| 2 High | Yes: "the same thing" read as the same pack product refunded a second pack | AC22 and A11: the same purchase is one order, one pack bought from one pay screen, or one plan month; a new pack purchase is new | Read AC7, AC22, A11 |
+| 3 High | Yes: AC10, AC14, AC18 applied C7 only to methods issued in India, with no source | AC10, AC18: every plan's method is registered with extra authentication; AC14: the app tells every plan user at least 24 hours before each debit, the issuer's notice added for Indian methods; glossary "Mandate"; C4.6 cited in its vendor form (delegated Q13) | Read AC10, AC14, AC18, AC24 against SPEC C7 |
+| 4 High | Yes: a paused plan resumed by paying had no mandate after a withdrawal | AC25 and A12: paying a paused plan registers the method with extra authentication, as at subscription | Replayed the withdrawn-mandate case through AC23, AC25 |
+
+Findings 5 to 12 (Medium, Low) are filed as cards `p2-10-feature-09-payments.m1` to `.m8` in `board/todo/`.
+
 - Round 2: pending
 
 ## Handoff log
@@ -138,3 +153,17 @@ Not checked: p2-12's admin file for agreement with Q5 and Q7. Findings 3 and 4 b
   paused (defined in the feature file).
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: F9 steps, success, both failure modes, R7/R8/R22/R37/R44/C7 in AC1-AC27; AC2: Given/when/then, error paths AC20-AC23, AC26; AC3: traceability table, owner Q1-Q11, assumptions A1-A10, no TBD; AC4: no provider named, SPEC untouched, gaps for p2-15 in handoff log
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing findings 1-4 (High)
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 FAIL (4 High); fixed, released to review for round 2.
+
+  **Owner answers for p2-15, continued** (from the round-1 fixes):
+  12. Q12 (delegated) — While a payment is pending, the user may pay again for the same purchase; the first
+      payment confirmed applies, and any later one for that purchase is refunded in full. Weighed: (a) this;
+      (b) block paying again while one is pending. Recommended (a): a payment stuck as pending would otherwise
+      leave the user unable to buy, and refunding only the later confirmed payment never undoes the one that applied.
+  13. Q13 (delegated) — Every plan, in either currency and with any method, is registered with extra
+      authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to
+      cancel; a method issued in India also gets its issuer's notice (C7). Weighed: (a) this; (b) C7 only for
+      methods issued in India, as a vendor reads RBI (`payments-india` C4.6); (c) registration for every method,
+      but no notice from the app. Recommended (a): SPEC C7 calls every plan a recurring payment under these rules;
+      (a) gives every subscriber the same protection, and the app's own notice is the one a test can observe.
+      For SPEC C7: it should say the app's own 24-hour notice applies to every plan.
