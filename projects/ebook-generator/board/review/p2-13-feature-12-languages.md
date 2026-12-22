@@ -107,7 +107,20 @@ VERDICT: FAIL
 Checked and fine: 236 lines, INDEX first, no TBD, no library/schema/API; F12 trigger, steps, success, failure mode, R4, R5, N5 covered; error paths AC21–AC23; every AC traced; owner citations match the handoff log; C5.2, C5.4 CONFIRMED, C7.2 PARTIAL used only via N5. Not checked: git diff (no shell).
 ```
 
-- Round 2: pending
+- Round 2: 2026-12-22, fresh independent `reviewer-spec` agent on pinned copy 0bf3215
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | feature-12-languages.md:138-140 | AC24 still warns on any whole English sentence a user types; AC22a exempts set-apart English only for generated or AI-rewritten versions, yet the trace says it is the same free check on every version | A user adds a set-apart Python block to a Tamil "Python for beginners" book: AC24 expects a warning, AC22a's rule does not count it; two test-writers assert opposite things |
+| 2 | Medium | feature-12-languages.md:129-134 | "Set apart ... as a quotation" does not say whether an English sentence in quotation marks inside the running text counts as set apart | Hindi lesson line `कहिए: "How are you?"`: running text fails AC22 and refunds after retries; set apart passes; both readings allowed |
+| 3 | Medium | feature-12-languages.md:97-102, 129-134 | AC17 gives left-to-right order only to numbers and English terms inside an Urdu line, nothing for a set-apart English or code block on a mirrored page | `print("hi")` in a right-to-left block shows with punctuation moved, breaking AC22a's "exactly as written" |
+| 4 | Low | feature-12-languages.md:246 | AC22a's trace cites "F2 (a topic not refused before payment is not refused after it, R16)", but neither F2 nor R16 states that rule | p2-15 copying the trace credits R16 with a rule it does not contain |
+
+Notes: Round 1 finding 1 (High) fixed: AC26a gates launch on all 27 topic-language wordings approved, AC26 keeps the last approved; recorded as delegated item 12. Finding 2 (High) fixed: AC22a and AC15 let set-apart code, quotations and taught English pass; running-text English still fails; recorded as delegated item 11; new findings 1-3 come from this fix, none blocks the fixed scenario. Card AC1-AC4 met; every AC traced, no TBD; C5.2, C5.4 CONFIRMED, C7.2 PARTIAL used only via N5; no library, schema or API; 254 lines, INDEX first; no unrecorded contradiction with KICKOFF or SPEC; round-1 m4-m9 stay Medium. Not verified: git diff (no shell).
+```
 
 ## Handoff log
 
@@ -152,3 +165,4 @@ Checked and fine: 236 lines, INDEX first, no TBD, no library/schema/API; F12 tri
       that language until approved. Recommended because SPEC already has the wording approved before launch, the
       topics are fixed at three, and (b) breaks the book-language rule while (c) refuses paying users.
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to review/ (round 2). round 1 High findings 1-2 fixed: AC26a, AC22a, AC15
+- 2026-12-22 s-Prashants-MacBook-Pro-80319b02: round 2 PASS. Its Medium and Low findings 1-4 are filed as `p2-13-feature-12-languages.m10-edit-set-apart-english`, `.m11-inline-quotation`, `.m12-urdu-code-direction`, `.m13-ac22a-trace`.
