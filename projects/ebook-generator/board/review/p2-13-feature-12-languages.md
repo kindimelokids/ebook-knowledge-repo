@@ -3,7 +3,7 @@ id: p2-13-feature-12-languages
 title: "Feature file 12: Use the app and its books in nine languages"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-80319b02
 claimed_at: 2026-12-22T10:39:19+0530
 branch: 
 created: 2026-12-22
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -151,3 +151,4 @@ Checked and fine: 236 lines, INDEX first, no TBD, no library/schema/API; F12 tri
       launch; (b) use the English wording in a language with none approved; (c) refuse ticked or flagged orders in
       that language until approved. Recommended because SPEC already has the wording approved before launch, the
       topics are fixed at three, and (b) breaks the book-language rule while (c) refuses paying users.
+- 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to review/ (round 2). round 1 High findings 1-2 fixed: AC26a, AC22a, AC15
