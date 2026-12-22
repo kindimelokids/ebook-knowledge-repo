@@ -1,13 +1,13 @@
 ---
 id: p2-10-feature-09-payments.f1-pending-payment-that-fails
-title: Fix surviving finding — pending-payment-that-fails
+title: "Feature 9: a pending payment that fails after another payment applied"
 phase: 2
 agent: spec-writer
 status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p2-10-feature-09-payments
 depth: 1
 source: review of p2-10-feature-09-payments round 2, 2026-12-22
@@ -34,23 +34,27 @@ branch:
 Paste the reviewer's row and its concrete failure from `p2-10-feature-09-payments`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | projects/ebook-generator/specs/features/feature-09-payments.md:120-125 (with :116-119) | New defect from the round-1 fix for finding 1. AC21 now lets the user pay again while a payment is pending. It still says, with no exception, that when the pending payment "finally fails, AC20 applies and the user is told the same way". AC20's outcome is "no order is accepted and no credits or allowance are added", plus a message that the payment "did not go through" and an invitation to try again. AC21:124-125 and AC22 say the first payment confirmed applies. When that payment is the other one, these criteria contradict each other. | A UPI payment for an order is pending. The user pays by card; the card payment is confirmed, the order is accepted and generation starts. The UPI payment then fails. Read literally, AC21 → AC20 says no order is accepted, and emails the user that the payment failed and they may try again. A test written from AC20 contradicts AC21/AC22. A user who follows the message pays a third time and is refunded under AC22, after waiting the bank's refund time. |
 
 ## Reproduction
 
-```sh
-<the exact command or steps that show the defect>
+```text
+1. Read specs/features/feature-09-payments.md AC21 (lines 120-125) and AC20 (lines 116-119).
+2. Case: a payment for an order is pending; the user pays again by another method; that payment is
+   confirmed first, so the order is accepted (AC21, AC22).
+3. The pending payment then fails: apply AC21's "When it finally fails, AC20 applies".
 ```
 
-Observed 2026-12-22: <what happens>
+Observed 2026-12-22: AC20 then says no order is accepted and tells the user the payment did not go through and to try again, while AC21 and AC22 have already accepted the order on the other payment.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
+      is gone: the outcome of a pending payment that fails after another payment for the same purchase applied is stated once, without contradicting AC20, AC21 or AC22: what the user is told (if anything), and that the accepted order or added credits stand. Any choice with more than one real answer is asked of the owner
+      (`spec-interview`) or, while the owner's delegation stands, recorded as "owner-delegated <date>", and
+      listed on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+- [ ] AC2 — The **class** is addressed, not only this instance: every criterion that names a payment's outcome (AC5, AC7, AC10, AC13, AC20–AC26) is read for the case where another payment for the same purchase already applied, and what was found is stated.
+- [ ] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and the case read against the old AC21 wording gives the contradiction.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,7 +63,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/agents/spec-writer.md` | role |
+| `projects/ebook-generator/specs/features/feature-09-payments.md` | the defect |
+| `projects/ebook-generator/specs/SPEC.md` (F9, C7, F1 for R48) | what it must agree with |
+| `projects/ebook-generator/research/payments-india.md` C4.1–C4.6, with `verification-payments-india.md` | the mandate rules |
 | `projects/ebook-generator/board/done/p2-10-feature-09-payments.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +75,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
