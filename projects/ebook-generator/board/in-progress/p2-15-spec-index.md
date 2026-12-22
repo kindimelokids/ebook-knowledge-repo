@@ -31,11 +31,19 @@ feature cards never edit the same file.
 
 ## Acceptance criteria
 
-- [ ] AC1 — SPEC.md's feature index marks each passed feature file written, with its link.
-- [ ] AC2 — Every owner answer recorded on a feature card is in `specs/TRACEABILITY.md`, and any flow, NFR or
+- [x] AC1 — SPEC.md's feature index marks each passed feature file written, with its link.
+- [x] AC2 — Every owner answer recorded on a feature card is in `specs/TRACEABILITY.md`, and any flow, NFR or
       constraint it changes says so.
-- [ ] AC3 — `specs/INDEX.md` lists SPEC.md, TRACEABILITY.md and every feature file with its line count; `cleanup.sh` reports no
+- [x] AC3 — `specs/INDEX.md` lists SPEC.md, TRACEABILITY.md and every feature file with its line count; `cleanup.sh` reports no
       drift.
+
+### What changed, per criterion
+
+| Criterion | Change | Verified by |
+|---|---|---|
+| AC1 | SPEC.md's feature index: all twelve rows "written, reviewed", each a link to its file | `grep -c "written, reviewed" specs/SPEC.md` = 12 |
+| AC2 | All 177 answers from the 24 feature and fix cards (134 the owner's own, 43 delegated) are in `specs/ANSWERS-F01-F06.md` and `ANSWERS-F07-F12.md`, one row each with the SPEC.md items it changes. TRACEABILITY.md gains a section that links both, per feature file, with counts: the answers live in files it links because TRACEABILITY.md plus 177 rows would pass 300 lines (the same move `p2-16` made for the R table). Each flow F1–F12 has a "Changed by" line, and the NFR and constraint tables a "Changed by" line, built by script from the ANSWERS "Changes" columns. `specs/SIGN-OFF.md` lists the delegated answers (§1), the conflicts between answers (§2, X1–X8, each with options and a recommendation) and the SPEC.md and feature-file edits that follow (§3), made by the new card `p2-20-spec-reconcile` after the sign-off | Each card's "Owner answers for p2-15" read against the ANSWERS rows; ids checked against each feature file's Open questions table; the per-feature counts in TRACEABILITY.md computed from the ANSWERS tables |
+| AC3 | `specs/INDEX.md` lists SPEC.md, SIGN-OFF.md, TRACEABILITY.md, both ANSWERS files and the twelve feature files, each with its line count | `cleanup.sh`: "INDEX.md drift: none", findings 0 |
 
 ## Files to load
 
@@ -51,7 +59,7 @@ feature cards never edit the same file.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-23, 2 items fixed (feature-03 Q9's row misread when the order ends; two card names in SIGN-OFF.md were short forms). No TBD in specs/; no implementation named; SPEC.md 292 lines.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -66,3 +74,8 @@ feature cards never edit the same file.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-14` (round 1 finding 13 of `p2-01`).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed after all twelve feature cards and their fix cards closed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: ANSWERS-F01-F06.md, ANSWERS-F07-F12.md and SIGN-OFF.md written; SPEC.md
+  feature index, "Changed by" lines, TRACEABILITY.md section and specs/INDEX.md updated; `p2-20-spec-reconcile`
+  filed. No behaviour in SPEC.md or any criterion changed (Out of scope); those edits are SIGN-OFF.md §3, for `p2-20`.
+  The cards' notes for p2-15 (cross-file needs) are all in SIGN-OFF.md §2 or §3.

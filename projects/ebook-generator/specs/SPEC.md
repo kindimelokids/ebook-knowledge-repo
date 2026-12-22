@@ -1,8 +1,8 @@
 # SPEC — AI ebook generator
 
 > The single source of truth for what v1 is. Behaviour only; no implementation.
-> Status: draft (`p2-01-spec`, `p2-14` to `p2-19`); sign-off by the owner is the Phase 2 gate
-> Last updated: 2026-12-22 by s-Prashants-MacBook-Pro-fad310b9
+> Status: draft (`p2-01-spec`, `p2-14` to `p2-19`, `p2-15`); sign-off by the owner is the Phase 2 gate ([SIGN-OFF.md](SIGN-OFF.md))
+> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
 1. [Scope](#scope) — what v1 is and is not; read first
@@ -13,7 +13,7 @@
 6. [Constraints and decisions](#constraints-and-decisions)
 7. [Left to Phase 4](#left-to-phase-4) — decided later, on purpose, with what they rest on
 8. [Glossary](#glossary)
-9. [Traceability](#traceability) — requirement → source, in `TRACEABILITY.md`
+9. [Traceability](#traceability) — requirement → source, in `TRACEABILITY.md`; the feature files' owner answers
 
 ## Scope
 
@@ -49,7 +49,10 @@
 
 ## Core flows
 
-Priority-ordered. Each flow names its feature file, which holds its acceptance criteria.
+Priority-ordered. Each flow names its feature file, which holds its acceptance criteria. "Changed by" lists the
+feature-file answers that add to or narrow the flow, as "<feature file> <id>" from [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and
+[ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) (#n: files 11 and 12 number their answers). Where a flow's text and an answer differ, the
+answer holds, except the conflicts in [SIGN-OFF.md](SIGN-OFF.md) §2; the text is brought in line after the sign-off (§3).
 
 ### F1 — Sign up, sign in, delete the account → `features/feature-01-accounts.md`
 - **Trigger:** a visitor chooses to sign up or sign in.
@@ -62,6 +65,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   its mandate are cancelled at once. An order or fix still running ends by its own rules (F3, F10), delivered,
   fixed or refunded; no delivered book is refunded because of a deletion. Then the account, books, files and
   credits are deleted, and only the payment records the law requires are kept (R14, R48).
+- **Changed by:** 01 Q1–Q12, D2, D3; 09 Q15, Q16; 12 #5.
 
 ### F2 — Order a book → `features/feature-02-order.md`
 - **Trigger:** a signed-in user starts a new book.
@@ -75,6 +79,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** the order is accepted and generation starts.
 - **Failure modes:** a topic on the refused list is refused with the reason, before any charge (R16); too few
   credits offers a pack, the plan, or the per-book price; a page count outside the tier's range is refused.
+- **Changed by:** 02 Q1–Q9, D1, D2; 04 Q2, D3, D5; 05 Q6, D4, D6; 06 O1–O3, O7, O10, O16, O17, O19, O20; 12 #8.
 
 ### F3 — Generate the book, with progress → `features/feature-03-generation.md`
 - **Trigger:** an accepted (paid) order.
@@ -87,6 +92,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   app, to arrive or be refunded within 24 hours. When every attempt has failed, or 24 hours have passed, the
   credits spent return at once and a per-book payment's refund is issued at once, with no action from the user;
   the user is told how long their bank may take to show it, as the payment provider publishes it (R12, R32, R40).
+- **Changed by:** 01 Q12; 03 Q1–Q9; 08 Q1.
 
 ### F4 — Validate the content → `features/feature-04-validator.md`
 - **Trigger:** a generated book, and every version made by "rewrite with AI". A user's own edit gets only the
@@ -101,6 +107,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   financial content in an unticked book → the disclaimer page is added before delivery, within the page count,
   and the user is told why; unless the user confirmed at order time that the book is not, in which case it is
   delivered as it is and the finding is recorded and shown to the admin (R36).
+- **Changed by:** 02 Q1; 04 Q1–Q3, D3; 06 O5, O14; 10 D1; 12 #3, #11.
 
 ### F5 — Lay out the book by its type → `features/feature-05-book-types.md`
 - **Trigger:** every version of a book: generated, rewritten with AI, or edited by the user.
@@ -111,6 +118,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** every page matches its type's template (N5), and the page count is N to N+2 (N3).
 - **Failure modes:** a generated or AI-rewritten version outside N to N+2 pages has parts regenerated (F4), then
   the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix); a user's edit outside it cannot be saved (F7).
+- **Changed by:** 02 Q1; 05 Q1–Q5, Q7–Q10, D1, D2, D5, D8, D9; 08 D1, D3.
 
 ### F6 — Make and place the images → `features/feature-06-images.md`
 - **Trigger:** a book being generated or rewritten with AI, or a user uploading or swapping an image.
@@ -120,6 +128,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** every image is in the place the template gives it, in the book's style or marked "keep original".
 - **Failure modes:** an image that cannot be made is made again (F4), then the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix). An upload the app
   cannot read, or one showing refused content (R16), is refused with the reason, before any charge.
+- **Changed by:** 05 Q11, D7; 06 O6–O9, O12, O15, O19, O21; 07 Q3.
 
 ### F7 — Edit a book → `features/feature-07-editor.md`
 - **Trigger:** the user opens a version of their book to edit it.
@@ -136,6 +145,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   has not failed)
   gets up to 3 more attempts; when they are used up, and at the latest at 30 minutes, its credits return at once
   and the version stays as it was; the book's own payment is never touched (R38, R42). Too few credits offers a pack or the plan.
+- **Changed by:** 01 Q12; 04 D1, D4; 05 D3; 06 O4, O11, O16, O18, O21; 07 Q1–Q13; 08 Q1; 10 O5; 12 #2.
 
 ### F8 — Library and downloads → `features/feature-08-library.md`
 - **Trigger:** the user opens "My Library" or downloads a file.
@@ -145,6 +155,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** the file of the chosen version and format downloads.
 - **Failure modes:** a file that cannot be served is made again from the version's stored content (C2), and the
   user is told when it is ready. After account deletion nothing remains to download (R14).
+- **Changed by:** 03 Q2; 08 Q1, Q3–Q6, Q8–Q15, D1, D2, D4, D5; 10 O7.
 
 ### F9 — Pay → `features/feature-09-payments.md`
 - **Trigger:** a user pays per book, buys a pack or subscribes to the plan; or a plan renews.
@@ -157,6 +168,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Failure modes:** a payment that fails or is cancelled charges nothing and accepts no order; the user may try
   again. A renewal that fails pauses the plan: no new allowance until a payment succeeds; the user is told and may
   pay or change the payment method; pack credits and books are untouched (R37).
+- **Changed by:** 09 Q1–Q3, Q5, Q8–Q12, Q14–Q16.
 
 ### F10 — Fix or refund → `features/feature-10-fixes-refunds.md`
 - **Trigger:** within 7 days of delivery, or for a part rewritten with AI within 7 days of that rewrite (R41),
@@ -170,6 +182,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   the per-book payment, issued as in F3 (R12, R39, R40). A failed fix made through a rewrite's window, after the book's
   7 days, returns the credits of every rewrite the fix covered whose own window is still open, not the book's price
   (R41, R50). A failed order is refunded by F3, not here.
+- **Changed by:** 04 D1, D4, D5; 06 O21; 08 Q3; 10 O1, O3–O12, D1; 11 #2, #13, #15.
 
 ### F11 — Admin → `features/feature-11-admin.md`
 - **Trigger:** the owner signs in and opens the admin view.
@@ -180,6 +193,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Success:** a change applies to orders placed after it; a user is charged the price they saw before ordering
   (R7).
 - **Failure modes:** anyone but the admin is refused the admin view.
+- **Changed by:** 02 Q5, Q6; 04 Q3, D2; 06 O4, O13; 08 Q6, Q16; 09 Q4–Q7; 10 O10; 11 #1–#16; 12 #6, #12.
 
 ### F12 — Languages → `features/feature-12-languages.md`
 - **Trigger:** the user picks the app's language (F1) or a book's language (F2).
@@ -187,23 +201,24 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   left (R4, R5).
 - **Success:** no missing or broken characters, and every page passes N5.
 - **Failure modes:** a book page that cannot show its characters fails the validator (F4), then the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix).
+- **Changed by:** 01 Q11; 06 O9; 12 #1–#5, #9.
 
 ## Feature index
 
 | # | Feature file | Flow | Priority | Status |
 |---|---|---|---|---|
-| 01 | features/feature-01-accounts.md | F1 | must | to write |
-| 02 | features/feature-02-order.md | F2 | must | to write |
-| 03 | features/feature-03-generation.md | F3 | must | to write |
-| 04 | features/feature-04-validator.md | F4 | must | to write |
-| 05 | features/feature-05-book-types.md | F5 | must | to write |
-| 06 | features/feature-06-images.md | F6 | must | to write |
-| 07 | features/feature-07-editor.md | F7 | must | to write |
-| 08 | features/feature-08-library.md | F8 | must | to write |
-| 09 | features/feature-09-payments.md | F9 | must | to write |
-| 10 | features/feature-10-fixes-refunds.md | F10 | must | to write |
-| 11 | features/feature-11-admin.md | F11 | must | to write |
-| 12 | features/feature-12-languages.md | F12 | must | to write |
+| 01 | [features/feature-01-accounts.md](features/feature-01-accounts.md) | F1 | must | written, reviewed |
+| 02 | [features/feature-02-order.md](features/feature-02-order.md) | F2 | must | written, reviewed |
+| 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | F3 | must | written, reviewed |
+| 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | F4 | must | written, reviewed |
+| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | F5 | must | written, reviewed |
+| 06 | [features/feature-06-images.md](features/feature-06-images.md) | F6 | must | written, reviewed |
+| 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | F7 | must | written, reviewed |
+| 08 | [features/feature-08-library.md](features/feature-08-library.md) | F8 | must | written, reviewed |
+| 09 | [features/feature-09-payments.md](features/feature-09-payments.md) | F9 | must | written, reviewed |
+| 10 | [features/feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | F10 | must | written, reviewed |
+| 11 | [features/feature-11-admin.md](features/feature-11-admin.md) | F11 | must | written, reviewed |
+| 12 | [features/feature-12-languages.md](features/feature-12-languages.md) | F12 | must | written, reviewed |
 
 ## Non-functional requirements
 
@@ -218,6 +233,9 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | N7 | Disclaimer | 100% of ticked books carry the disclaimer page with the admin's wording; 100% of orders whose topic the topic check judges sensitive carry the tick or the user's recorded confirmation before payment; 100% of unticked books the AI judge finds sensitive carry the page, unless the user confirmed they are not (R36) | The validator, on every version; Phase 7 sample orders include an unticked medical topic and an unflagged topic with a medical chapter |
 | N8 | Visually appealing ("visual & practical") | 5 people score 10 sample books, covering every type and tier, for looks from 1 to 5: an average of 4 or more, and no book under 3 | Before launch (Phase 7); the owner may be one of the five |
 
+Changed by: N1 ← 02 Q9; 05 Q11; 12 #10 · N2 ← 02 Q3, Q9; 06 O11; 07 Q5 · N3 ← 05 Q10; 08 D3 · N4 ← 02 Q3; 03 Q9;
+06 O11; 07 Q5; 08 Q13 · N5 ← 04 D4; 05 Q12; 07 Q7 · N6 ← 04 Q1, D1; 07 Q13 · N7 ← 12 #6, #12.
+
 ## Constraints and decisions
 
 | # | Constraint | Source |
@@ -231,6 +249,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | C7 | A monthly plan is a recurring payment under RBI's e-mandate rules: registration with extra authentication, and a notice from the issuer 24 hours before each debit with a way to opt out. A renewal that fails pauses the plan (R37) | `payments-india` C4.1, C4.2 (safe form); owner 2026-12-22 |
 | C8 | Prices set from measured costs; a Basic book sells at about ₹20 and costs at most ₹10 to make (N1, R34) | KICKOFF §3 Pricing; owner 2026-12-22 |
 | C9 | The factory works with any agentic tool | HANDOFF decisions, 2026-12-21 |
+
+Changed by: C4 ← 06 O21 · C5 ← 06 O4; 07 Q2, Q3, Q10 · C6 ← 04 Q3; 05 Q9 · C7 ← 09 Q2, Q13, Q15.
 
 ## Left to Phase 4
 
@@ -268,4 +288,5 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 ## Traceability
 
 Every requirement R1 to R50, with its source, is in [TRACEABILITY.md](TRACEABILITY.md); the flows, NFRs and
-constraints above cite them by id.
+constraints above cite them by id. The owner answers recorded in the feature files are in [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md)
+and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md); what the sign-off decides is in [SIGN-OFF.md](SIGN-OFF.md).

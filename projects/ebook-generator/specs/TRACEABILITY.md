@@ -2,10 +2,11 @@
 
 > Every requirement R1 to R50 of [SPEC.md](SPEC.md), with where it comes from. Moved out of SPEC.md by `p2-16`
 > to keep it within 300 lines; SPEC.md's flows, NFRs and constraints cite these ids.
-> Last updated: 2026-12-22 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
 1. [Requirements](#requirements) — R1 to R50, each with its source
+2. [Owner answers in the feature files](#owner-answers-in-the-feature-files) — 177 answers, where they are and what they change
 
 ## Requirements
 
@@ -63,3 +64,27 @@
 | R48 Account deletion: the user is shown their unspent credits and confirms giving them up; an active plan and its mandate are cancelled at once; an order or fix still running ends by its own rules (F3, F10) before everything is deleted; no delivered book is refunded because of a deletion | owner 2026-12-22 (three answers); R14 | yes |
 | R49 A failing part is regenerated up to 2 times within an attempt; still failing, the attempt fails and counts as one of the 3 retries | owner 2026-12-22 | yes |
 | R50 A failed fix returns only the credits of rewrites whose own 7-day window is still open | owner 2026-12-22 | yes |
+
+## Owner answers in the feature files
+
+The interviews of the twelve feature cards (`p2-02` to `p2-13`) and their fix cards recorded 177 more answers. To keep
+this file within 300 lines they are in two files, one row per answer, each with the SPEC.md flows, NFRs, constraints
+and requirements it changes: [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md). SPEC.md's flows,
+NFRs and constraints each list the answers that change them ("Changed by"). "Delegated" answers were taken on the
+owner's behalf and are reviewed at the sign-off, with the conflicts between answers: [SIGN-OFF.md](SIGN-OFF.md).
+
+| Feature file | Owner's own answers | Delegated | Where |
+|---|---|---|---|
+| [feature-01-accounts.md](features/feature-01-accounts.md) | 12 | 3 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-01--accounts) |
+| [feature-02-order.md](features/feature-02-order.md) | 9 | 2 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-02--order) |
+| [feature-03-generation.md](features/feature-03-generation.md) | 8 | 1 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-03--generation) |
+| [feature-04-validator.md](features/feature-04-validator.md) | 4 | 5 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-04--validator) |
+| [feature-05-book-types.md](features/feature-05-book-types.md) | 12 | 9 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-05--book-types) |
+| [feature-06-images.md](features/feature-06-images.md) | 18 | 3 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-06--images) |
+| [feature-07-editor.md](features/feature-07-editor.md) | 11 | 2 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md#feature-07--editor) |
+| [feature-08-library.md](features/feature-08-library.md) | 16 | 5 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md#feature-08--library) |
+| [feature-09-payments.md](features/feature-09-payments.md) | 11 | 5 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md#feature-09--payments) |
+| [feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | 12 | 1 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md#feature-10--fixes-and-refunds) |
+| [feature-11-admin.md](features/feature-11-admin.md) | 11 | 5 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md#feature-11--admin) |
+| [feature-12-languages.md](features/feature-12-languages.md) | 10 | 2 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md#feature-12--languages) |
+| Total | 134 | 43 | |
