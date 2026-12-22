@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments
 title: "Feature file 09: Pay per book, by pack or by monthly plan"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -201,3 +201,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fix cards filled in; round 2's Medium and Low findings 3, 4, 5 filed as `p2-10-feature-09-payments.m9` to `.m11`. Owner answers for p2-15 are unchanged by the split (Q1–Q13 above).
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to done/. round 2 split into 2 fix card(s)
