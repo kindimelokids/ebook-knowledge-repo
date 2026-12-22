@@ -77,7 +77,26 @@ test-writer can write failing tests from it without asking anyone.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: FAIL (2 High, 6 Medium, 1 Low)
+
+  ```
+  VERDICT: FAIL   (reviewer-spec, round 1, pinned copy a33be54, 2026-12-22)
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | High | feature-12-languages.md:136-141 | AC25/AC26 say nothing for a ticked or flagged book in language X when no wording for its topic was ever approved in X | Tamil medical wording never approved; a ticked Tamil book: an English page breaks AC14, no page breaks N7, failing validation refunds a paid order |
+  | 2 | High | feature-12-languages.md:124-126 | AC22 fails any whole English sentence outside brackets, with no exception for English as subject matter (English-learning books, code, quotations) | A Hindi "Spoken English" or Tamil "Python" book is accepted and paid, then every attempt fails and it is refunded after up to 24 h: refused after payment, against F2 |
+  | 3 | Medium | feature-12-languages.md:86-88 | AC15 puts every English technical term in the book's script; program code and commands not exempt | `print` written in Tamil script; code samples cannot run as printed |
+  | 4 | Medium | feature-12-languages.md:63-65 | AC9 "never a script's own digits" vs AC5/AC14 "as typed"; no check or failure path for AI-written native digits | A Devanagari digit typed in a title: AC9 and AC14 tests expect opposite outcomes |
+  | 5 | Medium | feature-12-languages.md:127-129 | AC23 never says which set of characters "the book's language cannot show" | Tamil title edited to Devanagari, or author's name in Latin: save or refuse? |
+  | 6 | Medium | feature-12-languages.md:104-107 | AC18 requires correct conjuncts and Urdu joining, but the validator check and AC21 cover only characters that "cannot show" | Malayalam conjuncts drawn unjoined pass the validator and are delivered |
+  | 7 | Medium | feature-12-languages.md:37-40 | AC1 "the browser's preferred language" is singular; browsers send an ordered list | French first then Hindi: Hindi or English? |
+  | 8 | Medium | feature-12-languages.md:183 | "Hindi and Marathi told apart" out of scope is the author's decision, not owner-cited nor marked Assumption | A Marathi order delivered largely in Hindi passes every check |
+  | 9 | Low | feature-12-languages.md:146-147 | AC27 says "one fluent reader per language"; the owner's option was "Native speaker per language" | A fluent non-native reader signs off Urdu screens |
+
+  Checked and fine: 236 lines, INDEX first, no TBD, no library/schema/API; F12 trigger, steps, success, failure mode, R4, R5, N5 covered; error paths AC21–AC23; every AC traced; owner citations match the handoff log; C5.2, C5.4 CONFIRMED, C7.2 PARTIAL used only via N5. Not checked: git diff (no shell).
+  ```
+
 - Round 2: pending
 
 ## Handoff log
