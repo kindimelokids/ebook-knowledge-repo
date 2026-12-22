@@ -3,7 +3,7 @@ id: p2-09-feature-08-library
 title: "Feature file 08: Keep every version and download its three files"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -126,3 +126,4 @@ All given by the owner on 2026-12-22, in this card's interview; numbered as in t
 | Q15 | Print files are for colour printing only | F8; Scope |
 | Q16 | The admin may download any user's version files from the admin view, with the same 15-minute links | F11 / R23 |
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to review/ (round 1). AC1: feature file covers every F8 step, success, failure, R9/R14/R20/R21/R48, N3/N5; AC2: 28 G/W/T, 8 error paths; AC3: all traced, 16 owner answers, no TBD; AC4: no implementation, SPEC untouched, gaps listed for p2-15
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to in-progress/. round 1 FAIL: fixing 3 High
