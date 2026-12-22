@@ -169,3 +169,16 @@ AC20-AC22, every AC traced). m1-m5 and f1.m1/.m2 not re-raised; git could not be
   D1 (delegated) is narrowed by D4; D3 (delegated) is narrowed to the AI judge (A8). p2-15 should carry both
   narrowings with D1 and D3.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 2). round-1 findings 1-2 fixed: D4 delegated, A9 withdrawn, D1 row narrowed; m1-m2 filed
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| previewed-vs-not-rewritten | `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
