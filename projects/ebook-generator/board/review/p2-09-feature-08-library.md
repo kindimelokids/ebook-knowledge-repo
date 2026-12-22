@@ -105,7 +105,22 @@ VERDICT: FAIL
 Notes: I reviewed the feature file (AC1 to AC28, states, data, A1 to A6, out of scope, Q1 to Q16, traceability) against SPEC F8, R9/R14/R20/R21/R48, N3, N5, TRACEABILITY.md, KICKOFF §3 and §6, `book-design` C6.1 to C6.7, C7.1 and C7.2, its verification file and the citable list in research/INDEX.md. Every criterion is Given/When/Then, there are 8 error paths, I found no TBD and no implementation choice, every citation is to a CONFIRMED claim or to C7.2's safe form, and every F8 step, success state and failure mode is covered. The owner answers are treated as decisions. Findings 1 to 3 are about consequences of those answers (and of assumption A4) that are neither handled nor listed for p2-15. I could not check KDP's actual spine and ink rules, which are outside research. Finding 6 is Medium for that reason.
 ```
 
-- Round 2: pending
+- Round 2: FAIL (2026-12-22, a fresh `reviewer-spec`, pinned copy at 84cb233)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-08-library.md:75-78, 157, 164 (card :57) | The fix for round-1 finding 1 puts the front and back covers inside the print interior, so they are also on the wrap cover (AC15: "the wrap cover repeats the front and back covers"). This is a product choice that has alternatives. The card's own fix row names one: padding with blank pages. Another is changing N3 for the interior, through p2-15. Still, A4 files it under "Assumptions — points with one real answer, stated by the writer, not the owner". It is neither an owner answer nor an owner-delegated choice with the options weighed, as D1 is. It also cites owner Q1 as support. Q1 makes the wrap cover the PDF that holds "back, spine, front" and says nothing about covers inside the interior. This breaks card AC3 ("Anything SPEC.md leaves open is asked of the owner … never guessed") and the router's "Never guess an answer a spec needs". | A user prints a 24-page picture book through KDP. The paperback has the wrap cover outside, then the same front-cover art again as inside page 1, and the back cover with its blurb again as the last inside page. Every printed book from the app has two of each cover, and the owner never chose this. p2-15 then writes "N3's print-ready PDF is the print interior" into SPEC as settled, and feature-05 builds the covers into the interior. If the owner wants covers only on the wrap, the interior layout, N3 and the spine counts all have to be redone. |
+
+Notes: Round-1 finding 1 is fixed as a page-count defect: the interior is now N to N+2 pages and never under 24 (AC15, and AC18 adds the 24-page minimum). But the way it was fixed brings in finding 1 above.
+Round-1 finding 2 is fixed. The file's "For p2-15" paragraph (lines 207-212) and card Q1 list Scope l.30, F3 step 4 l.82, F7 Success l.131, F8 and the glossary's "Version" l.256, which is every "three files" hit in SPEC.md. Card Q2 covers the glossary's "print-ready PDF" entry.
+Round-1 finding 3 is fixed. AC19 puts the title and author on the spine from 80 interior pages and no spine text below 80. D1 is marked owner-delegated, with the options weighed in the file (line 205) and on the card (line 134), and F5 is listed for p2-15.
+Medium and Low cards m1-m4 and l1 were not re-raised. Every citation (C6.1, C6.2, C6.4, C6.5, C6.7, C7.1, and C7.2 in its safe form) is citable, and I found no TBD.
+Not verified: IngramSpark's own spine-text threshold is not in research, so whether D1's 80 pages also meets IngramSpark's rule (Q2) cannot be checked.
+```
+
 
 ## Handoff log
 
