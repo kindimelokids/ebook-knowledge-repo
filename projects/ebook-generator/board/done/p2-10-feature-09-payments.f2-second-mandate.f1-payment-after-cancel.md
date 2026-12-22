@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel
 title: "Feature 9: a paused plan's payment confirmed after the plan was cancelled"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -131,3 +131,4 @@ Notes: Scope was card AC1–AC3, AC6, AC10, AC13, AC14, AC17–AC18, AC20–AC26
   refunds it and cancels its mandate; F1 and R48 should say so, and how a deleted user is told (by email).
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC29 refund and cancel mandate (Q16 delegated), AC25/AC28 limited; AC2: every late plan payment checked; AC3: old wording revives the plan
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 PASS; its three Mediums filed as `p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel.m1` to `.m3`.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to done/. round 1 PASS
