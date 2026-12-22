@@ -97,7 +97,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-11-feature-10-fixes-refunds`
+- Round 1: PASS (reviewer-spec, fresh, pinned copy at e2163ae, 2026-12-22; an earlier reviewer stopped at the usage limit with no verdict and does not count)
+  ```
+  VERDICT: PASS
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Medium | feature-10-fixes-refunds.md:83 (AC33) against :71-79 (AC13), :38-39 (AC1) | AC33's "the fix passes or fails on chapter 5 and the checks of the whole book" is narrower than AC13: in the book's window the fix may change every part but the user's edits, so AC13 lets other unedited chapters decide too; AC33's sentence holds only for a rewrite-window fix | A book-window fix names chapter 5; the AI judge scores unchanged, unedited chapter 4 at 3; AC13 says it decides, AC33's sentence says not. AC33's own Given still has one outcome, so not High |
+  | 2 | Medium | feature-10-fixes-refunds.md:195 (D1 row); card :109, against board/done/p2-11-feature-10-fixes-refunds.md:143 | D1 says "same choice, no new one", but the parent card's handoff item 13 still puts "required sections" among whole-book checks; nothing tells p2-15 item 13 is superseded | p2-15 copies D1 from item 13 and brings the contradiction back |
+  | 3 | Low | card :112-115 (note 1); feature-10-fixes-refunds.md:73-78 | Note 1's proposed alignment with feature-04 AC2 is incomplete: feature-04 AC2 lets page count and the page/file checks AC13-AC15 (characters, F12) decide; feature-10 AC13 names pages, template, disclaimer, and never places the characters check | A broken character on an untouched page has no stated outcome in feature-10; nearly unreachable (feature-04 A9) |
+  | 4 | Low | card :119-121 (note 3) | The sentence conflicting with O11 is in feature-11 AC25 (feature-11-admin.md:119-121), not AC26 | p2-15 edits AC26 and leaves the conflict in AC25 |
+  | 5 | Low | feature-10-fixes-refunds.md:226 (Traceability AC13) | N6 listed among NFRs whose "whole-book checks hold for 100% of versions"; N6 is the AI judge's per-chapter score, deliberately not applied to untouched parts | A reader takes N6 as a reason to AI-judge chapter 3, which D1 forbids |
+
+  Notes: Read feature-10 in full (247 lines, INDEX first, no TBD, no implementation), the card, the parent's round-2 verdict, SPEC F4/F5/F7/F10/N3-N7, glossary, TRACEABILITY R10/R28/R41/R47/R49/R50, feature-07 AC7-AC15, feature-04 in full, feature-11 AC25/AC26, Q2/Q13, KICKOFF §3/§6. The round-2 High is gone: for the reproduction AC13, AC33 and D1 give one outcome (warning; chapter 3 cannot cause a refund); feature-07:80-83 confirms an empty required section may be saved with a warning. Every F4 free check plus template and AI judge is placed with one outcome; AC33 is an error path, traced, D1 kept apart as delegated. Notes 2-3 accurate except finding 4; note 1 except finding 3. Round 2's AC13 at 566d6f9 checked only via the parent verdict's quotation.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -120,3 +133,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
    against feature-10 O11, an owner answer (a book refund closes every fix window on the book). An owner answer
    outranks a delegated one; feature-11 AC26 follows O11 unless the owner says otherwise.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to review/ (round 1). AC1-AC3: AC13 places each failure by part; AC33 reproduction; class covers every free check
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 1 PASS; its 2 Medium and 3 Low filed as `.m1`–`.m5`.
