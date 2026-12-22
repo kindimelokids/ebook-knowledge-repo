@@ -94,7 +94,20 @@ Pre-flight fix: AC24's new clause first read "once the user's payment resumes th
 the plan resumes", which made the user's payment also resume the plan through AC24; split into two clauses.
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-10-feature-09-payments`
+- Round 1: 2026-12-22, an independent `reviewer-spec` agent, on a pinned copy at ef12546
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-09-payments.md:113-119 (AC28), :155-157 (AC25), :160-162 (AC26), :123-126 (AC20) | Card AC2's class (every path that registers a mandate) was checked only on its success path. AC28's whole outcome sits under "when a payment for it applies", so AC28 does nothing when no payment applies. "A cancel" in AC28 means only AC17, whose Given is an active plan. AC10 and AC25 register the mandate before the payment is taken. AC20 says nothing about a mandate whose payment then fails. The card's AC2 row says of AC25 only "the new mandate replaces the earlier one", which covers only a payment that succeeds. | The plan is paused and holds mandate M0. The user taps "pay now" with a new card. M3 is registered with extra authentication, and then the card is declined (AC20). No payment applies, so AC28 never takes effect. The plan now has two live mandates, although the glossary (:38) says it keeps one. The user then cancels the paused plan (AC26): nothing in the file cancels M0 or M3, so both stay live at the bank. This breaks card AC1 ("a plan has exactly one live mandate and a cancel or account deletion leaves none") and AC28's own claim that a cancel leaves none. The same gap at subscription: a UPI try is declined, then a card try is declined, and the user gives up. Two mandates stay live and there is no plan to cancel. |
+
+Notes: Scope: AC1–AC3 of the card; AC10, AC14, AC17, AC18, AC20–AC26 and AC28, glossary, A13, Q15, and trace rows; SPEC F1/R48, C7; payments-india C4.1–C4.6. The finding's own case is fixed: AC28 cancels the UPI mandate with the refund, AC14 debits only the card mandate, and AC17 leaves none. AC3's Given/When/Then exists. A13 has one real answer. Q15 is properly delegated.
+Medium, not filed as rows: (a) read literally, AC28 also fires on a later renewal or an AC24 retry. Neither registered a mandate, so "keeps only the mandate registered with the payment that applied" would keep none. (b) While the other payment is still pending, its mandate stays live after the first payment applies, so the plan briefly holds two live mandates, contrary to the glossary.
+AC26's cancel of a paused plan not cancelling M0 was already a gap before this change. The new part is the second mandate from AC25.
+Could not run git diff (no shell). I reviewed the file as it is now, against the parent's round-2 text.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
