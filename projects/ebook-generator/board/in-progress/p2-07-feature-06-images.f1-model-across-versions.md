@@ -51,17 +51,25 @@ provider) may be a choice for the owner; ask it (or take the recommended option 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction, when AC2, AC3, AC25, AC31, the Terms and the Assumptions are read together,
+- [x] AC1 — Given the reproduction, when AC2, AC3, AC25, AC31, the Terms and the Assumptions are read together,
       then they name one model for every image of a book in every version, and say what happens to a later
       version's images when the tier's model has changed or the book's model is no longer offered.
-- [ ] AC2 — The **class** is addressed, not only this instance: every other part of a book's style guide that
+- [x] AC2 — The **class** is addressed, not only this instance: every other part of a book's style guide that
       a later version reuses (style prompt, reference image, character references AC5) is checked for the same
       gap, and what was found is stated.
-- [ ] AC3 — A regression check fails without the fix: a criterion whose test fails if an image of a later
+- [x] AC3 — A regression check fails without the fix: a criterion whose test fails if an image of a later
       version (swap, fix) is made with a different model from the book's other images, contrary to C4.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+### What changed, per criterion
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `feature-06-images.md`: AC2 fixes the model as the tier's when the order is accepted, and makes it the book's image model; AC3 makes every later version's AI images and restyled uploads use that model M (with S and the character references) even if the tier has moved on; new AC36 says what happens when M is no longer offered (O21, delegated); AC25 and AC31 cite AC36; Terms "Style guide", Persisted and Assumptions say the same | Reproduction re-run: AC2, AC3, AC25, AC31, Terms and Assumptions now name one model per book in every version; AC36 covers a retired model |
+| AC2 | Class checked: every part of the style guide a later version reuses. Style prompt and reference image: AC3 already kept S, and AC4 lets the admin only add or retire a preset, never edit one, so S cannot drift. Character references (AC5): were kept only at generation; AC3 now carries them, and AC36 reuses them. Restyled uploads made in later versions: AC3 now names them, as they use the image model too. Nothing else found | Read AC2–AC5, AC18, AC25, AC31, AC36, Terms, Persisted |
+| AC3 | AC3's "made with M ... even if the tier now uses another model": a test of a swap after the tier's model changes fails if the swap's image uses the new model, and AC36 is the only way M changes, so the test has one expected result | Read AC3 with AC36 and the round-2 failure scenario |
 
 ## Files to load
 
@@ -77,7 +85,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-23, 2 items fixed (AC36 first placed before AC35, moved after it; AC25 and AC31 did not cite AC36).
 
 ## Review
 
@@ -89,3 +97,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: created by split.sh from p2-07-feature-06-images round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: claimed at the coordinating session's request; fixed in `feature-06-images.md` (284 lines).
+
+  **Owner answers for p2-15** (from this card):
+  - O21 (delegated, "owner-delegated 2026-12-22: recommended option"; the owner said "go ahead with recommended" again on 2026-12-23) — A book's image model is no longer offered and a paid swap or a fix needs a new image. Weighed: (a, recommended) that version remakes every AI image and restyled upload of the book with the tier's current model and the same style prompt, reference image and character references, so the book keeps one model; the user is told before a paid swap (price is the swap's alone; may cancel free), and a fix says so in its notice; (b) only the new image uses the new model, with the same reference image; (c) no new AI images or restyles for that book. Chose (a): (b) breaks KICKOFF §3 Images and C4 ("same model for every image"), which may not be re-decided; (c) strands paid swaps and could stop a fix the user is owed (R12). → SPEC C4 (a book's model is fixed at order and replaced only this way), F6, F7.
+  - Also recorded, not a choice: a book's image model is the tier's when the order is accepted and stays for every version (AC2, AC3; C4, KICKOFF §3 Images).
+
+  **Another feature file must change (for p2-15, not edited here):** `feature-07-editor.md` AC24/AC25 (restyled-upload and new-AI-image swaps) should say that when the book's image model is no longer offered, the swap remakes all the book's AI images and restyled uploads as feature-06 AC36 says, with the notice and free cancel before confirming. `feature-10-fixes-refunds.md`: a fix that makes images under a retired model does the same and says so in its notice.

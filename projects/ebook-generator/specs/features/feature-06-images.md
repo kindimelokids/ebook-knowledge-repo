@@ -11,7 +11,7 @@ created: 2026-12-22
 # feature-06 — Make and place images in one style
 
 > Acceptance criteria for flow F6 of [SPEC.md](../SPEC.md). Behaviour only. Written by `p2-07-feature-06-images`.
-> Owner answers from this card's interview are O1 to O18; O19 and O20 were delegated by the owner to the writer's
+> Owner answers from this card's interview are O1 to O18; O19 to O21 were delegated by the owner to the writer's
 > recommended option ("owner-delegated") in [Open questions](#open-questions); `p2-15` carries
 > them into SPEC.md and TRACEABILITY.md.
 
@@ -22,7 +22,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all answered; O1 to O18 by the owner, O19 and O20 delegated
+7. [Open questions](#open-questions) — all answered; O1 to O18 by the owner, O19 to O21 delegated
 8. [Assumptions](#assumptions) — points with one real answer, stated by the writer, not the owner
 9. [Traceability](#traceability)
 
@@ -37,10 +37,13 @@ Numbered, observable, independently checkable. "The book's style" means its styl
   offer, each with a sample image, with their book type's default preset already chosen, and may pick another (O1,
   O13).
 - **AC2** — Given an accepted order with preset style S, when the book is generated, then every AI image in it,
-  the cover's included, is made with one image model, the one the tier uses (R6; chosen in Phase 4), and with S's
-  one style prompt and one reference image (C4, O1).
-- **AC3** — Given a book made with style S, when any later version is made (an edit, a rewrite with AI, a fix, an
-  image swap), then every AI image added in it is made from S too, even if the admin has retired S since (C4, O13).
+  the cover's included, is made with one image model, the one the tier uses when the order is accepted (R6;
+  chosen in Phase 4), and with S's one style prompt and one reference image; that model is the book's image model
+  from then on (C4, O1).
+- **AC3** — Given a book made with style S and image model M, when any later version is made (an edit, a rewrite
+  with AI, a fix, an image swap), then every AI image and restyled upload added in it is made with M, S's style
+  prompt and reference image, and the book's character reference pictures (AC5), even if the tier now uses another
+  model or the admin has retired S since (C4, O13). Only AC36 changes M.
 - **AC4** — Given the admin view, when the admin adds a preset style, then it is offered on the order form from
   then on; when the admin retires one, then it is no longer offered and the books that use it keep it (O13).
 - **AC5** — Given a children's picture book in which a main character appears in more than one image, when the
@@ -110,7 +113,7 @@ Numbered, observable, independently checkable. "The book's style" means its styl
 - **AC24** — Given a "rewrite with AI" of a chapter, its tips, worksheet or QnA, when the new version is made, then
   every image of that chapter is the same as in the version rewritten (O8, R47).
 - **AC25** — Given a fix (F10) that makes images, when the fixed version is made, then those images follow AC2,
-  AC3, AC5, AC6 and AC23 (C4, R12).
+  AC3, AC5, AC6, AC23 and AC36 (C4, R12).
 - **AC26** — Given a paid "check with AI" on a version (R29), when it runs, then its report includes the AI
   judge's findings on the images (AC5, AC6, AC20, AC23), and it changes no image (R29, O5).
 
@@ -124,8 +127,8 @@ Numbered, observable, independently checkable. "The book's style" means its styl
 - **AC29** — Given a swap for a restyled upload or a new AI image, when the user confirms, then they first see
   its price in credits, and the credits are taken only on confirming (O4, R7).
 - **AC30** — Given a swap upload, when the user adds it, then AC10 to AC14 apply as for an order (O7, O10, O12, R16).
-- **AC31** — Given a new AI image from a description, when it is made, then it follows AC2, AC3, AC5 and AC6, and
-  is checked as AC23 says, its caption included (O4, O5).
+- **AC31** — Given a new AI image from a description, when it is made, then it follows AC2, AC3, AC5, AC6 and AC36,
+  and is checked as AC23 says, its caption included (O4, O5).
 - **AC32** — Given a paid swap, when it is not done within 5 minutes, then the user sees that it is taking longer
   (O11, R42).
 - **AC33** — *Error path.* Given a paid swap that fails (it cannot be made, or fails the AI judge), when it fails, then it gets up to 3 more attempts; when they are used up, and at the latest at 30
@@ -136,6 +139,12 @@ Numbered, observable, independently checkable. "The book's style" means its styl
 - **AC35** — Given a placed upload in the editor, when the user moves it to another image place, then the upload
   and the image in that place trade places, no image is lost, no credits are taken, and saving makes a new version
   (O16, O18).
+- **AC36** — Given a book whose image model M is no longer offered, when a version that adds an image is made (a
+  paid swap or a fix), then every AI image and restyled upload of the book is remade in that version with the
+  tier's current model, S's style prompt and reference image and the book's character references, so the book
+  still has one model, which becomes its image model; "keep original" uploads are untouched. Before confirming a
+  paid swap the user is told this and that the price is the swap's alone, and may cancel at no cost; a fix tells
+  the user in its notice. AC21–AC23 and AC33 apply to the remade images (C4, O21).
 
 ## User story
 
@@ -146,7 +155,7 @@ photos included unless I say otherwise, so that the book looks professionally ma
 
 | Term | Means exactly |
 |---|---|
-| Style guide | A book's one image model, one style prompt and one reference image (C4). The model is the tier's (R6, Phase 4); the style prompt and reference image come from the preset style chosen at order (O1) |
+| Style guide | A book's one image model, one style prompt and one reference image (C4). The model is the one its tier used when the order was accepted (R6, Phase 4), kept for every version unless AC36 replaces it; the style prompt and reference image come from the preset style chosen at order (O1) |
 | Preset style | One of 4 to 6 styles at launch, designed in Phase 3, each with a sample; the admin may add or retire one (O13) |
 | AI image | An image the app makes from a description, not from an upload |
 | Restyled upload | A user's upload redrawn in the book's style (R19) |
@@ -175,7 +184,7 @@ an upload or a description for a new AI image, and the image place.
 **Out:** a version whose images sit in their template places in all three files (R9), with a caption each where
 the template gives one; notices: low resolution (AC14), where moved uploads went (AC17), unrestyled uploads and
 why (AC22).
-**Persisted:** with the book (C2): its preset style, the character reference pictures (AC5), each upload as sent,
+**Persisted:** with the book (C2): its style guide (image model and preset style), the character reference pictures (AC5), each upload as sent,
 its mark, placement and rights tick, and every version's images. All of it is deleted with the account (R14).
 
 ## Out of scope
@@ -189,7 +198,8 @@ its mark, placement and rights tick, and every version's images. All of it is de
 ## Open questions
 
 O1 to O18 were asked of the owner with `AskUserQuestion` in this card's interview. O19 and O20 arose in round 1
-of the review, after the owner told the coordinating session on 2026-12-22 to go ahead with the recommended
+of the review, and O21 in fix card `.f1-model-across-versions` (owner confirmed "go ahead with recommended" again
+on 2026-12-23), after the owner told the coordinating session on 2026-12-22 to go ahead with the recommended
 approach; they are the writer's recommended option, decided by that delegation, and the owner reviews them at the
 Phase 2 sign-off. None is open.
 
@@ -215,14 +225,18 @@ Phase 2 sign-off. None is open.
 | O18 | Moving an upload onto a place that holds an AI image? | AC35 | 2026-12-23 | owner 2026-12-23: the two trade places, free; the AI image may then sit where it was not drawn for, and the user may swap it (paid) |
 | O19 | The low-resolution warning when an upload's place is not known before paying? | AC14 | delegated | owner-delegated 2026-12-22: recommended option: measure against the largest image place the template has, cover included, and say it may print blurred if placed that large |
 | O20 | A no-preview upload whose words fit several chapters or none? | AC16 | delegated | owner-delegated 2026-12-22: recommended option: several → the first in book order; none → the first chapter with a free image place; the user is told where each went |
+| O21 | A book's image model is no longer offered, and a swap or fix needs a new image? | AC36 | delegated | owner-delegated 2026-12-22: recommended option: that version remakes all the book's AI images and restyled uploads with the tier's current model and the same style, at the swap's price alone; the user is told first and may cancel |
 
 ## Assumptions
 
 Points with one real answer, decided by the writer of this file and not the owner:
 
-- The image model in a book's style guide is its tier's, not the preset's (AC2): SPEC leaves "AI models per tier" to
-  Phase 4 and R6 makes tiers differ by image quality; a preset gives only the style prompt and reference image.
-- A book keeps its style guide in every version (AC3): C4 says one style guide per book, and a version is still that book.
+- The image model in a book's style guide is its tier's at the time the order is accepted, not the preset's (AC2):
+  SPEC leaves "AI models per tier" to Phase 4 and R6 makes tiers differ by image quality; a preset gives only the
+  style prompt and reference image.
+- A book keeps its style guide, model and character references included, in every version, even when its tier
+  later moves to another model (AC3): C4 and KICKOFF §3 Images say the same model for every image of a book, and a
+  version is still that book.
 - A fix (AC25) and a new AI image in a swap (AC31) follow the same image rules as generation: C4 names every image.
 - "Check with AI" reports on images (AC26): it is the AI judge (SPEC glossary), and the judge checks images (O5).
 - A paid swap shows its price before it is charged (AC29): R7's rule that a user pays the price they saw.
@@ -235,7 +249,7 @@ Points with one real answer, decided by the writer of this file and not the owne
 |---|---|
 | AC1 | owner 2026-12-22 (O1, O13) |
 | AC2 | SPEC C4; KICKOFF §3 Images; R6 and SPEC §Left to Phase 4 (models per tier); owner 2026-12-22 (O1); assumption above |
-| AC3 | SPEC C4; owner 2026-12-22 (O13); assumption above |
+| AC3 | SPEC C4; KICKOFF §3 Images; owner 2026-12-22 (O6, O13); assumption above |
 | AC4 | owner 2026-12-22 (O13) |
 | AC5 | owner 2026-12-22 (O6) |
 | AC6 | owner 2026-12-22 (O9); R4 |
@@ -263,6 +277,7 @@ Points with one real answer, decided by the writer of this file and not the owne
 | AC32, AC33 | owner 2026-12-22 (O11); R38, R42 |
 | AC34 | SPEC F7 Failure modes; owner 2026-12-22 (O4) |
 | AC35 | owner 2026-12-23 (O16, O18) |
+| AC36 | SPEC C4; KICKOFF §3 Images (same model for every image); owner-delegated 2026-12-22 (O21) |
 
 NFRs this flow feeds but does not own: N1 (image cost is part of a Basic book's ₹10) and N2 (images are made
 within the 30 minutes) are measured as F3 and Phase 4 state; N8 (looks) is scored on whole sample books in Phase 7.
