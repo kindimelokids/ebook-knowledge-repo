@@ -85,7 +85,7 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | Q13 | Every plan is registered with extra authentication, and the app tells every plan user 24 hours before each debit, with how to cancel | delegated | C7 |
 | Q14 | A payment that ends unconfirmed after another for the same purchase applied takes nothing; the user is told the purchase is already paid | delegated | F9 failure modes |
 | Q15 | A plan keeps only the mandate of the payment that applied; every other mandate is cancelled at once | delegated | F9, C7, F1 and R48 (every mandate cancelled at deletion) |
-| Q16 | A plan payment confirmed after the user cancelled the plan or deleted the account is refunded in full and its mandate cancelled | delegated | F9, F1 failure modes, R48 |
+| Q16 | A plan payment confirmed after the user cancelled the plan or deleted the account is refunded in full and its mandate cancelled | delegated | F9, F1 failure modes, R48 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X10) |
 
 ## Feature 10 — fixes and refunds
 

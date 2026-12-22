@@ -6,7 +6,7 @@
 | # | File | Read it when | Lines |
 |---|---|---|---|
 | 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 292 |
-| 2 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you edit SPEC.md after the sign-off | 106 |
+| 2 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you edit SPEC.md after the sign-off | 113 |
 | 3 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 90 |
 | 4 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) | You need an owner answer of feature files 01 to 06, and what it changes in SPEC.md | 154 |
 | 5 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |

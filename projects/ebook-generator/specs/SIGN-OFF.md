@@ -45,10 +45,13 @@ no one asked. The recommendation is `p2-15`'s, not the owner's.
 | X2 | Disclaimer wording in nine languages: feature-11 answer 5 (the admin writes all 27 texts; never translated) against feature-12 answer 6 (the admin writes one, the app translates it into eight, the admin approves or edits each). Both the owner's | (a) feature-12 answer 6; (b) feature-11 answer 5 | (a): nothing is used until the admin approves it, as in (b), and feature-12 answer 12 already requires all 27 approved before launch; the admin writes one text instead of 27. With (a), feature-11 AC28 changes |
 | X3 | A blank page in the print interior: feature-05 Q10 (owner: no blank page is ever added) against feature-08 D3 (delegated: a blank page in the back cover's place, so the interior keeps N to N+2 pages). D3 also puts a title page in the front cover's place, beside feature-05 Q8's title page | (a) keep D3 as the print interior's one exception to Q10, and let D3's title page be Q8's; (b) the interior drops the cover pages, N − 2 pages, and the shortest book becomes 26 pages (KDP's minimum is 24); (c) a notes page instead of the blank | (a): it keeps N3 and R11 as they are and prints like an ordinary book; Q10 was asked about chapter starts. Card `p2-09-feature-08-library.f1-print-interior-covers.m2-interior-vs-screen-pages` goes with it |
 | X4 | Feature-05 D1 gives the back cover a description written with the book, but feature-07 does not let the user edit it, and KICKOFF §3's editable list does not name it | (a) editable like chapter text, free; (b) not editable | (a): it is the user's book to sell (R21), and a wrong description cannot be fixed otherwise; it changes C5 and feature-07 |
-| X5 | Validating a fix: feature-04 AC3 judges a whole-book fix like a new book (every part, failing parts regenerated), while feature-10 D1 and AC13 judge only the parts the fix may change, so the user's own edits are never regenerated (O5) | (a) feature-10's rule; (b) feature-04's | (a): feature-10 O5 is the owner's own answer, and (b) would replace the user's text. Feature-04 AC3 changes |
+| X5 | A fix's content checks: feature-04 AC3 validates a whole-book fix like a new book (every part judged, failing parts regenerated), while feature-10 D1 and AC13 list a content-check failure in a part the fix may not change (the user's own edits it was not asked to change, O5) as a warning, and never regenerate that part | (a) feature-10's rule for content checks; (b) feature-04's | (a): feature-10 O5 is the owner's own answer, and (b) would replace the user's text. Feature-04 AC3 changes. The template check is X11 |
 | X6 | A retired image model: feature-06 O21 remakes every image on the next swap or fix, but feature-07 AC24 and AC25 (swaps) and feature-10 (fixes) do not say so | (a) both files take O21's rule, with the notice and free cancel; (b) keep O21 to feature-06 | (a): otherwise a swap under a retired model has no defined result |
 | X7 | Covers in the print PDF: feature-12 AC14 still places the covers inside the print PDF, against feature-08 D3 (covers only on the wrap) | (a) feature-12 follows feature-08 | (a): one layout for every language. Card `p2-09-feature-08-library.f1-print-interior-covers.m1-feature-12-print-covers` |
 | X8 | Picture-book extras: feature-05 Q6 puts them once at the end, while feature-04's check expects extras after every chapter and SPEC F2 step 2 says "after each chapter" | (a) the check and F2 follow Q6 | (a): Q6 is the owner's own answer. Card `p2-06-feature-05-book-types.m1-picture-extras-per-book` |
+| X9 | A previewed part that fails the validator in the paid book: feature-02 Q1 (AC23) and feature-03 Q4 (AC10) regenerate it and tell the user, while feature-04 Q2 and AC7 never regenerate the previewed parts, so a failure on their own content or pages fails the attempt (and, after 4, the order is refunded). All three are the owner's own answers | (a) regenerate the failing previewed part and tell the user (feature-02 Q1, feature-03 Q4); (b) never regenerate it; the attempt fails (feature-04 Q2, AC7) | (a): two of the three answers say so, the user gets their book instead of a refund for a part that could be fixed, and the ready notice already tells them it differs from the preview. Feature-04 AC7 and its D3 change: the previewed parts are still not regenerated for book-wide checks (repetition is fixed in the later chapter), only for a failure on their own content or pages |
+| X10 | A plan payment still pending at account deletion and confirmed after it: feature-09 Q16 (delegated, AC29) refunds it, cancels its mandate and tells the user by email, while feature-01 Q10 (owner, AC28) keeps no address or number after the final message; feature-01 D2 tells of an announced debit in advance for that reason | (a) refund it and cancel its mandate with no message after deletion; the deletion screen and the final message say in advance that a payment still pending will be refunded if it is confirmed, as D2 does for a debit; (b) keep the address until every pending payment settles, then send a notice; (c) refund it silently, with nothing said in advance | (a): it keeps the owner's Q10 and follows D2's pattern; (b) re-decides Q10; (c) leaves a refund the user cannot explain. Feature-01 AC19, AC21, AC22 and AC28 and feature-09 AC29 change |
+| X11 | The template check in a fix: feature-04 AC3 (through AC2) and D4 make a template difference on a page the fix did not touch a warning, while feature-10 AC13 counts "every page matching the type's template" among the whole-book checks that decide the result | (a) feature-04 D4: a difference on an untouched page is a warning, and every page the fix changes must match; (b) feature-10 AC13: every page must match, so a fix fails on a page the user saved past a warning | (a): R28 lets the user save past a template warning, and under (b) a fix of chapter 5 would fail, and refund the book, because of the user's own chapter 3. Feature-10 AC13 changes |
 
 ## 3. SPEC.md and feature-file edits that follow
 
@@ -60,13 +63,14 @@ settled, one card, `p2-20-spec-reconcile`, makes these edits, with its own revie
 - Scope, R9, F3 step 4, F7 success, F8 and the glossary's "Version": four files per version, not three (feature-08 Q1).
 - N3: the print-ready PDF is the print interior, as settled by X3 (feature-08 D3).
 - N5: pages the user saved past a template warning, and pages a rewrite or fix did not touch, are not counted (R28,
-  feature-04 D4, feature-10 D1).
+  feature-04 D4, as X11 settles).
 - N6 and F7 ("validated as in F4"): in a rewrite or fix only the part it may change is judged (feature-04 D1,
   feature-07 Q13).
 - N4: a fix of an already-refunded book that ends unfixed, with nothing returned, counts as ended (feature-11
   answer 13; card `p2-12-feature-11-admin.m7-n4-refunded-fix`).
-- F1 and R48: deletion cancels every mandate of the plan; a plan payment confirmed after deletion is refunded and
-  the user told by email; an announced debit is not taken (feature-01 Q1, D2; feature-09 Q15, Q16).
+- F1 and R48: deletion cancels every mandate of the plan, a pending payment's included; a plan payment confirmed
+  after deletion is refunded, and the user is told as X10 settles; an announced debit is not taken (feature-01 Q1,
+  Q10, D2; feature-09 Q15, Q16).
 - F2 step 2: the extras' numbers per chapter, once at the end for picture books (feature-05 Q6, D4); the style field
   and uploads (feature-06 O1, O2, O10, O16, O17).
 - F3: retries and attempts stop when the order ends (feature-03 Q9); F3, F7 and F10 may cite R44 (the writer's
@@ -84,10 +88,13 @@ settled, one card, `p2-20-spec-reconcile`, makes these edits, with its own revie
 
 **Feature files** (criteria change only through `p2-20`)
 
-- feature-04 AC3 (X5); its extras check for picture books (X8).
+- feature-01: AC19 and AC21 cancel every mandate of the plan, a pending payment's included (feature-09 Q15); AC19,
+  AC22 and AC28 as X10 settles.
+- feature-04 AC3 (X5); AC7 and D3 as X9 settles; its extras check for picture books (X8).
 - feature-07: AC24 and AC25 take O21 (X6); the back-cover description, if X4 is (a); AC15 cites feature-04 D2 for the
   disclaimer wording (card `p2-08-feature-07-editor.m6-disclaimer-wording-version`).
-- feature-10: fixes under a retired model (X6); AC24 and AC28 also close windows on an admin refund and an admin
+- feature-09: AC29 as X10 settles.
+- feature-10: AC13 as X11 settles; fixes under a retired model (X6); AC24 and AC28 also close windows on an admin refund and an admin
   credit return (feature-11 answers 13 and 15; feature-10 O11, O12); AC30 as X1 settles.
 - feature-11: AC26 as X1 settles; AC28 as X2 settles.
 - feature-12: AC14 (X7); AC25 and AC26 as X2 settles.

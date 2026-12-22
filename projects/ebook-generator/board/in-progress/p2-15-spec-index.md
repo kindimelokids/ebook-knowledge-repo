@@ -47,6 +47,17 @@ feature cards never edit the same file.
 | AC2 | All 177 answers from the 24 feature and fix cards (134 the owner's own, 43 delegated) are in `specs/ANSWERS-F01-F06.md` and `ANSWERS-F07-F12.md`, one row each with the SPEC.md items it changes. TRACEABILITY.md gains a section that links both, per feature file, with counts: the answers live in files it links because TRACEABILITY.md plus 177 rows would pass 300 lines (the same move `p2-16` made for the R table). Each flow F1–F12 has a "Changed by" line, and the NFR and constraint tables a "Changed by" line, built by script from the ANSWERS "Changes" columns. `specs/SIGN-OFF.md` lists the delegated answers (§1), the conflicts between answers (§2, X1–X8, each with options and a recommendation) and the SPEC.md and feature-file edits that follow (§3), made by the new card `p2-20-spec-reconcile` after the sign-off | Each card's "Owner answers for p2-15" read against the ANSWERS rows; ids checked against each feature file's Open questions table; the per-feature counts in TRACEABILITY.md computed from the ANSWERS tables |
 | AC3 | `specs/INDEX.md` lists SPEC.md, SIGN-OFF.md, TRACEABILITY.md, both ANSWERS files and the twelve feature files, each with its line count | `cleanup.sh`: "INDEX.md drift: none", findings 0 |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High — previewed part failing in the paid book: feature-02 Q1 / feature-03 Q4 against feature-04 Q2 / AC7, not in §2 | Yes: feature-02 AC23 and feature-03 AC10 regenerate; feature-04 AC7 fails the attempt | SIGN-OFF.md §2 row X9 (options, recommendation); §3 feature-04 AC7 and D3 "as X9 settles"; the three ANSWERS rows point to X9 | Read X9 against feature-02 AC23, feature-03 AC10, feature-04 AC7 |
+| 2 High — §3 copied feature-09 Q16's email after deletion into F1, against feature-01 Q10; no feature-01 edit | Yes: feature-01 AC22/AC28 keep no address after the final message | SIGN-OFF.md §2 row X10; §3 F1/R48 bullet now "told as X10 settles"; §3 adds feature-01 AC19, AC21 (every mandate, a pending payment's included), AC22, AC28 and feature-09 AC29; ANSWERS feature-01 Q10 and feature-09 Q16 point to X10 | Read X10 against feature-01 AC22, AC28 and feature-09 AC29 |
+| 3 High — template check in a fix (feature-04 D4 against feature-10 AC13) missing; X5 mis-described; N5 bullet credited feature-10 D1 | Yes: feature-10 AC13 lists "every page matching the type's template" among the deciding whole-book checks | X5 reworded to content checks only; new row X11 for the template check; §3 N5 bullet credits feature-04 D4 "as X11 settles"; §3 feature-10 AC13 "as X11 settles" | Read X5 and X11 against feature-04 AC2, AC3, D4 and feature-10 AC13 |
+
+Findings 4 (Medium), 5 (Medium) and 6 (Low) are cards `p2-15-spec-index.m1-missing-section-3-edits`, `.m2-changed-by-gaps`
+and `.m3-new-r-id-wording`. The handoff log's line "all in SIGN-OFF.md §2 or §3" was wrong (finding 4); `.m1` holds what it missed.
+
 ## Files to load
 
 | Path | Why |
@@ -98,3 +109,4 @@ Notes: All 177 ids present (134 owner, 43 delegated), matching TRACEABILITY's co
   The cards' notes for p2-15 (cross-file needs) are all in SIGN-OFF.md §2 or §3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). AC1 index 12 written; AC2 177 answers in ANSWERS-F01-F06/F07-F12 linked from TRACEABILITY, Changed-by lines, SIGN-OFF.md; AC3 INDEX, no drift
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fixing findings 1-3 (High)
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High); findings 1–3 fixed (X9, X10, X11, X5 reworded); 4–6 filed as `.m1`–`.m3`.

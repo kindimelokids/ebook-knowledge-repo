@@ -40,7 +40,7 @@
 | Q7 | Phone code 10 minutes; email links 1 hour, single use; 5 wrong tries in a row pause that method 15 minutes; passwords of 8 characters or more | owner | F1 failure modes |
 | Q8 | Phone codes for any country | owner | F1 steps, R26 |
 | Q9 | Deletion asks for a fresh sign-in if the last one was over 10 minutes ago | owner | F1 failure modes |
-| Q10 | When the deletion is done, a final email (SMS for a phone-only account) in the user's language; then the address is not kept | owner | F1 failure modes, R14 |
+| Q10 | When the deletion is done, a final email (SMS for a phone-only account) in the user's language; then the address is not kept | owner | F1 failure modes, R14 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X10) |
 | Q11 | Before a language is picked, screens use the browser's language if it is one of the nine, else English | owner | F1 step 2, F12, R5 |
 | Q12 | A phone-only account gets SMS wherever other accounts get email | owner 2026-12-23 | F1, F3 and F7 notices (R17) |
 | D1 | A waiting email-and-password sign-up is voided when the address gets an account another way | delegated | — |
@@ -53,7 +53,7 @@
 
 | Id | Answer | By | Changes in SPEC.md |
 |---|---|---|---|
-| Q1 | The paid book keeps the previewed contents and chapter 1; page fitting changes only other chapters; a previewed part is regenerated only if it fails the validator itself, and the user is told which and why | owner | F2 step 4, F4, F5, R45 |
+| Q1 | The paid book keeps the previewed contents and chapter 1; page fitting changes only other chapters; a previewed part is regenerated only if it fails the validator itself, and the user is told which and why | owner | F2 step 4, F4, F5, R45 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X9) |
 | Q2 | Any change to the order after a preview drops the preview; the user is told before paying; the preview taken still counts toward the 3 | owner | F2 step 4, R45 |
 | Q3 | A preview shows "taking longer" after 5 minutes; one that fails or is not done at 30 minutes ends and does not count | owner | F2 step 4, N2, N4 |
 | Q4 | The "how much did you learn" checklist is not offered for picture books, and is dropped if the user switches to that type | owner | F2 step 2, R46 |
@@ -74,7 +74,7 @@
 | Q1 | A paid order cannot be cancelled; it runs to delivery or to the automatic refund | owner | F3 steps |
 | Q2 | A finally failed order leaves no book in the library | owner | F3 failure modes, F8 |
 | Q3 | A per-book refund is the full amount paid; the owner bears the provider's kept fee and GST | owner | F3 failure modes, R32, R40 |
-| Q4 | A previewed chapter 1 that fails the validator in the full book is regenerated (R49), and the ready notice says it differs from the preview | owner | F3 failure modes, R45 |
+| Q4 | A previewed chapter 1 that fails the validator in the full book is regenerated (R49), and the ready notice says it differs from the preview | owner | F3 failure modes, R45 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X9) |
 | Q5 | The progress page shows named stages (contents, chapters k of n, images k of m, checking, making files, ready) | owner | F3 steps, R17 |
 | Q6 | A retry shows on the progress page as "attempt k of 4", with no reason | owner | F3 steps, R32 |
 | Q7 | A change on the progress page shows within 10 seconds, without reloading | owner | F3 steps, R17 |
@@ -88,7 +88,7 @@
 | Id | Answer | By | Changes in SPEC.md |
 |---|---|---|---|
 | Q1 | The AI judge's pass mark is 4 or more out of 5 for each chapter on accuracy, repetition and topic fit, as on simplicity | owner | F4 steps, N6, R31 |
-| Q2 | The free preview passes the free checks and the AI judge before it is shown; the paid book never regenerates the previewed parts, and a repetition with a later chapter is fixed in the later chapter; a preview that still fails is not shown and not counted | owner | F2 step 4, F4, R45 |
+| Q2 | The free preview passes the free checks and the AI judge before it is shown; the paid book never regenerates the previewed parts, and a repetition with a later chapter is fixed in the later chapter; a preview that still fails is not shown and not counted | owner | F2 step 4, F4, R45 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X9) |
 | Q3 | The disclaimer page carries the admin's wording for each kind (medical, legal, financial) found; a ticked book where none was found carries all three | owner | F4, C6, R13, F11 |
 | Q4 | R43's calibration stops at 20 at-level and 20 harder chapters per pair; a pair still short of 5 has no free readability check, and the AI judge alone checks it | owner | Left to Phase 4 (readability limits), R43 |
 | D1 | In a rewrite with AI or a one-chapter fix, a check failing only on a part not rewritten is a warning; narrowed by D4 | delegated | F7, F10, N6, R28 |
