@@ -3,7 +3,7 @@ id: p2-07-feature-06-images
 title: "Feature file 06: Make and place images in one style"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -166,3 +166,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: fix card `.f1-model-across-versions` filled in (finding verbatim, reproduction, ACs); round-2 Medium/Low filed as `.m8`–`.m10`; AC1 unticked, carried by `.f1`.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to done/. round 2 split into 1 fix card(s)
