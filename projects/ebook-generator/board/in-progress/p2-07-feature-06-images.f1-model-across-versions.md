@@ -3,7 +3,7 @@ id: p2-07-feature-06-images.f1-model-across-versions
 title: "Feature 06: one image model per book across its versions"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-07-feature-06-images]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-07-feature-06-images
 depth: 1
 source: review of p2-07-feature-06-images round 2, 2026-12-23
 created: 2026-12-23
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-41ad84a8
+claimed_at: 2026-12-23T00:53:27+0530
+branch: 
 ---
 
 # p2-07-feature-06-images.f1-model-across-versions — fix surviving finding: model-across-versions
@@ -88,3 +88,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: created by split.sh from p2-07-feature-06-images round 2 (depth 1).
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: claimed.
