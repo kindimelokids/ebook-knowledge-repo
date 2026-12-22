@@ -52,8 +52,8 @@ test-writer can write failing tests from it without asking anyone.
 
 | AC | Change | Checked by |
 |---|---|---|
-| AC1 | `specs/features/feature-01-accounts.md` (226 lines) from `factory/templates/feature.md`: F1's steps 1–3 (AC2, AC3, AC8, AC9), success (AC11), failure modes (AC12–AC16, AC18–AC30), R14, R15, R26, R48 and N4 (AC24) | Traceability table, one row per AC |
-| AC2 | 30 Given/when/then criteria; error paths AC12, AC13, AC15, AC16, AC29 | reading each AC |
+| AC1 | `specs/features/feature-01-accounts.md` (246 lines after round-1 fixes) from `factory/templates/feature.md`: F1's steps 1–3 (AC2, AC3, AC8, AC9), success (AC11), failure modes (AC12–AC16, AC18–AC30), R14, R15, R26, R48 and N4 (AC24) | Traceability table, one row per AC |
+| AC2 | 31 Given/when/then criteria; error paths AC12, AC13, AC15, AC16, AC29, AC31 | reading each AC |
 | AC3 | Every AC traced to an R-id, SPEC flow, C7, N4, or an owner answer Q1–Q12 (2026-12-22/23); 5 points with one real answer marked "assumption" (AC4, AC10, AC24, AC27, AC29); no TBD | `grep -niE 'TBD\|to be decided'` empty |
 | AC4 | No library, service or schema named; SPEC.md, INDEX.md, TRACEABILITY.md untouched; the 12 answers listed below for `p2-15` | `git diff --stat` |
 | AC5 | AC22: an announced debit is not taken; taken anyway → refunded in full at once (Q1) | feature file AC22 |
@@ -117,6 +117,17 @@ Notes: Pinned copy only (228 lines, INDEX first, template followed, no TBD) agai
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC6 and AC7 added from `p2-19` round 2.
 - 2026-12-22 s-Prashants-MacBook-Pro-44c3ef05: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: feature file written; 12 owner questions asked and answered.
+- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: round 1 FAIL (3 High); fixed by D1-D3 (delegated); m1-m9 filed.
+
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High: a pending password sign-up merged into a Google account | Yes: AC6 + AC9 + the edge row let A's password open V's account | New AC31: the waiting sign-up is void once the address has an account another way; its link refused as used, its password never works, a password only by reset; AC6 points to it; edge row updated (D1) | reading AC6, AC9, AC31, AC14 and the edge row together |
+| 2 High: an announced debit refunded after deletion cannot be told | Yes: AC22 told the user afterwards, AC28 drops the address | AC22: the user is told in advance, on the deletion screen (AC19) and in the final message (AC28), that a debit taken anyway is refunded in full at once, and the bank time (D2) | the T-24h / T-10h / T timeline against AC19, AC22, AC23, AC28 |
+| 3 High: AC3 and AC4 give a waiting sign-up different amounts | Yes: 10 to 20 during a pending link | AC4: an account receives the amount set when it becomes usable, so a waiting sign-up gets the new amount (D3) | the 10-to-20 case against AC3, AC4, AC6 |
+
+Findings 4 to 12 (Medium, Low) are filed as `p2-02-feature-01-accounts.m1` to `p2-02-feature-01-accounts.m9` in `board/todo/`.
 
 ### Owner answers for p2-15
 
@@ -136,6 +147,15 @@ To carry into SPEC.md F1 and TRACEABILITY.md (as new R-ids or extensions of R14,
 | Q10 | Deletion done | Final email (SMS for phone-only) in the user's language; then the address or number is not kept | owner 2026-12-22 | AC28 |
 | Q11 | Screen language before picking | Browser's language if one of the nine, else English; picker on the screen | owner 2026-12-22 | AC2 |
 | Q12 | Notices for a phone-only account | SMS instead of email, besides in-app (touches F3's R17 notices) | owner 2026-12-23 | AC17 |
+
+Delegated after round 1 (the owner told the coordinating session on 2026-12-22 to take the recommended option;
+recorded as "owner-delegated 2026-12-22: recommended option"; the owner reviews them at the Phase 2 sign-off):
+
+| # | Choice (delegated) | Options weighed | Taken, and why | Feature AC |
+|---|---|---|---|---|
+| D1 | A waiting email-and-password sign-up when the address gets an account another way (delegated) | Void it; keep it and add its password when the link is opened; ask the account's owner to approve the password | Void it: the password was set by someone not proven to own the address, and keeping it lets a stranger's password open the account; a password is still available by reset | AC31, AC6 |
+| D2 | Telling the user of an announced debit refunded after deletion (delegated) | Tell in advance on the deletion screen and in the final message; keep the address until the debit date passes and send a notice; refund silently | Tell in advance: keeps Q10 (nothing kept after the final message) and still meets R40's "told how long the bank may take" | AC22, AC19, AC28 |
+| D3 | Which sign-up credit amount a sign-up waiting for its link gets (delegated) | The amount set when the account becomes usable; the amount set when the sign-up was submitted | When usable: one moment for every method, matches AC3 and Q6 (no credits until verified) | AC4 |
 
 Assumptions stated in the feature file (one real answer each, not the owner's): AC4 no retroactive sign-up credits;
 AC10 a password sign-up for an existing address offers sign-in or reset; AC24 a free preview being made is stopped;

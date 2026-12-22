@@ -16,7 +16,7 @@ created: 2026-12-22
 3. [States and edge cases](#states-and-edge-cases)
 4. [Data in / data out](#data-in--data-out)
 5. [Out of scope](#out-of-scope)
-6. [Open questions](#open-questions) — all answered by the owner; carried into SPEC.md by `p2-15`
+6. [Open questions](#open-questions) — answered by the owner (Q1–Q12) or by delegation (D1–D3); carried into SPEC.md by `p2-15`
 7. [Traceability](#traceability)
 
 ## User story
@@ -26,7 +26,7 @@ library and credits; and as a user, I want to delete my account and everything i
 what I give up.
 
 "Owner 2026-12-22 (p2-02)" and "owner 2026-12-23 (p2-02)" mark answers given for this card; each is in
-[Open questions](#open-questions) as Q1–Q12. "Assumption" marks a point with one real answer, stated here.
+[Open questions](#open-questions) as Q1–Q12; "owner-delegated 2026-12-22" marks D1–D3 there. "Assumption" marks a point with one real answer, stated here.
 
 ## Acceptance criteria
 
@@ -49,13 +49,16 @@ Numbered, observable, independently checkable. These become the test names.
   land on their library (empty) with their credit balance shown, both in their language. If the admin has set 0,
   the balance shows 0.
 - **AC4** — Given the admin changes the free sign-up credits, when an existing account is next opened, then its
-  balance is unchanged; only accounts created after the change receive the new amount.
+  balance is unchanged; an account receives the amount set at the moment it becomes usable (at once for Google,
+  phone code and email link; when its verification link is opened for email and password, AC6), so a sign-up
+  waiting for its link when the amount changes receives the new amount (owner-delegated 2026-12-22: recommended
+  option, D3).
 - **AC5** — Given a visitor signing up with email and password, when they submit a password shorter than 8
   characters, then the sign-up is refused with that reason and no account is created.
 - **AC6** — Given a visitor who submits a valid email and password, when the sign-up is accepted, then a
   verification link is emailed in their language, valid for 1 hour and usable once; until it is opened, signing
   in with that address and password is refused with a message to open the link, and no sign-up credits are given.
-  When it is opened, the account becomes usable and receives the sign-up credits (AC3).
+  When it is opened, the account becomes usable and receives the sign-up credits (AC3), unless AC31 applies.
 - **AC7** — Given an unopened verification link older than 1 hour, or one already used, when it is opened, then
   it is refused with the reason and an offer to send a new link; nothing else changes.
 - **AC8** — Given a phone number from any country, when the visitor asks for a code, then a one-time code is sent
@@ -67,6 +70,10 @@ Numbered, observable, independently checkable. These become the test names.
 - **AC10** — Given an address that already has an account, when a visitor tries to sign up with it using email
   and password, then no account is created and the screen offers to sign in or to reset the password
   (assumption, follows AC9).
+- **AC31** — Error path: given an email-and-password sign-up still waiting for its verification link, when the same
+  address gets an account by another method first (Google or an email link), then the waiting sign-up is void:
+  its link is refused as used (AC7), its password never signs in to that account, and that account's owner may
+  set a password only by a reset (AC14) (owner-delegated 2026-12-22: recommended option, D1).
 
 ### Signing in
 
@@ -99,7 +106,8 @@ Numbered, observable, independently checkable. These become the test names.
   cancelled at once and this month's plan fee is not refunded; each order, fix, rewrite or check with AI still
   running, with the statement that any credits it returns are given up too; that a per-book payment refunded by
   a failing order or fix is still refunded; that no delivered book is refunded; and that books, files and
-  credits are then deleted and only the payment records the law requires are kept.
+  credits are then deleted and only the payment records the law requires are kept; and, when a renewal debit
+  was announced (C7), what AC22 says.
 - **AC20** — Given the deletion screen, when the user leaves it without confirming, then nothing changes: the plan,
   credits, books and running work are as before.
 - **AC21** — Given an active plan, when the user confirms the deletion, then the plan and its mandate are
@@ -107,7 +115,10 @@ Numbered, observable, independently checkable. These become the test names.
   refunded.
 - **AC22** — Given a renewal debit whose 24-hour notice (C7) went out before the confirmation, when the deletion is
   confirmed, then that debit is not taken; if it is taken anyway, it is refunded in full at once, with no action
-  from the user, and the user is told how long their bank may take to show it (as in F3).
+  from the user. Because no address or number is kept after deletion (AC28), the user is told this in advance:
+  the deletion screen (AC19) and the final message (AC28) say that an announced debit, if taken anyway, is
+  refunded in full at once, and how long their bank may take to show it (as in F3) (owner-delegated 2026-12-22:
+  recommended option, D2).
 - **AC23** — Given nothing is running at confirmation, when the user confirms, then the account, every version of
   every book, every file and all credits are deleted at once; the user is signed out everywhere.
 - **AC24** — Given an order, fix, rewrite or check with AI running at confirmation, when the user confirms, then
@@ -127,7 +138,8 @@ Numbered, observable, independently checkable. These become the test names.
   stays cancelled, and a new subscription needs a new mandate (C7; assumption, as the plan was cancelled at once).
 - **AC28** — Given the deletion has happened, when it completes, then a final message in the user's language, by
   email (or by SMS for a phone-only account), says the account, books and credits are deleted and that only the
-  payment records the law requires are kept; after it is sent, the address or number is not kept.
+  payment records the law requires are kept, and, when a renewal debit was announced, says what AC22 says; after it
+  is sent, the address or number is not kept.
 - **AC29** — Error path: given a deleted account, when anyone signs in with its Google account, address or phone
   number, then no account is found and they may sign up afresh, which makes a new, empty account with the
   sign-up credits (AC3; assumption: nothing but payment records remains to recognise the old account); any
@@ -148,7 +160,7 @@ Numbered, observable, independently checkable. These become the test names.
 
 | Edge case | Behaviour |
 |---|---|
-| A pending email-and-password sign-up, then Google with the same address | One account (AC9); sign-up credits once |
+| A pending email-and-password sign-up, then Google with the same address | One account, the Google one (AC9); the pending sign-up is void and its password never works (AC31); sign-up credits once |
 | A failing order during a waiting deletion | Credits given up (AC26); a per-book payment refunded |
 | The user cancels the deletion, then subscribes again | A new plan with a new mandate under C7 (AC27) |
 | A rewrite running at confirmation | Ends within 30 minutes by F7; its returned credits are given up (AC24, AC26) |
@@ -174,7 +186,10 @@ only the payment records the law requires remain.
 
 ## Open questions
 
-All asked of the owner with `AskUserQuestion`; none is open.
+Q1–Q12 were asked of the owner with `AskUserQuestion` and answered by the owner. D1–D3 were settled after round 1
+by delegation: the owner told the coordinating session on 2026-12-22 to go ahead with the recommended option, so
+each is "owner-delegated 2026-12-22: recommended option", reviewed by the owner at the Phase 2 sign-off. None is
+open.
 
 | # | Question | Blocks | Asked of Amit on | Answer |
 |---|---|---|---|---|
@@ -190,6 +205,9 @@ All asked of the owner with `AskUserQuestion`; none is open.
 | Q10 | Telling the user the deletion is done | AC28 | 2026-12-22 | A final email, or SMS for a phone-only account |
 | Q11 | Sign-in screen language before picking | AC2 | 2026-12-22 | The browser's language if one of the nine, else English |
 | Q12 | Notices for a phone-only account | AC17 | 2026-12-23 | SMS instead of email, besides in-app |
+| D1 | A waiting password sign-up when the address gets an account another way | AC31 | delegated 2026-12-22 | The waiting sign-up is void; a password only by reset |
+| D2 | Telling the user of a refunded announced debit after deletion | AC22, AC28 | delegated 2026-12-22 | Told in advance, on the deletion screen and in the final message |
+| D3 | Which sign-up credit amount a waiting sign-up gets | AC4 | delegated 2026-12-22 | The amount set when the account becomes usable |
 
 ## Traceability
 
@@ -198,7 +216,7 @@ All asked of the owner with `AskUserQuestion`; none is open.
 | AC1 | SPEC §Users and roles (Visitor); R1, R16 |
 | AC2 | R4, R5; owner 2026-12-22 (p2-02) Q11 |
 | AC3 | SPEC F1 steps 1–3, success; R15, R26, R5 |
-| AC4 | R15, R23; SPEC F11 success ("applies after it"); assumption: no retroactive grant |
+| AC4 | R15, R23; SPEC F11 success ("applies after it"); assumption: no retroactive grant; owner-delegated 2026-12-22 D3 |
 | AC5 | owner 2026-12-22 (p2-02) Q7 |
 | AC6 | R15, R26; owner 2026-12-22 (p2-02) Q6, Q7 |
 | AC7 | SPEC F1 failure modes (expired code, try again); owner 2026-12-22 (p2-02) Q6, Q7 |
@@ -216,12 +234,13 @@ All asked of the owner with `AskUserQuestion`; none is open.
 | AC19 | R48, R14; owner 2026-12-22 (p2-02) Q2, Q3 |
 | AC20 | R48 (deletion only on confirmation) |
 | AC21 | R48; C7; owner 2026-12-22 (p2-02) Q2 |
-| AC22 | C7; R40; owner 2026-12-22 (p2-02) Q1 (card AC5) |
+| AC22 | C7; R40; owner 2026-12-22 (p2-02) Q1 (card AC5), Q10; owner-delegated 2026-12-22 D2 |
 | AC23 | R14, R48; SPEC F1 failure modes, F8 |
 | AC24 | R48; SPEC F3, F7, F10; N4; R32, R38, R39, R42; owner 2026-12-22 (p2-02) Q4 (card AC7); assumption (free preview) |
 | AC25 | owner 2026-12-22 (p2-02) Q4 (card AC7) |
 | AC26 | R48, R12, R40; owner 2026-12-22 (p2-02) Q3 (card AC6) |
 | AC27 | owner 2026-12-22 (p2-02) Q4; C7; R48; assumption (plan stays cancelled) |
-| AC28 | R5; owner 2026-12-22 (p2-02) Q10, Q12 |
+| AC28 | R5; owner 2026-12-22 (p2-02) Q10, Q12; owner-delegated 2026-12-22 D2 |
+| AC31 | R26; owner 2026-12-22 (p2-02) Q5, Q6; owner-delegated 2026-12-22 D1 |
 | AC29 | R14, R48; SPEC F8 failure modes; assumption (new sign-up) |
 | AC30 | R14, R48; SPEC F11 (admin sees every user) |
