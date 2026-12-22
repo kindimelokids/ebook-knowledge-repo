@@ -96,7 +96,21 @@ VERDICT: FAIL
 
 Notes: All 177 ids present (134 owner, 43 delegated), matching TRACEABILITY's counts; attribution and dates correct in every row checked; no summary changes an answer's meaning; no writer's choice credited to the owner. "Changed by" lines match the ANSWERS columns exactly. X1–X8 real and correctly sourced apart from X5's description. No TBD; every new document opens with an INDEX and is under 300 lines. Could not run cleanup.sh (no shell) or see a git diff. Accepted AC2's answers in files TRACEABILITY.md links, as the card explains (300-line limit).
 ```
-- Round 2: pending
+- Round 2: PASS (2026-12-23, a fresh `reviewer-spec`, pinned copy at 571c72e)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/SIGN-OFF.md:93, :97 (also :48 for X5); board/todo/p2-20-spec-reconcile.md:40 | For X9 and X11 (and X5, as in round 1), §3 lists edits only on the recommended option's side: X9 names feature-04 AC7 and D3 but not feature-02 AC23 or feature-03 AC10; X11 names feature-10 AC13 but not feature-04 AC2, AC3 or D4. X1 and X2 name both sides. p2-20 AC3 says "no other criterion changes" | The owner picks X9 (b): p2-20 makes the §3 edit, leaves feature-04 as it is, and AC3 bars it from touching feature-02 AC23 and feature-03 AC10, so the round-1 contradiction survives sign-off. Only on a non-recommended option, and X9/X11 name the criteria, so not High |
+| 2 | Low | specs/SIGN-OFF.md:54 (X11) | X11 says feature-04 makes a template difference on an untouched page a warning; true only of a one-chapter fix (AC3 → AC2, D4). A whole-book fix is validated as AC1, where every page decides | The owner reads (a) as feature-04's existing rule for every fix; for a whole-book fix it extends D4 |
+| 3 | Low | board/review/p2-15-spec-index.md:47 | The card's "What changed" row for AC2 still says §2 is "X1–X8" | A reader expects 8 rows and finds 11 |
+
+Round-1 findings 1–3 fixed in the files: X9 matches feature-02 AC23/Q1, feature-03 AC10/Q4 and feature-04 Q2/AC7/A8, all credited to the owner; §3 makes feature-04 AC7 and D3 depend on X9; SPEC.md:54-55 excludes the §2 conflicts. X10 matches feature-09 AC29/Q16 (delegated) and feature-01 AC28/Q10 and AC22's D2 reasoning; the F1/R48 bullet no longer decides it; §3 names feature-01 AC19, AC21, AC22, AC28 and feature-09 AC29. X5 now describes feature-10 AC13/D1 as content checks only; X11 matches feature-10 AC13 against feature-04 AC2/D4 and the p2-08…f1.f1 note; the N5 bullet credits R28 and feature-04 D4 "as X11 settles".
+
+Notes: X9–X11 offer real options, recommendations marked as p2-15's; no answer credited to the wrong party; §1 adds to 43. Every document opens with an INDEX, all under 300 lines, INDEX counts checked right; no TBD. Could not diff against 152fbfa or run cleanup.sh (no .git in the pin, no shell). Kept finding 1 at Medium: only on a non-recommended option.
+```
 
 ## Handoff log
 
@@ -111,3 +125,4 @@ Notes: All 177 ids present (134 owner, 43 delegated), matching TRACEABILITY's co
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fixing findings 1-3 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High); findings 1–3 fixed (X9, X10, X11, X5 reworded); 4–6 filed as `.m1`–`.m3`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 Highs fixed: X9 preview regeneration, X10 email after deletion, X11 template check in a fix; Medium/Low filed as m1-m3
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its Medium and two Lows filed as `.m4-both-sides-of-x9-x11`, `.m5-x11-one-chapter-only`, `.m6-card-x-count`.

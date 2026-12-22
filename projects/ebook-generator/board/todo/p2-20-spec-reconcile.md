@@ -5,7 +5,7 @@ phase: 2
 agent: spec-writer
 status: todo
 modules: []
-depends_on: [p2-15-spec-index]
+depends_on: [p2-15-spec-index, p2-15-spec-index.m4-both-sides-of-x9-x11]
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -71,3 +71,4 @@ say one thing.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-15` (SIGN-OFF.md §3). Waits for the owner's §1 and §2 decisions.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: depends on `p2-15-spec-index.m4-both-sides-of-x9-x11` (p2-15 round 2 finding 1): §3 must name both sides of X5, X9 and X11 before these edits are made.
