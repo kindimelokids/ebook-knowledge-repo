@@ -36,7 +36,7 @@ test-writer can write failing tests from it without asking anyone.
 - [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F7 in SPEC.md, and every requirement (R-id) and NFR that F7 names.
 - [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
-- [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
+- [ ] AC3 (open in `p2-08-feature-07-editor.f1-rewrite-validates-user-text`: what a rewrite's validator judges was left open, round 2 finding 1) — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [x] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
@@ -177,3 +177,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: fix card f1 filled in; round 2's Medium and Lows filed as m6-m8. **For p2-15**: answer 12 (delegated) is in the list above, after the round-1 log line; m8 asks to keep it there. Closing with the scope that passed.
