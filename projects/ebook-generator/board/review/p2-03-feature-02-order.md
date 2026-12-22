@@ -111,7 +111,21 @@ Notes: Reviewed the card's AC1-AC6, the feature file (242 lines, INDEX present, 
 Not verifiable: the interview itself. The answer labels copied into my context say "Tier and page count" (Q5), "Until they leave the form" (Q6) and "Calendar month" (Q7). The card records "page range" set by the admin, "open and unchanged", and "India time". These may come from the option descriptions; if they do not, AC15 and AC17-AC19 rest on the author's own choices.
 No research claims are cited, so the verification files were not loaded.
 ```
-- Round 2: pending
+- Round 2:
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | projects/ebook-generator/specs/features/feature-02-order.md:96-98, :106-107 | Since D2, a preview counts from the moment it is asked for and is given back if it fails (AC21). Nothing says which month gets the preview back when the request and the failure fall in different calendar months (India time). | A preview asked for at 23:58 IST on 31 January fails at 00:28 on 1 February. One test expects February to show 3 previews left; another expects 2, with the give-back applied to February's count. |
+| 2 | Low | projects/ebook-generator/specs/features/feature-02-order.md:101-102, :239 | AC19 tells a user who has used all 3 previews that "previews reset on the 1st of next month", but under D2 a preview still being made that fails is given back earlier (AC21). Also, AC20's traceability row cites only N2 and Q3, while its "stays counted" rests on D2. | An account has 2 previews shown and 1 still being made, and asks for a fourth. It is told to wait until the 1st. Ten minutes later the running preview fails and a slot opens, so the message was wrong. A reader following AC20's source cannot find where counting from the request was decided. |
+
+Notes: I checked both round-1 High fixes in the file itself. Finding 1 is fixed: AC24 (lines 117-118) says ticking the box, or giving AC11's confirmation, is not a change. Finding 2 is fixed: AC18-AC21 count a preview from the moment it is asked for, include previews still being made in the cap across orders and tabs, and give a failed one back. D1 and D2 are marked as owner-delegated in Open questions and Traceability, and neither fix introduces a new contradiction.
+Also re-checked: every F2 step, success state and failure mode; R7, R11, R15, R16, R24, R25, R33, R45, R46 and N2, N3, N4, N7; card AC5 and AC6; no TBD; no implementation choice; 249 lines with an INDEX; nothing contradicts KICKOFF §3/§6 or HANDOFF's decisions (C6 and R24 narrow the "mandatory" disclaimer).
+I did not re-raise round 1's findings 3-8 (cards .m1-.m6).
+Not verifiable: the interview, and the delegation itself. D1 and D2 are dated 2026-12-22, but they answer round-1 findings raised on 2026-12-23. I accepted them as the standing delegation your brief describes.
+```
 
 ## Handoff log
 
@@ -147,3 +161,4 @@ are from the description of the option the owner chose, shown with it in the que
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to in-progress/. round 1 FAIL: fixing findings 1-2 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: round 1 FAIL; findings 1-2 fixed by delegated choices D1-D2 (the owner's delegation, relayed by the coordinating session); findings 3-8 filed as `.m1`-`.m6`.
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to review/ (round 2). round 2: finding 1 fixed in AC24 (D1), finding 2 in AC18-AC21 (D2); Medium/Low filed as m1-m6
+- 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: round 2 PASS; its two Lows filed as `.m7`, `.m8`. D1-D2 are dated 2026-12-22, the day the owner gave the delegation; they were applied on 2026-12-23.
