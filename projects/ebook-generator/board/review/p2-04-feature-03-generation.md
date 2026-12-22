@@ -152,3 +152,16 @@ I could not verify the owner answers beyond what the file and card record.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to in-progress/. round 1 FAIL: fix finding 1 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 1 FAIL; finding 1 fixed (AC12, and the same defect in AC15); findings 2–9 filed as `.m1`–`.m8`; to review for round 2.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 2). round 1 finding 1 fixed: AC12 excludes ended orders; AC15 fires once
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| retry-after-ended-order | `p2-04-feature-03-generation.f1-retry-after-ended-order` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
