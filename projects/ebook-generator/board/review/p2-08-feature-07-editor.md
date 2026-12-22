@@ -164,3 +164,16 @@ Notes:
      per picture and split one editing session across versions. Asked in round 1's fix (finding 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 1 FAIL (1 High). Fixed finding 1; Mediums and Lows filed as 5 cards.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 2). round 2: finding 1 fixed (S4 withdrawn; Q3 quoted; Q12 delegated)
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| rewrite-validates-user-text | `p2-08-feature-07-editor.f1-rewrite-validates-user-text` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
