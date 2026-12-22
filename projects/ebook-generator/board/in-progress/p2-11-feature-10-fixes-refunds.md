@@ -31,15 +31,28 @@ test-writer can write failing tests from it without asking anyone.
 
 ## Acceptance criteria
 
-- [ ] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
+- [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F10 in SPEC.md, and every requirement (R-id) and NFR that F10 names.
-- [ ] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
-- [ ] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
+- [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
+- [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
-- [ ] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
+- [x] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
-- [ ] AC5 (from `p2-19` review, finding 4, Medium) — The feature file settles: A rewrite of a chapter's tips, worksheet or QnA opens a window that F10's steps, R41 and the glossary call "a chapter" but F10's trigger calls "a part". Ask the owner if it is a choice. Read the other flows it names (F7, F10) in SPEC.md; record the answer for `p2-15` to carry into SPEC.md.
-- [ ] AC6 (from `p2-19` review, finding 10, Low) — The feature file settles: R50's "window still open" does not say at the request or at the final failure. Ask the owner if it is a choice. Record the answer for `p2-15` to carry into SPEC.md.
+- [x] AC5 (from `p2-19` review, finding 4, Medium) — The feature file settles: A rewrite of a chapter's tips, worksheet or QnA opens a window that F10's steps, R41 and the glossary call "a chapter" but F10's trigger calls "a part". Ask the owner if it is a choice. Read the other flows it names (F7, F10) in SPEC.md; record the answer for `p2-15` to carry into SPEC.md.
+- [x] AC6 (from `p2-19` review, finding 10, Low) — The feature file settles: R50's "window still open" does not say at the request or at the final failure. Ask the owner if it is a choice. Record the answer for `p2-15` to carry into SPEC.md.
+
+**What changed, per criterion**
+
+Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file's Open questions.
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | `specs/features/feature-10-fixes-refunds.md` (226 lines, INDEX first) from `factory/templates/feature.md`: AC1–AC32 cover F10's trigger (AC1–AC3), steps (AC10–AC13), success (AC14–AC15), every failure mode (AC4, AC18–AC20, AC25, AC29, AC30), and R12, R35, R39, R40, R41, R50, N2, N4 | Read F10 line by line against the Traceability table |
+| 2 | Every AC is Given / when / then; 14 are marked *Error path* | Read each AC |
+| 3 | Traceability table: every AC to an R-id, SPEC flow, research claim (`competitors` C3.2, `payments-india` C6.1, both CONFIRMED) or owner 2026-12-22 (O1–O12); six author assumptions A1–A6 marked as not the owner's; no TBD | `grep -i tbd` empty; read the table |
+| 4 | No library, schema or API; SPEC.md, TRACEABILITY.md and INDEX.md untouched; answers for `p2-15` in the handoff log | `git diff --stat` shows the feature file and this card only |
+| 5 | A rewrite of tips, worksheet or QnA opens a window over only that part (O1): the window definition, AC2, AC5, AC12 | Read the Acceptance criteria preamble |
+| 6 | R50's "window still open" is judged at the request (O2): AC9, AC25, AC26 | Read AC25, AC26 |
 
 ## Files to load
 
@@ -59,7 +72,7 @@ test-writer can write failing tests from it without asking anyone.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 3 items fixed (AC3 counted in both windows, AC13 named the fixed-page files, AC29 made observable).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -77,3 +90,18 @@ test-writer can write failing tests from it without asking anyone.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 added from `p2-19`'s review (finding 4), as HANDOFF's decision of 2026-12-22 says.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC6 added from `p2-19`'s review (finding 10), as HANDOFF's decision of 2026-12-22 says.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: feature file written; released to review.
+
+**Owner answers for p2-15** (all 2026-12-22, all the recommended option; carry into SPEC.md F10, R41, R50 and the glossary's "Fix"):
+1. O1 — A rewrite's window covers only the part rewritten: the chapter text, or its tips, worksheet or QnA (F10 Steps, R41 and the glossary's "a chapter" become "the rewritten part").
+2. O2 — R50's "window still open" is judged at the fix request.
+3. O3 — A fix succeeds when its version passes the validator (F4); the complaint guides it but is not judged.
+4. O4 — Up to 3 fix requests per window, one at a time.
+5. O5 — A fix leaves text the user edited (F7) untouched unless the request names that part.
+6. O6 — "7 days" is exactly 168 hours from delivery (book) or from the rewritten version (rewrite).
+7. O7 — A book refunded as unfixable stays in My Library, downloadable and editable.
+8. O8 — A failed whole-book fix returns the book's price only, not rewrite credits.
+9. O9 — A fix never opens or extends a window.
+10. O10 — An admin-triggered fix after the windows that fails returns nothing automatically; the admin decides (F11).
+11. O11 — A book refund closes every fix window on the book, rewrites' included.
+12. O12 — Returning a rewrite's credits (R50) closes that rewrite's window; other windows stay.
