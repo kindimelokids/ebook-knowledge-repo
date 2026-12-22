@@ -3,7 +3,7 @@ id: p2-07-feature-06-images.f1-model-across-versions
 title: "Feature 06: one image model per book across its versions"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-07-feature-06-images]
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-41ad84a8
 claimed_at: 2026-12-23T00:53:27+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -130,3 +130,4 @@ Notes: Graded the pinned copy only: fix card (finding verbatim vs the parent's r
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 1). AC1: AC2/AC3/AC25/AC31/Terms/Assumptions name one model per book; AC36 retired model (O21 delegated). AC2: style prompt, reference, character refs, restyles checked. AC3: AC3 test has one expected result
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 1 FAIL (1 High); back to in-progress; finding 1 fixed ("Retired model" defined; no new choice: O21 was decided on the provider-retired case); findings 2–4 filed as `.m1`–`.m3`.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 2). round-1 High fixed: Retired model defined (provider no longer serves it); AC3 keeps M when no tier uses it
