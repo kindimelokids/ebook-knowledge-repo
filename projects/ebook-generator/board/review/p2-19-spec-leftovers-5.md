@@ -3,7 +3,7 @@ id: p2-19-spec-leftovers-5
 title: "SPEC.md: the last gaps before the feature files (p2-18 round 1)"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-18-spec-leftovers-4]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ branch:
 severity: Medium
 source: review of p2-18-spec-leftovers-4 round 1, 2026-12-22
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-19-spec-leftovers-5 — SPEC.md: the last gaps before the feature files (p2-18 round 1)
@@ -99,3 +101,4 @@ without it, F1's refund rule read as if credits were refunded too.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-18` (5 Medium, 4 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 10 criteria done. Next: review by `reviewer-spec`.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
