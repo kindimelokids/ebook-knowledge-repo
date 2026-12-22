@@ -96,7 +96,22 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-12-feature-11-admin`
+- Round 1: FAIL (reviewer-spec, graded neither round of the parent; pinned copy at 1333a76; 1 High, 1 Medium, 1 Low)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | feature-11-admin.md:136-141 (AC33) vs feature-10-fixes-refunds.md:122-123 (AC26), 58-59 + 104-107 (AC9, AC20); SPEC.md:170-172 (F10); board/review/…f1-rewrite-credits-twice.md:120-131 | The class rule holds only inside feature-11. When the admin pays back during a fix that is already running, AC33 says the later automatic return "returns nothing". Feature-10 AC26 says the opposite, resting on SPEC F10 ("returns the credits of every rewrite the fix covered whose own window is still open") and owner answer O2 (window judged at the request). So the file now contradicts SPEC F10 and feature-10 for this order of events, and the notes for p2-15 do not record it. The AC2 walk covers "admin return, then F10 fix" but not a fix asked for before the return that fails after it | Day 10: 5-credit rewrite of chapter 3. Day 12 09:00: fix of chapter 3 asked for and accepted (window open). 09:05: the admin returns the 5 credits (AC22); AC25 does not refuse it; the window closes. 11:00: the fix's last attempt fails. Feature-10 AC26 and SPEC F10 give 5 more (10 in all); feature-11 AC33 gives none (5 in all). A developer building F10 from feature-10 and SPEC pays twice. The same for a book: the admin refunds it (AC23) during a running book-window fix, and feature-10 AC9 + AC20 refund it again |
+| 2 | Medium | feature-11-admin.md:136-141 (AC33), 118-123 (AC25) | AC33's "a later automatic one returns nothing" does not say what the user is told; AC25 covers only the admin-triggered fix | The user's own fix ends unfixed with nothing returned; feature-10's notice promises a refund that never comes, or nothing is said |
+| 3 | Low | feature-11-admin.md:221-223 | Open-questions rows are ordered 13, 15, 14 | A reader scanning by number thinks Q14 is absent |
+
+Notes: Read the pinned copy: reviewer-spec, review-loop, severity-rubric, the fix card, the parent card, all of feature-11 (253 lines, INDEX first, no TBD, no implementation choice), feature-10 AC1-AC33 and O1-O12/D1, feature-07 AC29-AC37, SPEC F3/F7/F10/F11/N4, TRACEABILITY R12/R32/R38/R40/R41/R42/R44/R50, KICKOFF §3 §6.
+The finding itself is fixed: AC32 ends at 5 credits in all; every other order tried pays at most once within feature-11. Q15 and revised Q13 are recorded as owner-delegated and distinguishable; the Q2/O10 conflict is recorded for p2-15.
+Could not run git, so the AC3 claim (AC32/AC33 absent at e147b4e) is unverified; the parent's round 2 was pinned at 5b3af80. AC32's "5 in all" assumes an admin fix after 7 days returns no book price: the Q2/O10 conflict on card .m4, not raised again.
+```
+
 - Round 2: pending — fresh
 
 ## Handoff log
