@@ -103,7 +103,24 @@ For `p2-15` and the other feature files (not edited here):
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-05-feature-04-validator`
+- Round 1:
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-04-validator.md:40-45 (AC2), :159 (A9), against :48-50 (AC4) and :209 (D1) | The class fix A9 is filed as a one-answer assumption, but for AC14 it is a product choice that reverses part of D1, a delegated owner decision; not marked "owner-delegated 2026-12-22: recommended option" and not asked. A9's reason ("the user's own edit cannot leave such a page") covers AC13 and AC15 (feature-12's characters) but not AC14: AC4 still lets a user save with an AC14 failure, which A9 then makes fail every later rewrite and one-chapter fix. Brings back round-1 finding 1 for AC14. | A user saves chapter 3 with an AC14 spacing warning (AC4, R28), then pays to rewrite chapter 5: under AC2/A9 the AC14 failure on chapter 3 decides, AC2 forbids regenerating it, all 4 attempts fail and the credits come back; every later rewrite and fix fails the same way. |
+| 2 | High | projects/ebook-generator/specs/features/feature-04-validator.md:209 (D1 answer row) vs :43-45 (AC2); board/review/p2-05-feature-04-validator.f1-preview-free-checks.md:113-114 | D1's answer row still says, with no limit, that a failing part not rewritten is a warning; AC2 now says AC13 to AC15 on any page decide. Unlike D3's row, D1's row does not say it was narrowed, and the card's record for p2-15 mentions only D3. Two statements in one file contradict each other. | One test-writer, trusting D1, delivers a rewrite with a broken character on a page not rewritten with a warning; another, trusting AC2, fails it. p2-15 copies D1 into SPEC F7/F10 unchanged. |
+| 3 | Medium | projects/ebook-generator/specs/features/feature-12-languages.md:119-125 (AC21) vs feature-04-validator.md:57-62 (AC7), :40-45 (AC2) | feature-12 AC21 regenerates a part on a page with unshowable characters in any generated, rewritten or fixed version; feature-04 now runs AC15 on previewed and not-rewritten pages and forbids regenerating those parts. Not recorded for p2-15. | A broken character on a previewed chapter-1 page: a feature-12 test expects chapter 1 regenerated, a feature-04 test expects the attempt to fail. |
+| 4 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:43-45 (AC2) | AC7 says a failure on a part that cannot be regenerated fails the attempt; AC2 only says "as in AC18 to AC20", and AC18 regenerates "that part". | A test-writer cannot tell whether a broken page not rewritten fails the attempt at once or uses up the rewritten part's 2 regenerations first. |
+
+Notes: The original finding is gone: AC1 sends only the AI judge to AC7; AC7 runs AC8 to AC15 on the whole paid version and a
+failure there fails the attempt, matching Q2; A8 is a genuine one-answer assumption (F12, N5). AC3 holds on the saved
+parent file (lines 56-60); `git show 357ad66` could not be run from the pinned copy. Checklist otherwise met (246 lines,
+INDEX, no TBD, no implementation, error paths AC20-AC22, every AC traced). Findings 1-2 are limited to the class fix
+(A9/AC2). m1-m5 not re-raised.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
