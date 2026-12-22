@@ -3,7 +3,7 @@ id: p2-15-spec-index
 title: "SPEC.md feature index, specs/INDEX.md and owner answers from the feature files"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-02-feature-01-accounts, p2-03-feature-02-order, p2-04-feature-03-generation, p2-05-feature-04-validator, p2-06-feature-05-book-types, p2-07-feature-06-images, p2-08-feature-07-editor, p2-09-feature-08-library, p2-10-feature-09-payments, p2-11-feature-10-fixes-refunds, p2-12-feature-11-admin, p2-13-feature-12-languages]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T01:14:04+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-15-spec-index — SPEC.md feature index, specs/INDEX.md and owner answers from the feature files
@@ -79,3 +81,4 @@ feature cards never edit the same file.
   feature index, "Changed by" lines, TRACEABILITY.md section and specs/INDEX.md updated; `p2-20-spec-reconcile`
   filed. No behaviour in SPEC.md or any criterion changed (Out of scope); those edits are SIGN-OFF.md §3, for `p2-20`.
   The cards' notes for p2-15 (cross-file needs) are all in SIGN-OFF.md §2 or §3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). AC1 index 12 written; AC2 177 answers in ANSWERS-F01-F06/F07-F12 linked from TRACEABILITY, Changed-by lines, SIGN-OFF.md; AC3 INDEX, no drift
