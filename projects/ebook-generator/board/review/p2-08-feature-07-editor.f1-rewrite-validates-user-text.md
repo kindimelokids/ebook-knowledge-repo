@@ -59,7 +59,7 @@ which part of a rewritten version the validator judges.
       what happens to a part the user wrote that fails it. It is the owner's choice (spec-interview), or
       "owner-delegated 2026-12-22: recommended option" if the owner's delegation still holds, recorded on this
       card for `p2-15`; AC16, AC18 and AC21 can then all be met at once.
-- [x] AC2 — The **class** is addressed, not only this instance: say where else an AI step meets text the user
+- [ ] AC2 (open in `p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not-rewritten`: the template-check case, round 2 finding 1) — The **class** is addressed, not only this instance: say where else an AI step meets text the user
       wrote that only the free checks saw (a fix of a user-edited version, F10; a paid image swap, AC28; the
       disclaimer page added by AC20), and what was found.
 - [x] AC3 — A regression check fails without the fix: a criterion, traced to the answer, whose test passes
@@ -175,3 +175,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into f1 (depth 2). Round 2 finding 2 (Medium, Q13 lacks the D4 limit) is folded into the split card's AC1, not a separate card. Not carded (another file): feature-10 AC13/D1 vs feature-04 AC3/D4, per the reviewer's note, for p2-15 and the p2-11 session.

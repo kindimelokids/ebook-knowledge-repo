@@ -7,7 +7,7 @@ status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p2-08-feature-07-editor.f1-rewrite-validates-user-text
 depth: 2
 source: review of p2-08-feature-07-editor.f1-rewrite-validates-user-text round 2, 2026-12-22
@@ -34,20 +34,21 @@ branch:
 Paste the reviewer's row and its concrete failure from `p2-08-feature-07-editor.f1-rewrite-validates-user-text`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | specs/features/feature-07-editor.md:110-114 (AC21), 117-121 (AC38), 266, 283 (traces); against specs/features/feature-04-validator.md:40-45 (AC2), 159 (A9), 209 (D1), 212 (D4) | The round-1 fix made a template difference (feature-04 AC14) on any page decide a rewrite. AC21 adds "a page failing a page or file check on any page (its template, or a character it cannot show)", and AC38 says the rewrite "succeeds or fails on ... the page and file checks on every page (AC21), as feature-04 AC2 and A9 say". feature-04 in this copy no longer says that. A9 is withdrawn ("it was a choice, now D4"). AC2 now says "an AC14 difference on a page not rewritten is a warning (D1, D4)", and the delegated choice D4 keeps only the page count and unshowable characters as deciding. So feature-07 contradicts a delegated owner decision and cites a withdrawn assumption. It also takes D4's rejected option (b), "all three decide", credited to no one. AC38 also contradicts itself: its first sentence makes a free check that fails only on the user's part a warning that "does not fail the attempt". AC14 is a free check, yet its last sentence makes template checks on every page decide. Round-1 finding 1 is fixed for AC13 and AC15 (page count, characters), and AC21 agrees with feature-12 AC21. For AC14 it was over-corrected. | (a) The user rewrites chapter 5. In the new files, a page of chapter 7 (not rewritten) differs in spacing from the template. Under feature-04 AC2/D4 this is a warning and the rewrite is delivered. Under feature-07 AC21/AC38 chapter 5 is regenerated twice, the attempt fails, all 4 attempts fail and the credits come back. A test-writer gets opposite expected results for one input. (b) This is the original finding again, in the template check. The user saves chapter 3 past an AC14 warning (feature-07 AC13 allows saving past "any other free check"; R28 does too; D4's rationale names exactly this). Then they pay to rewrite chapter 5. AC21 cannot fix chapter 3's page by regenerating chapter 5, and AC16/AC38 forbid changing chapter 3. So every attempt fails, and no rewrite of that book can ever succeed. The card's AC2 (class walk) does not list this case. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+sed -n 108,122p projects/ebook-generator/specs/features/feature-07-editor.md   # AC21, AC38
+grep -n "^| D4" projects/ebook-generator/specs/features/feature-04-validator.md
 ```
 
-Observed 2026-12-22: <what happens>
+Observed 2026-12-22: AC21/AC38 make a template difference on a page not rewritten fail the rewrite; feature-04 AC2 and D4 make it a warning.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by AC21 and AC38 saying what feature-04 D4 says: page count and unshowable characters decide on any page; a template difference on a page not rewritten is a warning. Q13 names the D4 limit (round 2 finding 2, Medium).
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +60,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/specs/features/feature-07-editor.md` | the defect |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` AC2, D1, D4 | what it must agree with |
 | `projects/ebook-generator/board/done/p2-08-feature-07-editor.f1-rewrite-validates-user-text.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +70,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
