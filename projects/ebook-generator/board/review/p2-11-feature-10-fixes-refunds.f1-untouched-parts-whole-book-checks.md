@@ -3,7 +3,7 @@ id: p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks
 title: "Fix surviving finding — a fix's whole-book checks against parts it may not touch"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-11-feature-10-fixes-refunds]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-0f3aead8
 claimed_at: 2026-12-22T11:08:35+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks — fix surviving finding: untouched-parts-whole-book-checks
@@ -117,3 +119,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 3. `feature-11-admin.md` delegated 13 (line 208: a refunded book may still be fixed, nothing returns twice)
    against feature-10 O11, an owner answer (a book refund closes every fix window on the book). An owner answer
    outranks a delegated one; feature-11 AC26 follows O11 unless the owner says otherwise.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to review/ (round 1). AC1-AC3: AC13 places each failure by part; AC33 reproduction; class covers every free check
