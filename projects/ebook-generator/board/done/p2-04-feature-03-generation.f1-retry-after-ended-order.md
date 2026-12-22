@@ -3,7 +3,7 @@ id: p2-04-feature-03-generation.f1-retry-after-ended-order
 title: "Feature 03: AC11 starts a new attempt after the order has ended"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-04-feature-03-generation]
 repo: knowledge-repo
@@ -131,3 +131,4 @@ Notes: (1) Finding gone. Walked the scenario: attempt 2 hangs, the order is refu
   No other feature file needs a change for this fix.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 1). AC1 reproduction has one outcome (AC11, AC17); AC2 class: AC1-AC5, AC7 scoped to running orders; AC3 AC17 contradicts old AC11; AC4 one delegated choice (Q9)
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 1 PASS; findings 1–4 (Medium/Low) filed as `.m1`–`.m4` of this card.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to done/. round 1 PASS
