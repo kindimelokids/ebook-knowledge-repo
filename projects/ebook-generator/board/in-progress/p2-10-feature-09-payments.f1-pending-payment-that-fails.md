@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f1-pending-payment-that-fails
 title: "Feature 9: a pending payment that fails after another payment applied"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -122,3 +122,4 @@ Not verified: the git diff against e038e83, because no shell was available. I wo
       payments in flight and should learn how the second ended; (c) invites a third payment, (b) leaves a payment
       shown pending in their bank app unexplained.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC21 fail-after-other-applied case (Q14 delegated); AC2: AC5, AC7, AC22 first-confirmed; AC3: old AC21 contradiction shown
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
