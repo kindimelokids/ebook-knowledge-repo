@@ -3,7 +3,7 @@ id: p2-11-feature-10-fixes-refunds
 title: "Feature file 10: Fix a delivered book within 7 days, or refund it"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-0f3aead8
 claimed_at: 2026-12-22T10:38:41+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-11-feature-10-fixes-refunds — Feature file 10: Fix a delivered book within 7 days, or refund it
@@ -105,3 +107,4 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 10. O10 — An admin-triggered fix after the windows that fails returns nothing automatically; the admin decides (F11).
 11. O11 — A book refund closes every fix window on the book, rewrites' included.
 12. O12 — Returning a rewrite's credits (R50) closes that rewrite's window; other windows stay.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to review/ (round 1). AC1-AC6: feature-10 file, 32 ACs traced; owner answers O1-O12 (AC5=O1, AC6=O2)
