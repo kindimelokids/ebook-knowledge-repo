@@ -3,7 +3,7 @@ id: p2-09-feature-08-library.f1-print-interior-covers
 title: "Feature 08: whether the front and back covers are also inside the print interior"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-09-feature-08-library]
 repo: knowledge-repo
@@ -136,3 +136,4 @@ All owner-delegated 2026-12-22 (the owner asked for the recommended option, with
 | D5 (delegated) | Each version shows when it was made and what made it (order, edit, rewrite with AI, fix) | Date only (versions hard to tell apart); user-named versions (an extra field). Recommended: tells versions apart with no new input | F8 steps |
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to review/ (round 1). AC1: D3 in AC15, A4 gone; AC2: A1/A5/A6 delegated as D2/D4/D5, A2/A3 kept; AC3: grep regression
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: round 1 PASS; Mediums 1-3 filed as `p2-09-feature-08-library.f1-print-interior-covers.m1-feature-12-print-covers`, `.m2-interior-vs-screen-pages`, `.m3-p2-15-reads-d3`.
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to done/. round 1 PASS
