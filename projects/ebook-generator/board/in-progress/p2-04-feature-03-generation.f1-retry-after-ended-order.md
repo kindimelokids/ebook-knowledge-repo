@@ -3,7 +3,7 @@ id: p2-04-feature-03-generation.f1-retry-after-ended-order
 title: "Feature 03: AC11 starts a new attempt after the order has ended"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-04-feature-03-generation]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-04-feature-03-generation
 depth: 1
 source: review of p2-04-feature-03-generation round 2, 2026-12-23
 created: 2026-12-23
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-4a0dce5d
+claimed_at: 2026-12-23T00:50:30+0530
+branch: 
 ---
 
 # p2-04-feature-03-generation.f1-retry-after-ended-order — fix surviving finding: retry-after-ended-order
@@ -93,3 +93,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: created by split.sh from p2-04-feature-03-generation round 2 (depth 1).
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: claimed.
