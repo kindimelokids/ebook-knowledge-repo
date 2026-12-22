@@ -105,7 +105,20 @@ VERDICT: FAIL
 
 Notes: Reviewed the pinned copy only: feature file (255 lines, INDEX, no TBD), SPEC F2-F7, F10, NFRs, glossary, C4, TRACEABILITY R-ids, KICKOFF §3/§6, C7.1 (CONFIRMED) and C5.2 (PARTIAL, used in weakened form). F6's steps, both failure modes, R6, R16, R19 and C4 are each covered. Owner answers that differ from SPEC (trigger without rewrite; O15 exception) are recorded for p2-15 as the card allows. Could not see the interview; for O1 I judged only that its recorded text does not mention the model (finding 1). Whether every template image place prints at one size depends on feature-05, not yet written; finding 2 falls if they do not, and the cover alone already differs.
 ```
-- Round 2: pending
+- Round 2:
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-06-images.md:39-43, :127-128, :149, :225 | Round-1 fix 1 moved the image model out of preset S to "the one the tier uses" (AC2), but AC3 still says later versions are made only "from S", and the Terms define S as giving only the style prompt and reference image; AC31 (swap) and AC25 (fix) "follow AC2", which in the present tense means the tier's model at swap time. No criterion now keeps a book's model the same across its versions, though C4 / KICKOFF §3 Images ("same model ... for every image") require one model per book; the Terms ("a book's one image model") and the Assumption ("keeps its style guide in every version") imply it does, so the file contradicts itself whenever a tier's model changes. The gap was introduced by the fix (before it, "S's one model" carried the model through AC3) | A Standard book is generated in January with model M1; in June Phase 4 or a deploy moves Standard to M2. The user swaps an image (versions are kept, swaps allowed any time). An implementation following AC31 → AC2 literally makes the swap with M2 and passes every test written from AC2/AC3/AC31, while the book now mixes two models, breaking C4; one that keeps M1 contradicts AC2's text. A test-writer cannot write the expected result without asking |
+| 2 | Medium | specs/features/feature-06-images.md:79-80, :248 | AC15 lets a previewed user attach an upload to chapter 1, where it "takes that chapter's next image place" and so replaces an AI image (AC8); R45, which AC15 cites, says the paid book keeps chapter 1 as previewed. If the preview's chapter 1 has images, the two conflict (whether it does is feature-02's scope, unsettled, so conditional) | The user previews, sees chapter 1 with its AI images, attaches a photo to chapter 1: a test from AC15 expects the photo in chapter 1, a test from R45 expects chapter 1 unchanged |
+| 3 | Medium | specs/features/feature-06-images.md:79-88 | Uploads may be attached to "the cover" (AC15, AC16), but the overflow rule (AC17, which AC16 cites) covers only "one chapter"; neither says which upload is the "extra" one | Two uploads both attached to the cover (one image place): AC8 keeps both in the book, but which goes on the cover and where the other goes is undefined; the tester guesses |
+| 4 | Low | specs/features/feature-06-images.md:166, :175-177 | AC16 now tells the user where each no-preview upload went, but the States "degraded" row and Data out list only AC17's notice | A reader planning notices from the States/Data tables omits the AC16 notice |
+
+Notes: Graded the pinned copy only: card (AC1–AC4, round-1 findings, fix table), feature file (270 lines, INDEX first, no TBD), SPEC F2–F7, F10, glossary, C4, Left to Phase 4, TRACEABILITY R-ids, KICKOFF §3/§6, C5.2 (PARTIAL, safe form), C7.1 (CONFIRMED), template. Round-1 Highs 2 (AC14, O19) and 3 (AC16, O20) are fixed in the file; fix 1 removed the credit to O1 and is now an Assumption, but opened finding 1. O19/O20 are labelled owner-delegated, distinct from O1–O18, and used consistently with the card's record. F6's steps, both failure modes, R6, R16, R19, C4 are covered at generation time. Did not re-raise round-1 findings 4–10 (.m1–.m7). Could not see the interview. Finding 2 hinges on whether the free preview has images (feature-02).
+```
 
 ## Handoff log
 
