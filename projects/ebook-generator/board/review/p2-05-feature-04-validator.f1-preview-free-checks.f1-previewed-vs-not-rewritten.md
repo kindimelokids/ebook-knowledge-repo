@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewrit
 title: "Fix surviving finding — previewed-vs-not-rewritten: AC7 vs AC2/D1/D4 for a previewed part not rewritten"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-05-feature-04-validator.f1-preview-free-checks]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-7e030123
 claimed_at: 2026-12-22T12:34:16+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten — fix surviving finding: previewed-vs-not-rewritten
@@ -119,3 +121,4 @@ feature-10 (fixes) should say a whole-book fix may regenerate the previewed part
      (b) would forbid the user rewriting chapter 1 with AI, which F7 allows, and would fail every later rewrite on a
      warning the user saved past (R28); (c) would stop a free fix (R12) from fixing chapter 1 when that is what the
      user says is wrong. Touches F2, F10, R45. (feature-04 AC3, AC7, AC19)
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1: AC7 order-only, D5 delegated; AC2: class pairs checked, AC19 and AC3 aligned; AC3: parent AC7 unlimited
