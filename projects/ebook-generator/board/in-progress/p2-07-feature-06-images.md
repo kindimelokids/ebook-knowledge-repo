@@ -3,7 +3,7 @@ id: p2-07-feature-06-images
 title: "Feature file 06: Make and place images in one style"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -120,3 +120,4 @@ Notes: Reviewed the pinned copy only: feature file (255 lines, INDEX, no TBD), S
   - O15 — In an order or fix, a restyled upload still failing after its 2 remakes goes in unrestyled ("keep original" treatment) and the user is told; the attempt does not fail. → SPEC F6 failure modes (an exception to "an image that cannot be made → the failure path").
   - O18 — Moving an upload in the editor onto a place holding an AI image makes the two trade places, free. → SPEC F7 steps.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 1). AC1: F6 trigger/steps/success/failures and R6, R16, R19, C4 covered by AC1-AC35; AC2: all GWT, 7 error paths; AC3: Traceability row per AC, owner O1-O18 dated, assumptions separate, no TBD; AC4: no implementation, SPEC untouched, gaps recorded for p2-15
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to in-progress/. round 1 FAIL: fixing findings 1-3 (High)
