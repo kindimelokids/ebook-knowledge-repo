@@ -99,7 +99,19 @@ moved onto the sentence that starts the month. AC29 first said "after the cancel
 deleted account; now "cancellation or deletion", and the app only while the account exists.
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-10-feature-09-payments.f2-second-mandate`
+- Round 1: 2026-12-22, an independent `reviewer-spec` agent, on a pinned copy at d35fd6d
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/specs/features/feature-09-payments.md:115-117 (AC28 branch 2), :81-84 (AC10) | AC28 sends a payment to AC29 only when "the plan has not been cancelled meanwhile". Account deletion is not in that condition, but card AC1 names it ("cancelled, or its account deleted"). AC10's "the plan is active" has no pointer to AC29 either. | The user subscribes by UPI (M1 pending), deletes the account, and then the UPI payment is confirmed. Read literally, no plan was cancelled, so AC28 branch 2 makes M1 the kept mandate and AC10 makes the plan active. AC29 instead refunds the payment and cancels M1. AC29 names this exact case (the subscription's first payment, then deletion), so a reader can still find the answer. That is why this is Medium, not High. |
+| 2 | Medium | :144-151 (AC21) | AC21's general rule has no pointer to AC29: when the first payment for a purchase is confirmed, "the credits or allowance added … with the receipt". AC25 and AC28 got an "(else AC29)" pointer; AC21 and AC6 did not. | The reproduction's own case: the paused plan's pay-now is pending (AC21), the user cancels, then the payment is confirmed. Read literally, AC21 adds the allowance and sends a receipt, while AC29 adds nothing and refunds. AC29 is the specific error-path rule, so it decides. The cross-references are uneven and will confuse the next reader. |
+| 3 | Medium | :107-109 (AC18), :118-119 (AC28 "registered with no payment … becomes the kept mandate when it is registered") | The card's AC2 row dismisses undo cancel with "takes no payment, nothing to check". But AC18's re-registration can also finish after the plan has ended. AC28 then makes that mandate kept with no condition. | The user taps "undo cancel" on the last day, or just before deleting the account. A UPI mandate registration completes after the end date or after the deletion. Read literally, AC28 keeps it live on a plan that has ended. The file never defines a "pending registration", and this is close to `.m2`, so it is Medium. |
+
+Notes: Scope was card AC1–AC3, AC6, AC10, AC13, AC14, AC17–AC18, AC20–AC26, AC28–AC29, the glossary, A6, Q15–Q16, the trace rows, SPEC F1/F9/C7, and KICKOFF §3/§6. The finding's own case is fixed. AC29 refunds the late UPI payment, cancels M3 and starts no month. AC25 and AC28 now point to AC29 for a cancelled plan, so AC26 and AC28 leave no mandate. Card AC2's class (subscription, paying a paused plan, retry, renewal) is covered by AC29's Given. Q16 is delegated properly and traced. There is no TBD, and SPEC.md and TRACEABILITY.md are untouched. I had no shell, so I did not run the afeadf4 diff. AC3's old-text result is taken from the parent's round-2 finding text. Rows 1–2 are uneven cross-references: AC29 answers both cases explicitly. If the orchestrator reads AC28's cancel-only condition as the original self-contradiction coming back for deletion, row 1 is the one to reconsider.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -118,3 +130,4 @@ deleted account; now "cancellation or deletion", and the app only while the acco
   **For p2-15 and feature-01 (not edited here):** account deletion with a plan payment still pending: AC29
   refunds it and cancels its mandate; F1 and R48 should say so, and how a deleted user is told (by email).
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC29 refund and cancel mandate (Q16 delegated), AC25/AC28 limited; AC2: every late plan payment checked; AC3: old wording revives the plan
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 1 PASS; its three Mediums filed as `p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel.m1` to `.m3`.
