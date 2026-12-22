@@ -3,7 +3,7 @@ id: p2-09-feature-08-library.f1-print-interior-covers
 title: "Feature 08: whether the front and back covers are also inside the print interior"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-09-feature-08-library]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-5d7be287
 claimed_at: 2026-12-22T11:09:37+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-09-feature-08-library.f1-print-interior-covers — fix surviving finding: print-interior-covers
@@ -116,3 +118,4 @@ All owner-delegated 2026-12-22 (the owner asked for the recommended option, with
 | D2 (delegated) | Downloads are free and unlimited | Per-download charge (against "downloadable any time"); daily cap (may refuse a user their own book). Recommended: matches KICKOFF §3 Book storage | F8 |
 | D4 (delegated) | After "not available yet", a later download request starts the remake again | Wait for the admin (the user depends on a person); retry after a set wait (one more timer). Recommended: nothing stays out of reach, no new rule | F8 failure modes |
 | D5 (delegated) | Each version shows when it was made and what made it (order, edit, rewrite with AI, fix) | Date only (versions hard to tell apart); user-named versions (an extra field). Recommended: tells versions apart with no new input | F8 steps |
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to review/ (round 1). AC1: D3 in AC15, A4 gone; AC2: A1/A5/A6 delegated as D2/D4/D5, A2/A3 kept; AC3: grep regression
