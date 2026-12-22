@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not
 title: Fix surviving finding — template-check-not-rewritten
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -115,3 +115,4 @@ Not checked: git history, and whether p2-05-…f1 (which holds D4) has closed on
   reviewer's note); feature-10 is another session's file, not edited here.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 AC21/AC38/Q13 = feature-04 D4; AC2 scenarios a and b; AC3 AC38 test
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 1 PASS (3 Low, filed as m1-m3). Feature-07 must track card `p2-05-…f1.f1-previewed-vs-not-rewritten` (reviewer note ii); D4 vs SPEC N5/F5 is for p2-15 (note iii).
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to done/. round 1 PASS
