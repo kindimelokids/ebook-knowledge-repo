@@ -43,7 +43,8 @@ Numbered, observable, independently checkable. "The book's style" means its styl
 - **AC3** — Given a book made with style S and image model M, when any later version is made (an edit, a rewrite
   with AI, a fix, an image swap), then every AI image and restyled upload added in it is made with M, S's style
   prompt and reference image, and the book's character reference pictures (AC5), even if the tier now uses another
-  model or the admin has retired S since (C4, O13). Only AC36 changes M.
+  model, no tier uses M any more, or the admin has retired S since (C4, O13). Only AC36 changes M, and only when M
+  is a retired model (see Terms).
 - **AC4** — Given the admin view, when the admin adds a preset style, then it is offered on the order form from
   then on; when the admin retires one, then it is no longer offered and the books that use it keep it (O13).
 - **AC5** — Given a children's picture book in which a main character appears in more than one image, when the
@@ -139,8 +140,8 @@ Numbered, observable, independently checkable. "The book's style" means its styl
 - **AC35** — Given a placed upload in the editor, when the user moves it to another image place, then the upload
   and the image in that place trade places, no image is lost, no credits are taken, and saving makes a new version
   (O16, O18).
-- **AC36** — Given a book whose image model M is no longer offered, when a version that adds an image is made (a
-  paid swap or a fix), then every AI image and restyled upload of the book is remade in that version with the
+- **AC36** — Given a book whose image model M is a retired model (its provider no longer serves it; see Terms),
+  when a version that adds an image is made (a paid swap or a fix), then every AI image and restyled upload of the book is remade in that version with the
   tier's current model, S's style prompt and reference image and the book's character references, so the book
   still has one model, which becomes its image model; "keep original" uploads are untouched. Before confirming a
   paid swap the user is told this and that the price is the swap's alone, and may cancel at no cost; a fix tells
@@ -160,6 +161,7 @@ photos included unless I say otherwise, so that the book looks professionally ma
 | AI image | An image the app makes from a description, not from an upload |
 | Restyled upload | A user's upload redrawn in the book's style (R19) |
 | "Keep original" | A mark on an upload: it is not restyled and gets only the theme's frame and caption style (R19) |
+| Retired model | An image model its provider no longer serves, so no image can be made with it. The app moving a tier to another model, or no tier using a model any more, does not retire it (AC3, AC36) |
 | Main character | In a picture book, a character that appears in more than one image (AC5) |
 | Paid swap | Replacing an image with a restyled upload or a new AI image, for credits (O4) |
 
@@ -225,7 +227,7 @@ Phase 2 sign-off. None is open.
 | O18 | Moving an upload onto a place that holds an AI image? | AC35 | 2026-12-23 | owner 2026-12-23: the two trade places, free; the AI image may then sit where it was not drawn for, and the user may swap it (paid) |
 | O19 | The low-resolution warning when an upload's place is not known before paying? | AC14 | delegated | owner-delegated 2026-12-22: recommended option: measure against the largest image place the template has, cover included, and say it may print blurred if placed that large |
 | O20 | A no-preview upload whose words fit several chapters or none? | AC16 | delegated | owner-delegated 2026-12-22: recommended option: several → the first in book order; none → the first chapter with a free image place; the user is told where each went |
-| O21 | A book's image model is no longer offered, and a swap or fix needs a new image? | AC36 | delegated | owner-delegated 2026-12-22: recommended option: that version remakes all the book's AI images and restyled uploads with the tier's current model and the same style, at the swap's price alone; the user is told first and may cancel |
+| O21 | A book's image model is retired by its provider, and a swap or fix needs a new image? | AC36 | delegated | owner-delegated 2026-12-22: recommended option: that version remakes all the book's AI images and restyled uploads with the tier's current model and the same style, at the swap's price alone; the user is told first and may cancel |
 
 ## Assumptions
 

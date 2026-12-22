@@ -73,6 +73,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC2 | Class checked: every part of the style guide a later version reuses. Style prompt and reference image: AC3 already kept S, and AC4 lets the admin only add or retire a preset, never edit one, so S cannot drift. Character references (AC5): were kept only at generation; AC3 now carries them, and AC36 reuses them. Restyled uploads made in later versions: AC3 now names them, as they use the image model too. Nothing else found | Read AC2–AC5, AC18, AC25, AC31, AC36, Terms, Persisted |
 | AC3 | AC3's "made with M ... even if the tier now uses another model": a test of a swap after the tier's model changes fails if the swap's image uses the new model, and AC36 is the only way M changes, so the test has one expected result | Read AC3 with AC36 and the round-2 failure scenario |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High — "no longer offered" undefined, so the AC3/AC36 boundary is open when the app moves every tier off M | Yes: AC36 said "no longer offered" with no owner of the offer; AC4 uses the same words for the app's own retiring | New Terms row "Retired model": a model its provider no longer serves; the app moving a tier, or no tier using it, does not retire it. AC36 now applies only to a retired model; AC3 adds "no tier uses M any more" to the cases that keep M; O21's question says "retired by its provider", the case it was decided on (the card's reproduction) | Re-ran the finding's scenario: Standard moves to M2, no tier uses M1, the provider still serves M1 → AC3 applies, the swap uses M1; one expected result. Only when the provider stops serving M1 does AC36 apply |
+
+Findings 2 and 3 (Medium) and 4 (Low) are cards `p2-07-feature-06-images.f1-model-across-versions.m1` to `.m3` in `board/todo/`.
+
 ## Files to load
 
 | Path | Why |
@@ -121,3 +129,4 @@ Notes: Graded the pinned copy only: fix card (finding verbatim vs the parent's r
   **Another feature file must change (for p2-15, not edited here):** `feature-07-editor.md` AC24/AC25 (restyled-upload and new-AI-image swaps) should say that when the book's image model is no longer offered, the swap remakes all the book's AI images and restyled uploads as feature-06 AC36 says, with the notice and free cancel before confirming. `feature-10-fixes-refunds.md`: a fix that makes images under a retired model does the same and says so in its notice.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 1). AC1: AC2/AC3/AC25/AC31/Terms/Assumptions name one model per book; AC36 retired model (O21 delegated). AC2: style prompt, reference, character refs, restyles checked. AC3: AC3 test has one expected result
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 1 FAIL (1 High); back to in-progress; finding 1 fixed ("Retired model" defined; no new choice: O21 was decided on the provider-retired case); findings 2–4 filed as `.m1`–`.m3`.
