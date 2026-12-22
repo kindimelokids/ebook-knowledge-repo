@@ -3,7 +3,7 @@ id: p2-13-feature-12-languages
 title: "Feature file 12: Use the app and its books in nine languages"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -126,3 +126,4 @@ Checked and fine: 236 lines, INDEX first, no TBD, no library/schema/API; F12 tri
 
   Also for `p2-15`: the glossary may want "app language" and "book language" (defined at the top of the feature file).
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to review/ (round 1). AC1: feature-12-languages.md covers F12 trigger/steps/success/failure, R4, R5, N5; AC2: 29 Given/when/then, error paths AC21-AC24; AC3: traceability per AC, ten owner answers 2026-12-22, no TBD; AC4: no implementation, SPEC not edited, owner answers listed for p2-15
+- 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to in-progress/. round 1 FAIL: fixing findings 1 and 2 (High)
