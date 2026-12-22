@@ -3,7 +3,7 @@ id: p2-18-spec-leftovers-4
 title: "SPEC.md: the Medium and Low findings of p2-17 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-17-spec-leftovers-3]
 repo: knowledge-repo
@@ -111,3 +111,4 @@ Not checked: the interview; a diff; cleanup.sh.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 6 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 PASS. The nine Medium and Low findings are `p2-19`. Closing.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 1 PASS
