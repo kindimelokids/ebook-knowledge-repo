@@ -92,7 +92,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-07-feature-06-images`
+- Round 1:
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-06-images.md:142-147, :43-46, :47-48, :158, :228 | The fix sorts later versions into two cases: AC3 (the "tier now uses another model" → keep M) and AC36 ("M is no longer offered" → remake every image with the tier's current model), but never says what "no longer offered" means: offered by whom, observed how. The card's reproduction says "retired by its provider"; the file never does, and elsewhere in the file "no longer offered" means the app stopped offering something (AC4: an admin-retired preset "is no longer offered"). Read that way, a deploy that moves every tier off M also makes M "no longer offered", so the AC3/AC36 boundary is undefined in exactly the finding's scenario, and AC3's "Only AC36 changes M" makes AC36 win whenever it applies, so the ambiguity decides the result. Fix-card AC1 (say what happens when the tier's model has changed or the model is no longer offered) and AC3 (a test with one expected result) are not met | The finding's own scenario, with three tiers on distinct image models (R6): a Standard book made in January with M1; in June a deploy moves Standard to M2 and no tier uses M1 any more, though the provider still serves it. The user swaps an image. Implementation A reads "offered" as offered by the app: AC36 applies, and it remakes every AI image and restyled upload with M2 for the swap's price alone. Implementation B reads it as offered by the provider: AC3 applies, and the swap uses M1. Both match the text; a test-writer cannot pick the expected result (M1, or a full remake with M2) without asking, and every Standard book with a later swap or fix lands on A's or B's very different cost (N1) |
+| 2 | Medium | specs/features/feature-06-images.md:142-147; card Handoff log (p2-15 note) | A fix that triggers AC36 remakes images in every chapter, while feature-10 limits a fix to "the parts the fix may change" (AC11, and AC13, which runs the AI judge only on those parts); the p2-15 note records only that feature-10's notice must mention the remake, not this conflict over a fix's scope | A book-window fix names chapter 5 only and M is retired: under feature-06 AC36/AC23 chapter 3's images are remade and judged; under feature-10 AC13 chapter 3 is a part the fix may not change and is not AI-judged |
+| 3 | Medium | specs/features/feature-06-images.md:105-107, :142-147 | AC36 does not say whether an upload placed unrestyled because its restyle failed (AC22, "as if marked keep original") is remade or left like a true "keep original" upload, and it cites AC22, which covers only "an order or a fix", for a paid swap's remakes | During a paid swap under AC36 one restyled upload keeps failing: one reading places it unrestyled (AC22), another fails the whole swap (AC33), so the swap can never succeed |
+| 4 | Low | specs/features/feature-06-images.md:271, :276 | AC25 and AC31 now cite AC36 but their Traceability rows do not list O21 (owner-delegated) | A reader tracing AC31 to its sources misses the delegated decision it now depends on |
+
+Notes: Graded the pinned copy only: fix card (finding verbatim vs the parent's round-2 block, AC1–AC3), parent round-2 verdict, feature-06 (285 lines, INDEX first, AC1–AC36 numbered in order, AC36 traced, no TBD, no implementation choice), SPEC F6/C4/§Left to Phase 4/glossary, KICKOFF §3 Images, feature-07 AC23–AC25, feature-10 AC1–AC15; TRACEABILITY.md has no feature-06/C4 rows. The original gap is closed when M stays offered and only the tier moves: AC2 fixes M at acceptance, AC3 + "Only AC36 changes M" carry it into every version. O21 is labelled owner-delegated, kept apart from O1–O18, with options weighed on the card. The fix-card AC2 class check (style prompt, reference image, character references, restyled uploads) is stated and holds. Did not re-raise .m1–.m10. Could not see the owner's delegation itself, only its record.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
