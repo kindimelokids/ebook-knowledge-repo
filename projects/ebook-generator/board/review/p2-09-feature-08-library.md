@@ -36,7 +36,7 @@ test-writer can write failing tests from it without asking anyone.
 - [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F8 in SPEC.md, and every requirement (R-id) and NFR that F8 names.
 - [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
-- [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
+- [ ] AC3 — (broken by round 2 finding 1, moved to `p2-09-feature-08-library.f1-print-interior-covers`: A4, the covers inside the print interior, is a choice stated as an assumption) Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [x] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
@@ -146,6 +146,7 @@ Q1–Q16 given by the owner on 2026-12-22 in this card's interview, numbered as 
 | Q14 | The wrap cover's spine: the user picks KDP or IngramSpark at download; that printer's rule, colour on white paper | F8 |
 | Q15 | Print files are for colour printing only | F8; Scope |
 | Q16 | The admin may download any user's version files from the admin view, with the same 15-minute links | F11 / R23 |
+| A4 (OPEN) | Not an answer: whether the front and back covers are also inside the print interior is open on `p2-09-feature-08-library.f1-print-interior-covers`. `p2-15` must not carry A4 or "N3's print-ready PDF is the print interior" into SPEC.md until that card closes | N3, F5, F8 |
 | D1 (delegated) | Wrap-cover spine: title and author when the print interior has 80 pages or more, no spine text below 80. Weighed: no spine text ever (simplest, thick books look bare); spine text from 79 pages (refused under KDP's "more than 79" wording). Recommended because 80 meets every KDP wording and its Cover Creator (`book-design` C6.4). Taken as "owner-delegated 2026-12-22: recommended option" after the owner's delegation relayed by the coordinating session | F5 (the cover), F8 |
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
