@@ -3,7 +3,7 @@ id: p2-07-feature-06-images.f1-model-across-versions
 title: "Feature 06: one image model per book across its versions"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-07-feature-06-images]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-41ad84a8
 claimed_at: 2026-12-23T00:53:27+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-07-feature-06-images.f1-model-across-versions — fix surviving finding: model-across-versions
@@ -104,3 +106,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   - Also recorded, not a choice: a book's image model is the tier's when the order is accepted and stays for every version (AC2, AC3; C4, KICKOFF §3 Images).
 
   **Another feature file must change (for p2-15, not edited here):** `feature-07-editor.md` AC24/AC25 (restyled-upload and new-AI-image swaps) should say that when the book's image model is no longer offered, the swap remakes all the book's AI images and restyled uploads as feature-06 AC36 says, with the notice and free cancel before confirming. `feature-10-fixes-refunds.md`: a fix that makes images under a retired model does the same and says so in its notice.
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 1). AC1: AC2/AC3/AC25/AC31/Terms/Assumptions name one model per book; AC36 retired model (O21 delegated). AC2: style prompt, reference, character refs, restyles checked. AC3: AC3 test has one expected result
