@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks
 title: "Fix surviving finding — preview-free-checks: free checks on previewed pages of the paid book"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-05-feature-04-validator]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-7e030123
 claimed_at: 2026-12-22T11:08:42+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-05-feature-04-validator.f1-preview-free-checks — fix surviving finding: preview-free-checks
@@ -110,3 +112,4 @@ For `p2-15` and the other feature files (not edited here):
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: fixed (AC7, AC1, AC2; assumptions A8, A9). No owner or delegated choice
   was needed. **Owner answers for p2-15:** none new; D3 (delegated) is narrowed to the AI judge.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1: AC7/AC1 run every free check on previewed pages (A8); AC2: AC2 class fix (A9); AC3: parent text shows the skip
