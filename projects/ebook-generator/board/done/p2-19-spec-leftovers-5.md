@@ -3,7 +3,7 @@ id: p2-19-spec-leftovers-5
 title: "SPEC.md: the last gaps before the feature files (p2-18 round 1)"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-18-spec-leftovers-4]
 repo: knowledge-repo
@@ -150,3 +150,4 @@ Not checked: the interviews; a diff; whether "only the payment records the law r
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High, both about deletion; finding 1 was my own decision). Owner asked; fixed. Findings 3-11 to feature cards.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the two High fixes
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Both Mediums concern F1: AC6 and AC7 of `p2-02`. Closing; the spec cards are done.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 PASS
