@@ -3,7 +3,7 @@ id: p2-03-feature-02-order
 title: "Feature file 02: Order a book, with its price shown first"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-81d7f14d
 claimed_at: 2026-12-22T10:36:34+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-03-feature-02-order — Feature file 02: Order a book, with its price shown first
@@ -106,3 +108,4 @@ To carry into SPEC.md (F2, F11, Glossary) and TRACEABILITY.md; asked with `AskUs
 | Q7 | 2026-12-22 | "3 free previews a month": which month | Calendar month, India time | F2 step 4, R45 |
 | Q8 | 2026-12-23 | Does the preview's chapter 1 include its extras? | Yes, and the paid book keeps them | F2 step 4, R45 |
 | Q9 | 2026-12-23 | Does the preview's chapter 1 include its images? | Yes, at the tier's quality, and the paid book keeps them | F2 step 4, R45, N1 cost |
+- 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: released to review/ (round 1). AC1-AC4: feature-02-order.md from the template, 29 Given/when/then ACs, 10 error paths, traced, no TBD, SPEC untouched; AC5: AC20-AC24; AC6: AC7; owner answers Q1-Q9 in the handoff log
