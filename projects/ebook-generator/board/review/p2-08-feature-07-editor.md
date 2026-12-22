@@ -108,7 +108,25 @@ Notes: I read the feature file (268 lines, opens with an INDEX, follows the temp
 - I could check only the short labels of the 11 owner answers (they match AC5, 7, 9, 17, 19, 24, 31, 36 and 37), not the full text of the options the owner was shown. If Q3's option said keep-original uploads are free, finding 1 drops to Medium (S4's wrong attribution only). Q1's "at no extra cost" also can't be checked against the label "Remade with it".
 - No research file is cited, so none was loaded.
 ```
-- Round 2: pending
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh), on a pinned copy at ecd7373
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-07-editor.md:93-95, 99-101, 109-110 (with 80-84) | AC16, AC18 and AC21 contradict each other when V contains a part that fails a check. AC16: a rewrite leaves "every other part of the book as in V" (its only exceptions are AC17 and AC20). AC18: the rewritten version must pass the full validator, AI judge included. AC21: "the failing part is regenerated". AC13 and AC14 make that starting state reachable: a user's own edit gets only the free checks, never the AI judge, and the user may "save anyway" with warnings. N6 also requires every chapter of an AI-rewritten version to score 4 or more. Whether the validator judges the whole version or only the rewritten part has more than one real answer. It was neither asked nor delegated, and the file leaves it open. Round 1 did not raise this, and no carded item covers it. | A user retypes chapter 3 in dense prose and saves it. Only free checks run, or the user saves past a warning. The user then pays for a rewrite of chapter 5. The AI judge scores chapter 3 at 3/5. If the implementer follows AC21, chapter 3 is regenerated, so the user's own text is replaced (against AC16, AC10 and F7's "the app never replaces the user's text"). If the implementer follows AC16, chapter 3 cannot change: all 4 attempts fail, the credits come back, and no rewrite of any chapter of that book can ever succeed. A test-writer cannot write tests for AC16 and AC21 that are both satisfiable, and either build breaks one of them. |
+| 2 | Medium | specs/features/feature-07-editor.md:86-87 | AC15 says the new version keeps the disclaimer page "with the admin's wording". Pre-flight removed "current" because it was a guess, but the choice was not asked and the wording is still ambiguous: V's wording, or the wording at save time (R13 lets the admin change it). | The admin corrects the medical disclaimer, then a user saves an edit to an older version. The test-writer and the implementer each pick old or new wording, so the tests and the build may disagree. |
+| 3 | Low | specs/features/feature-07-editor.md:136-137 (also 81-82) | AC29's "naming the part each finding concerns" (and AC13's "naming its part") have no source. R29, the F4 steps and the glossary say only that the check reports what it finds. | A report that summarises the whole book, which the SPEC allows, fails AC29's test. The owner never chose this. |
+| 4 | Low | board/review/p2-08-feature-07-editor.md:141-146 | Q12, the delegated answer, is appended under the "released to in-progress/" log entry. It is not in the "Owner answers for p2-15" list (l.120-139), which stops at 11. | `p2-15` carries the listed answers 1-11 into SPEC.md and misses where a keep-original swap goes. |
+
+Notes:
+- **Round-1 finding 1 is fixed in the file.** S4 is withdrawn: `S4` appears only in the withdrawal note at l.190. Q3 (l.220) quotes the option the owner picked, "'keep original' for free", so the free price is the owner's. AC23's traceability (l.257) separates the owner's answers (Q3, Q10) from "owner-delegated 2026-12-22 (Q12)". Q12 is marked as delegated at l.212-214 and l.229, and its options and reason are on the card (l.142-146).
+- **No other answer is mis-attributed.** I found no author decision credited to the owner. S1, S2, S3, S5 and S6 each have one real answer from the SPEC as cited.
+- **Card AC1-AC5:** I walked F7's trigger, steps, success and every failure mode, plus R18, R28, R29, R38, R42 and R47, C5 and N2-N7: all are covered. There are 6 error paths. Apart from findings 1-3, every criterion is traced. I found no TBD and no library, schema or API. The file is 272 lines and opens with its INDEX. It follows the template, with an extra Assumptions section. I found no contradiction with KICKOFF §3 or HANDOFF's 2026-12-22 decisions (the keep-original narrowing and disclaimer-by-tick).
+- **Leftover cards:** round-1 findings 2-6 are carded as m1-m5. Each has an actionable criterion and a source line, and the fix did not make any of them worse.
+- **Not checked:** the full option texts shown to the owner for Q2 and Q4-Q11 (only their labels and the card's summaries are on record), and the research files (none is cited).
+```
 
 ## Handoff log
 
