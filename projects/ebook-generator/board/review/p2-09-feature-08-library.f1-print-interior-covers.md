@@ -99,7 +99,23 @@ Urdu books (binding on the right) should say which side of the wrap cover the fr
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-09-feature-08-library`
+- Round 1: PASS (2026-12-22, a fresh `reviewer-spec`, pinned copy at 38f9545)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/specs/features/feature-12-languages.md:81-85 (vs feature-08-library.md:75-80; card :77-79) | Under D3 the print interior no longer holds a front or back cover; it has a title page and a blank page in their places. Feature-12 AC14 still names "front cover, back cover" among the pages of the print-ready PDF that must be in the book's language. The card's "Needs a different feature file" note lists feature-12 only for which side of the wrap cover the Urdu front goes on, not for this. | A feature-12 test writer opens the print-ready PDF to check that the front cover is in Telugu and finds no cover. Either the test fails on every book, or the builder puts the covers back into the interior and brings back the double covers that D3 removed. The test writer would most likely notice and ask, which is why this is Medium and not a contradiction. |
+| 2 | Medium | projects/ebook-generator/specs/features/feature-08-library.md:77 | "Page for page it is the screen PDF, except two" reads as the pages being identical. AC18 gives the print interior bleed (0.125 in on the outer edges) and inner margins sized by page count, and feature-12 AC17 mirrors the inner margin for Urdu. The screen PDF is not required to have either. | A test writer compares each interior page with the matching screen-PDF page and fails every full-bleed page because the page sizes differ. Or the builder adds bleed and gutters to the screen PDF too. The parent's wording "holds every page" had a milder form of the same ambiguity. |
+| 3 | Medium | projects/ebook-generator/board/done/p2-09-feature-08-library.md:133, 149; board/todo/p2-15-spec-index.md:8 | The parent's closed p2-15 record still says "N3's print-ready PDF is the print interior, covers included (A4)" in its Q1 row. Only the "A4 (OPEN)" row below it, plus D3 on this card, overrides that. p2-15's `depends_on` does not include this fix card. | A p2-15 author who reads the Q1 row of the parent card, and not the row below it, writes "covers included" into N3, the opposite of D3. Or p2-15 is claimed before this card closes. |
+
+Notes: The finding is gone. AC15 is now traced to "owner-delegated 2026-12-22: recommended option, D3", and its options are weighed in the file (:210) and on the card. A4 is out of Assumptions, and the reproduction grep returns only the note at :166.
+AC15, AC18 (at least 24 pages; 301 pages at N+2), AC19 (the spine uses the interior's page count) and the p2-15 paragraph (:217-219) agree with N3, R11, feature-04 AC13 and `book-design` C6.1/C6.4/C6.7, all of which are citable.
+AC2 is met: A1, A5 and A6 became D2, D4 and D5, each with its options weighed and traced at AC8, AC23 and AC1. A2 and A3 have one real answer. The SPEC changes are listed on the card for p2-15.
+Not checked: the AC3 regression on the parent's version of the file (I had no shell for `git show`); KDP's rules on blank pages, which are not in research. Matters filed as m1-m4 and l1 were not re-raised.
+```
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -119,3 +135,4 @@ All owner-delegated 2026-12-22 (the owner asked for the recommended option, with
 | D4 (delegated) | After "not available yet", a later download request starts the remake again | Wait for the admin (the user depends on a person); retry after a set wait (one more timer). Recommended: nothing stays out of reach, no new rule | F8 failure modes |
 | D5 (delegated) | Each version shows when it was made and what made it (order, edit, rewrite with AI, fix) | Date only (versions hard to tell apart); user-named versions (an extra field). Recommended: tells versions apart with no new input | F8 steps |
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to review/ (round 1). AC1: D3 in AC15, A4 gone; AC2: A1/A5/A6 delegated as D2/D4/D5, A2/A3 kept; AC3: grep regression
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: round 1 PASS; Mediums 1-3 filed as `p2-09-feature-08-library.f1-print-interior-covers.m1-feature-12-print-covers`, `.m2-interior-vs-screen-pages`, `.m3-p2-15-reads-d3`.
