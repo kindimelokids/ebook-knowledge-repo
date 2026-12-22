@@ -3,7 +3,7 @@ id: p2-02-feature-01-accounts
 title: "Feature file 01: Sign up, sign in, and delete the account"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -179,3 +179,4 @@ AC27 a cancelled deletion leaves the plan cancelled; AC29 a re-sign-up after del
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: released to review/ (round 1). AC1-4: feature-01-accounts.md 226 lines, 30 Given/when/then ACs, traceability per AC, no TBD, SPEC untouched; AC5: AC22; AC6: AC19+AC26; AC7: AC24/25/27; owner answers Q1-Q12 on card
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: released to in-progress/. round 1 FAIL: fixing findings 1-3
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: released to review/ (round 2). round-1 Highs fixed: AC31 (finding 1), AC22/AC19/AC28 (finding 2), AC4 (finding 3); Medium/Low filed as m1-m9
+- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: released to done/. round 2 PASS
