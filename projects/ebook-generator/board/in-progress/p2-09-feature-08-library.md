@@ -50,6 +50,17 @@ test-writer can write failing tests from it without asking anyone.
 | AC3 | Traceability table: every AC to SPEC R-ids, KICKOFF §3, `book-design` C6.2, C6.4, C6.5, C6.7, C7.1, C7.2 (safe form) or an owner answer of 2026-12-22 (Q1–Q16, 16 questions in 5 `AskUserQuestion` calls); 6 writer's assumptions stated as such (A1–A6); no `TBD` | `grep -i tbd` empty; claims checked in `research/INDEX.md` (citable list) and `verification-book-design.md` |
 | AC4 | No library, schema or API named; SPEC.md, TRACEABILITY.md and `specs/INDEX.md` untouched; the gaps the answers open in SPEC.md (R9's file count, N3's print rule, F11, F1, roles) listed in the file's "For `p2-15`" paragraph and below | `git diff --stat` shows only the feature file and this card |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) interior N-2 pages, under KDP's 24 | Yes: old A4 took both covers out of the interior, so a 24-page order gave a 22-page interior, and AC18 had no page minimum | A4 and AC15: the print interior holds every page of the screen PDF, covers included (N3 already gives the print-ready PDF N to N+2 pages, so this is an assumption from SPEC, not a new choice; padding with blank pages was the only alternative that also keeps N3, and adds pages nobody ordered); AC18 adds "at least 24 pages (KDP's minimum)"; AC19's spine uses the interior's page count | AC15, AC18, A4 read against SPEC N3, R11 and `book-design` C6.1; AC18's 301-page margin note now agrees with A4 |
+| 2 (High) p2-15 list misses F3 and F7 | Yes: `grep -n "three files" specs/SPEC.md` gives Scope (l.30), F3 step 4 (l.82), F7 Success (l.131) and the glossary (l.256); only some were listed | The file's "For `p2-15`" paragraph and Q1's row below now list Scope, R9, F3 step 4, F7 Success, F8 and the glossary | the same grep, every hit listed |
+| 3 (High) spine text not ruled | Yes: AC19 cited C6.4 but said nothing about spine text, and F5 knows only a front and back cover | AC19: title and author on the spine from 80 interior pages, no spine text below (owner-delegated 2026-12-22, D1); F5's gain of the wrap cover and spine listed for `p2-15` | AC19 against `book-design` C6.4 (79 / more than 79 / Cover Creator 80); D1 recorded in the file and below |
+
+Medium and Low findings 4 to 8 are cards in `board/todo/`: `p2-09-feature-08-library.m1-small-text-black-vs-template`,
+`.m2-bleed-whole-file`, `.m3-kdp-ink-for-spine`, `.m4-wrap-cover-stored-or-made`, `.l1-link-expiry-mid-download`.
+
 ## Files to load
 
 | Path | Why |
@@ -98,18 +109,13 @@ Notes: I reviewed the feature file (AC1 to AC28, states, data, A1 to A6, out of 
 
 ## Handoff log
 
-- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
-- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
-- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: claimed.
-- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: feature file written; released to review.
-
 ### Owner answers for p2-15
 
-All given by the owner on 2026-12-22, in this card's interview; numbered as in the feature file's Open questions.
+Q1–Q16 given by the owner on 2026-12-22 in this card's interview, numbered as in the feature file's Open questions; D1 owner-delegated (the recommended option, taken after the owner's delegation of 2026-12-22).
 
 | # | Answer | Changes in SPEC.md / TRACEABILITY.md |
 |---|---|---|
-| Q1 | Print-ready = an interior PDF plus a separate wrap-cover PDF (back, spine, front) sized to the page count | R9, F8, glossary "Version" and Scope: four files per version, not three; N3's "print-ready PDF" reads as the interior plus the wrap cover's front and back |
+| Q1 | Print-ready = an interior PDF plus a separate wrap-cover PDF (back, spine, front) sized to the page count | Scope, R9, F3 step 4, F7 Success, F8, glossary "Version": four files per version, not three; N3's "print-ready PDF" is the print interior, covers included (A4); F5 gains the wrap cover and its spine |
 | Q2 | The print files meet both KDP's and IngramSpark's file rules (not Pothi's) | R9's sources; glossary "Screen PDF / print-ready PDF" |
 | Q3 | A book refunded as unfixable stays in My Library, every version downloadable, marked "refunded" | F8, F10 / R12 |
 | Q4 | A user may delete a whole book (all versions and files) after confirming it cannot be undone; never a single version | F8; Users and roles (User); R14 |
@@ -125,5 +131,12 @@ All given by the owner on 2026-12-22, in this card's interview; numbered as in t
 | Q14 | The wrap cover's spine: the user picks KDP or IngramSpark at download; that printer's rule, colour on white paper | F8 |
 | Q15 | Print files are for colour printing only | F8; Scope |
 | Q16 | The admin may download any user's version files from the admin view, with the same 15-minute links | F11 / R23 |
+| D1 (delegated) | Wrap-cover spine: title and author when the print interior has 80 pages or more, no spine text below 80. Weighed: no spine text ever (simplest, thick books look bare); spine text from 79 pages (refused under KDP's "more than 79" wording). Recommended because 80 meets every KDP wording and its Cover Creator (`book-design` C6.4). Taken as "owner-delegated 2026-12-22: recommended option" after the owner's delegation relayed by the coordinating session | F5 (the cover), F8 |
+
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: feature file written; released to review.
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to review/ (round 1). AC1: feature file covers every F8 step, success, failure, R9/R14/R20/R21/R48, N3/N5; AC2: 28 G/W/T, 8 error paths; AC3: all traced, 16 owner answers, no TBD; AC4: no implementation, SPEC untouched, gaps listed for p2-15
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to in-progress/. round 1 FAIL: fixing 3 High
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: round 1 FAIL (3 High); fixed, 5 Medium/Low cards filed; released for round 2.

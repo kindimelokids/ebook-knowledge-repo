@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — points with one real answer, stated by the writer, not the owner
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all answered by the owner on 2026-12-22
+7. [Open questions](#open-questions) — answered by the owner on 2026-12-22; one choice delegated (D1)
 8. [Traceability](#traceability)
 
 "Owner Qn" below is the answer to question n in [Open questions](#open-questions), given on 2026-12-22.
@@ -73,8 +73,9 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
   the same content: the content stored for that version (title, subtitle, author, chapters, extras, images and
   the disclaimer page when there is one).
 - **AC15** — Given a version of a book ordered at N pages, when its screen PDF and, for a picture book, its
-  EPUB are opened, then each has N to N+2 pages (N3). The print interior PDF and the front and back of the
-  print wrap cover together hold every page of the screen PDF, in the same order, and no other page.
+  EPUB are opened, then each has N to N+2 pages (N3). The print interior PDF holds every page of the screen
+  PDF, the front and back covers included, in the same order and no other page, so it too has N to N+2 pages
+  and never fewer than 24 (R11); the wrap cover repeats the front and back covers for the outside (A4).
 - **AC16** — Given a version of a course / workbook, reference / case book or how-to / guide, when its EPUB is
   opened in a reading app and the reader's font size is changed, then the text reflows to fit; body text uses
   the reading app's default size and line height, with no black or white background and no font colour
@@ -85,13 +86,15 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
 - **AC18** — Given a version, when its print interior PDF is checked, then it meets the file rules of both
   Amazon KDP and IngramSpark: every font embedded, every image at least 300 ppi at its printed size, no text
   under 7 pt, transparency flattened, no spot colours, no ICC profiles, all text of 24 pt or below in 100%
-  black; margins at least 0.5 in on every side, and on the inner side at least KDP's minimum for the page
+  black; at least 24 pages (KDP's minimum); margins at least 0.5 in on every side, and on the inner side at least KDP's minimum for the page
   count (0.625 in from 301 pages, which a 300-page order can reach at N+2); and where art reaches the page
   edge, 0.125 in of bleed on the three outer edges.
 - **AC19** — Given a version and a chosen printer, KDP or IngramSpark, when the user downloads the print wrap
   cover, then it is one PDF holding the back cover, the spine and the front cover; its spine width is the one
-  that printer's rule gives for the version's page count, printed in colour on white paper; it has 0.125 in of
-  bleed on all four sides, uses CMYK colour, embeds every font and has every image at at least 300 ppi.
+  that printer's rule gives for the print interior's page count, printed in colour on white paper; it has
+  0.125 in of bleed on all four sides, uses CMYK colour, embeds every font and has every image at at least
+  300 ppi. When the print interior has 80 pages or more, the spine carries the book's title and author; below
+  80 pages the spine carries no text (owner-delegated 2026-12-22: recommended option, D1).
 - **AC20** — Error path: given a user downloading the print wrap cover, when they have not chosen KDP or
   IngramSpark, then no cover downloads and they are asked to choose one.
 - **AC21** — Given any file of any version, when it is opened, then it carries no watermark, logo, "made with"
@@ -158,7 +161,7 @@ Points with one real answer, stated by the writer of this file, not decided by t
 | A1 | Downloading costs nothing and has no limit on how many times | KICKOFF §3 Book storage ("downloadable any time"); F8 |
 | A2 | A remade file needs no AI call and costs nothing, since it comes from the stored content | C2, C3; KICKOFF §3 Editable by users (re-render with no AI cost) |
 | A3 | A version saved with warnings (R28) downloads like any other | R28; F8 ("every version") |
-| A4 | The print interior holds every page but the front and back covers, which are on the wrap cover | Owner Q1; `book-design` C6.7 |
+| A4 | The print interior holds every page of the screen PDF, covers included, because N3 already gives the print-ready PDF N to N+2 pages and R11's 24-page floor is KDP's minimum; the wrap cover is the outside cover printers ask for | N3; R11 (`book-design` C6.1); owner Q1; `book-design` C6.7 |
 | A5 | A request after AC23's "not available yet" starts the remake again, so nothing stays out of reach | F8 ("downloadable any time") |
 | A6 | Each version shows when and by what it was made, so the user can tell versions apart | SPEC glossary "Version"; F7, F10 |
 
@@ -195,10 +198,18 @@ All asked of the owner with `AskUserQuestion` on 2026-12-22, and answered the sa
 | Q15 | Black-and-white print files too | AC19 | Colour only |
 | Q16 | May the admin download a user's files | AC13 | Yes, from the admin view, with the same 15-minute links |
 
-**For `p2-15` to carry into SPEC.md and TRACEABILITY.md:** R9, F8 and the glossary's "Version" say three
+**Owner-delegated choice** (the owner asked on 2026-12-22 for the recommended option, without waiting):
+
+| # | Choice | Taken (recommended) | Weighed against |
+|---|---|---|---|
+| D1 | What goes on the wrap cover's spine (`book-design` C6.4: KDP prints spine text only above 79 pages, or from 79, by two wordings; its Cover Creator needs 80) | Title and author when the interior has 80 pages or more; no spine text below 80 | No spine text ever (thick books look bare on a shelf); spine text from 79 pages (refused under KDP's "more than 79" wording) |
+
+**For `p2-15` to carry into SPEC.md and TRACEABILITY.md:** Scope ("Three files per book"), R9, F3 step 4
+("All three files are made"), F7 Success ("with its three files"), F8 and the glossary's "Version" say three
 files; Q1 makes them four (screen PDF, print interior PDF, print wrap cover PDF, EPUB). N3's "print-ready PDF"
-becomes AC15's rule for the interior and wrap cover. F11 gains Q6's list of files not made and Q16's downloads.
-F1 and R14 gain Q4, Q8, Q10 and Q11 for one book. The Users and roles row of a User gains "delete a book".
+is the print interior (AC15, A4). F5 names only a front and a back cover: it gains the wrap cover, its spine
+and D1's spine text. F11 gains Q6's list of files not made and Q16's downloads. F1 and R14 gain Q4, Q8, Q10
+and Q11 for one book. The Users and roles row of a User gains "delete a book".
 
 ## Traceability
 
@@ -218,11 +229,11 @@ F1 and R14 gain Q4, Q8, Q10 and Q11 for one book. The Users and roles row of a U
 | AC12 | SPEC Users and roles (a visitor generates nothing); R1; owner 2026-12-22 (Q9) |
 | AC13 | owner 2026-12-22 (Q16); R23, F11 |
 | AC14 | C2; R9; KICKOFF §3 Layout principle |
-| AC15 | N3, R18; owner 2026-12-22 (Q1); `book-design` C6.7; A4 |
+| AC15 | N3, R18, R11; owner 2026-12-22 (Q1); `book-design` C6.1, C6.7; A4 |
 | AC16 | R20; `book-design` C7.1; N5; `book-design` C7.2 (PARTIAL, used in its safe form: "must" for size, line height and background, a stricter check for font colour) |
 | AC17 | R20; `book-design` C7.1; N3 |
-| AC18 | owner 2026-12-22 (Q2); R9; `book-design` C6.2, C6.4, C6.5 (IngramSpark's 0.5 in is a recommended minimum, applied here as a rule) |
-| AC19 | owner 2026-12-22 (Q1, Q14, Q15); `book-design` C6.4, C6.5, C6.7 |
+| AC18 | owner 2026-12-22 (Q2); R9, R11; `book-design` C6.1, C6.2, C6.4, C6.5 (IngramSpark's 0.5 in is a recommended minimum, applied here as a rule) |
+| AC19 | owner 2026-12-22 (Q1, Q14, Q15); owner-delegated 2026-12-22 (D1); `book-design` C6.4, C6.5, C6.7 |
 | AC20 | owner 2026-12-22 (Q14) |
 | AC21 | R21; owner 2026-12-22 (Q7) |
 | AC22 | SPEC F8 Failure modes; C2; owner 2026-12-22 (Q6); A2 |
