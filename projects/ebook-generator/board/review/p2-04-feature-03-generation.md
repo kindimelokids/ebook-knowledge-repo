@@ -108,7 +108,23 @@ I could not check that the owner answers say exactly what the file records. In p
 Card AC5 (R44) holds: R44 is already an owner decision, and the author's reading is recorded on the card for p2-15 and labelled as not an owner answer.
 The only High is finding 1. Findings 2-9 are Medium or Low and go to new cards under the review loop.
 ```
-- Round 2: pending
+- Round 2: FAIL (fresh independent `reviewer-spec` subagent, pinned copy at `789c412`, 2026-12-23)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-03-generation.md:73-75 (with :98-99, :140) | This is the round-1 finding 1 defect again, in AC11. AC11's Given is just "an accepted order", and a refunded order is still one. So when an attempt fails after the order has ended at the 24-hour mark, AC11 still requires a new attempt to start, with "attempt k of 4" on the progress page. AC17 only stops delivery and the ready notice. A3 ("no later attempt delivers it") assumes later attempts may still run. The fix table says AC11–AC19 were re-read so that "every criterion that starts from 'not delivered' now excludes an ended order". AC11 starts from "an accepted order" instead, so that check missed it. | Attempt 2 of an order hangs. At hour 24, AC14/AC15 refund the order. At 24:05 attempt 2 errors out. Read literally, AC11 starts attempt 3 and the page shows "attempt 3 of 4". That contradicts AC16 (the page "shows that the order ended"), and the app pays for up to two more full AI runs on an order it has already refunded (the N1 cost). A test-writer's AC11 test and AC16 test disagree for this order. |
+| 2 | Medium | projects/ebook-generator/specs/features/feature-03-generation.md:76-80 | AC12 decides at the 30-minute mark whether a delayed notice is due, and allows 1 minute to send it. It does not say what happens if the order ends by AC14/AC15 inside that minute. The new exclusion only covers orders that ended "before the 30-minute mark". | Attempt 4 fails at 30:20 and the refund is issued. The delayed email ("will arrive or be refunded within 24 hours"), due by 31:00, goes out at 30:50, after the "could not be made" notice. For those 40 seconds AC12's "the page says the same" and AC16's "the page shows it ended" both apply. |
+| 3 | Low | projects/ebook-generator/specs/features/feature-03-generation.md:76-80 | The fix explicitly forbids a delayed notice only for an order refunded before minute 30. No criterion forbids one for a book delivered before minute 30. | Book delivered at minute 25, and a "delayed" email still goes out at minute 30. Every criterion still passes. A careful tester would probably infer the rule from N4, so this is Low. |
+| 4 | Low | projects/ebook-generator/specs/features/feature-03-generation.md:76, 95 | AC12 and AC16 have no "when" clause, but card AC2 says every criterion is Given / when / then. | No failure for a user; it is a form gap against card AC2. Both criteria can still be tested. |
+
+Notes: Round-1 finding 1 is fixed in AC12 itself: the Given now leaves out delivered and ended orders, and an order that ended earlier gets no delayed notice. The AC15 "whichever comes first / one refund" change is applied and correct. The fix did not reach AC11, though, so finding 1 above survives as the same defect class.
+I re-checked F3's trigger, steps 1–4, success state and failure modes, and R12/R17/R18/R32/R40/R44/R45/R48/R49 with N2/N3/N4. All are covered, there are error paths, every criterion is traced, there is no TBD and no implementation choice. The file is 191 lines with the INDEX first. C6.1, C1.1, C9.2 and C9.6 are all CONFIRMED.
+Q1–Q8 were taken as given. The Q4 narrowing of R45 is already filed as .m3 and is not re-raised. Round-1 findings 2–9 are all filed as .m1–.m8.
+I could not verify the owner answers beyond what the file and card record.
+```
 
 ## Handoff log
 
