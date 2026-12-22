@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor
 title: "Feature file 07: Edit a book and make a new version"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-2e1539d7
 claimed_at: 2026-12-22T10:37:56+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p2-08-feature-07-editor — Feature file 07: Edit a book and make a new version
@@ -102,3 +104,4 @@ test-writer can write failing tests from it without asking anyone.
   10. Q10: the front cover's image may be swapped like any image; the cover layout stays fixed. (F7, C5)
   11. Q11: a "check with AI" report is kept with the version it checked. (F7, R29)
   For F6's file (`p2-07`): answers 3, 5, 9 and 10 concern image swaps.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 F7 covered by AC1-AC37; AC2 Given/when/then, 6 error paths; AC3 every AC traced, 11 owner answers, S1-S6 assumptions; AC4 no implementation, SPEC untouched; AC5 AC17 (owner Q1)
