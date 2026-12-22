@@ -131,7 +131,22 @@ parent file (lines 56-60); `git show 357ad66` could not be run from the pinned c
 INDEX, no TBD, no implementation, error paths AC20-AC22, every AC traced). Findings 1-2 are limited to the class fix
 (A9/AC2). m1-m5 not re-raised.
 ```
-- Round 2: pending — fresh
+- Round 2:
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-04-validator.md:57-62 (AC7) vs :40-45 (AC2), :209 (D1), :212 (D4) | The fix creates a new contradiction between AC7 and AC2/D1/D4. AC7 applies to "a paid book whose contents and chapter 1 were previewed, when it is validated". It is not limited to the order's first version: its "never regenerated" plainly covers every later version of the book. AC7 now runs AC8 to AC15 on the previewed parts and says "a failure on a previewed part's own content or pages fails the attempt". AC2/D1 say that a check failing only on a part that was not rewritten is a warning, and D4 (the round-1 fix) says the same for an AC14 difference on a page not rewritten. In a rewrite or a one-chapter fix of a previewed book, the previewed chapter 1 is both a previewed part and a part not rewritten. Neither criterion says which one wins, and AC18 lists AC2, AC3 and AC7 as exceptions with no order between them. The parent's AC7 ("the results of their preview checks stand") did not have this clash. The card's AC2 class search looked at AC2 alone, not at where AC2 and AC7 overlap. | A user previews a book, pays, then edits chapter 1 and saves it with a readability (AC11) or template-spacing (AC14) warning, which AC4 and R28 allow. Later they pay to rewrite chapter 5. A test written from AC2/D1/D4 delivers the rewrite with a warning. A test written from AC7 fails the attempt, and since chapter 1 is never regenerated, all 4 attempts fail and the credits come back. The same happens to every later rewrite and one-chapter fix of that book. This is round-1 finding 1's outcome again, now through AC7. |
+| 2 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:48-50 (AC4) vs :212 (D4); feature-12-languages.md:135-137 (AC23) | D4's reason for letting AC15 decide on any page is that a user's edit cannot be saved with an unshowable character (feature-12 owner answer 2). feature-04's AC4 still says only the page count blocks a save. Within feature-04 alone, an AC15 warning can be saved, and D4 then fails every later rewrite. The card records this for p2-15, but only "into AC4's wording or SPEC F7", so AC4 itself may never be changed. | A test-writer working from feature-04 alone saves an edit containing an emoji with a warning (AC4). Under AC2/D4 every later rewrite of that book fails AC15 on that page, while feature-12 AC23 says the save should have been refused. |
+
+Notes: The verbatim finding is gone: AC1 sends only the AI judge to AC7, and AC7 runs AC8 to AC15 on previewed pages, a failure
+failing the attempt (A8 a genuine one-answer assumption: Q2 + F12/N5). AC3 holds on the saved parent file (AC7 lines 56-60,
+AC1 line 38). Round-1 findings 1 and 2 fixed as stated: A9 withdrawn, D4 added and marked delegated, D1's row narrowed, D4
+listed (delegated) with its options. Checklist otherwise met (247 lines, INDEX, no TBD, no implementation, error paths
+AC20-AC22, every AC traced). m1-m5 and f1.m1/.m2 not re-raised; git could not be run from the pinned copy.
+```
 
 ## Handoff log
 
