@@ -38,6 +38,8 @@ test-writer can write failing tests from it without asking anyone.
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [ ] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
+- [ ] AC5 (from `p2-19` review, finding 7, Low) — The feature file settles: "The attempt fails and counts as one of the 3 retries" can read as 3 attempts in all; F3 says up to 3 more (4). Ask the owner if it is a choice. Read the other flows it names (F3, F4) in SPEC.md; record the answer for `p2-15` to carry into SPEC.md.
+- [ ] AC6 (from `p2-19` review, finding 11, Low) — The feature file settles: The at-level rule writes chapters until 5 score 4+, with no stop and no record of the failure rate. Ask the owner if it is a choice. Record the answer for `p2-15` to carry into SPEC.md.
 
 ## Files to load
 
@@ -71,3 +73,5 @@ test-writer can write failing tests from it without asking anyone.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 added from `p2-19`'s review (finding 7), as HANDOFF's decision of 2026-12-22 says.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC6 added from `p2-19`'s review (finding 11), as HANDOFF's decision of 2026-12-22 says.

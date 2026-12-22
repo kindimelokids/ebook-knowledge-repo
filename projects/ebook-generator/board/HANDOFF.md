@@ -56,7 +56,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 |---|---|
 | todo | `p2-02` to `p2-13` (feature files) · `p2-15` (spec index, last) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
 | in-progress | — |
-| review | `p2-19` (last spec gaps, held by `s-Prashants-MacBook-Pro-fad310b9`) |
+| review | `p2-19` (last spec gaps, round 2, held by `s-Prashants-MacBook-Pro-fad310b9`) |
 | blocked | — |
 | done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14`, `p2-16`, `p2-17`, `p2-18` (spec) |
 

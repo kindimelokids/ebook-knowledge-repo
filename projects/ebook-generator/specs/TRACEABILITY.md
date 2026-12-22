@@ -60,6 +60,6 @@
 | R45 Up to 3 free previews a month per account; the paid book keeps the previewed contents and chapter 1 | owner 2026-12-22 | yes |
 | R46 "How much did you learn": a checklist of each chapter's key points the reader ticks off, at the end of each chapter; not in picture books | owner 2026-12-22; KICKOFF §6 Form inputs | yes |
 | R47 One "rewrite with AI" acts on one chapter, or its tips, worksheet or QnA, with the user's instructions | owner 2026-12-22 | yes |
-| R48 Account deletion cancels an active plan and its mandate at once, stops anything running and refunds a per-book payment for it to the original payment method, then deletes everything; no charge follows | owner 2026-12-22; R14 | yes |
+| R48 Account deletion: the user is shown their unspent credits and confirms giving them up; an active plan and its mandate are cancelled at once; an order or fix still running ends by its own rules (F3, F10) before everything is deleted; no delivered book is refunded because of a deletion | owner 2026-12-22 (three answers); R14 | yes |
 | R49 A failing part is regenerated up to 2 times within an attempt; still failing, the attempt fails and counts as one of the 3 retries | owner 2026-12-22 | yes |
 | R50 A failed fix returns only the credits of rewrites whose own 7-day window is still open | owner 2026-12-22 | yes |

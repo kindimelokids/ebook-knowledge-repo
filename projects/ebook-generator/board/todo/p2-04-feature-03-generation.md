@@ -38,6 +38,7 @@ test-writer can write failing tests from it without asking anyone.
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [ ] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
+- [ ] AC5 (from `p2-19` review, finding 8, Low) — The feature file settles: R44 (returned allowance credits never expire) is stated only in F9. Ask the owner if it is a choice. Read the other flows it names (F3, F7, F10) in SPEC.md; record the answer for `p2-15` to carry into SPEC.md.
 
 ## Files to load
 
@@ -72,3 +73,4 @@ test-writer can write failing tests from it without asking anyone.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 added from `p2-19`'s review (finding 8), as HANDOFF's decision of 2026-12-22 says.

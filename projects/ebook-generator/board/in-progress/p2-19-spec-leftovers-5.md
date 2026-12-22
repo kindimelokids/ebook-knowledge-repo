@@ -114,6 +114,18 @@ VERDICT: FAIL
 
 Notes: AC1-AC10 hold as written; findings 1 and 2 are defects in what AC5 put in. The author's R43 rule has one real answer; F1's credit loss did not. 271 and 65 lines, INDEX, no TBD. Not checked: the interview; a diff.
 ```
+**Fixes before round 2**
+
+Both Highs needed the owner: asked 2026-12-22 (2 questions): "Warn, then forfeit" and "Finish, then delete".
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: F1 said credits are lost, my decision credited to R14; a stopped credit-paid order ended neither delivered nor refunded | F1 and R48: the user is shown unspent credits and confirms giving them up (owner); running work ends by its own rules, so N4 holds; Left to Phase 4 adds forfeiting at deletion to the lawyer question | Read F1, R48, N4, the lawyer row |
+| 2 High | Yes: "stopped and any per-book payment for it refunded" refunded a delivered book when a fix was running | F1 and R48: an order or fix still running ends by its own rules (F3, F10) before deletion; no delivered book is refunded because of a deletion (owner) | Read F1 against F10 and R12 |
+
+Findings 3 to 11 (Medium and Low) went onto the feature cards for their flows, as HANDOFF's decision of
+2026-12-22 says: p2-02 (9), p2-03 (3, 6), p2-04 (8), p2-05 (7, 11), p2-08 (5), p2-11 (4, 10).
+
 - Round 2: pending
 
 ## Handoff log
@@ -123,3 +135,4 @@ Notes: AC1-AC10 hold as written; findings 1 and 2 are defects in what AC5 put in
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 10 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High, both about deletion; finding 1 was my own decision). Owner asked; fixed. Findings 3-11 to feature cards.

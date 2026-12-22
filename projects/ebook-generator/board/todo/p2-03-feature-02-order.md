@@ -38,6 +38,8 @@ test-writer can write failing tests from it without asking anyone.
       its date. Anything SPEC.md leaves open is asked of the owner (`spec-interview`), never guessed; no `TBD`.
 - [ ] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
+- [ ] AC5 (from `p2-19` review, finding 3, Medium) — The feature file settles: The paid book "keeps the preview" with no precedence over F4 regenerating a failing part or F5 fitting N to N+2; nothing for a preview whose order is changed before paying; no failure path for the preview. Ask the owner if it is a choice. Read the other flows it names (F2, F4, F5) in SPEC.md; record the answer for `p2-15` to carry into SPEC.md.
+- [ ] AC6 (from `p2-19` review, finding 6, Low) — The feature file settles: The checklist is "not in picture books" but F2 offers it on every order. Ask the owner if it is a choice. Record the answer for `p2-15` to carry into SPEC.md.
 
 ## Files to load
 
@@ -70,3 +72,5 @@ test-writer can write failing tests from it without asking anyone.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 added from `p2-19`'s review (finding 3), as HANDOFF's decision of 2026-12-22 says.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC6 added from `p2-19`'s review (finding 6), as HANDOFF's decision of 2026-12-22 says.

@@ -58,10 +58,10 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   has set (R15).
 - **Success:** the user is signed in, sees their library and credit balance in their language.
 - **Failure modes:** a wrong password or expired code is refused with a way to try again or reset; a user who
-  asks to delete their account loses the account, books, files and credits, and only the payment records the law
-  requires are kept (R14). An active plan and its mandate are cancelled at once; a running order, fix or refund is
-  stopped and any per-book payment for it refunded to the original payment method; then everything is deleted,
-  and no charge follows a deletion (R48).
+  asks to delete their account is shown their unspent credits and confirms they give them up. An active plan and
+  its mandate are cancelled at once. An order or fix still running ends by its own rules (F3, F10), delivered,
+  fixed or refunded; no delivered book is refunded because of a deletion. Then the account, books, files and
+  credits are deleted, and only the payment records the law requires are kept (R14, R48).
 
 ### F2 — Order a book → `features/feature-02-order.md`
 - **Trigger:** a signed-in user starts a new book.
@@ -243,7 +243,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | How PDFs, print files and EPUBs are made | research risk R2; checks P4-a, P4-b, P4-e |
 | The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair written for that level and 5 written for the next level up: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail. Expert, with no level above it, is tested against 5 chapters per language written over-dense on purpose (very long sentences, heavy jargon). Where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do; where fewer than 5 at-level chapters score 4 or more, more at-level chapters are written until 5 do (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
 | Disclaimer wording per topic: drafted from common practice, approved by the owner before launch; not legal advice | owner 2026-12-22; `book-design` C5.5 |
-| Whether credits may expire, and GST: for a lawyer and an accountant | `research/INDEX.md` questions 39, 41 |
+| Whether credits may expire or be forfeited at account deletion (R48), and GST: for a lawyer and an accountant | `research/INDEX.md` questions 39, 41 |
 
 ## Glossary
 
