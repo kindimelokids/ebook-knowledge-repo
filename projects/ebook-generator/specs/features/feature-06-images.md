@@ -11,7 +11,8 @@ created: 2026-12-22
 # feature-06 — Make and place images in one style
 
 > Acceptance criteria for flow F6 of [SPEC.md](../SPEC.md). Behaviour only. Written by `p2-07-feature-06-images`.
-> Owner answers from this card's interview are O1 to O18 in [Open questions](#open-questions); `p2-15` carries
+> Owner answers from this card's interview are O1 to O18; O19 and O20 were delegated by the owner to the writer's
+> recommended option ("owner-delegated") in [Open questions](#open-questions); `p2-15` carries
 > them into SPEC.md and TRACEABILITY.md.
 
 ## INDEX
@@ -21,7 +22,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all answered; O1 to O18
+7. [Open questions](#open-questions) — all answered; O1 to O18 by the owner, O19 and O20 delegated
 8. [Assumptions](#assumptions) — points with one real answer, stated by the writer, not the owner
 9. [Traceability](#traceability)
 
@@ -36,7 +37,8 @@ Numbered, observable, independently checkable. "The book's style" means its styl
   offer, each with a sample image, with their book type's default preset already chosen, and may pick another (O1,
   O13).
 - **AC2** — Given an accepted order with preset style S, when the book is generated, then every AI image in it,
-  the cover's included, is made from S's one model, one style prompt and one reference image (C4, O1).
+  the cover's included, is made with one image model, the one the tier uses (R6; chosen in Phase 4), and with S's
+  one style prompt and one reference image (C4, O1).
 - **AC3** — Given a book made with style S, when any later version is made (an edit, a rewrite with AI, a fix, an
   image swap), then every AI image added in it is made from S too, even if the admin has retired S since (C4, O13).
 - **AC4** — Given the admin view, when the admin adds a preset style, then it is offered on the order form from
@@ -69,13 +71,18 @@ Numbered, observable, independently checkable. "The book's style" means its styl
   of the form is kept (O12, F6).
 - **AC13** — *Error path.* Given an upload showing content on the refused list (R16), when the user uploads it,
   then it is refused with the reason, before any charge, and the rest of the form is kept (R16, F6).
-- **AC14** — Given an accepted upload that would print below 300 DPI at the size the template prints it, when the
-  user goes to pay (or saves a swap, AC27), then they are told which upload may print blurred, and may replace it
-  or go on; nothing is refused for it (O7; `image-consistency` C7.1).
+- **AC14** — Given an accepted upload that would print below 300 DPI at the size of its image place, when the user
+  goes to pay (or saves a swap, AC27), then they are told which upload may print blurred, and may replace it or go
+  on; nothing is refused for it (O7; `image-consistency` C7.1). Where the place is not known before paying (AC16,
+  AC17), the size is that of the largest image place the book's template has, the cover's included, and the notice
+  says it may print blurred if placed that large (O19).
 - **AC15** — Given the user took the free preview (F2 step 4), when they add an upload, then they pick a chapter
   or the cover from the preview's contents, and the upload takes that chapter's next image place (O2, O16).
 - **AC16** — Given no free preview, when the user adds an upload, then they write a few words on where it belongs,
-  and the generated book has it in the chapter (or cover) those words describe (O16).
+  and the generated book has it in the chapter (or cover) those words describe; where the words fit several, in the
+  first of them in book order; where they fit none, in the first chapter with a free image place. Either way the
+  upload is in the book, AC17 applies when that chapter is full, and the user is told where each such upload went
+  (O16, O20).
 - **AC17** — Given more uploads attached to one chapter than its image places, when the book is generated, then
   each extra one is in the nearest chapter with a free image place, replacing an AI image there, and the user is
   told where each went (O17).
@@ -139,7 +146,7 @@ photos included unless I say otherwise, so that the book looks professionally ma
 
 | Term | Means exactly |
 |---|---|
-| Style guide | A book's one image model, one style prompt and one reference image (C4), taken from the preset style chosen at order (O1) |
+| Style guide | A book's one image model, one style prompt and one reference image (C4). The model is the tier's (R6, Phase 4); the style prompt and reference image come from the preset style chosen at order (O1) |
 | Preset style | One of 4 to 6 styles at launch, designed in Phase 3, each with a sample; the admin may add or retire one (O13) |
 | AI image | An image the app makes from a description, not from an upload |
 | Restyled upload | A user's upload redrawn in the book's style (R19) |
@@ -181,7 +188,10 @@ its mark, placement and rights tick, and every version's images. All of it is de
 
 ## Open questions
 
-All asked of the owner with `AskUserQuestion` in this card's interview; none open.
+O1 to O18 were asked of the owner with `AskUserQuestion` in this card's interview. O19 and O20 arose in round 1
+of the review, after the owner told the coordinating session on 2026-12-22 to go ahead with the recommended
+approach; they are the writer's recommended option, decided by that delegation, and the owner reviews them at the
+Phase 2 sign-off. None is open.
 
 | # | Question | Blocks | Asked | Answer |
 |---|---|---|---|---|
@@ -203,11 +213,15 @@ All asked of the owner with `AskUserQuestion` in this card's interview; none ope
 | O16 | How does the user pick a chapter when chapters do not exist yet? | AC15, AC16, AC35 | 2026-12-23 | owner 2026-12-23: from the free preview's contents if taken, else a few words; the user may move it in the editor later, free |
 | O17 | More uploads in a chapter than its image places? | AC17 | 2026-12-23 | owner 2026-12-23: the extras go to the nearest chapter with a free place, and the user is told where |
 | O18 | Moving an upload onto a place that holds an AI image? | AC35 | 2026-12-23 | owner 2026-12-23: the two trade places, free; the AI image may then sit where it was not drawn for, and the user may swap it (paid) |
+| O19 | The low-resolution warning when an upload's place is not known before paying? | AC14 | delegated | owner-delegated 2026-12-22: recommended option: measure against the largest image place the template has, cover included, and say it may print blurred if placed that large |
+| O20 | A no-preview upload whose words fit several chapters or none? | AC16 | delegated | owner-delegated 2026-12-22: recommended option: several → the first in book order; none → the first chapter with a free image place; the user is told where each went |
 
 ## Assumptions
 
 Points with one real answer, decided by the writer of this file and not the owner:
 
+- The image model in a book's style guide is its tier's, not the preset's (AC2): SPEC leaves "AI models per tier" to
+  Phase 4 and R6 makes tiers differ by image quality; a preset gives only the style prompt and reference image.
 - A book keeps its style guide in every version (AC3): C4 says one style guide per book, and a version is still that book.
 - A fix (AC25) and a new AI image in a swap (AC31) follow the same image rules as generation: C4 names every image.
 - "Check with AI" reports on images (AC26): it is the AI judge (SPEC glossary), and the judge checks images (O5).
@@ -220,7 +234,7 @@ Points with one real answer, decided by the writer of this file and not the owne
 | AC | Source |
 |---|---|
 | AC1 | owner 2026-12-22 (O1, O13) |
-| AC2 | SPEC C4; KICKOFF §3 Images; owner 2026-12-22 (O1) |
+| AC2 | SPEC C4; KICKOFF §3 Images; R6 and SPEC §Left to Phase 4 (models per tier); owner 2026-12-22 (O1); assumption above |
 | AC3 | SPEC C4; owner 2026-12-22 (O13); assumption above |
 | AC4 | owner 2026-12-22 (O13) |
 | AC5 | owner 2026-12-22 (O6) |
@@ -230,9 +244,9 @@ Points with one real answer, decided by the writer of this file and not the owne
 | AC10 | owner 2026-12-22 (O10); R21 |
 | AC11, AC12 | SPEC F6 Failure modes; owner 2026-12-22 (O12) |
 | AC13 | R16; SPEC F6 Failure modes |
-| AC14 | owner 2026-12-22 (O7); `image-consistency` C7.1 (300 DPI per KDP; Calc, High) |
+| AC14 | owner 2026-12-22 (O7); owner-delegated 2026-12-22 (O19); `image-consistency` C7.1 (300 DPI per KDP; Calc, CONFIRMED) |
 | AC15 | owner 2026-12-22 (O2), owner 2026-12-23 (O16); R45 |
-| AC16 | owner 2026-12-23 (O16) |
+| AC16 | owner 2026-12-23 (O16); owner-delegated 2026-12-22 (O20) |
 | AC17 | owner 2026-12-23 (O17) |
 | AC18, AC19 | R19; SPEC C4; KICKOFF §3 Images |
 | AC20 | owner 2026-12-23 (O14); `image-consistency` C5.2 (PARTIAL: details can still change) |

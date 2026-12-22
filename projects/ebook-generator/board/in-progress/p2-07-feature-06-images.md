@@ -45,10 +45,20 @@ test-writer can write failing tests from it without asking anyone.
 
 | AC | Change | Checked by |
 |---|---|---|
-| AC1 | `specs/features/feature-06-images.md` (255 lines, INDEX first) from `factory/templates/feature.md`: SPEC F6's trigger (generation, rewrite, upload, swap), steps (one style guide C4, restyle or "keep original" R19, tier count and quality R6), success (every image in its template place, in style or "keep original") and both failure modes (image cannot be made → R49 then F3/F10; unreadable or refused upload → refused before any charge, R16) are AC2–AC3, AC18–AC19, AC7–AC8, AC21–AC23, AC12–AC13 | Read SPEC F6 line by line against the AC list; R6, R16, R19, C4 each cited in Traceability |
+| AC1 | `specs/features/feature-06-images.md` (269 lines after round-1 fixes, INDEX first) from `factory/templates/feature.md`: SPEC F6's trigger (generation, rewrite, upload, swap), steps (one style guide C4, restyle or "keep original" R19, tier count and quality R6), success (every image in its template place, in style or "keep original") and both failure modes (image cannot be made → R49 then F3/F10; unreadable or refused upload → refused before any charge, R16) are AC2–AC3, AC18–AC19, AC7–AC8, AC21–AC23, AC12–AC13 | Read SPEC F6 line by line against the AC list; R6, R16, R19, C4 each cited in Traceability |
 | AC2 | 35 criteria, each Given / when / then; 7 marked error paths (AC9, AC12, AC13, AC21, AC22, AC33, AC34), plus the warning AC14 and the degraded AC17 | `grep -c "Given"`; error paths marked *Error path* |
 | AC3 | Every AC has a row in Traceability: an R-id, SPEC C4/C5/F7, KICKOFF §3, `image-consistency` C7.1 (Calc, High) or C5.2 (PARTIAL, weakened form), or an owner answer O1–O18 with its date; points with one real answer are under Assumptions, not credited to the owner; no TBD | `grep -i tbd` empty; Traceability has AC1–AC35 |
 | AC4 | No library, model, schema or API named; SPEC.md, TRACEABILITY.md, specs/INDEX.md, HANDOFF.md untouched; the gaps SPEC leaves are recorded below under "Owner answers for p2-15" | `git diff --stat` shows only the feature file and this card |
+
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High — AC2 took the image model from the preset, credited to O1 | Yes: AC2 said "S's one model"; O1's text names no model; SPEC §Left to Phase 4 gives models per tier | AC2: one image model, the tier's (R6, Phase 4), with S's style prompt and reference image; Terms "Style guide" says the same; the point is stated under Assumptions (one real answer from R6 and SPEC), not credited to the owner | Read AC2, Terms, Assumptions; `grep "S's one model"` finds nothing |
+| 2 High — AC14's printed size unknown at pay for AC16/AC17 uploads | Yes: with no preview the place is chosen during generation, after payment, and generation never waits (R24) | AC14: where the place is unknown before paying, measure against the largest image place of the book's template, cover included, and the notice says "if placed that large" (O19, owner-delegated 2026-12-22) | Read AC14 with AC16, AC17; O19 row in Open questions |
+| 3 High — AC16 silent on words that fit several chapters or none | Yes: AC16 named only "the chapter those words describe" | AC16: several → the first in book order; none → the first chapter with a free image place; AC17 when that chapter is full; the upload is always in the book and the user is told where each went (O20, owner-delegated 2026-12-22) | Read AC16 with AC8, AC17; O20 row |
+
+Findings 4–8 (Medium) and 9–10 (Low) are cards in `board/todo/`, `p2-07-feature-06-images.m1` to `.m7`.
 
 ## Files to load
 
@@ -121,3 +131,9 @@ Notes: Reviewed the pinned copy only: feature file (255 lines, INDEX, no TBD), S
   - O18 — Moving an upload in the editor onto a place holding an AI image makes the two trade places, free. → SPEC F7 steps.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 1). AC1: F6 trigger/steps/success/failures and R6, R16, R19, C4 covered by AC1-AC35; AC2: all GWT, 7 error paths; AC3: Traceability row per AC, owner O1-O18 dated, assumptions separate, no TBD; AC4: no implementation, SPEC untouched, gaps recorded for p2-15
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to in-progress/. round 1 FAIL: fixing findings 1-3 (High)
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 1 FAIL (3 High); back to in-progress; findings 1–3 fixed; 4–10 filed as `.m1`–`.m7`.
+
+  **Owner answers for p2-15, continued: delegated** (the owner told the coordinating session on 2026-12-22 to go ahead
+  with the recommended approach; recorded as "owner-delegated 2026-12-22: recommended option"):
+  - O19 (delegated) — Low-resolution warning for an upload whose place is unknown before paying (no preview, or moved by AC17). Weighed: (a, recommended) measure against the largest image place in the book's template, cover included, warn "may print blurred if placed that large"; (b) warn after delivery, in the book-ready notice, naming the upload and its place; (c) no warning for those uploads. Chose (a): it keeps O7's "warned before paying" for every upload, and an over-cautious warning costs the user nothing, as nothing is refused. → SPEC F2/F6 (with O7).
+  - O20 (delegated) — A no-preview upload whose words fit several chapters or none. Weighed: (a, recommended) several → the first in book order, none → the first chapter with a free image place, the user told where each went; (b) none → the cover; (c) none → the upload is left out and the user told. Chose (a): every upload paid for appears in the book (AC8), the cover is too prominent to fill by guess, and telling the user lets them move it free (AC35). → SPEC F2 step 2 (with O16).
