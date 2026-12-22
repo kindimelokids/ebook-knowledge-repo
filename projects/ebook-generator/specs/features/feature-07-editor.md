@@ -186,14 +186,14 @@ check's report with its version; a rewrite's version starts its own 7-day fix wi
 
 ## Assumptions
 
-Each point has one real answer, given by the source named; none is an owner answer.
+Each point has one real answer, given by the source named; none is an owner answer. (S4 was withdrawn in the
+round-1 fix: its price is the owner's answer Q3, and where the swap goes is Q12.)
 
 | # | Assumption | From |
 |---|---|---|
 | S1 | The disclaimer page, the book type's sections, and the number and order of chapters are not editable (AC8) | SPEC Roles (a user cannot remove a disclaimer page); C3, C5, KICKOFF §3 Editable (the list of editable parts; layout fixed) |
 | S2 | Editing an older version makes a new version from it, and no version is ever changed (AC4) | SPEC glossary "Version"; C2 |
 | S3 | A paid AI action shows its credit cost before the user confirms, and charges exactly that (AC33) | R7: a user is charged the price they saw before ordering |
-| S4 | A "keep original" upload is a user's own edit: no AI touches it, so it is free and saved with the draft (AC23) | R19; C5 (no AI cost, no charge) |
 | S5 | A version made by a paid image swap gets only the free checks (AC28), and a description is checked against the refused list before any charge (AC27) | F4's trigger names generated and rewritten versions only; R16 |
 | S6 | A user's own edit never adds a disclaimer page (AC15) | R28 (free checks only), R29 (the check with AI changes nothing) |
 
@@ -208,13 +208,16 @@ Each point has one real answer, given by the source named; none is an owner answ
 
 ## Open questions
 
-All asked of the owner on 2026-12-22, through the spec interview; none is open.
+Q1-Q11 were asked of the owner on 2026-12-22 through the spec interview, and the owner picked each answer;
+where the label alone is short, the option's own words are quoted. Q12 is "owner-delegated 2026-12-22:
+recommended option": the owner told the coordinating session to take the recommended option, and reviews it
+at the Phase 2 sign-off. None is open.
 
 | # | Question | Blocks | Asked of the owner on | Answer |
 |---|---|---|---|---|
-| Q1 | What happens to a chapter's MCQs and checklist when the chapter is rewritten with AI? | AC17 | 2026-12-22 | Remade with the chapter, at no extra cost; tips, worksheet and QnA stay |
+| Q1 | What happens to a chapter's MCQs and checklist when the chapter is rewritten with AI? | AC17 | 2026-12-22 | "Remade with it": the rewrite "also remakes that chapter's MCQs and checklist to match the new text, in the same price. Tips, worksheet and QnA stay as they are" |
 | Q2 | May the user edit MCQs and checklist statements by hand? | AC7 | 2026-12-22 | Yes, both |
-| Q3 | What may an image be swapped for, and does it cost? | AC23–AC25 | 2026-12-22 | An upload (restyled for credits, or "keep original" free) or a new AI image for credits |
+| Q3 | What may an image be swapped for, and does it cost? | AC23–AC25 | 2026-12-22 | "Upload or AI, both paid": "Swap for the user's own upload (restyled for credits, or 'keep original' for free) or for a new AI image from the user's description, for credits" |
 | Q4 | May the user edit a book while a rewrite runs? | AC19 | 2026-12-22 | Yes; the rewrite ends as its own version, made from the version it started on |
 | Q5 | What happens when a paid image swap fails? | AC36 | 2026-12-22 | As for a rewrite (R38, R42) |
 | Q6 | What happens to unsaved edits when the user leaves? | AC5 | 2026-12-22 | Kept as a draft until saved or discarded |
@@ -223,6 +226,7 @@ All asked of the owner on 2026-12-22, through the spec interview; none is open.
 | Q9 | Where does a paid image swap's result go? | AC24 | 2026-12-22 | Its own new version, as a rewrite |
 | Q10 | May the user swap the front cover's image? | AC7, AC23 | 2026-12-22 | Yes, like any image; the cover layout stays |
 | Q11 | Is a check with AI's report kept? | AC31 | 2026-12-22 | Kept with the version it checked |
+| Q12 | Does a free "keep original" swap join the user's unsaved edits, or become its own version at once? | AC23 | 2026-12-22 (delegated) | owner-delegated 2026-12-22: recommended option: it joins the unsaved edits and is saved with them |
 
 ## Traceability
 
@@ -250,7 +254,7 @@ All asked of the owner on 2026-12-22, through the spec interview; none is open.
 | AC20 | R36; F4 failure modes; N7 |
 | AC21 | R49; F4; F5 failure modes |
 | AC22 | R38 (the book's payment untouched); S3 |
-| AC23 | R19; C4; owner 2026-12-22 (Q3, Q10); S4 |
+| AC23 | R19; C4; owner 2026-12-22 (Q3: "'keep original' for free"; Q10); owner-delegated 2026-12-22 (Q12) |
 | AC24 | owner 2026-12-22 (Q3, Q9); C4 |
 | AC25 | owner 2026-12-22 (Q3, Q9); C4; KICKOFF §3 Images |
 | AC26 | SPEC F6 failure modes; R16 |

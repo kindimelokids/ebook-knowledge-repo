@@ -52,6 +52,16 @@ test-writer can write failing tests from it without asking anyone.
 | AC4 | No library, schema or API named; SPEC.md, TRACEABILITY.md and specs/INDEX.md untouched; owner answers for `p2-15` in the handoff log below | `git diff --stat` |
 | AC5 | AC17: a chapter rewrite remakes that chapter's MCQs and checklist at no extra cost (owner, Q1); AC7: the user may also edit both by hand (owner, Q2) | Read AC7, AC17 |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | Yes: S4 called the free "keep original" price my assumption while Q3 credited it to the owner. The owner's picked option says "'keep original' for free" in its own words, so the price is the owner's; only the label was recorded | S4 withdrawn. Q3's row quotes the picked option word for word (Q1's too, for the reviewer's note); AC23 traces the price to Q3. Where a keep-original swap goes (draft, or its own version) had two real answers: new Q12, "owner-delegated 2026-12-22: recommended option" (the draft), per the coordinating session's message of 2026-12-22 | Read AC23, the Assumptions intro, Q1, Q3, Q12, the AC23 traceability row; `grep -n S4` finds only the withdrawal note |
+
+Findings 2-6 (Medium, Low) are cards in `board/todo/`: `p2-08-feature-07-editor.m1-given-when-then` (2),
+`.m2-concurrent-paid-actions` (3), `.m3-fix-window-scope` (4), `.m4-failure-notice-in-app` (5),
+`.m5-deletion-during-paid-action` (6).
+
 ## Files to load
 
 | Path | Why |
@@ -112,7 +122,9 @@ Notes: I read the feature file (268 lines, opens with an INDEX, follows the temp
      learn" checklist, at no extra cost; tips, worksheet and QnA stay. (F7, R47)
   2. Q2: the user may edit MCQs (question, options, marked answer) and checklist statements by hand. (F7 steps, C5)
   3. Q3: an image may be swapped for the user's upload (restyled to the style guide for credits, or "keep
-     original" for free) or for a new AI image from the user's description, for credits. (F7, F6, C5)
+     original" for free) or for a new AI image from the user's description, for credits. (F7, F6, C5) The
+     option the owner picked, word for word: "Swap for the user's own upload (restyled for credits, or 'keep
+     original' for free) or for a new AI image from the user's description, for credits."
   4. Q4: the user may edit while a rewrite runs; the rewrite ends as its own new version made from the version it
      started on. (F7)
   5. Q5: a paid image swap that fails follows the rewrite rules: up to 3 more attempts, 5 minutes, credits back
@@ -127,3 +139,9 @@ Notes: I read the feature file (268 lines, opens with an INDEX, follows the temp
   For F6's file (`p2-07`): answers 3, 5, 9 and 10 concern image swaps.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 1). AC1 F7 covered by AC1-AC37; AC2 Given/when/then, 6 error paths; AC3 every AC traced, 11 owner answers, S1-S6 assumptions; AC4 no implementation, SPEC untouched; AC5 AC17 (owner Q1)
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to in-progress/. round 1 FAIL: fix finding 1 (High)
+  12. Q12 (delegated): a free "keep original" image swap joins the user's unsaved edits and is saved with them,
+     not as its own version at once. "owner-delegated 2026-12-22: recommended option". Options weighed: (a) joins
+     the draft, saved with the user's other edits; (b) saved at once as its own new version, like a paid swap
+     (Q9). Recommended (a): no AI runs and nothing waits, so it is an edit like typing; (b) would make a version
+     per picture and split one editing session across versions. Asked in round 1's fix (finding 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 1 FAIL (1 High). Fixed finding 1; Mediums and Lows filed as 5 cards.
