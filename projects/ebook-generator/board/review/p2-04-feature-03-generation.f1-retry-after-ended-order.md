@@ -3,7 +3,7 @@ id: p2-04-feature-03-generation.f1-retry-after-ended-order
 title: "Feature 03: AC11 starts a new attempt after the order has ended"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-04-feature-03-generation]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-4a0dce5d
 claimed_at: 2026-12-23T00:50:30+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-04-feature-03-generation.f1-retry-after-ended-order — fix surviving finding: retry-after-ended-order
@@ -114,3 +116,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
      and attempts stop when the order ends.
 
   No other feature file needs a change for this fix.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 1). AC1 reproduction has one outcome (AC11, AC17); AC2 class: AC1-AC5, AC7 scoped to running orders; AC3 AC17 contradicts old AC11; AC4 one delegated choice (Q9)
