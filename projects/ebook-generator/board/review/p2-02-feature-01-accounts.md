@@ -107,7 +107,22 @@ VERDICT: FAIL
 Notes: Pinned copy only (228 lines, INDEX first, template followed, no TBD) against card AC1-AC7, SPEC F1/F3/F7/F10/F11, C7, N4, glossary, TRACEABILITY, KICKOFF §3/§6, HANDOFF decisions. Card AC5-AC7 each settled by an owner answer; every criterion traced; 5 error paths; no implementation choice or KICKOFF/HANDOFF conflict. AC4, AC27, AC29 assumptions each have one real answer. Q1-Q12 checked only against the card's record. AC28's legality is deferred to a lawyer (Out of scope), not flagged.
 ```
 
-- Round 2: pending
+- Round 2: PASS, a fresh reviewer-spec on a pinned copy of 0c27053
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | feature-01-accounts.md:113-117 (AC21 vs AC22) | AC22's refund-and-told-in-advance covers only a debit announced before confirmation; AC21 says "no later renewal debit is taken" but nothing covers a debit taken after a late mandate cancellation | Confirm at T-25h, nothing running, deleted at once with no AC22 text; issuer acts late, notifies at T-24h, debits at T: no criterion says it is refunded, and the user was never told |
+| 2 | Low | feature-01-accounts.md:107-108 (AC19) | Screen says a per-book payment refunded by a failing order or fix is refunded, and "no delivered book is refunded"; a fix is always of a delivered book; "because of a deletion" dropped | A running fix proves unfixable and its per-book payment is refunded (AC26), contradicting the screen text |
+| 3 | Low | feature-01-accounts.md:62-63, :74-75 (AC7 vs AC31) | A voided sign-up's link is "refused as used (AC7)", and AC7 offers a new link; what a new link does for a void sign-up is unsaid | V asks for a new link, which AC31 must refuse again: a loop instead of pointing to sign-in or reset |
+| 4 | Low | feature-01-accounts.md:65 (AC8) | "signs in (AC10)" points to the wrong criterion | A test-writer following the pointer reaches an unrelated criterion |
+| 5 | Low | feature-01-accounts.md:73, :244 | AC31 sits between AC10 and AC11, and between AC28 and AC29 in Traceability | A reader scanning by number misses AC31 |
+
+Notes: Pinned copy only (246 lines, INDEX first, template, no TBD). Round-1 fixes hold: AC31 voids the waiting sign-up (AC6, edge row agree); AC19/AC22/AC28 tell in advance and the T-24h/T-10h/T timeline passes without breaking Q10; AC3/AC4/AC6 give the amount at becoming usable. F1 fully covered (steps, success, failures, R14/R15/R48, R26, N4 via AC24); card AC5-AC7 settled; every criterion Given/when/then and traced; 6 error paths; no implementation choice; no conflict with SPEC, TRACEABILITY, KICKOFF §3/§6 or HANDOFF. Assumptions in AC4, AC27, AC29 have one real answer; AC10, AC24 carded as m4, m1. Q1-Q12, D1-D3 checked against the card's record only. Findings 1-5 are new Medium/Low, none repeats m1-m9.
+```
+
 
 ## Handoff log
 
@@ -118,6 +133,7 @@ Notes: Pinned copy only (228 lines, INDEX first, template followed, no TBD) agai
 - 2026-12-22 s-Prashants-MacBook-Pro-44c3ef05: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: feature file written; 12 owner questions asked and answered.
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: round 1 FAIL (3 High); fixed by D1-D3 (delegated); m1-m9 filed.
+- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: round 2 PASS; its Medium/Low findings 1-5 filed as m10-m14.
 
 ### Fixes before round 2
 

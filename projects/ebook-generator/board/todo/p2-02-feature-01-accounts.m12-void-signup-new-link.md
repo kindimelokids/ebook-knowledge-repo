@@ -1,0 +1,63 @@
+---
+id: p2-02-feature-01-accounts.m12-void-signup-new-link
+title: "Feature 01: a new link for a voided sign-up"
+phase: 2
+agent: spec-writer
+status: todo
+modules: []
+depends_on: [p2-02-feature-01-accounts]
+repo: knowledge-repo
+severity: Low
+source: review of p2-02-feature-01-accounts round 2, 2026-12-23 (finding 3, Low)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p2-02-feature-01-accounts.m12-void-signup-new-link — Feature 01: a new link for a voided sign-up
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+AC31 refuses a voided sign-up's link "as used (AC7)", and AC7 offers to send a new link; nothing says what a new link does for a sign-up that is void.
+
+## Acceptance criteria
+
+- [ ] AC1 — AC31 says what opening a voided sign-up's link offers (sign in or reset rather than a new link), with no loop.
+- [ ] AC2 — Any owner answer is recorded on this card for `p2-15` to carry into SPEC.md (F1) and TRACEABILITY.md.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `specs/features/feature-01-accounts.md` | the file to change |
+| `specs/SPEC.md` F1 | the flow and its sources |
+| `specs/TRACEABILITY.md` | the requirements |
+
+## Out of scope
+
+- Anything else in `p2-02-feature-01-accounts`'s review; each finding has its own card. SPEC.md itself (`p2-15` carries answers in).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: filed from `p2-02-feature-01-accounts` round 2 (finding 3). No card waits for it.

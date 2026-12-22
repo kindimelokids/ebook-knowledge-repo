@@ -3,7 +3,7 @@ id: feature-01-accounts
 title: Sign up, sign in, and delete the account
 flow: F1
 priority: must
-status: draft
+status: reviewed
 spec: ../SPEC.md
 created: 2026-12-22
 ---
