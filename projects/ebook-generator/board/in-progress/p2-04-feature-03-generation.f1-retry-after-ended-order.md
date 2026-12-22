@@ -51,21 +51,30 @@ delivery and the ready notice. Two criteria give opposite expected outcomes for 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing one expected outcome: no attempt starts, and no
       "attempt k of 4" shows, after the order ended as in AC14 or AC15, and what happens to an attempt still running
       then is stated.
-- [ ] AC2 — The **class** is addressed, not only this instance: every criterion whose Given is "an accepted
+- [x] AC2 — The **class** is addressed, not only this instance: every criterion whose Given is "an accepted
       order" or "not delivered" (at least AC1–AC4, AC11, AC12; and the timing edge filed as `.m9`) is checked for
       an order already delivered or ended, and what was found is listed on this card.
-- [ ] AC3 — A regression check fails without the fix: the feature file has a criterion (or a Given) whose
+- [x] AC3 — A regression check fails without the fix: the feature file has a criterion (or a Given) whose
       expected outcome for the reproduction scenario would be contradicted by the old AC11.
-- [ ] AC4 — Any choice with more than one real answer is asked of the owner (`spec-interview`), or, under the
+- [x] AC4 — Any choice with more than one real answer is asked of the owner (`spec-interview`), or, under the
       coordinating session's delegation rule, recorded as "owner-delegated YYYY-MM-DD: recommended option"; recorded
       on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+### What changed, per criterion
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `feature-03-generation.md` defines "running" (accepted, neither delivered nor ended as in AC14/AC15, never again after). AC11 now starts from a running order and starts a new attempt only if the order is still running; "no attempt starts for an order that is not running". AC17 now says an attempt still running when the order ends is stopped at that moment, no new attempt starts, and the page shows only that the order ended. The reproduction (attempt 2 hangs, refund at 24:00, attempt 2 errors at 24:05) now has one outcome: no attempt 3, no "attempt 3 of 4", page shows ended | Re-ran the reproduction's `sed` and walked the scenario through AC11, AC14–AC17 |
+| AC2 | Class check, every criterion whose Given was "an accepted order" or "not delivered": AC1, AC2, AC3, AC5, AC7 → "a running order" (each described a page or step that only exists while running; AC1 and AC3 contradicted AC16 for an ended order, AC3 also AC6 for a delivered one). AC4 → "running or not" (no cancel control in any state). AC6, AC8 are about a delivered book, AC12 already excludes delivered and ended orders, AC18 and AC19 already speak of running/ended orders: unchanged. A3 now also says no attempt starts once refunded. `.m9` (an order ending inside AC12's 1-minute window) is a different edit, so it is left on its own card | `grep -n 'accepted order'` over the file: every remaining hit is AC4, AC6, AC8, AC12, AC18, AC19 or the Data section, each checked as above |
+| AC3 | AC17 is the regression check: for the reproduction it requires no new attempt and no "attempt k of 4" after the order ended, which the old AC11 ("given an accepted order ... a new attempt starts") contradicts | Read old AC11 (pinned in the parent's round-2 verdict) against new AC17 |
+| AC4 | One choice: an attempt still running at the end is stopped at once, or left to finish and thrown away. Taken as the recommended option under the coordinating session's delegation ("owner-delegated 2026-12-22: recommended option", Q9 in the file); listed below for `p2-15`. No `TBD`; SPEC.md, TRACEABILITY.md, INDEX.md, HANDOFF.md not edited; no other feature file needs a change | `git diff --stat`: the feature file and this card only |
 
 ## Files to load
 
@@ -82,7 +91,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-23, 1 item fixed (AC4's Given was left as "an accepted order" though AC1–AC3 changed; made "running or not" so its scope is explicit).
 
 ## Review
 
@@ -94,3 +103,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: created by split.sh from p2-04-feature-03-generation round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: claimed; AC11, AC17 and the class fixed in `feature-03-generation.md`; to review.
+
+  **Owner answers for p2-15:**
+  1. Q9 (delegated), owner-delegated 2026-12-22: recommended option. An attempt still running when an order ends
+     (attempt 4 failed, or the 24-hour mark) is stopped at that moment. Options weighed: (a) stop it at once
+     (recommended: the user is already refunded, so finishing it only spends AI cost, N1, on a book nobody gets,
+     and the progress page can show one final state); (b) let it finish and throw the result away (same outcome for
+     the user, extra cost, and a window in which the page could still show progress). SPEC F3 could say retries
+     and attempts stop when the order ends.
+
+  No other feature file needs a change for this fix.

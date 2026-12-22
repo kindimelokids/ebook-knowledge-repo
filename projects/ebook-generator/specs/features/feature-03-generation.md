@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — the author's, each with its one answer; not the owner's
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all eight answered by the owner, on 2026-12-22 and 2026-12-23
+7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated
 8. [Traceability](#traceability)
 
 ## User story
@@ -30,24 +30,27 @@ credits or money back without asking if it cannot be made, so that I never pay f
 Terms are SPEC.md's [Glossary](../SPEC.md#glossary). "Accepted" means the order was paid or its credits spent (F2,
 F9); every time below counts from that moment. "Attempt" is the Glossary's: 1 first attempt plus up to 3 more, so
 4 in all (R32). "Notice" means an email and an in-app notice, both in the user's app language (R5), both sent
-within 1 minute of the event that causes them (owner 2026-12-23, Q8).
+within 1 minute of the event that causes them (owner 2026-12-23, Q8). "Running" means accepted and neither
+delivered nor ended as in AC14 or AC15; an order is running from acceptance until one of those happens, and never
+again after it.
 
 ### Progress
 
-- **AC1** — Given an accepted order, when the user opens its progress page, then the page lists these stages, each
+- **AC1** — Given a running order, when the user opens its progress page, then the page lists these stages, each
   marked done, in progress or to come: contents; chapters written, as "k of n" where n is the number of chapters
   in the book's contents; images made, as "k of m" where m is the number of images the app makes or restyles for
   the book; checking; making the three files; ready. A book with m = 0 shows no images stage.
-- **AC2** — Given the progress page open, when a stage changes its mark or a count goes up, then the page shows
+- **AC2** — Given a running order's progress page open, when a stage changes its mark or a count goes up, then the page shows
   the change within 10 seconds, without the user reloading it.
-- **AC3** — Given an accepted order, when the user closes the page or signs out and later signs in again, then
+- **AC3** — Given a running order, when the user closes the page or signs out and later signs in again while it
+  is still running, then
   "My Library" lists the book as being made, with a link to its progress page, and that page shows the stage
   reached while the user was away: generation did not stop or slow because the user left.
-- **AC4** — Given an accepted order, when the user is on its progress page or its library entry, then no control
+- **AC4** — Given an accepted order, running or not, when the user is on its progress page or its library entry, then no control
   cancels, pauses or changes the order, and at no point after acceptance does generation stop to ask the user
   anything (it never waits for the user).
-- **AC5** — Given an order accepted after the user's free preview of its contents and chapter 1 (R45), when its
-  progress page first opens, then the contents stage shows done and chapters written shows at least "1 of n".
+- **AC5** — Given a running order accepted after the user's free preview of its contents and chapter 1 (R45),
+  when its progress page first opens, then the contents stage shows done and chapters written shows at least "1 of n".
 
 ### Delivery
 
@@ -56,7 +59,7 @@ within 1 minute of the event that causes them (owner 2026-12-23, Q8).
   each downloadable; the screen PDF, the print-ready PDF and a fixed-layout EPUB each have N to N+2 pages, and a
   reflowing EPUB carries the same content as the PDF (N3); and the progress page shows every stage done and
   "ready".
-- **AC7** — Given an accepted order, when an attempt has finished writing, then the book is delivered only if that
+- **AC7** — Given a running order, when an attempt has finished writing, then the book is delivered only if that
   attempt passed the validator (F4), and the delivered version shows that it passed.
 - **AC8** — Given an accepted order, when its book is delivered (on time or late), then the user receives a notice
   that the book is ready, naming the book and linking to it in "My Library"; the email is sent and the in-app
@@ -70,9 +73,10 @@ within 1 minute of the event that causes them (owner 2026-12-23, Q8).
 
 ### Retries and the 30-minute mark
 
-- **AC11** — Error path: given an accepted order, when an attempt cannot finish, or does not pass the validator
-  after a failing part has been regenerated twice (R49), then a new attempt starts with no action from the user,
-  up to attempt 4, and the progress page shows "attempt k of 4" with no technical reason.
+- **AC11** — Error path: given a running order, when an attempt cannot finish, or does not pass the validator
+  after a failing part has been regenerated twice (R49), then, if the order is still running, a new attempt starts
+  with no action from the user, up to attempt 4, and the progress page shows "attempt k of 4" with no technical
+  reason. No attempt starts for an order that is not running.
 - **AC12** — Error path: given an accepted order that, 30 minutes after acceptance, is neither delivered nor ended
   as in AC14 or AC15, then within 1 minute of that mark the user receives a notice that the book is delayed and
   will arrive, or be refunded, within 24 hours of the order; the progress page says the same; and attempts go on.
@@ -95,8 +99,11 @@ within 1 minute of the event that causes them (owner 2026-12-23, Q8).
 - **AC16** — Given an order that ended as in AC14 or AC15, then "My Library" holds no book, version or file from
   it; the progress page shows that the order ended and what was returned; and nothing that existed before the
   order, a free preview included, is changed or removed.
-- **AC17** — Given an order that ended as in AC14 or AC15, when an attempt that was still running finishes, then no
-  book is delivered and no ready notice is sent: an order ends delivered or refunded, never both.
+- **AC17** — Error path: given an order with an attempt still running, when the order ends as in AC14 or AC15
+  (for example at the 24-hour mark), then that attempt is stopped at that moment (owner-delegated 2026-12-22:
+  recommended option, Q9); no new attempt starts; the progress page shows no further "attempt k of 4" or stage
+  change, only that the order ended (AC16); no book is delivered and no ready notice is sent: an order ends
+  delivered or refunded, never both.
 - **AC18** — Given 100% of the accepted orders in a test run, including ones whose every attempt is forced to fail,
   when 24 hours have passed from each acceptance, then each has ended delivered (AC6, AC13) or refunded (AC14,
   AC15), none is still running, and none waited for the user.
@@ -137,7 +144,7 @@ The author's, each with one real answer; none is an owner answer.
 |---|---|---|
 | A1 | Notices go by email and in the app, in the app's language, for ready, delayed and failed alike | R17 and SPEC F3 give both channels for ready and delayed; R5 gives the language |
 | A2 | Credits return as the kind they were spent as; allowance credits never expire once returned | R44 says so of allowance credits "returned after a failure", which includes F3's; other kinds keep their own rules (R22, SPEC Left to Phase 4) |
-| A3 | Once an order is refunded, no later attempt delivers it | SPEC F3 and N4: an order ends delivered **or** refunded |
+| A3 | Once an order is refunded, no attempt starts for it and none delivers it | SPEC F3 and N4: an order ends delivered **or** refunded; R32's retries are for an order not yet ended |
 | A4 | m counts the images the app makes or restyles; uploads marked "keep original" are not counted | R19: those are not restyled, so no work shows for them |
 | A5 | A previewed order shows contents and chapter 1 done at the start | R45: the paid book keeps them, so they are not made again |
 
@@ -164,6 +171,7 @@ The author's, each with one real answer; none is an owner answer.
 | Q6 | Are retries shown? | AC11 | yes | Yes, as "attempt k of 4", no reason |
 | Q7 | How fresh is the progress page? | AC2 | yes | A change shows within 10 seconds, no reload |
 | Q8 | How soon is a notice sent after its event? | AC8, AC12, AC14, AC15 | on 2026-12-23 | Within 1 minute |
+| Q9 | An attempt still running when the order ends at 24 hours? | AC17 | not asked: owner-delegated 2026-12-22 | Recommended option: stopped at that moment (not left to finish and be thrown away) |
 
 ## Traceability
 
@@ -179,12 +187,12 @@ The author's, each with one real answer; none is an owner answer.
 | AC8 | R17; R5; A1; owner 2026-12-23 (Q8) |
 | AC9 | R45 |
 | AC10 | R45; R49; owner 2026-12-22 (Q4) |
-| AC11 | R32; R49; owner 2026-12-22 (Q6) |
+| AC11 | R32; R49; owner 2026-12-22 (Q6); A3 |
 | AC12 | SPEC F3 failure modes; R32; N4; A1; A3; owner 2026-12-23 (Q8) |
 | AC13 | R32; N4 |
 | AC14 | R12; R32; R40; R44; A1; A2; owner 2026-12-23 (Q8) |
 | AC15 | R12; R32; R40; owner 2026-12-22 (Q3); owner 2026-12-23 (Q8); `payments-india` C6.1 (CONFIRMED) |
 | AC16 | owner 2026-12-22 (Q2) |
-| AC17 | N4; A3 |
+| AC17 | N4; R32; A3; owner-delegated 2026-12-22 (Q9) |
 | AC18 | N4; R32; R40 |
 | AC19 | R48; R14; SPEC F1 failure modes |
