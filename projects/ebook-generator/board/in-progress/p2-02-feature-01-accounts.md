@@ -3,7 +3,7 @@ id: p2-02-feature-01-accounts
 title: "Feature file 01: Sign up, sign in, and delete the account"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -141,3 +141,4 @@ Assumptions stated in the feature file (one real answer each, not the owner's): 
 AC10 a password sign-up for an existing address offers sign-in or reset; AC24 a free preview being made is stopped;
 AC27 a cancelled deletion leaves the plan cancelled; AC29 a re-sign-up after deletion is a new account with sign-up credits.
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: released to review/ (round 1). AC1-4: feature-01-accounts.md 226 lines, 30 Given/when/then ACs, traceability per AC, no TBD, SPEC untouched; AC5: AC22; AC6: AC19+AC26; AC7: AC24/25/27; owner answers Q1-Q12 on card
+- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: released to in-progress/. round 1 FAIL: fixing findings 1-3
