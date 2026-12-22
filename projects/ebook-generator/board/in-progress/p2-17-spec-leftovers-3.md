@@ -3,7 +3,7 @@ id: p2-17-spec-leftovers-3
 title: "SPEC.md: the Medium and Low findings of p2-16 round 1, before any feature file"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-16-spec-leftovers-2]
 repo: knowledge-repo
@@ -115,3 +115,4 @@ Notes: AC1-AC3 and AC5-AC8 hold; 263 and 58 lines, INDEX, no TBD. Not checked: t
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 8 criteria done. Next: review by `reviewer-spec`.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). evidence per criterion
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
