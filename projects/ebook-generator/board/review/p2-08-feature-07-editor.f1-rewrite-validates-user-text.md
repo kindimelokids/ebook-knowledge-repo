@@ -95,7 +95,24 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-08-feature-07-editor`
+- Round 1: 2026-12-22, independent `reviewer-spec` agent, on a pinned copy at e2163ae (an earlier reviewer stopped at the usage limit without a verdict; its partial output does not count)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-07-editor.md:115-119 (with 99-102; feature-04-validator.md:40-45, 159; feature-12-languages.md:119-125; feature-10-fixes-refunds.md:71-79) | AC38 is new text from this fix. It ends: "the rewrite succeeds or fails on its own part and the page count alone". feature-04 AC2 says otherwise: "The page count, every failure in the rewritten part, and every page or file check (AC13 to AC15) on any page decide the result". Its A9 says the same: a page or file check failing on a page that was not rewritten "fails a rewrite's ... attempt, not a warning". feature-07's own AC18 says the version "has passed the validator as feature-04 AC2 says", so the file now contradicts itself. feature-10 AC13 lets the whole-book checks (template, disclaimer page) decide. The card's AC2 calls that "the same rule", but AC38 drops those checks. N5 and F12 apply to 100% of versions, and feature-12 AC21 says the user "is never delivered a file with such a page". | Take the reproduction's V: chapter 3 typed by the user and saved past a readability warning. The user pays to rewrite chapter 5. In the new version's files, a page of chapter 7 (shifted by the longer chapter 5) has spacing that differs from the template, or a character that will not show in the fixed-layout EPUB. Under feature-04 AC2/A9 and feature-12 AC21 the attempt fails, the attempts run out and the credits come back. Under feature-07 AC38 the rewrite succeeds, because only "its own part and the page count" decide, and a file breaking N5 or F12 is delivered. A test-writer gets opposite expected results for one input, and whichever way the build goes, it breaks one spec. |
+| 2 | Medium | specs/features/feature-07-editor.md:115-119 (with feature-04-validator.md:92-94, 157) | The card's AC2 lists five places where an AI step meets the user's text. It leaves out a rewrite of one chapter's tips, worksheet or QnA when the user typed that chapter's text. AC38 calls the chapter text "a different part", so it is not judged. But feature-04 AC16 and A7 score per chapter, with the extras judged as part of their chapter. | The user retypes chapter 3's text (scored 3/5 if judged), then pays to rewrite chapter 3's tips. If the implementer scores the chapter-with-extras unit (feature-04 AC16, A7), the tips are regenerated with no effect, all 4 attempts fail, and no rewrite of that chapter's extras can ever succeed. This is the original finding again, in a smaller place. feature-07 AC38 text can be read the right way, so Medium. |
+
+Notes: What I read: the fix card, feature-07 in full (281 lines, INDEX first, no TBD, no implementation choices), feature-04, feature-10 AC11-AC13/AC33/D1, feature-12 AC18-AC24, SPEC F4/F5/F7/N3/N5/N6/glossary, TRACEABILITY R28/R29/R47/R49, p2-05's D1 record, and p2-15.
+Finding gone for the reproduction itself: yes. I walked the scenario through AC16, AC18, AC21 and AC38. Chapter 3 is kept as typed, the AI judge does not score it, its readability failure is a warning, and only chapter 5 is regenerated. These four criteria now give one behaviour. AC3 holds: AC38's test fails on the round-2 text of AC21 and passes only under this behaviour.
+Q13 is credited correctly. p2-05's handoff log answer 5 has (a), (b) and (c), with (a) recommended, and the record keeps the delegation apart from the owner's picks Q1-Q11. No author decision is credited to the owner.
+Finding 1's feature-04 text (AC2's page/file clause and A9) comes from `p2-05-…f1`. That card is still in review, but its text is in this pinned copy, and AC18 depends on it.
+Not new: SPEC N6 ("each chapter ... on every AI-rewritten version") and F7 ("validated as in F4") still read as judging the whole version. That conflict already came in with feature-04's D1, and the card routes it to p2-15 under that card's AC2.
+Outside this fix: feature-07 AC13 ("any other free check" may be saved past) against feature-12 AC23 (an edit with characters the book cannot show cannot be saved).
+Not checked: git history and commit 158f6ba, and KICKOFF §3 beyond what the feature files quote.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
