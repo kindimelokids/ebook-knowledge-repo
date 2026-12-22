@@ -52,7 +52,7 @@ Observed 2026-12-22: Nothing says what happens to the refunded payment's mandate
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
+- [ ] AC1 — (broken by round 2 finding 1: `p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel`) Given the case in the reproduction, when it is read against the changed file, then the defect
       is gone: whenever a plan month is paid twice, the file says which mandate the plan keeps and what happens to the other, so that a plan has exactly one live mandate and a cancel or account deletion leaves none. Any choice with more than one real answer is asked of the owner
       (`spec-interview`) or, while the owner's delegation stands, recorded as "owner-delegated <date>", and
       listed on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
@@ -165,3 +165,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fix card filled in; round 2 had no Medium or Low rows. Owner answer Q15 (delegated) above stands for p2-15, as does the feature-01 note.

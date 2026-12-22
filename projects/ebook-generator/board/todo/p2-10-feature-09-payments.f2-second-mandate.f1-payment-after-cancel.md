@@ -1,13 +1,13 @@
 ---
 id: p2-10-feature-09-payments.f2-second-mandate.f1-payment-after-cancel
-title: Fix surviving finding — payment-after-cancel
+title: "Feature 9: a paused plan's payment confirmed after the plan was cancelled"
 phase: 2
 agent: spec-writer
 status: todo
 modules: []
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p2-10-feature-09-payments.f2-second-mandate
 depth: 2
 source: review of p2-10-feature-09-payments.f2-second-mandate round 2, 2026-12-22
@@ -34,23 +34,32 @@ branch:
 Paste the reviewer's row and its concrete failure from `p2-10-feature-09-payments.f2-second-mandate`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | projects/ebook-generator/specs/features/feature-09-payments.md:113-122 (AC28), :163-165 (AC26), :158-162 (AC25), glossary :38 | The card's class is every path that registers a mandate, on every outcome of its payment. One outcome of AC25's path is still not handled: the user's payment is confirmed after the paused plan it was for has been cancelled. AC26 and AC28 say a cancel cancels every mandate and leaves none live. But AC28's second branch makes the mandate of the "first payment confirmed for that purchase" the plan's kept mandate, which AC28 itself calls the plan's one live mandate. AC25 then starts a new month with the full allowance. Nothing limits either rule to a plan that has not been cancelled, so AC28 contradicts itself and the card's AC1 ("a cancel … leaves none") is broken. | The plan is paused and holds M0, and its retries are over. The user taps "pay now" and pays by UPI, which registers M3; the payment shows pending (AC21). The user then cancels the paused plan (AC26): the plan ends at once, nothing is refunded, and M0 and M3 are cancelled. The UPI payment is then confirmed. By AC28 branch 2, M3 becomes the plan's kept, live mandate. By AC25, a new month starts on the cancelled plan. A test-writer cannot tell which result is right: M3 live and renewals resumed on a plan the user cancelled, or no mandate and the user charged for a plan that has ended, with no refund rule for that payment. Both outcomes lose money or break "a cancel leaves none". |
 
 ## Reproduction
 
-```sh
-<the exact command or steps that show the defect>
+```text
+1. Read specs/features/feature-09-payments.md AC21, AC25, AC26, AC28 and the glossary's "Mandate".
+2. Case: a paused plan holds mandate M0, its retries over. The user pays it ("pay now") by a method whose
+   mandate M3 is registered; the payment is pending (AC21). The user cancels the paused plan (AC26): it ends
+   at once, M0 and M3 are cancelled. Then the pending payment is confirmed.
+3. Apply AC28's "first payment confirmed for that purchase" branch and AC25's "a new month starts".
 ```
 
-Observed 2026-12-22: <what happens>
+Observed 2026-12-22: AC28 makes M3 the plan's kept, live mandate and AC25 starts a new month on a plan the user cancelled, while AC26 and AC28 say the cancel left no mandate; nothing says whether the late payment is refunded.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
+      is gone: a payment for a plan that has ended (cancelled, or its account deleted) does not revive it or its
+      mandate, and the file says what happens to that payment and its mandate. Any choice with more than one real
+      answer is asked of the owner (`spec-interview`) or, while the owner's delegation stands, recorded as
+      "owner-delegated <date>", and listed on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are
+      not edited here.
+- [ ] AC2 — The **class** is addressed, not only this instance: every payment for a plan that can be confirmed
+      after the plan's state changed (a subscription attempt, undo cancel, paying a paused plan, a retry, a
+      renewal) is checked against a plan that has ended meanwhile, and what was found is stated.
+- [ ] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and reading the old AC25, AC26, AC28 (afeadf4) for it gives a live mandate on a cancelled plan.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,7 +68,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/agents/spec-writer.md` | role |
+| `projects/ebook-generator/specs/features/feature-09-payments.md` | the defect |
+| `projects/ebook-generator/specs/SPEC.md` (F9, C7, F1 for R48) | what it must agree with |
+| `projects/ebook-generator/board/done/p2-10-feature-09-payments.f2-second-mandate.md` | the round-1 and round-2 verdicts, Q15 |
 | `projects/ebook-generator/board/done/p2-10-feature-09-payments.f2-second-mandate.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +80,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
