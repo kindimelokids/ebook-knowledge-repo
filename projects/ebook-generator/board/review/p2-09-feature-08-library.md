@@ -156,3 +156,16 @@ Q1–Q16 given by the owner on 2026-12-22 in this card's interview, numbered as 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to in-progress/. round 1 FAIL: fixing 3 High
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: round 1 FAIL (3 High); fixed, 5 Medium/Low cards filed; released for round 2.
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to review/ (round 2). round 1 findings 1-3 fixed (Fixes before round 2); Medium/Low filed as 5 cards
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| print-interior-covers | `p2-09-feature-08-library.f1-print-interior-covers` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
