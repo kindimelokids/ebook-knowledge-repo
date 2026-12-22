@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text
 title: "Fix surviving finding — a rewrite's validator and the user's own text"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -176,3 +176,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into f1 (depth 2). Round 2 finding 2 (Medium, Q13 lacks the D4 limit) is folded into the split card's AC1, not a separate card. Not carded (another file): feature-10 AC13/D1 vs feature-04 AC3/D4, per the reviewer's note, for p2-15 and the p2-11 session.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to done/. round 2 split into 1 fix card(s)
