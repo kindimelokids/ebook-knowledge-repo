@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f1-pending-payment-that-fails
 title: "Feature 9: a pending payment that fails after another payment applied"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-10-feature-09-payments
 depth: 1
 source: review of p2-10-feature-09-payments round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
+claimed_at: 2026-12-22T11:08:20+0530
+branch: 
 ---
 
 # p2-10-feature-09-payments.f1-pending-payment-that-fails — fix surviving finding: pending-payment-that-fails
@@ -86,3 +86,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: created by split.sh from p2-10-feature-09-payments round 2 (depth 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: claimed.
