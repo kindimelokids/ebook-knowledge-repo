@@ -3,7 +3,7 @@ id: p2-09-feature-08-library
 title: "Feature file 08: Keep every version and download its three files"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -170,3 +170,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: released to done/. round 2 split into 1 fix card(s)
