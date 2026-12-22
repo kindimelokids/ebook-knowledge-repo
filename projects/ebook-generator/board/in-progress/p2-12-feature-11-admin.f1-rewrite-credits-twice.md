@@ -3,7 +3,7 @@ id: p2-12-feature-11-admin.f1-rewrite-credits-twice
 title: "Fix surviving finding — a rewrite's credits returned twice (feature 11)"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-12-feature-11-admin
 depth: 1
 source: review of p2-12-feature-11-admin round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-6c0b6972
+claimed_at: 2026-12-22T11:09:42+0530
+branch: 
 ---
 
 # p2-12-feature-11-admin.f1-rewrite-credits-twice — fix surviving finding: rewrite-credits-twice
@@ -92,3 +92,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: created by split.sh from p2-12-feature-11-admin round 2 (depth 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: claimed.
