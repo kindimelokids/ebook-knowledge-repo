@@ -3,7 +3,7 @@ id: p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks
 title: "Fix surviving finding — a fix's whole-book checks against parts it may not touch"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-11-feature-10-fixes-refunds]
 repo: knowledge-repo
@@ -134,3 +134,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
    outranks a delegated one; feature-11 AC26 follows O11 unless the owner says otherwise.
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to review/ (round 1). AC1-AC3: AC13 places each failure by part; AC33 reproduction; class covers every free check
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: round 1 PASS; its 2 Medium and 3 Low filed as `.m1`–`.m5`.
+- 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: released to done/. round 1 PASS
