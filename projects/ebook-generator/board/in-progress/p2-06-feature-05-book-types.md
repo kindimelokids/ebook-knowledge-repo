@@ -50,6 +50,15 @@ test-writer can write failing tests from it without asking anyone.
 | AC3 | Traceability row per AC: SPEC R-ids, KICKOFF §3/§6, `book-design` claims (PARTIAL ones in safe form), owner 2026-12-22 (Q1–Q12), owner-delegated 2026-12-22 (D1–D9); assumptions A1–A7 kept apart; no TBD | grep TBD: none |
 | AC4 | No library, schema or API; theme values left to Phase 3, words per page and image counts to Phase 4; SPEC.md, TRACEABILITY.md, INDEX.md untouched; gaps listed below for `p2-15` | `git diff --stat` shows only the feature file and this card |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) AC30 blocks a save that feature-07 AC13 and R28 allow | Yes: R28 (owner 2026-12-22) makes every failure but the page count a warning; AC30 refused the save | AC30 is now a warning the user may save past (R28, feature-07 AC13); D3 is re-scoped to how a saved overflow is laid out (the place grows, nothing cut); A4 says a user's edit is only warned; State table and AC30 trace updated; handoff D3 corrected | AC30 read against feature-07 AC12, AC13 and TRACEABILITY R28 |
+| 2 (High) The tier's image count read as optional places only | Yes: AC22 filled optional places "up to the tier's count" while feature-06 AC7 makes it the book's total | Terms define the tier's image count as the whole book's (feature-06 AC7, AC8); AC22 fills required places first, then optional ones until the book holds T in all and no more; A5 states required ≤ T ≤ required + optional | The reviewer's example (6 required, 8 optional, T = 10) now gives 10 images by AC22 |
+
+Findings 3–9 (Medium/Low) are filed as `p2-06-feature-05-book-types.m1` to `.m7` in `board/todo/`.
+
 ## Files to load
 
 | Path | Why |
@@ -138,9 +147,13 @@ Not verified: the card's claim that `git diff --stat` shows only the feature fil
   - D2 (delegated) — Case grouping. Weighed: (a, recommended) chapters by category, title bar on the first case
     page, extras after each chapter; (b) one A to Z run, extras once at the end. Chose (a): keeps "extras after
     each chapter" (F2) for every text type. → SPEC F5.
-  - D3 (delegated) — A user's edit that overflows a fixed-size place. Weighed: (a, recommended) cannot be saved
-    until it fits; (b) saves with a warning, type set smaller. Chose (a): (b) breaks N5. → SPEC F7 failure modes
-    and R28 (a second save-blocking check besides the page count).
+  - D3 (delegated; corrected in round 1) — First recorded as "an edit that overflows a fixed-size place cannot be
+    saved". That re-decided R28 (owner 2026-12-22: after a user's own edit, only the page count blocks a save;
+    other failures are warnings), which SPEC settles, so it is withdrawn (round 1 finding 1). Now: how an overflow
+    saved past its warning is laid out. Weighed: (a, recommended) the place grows, a taller box or the case or
+    picture-book page continuing onto the next page, type unchanged and nothing cut; (b) text set smaller to fit;
+    (c) overflowing text cut from the files. Chose (a): (b) breaks N5's type sizes, (c) loses the user's words
+    (feature-07 AC10). → SPEC F7 failure modes (where the warning's text goes); no change to R28.
   - D4 (delegated) — Extras per chapter. Weighed: (a, recommended) fixed 3 tips, 1 worksheet, 5 MCQs, 3 QnA,
     4 checklist statements; (b) scaled to chapter length; (c) set by tier. Chose (a): one number per extra is what
     feature-04 AC8 can check, and the page use is predictable. → SPEC F2 step 2, R2.
@@ -161,3 +174,4 @@ Not verified: the card's claim that `git diff --stat` shows only the feature fil
     only. Chose (a): a reference book is looked up by case. → SPEC F5.
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to review/ (round 1). AC1: F5 trigger, steps, success, failures and R3/R6/R18/R46/N3/N5 in AC1-AC31, templates in B-E; AC2: all GWT, error paths AC28-AC31; AC3: traceability row per AC, Q1-Q12 owner 2026-12-22, D1-D9 delegated, no TBD; AC4: no implementation, SPEC untouched, gaps recorded for p2-15
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: released to in-progress/. round 1 FAIL: fixing findings 1-2 (High)
+- 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: round 1 FAIL (2 High); back to in-progress; findings 1–2 fixed; 3–9 filed as `.m1`–`.m7`.

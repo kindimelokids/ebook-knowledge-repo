@@ -34,7 +34,8 @@ consistent, the book has the parts its type needs, and it keeps the page count I
 | Theme | One type's fonts, colours and spacing, one per type (Q12); its values are designed in Phase 3 |
 | Fixed-size place | A place whose room is set by the template: a case page, a picture-book page's 1 to 3 sentences, a callout box, the cover's title, subtitle and author, the back cover's description |
 | Extras | What F2 lets the user order: tips, a worksheet, MCQs, QnA, the "how much did you learn" checklist (R2, R33, R46) |
-| Required / optional image place | A place filled in every tier / a place filled only up to the tier's image count (Q11) |
+| Required / optional image place | A place filled in every tier / a place filled only while the book holds fewer images than the tier's count (Q11) |
+| Tier's image count | The number of images the whole book holds, required and optional places together, AI images and uploads (feature-06 AC7, AC8); set per tier in Phase 4 |
 | Print interior, wrap cover | The print-ready PDF's interior and its cover PDF, as feature-08 AC15 and AC19 define them |
 
 ## Acceptance criteria
@@ -126,9 +127,10 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
 
 - **AC21** — Given a version of any tier, when its images are placed, then every required image place is filled:
   the front cover, each course chapter opener, each case's photo and each picture-book content page (Q11).
-- **AC22** — Given a version whose tier allows fewer images than its optional places, when its images are placed,
-  then the optional places are filled in book order up to the tier's count, and an unfilled one leaves no gap:
-  the text closes up, on that page and every page after it (Q11).
+- **AC22** — Given a version whose tier's image count is T, when its images are placed, then the required places
+  are filled first, then the optional places in book order until the book holds T images in all, required ones
+  included, and no more (feature-06 AC7). An optional place left unfilled leaves no gap: the text closes up, on
+  that page and every page after it (Q11, A5).
 - **AC23** — Given an image in a section or step place, when the page is opened, then it has a caption in the
   book's language; images in the cover, chapter-opener, case-photo and picture-book places have none (D7).
 
@@ -155,9 +157,11 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
   version follows: F3 for an order, F7 for a rewrite, F10 for a fix (A4).
 - **AC29** — *Error path:* Given a user's own edit that takes the version outside N to N+2 pages, when they try to
   save it, then it cannot be saved, and the editor shows the page count while they edit (R18, R28).
-- **AC30** — *Error path:* Given a user's own edit that makes text too long for a fixed-size place, when they try
-  to save it, then it cannot be saved; the editor names the place and how much too long it is, and saving works
-  once it fits. No saved page differs from the template (D3; N5).
+- **AC30** — *Error path:* Given a user's own edit within N to N+2 pages that makes text too long for a
+  fixed-size place, when they save, then the overflow is listed as a warning naming the place, and the user may
+  go back and fix it or save anyway (R28; feature-07 AC13). Saved anyway, the text keeps the template's fonts,
+  colours and spacing and nothing of it is cut: a box grows taller, and a case or picture-book page continues
+  onto the next page with the rest of its text (D3). The cover's fields cannot overflow (feature-07 AC9).
 - **AC31** — *Error path:* Given a version missing a part its type's template requires (AC1, AC10 to AC20), when
   it is validated, then it fails feature-04 AC9, and AC28 applies to a generated, fixed or rewritten version.
 
@@ -168,7 +172,7 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
 | empty | — | F5 runs only on a version with content |
 | loading | The progress page's layout stage (F3); the editor's page count (F7) | Shown by F3 and F7 |
 | partial | — | A version is laid out whole or not delivered |
-| error (recoverable) | Generated: nothing; parts are regenerated. User's edit: page count or overflow message, no save | AC28–AC30 |
+| error (recoverable) | Generated: nothing; parts are regenerated. User's edit: page count outside N to N+2, no save; an overflow, a warning the user may save past | AC28–AC30 |
 | error (fatal) | The failure path of what made the version (F3, F7, F10) | AC28 |
 | success | Every page in its type's template, N to N+2 pages | AC27; N3, N5 |
 
@@ -220,7 +224,7 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 |---|---|---|---|
 | D1 | Back cover | Title, 3–4 paragraph description, author; barcode area clear in print | Also an author bio (a new F2 field); title and author only (sells less well) |
 | D2 | Case grouping | Chapters by category, title bar on the first case page, extras after each chapter | One A to Z run, extras once at the end (`book-design` C3.2) |
-| D3 | A user's edit overflows a fixed-size place | Cannot be saved until it fits | Saves with a warning and smaller type (breaks N5) |
+| D3 | How a user's edit that overflows a fixed-size place is laid out when saved anyway (R28 makes it a warning; corrected in round 1, see the card) | The place grows: a taller box, or the case or picture-book page continues onto the next page; type unchanged, nothing cut | Text set smaller to fit (breaks N5's type sizes); overflowing text cut from the files (loses the user's words, against feature-07 AC10) |
 | D4 | Extras per chapter | Fixed: 3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements | Scaled to chapter length (harder to check); set by tier (more for higher tiers, one more tier rule) |
 | D5 | Page size per type | A4 course and case book (`book-design` C4.2), 6×9 in how-to (C6.1), 8.5×8.5 in picture book (C4.2) | One size for all (A4: picture books lose their square shape); letter size (C4.1: North America only) |
 | D6 | Which case headings a book gets | Set by the order-time topic check (medical or not), kept for every version | By the AI judge's finding (may change between versions); a choice on the order form (one more field) |
@@ -233,10 +237,12 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 - **A1** — The cover, title, copyright and contents pages carry no page number, as KDP's guide says (C5.3).
 - **A2** — The screen PDF and the print interior share one page size, as feature-08 AC15 makes them page for page.
 - **A3** — The contents page takes as many pages as the list needs; each counts toward N (AC2).
-- **A4** — Generated content too long for a fixed-size place is a template failure (feature-04 AC14), handled as
-  any failing part (R49); nothing is cut or shrunk to fit.
-- **A5** — The tier's image count for a book is never fewer than its required places (AC21); Phase 4 sets the
-  counts within that.
+- **A4** — Generated, fixed or AI-rewritten content too long for a fixed-size place is a template failure
+  (feature-04 AC14), handled as any failing part (R49); nothing is cut or shrunk to fit. A user's own edit is
+  only warned (AC30), as R28 makes every failure but the page count a warning.
+- **A5** — For every book, its required places ≤ the tier's image count T ≤ its required plus optional places:
+  Phase 4 sets each tier's count so that T is never fewer than the required places (AC21), and a book is
+  written with enough sections and steps to hold T (feature-06 AC7). Both follow from Q11 and feature-06 AC7.
 - **A6** — IngramSpark printing 8.5×8.5 in and A4 is `UNVERIFIED` here (`book-design` covers KDP's sizes, C6.1);
   Phase 4 checks it with feature-08 AC18. KDP prints A4 in premium colour, not standard (C6.1).
 - **A7** — The front cover carries the fields feature-07 AC7 and AC9 let the user edit, and one image (Q11).
@@ -263,12 +269,12 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 | AC18 | R2, R33, R46; SPEC F2 step 2 ("after each chapter"); owner 2026-12-22 (Q7) |
 | AC19 | owner-delegated 2026-12-22: recommended option (D4); feature-04 AC8 |
 | AC20 | owner 2026-12-22 (Q7); R33; `book-design` C3.4 |
-| AC21, AC22 | R6; SPEC F6 success; owner 2026-12-22 (Q11); A5 |
+| AC21, AC22 | R6; SPEC F6 success; owner 2026-12-22 (Q11); feature-06 AC7, AC8; A5 |
 | AC23 | owner-delegated 2026-12-22: recommended option (D7); feature-06 O9 |
 | AC24 | owner-delegated 2026-12-22: recommended option (D5); `book-design` C4.1, C4.2, C6.1; A2, A6 |
 | AC25, AC26 | R9; feature-08 AC15, AC19 (its D1, D3); owner-delegated 2026-12-22: recommended option (D1); `book-design` C6.7; feature-12 AC17 |
 | AC27 | SPEC F5 success; N3, N5 |
 | AC28 | SPEC F5 failure modes; R49, R32, R38, R39; feature-04 AC18–AC20; A4 |
 | AC29 | SPEC F5 and F7 failure modes; R18, R28 |
-| AC30 | owner-delegated 2026-12-22: recommended option (D3); N5; feature-07 AC9 |
+| AC30 | R28; SPEC F7 failure modes; feature-07 AC9, AC10, AC13; owner-delegated 2026-12-22: recommended option (D3); N5 |
 | AC31 | SPEC F4 steps ("required sections per type"); R10; feature-04 AC9 |
