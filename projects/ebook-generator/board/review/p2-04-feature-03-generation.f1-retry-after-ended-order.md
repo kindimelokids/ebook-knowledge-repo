@@ -98,7 +98,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p2-04-feature-03-generation`
+- Round 1: PASS (independent `reviewer-spec` subagent, graded neither round of the parent; pinned copy at `6e5f608`, 2026-12-23)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/specs/features/feature-03-generation.md:134-135 (against :83-84) | Data out still says a notice goes out "at 30 minutes when not yet delivered". An order refunded before minute 30 is also "not yet delivered", so this sentence repeats the parent's round-1 defect outside the ACs. The card's AC2 class check says the Data section was checked. | All 4 attempts fail fast and the order is refunded at minute 10. Data out calls for a delayed notice at minute 30, but AC12 says that order gets none. A test-writer who works from Data out writes a test that contradicts AC12. AC12 is explicit and the ACs are marked "read first", so this is not High. |
+| 2 | Medium | projects/ebook-generator/specs/features/feature-03-generation.md:43-44 | The fix narrowed AC2 from "an accepted order's progress page" to "a running order's progress page". The last stage change, "ready" marked done, happens at the same moment the order stops running (it is delivered). It is now unclear whether the 10-second no-reload rule covers it. The switch to "ended" (AC16/AC17) has no freshness bound either; that gap was already there. | The user keeps the page open through delivery. One build shows "ready" within 10 s. Another keeps "making the three files" until the user reloads, on the reading that the order was no longer running, so AC2 no longer applied. Both builds can claim to pass AC2. |
+| 3 | Low | projects/ebook-generator/specs/features/feature-03-generation.md:104-105 (against :100) | AC17 says the page shows "no further ... stage change, only that the order ended (AC16)". AC16 says the page shows that the order ended "and what was returned". AC17 does not say whether the frozen stage list stays on the page. | Build A keeps the frozen stages under an "ended" banner. Build B shows only the end message and the amount returned. A literal reading of "only" fails A, while "no further stage change" passes both. The "(AC16)" pointer mostly settles it, so this is Low. |
+| 4 | Low | projects/ebook-generator/specs/features/feature-03-generation.md:33-35, :102 | "Running" (of an order) is defined only in this file, not in SPEC.md's Glossary. AC17 also uses the word for an attempt ("an attempt still running"), and that sense is not defined. | No user-facing failure. Other feature files (F1's "order or fix still running", F10) may define the term differently until `p2-15` adds it to the Glossary. |
+
+Notes: (1) Finding gone. Walked the scenario: attempt 2 hangs, the order is refunded at 24:00, attempt 2 errors at 24:05. AC17 stops attempt 2 at 24:00, and AC11's Given ("a running order") plus its last sentence rule out attempt 3. The only outcome left is no "attempt 3 of 4" and a page showing the order ended, which agrees with AC16. (2) Class: checked AC1–AC19 for orders already delivered or ended. AC1/2/3/5/7 are now scoped to running orders, AC4 to "running or not", and AC12/13/14/15/18/19 are consistent with the new term. The fix did not make the `.m9` timing edge worse. (3) AC3 holds: AC17 and AC11's last sentence both contradict old AC11 for the reproduction. (4) Q9 is recorded as "owner-delegated 2026-12-22: recommended option", with options (a)/(b) on the card for `p2-15`; A3 stays the author's. No TBD, no implementation choice, 199 lines, INDEX first, nothing that disagrees with SPEC F1/F3/N4 or TRACEABILITY R32/R40/R49. I did not verify the coordinator's delegation rule; HANDOFF does not record it, and I accepted it as instructed.
+```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -117,3 +130,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
   No other feature file needs a change for this fix.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 1). AC1 reproduction has one outcome (AC11, AC17); AC2 class: AC1-AC5, AC7 scoped to running orders; AC3 AC17 contradicts old AC11; AC4 one delegated choice (Q9)
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 1 PASS; findings 1–4 (Medium/Low) filed as `.m1`–`.m4` of this card.
