@@ -35,7 +35,7 @@ test-writer can write failing tests from it without asking anyone.
 
 ## Acceptance criteria
 
-- [x] AC1 — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
+- [ ] AC1 (open in `p2-05-feature-04-validator.f1-preview-free-checks`: N5 and F12 on previewed pages) — The file follows `factory/templates/feature.md`, and covers every step, success state and failure
       mode of F4 in SPEC.md, and every requirement (R-id) and NFR that F4 names.
 - [x] AC2 — Every criterion is `Given / when / then` and observable; at least one is an error path.
 - [x] AC3 — Every criterion traces to SPEC.md's R-ids, KICKOFF, a citable research claim, or an owner answer with
@@ -66,7 +66,8 @@ File: `specs/features/feature-04-validator.md` (242 lines after the round-1 fixe
 | 2 (High) — the disclaimer wording at a later rewrite or fix of an older book was assumed, not asked | Yes: A5 went beyond F11, and AC2 forbade changing the page | AC12: the wording in force when the book was ordered; a later change applies only to books ordered after it, never to a later version (rewrite, fix or the user's own edit) of an older book. A5 withdrawn. Delegated choice D2 | Feature file AC12, §Assumptions A5, §Open questions D2 |
 | 3 (High) — previewed parts in the paid book: judged again or not, and what a failure does | Yes: AC1/AC16/AC18 judged and regenerated every chapter; AC7 forbade regenerating previewed ones | AC7: previewed parts are not judged again, their preview results stand; book-wide checks are met in other parts; a failure only a previewed part could fix fails the attempt. AC1 and AC18 point to AC7. Delegated choice D3 | Feature file AC1, AC7, AC18; §Open questions D3 |
 
-Findings 4–7 (Medium, Low) are filed as cards `p2-05-feature-04-validator.m1` to `.m4` in `board/todo/`.
+Findings 4–7 (Medium, Low) are filed as cards `p2-05-feature-04-validator.m1` to `.m4` in `board/todo/`. Round 2's
+finding 1 (High) is split to `p2-05-feature-04-validator.f1-preview-free-checks`; its finding 2 (Medium) is `.m5`.
 
 ## Files to load
 
@@ -194,3 +195,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL (1 High, 1 Medium). High split to `.f1-preview-free-checks` (depth 1); Medium filed as `.m5-pass-with-warnings`. Owner answers Q1-Q4 and delegated D1-D3 above stand for `p2-15`; the fix card may add one more.
