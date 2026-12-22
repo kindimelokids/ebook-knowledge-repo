@@ -52,6 +52,14 @@ test-writer can write failing tests from it without asking anyone.
 | AC4 | No library, framework, schema or API shape; "how generation runs beyond one server request" left to Phase 4. SPEC.md, TRACEABILITY.md, INDEX.md, HANDOFF.md not touched; the 8 owner answers are listed below for `p2-15` | `git diff --stat` shows only the feature file and this card |
 | AC5 | R44 has one real answer for F3: its own wording covers allowance credits "returned after a failure", F3's included, so no question was asked. Stated as assumption A2, applied in AC14. For `p2-15` (author's reading, not an owner answer): SPEC F3's failure mode, and by the same wording F7's and F10's, should cite R44 | SPEC F3, F7, F9, F10 and TRACEABILITY R44 read together |
 
+### Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| R1 #1 (High) AC12 matches an order already refunded | Yes: AC12's Given ("no book delivered 30 minutes after acceptance") holds for an order refunded at minute 10 after 4 fast failures, and then demands a "will arrive" notice and "attempts go on", against AC14–AC17 | AC12's Given is now an order neither delivered nor ended as in AC14/AC15 at the 30-minute mark; an order ended before then gets no delayed notice and its page shows only that it ended. Same defect found in AC15 while fixing: "attempt 4 fails or 24 hours pass" could fire twice, so it now says "whichever comes first" and "one refund", as AC14 already did. One real answer (SPEC F3, N4: an order ends delivered **or** refunded; A3), so nothing was asked | Re-read AC11–AC19 together in the edited file: every criterion that starts from "not delivered" now excludes an ended order or fires once |
+
+Findings 2–9 (Medium/Low) are filed as `p2-04-feature-03-generation.m1` to `.m8` in `board/todo/`, not fixed here.
+
 ## Files to load
 
 | Path | Why |
@@ -126,3 +134,4 @@ The only High is finding 1. Findings 2-9 are Medium or Low and go to new cards u
   SPEC F3 (and F7, F10) could cite it.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to review/ (round 1). AC1 F3 steps/success/failures + R/N ids in AC1-AC19; AC2 G/W/T, 8 error paths; AC3 every AC traced, 8 owner answers, no TBD; AC4 no impl, only feature file + card changed; AC5 R44 applied (A2, AC14), noted for p2-15
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to in-progress/. round 1 FAIL: fix finding 1 (High)
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 1 FAIL; finding 1 fixed (AC12, and the same defect in AC15); findings 2–9 filed as `.m1`–`.m8`; to review for round 2.

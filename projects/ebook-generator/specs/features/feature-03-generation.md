@@ -73,9 +73,11 @@ within 1 minute of the event that causes them (owner 2026-12-23, Q8).
 - **AC11** — Error path: given an accepted order, when an attempt cannot finish, or does not pass the validator
   after a failing part has been regenerated twice (R49), then a new attempt starts with no action from the user,
   up to attempt 4, and the progress page shows "attempt k of 4" with no technical reason.
-- **AC12** — Error path: given an accepted order with no book delivered 30 minutes after acceptance, then within
-  1 minute of that mark the user receives a notice that the book is delayed and will arrive, or be refunded, within 24 hours of the order; the
-  progress page says the same; and attempts go on.
+- **AC12** — Error path: given an accepted order that, 30 minutes after acceptance, is neither delivered nor ended
+  as in AC14 or AC15, then within 1 minute of that mark the user receives a notice that the book is delayed and
+  will arrive, or be refunded, within 24 hours of the order; the progress page says the same; and attempts go on.
+  An order that ended as in AC14 or AC15 before the 30-minute mark gets no delayed notice, and its progress page
+  shows only that it ended (AC16).
 - **AC13** — Given an order already reported delayed (AC12), when an attempt passes before 24 hours from
   acceptance, then the book is delivered as in AC6 (except the 30-minute limit) with the ready notice of AC8.
 
@@ -86,8 +88,8 @@ within 1 minute of the event that causes them (owner 2026-12-23, Q8).
   the user's balance, each as the kind it was spent as, with no action from the user; credits that came from a
   plan's allowance never expire and are not reset at the month's end (R44); and the user receives a notice that the
   book could not be made and how many credits were returned.
-- **AC15** — Error path: given an order paid per book, when attempt 4 fails or 24 hours pass with no book
-  delivered, then a refund of the full amount paid is issued at that moment, with no action from the user; and
+- **AC15** — Error path: given an order paid per book, when attempt 4 fails, or 24 hours pass from acceptance
+  with no book delivered, whichever comes first, then one refund of the full amount paid is issued at that moment, with no action from the user; and
   the user receives a notice that states the amount refunded and how long their bank may take to show it, as the
   chosen payment provider publishes it (for Razorpay: 3–5 working days at Razorpay, then 5–7 at the bank).
 - **AC16** — Given an order that ended as in AC14 or AC15, then "My Library" holds no book, version or file from
@@ -178,7 +180,7 @@ The author's, each with one real answer; none is an owner answer.
 | AC9 | R45 |
 | AC10 | R45; R49; owner 2026-12-22 (Q4) |
 | AC11 | R32; R49; owner 2026-12-22 (Q6) |
-| AC12 | SPEC F3 failure modes; R32; N4; A1; owner 2026-12-23 (Q8) |
+| AC12 | SPEC F3 failure modes; R32; N4; A1; A3; owner 2026-12-23 (Q8) |
 | AC13 | R32; N4 |
 | AC14 | R12; R32; R40; R44; A1; A2; owner 2026-12-23 (Q8) |
 | AC15 | R12; R32; R40; owner 2026-12-22 (Q3); owner 2026-12-23 (Q8); `payments-india` C6.1 (CONFIRMED) |
