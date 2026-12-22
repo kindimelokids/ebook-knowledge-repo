@@ -39,6 +39,12 @@ test-writer can write failing tests from it without asking anyone.
 - [ ] AC4 — No implementation choice. SPEC.md and `specs/INDEX.md` are not edited here (`p2-15` does it).
       A gap SPEC.md leaves is asked of the owner and recorded on this card for `p2-15` to carry into SPEC.md.
 - [ ] AC5 (from `p2-19` review, finding 9, Low) — The feature file settles: Nothing for a renewal debit already announced (C7) when the account is deleted. Ask the owner if it is a choice. Record the answer for `p2-15` to carry into SPEC.md.
+- [ ] AC6 (from `p2-19` round 2, finding 1, Medium) — The feature file settles: what happens to credits that
+      return after the deletion request, from a running order or fix that fails (F3, F10, R44); the user must see
+      them before they are forfeited, or the owner decides otherwise. Ask the owner; record for `p2-15`.
+- [ ] AC7 (from `p2-19` round 2, finding 2, Medium) — The feature file settles: what the user may do between
+      confirming deletion and the deletion (sign in, order, buy, fix, rewrite), and that a rewrite or check with
+      AI running at the request ends by F7's rules (N4). Ask the owner; record for `p2-15`.
 
 ## Files to load
 
@@ -72,3 +78,4 @@ test-writer can write failing tests from it without asking anyone.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-01-spec` (AC5).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: load list and AC4 changed by `p2-14` (round 1 finding 13 of `p2-01`).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC5 added from `p2-19`'s review (finding 9), as HANDOFF's decision of 2026-12-22 says.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: AC6 and AC7 added from `p2-19` round 2.

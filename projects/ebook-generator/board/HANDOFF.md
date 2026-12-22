@@ -33,10 +33,11 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **Phase 2:** `p2-01-spec`, its fix card and `p2-14` are done. `p2-16` is done; `p2-17` and `p2-18` are done; `p2-19` (the last
-   gaps, settled with the owner) is in review. Then the 12 feature-file cards `p2-02` to `p2-13`, which may run side by side, then `p2-15`
-   (feature index and `specs/INDEX.md`, one writer). Then the owner's sign-off of SPEC.md, which with the reviews
-   is the Phase 2 gate.
+1. **Phase 2:** SPEC.md is reviewed: `p2-01-spec` (split), its fix card and `p2-14` to `p2-19` are done. Next,
+   the 12 feature-file cards `p2-02` to `p2-13`, which may run side by side; several carry criteria from the
+   spec reviews (see each card). Then `p2-15` (feature index, `specs/INDEX.md`, and owner answers from the
+   feature cards into SPEC.md and TRACEABILITY.md, one writer). Then the owner's sign-off of SPEC.md and the
+   feature files, which with the reviews is the Phase 2 gate.
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
    `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
@@ -56,9 +57,9 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 |---|---|
 | todo | `p2-02` to `p2-13` (feature files) · `p2-15` (spec index, last) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
 | in-progress | — |
-| review | `p2-19` (last spec gaps, round 2, held by `s-Prashants-MacBook-Pro-fad310b9`) |
+| review | — |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14`, `p2-16`, `p2-17`, `p2-18` (spec) |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14`, `p2-16`, `p2-17` to `p2-19` (spec) |
 
 ## Done so far
 
@@ -73,7 +74,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-28` closed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
 | 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate passed** 2026-12-21 (`p1-08`, round 1 PASS) |
-| 2 | SPEC.md from 21 owner answers; 12 feature cards | `specs/SPEC.md` | `p2-01` (split), its fix card, `p2-14`, `p2-16` done; `p2-17`, `p2-18` done, `p2-19` in review; then the feature files and owner sign-off |
+| 2 | SPEC.md from 21 owner answers; 12 feature cards | `specs/SPEC.md` | `p2-01` (split), its fix card, `p2-14`, `p2-16` done; `p2-17` to `p2-19` done; then the feature files and owner sign-off |
 
 ## Decisions made since KICKOFF
 

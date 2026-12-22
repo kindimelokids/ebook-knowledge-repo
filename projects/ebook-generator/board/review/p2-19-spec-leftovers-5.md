@@ -126,7 +126,19 @@ Both Highs needed the owner: asked 2026-12-22 (2 questions): "Warn, then forfeit
 Findings 3 to 11 (Medium and Low) went onto the feature cards for their flows, as HANDOFF's decision of
 2026-12-22 says: p2-02 (9), p2-03 (3, 6), p2-04 (8), p2-05 (7, 11), p2-08 (5), p2-11 (4, 10).
 
-- Round 2: pending
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh)
+
+```
+VERDICT: PASS
+
+| # | Severity | Flow | File:line | Finding | Concrete failure |
+|---|---|---|---|---|---|
+| 1 | Medium | F1 (with F3, F10) | specs/SPEC.md:60-64; R48 | Credits that return after the deletion request, from a running order or fix that fails, are deleted unseen; "warn, then forfeit" covers only those shown at the request | 100 credits return at hour 3 and are deleted unseen, while a per-book buyer gets cash back |
+| 2 | Medium | F1 (with F7, N4) | specs/SPEC.md:61-64 | The period between confirming deletion and the deletion is undefined (sign in, order, buy, fix, rewrite?); a running rewrite or check with AI is no longer covered | A pack bought then forfeited unwarned; a running rewrite never returns its credits, breaking N4 |
+
+Notes: both Highs are gone: F1/R48 agree with F3, F10, R12, N4 and C7; nothing about deletion is the author's decision; no delivered book is refunded because of a deletion; every accepted order and fix still ends. Findings 3-11 are on the feature cards as actionable criteria, none made worse. AC1-AC10 hold; 271 and 65 lines, INDEX, no TBD.
+Not checked: the interviews; a diff; whether "only the payment records the law requires are kept" is new (it is not: it dates from p2-01).
+```
 
 ## Handoff log
 
@@ -137,3 +149,4 @@ Findings 3 to 11 (Medium and Low) went onto the feature cards for their flows, a
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High, both about deletion; finding 1 was my own decision). Owner asked; fixed. Findings 3-11 to feature cards.
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round 2: the two High fixes
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Both Mediums concern F1: AC6 and AC7 of `p2-02`. Closing; the spec cards are done.
