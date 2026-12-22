@@ -16,14 +16,15 @@ created: 2026-12-22
 3. [States and edge cases](#states-and-edge-cases)
 4. [Data in / data out](#data-in--data-out)
 5. [Out of scope](#out-of-scope)
-6. [Open questions](#open-questions) — all ten answered by the owner on 2026-12-22
+6. [Open questions](#open-questions) — ten answered by the owner, two delegated to the recommended option, 2026-12-22
 7. [Traceability](#traceability)
 
 "The nine" are English, Hindi, Marathi, Bengali, Tamil, Telugu, Urdu, Malayalam and Kannada (R4). "The eight
 Indian languages" are the nine without English. The **app language** is the one the app's screens and emails use
 for a person (R5); the **book language** is the one a book is written in, chosen when it is ordered (F2). The two
-may differ. "Owner 2026-12-22" marks an answer the owner gave to this card's questions; "Assumption" marks a point
-with one real answer, stated here and not asked.
+may differ. "Owner 2026-12-22" marks an answer the owner gave to this card's questions; "owner-delegated
+2026-12-22" marks the recommended option taken because the owner said to go ahead with recommended options;
+"Assumption" marks a point with one real answer, stated here and not asked.
 
 ## User story
 
@@ -85,7 +86,8 @@ script, so that I can order, read, sell and print books my readers understand, w
   Text the user typed (a title, subtitle, author's name or their own edit) appears as they typed it.
 - **AC15** — Given a generated or AI-rewritten version in one of the eight Indian languages, when it uses a
   technical term that has an English form, then the term is written in the book's script, and the English term
-  may follow it in brackets, written in English letters.
+  may follow it in brackets, written in English letters. English the book shows as its subject matter (AC22a) is
+  not a term and stays in English letters.
 - **AC16** — Given a delivered book, when the user looks for a way to change its language, then there is none: a
   book's language is fixed at its order, and every version (edit, rewrite, fix) stays in it. A book in another
   language is a new order.
@@ -124,6 +126,12 @@ script, so that I can order, read, sell and print books my readers understand, w
 - **AC22** — Error path: Given a generated or AI-rewritten version in one of the eight Indian languages that has a
   whole sentence or paragraph written in English outside brackets, when the free checks run (F4), then the version
   fails them and follows AC21's path from regeneration on.
+- **AC22a** — Given a generated or AI-rewritten version in one of the eight Indian languages whose content shows
+  English as its subject (program code and commands, an English sentence quoted or taught, as in a "spoken
+  English" or "Python for beginners" book), when that English is set apart from the running text as an example,
+  a quotation or code, then it stays in English letters exactly as written, is not counted by AC22, and the version
+  passes that check. An English sentence in the running text, outside brackets and outside such set-apart text,
+  still fails (AC22).
 - **AC23** — Error path: Given a user editing a version (F7), when the text they type or paste holds characters
   the book's language cannot show (for example an emoji, or Chinese text in a Tamil book), then the edit cannot be
   saved; the editor names each such character and where it is; once they are removed the edit saves as F7 says.
@@ -139,6 +147,10 @@ script, so that I can order, read, sell and print books my readers understand, w
 - **AC26** — Given a ticked or judge-flagged book in language X (N7), when it is delivered, then its disclaimer
   page carries the admin's approved wording for its topic in X. Until a new translation in X is approved, books in
   X keep the last approved wording in X.
+- **AC26a** — Given the app before launch, when the disclaimer wording is checked, then each of the three topics
+  (medical, legal, financial; R24) has an approved wording in each of the nine languages, and the app does not
+  open to users until it has. So every ticked or judge-flagged book, in any of the nine, has an approved
+  wording in its language (AC26).
 
 ### Checked before launch (R5, N1, N6)
 
@@ -159,7 +171,8 @@ script, so that I can order, read, sell and print books my readers understand, w
 | partial / in progress | The free contents page and chapter 1 in the book language | AC14 |
 | error (recoverable) | An edit with characters the book cannot show: not saved, each character named | AC23 |
 | error (recoverable) | An edit with an English sentence in an Indian-language book: saved with a warning | AC24 |
-| error (fatal for the attempt) | A generated page that cannot show its characters, or an English sentence: the attempt fails, then F3, F7 or F10 | AC21, AC22 |
+| error (fatal for the attempt) | A generated page that cannot show its characters, or an English sentence in the running text: the attempt fails, then F3, F7 or F10 | AC21, AC22 |
+| edge | English code, quotations or lessons set apart in an Indian-language book: kept in English, passes | AC22a |
 | success | Every screen in the app language; every book page in the book language, every character drawn | AC5, AC14, AC18 |
 | edge | App language and book language differ; titles keep their own script everywhere | AC7, AC13 |
 | edge | Urdu: right to left, mirrored, opens from the right, Nastaliq; numbers and English stay left to right | AC8, AC17 |
@@ -187,7 +200,8 @@ each topic's approved disclaimer wording per language, and which wording each ve
 
 ## Open questions
 
-All asked of the owner on 2026-12-22 and answered; none is open.
+None is open. 1–10 were answered by the owner; 11–12 came from round 1 of the review, after the owner told
+the sessions to go ahead with their recommended options, and are owner-delegated (reviewed at the Phase 2 sign-off).
 
 | # | Question | Blocks | Asked of the owner on | Answer |
 |---|---|---|---|---|
@@ -201,6 +215,8 @@ All asked of the owner on 2026-12-22 and answered; none is open.
 | 8 | Does price depend on language? | AC12 | 2026-12-22 | No: one price for all nine |
 | 9 | Urdu script style? | AC17 | 2026-12-22 | Nastaliq |
 | 10 | Does N1's ₹10 hold in every language? | AC28 | 2026-12-22 | Yes, measured in each of the nine |
+| 11 | English as a book's subject (code, quotations, English lessons) in an Indian-language book? | AC15, AC22a | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: allowed when set apart as example, quotation or code |
+| 12 | A disclaimer topic with no approved wording in a book's language? | AC26a | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: every topic approved in all nine before launch |
 
 ## Traceability
 
@@ -219,7 +235,7 @@ All asked of the owner on 2026-12-22 and answered; none is open.
 | AC12 | owner 2026-12-22 (one price for all nine); `competitors` C5.2 (CONFIRMED: a rival charges more per page for Malayalam and Kannada) |
 | AC13 | R4; R47; F10 steps. Assumption: the book language, not the typing language, decides what is written |
 | AC14 | R4; F12 steps ("every book page"); F5 steps (the book's parts); R15, R33, R46 |
-| AC15 | owner 2026-12-22 (English words) |
+| AC15 | owner 2026-12-22 (English words); owner-delegated 2026-12-22: recommended option (English as subject matter) |
 | AC16 | R4; F2 step 1; SPEC §Scope (translation is not in v1). Assumption: a version keeps its book's language |
 | AC17 | R4; F12 steps; owner 2026-12-22 (Urdu books open from the right; Nastaliq) |
 | AC18 | F12 success; F12 failure modes; R10 |
@@ -227,9 +243,11 @@ All asked of the owner on 2026-12-22 and answered; none is open.
 | AC20 | N3; R18 |
 | AC21 | F12 failure modes; F4; R49; F3 (R32, R40); F7 (R38); F10 (R39) |
 | AC22 | owner 2026-12-22 (whole English sentences fail); F4; R49 |
+| AC22a | owner-delegated 2026-12-22: recommended option (English as subject matter, set apart); F2 (a topic not refused before payment is not refused after it, R16) |
 | AC23 | owner 2026-12-22 (cannot be saved; narrows R28); F12 success; F7 |
 | AC24 | R28; owner 2026-12-22 (English words). Assumption: the English-sentence check, a free check, runs on every version (SPEC glossary), so on a user's edit it is a warning |
 | AC25, AC26 | R13; N7; owner 2026-12-22 (AI-translated, admin approves). Assumption: the last approved wording stays until a new one is approved |
+| AC26a | owner-delegated 2026-12-22: recommended option (all three topics approved in all nine before launch); R24; N7; SPEC §Left to Phase 4 (wording approved before launch) |
 | AC27 | R5; owner 2026-12-22 (fluent reader per language) |
 | AC28 | N1; R34; owner 2026-12-22 (N1 in every language) |
 | AC29 | N6; R31 |

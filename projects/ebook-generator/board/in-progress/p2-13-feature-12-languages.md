@@ -21,6 +21,7 @@ review_lines: 1
 1. [Goal](#goal)
 2. [Acceptance criteria](#acceptance-criteria)
    - [What changed, per criterion](#what-changed-per-criterion)
+   - [Fixes before round 2](#fixes-before-round-2)
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
 5. [Pre-flight](#pre-flight)
@@ -65,6 +66,15 @@ test-writer can write failing tests from it without asking anyone.
 | AC2 | Every criterion is Given / when / then; error paths AC21–AC24 | grep of `- **AC` lines |
 | AC3 | Traceability table maps every AC to R-ids, SPEC flows, `competitors` C5.2/C5.4 (CONFIRMED in `verification-competitors.md`), `book-design` C7.2, or owner 2026-12-22; ten owner answers asked with `AskUserQuestion` (below); points with one real answer marked "Assumption"; no `TBD` | `grep -n TBD` empty; Open questions table |
 | AC4 | No library, schema or API named; fonts, checks and storage left to Phase 4 ADRs (Out of scope). SPEC.md, TRACEABILITY.md, specs/INDEX.md not edited; the gaps for `p2-15` are listed in the handoff log | `git diff --stat` shows only the feature file and this card |
+
+## Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) disclaimer with no approved wording in the book's language | Yes: AC25/AC26 covered edits only; nothing said the first wording of a topic is approved in every language | New AC26a: each of the three topics (R24) has approved wording in all nine before the app opens to users, so AC26 always has a wording. A choice: owner-delegated 2026-12-22, recommended option (Open questions row 12) | Reading AC25, AC26, AC26a with N7 and AC14 together: every ticked or flagged book in any language has an approved page in its language |
+| 2 (High) English as a book's subject fails every attempt | Yes: AC22 had no exception; a Hindi "spoken English" book could only fail and be refunded after payment | New AC22a: English set apart as example, quotation or code stays in English letters and is not counted by AC22; English in running text still fails. AC15 now says such English is not a term. A choice: owner-delegated 2026-12-22, recommended option (row 11) | Walking the reviewer's two examples through AC15, AC22, AC22a: both pass; a stray English sentence in running text still fails |
+
+Mediums and Low: finding 3 (code in the book's script) is closed by finding 2's change to AC15, so it has no card; findings 4–9 are filed in `board/todo/` as `p2-13-feature-12-languages.m4-native-digits`, `.m5-showable-set`, `.m6-shaping-check`, `.m7-browser-language-list`, `.m8-same-script-languages`, `.m9-native-speaker-wording`.
 
 ## Pre-flight
 
@@ -127,3 +137,17 @@ Checked and fine: 236 lines, INDEX first, no TBD, no library/schema/API; F12 tri
   Also for `p2-15`: the glossary may want "app language" and "book language" (defined at the top of the feature file).
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to review/ (round 1). AC1: feature-12-languages.md covers F12 trigger/steps/success/failure, R4, R5, N5; AC2: 29 Given/when/then, error paths AC21-AC24; AC3: traceability per AC, ten owner answers 2026-12-22, no TBD; AC4: no implementation, SPEC not edited, owner answers listed for p2-15
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to in-progress/. round 1 FAIL: fixing findings 1 and 2 (High)
+- 2026-12-22 s-Prashants-MacBook-Pro-80319b02: round 1 FAIL (2 High); fixed both with owner-delegated choices
+  (the coordinating session relayed the owner's "Go ahead with your recommended approach"). Added to
+  **Owner answers for p2-15**:
+  11. (delegated) English as a book's subject in an Indian-language book (code, commands, quoted or taught English):
+      allowed in English letters when set apart as example, quotation or code; English in running text still fails
+      (feature AC15, AC22a; F4). Options weighed: (a, recommended) allow it set apart; (b) refuse such topics for the
+      eight Indian languages at the topic check, before payment; (c) drop the English-sentence check. Recommended
+      because (a) keeps the owner's rule against stray English and still sells English-learning and programming books
+      in Indian languages, which (b) would refuse and (c) would let stray English through.
+  12. (delegated) The disclaimer wording of each of the three topics is approved in all nine languages before the
+      app opens to users (feature AC26a; R13, N7, F11). Options weighed: (a, recommended) all 27 approved before
+      launch; (b) use the English wording in a language with none approved; (c) refuse ticked or flagged orders in
+      that language until approved. Recommended because SPEC already has the wording approved before launch, the
+      topics are fixed at three, and (b) breaks the book-language rule while (c) refuses paying users.
