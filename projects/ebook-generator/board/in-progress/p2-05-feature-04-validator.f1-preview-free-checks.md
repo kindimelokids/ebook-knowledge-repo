@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks
 title: "Fix surviving finding — preview-free-checks: free checks on previewed pages of the paid book"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-05-feature-04-validator]
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p2-05-feature-04-validator
 depth: 1
 source: review of p2-05-feature-04-validator round 2, 2026-12-22
 created: 2026-12-22
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-7e030123
+claimed_at: 2026-12-22T11:08:42+0530
+branch: 
 ---
 
 # p2-05-feature-04-validator.f1-preview-free-checks — fix surviving finding: preview-free-checks
@@ -91,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: created by split.sh from p2-05-feature-04-validator round 2 (depth 1).
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: claimed.
