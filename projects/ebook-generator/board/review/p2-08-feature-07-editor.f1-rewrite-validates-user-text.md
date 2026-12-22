@@ -162,3 +162,16 @@ Not checked: git history (commits 158f6ba, e2163ae), and KICKOFF §3 beyond what
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to in-progress/. round 1 FAIL: fix finding 1 (High)
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 1 FAIL (1 High); fixed AC21, AC38; finding 2 and a note filed as m1, m2.
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: released to review/ (round 2). round 2: finding 1 fixed (AC21, AC38 with feature-04 AC2/A9)
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| template-check-not-rewritten | `p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not-rewritten` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
