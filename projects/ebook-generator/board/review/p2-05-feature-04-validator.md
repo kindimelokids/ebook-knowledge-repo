@@ -115,7 +115,23 @@ KICKOFF §3/§6, HANDOFF decisions, and book-design C5.5, C7.2 with their verdic
 could not verify that Q2's and Q3's extra detail was part of the options the owner chose. AC5 (A1: 4 attempts) accepted as
 one real answer. Differences from SPEC recorded for p2-15 are not counted as contradictions.
 ```
-- Round 2: pending
+- Round 2:
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | projects/ebook-generator/specs/features/feature-04-validator.md:37-39 (AC1) with :56-60 (AC7); against specs/SPEC.md:216 (N5), :188 (F12 success), :259 (glossary "Free checks") | Introduced by the fix for round-1 finding 3. AC1 sends both the free checks and the AI judge to AC7 for previewed parts; AC7 says "They are not judged again: the results of their preview checks stand", the only exception a check over the whole book (page count, repetition). Read plainly, no per-page free check runs again on the contents page or chapter 1 in the paid version: not AC14 (template match) and not AC15 (characters). That contradicts the glossary ("free checks ... run on every version"), N5 and F12. D3 only decided whether previewed parts are judged again, not the free checks. | A Tamil or Urdu book is previewed, then paid for; the paid version's print-ready PDF and EPUB are rendered for the first time and a character on a chapter-1 page fails to show. Under AC1 and AC7 AC14 and AC15 never run on those pages, and the book is delivered with broken characters, breaking N5 and F12. A test-writer reading "judged" as the AI judge alone writes the opposite test; the two tests contradict each other. |
+| 2 | Medium | projects/ebook-generator/specs/features/feature-04-validator.md:40-44 (AC2) with :101 (AC18) and :130-132 (AC28), :166 (success row) | D1 adds a delivered outcome: a rewritten or one-chapter-fixed version with a warning on a part not rewritten. AC18 records the pass only for content that passed every check, AC28 shows "passed the validator" only for a version that passes; nothing says what such a version shows or records. | A user rewrites chapter 5 while chapter 3 carries an earlier warning: one test expects "passed the validator" plus the warning, another expects no pass mark. |
+
+Notes: Round 2 only. Graded the card's AC1-AC6 and the reviewer-spec checklist against the pinned feature file (243 lines,
+INDEX, no TBD, no library, schema or API, error paths AC20-AC22) against SPEC F2-F12, N2-N7, C2/C6, the glossary,
+TRACEABILITY, KICKOFF §3/§6, HANDOFF decisions, book-design C5.5, C7.2 and verdicts, and the template. Round-1 findings 1
+and 2 resolved (AC2, AC3, AC18; AC12, A5 withdrawn); finding 3 resolved for the AI judge, but the fix brought in finding 1.
+D1-D3 kept apart from owner answers and marked "(delegated)". m1-m4 not re-raised. Could not verify by git that SPEC.md,
+TRACEABILITY.md and specs/INDEX.md are untouched.
+```
 
 ## Handoff log
 
