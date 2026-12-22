@@ -3,7 +3,7 @@ id: p2-13-feature-12-languages
 title: "Feature file 12: Use the app and its books in nine languages"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -166,3 +166,4 @@ Notes: Round 1 finding 1 (High) fixed: AC26a gates launch on all 27 topic-langua
       topics are fixed at three, and (b) breaks the book-language rule while (c) refuses paying users.
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to review/ (round 2). round 1 High findings 1-2 fixed: AC26a, AC22a, AC15
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: round 2 PASS. Its Medium and Low findings 1-4 are filed as `p2-13-feature-12-languages.m10-edit-set-apart-english`, `.m11-inline-quotation`, `.m12-urdu-code-direction`, `.m13-ac22a-trace`.
+- 2026-12-22 s-Prashants-MacBook-Pro-80319b02: released to done/. round 2 PASS
