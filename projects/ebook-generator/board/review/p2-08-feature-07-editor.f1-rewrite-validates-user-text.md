@@ -122,7 +122,23 @@ Not new: SPEC N6 ("each chapter ... on every AI-rewritten version") and F7 ("val
 Outside this fix: feature-07 AC13 ("any other free check" may be saved past) against feature-12 AC23 (an edit with characters the book cannot show cannot be saved).
 Not checked: git history and commit 158f6ba, and KICKOFF §3 beyond what the feature files quote.
 ```
-- Round 2: pending — fresh
+- Round 2: 2026-12-22, independent `reviewer-spec` agent (fresh), on a pinned copy at 74cd1b2
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | specs/features/feature-07-editor.md:110-114 (AC21), 117-121 (AC38), 266, 283 (traces); against specs/features/feature-04-validator.md:40-45 (AC2), 159 (A9), 209 (D1), 212 (D4) | The round-1 fix made a template difference (feature-04 AC14) on any page decide a rewrite. AC21 adds "a page failing a page or file check on any page (its template, or a character it cannot show)", and AC38 says the rewrite "succeeds or fails on ... the page and file checks on every page (AC21), as feature-04 AC2 and A9 say". feature-04 in this copy no longer says that. A9 is withdrawn ("it was a choice, now D4"). AC2 now says "an AC14 difference on a page not rewritten is a warning (D1, D4)", and the delegated choice D4 keeps only the page count and unshowable characters as deciding. So feature-07 contradicts a delegated owner decision and cites a withdrawn assumption. It also takes D4's rejected option (b), "all three decide", credited to no one. AC38 also contradicts itself: its first sentence makes a free check that fails only on the user's part a warning that "does not fail the attempt". AC14 is a free check, yet its last sentence makes template checks on every page decide. Round-1 finding 1 is fixed for AC13 and AC15 (page count, characters), and AC21 agrees with feature-12 AC21. For AC14 it was over-corrected. | (a) The user rewrites chapter 5. In the new files, a page of chapter 7 (not rewritten) differs in spacing from the template. Under feature-04 AC2/D4 this is a warning and the rewrite is delivered. Under feature-07 AC21/AC38 chapter 5 is regenerated twice, the attempt fails, all 4 attempts fail and the credits come back. A test-writer gets opposite expected results for one input. (b) This is the original finding again, in the template check. The user saves chapter 3 past an AC14 warning (feature-07 AC13 allows saving past "any other free check"; R28 does too; D4's rationale names exactly this). Then they pay to rewrite chapter 5. AC21 cannot fix chapter 3's page by regenerating chapter 5, and AC16/AC38 forbid changing chapter 3. So every attempt fails, and no rewrite of that book can ever succeed. The card's AC2 (class walk) does not list this case. |
+| 2 | Medium | specs/features/feature-07-editor.md:240 (Q13 answer) | Q13's answer still says, with no limit, "a check failing only elsewhere is a warning". AC21 and AC38 make the page count and unshowable characters on any page decide. feature-04's D1 row says "Narrowed by D4", but Q13 leaves that out. The criteria take precedence, so this is Medium. | A test-writer or p2-15 reads Q13 and expects a rewrite with a broken character on a page of chapter 7 to be delivered with a warning. AC21 and feature-12 AC21 fail it. p2-15 carries the unlimited wording into SPEC F7. |
+
+Notes: I read the card in full, feature-07 in full (284 lines, INDEX first, no TBD, no implementation choices), feature-04 in full, feature-12 AC18-AC24, feature-10 AC11-AC13/AC33/D1, SPEC F4/F5/F7/F12/N3/N5/N6 and the glossary, TRACEABILITY R28/R29/R47/R49, p2-05's D1 record, the p2-05-…f1 card (where A9 was withdrawn and D4 delegated), and the m1/m2 cards and p2-15. None of them covers finding 1.
+Original finding, with the reproduction's readability scenario: it is gone. AC16, AC18, AC21 and AC38 give one behaviour. Chapter 3 stays as typed, it gets a warning and is not judged, and only chapter 5 is regenerated. AC3 (the regression criterion) holds for that scenario.
+Q13 is credited correctly to the delegation through p2-05's D1 (answer 5, options weighed), and kept apart from the owner's picks Q1-Q11. The one choice not credited is the AC14 behaviour in finding 1.
+Finding 1 comes from feature-04 changing after this card's round-1 fix: p2-05-…f1 is itself in review, round 2. The pinned copy holds D4, so the file contradicts it as it stands. If p2-05-…f1 were reverted, my grade of finding 1 would change.
+Outside this card: feature-10 AC13 (lines 76-79) and D1 also say "every page matching the type's template" decides a one-chapter fix, which conflicts with feature-04 AC3/D4. No card covers this; it should get one.
+Not checked: git history (commits 158f6ba, e2163ae), and KICKOFF §3 beyond what the feature files quote.
+```
 
 ## Handoff log
 
