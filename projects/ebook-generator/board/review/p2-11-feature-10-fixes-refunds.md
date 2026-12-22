@@ -82,7 +82,20 @@ Owner asked 2026-12-22 (12 questions, four calls): O1 to O12 in the feature file
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: FAIL (reviewer-spec, pinned copy at 1a103af, 2026-12-22)
+  ```
+  VERDICT: FAIL
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | High | feature-10-fixes-refunds.md:66-73 (AC11, AC12 against AC13, then AC20 at :93-96) | AC11 (O5) keeps text the user edited exactly as it was unless the request names it; AC12 keeps every part outside a rewrite-window fix exactly as it was. AC13 still requires the whole fixed version to pass F4, free checks and "every chapter scores 4 or more". F7 lets a user save an edit that fails a free check, and the AI judge never sees that edit. Nothing says how those protected parts are judged, so a fix can fail for good because of text it may not touch | A user rewrites chapter 3 in dense text (saved with a warning), then asks for a fix naming only chapter 5; every attempt fails on chapter 3, AC20 returns the full price, AC24 lets them keep the book; repeatable on purpose. Same with AC12 and AC25's credits |
+  | 2 | High | feature-10-fixes-refunds.md:106-109 (AC25) against :48-50 (AC5) | AC25's setup is a fix "covering" chapter 4's rewrite, "window closed at the request, so not covered": self-contradicting, and against AC5, which refuses a request naming a part with no open window. The other half of O2 (a rewrite whose window was closed at the request gets nothing back) is untestable; card AC6 asked to settle it | A test of AC25 is refused under AC5 before anything runs. The real case (a chapter rewritten twice, first window closed, second open) has no criterion; AC27 covers only both open |
+  | 3 | Medium | feature-10-fixes-refunds.md:188 (A4), used at :57 (AC8) | A4 (a request inside the book's window counts only against the book's window, even naming a part whose rewrite window is open) is a policy choice labelled as the author's assumption; card AC3 says anything SPEC leaves open is asked | Chapter 2 rewritten day 5, 3 requests used on it day 6; on day 8 A4 gives 3 more, the other reading none |
+  | 4 | Medium | feature-10-fixes-refunds.md:103-105 (AC24) | AC24 refuses any fix after a refund, also in windows of rewrites paid for after the refund; O11 was about windows open at the refund; R41 gives every rewrite its own window. Same for AC28 and a part rewritten again | Refund day 3; paid rewrite day 10; fix asked day 11 is refused, against R41 |
+  | 5 | Low | feature-10-fixes-refunds.md:144-145, :159-163 | Data-in "names at least one" part after the book's 7 days has no criterion for a request naming none; the Open questions table lacks the template's "Asked of Amit on <date>" column | No expected message for a request after the book's window naming no part |
+
+  Notes: Read the file in full (226 lines, INDEX first, no TBD, no implementation), card AC1-AC6, SPEC F1, F3, F4, F7-F11, N2-N7, glossary, TRACEABILITY, KICKOFF §3/§6, the template, competitors C3.2 and payments-india C6.1 (both CONFIRMED). Every step, success and failure mode of F10 and R12, R35, R39, R40, R41, R50, N2, N4 has a criterion; 9 error paths. O1-O12 used as recorded; differences from SPEC are O1/O2 answers on the card for p2-15. Card AC5 settled; AC6 settled for "at the request" (AC26), finding 2 leaves its "closed at the request" half untestable.
+  ```
 - Round 2: pending
 
 ## Handoff log
