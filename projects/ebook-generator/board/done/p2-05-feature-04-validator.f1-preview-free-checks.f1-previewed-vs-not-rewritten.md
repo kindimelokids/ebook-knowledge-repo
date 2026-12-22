@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewrit
 title: "Fix surviving finding — previewed-vs-not-rewritten: AC7 vs AC2/D1/D4 for a previewed part not rewritten"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-05-feature-04-validator.f1-preview-free-checks]
 repo: knowledge-repo
@@ -138,3 +138,4 @@ labelled delegated with 3 options, apart from Q1-Q4 and A1-A9. Checklist met: 25
      user says is wrong. Touches F2, F10, R45. (feature-04 AC3, AC7, AC19)
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1: AC7 order-only, D5 delegated; AC2: class pairs checked, AC19 and AC3 aligned; AC3: parent AC7 unlimited
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 1 PASS (1 Medium, 1 Low filed as `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten.m1-d5-narrows-q2-d3` and `.m2-ac19-one-chapter-fix`).
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to done/. round 1 PASS
