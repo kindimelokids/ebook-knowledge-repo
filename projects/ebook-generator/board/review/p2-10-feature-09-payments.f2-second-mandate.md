@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f2-second-mandate
 title: "Feature 9: a second mandate from paying a plan month twice"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-f2b0a3e7
 claimed_at: 2026-12-22T12:06:38+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p2-10-feature-09-payments.f2-second-mandate — fix surviving finding: second-mandate
@@ -113,3 +115,4 @@ the plan resumes", which made the user's payment also resume the plan through AC
   **For p2-15 and feature-01 (not edited here):** SPEC F1 and R48 say account deletion cancels "an active plan and
   its mandate"; with AC28 it must cancel every mandate registered for the plan, including one whose payment is
   still pending at deletion.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC28 one live mandate (Q15 delegated), AC17; AC2: AC10, AC18, AC24/AC25 (A13) checked; AC3: old wording leaves two mandates
