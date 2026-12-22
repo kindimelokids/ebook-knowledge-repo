@@ -1,6 +1,6 @@
 ---
-id: p2-12-feature-11-admin.m3-m3-credit-kinds
-title: "Feature 11: credit kinds after admin grants, returns and refunds"
+id: p2-12-feature-11-admin.m1-pack-plan-price-seen
+title: "Feature 11: a pack or plan price changed while a user is paying"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
@@ -9,11 +9,11 @@ modules: []
 depends_on: [p2-12-feature-11-admin]
 repo: knowledge-repo
 severity: Medium
-source: p2-12-feature-11-admin review round 1, 2026-12-22 (finding 7)
+source: p2-12-feature-11-admin review round 1, 2026-12-22 (finding 5)
 created: 2026-12-22
 ---
 
-# p2-12-feature-11-admin.m3-m3-credit-kinds — Feature 11: credit kinds after admin grants, returns and refunds
+# p2-12-feature-11-admin.m1-pack-plan-price-seen — Feature 11: a pack or plan price changed while a user is paying
 
 ## INDEX
 1. [Goal](#goal)
@@ -26,11 +26,11 @@ created: 2026-12-22
 
 ## Goal
 
-A4 says credits are whole numbers but the glossary it cites does not; A5 covers only AC22; AC23 does not say whether plan-allowance credits returned by an admin refund expire at the monthly reset (R22) or never (R44).
+AC6 says a user is charged the per-book price they saw; AC8 and AC9 do not say what a user pays for a pack or a plan whose price the admin changes between showing it and payment.
 
 ## Acceptance criteria
 
-- [ ] AC1 — A4 cites a source that says it or becomes an owner answer; AC23 states the expiry of every kind of credit it returns, traced.
+- [ ] AC1 — A user shown a pack at ₹99 who pays after the admin raised it to ₹149 is charged an amount the file states, with its source (owner answer or SPEC).
 - [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and
       recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
 
@@ -42,7 +42,7 @@ A4 says credits are whole numbers but the glossary it cites does not; A5 covers 
 | `specs/features/feature-11-admin.md` | the criterion to change |
 | `specs/SPEC.md` (F11, and F9/F10 where named) | what it must agree with |
 | `specs/TRACEABILITY.md` | the R-ids cited |
-| `board/done/p2-12-feature-11-admin.md` | round 1 finding 7, and the owner answers |
+| `board/done/p2-12-feature-11-admin.md` | round 1 finding 5, and the owner answers |
 
 ## Out of scope
 
@@ -63,4 +63,4 @@ A4 says credits are whole numbers but the glossary it cites does not; A5 covers 
 
 ## Handoff log
 
-- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 1, finding 7, Medium).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 1, finding 5, Medium).

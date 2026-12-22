@@ -1,6 +1,6 @@
 ---
-id: p2-12-feature-11-admin.m4-m4-admin-fix-after-7-days
-title: "Feature 11: what a failed admin fix returns after the book's 7 days"
+id: p2-12-feature-11-admin.m2-withdrawn-plan
+title: "Feature 11: what happens to subscribers of a plan the admin stops offering"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
@@ -9,11 +9,11 @@ modules: []
 depends_on: [p2-12-feature-11-admin]
 repo: knowledge-repo
 severity: Medium
-source: p2-12-feature-11-admin review round 1, 2026-12-22 (finding 8)
+source: p2-12-feature-11-admin review round 1, 2026-12-22 (finding 6)
 created: 2026-12-22
 ---
 
-# p2-12-feature-11-admin.m4-m4-admin-fix-after-7-days — Feature 11: what a failed admin fix returns after the book's 7 days
+# p2-12-feature-11-admin.m2-withdrawn-plan — Feature 11: what happens to subscribers of a plan the admin stops offering
 
 ## INDEX
 1. [Goal](#goal)
@@ -26,11 +26,11 @@ created: 2026-12-22
 
 ## Goal
 
-AC26's "returned as F10 and F3 say" is ambiguous after the book's 7 days, where F10 returns open-window rewrite credits and not the book's price (R41, R50), while the owner's Q2 answer says "what was paid returns".
+AC10 lets existing subscriptions of a withdrawn plan renew on their own terms until cancelled, carrying over the owner's answer about price changes (Q4) without its own answer; ending subscriptions at the end of the period is another real answer.
 
 ## Acceptance criteria
 
-- [ ] AC1 — AC26 states, for an admin fix after the book's 7 days that ends unfixed, exactly what returns (the book's price, or rewrite credits), traced to Q2 and R41/R50 without contradiction.
+- [ ] AC1 — AC10 states what happens to existing subscribers of a withdrawn plan, traced to an owner answer (asked, or delegated and so marked).
 - [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and
       recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
 
@@ -42,7 +42,7 @@ AC26's "returned as F10 and F3 say" is ambiguous after the book's 7 days, where 
 | `specs/features/feature-11-admin.md` | the criterion to change |
 | `specs/SPEC.md` (F11, and F9/F10 where named) | what it must agree with |
 | `specs/TRACEABILITY.md` | the R-ids cited |
-| `board/done/p2-12-feature-11-admin.md` | round 1 finding 8, and the owner answers |
+| `board/done/p2-12-feature-11-admin.md` | round 1 finding 6, and the owner answers |
 
 ## Out of scope
 
@@ -63,4 +63,4 @@ AC26's "returned as F10 and F3 say" is ambiguous after the book's 7 days, where 
 
 ## Handoff log
 
-- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 1, finding 8, Medium).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 1, finding 6, Medium).

@@ -1,5 +1,5 @@
 ---
-id: p2-12-feature-11-admin.m5-m5-credits-refund-c64
+id: p2-12-feature-11-admin.m5-credits-refund-c64
 title: "Feature 11: the credits refund of an old payment and RBI's original-method rule"
 phase: 2
 agent: spec-writer
@@ -13,7 +13,7 @@ source: p2-12-feature-11-admin review round 1, 2026-12-22 (finding 9)
 created: 2026-12-22
 ---
 
-# p2-12-feature-11-admin.m5-m5-credits-refund-c64 — Feature 11: the credits refund of an old payment and RBI's original-method rule
+# p2-12-feature-11-admin.m5-credits-refund-c64 — Feature 11: the credits refund of an old payment and RBI's original-method rule
 
 ## INDEX
 1. [Goal](#goal)

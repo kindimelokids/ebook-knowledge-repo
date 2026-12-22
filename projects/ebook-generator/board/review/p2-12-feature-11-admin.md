@@ -59,7 +59,7 @@ test-writer can write failing tests from it without asking anyone.
 | 3 High: the admin-action history was new scope, traced to nothing | Yes: AC32 and A8 cited only R7 | AC32 and A8 removed; AC4, the states table, Data in/out and the trace table no longer name a history; Out of scope records it as not in F11 | `grep -n 'AC32\|A8\|history'` finds only the out-of-scope line |
 | 4 High: "every price > 0" was a choice stated as an assumption | Yes: A2 | A2 removed; AC7 records it as owner-delegated 2026-12-22 (Q12), naming the free sign-up credits (AC11) and grants (AC20) as the ways to give free books | Read AC7, the Open questions table and the trace row |
 
-Findings 5-10 (Medium, Low) are filed as cards `p2-12-feature-11-admin.m1` to `.m6` in `board/todo/`.
+Findings 5-10 (Medium, Low) are filed as cards `p2-12-feature-11-admin.m1-…` to `.m6-…` in `board/todo/`.
 
 ## Files to load
 
