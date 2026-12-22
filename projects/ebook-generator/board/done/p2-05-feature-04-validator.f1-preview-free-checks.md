@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks
 title: "Fix surviving finding — preview-free-checks: free checks on previewed pages of the paid book"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-05-feature-04-validator]
 repo: knowledge-repo
@@ -185,3 +185,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 2 FAIL (1 High, 1 Medium). High split to `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten` (depth 2; not taken by
   this session); Medium filed as `p2-05-feature-04-validator.f1-preview-free-checks.m3-ac4-characters-block-save`. D4 (delegated) and the D1/D3 narrowings above stand
   for `p2-15`.
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to done/. round 2 split into 1 fix card(s)
