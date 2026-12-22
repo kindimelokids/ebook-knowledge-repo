@@ -114,7 +114,18 @@ VERDICT: FAIL
 
 Notes: Graded the pinned copy only: fix card (finding verbatim vs the parent's round-2 block, AC1–AC3), parent round-2 verdict, feature-06 (285 lines, INDEX first, AC1–AC36 numbered in order, AC36 traced, no TBD, no implementation choice), SPEC F6/C4/§Left to Phase 4/glossary, KICKOFF §3 Images, feature-07 AC23–AC25, feature-10 AC1–AC15; TRACEABILITY.md has no feature-06/C4 rows. The original gap is closed when M stays offered and only the tier moves: AC2 fixes M at acceptance, AC3 + "Only AC36 changes M" carry it into every version. O21 is labelled owner-delegated, kept apart from O1–O18, with options weighed on the card. The fix-card AC2 class check (style prompt, reference image, character references, restyled uploads) is stated and holds. Did not re-raise .m1–.m10. Could not see the owner's delegation itself, only its record.
 ```
-- Round 2: pending — fresh
+- Round 2:
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-06-images.md:164, :143-148 | The "Retired model" row says a model its provider "no longer serves, so no image can be made with it" but does not say whether a temporary outage counts; AC36 starts on exactly that condition | The provider fails every call to M1 for two hours and a user confirms a paid swap: reader A takes "no image can be made with it" literally, applies AC36, remakes every AI image and restyled upload with M2 and changes the book's model for good; reader B takes "no longer" as permanent: AC33 retries, then returns the credits |
+| 2 | Low | specs/features/feature-06-images.md:239-241 | The Assumption says a book keeps its style guide, model included, "in every version", with no "unless AC36", while the Terms row (:159) and AC3 (:46-47) carve the exception out | Someone reading only the Assumptions concludes a book's model never changes, contradicting AC36 for a retired model; AC36 is binding, so it misleads a reader without changing behaviour |
+
+Notes: Graded the pinned copy only: fix card (finding vs the parent's round-2 block, AC1–AC3, round-1 verdict and fix table), parent round-2 verdict, feature-06 (287 lines, INDEX first, AC1–AC36 in order, no TBD, no implementation choice), SPEC F6/C4, KICKOFF §3 Images, feature-07 and feature-10 model references, TRACEABILITY (no feature-06/C4 rows). The finding is gone: AC2 fixes M at acceptance, AC3 keeps M when the tier changes or no tier uses M, AC36 applies only when the provider has retired M; the scenario (Standard → M2, provider still serves M1, swap) gives one expected result, M1. Round-1 High 1 fixed at :164, :46-47, :143. Fix-card AC2 (class) and AC3 (one-result regression) hold; O21 labelled owner-delegated, apart from O1–O18, options on the card; feature-07 AC25 ("its one model") agrees with AC3; the retired-model change is recorded for p2-15. Did not re-raise .m1–.m10 or f1.m1–.m3; none worse. Could not see the owner's delegation itself, only its record.
+```
 
 ## Handoff log
 
@@ -131,3 +142,4 @@ Notes: Graded the pinned copy only: fix card (finding verbatim vs the parent's r
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 1 FAIL (1 High); back to in-progress; finding 1 fixed ("Retired model" defined; no new choice: O21 was decided on the provider-retired case); findings 2–4 filed as `.m1`–`.m3`.
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: released to review/ (round 2). round-1 High fixed: Retired model defined (provider no longer serves it); AC3 keeps M when no tier uses it
+- 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: round 2 PASS; its Medium and Low filed as `.m4` and `.m5`.
