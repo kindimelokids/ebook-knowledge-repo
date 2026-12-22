@@ -49,12 +49,12 @@ Observed 2026-12-22: AC20 then says no order is accepted and tells the user the 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
+- [x] AC1 — Given the case in the reproduction, when it is read against the changed file, then the defect
       is gone: the outcome of a pending payment that fails after another payment for the same purchase applied is stated once, without contradicting AC20, AC21 or AC22: what the user is told (if anything), and that the accepted order or added credits stand. Any choice with more than one real answer is asked of the owner
       (`spec-interview`) or, while the owner's delegation stands, recorded as "owner-delegated <date>", and
       listed on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
-- [ ] AC2 — The **class** is addressed, not only this instance: every criterion that names a payment's outcome (AC5, AC7, AC10, AC13, AC20–AC26) is read for the case where another payment for the same purchase already applied, and what was found is stated.
-- [ ] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and the case read against the old AC21 wording gives the contradiction.
+- [x] AC2 — The **class** is addressed, not only this instance: every criterion that names a payment's outcome (AC5, AC7, AC10, AC13, AC20–AC26) is read for the case where another payment for the same purchase already applied, and what was found is stated.
+- [x] AC3 — A regression check fails without the fix: a Given / when / then for the reproduction's case exists, and the case read against the old AC21 wording gives the contradiction.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -75,9 +75,19 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion** (`specs/features/feature-09-payments.md`, 263 lines)
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | AC21: "pending" only while no payment for the purchase is confirmed; when a pending payment fails, AC20 applies only if no payment for the purchase was confirmed; otherwise the purchase stands, the failed payment takes nothing, and the user is told this extra payment failed, took nothing and the purchase is already paid, with no offer to pay again (delegated Q14) | Replayed the finding's case (pending UPI, card confirmed, UPI fails) through AC20–AC22: the order stands, no "try again" |
+| 2 | Class: every criterion that names a payment's outcome read for a purchase another payment already applied. AC5 and AC7 now apply to the first payment confirmed (AC22); AC22 says a later confirmed payment adds nothing (no second order, no credits or allowance again). AC10's "first payment" is already the first confirmed, by AC21 and AC22. AC13 and AC23–AC26 are renewals, not a purchase paid twice by the user; the paused-plan overlap (a retry against the user's own payment) is round-2 finding 3, card `.m9` | Read AC5, AC7, AC10, AC13, AC20–AC26 |
+| 3 | Regression: AC21 is now a Given / when / then for the case; read with the old AC21 ("When it finally fails, AC20 applies"), the same case gives "no order accepted" after the order was accepted | Diff of AC21 against e038e83 |
+
+No other feature file needs a change: none on `master` speaks of pending or repeated payments.
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending — **not** a reviewer who graded either round of `p2-10-feature-09-payments`
@@ -87,3 +97,12 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: created by split.sh from p2-10-feature-09-payments round 2 (depth 1).
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: fixed; released to review.
+
+  **Owner answers for p2-15:**
+  14. Q14 (delegated) — A pending payment that fails after another payment for the same purchase was confirmed
+      takes nothing; the purchase stands; the user is told by email and in the app that this extra payment failed,
+      took nothing and the purchase is already paid, with no offer to pay again. Weighed: (a) this; (b) tell the
+      user nothing; (c) AC20's message as it was (did not go through, try again). Recommended (a): the user saw two
+      payments in flight and should learn how the second ended; (c) invites a third payment, (b) leaves a payment
+      shown pending in their bank app unexplained.

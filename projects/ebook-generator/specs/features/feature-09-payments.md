@@ -27,7 +27,7 @@ I get my books at the price I was shown and never lose money or credits to a pay
 
 "Owner Qn" below is the owner's answer of 2026-12-22 to question n of the
 [Open questions](#open-questions) table (Q1–Q11); "delegated Qn" is a choice the owner delegated on 2026-12-22:
-the recommended option was taken (Q12, Q13). The payment provider is chosen in Phase 4 (SPEC §Left to Phase 4);
+the recommended option was taken (Q12–Q14). The payment provider is chosen in Phase 4 (SPEC §Left to Phase 4);
 nothing here depends on which. Terms this file adds to SPEC's glossary:
 
 | Term | Means exactly |
@@ -59,8 +59,8 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
 
 ### Paying per book
 
-- **AC5** — Given an order that passed F2's checks and a user who chose its per-book price, when the payment is
-  confirmed, then the order is accepted, generation starts (F3), and the user gets a receipt (AC6).
+- **AC5** — Given an order that passed F2's checks and a user who chose its per-book price, when the first
+  payment for it is confirmed (AC22), then the order is accepted, generation starts (F3), and the user gets a receipt (AC6).
 - **AC6** — Given any confirmed payment (per book, pack, plan or renewal), when it is confirmed, then the user
   sees a receipt on screen, or in the app if they left, and gets it by email, in the app's language; it names
   what was bought (the book's topic and tier, the pack, or the plan month with its start and end dates), the
@@ -68,7 +68,7 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
 
 ### Credit packs
 
-- **AC7** — Given a user on the pack page, when a pack payment is confirmed, then the pack's credits are added
+- **AC7** — Given a user on the pack page, when the first payment for a pack purchase is confirmed (AC22), then the pack's credits are added
   to their balance at once, with a receipt; no recurring registration is asked for and no later debit is ever
   taken for it.
 - **AC8** — Given pack credits bought on any date, when any time passes, including plan renewals, a pause or a
@@ -118,17 +118,21 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   through, with the reason where the payment's answer gives one, and may try again from the same order or
   purchase without filling it in again.
 - **AC21** — Error path: Given a payment whose result is not known yet, when the user waits or leaves the page,
-  then the purchase shows as "pending" in the app, and no order is accepted and nothing is added while it is.
-  When it is confirmed, the order is accepted (or the credits or allowance added), and the user is told by email
-  and in the app, with the receipt. When it finally fails, AC20 applies and the user is told the same way. While
-  it is pending the user may pay again for the same purchase, with the same or another method; the first payment
-  confirmed is the one that applies (AC22, delegated Q12).
+  then, while no payment for that purchase is confirmed, the purchase shows as "pending" in the app, and no order
+  is accepted and nothing is added. While it is pending the user may pay again for the same purchase, with the
+  same or another method (delegated Q12). When the first payment for the purchase is confirmed, the order is
+  accepted (or the credits or allowance added), and the user is told by email and in the app, with the receipt;
+  any payment for it confirmed later is refunded (AC22). When a pending payment finally fails: if no payment for
+  the purchase has been confirmed, AC20 applies and the user is told the same way; if one has, the purchase
+  stands as it is, the failed payment takes nothing, and the user is told by email and in the app that this
+  extra payment failed and took nothing and that the purchase is already paid, with no offer to pay again
+  (delegated Q14).
 - **AC22** — Error path: Given one purchase (one order, one pack bought from one pay screen, or one plan month)
   for which a payment is already confirmed, when another payment for that same purchase is confirmed, then the
   later one is refunded in full at once, with no action from the user, and the user is told by email and in
   the app, with how long their bank may take to show it, as the payment provider publishes it. The first
-  payment confirmed is never refunded by this rule, and buying a pack again from the pack page is a new
-  purchase (A11).
+  payment confirmed is never refunded by this rule, and the later one adds nothing: no second order, and no
+  credits or allowance added again. Buying a pack again from the pack page is a new purchase (A11).
 - **AC23** — Error path: Given an active plan, when its renewal debit fails (declined, opted out after the
   issuer's notice, or its mandate withdrawn at the bank), then the plan is paused at once: the allowance left
   from the month that ended is removed as at any month end, and no new allowance is added. The user is told by
@@ -206,7 +210,7 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 
 All asked of the owner on 2026-12-22 by this card's session; all answered.
 
-Q1–Q11: the owner's own answers. Q12–Q13: arose in round 1 of the review, after the owner delegated open choices
+Q1–Q11: the owner's own answers. Q12–Q14: arose in the review (Q14 in fix card `.f1`), after the owner delegated open choices
 on 2026-12-22; each records the recommended option, for the owner to review at the Phase 2 sign-off.
 
 | # | Question | Blocks | Answer |
@@ -224,6 +228,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q11 | Does a failed renewal debit get tried again automatically? | AC24 | Once a day for up to 3 days; then the plan waits for the user |
 | Q12 | While a payment is pending, may the user pay again for the same purchase, and which payment stands? | AC21, AC22 | owner-delegated 2026-12-22: recommended option. Yes; the first payment confirmed applies, and any later one for the same purchase is refunded in full |
 | Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner-delegated 2026-12-22: recommended option. Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
+| Q14 | A pending payment fails after another payment for the same purchase was confirmed: what is the user told? | AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
 
 ## Traceability
 
@@ -249,7 +254,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC18 | owner Q10, Q7; C7; delegated Q13; `payments-india` C4.1 |
 | AC19 | owner Q7; R7; assumption A5 |
 | AC20 | SPEC F9 Failure modes; assumption A7 |
-| AC21 | owner Q8; delegated Q12; assumption A10 |
+| AC21 | owner Q8; delegated Q12, Q14; assumption A10 |
 | AC22 | owner Q8; delegated Q12; R40; assumptions A9, A11 |
 | AC23 | R37; R22; C7; `payments-india` C4.2; assumption A4 |
 | AC24 | owner Q11; C7; delegated Q13 |
