@@ -5,5 +5,5 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs | 263 |
-| 2 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from | 58 |
+| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs | 271 |
+| 2 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from | 65 |

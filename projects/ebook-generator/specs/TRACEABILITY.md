@@ -1,15 +1,15 @@
 # Traceability — SPEC.md's requirements and their sources
 
-> Every requirement R1 to R43 of [SPEC.md](SPEC.md), with where it comes from. Moved out of SPEC.md by `p2-16`
+> Every requirement R1 to R50 of [SPEC.md](SPEC.md), with where it comes from. Moved out of SPEC.md by `p2-16`
 > to keep it within 300 lines; SPEC.md's flows, NFRs and constraints cite these ids.
 > Last updated: 2026-12-22 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
-1. [Requirements](#requirements) — R1 to R43, each with its source
+1. [Requirements](#requirements) — R1 to R50, each with its source
 
 ## Requirements
 
-"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card, `p2-14`, `p2-16`, `p2-17` and `p2-18`.
+"owner 2026-12-22" is an answer given in the spec interviews of `p2-01-spec`, its fix card, `p2-14` and `p2-16` to `p2-19`.
 
 | Requirement | Source | Verified? |
 |---|---|---|
@@ -53,6 +53,13 @@
 | R38 A failed "rewrite with AI" or "check with AI": up to 3 more attempts; its credits back when they are used up, and at the latest at 30 minutes (R42); the version and the book's payment untouched | owner 2026-12-22 (two answers) | yes |
 | R39 A failing fix: up to 3 more attempts, delayed notice at 30 minutes, fixed or refunded within 24 hours | owner 2026-12-22 | yes |
 | R40 A refund is issued at once when an order or fix finally fails, so always within N4's 24 hours; the user is told how long their bank may take to show it, as the chosen provider publishes it (for Razorpay, up to 12 working days: 3-5 at Razorpay, then 5-7 at the bank; confirmed per provider in Phase 4); credits return at once | owner 2026-12-22 (issued, and the bank time told); `payments-india` C6.1 (Razorpay's days) | yes |
-| R41 Within the book's 7 days a fix covers the whole book and an unfixable book returns its price; after them, a part rewritten with AI has its own 7-day window, covering only that part, and a failed fix returns the credits of every rewrite it covered | owner 2026-12-22 (three answers) | yes |
+| R41 Within the book's 7 days a fix covers the whole book and an unfixable book returns its price; after them, a chapter rewritten with AI has its own 7-day window, covering only that chapter, and a failed fix returns the credits of every rewrite it covered whose window is still open (R50) | owner 2026-12-22 (four answers) | yes |
 | R42 A rewrite or check with AI: done within 5 minutes, "taking longer" after 5, credits back if not done by 30 | owner 2026-12-22 | yes |
-| R43 The free readability limits are set from 5 sample chapters per reader level and language written for that level and 5 written for the next level up (for expert, 5 written over-dense on purpose); where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do: 90% of chapters scored 4+ pass, 90% scored 2 or less fail | owner 2026-12-22 (four answers); KICKOFF §3 Content validator | yes |
+| R43 The free readability limits are set from 5 sample chapters per reader level and language written for that level and 5 written for the next level up (for expert, 5 written over-dense on purpose); where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do; where fewer than 5 at-level chapters score 4 or more, more are written until 5 do: 90% of chapters scored 4+ pass, 90% scored 2 or less fail | owner 2026-12-22 (four answers; the at-level rule mirrors the fourth); KICKOFF §3 Content validator | yes |
+| R44 Plan-allowance credits returned after a failure never expire, like pack credits | owner 2026-12-22 | yes |
+| R45 Up to 3 free previews a month per account; the paid book keeps the previewed contents and chapter 1 | owner 2026-12-22 | yes |
+| R46 "How much did you learn": a checklist of each chapter's key points the reader ticks off, at the end of each chapter; not in picture books | owner 2026-12-22; KICKOFF §6 Form inputs | yes |
+| R47 One "rewrite with AI" acts on one chapter, or its tips, worksheet or QnA, with the user's instructions | owner 2026-12-22 | yes |
+| R48 Account deletion cancels an active plan and its mandate at once, stops anything running and refunds a per-book payment for it to the original payment method, then deletes everything; no charge follows | owner 2026-12-22; R14 | yes |
+| R49 A failing part is regenerated up to 2 times within an attempt; still failing, the attempt fails and counts as one of the 3 retries | owner 2026-12-22 | yes |
+| R50 A failed fix returns only the credits of rewrites whose own 7-day window is still open | owner 2026-12-22 | yes |

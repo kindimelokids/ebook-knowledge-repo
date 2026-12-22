@@ -34,18 +34,18 @@ flow's feature card as a criterion, not onto another spec card.
 
 ## Acceptance criteria
 
-- [ ] AC1 (1) — F3, F9 and F10 say what happens to returned credits that came from a plan's allowance (ask).
-- [ ] AC2 (2) — F2 and R15 say whether the paid book keeps the free preview, and how many free previews a user
+- [x] AC1 (1) — F3, F9 and F10 say what happens to returned credits that came from a plan's allowance (ask).
+- [x] AC2 (2) — F2 and R15 say whether the paid book keeps the free preview, and how many free previews a user
       gets (ask).
-- [ ] AC3 (3) — The "how much did you learn" check is defined (ask).
-- [ ] AC4 (4) — F7 says what one "rewrite with AI" acts on (ask); F10 and R41 agree.
-- [ ] AC5 (5) — F1 says what account deletion does to an active plan and to a running order, fix or refund (ask).
-- [ ] AC6 (6) — F4 says how many times a part may be regenerated within one attempt, and how that relates to the
+- [x] AC3 (3) — The "how much did you learn" check is defined (ask).
+- [x] AC4 (4) — F7 says what one "rewrite with AI" acts on (ask); F10 and R41 agree.
+- [x] AC5 (5) — F1 says what account deletion does to an active plan and to a running order, fix or refund (ask).
+- [x] AC6 (6) — F4 says how many times a part may be regenerated within one attempt, and how that relates to the
       3 retries (ask).
-- [ ] AC7 (7) — F7's failed attempt matches the glossary's "Attempt".
-- [ ] AC8 (8) — R43 says what happens when fewer than 5 at-level chapters score 4 or more.
-- [ ] AC9 (9) — F10 and R41 say whether a rewrite whose own window has ended counts in a failed fix's refund (ask).
-- [ ] AC10 — HANDOFF records the rule above: this card's own review findings that concern one flow go to that
+- [x] AC7 (7) — F7's failed attempt matches the glossary's "Attempt".
+- [x] AC8 (8) — R43 says what happens when fewer than 5 at-level chapters score 4 or more.
+- [x] AC9 (9) — F10 and R41 say whether a rewrite whose own window has ended counts in a failed fix's refund (ask).
+- [x] AC10 — HANDOFF records the rule above: this card's own review findings that concern one flow go to that
       flow's feature card.
 
 ## Files to load
@@ -62,12 +62,33 @@ flow's feature card as a criterion, not onto another spec card.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
 
 ## Review
+
+**What changed, per criterion**
+
+Owner asked 2026-12-22 (7 questions, two calls): R44 to R50 in `specs/TRACEABILITY.md`.
+
+| AC | Change | Checked by |
+|---|---|---|
+| 1 | F9: allowance credits returned after a failure never expire (R44) | Read F9, R44 |
+| 2 | F2: up to 3 free previews a month; the paid book keeps them (R15, R45) | Read F2 step 4 |
+| 3 | F2 and glossary: a checklist of each chapter's key points, not in picture books (R46) | Read F2, glossary |
+| 4 | F7 and glossary: a rewrite acts on one chapter or its tips, worksheet or QnA (R47); F10, R41 and "Fix" say "chapter" | Read F7, F10, R41 |
+| 5 | F1: plan and mandate cancelled, anything running stopped and a per-book payment refunded, then everything deleted; no charge follows (R48) | Read F1 |
+| 6 | F4: a part up to 2 regenerations within an attempt, then the attempt fails and counts as a retry (R49) | Read F4, F3 |
+| 7 | F7: a rewrite that does not pass the validator is a failed attempt, as in the glossary | Read F7 and "Attempt" |
+| 8 | R43 and Left to Phase 4: more at-level chapters until 5 score 4 or more, mirroring the owner's rule for harder ones | Read R43 |
+| 9 | F10 and R41: only rewrites whose own window is still open (R50) | Read F10, R41 |
+| 10 | HANDOFF's decisions record that this card's own findings for one flow go to that flow's feature card | Read the row |
+
+Pre-flight fix: F1 now says credits are lost with the account, which R14 ("all data deleted") already implies;
+without it, F1's refund rule read as if credits were refunded too.
+
 
 - Reviewer agent: `reviewer-spec`
 - Round 1: pending
@@ -77,3 +98,4 @@ flow's feature card as a criterion, not onto another spec card.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: filed from round 1 of `p2-18` (5 Medium, 4 Low).
 - 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-fad310b9: claimed; owner asked; all 10 criteria done. Next: review by `reviewer-spec`.

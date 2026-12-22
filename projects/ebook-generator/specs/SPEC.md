@@ -1,7 +1,7 @@
 # SPEC — AI ebook generator
 
 > The single source of truth for what v1 is. Behaviour only; no implementation.
-> Status: draft (`p2-01-spec`, `p2-14`, `p2-16`, `p2-17`, `p2-18`); sign-off by the owner is the Phase 2 gate
+> Status: draft (`p2-01-spec`, `p2-14` to `p2-19`); sign-off by the owner is the Phase 2 gate
 > Last updated: 2026-12-22 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
@@ -58,18 +58,20 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
   has set (R15).
 - **Success:** the user is signed in, sees their library and credit balance in their language.
 - **Failure modes:** a wrong password or expired code is refused with a way to try again or reset; a user who
-  asks to delete their account loses the account, books and files, and only the payment records the law
-  requires are kept (R14).
+  asks to delete their account loses the account, books, files and credits, and only the payment records the law
+  requires are kept (R14). An active plan and its mandate are cancelled at once; a running order, fix or refund is
+  stopped and any per-book payment for it refunded to the original payment method; then everything is deleted,
+  and no charge follows a deletion (R48).
 
 ### F2 — Order a book → `features/feature-02-order.md`
 - **Trigger:** a signed-in user starts a new book.
 - **Steps:** 1. Fills in topic, book type, language, tier and pages (24 to 300, within the tier's maximum).
   2. Optionally: reader level (R25), MCQs with answers, QnA (open questions with model answers, R33), a "how much
-  did you learn" check, tips and worksheets after each chapter, uploaded images, and a "this book is medical, legal
+  did you learn" checklist (R46), tips and worksheets after each chapter, uploaded images, and a "this book is medical, legal
   or financial" tick. If the box is not ticked and the topic check judges the topic medical, legal or financial, the user must tick it or confirm that the book is
   not, before paying; the choice is recorded with the order (R24). 3. Sees the price before
   ordering: in credits, and as a fixed price per book (R7). 4. May first get the table of contents and chapter 1
-  free (R15). 5. Pays or spends credits.
+  free, up to 3 free previews a month per account; the paid book keeps them as previewed (R15, R45). 5. Pays or spends credits.
 - **Success:** the order is accepted and generation starts.
 - **Failure modes:** a topic on the refused list is refused with the reason, before any charge (R16); too few
   credits offers a pack, the plan, or the per-book price; a page count outside the tier's range is refused.
@@ -92,7 +94,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 - **Steps:** the free checks (counts, required sections per type, MCQ and QnA answers, readability by sentence
   and word length for the reader level and language, the disclaimer page when there is one, page count), then
   the AI judge (accuracy, simplicity at the reader level (N6), repetition, fit to the topic, and whether the
-  content is medical, legal or financial). A failing part is regenerated before the book is delivered.
+  content is medical, legal or financial). A failing part is regenerated up to 2 times within the attempt; if it still fails, the attempt fails and
+  counts as one of the 3 retries (R49).
 - **Success:** a pass recorded with the book; the user sees that it passed.
 - **Failure modes:** still failing after regeneration → the failure path of what made the version (F3 for an order, F7 for a rewrite, F10 for a fix). The AI judge finds medical, legal or
   financial content in an unticked book → the disclaimer page is added before delivery, within the page count,
@@ -121,15 +124,16 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 ### F7 — Edit a book → `features/feature-07-editor.md`
 - **Trigger:** the user opens a version of their book to edit it.
 - **Steps:** the user edits title, subtitle, author, chapter text, tips, worksheet and QnA text, and swaps images.
-  A text edit makes a new version at no AI cost; "rewrite with AI" is a separate paid action (C5), validated as
-  in F4. After a user's own edit only the free checks run (R28); the app never replaces the user's text. An
+  A text edit makes a new version at no AI cost; "rewrite with AI" is a separate paid action on one chapter,
+  or its tips, worksheet or QnA, with the user's instructions (C5, R47), validated as in F4. After a user's own edit only the free checks run (R28); the app never replaces the user's text. An
   optional paid "check with AI" runs the AI judge on a version and reports what it finds; it changes nothing
   (R29).
 - **Success:** a new version, with its three files, in the library (F8).
 - **Failure modes:** an edit that takes the book outside N to N+2 pages cannot be saved; the editor shows the
   page count while the user edits (R18, R28). Any other failed check is listed as a warning, and the user may
   fix it or save anyway (R28). A "rewrite with AI" or "check with AI" is done within 5 minutes; after 5 the
-  user sees that it is taking longer. One that fails (cannot finish; a check that reports problems has not failed)
+  user sees that it is taking longer. One that fails (cannot finish, or a rewrite that does not pass the validator; a check that reports problems
+  has not failed)
   gets up to 3 more attempts; when they are used up, and at the latest at 30 minutes, its credits return at once
   and the version stays as it was; the book's own payment is never touched (R38, R42). Too few credits offers a pack or the plan.
 
@@ -145,7 +149,8 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 ### F9 — Pay → `features/feature-09-payments.md`
 - **Trigger:** a user pays per book, buys a pack or subscribes to the plan; or a plan renews.
 - **Steps:** per-book price, credit packs, monthly plan (R7). Pack credits never expire; a plan's allowance
-  resets each month and does not roll over (R22). India pays in rupees, elsewhere in US dollars (R8). A plan's
+  resets each month and does not roll over (R22); allowance credits returned after a failure never expire, like
+  pack credits (R44). India pays in rupees, elsewhere in US dollars (R8). A plan's
   renewal follows the rules for recurring payments (C7).
 - **Success:** the payment is confirmed: the order is accepted, or the credits or allowance are added, with a
   receipt.
@@ -156,14 +161,15 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 ### F10 — Fix or refund → `features/feature-10-fixes-refunds.md`
 - **Trigger:** within 7 days of delivery, or for a part rewritten with AI within 7 days of that rewrite (R41),
   the user asks for a fix of a version, saying what is wrong.
-- **Steps:** within the book's 7 days the whole book may be fixed; after them, only a part rewritten with AI in
+- **Steps:** within the book's 7 days the whole book may be fixed; after them, only a chapter rewritten with AI in
   the last 7 days. It is regenerated or corrected free and validated (F4), as a new version (R12, R41).
 - **Success:** the fixed version is in the library within 30 minutes of the request (R35), and the user is told.
 - **Failure modes:** a request after 7 days is refused with the reason (the admin may still trigger a fix, F11).
   A failing fix gets up to 3 more attempts; one not done at 30 minutes is reported to the user as delayed; within
   24 hours it ends fixed, or the book cannot be fixed and gets back what was paid for it: the credits spent, or
   the per-book payment, issued as in F3 (R12, R39, R40). A failed fix made through a rewrite's window, after the book's
-  7 days, returns the credits of every rewrite the fix covered, not the book's price (R41). A failed order is refunded by F3, not here.
+  7 days, returns the credits of every rewrite the fix covered whose own window is still open, not the book's price
+  (R41, R50). A failed order is refunded by F3, not here.
 
 ### F11 — Admin → `features/feature-11-admin.md`
 - **Trigger:** the owner signs in and opens the admin view.
@@ -235,7 +241,7 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | AI models per tier, image counts per tier, and Standard's maximum length (between Basic's 50 and Premium's 300) | research risks R3, R4 and checks P4-c, P4-d (`research/INDEX.md`; not this file's R-ids) |
 | How long generation runs beyond one server request | research risk R1; `pdf-rendering` C1.1, C9.2 |
 | How PDFs, print files and EPUBs are made | research risk R2; checks P4-a, P4-b, P4-e |
-| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair written for that level and 5 written for the next level up: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail. Expert, with no level above it, is tested against 5 chapters per language written over-dense on purpose (very long sentences, heavy jargon). Where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
+| The free readability check's sentence and word length limits for each of the 36 reader-level and language pairs, from 5 sample chapters per pair written for that level and 5 written for the next level up: 90% of chapters the AI judge scores 4 or more pass, and 90% it scores 2 or less fail. Expert, with no level above it, is tested against 5 chapters per language written over-dense on purpose (very long sentences, heavy jargon). Where fewer than 5 harder chapters score 2 or less, harder ones are written until 5 do; where fewer than 5 at-level chapters score 4 or more, more at-level chapters are written until 5 do (R43) | KICKOFF §3 Content validator; N6; owner 2026-12-22 |
 | Disclaimer wording per topic: drafted from common practice, approved by the owner before launch; not legal advice | owner 2026-12-22; `book-design` C5.5 |
 | Whether credits may expire, and GST: for a lawyer and an accountant | `research/INDEX.md` questions 39, 41 |
 
@@ -255,9 +261,11 @@ Priority-ordered. Each flow names its feature file, which holds its acceptance c
 | Topic check | The check of an order's topic before payment, for refused topics (R16) and medical, legal or financial content (R24) |
 | Check with AI | A paid action: the AI judge on a version the user chooses. It reports and changes nothing; it never adds a disclaimer page (R29) |
 | Attempt | One run for an order, a fix, a rewrite or a check with AI; a failed one (it could not finish, or a generated version did not pass the validator) gets up to 3 more (R32, R38, R39) |
-| Fix | A free regeneration or correction: of the whole book within 7 days of delivery, or of a part rewritten with AI within 7 days of the rewrite (R41) |
+| Fix | A free regeneration or correction: of the whole book within 7 days of delivery, or of a chapter rewritten with AI within 7 days of the rewrite (R41) |
+| Rewrite with AI | A paid action on one chapter, or its tips, worksheet or QnA, following the user's instructions (R47) |
+| "How much did you learn" checklist | At the end of each chapter, its key points as statements the reader ticks off (R46); not in picture books |
 
 ## Traceability
 
-Every requirement R1 to R43, with its source, is in [TRACEABILITY.md](TRACEABILITY.md); the flows, NFRs and
+Every requirement R1 to R50, with its source, is in [TRACEABILITY.md](TRACEABILITY.md); the flows, NFRs and
 constraints above cite them by id.
