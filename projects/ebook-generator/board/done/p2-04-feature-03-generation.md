@@ -3,7 +3,7 @@ id: p2-04-feature-03-generation
 title: "Feature file 03: Generate a book with progress, or return the credits"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -166,3 +166,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: AC1 and AC2 unticked for the split: AC11 contradicts AC16 for an order already ended, so F3's failure modes are not yet covered without contradiction (→ `.f1-retry-after-ended-order`). Round 2's Medium/Low findings 2–4 filed as `.m9`–`.m11`. Owner answers for p2-15 are listed in the entry of 2026-12-23 above; no choice was delegated.
+- 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: released to done/. round 2 split into 1 fix card(s)
