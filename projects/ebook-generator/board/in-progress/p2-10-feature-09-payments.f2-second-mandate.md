@@ -3,7 +3,7 @@ id: p2-10-feature-09-payments.f2-second-mandate
 title: "Feature 9: a second mandate from paying a plan month twice"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -129,3 +129,4 @@ Could not run git diff (no shell). I reviewed the file as it is now, against the
   its mandate"; with AC28 it must cancel every mandate registered for the plan, including one whose payment is
   still pending at deletion.
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to review/ (round 1). AC1: AC28 one live mandate (Q15 delegated), AC17; AC2: AC10, AC18, AC24/AC25 (A13) checked; AC3: old wording leaves two mandates
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: released to in-progress/. round 1 FAIL: fixing finding 1 (High)
