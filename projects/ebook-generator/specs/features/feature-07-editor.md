@@ -107,18 +107,19 @@ version.
   rewritten version, then the disclaimer page is added, within N to N+2 pages, and the user is told why; but if
   the user confirmed at order time that the book is not, the version is delivered as it is and the finding is
   recorded and shown to the admin.
-- **AC21** — Given a rewritten version whose rewritten part (with what AC17 remakes) fails a check, that is
-  outside N to N+2 pages, or that has a page failing a page or file check on any page (its template, or a
-  character it cannot show: feature-04 AC13 to AC15), when the attempt continues, then only the rewritten part
-  is regenerated, lengthened or shortened, up to 2 times within the attempt; if it still fails, the attempt
-  has failed (AC36), and no file with such a page is delivered.
+- **AC21** — Given a rewritten version whose rewritten part (with what AC17 remakes) fails a check, its
+  template on its own pages included, that is outside N to N+2 pages, or that has a character that cannot be
+  shown on any page (feature-04 AC13, AC15), when the attempt continues, then only the rewritten part is
+  regenerated, lengthened or shortened, up to 2 times within the attempt; if it still fails, the attempt has
+  failed (AC36), and no file with a page outside N to N+2 or a character that cannot be shown is delivered.
 - **AC22** — Given a rewrite that succeeds, then the user's balance is lower by the cost shown (AC33) and by
   nothing else; the book's own payment is not touched.
 - **AC38** — Given V with a part the user wrote that fails a free check (saved past a warning, AC13) or that the
   AI judge would score low, when the user rewrites a different part with AI, then that part is not judged by
   the AI judge, not regenerated and not changed; a free check that fails only on it is shown to the user as a
-  warning, as after their own edit, and does not fail the attempt. The rewrite succeeds or fails on its own
-  part, the page count, and the page and file checks on every page (AC21), as feature-04 AC2 and A9 say.
+  warning, as after their own edit, and does not fail the attempt; so is a difference from the template
+  (feature-04 AC14) on a page not rewritten. The rewrite succeeds or fails on its own part, the page count, and
+  a character that cannot be shown on any page (AC21), as feature-04 AC2, D1 and D4 say.
 
 ### E. Swap an image
 
@@ -237,7 +238,7 @@ this file follows it. None is open.
 | Q10 | May the user swap the front cover's image? | AC7, AC23 | 2026-12-22 | Yes, like any image; the cover layout stays |
 | Q11 | Is a check with AI's report kept? | AC31 | 2026-12-22 | Kept with the version it checked |
 | Q12 | Does a free "keep original" swap join the user's unsaved edits, or become its own version at once? | AC23 | 2026-12-22 (delegated) | owner-delegated 2026-12-22: recommended option: it joins the unsaved edits and is saved with them |
-| Q13 | In a rewrite, are parts that were not rewritten (the user's own text included) judged, and may they be regenerated? | AC18, AC21, AC38 | not asked here: settled by feature-04 D1 | owner-delegated 2026-12-22: recommended option, decided in `p2-05` (feature-04 AC2, D1): only the rewritten part is judged and regenerated; a check failing only elsewhere is a warning |
+| Q13 | In a rewrite, are parts that were not rewritten (the user's own text included) judged, and may they be regenerated? | AC18, AC21, AC38 | not asked here: settled by feature-04 D1 | owner-delegated 2026-12-22: recommended option, decided in `p2-05` (feature-04 AC2, D1, narrowed by D4): only the rewritten part is judged and regenerated; a check failing only elsewhere is a warning, a template difference included, except the page count and a character that cannot be shown, which decide on any page |
 
 ## Traceability
 
@@ -263,7 +264,7 @@ this file follows it. None is open.
 | AC18 | SPEC F7 steps and success; F4 trigger; F5; R10; feature-04 AC2 and D1 (owner-delegated 2026-12-22, Q13) |
 | AC19 | owner 2026-12-22 (Q4) |
 | AC20 | R36; F4 failure modes; N7 |
-| AC21 | R49, R47; F4; F5 failure modes; N3, N5, F12; feature-04 AC2, AC13 to AC15, AC19, A9 and D1 (owner-delegated 2026-12-22, Q13) |
+| AC21 | R49, R47; F4; F5 failure modes; N3, F12; feature-04 AC2, AC13, AC15, AC19, D1 and D4 (owner-delegated 2026-12-22, Q13) |
 | AC22 | R38 (the book's payment untouched); S3 |
 | AC23 | R19; C4; owner 2026-12-22 (Q3: "'keep original' for free"; Q10); owner-delegated 2026-12-22 (Q12) |
 | AC24 | owner 2026-12-22 (Q3, Q9); C4 |
@@ -280,4 +281,4 @@ this file follows it. None is open.
 | AC35 | R42; N2; owner 2026-12-22 (Q5, for image swaps) |
 | AC36 | R38, R42, R44; N4; SPEC F7 failure modes; owner 2026-12-22 (Q5, for image swaps) |
 | AC37 | owner 2026-12-22 (Q8); R5; R17 (the same notice for a finished book) |
-| AC38 | feature-04 AC2, A9 and D1 (owner-delegated 2026-12-22, Q13); N3, N5, F12; SPEC F7 ("the app never replaces the user's text"); R28, R47 |
+| AC38 | feature-04 AC2, AC14, D1 and D4 (owner-delegated 2026-12-22, Q13); N3, F12; R28 (save past warnings); SPEC F7 ("the app never replaces the user's text"); R28, R47 |

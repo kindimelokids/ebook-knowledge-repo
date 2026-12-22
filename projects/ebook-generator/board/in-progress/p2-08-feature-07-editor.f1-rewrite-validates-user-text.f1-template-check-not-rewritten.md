@@ -47,14 +47,22 @@ Observed 2026-12-22: AC21/AC38 make a template difference on a page not rewritte
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by AC21 and AC38 saying what feature-04 D4 says: page count and unshowable characters decide on any page; a template difference on a page not rewritten is a warning. Q13 names the D4 limit (round 2 finding 2, Medium).
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+### What changed, per criterion
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | feature-07 AC21: a template difference decides only on the rewritten part's own pages; the page count and a character that cannot be shown decide on any page. AC38: a template difference on a page not rewritten is a warning, like any free check failing only there; the result rests on the rewritten part, the page count and unshowable characters, "as feature-04 AC2, D1 and D4 say". Q13 states D4's limit (round 2 finding 2 of the parent, Medium). Traces cite D4, not the withdrawn A9. No new choice: D4 is feature-04's delegated decision (`p2-05-…f1`) | Read feature-04 AC2 and D4 on `master` (2026-12-22) against AC21, AC38 and Q13: same three deciding causes |
+| AC2 | The class: the finding's scenario (b), chapter 3 saved past a template warning, then a chapter 5 rewrite: chapter 3's page is now a warning, so the rewrite can succeed. The same shape in a one-chapter fix is feature-10's (AC13, D1), carried to p2-15 below, not edited here | Walked scenarios (a) and (b) of the finding |
+| AC3 | AC38's test "a chapter 7 page off the template after a chapter 5 rewrite: delivered with a warning" fails on the parent's text and passes now | Read the parent's round-2 text of AC21/AC38 (in its verdict) |
 
 ## Files to load
 
@@ -70,7 +78,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-22, 1 item fixed (AC38's trace still named N5 and A9).
 
 ## Review
 
@@ -82,3 +90,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: created by split.sh from p2-08-feature-07-editor.f1-rewrite-validates-user-text round 2 (depth 2).
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: claimed.
+- 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: claimed; AC21, AC38, Q13 now follow feature-04 D4. No delegated choice of mine.
+  **For p2-15:** Q13 (delegated, p2-05's D1 narrowed by D4) as feature-07 now words it. feature-10 AC13 and its D1 still let
+  "every page matching the type's template" decide a one-chapter fix, against feature-04 AC3/D4 (the parent's round-2
+  reviewer's note); feature-10 is another session's file, not edited here.
