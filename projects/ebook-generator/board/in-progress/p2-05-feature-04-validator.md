@@ -21,11 +21,12 @@ review_lines: 1
 1. [Goal](#goal)
 2. [Acceptance criteria](#acceptance-criteria)
 3. [What changed, per criterion](#what-changed-per-criterion)
-4. [Files to load](#files-to-load)
-5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+4. [Fixes before round 2](#fixes-before-round-2)
+5. [Files to load](#files-to-load)
+6. [Out of scope](#out-of-scope)
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -46,7 +47,7 @@ test-writer can write failing tests from it without asking anyone.
 
 ## What changed, per criterion
 
-File: `specs/features/feature-04-validator.md` (224 lines, opens with an INDEX).
+File: `specs/features/feature-04-validator.md` (242 lines after the round-1 fixes, opens with an INDEX).
 
 | AC | Change | Checked by |
 |---|---|---|
@@ -56,6 +57,16 @@ File: `specs/features/feature-04-validator.md` (224 lines, opens with an INDEX).
 | AC4 | No library, schema or API named. SPEC.md, TRACEABILITY.md and specs/INDEX.md untouched; the owner answers are listed below for `p2-15` | `git diff --stat` shows only the feature file and this card |
 | AC5 | Settled as assumption A1 (one real answer: R32's "up to 3 more" makes 4 attempts in all, each with up to 2 regenerations per part); AC20 states it. Not a choice, so not asked. For `p2-15`: R49 could read "the attempt fails, and the next of the 3 more attempts (R32) starts while one is left" | AC20, A1 |
 | AC6 | Asked (Q4); owner chose a stop at 20 per kind per pair, rates recorded, no free readability check for a pair at 20 without 5. AC30 and AC11 | AC30; handoff log below |
+
+## Fixes before round 2
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) — a part not rewritten fails a whole-version check in a rewrite or one-chapter fix | Yes: AC2 ran the free checks on the whole version, AC18/AC20 failed any failing part, and only the rewritten part could change | AC2: a failure only on a part not rewritten is a warning, as after the user's own edit; the page count and the rewritten part's failures decide. AC3: the fixed chapter takes the rewritten part's place. AC18 points to the exceptions. Delegated choice D1 | Feature file AC2, AC3, AC18; §Open questions D1 |
+| 2 (High) — the disclaimer wording at a later rewrite or fix of an older book was assumed, not asked | Yes: A5 went beyond F11, and AC2 forbade changing the page | AC12: the wording in force when the book was ordered; a later change applies only to books ordered after it, never to a later version (rewrite, fix or the user's own edit) of an older book. A5 withdrawn. Delegated choice D2 | Feature file AC12, §Assumptions A5, §Open questions D2 |
+| 3 (High) — previewed parts in the paid book: judged again or not, and what a failure does | Yes: AC1/AC16/AC18 judged and regenerated every chapter; AC7 forbade regenerating previewed ones | AC7: previewed parts are not judged again, their preview results stand; book-wide checks are met in other parts; a failure only a previewed part could fix fails the attempt. AC1 and AC18 point to AC7. Delegated choice D3 | Feature file AC1, AC7, AC18; §Open questions D3 |
+
+Findings 4–7 (Medium, Low) are filed as cards `p2-05-feature-04-validator.m1` to `.m4` in `board/todo/`.
 
 ## Files to load
 
@@ -131,3 +142,25 @@ one real answer. Differences from SPEC recorded for p2-15 are not counted as con
   in the feature file and could join SPEC's glossary.
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to review/ (round 1). AC1-AC4: feature-04-validator.md, 30 Given/when/then ACs traced, 3 error paths; AC5: assumption A1 (4 attempts); AC6: owner answer Q4 -> AC30
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: released to in-progress/. round 1 FAIL: fixing findings 1-3
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: round 1 FAIL (3 High); fixed. On the reviewer's note: the detail in Q2
+  (a repetition fixed in the later chapter; a failed preview not shown and not counted) and in Q3 (all three wordings
+  when no kind is found) was written in the descriptions of the options the owner chose. The coordinating session
+  relayed the owner's instruction of 2026-12-22 to take the recommended option for each further open choice.
+  **Owner answers for p2-15, continued — (delegated)**, for the owner's review at the Phase 2 sign-off:
+  5. (delegated) D1 — in a rewrite with AI or a one-chapter fix, a check failing only on a part that was not
+     rewritten is a warning, as after the user's own edit, and does not fail the attempt. Weighed: (a) warning,
+     recommended; (b) regenerate that part too; (c) the rewrite fails. Why (a): (b) would replace the user's own
+     text, which F7 forbids; (c) would block every later rewrite and fix of a book the user saved with a warning
+     (R28 allows that). Touches F7, F10, R28. (AC2, AC3)
+  6. (delegated) D2 — a disclaimer page carries the wording in force when the book was ordered; an admin's change
+     applies only to books ordered after it, never to a later version of an older book. Weighed: (a) order-time
+     wording, recommended; (b) every new version takes the current wording. Why (a): it is what F11's "a change
+     applies to orders placed after it" already says for the admin's changes, and a rewrite cannot change other
+     parts (AC2); (b) would change a page the user did not ask to change and warn on plain edits. Touches F11,
+     R13. (AC12)
+  7. (delegated) D3 — in the paid book, the previewed contents and chapter 1 are not judged again; their preview
+     results stand; book-wide checks are met by changing other parts, and a failure only a previewed part could
+     fix fails the attempt. Weighed: (a) not judged again, recommended; (b) judged again, and the user told when
+     they change. Why (a): the owner's Q2 answer says the previewed parts are never regenerated, and judging
+     them again with no way to act would only fail paid books on a judge's run-to-run variance; (b) breaks R45's
+     "the paid book keeps them as previewed". Touches F2, R45. (AC1, AC7)

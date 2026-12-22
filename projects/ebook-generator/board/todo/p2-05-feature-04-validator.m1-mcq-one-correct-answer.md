@@ -1,0 +1,64 @@
+---
+id: p2-05-feature-04-validator.m1-mcq-one-correct-answer
+title: "Feature 04: how many correct options an MCQ may have"
+phase: 2
+agent: spec-writer
+status: todo
+modules: []
+depends_on: [p2-05-feature-04-validator]
+repo: knowledge-repo
+severity: Medium
+source: review of p2-05-feature-04-validator round 1, 2026-12-22 (finding 4, Medium)
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-22
+---
+
+# p2-05-feature-04-validator.m1-mcq-one-correct-answer — Feature 04: how many correct options an MCQ may have
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+One Medium finding from `p2-05-feature-04-validator`'s round 1, in `specs/features/feature-04-validator.md`.
+
+## Acceptance criteria
+
+- [ ] AC1 — (finding 4) AC10 of `feature-04-validator.md` requires every MCQ to have exactly one answer marked correct, which no source sets (R33, KICKOFF §6 "MCQs with answers", F4 "MCQ and QnA answers"). Ask the owner whether an MCQ has one correct option or may have more, record the answer, and make AC10 trace to it.
+      Concrete failure it prevents: An MCQ with two correct options, a normal format, fails the version on a rule nobody decided.
+- [ ] AC2 — Any owner answer (or delegated choice) is recorded in the feature file and listed in this card's handoff
+      log for `p2-15`; SPEC.md and TRACEABILITY.md are not edited here.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` | the file to change |
+| `projects/ebook-generator/specs/SPEC.md` F4 (and F6 for AC1 of the image card), `specs/TRACEABILITY.md` | sources |
+
+## Out of scope
+
+- Anything else in `p2-05`'s review; each finding has its own card.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-22 s-Prashants-MacBook-Pro-7e030123: filed from `p2-05-feature-04-validator` round 1.
