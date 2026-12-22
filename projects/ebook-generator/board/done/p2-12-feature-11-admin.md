@@ -3,7 +3,7 @@ id: p2-12-feature-11-admin
 title: "Feature file 11: Run the app from the admin view"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-01-spec, p2-14-spec-leftovers, p2-16-spec-leftovers-2, p2-17-spec-leftovers-3, p2-18-spec-leftovers-4, p2-19-spec-leftovers-5]
 repo: knowledge-repo
@@ -168,3 +168,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: round 2 FAIL (1 High, a rewrite's credits returned twice): split to `.f1-rewrite-credits-twice`; Medium 2 and Low 3 filed as `.m7-n4-refunded-fix` and `.m8-card-record`. Closing with the scope that passed.
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: released to done/. round 2 split into 1 fix card(s)
