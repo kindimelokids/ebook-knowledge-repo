@@ -23,7 +23,7 @@ Pages were counted from the PDF files and every page of every PDF was looked at 
 ([print-interior-1](contact-sheets/print-interior-1.png), [print-interior-5](contact-sheets/print-interior-5.png)) and the wrap cover
 ([wrap-cover](contact-sheets/wrap-cover.png)). Pages 2 to 24 of the print interior are pixel-identical to the screen PDF's (page images compared one by one), so the sheets of the screen PDF show them too.
 Type, spacing, running heads and margins hold on every page, not only the first (table below). A script measured every page in Chrome: no
-page body overflows (content height minus box height is 0 on all 25 pages).
+page body overflows (content height minus box height is 0 on all 25 pages). The chapter-band title starts 1.833 in from the page edge on p5, p11 and p17 in both the screen PDF and the print interior (numeral column 0.700 in on each), and each title is 2 lines.
 
 ## Files
 
@@ -32,13 +32,13 @@ page body overflows (content height minus box height is 0 on all 25 pages).
 | [INDEX.md](INDEX.md) | this file | 86 |
 | [tokens.md](tokens.md) | the named values: fonts, colours, type, spacing, margins, frames | 143 |
 | [style-spec.md](style-spec.md) | the style rules, page order, fit rules | 111 |
-| [sample-screen.html](sample-screen.html) | source of the screen PDF (inline CSS and SVG, no external file) | not counted |
-| [sample-print-interior.html](sample-print-interior.html) | source of the print interior | not counted |
-| [sample-wrap-cover.html](sample-wrap-cover.html) | source of the wrap cover | not counted |
-| [sample-screen.pdf](sample-screen.pdf) | rendered evidence, 25 pages | not counted |
-| [sample-print-interior.pdf](sample-print-interior.pdf) | rendered evidence, 25 pages | not counted |
-| [sample-wrap-cover.pdf](sample-wrap-cover.pdf) | rendered evidence, 1 page | not counted |
-| [contact-sheets/](contact-sheets/) | folder: page images of the PDFs (8 PNG files) | not counted |
+| [sample-screen.html](sample-screen.html) | source of the screen PDF (inline CSS and SVG, no external file) |  |
+| [sample-print-interior.html](sample-print-interior.html) | source of the print interior |  |
+| [sample-wrap-cover.html](sample-wrap-cover.html) | source of the wrap cover |  |
+| [sample-screen.pdf](sample-screen.pdf) | rendered evidence, 25 pages |  |
+| [sample-print-interior.pdf](sample-print-interior.pdf) | rendered evidence, 25 pages |  |
+| [sample-wrap-cover.pdf](sample-wrap-cover.pdf) | rendered evidence, 1 page |  |
+| [contact-sheets/](contact-sheets/) | folder: page images of the PDFs (8 PNG files) |  |
 
 ## Page-by-page check
 

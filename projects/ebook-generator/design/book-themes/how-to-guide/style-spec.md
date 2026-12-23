@@ -53,7 +53,7 @@ Order and counts follow AC14, AC18, AC19. Page counts: 4 front pages + 18 chapte
 
 ## Chapter pages
 
-- **Chapter band:** a teal rounded bar holding the chapter number (44 pt, tint) and the title (26 pt, white), at most two lines. It replaces a separate opener page.
+- **Chapter band:** a teal rounded bar holding the chapter number (44 pt, tint) and the title (26 pt, white), at most two lines. The numeral column is exactly `--opener-num-w` (0.7 in) wide and never shrinks, so the title starts 1.833 in from the page edge on every chapter's first page (measured on p5, p11, p17). It replaces a separate opener page.
 - **Part headings** (13 pt heavy capitals, a 2 pt orange rule above): What you will achieve (in a teal tint box), What you need (orange-dot list), Steps, Common mistakes
   (orange-tint box with a 4 pt orange left bar), How to check it worked (a 2 pt teal outline box). Each heading text is the template's.
 - **Step:** an orange-ringed number circle, a bold title, text, and, when the step has an image, a frame (1.5 × 1.125 in) with its caption to the right in 8.5 pt italic.
@@ -88,7 +88,7 @@ These are what the sample proves fit; the generator has to keep content inside t
 
 | Place | Fits in the sample |
 |---|---|
-| Chapter band title | 2 lines at 26 pt, up to about 32 characters |
+| Chapter band title | 2 lines at 26 pt in a 3.4 in column (band 4.27 in less the 0.7 in numeral column and its gap), up to about 31 characters: "Find the Hole and Mend the Tube" fits in 2 lines, the earlier 32-character title did not and wrapped to 3 |
 | Achieve box | about 30 words |
 | Need list | 4 items, each 1 line of about 30 characters |
 | Step | title of 1 line, text of 2 to 3 lines (about 35 words), 2 steps with images per page |

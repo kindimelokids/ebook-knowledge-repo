@@ -1,0 +1,64 @@
+---
+id: p3-10-theme-how-to-guide.m1-round-1-mediums
+title: "How-to theme: round-1 Medium and Low findings"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/book-themes/how-to-guide]
+depends_on: [p3-10-theme-how-to-guide]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-10-theme-how-to-guide.m1-round-1-mediums — How-to theme: round-1 Medium and Low findings
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings that are not fixed inside the review loop: the answer-key running head against the written rule; the wrap's front safe area measured from the bleed edge, with an unbalanced subtitle; the print-only barcode block on the screen back cover; an unused token and a raw line-height; the extras label; Charter Italic missing from the font list; mixed apostrophes. They are quoted verbatim on `board/done/p3-10-theme-how-to-guide.md`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Each Medium and Low finding of the card's reviews is closed in the theme's files, re-rendered where it shows in a PDF, and checked on the rendered page.
+- [ ] AC2 — The theme's INDEX, style spec and tokens agree with the committed PDFs; line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-10-theme-how-to-guide.md` | the findings, verbatim |
+| `projects/ebook-generator/design/book-themes/how-to-guide/` | the theme |
+
+## Out of scope
+
+- Changing the theme's look beyond what the findings name.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-10-theme-how-to-guide` round 1 (its Medium and Low findings).
