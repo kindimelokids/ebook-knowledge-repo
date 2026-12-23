@@ -4,7 +4,7 @@ title: "List every screen, user action and state the app needs"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/screens.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T15:43:00+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-01-screen-inventory — List every screen, user action and state the app needs
@@ -81,3 +83,4 @@ Before any direction is drawn, one list says which screens the app has, which us
     - Phone-only receipts go by SMS, under SPEC's rule that a phone-only account gets by SMS what others get by email.
     - Email and SMS wording is a message catalogue inside A18.
   - `tokens.md` joins INDEX when a direction card writes it.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). inventory written; round 1 next
