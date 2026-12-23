@@ -31,8 +31,8 @@ Round 1 of `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason` found a Low: 
 
 ## Acceptance criteria
 
-- [ ] AC1 — A06 Empty's reason says only what f01 AC19 says.
-- [ ] AC2 — Line counts exact.
+- [x] AC1 — A06 Empty's reason says only what f01 AC19 says.
+- [x] AC2 — Line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ Round 1 of `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason` found a Low: 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (the added rule).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ Round 1 of `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason` found a Low: 
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A06 Empty's reason drops '(0 when none)' and reads as f01 AC19; 205 lines unchanged.

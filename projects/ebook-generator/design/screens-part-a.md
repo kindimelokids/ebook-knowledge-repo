@@ -71,7 +71,7 @@ Carries: F1.22, F1.23, F12.03. App language, sign out, entry to deleting the acc
 
 ## A06 Delete account
 Carries: F1.24–F1.28. Re-sign-in, the deletion screen, the waiting state, cancel deletion, the final message.
-- Empty: not applicable: the screen always lists what is given up, the user's unspent credits, including what remains of this month's plan allowance (0 when none), and any active plan (f01 AC19).
+- Empty: not applicable: the screen always lists what is given up, the user's unspent credits, including what remains of this month's plan allowance, and any active plan (f01 AC19).
 - Loading: confirming; deletion running once nothing is running (f01 AC23).
 - In progress: waiting for running work: read-only, running work watchable, files downloadable, "cancel deletion"; ordering, packs, plan, fixes, rewrites and checks refused with a pointer to cancelling (AC24, AC25).
 - Recoverable error: last sign-in over 10 minutes ago: sign in again first (AC18); user leaves without confirming: nothing changes (AC20); an action refused while waiting (AC25).
