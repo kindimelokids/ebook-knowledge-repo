@@ -100,7 +100,17 @@ Medium and Low findings 3, 5 and 7 to 13 are cards `p2-20-spec-reconcile.m1` to 
 `p2-06…m1-picture-extras-per-book` and finding 6 with `p2-12…m4-admin-fix-after-7-days`, both noted there and both
 left open.
 
-- Round 2: pending
+- Round 2: PASS (0 Critical, 0 High, 3 Medium), reviewer-spec, 2026-12-23, pinned ea78130
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | SPEC.md:56; ANSWERS 04 Q2, 05 Q10, 11 #2, #5 | the restored "answer holds" rule lost "except the conflicts in SIGN-OFF.md §2"; overruled answers still read "owner", so read literally X9 is reversed |
+  | 2 | Medium | SPEC.md:53-57; N1, N2, N4 | the rule covers only flows, but NFR and constraint "Changed by" lines went too; N1 lacks the nine languages (12 #10), N2 and N4 lack paid swaps (06 O11, 07 Q5) and remade files (08 Q13) |
+  | 3 | Medium | SPEC.md N4; feature-10 AC32 | a failed fix or order of the admin's own free book (11 #7) has nothing to return and fits neither exception |
+  Settled cards: m6-disclaimer-wording-version SETTLED; f1…m1-feature-12-print-covers SETTLED; m7-n4-refunded-fix SETTLED; p2-15.m4 SETTLED (moot).
+  Round-1 findings 1 and 2 fixed; AC1-3 and AC5 met; AC4 is the post-pass step.
+  ```
 
 ## Handoff log
 
