@@ -81,6 +81,14 @@ Direction 1, "Calm studio", is one of three different ideas for the app's look, 
   | 6 | Low | a03-sign-in.html s6 | Success says Hindi but the frame is English |
   132 Part A ids ticked and present; tokens clean; Urdu and Hindi render correctly; genuinely different from directions 2 and 3.
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | a06 s7 rows now follow f01 AC19/AC22/AC22a: "24 credits, including 8 left of this month's plan allowance", matching the top bar; plan and mandates cancelled, fee not refunded; running work: deletion waits, returned credits given up, a per-book refund still made; no delivered book refunded, only legally required payment records kept; the announced debit is not taken, and if taken is refunded in full at once; both debit and pending payment give the bank time (f03 AC15's provider and bank times, written as "the payment provider": author's reading of AC22's "as in F3"); s8 SMS repeats it; s1's n/a reason corrected; rows stack label over value |
+
+Medium and Low findings: card `p3-02-direction-1-user-screens.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -92,3 +100,4 @@ Direction 1, "Calm studio", is one of three different ideas for the app's look, 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; Hindi and Urdu A07, Urdu A11, A09, A12. Desktop width only. Wordmark 'Folio', prices and credit costs are sample data (author's).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing finding 1
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed finding 1; findings 2-6 filed as `.m1-round-1-mediums`.

@@ -1,0 +1,66 @@
+---
+id: p3-02-direction-1-user-screens.m1-round-1-mediums
+title: "Direction 1: round-1 Medium and Low findings"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/app/direction-1]
+depends_on: [p3-02-direction-1-user-screens]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-02-direction-1-user-screens.m1-round-1-mediums — Direction 1: round-1 Medium and Low findings
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/done/p3-02-direction-1-user-screens.md`): library cards with no link to A12; the admin's own rewrite and check drawn with a credit cost; A18 notices missing bank time and f01 AC28's statements; the restyled-upload confirm step; A03's Hindi state drawn in English. Also from fixing finding 1: A10's fatal-error refund wording ("your bank may take a few days") against f03 AC15's provider and bank times.
+
+## Acceptance criteria
+
+- [ ] AC1 — Findings 2 to 6 of round 1 are each closed on the screen they name, checked against the cited criterion.
+- [ ] AC2 — A10's refund wording gives f03 AC15's times, as A06 now does.
+- [ ] AC3 — Tokens clean; INDEX line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-02-direction-1-user-screens.md` | the findings |
+| `projects/ebook-generator/design/app/direction-1/` | the direction |
+| `projects/ebook-generator/design/screens-part-a.md` | the states |
+
+## Out of scope
+
+- New screens; Part B → `p3-05`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-02-direction-1-user-screens` round 1 (findings 2 to 6).

@@ -60,7 +60,14 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 1 Low), reviewer-design, 2026-12-23, pinned ce4b059
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | screens-part-a.md:169 | A15 Success omits f07 AC25a's second half: once confirmed, every AI image and restyled upload is remade with the tier's current model |
+  AC1-AC3 met; 184 actions, 228 states (68 not applicable); line counts exact. The reviewer finds the author's reading of f02 AC29 for a failed order consistent with the spec.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +76,4 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A10 Fatal error now shows the order record beside what was returned (f02 AC29, f03 AC14-AC17); A15 Success says where the retired-model notice with its free cancel appears (f06 AC36, f07 AC25a). 184 actions, 228 states unchanged. Placement in A15 Success and repeating the A10 record are the author's choices.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; finding 1 filed as `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason`.
