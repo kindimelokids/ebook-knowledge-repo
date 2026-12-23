@@ -4,7 +4,7 @@ title: "The module map: every feature's modules, their boundaries, and the core-
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T22:30:33+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map — The module map: every feature's modules, their boundaries, and the core-first slice
@@ -72,3 +74,4 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9 (architect): wrote `architecture/module-map.md` (27 modules, ranks 0-10, every call points down; F1-F12 mapped; core-first slice; 10 ports) and `architecture/INDEX.md`. Gaps for the orchestrator: no card decides the render engine, the text or image AI provider, file storage, the database, sign-in, or email and SMS; each needs an ADR card before Phase 6. `p4-02`, `p4-11`, `p4-12` write into `architecture/` without `architecture/INDEX.md` in `modules`. `p4-02` should take the back-cover cap's value from `layout` (module map A5). Pre-flight not yet ticked on the card (board edits other than this log are not this session's).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4: the orchestrator filed p4-13..p4-18 for the ports no card decided and named them in §Ports; project INDEX row 7 updated by the orchestrator.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
