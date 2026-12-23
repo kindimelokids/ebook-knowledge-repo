@@ -63,7 +63,18 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 0 Medium, 4 Low), reviewer-design, 2026-12-23, pinned 665f961
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | b17-admin-costs.html:147 #s-empty vs screens-part-b.md:182 | the chooser fix replaced B17's Empty state; "a book with no costs yet shows none and a total of 0" is no longer drawn |
+  | 2 | Low | b13-admin-settings.html:149 #s-success | CSS pruning dropped `.chip`; "Retired: books keep it" renders as plain text |
+  | 3 | Low | a01..a18 (e.g. a01:129-130); INDEX.md:268 | unused rules remain (.actline, .card.soft, textarea.in, .notice.err p, .chip.warn); INDEX claims only used CSS |
+  | 4 | Low | b12 #s-progress, #s-phone vs #s-success | Standard 101-150 price in force since 20 Dec vs 23 Dec |
+  | 5 | Low | b08 #s-progress form 2, #s-recov | Hindi book fix asked on v1 but made on v2; #s-recov window note names the wrong book's window |
+  All in-scope findings closed on the render; Part A pixel-identical after pruning; 184/184; 161/67; tokens clean; drift none; check_sample 68/68.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
