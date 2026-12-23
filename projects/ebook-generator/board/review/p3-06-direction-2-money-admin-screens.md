@@ -67,7 +67,24 @@ Direction 2, "Friendly workshop", gets its Part B screens of `design/screens.md`
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (2 High, 7 Medium, 2 Low), reviewer-design, 2026-12-23, pinned 8c3db75
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | b09-fix-progress-and-result.html #s-fatal | a failed book-window fix says a covered rewrite's credits are returned too, against f10 AC23/O8 (book's price only), A4/AC8 and f11 AC33; the panel also contradicts itself |
+  | 2 | High | b15-admin-book.html #s-success, #s-progress, #s-o4 | F11.12 half drawn: return a rewrite's credits only, no check listed or returnable (f11 AC22, AC25, AC34), though B17 shows a paid check on the same book |
+  | 3 | Medium | b05; b08; b15 | one book with three incompatible histories (payment method, delivery and 7-day dates, rewrite before delivery) |
+  | 4 | Medium | b06; b07; b16 | receipt dates carry the viewing date; allowance added a week after payment (f09 AC6, AC10) |
+  | 5 | Medium | b04 #s-success | subscribed before the price change in a frame that reads as after it (f09 AC19, f11 AC9) |
+  | 6 | Medium | b15 #s-progress | "Start the fix" disabled while a rewrite runs; f11 AC34 refuses only refunds and returns, AC26 allows a fix at any time |
+  | 7 | Medium | b17; b20 | no way to choose the book whose costs to see, or the wording to edit (f11 AC16, AC28) |
+  | 8 | Medium | b07 #s-urdu | mirrored balance card pairs the wrong numbers with their labels |
+  | 9 | Medium | b20 #s-urdu | admin chrome in English in an Urdu app view (f12 AC5) |
+  | 10 | Low | b17; b11; b12 | small sample contradictions |
+  | 11 | Low | b14 | Hindi and Tamil titles in Latin script (f12 AC7) |
+  184 actions present; tokens clean; digits 0-9; line counts exact; a different idea from directions 1 and 3.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
