@@ -86,7 +86,17 @@ Fixes before round 2:
 | 3 | High: the follow-up sequencing shown as an author's choice | Stated as the owner's decision of 2026-12-23 (HANDOFF speed-ups (b)) |
 | sweep | same class | open item 1 now states the owner's native-reader decision; d3's subscriber count no longer depends on a figure its INDEX and sheet disagree on |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 2 High, 1 Medium, 1 Low), reviewer-design, 2026-12-24, pinned dfd71e8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | compare.md:98 | Hindi row omits d1's "typed in Hindi" A16 (#s4, #s7, F12.06); d2 and d3 list theirs |
+  | 2 | High | compare.md:111, :152, :160 | d1's follow-up state stale: p3-05.m3 is done (PASS, 8 M, 5 L) and filed p3-05.m4 (13 findings, todo); packet says m3 in review, third pass, m4 missing |
+  | 3 | Medium | compare.md:164 | native-reader item says only d3 has designer-written other-script text; d1 B20 has Tamil, d2 B20 has Marathi, Bengali, Tamil, Telugu |
+  | 4 | Low | compare.md:81 | Urdu caption says the English topic stays LTR; d3's Urdu A07 topic is Urdu |
+  Round-1 Highs 1 and 3 closed; 2 partly. Renders match; INDEX exact; drift none; no recommendation.
+  ```
 
 ## Handoff log
 
