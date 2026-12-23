@@ -81,7 +81,8 @@ Ids run F`flow`.`n`. A row marked (absence) is a control the spec says must not 
 | F2.25 | Payment failed: back to the order, fields kept | f02 AC28 | A08 |
 | F2.27 | Attach an upload to a chapter or the cover from the preview's contents | f06 AC15 | A07 |
 | F2.28 | Order a listed free preview | f08 AC5 | A11 |
-| F2.29 | See an accepted order's record: topic, type, language, tier, pages, extras, level, sensitive tick, preview kept, price paid | f02 AC29 | A10 |
+| F2.29 | While the book is being made, see the accepted order's record: topic, type, language, tier, pages, extras, level, sensitive tick, preview kept, price paid | f02 AC29 | A10 |
+| F2.29a | After delivery or a refund, see the same record on the book (every status of the book has it: A10 while made, A12 after) | f02 AC29 | A12 |
 
 ### F3 to F6 — Progress, validator, templates, images (SPEC F3–F6)
 

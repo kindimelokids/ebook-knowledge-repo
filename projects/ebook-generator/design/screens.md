@@ -78,7 +78,7 @@
 
 ## Actions
 
-The 183 user actions, F1.01 to F12.08, each with its source and its one screen, are in
+The 184 user actions, F1.01 to F12.08, each with its source and its one screen, are in
 [screens-actions.md](screens-actions.md) (split from this file to keep it within 300 lines). Five are absences.
 
 ## Not screens

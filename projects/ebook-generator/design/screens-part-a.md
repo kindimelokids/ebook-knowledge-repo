@@ -110,10 +110,10 @@ Carries: F2.18–F2.20. The contents page and chapter 1 with its extras and imag
 - Urdu / phone-only: an Urdu book shows mirrored pages, opening from the right, whatever the app language (f12 AC17); the app language mirrors the surrounding screen only.
 
 ## A10 Order progress
-Carries: F2.29, F3.01, F3.02, F3.04–F3.09. The accepted order's record, stages, counts, attempt number, delay, final failure.
-- Empty: not applicable: reached only from an accepted order (f03 States table); the order's record is shown on this screen: topic, type, language, tier, pages, extras, reader level, the sensitive tick or confirmation, whether previewed and kept, price paid in credits or money (f02 AC29).
+Carries: F2.29 (while made), F3.01, F3.02, F3.04–F3.09. The accepted order's record, stages, counts, attempt number, delay, final failure.
+- Empty: not applicable: reached only from an accepted order (f03 States table).
 - Loading: all stages "to come" at the start (f03 AC1).
-- In progress: stages done, in progress or to come: contents, chapters "k of n", images "k of m" (none if m = 0), checking, making files, ready; updates within 10 seconds without reload; "attempt k of 4" after a failure; no cancel or change control (AC1, AC2, AC4, AC11); after a preview the first two show done (AC5).
+- In progress: the order's record while the book is made: topic, type, language, tier, pages, extras, reader level, the sensitive tick or confirmation, whether previewed and kept, price paid in credits or money (f02 AC29), with the stages, done, in progress or to come: contents, chapters "k of n", images "k of m" (none if m = 0), checking, making files, ready; updates within 10 seconds without reload; "attempt k of 4" after a failure; no cancel or change control (AC1, AC2, AC4, AC11); after a preview the first two show done (AC5).
 - Recoverable error: not applicable as an error: another attempt starts by itself; at 30 minutes "delayed, will arrive or be refunded within 24 hours" (AC12).
 - Fatal error: ended: "could not be made", credits returned, or full refund issued with the bank's time; no further stage or attempt shown (AC14–AC17).
 - Success: every stage done and "ready", the validator pass shown, a link to the book (AC6, AC7).
@@ -130,13 +130,13 @@ Carries: F1.11, F1.18, F2.28, F3.03, F8.01–F8.04, F8.11, F12.05. Books with ve
 - Urdu / phone-only: each title shows in its own script and direction in any app language (f12 AC7); Urdu mirrors the list; phone-only: unchanged.
 
 ## A12 Book page
-Carries: F4.01, F7.01, F8.05–F8.10, F12.04, F12.07. Versions, validator result, downloads, printer choice, delete whole book, file remade.
+Carries: F2.29a, F4.01, F7.01, F8.05–F8.10, F12.04, F12.07. Versions, validator result, downloads, printer choice, delete whole book, file remade.
 - Empty: not applicable: a book has at least one version (f08 AC1).
 - Loading: a download link being made; a file made again from stored content (f08 AC22).
 - In progress: fix, rewrite or check running on the book: delete refused until it ends (AC26); a missing file "being made again", ready within 5 minutes with an in-app notice (AC22).
 - Recoverable error: wrap cover with no printer chosen: asked to choose KDP or IngramSpark (AC20); delete refused while an order is made or an action runs (AC26, AC27).
 - Fatal error: a file still not made 30 minutes after the request: "not available yet", and the admin view lists it (B18); a later request tries again (f08 States table, AC23); the book itself stays downloadable (AC6).
-- Success: the file of the chosen version and format downloads, even with no credits or a paused plan (AC7, AC8); the validator pass and any added disclaimer page explained (f04 AC24, AC28); delete confirmed: "cannot be undone, nothing returned, any 7-day fix ends" (AC24); no per-version delete (AC25).
+- Success: the order's record, kept for a delivered or a refunded book: topic, type, language, tier, pages, extras, reader level, the sensitive tick or confirmation, whether previewed and kept, price paid in credits or money (f02 AC29; a refunded book is still reached here, f08 AC6); the file of the chosen version and format downloads, even with no credits or a paused plan (AC7, AC8); the validator pass and any added disclaimer page explained (f04 AC24, AC28); delete confirmed: "cannot be undone, nothing returned, any 7-day fix ends" (AC24); no per-version delete (AC25).
 - Urdu / phone-only: an Urdu book's files open mirrored; the screen follows the app language; phone-only: the "ready again" notice is in-app only (f08 AC22).
 
 ## A13 Link or access refused
@@ -202,4 +202,4 @@ Carries: F1.29, F2.11, F3.10–F3.13, F7.28, F9.11, F9.15, F9.18, F10.09, F10.10
 Catalogue (each also an email, or an SMS): book ready, with notes of a changed chapter 1, added disclaimer, uploads moved or unrestyled (f03 AC8, AC10; f04 AC24; f06 AC16, AC17, AC22);
 delayed (f03 AC12; f10 AC19); order or fix refunded, credits returned, with the bank's time (f03 AC14, AC15; f10 AC20); preview ready; receipt (f09 AC6);
 renewal notice 24 hours before, with how to cancel (f09 AC14); plan paused (AC23); extra payment refunded or took nothing (AC20, AC22); plan cancelled-payment refund (AC29);
-rewrite, check or paid image swap done or credits returned (f07 AC37); a fix notice or swap result saying every AI image and restyled upload was remade because the image model is retired (f10 AC13a; f06 AC36; before confirming a swap the notice is on A15); grant, return, refund, fix by the admin (f11 AC20–AC26); verification, sign-in, reset links and codes (f01); deletion done (f01 AC28).
+rewrite, check or paid image swap done or credits returned (f07 AC37); a fix notice saying every AI image and restyled upload was remade because the image model is retired (f10 AC13a; f06 AC36 says a fix tells the user in its notice; the notice before a swap is confirmed is on A15, and no notice after a swap is listed); grant, return, refund, fix by the admin (f11 AC20–AC26); verification, sign-in, reset links and codes (f01); deletion done (f01 AC28).

@@ -31,9 +31,9 @@ The review of `p3-01-screen-inventory.m1-round-1-gaps` passed with one Medium an
 
 ## Acceptance criteria
 
-- [ ] AC1 — The accepted order's record (f02 AC29) sits in an applicable state of a screen the user reaches for a book in every status: being made, delivered and refunded (A10 and A12, or the screens the author judges right), with its source.
-- [ ] AC2 — A18's post-swap "all images remade" notice is removed, or marked as the list author's choice and not cited to f06 AC36.
-- [ ] AC3 — Counts and line counts in design/INDEX.md exact; every file within 300 lines.
+- [x] AC1 — The accepted order's record (f02 AC29) sits in an applicable state of a screen the user reaches for a book in every status: being made, delivered and refunded (A10 and A12, or the screens the author judges right), with its source.
+- [x] AC2 — A18's post-swap "all images remade" notice is removed, or marked as the list author's choice and not cited to f06 AC36.
+- [x] AC3 — Counts and line counts in design/INDEX.md exact; every file within 300 lines.
 
 ## Files to load
 
@@ -50,7 +50,7 @@ The review of `p3-01-screen-inventory.m1-round-1-gaps` passed with one Medium an
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 3 items fixed (action count in two files, a line count, the INDEX header).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ The review of `p3-01-screen-inventory.m1-round-1-gaps` passed with one Medium an
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m1-round-1-gaps` round 1 (findings 1 and 2).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. F2.29 split: F2.29 on A10 (In progress) and new F2.29a on A12 (Success) for a delivered or refunded book, both f02 AC29; A18's post-swap notice replaced by the fix notice (f10 AC13a). 184 actions, 228 states. The split and the 'a' suffix are the author's choices.

@@ -1,7 +1,7 @@
 # design/ — INDEX
 
 > What Phase 3 produces for the AI ebook generator: the screen list, the three app directions, and the book themes.
-> Last updated: 2026-12-23 by `p3-01-screen-inventory.m1-round-1-gaps` (this file and the four screens files only).
+> Last updated: 2026-12-23 by `p3-01-screen-inventory.m2-order-record-and-swap-notice` (this file and the four screens files only).
 
 ## INDEX
 1. [What is here](#what-is-here) — every file and folder beside this one, with line counts
@@ -16,7 +16,7 @@
 |---|---|---|---|
 | [INDEX.md](INDEX.md) | file | 62 | this index |
 | [screens.md](screens.md) | file | 89 | cross-cutting rules (six states, Urdu, phone-only, roles), the register of 38 screens, and what is not a screen |
-| [screens-actions.md](screens-actions.md) | file | 234 | the checklist of 183 user actions, each with its source and its one screen |
+| [screens-actions.md](screens-actions.md) | file | 235 | the checklist of 184 user actions, each with its source and its one screen |
 | [screens-part-a.md](screens-part-a.md) | file | 205 | Part A, screens A01 to A18 (F1 to F8 and F12): six states each, plus what changes in Urdu and for a phone-only account |
 | [screens-part-b.md](screens-part-b.md) | file | 220 | Part B, screens B01 to B20 (F9 to F11): the same |
 | [app/](app/) | folder | n/a | the static HTML mockups of the app screens, one sub-folder per direction (`direction-1`, `direction-2`, `direction-3`) |
@@ -28,7 +28,7 @@ direction card, `p3-02`, and is added to this table when it exists.
 ## Screens and state coverage
 
 - 38 screens: 18 in Part A (A01 to A18), 20 in Part B (B01 to B20).
-- 183 user actions in `screens-actions.md`, F1.01 to F12.08; each has a source (flow and criterion id) and exactly one
+- 184 user actions in `screens-actions.md`, F1.01 to F12.08; each has a source (flow and criterion id) and exactly one
   screen. Five of them are absences, controls the spec says must not exist (the screen shows none).
 - 228 states (38 screens by six): 160 specified from the spec, 68 marked "not applicable" with the reason on the same line.
 - Every screen also has an Urdu and phone-only line (mirrored, right to left; SMS in place of email).
