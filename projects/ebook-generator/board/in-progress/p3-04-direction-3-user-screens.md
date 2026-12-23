@@ -31,11 +31,11 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 
 ## Acceptance criteria
 
-- [ ] AC1 — `design/app/direction-3/tokens.md` names every colour, type size, spacing step, radius and elevation; the mockups use them as CSS custom properties, and no raw colour or length appears outside the token definitions.
-- [ ] AC2 — There is one self-contained HTML file per Part A screen of `design/screens.md` in `design/app/direction-3/`, each showing every state that screen lists (a state switcher or stacked sections); no external font, script, image or CDN.
-- [ ] AC3 — Every Part A user action in `design/screens-actions.md` has a path on some screen; the direction's INDEX ticks the list, action by action.
-- [ ] AC4 — The order screen and the library screen are also shown in Urdu (right to left, mirrored, numbers and English left to right) and the order screen in Hindi, with system fonts only.
-- [ ] AC5 — `design/app/direction-3/INDEX.md` opens with a priority-sorted INDEX, states the direction's idea in two sentences, and lists every file with its line count (HTML files may exceed 300 lines; Markdown may not).
+- [x] AC1 — `design/app/direction-3/tokens.md` names every colour, type size, spacing step, radius and elevation; the mockups use them as CSS custom properties, and no raw colour or length appears outside the token definitions.
+- [x] AC2 — There is one self-contained HTML file per Part A screen of `design/screens.md` in `design/app/direction-3/`, each showing every state that screen lists (a state switcher or stacked sections); no external font, script, image or CDN.
+- [x] AC3 — Every Part A user action in `design/screens-actions.md` has a path on some screen; the direction's INDEX ticks the list, action by action.
+- [x] AC4 — The order screen and the library screen are also shown in Urdu (right to left, mirrored, numbers and English left to right) and the order screen in Hindi, with system fonts only.
+- [x] AC5 — `design/app/direction-3/INDEX.md` opens with a priority-sorted INDEX, states the direction's idea in two sentences, and lists every file with its line count (HTML files may exceed 300 lines; Markdown may not).
 
 ## Files to load
 
@@ -58,7 +58,7 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 8 items fixed (F7.11 tag on A14, Save disabled in error, title-limit hint, unsourced spine width and bank times removed, phone-only top bar, Urdu crumbs, layout glitches).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -75,3 +75,4 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: now also waits for `p3-01-screen-inventory.m1-round-1-gaps`, so the list it draws from is complete.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; light and dark variants; Urdu and Hindi A07, A08, Urdu A11. Dark contrast UNVERIFIED. Status colours only in chips and banners with a word and glyph (author's); 'Ebook maker' and prices are placeholders.
