@@ -65,7 +65,18 @@ fix: any text file the row links or names is the row's document, and its count i
 
 ## Review
 
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 4 Low), reviewer-code, 2026-12-23, pinned 1abbb24
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | cleanup.sh:180 | a link with a title, `[a](a.md "title")`, no longer counts as a document: false "names no document" drift (none on the board today) |
+  | 2 | Low | cleanup.sh:180,194 | the extension list is written twice |
+  | 3 | Low | board-scripts.sh:641,643 | two of the new checks also pass on the old code; only the row checks fail on it |
+  | 4 | Low | cleanup.sh:194 | a bare text-file name in an earlier cell now beats a .md link in a later one |
+  | 5 | Low | cleanup.sh:172 | the edited comment line is ~130 characters |
+  Full suite 522 ok, 0 FAIL; old cleanup.sh fails exactly the 4 new row checks; only design/app/direction-1..3 rows change, 76 false findings gone.
+  ```
 
 ## Handoff log
 
@@ -73,3 +84,4 @@ fix: any text file the row links or names is the row's document, and its count i
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `line_counts` takes as a row's document a link to, or a bare name of, any text file (md html css js json txt py sh swift yml yaml csv svg); an anchor ends the name. Tests 52 (7 checks) added to board-scripts.sh. Old cleanup.sh: 4 failures (52 AC1 anchor, HTML row, bare-name row, wrong HTML count), output /private/tmp/claude-501/s/379745701382/scratchpad/p0f52-old2.txt. New: 0 failures, whole suite, /private/tmp/claude-501/s/379745701382/scratchpad/p0f52-new.txt. On the real board the 76 "names no document" findings are gone; it now reads the HTML rows and finds 38 real off-by-one counts in direction-1/INDEX.md (files with no final newline), sent to `p3-05-direction-1-money-admin-screens.m3-sample-sheet`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p0f-53-index-counts-leftovers`.
