@@ -1,0 +1,64 @@
+---
+id: p3-12-indian-language-samples.m3-p5-gap
+title: "Hindi and Urdu samples: the page-5 gap as measured"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/book-themes/indian-languages]
+depends_on: [p3-12-indian-language-samples.m2-actualtext-and-page-1]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-12-indian-language-samples.m3-p5-gap — Hindi and Urdu samples: the page-5 gap as measured
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medium: the p5 smallest line gap is recorded as 0.389 in, but two independent reviewers measured 0.333 in counting every ink mark (the kasra under پ on line 1 to the dots of ت on line 2). The figure that counts diacritics is the one the clearance rule needs.
+
+## Acceptance criteria
+
+- [ ] AC1 — style-spec.md:79, tokens.md:57 and INDEX.md:63 give the p5 gap as 0.333 in, measured counting every ink mark including dots and diacritics, and name the method.
+- [ ] AC2 — Line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-12-indian-language-samples.m2-actualtext-and-page-1.md` | the finding |
+| `projects/ebook-generator/design/book-themes/indian-languages/` | the module |
+
+## Out of scope
+
+- Anything else.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples.m2-actualtext-and-page-1` round 1.

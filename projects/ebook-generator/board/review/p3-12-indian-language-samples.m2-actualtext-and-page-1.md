@@ -35,7 +35,7 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 
 - [x] AC1 — INDEX.md's known limit says what was measured and with which extractor, names the /ActualText spans, and does not say the renderer cannot produce correct text unless an ActualText-aware extractor (if one is installable without downloads, else say none was available) shows it.
 - [x] AC2 — Page 1's side under right-to-left binding agrees with its geometry in style-spec.md, tokens.md, INDEX.md and build.py's comments.
-- [x] AC3 — The p5 gap is recorded as measured.
+- [ ] AC3 — The p5 gap is recorded as measured.
 - [x] AC4 — Line counts exact.
 
 ## Files to load
@@ -60,7 +60,14 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium), reviewer-design, 2026-12-23, pinned d8492fa
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | style-spec.md:79; tokens.md:57; INDEX.md:63 | the p5 gap is still recorded as 0.389 in; counting every ink mark (8-connected, thresholds 0.6-0.98) it is 0.333 in, from the kasra under پ on line 1 (y 6.395-6.455 in) to the dots of ت on line 2 (y 6.785-6.850 in); AC3 ticked but not met |
+  (a) known limit now states only what was measured (ActualText counts confirmed); (b) page 1 left-hand in all four places. PDFs byte-identical to the round that passed; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +76,4 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Known limit rewritten: measured with PDFKit only, which ignores /ActualText; spans present (1006 Hindi, 504 Urdu) with the right clusters; no ActualText-aware extractor on this Mac (nothing downloaded); renderer not shown at fault (UNVERIFIED); font change not tried. Page 1 called left-hand everywhere. p5 gap: the author re-measured 0.389 in at 600 and 1200 dpi and could not reproduce 0.332 in; both recorded with the method.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; AC3 unticked (the p5 figure), filed as `p3-12-indian-language-samples.m3-p5-gap`.
