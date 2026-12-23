@@ -26,7 +26,7 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 |---|---|---|---|---|---|
 | [INDEX.md](INDEX.md) | 275 | this index | n/a | n/a | n/a |
 | [tokens.md](tokens.md) | 126 | the named values | n/a | n/a | n/a |
-| [sample-sheet.md](sample-sheet.md) | 176 | every sample figure of Part B, and where it appears | n/a | n/a | n/a |
+| [sample-sheet.md](sample-sheet.md) | 178 | every sample figure of Part B, and where it appears | n/a | n/a | n/a |
 | [a01-public-home.html](a01-public-home.html) | 138 | A01 Public home, refused-topics list | 3 | 3 | 7 |
 | [a02-sign-up.html](a02-sign-up.html) | 178 | A02 Sign up | 5 | 1 | 10 |
 | [a03-sign-in.html](a03-sign-in.html) | 160 | A03 Sign in | 5 | 1 | 8 |
@@ -61,7 +61,7 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 | [b14-admin-users-and-books.html](b14-admin-users-and-books.html) | 156 | B14 Admin users and books | 4 | 2 | 8 |
 | [b15-admin-book.html](b15-admin-book.html) | 165 | B15 Admin book | 5 | 1 | 12 |
 | [b16-admin-payments-and-credits.html](b16-admin-payments-and-credits.html) | 138 | B16 Admin payments and credits | 4 | 2 | 7 |
-| [b17-admin-costs.html](b17-admin-costs.html) | 149 | B17 Admin costs | 4 | 2 | 7 |
+| [b17-admin-costs.html](b17-admin-costs.html) | 149 | B17 Admin costs | 4 | 2 | 8 |
 | [b18-admin-overdue-list.html](b18-admin-overdue-list.html) | 137 | B18 Admin overdue list | 4 | 2 | 7 |
 | [b19-admin-findings-list.html](b19-admin-findings-list.html) | 132 | B19 Admin findings list | 3 | 3 | 7 |
 | [b20-admin-disclaimer-wording.html](b20-admin-disclaimer-wording.html) | 165 | B20 Admin disclaimer wording | 4 | 2 | 8 |

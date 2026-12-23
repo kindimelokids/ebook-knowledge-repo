@@ -75,6 +75,12 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
   | 5 | Low | b08 #s-progress form 2, #s-recov | Hindi book fix asked on v1 but made on v2; #s-recov window note names the wrong book's window |
   All in-scope findings closed on the render; Part A pixel-identical after pruning; 184/184; 161/67; tokens clean; drift none; check_sample 68/68.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | High: B17's listed Empty state no longer drawn | #s-empty draws a chosen book with no costs (Chess for beginners, accepted and refunded before any attempt): "No costs yet", total ₹ 0.00; the no-book view kept as an extra state #s-nobook; sample-sheet row added, check_sample.py 69/69 |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
