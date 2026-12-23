@@ -3,7 +3,7 @@ id: p0f-52-index-counts-for-html
 title: cleanup.sh checks the line count of any text file an INDEX lists, not only .md
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,9 @@ source: p3-13 pre-flight, 2026-12-23. cleanup.sh reports 76 drift findings of th
 created: 2026-12-23
 review_round: 0
 review_lines: 1
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:41:02+0530
+branch: 
 ---
 
 # p0f-52 — cleanup.sh checks the line count of any text file an INDEX lists, not only .md
@@ -67,3 +70,4 @@ fix: any text file the row links or names is the row's document, and its count i
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from the p3-13 pre-flight. Blocks p3-13 AC4.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
