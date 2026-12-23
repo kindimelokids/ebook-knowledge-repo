@@ -4,7 +4,7 @@ title: "How-to theme: the raw-value scan's stated exceptions"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/how-to-guide]
 depends_on: [p3-10-theme-how-to-guide.m1-round-1-mediums]
 repo: knowledge-repo
@@ -74,3 +74,4 @@ Round 2 of `p3-10-theme-how-to-guide.m1-round-1-mediums` found a Low: INDEX.md:6
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. INDEX.md:69 and tokens.md:143 name 100%, flex:1, 1fr and unitless 0 with reasons; no render change.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p3-10-theme-how-to-guide.m3-zero-reason`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
