@@ -27,7 +27,7 @@ created: 2026-12-23
 
 ## Goal
 
-The round-1 review of `p3-11-theme-picture-book` raised Medium and Low findings that are not fixed inside the review loop: running heads on pages 22 and 24 against the written spec; a display font embedded as Type3; live transparency beyond the recorded halo; extras at two heading levels; unequal QnA writing lines. They are quoted verbatim on `board/done/p3-11-theme-picture-book.md`.
+The round-1 review of `p3-11-theme-picture-book` (and round 2's Medium: page 9's small "?" is SVG text about 18.8 pt in colour, against the recorded black-text claim) raised Medium and Low findings that are not fixed inside the review loop: running heads on pages 22 and 24 against the written spec; a display font embedded as Type3; live transparency beyond the recorded halo; extras at two heading levels; unequal QnA writing lines. They are quoted verbatim on `board/done/p3-11-theme-picture-book.md`.
 
 ## Acceptance criteria
 
@@ -62,3 +62,4 @@ The round-1 review of `p3-11-theme-picture-book` raised Medium and Low findings 
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-11-theme-picture-book` round 1 (its Medium and Low findings).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's Medium (p9 "?" in colour) added to scope.

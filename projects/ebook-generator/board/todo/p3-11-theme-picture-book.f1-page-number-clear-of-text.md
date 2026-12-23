@@ -1,13 +1,13 @@
 ---
 id: p3-11-theme-picture-book.f1-page-number-clear-of-text
-title: Fix surviving finding — page-number-clear-of-text
+title: "Picture-book theme: page number clear of the text block and the worksheet card"
 phase: 3
 agent: ui-designer
 status: todo
 modules: [projects/ebook-generator/design/book-themes/picture-book]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p3-11-theme-picture-book
 depth: 1
 source: review of p3-11-theme-picture-book round 2, 2026-12-23
@@ -34,20 +34,21 @@ branch:
 Paste the reviewer's row and its concrete failure from `p3-11-theme-picture-book`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | sample-print-interior.html:82 and :166 (also sample-screen.html:82, :166); STYLE.md:60; INDEX.md:38, :41 | The fix for round-1 finding 2 creates a new collision. The page number moved from `bottom: var(--sp-3)` (0.24 in) to `bottom: var(--m-edge)` (0.5 in), and its 14pt box now covers 0.50 to 0.69 in from the bottom. The text block ends at `--m-bottom` 0.6 in, so on every page from 5 to 24 the page number sits 0.09 in inside the text block. On page 21 the page number now prints on the worksheet card. Measured at 300 dpi on the print interior (the screen PDF is the same): the cream card (#FFF4DC) runs to 0.56 in from the bottom trim and 0.69 in from the right trim, and the "21" glyphs sit 0.52 to 0.68 in from the bottom and 0.63 to 0.82 in from the right, on top of the card. The card also breaks the theme's own 0.6 in bottom margin. INDEX.md:38 and :41 say margins held on every page after the re-render, and page 21 contradicts that (AC4). | Every picture book with a worksheet ordered prints its "Let's talk and play" page number over the worksheet card. Any generated extras or contents page that fills the text block, which happens with realistic content (AC7 lets contents run on; page 22's Q5 options already wrap to 7.53 in), prints its page number over text. A Phase 4 build that copies these tokens reproduces this on every such page. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+render sample-print-interior.html to PDF with headless Chrome (p3brief.md's command), rasterise page 21 at 300 dpi,
+and measure the bottom of the text block and of every box (the worksheet card) against the top of the page-number glyphs
 ```
 
-Observed 2026-12-23: <what happens>
+Observed 2026-12-23: "21" sits 0.52 to 0.68 in from the bottom trim, on top of the worksheet card, which runs to 0.56 in; on pages 5 to 24 the page-number box overlaps the text block (ends 0.6 in) by 0.09 in.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing a page number whose ink is at least 0.5 in from the trim and wholly outside the text block and every box, on every page 5 to 24 of both PDFs, with the text block's bottom margin and the page-number band stated as tokens that add up (no overlap by construction).
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +60,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/design/book-themes/picture-book/` (sample-print-interior.html, sample-screen.html, STYLE.md, tokens.md, INDEX.md) | the defect |
+| `projects/ebook-generator/specs/features/feature-08-library.md` | AC18, the 0.5 in margin |
 | `projects/ebook-generator/board/done/p3-11-theme-picture-book.md` | the parent's round-2 verdict |
 
 ## Out of scope
