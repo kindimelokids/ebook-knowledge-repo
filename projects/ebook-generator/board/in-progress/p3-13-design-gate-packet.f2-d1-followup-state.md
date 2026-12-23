@@ -46,11 +46,11 @@ Observed 2026-12-24: compare.md shows p3-05.m3 in review and no p3-05.m4
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing every p3 card named in compare.md in the column the board has it, with each direction's open follow-up cards and their finding counts listed the same way.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -68,7 +68,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on 2026-12-23, 0 items fixed (none).
 
 ## Review
 
@@ -80,3 +80,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-13-design-gate-packet round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Class (AC2): every p3 card compare.md names was looked up in todo/in-progress/review/done on 2026-12-24 and matched, and each direction's open follow-ups listed with counts from the card; the B12 phone row's card status also corrected. Regression check (AC3): grep -c 'm4-sample-coverage' design/compare.md gives 0 on 8968656 and >0 now.
