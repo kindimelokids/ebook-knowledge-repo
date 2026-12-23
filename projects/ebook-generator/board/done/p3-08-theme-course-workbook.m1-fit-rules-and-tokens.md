@@ -4,7 +4,7 @@ title: "Course theme: fit rules as flow, not a content cap; the last raw values 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/course-workbook]
 depends_on: [p3-08-theme-course-workbook]
 repo: knowledge-repo
@@ -78,3 +78,4 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Fit rules now flow (no worksheet cap); raw values tokenised (--lh-solid, --fw-bold, --fw-heavy, --radius-round, guide offsets); INDEX records the committed PDF sizes. PDFs re-rendered, byte-different only in Chrome's ID and date. The 1/300 in page-size snapping is observed, tagged UNVERIFIED.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS. Finding 1 (stray theme.css-E) removed in this commit as cleanup; finding 2 filed as `p3-08-theme-course-workbook.m2-qna-keep-together`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
