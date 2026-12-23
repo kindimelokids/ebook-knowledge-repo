@@ -202,7 +202,7 @@ Each screen file has a sticky state bar: Empty, Loading, In progress, Recoverabl
 | [A14](a14-editor.html) | Editor | 6 drawn, 0 n/a with reason (none) | MCQs and checklist editor, Back-cover description editor, Urdu book in the editor |
 | [A15](a15-image-swap.html) | Image swap | 5 drawn, 1 n/a with reason (empty) | Before confirming: retired model |
 | [A16](a16-rewrite-with-ai.html) | Rewrite with AI | 6 drawn, 0 n/a with reason (none) | Instructions in Hindi |
-| [A17](a17-check-with-ai.html) | Check with AI and its report | 6 drawn, 0 n/a with reason (none) | - |
+| [A17](a17-check-with-ai.html) | Check with AI and its report | 6 drawn, 0 n/a with reason (none) | Reopened from the book page |
 | [A18](a18-notices.html) | Notices (in-app, email, SMS) | 6 drawn, 0 n/a with reason (none) | Final message, Phone-only account, Message catalogue |
 
 AC4: the order form (A07) and the order summary (A08) are drawn in Urdu (right to left, mirrored) and Hindi, the library (A11) in Urdu. Numbers, emails and file sizes stay left to right inside Urdu lines. Fonts are system fonts only.

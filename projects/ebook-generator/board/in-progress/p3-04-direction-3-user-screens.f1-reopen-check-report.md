@@ -47,11 +47,11 @@ Observed 2026-12-23: A12 has no occurrence of "report"; the only check control o
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing, on A12, a visible control on each version that has a kept report which opens that report (A17's report state) at no cost, distinct from "Check with AI".
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -70,7 +70,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: the app-screen checklist and this fix card's AC1-AC3) on 2026-12-23, 1 item fixed (A18's check-done notice had no way back to the report).
 
 ## Review
 
@@ -82,3 +82,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-04-direction-3-user-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 3's ui-designer. A12 #s-success has a free "Open check report" on v3's row and in the v3 panel, distinct from "Check with AI" (F7.25); A17 adds #s-reopened ("no credits taken"); A18's check-done notice links to the report (the AC2 sweep's one other gap). Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-04/f1check.py (FAIL on the old A12, PASS now; re-run by the orchestrator).
