@@ -35,6 +35,7 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 - [ ] AC3 — Round 2's findings 3-5 are closed too (quoted on the done card, Round 2): B15 returns and refund not blocked by an unrelated rewrite (f11 AC34); B12's phone view shows pack and dollar fields whole; B15's 7-day window dates agree with the 168-hour rule.
 - [ ] AC4 — The fix card `.f1-rewrite-window-failure`'s findings are closed (quoted on its done card): B09 alternative C uses a book whose own window had ended when the user asked (as B08 draws it); B's caption names three alternatives; no spec ids in user-facing text.
 - [ ] AC5 — The fix card `.f2-save-packs`'s round-1 Mediums are closed (quoted on its card): B12 #s-packsaved's table shows the saved pack; #s-newpack refuses only what f11 states (a price > 0, whole credits), not a fractional rupee amount.
+- [ ] AC6 — `.f2-save-packs`'s round-2 findings are closed (quoted on its card): B14 #s-recov's refused grant keeps the note field (f11 AC20); B13 and B14 #s-recov show one input per value (the second refusal as its own frame or text); B12 #s-recov marks both refused fields.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -68,3 +69,4 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings 3-5 added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f1`'s findings added as AC4.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f2`'s round-1 Mediums added as AC5.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f2`'s round-2 findings added as AC6.

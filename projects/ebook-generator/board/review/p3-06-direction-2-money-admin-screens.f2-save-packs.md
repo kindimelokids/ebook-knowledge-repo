@@ -92,7 +92,16 @@ Fixes before round 2:
 |---|---|---|
 | 1 | High: B12 and B13 #s-recov have editable fields and no control to save again | B12 #s-recov "Save prices" (F11.03); B13 #s-recov "Save" (F11.06). Sweep of B10-B20 found three more, fixed: B12 #s-progress "Save prices", B14 #s-recov "Give credits" (F11.10), B15 #s-recov "Start the fix" (F11.14). Check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_recov.py, FAIL on the round-1 files, PASS now |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 2 Medium, 1 Low), reviewer-design (fresh), 2026-12-23, pinned dd7d5f5
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b14 #s-recov | the refused grant form has no "Note for the user" field, which #s-success has (f11 AC20) |
+  | 2 | Medium | b13 #s-recov, b14 #s-recov | two inputs ("Or try") for one value share one submit, so the frame reads as a two-field form |
+  | 3 | Low | b12 #s-recov | banner names two refused fields; only the ₹ input has the danger border |
+  Round 1's High closed: the reviewer's own sweep finds a submit in every B10-B20 state with editable fields; AC1-AC3 hold; 184/184; tokens clean; line counts exact.
+  ```
 
 ## Handoff log
 
@@ -102,3 +111,4 @@ Fixes before round 2:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `.m1-round-1-mediums` as AC6.
