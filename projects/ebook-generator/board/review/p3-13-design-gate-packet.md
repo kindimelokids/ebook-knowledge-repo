@@ -106,3 +106,17 @@ Fixes before round 2:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 3 Highs
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| d1-hindi-typed | `p3-13-design-gate-packet.f1-d1-hindi-typed` |
+| d1-followup-state | `p3-13-design-gate-packet.f2-d1-followup-state` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
