@@ -58,7 +58,14 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (1 High), reviewer-design, 2026-12-23, pinned 16913d8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | wrap-cover.html:63,162 (wrap-cover.pdf); style-spec.md:111; AC1 | the ground stops 0.21 pt short of the right edge: Chrome snaps --wrap-w (1617.28 px) to 1617 px; at 300 dpi on magenta the last column is ~12% navy and both right corners magenta. Top, bottom and left reach the edge. AC1 is ticked but false for the right side |
+  The bottom edge, the finding in scope, is closed; interior PDFs byte-identical; line counts exact. The reviewer notes the effect is Low-sized but it fails the card's only AC.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
