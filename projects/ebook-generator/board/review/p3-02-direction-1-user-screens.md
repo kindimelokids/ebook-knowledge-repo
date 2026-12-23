@@ -89,7 +89,15 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-02-direction-1-user-screens.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (1 High, 1 Medium), reviewer-design, 2026-12-23, pinned 4e9396c
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | a12-book-page.html (every state); INDEX.md:79, 141 | F2.29a has no path: A12 shows no f02 AC29 record (topic, extras, reader level, sensitive answer, preview status, price paid); the id is in no file; INDEX ticks 132 of 133 Part A actions |
+  | 2 | Medium | a10-order-progress.html s7 "Paid by card" | the banner says paid by card, the record says "Paid 14 credits" |
+  Round-1 High fixed in a06 s7 and s1; no new Critical/High from the fix. Not re-raised: a06 s8's SMS lacks the AC22/AC28 statements (same as round-1 finding 4).
+  ```
 
 ## Handoff log
 
