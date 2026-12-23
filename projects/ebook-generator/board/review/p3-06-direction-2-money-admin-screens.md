@@ -94,7 +94,18 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (2 High, 2 Medium, 1 Low), reviewer-design, 2026-12-23, pinned 09c211c
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | b09 #s-fatal, #s-fatalm | the fix removed the only rewrite-window wording: no failed rewrite-window fix is drawn (F10.07; f10 AC25-AC27; B09 Fatal "a rewrite's credits only for its own window"), and the only panels say the book's price is back |
+  | 2 | High | b12 #s-success, #s-phone | F11.04 "change packs" has no path: no control saves a changed pack, and #s-success has no "Save prices" (f11 AC8) |
+  | 3 | Medium | b15 #s-progress | every return and the refund disabled while an unrelated rewrite runs; f11 AC34 refuses only that rewrite's own credits |
+  | 4 | Medium | b12 #s-phone | pack and dollar fields overflow and clip on a phone |
+  | 5 | Low | b15 | the 5 Dec rewrite's 7-day window said open on 23 Dec |
+  Both round-1 Highs fixed on the render. 184 actions; tokens clean; digits 0-9; line counts exact.
+  ```
 
 ## Handoff log
 
