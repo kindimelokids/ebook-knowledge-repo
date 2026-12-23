@@ -3,7 +3,7 @@ id: p3-06-direction-2-money-admin-screens.f2-save-packs
 title: "Direction 2: save a changed pack and changed prices on B12 (F11.03, F11.04)"
 phase: 3
 agent: ui-designer
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ Fixes before round 2:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `.m1-round-1-mediums` as AC6.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
