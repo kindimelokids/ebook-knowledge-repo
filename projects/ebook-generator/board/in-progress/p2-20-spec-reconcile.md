@@ -3,7 +3,7 @@ id: p2-20-spec-reconcile
 title: "Bring SPEC.md and the feature files in line with the owner's sign-off decisions"
 phase: 2
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -124,3 +124,4 @@ say one thing.
     - Not closed: `p2-09…f1…m2-interior-vs-screen-pages` (SIGN-OFF does not settle it) and
       `p2-06…m3-required-images-vs-n1` (§5, Phase 4).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). edits made; round 1 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
