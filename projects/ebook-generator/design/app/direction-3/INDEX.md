@@ -11,13 +11,16 @@
 
 ## The idea
 
+The figures on every money and admin screen come from one [sample sheet](sample.md).
+
 Pro dashboard treats the app as a workspace for people who make many books: a permanent left sidebar, dense tables with status chips, 13px type and 28px controls, and a neutral grey palette whose only signal colour is one blue, with a dark variant defined in the tokens. Orders, versions, files, payments and admin lists are rows you scan and open, and the order form, price and progress screens are split panes with a live summary beside the work.
 
 ## Files
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 282 | this index |
+| [INDEX.md](INDEX.md) | file | 286 | this index |
+| [sample.md](sample.md) | file | 128 | the sample sheet: the accounts, balances, prices, books, payments, refunds and counts every money, admin and order screen is drawn from, with the table that shows each figure agrees across screens |
 | [tokens.md](tokens.md) | file | 119 | every colour (light and dark), type size, space step, radius, elevation, border and size |
 | [a01-public-home.html](a01-public-home.html) | HTML | 165 | A01 Public home, refused-topics list: 3 states drawn, 3 n/a with reason; extra views: Hindi (browser prefers Hindi) |
 | [a02-sign-up.html](a02-sign-up.html) | HTML | 165 | A02 Sign up: 5 states drawn, 1 n/a with reason |
@@ -278,5 +281,6 @@ AC4 of the Part A card: A07 (order form) and A08 (order summary) are drawn in Ur
 ## Checks run
 
 - Every action id of the list (184 in all; 133 of them on Part A screens, as the Part A card counts) is in the `acts` header of the state named above (scripted; 0 missing).
+- Sample agreement: the figures of B01 to B20 and A10 to A12 are drawn from [sample.md](sample.md); an agreement script reads the generated HTML and tests each figure (counts, balances, prices, plan terms, dates, refunds, statuses) across the screens that show it. Result is the last table of the sheet.
 - CSS and markup scanned for raw colours, lengths, durations and inline styles outside the token block (0 found); no `http`, `<script>`, `<link>`, `@import` or `url(` in any file.
 - All 38 files were rendered with headless Chrome and at least one state of each was looked at, with the Urdu views of A05, A06, A07, A08 and A11, the dark variant (A11) and the extra views of A09, A10, A12, A15 and A18. Not every state of every file was looked at; the Hindi views of A01, A07 and A08 were checked by the scans only. Part B: a sample was looked at (B01, B04, B05, B08, B12, B14, B15, B18, B20 and the A10 and A12 changes).

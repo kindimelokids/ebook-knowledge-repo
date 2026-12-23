@@ -31,9 +31,9 @@ The follow-up card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` pa
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each of the ten findings of `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it.
-- [ ] AC2 — The class is closed: one written sample sheet (accounts, books with paid dates and prices, plans, balances, payments, refunds, versions) in INDEX.md or a sheet beside it, and every money and admin screen (B01-B20, A10-A12) drawn from it; a script or table shows each figure's screens agree.
-- [ ] AC3 — Tokens clean; INDEX line counts exact; verify.py 184/184.
+- [x] AC1 — Each of the ten findings of `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it.
+- [x] AC2 — The class is closed: one written sample sheet (accounts, books with paid dates and prices, plans, balances, payments, refunds, versions) in INDEX.md or a sheet beside it, and every money and admin screen (B01-B20, A10-A12) drawn from it; a script or table shows each figure's screens agree.
+- [x] AC3 — Tokens clean; INDEX line counts exact; verify.py 184/184.
 
 ## Files to load
 
@@ -50,7 +50,7 @@ The follow-up card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` pa
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (B18 and B11 empty Overdue badge derived from the state).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ The follow-up card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` pa
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`'s round-1 PASS (6 Medium, 4 Low).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All ten findings fixed per the author; the class closed with sample.md (sample sheet, 23 movements) and an agreement script over the rendered HTML (/private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-04/agree.py, 0 of 25 figures failing). Known left: B19 empty still shows a Findings badge of 1. verify.py 184/184.
