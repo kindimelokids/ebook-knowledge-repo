@@ -4,7 +4,7 @@ title: "Screen list: a failed order's record on A10; A15's retired-model notice 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/screens-actions.md, projects/ebook-generator/design/screens-part-a.md, projects/ebook-generator/design/INDEX.md]
 depends_on: [p3-01-screen-inventory.m2-order-record-and-swap-notice]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:30:04+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-01-screen-inventory.m3-failed-order-record-and-a15-notice — Screen list: a failed order's record on A10; A15's retired-model notice in a state
@@ -66,3 +68,4 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m2-order-record-and-swap-notice` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A10 Fatal error now shows the order record beside what was returned (f02 AC29, f03 AC14-AC17); A15 Success says where the retired-model notice with its free cancel appears (f06 AC36, f07 AC25a). 184 actions, 228 states unchanged. Placement in A15 Success and repeating the A10 record are the author's choices.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
