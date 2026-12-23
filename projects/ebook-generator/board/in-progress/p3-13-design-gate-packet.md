@@ -4,13 +4,13 @@ title: "Put the three directions and four themes in front of the owner"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/compare.md, projects/ebook-generator/design/compare]
 depends_on: [p3-05-direction-1-money-admin-screens, p3-06-direction-2-money-admin-screens, p3-07-direction-3-money-admin-screens, p3-09-theme-reference-case-book, p3-10-theme-how-to-guide, p3-12-indian-language-samples]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:15:20+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -66,3 +66,4 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
