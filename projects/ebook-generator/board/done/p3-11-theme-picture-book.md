@@ -4,7 +4,7 @@ title: "The children's picture book theme, rendered as a sample book"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/picture-book]
 depends_on: []
 repo: knowledge-repo
@@ -123,3 +123,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 1 fix card(s)
