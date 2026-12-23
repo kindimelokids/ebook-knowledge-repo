@@ -33,6 +33,7 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 
 - [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
 - [ ] AC3 — Round 2's findings 3-5 are closed too (quoted on the done card, Round 2): B15 returns and refund not blocked by an unrelated rewrite (f11 AC34); B12's phone view shows pack and dollar fields whole; B15's 7-day window dates agree with the 168-hour rule.
+- [ ] AC4 — The fix card `.f1-rewrite-window-failure`'s findings are closed (quoted on its done card): B09 alternative C uses a book whose own window had ended when the user asked (as B08 draws it); B's caption names three alternatives; no spec ids in user-facing text.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -64,3 +65,4 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings 3-5 added as AC3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f1`'s findings added as AC4.

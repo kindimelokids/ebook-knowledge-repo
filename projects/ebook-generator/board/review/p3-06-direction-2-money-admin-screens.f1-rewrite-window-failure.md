@@ -77,7 +77,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending — **not** a reviewer who graded either round of `p3-06-direction-2-money-admin-screens`
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-design, 2026-12-23, pinned 85ac235
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b09 #s-fatalr | alternative C's sample book (Weekend sourdough) had its book window open at the request per B08/B09, so the sample reproduces the window confusion (f10 A4, AC23) |
+  | 2 | Low | b09 #s-fatalm | B's caption still says "one or the other, never both" |
+  | 3 | Low | b09 #s-fatalr | user-facing text cites "f10 AC25", "(f10 AC26, AC27)" |
+  AC1-AC3 met: C returns only the rewrite's credits, never the book's price (AC25-AC27); A and B unchanged; check_rw.sh FAIL on the old B09, PASS on the new; 184 actions; line counts exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -86,3 +95,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 2's ui-designer. B09 adds #s-fatalr, alternative C: a failed rewrite-window fix returns that rewrite's credits only, never the book's price (f10 AC25-AC27), tagged F10.07; A and B unchanged; captions say one of A, B or C. AC2 sweep: B09 and B15 outcomes checked, no other window confusion. Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_rw.sh (FAIL on the old B09, PASS now; re-run by the orchestrator). check2.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; findings added to `.m1-round-1-mediums` as AC4.
