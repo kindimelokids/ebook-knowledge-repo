@@ -41,11 +41,11 @@ Pro dashboard treats the app as a workspace for people who make many books: a pe
 | [b02-billing-country.html](b02-billing-country.html) | HTML | 165 | B02 Billing country: 3 states drawn, 3 n/a with reason |
 | [b03-credit-packs.html](b03-credit-packs.html) | HTML | 165 | B03 Credit packs: 5 states drawn, 1 n/a with reason |
 | [b04-monthly-plan.html](b04-monthly-plan.html) | HTML | 165 | B04 Monthly plan: 5 states drawn, 1 n/a with reason; extra views: Success: just subscribed, In progress: cancelled, still running, In progress: paused |
-| [b05-pay.html](b05-pay.html) | HTML | 165 | B05 Pay: 5 states drawn, 1 n/a with reason |
+| [b05-pay.html](b05-pay.html) | HTML | 165 | B05 Pay: 5 states drawn, 1 n/a with reason; extra views: Recoverable error: purchase already paid (case 2 of 2) |
 | [b06-receipt.html](b06-receipt.html) | HTML | 165 | B06 Receipt: 2 states drawn, 4 n/a with reason; extra views: Success: a pack receipt (phone-only account), Success: a plan month receipt |
 | [b07-billing-and-balance.html](b07-billing-and-balance.html) | HTML | 165 | B07 Billing and balance: 4 states drawn, 2 n/a with reason |
 | [b08-request-a-fix.html](b08-request-a-fix.html) | HTML | 165 | B08 Request a fix: 5 states drawn, 1 n/a with reason; extra views: In progress: what is wrong typed in Hindi |
-| [b09-fix-progress.html](b09-fix-progress.html) | HTML | 165 | B09 Fix progress and result: 4 states drawn, 2 n/a with reason; extra views: In progress: delayed at 30 minutes |
+| [b09-fix-progress.html](b09-fix-progress.html) | HTML | 165 | B09 Fix progress and result: 4 states drawn, 2 n/a with reason; extra views: Fatal error: per-book payment (alternative 2), In progress: delayed at 30 minutes |
 | [b10-admin-gate.html](b10-admin-gate.html) | HTML | 165 | B10 Admin gate: 4 states drawn, 2 n/a with reason |
 | [b11-admin-home.html](b11-admin-home.html) | HTML | 165 | B11 Admin home: 4 states drawn, 2 n/a with reason |
 | [b12-admin-prices.html](b12-admin-prices.html) | HTML | 165 | B12 Admin prices, packs and plan: 4 states drawn, 2 n/a with reason; extra views: Empty: no pack on sale |
@@ -273,7 +273,7 @@ AC4 of the Part A card: A07 (order form) and A08 (order summary) are drawn in Ur
 - The "ask for a free preview" button is on A08, as the screen list has it, not on the order form A07.
 - The default deletion view of A06, the attempt and delayed views of A10, and the retired-model notice of A15 are extra views, because the six states do not hold them.
 - Dark-theme contrast was chosen, not measured (UNVERIFIED).
-- Part B choices: the sample date is 18 Dec; the plan on offer is 120 credits for 899 rupees or 12 dollars, and the one subscriber keeps 100 credits for 799; the admin's menu keeps English labels in the mirrored Urdu view; the sample refund outcome is credits, with the money and too-old outcomes drawn as alternatives; live costs of a running attempt (B17) and counts on the admin home (B11) are the list author's choice, as the spec says.
+- Part B choices: the sample date is 18 Dec; the plan on offer is 120 credits for 899 rupees or 12 dollars, and the one subscriber keeps 100 credits for 799; the admin's menu, headings and buttons are in Urdu in the mirrored Urdu view (f12 AC5); the sample refund outcome is credits, with the money and too-old outcomes drawn as alternatives; live costs of a running attempt (B17) and counts on the admin home (B11) are the list author's choice, as the spec says.
 
 ## Checks run
 
