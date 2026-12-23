@@ -4,13 +4,13 @@ title: "The book schema: one JSON Schema for every book, its parts, versions and
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T02:25:12+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -70,3 +70,4 @@ The writer, the validator, the editor, the renderer and the library all read one
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
