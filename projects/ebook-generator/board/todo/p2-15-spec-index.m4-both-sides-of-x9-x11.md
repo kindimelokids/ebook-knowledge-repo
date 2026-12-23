@@ -62,3 +62,4 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 2 (finding 1, Medium).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: moot once the owner took the recommended option on every §2 row (2026-12-23); `p2-20` no longer depends on it. Close it with a pointer to `p2-20`.
