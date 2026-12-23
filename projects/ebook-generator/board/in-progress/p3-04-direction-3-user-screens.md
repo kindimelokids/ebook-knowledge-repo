@@ -4,7 +4,7 @@ title: "Direction 3 (Pro dashboard): tokens and the Part A screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: [p3-01-screen-inventory, p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
@@ -93,3 +93,4 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; light and dark variants; Urdu and Hindi A07, A08, Urdu A11. Dark contrast UNVERIFIED. Status colours only in chips and banners with a word and glyph (author's); 'Ebook maker' and prices are placeholders.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
