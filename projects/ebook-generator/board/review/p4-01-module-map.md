@@ -65,7 +65,18 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned c2001d8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | module-map.md:98, :53, :86 | F1 deletion only partly mapped: account-closure's calls leave out generation, validator, metering; those and orders, edits, fixes, notifications have no erase in their interfaces; rule 2 forbids cross-module SQL; feature-01 AC28/AC30 fail |
+  | 2 | Medium | module-map.md:53, :83-86 | "deletion waiting" (f01 AC25) lives in rank-9 closure_requests; orders, billing, edits, fixes must refuse work while it waits but cannot read it |
+  | 3 | Medium | module-map.md:83, :81, :69, :79 | missing downward edges: orders→images, library→notifications/jobs, accounts→jobs, validator→layout |
+  | 4 | Medium | module-map.md:36, :72, :152 | no delivery path for core sign-in messages (email link, reset, codes): accounts (rank 1) cannot call notifications (rank 2) |
+  | 5 | Low | module-map.md:37, :45, :173 | no module owns the image model per tier |
+  44 owned items unique; no upward edge; ports name real cards; core slice matches the owner; A1-A7 labelled; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
