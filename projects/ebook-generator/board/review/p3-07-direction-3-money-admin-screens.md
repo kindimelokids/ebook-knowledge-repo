@@ -93,7 +93,15 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-design, 2026-12-23, pinned e36d8e2
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | direction-3/INDEX.md:22-59 | HTML rows give line counts as "n/a" though AC4 asks for every file's count (each is 162 lines) |
+  | 2 | Low | b20 #s-progress | two cells "Editing" at once, Medical/English said saved while its editor stays open |
+  Round-1 High fixed: 27 per-cell Edit controls in Loading, In progress and Success, plus a picker; Financial/Tamil and Legal/English drawn open. 184 actions; AC3 met; tokens clean; digits 0-9.
+  ```
 
 ## Handoff log
 
@@ -105,3 +113,4 @@ Medium and Low findings: card `p3-07-direction-3-money-admin-screens.m1-round-1-
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `.m1-round-1-mediums` as AC3.
