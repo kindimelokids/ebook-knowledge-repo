@@ -31,10 +31,10 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
-- [ ] AC3 — Round 2's findings 2 to 8 are closed too (quoted on `board/done/p3-04-direction-3-user-screens.md`, Round 2): A10 fatal outcomes as alternatives with bank time; swap confirm disabled while a paid swap runs; A10 loading vs f03 AC5; A07 picker's chapters; A14 title counter and breadcrumb; A12 delete control while unavailable; A11 tile count.
-- [ ] AC4 — The fix card `.f1-reopen-check-report`'s Low is closed: A17's reopen pointer is a link to A12's v3 row or plain text, not a dead button. INDEX's "all 132 Part A actions" reads 133.
-- [ ] AC2 — Tokens clean; INDEX line counts exact.
+- [x] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [x] AC3 — Round 2's findings 2 to 8 are closed too (quoted on `board/done/p3-04-direction-3-user-screens.md`, Round 2): A10 fatal outcomes as alternatives with bank time; swap confirm disabled while a paid swap runs; A10 loading vs f03 AC5; A07 picker's chapters; A14 title counter and breadcrumb; A12 delete control while unavailable; A11 tile count.
+- [x] AC4 — The fix card `.f1-reopen-check-report`'s Low is closed: A17's reopen pointer is a link to A12's v3 row or plain text, not a dead button. INDEX's "all 132 Part A actions" reads 133.
+- [x] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
 
@@ -50,7 +50,7 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 6 items fixed (line-count method, A07 picture-book picker, A12 per-file availability, A11 Urdu tile, A14 counters, A15 disabled button).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,4 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings 2-8 added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f1`'s Low and the INDEX count added as AC4.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All round-1, round-2 and .f1 findings fixed per the author; HTML line counts now real; verify.py 184/184, 0 raw values; f1check.py PASS. Viewed A07 recoverable, A10 loading and fatal, A09 success; the rest checked by script.
