@@ -4,7 +4,7 @@ title: "Direction 3: one sample story across the money and admin screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T21:52:38+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-07-direction-3-money-admin-screens.m2-sample-agreement — Direction 3: one sample story across the money and admin screens
@@ -66,3 +68,4 @@ The follow-up card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` pa
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`'s round-1 PASS (6 Medium, 4 Low).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All ten findings fixed per the author; the class closed with sample.md (sample sheet, 23 movements) and an agreement script over the rendered HTML (/private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-04/agree.py, 0 of 25 figures failing). Known left: B19 empty still shows a Findings badge of 1. verify.py 184/184.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
