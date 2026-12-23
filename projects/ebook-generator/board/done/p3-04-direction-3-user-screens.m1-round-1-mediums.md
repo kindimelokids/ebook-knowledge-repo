@@ -4,7 +4,7 @@ title: "Direction 3: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: [p3-04-direction-3-user-screens]
 repo: knowledge-repo
@@ -80,3 +80,4 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All round-1, round-2 and .f1 findings fixed per the author; HTML line counts now real; verify.py 184/184, 0 raw values; f1check.py PASS. Viewed A07 recoverable, A10 loading and fatal, A09 success; the rest checked by script.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Medium and the noted problems added to `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` as AC4.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
