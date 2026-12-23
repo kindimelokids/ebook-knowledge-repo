@@ -4,13 +4,13 @@ title: "Screen list: the retired-model swap's outcome on A15; A06's empty-state 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/screens-part-a.md, projects/ebook-generator/design/INDEX.md]
 depends_on: [p3-01-screen-inventory.m3-failed-order-record-and-a15-notice]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:45:41+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -63,3 +63,4 @@ Two small corrections to the list: the `.m3` review's Low (A15 Success leaves ou
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m3-failed-order-record-and-a15-notice` round 1 and from `p3-02` round-1 fixing.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
