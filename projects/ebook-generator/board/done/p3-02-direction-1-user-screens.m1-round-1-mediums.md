@@ -4,7 +4,7 @@ title: "Direction 1: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-02-direction-1-user-screens]
 repo: knowledge-repo
@@ -82,3 +82,4 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: A11 book cards open A12; A16/A17 admin no-cost views (f11 AC19); A18 bank times and f01 AC28 deletion statements; A15 confirm per mode; A03 Hindi success; A10 refund wording and full record, 'Paid by card' in money; A06 s8 SMS statements; A12 checks text vs f04 AC24/25, Carries line, s7 the same order after refund. acts.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low added to `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` as AC4.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
