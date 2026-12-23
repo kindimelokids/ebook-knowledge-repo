@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>घर को सजाएँ, छोटे-छोटे क़दमों में (screen PDF, Hindi excerpt)</title><style>/* Course / workbook theme. Every value below :root is a token from tokens.md. */
+:root {
+  /* colour */
+  --c-ink: #000000;
+  --c-paper: #FFFFFF;
+  --c-accent: #0B5C63;
+  --c-accent-tint: #E2F0F0;
+  --c-key: #F4B740;
+  --c-key-tint: #FDF1D8;
+  --c-write: #EBEBEB;
+  --c-rule: #7A7A7A;
+  --c-art-teal: #5FA8A8;
+  --c-art-coral: #E07A5F;
+  --c-art-cream: #F2E9DC;
+  --c-art-navy: #3D405B;
+  --c-art-pale: #BFD8D8;
+  /* fonts (system; production choice is Phase 4's) */
+  --f-body: Charter, "Iowan Old Style", Georgia, serif;
+  --f-head: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* type scale */
+  --t-caption: 9pt;
+  --t-note: 10pt;
+  --t-body: 11pt;
+  --t-lead: 12.5pt;
+  --t-h3: 14pt;
+  --t-h2: 17pt;
+  --t-h1: 30pt;
+  --t-display: 44pt;
+  --t-numeral: 96pt;
+  --lh-body: 1.4;
+  --lh-tight: 1.2;
+  /* spacing */
+  --s1: 1.5mm;
+  --s2: 3mm;
+  --s3: 4.5mm;
+  --s4: 6mm;
+  --s5: 9mm;
+  --s6: 12mm;
+  --s7: 18mm;
+  --radius: 2mm;
+  --rule-hair: 0.25mm;
+  --rule: 0.5mm;
+  --rule-bar: 1.5mm;
+  /* page and margins (A4) */
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --m-top: 22mm;
+  --m-bottom: 24mm;
+  --m-inner: 20mm;
+  --m-outer: 15mm;
+  --head-y: 13.5mm;
+  --col-main: 118mm;
+  --col-side: 50mm;
+  --gap: 7mm;
+  /* image frames */
+  --fr-cover-w: 160mm;
+  --fr-cover-h: 120mm;
+  --fr-open-w: 175mm;
+  --fr-open-h: 105mm;
+  --fr-sec-w: 118mm;
+  --fr-sec-h: 56mm;
+  /* writing areas */
+  --w-line: 8mm;
+  /* wrap cover */
+  --bleed: 3.175mm;
+  --spine-per-page: 0.0572mm;
+  --barcode-w: 50.8mm;
+  --barcode-h: 30.5mm;
+  --barcode-inset: 6.35mm;
+}
+
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--c-paper); color: var(--c-ink); }
+body { font-family: var(--f-body); font-size: var(--t-body); line-height: var(--lh-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+svg { display: block; }
+.a1 { fill: var(--c-accent); } .a2 { fill: var(--c-art-teal); } .a3 { fill: var(--c-key); } .a4 { fill: var(--c-art-coral); }
+.a5 { fill: var(--c-art-cream); } .a6 { fill: var(--c-art-navy); } .a7 { fill: var(--c-art-pale); } .wh { fill: var(--c-paper); }
+.bgt { fill: var(--c-accent-tint); }
+.k1, .k4, .k6 { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.k1 { stroke: var(--c-accent); } .k4 { stroke: var(--c-art-coral); } .k6 { stroke: var(--c-art-navy); }
+
+/* page frame */
+.page { position: relative; width: var(--page-w); height: var(--page-h); overflow: hidden; break-after: page; page-break-after: always; padding-top: var(--m-top); padding-bottom: var(--m-bottom); }
+.page:last-child { break-after: auto; page-break-after: auto; }
+.recto { padding-left: var(--m-inner); padding-right: var(--m-outer); --cols: var(--col-main) var(--col-side); }
+.verso { padding-left: var(--m-outer); padding-right: var(--m-inner); --cols: var(--col-side) var(--col-main); }
+.head, .folio { position: absolute; font-family: var(--f-head); font-size: var(--t-caption); line-height: 1; }
+.head { top: var(--head-y); padding-bottom: var(--s1); border-bottom: var(--rule-hair) solid var(--c-ink); }
+.recto .head { left: var(--m-inner); right: var(--m-outer); text-align: right; }
+.verso .head { left: var(--m-outer); right: var(--m-inner); text-align: left; }
+.folio { bottom: var(--head-y); font-weight: 700; }
+.recto .folio { right: var(--m-outer); }
+.verso .folio { left: var(--m-outer); }
+.blank { background: var(--c-paper); }
+
+/* grid: main and side columns, mirrored on verso pages */
+.sec { display: grid; grid-template-columns: var(--cols); column-gap: var(--gap); margin-bottom: var(--s5); }
+.recto .m { grid-column: 1; } .recto .s { grid-column: 2; }
+.verso .m { grid-column: 2; } .verso .s { grid-column: 1; }
+.m, .s { grid-row: 1; }
+.wide { width: calc(var(--col-main) + var(--col-side) + var(--gap)); }
+
+/* text */
+h1, h2, h3 { font-family: var(--f-head); line-height: var(--lh-tight); }
+h1 { text-wrap: balance; font-size: var(--t-h1); color: var(--c-accent); font-weight: 800; }
+h2 { font-size: var(--t-h2); font-weight: 800; margin-bottom: var(--s3); padding-bottom: var(--s1); border-bottom: var(--rule-bar) solid var(--c-accent); }
+h3 { font-size: var(--t-h3); font-weight: 800; margin-bottom: var(--s2); }
+h3 .num { display: inline-block; min-width: var(--s6); padding: 0 var(--s1); margin-right: var(--s2); background: var(--c-accent-tint); border-bottom: var(--rule-bar) solid var(--c-accent); }
+p { margin-bottom: var(--s2); }
+.lead { font-size: var(--t-lead); line-height: var(--lh-body); }
+.note { font-family: var(--f-head); font-size: var(--t-note); line-height: var(--lh-body); }
+.cap { font-family: var(--f-head); font-size: var(--t-caption); line-height: var(--lh-tight); margin-top: var(--s1); font-style: italic; }
+.frame { overflow: hidden; border-radius: var(--radius); }
+.fr-sec { width: var(--fr-sec-w); height: var(--fr-sec-h); }
+.fr-open { width: var(--fr-open-w); height: var(--fr-open-h); }
+.fr-cover { width: var(--fr-cover-w); height: var(--fr-cover-h); }
+.frame svg { width: 100%; height: 100%; }
+figure { margin-top: var(--s2); }
+
+/* callouts */
+.callout { padding: var(--s2) var(--s3); border-left: var(--rule-bar) solid var(--c-accent); background: var(--c-accent-tint); border-radius: 0 var(--radius) var(--radius) 0; font-family: var(--f-head); font-size: var(--t-note); line-height: var(--lh-body); margin-bottom: var(--s3); }
+.callout.key { border-left-color: var(--c-key); background: var(--c-key-tint); }
+.callout .lab { display: block; font-weight: 800; margin-bottom: var(--s1); }
+.summary { padding: var(--s3) var(--s4); background: var(--c-accent-tint); border-top: var(--rule-bar) solid var(--c-accent); border-radius: 0 0 var(--radius) var(--radius); margin-bottom: var(--s5); }
+.summary .lab { font-family: var(--f-head); font-weight: 800; font-size: var(--t-h3); display: block; margin-bottom: var(--s1); }
+.summary p { margin: 0; }
+
+/* opener */
+.opener-num { font-family: var(--f-head); font-size: var(--t-numeral); line-height: 1; font-weight: 800; color: var(--c-accent); }
+.opener-kicker { font-family: var(--f-head); font-size: var(--t-h3); font-weight: 800; }
+.opener-top { display: flex; align-items: flex-end; gap: var(--s5); margin-bottom: var(--s4); }
+.opener .fr-open { margin: var(--s5) 0 var(--s5); }
+.inthis { font-family: var(--f-head); font-size: var(--t-body); line-height: var(--lh-body); list-style: none; }
+.inthis li { padding: var(--s1) 0; border-bottom: var(--rule-hair) solid var(--c-rule); }
+.inthis b { display: inline-block; min-width: var(--s6); }
+
+/* extras */
+.tips { list-style: none; counter-reset: tip; }
+.tips li { min-height: var(--s5); counter-increment: tip; position: relative; padding-left: var(--s6); margin-bottom: var(--s3); }
+.tips li::before { content: counter(tip); position: absolute; left: 0; top: 0; width: var(--s5); height: var(--s5); border-radius: 50%; background: var(--c-key); font-family: var(--f-head); font-weight: 800; text-align: center; line-height: var(--s5); }
+.field { margin-bottom: var(--s2); }
+.field label { display: block; font-family: var(--f-head); font-weight: 700; font-size: var(--t-note); margin-bottom: var(--s1); }
+.write { background: var(--c-write); border-radius: var(--radius); border-bottom: var(--rule) solid var(--c-rule); }
+.h1w { height: var(--w-line); } .h2w { height: calc(var(--w-line) * 2); } .h3w { height: calc(var(--w-line) * 3); } .h4w { height: calc(var(--w-line) * 4); }
+table { border-collapse: collapse; width: 100%; font-family: var(--f-head); font-size: var(--t-note); }
+th, td { border: var(--rule-hair) solid var(--c-ink); padding: var(--s1) var(--s2); text-align: left; }
+th { background: var(--c-accent-tint); font-weight: 800; }
+td.wr { background: var(--c-write); height: var(--s4); }
+.mcq { margin-bottom: var(--s2); break-inside: avoid; }
+.mcq .q { font-weight: 700; display: flex; gap: var(--s2); }
+.mcq .q span.n { font-family: var(--f-head); min-width: var(--s4); }
+.opts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s3); margin-left: var(--s6); font-family: var(--f-head); font-size: var(--t-note); line-height: var(--lh-tight); }
+.opts div { padding: calc(var(--s1) / 2) 0; }
+.opts b { display: inline-block; width: var(--s4); }
+.qna { margin-bottom: var(--s3); }
+.qna .q { font-weight: 700; margin-bottom: var(--s1); }
+.check { width: 100%; font-family: var(--f-head); font-size: var(--t-note); }
+.check th { text-align: center; }
+.check td.st { width: auto; }
+.check td.bx { text-align: center; width: var(--s7); }
+.box { display: inline-block; width: var(--s3); height: var(--s3); border: var(--rule) solid var(--c-ink); border-radius: var(--s1); vertical-align: middle; }
+
+/* answer key */
+.key2 { column-count: 2; column-gap: var(--s5); font-family: var(--f-head); font-size: var(--t-note); line-height: var(--lh-body); }
+.key2 .ch { break-inside: avoid; margin-bottom: var(--s4); }
+.key2 h3 { font-size: var(--t-body); border-bottom: var(--rule-hair) solid var(--c-ink); padding-bottom: var(--s1); }
+.key2 .mk { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-bottom: var(--s2); }
+.key2 .mk span { background: var(--c-accent-tint); padding: 0 var(--s2); border-radius: var(--radius); }
+.key2 p { margin-bottom: var(--s2); }
+
+/* front matter */
+.front { display: flex; flex-direction: column; }
+.cover { width: var(--page-w); height: var(--page-h); background: var(--c-accent); color: var(--c-paper); padding: var(--s7) var(--s7) var(--s7); display: flex; flex-direction: column; font-family: var(--f-head); position: relative; }
+.cover .ctitle { text-wrap: balance; font-size: var(--t-display); font-weight: 800; line-height: var(--lh-tight); margin-top: var(--s5); }
+.cover .csub { font-size: var(--t-h2); margin-top: var(--s4); line-height: var(--lh-tight); }
+.cover .fr-cover { margin: var(--s7) auto var(--s7); background: var(--c-paper); }
+.cover .cauthor { font-size: var(--t-h2); font-weight: 700; margin-top: auto; border-top: var(--rule) solid var(--c-key); padding-top: var(--s3); }
+.cover .bar { width: var(--s7); height: var(--rule-bar); background: var(--c-key); }
+.tp { padding-top: calc(var(--s7) * 3); }
+.tp .bar { width: var(--s7); height: var(--rule-bar); background: var(--c-accent); margin-bottom: var(--s5); }
+.tp h1 { text-wrap: balance; font-size: var(--t-h1); }
+.tp .sub { font-family: var(--f-head); font-size: var(--t-h2); margin-top: var(--s4); }
+.tp .au { font-family: var(--f-head); font-size: var(--t-lead); font-weight: 700; margin-top: calc(var(--s7) * 3); }
+.cr { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; font-family: var(--f-head); font-size: var(--t-note); line-height: var(--lh-body); }
+.toc h2 { margin-bottom: var(--s5); }
+.toc .row { display: flex; align-items: baseline; font-family: var(--f-head); }
+.toc .row .lbl { white-space: nowrap; }
+.toc .row .dots { flex: 1; border-bottom: var(--rule-hair) dotted var(--c-ink); margin: 0 var(--s2); }
+.toc .row.ch { font-size: var(--t-h3); font-weight: 800; margin-top: var(--s5); }
+.toc .row.se { font-size: var(--t-body); margin-left: var(--s5); margin-top: var(--s2); }
+.toc .row.ex { font-size: var(--t-body); margin-left: var(--s5); margin-top: var(--s1); }
+.toc .row.pl { font-size: var(--t-h3); font-weight: 800; margin-top: var(--s7); }
+.back { width: var(--page-w); height: var(--page-h); background: var(--c-accent); color: var(--c-paper); font-family: var(--f-head); padding: var(--s7); position: relative; display: flex; flex-direction: column; }
+.back .btitle { text-wrap: balance; font-size: var(--t-h1); font-weight: 800; line-height: var(--lh-tight); }
+.back .bar { width: var(--s7); height: var(--rule-bar); background: var(--c-key); margin: var(--s5) 0; }
+.back p { font-size: var(--t-lead); line-height: var(--lh-body); margin-bottom: var(--s4); }
+.back .bauthor { font-size: var(--t-h2); font-weight: 700; margin-top: auto; }
+
+/* wrap cover (back | spine | front) */
+.wrap { display: flex; width: calc(var(--page-w) * 2 + var(--spine) + var(--bleed) * 2); height: calc(var(--page-h) + var(--bleed) * 2); padding: var(--bleed); background: var(--c-accent); position: relative; }
+.wrap .spine { width: var(--spine); height: var(--page-h); background: var(--c-accent); }
+.wrap .back, .wrap .cover { flex: none; }
+.wrap .back .bcopy { max-width: var(--col-main); }
+.guides .gl { position: absolute; border: var(--rule-hair) dashed var(--c-key); }
+.gv { position: absolute; font-family: var(--f-head); font-size: var(--t-caption); color: var(--c-paper); }
+/* Hindi overrides of the course / workbook theme. Only the two font tokens change (script-specific, tokens.md).
+   Everything else is theme-base.css, copied unchanged. */
+:root {
+  --f-body: "Devanagari Sangam MN", "Kohinoor Devanagari", "Charter", serif;
+  --f-head: "Kohinoor Devanagari", "Devanagari Sangam MN", "Avenir Next", sans-serif;
+}
+/* Devanagari has no italic: a slanted face would be synthesised, so captions stay upright. */
+.cap { font-style: normal; }
+</style></head><body><section class="page recto" data-page="1" style="padding:0"><div class="cover"><div class="bar"></div><div class="ctitle">घर को सजाएँ, छोटे-छोटे क़दमों में</div><div class="csub">अभ्यासों के साथ एक व्यावहारिक पाठ्यक्रम</div><div class="frame fr-cover"><svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder art: a tidy house with sorted boxes"><rect x="0" y="0" width="320" height="240" rx="0" class="bgt"/><rect x="0" y="190" width="320" height="50" rx="0" class="a7"/><rect x="50" y="70" width="220" height="130" rx="4" class="wh"/><path d="M40 76 L160 14 L280 76z" class="a4"/><rect x="130" y="130" width="60" height="70" rx="3" class="a6"/><rect x="142" y="140" width="36" height="60" rx="2" class="a2"/><rect x="64" y="92" width="46" height="36" rx="3" class="a7"/><rect x="210" y="92" width="46" height="36" rx="3" class="a7"/><rect x="20" y="150" width="56" height="50" rx="4" class="a3"/><rect x="84" y="168" width="40" height="32" rx="4" class="a2"/><rect x="236" y="156" width="56" height="44" rx="4" class="a1"/><rect x="26" y="158" width="44" height="8" rx="2" class="wh"/><circle cx="40" cy="40" r="18" class="a3"/><circle cx="285" cy="40" r="10" class="a4"/></svg></div><div class="cauthor">माया फ़र्नांडिस</div></div></section><section class="page verso " data-page="2"><div class="tp"><div class="bar"></div><h1>घर को सजाएँ, छोटे-छोटे क़दमों में</h1><div class="sub">अभ्यासों के साथ एक व्यावहारिक पाठ्यक्रम</div><div class="au">माया फ़र्नांडिस</div></div></section><section class="page recto " data-page="3"><div class="cr"><p>&copy; 2026 माया फ़र्नांडिस</p><p>घर को सजाएँ, छोटे-छोटे क़दमों में</p></div></section><section class="page verso " data-page="4"><div class="toc"><h2>विषय-सूची</h2><div class="row ch"><span class="lbl">1&nbsp;&nbsp;योजना से शुरुआत करें</span><span class="dots"></span><span>5</span></div><div class="row se"><span class="lbl">1.1&nbsp;&nbsp;छोटे क़दम क्यों काम करते हैं</span><span class="dots"></span><span>6</span></div><div class="row se"><span class="lbl">1.2&nbsp;&nbsp;एक क्षेत्र चुनें</span><span class="dots"></span><span>6</span></div><div class="row se"><span class="lbl">1.3&nbsp;&nbsp;अपना सामान जुटाएँ</span><span class="dots"></span><span>7</span></div><div class="row ex"><span class="lbl">सुझाव, कार्यपत्रक, प्रश्नोत्तरी, प्रश्न, स्व-जाँच</span><span class="dots"></span><span>7</span></div><div class="row ch"><span class="lbl">2&nbsp;&nbsp;बिना तनाव के छाँटें</span><span class="dots"></span><span>10</span></div><div class="row se"><span class="lbl">2.1&nbsp;&nbsp;चार डिब्बे</span><span class="dots"></span><span>11</span></div><div class="row se"><span class="lbl">2.2&nbsp;&nbsp;यादों वाली चीज़ें</span><span class="dots"></span><span>11</span></div><div class="row se"><span class="lbl">2.3&nbsp;&nbsp;दस मिनट का नियम</span><span class="dots"></span><span>12</span></div><div class="row ex"><span class="lbl">सुझाव, कार्यपत्रक, प्रश्नोत्तरी, प्रश्न, स्व-जाँच</span><span class="dots"></span><span>12</span></div><div class="row ch"><span class="lbl">3&nbsp;&nbsp;हर चीज़ को उसका घर दें</span><span class="dots"></span><span>15</span></div><div class="row se"><span class="lbl">3.1&nbsp;&nbsp;सामान वहाँ रखें जहाँ काम आए</span><span class="dots"></span><span>16</span></div><div class="row se"><span class="lbl">3.2&nbsp;&nbsp;डिब्बे और लेबल</span><span class="dots"></span><span>16</span></div><div class="row se"><span class="lbl">3.3&nbsp;&nbsp;वापस रखना आसान बनाएँ</span><span class="dots"></span><span>17</span></div><div class="row ex"><span class="lbl">सुझाव, कार्यपत्रक, प्रश्नोत्तरी, प्रश्न, स्व-जाँच</span><span class="dots"></span><span>17</span></div><div class="row ch"><span class="lbl">4&nbsp;&nbsp;व्यवस्था बनाए रखें</span><span class="dots"></span><span>20</span></div><div class="row se"><span class="lbl">4.1&nbsp;&nbsp;रोज़ की पाँच मिनट की सफ़ाई</span><span class="dots"></span><span>21</span></div><div class="row se"><span class="lbl">4.2&nbsp;&nbsp;साप्ताहिक जाँच</span><span class="dots"></span><span>21</span></div><div class="row se"><span class="lbl">4.3&nbsp;&nbsp;जब ज़िंदगी व्यस्त हो जाए</span><span class="dots"></span><span>22</span></div><div class="row ex"><span class="lbl">सुझाव, कार्यपत्रक, प्रश्नोत्तरी, प्रश्न, स्व-जाँच</span><span class="dots"></span><span>22</span></div><div class="row pl"><span class="lbl">उत्तर-कुंजी</span><span class="dots"></span><span>25</span></div></div></section><section class="page recto " data-page="5"><div class="head">अध्याय 1: योजना से शुरुआत करें</div><div class="folio">5</div><div class="opener"><div class="opener-top"><div class="opener-num">1</div><div><div class="opener-kicker">अध्याय 1</div><h1>योजना से शुरुआत करें</h1></div></div><p class="lead">तय करें कि आप कहाँ से शुरू करेंगे, और असली शुरुआत के लिए आपको कितने कम समय की ज़रूरत है।</p><div class="frame fr-open"><svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder art: a clipboard with a checklist"><rect x="0" y="0" width="300" height="180" rx="0" class="bgt"/><rect x="90" y="14" width="120" height="152" rx="6" class="a6"/><rect x="98" y="26" width="104" height="134" rx="3" class="wh"/><rect x="128" y="8" width="44" height="20" rx="4" class="a3"/><rect x="108" y="44" width="14" height="14" rx="3" class="a2"/><rect x="130" y="48" width="62" height="6" rx="2" class="a7"/><rect x="108" y="72" width="14" height="14" rx="3" class="a2"/><rect x="130" y="76" width="62" height="6" rx="2" class="a7"/><rect x="108" y="100" width="14" height="14" rx="3" class="a2"/><rect x="130" y="104" width="62" height="6" rx="2" class="a7"/><rect x="108" y="128" width="14" height="14" rx="3" class="a2"/><rect x="130" y="132" width="62" height="6" rx="2" class="a7"/><rect x="224" y="40" width="12" height="110" rx="2" class="a3"/><path d="M224 150 l6 18 l6 -18z" class="a4"/><circle cx="60" cy="130" r="26" class="a2"/><circle cx="250" cy="150" r="18" class="a4"/></svg></div><ul class="inthis"><li><b>1.1</b>छोटे क़दम क्यों काम करते हैं</li><li><b>1.2</b>एक क्षेत्र चुनें</li><li><b>1.3</b>अपना सामान जुटाएँ</li><li><b>&#8226;</b>सुझाव, कार्यपत्रक, प्रश्नोत्तरी, प्रश्न और उत्तर, स्व-जाँच</li></ul></div></section><section class="page verso " data-page="6"><div class="head">घर को सजाएँ, छोटे-छोटे क़दमों में</div><div class="folio">6</div><div class="sec"><div class="m"><h3><span class="num">1.1</span>छोटे क़दम क्यों काम करते हैं</h3><p>बड़ी सफ़ाई के लिए एक लंबे दिन की ऊर्जा चाहिए, और ज़्यादातर हफ़्तों में ऐसा दिन नहीं होता। दस मिनट का काम सामान्य दिन में आसानी से समा जाता है, इसलिए आप उसे कल फिर कर सकते हैं।</p><p>एक हफ़्ते बाद आपके पास सात छोटी जीतें होती हैं, और कमरा पहले से अलग दिखने लगता है। यही बदलाव आपको आगे बढ़ाता रहता है।</p><figure><div class="frame fr-sec"><svg viewBox="0 0 240 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder art: a weekly planner page with ticks"><rect x="0" y="0" width="240" height="100" rx="0" class="bgt"/><rect x="30" y="12" width="180" height="76" rx="4" class="wh"/><rect x="30" y="12" width="180" height="14" rx="4" class="a1"/><rect x="40" y="36" width="18" height="22" rx="2" class="a7"/><path d="M44 47 l4 4 l7 -9" class="k1" stroke-width="2.5"/><rect x="64" y="36" width="18" height="22" rx="2" class="a7"/><path d="M68 47 l4 4 l7 -9" class="k1" stroke-width="2.5"/><rect x="88" y="36" width="18" height="22" rx="2" class="a7"/><path d="M92 47 l4 4 l7 -9" class="k1" stroke-width="2.5"/><rect x="112" y="36" width="18" height="22" rx="2" class="a7"/><path d="M116 47 l4 4 l7 -9" class="k1" stroke-width="2.5"/><rect x="136" y="36" width="18" height="22" rx="2" class="a7"/><path d="M140 47 l4 4 l7 -9" class="k1" stroke-width="2.5"/><rect x="160" y="36" width="18" height="22" rx="2" class="a7"/><rect x="184" y="36" width="18" height="22" rx="2" class="a7"/><rect x="40" y="66" width="100" height="5" rx="2" class="a7"/><rect x="40" y="76" width="70" height="5" rx="2" class="a7"/><rect x="176" y="60" width="10" height="38" rx="2" class="a3"/><path d="M176 60 l5 -10 l5 10z" class="a4"/></svg></div><figcaption class="cap">हर दिन के लिए एक छोटे काम वाला योजना-पृष्ठ।</figcaption></figure></div><div class="s"><div class="callout key"><span class="lab">मुख्य बात</span>एक छोटी जगह को पूरी तरह निपटाइए, फिर दूसरी शुरू कीजिए।</div></div></div><div class="sec"><div class="m"><h3><span class="num">1.2</span>एक क्षेत्र चुनें</h3><p>क्षेत्र यानी साफ़ किनारों वाली एक छोटी जगह: एक दराज़, अलमारी का एक खाना या मेज़ का एक कोना। ऐसा क्षेत्र चुनें जो आपको रोज़ दिखता हो, ताकि हर बार वहाँ से गुज़रते हुए नतीजा आपको अच्छा लगे।</p><p>क्षेत्र का नाम लिख लें। लिखा हुआ क्षेत्र, “कभी समेट लूँगा” जैसी धुँधली योजना की तुलना में कहीं ज़्यादा टिकता है।</p><figure><div class="frame fr-sec"><svg viewBox="0 0 240 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder art: a floor plan with one room highlighted"><rect x="0" y="0" width="240" height="100" rx="0" class="bgt"/><rect x="30" y="10" width="180" height="80" rx="3" class="wh"/><rect x="36" y="16" width="70" height="36" rx="0" class="a7"/><rect x="110" y="16" width="94" height="36" rx="0" class="a7"/><rect x="36" y="56" width="50" height="28" rx="0" class="a7"/><rect x="90" y="56" width="114" height="28" rx="0" class="a3"/><rect x="100" y="62" width="40" height="10" rx="2" class="a4"/><rect x="146" y="62" width="50" height="14" rx="2" class="a1"/><circle cx="60" cy="34" r="8" class="a2"/><rect x="130" y="26" width="40" height="16" rx="2" class="a2"/></svg></div><figcaption class="cap">एक क्षेत्र को पीले रंग से दिखाता हुआ नक़्शा।</figcaption></figure></div><div class="s"><div class="callout"><span class="lab">सुझाव</span>शुरू करने से पहले उस जगह की एक झटपट फ़ोटो ले लें। बाद में देखने के काम आएगी।</div></div></div></section><section class="page recto " data-page="7"><div class="head">अध्याय 1: योजना से शुरुआत करें</div><div class="folio">7</div><div class="sec"><div class="m"><h3><span class="num">1.3</span>अपना सामान जुटाएँ</h3><p>ज़्यादा कुछ नहीं चाहिए: तीन डिब्बे या थैले, नाम लिखने के लिए मार्कर, अलमारी पोंछने का कपड़ा और एक टाइमर। इन्हें शुरू करने से पहले एक ही जगह रख लें, ताकि बीच में ढूँढ़ने न उठना पड़े।</p><p>सामान को एक टोकरी में साथ रखें। यही आपकी शुरुआती किट बन जाएगी, और आगे हर क्षेत्र में तैयारी के वे मिनट बचेंगे जो अक्सर इंतज़ाम में निकल जाते हैं।</p></div><div class="s"><div class="callout key"><span class="lab">मुख्य बात</span>तैयार किट, काम को कल पर टालने का बहाना ख़त्म कर देती है।</div></div></div><div class="sec"><div class="m"><div class="summary"><span class="lab">सारांश</span><p>छोटे से शुरू करें, एक क्षेत्र का नाम तय करें, और अपना सामान एक टोकरी में रखें। दस मिनट की साफ़ योजना, पूरे सप्ताहांत की धुँधली योजना से बेहतर है।</p></div></div></div><div class="sec" style="margin-bottom:0"><div class="m"><h2>सुझाव</h2><ol class="tips"><li>हर दिन एक ही समय चुनें, जैसे नाश्ते के बाद, ताकि यह आदत किसी पुरानी आदत से जुड़ जाए।</li><li>ऐसा क्षेत्र चुनें जिसे आप एक हफ़्ते में निपटा सकें।</li><li>अपनी योजना किसी एक व्यक्ति को बताएँ। ज़ुबान पर आने से वह पक्की हो जाती है।</li></ol></div><div class="s"><div class="callout"><span class="lab">इनका उपयोग कैसे करें</span>इस हफ़्ते कोई एक सुझाव आज़माएँ। बाक़ी अगले हफ़्ते के लिए रखें।</div></div></div></section><section class="page verso " data-page="8"><div class="head">घर को सजाएँ, छोटे-छोटे क़दमों में</div><div class="folio">8</div><div class="sec"><div class="m"><h2>कार्यपत्रक: मेरा पहला क्षेत्र</h2><div class="field"><label>जिस क्षेत्र से मैं शुरू करूँगा/करूँगी</label><div class="write h1w"></div></div><div class="field"><label>मैंने इसे क्यों चुना</label><div class="write h1w"></div></div><div class="field"><label>जो सामान मुझे अभी ढूँढ़ना है</label><div class="write h1w"></div></div><table><tr><th style="width:var(--s7)">दिन</th><th>दस मिनट का काम</th></tr><tr><td>सोम</td><td class="wr"></td></tr><tr><td>मंगल</td><td class="wr"></td></tr><tr><td>बुध</td><td class="wr"></td></tr><tr><td>गुरु</td><td class="wr"></td></tr><tr><td>शुक्र</td><td class="wr"></td></tr></table></div><div class="s"><div class="callout"><span class="lab">कार्यपत्रक</span>किसी भी चीज़ को छूने से पहले इसे भरें। सीधे पन्ने पर लिखें, या इसे अपनी कॉपी में उतार लें।</div></div></div><div class="sec" style="margin-bottom:0"><div class="m"><h2>प्रश्नोत्तरी: एक सही उत्तर चुनें</h2><div class="mcq"><div class="q"><span class="n">1.</span><span>हर दिन का काम कितनी देर का होना चाहिए?</span></div><div class="opts"><div><b>क.</b>दो घंटे</div><div><b>ख.</b>लगभग दस मिनट</div><div><b>ग.</b>पूरा सप्ताहांत</div><div><b>घ.</b>एक मिनट</div></div></div><div class="mcq"><div class="q"><span class="n">2.</span><span>“क्षेत्र” क्या है?</span></div><div class="opts"><div><b>क.</b>पूरा घर</div><div><b>ख.</b>साफ़ किनारों वाली एक छोटी जगह</div><div><b>ग.</b>डिब्बे का एक प्रकार</div><div><b>घ.</b>साप्ताहिक लक्ष्य</div></div></div><div class="mcq"><div class="q"><span class="n">3.</span><span>शुरू करने से पहले फ़ोटो क्यों लें?</span></div><div class="opts"><div><b>क.</b>इंटरनेट पर डालने के लिए</div><div><b>ख.</b>बाद में नतीजे से तुलना करने के लिए</div><div><b>ग.</b>यह ज़रूरी नियम है</div><div><b>घ.</b>सामान गिनने के लिए</div></div></div><div class="mcq"><div class="q"><span class="n">4.</span><span>सामान कहाँ रखना चाहिए?</span></div><div class="opts"><div><b>क.</b>अलग-अलग कमरों में</div><div><b>ख.</b>एक टोकरी में साथ-साथ</div><div><b>ग.</b>गाड़ी में</div><div><b>घ.</b>कहीं भी</div></div></div><div class="mcq"><div class="q"><span class="n">5.</span><span>दूसरा क्षेत्र शुरू करने से पहले क्या पूरा करना चाहिए?</span></div><div class="opts"><div><b>क.</b>पहला छोटा क्षेत्र</div><div><b>ख.</b>हर कमरा</div><div><b>ग.</b>गैराज</div><div><b>घ.</b>कुछ नहीं</div></div></div></div><div class="s"><div class="callout"><span class="lab">उत्तर</span>अपने उत्तर पुस्तक के अंत में दी गई उत्तर-कुंजी में जाँचें।</div></div></div></section><section class="page recto " data-page="9"><div class="head">अध्याय 1: योजना से शुरुआत करें</div><div class="folio">9</div><div class="sec"><div class="m"><h2>प्रश्न और उत्तर</h2><div class="qna"><div class="q">1. छोटे क़दम बड़ी सफ़ाई से बेहतर क्यों काम करते हैं?</div><div class="write h3w"></div></div><div class="qna"><div class="q">2. पहला क्षेत्र कैसा होना चाहिए?</div><div class="write h3w"></div></div><div class="qna"><div class="q">3. शुरुआती किट में क्या-क्या होता है?</div><div class="write h3w"></div></div></div><div class="s"><div class="callout"><span class="lab">अपने शब्दों में</span>हर प्रश्न के लिए दो-तीन वाक्य लिखें। आदर्श उत्तर उत्तर-कुंजी में है।</div></div></div><div class="sec" style="margin-bottom:0"><div class="m"><h2>आपने कितना सीखा?</h2><table class="check"><tr><th style="text-align:left">मैं ...</th><th>हाँ</th><th>कुछ हद तक</th><th>अभी नहीं</th></tr><tr><td class="st">मैं अपने पहले क्षेत्र का नाम बता सकता/सकती हूँ।</td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td></tr><tr><td class="st">मैं समझा सकता/सकती हूँ कि दस मिनट काफ़ी क्यों हैं।</td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td></tr><tr><td class="st">मैंने अपनी शुरुआती किट जुटा ली है।</td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td></tr><tr><td class="st">मुझे पता है कि इस हफ़्ते हर दिन मैं क्या करूँगा/करूँगी।</td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td><td class="bx"><span class="box"></span></td></tr></table></div><div class="s"><div class="callout key"><span class="lab">अगला क़दम</span>कहीं “अभी नहीं” है? आगे बढ़ने से पहले वह भाग फिर पढ़ें।</div></div></div></section></body></html>

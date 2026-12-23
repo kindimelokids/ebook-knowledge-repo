@@ -31,10 +31,10 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 
 ## Acceptance criteria
 
-- [ ] AC1 — A Hindi sample of the course / workbook theme (at least the front cover, title page, contents page and one full chapter with its extras) is rendered to PDF with the theme's tokens; every character shows, with no missing glyph boxes.
-- [ ] AC2 — An Urdu sample of the picture-book theme (covers, title page and one full titled part) is rendered: Nastaliq script, right to left, mirrored layout, pages in right-to-left order, numbers and English words left to right (feature-12 AC17).
-- [ ] AC3 — The Urdu wrap cover runs front, spine, back from left to right (feature-12 AC14, binding on the right).
-- [ ] AC4 — Every rendered page was looked at; `design/book-themes/indian-languages/INDEX.md` lists the files and records what was checked, and the PDFs are committed.
+- [x] AC1 — A Hindi sample of the course / workbook theme (at least the front cover, title page, contents page and one full chapter with its extras) is rendered to PDF with the theme's tokens; every character shows, with no missing glyph boxes.
+- [x] AC2 — An Urdu sample of the picture-book theme (covers, title page and one full titled part) is rendered: Nastaliq script, right to left, mirrored layout, pages in right-to-left order, numbers and English words left to right (feature-12 AC17).
+- [x] AC3 — The Urdu wrap cover runs front, spine, back from left to right (feature-12 AC14, binding on the right).
+- [x] AC4 — Every rendered page was looked at; `design/book-themes/indian-languages/INDEX.md` lists the files and records what was checked, and the PDFs are committed.
 
 ## Files to load
 
@@ -54,7 +54,7 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 5 items fixed (Arial fallback removed from the Urdu stack, running head to 0.6 in, Nastaliq stroke clear of the frame, balanced story lines, back-cover paragraph gap).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,4 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Noto Nastaliq Urdu (installed) embedded in all four Urdu PDFs; Hindi in Devanagari Sangam MN and Kohinoor Devanagari; 29 pages looked at. Author's choices: excerpts keep the full books' page numbers; Hindi and Urdu text is the author's translation, not yet read by a native reader; new Urdu tokens (line height 2.1, 2-line story, text limit 1 in, page number 0.55 in); barcode lower right on the right-bound back cover is UNVERIFIED.

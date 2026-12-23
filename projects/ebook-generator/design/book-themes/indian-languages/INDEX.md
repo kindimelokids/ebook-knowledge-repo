@@ -1,0 +1,95 @@
+# Indian-language samples (card p3-12)
+
+## INDEX
+1. [Files](#files): documents, sub-folders, PDFs
+2. [Fonts: what is installed, what is not claimed](#fonts-what-is-installed-what-is-not-claimed)
+3. [Acceptance criteria](#acceptance-criteria): AC1 to AC4, one line each
+4. [What was checked](#what-was-checked): every page, the Urdu rules, the print numbers
+5. [Defects found and fixed during the looks](#defects-found-and-fixed-during-the-looks)
+6. [Open points](#open-points)
+7. [Sub-folders](#sub-folders)
+
+Two samples: the course / workbook theme in Hindi (A4, 9 pages), and the picture-book theme in Urdu (8.5 x 8.5 in,
+screen PDF, print interior and wrap cover). Both use the source themes' tokens ([tokens.md](tokens.md) lists the few
+changes) and are excerpts: see [style-spec.md](style-spec.md). Rendered 2026-12-23 with headless Chrome, for samples only.
+The Hindi and Urdu text is the designer's own and has not had a native reader (Phase 4 needs one).
+
+## Files
+
+| File | Lines | Read it when |
+|---|---|---|
+| [INDEX.md](INDEX.md) | 95 | you want the files and what was checked |
+| [style-spec.md](style-spec.md) | 110 | you want the page maps, the Urdu mirroring rules, the measured clearances, the decisions |
+| [tokens.md](tokens.md) | 90 | you want the tokens, the fonts and what changed against the themes |
+
+| PDF | Pages | Size | What it shows |
+|---|---|---|---|
+| [hindi-course-workbook/sample-screen.pdf](hindi-course-workbook/sample-screen.pdf) | 9 | A4 | front cover, title, copyright, contents, chapter 1 in full with every extra |
+| [urdu-picture-book/sample-screen.pdf](urdu-picture-book/sample-screen.pdf) | 9 | 8.5 x 8.5 in | covers, title, copyright, contents, Part 1 (4 pages); pages run right to left |
+| [urdu-picture-book/sample-print-interior.pdf](urdu-picture-book/sample-print-interior.pdf) | 9 | 8.5 x 8.5 in | the same, title page in the cover's place, blank last page |
+| [urdu-picture-book/sample-wrap-cover.pdf](urdu-picture-book/sample-wrap-cover.pdf) | 1 | 17.32 x 8.75 in | front, spine, back, left to right |
+| [urdu-picture-book/sample-wrap-cover-guides.pdf](urdu-picture-book/sample-wrap-cover-guides.pdf) | 1 | 17.32 x 8.75 in | the same with trim, spine and barcode guides |
+
+Page counts were read from the PDFs (`/Type /Page` objects): 9, 9, 9, 1, 1. Beside them in each folder: the HTML each
+PDF was made from, `build.py` (writes the HTML; run `python3 build.py` there), the theme CSS or art copied from the
+source themes, and contact sheets (`contact-sheet-*.png`, every page of a PDF side by side; the Urdu sheets run right to left).
+
+## Fonts: what is installed, what is not claimed
+
+- Urdu: **Noto Nastaliq Urdu is installed** on this Mac (`/System/Library/Fonts/NotoNastaliq.ttc`; DecoType Nastaleeq
+  Urdu is installed too). The Urdu text is set in it, so it is Nastaliq. Chrome embedded it in all four Urdu PDFs.
+- Hindi: Devanagari Sangam MN and Kohinoor Devanagari, both installed and embedded.
+- Nothing was downloaded. Font licences for sale are Phase 4's.
+
+## Acceptance criteria
+
+| AC | Met | Where |
+|---|---|---|
+| AC1 Hindi course sample: front cover, title, contents, one full chapter with its extras, tokens, no missing glyphs | met | [hindi-course-workbook/sample-screen.pdf](hindi-course-workbook/sample-screen.pdf): pages 1, 2, 4, and 5 to 9 (chapter 1: opener, 3 sections, summary, 3 tips, worksheet, 5 quiz questions, 3 QnA, self check); no glyph box on any page |
+| AC2 Urdu picture-book sample: covers, title page, one full titled part; Nastaliq, right to left, mirrored, pages right to left, numbers and English left to right | met | [urdu-picture-book/sample-screen.pdf](urdu-picture-book/sample-screen.pdf) pages 1, 2, 5 to 9 and the wrap cover; rules in [style-spec.md](style-spec.md) §Urdu mirroring rules |
+| AC3 Urdu wrap cover front, spine, back from left to right | met | [sample-wrap-cover.pdf](urdu-picture-book/sample-wrap-cover.pdf) (title and picture on the left, card and barcode area on the right; the guides file marks the spine between them) |
+| AC4 every page looked at; this INDEX lists the files and the checks; PDFs committed | met, pending the commit by the coordinating session | below; the PDFs are in the folders above |
+
+## What was checked
+
+Each PDF was turned into page images and every page looked at: Hindi 9, Urdu screen 9, Urdu print interior 9, wrap
+cover 1, wrap cover with guides 1 (29 pages), most also at full size; the contact sheets are made from the images.
+
+| Check | Result |
+|---|---|
+| Missing glyphs | none: no empty box, question mark or blank in place of a letter, on any page of any file |
+| Shaping, Hindi | conjuncts (क्ष, त्र, भ्य, व्य, ठ्य), matras above and below, nukta forms (क़, ज़, फ़) and chandrabindu (ँ) drawn and placed; no clipped marks at the theme's leading |
+| Joining, Urdu | letters joined in Nastaliq's diagonal flow, dots and marks in place, the hamza form (ئ) and the Urdu question mark (؟) drawn; text not broken into separate letters |
+| Direction, Urdu | lines start at the right; part tab, head and page number at the outer corner of each side; page numbers at the outer bottom corner (left on odd pages, right on even); contents numbers and titles swapped |
+| Page order, Urdu | cover 1 is a right-hand page; contact sheets show 1 at the far right, later pages leftward |
+| Wrap cover | front cover (title, byline, fox with kite) on the left, spine orange strip at 8.625 in, back cover card on the right; barcode area lower right, 0.25 in from the trim |
+| Numbers, English | digits and "(read aloud)" keep left-to-right order inside right-to-left lines; page numbers 5 to 8 and contents numbers left to right |
+| Black text | all text of 24 pt or less computes to `rgb(0, 0, 0)` in the four Urdu files (script, 0 exceptions) |
+| Clearances (Urdu print interior) | ink at least 0.567 in from the bottom trim and 0.593 in from the top on pages 5 to 8; page number 0.356 in below the story block; table in [style-spec.md](style-spec.md) |
+| Consistency across pages | Urdu: frame, tab, story start and page number at the same place on pages 5 to 8 (mirrored by side); Hindi: running head, folio, columns and spacing as the English course on pages 5 to 9 |
+| Self-contained | no script, link, external font or image in any HTML (grep: 0 hits); fonts are installed system faces embedded by Chrome |
+| Tokens | no raw colour or length outside `:root` in the five HTML files (script check, 0 hits) |
+
+## Defects found and fixed during the looks
+
+- Urdu body text at first fell to Arial's Arabic letters (not Nastaliq): Arial removed from `--font-body`.
+- Running head of left-hand pages measured 0.493 in from the top trim (Nastaliq ink rises above its box): moved to 0.6 in.
+- A tall Nastaliq stroke touched the picture frame's bottom edge: more space below the frame (0.4 in).
+- A single word alone on the story's second line on three pages: `text-wrap: balance`.
+- Back cover paragraphs ran together: paragraph gap restored to the theme's step.
+
+## Open points
+
+- A native Hindi and Urdu reader should check the text; translations and word choices are the designer's.
+- The 2-line story limit and the line heights for Urdu, and the two font tokens for Hindi, are new values: a card on
+  each source theme should adopt them if the owner picks these themes ([tokens.md](tokens.md)).
+- The known picture-book page-number overlap is being fixed on another card; this sample uses its own clearances and is
+  not the source of that fix.
+- The other seven languages, the Hindi print files and the Hindi wrap cover are out of scope or not asked.
+
+## Sub-folders
+
+| Folder | What |
+|---|---|
+| [hindi-course-workbook/](hindi-course-workbook/) | Hindi sample: PDF, HTML, `build.py`, theme CSS copy, art copy, contact sheet |
+| [urdu-picture-book/](urdu-picture-book/) | Urdu sample: four PDFs and HTML, `build.py`, art copy, two contact sheets |
