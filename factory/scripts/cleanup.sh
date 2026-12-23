@@ -169,7 +169,7 @@ names() {
   local esc; esc="$(printf '%s' "$2" | sed 's/[][\.*^$+?(){}|]/\\&/g')"
   grep -qE "(^|[^A-Za-z0-9_./-])(\./)?$esc${3:-(\$|[^A-Za-z0-9_-])}" <(sed -E 's/\[[^]]*\]\(/(/g' "$1")
 }
-# line_counts <INDEX.md> -> for each row with something in a Lines column, "<count>
+# line_counts <INDEX.md> -> for each row (its document any text file, not only .md) with something in a Lines column, "<count>
 # <document>", or "? <line>" if the count is no number or the row names no document.
 # The document is the first cell that holds nothing but a link or a file name; failing
 # that, the first link in the row.
@@ -177,8 +177,9 @@ line_counts() {
   awk '
     function cell(s) { gsub(/^[ \t*`]+|[ \t*`]+$/, "", s); return s }
     function target(s) {
-      if (!match(s, /\]\([^)#]+\.md/)) return ""
-      s = substr(s, RSTART + 2, RLENGTH - 2); sub(/^</, "", s); return s }
+      if (!match(s, /\]\(<?[^)#>]+\.(md|html|css|js|json|txt|py|sh|swift|yml|yaml|csv|svg)[>#)]/)) return ""
+      s = substr(s, RSTART, RLENGTH - 1)
+      s = substr(s, 3); sub(/^</, "", s); return s }
     /^[ \t]*(```|~~~)/ { fence = !fence }
     fence { table = 0; next }
     !/^[ \t]*\|/ { table = 0; next }
@@ -190,7 +191,7 @@ line_counts() {
       if (count == "" || count == "-" || count == "—" || count == "n/a") next
       for (i = 2; i < n && doc == ""; i++) {
         s = cell(c[i])
-        if (s ~ /^\[[^]]*\]\([^)]*\)$/) doc = target(s); else if (s ~ /^[^ \t]+\.md$/) doc = s
+        if (s ~ /^\[[^]]*\]\([^)]*\)$/) doc = target(s); else if (s ~ /^[^ \t]+\.(md|html|css|js|json|txt|py|sh|swift|yml|yaml|csv|svg)$/) doc = s
       }
       if (doc == "") doc = target(row)
       if (doc ~ /^[a-z]+:\/\// || row ~ /\]\([a-z]+:\/\// && doc == "") next   # a web page

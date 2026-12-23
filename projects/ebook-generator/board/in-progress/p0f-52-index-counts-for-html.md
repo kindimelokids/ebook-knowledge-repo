@@ -38,13 +38,13 @@ fix: any text file the row links or names is the row's document, and its count i
 
 ## Acceptance criteria
 
-- [ ] AC1 — A row whose document is a link to, or a bare name of, a text file (`.md`, `.html`, `.css`, `.js`,
+- [x] AC1 — A row whose document is a link to, or a bare name of, a text file (`.md`, `.html`, `.css`, `.js`,
   `.json`, `.txt`, `.py`, `.sh`, `.swift`, `.yml`, `.yaml`, `.csv`, `.svg`) has its count checked against
   `wc -l`: a right count is silent, a wrong one is reported as "<file> has N lines, not M". A link with an
   anchor (`a07.html#s-empty`) names the file before the `#`.
-- [ ] AC2 — Nothing else changes: a row with no file is still "names no document"; a web link is still no
+- [x] AC2 — Nothing else changes: a row with no file is still "names no document"; a web link is still no
   document; a dash or `n/a` is still skipped; a fenced table is still an example. Every existing test passes.
-- [ ] AC3 — Test first: the new tests in `factory/scripts/tests/board-scripts.sh` fail on the old
+- [x] AC3 — Test first: the new tests in `factory/scripts/tests/board-scripts.sh` fail on the old
   `cleanup.sh` and pass on the new one, and the card's log says so.
 
 ## Files to load
@@ -61,7 +61,7 @@ fix: any text file the row links or names is the row's document, and its count i
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-23, 1 item fixed (two new tests passed on the old code too; added row-level checks that fail on it).
 
 ## Review
 
@@ -71,3 +71,4 @@ fix: any text file the row links or names is the row's document, and its count i
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from the p3-13 pre-flight. Blocks p3-13 AC4.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `line_counts` takes as a row's document a link to, or a bare name of, any text file (md html css js json txt py sh swift yml yaml csv svg); an anchor ends the name. Tests 52 (7 checks) added to board-scripts.sh. Old cleanup.sh: 4 failures (52 AC1 anchor, HTML row, bare-name row, wrong HTML count), output /private/tmp/claude-501/s/379745701382/scratchpad/p0f52-old2.txt. New: 0 failures, whole suite, /private/tmp/claude-501/s/379745701382/scratchpad/p0f52-new.txt. On the real board the 76 "names no document" findings are gone; it now reads the HTML rows and finds 38 real off-by-one counts in direction-1/INDEX.md (files with no final newline), sent to `p3-05-direction-1-money-admin-screens.m3-sample-sheet`.

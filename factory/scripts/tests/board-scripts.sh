@@ -635,6 +635,18 @@ check "44 AC3 a table in a fence is an example"         silent "example.md"
 sed -i.bak 's/| 7 |/| 8 |/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"; run "$D" cleanup
 check "44 AC3 ... and a wrong count is still reported"  says "my plan.md has 7 lines, not 8"
 rm "$P/plans/my plan.md"
+seq 1 4 > "$P/plans/a07.html"; seq 1 3 > "$P/plans/site.css"
+printf '# INDEX\n\n| File | Kind | Lines |\n|---|---|---|\n| [a07.html](a07.html) | HTML, 6 views | 4 |\n| [form](a07.html#s-empty) | HTML | 4 |\n| `site.css` | file | 3 |\n| the plan | file | 3 |\n' > "$P/plans/INDEX.md"
+run "$D" cleanup
+check "52 AC1 an HTML file with the right count is fine" silent "a07.html"
+check "52 AC1 ... a link with an anchor names the file"  silent "line 6 of projects/ebook-generator/plans/INDEX.md"
+check "52 AC1 ... and so does a bare name of any text"   silent "site.css"
+check "52 AC1 ... and the HTML row names its document"  silent "line 5 of projects/ebook-generator/plans/INDEX.md"
+check "52 AC1 ... and so does the bare name's row"      silent "line 7 of projects/ebook-generator/plans/INDEX.md"
+check "52 AC2 a row with no file still names none"       says "line 8 of projects/ebook-generator/plans/INDEX.md"
+sed -i.bak 's/HTML, 6 views | 4/HTML, 6 views | 9/' "$P/plans/INDEX.md"; rm "$P/plans/INDEX.md.bak"; run "$D" cleanup
+check "52 AC1 a wrong HTML count is reported"            says "a07.html has 4 lines, not 9"
+rm "$P/plans/a07.html" "$P/plans/site.css"
 echo ': "${FACTORY_BRAND_NEW:-1}"' >> "$D/factory/scripts/worktree.sh"
 run "$D" cleanup
 check "16 AC3 an undocumented variable is reported"     says "FACTORY_BRAND_NEW"
