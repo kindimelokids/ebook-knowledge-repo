@@ -67,7 +67,15 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (2 High, 1 Low), reviewer-design, 2026-12-23, pinned 51c6e83
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | print-interior.html:64, :121, :124, :69-70; tokens.md:21-33; style-spec.md:105-106 | no print colour rule: the interior keeps the screen colours, so text at 24 pt or below is not 100% black (feature-08 AC18, book-design C6.5); nothing says what the dose and complication colour roles become in print |
+  | 2 | High | tokens.md:79-80; print-interior.html:41-42, :69-70 | running head 0.42 in and page number 0.38 in from the trim, inside AC18's 0.5 in margin on pages 6-23 |
+  | 3 | Low | sample-a4.pdf p1, p24 | a 0.3 pt white hairline at the bottom of both covers (page box 841.92 pt, page 841.68 pt) |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
