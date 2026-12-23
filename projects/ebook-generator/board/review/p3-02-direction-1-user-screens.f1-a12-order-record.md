@@ -3,7 +3,7 @@ id: p3-02-direction-1-user-screens.f1-a12-order-record
 title: "Direction 1: the order record on the book page (F2.29a)"
 phase: 3
 agent: ui-designer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T20:38:13+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p3-02-direction-1-user-screens.f1-a12-order-record — fix surviving finding: a12-order-record
@@ -84,3 +86,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-02-direction-1-user-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 1's ui-designer. A12 shows the full f02 AC29 record in every state, plus a refunded-book view (s7, F2.29a and F8.03); INDEX ticks 133 Part A actions. Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-02/acts.py (exit 1 with F2.29a removed, exit 0 now; re-run by the orchestrator: exit 0). AC2 sweep: A10's record shows price paid only in credits (on .m1's AC4); A08 shows the record before acceptance without the sensitive and preview rows (AC29 covers accepted orders, judged acceptable); A11 leads to A10 or A12; no other screen shows an accepted order's record.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
