@@ -64,7 +64,18 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (2 High, 3 Medium, 1 Low), reviewer-design, 2026-12-23, pinned a77d726
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | urdu-picture-book sample-screen.pdf and sample-print-interior.pdf p7; INDEX.md:62; tokens.md:57 | Nastaliq lines collide: the kaf of "کھینچنے" (line 2) runs into "پہاڑی" (line 1) at line height 2.1, which the docs say prevents clashes |
+  | 2 | High | Urdu screen and interior PDFs; INDEX.md:49, 64 | no /ViewerPreferences /Direction /R2L, so two-page viewers lay pages left to right (feature-12 AC17) |
+  | 3 | Medium | style-spec.md:37, 58-60; tokens.md:66 | odd pages called right-hand pages; under AC17 they are left-hand |
+  | 4 | Medium | urdu sample-wrap-cover.pdf | the title's gaf stroke 0.07 in inside the trim |
+  | 5 | Medium | Hindi and Urdu screen PDFs | broken extractable text (ToUnicode) |
+  | 6 | Low | INDEX.md:51 | stale "pending the commit" note |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log

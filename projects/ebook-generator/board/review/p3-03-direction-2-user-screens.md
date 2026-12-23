@@ -68,7 +68,23 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (5 High, 3 Medium, 3 Low), reviewer-design, 2026-12-23, pinned 2a3feca
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | a07, a09, a12, a14 Urdu views | Urdu digits (۱ ۲ ۳) in the wizard bar, contents, page and chapter labels; f12 AC9 and screens.md require 0-9 everywhere; A09 contents numbered twice |
+  | 2 | High | a10-order-progress.html; INDEX.md:135 | the F2.29 record lacks the sensitive tick or confirmation, preview kept, and price paid in credits or money (f02 AC29) |
+  | 3 | High | a17, a12; INDEX.md:179 | F7.25 "reopen it later": A12 has no way to open a past report (f07 AC31) |
+  | 4 | High | a11-my-library.html; INDEX.md:186 | no failed, refunded order with no file (F8.03, f08 AC4); only a refunded book with Download |
+  | 5 | High | a18-notices.html; INDEX.md:199 | F10.09: no "your book is fixed" notice; the delay notice wording differs from f10 AC14/AC19 |
+  | 6 | Medium | a14 Urdu editor | `<bdi>` tags render as literal text in the textarea |
+  | 7 | Medium | a11 Urdu view | English and Hindi cards' labels in the book's language, not the app's |
+  | 8 | Medium | INDEX.md:19-41 | HTML line counts given as "n/a" |
+  | 9 | Low | a07 pictures step | heading on the wizard bar's line; no gap under tile labels |
+  | 10 | Low | a09 Urdu preview | body in a Naskh fallback, not Nastaliq |
+  | 11 | Low | a18 failed-fix notice | "₹ 0 was taken, and your credits were returned" contradicts itself |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
