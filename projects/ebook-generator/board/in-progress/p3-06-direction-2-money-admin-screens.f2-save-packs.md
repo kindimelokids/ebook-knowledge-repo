@@ -3,7 +3,7 @@ id: p3-06-direction-2-money-admin-screens.f2-save-packs
 title: "Direction 2: save a changed pack and changed prices on B12 (F11.03, F11.04)"
 phase: 3
 agent: ui-designer
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p3-06-direction-2-money-admin-screens
 depth: 1
 source: review of p3-06-direction-2-money-admin-screens round 2, 2026-12-23
 created: 2026-12-23
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:34:37+0530
+branch: 
 ---
 
 # p3-06-direction-2-money-admin-screens.f2-save-packs — fix surviving finding: save-packs
@@ -80,3 +80,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-06-direction-2-money-admin-screens round 2 (depth 1).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
