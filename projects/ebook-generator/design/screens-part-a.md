@@ -71,7 +71,7 @@ Carries: F1.22, F1.23, F12.03. App language, sign out, entry to deleting the acc
 
 ## A06 Delete account
 Carries: F1.24–F1.28. Re-sign-in, the deletion screen, the waiting state, cancel deletion, the final message.
-- Empty: not applicable: the screen always lists what is given up, 0 credits and no plan included.
+- Empty: not applicable: the screen always lists what is given up, the user's unspent credits, including what remains of this month's plan allowance (0 when none), and any active plan (f01 AC19).
 - Loading: confirming; deletion running once nothing is running (f01 AC23).
 - In progress: waiting for running work: read-only, running work watchable, files downloadable, "cancel deletion"; ordering, packs, plan, fixes, rewrites and checks refused with a pointer to cancelling (AC24, AC25).
 - Recoverable error: last sign-in over 10 minutes ago: sign in again first (AC18); user leaves without confirming: nothing changes (AC20); an action refused while waiting (AC25).
@@ -166,7 +166,7 @@ Carries: F6.01–F6.04, F7.13–F7.18. Swap, new AI image, move an upload, retir
 - In progress: keep-original swap joins unsaved edits (f07 AC23); a paid swap running, saved by itself as its own version (AC24, AC25).
 - Recoverable error: unreadable or refused upload, refused description: reason, nothing charged (f07 AC26, AC27); an upload without the tick that the user owns or may use it is not accepted (f06 AC30, AC10); too few credits: pack or plan (f06 AC34); blurred upload warning (f06 AC14).
 - Fatal error: a paid swap that failed after 3 more attempts or 30 minutes: credits back, version unchanged (f06 AC33).
-- Success: image in place, layout unchanged; keep-original free; others show the cost first and take it on confirming (f06 AC27–AC29); for a book whose image model is retired, the notice appears on this panel before the swap is confirmed: it remakes every AI image and restyled upload, for the swap's price alone, and the user can cancel at no cost (f06 AC36; f07 AC25a); moved upload trades places, no cost (AC35).
+- Success: image in place, layout unchanged; keep-original free; others show the cost first and take it on confirming (f06 AC27–AC29); for a book whose image model is retired, the notice appears on this panel before the swap is confirmed: it remakes every AI image and restyled upload, for the swap's price alone, and the user can cancel at no cost (f06 AC36; f07 AC25a); once a retired-model swap is confirmed, the saved version has every AI image and restyled upload remade with the tier's current model (f07 AC25a; f06 AC36); moved upload trades places, no cost (AC35).
 - Urdu / phone-only: Urdu mirrors the panel; captions are in the book's language, nothing lettered in the picture (f06 AC6); phone-only: unchanged.
 
 ## A16 Rewrite with AI

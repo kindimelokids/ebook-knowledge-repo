@@ -31,9 +31,9 @@ Two small corrections to the list: the `.m3` review's Low (A15 Success leaves ou
 
 ## Acceptance criteria
 
-- [ ] AC1 — A15 Success says that once a retired-model swap is confirmed, the saved version has every AI image and restyled upload remade with the tier's current model (f07 AC25a, f06 AC36).
-- [ ] AC2 — A06's Empty "not applicable" reason agrees with f01 AC19.
-- [ ] AC3 — Counts and line counts in design/INDEX.md exact.
+- [x] AC1 — A15 Success says that once a retired-model swap is confirmed, the saved version has every AI image and restyled upload remade with the tier's current model (f07 AC25a, f06 AC36).
+- [x] AC2 — A06's Empty "not applicable" reason agrees with f01 AC19.
+- [x] AC3 — Counts and line counts in design/INDEX.md exact.
 
 ## Files to load
 
@@ -49,7 +49,7 @@ Two small corrections to the list: the `.m3` review's Low (A15 Success leaves ou
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -64,3 +64,4 @@ Two small corrections to the list: the `.m3` review's Low (A15 Success leaves ou
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m3-failed-order-record-and-a15-notice` round 1 and from `p3-02` round-1 fixing.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A15 Success states the remake with the tier's current model after a confirmed retired-model swap (f07 AC25a, f06 AC36); A06 Empty's reason matches f01 AC19; counts unchanged.
