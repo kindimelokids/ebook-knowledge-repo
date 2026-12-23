@@ -3,7 +3,7 @@ id: p3-13-design-gate-packet.f2-d1-followup-state
 title: Fix surviving finding — d1-followup-state
 phase: 3
 agent: ui-designer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/compare.md, projects/ebook-generator/design/compare]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T02:29:22+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p3-13-design-gate-packet.f2-d1-followup-state — fix surviving finding: d1-followup-state
@@ -81,3 +83,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-13-design-gate-packet round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Class (AC2): every p3 card compare.md names was looked up in todo/in-progress/review/done on 2026-12-24 and matched, and each direction's open follow-ups listed with counts from the card; the B12 phone row's card status also corrected. Regression check (AC3): grep -c 'm4-sample-coverage' design/compare.md gives 0 on 8968656 and >0 now.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
