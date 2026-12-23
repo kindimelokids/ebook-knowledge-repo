@@ -230,18 +230,18 @@ Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls th
 | [x] | F10.11 | See warnings for a free-check failure found only in a part the fix may not change | [B09 success](b09-fix-progress-and-result.html#s-success) |
 | [x] | F11.01 | Non-admin refused; visitor asked to sign in | [B10 recov](b10-admin-gate.html#s-recov) and [B10 fatal](b10-admin-gate.html#s-fatal) |
 | [x] | F11.02 | Open the admin view with every part | [B11 success](b11-admin-home.html#s-success) |
-| [x] | F11.03 | Set per-book prices per tier in rupees and dollars | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) and [B12 phone](b12-admin-prices-packs-and-plan.html#s-phone) |
+| [x] | F11.03 | Set per-book prices per tier in rupees and dollars | [B12 recov](b12-admin-prices-packs-and-plan.html#s-recov) and [B12 success](b12-admin-prices-packs-and-plan.html#s-success) and [B12 phone](b12-admin-prices-packs-and-plan.html#s-phone) |
 | [x] | F11.04 | Add, change, stop packs | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) and [B12 packsaved](b12-admin-prices-packs-and-plan.html#s-packsaved) and [B12 newpack](b12-admin-prices-packs-and-plan.html#s-newpack) and [B12 phone](b12-admin-prices-packs-and-plan.html#s-phone) |
 | [x] | F11.05 | Change the plan's price and allowance, or stop offering it | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) |
-| [x] | F11.06 | Set the free sign-up credits | [B13 success](b13-admin-settings.html#s-success) |
+| [x] | F11.06 | Set the free sign-up credits | [B13 recov](b13-admin-settings.html#s-recov) and [B13 success](b13-admin-settings.html#s-success) |
 | [x] | F11.07 | Add or retire a preset image style | [B13 success](b13-admin-settings.html#s-success) |
 | [x] | F11.08 | List and search users by email or phone | [B14 success](b14-admin-users-and-books.html#s-success) |
 | [x] | F11.09 | Change a user's billing country | [B14 success](b14-admin-users-and-books.html#s-success) |
-| [x] | F11.10 | Grant credits with a note | [B14 success](b14-admin-users-and-books.html#s-success) |
+| [x] | F11.10 | Grant credits with a note | [B14 recov](b14-admin-users-and-books.html#s-recov) and [B14 success](b14-admin-users-and-books.html#s-success) |
 | [x] | F11.11 | Open a book: order record, versions, validator record, downloads | [B15 success](b15-admin-book.html#s-success) |
 | [x] | F11.12 | Return a rewrite's or check's credits | [B15 success](b15-admin-book.html#s-success) |
 | [x] | F11.13 | Refund a book (credits, money, or credits when too old) | [B15 success](b15-admin-book.html#s-success) |
-| [x] | F11.14 | Trigger a fix, saying what is wrong | [B15 success](b15-admin-book.html#s-success) |
+| [x] | F11.14 | Trigger a fix, saying what is wrong | [B15 recov](b15-admin-book.html#s-recov) and [B15 success](b15-admin-book.html#s-success) |
 | [x] | F11.15 | See payments, refunds and credit movements | [B16 success](b16-admin-payments-and-credits.html#s-success) |
 | [x] | F11.16 | See a book's costs, itemised and totalled | [B17 success](b17-admin-costs.html#s-success) |
 | [x] | F11.17 | See the overdue list | [B18 progress](b18-admin-overdue-list.html#s-progress) |
