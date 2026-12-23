@@ -20,7 +20,8 @@ Calm studio is editorial and book-first: generous white space on warm paper, a s
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 174 | this index |
+| [INDEX.md](INDEX.md) | file | 175 | this index |
+| [sample.md](sample.md) | file | 176 | the sample sheet: the accounts, balances, prices, books, every payment, refund and credit movement, and the table that shows each figure agrees on every screen that shows it |
 | [tokens.md](tokens.md) | file | 163 | every named colour, type size, spacing step, radius, elevation and size |
 | [a01-public-home.html](a01-public-home.html) | HTML, 6 views | 248 | A01 Public home, refused-topics list |
 | [a02-sign-up.html](a02-sign-up.html) | HTML, 6 views | 248 | A02 Sign up |
@@ -80,7 +81,7 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 | A09 Free preview | Loading, Recoverable error, Success | Empty, In progress, Fatal error | Loading, after 5 minutes; An Urdu book: pages mirrored, opening from the right |
 | A10 Order progress | Loading, In progress, Recoverable error, Fatal error, Success | Empty | In progress, after a failure: attempt 2 of 4; In progress, after a preview; Variant: phone-only account |
 | A11 My Library | Empty, Loading, In progress, Success | Recoverable error, Fatal error | Urdu: the library, right to left and mirrored |
-| A12 Book page: versions, downloads | Loading, In progress, Recoverable error, Fatal error, Success | Empty | The same order after a refund; An Urdu book opens mirrored, from the right |
+| A12 Book page: versions, downloads | Loading, In progress, Recoverable error, Fatal error, Success | Empty | The same page if this order were refunded (illustration: the sample's refunded book is The Little Lantern); An Urdu book opens mirrored, from the right |
 | A13 Link or access refused | Recoverable error, Fatal error | Empty, Loading, In progress, Success | none |
 | A14 Editor | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | none |
 | A15 Image swap | Loading, In progress, Recoverable error, Fatal error, Success | Empty | none |
@@ -91,7 +92,7 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 | B02 Billing country | Empty, Loading, Success | In progress, Recoverable error, Fatal error | none |
 | B03 Credit packs | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
 | B04 Monthly plan | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
-| B05 Pay | Empty, Loading, In progress, Recoverable error, Success | Fatal error | Success for a pack; Success for a plan month |
+| B05 Pay | Empty, Loading, In progress, Recoverable error, Success | Fatal error | Success for a pack; Success for a plan month (the phone-only account, which has no plan) |
 | B06 Receipt | Loading, Success | Empty, In progress, Recoverable error, Fatal error | A book in another script, and a phone-only account |
 | B07 Billing and balance | Empty, Loading, In progress, Success | Recoverable error, Fatal error | Variant: phone-only account |
 | B08 Request a fix | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
@@ -168,7 +169,7 @@ F9.04 (no control on B07 to change the billing country), F3.04 (no cancel, pause
 - Product name: the wordmark reads "Folio", a placeholder, not a naming decision.
 - Prices, credit costs, image-style names and the per-tier image allowance are sample figures (the admin sets them, f11).
 - Page widths: one desktop width only; a phone layout is not drawn in this card.
-- Part B sample figures: prices (Basic from ₹249 or $4, Standard ₹499 or $7 for 24 to 100 pages, Premium from ₹999 or $14), packs of 20, 60 and 150 credits, the plan at ₹799 or $10 for 40 credits a month, 5 user accounts (the admin's account is not one of them) and 12 books: 11 belonging to those users and one test book of the admin's own; B11, B14 and B17 all count them this way. They are examples; the admin sets the real ones (f11), and the page ranges per tier are drawn from f02's "tier and page range".
+- Part B sample figures: prices (Basic from ₹249 or $4, Standard ₹499 or $7 for 24 to 100 pages, Premium from ₹999 or $14), packs of 20, 60 and 150 credits, the plan at ₹799 or $10 for 40 credits a month, 5 user accounts (the admin's account is not one of them) and 12 books: 11 belonging to those users and one test book of the admin's own; B11, B14 and B17 all count them this way. All of them, with every account, book, payment and balance, are written once in [sample.md](sample.md), which also holds the check that each figure agrees on every screen that shows it. They are examples; the admin sets the real ones (f11), and the page ranges per tier are drawn from f02's "tier and page range".
 - Bank time: money refunds say "3-5 working days at the payment provider, then 5-7 at the bank", f03 AC15's figures for Razorpay with the provider's name left out, because the payment provider is Phase 4's.
 - Admin screens are drawn in English with the same top bar and one extra row of part links; one Urdu view (B20, the Urdu wording) is drawn, other admin screens mirror by the same logical properties.
 - Where a screen has two views of one state (for example a delayed order and a failed one), the second is stacked under the first inside the same state section.

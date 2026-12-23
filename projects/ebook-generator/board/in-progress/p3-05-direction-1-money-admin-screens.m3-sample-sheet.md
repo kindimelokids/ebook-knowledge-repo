@@ -31,9 +31,9 @@ The card `p3-05-direction-1-money-admin-screens.m2-sample-agreement` passed with
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each of the seven findings of `p3-05-direction-1-money-admin-screens.m2-sample-agreement`'s round-1 verdict is closed on the screen it names, checked by rendering it.
-- [ ] AC2 — The class is closed: one written sample sheet (accounts, plans, books with order, delivery and paid times, prices, status, versions, windows, every payment, refund and credit movement, and each account's balance after each) in a file beside INDEX.md, every money and admin screen and A10-A12 drawn from it, and a script that reads the rendered HTML and shows each figure agrees on every screen that shows it, with its result in the sheet.
-- [ ] AC3 — Tokens clean; INDEX line counts exact; acts.py 184/184.
+- [x] AC1 — Each of the seven findings of `p3-05-direction-1-money-admin-screens.m2-sample-agreement`'s round-1 verdict is closed on the screen it names, checked by rendering it.
+- [x] AC2 — The class is closed: one written sample sheet (accounts, plans, books with order, delivery and paid times, prices, status, versions, windows, every payment, refund and credit movement, and each account's balance after each) in a file beside INDEX.md, every money and admin screen and A10-A12 drawn from it, and a script that reads the rendered HTML and shows each figure agrees on every screen that shows it, with its result in the sheet.
+- [x] AC3 — Tokens clean; INDEX line counts exact; acts.py 184/184.
 
 ## Files to load
 
@@ -49,7 +49,7 @@ The card `p3-05-direction-1-money-admin-screens.m2-sample-agreement` passed with
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -64,3 +64,4 @@ The card `p3-05-direction-1-money-admin-screens.m2-sample-agreement` passed with
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-05-direction-1-money-admin-screens.m2-sample-agreement`'s round-1 PASS (4 Medium, 3 Low).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Both findings sets closed per the author; the class closed with sample.md (5 accounts, 12 books, 47 movements with balances after) and /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-02/agree.py over the rendered HTML (26 of 26 figures, 238 checks; fails on a tampered file). Every HTML file ends with a newline so INDEX counts equal wc -l. Re-based sample facts listed in sample.md. acts.py 184/184; lint 0.
