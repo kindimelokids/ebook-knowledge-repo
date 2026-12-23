@@ -4,13 +4,13 @@ title: "Case-book theme: the wrap cover's bleed painted to the file edge"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: [p3-09-theme-reference-case-book.m1-round-1-low]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:45:27+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -62,3 +62,4 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book.m1-round-1-low` round 1.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
