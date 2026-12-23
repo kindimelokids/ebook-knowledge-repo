@@ -4,7 +4,7 @@ title: "Case-book theme: the wrap cover's bleed painted to the file edge"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: [p3-09-theme-reference-case-book.m1-round-1-low]
 repo: knowledge-repo
@@ -74,3 +74,4 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Chrome rounds the PDF page up to a 1/300 in step, leaving a 0.24 pt unpainted strip; the wrap now takes the rounded size from --wrap-w/--wrap-h. At 300 dpi the outer two pixel rows and columns on all four sides are the ground colour. The rounding rule is UNVERIFIED for other renderers (Phase 4).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
