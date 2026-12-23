@@ -31,9 +31,9 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
-- [ ] AC3 — Round 2's four findings are closed too (quoted on the done card, Round 2): the p7 clearance recorded as measured (0.038 in), the text-ink end recorded as measured, the token table whole, and style-spec.md:102 saying which leading applies to what.
-- [ ] AC2 — Tokens clean; INDEX line counts exact.
+- [x] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [x] AC3 — Round 2's four findings are closed too (quoted on the done card, Round 2): the p7 clearance recorded as measured (0.038 in), the text-ink end recorded as measured, the token table whole, and style-spec.md:102 saying which leading applies to what.
+- [x] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
 
@@ -49,7 +49,7 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 6 items fixed (the four round-1 findings plus the cover title and token table).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Odd pages relabelled left-hand under R2L binding (geometry was right); the Urdu cover title moved to --m-cover, now 0.535 in from the top trim; round 2's figures recorded as measured (p7 0.038 in; ink ends 7.352-7.417 in); token table whole; leading per text kind. Extractable text from Chrome is wrong for Hindi and Urdu and cannot be fixed in HTML/CSS: recorded in INDEX.md as a known limit for Phase 4 to test (cause UNVERIFIED).

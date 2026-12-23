@@ -62,15 +62,15 @@ CSS = """
 html, body { background: var(--c-paper); color: var(--c-ink); font-family: var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { position: relative; width: var(--page); height: var(--page); overflow: hidden; background: var(--c-paper); }
 .page + .page { break-before: page; }
-/* mirrored: the binding is on the right, so a right-hand page (odd) has its inner margin on the right */
-.recto { padding: var(--m-top) var(--m-inner) var(--m-bottom-text) var(--m-outer); }
-.verso { padding: var(--m-top) var(--m-outer) var(--m-bottom-text) var(--m-inner); }
+/* mirrored: the binding is on the right, so an odd page, which is the left-hand page of its spread (page 1 stands alone on the right), has its inner margin on the right */
+.odd { padding: var(--m-top) var(--m-inner) var(--m-bottom-text) var(--m-outer); }
+.even { padding: var(--m-top) var(--m-outer) var(--m-bottom-text) var(--m-inner); }
 .runhead { position: absolute; top: var(--m-head); font: var(--fw-regular) var(--fs-small)/var(--lh-nq-body) var(--font-body); color: var(--c-ink); }
-.recto .runhead { left: var(--m-outer); text-align: left; }
-.verso .runhead { right: var(--m-outer); text-align: right; }
+.odd .runhead { left: var(--m-outer); text-align: left; }
+.even .runhead { right: var(--m-outer); text-align: right; }
 .folio { position: absolute; bottom: var(--m-folio); font: var(--fw-bold) var(--fs-folio)/1 var(--font-display); color: var(--c-ink); direction: ltr; }
-.recto .folio { left: var(--m-outer); }
-.verso .folio { right: var(--m-outer); }
+.odd .folio { left: var(--m-outer); }
+.even .folio { right: var(--m-outer); }
 svg { display: block; width: 100%; height: 100%; }
 %FILLS%
 .frame svg, .cover .art svg, .vig svg { transform: scaleX(-1); }
@@ -78,14 +78,14 @@ svg { display: block; width: 100%; height: 100%; }
 /* story page */
 .frame { position: relative; margin-top: var(--sp-4); height: var(--frame-h); border: var(--frame-border) solid var(--c-frame); border-radius: var(--frame-radius); overflow: hidden; background: var(--c-art-sky); }
 .tab { position: absolute; top: var(--zero); right: var(--sp-3); padding: var(--zero) var(--sp-3); background: var(--c-accent-soft); color: var(--c-ink); font: var(--fw-bold) var(--fs-tab)/var(--lh-nq-head) var(--font-display); border-radius: var(--zero) var(--zero) var(--tab-radius) var(--tab-radius); }
-.recto .tab { right: auto; left: var(--sp-3); }
+.odd .tab { right: auto; left: var(--sp-3); }
 .story { margin-top: var(--sp-1); text-wrap: balance; height: calc(var(--story-lines) * var(--fs-story) * var(--lh-nq-story)); font: var(--fw-regular) var(--fs-story)/var(--lh-nq-story) var(--font-story); color: var(--c-ink); }
 
 /* covers */
 .cover { background: var(--c-cover-bg); }
 .cover .bgx { position: absolute; background: var(--c-cover-bg); left: calc(var(--zero) - var(--bl)); right: calc(var(--zero) - var(--br)); top: calc(var(--zero) - var(--bt)); bottom: calc(var(--zero) - var(--bb)); }
 .cover .art { position: absolute; left: calc(var(--zero) - var(--bl)); right: calc(var(--zero) - var(--br)); bottom: calc(var(--zero) - var(--bb)); height: var(--cover-art-h); }
-.cover h1 { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--sp-3); text-align: center; font: var(--fw-bold) var(--fs-cover-title)/var(--lh-nq-head) var(--font-display); color: var(--c-cover-title); }
+.cover h1 { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); text-align: center; font: var(--fw-bold) var(--fs-cover-title)/var(--lh-nq-head) var(--font-display); color: var(--c-cover-title); }
 .cover .byline { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--byline-top); text-align: center; font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
 .cover .byline span { display: inline-block; background: var(--c-paper); padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-m); line-height: var(--lh-nq-head); }
 .page .cover { --bl: var(--zero); --br: var(--zero); --bt: var(--zero); --bb: var(--zero); }
@@ -147,7 +147,7 @@ FIRST, TALK, KEY = 5, 21, 24
 
 
 def page(pg, cls, inner, head=None, folio=True):
-    side = "recto" if pg % 2 == 1 else "verso"
+    side = "odd" if pg % 2 == 1 else "even"
     h = f'<div class="runhead">{html.escape(head)}</div>' if head else ""
     f = f'<div class="folio">{pg}</div>' if folio else ""
     return f'<section class="page {side} {cls}" id="p{pg}">{h}{inner}{f}</section>'
@@ -196,7 +196,7 @@ def front_pages(print_mode):
     if print_mode:
         P.append(page(1, "title-page center", f'<h1>{TITLE}</h1><div class="sub">{SUB}</div><div class="by">{AUTHOR}</div>', folio=False))
     else:
-        P.append(f'<section class="page recto" id="p1">{cover_front()}</section>')
+        P.append(f'<section class="page odd" id="p1">{cover_front()}</section>')
     P.append(page(2, "title-page center", f'<div class="vig">{art.vignette()}</div><h1>{TITLE}</h1><div class="sub">{SUB}</div><div class="by">{AUTHOR}</div>', folio=False))
     P.append(page(3, "copyright", f'<p class="holder">\u00a9 {YEAR} {AUTHOR}</p><p><i style="font-style:normal">{TITLE}</i></p><p>جملہ حقوق محفوظ ہیں۔ اس کتاب کا کوئی حصہ مصنف کی تحریری اجازت کے بغیر نقل یا تقسیم نہیں کیا جا سکتا۔</p>', folio=False))
     P.append(contents_page())
@@ -212,9 +212,9 @@ def doc(pages, title, extra_css=""):
 
 def build():
     body = story_pages()
-    screen = front_pages(False) + body + [f'<section class="page recto" id="p9">{back_panel()}</section>']
+    screen = front_pages(False) + body + [f'<section class="page odd" id="p9">{back_panel()}</section>']
     open(os.path.join(HERE, "sample-screen.html"), "w").write(doc(screen, "Urdu picture book, screen PDF (excerpt)"))
-    interior = front_pages(True) + body + ['<section class="page recto blank" id="p9"></section>']
+    interior = front_pages(True) + body + ['<section class="page odd blank" id="p9"></section>']
     open(os.path.join(HERE, "sample-print-interior.html"), "w").write(doc(interior, "Urdu picture book, print interior (excerpt)"))
     wrap = f'<div class="wrap"><div class="spine"></div><div class="panel frontp">{cover_front()}</div><div class="panel backp">{back_panel()}</div></div>'
     pgcss = "@page { size: var(--wrap-w) var(--wrap-h); } "

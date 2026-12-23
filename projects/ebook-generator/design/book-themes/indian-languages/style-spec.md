@@ -30,11 +30,11 @@ the excerpt does not contain. The text is the designer's own Hindi and Urdu; it 
 
 Not in the excerpt: chapters 2 to 4, the answer key, the back cover, print files. Every fixed word of the template is
 Hindi: Chapter, Contents, Tip, Key point, Summary, Worksheet, Quiz, Answers, Day, Yes / Partly / Not yet
-(feature-12 AC14). Layout, type sizes, colours and the recto / verso column swap are the theme's.
+(feature-12 AC14). Layout, type sizes, colours and the odd / even column swap are the theme's.
 
 ## Pages of the Urdu sample
 
-`urdu-picture-book/`, 8.5 x 8.5 in. Page 1 is the right-hand page; the book opens from the right.
+`urdu-picture-book/`, 8.5 x 8.5 in. Page 1 stands alone on the right; then page 2 is the right-hand page of the next spread and page 3 the left-hand page, so every odd page after 1 is a left-hand page and every even page a right-hand page.
 
 | Page | Screen PDF | Print interior | Number shown |
 |---|---|---|---|
@@ -55,9 +55,9 @@ a designer's aid, not a book page). The spine is the full book's 25 pages (0.058
 | Element | English theme | Urdu sample |
 |---|---|---|
 | Text direction, alignment | left to right, left-aligned | right to left, aligned to the right (`dir="rtl"`) |
-| Inner margin (binding) | left on right-hand pages | right on right-hand pages (binding on the right) |
-| Running head | outer top corner: right on right-hand pages | outer top corner: left on right-hand pages; book title on left-hand pages, part title on right-hand pages, as the theme |
-| Page number | outer bottom corner | outer bottom corner, so left on right-hand (odd) pages |
+| Inner margin (binding) | left on odd pages (right-hand in the English book) | right on odd pages (left-hand pages; binding on the right) |
+| Running head | outer top corner: right on odd pages | outer top corner: left on odd pages, right on even; book title on even pages, part title on odd pages, as the theme's parity |
+| Page number | outer bottom corner | outer bottom corner, so left on odd (left-hand) pages, right on even |
 | Part tab | top outer corner of the frame | same corner, so left on page 5 |
 | Contents rows | number, title, dots, page | page number at the left end, title at the right: number and title swap sides |
 | Pictures | as drawn | flipped left to right |
@@ -74,8 +74,9 @@ rendered DOM (pages 5 to 8, in inches from the top of a page 8.5 in high) and in
 | Measure | Value |
 |---|---|
 | Picture frame bottom | 5.600 |
-| Story box bottom (2 lines, fixed height) | 7.580; text ink ends at 7.338; no overflow |
+| Story box bottom (2 lines, fixed height) | 7.580; story text ink ends between 7.352 and 7.417 (pages 5 to 8, 600 dpi); no overflow |
 | Page number box | 7.756 to 7.950 |
+| Smallest gap between line 1 and line 2 ink | page 5: 0.389, 6: 0.184, 7: 0.038, 8: 0.303 in |
 | Gap, story box to page number | 0.176 in (7.580 to 7.756); the number is also at the outer corner, the text on the other side |
 | Ink to bottom trim, pages 5 to 8 | 0.567 in |
 | Ink to top trim (running head), pages 5 to 8 | 0.587 to 0.593 in |
@@ -99,7 +100,7 @@ right-to-left lines (feature-12 AC17):
 
 - Hindi digits and Urdu digits are 0 to 9, as AC9 says; the Hindi quiz options are क ख ग घ rather than A B C D.
 - Hindi captions upright, not italic. Hindi body in Devanagari Sangam MN, headings in Kohinoor Devanagari.
-- Urdu line height 2.1, story limited to 2 lines, text limit 0.9 in, leading 2.85: Nastaliq needs the room; the English
+- Urdu leading: 2.85 for the 24 pt story, 2.8 for the 12 pt copyright, 2.3 for the 15 pt back cover, 2.1 for single lines (titles, contents, running head, tab, byline); story limited to 2 lines, text limit 0.9 in: Nastaliq needs the room; the English
   theme's 3-line rule does not carry over (a book generator must fit Urdu to 2 lines per page).
 - Pictures flipped in the Urdu book, so the fox runs the way the book is read. Placeholder art only; real pictures
   come from the image pipeline and may not flip well (a picture with writing or a handed object).
