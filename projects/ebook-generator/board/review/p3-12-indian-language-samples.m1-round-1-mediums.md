@@ -59,7 +59,16 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 2 Medium, 1 Low), reviewer-design, 2026-12-23, pinned 7fb2546
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | INDEX.md:92-96 | the known limit is not stated truthfully: both screen PDFs carry /ActualText spans (1006 Hindi, 504 Urdu) holding the right clusters; PDFKit ignores them, so the evidence cannot tell a renderer fault from an extractor fault; a font change was not tried |
+  | 2 | Medium | style-spec.md:37; tokens.md:69; INDEX.md:65; build.py:65 | page 1 still called right-hand under R2L binding, contradicting its left-hand geometry (pages 1 and 2 are one leaf) |
+  | 3 | Low | tokens.md:57; style-spec.md:79; INDEX.md:63 | p5 smallest gap recorded 0.389 in, measures 0.332-0.333 in |
+  Verified: cover title 0.530-0.532 in below the top trim; p7 gap 0.036-0.038 in; ink ends 7.352-7.417 in; catalogs R2L; only the cover title changed in the renders; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +78,4 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Odd pages relabelled left-hand under R2L binding (geometry was right); the Urdu cover title moved to --m-cover, now 0.535 in from the top trim; round 2's figures recorded as measured (p7 0.038 in; ink ends 7.352-7.417 in); token table whole; leading per text kind. Extractable text from Chrome is wrong for Hindi and Urdu and cannot be fixed in HTML/CSS: recorded in INDEX.md as a known limit for Phase 4 to test (cause UNVERIFIED).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p3-12-indian-language-samples.m2-actualtext-and-page-1`.
