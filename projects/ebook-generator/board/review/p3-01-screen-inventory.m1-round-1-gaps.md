@@ -4,7 +4,7 @@ title: "Close the screen list's round-1 Medium and Low gaps"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/screens.md, projects/ebook-generator/design/screens-part-a.md, projects/ebook-generator/design/screens-part-b.md, projects/ebook-generator/design/INDEX.md]
 depends_on: [p3-01-screen-inventory]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:02:20+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-01-screen-inventory.m1-round-1-gaps — Close the screen list's round-1 Medium and Low gaps
@@ -70,3 +72,4 @@ Round 1 of `p3-01` found ten Medium and two Low gaps in the screen list (finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's two findings added as AC5.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Each fix checked against its cited criterion; actions, states and line counts re-counted. 183 actions, 228 states (68 not applicable); screens-actions.md split out of screens.md. Author's choices: F2.29 on A10; F9.13 reworded, not split; B17's empty line left as it is.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
