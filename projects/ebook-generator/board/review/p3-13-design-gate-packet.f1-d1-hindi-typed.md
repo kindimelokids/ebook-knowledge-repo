@@ -3,7 +3,7 @@ id: p3-13-design-gate-packet.f1-d1-hindi-typed
 title: Fix surviving finding — d1-hindi-typed
 phase: 3
 agent: ui-designer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/compare.md, projects/ebook-generator/design/compare]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T02:26:33+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p3-13-design-gate-packet.f1-d1-hindi-typed — fix surviving finding: d1-hindi-typed
@@ -81,3 +83,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-13-design-gate-packet round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Class (AC2): the whole Hindi row recounted from every section of every HTML file of all three directions; only d1's A16 was missing; book titles and the language-picker name are not counted, now said in the row heading. Regression check (AC3): grep -c 'A16 (#s4, #s7)' design/compare.md gives 0 on dfd71e8 and 1 now.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
