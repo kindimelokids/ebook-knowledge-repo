@@ -4,7 +4,7 @@ title: "How-to theme: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/how-to-guide]
 depends_on: [p3-10-theme-how-to-guide]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:23:21+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-10-theme-how-to-guide.m1-round-1-mediums — How-to theme: round-1 Medium and Low findings
@@ -64,3 +66,4 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-10-theme-how-to-guide` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. p24 head is the book title; wrap front text 0.5 in inside trim, balanced subtitle; no barcode block on the screen back cover; --fs-ch-num removed, --lh-solid added; extras headings carry no label (author's choice over 'Chapter n'); Charter Italic listed; curly apostrophes. Print rules held; interior p2-24 pixel-identical to screen.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
