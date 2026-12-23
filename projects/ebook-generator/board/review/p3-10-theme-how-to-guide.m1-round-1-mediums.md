@@ -72,7 +72,14 @@ Fixes before round 2:
 |---|---|
 | 1 (High) | sample-wrap-cover.html declares `--lh-solid:1` in :root and `.chead .num` uses it (the rule is dead in the wrap, kept so the token block matches); the raw-value scan now also catches unitless line-height and weights, run on all three files: only `100%` and `flex:1` remain, named as exceptions in INDEX.md and tokens.md; wrap PDF re-rendered to a copy, byte-identical, so not replaced |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Low), reviewer-design, 2026-12-23, pinned 298ef8c
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | INDEX.md:69; tokens.md:143 | the scan's stated exceptions omit unitless 0 and 1fr, which it also leaves |
+  Round-1 High fixed: no raw value outside :root in any of the three files; --lh-solid declared in all three; re-rendered PDFs pixel-identical; line counts exact.
+  ```
 
 ## Handoff log
 
@@ -83,3 +90,4 @@ Fixes before round 2:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed finding 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fix made
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; finding 1 filed as `p3-10-theme-how-to-guide.m2-scan-exceptions-wording`.
