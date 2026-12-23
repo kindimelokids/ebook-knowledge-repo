@@ -110,3 +110,16 @@ Medium and Low findings: card `p3-02-direction-1-user-screens.m1-round-1-mediums
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing finding 1
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed finding 1; findings 2-6 filed as `.m1-round-1-mediums`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fix made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| a12-order-record | `p3-02-direction-1-user-screens.f1-a12-order-record` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
