@@ -3,7 +3,7 @@ id: p3-06-direction-2-money-admin-screens.f2-save-packs
 title: "Direction 2: save a changed pack and changed prices on B12 (F11.03, F11.04)"
 phase: 3
 agent: ui-designer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T21:34:37+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p3-06-direction-2-money-admin-screens.f2-save-packs — fix surviving finding: save-packs
@@ -82,3 +84,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-06-direction-2-money-admin-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 2's ui-designer. B12 #s-success and #s-phone carry "Save prices" and "Save packs" (F11.03, F11.04); new #s-packsaved (purchases from now follow the change, f11 AC8); new #s-newpack, the add-a-pack form with its refusals (the AC2 sweep's one gap; plan, styles and free credits already save). Phone inputs keep their values (one tokenised rule). Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_savepacks.sh (FAIL on the old B12, PASS now). check2.py 184/184.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
