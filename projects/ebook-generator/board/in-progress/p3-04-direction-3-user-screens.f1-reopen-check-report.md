@@ -3,7 +3,7 @@ id: p3-04-direction-3-user-screens.f1-reopen-check-report
 title: "Direction 3: reopen a version's check report from the book page (F7.25)"
 phase: 3
 agent: ui-designer
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p3-04-direction-3-user-screens
 depth: 1
 source: review of p3-04-direction-3-user-screens round 2, 2026-12-23
 created: 2026-12-23
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:42:00+0530
+branch: 
 ---
 
 # p3-04-direction-3-user-screens.f1-reopen-check-report — fix surviving finding: reopen-check-report
@@ -81,3 +81,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-04-direction-3-user-screens round 2 (depth 1).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
