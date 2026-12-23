@@ -60,7 +60,15 @@ The review of `p3-01-screen-inventory.m1-round-1-gaps` passed with one Medium an
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-design, 2026-12-23, pinned 92b7479
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | screens-part-a.md:118; screens-actions.md:85 | a failed and refunded order (f03 AC14-AC16) never reaches A12, and A10's Fatal error line does not carry the f02 AC29 record |
+  | 2 | Low | screens-part-a.md:162-169 | A15's six states do not say where the retired-model notice with its free cancel goes (f06 AC36, f07 AC25a); pre-existing |
+  AC1-AC3 met; 184 actions, 228 states (68 not applicable), 38 screens; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +77,4 @@ The review of `p3-01-screen-inventory.m1-round-1-gaps` passed with one Medium an
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. F2.29 split: F2.29 on A10 (In progress) and new F2.29a on A12 (Success) for a delivered or refunded book, both f02 AC29; A18's post-swap notice replaced by the fix notice (f10 AC13a). 184 actions, 228 states. The split and the 'a' suffix are the author's choices.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-2 filed as `p3-01-screen-inventory.m3-failed-order-record-and-a15-notice`.
