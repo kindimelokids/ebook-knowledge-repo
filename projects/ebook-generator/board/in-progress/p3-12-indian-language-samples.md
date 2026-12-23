@@ -4,13 +4,13 @@ title: "Show the themes in Hindi and Urdu"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-08-theme-course-workbook, p3-11-theme-picture-book]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T16:13:00+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -68,3 +68,4 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
