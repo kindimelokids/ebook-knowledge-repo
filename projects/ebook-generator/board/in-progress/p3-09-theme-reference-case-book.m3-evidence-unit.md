@@ -31,8 +31,8 @@ Round 2 of `p3-09-theme-reference-case-book.m2-wrap-bleed-edge` found a Low: sty
 
 ## Acceptance criteria
 
-- [ ] AC1 — style-spec.md:111 gives the check's resolution in the unit it was run at.
-- [ ] AC2 — Line counts exact.
+- [x] AC1 — style-spec.md:111 gives the check's resolution in the unit it was run at.
+- [x] AC2 — Line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ Round 2 of `p3-09-theme-reference-case-book.m2-wrap-bleed-edge` found a Low: sty
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (the unit).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ Round 2 of `p3-09-theme-reference-case-book.m2-wrap-bleed-edge` found a Low: sty
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book.m2-wrap-bleed-edge` round 2.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. style-spec.md:111 now says 4000 px per pt; 135 lines unchanged.
