@@ -3,7 +3,7 @@ id: p2-20-spec-reconcile
 title: "Bring SPEC.md and the feature files in line with the owner's sign-off decisions"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T08:19:28+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p2-20-spec-reconcile — Bring SPEC.md and the feature files in line with the owner's sign-off decisions
@@ -101,3 +103,4 @@ say one thing.
       back from left to right. It follows from answer 1 (binding on the right) and has one real answer.
     - Not closed: `p2-09…f1…m2-interior-vs-screen-pages` (SIGN-OFF does not settle it) and
       `p2-06…m3-required-images-vs-n1` (§5, Phase 4).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). edits made; round 1 next
