@@ -4,7 +4,7 @@ title: "Direction 1 (Calm studio): tokens and the Part A screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-01-screen-inventory, p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
@@ -91,3 +91,4 @@ Direction 1, "Calm studio", is one of three different ideas for the app's look, 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; Hindi and Urdu A07, Urdu A11, A09, A12. Desktop width only. Wordmark 'Folio', prices and credit costs are sample data (author's).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing finding 1
