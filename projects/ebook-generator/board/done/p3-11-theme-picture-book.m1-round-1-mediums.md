@@ -4,7 +4,7 @@ title: "Picture-book theme: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/picture-book]
 depends_on: [p3-11-theme-picture-book]
 repo: knowledge-repo
@@ -76,3 +76,4 @@ The round-1 review of `p3-11-theme-picture-book` (and round 2's Medium: page 9's
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Running heads follow the written spec; display font at weight 400, so no Type3 (0 Type3, all embedded); all 113 opacity attributes replaced by pre-mixed solid tokens; extras share one h3 level; equal QnA lines; p9 small '?' black; STYLE.md:42 corrected; check_margins.py passes. Checklist not walked item by item by the author.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
