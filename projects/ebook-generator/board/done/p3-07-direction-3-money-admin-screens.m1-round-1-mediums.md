@@ -4,7 +4,7 @@ title: "Direction 3 Part B: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: [p3-07-direction-3-money-admin-screens]
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: round-1 2-10 (B15 returns per f11 AC34; B06 SMS receipt; B20 Urdu chrome; B09 per-book alternative; B05 two cases; B17 chooser and Costs links; sample figures found; B16 rows; B15 status and window note), round-2 (line counts exact; B20 in progress), AC4 Part A leftovers (A07 counters, A14 Save anyway off, A12 actions off). verify.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the ten findings filed as `p3-07-direction-3-money-admin-screens.m2-sample-agreement`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
