@@ -48,7 +48,7 @@ R5 and research rows 31-38. The owner sells as an individual (2026-12-23). This 
 | `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF: individual seller, core first, current usage limit |
 | `projects/ebook-generator/research/INDEX.md` | which claims may be cited, KICKOFF §9 risks, the open questions this card settles |
 | `projects/ebook-generator/research/payments-india.md` | the claims |
-| `projects/ebook-generator/specs/features/feature-09-credits-payments.md` | what payments must do |
+| `projects/ebook-generator/specs/features/feature-09-payments.md` | what payments must do |
 | `projects/ebook-generator/specs/features/feature-10-fixes-refunds.md` | refunds |
 
 ## Out of scope
@@ -65,7 +65,21 @@ R5 and research rows 31-38. The owner sells as an individual (2026-12-23). This 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 2 High, 3 Medium, 3 Low), reviewer-architecture, 2026-12-24, pinned 11884cb
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | adr/0001:146 | f09 AC24 (retry daily, up to 3) marked Meets for INR; the Recurring Payments cards FAQ (E22's page) allows a card retry only every 36 hours and charges 36 h after the pre-debit notice; no F-finding |
+  | 2 | High | adr/0001:37-39, 136 | debit raised ~26 h before day D lands on the cycle's last day for UPI; integrate page (E21/E23) says that fails, and NPCI allows one debit per cycle; neither raised as finding or Razorpay question |
+  | 3 | Medium | adr/0001:231, 180, 117 | E22 quotes only "24 hours"; the page also says 36 h; A5 cites a 36 h drawback the chosen route shares |
+  | 4 | Medium | adr/0001:45-46 vs 53-54, 62 | Decision 4 settles the reserve balance (F5 a) while Findings say the owner decides and OQ2 asks the amount |
+  | 5 | Medium | adr/0001:28-49 | several separable decisions in one ADR (recurring mechanism, refunds, reserve) |
+  | 6 | Low | adr/0001:79, 158, 179 | RQ2 asks about a Razorpay fee on PayPal that E15's page answers (none) |
+  | 7 | Low | adr/0001:84-85 | RQ6 asks how to cancel a token; E31's page documents it |
+  | 8 | Low | adr/0001:149-151 | spec fit omits f10 AC21 and AC23 (app-only) |
+  20 evidence rows checked against live pages; individuals accepted with PAN KYC; individuals must use PayPal; UPI ₹15,000 cap; INDEX exact; no TBD. Card's Files to load named feature-09-payments.md; the file is feature-09-payments.md.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
