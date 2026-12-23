@@ -3,15 +3,15 @@ id: p2-09-feature-08-library.f1-print-interior-covers.m1-feature-12-print-covers
 title: "Feature 12: the print-ready PDF no longer holds the front and back covers (D3)"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-09-feature-08-library.f1-print-interior-covers]
 repo: knowledge-repo
 severity: Medium
 source: review of p2-09-feature-08-library.f1-print-interior-covers round 1, 2026-12-22 (finding 1, Medium)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T08:45:11+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -60,3 +60,4 @@ Under feature-08's D3 the print interior has a title page and a blank page where
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: filed from `p2-09-feature-08-library.f1-print-interior-covers` round 1 (finding 1). No card waits for it.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
