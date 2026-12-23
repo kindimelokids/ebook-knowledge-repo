@@ -95,7 +95,15 @@ Fixes before round 2:
 Counts are now 177 actions; screens.md is 300 lines and screens-part-b.md 220. Findings 3 to 14 are card
 `p3-01-screen-inventory.m1-round-1-gaps`, which the three Part A direction cards now wait for.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-design, 2026-12-23, pinned 8b6b12e
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | screens.md:293; screens-part-b.md:150 | F11.21 says "search" the book list; no source requires a book search (f11 AC13 searches accounts only) |
+  | 2 | Low | screens.md:71; screens-part-b.md:9 | B14 now holds the book list but is still registered as "Admin users"; B11's "books" link names no screen |
+  Round-1 findings 1 and 2 fixed; no other required action without a screen; 177 actions, 228 states, line counts exact.
+  ```
 
 ## Handoff log
 
@@ -116,3 +124,4 @@ Counts are now 177 actions; screens.md is 300 lines and screens-part-b.md 220. F
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; fixed findings 1 and 2; filed `.m1-round-1-gaps` for findings 3 to 14.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its two findings go to `.m1-round-1-gaps` (AC5).
