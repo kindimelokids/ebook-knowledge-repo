@@ -4,13 +4,13 @@ title: "Direction 1: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-02-direction-1-user-screens]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:12:00+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -69,3 +69,4 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: AC4 added: the order record on A10 and A12, as directions 2 and 3 drew it in their round-1 fixes.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: A12's record moved to `.f1-a12-order-record`; round 2's Medium and the A06 s8 SMS added to AC4.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f1-a12-order-record`'s findings added as AC5.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
