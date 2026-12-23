@@ -12,7 +12,7 @@
 | Path | Kind | Lines | Read it when |
 |---|---|---|---|
 | [style-spec.md](style-spec.md) | style spec | 135 | you build the theme: page order, templates, the case page, print files |
-| [tokens.md](tokens.md) | tokens | 173 | you need a colour, font, size, margin or frame value |
+| [tokens.md](tokens.md) | tokens | 174 | you need a colour, font, size, margin or frame value |
 | [INDEX.md](INDEX.md) | this index | 75 | you review the card |
 | [sample-a4.html](sample-a4.html) / [sample-a4.pdf](sample-a4.pdf) | source HTML, screen PDF | n/a | you open the 24-page sample |
 | [print-interior.html](print-interior.html) / [print-interior.pdf](print-interior.pdf) | source HTML, print interior PDF | n/a | you check feature-08 AC15 |

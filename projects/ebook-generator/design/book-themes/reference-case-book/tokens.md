@@ -74,6 +74,7 @@ The names below are the CSS custom properties in the `:root` block of each sampl
 |---|---|---|
 | `--page-w` | `8.27in` | Page width A4 (feature-05 D5) |
 | `--page-h` | `11.69in` | Page height A4 |
+| `--page-box-h` | `841.92pt` | Height of the PDF page box Chrome writes for A4 (its MediaBox is 594.96 x 841.92 pt, not 11.69 in = 841.68 pt). The `@page` rule and the cover pages use it, so the navy ground reaches the bottom edge with no white hairline (round-1 Low) |
 | `--m-top` | `0.85in` | Top margin (head sits above it) |
 | `--m-bottom` | `0.8in` | Bottom margin |
 | `--m-side` | `0.8in` | Left and right margin; the inner margin is far above KDP's 0.375 in minimum for 24 to 150 pages (C6.2) |
@@ -117,7 +118,7 @@ The names below are the CSS custom properties in the `:root` block of each sampl
 
 - Every colour, size, space, margin and frame in the three HTML files is `var(--token)`. A script check on the three files found no hex colour
   and no length (px, pt, in, em) outside the `:root` block and the `@page` rule.
-- `@page` takes `--page-w` and `--page-h` as literal numbers because CSS does not read custom properties there. The build script writes them
+- `@page` takes `--page-w` and `--page-box-h` as literal numbers because CSS does not read custom properties there. The build script writes them
   from the same table, so they cannot drift. The wrap cover's `@page` size is computed: `2 x page-w + spine + 2 x bleed` wide and
   `page-h + 2 x bleed` high.
 - Spine width is `calc(page count x --spine-per-page)`. At 24 pages it is 0.0563 in.

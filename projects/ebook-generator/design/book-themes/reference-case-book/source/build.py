@@ -2,7 +2,7 @@ import html, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from data import *
 
-OUT = "/Users/prashantkumar/projects/ebook/knowledge-repo-spec/projects/ebook-generator/design/book-themes/reference-case-book"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 
 # ------------------------------------------------------------------ tokens
 T = {
@@ -30,7 +30,7 @@ T = {
  "frame-cover-w": "6.67in", "frame-cover-h": "6.0in",
  "frame-case-h": "2.0in", "band-h": "0.72in", "label-w": "1.4in",
  # print
- "measure": "5.4in", "case-rows": "1.15fr .8fr 1fr 1.3fr 1.1fr .7fr 1fr", "p-black": "#000000", "p-rh-top": "0.6in", "p-pn-bottom": "0.6in", "bleed": "0.125in", "spine-per-page": "0.002347in", "barcode-w": "2in", "barcode-h": "1.2in",
+ "measure": "5.4in", "case-rows": "1.15fr .8fr 1fr 1.3fr 1.1fr .7fr 1fr", "p-black": "#000000", "p-rh-top": "0.6in", "p-pn-bottom": "0.6in", "bleed": "0.125in", "page-box-h": "841.92pt", "spine-per-page": "0.002347in", "barcode-w": "2in", "barcode-h": "1.2in",
 }
 PAGE_W, PAGE_H = 8.27, 11.69
 BLEED = 0.125
@@ -49,6 +49,7 @@ ul,ol{list-style:none}
 .caps{font-size:var(--t-h3);letter-spacing:var(--ls-caps);text-transform:uppercase;font-weight:700}
 /* covers */
 .cover{background:var(--c-navy);color:var(--c-on-navy)}
+.page.cover{height:var(--page-box-h)}
 .cover .caps{color:var(--c-accent)}
 .cover-front{align-items:flex-start}
 .cover-title{font-family:var(--f-display);font-size:var(--t-cover);line-height:var(--lh-tight);font-weight:700;margin-top:var(--s-4)}
@@ -260,7 +261,7 @@ def extras_pages(ci, num_a, num_b):
     tr += ("<tr>" + "<td></td>" * len(w["cols"]) + "</tr>") * w["blanks"]
     a = (head(c["title"]) + f'<div class="band"><div class="small">Chapter {ci+1} &middot; Extras</div></div>'
          f'<div class="h3x">Tips</div><div class="tips">{tips}</div>'
-         f'<div class="h3x">{esc(w["title"])}</div><div class="ws-intro">{esc(w["intro"])} The grey line is an example.</div>'
+         f'<div class="h3x">{esc(w["title"])}</div><div class="ws-intro">{esc(w["intro"])} The line in italics is an example.</div>'
          f'<table class="ws"><tr>{th}</tr>{tr}</table>' + pn(num_a))
     qna = "".join(f'<div class="q"><div class="qt">{n}. {esc(q)}</div><div class="lines"><i></i><i></i></div></div>' for n, (q, _) in enumerate(c["qna"], 1))
     chk = "".join(f'<div class="chk"><div class="box"></div><div>{esc(x)}</div></div>' for x in c["check"])
@@ -358,7 +359,7 @@ table.ws th{background:var(--c-tint);color:var(--p-black);border-top:var(--rule-
 """
 
 def main():
-    pw, ph = T["page-w"], T["page-h"]
+    pw, ph = T["page-w"], T["page-box-h"]
     pc = f"@page{{size:{pw} {ph};margin:0}}\n"
     for interior, name in ((False, "sample-a4.html"), (True, "print-interior.html")):
         pages, total = build_pages(interior)

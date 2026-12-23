@@ -46,7 +46,7 @@ The page number shown is the page's place in the file, so the contents page numb
 | Copyright page | White. A block of small text (`--t-small`) at the foot: title, subtitle, "(c) year author. All rights reserved." |
 | Contents | Page heading with a 2 pt navy rule. Chapter lines bold navy, case lines indented, dotted leader, page number at the right |
 | Chapter bar | Height `--band-h`, navy, white serif chapter title, small accent caps "Chapter n". Only on a chapter's first case page (AC11) |
-| Extras page 1 | Band "Chapter n - Extras", then "Tips" (three boxes side by side), then the worksheet: a heading, one line of use, a table with a navy header, one grey example row, ten empty rows |
+| Extras page 1 | Band "Chapter n - Extras", then "Tips" (three boxes side by side), then the worksheet: a heading, one line of use, a table with a navy header, one example row in italics (grey on screen, black in print), ten empty rows |
 | Extras page 2 | Band, then "Multiple-choice questions" (five, options A to D in two columns, no answers), "Questions and answers" (three, two writing lines each, no answers), "How much did you learn?" (four statements with tick boxes) |
 | Answer key | Navy band "Answer key", then per chapter: its title, the five MCQ answers as number and letter, the three model answers |
 | Back cover | Navy ground. Small caps "About this book", title, four paragraphs (`--t-lead`, soft white), author in caps. The `--barcode-w` x `--barcode-h` area at the bottom right is left empty |
