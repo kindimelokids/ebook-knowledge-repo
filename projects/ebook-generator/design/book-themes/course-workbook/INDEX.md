@@ -18,12 +18,19 @@ Rendered with headless Chrome 2026-12-23, for samples only (the production rende
 |---|---|---|
 | [sample-screen.pdf](sample-screen.pdf) | 26 | the screen PDF: every template part in order, A4 |
 | [sample-interior.pdf](sample-interior.pdf) | 26 | print interior: title page in the cover's place, blank last page (feature-08 AC15, D3) |
-| [sample-wrap-cover.pdf](sample-wrap-cover.pdf) | 1 (427.837 x 303.35 mm) | back, spine (1.487 mm), front; no spine text at 26 pages (D1) |
+| [sample-wrap-cover.pdf](sample-wrap-cover.pdf) | 1 (427.905 x 303.361 mm) | back, spine (1.487 mm), front; no spine text at 26 pages (D1) |
 | [sample-wrap-cover-guides.pdf](sample-wrap-cover-guides.pdf) | 1 | same, with trim, spine and barcode-area guides drawn |
 | [contact-sheet-screen.png](contact-sheet-screen.png) | 26 pages on one sheet | all screen pages side by side |
 | [contact-sheet-interior.png](contact-sheet-interior.png) | 26 pages on one sheet | all interior pages side by side |
 
 Page counts were read from the PDFs (`/Type /Page` objects): 26, 26, 1, 1.
+
+Sizes: the wrap design is 427.837 x 303.35 mm (2 x 3.175 + 2 x 210 + 1.487; 297 + 2 x 3.175). The PDF's MediaBox is
+427.905 x 303.361 mm (1212.96 x 859.92 pt), 0.068 and 0.011 mm larger, and the A4 PDFs are 209.889 x 297.011 mm
+(594.96 x 841.92 pt). Each size is a whole number of 1/300 in (0.24 pt): 5054 x 3583 units for the wrap, 2479 x 3508
+for A4. So Chrome snaps the page size to a 300-per-inch grid, by about one unit (0.085 mm) either way (A4 width goes
+down 0.111 mm, the wrap width up 0.068 mm); this is read from these files, and the rule behind it is UNVERIFIED. The
+spine and trim in the artwork are unchanged; Phase 4's renderer sets its own page sizes.
 
 ## Checks
 
@@ -50,9 +57,9 @@ was cut by its frame (removed), title orphans balanced, tip numerals overlapped 
 
 | File | Lines | Read it when |
 |---|---|---|
-| [INDEX.md](INDEX.md) | 82 | you want the evidence and the criteria |
-| [style-spec.md](style-spec.md) | 95 | building the template: page map, how each part is set, open choices |
-| [tokens.md](tokens.md) | 127 | you need a value: fonts, colours, scale, margins, frames, wrap cover |
+| [INDEX.md](INDEX.md) | 89 | you want the evidence and the criteria |
+| [style-spec.md](style-spec.md) | 97 | building the template: page map, how each part is set, open choices |
+| [tokens.md](tokens.md) | 132 | you need a value: fonts, colours, scale, margins, frames, wrap cover |
 
 ## Sources
 

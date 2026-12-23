@@ -31,9 +31,9 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 
 ## Acceptance criteria
 
-- [ ] AC1 — style-spec.md says what happens when an extra is longer than the sample's (it flows on, as line 50 says), with no cap feature-05 does not set (finding 1).
-- [ ] AC2 — line-height, radius, font weight and the guide offsets come from named tokens in tokens.md (finding 2).
-- [ ] AC3 — INDEX.md records the sizes the committed PDFs have, and why Chrome rounds them (finding 3).
+- [x] AC1 — style-spec.md says what happens when an extra is longer than the sample's (it flows on, as line 50 says), with no cap feature-05 does not set (finding 1).
+- [x] AC2 — line-height, radius, font weight and the guide offsets come from named tokens in tokens.md (finding 2).
+- [x] AC3 — INDEX.md records the sizes the committed PDFs have, and why Chrome rounds them (finding 3).
 
 ## Files to load
 
@@ -50,7 +50,7 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 3 items fixed (findings 1-3).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-08-theme-course-workbook` round 1 (findings 1 to 3).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Fit rules now flow (no worksheet cap); raw values tokenised (--lh-solid, --fw-bold, --fw-heavy, --radius-round, guide offsets); INDEX records the committed PDF sizes. PDFs re-rendered, byte-different only in Chrome's ID and date. The 1/300 in page-size snapping is observed, tagged UNVERIFIED.

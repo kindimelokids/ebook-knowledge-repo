@@ -82,8 +82,10 @@ when it does, it is its own page between the copyright page and the contents, in
 
 - A callout, summary, writing area or table grows taller with its text (D3); type never shrinks to fit.
 - The sample's densest page is the worksheet plus MCQs page: its content ends at 269.6 mm of 273 mm (INDEX.md §Checks).
-  A worksheet longer than five table rows, or MCQ options that wrap to two lines in every question, would not fit:
-  that is the template's limit for the generator, so the worksheet is at most five table rows and three fields.
+  That is a measure of the sample, not a limit on the template: feature-05 D4 sets only the counts of extras, not
+  the size of a worksheet. An extra longer than the sample's (a worksheet with more rows or fields, MCQ options that
+  wrap to two lines) flows on: it takes the next page, as the Extras rule says ("starts where the previous ended"), and
+  the extras after it move down. Only a question never splits across a page. The page map above is the sample's.
 - Sections 1 to 2 of each chapter carry an image, section 3 does not; with fewer images allowed (AC22) the text closes up.
 
 ## Choices the spec leaves open

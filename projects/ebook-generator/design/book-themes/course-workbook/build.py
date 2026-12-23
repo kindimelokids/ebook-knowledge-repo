@@ -427,8 +427,8 @@ def wrap(pages, guides=False):
              '<div class="gl" style="left:var(--bleed);top:var(--bleed);width:calc(var(--page-w)*2 + var(--spine));height:var(--page-h)"></div>'
              '<div class="gl" style="left:calc(var(--bleed) + var(--page-w));top:0;width:var(--spine);height:100%"></div>'
              '<div class="gl" style="left:calc(var(--bleed) + var(--page-w) - var(--barcode-inset) - var(--barcode-w));top:calc(var(--bleed) + var(--page-h) - var(--barcode-inset) - var(--barcode-h));width:var(--barcode-w);height:var(--barcode-h)"></div>'
-             '<div class="gv" style="left:calc(var(--bleed) + var(--page-w) - var(--barcode-inset) - var(--barcode-w));top:calc(var(--bleed) + var(--page-h) - var(--barcode-inset) - var(--barcode-h) - 4mm)">Barcode area, kept clear</div>'
-             '<div class="gv" style="left:calc(var(--bleed) + 2mm);top:1mm">Guides: dashed = trim, spine, barcode area (not printed)</div></div>')
+             '<div class="gv" style="left:calc(var(--bleed) + var(--page-w) - var(--barcode-inset) - var(--barcode-w));top:calc(var(--bleed) + var(--page-h) - var(--barcode-inset) - var(--barcode-h) - var(--guide-label-gap))">Barcode area, kept clear</div>'
+             '<div class="gv" style="left:calc(var(--bleed) + var(--guide-note-x));top:var(--guide-note-y)">Guides: dashed = trim, spine, barcode area (not printed)</div></div>')
     body = f'<div class="wrap" style="--spine:{spine}">{back_html()}{spine_text}{cover_html()}{g}</div>'
     return body
 

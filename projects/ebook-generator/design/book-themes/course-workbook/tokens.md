@@ -49,6 +49,8 @@ for 24 to 150 pages (C6.2). No interior page has art to the edge, so the interio
 | `--t-numeral` | 96 pt | chapter number on the opener |
 | `--lh-body` | 1.4 | 140% of the type size (C2.5: 120 to 145%) |
 | `--lh-tight` | 1.2 | headings, captions, options |
+| `--lh-solid` | 1 | one-line set pieces: running head, folio, chapter numeral |
+| `--fw-bold` / `--fw-heavy` | 700 / 800 | bold labels, questions, folio / headings, callout labels, table heads |
 
 **Black-text rule.** Interior text of 24 pt or less is `--c-ink` (pure black) only, because the print interior
 must hold it in 100% black (feature-08 AC18). Colour is allowed on text over 24 pt (`--t-h1`, `--t-numeral`),
@@ -75,6 +77,7 @@ not interior pages. The HTML uses RGB black; Phase 4 converts the print files to
 |---|---|---|
 | `--s1` `--s2` `--s3` `--s4` `--s5` `--s6` `--s7` | 1.5, 3, 4.5, 6, 9, 12, 18 mm | the only spacing steps: paddings, gaps, margins between blocks |
 | `--radius` | 2 mm | frames, callouts, writing areas |
+| `--radius-round` | 50% | the tip numeral discs |
 | `--rule-hair` | 0.25 mm | running-head rule, table lines, list rules |
 | `--rule` | 0.5 mm | writing-area base line, check boxes |
 | `--rule-bar` | 1.5 mm | accent bars: under h2, callout edges, summary top |
@@ -102,6 +105,8 @@ closes up (feature-05 AC22). An image's caption is never in the frame.
 | `--spine-per-page` | 0.0572 mm | spine width per interior page, white paper; `UNVERIFIED` |
 | `--barcode-w` x `--barcode-h` | 50.8 x 30.5 mm | barcode area kept clear, lower right of the back cover; `UNVERIFIED` |
 | `--barcode-inset` | 6.35 mm | its distance from the trim; `UNVERIFIED` |
+| `--guide-label-gap` | 4 mm | guides file only: barcode label above its box |
+| `--guide-note-x` / `--guide-note-y` | 2 mm / 1 mm | guides file only: the note's offset from the bleed edge and the top |
 
 Spine = interior pages x `--spine-per-page`: 26 x 0.0572 = 1.487 mm. Wrap cover = 2 x 3.175 + 2 x 210 + 1.487
 = 427.837 mm wide, 297 + 2 x 3.175 = 303.35 mm high. The `@page` size of the wrap file is that literal number,
