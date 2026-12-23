@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.m6-disclaimer-wording-version
 title: "Feature 07: whose disclaimer wording an edited version carries"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-08-feature-07-editor]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T08:45:04+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 2
 ---
 
 # p2-08-feature-07-editor.m6-disclaimer-wording-version — Feature 07: whose disclaimer wording an edited version carries
@@ -62,8 +64,11 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
   ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: filed from `p2-08` round 2 (finding 2). No card waits for it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). settled by p2-20
