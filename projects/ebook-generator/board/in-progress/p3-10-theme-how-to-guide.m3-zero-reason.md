@@ -31,8 +31,8 @@ Round 1 of `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` found a Low: th
 
 ## Acceptance criteria
 
-- [ ] AC1 — The reason given for unitless 0 covers every use the scan leaves.
-- [ ] AC2 — Line counts exact.
+- [x] AC1 — The reason given for unitless 0 covers every use the scan leaves.
+- [x] AC2 — Line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ Round 1 of `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` found a Low: th
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (the 0 reason).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ Round 1 of `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` found a Low: th
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. INDEX.md:69 and tokens.md:143: unitless 0 means no offset, margin, padding, border width or corner radius; counts unchanged.
