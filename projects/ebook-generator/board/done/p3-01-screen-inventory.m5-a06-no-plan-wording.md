@@ -4,7 +4,7 @@ title: "Screen list: A06's reason without an added rule"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/screens-part-a.md]
 depends_on: [p3-01-screen-inventory.m4-swap-outcome-and-a06-reason]
 repo: knowledge-repo
@@ -74,3 +74,4 @@ Round 1 of `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason` found a Low: 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A06 Empty's reason drops '(0 when none)' and reads as f01 AC19; 205 lines unchanged.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
