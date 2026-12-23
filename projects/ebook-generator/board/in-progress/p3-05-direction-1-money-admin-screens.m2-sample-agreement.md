@@ -4,13 +4,13 @@ title: "Direction 1: money and admin sample figures agree, and the last small sl
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:48:07+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -63,3 +63,4 @@ The follow-up card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` pa
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`'s round-1 PASS (5 Medium, 5 Low).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
