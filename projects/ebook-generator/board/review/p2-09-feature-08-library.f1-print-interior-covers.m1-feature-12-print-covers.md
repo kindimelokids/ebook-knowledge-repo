@@ -3,7 +3,7 @@ id: p2-09-feature-08-library.f1-print-interior-covers.m1-feature-12-print-covers
 title: "Feature 12: the print-ready PDF no longer holds the front and back covers (D3)"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-09-feature-08-library.f1-print-interior-covers]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T08:45:11+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 2
 ---
 
 # p2-09-feature-08-library.f1-print-interior-covers.m1-feature-12-print-covers — Feature 12: the print-ready PDF no longer holds the front and back covers (D3)
@@ -62,8 +64,11 @@ Under feature-08's D3 the print interior has a title page and a blank page where
   ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: filed from `p2-09-feature-08-library.f1-print-interior-covers` round 1 (finding 1). No card waits for it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). settled by p2-20
