@@ -67,7 +67,24 @@ Direction 3, "Pro dashboard", gets its Part B screens of `design/screens.md`: pa
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (1 High, 7 Medium, 3 Low), reviewer-design, 2026-12-23, pinned 9a35030
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | b20-admin-disclaimer.html (#s-progress, #s-success, #s-recoverable, #s-urdu) | F11.19 partly drawn: only Medical (English, its translations, Urdu) can be edited; the 27-cell grid is status chips with no control, so 18 wordings have no path (f11 AC28, AC30; card AC3) |
+  | 2 | Medium | b15 #s-progress, #s-recoverable | refund and check return disabled during a rewrite-window fix that cannot pay them back (f10 AC25; f11 AC33, AC34) |
+  | 3 | Medium | b06 #s-pack | phone-only receipt "also sent to" an email under "no email" (f01 AC17) |
+  | 4 | Medium | b20 #s-urdu; INDEX.md:276 | admin chrome in English in an Urdu app view, called an open choice (f12 AC5 settles it) |
+  | 5 | Medium | b09 #s-fatal | per-book refund with bank time not drawn as its own alternative; a hypothetical sentence instead (f10 AC20, AC22) |
+  | 6 | Medium | b05 #s-recoverable | f09 AC20's two branches in one frame, unlabelled |
+  | 7 | Medium | b17 | no book chooser, no Costs link from B14 or B15 (f11 AC16) |
+  | 8 | Medium | b04, b03, b11, b14, b12, b06, b15 | sample figures disagree within and across screens |
+  | 9 | Low | b16 | no credits-returned or refund row; a plan-month refund that fits no rule |
+  | 10 | Low | b15 #s-success | book status absent; returning a rewrite's credits does not say it closes the window (f11 AC14, AC22) |
+  | 11 | Low | b20 #s-progress | a Malayalam letter in the Kannada sample |
+  184 actions present; tokens clean; digits 0-9; a different idea from directions 1 and 2.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
