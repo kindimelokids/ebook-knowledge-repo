@@ -4,7 +4,7 @@ title: "Direction 1 (Calm studio): the Part B screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-02-direction-1-user-screens]
 repo: knowledge-repo
@@ -92,3 +92,4 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; acts.py finds all 184 actions (exit 0, re-run by the orchestrator). Author's choices: prices by page range, packs 20/60/150, plan 40 credits for ₹799 / $10, bank time from f03 AC15 without the provider's name, B11 counts, B17 running-cost view; admin drawn in English except B20 Urdu.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
