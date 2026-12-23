@@ -47,11 +47,11 @@ Observed 2026-12-23: "21" sits 0.52 to 0.68 in from the bottom trim, on top of t
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing a page number whose ink is at least 0.5 in from the trim and wholly outside the text block and every box, on every page 5 to 24 of both PDFs, with the text block's bottom margin and the page-number band stated as tokens that add up (no overlap by construction).
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -70,7 +70,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: the themed-document checklist and this fix card's AC1-AC3) on 2026-12-23, 5 items fixed (page-number band, running-head band, worksheet card overrun, p22 MCQ overrun, additive margin tokens).
 
 ## Review
 
@@ -82,3 +82,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-11-theme-picture-book round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by the theme's ui-designer agent. Top and bottom margins = --m-edge 0.5 + --band-h 0.2 + --band-gap 0.1 = 0.8 in (author's choice, not the spec's); head and number in their own bands outside the text block. Regression check source/check_margins.py: PASSED on the new tokens (47 page rows), FAILED with 88 problems on --old; re-run by the orchestrator with the same result. AC2 sweep: running head had the same defect (fixed); worksheet card and p22 MCQs overran the bottom margin (fixed); side margins and covers clear.

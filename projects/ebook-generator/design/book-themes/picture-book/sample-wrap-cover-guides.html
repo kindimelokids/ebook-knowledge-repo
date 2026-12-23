@@ -3,7 +3,8 @@
 :root {
   /* page and margins */
   --zero: 0in; --page: 8.5in; --bleed: 0.125in; --spine-w: 0.0587in; --wrap-w: 17.32in; --wrap-h: 8.75in;
-  --m-edge: 0.5in; --m-top: 0.6in; --m-bottom: 0.6in; --m-inner: 0.8in; --m-outer: 0.6in; --m-cover: 0.7in;
+  --m-edge: 0.5in; --band-h: 0.2in; --band-gap: 0.1in;
+  --m-top: calc(var(--m-edge) + var(--band-h) + var(--band-gap)); --m-bottom: calc(var(--m-edge) + var(--band-h) + var(--band-gap)); --m-inner: 0.8in; --m-outer: 0.6in; --m-cover: 0.7in;
   /* spacing scale */
   --sp-1: 0.08in; --sp-2: 0.16in; --sp-3: 0.24in; --sp-4: 0.4in; --sp-5: 0.6in; --sp-6: 0.9in;
   /* image frame */
@@ -17,7 +18,7 @@
   --fs-cover-title: 54pt; --fs-title: 42pt; --fs-h2: 30pt; --fs-story: 24pt; --fs-tab: 18pt; --fs-lead: 20pt;
   --fs-body: 16pt; --fs-small: 12pt; --fs-folio: 14pt; --fs-qmark: 40pt; --fs-back-title: 30pt; --fs-back: 15pt;
   --lh-story: 1.42; --lh-body: 1.38; --lh-tight: 1.12;
-  --track: 0.04em; --cover-art-h: 5.35in; --byline-top: 3.05in; --measure-copy: 4.4in; --vig-size: 2.6in; --wk-w: 0.9in; --wk-h: 2.1in; --toc-num-w: 0.5in; --barcode-w: 2in; --barcode-h: 1.2in; --barcode-inset: 0.25in;
+  --track: 0.04em; --cover-art-h: 5.35in; --byline-top: 3.05in; --measure-copy: 4.4in; --vig-size: 2.6in; --wk-w: 0.9in; --wk-h: 1.8in; --toc-num-w: 0.5in; --barcode-w: 2in; --barcode-h: 1.2in; --barcode-inset: 0.25in;
   --fw-bold: 700; --fw-regular: 400;
   /* colours */
   --c-paper: #FFFFFF;
@@ -76,10 +77,10 @@ html, body { background: var(--c-paper); color: var(--c-ink); font-family: var(-
 .page + .page { break-before: page; }
 .recto { padding: var(--m-top) var(--m-outer) var(--m-bottom) var(--m-inner); }
 .verso { padding: var(--m-top) var(--m-inner) var(--m-bottom) var(--m-outer); }
-.runhead { position: absolute; top: var(--m-edge); font: var(--fw-regular) var(--fs-small)/1 var(--font-body); letter-spacing: var(--track); color: var(--c-ink); }
+.runhead { position: absolute; top: var(--m-edge); height: var(--band-h); line-height: var(--band-h); font: var(--fw-regular) var(--fs-small)/var(--band-h) var(--font-body); letter-spacing: var(--track); color: var(--c-ink); }
 .recto .runhead { right: var(--m-outer); text-align: right; }
 .verso .runhead { left: var(--m-outer); }
-.folio { position: absolute; bottom: var(--m-edge); font: var(--fw-bold) var(--fs-folio)/1 var(--font-display); color: var(--c-ink); }
+.folio { position: absolute; bottom: var(--m-edge); height: var(--band-h); line-height: var(--band-h); font: var(--fw-bold) var(--fs-folio)/var(--band-h) var(--font-display); color: var(--c-ink); }
 .recto .folio { right: var(--m-outer); }
 .verso .folio { left: var(--m-outer); }
 svg { display: block; width: 100%; height: 100%; }
@@ -123,7 +124,7 @@ svg { display: block; width: 100%; height: 100%; }
 .qmark.small { font-size: var(--fs-lead); }
 
 /* story page */
-.frame { position: relative; margin-top: var(--sp-4); height: var(--frame-h); border: var(--frame-border) solid var(--c-frame); border-radius: var(--frame-radius); overflow: hidden; background: var(--c-art-sky); }
+.frame { position: relative; margin-top: var(--sp-2); height: var(--frame-h); border: var(--frame-border) solid var(--c-frame); border-radius: var(--frame-radius); overflow: hidden; background: var(--c-art-sky); }
 .tab { position: absolute; top: var(--zero); left: var(--sp-3); padding: var(--sp-1) var(--sp-3); background: var(--c-accent-soft); color: var(--c-ink); font: var(--fw-bold) var(--fs-tab)/var(--lh-tight) var(--font-display); border-radius: var(--zero) var(--zero) var(--tab-radius) var(--tab-radius); }
 .recto .tab { left: auto; right: var(--sp-3); }
 .story { margin-top: var(--sp-3); font: var(--fw-regular) var(--fs-story)/var(--lh-story) var(--font-story); color: var(--c-ink); }
@@ -156,7 +157,7 @@ h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-tight) var(--font-display); colo
 .toc .sep { height: var(--sp-3); }
 
 /* extras */
-.extra h2 { margin-top: var(--sp-3); }
+.extra h2 { margin-top: var(--zero); }
 .extra .lead { margin-top: var(--sp-2); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); color: var(--c-ink); }
 .sec { margin-top: var(--sp-3); }
 .sec h3 { font: var(--fw-bold) var(--fs-lead)/var(--lh-tight) var(--font-display); color: var(--c-ink); margin-bottom: var(--sp-2); }

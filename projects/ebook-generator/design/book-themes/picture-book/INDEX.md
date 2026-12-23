@@ -11,14 +11,14 @@
 
 | File | What | Lines |
 |---|---|---|
-| [STYLE.md](STYLE.md) | the style spec: page order, story page, heads and margins, illustration style, print files |       92 |
-| [tokens.md](tokens.md) | every font, colour, size, margin and frame value |      111 |
+| [STYLE.md](STYLE.md) | the style spec: page order, story page, heads and margins, illustration style, print files | 92 |
+| [tokens.md](tokens.md) | every font, colour, size, margin and frame value | 113 |
 | [sample-screen.html](sample-screen.html) / [.pdf](sample-screen.pdf) | screen PDF, 8.5 x 8.5 in, 25 pages | |
 | [sample-print-interior.html](sample-print-interior.html) / [.pdf](sample-print-interior.pdf) | print interior, 25 pages | |
 | [sample-wrap-cover.html](sample-wrap-cover.html) / [.pdf](sample-wrap-cover.pdf) | wrap cover, 17.32 x 8.75 in, 1 page | |
 | [sample-wrap-cover-guides.html](sample-wrap-cover-guides.html) / [.pdf](sample-wrap-cover-guides.pdf) | the same with trim, spine and barcode guides | |
 | contact-sheet-screen.jpg, contact-sheet-print-interior.jpg, wrap-cover-guides.png | images of every page, as looked at | |
-| [source/](source/) | the Python scripts that wrote the HTML (`build.py`, `art.py`); the HTML is the source of record | |
+| [source/](source/) | `build.py` and `art.py` wrote the HTML (the HTML is the source of record); `check_margins.py` is the margin regression check: `python3 source/check_margins.py` passes, `--old` fails | |
 
 ## Evidence
 
@@ -35,10 +35,11 @@ every page looked at (25 + 25 + 1 + 1; also the pages enlarged: 1, 5, 16, 21, 24
 Held on every page, as seen in the page images: type (24pt story text in one font, 16pt extras, same heading
 style); spacing (picture frame in the same place and size on pages 5 to 20, text starting at the same height); running
 heads (title on left-hand pages, part or section title on right-hand pages, none on 1 to 4 and 25); page numbers (outer
-bottom corner on 5 to 24, none before); margins (mirrored, inner 0.8 in, outer 0.6 in). Defects found and fixed during the
+bottom corner on 5 to 24, none before); margins (mirrored, inner 0.8 in, outer 0.6 in, top and bottom 0.8 in = 0.5 edge + 0.2 band + 0.1 gap; the head and the page number sit in their bands, outside the text block: `check_margins.py` passes on all 47 interior pages that have a text block, and the ink of the page number is 0.521 in from the bottom trim; the lowest content ink on pages 5 to 24 is 0.82 in from it). Defects found and fixed during the
 looks: 16 blank pages (a class name clashed with the story text style), a clipped worksheet on page 21, wind lines over the
 fox's face on page 8, a floating tail tip, the cover byline over a cloud, an unconnected kite on page 16.
 Round-1 fixes (re-rendered and looked at again, all 25 + 25 + 2 pages): wrap width now 17.32 in; head and number moved inside the 0.5 in edge; every text of 24pt or below is black.
+Fix card p3-11-theme-picture-book.f1-page-number-clear-of-text: the page number overlapped the text block by 0.09 in and printed over the worksheet card on page 21. The text block's top and bottom margins are now 0.8 in (band tokens that add up); the worksheet and the extras pages were tightened to fit (`--wk-h` 1.8 in); the picture frame sits 0.16 in below the margin so story pages are unchanged. All 25 + 25 + 2 pages were looked at again.
 Print interior differs from the screen PDF on pages 1 and 25 only (looked at: page 1 text only, page 25 blank).
 
 ## Acceptance criteria
