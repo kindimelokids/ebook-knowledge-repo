@@ -4,7 +4,7 @@ title: "How-to theme: the reason for unitless 0"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/how-to-guide]
 depends_on: [p3-10-theme-how-to-guide.m2-scan-exceptions-wording]
 repo: knowledge-repo
@@ -74,3 +74,4 @@ Round 1 of `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` found a Low: th
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. INDEX.md:69 and tokens.md:143: unitless 0 means no offset, margin, padding, border width or corner radius; counts unchanged.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
