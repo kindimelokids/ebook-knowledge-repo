@@ -4,7 +4,7 @@ title: "Direction 1 Part B: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-05-direction-1-money-admin-screens]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T21:37:16+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-05-direction-1-money-admin-screens.m1-round-1-mediums — Direction 1 Part B: round-1 Medium and Low findings
@@ -68,3 +70,4 @@ Round 1 of `p3-05-direction-1-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the A10 Low from `p3-02...m1` added as AC4 (same direction, same designer).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: round-1 2-9 (sample figures agree; B15 and B08 version and rewrite/check choosers; B15 per f11 AC14; all 27 B20 wordings editable; B20 Saving off; B09 three SMS; B11 tiles; INDEX accounts), round-2 1-2 (B17 Empty a no-book state; chooser lists the admin's own book), AC4 A10 kept preview. acts.py 184/184; lint 0.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
