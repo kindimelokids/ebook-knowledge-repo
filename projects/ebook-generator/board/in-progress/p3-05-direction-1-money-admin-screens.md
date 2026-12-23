@@ -31,10 +31,10 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 
 ## Acceptance criteria
 
-- [ ] AC1 — There is one self-contained HTML file per Part B screen of `design/screens.md`, each showing every state that screen lists, using only `tokens.md`; any new token is added there first.
-- [ ] AC2 — Every Part B user action in `design/screens-actions.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
-- [ ] AC3 — The admin screens cover what F11 and feature-11 require: prices above zero in rupees and dollars, packs, the plan, preset image styles, a user's billing country, free sign-up credits, every user, book, payment and cost, orders and fixes past 30 minutes, fixes and refunds, and the 27 disclaimer wordings with the translations to approve.
-- [ ] AC4 — `design/app/direction-{n}/INDEX.md` lists every file with its line count and states the direction is complete.
+- [x] AC1 — There is one self-contained HTML file per Part B screen of `design/screens.md`, each showing every state that screen lists, using only `tokens.md`; any new token is added there first.
+- [x] AC2 — Every Part B user action in `design/screens-actions.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
+- [x] AC3 — The admin screens cover what F11 and feature-11 require: prices above zero in rupees and dollars, packs, the plan, preset image styles, a user's billing country, free sign-up credits, every user, book, payment and cost, orders and fixes past 30 minutes, fixes and refunds, and the 27 disclaimer wordings with the translations to approve.
+- [x] AC4 — `design/app/direction-{n}/INDEX.md` lists every file with its line count and states the direction is complete.
 
 ## Files to load
 
@@ -57,7 +57,7 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 8 items fixed (B04 contradictory stacked states split, B04 cancelled/subscribed, B04 chip, B04 date, B08 delivery dates, B12 stopped plan, B15 refund dialog, B20 matrix overflow).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -73,3 +73,4 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; acts.py finds all 184 actions (exit 0, re-run by the orchestrator). Author's choices: prices by page range, packs 20/60/150, plan 40 credits for ₹799 / $10, bank time from f03 AC15 without the provider's name, B11 counts, B17 running-cost view; admin drawn in English except B20 Urdu.

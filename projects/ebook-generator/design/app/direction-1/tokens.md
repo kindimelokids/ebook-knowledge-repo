@@ -2,7 +2,7 @@
 
 > Every colour, type size, spacing step, radius, elevation and size the Direction 1 mockups use. Each is a CSS custom
 > property in the `:root` block at the top of every HTML file here; no rule outside that block holds a raw colour or
-> length. Written by `p3-02-direction-1-user-screens`. Part B (`p3-05`) reuses these.
+> length. Written by `p3-02-direction-1-user-screens`. Part B (`p3-05`) added no token: its few extra rules (admin top bar, price tables, summary tiles, pay options, receipt) are written with these.
 
 ## INDEX
 1. [Rules of use](#rules-of-use) - what counts as a token, and the few structural exceptions
