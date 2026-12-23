@@ -31,10 +31,10 @@ Round 1 of `p3-05-direction-1-money-admin-screens` raised Medium and Low finding
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
-- [ ] AC3 — Round 2's two findings are closed too (quoted on the done card, Round 2): B17's Empty and In progress agree on the free preview's cost; the chooser includes the admin's own books (f11 AC19).
-- [ ] AC4 — `p3-02-direction-1-user-screens.m1-round-1-mediums`'s Low is closed (quoted on its done card): A10's record and its progress steps agree on the kept preview (f03 AC5) in s2, s3, s4 and s6.
-- [ ] AC2 — Tokens clean; INDEX line counts exact.
+- [x] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [x] AC3 — Round 2's two findings are closed too (quoted on the done card, Round 2): B17's Empty and In progress agree on the free preview's cost; the chooser includes the admin's own books (f11 AC19).
+- [x] AC4 — `p3-02-direction-1-user-screens.m1-round-1-mediums`'s Low is closed (quoted on its done card): A10's record and its progress steps agree on the kept preview (f03 AC5) in s2, s3, s4 and s6.
+- [x] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
 
@@ -50,7 +50,7 @@ Round 1 of `p3-05-direction-1-money-admin-screens` raised Medium and Low finding
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 3 items fixed (B08 radios in labels, two empty inputs removed, B15 Open wrap).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,4 @@ Round 1 of `p3-05-direction-1-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the A10 Low from `p3-02...m1` added as AC4 (same direction, same designer).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: round-1 2-9 (sample figures agree; B15 and B08 version and rewrite/check choosers; B15 per f11 AC14; all 27 B20 wordings editable; B20 Saving off; B09 three SMS; B11 tiles; INDEX accounts), round-2 1-2 (B17 Empty a no-book state; chooser lists the admin's own book), AC4 A10 kept preview. acts.py 184/184; lint 0.

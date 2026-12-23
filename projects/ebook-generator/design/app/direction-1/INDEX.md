@@ -44,7 +44,7 @@ Calm studio is editorial and book-first: generous white space on warm paper, a s
 | [b02-billing-country.html](b02-billing-country.html) | HTML, 6 views | 270 | B02 Billing country |
 | [b03-credit-packs.html](b03-credit-packs.html) | HTML, 6 views | 270 | B03 Credit packs |
 | [b04-monthly-plan.html](b04-monthly-plan.html) | HTML, 6 views | 270 | B04 Monthly plan |
-| [b05-pay.html](b05-pay.html) | HTML, 7 views | 270 | B05 Pay |
+| [b05-pay.html](b05-pay.html) | HTML, 8 views | 270 | B05 Pay |
 | [b06-receipt.html](b06-receipt.html) | HTML, 7 views | 270 | B06 Receipt |
 | [b07-billing-and-balance.html](b07-billing-and-balance.html) | HTML, 7 views | 270 | B07 Billing and balance |
 | [b08-request-a-fix.html](b08-request-a-fix.html) | HTML, 6 views | 270 | B08 Request a fix |
@@ -91,7 +91,7 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 | B02 Billing country | Empty, Loading, Success | In progress, Recoverable error, Fatal error | none |
 | B03 Credit packs | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
 | B04 Monthly plan | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
-| B05 Pay | Empty, Loading, In progress, Recoverable error, Success | Fatal error | Success for a pack and for a plan month |
+| B05 Pay | Empty, Loading, In progress, Recoverable error, Success | Fatal error | Success for a pack; Success for a plan month |
 | B06 Receipt | Loading, Success | Empty, In progress, Recoverable error, Fatal error | A book in another script, and a phone-only account |
 | B07 Billing and balance | Empty, Loading, In progress, Success | Recoverable error, Fatal error | Variant: phone-only account |
 | B08 Request a fix | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
@@ -142,7 +142,7 @@ All 184 actions of `screens-actions.md`, Part A (133 on A01 to A18) and Part B (
 | B02 b02-billing-country.html | [x] F9.02 (1,2,6) |
 | B03 b03-credit-packs.html | [x] F9.07 (1,2,3,4,6) |
 | B04 b04-monthly-plan.html | [x] F9.09 (1,2,6); [x] F9.10 (3); [x] F9.12 (6); [x] F9.13 (3); [x] F9.14 (3,4); [x] F9.22 (3); [x] F9.23 (6) |
-| B05 b05-pay.html | [x] F9.05 (1,2,6,7); [x] F9.16 (4); [x] F9.17 (3) |
+| B05 b05-pay.html | [x] F9.05 (1,2,6,7,8); [x] F9.16 (4); [x] F9.17 (3) |
 | B06 b06-receipt.html | [x] F9.06 (2,6,7) |
 | B07 b07-billing-and-balance.html | [x] F9.04 (6); [x] F9.08 (6); [x] F9.19 (6,7); [x] F9.20 (1,6); [x] F9.21 (2,3,6,7) |
 | B08 b08-request-a-fix.html | [x] F12.08 (3); [x] F10.01 (2,3,6); [x] F10.02 (3); [x] F10.03 (1,4); [x] F10.08 (3) |
@@ -168,7 +168,7 @@ F9.04 (no control on B07 to change the billing country), F3.04 (no cancel, pause
 - Product name: the wordmark reads "Folio", a placeholder, not a naming decision.
 - Prices, credit costs, image-style names and the per-tier image allowance are sample figures (the admin sets them, f11).
 - Page widths: one desktop width only; a phone layout is not drawn in this card.
-- Part B sample figures: prices (Basic from ₹249 or $4, Standard ₹499 or $7 for 24 to 100 pages, Premium from ₹999 or $14), packs of 20, 60 and 150 credits, the plan at ₹799 or $10 for 40 credits a month, 5 admin accounts and 11 books. They are examples; the admin sets the real ones (f11), and the page ranges per tier are drawn from f02's "tier and page range".
+- Part B sample figures: prices (Basic from ₹249 or $4, Standard ₹499 or $7 for 24 to 100 pages, Premium from ₹999 or $14), packs of 20, 60 and 150 credits, the plan at ₹799 or $10 for 40 credits a month, 5 user accounts (one admin, who owns one test book) and 11 books of users. They are examples; the admin sets the real ones (f11), and the page ranges per tier are drawn from f02's "tier and page range".
 - Bank time: money refunds say "3-5 working days at the payment provider, then 5-7 at the bank", f03 AC15's figures for Razorpay with the provider's name left out, because the payment provider is Phase 4's.
 - Admin screens are drawn in English with the same top bar and one extra row of part links; one Urdu view (B20, the Urdu wording) is drawn, other admin screens mirror by the same logical properties.
 - Where a screen has two views of one state (for example a delayed order and a failed one), the second is stacked under the first inside the same state section.
