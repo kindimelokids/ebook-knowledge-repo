@@ -95,7 +95,7 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 | B06 Receipt | Loading, Success | Empty, In progress, Recoverable error, Fatal error | A book in another script, and a phone-only account |
 | B07 Billing and balance | Empty, Loading, In progress, Success | Recoverable error, Fatal error | Variant: phone-only account |
 | B08 Request a fix | Empty, Loading, In progress, Recoverable error, Success | Fatal error | none |
-| B09 Fix progress and result | Loading, In progress, Fatal error, Success | Empty, Recoverable error | Variant: phone-only account |
+| B09 Fix progress and result | Loading, In progress, Fatal error, Success | Empty, Recoverable error | Variant: phone-only account, Hindi |
 | B10 Admin gate | Loading, Recoverable error, Fatal error, Success | Empty, In progress | none |
 | B11 Admin home | Empty, Loading, In progress, Success | Recoverable error, Fatal error | none |
 | B12 Admin: prices, packs and plan | Loading, In progress, Recoverable error, Success | Empty, Fatal error | No pack on sale: add a pack |
@@ -168,7 +168,7 @@ F9.04 (no control on B07 to change the billing country), F3.04 (no cancel, pause
 - Product name: the wordmark reads "Folio", a placeholder, not a naming decision.
 - Prices, credit costs, image-style names and the per-tier image allowance are sample figures (the admin sets them, f11).
 - Page widths: one desktop width only; a phone layout is not drawn in this card.
-- Part B sample figures: prices (Basic from ₹249 or $4, Standard ₹499 or $7 for 24 to 100 pages, Premium from ₹999 or $14), packs of 20, 60 and 150 credits, the plan at ₹799 or $10 for 40 credits a month, 5 user accounts (one admin, who owns one test book) and 11 books of users. They are examples; the admin sets the real ones (f11), and the page ranges per tier are drawn from f02's "tier and page range".
+- Part B sample figures: prices (Basic from ₹249 or $4, Standard ₹499 or $7 for 24 to 100 pages, Premium from ₹999 or $14), packs of 20, 60 and 150 credits, the plan at ₹799 or $10 for 40 credits a month, 5 user accounts (the admin's account is not one of them) and 12 books: 11 belonging to those users and one test book of the admin's own; B11, B14 and B17 all count them this way. They are examples; the admin sets the real ones (f11), and the page ranges per tier are drawn from f02's "tier and page range".
 - Bank time: money refunds say "3-5 working days at the payment provider, then 5-7 at the bank", f03 AC15's figures for Razorpay with the provider's name left out, because the payment provider is Phase 4's.
 - Admin screens are drawn in English with the same top bar and one extra row of part links; one Urdu view (B20, the Urdu wording) is drawn, other admin screens mirror by the same logical properties.
 - Where a screen has two views of one state (for example a delayed order and a failed one), the second is stacked under the first inside the same state section.

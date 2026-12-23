@@ -31,8 +31,8 @@ The follow-up card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` pa
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each of the ten findings of `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it: B09 balances move with the returns; no refund path the spec forbids (the phone book's fix and SMS); B08 and B15 choosers agree with the versions and windows shown; B17 draws a zero-cost Empty; the admin's own book counted one way on B11, B14, B17 and in INDEX; A10's chapter counter one rule; B05's sentence on one line; the Hindi account's SMS in Hindi.
-- [ ] AC2 — Tokens clean; INDEX line counts exact; acts.py 184/184.
+- [x] AC1 — Each of the ten findings of `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it: B09 balances move with the returns; no refund path the spec forbids (the phone book's fix and SMS); B08 and B15 choosers agree with the versions and windows shown; B17 draws a zero-cost Empty; the admin's own book counted one way on B11, B14, B17 and in INDEX; A10's chapter counter one rule; B05's sentence on one line; the Hindi account's SMS in Hindi.
+- [x] AC2 — Tokens clean; INDEX line counts exact; acts.py 184/184.
 
 ## Files to load
 
@@ -49,7 +49,7 @@ The follow-up card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` pa
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -64,3 +64,4 @@ The follow-up card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` pa
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`'s round-1 PASS (5 Medium, 5 Low).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All ten findings fixed per the author, from one story per figure: fix windows (Kitchen Garden Basics, Tax Basics for Freelancers, the phone book paid 19 Dec), balances move on returns, 12 books (11 users' + admin test book) counted alike on B11, B14, B17, INDEX; A10 counter one rule; B05 strong; Hindi SMS. acts.py 184/184; lint 0.
