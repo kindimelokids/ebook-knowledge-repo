@@ -4,7 +4,7 @@ title: "The children's picture book theme, rendered as a sample book"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/picture-book]
 depends_on: []
 repo: knowledge-repo
@@ -89,3 +89,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Pip and the Big Red Kite": 25-page screen PDF and print interior at 8.5 × 8.5 in, wrap cover 17.18 × 8.75 in (spine with no text under 80 pages), contact sheets as evidence. Author's choices, not the owner's: fonts (Arial Rounded MT Bold, Chalkboard SE, Avenir Next; licensing is Phase 4's), white interior with no bleed, extras over three pages, 3 options per MCQ. UNVERIFIED: the spine rate and barcode area; RGB, so Phase 4 converts the cover to CMYK.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). theme rendered; round 1 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1-3
