@@ -3,13 +3,13 @@ id: p2-20-spec-reconcile
 title: "Bring SPEC.md and the feature files in line with the owner's sign-off decisions"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T08:19:28+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -73,3 +73,4 @@ say one thing.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by `p2-15` (SIGN-OFF.md §3). Waits for the owner's §1 and §2 decisions.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: depends on `p2-15-spec-index.m4-both-sides-of-x9-x11` (p2-15 round 2 finding 1): §3 must name both sides of X5, X9 and X11 before these edits are made.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner accepted every recommendation (AskUserQuestion, 2026-12-23: "Accept all"), so only the recommended side of X5, X9 and X11 is edited and `.m4` no longer gates this card; dependency removed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
