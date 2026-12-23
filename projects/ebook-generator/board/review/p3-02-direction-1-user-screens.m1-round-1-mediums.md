@@ -62,7 +62,14 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Low), reviewer-design, 2026-12-23, pinned b81919a
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | a10-order-progress.html s2 (also s3, s4, s6) | record says the preview was kept while s2 shows Contents "to come", against f03 AC5 and the page's own s5 |
+  Every in-scope finding closed on its render; 184/184 actions; states in order; tokens clean; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -74,3 +81,4 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: A11 book cards open A12; A16/A17 admin no-cost views (f11 AC19); A18 bank times and f01 AC28 deletion statements; A15 confirm per mode; A03 Hindi success; A10 refund wording and full record, 'Paid by card' in money; A06 s8 SMS statements; A12 checks text vs f04 AC24/25, Carries line, s7 the same order after refund. acts.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low added to `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` as AC4.
