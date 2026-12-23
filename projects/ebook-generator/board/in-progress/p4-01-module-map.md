@@ -77,6 +77,12 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
   | 5 | Low | module-map.md:37, :45, :173 | no module owns the image model per tier |
   44 owned items unique; no upward edge; ports name real cards; core slice matches the owner; A1-A7 labelled; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | High: F1 deletion only partly mapped | 14 modules gain an idempotent `eraseUser(userId, bookIds)`; `account-closure` moves to rank 10 (`app` 11) and calls each as its own `jobs.step` after `running(userId)` is false; `notifications.sendFinal` keeps no address; new §Account deletion table gives every owned table, prefix and queue its fate (erased, anonymised, kept for a stated legal reason tagged UNVERIFIED, or nothing to erase); rule 8 keeps it complete |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -87,3 +93,4 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4: the orchestrator filed p4-13..p4-18 for the ports no card decided and named them in §Ports; project INDEX row 7 updated by the orchestrator.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `architecture/module-map.md` (now 254 lines; INDEX count updated): `eraseUser(userId, bookIds)` on the 14 modules that hold user or book data; `account-closure` moved to rank 10 (`app` 11) and calls all 14; new §Account deletion walks every owned table, prefix and queue (erased, anonymised, or kept as payment records, `UNVERIFIED` which ones, for a lawyer); rule 8 added. The four mediums are untouched, except that closure now also calls `catalog`, `metering`, `images`, `validator`, `generation` and `admin`.
