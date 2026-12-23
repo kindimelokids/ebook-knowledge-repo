@@ -32,6 +32,7 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 ## Acceptance criteria
 
 - [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [ ] AC3 — Round 2's two findings are closed too: A12's record and disclaimer notice agree with f04 AC25; A11 Empty's balance matches the top bar.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -62,3 +63,4 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-03-direction-2-user-screens` round 1 (its Medium and Low findings).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.

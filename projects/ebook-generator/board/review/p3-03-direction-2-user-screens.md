@@ -98,7 +98,15 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-03-direction-2-user-screens.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-design, 2026-12-23, pinned b6b6122
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | a12-book-page.html (Success, Phone) | the record says "Not sensitive (you confirmed...)" while a notice above says a disclaimer page was added; f04 AC25 gives no disclaimer for a confirmed non-sensitive book |
+  | 2 | Low | a11-my-library.html (Empty) | "balance 20" in the body, 42 in the top bar |
+  All five round-1 Highs fixed on the render; 133 Part A actions present; tokens clean; a different idea from directions 1 and 3.
+  ```
 
 ## Handoff log
 
@@ -111,3 +119,4 @@ Medium and Low findings: card `p3-03-direction-2-user-screens.m1-round-1-mediums
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-03-direction-2-user-screens.m1-round-1-mediums`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its findings added to `.m1-round-1-mediums` as AC3.
