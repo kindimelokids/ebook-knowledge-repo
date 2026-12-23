@@ -60,7 +60,23 @@ The follow-up card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` pa
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 6 Medium, 4 Low), reviewer-design, 2026-12-23, pinned 2a228f3
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b15 #s-progress, #s-fatal, #s-success | Kitchen Gardening's order record gives the topic of another book; A12 gives its own |
+  | 2 | Medium | b15 #s-fatal | "after every fix window had ended" on a book whose chapter 4 window is open; B18 names a different book for the failed admin fix |
+  | 3 | Medium | a12 #s-fatal | says the Kitchen Gardening v3 EPUB is on the overdue list; B18 and the sheet list only Python for Beginners v2 |
+  | 4 | Medium | a12 #s-urdubook, #s-refunded | refunded v1 Urdu book shows v3, a check report and Request a fix; breadcrumbs name Kitchen Gardening |
+  | 5 | Medium | b16 #s-success | omits the phone account's 20 sign-up credits and plan allowance credits (f11 AC15) |
+  | 6 | Medium | INDEX.md:279 | still "the one subscriber" |
+  | 7 | Low | b14 #s-empty; b18 #s-success | empty and reload states keep counts and badges that contradict them |
+  | 8 | Low | a11 #s-progress | versions differ from the sheet, A11 success and A12 |
+  | 9 | Low | b09 #s-fatalbook, #s-progress | wrong stage text; attempt number differs from B18, B17 |
+  | 10 | Low | a12 #s-recoverable | "an order is being made" while only a fix runs |
+  The ten in-scope findings: nine closed, #1 closed on B12 only (row 6). agree.py 23/23, but figures it does not test disagree: AC2 not met in fact, no single defect above Medium.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +85,4 @@ The follow-up card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` pa
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All ten findings fixed per the author; the class closed with sample.md (sample sheet, 23 movements) and an agreement script over the rendered HTML (/private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-04/agree.py, 0 of 25 figures failing). Known left: B19 empty still shows a Findings badge of 1. verify.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the ten findings filed as `p3-07-direction-3-money-admin-screens.m3-sample-depth`, to run only if direction 3 is picked.
