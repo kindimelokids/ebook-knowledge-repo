@@ -32,6 +32,7 @@ The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low fi
 ## Acceptance criteria
 
 - [ ] AC1 — Each Medium and Low finding of the card's reviews is closed in the theme's files, re-rendered where it shows in a PDF, and checked on the rendered page.
+- [ ] AC3 — Round 2's Medium is closed: the print worksheet intro no longer points to a "grey line" now that the example row is black in print (pages 10, 16, 21; source/build.py:263).
 - [ ] AC2 — The theme's INDEX, style spec and tokens agree with the committed PDFs; line counts exact.
 
 ## Files to load
@@ -62,3 +63,4 @@ The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low fi
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book` round 1 (its Medium and Low findings).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's Medium added as AC3.

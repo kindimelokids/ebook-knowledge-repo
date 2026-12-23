@@ -85,7 +85,14 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-09-theme-reference-case-book.m1-round-1-low`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium), reviewer-design, 2026-12-23, pinned d6f5ca6
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | source/build.py:263; print-interior.html:146 | new from fix 1: the print worksheet intro still says "The grey line is an example", but the example row is now black (pages 10, 16, 21) |
+  Round-1 findings 1 and 2 fixed: all 14,748 text-drawing operators in the interior at 0 0 0 rg; closest ink 0.622 / 0.646 / 0.788 in on pages 6-23.
+  ```
 
 ## Handoff log
 
@@ -96,3 +103,4 @@ Medium and Low findings: card `p3-09-theme-reference-case-book.m1-round-1-low`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1-2
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the authoring agent fixed the High findings; Medium and Low filed as `p3-09-theme-reference-case-book.m1-round-1-low`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its Medium added to `.m1-round-1-low` as AC3.
