@@ -65,7 +65,26 @@ Before any direction is drawn, one list says which screens the app has, which us
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (2 High, 10 Medium, 2 Low), reviewer-design, 2026-12-23, pinned 354033d
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | screens.md:282; screens-part-b.md:119, :149, :159 | no admin list of every book (SPEC F11 step 2, f11 AC4, f11 Data out); only B15 (one book) and F11.11 "Open a book", so refund, credit return and admin fix cannot be reached |
+  | 2 | High | screens.md:217; screens-part-b.md:189 | f08 AC23's admin list of versions and formats whose remade file is not ready at 30 minutes has no screen or action |
+  | 3 | Medium | screens-part-a.md:47 | A03 lacks f01 AC6 (sign-in before the verification link is opened) |
+  | 4 | Medium | screens.md:89, :99 | no language picker on the sign-in screen (f01 AC2) |
+  | 5 | Medium | screens.md:136 | F2.16 (f02 AC29, an accepted order's record) placed on A08, before acceptance; no screen shows it |
+  | 6 | Medium | screens-part-a.md:137-138 | A12's "not available yet" filed as recoverable, f08's table says fatal |
+  | 7 | Medium | screens-part-a.md:188 | A17 calls a report with problems a fatal error; f07 AC32 says it has not failed |
+  | 8 | Medium | screens-part-a.md:202-205; screens.md:203 | A18 lacks the paid-swap done/credits notice (f07 AC37) and the all-images-remade notice (f06 AC36, f10 AC13a) |
+  | 9 | Medium | screens-part-a.md:167, :169 | A15 lacks the upload rights tick (f06 AC30, AC10) |
+  | 10 | Medium | screens-part-b.md:52-55 | B04 "undo cancel" lacks re-registration with extra authentication (f09 AC18) |
+  | 11 | Medium | screens-part-b.md:105 | B09 lacks a fix's warnings for parts it may not change (f10 AC13, AC33) |
+  | 12 | Medium | screens-part-b.md:122, :182 | B11 counts and B17 live costs are not in the spec but cited to it |
+  | 13 | Low | screens-part-a.md:197 | "too few credits" cited to f09 AC23 (a paused plan) |
+  | 14 | Low | design/INDEX.md:44 | who ticks actions whose flow is in one part and screen in the other is unclear |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
