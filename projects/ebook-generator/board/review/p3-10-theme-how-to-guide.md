@@ -67,7 +67,20 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (1 High, 3 Medium, 4 Low), reviewer-design, 2026-12-23, pinned 80bf1a2
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | sample-screen.html:68, sample-print-interior.html:68; tokens.md:109; style-spec.md:56, 91 | the chapter-band numeral column shrinks under a long title (title starts 1.569/1.583/1.764 in on p5/p11/p17), so like pages differ (feature-05 AC9, feature-04 AC14); built to the 0.7 in token, chapter 1's title takes 3 lines and breaks the fit rule |
+  | 2 | Medium | sample-screen.html:185; style-spec.md:48-49 | p24 verso head "ANSWER KEY" contradicts the book-title rule |
+  | 3 | Medium | sample-wrap-cover.html:178, 180; tokens.md:120 | front-panel safe area measured from the bleed edge (0.375 in from trim); unbalanced subtitle differs from the screen cover |
+  | 4 | Medium | sample-screen.html:186; style-spec.md:75 | the screen PDF's back cover shows the print-only barcode block |
+  | 5 | Low | all HTML :15, :68; tokens.md | unused --fs-ch-num, raw line-height 1 |
+  | 6 | Low | style-spec.md:61 | the extras heading label is unspecified and inconsistent |
+  | 7 | Low | tokens.md:27 | Charter Italic embedded but not listed |
+  | 8 | Low | sample-screen.html:167, 185 | straight and curly apostrophes mixed |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
