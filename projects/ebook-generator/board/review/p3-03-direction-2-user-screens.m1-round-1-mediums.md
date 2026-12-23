@@ -4,7 +4,7 @@ title: "Direction 2: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-03-direction-2-user-screens]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T21:48:45+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-03-direction-2-user-screens.m1-round-1-mediums — Direction 2: round-1 Medium and Low findings
@@ -66,3 +68,4 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All eight findings fixed per the author: R1 6 A14 Urdu isolates; 7 A11 Urdu meta; 8 INDEX counts alone in Lines; 9 A07 headings; 10 A09 Nastaliq; 11 A18 failed-fix alternatives; R2 1 A12 disclaimer notice per f04 AC25 (and A18 catalogue made conditional); 2 A11 Empty balance. check2.py 184/184.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
