@@ -4,13 +4,13 @@ title: "Course theme: a QnA question never splits from its writing lines"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/course-workbook]
 depends_on: [p3-08-theme-course-workbook.m1-fit-rules-and-tokens]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:45:20+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -62,3 +62,4 @@ The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low:
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` round 1 (finding 2).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
