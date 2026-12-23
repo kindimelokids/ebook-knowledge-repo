@@ -4,13 +4,13 @@ title: "Course theme: fit rules as flow, not a content cap; the last raw values 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/course-workbook]
 depends_on: [p3-08-theme-course-workbook]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T16:23:07+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -64,3 +64,4 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-08-theme-course-workbook` round 1 (findings 1 to 3).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
