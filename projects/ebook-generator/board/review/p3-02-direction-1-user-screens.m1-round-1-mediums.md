@@ -4,7 +4,7 @@ title: "Direction 1: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-02-direction-1-user-screens]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T21:12:00+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-02-direction-1-user-screens.m1-round-1-mediums — Direction 1: round-1 Medium and Low findings
@@ -71,3 +73,4 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f1-a12-order-record`'s findings added as AC5.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: A11 book cards open A12; A16/A17 admin no-cost views (f11 AC19); A18 bank times and f01 AC28 deletion statements; A15 confirm per mode; A03 Hindi success; A10 refund wording and full record, 'Paid by card' in money; A06 s8 SMS statements; A12 checks text vs f04 AC24/25, Carries line, s7 the same order after refund. acts.py 184/184.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
