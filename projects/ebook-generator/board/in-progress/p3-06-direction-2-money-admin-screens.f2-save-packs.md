@@ -46,11 +46,11 @@ Observed 2026-12-23: no control on B12 saves a changed pack; #s-success has no S
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing B12 #s-success (and the phone view) with a visible save for changed per-book prices and a save for each changed pack, tagged F11.03 and F11.04.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -69,7 +69,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: the app-screen checklist and this fix card's AC1-AC3) on 2026-12-23, 2 items fixed (Add a pack had no form; phone inputs squeezed empty).
 
 ## Review
 
@@ -81,3 +81,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-06-direction-2-money-admin-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 2's ui-designer. B12 #s-success and #s-phone carry "Save prices" and "Save packs" (F11.03, F11.04); new #s-packsaved (purchases from now follow the change, f11 AC8); new #s-newpack, the add-a-pack form with its refusals (the AC2 sweep's one gap; plan, styles and free credits already save). Phone inputs keep their values (one tokenised rule). Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_savepacks.sh (FAIL on the old B12, PASS now). check2.py 184/184.

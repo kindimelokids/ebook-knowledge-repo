@@ -44,26 +44,26 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 | [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | 239 | A16 Rewrite with AI | 6 | 0 | 9 |
 | [a17-check-with-ai.html](a17-check-with-ai.html) | 239 | A17 Check with AI and its report | 6 | 0 | 7 |
 | [a18-notices.html](a18-notices.html) | 239 | A18 Notices (in-app, email, SMS) | 6 | 0 | 9 |
-| [b01-prices.html](b01-prices.html) | 257 | B01 Prices | 2 | 4 | 8 |
-| [b02-billing-country.html](b02-billing-country.html) | 257 | B02 Billing country | 3 | 3 | 7 |
-| [b03-credit-packs.html](b03-credit-packs.html) | 257 | B03 Credit packs | 5 | 1 | 8 |
-| [b04-monthly-plan.html](b04-monthly-plan.html) | 257 | B04 Monthly plan | 5 | 1 | 9 |
-| [b05-pay.html](b05-pay.html) | 257 | B05 Pay | 5 | 1 | 8 |
-| [b06-receipt.html](b06-receipt.html) | 257 | B06 Receipt | 2 | 4 | 8 |
-| [b07-billing-and-balance.html](b07-billing-and-balance.html) | 257 | B07 Billing and balance | 4 | 2 | 9 |
-| [b08-request-a-fix.html](b08-request-a-fix.html) | 257 | B08 Request a fix | 5 | 1 | 8 |
-| [b09-fix-progress-and-result.html](b09-fix-progress-and-result.html) | 257 | B09 Fix progress and result | 4 | 2 | 11 |
-| [b10-admin-gate.html](b10-admin-gate.html) | 257 | B10 Admin gate | 4 | 2 | 7 |
-| [b11-admin-home.html](b11-admin-home.html) | 257 | B11 Admin home | 4 | 2 | 7 |
-| [b12-admin-prices-packs-and-plan.html](b12-admin-prices-packs-and-plan.html) | 257 | B12 Admin prices, packs and plan | 4 | 2 | 8 |
-| [b13-admin-settings.html](b13-admin-settings.html) | 257 | B13 Admin settings: free credits, image styles | 4 | 2 | 7 |
-| [b14-admin-users-and-books.html](b14-admin-users-and-books.html) | 257 | B14 Admin users and books | 4 | 2 | 8 |
-| [b15-admin-book.html](b15-admin-book.html) | 257 | B15 Admin book | 5 | 1 | 12 |
-| [b16-admin-payments-and-credits.html](b16-admin-payments-and-credits.html) | 257 | B16 Admin payments and credits | 4 | 2 | 7 |
-| [b17-admin-costs.html](b17-admin-costs.html) | 257 | B17 Admin costs | 4 | 2 | 7 |
-| [b18-admin-overdue-list.html](b18-admin-overdue-list.html) | 257 | B18 Admin overdue list | 4 | 2 | 7 |
-| [b19-admin-findings-list.html](b19-admin-findings-list.html) | 257 | B19 Admin findings list | 3 | 3 | 7 |
-| [b20-admin-disclaimer-wording.html](b20-admin-disclaimer-wording.html) | 257 | B20 Admin disclaimer wording | 4 | 2 | 8 |
+| [b01-prices.html](b01-prices.html) | 258 | B01 Prices | 2 | 4 | 8 |
+| [b02-billing-country.html](b02-billing-country.html) | 258 | B02 Billing country | 3 | 3 | 7 |
+| [b03-credit-packs.html](b03-credit-packs.html) | 258 | B03 Credit packs | 5 | 1 | 8 |
+| [b04-monthly-plan.html](b04-monthly-plan.html) | 258 | B04 Monthly plan | 5 | 1 | 9 |
+| [b05-pay.html](b05-pay.html) | 258 | B05 Pay | 5 | 1 | 8 |
+| [b06-receipt.html](b06-receipt.html) | 258 | B06 Receipt | 2 | 4 | 8 |
+| [b07-billing-and-balance.html](b07-billing-and-balance.html) | 258 | B07 Billing and balance | 4 | 2 | 9 |
+| [b08-request-a-fix.html](b08-request-a-fix.html) | 258 | B08 Request a fix | 5 | 1 | 8 |
+| [b09-fix-progress-and-result.html](b09-fix-progress-and-result.html) | 258 | B09 Fix progress and result | 4 | 2 | 11 |
+| [b10-admin-gate.html](b10-admin-gate.html) | 258 | B10 Admin gate | 4 | 2 | 7 |
+| [b11-admin-home.html](b11-admin-home.html) | 258 | B11 Admin home | 4 | 2 | 7 |
+| [b12-admin-prices-packs-and-plan.html](b12-admin-prices-packs-and-plan.html) | 258 | B12 Admin prices, packs and plan | 4 | 2 | 10 |
+| [b13-admin-settings.html](b13-admin-settings.html) | 258 | B13 Admin settings: free credits, image styles | 4 | 2 | 7 |
+| [b14-admin-users-and-books.html](b14-admin-users-and-books.html) | 258 | B14 Admin users and books | 4 | 2 | 8 |
+| [b15-admin-book.html](b15-admin-book.html) | 258 | B15 Admin book | 5 | 1 | 12 |
+| [b16-admin-payments-and-credits.html](b16-admin-payments-and-credits.html) | 258 | B16 Admin payments and credits | 4 | 2 | 7 |
+| [b17-admin-costs.html](b17-admin-costs.html) | 258 | B17 Admin costs | 4 | 2 | 7 |
+| [b18-admin-overdue-list.html](b18-admin-overdue-list.html) | 258 | B18 Admin overdue list | 4 | 2 | 7 |
+| [b19-admin-findings-list.html](b19-admin-findings-list.html) | 258 | B19 Admin findings list | 3 | 3 | 7 |
+| [b20-admin-disclaimer-wording.html](b20-admin-disclaimer-wording.html) | 258 | B20 Admin disclaimer wording | 4 | 2 | 8 |
 
 No sub-folders. HTML files have no line limit.
 
@@ -230,8 +230,8 @@ Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls th
 | [x] | F10.11 | See warnings for a free-check failure found only in a part the fix may not change | [B09 success](b09-fix-progress-and-result.html#s-success) |
 | [x] | F11.01 | Non-admin refused; visitor asked to sign in | [B10 recov](b10-admin-gate.html#s-recov) and [B10 fatal](b10-admin-gate.html#s-fatal) |
 | [x] | F11.02 | Open the admin view with every part | [B11 success](b11-admin-home.html#s-success) |
-| [x] | F11.03 | Set per-book prices per tier in rupees and dollars | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) |
-| [x] | F11.04 | Add, change, stop packs | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) |
+| [x] | F11.03 | Set per-book prices per tier in rupees and dollars | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) and [B12 phone](b12-admin-prices-packs-and-plan.html#s-phone) |
+| [x] | F11.04 | Add, change, stop packs | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) and [B12 packsaved](b12-admin-prices-packs-and-plan.html#s-packsaved) and [B12 newpack](b12-admin-prices-packs-and-plan.html#s-newpack) and [B12 phone](b12-admin-prices-packs-and-plan.html#s-phone) |
 | [x] | F11.05 | Change the plan's price and allowance, or stop offering it | [B12 success](b12-admin-prices-packs-and-plan.html#s-success) |
 | [x] | F11.06 | Set the free sign-up credits | [B13 success](b13-admin-settings.html#s-success) |
 | [x] | F11.07 | Add or retire a preset image style | [B13 success](b13-admin-settings.html#s-success) |
