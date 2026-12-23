@@ -90,7 +90,14 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-10-theme-how-to-guide.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High), reviewer-design, 2026-12-23, pinned 7049f34
+  ```
+  VERDICT: PASS
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|---|---|---|---|
+  | — | — | — | No Critical or High. Round-1 finding 1 fixed: chapter title at 1.833 in, 2 lines, on p5, p11 and p17 in both PDFs | — |
+  25/25/1 pages; interior p2-24 pixel-identical to the screen PDF; line counts exact; round-1 Medium/Low already filed.
+  ```
 
 ## Handoff log
 
