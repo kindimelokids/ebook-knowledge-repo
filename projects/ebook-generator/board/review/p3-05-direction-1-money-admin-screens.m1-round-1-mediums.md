@@ -60,7 +60,23 @@ Round 1 of `p3-05-direction-1-money-admin-screens` raised Medium and Low finding
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 5 Medium, 5 Low), reviewer-design, 2026-12-23, pinned 22ece9c
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b09 s2, s3 vs s5 | round-1 finding 2 (B09 part) still open: credits "returned", top bar stays at 24 in every frame |
+  | 2 | Medium | b09 s7 + b06 s7 | the phone account's book paid 22 Nov has a fix running 23 Dec and a "₹249 refunded" SMS, a path f10/f11 AC26 and AC33 forbid |
+  | 3 | Medium | b08 s3 "Rooftop Herbs" | version chooser lists an 11 Dec Chapter 2 rewrite whose window "ends 25 Dec"; the Chapter 4 window has no rewrite version listed |
+  | 4 | Medium | b15 s4, s7 vs s6 | return chooser lists a rewrite and a check that disagree with the versions table; s4 "Delivered" beside "refunded on 23 Dec" |
+  | 5 | Medium | b17 s1 | the Empty state (a book with no costs, total 0) is only described, not drawn |
+  | 6 | Low | b17 s1, s6, s7 vs b14, b11 | the admin's own test book is counted differently on B17, B14 and B11 |
+  | 7 | Low | INDEX.md:171 | "5 user accounts (one admin...)" reads as if B14 drew an admin row |
+  | 8 | Low | a10 s2-s7 vs s5 | chapter counter "0 of 8" vs s5 "2 of 9": unclear whether it counts chapter 1 (f03 AC5) |
+  | 9 | Low | b05 s8 | `.msg b` is display:block, so the balance sentence breaks into three lines |
+  | 10 | Low | b09 s7, b06 s7 | the phone account's SMS are in English though its app language is Hindi (f10) |
+  All other in-scope findings closed on the render; 184/184; tokens clean; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -71,3 +87,4 @@ Round 1 of `p3-05-direction-1-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: round-1 2-9 (sample figures agree; B15 and B08 version and rewrite/check choosers; B15 per f11 AC14; all 27 B20 wordings editable; B20 Saving off; B09 three SMS; B11 tiles; INDEX accounts), round-2 1-2 (B17 Empty a no-book state; chooser lists the admin's own book), AC4 A10 kept preview. acts.py 184/184; lint 0.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the ten findings filed as `p3-05-direction-1-money-admin-screens.m2-sample-agreement`.
