@@ -68,7 +68,27 @@ say one thing.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: FAIL (2 High, 7 Medium, 4 Low), reviewer-spec, 2026-12-23, pinned 6dc74f8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | SPEC.md:53-55, :156, :89-90 | AC2 removes "Changed by" only once the text says what the answers say; all were removed and the "answer holds" rule replaced by "the flows agree with every owner answer", yet F8 ("every version of every book stays"; feature-08 Q4 lets a user delete a book), F3 ("an email"; 01 Q12 gives phone-only accounts SMS), F7 and Users and roles still differ from answers their old lines listed |
+  | 2 | High | SPEC.md:230 N4 vs feature-11 AC26, feature-10 AC30 | X1: an admin fix after every window that fails returns nothing; N4 still demands delivered or refunded, with only the refunded-book exception; feature-10 AC32 has the same gap |
+  | 3 | Medium | feature-05 AC28 vs feature-04 AC7 | AC28 cites AC7 for "never in a previewed part", which X9 removed |
+  | 4 | Medium | feature-02 AC6, AC7 | picture-book extras still "after each chapter" (X8); card m1 names them |
+  | 5 | Medium | feature-04 AC13, feature-03 AC6, feature-12 AC20 | "print-ready PDF" N to N+2 pages, now that the glossary's print-ready PDF includes the wrap cover |
+  | 6 | Medium | feature-11 AC26 | after the book's 7 days with a rewrite window open, "what was paid as F10 and F3 say" is still ambiguous (card m4) |
+  | 7 | Medium | feature-10 D1; feature-04 D1, D4, D5 | records stale after X5/X11 |
+  | 8 | Medium | SPEC C4 vs feature-06 AC36 | C4's "next swap or fix" is wider than AC36's paid swap or image-adding fix |
+  | 9 | Medium | feature-07 AC7 vs feature-05 AC30 | the editable back-cover description has no overflow rule |
+  | 10 | Low | features 03, 06, 07, 10, 11, 12 | "four files" in scope; trace rows do not cite feature-08 Q1 |
+  | 11 | Low | SPEC.md:265-266; GLOSSARY Mandate | glossary pointer overclaims; Mandate row shortened |
+  | 12 | Low | feature-08:217-223; p2-15.m2 | stale "three files" note; m2 asks to rebuild deleted lines |
+  | 13 | Low | SPEC F5, F2 step 2 | "one answer key" unconditional; extras numbers not given |
+  Settled cards: m6-disclaimer-wording-version SETTLED; f1…m1-feature-12-print-covers SETTLED; m7-n4-refunded-fix SETTLED;
+  p2-15.m4 SETTLED (moot); m1-picture-extras-per-book NOT SETTLED (finding 4); m4-admin-fix-after-7-days NOT SETTLED (finding 6).
+  ```
 - Round 2: pending
 
 ## Handoff log
