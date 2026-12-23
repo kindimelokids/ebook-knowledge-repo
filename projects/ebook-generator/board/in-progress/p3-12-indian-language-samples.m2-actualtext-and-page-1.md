@@ -4,13 +4,13 @@ title: "Hindi and Urdu samples: the text-extraction limit stated truly, page 1's
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-12-indian-language-samples.m1-round-1-mediums]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:58:02+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -64,3 +64,4 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples.m1-round-1-mediums` round 1.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
