@@ -4,7 +4,7 @@ title: "List every screen, user action and state the app needs"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/screens.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T15:43:00+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -115,3 +115,4 @@ Counts are now 177 actions; screens.md is 300 lines and screens-part-b.md 220. F
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). inventory written; round 1 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; fixed findings 1 and 2; filed `.m1-round-1-gaps` for findings 3 to 14.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made
