@@ -32,6 +32,7 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 ## Acceptance criteria
 
 - [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [ ] AC3 — Round 2's findings 3-5 are closed too (quoted on the done card, Round 2): B15 returns and refund not blocked by an unrelated rewrite (f11 AC34); B12's phone view shows pack and dollar fields whole; B15's 7-day window dates agree with the 168-hour rule.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -62,3 +63,4 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens` round 1 (its Medium and Low findings).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings 3-5 added as AC3.

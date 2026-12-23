@@ -34,8 +34,8 @@ Direction 2, "Friendly workshop", gets its Part B screens of `design/screens.md`
 ## Acceptance criteria
 
 - [x] AC1 — There is one self-contained HTML file per Part B screen of `design/screens.md`, each showing every state that screen lists, using only `tokens.md`; any new token is added there first.
-- [x] AC2 — Every Part B user action in `design/screens-actions.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
-- [x] AC3 — The admin screens cover what F11 and feature-11 require: prices above zero in rupees and dollars, packs, the plan, preset image styles, a user's billing country, free sign-up credits, every user, book, payment and cost, orders and fixes past 30 minutes, fixes and refunds, and the 27 disclaimer wordings with the translations to approve.
+- [ ] AC2 — (broken by round 2: see `.f1-rewrite-window-failure`, `.f2-save-packs`) Every Part B user action in `design/screens-actions.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
+- [ ] AC3 — (broken by round 2: see `.f1-rewrite-window-failure`, `.f2-save-packs`) The admin screens cover what F11 and feature-11 require: prices above zero in rupees and dollars, packs, the plan, preset image styles, a user's billing country, free sign-up credits, every user, book, payment and cost, orders and fixes past 30 minutes, fixes and refunds, and the 27 disclaimer wordings with the translations to approve.
 - [x] AC4 — `design/app/direction-{n}/INDEX.md` lists every file with its line count and states the direction is complete.
 
 ## Files to load

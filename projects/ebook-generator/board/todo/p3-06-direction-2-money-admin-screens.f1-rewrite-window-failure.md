@@ -1,13 +1,13 @@
 ---
 id: p3-06-direction-2-money-admin-screens.f1-rewrite-window-failure
-title: Fix surviving finding — rewrite-window-failure
+title: "Direction 2: a failed rewrite-window fix on B09 (F10.07)"
 phase: 3
 agent: ui-designer
 status: todo
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p3-06-direction-2-money-admin-screens
 depth: 1
 source: review of p3-06-direction-2-money-admin-screens round 2, 2026-12-23
@@ -34,20 +34,21 @@ branch:
 Paste the reviewer's row and its concrete failure from `p3-06-direction-2-money-admin-screens`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | b09-fix-progress-and-result.html:255 #s-fatal, #s-fatalm | The round-1 fix removed the only rewrite-window wording, and nothing replaced it. F10.07 covers f10 AC20–AC27, and screens-part-b B09 Fatal includes "a rewrite's credits only for its own window" (AC25–AC27). Both failure panels now give only the book's price back: 18 credits, or ₹ 149 with the bank time. Neither draws a failed rewrite-window fix. | B08 #s-progress draws a rewrite-window request ("Chapter 2: tips, can be fixed until 27 Dec"). If that fix fails, the screen has no outcome to show. The only failure panels drawn say "The 18 credits you paid for this book are back", which is wrong under AC25: only the rewrite's credits return, never the book's price. A build that follows the mockup tells this user the wrong amount, or shows them nothing. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+grep -c 'own window' projects/ebook-generator/design/app/direction-2/b09-fix-progress-and-result.html   # 0
+# and read B09 #s-fatal, #s-fatalm: only the book's price comes back
 ```
 
-Observed 2026-12-23: <what happens>
+Observed 2026-12-23: no B09 Fatal outcome for a failed rewrite-window fix; both panels return the book's price.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing B09 Fatal drawing three alternatives: a failed book-window fix (the book's price, as paid, with bank time for money) and a failed rewrite-window fix (that rewrite's credits only, never the book's price), each worded as f10 AC20-AC27 word them.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +60,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/design/app/direction-2/` | the defect |
+| `projects/ebook-generator/specs/features/feature-10-fixes-refunds.md` | AC20-AC27 |
 | `projects/ebook-generator/board/done/p3-06-direction-2-money-admin-screens.md` | the parent's round-2 verdict |
 
 ## Out of scope
