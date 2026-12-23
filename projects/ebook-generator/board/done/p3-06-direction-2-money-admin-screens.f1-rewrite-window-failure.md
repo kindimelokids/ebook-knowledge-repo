@@ -3,7 +3,7 @@ id: p3-06-direction-2-money-admin-screens.f1-rewrite-window-failure
 title: "Direction 2: a failed rewrite-window fix on B09 (F10.07)"
 phase: 3
 agent: ui-designer
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
@@ -96,3 +96,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 2's ui-designer. B09 adds #s-fatalr, alternative C: a failed rewrite-window fix returns that rewrite's credits only, never the book's price (f10 AC25-AC27), tagged F10.07; A and B unchanged; captions say one of A, B or C. AC2 sweep: B09 and B15 outcomes checked, no other window confusion. Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_rw.sh (FAIL on the old B09, PASS now; re-run by the orchestrator). check2.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; findings added to `.m1-round-1-mediums` as AC4.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
