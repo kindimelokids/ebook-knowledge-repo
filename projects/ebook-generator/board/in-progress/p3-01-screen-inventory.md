@@ -4,7 +4,7 @@ title: "List every screen, user action and state the app needs"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/screens.md]
 depends_on: []
 repo: knowledge-repo
@@ -103,3 +103,4 @@ Before any direction is drawn, one list says which screens the app has, which us
     - Email and SMS wording is a message catalogue inside A18.
   - `tokens.md` joins INDEX when a direction card writes it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). inventory written; round 1 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
