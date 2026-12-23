@@ -4,13 +4,13 @@ title: "Direction 3: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: [p3-04-direction-3-user-screens]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:12:36+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -66,3 +66,4 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-04-direction-3-user-screens` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings 2-8 added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f1`'s Low and the INDEX count added as AC4.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
