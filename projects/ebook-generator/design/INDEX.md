@@ -1,7 +1,7 @@
 # design/ — INDEX
 
 > What Phase 3 produces for the AI ebook generator: the screen list, the three app directions, and the book themes.
-> Last updated: 2026-12-23 by `p3-01-screen-inventory.m2-order-record-and-swap-notice` (this file and the four screens files only).
+> Last updated: 2026-12-23 by `p3-01-screen-inventory.m3-failed-order-record-and-a15-notice` (this file and the four screens files only).
 
 ## INDEX
 1. [What is here](#what-is-here) — every file and folder beside this one, with line counts

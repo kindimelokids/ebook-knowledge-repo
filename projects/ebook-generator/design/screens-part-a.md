@@ -110,12 +110,12 @@ Carries: F2.18–F2.20. The contents page and chapter 1 with its extras and imag
 - Urdu / phone-only: an Urdu book shows mirrored pages, opening from the right, whatever the app language (f12 AC17); the app language mirrors the surrounding screen only.
 
 ## A10 Order progress
-Carries: F2.29 (while made), F3.01, F3.02, F3.04–F3.09. The accepted order's record, stages, counts, attempt number, delay, final failure.
+Carries: F2.29 (while made, and after a failed order ended), F3.01, F3.02, F3.04–F3.09. The accepted order's record, stages, counts, attempt number, delay, final failure.
 - Empty: not applicable: reached only from an accepted order (f03 States table).
 - Loading: all stages "to come" at the start (f03 AC1).
 - In progress: the order's record while the book is made: topic, type, language, tier, pages, extras, reader level, the sensitive tick or confirmation, whether previewed and kept, price paid in credits or money (f02 AC29), with the stages, done, in progress or to come: contents, chapters "k of n", images "k of m" (none if m = 0), checking, making files, ready; updates within 10 seconds without reload; "attempt k of 4" after a failure; no cancel or change control (AC1, AC2, AC4, AC11); after a preview the first two show done (AC5).
 - Recoverable error: not applicable as an error: another attempt starts by itself; at 30 minutes "delayed, will arrive or be refunded within 24 hours" (AC12).
-- Fatal error: ended: "could not be made", credits returned, or full refund issued with the bank's time; no further stage or attempt shown (AC14–AC17).
+- Fatal error: ended: "could not be made", credits returned, or full refund issued with the bank's time, beside the same order record as in In progress (f02 AC29; f03 AC16); no further stage or attempt shown, and no book in My Library (f03 AC14–AC17).
 - Success: every stage done and "ready", the validator pass shown, a link to the book (AC6, AC7).
 - Urdu / phone-only: Urdu mirrors the stage list, counts keep digits 0–9; phone-only: the ready, delayed and refund notices arrive by SMS besides here (f01 AC17).
 
@@ -166,7 +166,7 @@ Carries: F6.01–F6.04, F7.13–F7.18. Swap, new AI image, move an upload, retir
 - In progress: keep-original swap joins unsaved edits (f07 AC23); a paid swap running, saved by itself as its own version (AC24, AC25).
 - Recoverable error: unreadable or refused upload, refused description: reason, nothing charged (f07 AC26, AC27); an upload without the tick that the user owns or may use it is not accepted (f06 AC30, AC10); too few credits: pack or plan (f06 AC34); blurred upload warning (f06 AC14).
 - Fatal error: a paid swap that failed after 3 more attempts or 30 minutes: credits back, version unchanged (f06 AC33).
-- Success: image in place, layout unchanged; keep-original free; others show the cost first and take it on confirming (f06 AC27–AC29); moved upload trades places, no cost (AC35).
+- Success: image in place, layout unchanged; keep-original free; others show the cost first and take it on confirming (f06 AC27–AC29); for a book whose image model is retired, the notice appears on this panel before the swap is confirmed: it remakes every AI image and restyled upload, for the swap's price alone, and the user can cancel at no cost (f06 AC36; f07 AC25a); moved upload trades places, no cost (AC35).
 - Urdu / phone-only: Urdu mirrors the panel; captions are in the book's language, nothing lettered in the picture (f06 AC6); phone-only: unchanged.
 
 ## A16 Rewrite with AI

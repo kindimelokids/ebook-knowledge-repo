@@ -31,9 +31,9 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 
 ## Acceptance criteria
 
-- [ ] AC1 — A10's Fatal error line carries the f02 AC29 record for an order that ended as in f03 AC14 or AC15, beside what was returned (f03 AC16); F2.29's row says so.
-- [ ] AC2 — One of A15's six state lines says where the retired-model notice appears before a swap is confirmed and that the user can cancel at no cost (f06 AC36, f07 AC25a).
-- [ ] AC3 — Counts and line counts in design/INDEX.md exact; every file within 300 lines.
+- [x] AC1 — A10's Fatal error line carries the f02 AC29 record for an order that ended as in f03 AC14 or AC15, beside what was returned (f03 AC16); F2.29's row says so.
+- [x] AC2 — One of A15's six state lines says where the retired-model notice appears before a swap is confirmed and that the user can cancel at no cost (f06 AC36, f07 AC25a).
+- [x] AC3 — Counts and line counts in design/INDEX.md exact; every file within 300 lines.
 
 ## Files to load
 
@@ -50,7 +50,7 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none needed).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m2-order-record-and-swap-notice` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A10 Fatal error now shows the order record beside what was returned (f02 AC29, f03 AC14-AC17); A15 Success says where the retired-model notice with its free cancel appears (f06 AC36, f07 AC25a). 184 actions, 228 states unchanged. Placement in A15 Success and repeating the A10 record are the author's choices.
