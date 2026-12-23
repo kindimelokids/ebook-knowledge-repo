@@ -4,13 +4,13 @@ title: "Direction 3 Part B: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: [p3-07-direction-3-money-admin-screens]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:40:09+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -66,3 +66,4 @@ Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-07-direction-3-money-admin-screens` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: Part A leftovers from `p3-04...m1` added as AC4 (same direction, same designer).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
