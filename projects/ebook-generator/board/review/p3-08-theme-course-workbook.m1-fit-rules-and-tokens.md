@@ -4,7 +4,7 @@ title: "Course theme: fit rules as flow, not a content cap; the last raw values 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/course-workbook]
 depends_on: [p3-08-theme-course-workbook]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:23:07+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-08-theme-course-workbook.m1-fit-rules-and-tokens — Course theme: fit rules as flow, not a content cap; the last raw values as tokens
@@ -66,3 +68,4 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-08-theme-course-workbook` round 1 (findings 1 to 3).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Fit rules now flow (no worksheet cap); raw values tokenised (--lh-solid, --fw-bold, --fw-heavy, --radius-round, guide offsets); INDEX records the committed PDF sizes. PDFs re-rendered, byte-different only in Chrome's ID and date. The 1/300 in page-size snapping is observed, tagged UNVERIFIED.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
