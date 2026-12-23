@@ -66,6 +66,12 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
   | 1 | High | sample-wrap-cover.html:67, :15; INDEX.md:69; tokens.md:64 | round-1 finding 5 left open in the wrap file: raw line-height 1 outside :root and --lh-solid not declared, while INDEX claims a three-file script check (the reviewer notes it does not render; graded High because the card's only AC is unmet) |
   The other six findings closed on the rendered pages; no regression.
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | sample-wrap-cover.html declares `--lh-solid:1` in :root and `.chead .num` uses it (the rule is dead in the wrap, kept so the token block matches); the raw-value scan now also catches unitless line-height and weights, run on all three files: only `100%` and `flex:1` remain, named as exceptions in INDEX.md and tokens.md; wrap PDF re-rendered to a copy, byte-identical, so not replaced |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -75,3 +81,4 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. p24 head is the book title; wrap front text 0.5 in inside trim, balanced subtitle; no barcode block on the screen back cover; --fs-ch-num removed, --lh-solid added; extras headings carry no label (author's choice over 'Chapter n'); Charter Italic listed; curly apostrophes. Print rules held; interior p2-24 pixel-identical to screen.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed finding 1.

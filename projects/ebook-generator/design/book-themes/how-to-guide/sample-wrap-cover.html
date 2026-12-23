@@ -12,7 +12,7 @@
 /* type scale */
 --fs-display:40pt; --fs-numeral:44pt; --fs-title:26pt; --fs-cover-sub:15pt; --fs-cover-author:14pt;
 --fs-h2:13pt; --fs-h3:11pt; --fs-body:10.5pt; --fs-small:8.5pt;
---lh-body:1.4; --lh-head:1.15; --lh-tight:1.25;
+--lh-solid:1; --lh-body:1.4; --lh-head:1.15; --lh-tight:1.25;
 --fw-regular:400; --fw-bold:700; --fw-heavy:800;
 --ls-caps:0.08em;
 /* spacing */
@@ -64,7 +64,7 @@ ul.dots li:before{content:"";position:absolute;left:0;top:calc(var(--lh-body) * 
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-gap)}
 /* chapter header */
 .chead{display:flex;align-items:center;gap:var(--sp-5);background:var(--c-teal);padding:var(--sp-3) var(--sp-5);border-radius:var(--r-2)}
-.chead .num{font-family:var(--f-head);font-size:var(--fs-numeral);font-weight:var(--fw-heavy);line-height:1;color:var(--c-orange-tint);
+.chead .num{font-family:var(--f-head);font-size:var(--fs-numeral);font-weight:var(--fw-heavy);line-height:var(--lh-solid);color:var(--c-orange-tint);
   width:var(--opener-num-w);flex:none;text-align:center}
 .chead .ttl{text-wrap:balance;font-family:var(--f-head);font-size:var(--fs-title);font-weight:var(--fw-heavy);line-height:var(--lh-head);color:var(--c-paper)}
 .xhead{display:flex;align-items:baseline;gap:var(--sp-4);border-bottom:var(--rule-3) solid var(--c-teal);padding-bottom:var(--sp-3)}
