@@ -77,7 +77,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending — **not** a reviewer who graded either round of `p3-11-theme-picture-book`
+- Round 1: PASS (0 findings), reviewer-design, 2026-12-23, pinned 17eb1d3
+  ```
+  VERDICT: PASS
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|---|---|---|---|
+  | (none) | | | No Critical, High, Medium or Low finding. | |
+  Page-number ink 0.523-0.677 in from the bottom trim on pages 5-24 of both PDFs; p21 card ends 0.810 in from the bottom, 0.133 in clear of "21"; check_margins.py PASSED on the committed files, FAILED on --old (88) and on the parent's pre-fix HTML (84, including the p21 overprint).
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log

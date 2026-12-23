@@ -63,3 +63,4 @@ The round-1 review of `p3-11-theme-picture-book` (and round 2's Medium: page 9's
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-11-theme-picture-book` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's Medium (p9 "?" in colour) added to scope.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: also in scope, from the `.f1` review's notes: STYLE.md:42 "A fourth line would touch the page number" is out of date (four 24 pt lines now end about 7.69 in, inside the text block).
