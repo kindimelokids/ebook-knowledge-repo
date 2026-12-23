@@ -4,7 +4,7 @@ title: "Course theme: a QnA question never splits from its writing lines"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/course-workbook]
 depends_on: [p3-08-theme-course-workbook.m1-fit-rules-and-tokens]
 repo: knowledge-repo
@@ -74,3 +74,4 @@ The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. .qna has break-inside: avoid (theme.css:163), as .mcq does; the four HTML files regenerated and the PDFs re-rendered (26/26 pages, unchanged). The author could not view the pages: the reviewer must.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
