@@ -4,7 +4,7 @@ title: "Reference theme: the unit in the wrap-edge evidence note"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: [p3-09-theme-reference-case-book.m2-wrap-bleed-edge]
 repo: knowledge-repo
@@ -74,3 +74,4 @@ Round 2 of `p3-09-theme-reference-case-book.m2-wrap-bleed-edge` found a Low: sty
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. style-spec.md:111 now says 4000 px per pt; 135 lines unchanged.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
