@@ -4,7 +4,7 @@ title: "Direction 3 (Pro dashboard): the Part B screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: [p3-04-direction-3-user-screens]
 repo: knowledge-repo
@@ -94,3 +94,4 @@ Direction 3, "Pro dashboard", gets its Part B screens of `design/screens.md`: pa
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; the coverage script finds all 184 actions. Author's choices: sample date 18 Dec; prices ₹499 Basic / ₹899 Standard; packs 20/60/150; plan 120 credits for ₹899 / $12; B20 sample translations in eight scripts (need a native reader); admin in English, B20 Urdu view. A11's Books tile vs its table is on .m1 (AC3).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
