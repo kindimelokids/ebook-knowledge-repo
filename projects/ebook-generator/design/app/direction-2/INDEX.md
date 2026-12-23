@@ -52,7 +52,7 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 | [b06-receipt.html](b06-receipt.html) | 257 | B06 Receipt | 2 | 4 | 8 |
 | [b07-billing-and-balance.html](b07-billing-and-balance.html) | 257 | B07 Billing and balance | 4 | 2 | 9 |
 | [b08-request-a-fix.html](b08-request-a-fix.html) | 257 | B08 Request a fix | 5 | 1 | 8 |
-| [b09-fix-progress-and-result.html](b09-fix-progress-and-result.html) | 257 | B09 Fix progress and result | 4 | 2 | 10 |
+| [b09-fix-progress-and-result.html](b09-fix-progress-and-result.html) | 257 | B09 Fix progress and result | 4 | 2 | 11 |
 | [b10-admin-gate.html](b10-admin-gate.html) | 257 | B10 Admin gate | 4 | 2 | 7 |
 | [b11-admin-home.html](b11-admin-home.html) | 257 | B11 Admin home | 4 | 2 | 7 |
 | [b12-admin-prices-packs-and-plan.html](b12-admin-prices-packs-and-plan.html) | 257 | B12 Admin prices, packs and plan | 4 | 2 | 8 |
@@ -223,7 +223,7 @@ Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls th
 | [x] | F10.04 | See the running fix, the time asked, "within 24 hours" | [B09 progress](b09-fix-progress-and-result.html#s-progress) |
 | [x] | F10.05 | Told a fix is delayed at 30 minutes | [B09 delayed](b09-fix-progress-and-result.html#s-delayed) |
 | [x] | F10.06 | See the fixed version; ask again if still wrong | [B09 success](b09-fix-progress-and-result.html#s-success) |
-| [x] | F10.07 | See a failed fix: credits or refund returned, with bank time | [B09 fatal](b09-fix-progress-and-result.html#s-fatal) |
+| [x] | F10.07 | See a failed fix: credits or refund returned, with bank time | [B09 fatal](b09-fix-progress-and-result.html#s-fatal) and [B09 fatalr](b09-fix-progress-and-result.html#s-fatalr) |
 | [x] | F10.08 | See each window's end time | [B08 progress](b08-request-a-fix.html#s-progress) |
 | [x] | F10.09 | Receive fixed, delayed and failed notices | [A18 success](a18-notices.html#s-success) |
 | [x] | F10.10 | Told in a fix's notice that every AI image and restyled upload was remade (retired image model) | [A18 catalogue](a18-notices.html#s-catalogue) |

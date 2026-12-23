@@ -47,11 +47,11 @@ Observed 2026-12-23: no B09 Fatal outcome for a failed rewrite-window fix; both 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing B09 Fatal drawing three alternatives: a failed book-window fix (the book's price, as paid, with bank time for money) and a failed rewrite-window fix (that rewrite's credits only, never the book's price), each worded as f10 AC20-AC27 word them.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -70,7 +70,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: the app-screen checklist and this fix card's AC1-AC3) on 2026-12-23, 1 item fixed (#s-fatalr's action line named no action; now F10.07).
 
 ## Review
 
@@ -82,3 +82,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-06-direction-2-money-admin-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 2's ui-designer. B09 adds #s-fatalr, alternative C: a failed rewrite-window fix returns that rewrite's credits only, never the book's price (f10 AC25-AC27), tagged F10.07; A and B unchanged; captions say one of A, B or C. AC2 sweep: B09 and B15 outcomes checked, no other window confusion. Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_rw.sh (FAIL on the old B09, PASS now; re-run by the orchestrator). check2.py 184/184.
