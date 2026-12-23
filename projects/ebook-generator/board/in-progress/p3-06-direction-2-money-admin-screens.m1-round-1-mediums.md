@@ -31,13 +31,13 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
-- [ ] AC3 — Round 2's findings 3-5 are closed too (quoted on the done card, Round 2): B15 returns and refund not blocked by an unrelated rewrite (f11 AC34); B12's phone view shows pack and dollar fields whole; B15's 7-day window dates agree with the 168-hour rule.
-- [ ] AC4 — The fix card `.f1-rewrite-window-failure`'s findings are closed (quoted on its done card): B09 alternative C uses a book whose own window had ended when the user asked (as B08 draws it); B's caption names three alternatives; no spec ids in user-facing text.
-- [ ] AC5 — The fix card `.f2-save-packs`'s round-1 Mediums are closed (quoted on its card): B12 #s-packsaved's table shows the saved pack; #s-newpack refuses only what f11 states (a price > 0, whole credits), not a fractional rupee amount.
-- [ ] AC6 — `.f2-save-packs`'s round-2 findings are closed (quoted on its card): B14 #s-recov's refused grant keeps the note field (f11 AC20); B13 and B14 #s-recov show one input per value (the second refusal as its own frame or text); B12 #s-recov marks both refused fields.
-- [ ] AC7 — `p3-03-direction-2-user-screens.m1-round-1-mediums`'s two Lows are closed (quoted on its done card): Part A pages carry only the CSS they use, and INDEX describes where the actions line appears; A18 #s-fatal shows one outcome per notice (two alternatives as separate notices).
-- [ ] AC2 — Tokens clean; INDEX line counts exact.
+- [x] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [x] AC3 — Round 2's findings 3-5 are closed too (quoted on the done card, Round 2): B15 returns and refund not blocked by an unrelated rewrite (f11 AC34); B12's phone view shows pack and dollar fields whole; B15's 7-day window dates agree with the 168-hour rule.
+- [x] AC4 — The fix card `.f1-rewrite-window-failure`'s findings are closed (quoted on its done card): B09 alternative C uses a book whose own window had ended when the user asked (as B08 draws it); B's caption names three alternatives; no spec ids in user-facing text.
+- [x] AC5 — The fix card `.f2-save-packs`'s round-1 Mediums are closed (quoted on its card): B12 #s-packsaved's table shows the saved pack; #s-newpack refuses only what f11 states (a price > 0, whole credits), not a fractional rupee amount.
+- [x] AC6 — `.f2-save-packs`'s round-2 findings are closed (quoted on its card): B14 #s-recov's refused grant keeps the note field (f11 AC20); B13 and B14 #s-recov show one input per value (the second refusal as its own frame or text); B12 #s-recov marks both refused fields.
+- [x] AC7 — `p3-03-direction-2-user-screens.m1-round-1-mediums`'s two Lows are closed (quoted on its done card): Part A pages carry only the CSS they use, and INDEX describes where the actions line appears; A18 #s-fatal shows one outcome per notice (two alternatives as separate notices).
+- [x] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
 
@@ -53,7 +53,7 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (A07 shape heading beside the step bar (found while checking)).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -73,3 +73,4 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `.f2`'s round-2 findings added as AC6.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the two Lows from `p3-03-direction-2-user-screens.m1-round-1-mediums` added as AC7.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All seven ACs per the author: rounds 1-2, .f1, .f2 rounds, p3-03.m1 Lows. The class closed with sample-sheet.md (now 23 Dec 11:00; accounts, books with 168-hour windows, 14-entry ledger) and /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/check_sample.py over the built pages (68 figures agree; 37 fail on the old pages). Part A carries only the CSS it uses. check2.py 184/184; check_rw, check_savepacks, check_recov still pass.

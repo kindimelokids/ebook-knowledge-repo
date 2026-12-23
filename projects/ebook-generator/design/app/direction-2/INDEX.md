@@ -24,52 +24,53 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 
 | Path | Lines | Screen | Drawn | N/A | Sections |
 |---|---|---|---|---|---|
-| [INDEX.md](INDEX.md) | 273 | this index | n/a | n/a | n/a |
+| [INDEX.md](INDEX.md) | 275 | this index | n/a | n/a | n/a |
 | [tokens.md](tokens.md) | 126 | the named values | n/a | n/a | n/a |
-| [a01-public-home.html](a01-public-home.html) | 262 | A01 Public home, refused-topics list | 3 | 3 | 7 |
-| [a02-sign-up.html](a02-sign-up.html) | 262 | A02 Sign up | 5 | 1 | 10 |
-| [a03-sign-in.html](a03-sign-in.html) | 262 | A03 Sign in | 5 | 1 | 8 |
-| [a04-links-and-password-reset.html](a04-links-and-password-reset.html) | 262 | A04 Links and password reset | 5 | 1 | 8 |
-| [a05-account-settings.html](a05-account-settings.html) | 262 | A05 Account settings | 2 | 4 | 9 |
-| [a06-delete-account.html](a06-delete-account.html) | 262 | A06 Delete account | 5 | 1 | 8 |
-| [a07-order-form.html](a07-order-form.html) | 262 | A07 Order form | 5 | 1 | 13 |
-| [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | 262 | A08 Order summary and price | 4 | 2 | 9 |
-| [a09-free-preview.html](a09-free-preview.html) | 262 | A09 Free preview | 3 | 3 | 8 |
-| [a10-order-progress.html](a10-order-progress.html) | 262 | A10 Order progress | 5 | 1 | 11 |
-| [a11-my-library.html](a11-my-library.html) | 262 | A11 My Library | 4 | 2 | 8 |
-| [a12-book-page.html](a12-book-page.html) | 262 | A12 Book page: versions, downloads | 5 | 1 | 10 |
-| [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | 262 | A13 Link or access refused | 2 | 4 | 7 |
-| [a14-editor.html](a14-editor.html) | 262 | A14 Editor | 6 | 0 | 9 |
-| [a15-image-swap.html](a15-image-swap.html) | 262 | A15 Image swap | 5 | 1 | 10 |
-| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | 262 | A16 Rewrite with AI | 6 | 0 | 9 |
-| [a17-check-with-ai.html](a17-check-with-ai.html) | 262 | A17 Check with AI and its report | 6 | 0 | 7 |
-| [a18-notices.html](a18-notices.html) | 262 | A18 Notices (in-app, email, SMS) | 6 | 0 | 9 |
-| [b01-prices.html](b01-prices.html) | 258 | B01 Prices | 2 | 4 | 8 |
-| [b02-billing-country.html](b02-billing-country.html) | 258 | B02 Billing country | 3 | 3 | 7 |
-| [b03-credit-packs.html](b03-credit-packs.html) | 258 | B03 Credit packs | 5 | 1 | 8 |
-| [b04-monthly-plan.html](b04-monthly-plan.html) | 258 | B04 Monthly plan | 5 | 1 | 9 |
-| [b05-pay.html](b05-pay.html) | 258 | B05 Pay | 5 | 1 | 8 |
-| [b06-receipt.html](b06-receipt.html) | 258 | B06 Receipt | 2 | 4 | 8 |
-| [b07-billing-and-balance.html](b07-billing-and-balance.html) | 258 | B07 Billing and balance | 4 | 2 | 9 |
-| [b08-request-a-fix.html](b08-request-a-fix.html) | 258 | B08 Request a fix | 5 | 1 | 8 |
-| [b09-fix-progress-and-result.html](b09-fix-progress-and-result.html) | 258 | B09 Fix progress and result | 4 | 2 | 11 |
-| [b10-admin-gate.html](b10-admin-gate.html) | 258 | B10 Admin gate | 4 | 2 | 7 |
-| [b11-admin-home.html](b11-admin-home.html) | 258 | B11 Admin home | 4 | 2 | 7 |
-| [b12-admin-prices-packs-and-plan.html](b12-admin-prices-packs-and-plan.html) | 258 | B12 Admin prices, packs and plan | 4 | 2 | 10 |
-| [b13-admin-settings.html](b13-admin-settings.html) | 258 | B13 Admin settings: free credits, image styles | 4 | 2 | 7 |
-| [b14-admin-users-and-books.html](b14-admin-users-and-books.html) | 258 | B14 Admin users and books | 4 | 2 | 8 |
-| [b15-admin-book.html](b15-admin-book.html) | 258 | B15 Admin book | 5 | 1 | 12 |
-| [b16-admin-payments-and-credits.html](b16-admin-payments-and-credits.html) | 258 | B16 Admin payments and credits | 4 | 2 | 7 |
-| [b17-admin-costs.html](b17-admin-costs.html) | 258 | B17 Admin costs | 4 | 2 | 7 |
-| [b18-admin-overdue-list.html](b18-admin-overdue-list.html) | 258 | B18 Admin overdue list | 4 | 2 | 7 |
-| [b19-admin-findings-list.html](b19-admin-findings-list.html) | 258 | B19 Admin findings list | 3 | 3 | 7 |
-| [b20-admin-disclaimer-wording.html](b20-admin-disclaimer-wording.html) | 258 | B20 Admin disclaimer wording | 4 | 2 | 8 |
+| [sample-sheet.md](sample-sheet.md) | 176 | every sample figure of Part B, and where it appears | n/a | n/a | n/a |
+| [a01-public-home.html](a01-public-home.html) | 138 | A01 Public home, refused-topics list | 3 | 3 | 7 |
+| [a02-sign-up.html](a02-sign-up.html) | 178 | A02 Sign up | 5 | 1 | 10 |
+| [a03-sign-in.html](a03-sign-in.html) | 160 | A03 Sign in | 5 | 1 | 8 |
+| [a04-links-and-password-reset.html](a04-links-and-password-reset.html) | 160 | A04 Links and password reset | 5 | 1 | 8 |
+| [a05-account-settings.html](a05-account-settings.html) | 137 | A05 Account settings | 2 | 4 | 9 |
+| [a06-delete-account.html](a06-delete-account.html) | 165 | A06 Delete account | 5 | 1 | 8 |
+| [a07-order-form.html](a07-order-form.html) | 180 | A07 Order form | 5 | 1 | 13 |
+| [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | 164 | A08 Order summary and price | 4 | 2 | 9 |
+| [a09-free-preview.html](a09-free-preview.html) | 167 | A09 Free preview | 3 | 3 | 8 |
+| [a10-order-progress.html](a10-order-progress.html) | 167 | A10 Order progress | 5 | 1 | 11 |
+| [a11-my-library.html](a11-my-library.html) | 150 | A11 My Library | 4 | 2 | 8 |
+| [a12-book-page.html](a12-book-page.html) | 162 | A12 Book page: versions, downloads | 5 | 1 | 10 |
+| [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | 132 | A13 Link or access refused | 2 | 4 | 7 |
+| [a14-editor.html](a14-editor.html) | 169 | A14 Editor | 6 | 0 | 9 |
+| [a15-image-swap.html](a15-image-swap.html) | 172 | A15 Image swap | 5 | 1 | 10 |
+| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | 167 | A16 Rewrite with AI | 6 | 0 | 9 |
+| [a17-check-with-ai.html](a17-check-with-ai.html) | 160 | A17 Check with AI and its report | 6 | 0 | 7 |
+| [a18-notices.html](a18-notices.html) | 147 | A18 Notices (in-app, email, SMS) | 6 | 0 | 9 |
+| [b01-prices.html](b01-prices.html) | 140 | B01 Prices | 2 | 4 | 8 |
+| [b02-billing-country.html](b02-billing-country.html) | 147 | B02 Billing country | 3 | 3 | 7 |
+| [b03-credit-packs.html](b03-credit-packs.html) | 145 | B03 Credit packs | 5 | 1 | 8 |
+| [b04-monthly-plan.html](b04-monthly-plan.html) | 151 | B04 Monthly plan | 5 | 1 | 9 |
+| [b05-pay.html](b05-pay.html) | 169 | B05 Pay | 5 | 1 | 8 |
+| [b06-receipt.html](b06-receipt.html) | 136 | B06 Receipt | 2 | 4 | 8 |
+| [b07-billing-and-balance.html](b07-billing-and-balance.html) | 146 | B07 Billing and balance | 4 | 2 | 9 |
+| [b08-request-a-fix.html](b08-request-a-fix.html) | 165 | B08 Request a fix | 5 | 1 | 8 |
+| [b09-fix-progress-and-result.html](b09-fix-progress-and-result.html) | 158 | B09 Fix progress and result | 4 | 2 | 11 |
+| [b10-admin-gate.html](b10-admin-gate.html) | 144 | B10 Admin gate | 4 | 2 | 7 |
+| [b11-admin-home.html](b11-admin-home.html) | 141 | B11 Admin home | 4 | 2 | 7 |
+| [b12-admin-prices-packs-and-plan.html](b12-admin-prices-packs-and-plan.html) | 159 | B12 Admin prices, packs and plan | 4 | 2 | 10 |
+| [b13-admin-settings.html](b13-admin-settings.html) | 151 | B13 Admin settings: free credits, image styles | 4 | 2 | 7 |
+| [b14-admin-users-and-books.html](b14-admin-users-and-books.html) | 156 | B14 Admin users and books | 4 | 2 | 8 |
+| [b15-admin-book.html](b15-admin-book.html) | 165 | B15 Admin book | 5 | 1 | 12 |
+| [b16-admin-payments-and-credits.html](b16-admin-payments-and-credits.html) | 138 | B16 Admin payments and credits | 4 | 2 | 7 |
+| [b17-admin-costs.html](b17-admin-costs.html) | 149 | B17 Admin costs | 4 | 2 | 7 |
+| [b18-admin-overdue-list.html](b18-admin-overdue-list.html) | 137 | B18 Admin overdue list | 4 | 2 | 7 |
+| [b19-admin-findings-list.html](b19-admin-findings-list.html) | 132 | B19 Admin findings list | 3 | 3 | 7 |
+| [b20-admin-disclaimer-wording.html](b20-admin-disclaimer-wording.html) | 165 | B20 Admin disclaimer wording | 4 | 2 | 8 |
 
 No sub-folders. HTML files have no line limit.
 
 ## Action checklist
 
-Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls the spec says must not exist; the screen shows none. Each row links to the state section where the action is drawn. Every Part B state also carries an "Actions shown here" line.
+Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls the spec says must not exist; the screen shows none. Each row links to the state section where the action is drawn. Every state section of Part B (B01 to B20), drawn or not applicable, carries an "Actions shown here" line naming the action ids drawn in it (or "none"); Part A pages (A01 to A18) do not carry that line, and their action ids are listed at the foot of each page.
 
 | Done | Id | Action | Screen and state |
 |---|---|---|---|
@@ -263,7 +264,8 @@ Four absences (F3.04, F7.11, F8.10, F12.07) and one more (F9.04) are controls th
 - Open any file in a browser. The pills under the title jump to a state; the last pill lists the actions on that screen.
 - Screens link to each other, so a reviewer can walk a path (A08 "Use 18 credits" opens A10; B04 "Pay now" opens B05).
 - All amounts, names and dates are sample data. Amounts follow the billing country; the sample user is in India (rupees).
-- Part B samples agree across screens: 5 accounts, 11 books, 12 ledger entries, 2 orders or fixes and 1 file overdue, 1 finding, 27 wordings; balance 42 = allowance 30 + credits that never expire 12.
+- Part B samples all come from [sample-sheet.md](sample-sheet.md): 5 accounts, 11 books, 14 ledger entries, 2 orders or fixes and 1 file overdue, 1 finding, 27 wordings; balance 42 = allowance 10 + credits that never expire 32. Its last section lists each figure and the states where it must appear, checked by a script against the built pages.
+- Each page carries only the CSS its own markup uses.
 
 ## Choices the spec does not settle
 

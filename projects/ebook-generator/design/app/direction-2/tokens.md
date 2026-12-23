@@ -123,4 +123,4 @@ macOS system fonts used for the mockups. Urdu uses Noto Nastaliq Urdu, Hindi use
 - Wide versus phone layout is chosen by a class (`frame` and `frame phone`) so the mockup shows both on one page without media
   queries (media queries cannot read custom properties). The build, in Phase 4, would switch at a width chosen then; the phone frame is `--w-phone`.
 - Contrast ratios were not measured (UNVERIFIED); Phase 4 should check text on every tint before build.
-- Spacing step `--s-8` is defined but unused in the 38 files.
+- Spacing step `--s-8`, weight `--fw-regular` and tracking `--ls-code` are defined but unused in the 38 files, since each page now carries only the CSS rules its own markup uses.
