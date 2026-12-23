@@ -32,6 +32,7 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 ## Acceptance criteria
 
 - [ ] AC1 — Findings 2 to 6 of round 1 are each closed on the screen they name, checked against the cited criterion.
+- [ ] AC4 — The list's later additions are drawn: A10's order record shows every f02 AC29 field (topic, type, language, tier, pages, extras, reader level, sensitive tick or confirmation, previewed and kept, price paid in credits or money) in In progress and in Fatal error beside what was returned; A12 Success shows the same record for a delivered or refunded book (F2.29a); INDEX ticks F2.29a (133 Part A actions).
 - [ ] AC2 — A10's refund wording gives f03 AC15's times, as A06 now does.
 - [ ] AC3 — Tokens clean; INDEX line counts exact.
 
@@ -64,3 +65,4 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-02-direction-1-user-screens` round 1 (findings 2 to 6).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: AC4 added: the order record on A10 and A12, as directions 2 and 3 drew it in their round-1 fixes.
