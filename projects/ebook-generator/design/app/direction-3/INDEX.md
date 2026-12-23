@@ -17,7 +17,7 @@ Pro dashboard treats the app as a workspace for people who make many books: a pe
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 228 | this index |
+| [INDEX.md](INDEX.md) | file | 229 | this index |
 | [tokens.md](tokens.md) | file | 119 | every colour (light and dark), type size, space step, radius, elevation, border and size |
 | [a01-public-home.html](a01-public-home.html) | file (HTML) | n/a | Part A screen A01, every state, in the same frame |
 | [a02-sign-up.html](a02-sign-up.html) | file (HTML) | n/a | Part A screen A02, every state, in the same frame |
@@ -85,7 +85,7 @@ Source: [screens-actions.md](../../screens-actions.md). Four of the 132 are abse
 | [x] | F2.06 | No checklist offered for a picture book; dropped on switching | [A07 #progress](a07-order-form.html#s-progress) |
 | [x] | F2.07 | Tick "medical, legal or financial" | [A07 #empty](a07-order-form.html#s-empty) |
 | [x] | F2.08 | Pick one preset image style, each with a sample | [A07 #empty](a07-order-form.html#s-empty) |
-| [x] | F2.09 | Add an upload with rights tick, "keep original", chapter or cover, or words on where | [A07 #progress](a07-order-form.html#s-progress) |
+| [x] | F2.09 | Add an upload with rights tick, "keep original", chapter or cover, or words on where | [A07 #loading](a07-order-form.html#s-loading) |
 | [x] | F2.10 | Told of a refused, unreadable, oversize or surplus upload | [A07 #loading](a07-order-form.html#s-loading) |
 | [x] | F2.11 | Told where uploads went or that one is unrestyled | [A18 #success](a18-notices.html#s-success) |
 | [x] | F2.12 | Told a topic is refused, with the reason and the list | [A07 #recoverable](a07-order-form.html#s-recoverable) |
@@ -104,7 +104,8 @@ Source: [screens-actions.md](../../screens-actions.md). Four of the 132 are abse
 | [x] | F2.25 | Payment failed: back to the order, fields kept | [A08 #recoverable](a08-order-summary.html#s-recoverable) |
 | [x] | F2.27 | Attach an upload to a chapter or the cover from the preview's contents | [A07 #progress](a07-order-form.html#s-progress) |
 | [x] | F2.28 | Order a listed free preview | [A11 #success](a11-my-library.html#s-success) |
-| [x] | F2.29 | See an accepted order's record: topic, type, language, tier, pages, extras, level, sensitive tick, preview kept, price paid | [A10 #loading](a10-order-progress.html#s-loading) |
+| [x] | F2.29 | While the book is being made, or after the order ended unmade and was returned (f03 AC14, AC15), see the accepted order's record: topic, type, language, tier, pages, extras, level, sensitive tick, preview kept, price paid; beside what was returned (f03 AC16) | [A10 #loading](a10-order-progress.html#s-loading) |
+| [x] | F2.29a | After delivery or a refund, see the same record on the book (every order has it: A10 while made or ended unmade, A12 after delivery or a refund of a delivered book) | [A12 #success](a12-book-page.html#s-success) |
 | [x] | F3.01 | Open the progress page: stages, counts | [A10 #loading](a10-order-progress.html#s-loading) |
 | [x] | F3.02 | See stages change within 10 seconds without reloading | [A10 #progress](a10-order-progress.html#s-progress) |
 | [x] | F3.03 | Leave, return, find the book "being made" with a link | [A11 #progress](a11-my-library.html#s-progress) |
@@ -196,9 +197,9 @@ Each screen file has a sticky state bar: Empty, Loading, In progress, Recoverabl
 | [A09](a09-free-preview.html) | Free preview | 3 drawn, 3 n/a with reason (empty, progress, fatal) | Urdu book in an English app |
 | [A10](a10-order-progress.html) | Order progress | 4 drawn, 2 n/a with reason (empty, recoverable) | Attempt after a failure, Delayed at 30 minutes, After a preview |
 | [A11](a11-my-library.html) | My Library | 4 drawn, 2 n/a with reason (recoverable, fatal) | Urdu (mirrored; titles in their own script) |
-| [A12](a12-book-page.html) | Book page: versions, downloads | 5 drawn, 1 n/a with reason (empty) | Delete the whole book: confirm, Urdu book |
+| [A12](a12-book-page.html) | Book page: versions, downloads | 5 drawn, 1 n/a with reason (empty) | Delete the whole book: confirm, Refunded delivered book, Urdu book |
 | [A13](a13-access-refused.html) | Link or access refused | 2 drawn, 4 n/a with reason (empty, loading, progress, success) | Visitor asking for a file |
-| [A14](a14-editor.html) | Editor | 6 drawn, 0 n/a with reason (none) | Urdu book in the editor |
+| [A14](a14-editor.html) | Editor | 6 drawn, 0 n/a with reason (none) | MCQs and checklist editor, Back-cover description editor, Urdu book in the editor |
 | [A15](a15-image-swap.html) | Image swap | 5 drawn, 1 n/a with reason (empty) | Before confirming: retired model |
 | [A16](a16-rewrite-with-ai.html) | Rewrite with AI | 6 drawn, 0 n/a with reason (none) | Instructions in Hindi |
 | [A17](a17-check-with-ai.html) | Check with AI and its report | 6 drawn, 0 n/a with reason (none) | - |

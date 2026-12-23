@@ -83,6 +83,17 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
   | 8 | Low | a12 #s-fatal | "other files stay downloadable" but all drawn unavailable |
   | 9 | Low | a09 #s-success | chapter 1 said to have extras and images; one paragraph drawn |
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | A07: each upload has the rights tick ("Not accepted until you tick this"), keep or restyle, and a chapter-or-cover select (f06 AC15) or a "few words on where" field (f06 AC16); an "Add an image" form whose button is disabled until ticked; a preview-contents picker drawn (F2.27); upload count matches. The Urdu and Hindi views keep their simple upload tables |
+| 2 (High) | A14: a "Parts you can edit" navigator in every state (cover, chapters 1-12 with text, tips, worksheet, QnA, MCQs, checklist, back-cover description); new extra views for the MCQ and checklist editor and the back-cover description editor (F7.04) |
+| 3 (High) | A11 success adds a failed order marked "refunded", no file, no Open, no Download (f08 AC4) |
+| list addition | A10's record shows every f02 AC29 field in In progress and Fatal, beside "What was returned"; A12 Success shows the record (F2.29a) and a refunded delivered-book view; 133 Part A actions script-checked |
+
+Medium and Low findings: card `p3-04-direction-3-user-screens.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -94,3 +105,4 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; light and dark variants; Urdu and Hindi A07, A08, Urdu A11. Dark contrast UNVERIFIED. Status colours only in chips and banners with a word and glyph (author's); 'Ebook maker' and prices are placeholders.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-04-direction-3-user-screens.m1-round-1-mediums`.
