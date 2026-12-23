@@ -4,7 +4,7 @@ title: "Case-book theme: the wrap cover's bleed painted to the file edge"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: [p3-09-theme-reference-case-book.m1-round-1-low]
 repo: knowledge-repo
@@ -93,3 +93,4 @@ No Medium or Low findings.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the right-edge strip.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. The Low (a unit in one evidence note, dpi for px/pt) is recorded here and not carded: it changes no output and the check it describes was graded on the render; it is noted for the theme's next card.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
