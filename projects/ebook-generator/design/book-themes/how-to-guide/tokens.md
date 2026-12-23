@@ -25,7 +25,7 @@ Style rules built from these tokens are in [style-spec.md](style-spec.md).
 | `--f-body` | Charter, Georgia, Times New Roman, serif | body text, captions, answer text |
 
 Both are macOS system fonts, embedded by Chrome in the PDFs (checked in the PDF font list: Avenir Next Regular, Bold, Heavy;
-Charter Roman, Bold). No web fonts, no external files. **The production font choice is Phase 4's:** Avenir Next and Charter
+Charter Roman, Bold, Italic). No web fonts, no external files. **The production font choice is Phase 4's:** Avenir Next and Charter
 are Apple system fonts and may not be licensed for the production renderer. Whatever replaces them must be embeddable in the
 PDF (feature-08 AC18; `book-design` C6.4, C6.5) and keep the same roles (a friendly sans for headings, a serif for body).
 
@@ -61,6 +61,7 @@ in the print interior. Colour on small items goes on shapes (rings, bars, tints)
 | `--fs-h3` | 11 pt | step title, tip text, contents rows |
 | `--fs-body` | 10.5 pt | body text |
 | `--fs-small` | 8.5 pt | captions, running head, folio, options, table text, answer key, copyright text |
+| `--lh-solid` | 1 | the chapter numeral's line-height |
 | `--lh-body` | 1.4 | body leading (140%, inside `book-design` C2.5's 120–145%) |
 | `--lh-head` / `--lh-tight` | 1.15 / 1.25 | headings / captions and options |
 | `--fw-regular` / `--fw-bold` / `--fw-heavy` | 400 / 700 / 800 | |
@@ -119,7 +120,7 @@ needs 450 × 338 px at least (feature-08 AC18).
 | `--bleed` | 0.125 in | all four sides of the wrap cover (feature-08 AC19; `book-design` C6.5) |
 | `--cover-safe` | 0.5 in | text stays this far inside the trim |
 | `--spine-w` | 0.0563 in | 25 pages × 0.002252 in per page. `UNVERIFIED`: the per-page factor is KDP's white-paper figure from memory, not in `research/`; Phase 4 takes each printer's own rule (feature-08 AC19, Q14) |
-| `--barcode-w`, `--barcode-h` | 2 in × 1.2 in | clear area at the back cover's lower right. `UNVERIFIED`: size from memory of KDP's barcode box (`book-design` C6.5 says only that IngramSpark adds a barcode page); the area is kept free as feature-05 D1 says |
+| `--barcode-w`, `--barcode-h` | 2 in × 1.2 in | clear area at the back cover's lower right; declared in the wrap cover file only. `UNVERIFIED`: size from memory of KDP's barcode box (`book-design` C6.5 says only that IngramSpark adds a barcode page); the area is kept free as feature-05 D1 says |
 | `--wrap-w`, `--wrap-h` | 12.3067 in, 9.25 in | derived: 2 × page-w + spine + 2 × bleed; page-h + 2 × bleed |
 
 Spine text rule (feature-08 AC19, D1): title and author when the interior has 80 pages or more; none below 80. The sample has 25 pages, so its spine is a plain

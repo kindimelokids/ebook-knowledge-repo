@@ -16,7 +16,7 @@ Card `p3-10-theme-how-to-guide`. Sample: *Fix a Flat*, a 25-page how-to guide fo
 |---|---|---|---|
 | [sample-screen.pdf](sample-screen.pdf) | 25 | 6 × 9 in (432 × 648 pt) | within 24 to 26 for N = 24 (feature-05 AC27) |
 | [sample-print-interior.pdf](sample-print-interior.pdf) | 25 | 6 × 9 in | page 1 a title page without art, page 25 blank (feature-08 AC15, D3) |
-| [sample-wrap-cover.pdf](sample-wrap-cover.pdf) | 1 | 12.3067 × 9.25 in (886.08 × 666 pt) | back, spine (0.0563 in, no text: 25 pages is under 80), front; 0.125 in bleed |
+| [sample-wrap-cover.pdf](sample-wrap-cover.pdf) | 1 | 12.3067 × 9.25 in (886.08 × 666 pt) | back (with the barcode block), spine (0.0563 in, no text: 25 pages is under 80), front; 0.125 in bleed, front text 0.5 in inside the trim |
 
 Pages were counted from the PDF files and every page of every PDF was looked at as a page image: the screen PDF in contact sheets
 ([screen-1](contact-sheets/screen-1.png) to [screen-5](contact-sheets/screen-5.png), pages 1 to 6, 7 to 12, 13 to 18, 19 to 24, 25), the print interior's pages 1 to 6 and 25
@@ -30,7 +30,7 @@ page body overflows (content height minus box height is 0 on all 25 pages). The 
 | Path | Kind | Lines |
 |---|---|---|
 | [INDEX.md](INDEX.md) | this file | 86 |
-| [tokens.md](tokens.md) | the named values: fonts, colours, type, spacing, margins, frames | 143 |
+| [tokens.md](tokens.md) | the named values: fonts, colours, type, spacing, margins, frames | 144 |
 | [style-spec.md](style-spec.md) | the style rules, page order, fit rules | 111 |
 | [sample-screen.html](sample-screen.html) | source of the screen PDF (inline CSS and SVG, no external file) |  |
 | [sample-print-interior.html](sample-print-interior.html) | source of the print interior |  |

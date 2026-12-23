@@ -31,8 +31,8 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each Medium and Low finding of the card's reviews is closed in the theme's files, re-rendered where it shows in a PDF, and checked on the rendered page.
-- [ ] AC2 — The theme's INDEX, style spec and tokens agree with the committed PDFs; line counts exact.
+- [x] AC1 — Each Medium and Low finding of the card's reviews is closed in the theme's files, re-rendered where it shows in a PDF, and checked on the rendered page.
+- [x] AC2 — The theme's INDEX, style spec and tokens agree with the committed PDFs; line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 7 items fixed (findings 2-8, one each).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-10-theme-how-to-guide` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. p24 head is the book title; wrap front text 0.5 in inside trim, balanced subtitle; no barcode block on the screen back cover; --fs-ch-num removed, --lh-solid added; extras headings carry no label (author's choice over 'Chapter n'); Charter Italic listed; curly apostrophes. Print rules held; interior p2-24 pixel-identical to screen.

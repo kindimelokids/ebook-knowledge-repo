@@ -26,7 +26,7 @@ N = 24 ordered, so 24 to 26 pages are allowed (feature-05 AC27; N3).
 | 11 to 16 | Chapter 2, six pages | yes | yes | |
 | 17 to 22 | Chapter 3, six pages | yes | yes | |
 | 23 to 24 | Answer key, grouped by chapter title | yes | yes | AC20 |
-| 25 | Back cover: title, four short paragraphs, author, clear barcode area, no image | none | none | AC6, D1 |
+| 25 | Back cover: title, four short paragraphs, author, no image; no barcode block on screen (it belongs to the wrap) | none | none | AC6, D1 |
 
 The six pages of a chapter (the chapter starts on a new page, AC3; no blank page, AC2):
 
@@ -45,8 +45,8 @@ Order and counts follow AC14, AC18, AC19. Page counts: 4 front pages + 18 chapte
 
 - Size 6 × 9 in, one page = one fixed box. Margins 0.5 in top and bottom, 0.8 in inner and 0.6 in outer; page 1 is a recto (odd pages), so
   odd pages have the wide margin on the left and even pages on the right.
-- Running head, 8.5 pt capitals in the heading font, a hairline under it, on the outer edge: odd pages carry the chapter title (or "Answer key"),
-  even pages the book title. Pages with no head keep its space empty, so content starts at the same height.
+- Running head, 8.5 pt capitals in the heading font, a hairline under it, on the outer edge: odd pages carry the chapter title (or "Answer key" on p23, where the key has no chapter),
+  even pages always the book title, so p24, the key's second page, reads "Fix a Flat". Pages with no head keep its space empty, so content starts at the same height.
 - Folio: bold 8.5 pt, in the outer corner of the footer band. It is the physical page number of the screen PDF, so the
   contents page numbers and the pages counted toward N agree.
 - Chapter pages and answer-key pages carry head and folio; cover, title, copyright, contents and back cover carry neither (A1).
@@ -58,8 +58,8 @@ Order and counts follow AC14, AC18, AC19. Page counts: 4 front pages + 18 chapte
   (orange-tint box with a 4 pt orange left bar), How to check it worked (a 2 pt teal outline box). Each heading text is the template's.
 - **Step:** an orange-ringed number circle, a bold title, text, and, when the step has an image, a frame (1.5 × 1.125 in) with its caption to the right in 8.5 pt italic.
   A step with no image has no empty frame: the text closes up and the next step moves up (AC22). In the sample, 9 of the 12 steps hold an image.
-- **Extras headings** (26 pt teal, a 2 pt teal rule): Tips, Worksheet, Multiple-choice questions, Questions and answers; the tick-box list sits under its own heading,
-  How much did you learn?
+- **Extras headings** (26 pt teal, a 2 pt teal rule): Tips, Worksheet, Multiple-choice questions, Questions and answers, each the template's text alone with no label beside it
+  (the running head names the chapter); the tick-box list sits under its own heading, How much did you learn?
 - **Tip:** a teal-tint card with a number circle, a bold title and 11 pt text.
 - **Worksheet:** a teal-outline box with labels, dashed fill lines, tick boxes, a table (0.3 in rows) or a drawing box (2.4 in high). The sample shows three kinds, one per chapter.
 - **MCQ:** a number circle, a bold question, four options A to D in two columns, each in a ringed letter. Exactly one is correct (feature-04 AC10); the correct letters are spread over A to D in the key.
@@ -72,14 +72,14 @@ Order and counts follow AC14, AC18, AC19. Page counts: 4 front pages + 18 chapte
 - **Copyright page:** 8.5 pt text at the foot of the page: title, subtitle, "© year author", a rights line. No app name, logo or link (R21, D8).
 - **Contents:** one row per chapter (number, title, dotted leader, page) and one for the answer key. It would run onto more pages as needed (A3); three chapters fit on one.
 - **Answer key:** one tinted bar per chapter ("Chapter n: title"), then "Multiple-choice answers" (letter and the reason) and "Model answers to the questions", 8.5 pt, two chapters on the first page.
-- **Back cover:** the title (26 pt), four short paragraphs of 10.5 pt in white on teal, the author's name, no image place, and a 2 × 1.2 in white block at the lower right, kept clear for the printer's barcode (D1).
+- **Back cover:** the title (26 pt), four short paragraphs of 10.5 pt in white on teal, the author's name, no image place. The screen PDF carries no barcode block: the clear 2 × 1.2 in area for the printer's barcode (D1) is drawn on the wrap cover only.
 
 ## Print interior and wrap cover
 
 - **Print interior** ([sample-print-interior.pdf](sample-print-interior.pdf)): the screen PDF page for page, except page 1, which is a title page without cover art, and the last page,
   blank (feature-08 AC15, D3; feature-05 AC25). 25 pages, so the interior is at least 24 (KDP's minimum for black or premium colour, `book-design` C6.1). Pages 2 to 24 are pixel-identical to the screen PDF's (compared as page images).
 - **Wrap cover** ([sample-wrap-cover.pdf](sample-wrap-cover.pdf)): back cover, spine, front cover from left to right, 12.3067 × 9.25 in, with 0.125 in bleed on every side (feature-08 AC19; `book-design` C6.5, C6.7).
-  The spine is 0.0563 in wide (see `--spine-w` in tokens.md, `UNVERIFIED`) and carries no text because the interior has 25 pages, under 80. The back cover's barcode block sits clear at the lower right.
+  The spine is 0.0563 in wide (see `--spine-w` in tokens.md, `UNVERIFIED`) and carries no text because the interior has 25 pages, under 80. The back cover's barcode block sits clear at the lower right. The front panel's text stays 0.5 in inside the trim on every side, including the right edge, which is measured from the trim and not from the bleed edge; its subtitle is balanced as on the screen cover.
   The sample is RGB; CMYK conversion is Phase 4's (AC19).
 
 ## Fit rules for the generator
