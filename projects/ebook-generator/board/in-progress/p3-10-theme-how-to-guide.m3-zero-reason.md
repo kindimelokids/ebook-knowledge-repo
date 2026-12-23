@@ -4,13 +4,13 @@ title: "How-to theme: the reason for unitless 0"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/how-to-guide]
 depends_on: [p3-10-theme-how-to-guide.m2-scan-exceptions-wording]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:06:27+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -62,3 +62,4 @@ Round 1 of `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` found a Low: th
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` round 1.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
