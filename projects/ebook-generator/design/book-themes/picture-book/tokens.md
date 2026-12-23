@@ -43,7 +43,7 @@ PDFs embed all fonts used (checked in the PDF's font list).
 
 Weights `--fw-regular` 400, `--fw-bold` 700; `--lh-tight` 1.12; `--track` 0.04em (running head). Story text is 24pt, inside
 the 14 to 24 pt a children's guide gives for reading (`book-design` C4.5). Every interior text of 24pt or below is
-`--c-ink` (100% black), as feature-08 AC18 asks; only headings of 30pt and over take a colour.
+`--c-ink` (100% black), as feature-08 AC18 asks; only headings of 30pt and over take a colour (checked in the rendered print interior: every text of 24pt or below computes to rgb(0, 0, 0)).
 
 ## Colours
 
@@ -57,7 +57,6 @@ the 14 to 24 pt a children's guide gives for reading (`book-design` C4.5). Every
 | `--c-accent` | #F08A3C | number badges, picture frame |
 | `--c-accent-soft` | #FFE9B8 | part tab, small badges |
 | `--c-frame` | #F08A3C | picture frame border |
-| `--c-teal` | #2A8C9E | sub-headings in extras |
 | `--c-card` | #FFF4DC | back cover card, worksheet |
 | `--c-rule` | #E4D6BC | reserved for rules (unused in the sample) |
 | `--c-kite-blue-g` | #2A6FB5 | trim guide line, guide PDF only |
@@ -77,6 +76,7 @@ Phase 4 converts them (UNVERIFIED how well these bright values survive it).
 | `--page` | 8.5in | page width and height (feature-05 D5; `book-design` C4.2) |
 | `--m-top`, `--m-bottom` | 0.6in | |
 | `--m-inner` | 0.8in | gutter side: left on right-hand pages, right on left-hand pages (mirrored) |
+| `--m-edge` | 0.5in | the head and the page number sit here: their ink stays at least 0.5in from the trim (feature-08 AC18) |
 | `--m-outer` | 0.6in | all four sides are at least 0.5in, as feature-08 AC18 asks; KDP's inner minimum is 0.375in for 24 to 150 pages (`book-design` C6.2) |
 | `--m-cover` | 0.7in | cover text inset from the trim |
 | `--sp-1` to `--sp-6` | 0.08, 0.16, 0.24, 0.4, 0.6, 0.9 in | spacing scale |
@@ -98,7 +98,7 @@ The picture fills the frame (aspect 710:460, cropped if the file differs). A pic
 ## Other tokens
 
 `--radius-s` 0.12in, `--radius-m` 0.2in, `--rule-w` 0.02in, `--dot-w` 0.03in; wrap cover: `--spine-w` 0.0587in,
-`--wrap-w` 17.1837in, `--wrap-h` 8.75in; `--cover-art-h` 5.35in, `--byline-top` 3.05in, `--measure-copy` 4.4in, `--vig-size`
+`--wrap-w` 17.32in (0.125 + 8.5 + 0.0587 + 8.5 + 0.125 = 17.3087 in, rounded up to Chrome's 1/75 in page step), `--wrap-h` 8.75in; `--cover-art-h` 5.35in, `--byline-top` 3.05in, `--measure-copy` 4.4in, `--vig-size`
 2.6in, `--wk-w` 0.9in, `--wk-h` 2.1in, `--toc-num-w` 0.5in, `--barcode-w` 2in, `--barcode-h` 1.2in, `--barcode-inset` 0.25in.
 Elevation: none (flat, print-safe; no shadows or transparency in text areas; the soft sun halo in the art uses 28%
 opacity and must be flattened for print, `book-design` C6.4).

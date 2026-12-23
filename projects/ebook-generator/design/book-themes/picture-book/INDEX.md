@@ -11,11 +11,11 @@
 
 | File | What | Lines |
 |---|---|---|
-| [STYLE.md](STYLE.md) | the style spec: page order, story page, heads and margins, illustration style, print files | 92 |
-| [tokens.md](tokens.md) | every font, colour, size, margin and frame value | 111 |
+| [STYLE.md](STYLE.md) | the style spec: page order, story page, heads and margins, illustration style, print files |       92 |
+| [tokens.md](tokens.md) | every font, colour, size, margin and frame value |      111 |
 | [sample-screen.html](sample-screen.html) / [.pdf](sample-screen.pdf) | screen PDF, 8.5 x 8.5 in, 25 pages | |
 | [sample-print-interior.html](sample-print-interior.html) / [.pdf](sample-print-interior.pdf) | print interior, 25 pages | |
-| [sample-wrap-cover.html](sample-wrap-cover.html) / [.pdf](sample-wrap-cover.pdf) | wrap cover, 17.1837 x 8.75 in, 1 page | |
+| [sample-wrap-cover.html](sample-wrap-cover.html) / [.pdf](sample-wrap-cover.pdf) | wrap cover, 17.32 x 8.75 in, 1 page | |
 | [sample-wrap-cover-guides.html](sample-wrap-cover-guides.html) / [.pdf](sample-wrap-cover-guides.pdf) | the same with trim, spine and barcode guides | |
 | contact-sheet-screen.jpg, contact-sheet-print-interior.jpg, wrap-cover-guides.png | images of every page, as looked at | |
 | [source/](source/) | the Python scripts that wrote the HTML (`build.py`, `art.py`); the HTML is the source of record | |
@@ -29,7 +29,7 @@ every page looked at (25 + 25 + 1 + 1; also the pages enlarged: 1, 5, 16, 21, 24
 |---|---|---|---|
 | sample-screen.pdf | 25 (N = 24, so N to N+2 holds) | 8.5 x 8.5 in | embedded (Arial Rounded MT Bold, Chalkboard SE, Avenir Next) |
 | sample-print-interior.pdf | 25 | 8.5 x 8.5 in | embedded |
-| sample-wrap-cover.pdf | 1 | 17.1837 x 8.75 in | embedded |
+| sample-wrap-cover.pdf | 1 | 17.32 x 8.75 in (MediaBox 1247.04 x 630 pt) | embedded |
 | sample-wrap-cover-guides.pdf | 1 | same | embedded |
 
 Held on every page, as seen in the page images: type (24pt story text in one font, 16pt extras, same heading
@@ -38,6 +38,7 @@ heads (title on left-hand pages, part or section title on right-hand pages, none
 bottom corner on 5 to 24, none before); margins (mirrored, inner 0.8 in, outer 0.6 in). Defects found and fixed during the
 looks: 16 blank pages (a class name clashed with the story text style), a clipped worksheet on page 21, wind lines over the
 fox's face on page 8, a floating tail tip, the cover byline over a cloud, an unconnected kite on page 16.
+Round-1 fixes (re-rendered and looked at again, all 25 + 25 + 2 pages): wrap width now 17.32 in; head and number moved inside the 0.5 in edge; every text of 24pt or below is black.
 Print interior differs from the screen PDF on pages 1 and 25 only (looked at: page 1 text only, page 25 blank).
 
 ## Acceptance criteria

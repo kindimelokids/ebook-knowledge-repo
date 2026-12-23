@@ -48,7 +48,7 @@ that long (D3: a user's own edit saved anyway) continues onto the next page, wit
   5.35 in to the page edge (bleeds off the wrap cover). The only coloured full-bleed pages are the covers.
 - Title and copyright pages: centred, white, no head or number. Copyright sits at the page foot.
 - Contents: number, title, dotted leader, page; the two extras sections after a gap.
-- Extras: `--fs-h2` heading, teal sub-headings, round number badges (tips, questions), a cream card for the worksheet.
+- Extras: `--fs-h2` heading, black sub-headings, round number badges (tips, questions), a cream card for the worksheet.
   Answer options are three lettered circles per MCQ. QnA gives two writing lines per question.
 - Back cover: cream card on sky; title, four paragraphs at `--fs-back`, author bottom left.
 
@@ -57,7 +57,7 @@ that long (D3: a user's own edit saved anyway) continues onto the next page, wit
 - Running head, 12pt, in the outer top corner: the book title on left-hand pages; on right-hand pages the part title
   ("Part 2: Where Did It Go?") in the story, "Let's talk and play" or "Answer key" in the back. Absent on pages 1 to 4 and 25.
 - Page number, 14pt bold, in the outer bottom corner, from page 5 to 24. The count includes the covers: the page number is the PDF page number.
-- Margins are mirrored: inner 0.8 in, outer 0.6 in, top and bottom 0.6 in (at least 0.5 in everywhere; feature-08 AC18).
+- Margins are mirrored: inner 0.8 in, outer 0.6 in, top and bottom 0.6 in. The running head and the page number sit in the 0.5 in edge zone (`--m-edge`): their ink is at least 0.5 in from the trim on every side (measured: 0.507 in from the top, 0.521 in from the bottom, 0.59 in from the sides, pages 5 to 24), as feature-08 AC18 asks.
   Odd pages are right-hand pages.
 - Looked at on every page (contact sheets), not only the first: the head, the number, the frame's left and right edges, and the text's left edge sit at
   the same place on each of pages 5 to 24 (see [INDEX.md](INDEX.md) §Evidence).
@@ -74,8 +74,8 @@ placeholder SVG drawn by script; the real pictures come from the image pipeline 
 
 - Print interior: the screen PDF page for page, except page 1 (a title page with title, subtitle, author, no art, in the
   cover's place) and page 25 (blank) (feature-08 AC15, D3). 25 pages, never fewer than 24.
-- Wrap cover: 17.1837 x 8.75 in: 0.125 in bleed, back cover 8.5 in, spine 0.0587 in (25 pages, UNVERIFIED rate), front cover
-  8.5 in, 0.125 in bleed. Order left to right is back, spine, front (right to left for Urdu, feature-12 AC17). The
+- Wrap cover: 17.32 x 8.75 in (PDF MediaBox 1247.04 x 630 pt): 0.125 in bleed, back cover 8.5 in, spine 0.0587 in (25 pages, UNVERIFIED rate), front cover
+  8.5 in, then 0.1363 in of bleed (the sum is 17.3087 in; Chrome sizes a page in steps of 1/75 in, so 17.32 in is the nearest size not under it, and the front art runs to the edge). Order left to right is back, spine, front (right to left for Urdu, feature-12 AC17). The
   spine carries no text because the interior has fewer than 80 pages (feature-08 AC19, D1).
   A second PDF shows trim, spine and barcode guides.
 

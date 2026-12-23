@@ -81,6 +81,16 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
   | 7 | Medium | STYLE.md:51 | the four extras do not share one heading level |
   | 8 | Low | sample-screen.pdf p23 | QnA writing lines of unequal length |
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | `--wrap-w` 17.32 in (Chrome sizes pages in 1/75 in steps; 17.3087 rendered short); MediaBox 1247.04 × 630 pt in both wrap PDFs; front bleed now runs to the sheet edge (0.1363 in right, 0.125 in elsewhere); the guides' trim box is computed from the page and spine |
+| 2 (High) | new token `--m-edge: 0.5in` places running heads and page numbers; closest ink on pages 5-24: 0.590 / 0.597 / 0.507 / 0.521 in (left, right, top, bottom), the same in the screen PDF and interior; story text zone unchanged |
+| 3 (High) | contents numbers, extras sub-heads and the answer-key head are `--c-ink` (#000000); `--c-teal` removed; computed-style check: no text at 24 pt or below is other than rgb(0,0,0) in the print interior |
+
+Medium and Low findings: card `p3-11-theme-picture-book.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -90,3 +100,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Pip and the Big Red Kite": 25-page screen PDF and print interior at 8.5 × 8.5 in, wrap cover 17.18 × 8.75 in (spine with no text under 80 pages), contact sheets as evidence. Author's choices, not the owner's: fonts (Arial Rounded MT Bold, Chalkboard SE, Avenir Next; licensing is Phase 4's), white interior with no bleed, extras over three pages, 3 options per MCQ. UNVERIFIED: the spine rate and barcode area; RGB, so Phase 4 converts the cover to CMYK.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). theme rendered; round 1 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1-3
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the authoring agent fixed the High findings; Medium and Low filed as `p3-11-theme-picture-book.m1-round-1-mediums`.
