@@ -91,7 +91,15 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 2 Medium), reviewer-design, 2026-12-23, pinned 50483a8
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b17-admin-costs.html state 1 vs 3 | the same book's Empty frame says nothing spent, In progress lists a free-preview cost that precedes acceptance (f11 AC16) |
+  | 2 | Medium | b17 state 6 vs 7 | the chooser's "every book of every user" omits the admin's own book (f11 AC19) |
+  Round-1 High fixed on the render: B17 chooser in every drawn state, Success lists all 11 books; B15 links each book's costs. 184 actions; AC3 met clause by clause; tokens clean; line counts exact.
+  ```
 
 ## Handoff log
 
@@ -103,3 +111,4 @@ Medium and Low findings: card `p3-05-direction-1-money-admin-screens.m1-round-1-
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `.m1-round-1-mediums` as AC3.
