@@ -1,29 +1,31 @@
 # design/ — INDEX
 
 > What Phase 3 produces for the AI ebook generator: the screen list, the three app directions, and the book themes.
-> Last updated: 2026-12-23 by `p3-01-screen-inventory.m4-swap-outcome-and-a06-reason` (this file and screens-part-a.md only).
+> Last updated: 2026-12-23 by `p3-13-design-gate-packet` (added compare.md and compare/).
 
 ## INDEX
-1. [What is here](#what-is-here) — every file and folder beside this one, with line counts
-2. [Screens and state coverage](#screens-and-state-coverage) — the numbers a reviewer checks
-3. [How the direction cards use the list](#how-the-direction-cards-use-the-list) — Part A, Part B, three directions
-4. [Folders](#folders) — `app/` and `book-themes/`, what goes in them
-5. [Reading order](#reading-order)
+1. [Gate packet](compare.md) — start here to pick a direction and approve the themes
+2. [What is here](#what-is-here) — every file and folder beside this one, with line counts
+3. [Screens and state coverage](#screens-and-state-coverage) — the numbers a reviewer checks
+4. [How the direction cards use the list](#how-the-direction-cards-use-the-list) — Part A, Part B, three directions
+5. [Folders](#folders) — `app/` and `book-themes/`, what goes in them
+6. [Reading order](#reading-order)
 
 ## What is here
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 62 | this index |
+| [INDEX.md](INDEX.md) | file | 65 | this index |
+| [compare.md](compare.md) | file | 173 | the owner's gate packet: the three directions side by side on the same screens, the four themes and the Hindi and Urdu samples, what each handles well and less well, known open items |
 | [screens.md](screens.md) | file | 89 | cross-cutting rules (six states, Urdu, phone-only, roles), the register of 38 screens, and what is not a screen |
 | [screens-actions.md](screens-actions.md) | file | 235 | the checklist of 184 user actions, each with its source and its one screen |
 | [screens-part-a.md](screens-part-a.md) | file | 205 | Part A, screens A01 to A18 (F1 to F8 and F12): six states each, plus what changes in Urdu and for a phone-only account |
 | [screens-part-b.md](screens-part-b.md) | file | 220 | Part B, screens B01 to B20 (F9 to F11): the same |
+| [compare/](compare/) | folder | n/a | the images `compare.md` shows: headless-Chrome screenshots of five screens in each direction, one Urdu view, one phone view, and rasterised first pages of the theme PDFs (JPEG) |
 | [app/](app/) | folder | n/a | the static HTML mockups of the app screens, one sub-folder per direction (`direction-1`, `direction-2`, `direction-3`) |
 | [book-themes/](book-themes/) | folder | n/a | one sub-folder per book theme: a rendered sample artifact and the style spec for that theme |
 
-`tokens.md` (the named colour, type, spacing, radius and elevation values every mockup uses) is written by the first
-direction card, `p3-02`, and is added to this table when it exists.
+Each direction keeps its own `tokens.md` (the named colour, type, spacing, radius and elevation values its mockups use) in `app/direction-<n>/`; each book theme keeps its own in `book-themes/<theme>/`.
 
 ## Screens and state coverage
 
@@ -48,6 +50,7 @@ F11.20 on A08, F8.13 on B18) is ticked by the card of the part that holds its sc
 
 ## Folders
 
+- `compare/`: JPEG images used by `compare.md`, no other files.
 - `app/direction-<n>/<screen>.html`: self-contained static HTML (inline CSS, no external fonts, scripts or CDNs). One file
   per screen id; the states of a screen may be shown as sections on one page or as separate files, named in each
   direction's own notes.

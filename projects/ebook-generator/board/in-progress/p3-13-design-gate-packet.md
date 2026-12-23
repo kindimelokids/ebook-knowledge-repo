@@ -31,10 +31,10 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
 
 ## Acceptance criteria
 
-- [ ] AC1 — `design/compare.md` shows, for each direction, its two-sentence idea and images of the same four screens (order, progress, library, editor), rendered from the committed mockups with headless Chrome into `design/compare/`.
-- [ ] AC2 — It shows the first pages of each of the four theme samples and the Hindi and Urdu samples, each linked to its PDFs.
-- [ ] AC3 — For each direction it states, from the mockups, what it handles well and less well (for example dense admin tables, small phones, Urdu), as facts the owner can check, with no recommendation passed off as the owner's.
-- [ ] AC4 — `design/INDEX.md` lists every document and directory in `design/` with line counts, and `cleanup.sh` reports no drift.
+- [x] AC1 — `design/compare.md` shows, for each direction, its two-sentence idea and images of the same four screens (order, progress, library, editor), rendered from the committed mockups with headless Chrome into `design/compare/`.
+- [x] AC2 — It shows the first pages of each of the four theme samples and the Hindi and Urdu samples, each linked to its PDFs.
+- [x] AC3 — For each direction it states, from the mockups, what it handles well and less well (for example dense admin tables, small phones, Urdu), as facts the owner can check, with no recommendation passed off as the owner's.
+- [x] AC4 — `design/INDEX.md` lists every document and directory in `design/` with line counts, and `cleanup.sh` reports no drift.
 
 ## Files to load
 
@@ -52,7 +52,7 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 4 items fixed (direction 1 admin part-link count; an unsupported direction 3 B12 claim removed; A11 descriptions rewritten after viewing; A14 Success caveat).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,4 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer, then refreshed against the final mockups: design/compare.md (173 lines), design/compare/ (26 JPEGs, 2.5 MB), design/INDEX.md (65). cleanup.sh (with p0f-52's fix) reports INDEX drift: none. The remaining sample-figure follow-ups run only for the picked direction (the owner's speed-up decision, HANDOFF 2026-12-23).
