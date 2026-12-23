@@ -4,7 +4,7 @@ title: "p2-15: SIGN-OFF.md §3 names only one side's edits for X5, X9 and X11"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -77,3 +77,4 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). settled by p2-20
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS: settled by p2-20-spec-reconcile
