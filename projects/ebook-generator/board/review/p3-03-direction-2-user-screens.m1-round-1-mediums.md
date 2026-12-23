@@ -59,7 +59,15 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 2 Low), reviewer-design, 2026-12-23, pinned cf8c45f
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | all 18 Part A pages; INDEX.md:72 | the rebuild pasted ~19 unused Part B CSS rules into Part A and added "Actions shown here: none" to 26 N/A states; INDEX:72 still says only Part B carries that line |
+  | 2 | Low | a18 #s-fatal | one failed-fix notice shows both outcomes (credits / per book) as conditionals instead of the one message f10 AC20/AC22 describe |
+  All 8 in-scope findings closed on the render; pixels unchanged on the 12 pages with no fix; 184/184; tokens clean; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +77,4 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All eight findings fixed per the author: R1 6 A14 Urdu isolates; 7 A11 Urdu meta; 8 INDEX counts alone in Lines; 9 A07 headings; 10 A09 Nastaliq; 11 A18 failed-fix alternatives; R2 1 A12 disclaimer notice per f04 AC25 (and A18 catalogue made conditional); 2 A11 Empty balance. check2.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Lows added to `p3-06-direction-2-money-admin-screens.m1-round-1-mediums` as AC7.
