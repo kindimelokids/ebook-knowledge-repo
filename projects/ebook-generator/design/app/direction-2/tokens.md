@@ -11,7 +11,7 @@
 ## How to read this
 
 - These are the only raw colours, lengths, fonts and durations in the direction. In each HTML file they are defined once, in
-  the `:root` block, and every rule below it uses `var(--name)`. A check script found no hex, `rgb()` or px/rem/em/s value outside that block in the 18 files.
+  the `:root` block, and every rule below it uses `var(--name)`. A check script found no hex, `rgb()` or px/rem/em/s value outside that block in the 38 files.
 - The idea in colour: a warm cream paper with **two bright colours**, tangerine (`--c-orange`) for "do this" and "you are here", and
   teal (`--c-teal`) for "done" and "choose". Red is for meaning only (errors, delete).
 - The idea in shape: big rounded cards, pill buttons, one 4-point rail of dots for every task, a speech-bubble hint, and
@@ -123,4 +123,4 @@ macOS system fonts used for the mockups. Urdu uses Noto Nastaliq Urdu, Hindi use
 - Wide versus phone layout is chosen by a class (`frame` and `frame phone`) so the mockup shows both on one page without media
   queries (media queries cannot read custom properties). The build, in Phase 4, would switch at a width chosen then; the phone frame is `--w-phone`.
 - Contrast ratios were not measured (UNVERIFIED); Phase 4 should check text on every tint before build.
-- Spacing step `--s-8` is defined but unused in the 18 files.
+- Spacing step `--s-8` is defined but unused in the 38 files.
