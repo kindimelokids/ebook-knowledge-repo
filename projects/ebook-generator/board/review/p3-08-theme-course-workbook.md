@@ -67,7 +67,16 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-design, 2026-12-23, pinned 719cf2d
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | style-spec.md:84-86 | the fit rules turn the sample's page map into a content cap (worksheet at most 5 rows and 3 fields) that feature-05 does not set, and clash with line 50's flow rule |
+  | 2 | Low | theme.css:88, 130, 141, 162; sample-wrap-cover-guides.html:207 | a few values are not tokens (line-height 1, radius 50%, font weights, guide offsets) |
+  | 3 | Low | INDEX.md:21 | recorded wrap size differs from the PDF by 0.07 mm (Chrome rounds page sizes) |
+  Every page of 26/26/1/1 viewed; order, extras, answer key, captions, back cover, mirrored margins, interior and wrap all hold.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -76,3 +85,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Organise Your Home in Small Steps": 26-page A4 screen PDF and interior, wrap cover with a 1.49 mm spine and no spine text under 80 pages, contact sheets as evidence. Author's choices, not the owner's: topic, 4 chapters of 5 pages, physical page numbers, copyright page on a right-hand page (no blank pages allowed), margins, worksheet capped at 3 fields and 5 rows. UNVERIFIED: the spine rate and barcode area; RGB, so CMYK, 300 ppi and the font licence are Phase 4's.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). output written; round 1 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 PASS; findings 1 to 3 filed as `.m1-fit-rules-and-tokens`.
