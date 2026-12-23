@@ -1,7 +1,7 @@
 # design/ — INDEX
 
 > What Phase 3 produces for the AI ebook generator: the screen list, the three app directions, and the book themes.
-> Last updated: 2026-12-23 by `p3-01-screen-inventory` (this file and the three screens files only).
+> Last updated: 2026-12-23 by `p3-01-screen-inventory.m1-round-1-gaps` (this file and the four screens files only).
 
 ## INDEX
 1. [What is here](#what-is-here) — every file and folder beside this one, with line counts
@@ -14,8 +14,9 @@
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 60 | this index |
-| [screens.md](screens.md) | file | 300 | cross-cutting rules (six states, Urdu, phone-only, roles), the register of 38 screens, and the checklist of 177 user actions, each with its source and its one screen |
+| [INDEX.md](INDEX.md) | file | 62 | this index |
+| [screens.md](screens.md) | file | 89 | cross-cutting rules (six states, Urdu, phone-only, roles), the register of 38 screens, and what is not a screen |
+| [screens-actions.md](screens-actions.md) | file | 234 | the checklist of 183 user actions, each with its source and its one screen |
 | [screens-part-a.md](screens-part-a.md) | file | 205 | Part A, screens A01 to A18 (F1 to F8 and F12): six states each, plus what changes in Urdu and for a phone-only account |
 | [screens-part-b.md](screens-part-b.md) | file | 220 | Part B, screens B01 to B20 (F9 to F11): the same |
 | [app/](app/) | folder | n/a | the static HTML mockups of the app screens, one sub-folder per direction (`direction-1`, `direction-2`, `direction-3`) |
@@ -27,9 +28,9 @@ direction card, `p3-02`, and is added to this table when it exists.
 ## Screens and state coverage
 
 - 38 screens: 18 in Part A (A01 to A18), 20 in Part B (B01 to B20).
-- 177 user actions in `screens.md` §Actions, F1.01 to F12.08; each has a source (flow and criterion id) and exactly one
+- 183 user actions in `screens-actions.md`, F1.01 to F12.08; each has a source (flow and criterion id) and exactly one
   screen. Five of them are absences, controls the spec says must not exist (the screen shows none).
-- 228 states (38 screens by six): 159 specified from the spec, 69 marked "not applicable" with the reason on the same line.
+- 228 states (38 screens by six): 160 specified from the spec, 68 marked "not applicable" with the reason on the same line.
 - Every screen also has an Urdu and phone-only line (mirrored, right to left; SMS in place of email).
 - A screen that the spec gives no behaviour for is not in the list; spec items that are not user actions are in
   `screens.md` §Not screens.
@@ -41,8 +42,9 @@ direction card, `p3-02`, and is added to this table when it exists.
 | `p3-02`, `p3-03`, `p3-04` | direction 1, 2, 3, Part A: A01 to A18 | [screens-part-a.md](screens-part-a.md) |
 | `p3-05`, `p3-06`, `p3-07` | direction 1, 2, 3, Part B: B01 to B20 | [screens-part-b.md](screens-part-b.md) |
 
-Each direction card ticks every action of its part in `screens.md` §Actions and draws every state of every screen it
-owns. The three directions are different ideas, not three spacings of one; they all cover the same list.
+Each direction card ticks every action in `screens-actions.md` whose screen is in its part, and draws every state of
+every screen it owns. An action whose flow is in one part but whose screen is in the other (for example F2.11 on A18,
+F11.20 on A08, F8.13 on B18) is ticked by the card of the part that holds its screen, not of its flow. The three directions are different ideas, not three spacings of one; they all cover the same list.
 
 ## Folders
 
@@ -57,4 +59,4 @@ owns. The three directions are different ideas, not three spacings of one; they 
 
 1. [screens.md](screens.md) §Cross-cutting rules and §Screen register.
 2. The part file for the screens you draw or review.
-3. `screens.md` §Actions, to tick each action against its screen.
+3. [screens-actions.md](screens-actions.md), to tick each action against its screen.

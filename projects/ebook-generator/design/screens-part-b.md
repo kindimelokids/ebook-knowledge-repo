@@ -1,12 +1,12 @@
 # Screens, Part B — payments, fixes and refunds, admin (F9–F11)
 
-> Each screen below carries the actions listed against it in [screens.md](screens.md) §Actions, and shows all six states.
+> Each screen below carries the actions listed against it in [screens-actions.md](screens-actions.md), and shows all six states.
 > Source ids read `f09 AC20` = feature-09 acceptance criterion 20. Written by `p3-01-screen-inventory`.
 
 ## INDEX
 1. [Payments: B01 Prices](#b01-prices) · [B02 Billing country](#b02-billing-country) · [B03 Credit packs](#b03-credit-packs) · [B04 Monthly plan](#b04-monthly-plan) · [B05 Pay](#b05-pay) · [B06 Receipt](#b06-receipt) · [B07 Billing and balance](#b07-billing-and-balance)
 2. [Fixes: B08 Request a fix](#b08-request-a-fix) · [B09 Fix progress and result](#b09-fix-progress-and-result)
-3. [Admin: B10 Gate](#b10-admin-gate) · [B11 Home](#b11-admin-home) · [B12 Prices, packs, plan](#b12-admin-prices-packs-and-plan) · [B13 Settings](#b13-admin-settings) · [B14 Users](#b14-admin-users) · [B15 Book](#b15-admin-book) · [B16 Payments](#b16-admin-payments-and-credits) · [B17 Costs](#b17-admin-costs) · [B18 Overdue](#b18-admin-overdue-list) · [B19 Findings](#b19-admin-findings-list) · [B20 Disclaimer wording](#b20-admin-disclaimer-wording)
+3. [Admin: B10 Gate](#b10-admin-gate) · [B11 Home](#b11-admin-home) · [B12 Prices, packs, plan](#b12-admin-prices-packs-and-plan) · [B13 Settings](#b13-admin-settings) · [B14 Users and books](#b14-admin-users-and-books) · [B15 Book](#b15-admin-book) · [B16 Payments](#b16-admin-payments-and-credits) · [B17 Costs](#b17-admin-costs) · [B18 Overdue](#b18-admin-overdue-list) · [B19 Findings](#b19-admin-findings-list) · [B20 Disclaimer wording](#b20-admin-disclaimer-wording)
 
 ## How to read a screen
 
@@ -46,10 +46,10 @@ Carries: F9.07. The packs on sale, their credits and prices, buying one.
 - Urdu / phone-only: Urdu mirrors it; phone-only: the receipt text arrives by SMS (preamble rule of SPEC §Core flows).
 
 ## B04 Monthly plan
-Carries: F9.09, F9.10, F9.12–F9.14, F9.22, F9.23. One plan: subscribe, state, cancel, undo cancel, pay a paused plan.
+Carries: F9.09, F9.10, F9.12–F9.14, F9.22, F9.23. One plan: subscribe, state, cancel, undo cancel (re-registering the method), pay a paused plan.
 - Empty: no plan: the one plan with its price in the user's currency and its allowance, and "subscribe" (f09 AC9).
 - Loading: the mandate being registered with extra authentication, then the first payment (AC10).
-- In progress: active with the next renewal date and the 24-hour notice rule; ending with the end date, allowance usable until then and "undo cancel"; paused with "pay now" and the retries (AC11, AC12, AC17, AC24).
+- In progress: active with the next renewal date and the 24-hour notice rule; ending with the end date, allowance usable until then and "undo cancel"; paused with "pay now" and the retries (AC11, AC12, AC17, AC24); "undo cancel" first registers the method again with extra authentication, takes no payment, and the plan renews at its old price and allowance (AC18, AC28).
 - Recoverable error: renewal failed, plan paused, allowance removed, "pay now" or change method (AC23); a payment failed or cancelled: try again (AC20); a second plan is never offered (AC12).
 - Fatal error: not applicable: a paused plan resumes when paid, or ends when cancelled (f09 States table, AC26).
 - Success: subscribed, allowance added, plan active, renewal date shown, receipt (AC10); cancel confirmed with end date and "nothing refunded" shown before (AC17); an admin price change leaves a subscriber's terms (AC19).
@@ -96,13 +96,13 @@ Carries: F10.01–F10.03, F10.08, F12.08. Choose a version, say what is wrong, a
 - Urdu / phone-only: Urdu mirrors it; "what is wrong" may be typed in any language and the fix is in the book's language (f12 AC13); times show in the user's time zone (f10 AC4); phone-only: unchanged.
 
 ## B09 Fix progress and result
-Carries: F10.04–F10.07. The running fix, delay, the fixed version, the failure with what came back.
+Carries: F10.04–F10.07, F10.11. The running fix, delay, the fixed version, warnings for parts it may not change, the failure with what came back.
 - Empty: not applicable: reached only from an accepted request.
 - Loading: the fix starting; stages as in the progress page of an order (f03 AC1 applied to a fix).
 - In progress: running, the time asked, "ends within 24 hours"; "attempt k" after a failure; at 30 minutes "delayed, will end fixed or refunded within 24 hours" (f10 AC7, AC18, AC19).
 - Recoverable error: not applicable as an error: another attempt starts by itself (AC18).
 - Fatal error: ended unfixed: the credits returned or the per-book refund issued with the bank's time; a rewrite's credits only for its own window; no new version (AC20–AC27).
-- Success: the fixed version in My Library with four files, the user told, nothing refunded, "still wrong" opens a new request while the window and its 3 requests last (AC14, AC16).
+- Success: the fixed version in My Library with four files, the user told, any free-check failure found only in a part the fix may not change listed as a warning and not failing the fix (f10 AC13, AC33), nothing refunded, "still wrong" opens a new request while the window and its 3 requests last (AC14, AC16).
 - Urdu / phone-only: Urdu mirrors it; phone-only: the delay, fixed and refund notices by SMS (f01 AC17).
 
 ## B10 Admin gate
@@ -116,10 +116,10 @@ Carries: F11.01. What anyone but the admin meets when opening the admin address.
 - Urdu / phone-only: Urdu mirrors the message; phone-only: unchanged.
 
 ## B11 Admin home
-Carries: F11.02. The way to every part: prices, users, books, payments, costs, overdue, findings, disclaimer wording.
+Carries: F11.02. The way to every part: prices, users and books (both on B14), payments, costs, overdue, findings, disclaimer wording.
 - Empty: no users, books or payments yet: each part says it has none; overdue and findings are empty lists (f11 States table).
 - Loading: each part shows it is loading, no stale number shown as current.
-- In progress: counts of overdue items and findings, so what needs the owner shows at once (f11 AC17, AC18).
+- In progress: the overdue and findings parts shown as lists (f11 AC17, AC18); counts on this page, so what needs the owner shows at once, are the list author's choice, not the spec's.
 - Recoverable error: not applicable: it only links; each part has its own errors.
 - Fatal error: not applicable: only the gate (B10) refuses.
 - Success: every part reachable (f11 AC4).
@@ -145,10 +145,10 @@ Carries: F11.06, F11.07. Free sign-up credits, preset image styles (add, retire,
 - Success: new accounts get the new amount, none existing changes (AC11); an added style is offered on the order form, a retired one is no longer offered and books keep it (f06 AC4).
 - Urdu / phone-only: Urdu mirrors it; phone-only: not applicable: admin only.
 
-## B14 Admin users
-Carries: F11.08–F11.10, F11.21. Every account, search, one account's detail, billing country, a credit grant; and
-every book of every user (SPEC F11 step 2: the admin "sees every user, book, payment"), searchable, each opening B15.
-- Empty: no accounts, or no books: "none" (f11 States table); a search with no match says so.
+## B14 Admin users and books
+Carries: F11.08–F11.10, F11.21. Every account, search of accounts, one account's detail, billing country, a credit grant; and
+B14 is also the book list: every book of every user (SPEC F11 step 2: the admin "sees every user, book, payment"), each opening B15.
+- Empty: no accounts, or no books: "none" (f11 States table); an account search with no match says so (f11 AC13 searches accounts by email or phone; no source asks for a book search).
 - Loading: the list being fetched.
 - In progress: not applicable: a grant is applied at once.
 - Recoverable error: a grant of zero, negative or non-whole refused with the reason (AC21); no password shown anywhere (AC13).
@@ -181,7 +181,7 @@ Carries: F11.15. Every payment, refund and credit movement.
 Carries: F11.16. A book's costs, one per item and total, beside what the user paid.
 - Empty: a book with no costs yet shows none and a total of 0.
 - Loading: costs being fetched.
-- In progress: costs of a running attempt appear as they are incurred.
+- In progress: costs of a running attempt appear as they are incurred: the list author's choice, not the spec's (f11 AC16 lists costs of a book, with no live view).
 - Recoverable error: not applicable: read-only.
 - Fatal error: not applicable: read-only.
 - Success: preview, every attempt, fix, rewrite and check listed and totalled next to the price paid (AC16); an edit shows no AI cost (f07 AC3); the admin's own books show their cost (AC19).

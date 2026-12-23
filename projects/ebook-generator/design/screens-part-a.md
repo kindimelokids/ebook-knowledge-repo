@@ -1,6 +1,6 @@
 # Screens, Part A — account, order, progress, library, editor, languages (F1–F8, F12)
 
-> Each screen below carries the actions listed against it in [screens.md](screens.md) §Actions, and shows all six states.
+> Each screen below carries the actions listed against it in [screens-actions.md](screens-actions.md), and shows all six states.
 > Source ids read `f07 AC12` = feature-07 acceptance criterion 12. Written by `p3-01-screen-inventory`.
 
 ## INDEX
@@ -40,11 +40,11 @@ Carries: F1.04–F1.10, F1.12. Four methods (Google, email and password, phone a
 - Urdu / phone-only: Urdu mirrors the form and keeps the email, phone number and code left to right; the phone method creates a phone-only account (own account, never merged, f01 AC9).
 
 ## A03 Sign in
-Carries: F1.13–F1.17. Methods, code and link entry steps, lockout, Google cancelled.
-- Empty: the four methods; no field filled.
+Carries: F1.13–F1.17, F1.30, F1.31. Methods, language picker, code and link entry steps, lockout, Google cancelled, sign-in before the verification link is opened.
+- Empty: the four methods; no field filled; shown in the browser's language or English, with the picker of the nine, picking one re-shows the screen at once (f01 AC2).
 - Loading: waiting for code, link or Google (f01 AC8, AC13).
 - In progress: code entry step with its 10-minute life; email-link sent with its 1-hour life (f01 AC13).
-- Recoverable error: wrong password with retry and reset (AC12); wrong, expired or used code or link with a new one offered (AC13); 5 wrong in a row: refused 15 minutes with the time left and a reset offered (AC15); Google cancelled: back here, signed out, every method offered (AC16).
+- Recoverable error: wrong password with retry and reset (AC12); wrong, expired or used code or link with a new one offered (AC13); 5 wrong in a row: refused 15 minutes with the time left and a reset offered (AC15); Google cancelled: back here, signed out, every method offered (AC16); email and password before the verification link is opened: refused with a message to open the link (AC6).
 - Fatal error: not applicable: no sign-in failure is final (f01 States table).
 - Success: library and balance in the app language saved on the account (f01 AC11).
 - Urdu / phone-only: Urdu mirrors it, codes and addresses stay left to right; a phone-only account uses code sign-in only, so password reset does not apply to it.
@@ -110,8 +110,8 @@ Carries: F2.18–F2.20. The contents page and chapter 1 with its extras and imag
 - Urdu / phone-only: an Urdu book shows mirrored pages, opening from the right, whatever the app language (f12 AC17); the app language mirrors the surrounding screen only.
 
 ## A10 Order progress
-Carries: F3.01, F3.02, F3.04–F3.09. Stages, counts, attempt number, delay, final failure.
-- Empty: not applicable: reached only from an accepted order (f03 States table).
+Carries: F2.29, F3.01, F3.02, F3.04–F3.09. The accepted order's record, stages, counts, attempt number, delay, final failure.
+- Empty: not applicable: reached only from an accepted order (f03 States table); the order's record is shown on this screen: topic, type, language, tier, pages, extras, reader level, the sensitive tick or confirmation, whether previewed and kept, price paid in credits or money (f02 AC29).
 - Loading: all stages "to come" at the start (f03 AC1).
 - In progress: stages done, in progress or to come: contents, chapters "k of n", images "k of m" (none if m = 0), checking, making files, ready; updates within 10 seconds without reload; "attempt k of 4" after a failure; no cancel or change control (AC1, AC2, AC4, AC11); after a preview the first two show done (AC5).
 - Recoverable error: not applicable as an error: another attempt starts by itself; at 30 minutes "delayed, will arrive or be refunded within 24 hours" (AC12).
@@ -134,8 +134,8 @@ Carries: F4.01, F7.01, F8.05–F8.10, F12.04, F12.07. Versions, validator result
 - Empty: not applicable: a book has at least one version (f08 AC1).
 - Loading: a download link being made; a file made again from stored content (f08 AC22).
 - In progress: fix, rewrite or check running on the book: delete refused until it ends (AC26); a missing file "being made again", ready within 5 minutes with an in-app notice (AC22).
-- Recoverable error: wrap cover with no printer chosen: asked to choose KDP or IngramSpark (AC20); delete refused while an order is made or an action runs (AC26, AC27); a file not made within 30 minutes: "not available yet", asked again later (AC23).
-- Fatal error: not applicable: no failure here is final; an unfixable book stays downloadable (AC6).
+- Recoverable error: wrap cover with no printer chosen: asked to choose KDP or IngramSpark (AC20); delete refused while an order is made or an action runs (AC26, AC27).
+- Fatal error: a file still not made 30 minutes after the request: "not available yet", and the admin view lists it (B18); a later request tries again (f08 States table, AC23); the book itself stays downloadable (AC6).
 - Success: the file of the chosen version and format downloads, even with no credits or a paused plan (AC7, AC8); the validator pass and any added disclaimer page explained (f04 AC24, AC28); delete confirmed: "cannot be undone, nothing returned, any 7-day fix ends" (AC24); no per-version delete (AC25).
 - Urdu / phone-only: an Urdu book's files open mirrored; the screen follows the app language; phone-only: the "ready again" notice is in-app only (f08 AC22).
 
@@ -160,11 +160,11 @@ Carries: F5.01, F7.02–F7.12. Text parts, covers fields, page count, warnings, 
 - Urdu / phone-only: Urdu mirrors the editor and an Urdu book's text edits right to left, with numbers and English left to right (f12 AC8, AC17); no layout, cover or disclaimer controls in any language (f07 AC8); phone-only: unchanged.
 
 ## A15 Image swap
-Carries: F6.01–F6.03, F7.13–F7.18. Swap, new AI image, move an upload, retired-model notice, cost.
+Carries: F6.01–F6.04, F7.13–F7.18. Swap, new AI image, move an upload, retired-model notice, cost.
 - Empty: not applicable: opened from a chosen image.
 - Loading: an upload being read; a paid swap being made, "taking longer" after 5 minutes (f06 AC32).
 - In progress: keep-original swap joins unsaved edits (f07 AC23); a paid swap running, saved by itself as its own version (AC24, AC25).
-- Recoverable error: unreadable or refused upload, refused description: reason, nothing charged (f07 AC26, AC27); too few credits: pack or plan (f06 AC34); blurred upload warning (f06 AC14).
+- Recoverable error: unreadable or refused upload, refused description: reason, nothing charged (f07 AC26, AC27); an upload without the tick that the user owns or may use it is not accepted (f06 AC30, AC10); too few credits: pack or plan (f06 AC34); blurred upload warning (f06 AC14).
 - Fatal error: a paid swap that failed after 3 more attempts or 30 minutes: credits back, version unchanged (f06 AC33).
 - Success: image in place, layout unchanged; keep-original free; others show the cost first and take it on confirming (f06 AC27–AC29); moved upload trades places, no cost (AC35).
 - Urdu / phone-only: Urdu mirrors the panel; captions are in the book's language, nothing lettered in the picture (f06 AC6); phone-only: unchanged.
@@ -185,16 +185,16 @@ Carries: F7.24–F7.26, F7.29. Cost, confirm, running, the findings report, reop
 - Loading: running after confirming; "taking longer" after 5 minutes (AC35).
 - In progress: running, up to 3 more attempts (AC36).
 - Recoverable error: too few credits: pack or plan (AC34).
-- Fatal error: failed, credits back, nothing changed (AC36); a report listing problems is not a failure, credits kept (AC32).
-- Success: a report naming the part each finding concerns, kept with the version and reopenable; nothing changed, no disclaimer added (AC29–AC31).
+- Fatal error: failed after 3 more attempts or at 30 minutes: credits back, nothing changed (AC36).
+- Success: a report naming the part each finding concerns, kept with the version and reopenable; nothing changed, no disclaimer added (AC29–AC31); a report listing problems is a finished check, not a failure: credits kept (AC32).
 - Urdu / phone-only: report and findings follow the app language, the book's own text as typed; phone-only: result notice by SMS.
 
 ## A18 Notices (in-app, email and SMS)
-Carries: F1.29, F2.11, F3.10–F3.13, F7.28, F9.11, F9.15, F9.18, F10.09. The notice list, banners and toasts, and the message catalogue below. A phone-only account gets each by SMS in place of email.
+Carries: F1.29, F2.11, F3.10–F3.13, F7.28, F9.11, F9.15, F9.18, F10.09, F10.10. The notice list, banners and toasts, and the message catalogue below. A phone-only account gets each by SMS in place of email.
 - Empty: no notices yet; a clear list.
 - Loading: the list being fetched.
 - In progress: a banner while something runs or is late (delayed order, running fix).
-- Recoverable error: a notice that asks for action: payment failed, plan paused "pay now", too few credits (f09 AC23).
+- Recoverable error: a notice that asks for action: payment failed, plan paused "pay now" (f09 AC23), too few credits with a pack or the plan offered (f02 AC27; f07 AC34; f06 AC34).
 - Fatal error: a notice of a failure that ends something: book could not be made, fix failed, with what was returned (f03 AC14, AC15).
 - Success: ready, fixed, receipt, credits returned, deletion done.
 - Urdu / phone-only: every subject and body in the app language whatever the book's, titles in their own script (f12 AC6); Urdu mirrors; phone-only gets SMS for what others get by email (f01 AC17).
@@ -202,4 +202,4 @@ Carries: F1.29, F2.11, F3.10–F3.13, F7.28, F9.11, F9.15, F9.18, F10.09. The no
 Catalogue (each also an email, or an SMS): book ready, with notes of a changed chapter 1, added disclaimer, uploads moved or unrestyled (f03 AC8, AC10; f04 AC24; f06 AC16, AC17, AC22);
 delayed (f03 AC12; f10 AC19); order or fix refunded, credits returned, with the bank's time (f03 AC14, AC15; f10 AC20); preview ready; receipt (f09 AC6);
 renewal notice 24 hours before, with how to cancel (f09 AC14); plan paused (AC23); extra payment refunded or took nothing (AC20, AC22); plan cancelled-payment refund (AC29);
-rewrite or check done or returned (f07 AC37); grant, return, refund, fix by the admin (f11 AC20–AC26); verification, sign-in, reset links and codes (f01); deletion done (f01 AC28).
+rewrite, check or paid image swap done or credits returned (f07 AC37); a fix notice or swap result saying every AI image and restyled upload was remade because the image model is retired (f10 AC13a; f06 AC36; before confirming a swap the notice is on A15); grant, return, refund, fix by the admin (f11 AC20–AC26); verification, sign-in, reset links and codes (f01); deletion done (f01 AC28).
