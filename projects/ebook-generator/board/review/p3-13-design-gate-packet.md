@@ -35,7 +35,7 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
 
 - [x] AC1 — `design/compare.md` shows, for each direction, its two-sentence idea and images of the same four screens (order, progress, library, editor), rendered from the committed mockups with headless Chrome into `design/compare/`.
 - [x] AC2 — It shows the first pages of each of the four theme samples and the Hindi and Urdu samples, each linked to its PDFs.
-- [x] AC3 — For each direction it states, from the mockups, what it handles well and less well (for example dense admin tables, small phones, Urdu), as facts the owner can check, with no recommendation passed off as the owner's.
+- [ ] AC3 (split: `p3-13-design-gate-packet.f1-d1-hindi-typed`, `.f2-d1-followup-state`) — For each direction it states, from the mockups, what it handles well and less well (for example dense admin tables, small phones, Urdu), as facts the owner can check, with no recommendation passed off as the owner's.
 - [x] AC4 — `design/INDEX.md` lists every document and directory in `design/` with line counts, and `cleanup.sh` reports no drift.
 
 ## Files to load

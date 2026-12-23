@@ -7,7 +7,7 @@ status: todo
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/compare.md, projects/ebook-generator/design/compare]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p3-13-design-gate-packet
 depth: 1
 source: review of p3-13-design-gate-packet round 2, 2026-12-24
@@ -34,20 +34,20 @@ branch:
 Paste the reviewer's row and its concrete failure from `p3-13-design-gate-packet`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> compare.md:111, :152, :160 | Direction 1's follow-up state is out of date. The packet says `p3-05….m3-sample-sheet` is "in review" (lines 111 and 152) and that "direction 1 is on its third" sample pass (line 160). In the board, m3 is in `board/done/` with PASS (8 Medium, 5 Low) and it filed `board/todo/p3-05-direction-1-money-admin-screens.m4-sample-coverage.md`, d1's fourth sample card, with 13 findings. m4 is missing from the open-items table and from the line-160 chain.
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+ls projects/ebook-generator/board/{todo,review,done}/ | grep p3-; then read compare.md lines 105-165
 ```
 
-Observed 2026-12-24: <what happens>
+Observed 2026-12-24: compare.md shows p3-05.m3 in review and no p3-05.m4
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing every p3 card named in compare.md in the column the board has it, with each direction's open follow-up cards and their finding counts listed the same way.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +59,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| projects/ebook-generator/design/compare.md | the defect |
 | `projects/ebook-generator/board/done/p3-13-design-gate-packet.md` | the parent's round-2 verdict |
 
 ## Out of scope

@@ -7,7 +7,7 @@ status: todo
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/compare.md, projects/ebook-generator/design/compare]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p3-13-design-gate-packet
 depth: 1
 source: review of p3-13-design-gate-packet round 2, 2026-12-24
@@ -34,20 +34,20 @@ branch:
 Paste the reviewer's row and its concrete failure from `p3-13-design-gate-packet`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> compare.md:98 | Round-1 High 2 is only partly closed. The new Hindi row lists "Typed in Hindi: A16" for d2 and d3 but leaves it out for d1. d1 does draw instructions typed in Hindi: `app/direction-1/a16-rewrite-with-ai.html` #s4 ("इसे थोड़ा सरल बनाइए", In progress) and #s7 (Success, "Your instructions, as typed इसे थोड़ा सरल बनाइए और एक उदाहरण जोड़िए।", F12.06).
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+grep -c 'इसे थोड़ा सरल' projects/ebook-generator/design/app/direction-1/a16-rewrite-with-ai.html; then read compare.md's Hindi row (line 98)
 ```
 
-Observed 2026-12-24: <what happens>
+Observed 2026-12-24: the d1 cell of the Hindi row lists no "Typed in Hindi" entry, while A16 #s4 and #s7 draw Hindi instructions
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing the d1 cell listing "Typed in Hindi: A16 (#s4, #s7)", and every cell of the Hindi row agreeing with a section-by-section Devanagari count of that direction's files.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +59,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| projects/ebook-generator/design/compare.md | the defect |
 | `projects/ebook-generator/board/done/p3-13-design-gate-packet.md` | the parent's round-2 verdict |
 
 ## Out of scope
