@@ -120,7 +120,7 @@ The names below are the CSS custom properties in the `:root` block of each sampl
   and no length (px, pt, in, em) outside the `:root` block and the `@page` rule.
 - `@page` takes `--page-w` and `--page-box-h` as literal numbers because CSS does not read custom properties there. The build script writes them
   from the same table, so they cannot drift. The wrap cover's `@page` size is computed: `2 x page-w + spine + 2 x bleed` wide and
-  `page-h + 2 x bleed` high.
+  `page-h + 2 x bleed` high, then raised to the next 1/300 in step that Chrome gives the PDF page (16.847 x 11.943 in), so the ground has no unpainted strip.
 - Spine width is `calc(page count x --spine-per-page)`. At 24 pages it is 0.0563 in.
 - Colour is used by role: navy carries structure, orange carries doses, red carries complications (`book-design` C9.4 names the same three
   roles in the one case book seen). No other colour is used on screen; in print everything is black (see Print rule).

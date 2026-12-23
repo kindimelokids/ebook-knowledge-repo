@@ -29,7 +29,7 @@ images made from the PDFs with a PDFKit script (full size for pages 1 to 7, 10, 
 |---|---|---|---|
 | sample-a4.pdf | 8.27 x 11.69 in | 24 | all 24 |
 | print-interior.pdf | 8.27 x 11.69 in | 24 | all 24 (contact sheet; pages 1, 2 and 24 are the title page, title page and blank) |
-| wrap-cover.pdf | 16.846 x 11.940 in | 1 | yes, back, spine, front |
+| wrap-cover.pdf | 16.847 x 11.943 in | 1 | yes, back, spine, front |
 
 What was checked on every page, not only the first:
 

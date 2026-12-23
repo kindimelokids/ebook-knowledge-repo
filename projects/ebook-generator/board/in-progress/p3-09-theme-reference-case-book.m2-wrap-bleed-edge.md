@@ -31,8 +31,8 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 
 ## Acceptance criteria
 
-- [ ] AC1 — The wrap cover's ground runs to the PDF's edge on all four sides, checked at 300 dpi on a contrasting ground.
-- [ ] AC2 — INDEX line counts exact.
+- [x] AC1 — The wrap cover's ground runs to the PDF's edge on all four sides, checked at 300 dpi on a contrasting ground.
+- [x] AC2 — INDEX line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book.m1-round-1-low` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Chrome rounds the PDF page up to a 1/300 in step, leaving a 0.24 pt unpainted strip; the wrap now takes the rounded size from --wrap-w/--wrap-h. At 300 dpi the outer two pixel rows and columns on all four sides are the ground colour. The rounding rule is UNVERIFIED for other renderers (Phase 4).

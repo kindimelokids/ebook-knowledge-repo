@@ -107,8 +107,8 @@ What can go wrong) in the same seven rows (AC13); only the words change.
   cover's place; page 24 is blank in the back cover's place; pages 2 to 23 are the screen PDF's (feature-08 AC15, D3; feature-05 AC25).
   A title page therefore appears on page 1 and again on page 2. This is what D3 says; the doubling is the price of keeping 24 pages.
 - Wrap cover (`wrap-cover.pdf`): back cover, spine, front cover from left to right (feature-05 AC26, feature-08 AC19). The file is
-  `2 x 8.27 in + spine + 2 x 0.125 in` wide and `11.69 in + 2 x 0.125 in` high: 16.846 x 11.940 in. Bleed is the navy ground running to the
-  file's edge on all four sides; the panels' text sits inside the trim. The spine is 24 x `--spine-per-page` = 0.0563 in wide
+  `2 x 8.27 in + spine + 2 x 0.125 in` wide and `11.69 in + 2 x 0.125 in` high: 16.846 x 11.940 in before rounding. Headless Chrome rounds the page up to the next 1/300 in, so the PDF
+  is 16.847 x 11.943 in and the wrap is sized to it. Bleed is the navy ground running to the file's edge on all four sides (checked at 300 dpi); the panels' text sits inside the trim. The spine is 24 x `--spine-per-page` = 0.0563 in wide
   (UNVERIFIED rate). It carries no text, because the interior is under 80 pages (feature-08 D1). The back cover's barcode area is empty.
 
 ## Rules the renderer must keep
