@@ -4,7 +4,7 @@ title: "Hindi and Urdu samples: the text-extraction limit stated truly, page 1's
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-12-indian-language-samples.m1-round-1-mediums]
 repo: knowledge-repo
@@ -77,3 +77,4 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Known limit rewritten: measured with PDFKit only, which ignores /ActualText; spans present (1006 Hindi, 504 Urdu) with the right clusters; no ActualText-aware extractor on this Mac (nothing downloaded); renderer not shown at fault (UNVERIFIED); font change not tried. Page 1 called left-hand everywhere. p5 gap: the author re-measured 0.389 in at 600 and 1200 dpi and could not reproduce 0.332 in; both recorded with the method.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; AC3 unticked (the p5 figure), filed as `p3-12-indian-language-samples.m3-p5-gap`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
