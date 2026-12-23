@@ -3,7 +3,7 @@ id: p3-11-theme-picture-book.f1-page-number-clear-of-text
 title: "Picture-book theme: page number clear of the text block and the worksheet card"
 phase: 3
 agent: ui-designer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/picture-book]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:12:41+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p3-11-theme-picture-book.f1-page-number-clear-of-text — fix surviving finding: page-number-clear-of-text
@@ -83,3 +85,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-11-theme-picture-book round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by the theme's ui-designer agent. Top and bottom margins = --m-edge 0.5 + --band-h 0.2 + --band-gap 0.1 = 0.8 in (author's choice, not the spec's); head and number in their own bands outside the text block. Regression check source/check_margins.py: PASSED on the new tokens (47 page rows), FAILED with 88 problems on --old; re-run by the orchestrator with the same result. AC2 sweep: running head had the same defect (fixed); worksheet card and p22 MCQs overran the bottom margin (fixed); side margins and covers clear.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
