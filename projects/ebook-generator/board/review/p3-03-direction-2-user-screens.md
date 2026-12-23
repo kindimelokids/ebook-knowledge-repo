@@ -4,7 +4,7 @@ title: "Direction 2 (Friendly workshop): tokens and the Part A screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-01-screen-inventory, p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:10:29+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-03-direction-2-user-screens — Direction 2 (Friendly workshop): tokens and the Part A screens
@@ -76,3 +78,4 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; wide and phone layouts on every screen; Urdu and Hindi A07, Urdu A11 and more. Contrast not measured (UNVERIFIED). Product name 'Book Workshop', prices, the Standard page limit are sample data (author's).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
