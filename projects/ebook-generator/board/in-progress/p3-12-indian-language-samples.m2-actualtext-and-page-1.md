@@ -31,10 +31,10 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 
 ## Acceptance criteria
 
-- [ ] AC1 — INDEX.md's known limit says what was measured and with which extractor, names the /ActualText spans, and does not say the renderer cannot produce correct text unless an ActualText-aware extractor (if one is installable without downloads, else say none was available) shows it.
-- [ ] AC2 — Page 1's side under right-to-left binding agrees with its geometry in style-spec.md, tokens.md, INDEX.md and build.py's comments.
-- [ ] AC3 — The p5 gap is recorded as measured.
-- [ ] AC4 — Line counts exact.
+- [x] AC1 — INDEX.md's known limit says what was measured and with which extractor, names the /ActualText spans, and does not say the renderer cannot produce correct text unless an ActualText-aware extractor (if one is installable without downloads, else say none was available) shows it.
+- [x] AC2 — Page 1's side under right-to-left binding agrees with its geometry in style-spec.md, tokens.md, INDEX.md and build.py's comments.
+- [x] AC3 — The p5 gap is recorded as measured.
+- [x] AC4 — Line counts exact.
 
 ## Files to load
 
@@ -50,7 +50,7 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ Round 1 of `p3-12-indian-language-samples.m1-round-1-mediums` passed with two Me
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples.m1-round-1-mediums` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Known limit rewritten: measured with PDFKit only, which ignores /ActualText; spans present (1006 Hindi, 504 Urdu) with the right clusters; no ActualText-aware extractor on this Mac (nothing downloaded); renderer not shown at fault (UNVERIFIED); font change not tried. Page 1 called left-hand everywhere. p5 gap: the author re-measured 0.389 in at 600 and 1200 dpi and could not reproduce 0.332 in; both recorded with the method.

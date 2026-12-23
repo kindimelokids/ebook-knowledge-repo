@@ -34,7 +34,7 @@ Hindi: Chapter, Contents, Tip, Key point, Summary, Worksheet, Quiz, Answers, Day
 
 ## Pages of the Urdu sample
 
-`urdu-picture-book/`, 8.5 x 8.5 in. Page 1 stands alone on the right; then page 2 is the right-hand page of the next spread and page 3 the left-hand page, so every odd page after 1 is a left-hand page and every even page a right-hand page.
+`urdu-picture-book/`, 8.5 x 8.5 in. Pages 1 and 2 are one leaf. Every odd page, page 1 included, is a left-hand page with its inner margin on the right; every even page is a right-hand page.
 
 | Page | Screen PDF | Print interior | Number shown |
 |---|---|---|---|
@@ -76,7 +76,7 @@ rendered DOM (pages 5 to 8, in inches from the top of a page 8.5 in high) and in
 | Picture frame bottom | 5.600 |
 | Story box bottom (2 lines, fixed height) | 7.580; story text ink ends between 7.352 and 7.417 (pages 5 to 8, 600 dpi); no overflow |
 | Page number box | 7.756 to 7.950 |
-| Smallest gap between line 1 and line 2 ink | page 5: 0.389, 6: 0.184, 7: 0.038, 8: 0.303 in |
+| Smallest gap between line 1 and line 2 ink (600 dpi, connected-component method) | page 5: 0.389, 6: 0.184, 7: 0.038, 8: 0.303 in |
 | Gap, story box to page number | 0.176 in (7.580 to 7.756); the number is also at the outer corner, the text on the other side |
 | Ink to bottom trim, pages 5 to 8 | 0.567 in |
 | Ink to top trim (running head), pages 5 to 8 | 0.587 to 0.593 in |

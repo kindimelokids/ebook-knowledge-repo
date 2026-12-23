@@ -78,7 +78,7 @@
 html, body { background: var(--c-paper); color: var(--c-ink); font-family: var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { position: relative; width: var(--page); height: var(--page); overflow: hidden; background: var(--c-paper); }
 .page + .page { break-before: page; }
-/* mirrored: the binding is on the right, so an odd page, which is the left-hand page of its spread (page 1 stands alone on the right), has its inner margin on the right */
+/* mirrored: the binding is on the right, so an odd page (page 1 included; pages 1 and 2 are one leaf) is a left-hand page and has its inner margin on the right */
 .odd { padding: var(--m-top) var(--m-inner) var(--m-bottom-text) var(--m-outer); }
 .even { padding: var(--m-top) var(--m-outer) var(--m-bottom-text) var(--m-inner); }
 .runhead { position: absolute; top: var(--m-head); font: var(--fw-regular) var(--fs-small)/var(--lh-nq-body) var(--font-body); color: var(--c-ink); }

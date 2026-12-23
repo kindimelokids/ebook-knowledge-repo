@@ -54,7 +54,7 @@ New tokens the theme does not have (script-specific; a card on the picture-book 
 
 | Token | Value | Use |
 |---|---|---|
-| `--lh-nq-story` | 2.85 | story line height: Nastaliq letters rise and fall in diagonals; at 1.42 they clip, at 2.1 and again at 2.4 and 2.75 the kaf stroke of کھینچنے on page 7 still touched the heh mark of پہاڑی above it; at 2.85 the gap is 0.038 in (measured at 600 dpi: smallest distance between line 1 and line 2 ink, page 7; pages 5, 6, 8: 0.389, 0.184, 0.303 in) |
+| `--lh-nq-story` | 2.85 | story line height: Nastaliq letters rise and fall in diagonals; at 1.42 they clip, at 2.1 and again at 2.4 and 2.75 the kaf stroke of کھینچنے on page 7 still touched the heh mark of پہاڑی above it; at 2.85 the gap is 0.038 in (measured at 600 dpi: smallest distance between line 1 and line 2 ink, page 7; pages 5, 6, 8: 0.389, 0.184, 0.303 in; a reviewer measured 0.332 in on page 5, which I could not reproduce at 600 or 1200 dpi) |
 | `--lh-nq-head` | 2.1 | cover title, title page, tab, h2, byline, author |
 | `--lh-nq-body` | 2.1 | contents rows, subtitle, running head (single lines) |
 | `--lh-nq-back` | 2.3 | back cover paragraphs (15 pt, several lines; 2.1 was tight, 2.6 pushed the card onto the author) |
@@ -66,7 +66,7 @@ New tokens the theme does not have (script-specific; a card on the picture-book 
 
 The space between the picture frame and the story is the theme's `--sp-1` (0.08 in): the taller leading puts the room in the line box. The cover title's top is the theme's `--m-cover` (0.7 in); at the theme's `--sp-3` the gaf stroke of پتنگ came to 0.078 in from the top trim.
 
-Mirroring is layout, not tokens: odd pages (the left-hand page of a spread; page 1 stands alone on the right) take `--m-inner` on the right and
+Mirroring is layout, not tokens: odd pages (left-hand pages; page 1 is one of them, on the same leaf as page 2) take `--m-inner` on the right and
 `--m-outer` on the left, even (right-hand) pages the reverse; head, page number and tab move to the outer corner of that side; the pictures are
 flipped left to right (`transform: scaleX(-1)`, so movement in them runs the way the book is read).
 

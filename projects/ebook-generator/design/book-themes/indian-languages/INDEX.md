@@ -19,7 +19,7 @@ The Hindi and Urdu text is the designer's own and has not had a native reader (P
 
 | File | Lines | Read it when |
 |---|---|---|
-| [INDEX.md](INDEX.md) | 113 | you want the files and what was checked |
+| [INDEX.md](INDEX.md) | 119 | you want the files and what was checked |
 | [style-spec.md](style-spec.md) | 111 | you want the page maps, the Urdu mirroring rules, the measured clearances, the decisions |
 | [tokens.md](tokens.md) | 93 | you want the tokens, the fonts and what changed against the themes |
 
@@ -60,9 +60,9 @@ cover 1, wrap cover with guides 1 (29 pages), most also at full size; the contac
 |---|---|
 | Missing glyphs | none: no empty box, question mark or blank in place of a letter, on any page of any file |
 | Shaping, Hindi | conjuncts (क्ष, त्र, भ्य, व्य, ठ्य), matras above and below, nukta forms (क़, ज़, फ़) and chandrabindu (ँ) drawn and placed; no clipped marks at the theme's leading |
-| Joining, Urdu | letters joined in Nastaliq's diagonal flow, dots and marks in place, the hamza form (ئ) and the Urdu question mark (؟) drawn. Line collisions: every story page (5 to 8), the copyright and the back cover were looked at in 300 to 600 dpi crops; no stroke of one line touches the next (smallest gap between the ink of line 1 and line 2 at 600 dpi: page 5 0.389 in, page 6 0.184 in, page 7 0.038 in, page 8 0.303 in; copyright: ظ clears تقسیم) |
+| Joining, Urdu | letters joined in Nastaliq's diagonal flow, dots and marks in place, the hamza form (ئ) and the Urdu question mark (؟) drawn. Line collisions: every story page (5 to 8), the copyright and the back cover were looked at in 300 to 600 dpi crops; no stroke of one line touches the next (smallest gap between the ink of line 1 and line 2 at 600 dpi: page 5 0.389 in (a reviewer measured 0.332 in; not reproduced at 600 or 1200 dpi), page 6 0.184 in, page 7 0.038 in, page 8 0.303 in; copyright: ظ clears تقسیم) |
 | Direction, Urdu | lines start at the right; part tab, head and page number at the outer corner of each side; page numbers at the outer bottom corner (left on odd pages, right on even); contents numbers and titles swapped |
-| Page order, Urdu | cover 1 stands alone on the right of the first spread; from page 2 on, even pages are right-hand and odd pages left-hand; contact sheets show 1 at the far right, later pages leftward. Catalog of both book PDFs carries `/Direction /R2L` and `/PageLayout /TwoPageRight`: read back with macOS CoreGraphics (`PageLayout=TwoPageRight Direction=R2L`, 9 pages each) and by walking the xref chain by hand (new xref at the end, `/Prev` to Chrome's, new catalog object with both keys); the wrap PDFs are single pages and carry neither |
+| Page order, Urdu | pages 1 and 2 are one leaf; every odd page, page 1 included, is a left-hand page and every even page a right-hand page; contact sheets show 1 at the far right, later pages leftward. Catalog of both book PDFs carries `/Direction /R2L` and `/PageLayout /TwoPageRight`: read back with macOS CoreGraphics (`PageLayout=TwoPageRight Direction=R2L`, 9 pages each) and by walking the xref chain by hand (new xref at the end, `/Prev` to Chrome's, new catalog object with both keys); the wrap PDFs are single pages and carry neither |
 | Wrap cover | front cover (title, byline, fox with kite) on the left, spine orange strip at 8.625 in, back cover card on the right; barcode area lower right, 0.25 in from the trim |
 | Numbers, English | digits and "(read aloud)" keep left-to-right order inside right-to-left lines; page numbers 5 to 8 and contents numbers left to right |
 | Black text | all text of 24 pt or less computes to `rgb(0, 0, 0)` in the four Urdu files (script, 0 exceptions) |
@@ -82,19 +82,25 @@ cover 1, wrap cover with guides 1 (29 pages), most also at full size; the contac
 
 ## Known limit: extractable text
 
-The pages are drawn correctly (every page looked at), but the text a program extracts from the Hindi and Urdu screen
-PDFs is broken. Measured with macOS PDFKit's page text on the Chrome 159 output:
+The pages are drawn correctly (every page looked at). The text that macOS PDFKit extracts from the Hindi and Urdu
+screen PDFs (Chrome 159 output) is wrong, but that extractor is the only one tried and it is known to ignore
+`/ActualText`, which these PDFs carry. What was measured:
 
-- Hindi page 6: the title line reads `घर को सजाएँ, छोट -छोट  क़दम  म`; the vowel signs े and ें and some conjunct
-  parts are missing, and the lines come out in a different order than drawn.
-- Urdu page 7: the letters come out split ("پ ہار ڑی", "کھ ی ن چ ن ے") and the lines in a scrambled order.
+- PDFKit, Hindi page 6: the title line reads `घर को सजाएँ, छोट -छोट  क़दम  म`; े and ें are missing and the lines
+  come out in a different order than drawn. PDFKit, Urdu page 7: letters split ("پ ہار ڑی", "کھ ی ن چ ن ے"), lines
+  scrambled.
+- `/ActualText` is present: 1006 spans in the Hindi screen PDF, 504 in the Urdu one (counted in the decompressed
+  content streams). A small CoreGraphics scanner (`CGPDFScanner`, written for this check, not kept) read the spans
+  of one page each: Hindi page 6, 217 spans such as `छो`, `टे`, `में`, `क्षे`; Urdu page 7, 34 spans such as `ہ`, `ڑ`, `پِ`.
+  They hold the clusters PDFKit lost. Plain glyphs carry no span; they rely on the ToUnicode map.
+- Not available: an extractor that honours `/ActualText` end to end (`pdftotext`, `mutool`, `qpdf`, `gs`, `pypdf`, `PyPDF2`, `pdfminer`, `fitz` and `pikepdf`
+  are not on this Mac; nothing was downloaded). So whether a conforming reader recovers the right text
+  is `UNVERIFIED`, and the renderer is not shown to be at fault.
+- Tried, same PDFKit text: Chrome's old headless mode and `--export-tagged-pdf`. A different font was not tried.
 
-Tried and no better: Chrome's old headless mode, and `--export-tagged-pdf` (same text). Chrome writes a ToUnicode map
-for each embedded font; it has entries for many glyphs but not for the extra glyphs of a shaped cluster (cause not
-confirmed: `UNVERIFIED`). It cannot be fixed in this module's HTML or CSS, and a post-process of the PDF would mean
-rewriting font maps, which is beyond a sample. This is a limit of the sample renderer, not of the theme. Phase 4,
-which owns the production renderer, must test extraction (search, copy, screen readers) for the Indian scripts and
-Urdu with the renderer it picks. Print files are unaffected for printing: the glyphs are drawn and embedded.
+Phase 4, which owns the production renderer, must test search, copy and screen-reader output for these scripts with an
+extractor that honours `/ActualText`, and with the renderer and fonts it picks. The glyphs are drawn and embedded, so
+printing is unaffected.
 
 ## Open points
 
