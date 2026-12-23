@@ -4,13 +4,13 @@ title: "Case-book theme: round-1 Low finding"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: [p3-09-theme-reference-case-book]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T16:23:15+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -64,3 +64,4 @@ The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low fi
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's Medium added as AC3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
