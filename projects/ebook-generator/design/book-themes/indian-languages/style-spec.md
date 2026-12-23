@@ -76,7 +76,7 @@ rendered DOM (pages 5 to 8, in inches from the top of a page 8.5 in high) and in
 | Picture frame bottom | 5.600 |
 | Story box bottom (2 lines, fixed height) | 7.580; story text ink ends between 7.352 and 7.417 (pages 5 to 8, 600 dpi); no overflow |
 | Page number box | 7.756 to 7.950 |
-| Smallest gap between line 1 and line 2 ink (600 dpi, connected-component method) | page 5: 0.389, 6: 0.184, 7: 0.038, 8: 0.303 in |
+| Smallest gap between line 1 and line 2 ink (600 dpi, connected-component method, every ink mark counted including dots and diacritics) | page 5: 0.333, 6: 0.184, 7: 0.038, 8: 0.303 in |
 | Gap, story box to page number | 0.176 in (7.580 to 7.756); the number is also at the outer corner, the text on the other side |
 | Ink to bottom trim, pages 5 to 8 | 0.567 in |
 | Ink to top trim (running head), pages 5 to 8 | 0.587 to 0.593 in |

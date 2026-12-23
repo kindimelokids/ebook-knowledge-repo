@@ -31,8 +31,8 @@ Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medi
 
 ## Acceptance criteria
 
-- [ ] AC1 — style-spec.md:79, tokens.md:57 and INDEX.md:63 give the p5 gap as 0.333 in, measured counting every ink mark including dots and diacritics, and name the method.
-- [ ] AC2 — Line counts exact.
+- [x] AC1 — style-spec.md:79, tokens.md:57 and INDEX.md:63 give the p5 gap as 0.333 in, measured counting every ink mark including dots and diacritics, and name the method.
+- [x] AC2 — Line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medi
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (the p5 figure).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medi
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples.m2-actualtext-and-page-1` round 1.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. p5 gap recorded as 0.333 in (Euclidean, every ink mark counted; the kasra under پ to the dots of ت), re-measured with the reviewer's cc.swift at 600 dpi; counts unchanged.

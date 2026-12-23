@@ -54,7 +54,7 @@ New tokens the theme does not have (script-specific; a card on the picture-book 
 
 | Token | Value | Use |
 |---|---|---|
-| `--lh-nq-story` | 2.85 | story line height: Nastaliq letters rise and fall in diagonals; at 1.42 they clip, at 2.1 and again at 2.4 and 2.75 the kaf stroke of کھینچنے on page 7 still touched the heh mark of پہاڑی above it; at 2.85 the gap is 0.038 in (measured at 600 dpi: smallest distance between line 1 and line 2 ink, page 7; pages 5, 6, 8: 0.389, 0.184, 0.303 in; a reviewer measured 0.332 in on page 5, which I could not reproduce at 600 or 1200 dpi) |
+| `--lh-nq-story` | 2.85 | story line height: Nastaliq letters rise and fall in diagonals; at 1.42 they clip, at 2.1 and again at 2.4 and 2.75 the kaf stroke of کھینچنے on page 7 still touched the heh mark of پہاڑی above it; at 2.85 the gap is 0.038 in (measured at 600 dpi: smallest distance between line 1 and line 2 ink, page 7; pages 5, 6, 8: 0.333, 0.184, 0.303 in; every ink mark counted including dots and diacritics, so page 5 is the kasra under پ on line 1 to the dots of ت on line 2, closest Euclidean distance on the print-interior PDF at 600 dpi) |
 | `--lh-nq-head` | 2.1 | cover title, title page, tab, h2, byline, author |
 | `--lh-nq-body` | 2.1 | contents rows, subtitle, running head (single lines) |
 | `--lh-nq-back` | 2.3 | back cover paragraphs (15 pt, several lines; 2.1 was tight, 2.6 pushed the card onto the author) |
