@@ -77,6 +77,15 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
   | 8 | Low | compare.md:95 | d3 phone-only-account views also on A18 and B06; wording mixes phone layout with phone-only account |
   ACs, 31 links, PDF page counts, image renders (pixel match), review-history counts, INDEX and drift: all correct.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | High: d3's Urdu admin menu said to keep English labels | Removed; the Urdu row states B20's Urdu sidebar, headings and buttons are in Urdu (f12 AC5; direction-3/INDEX.md:279) |
+| 2 | High: Hindi coverage understated for d1 and d2 | New Hindi row, counted from the Devanagari in each file's sections, the same kind of list per direction (app in Hindi, typed in Hindi, Hindi SMS, translations) |
+| 3 | High: the follow-up sequencing shown as an author's choice | Stated as the owner's decision of 2026-12-23 (HANDOFF speed-ups (b)) |
+| sweep | same class | open item 1 now states the owner's native-reader decision; d3's subscriber count no longer depends on a figure its INDEX and sheet disagree on |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
