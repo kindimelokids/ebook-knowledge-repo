@@ -4,7 +4,7 @@ title: "Show the themes in Hindi and Urdu"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-08-theme-course-workbook, p3-11-theme-picture-book]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:13:00+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-12-indian-language-samples — Show the themes in Hindi and Urdu
@@ -70,3 +72,4 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Noto Nastaliq Urdu (installed) embedded in all four Urdu PDFs; Hindi in Devanagari Sangam MN and Kohinoor Devanagari; 29 pages looked at. Author's choices: excerpts keep the full books' page numbers; Hindi and Urdu text is the author's translation, not yet read by a native reader; new Urdu tokens (line height 2.1, 2-line story, text limit 1 in, page number 0.55 in); barcode lower right on the right-bound back cover is UNVERIFIED.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
