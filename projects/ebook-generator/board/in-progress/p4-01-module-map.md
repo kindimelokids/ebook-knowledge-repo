@@ -31,11 +31,11 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
 
 ## Acceptance criteria
 
-- [ ] AC1 — `architecture/module-map.md` maps every flow F1-F12 of SPEC.md to the modules that carry it; each module has one owner of its data, and no file, table or job queue belongs to two modules.
-- [ ] AC2 — Allowed calls between modules are listed, and no cycle exists (a table or diagram that shows it).
-- [ ] AC3 — The core-first slice (owner 2026-12-23: order, pay, download the PDF, in English and Hindi) is marked: the modules it needs, and what each later feature adds.
-- [ ] AC4 — Choices that wait for an ADR (hosting, jobs, renderer, payment provider, AI provider) are named as ports the map does not decide, each with the card that decides it.
-- [ ] AC5 — `architecture/INDEX.md` lists every document in the folder with exact line counts.
+- [x] AC1 — `architecture/module-map.md` maps every flow F1-F12 of SPEC.md to the modules that carry it; each module has one owner of its data, and no file, table or job queue belongs to two modules.
+- [x] AC2 — Allowed calls between modules are listed, and no cycle exists (a table or diagram that shows it).
+- [x] AC3 — The core-first slice (owner 2026-12-23: order, pay, download the PDF, in English and Hindi) is marked: the modules it needs, and what each later feature adds.
+- [x] AC4 — Choices that wait for an ADR (hosting, jobs, renderer, payment provider, AI provider) are named as ports the map does not decide, each with the card that decides it.
+- [x] AC5 — `architecture/INDEX.md` lists every document in the folder with exact line counts.
 
 ## Files to load
 
@@ -55,7 +55,7 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 6 items fixed (table prefixes, event queues, admin lists and notEnded, tier settings, A6 risk link, validator core scope).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -70,3 +70,5 @@ Phase 5 splits work into cards that never touch the same files. That needs a mod
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9 (architect): wrote `architecture/module-map.md` (27 modules, ranks 0-10, every call points down; F1-F12 mapped; core-first slice; 10 ports) and `architecture/INDEX.md`. Gaps for the orchestrator: no card decides the render engine, the text or image AI provider, file storage, the database, sign-in, or email and SMS; each needs an ADR card before Phase 6. `p4-02`, `p4-11`, `p4-12` write into `architecture/` without `architecture/INDEX.md` in `modules`. `p4-02` should take the back-cover cap's value from `layout` (module map A5). Pre-flight not yet ticked on the card (board edits other than this log are not this session's).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4: the orchestrator filed p4-13..p4-18 for the ports no card decided and named them in §Ports; project INDEX row 7 updated by the orchestrator.
