@@ -3,7 +3,7 @@ id: p3-04-direction-3-user-screens.f1-reopen-check-report
 title: "Direction 3: reopen a version's check report from the book page (F7.25)"
 phase: 3
 agent: ui-designer
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-23
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T20:42:00+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p3-04-direction-3-user-screens.f1-reopen-check-report — fix surviving finding: reopen-check-report
@@ -83,3 +85,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-04-direction-3-user-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 3's ui-designer. A12 #s-success has a free "Open check report" on v3's row and in the v3 panel, distinct from "Check with AI" (F7.25); A17 adds #s-reopened ("no credits taken"); A18's check-done notice links to the report (the AC2 sweep's one other gap). Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-04/f1check.py (FAIL on the old A12, PASS now; re-run by the orchestrator).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
