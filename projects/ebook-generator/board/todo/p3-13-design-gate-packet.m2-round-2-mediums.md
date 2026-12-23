@@ -32,6 +32,7 @@ created: 2026-12-23
 ## Acceptance criteria
 
 - [ ] AC1 — Findings 3 and 4 of `p3-13-design-gate-packet`'s round-2 verdict are closed in compare.md, each checked against the file it names.
+- [ ] AC2 — Medium of `p3-13-design-gate-packet.f1-d1-hindi-typed` (quoted on its done card): the d3 Hindi cell gives A16 without a section id; it is #s-hindiinstr. Every entry in the row carries its section id.
 
 ## Files to load
 

@@ -75,7 +75,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending — **not** a reviewer who graded either round of `p3-13-design-gate-packet`
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 0 Low), reviewer-design, 2026-12-24, pinned 8968656
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | compare.md:98 | d3 cell "Typed in Hindi: A16, B08 (#s-hindi)": A16 has no section id; its Hindi is in #s-hindiinstr (pre-existing on dfd71e8) |
+  Defect gone; whole Hindi row recounted section by section in all three directions, every cell matches; regression check works; only line 98 changed.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -84,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Class (AC2): the whole Hindi row recounted from every section of every HTML file of all three directions; only d1's A16 was missing; book titles and the language-picker name are not counted, now said in the row heading. Regression check (AC3): grep -c 'A16 (#s4, #s7)' design/compare.md gives 0 on dfd71e8 and 1 now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; the Medium added to `p3-13-design-gate-packet.m2-round-2-mediums` as AC2.
