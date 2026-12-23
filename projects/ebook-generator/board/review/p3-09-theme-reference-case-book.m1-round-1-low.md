@@ -59,7 +59,14 @@ The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low fi
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 1 Low), reviewer-design, 2026-12-23, pinned c635b64
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | wrap-cover.html:66; style-spec.md:110 | the same 0.24 pt page-box rounding leaves the wrap's bottom edge unpainted, in the outer bleed (pre-existing; trimmed off) |
+  Both covers' edges now pure navy; worksheet intro reads "The line in italics is an example."; print interior all black, margins held; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +76,4 @@ The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low fi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Cover hairline closed by an 841.92 pt page box (observed from Chrome's MediaBox, author's choice); worksheet intro now 'The line in italics is an example.'; build.py OUT path made relative (it had written into the -spec checkout once; restored, -spec verified clean); evidence images regenerated.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; finding 1 filed as `p3-09-theme-reference-case-book.m2-wrap-bleed-edge`.

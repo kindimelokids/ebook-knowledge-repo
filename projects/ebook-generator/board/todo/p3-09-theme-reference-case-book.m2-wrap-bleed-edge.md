@@ -1,0 +1,64 @@
+---
+id: p3-09-theme-reference-case-book.m2-wrap-bleed-edge
+title: "Case-book theme: the wrap cover's bleed painted to the file edge"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/book-themes/reference-case-book]
+depends_on: [p3-09-theme-reference-case-book.m1-round-1-low]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-09-theme-reference-case-book.m2-wrap-bleed-edge — Case-book theme: the wrap cover's bleed painted to the file edge
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the wrap cover's own page box rounds to 859.92 pt, so its bottom 0.24 pt is unpainted, against style-spec.md:110's bleed to all four edges. It sits in the outer bleed and is trimmed off.
+
+## Acceptance criteria
+
+- [ ] AC1 — The wrap cover's ground runs to the PDF's edge on all four sides, checked at 300 dpi on a contrasting ground.
+- [ ] AC2 — INDEX line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-09-theme-reference-case-book.m1-round-1-low.md` | the finding |
+| `projects/ebook-generator/design/book-themes/reference-case-book/` | the theme |
+
+## Out of scope
+
+- Anything else.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book.m1-round-1-low` round 1.
