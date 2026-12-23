@@ -1,0 +1,64 @@
+---
+id: p3-08-theme-course-workbook.m2-qna-keep-together
+title: "Course theme: a QnA question never splits from its writing lines"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/book-themes/course-workbook]
+depends_on: [p3-08-theme-course-workbook.m1-fit-rules-and-tokens]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-08-theme-course-workbook.m2-qna-keep-together — Course theme: a QnA question never splits from its writing lines
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low: theme.css:163 `.qna` lacks `break-inside: avoid`, which `.mcq` has and the flow rule (style-spec.md:88, "Only a question never splits across a page") relies on.
+
+## Acceptance criteria
+
+- [ ] AC1 — `.qna` keeps a question with its writing lines across a page break, as `.mcq` does; the rendered PDFs are unchanged or re-rendered and looked at.
+- [ ] AC2 — INDEX line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-08-theme-course-workbook.m1-fit-rules-and-tokens.md` | the finding |
+| `projects/ebook-generator/design/book-themes/course-workbook/` | the theme |
+
+## Out of scope
+
+- Anything else in the theme.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` round 1 (finding 2).

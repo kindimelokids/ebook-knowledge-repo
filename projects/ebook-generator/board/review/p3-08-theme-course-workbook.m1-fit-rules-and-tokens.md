@@ -60,7 +60,15 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-design, 2026-12-23, pinned 90e63dd
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | course-workbook/theme.css-E | a stray `sed -i -E` backup of the old stylesheet was committed and is tracked |
+  | 2 | Low | course-workbook/theme.css:163 | `.qna` lacks `break-inside: avoid`, which the new flow rule relies on (pre-existing) |
+  Findings 1-3 closed; build.py reproduces the HTML byte for byte; PDFs differ only in dates; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -69,3 +77,4 @@ Round 1 of `p3-08` passed with one Medium and two Low findings (quoted on `board
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Fit rules now flow (no worksheet cap); raw values tokenised (--lh-solid, --fw-bold, --fw-heavy, --radius-round, guide offsets); INDEX records the committed PDF sizes. PDFs re-rendered, byte-different only in Chrome's ID and date. The 1/300 in page-size snapping is observed, tagged UNVERIFIED.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS. Finding 1 (stray theme.css-E) removed in this commit as cleanup; finding 2 filed as `p3-08-theme-course-workbook.m2-qna-keep-together`.
