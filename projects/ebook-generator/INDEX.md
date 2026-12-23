@@ -10,7 +10,7 @@
 | 3 | [research/](research/INDEX.md) | You need a fact about the domain. `research/INDEX.md` first. | 1 | verified; Phase 1 gate passed 2026-12-21 |
 | 4 | [specs/](specs/INDEX.md) | You need to know what v1 does. `specs/SPEC.md`, then `specs/features/`. | 2 | signed off; Phase 2 gate passed 2026-12-23 |
 | 5 | design/ | You need the UI (`design/app/`) or a book theme (`design/book-themes/`). | 3 | empty |
-| 6 | adr/ | You need to know why something is built this way. | 4 | empty |
+| 6 | adr/ | You need to know why something is built this way. | 4 | 0001 proposed |
 | 7 | architecture/ | Module boundaries, schemas, measured cost model. | 4 | module map |
 | 8 | prototypes/ | You need the evidence behind an ADR, or want to re-run it. | 4 | not created yet |
 | 9 | plans/ | You need a feature's phase table, or which cards may run side by side. | 5 | not created yet |
