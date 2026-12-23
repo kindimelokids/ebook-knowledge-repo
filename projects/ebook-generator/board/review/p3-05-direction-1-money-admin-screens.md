@@ -67,7 +67,22 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (1 High, 5 Medium, 3 Low), reviewer-design, 2026-12-23, pinned a4535e6
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | b17-admin-costs.html; b15-admin-book.html | no way to reach a chosen book's costs: B17 shows one fixed book with no list, picker or search; B15 has no link to the book's costs (AC3 "every ... cost", f11 AC16) |
+  | 2 | Medium | b06, b08, b15, b09, b05 | sample figures disagree: B06 phone receipt vs B14 owner and dates; B08 chapter window open vs "cannot be fixed"; B15 return and refund dates vs B16 and Version 3; B09 credits returned but balance unchanged; B05 pack and plan success in one frame |
+  | 3 | Medium | b15; b08 | no control to choose the version to fix or the rewrite/check to pay back (f11 Data in, AC26; f10 Data in) |
+  | 4 | Medium | b15 | f11 AC14: no book status, no control to open a version, file chips do not read as downloads |
+  | 5 | Medium | b20 | only one of the 27 wordings can be opened for editing (f11 AC28) |
+  | 6 | Medium | b20 state 2 | "Save the wording" enabled while saving |
+  | 7 | Low | b09 view 7 | claims delayed and refund SMS, draws only "fixed" |
+  | 8 | Low | b11 Empty | Prices and Wording tiles "None" beside text saying they exist |
+  | 9 | Low | INDEX.md:171 | "5 admin accounts" where B14 draws 5 users and f11 A1 allows one admin |
+  184 actions present; tokens clean; digits 0-9; line counts exact; a different idea from directions 2 and 3.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
