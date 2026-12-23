@@ -58,7 +58,14 @@ Round 2 of `p3-09-theme-reference-case-book.m2-wrap-bleed-edge` found a Low: sty
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 findings), reviewer-design, 2026-12-23, pinned 1ed4502
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | (none) | | | |
+  style-spec.md:111 says 4000 px per pt; no other change; counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log

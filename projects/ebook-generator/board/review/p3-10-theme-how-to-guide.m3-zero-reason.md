@@ -58,7 +58,14 @@ Round 1 of `p3-10-theme-how-to-guide.m2-scan-exceptions-wording` found a Low: th
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 findings), reviewer-design, 2026-12-23, pinned f14a443
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | (none) | | | |
+  The reviewer's own scan leaves unitless 0 on margin, padding, left, border-top, border-radius; the stated reason covers all; counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log

@@ -58,7 +58,13 @@ Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medi
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Low), reviewer-design, 2026-12-23, pinned e842cd5
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | indian-languages/INDEX.md:63 | names the ink-mark rule but not the distance method (style-spec.md:79 and tokens.md:57 do) |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -67,3 +73,4 @@ Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. p5 gap recorded as 0.333 in (Euclidean, every ink mark counted; the kasra under پ to the dots of ت), re-measured with the reviewer's cc.swift at 600 dpi; counts unchanged.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p3-12-indian-language-samples.m4-index-method`.
