@@ -81,7 +81,14 @@ Fixes before round 2:
 |---|---|---|
 | 1 | High: B17's listed Empty state no longer drawn | #s-empty draws a chosen book with no costs (Chess for beginners, accepted and refunded before any attempt): "No costs yet", total ₹ 0.00; the no-book view kept as an extra state #s-nobook; sample-sheet row added, check_sample.py 69/69 |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 0 Low), reviewer-design, 2026-12-24, pinned d1d8b35
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b17 #s-empty, sample-sheet.md:54 vs a11 #s-success | Chess for beginners is "refunded before any attempt, never made" on B17 but "refunded, still downloadable" with a Download button on A11 |
+  Round 1's High closed on the render; other B17 states byte-identical; check_sample 69/69; check2 184/184; INDEX exact; drift none.
+  ```
 
 ## Handoff log
 
@@ -96,3 +103,4 @@ Fixes before round 2:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium added to `p3-06-direction-2-money-admin-screens.m2-round-1-lows` as AC3.

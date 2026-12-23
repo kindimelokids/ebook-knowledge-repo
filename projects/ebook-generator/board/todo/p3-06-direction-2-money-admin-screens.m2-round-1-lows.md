@@ -33,6 +33,7 @@ created: 2026-12-23
 
 - [ ] AC1 — Each of findings 2-5 of `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it.
 - [ ] AC2 — Tokens clean; INDEX line counts exact; the action check still finds 184/184.
+- [ ] AC3 — Round 2 Medium of `p3-06-direction-2-money-admin-screens.m1-round-1-mediums` (quoted on its done card): B17 #s-empty and the sheet have Chess for beginners refunded before any attempt and never made, while A11 #s-success shows it downloadable; make the two agree with the spec's path for an order refunded before any attempt starts.
 
 ## Files to load
 
