@@ -36,6 +36,11 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
+0. **Phase 4 (architecture) started 2026-12-23 beside the Phase 3 gate** (owner's speed-up). Twelve cards `p4-01` to
+   `p4-12` in `todo/`. Runnable now with nothing from the owner: `p4-01` module map, `p4-02` book schema, `p4-03` page
+   fit (local Chrome), `p4-05` payment ADR (desk). Needing the owner: `p4-04` a yes to install free renderers;
+   `p4-07` a Vercel account; `p4-08` and `p4-09` API keys in `../ebook-app/.env.local` with spending caps; `p4-10` sending
+   a question to print services. `p4-11` cost model and `p4-12` gate follow.
 1. **Phase 3 (design):** 13 cards in `todo/`. `p3-01` lists screens, actions and states; three directions
    (1 "Calm studio", 2 "Friendly workshop", 3 "Pro dashboard") each get a Part A card (`p3-02` to `p3-04`) and then a
    Part B card (`p3-05` to `p3-07`); the four book themes (`p3-08` to `p3-11`) need nothing first; `p3-12` (Hindi, Urdu)
