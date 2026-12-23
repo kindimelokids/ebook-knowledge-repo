@@ -85,6 +85,19 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
   | 10 | Low | a09 Urdu preview | body in a Naskh fallback, not Nastaliq |
   | 11 | Low | a18 failed-fix notice | "₹ 0 was taken, and your credits were returned" contradicts itself |
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | every Arabic-Indic and Devanagari digit replaced by 0-9 (A07 wizard, A09 contents, A12, A14, Urdu strings); double numbering removed; sweep for U+0660-0669, U+06F0-06F9, U+0966-096F finds 0 |
+| 2 (High) | A10's record adds the sensitive tick or confirmation, preview made and kept, and price paid with credits or money, in every state that shows it, including Fatal beside what was returned |
+| 3 (High) | A12 version card has "Open check report", linking to A17's report (f07 AC31) |
+| 4 (High) | A11 success adds a failed order marked Refunded, "no file", no Download, with a link to A10's fatal state |
+| 5 (High) | A18 adds "Your book is fixed" (success list, catalogue); the delay notice reads "Your fix is delayed. It will end fixed or refunded within 24 hours of your request." (f10 AC14, AC19) |
+| list addition | A12 Success shows the f02 AC29 record (F2.29a), and a refunded-book section; 133 Part A actions script-checked |
+
+Medium and Low findings: card `p3-03-direction-2-user-screens.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -96,3 +109,4 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; wide and phone layouts on every screen; Urdu and Hindi A07, Urdu A11 and more. Contrast not measured (UNVERIFIED). Product name 'Book Workshop', prices, the Standard page limit are sample data (author's).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-03-direction-2-user-screens.m1-round-1-mediums`.

@@ -4,7 +4,7 @@
 1. [The idea](#the-idea): two sentences
 2. [Files](#files): every file here, with line counts
 3. [State coverage](#state-coverage): six states per screen, Part A
-4. [Action checklist](#action-checklist): all 132 Part A actions, ticked, each with its screen and state
+4. [Action checklist](#action-checklist): all 133 Part A actions, ticked, each with its screen and state
 5. [How to open and read the mockups](#how-to-open-and-read-the-mockups)
 6. [Choices the spec does not settle](#choices-the-spec-does-not-settle)
 
@@ -18,7 +18,7 @@ Friendly workshop is warm and guided: a cream page, two bright colours (tangerin
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 220 | this index |
+| [INDEX.md](INDEX.md) | file | 221 | this index |
 | [tokens.md](tokens.md) | file | 126 | every colour, type size, spacing step, radius, elevation and size, with its use |
 | [a01-public-home.html](a01-public-home.html) | file | n/a | A01 Public home, refused-topics list: 7 state sections |
 | [a02-sign-up.html](a02-sign-up.html) | file | n/a | A02 Sign up: 10 state sections |
@@ -31,7 +31,7 @@ Friendly workshop is warm and guided: a cream page, two bright colours (tangerin
 | [a09-free-preview.html](a09-free-preview.html) | file | n/a | A09 Free preview: 8 state sections |
 | [a10-order-progress.html](a10-order-progress.html) | file | n/a | A10 Order progress: 11 state sections |
 | [a11-my-library.html](a11-my-library.html) | file | n/a | A11 My Library: 8 state sections |
-| [a12-book-page.html](a12-book-page.html) | file | n/a | A12 Book page: versions, downloads: 9 state sections |
+| [a12-book-page.html](a12-book-page.html) | file | n/a | A12 Book page: versions, downloads: 10 state sections |
 | [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | file | n/a | A13 Link or access refused: 7 state sections |
 | [a14-editor.html](a14-editor.html) | file | n/a | A14 Editor: 9 state sections |
 | [a15-image-swap.html](a15-image-swap.html) | file | n/a | A15 Image swap: 10 state sections |
@@ -58,7 +58,7 @@ Every screen shows all six states as numbered sections (a state is either drawn 
 | [A09](a09-free-preview.html) | Free preview | 3 | empty, progress, fatal | 8 |
 | [A10](a10-order-progress.html) | Order progress | 5 | empty | 11 |
 | [A11](a11-my-library.html) | My Library | 4 | recov, fatal | 8 |
-| [A12](a12-book-page.html) | Book page: versions, downloads | 5 | empty | 9 |
+| [A12](a12-book-page.html) | Book page: versions, downloads | 5 | empty | 10 |
 | [A13](a13-link-or-access-refused.html) | Link or access refused | 2 | empty, loading, progress, success | 7 |
 | [A14](a14-editor.html) | Editor | 6 | none | 9 |
 | [A15](a15-image-swap.html) | Image swap | 5 | empty | 10 |
@@ -70,7 +70,7 @@ Languages: A07 order form in Urdu (mirrored) and Hindi; A11 library in Urdu; A05
 
 ## Action checklist
 
-All 132 actions of `screens-actions.md` whose screen is A01 to A18 (four absences included, F3.04, F7.11, F8.10 and F12.07: the screen shows no such control, and its row points at a screen where the control is missing). Each row links to the state section where it is drawn.
+All 133 actions of `screens-actions.md` whose screen is A01 to A18 (four absences included, F3.04, F7.11, F8.10 and F12.07: the screen shows no such control, and its row points at a screen where the control is missing). Each row links to the state section where it is drawn.
 
 | Done | Id | Action | Screen | State |
 |---|---|---|---|---|
@@ -132,7 +132,8 @@ All 132 actions of `screens-actions.md` whose screen is A01 to A18 (four absence
 | [x] | F2.25 | Payment failed: back to the order, fields kept | [A08](a08-order-summary-and-price.html#s-recov) | recov |
 | [x] | F2.27 | Attach an upload to a chapter or the cover from the preview's contents | [A07](a07-order-form.html#s-attach) | attach |
 | [x] | F2.28 | Order a listed free preview | [A11](a11-my-library.html#s-success) | success |
-| [x] | F2.29 | See an accepted order's record: topic, type, language, tier, pages, extras, level, sensitive tick, preview kept, price paid | [A10](a10-order-progress.html#s-progress) | progress |
+| [x] | F2.29 | While the book is being made, or after the order ended unmade and was returned (f03 AC14, AC15), see the accepted order's record: topic, type, language, tier, pages, extras, level, sensitive tick, preview kept, price paid; beside what was returned (f03 AC16) | [A10](a10-order-progress.html#s-progress) | progress |
+| [x] | F2.29a | After delivery or a refund, see the same record on the book (every order has it: A10 while made or ended unmade, A12 after delivery or a refund of a delivered book) | [A12](a12-book-page.html#s-success) | success |
 | [x] | F3.01 | Open the progress page: stages, counts | [A10](a10-order-progress.html#s-progress) | progress |
 | [x] | F3.02 | See stages change within 10 seconds without reloading | [A10](a10-order-progress.html#s-progress) | progress |
 | [x] | F3.03 | Leave, return, find the book "being made" with a link | [A11](a11-my-library.html#s-progress) | progress |
@@ -196,7 +197,7 @@ All 132 actions of `screens-actions.md` whose screen is A01 to A18 (four absence
 | [x] | F9.11 | Receive the notice 24 hours before a debit, with how to cancel | [A18](a18-notices.html#s-catalogue) | catalogue |
 | [x] | F9.15 | Told a renewal failed and the plan is paused | [A18](a18-notices.html#s-recov) | recov |
 | [x] | F9.18 | Told an extra payment took nothing, or was refunded, with bank time | [A18](a18-notices.html#s-catalogue) | catalogue |
-| [x] | F10.09 | Receive fixed, delayed and failed notices | [A18](a18-notices.html#s-fatal) | fatal |
+| [x] | F10.09 | Receive fixed, delayed and failed notices | [A18](a18-notices.html#s-success) | success |
 | [x] | F10.10 | Told in a fix's notice that every AI image and restyled upload was remade (retired image model) | [A18](a18-notices.html#s-catalogue) | catalogue |
 | [x] | F11.20 | Order, rewrite or check on the admin's own account with no payment | [A08](a08-order-summary-and-price.html#s-admin) | admin |
 | [x] | F12.01 | Public pages open in the browser's language, else English | [A01](a01-public-home.html#s-success) | success |
