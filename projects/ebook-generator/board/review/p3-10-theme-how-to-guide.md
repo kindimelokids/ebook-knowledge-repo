@@ -4,7 +4,7 @@ title: "The how-to / guide theme, rendered as a sample book"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/how-to-guide]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T15:43:22+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-10-theme-how-to-guide — The how-to / guide theme, rendered as a sample book
@@ -73,3 +75,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Fix a Flat": 25-page screen PDF and interior at 6 × 9 in, wrap cover with 0.125 in bleed and no spine text under 80 pages, 8 contact sheets as evidence. Author's choices, not the owner's: physical page numbers, 6-page chapters, mirrored margins, sample content. UNVERIFIED: the spine width and barcode block. A 25-page colour interior needs KDP premium colour (book-design C6.1). The generator was not committed; the HTML is the source.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). output written; round 1 next
