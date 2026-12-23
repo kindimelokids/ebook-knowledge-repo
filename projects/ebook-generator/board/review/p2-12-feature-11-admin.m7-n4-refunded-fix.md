@@ -4,7 +4,7 @@ title: "Feature 11: N4 and a fix of an already-refunded book"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-12-feature-11-admin]
 repo: knowledge-repo
@@ -14,6 +14,8 @@ created: 2026-12-22
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T08:45:18+0530
 branch: 
+review_round: 1
+review_lines: 2
 ---
 
 # p2-12-feature-11-admin.m7-n4-refunded-fix — Feature 11: N4 and a fix of an already-refunded book
@@ -69,8 +71,11 @@ AC25 says a fix of an already-refunded book that ends unfixed returns nothing. N
   ```
 - Round 2: pending
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 2, finding 2, Medium).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). settled by p2-20
