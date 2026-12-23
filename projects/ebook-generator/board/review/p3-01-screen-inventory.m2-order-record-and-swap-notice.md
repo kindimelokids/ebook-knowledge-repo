@@ -4,7 +4,7 @@ title: "Screen list: the order record after delivery; the swap notice's source"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/screens-actions.md, projects/ebook-generator/design/screens-part-a.md, projects/ebook-generator/design/INDEX.md]
 depends_on: [p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:23:35+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-01-screen-inventory.m2-order-record-and-swap-notice — Screen list: the order record after delivery; the swap notice's source
@@ -66,3 +68,4 @@ The review of `p3-01-screen-inventory.m1-round-1-gaps` passed with one Medium an
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m1-round-1-gaps` round 1 (findings 1 and 2).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. F2.29 split: F2.29 on A10 (In progress) and new F2.29a on A12 (Success) for a delivered or refunded book, both f02 AC29; A18's post-swap notice replaced by the fix notice (f10 AC13a). 184 actions, 228 states. The split and the 'a' suffix are the author's choices.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
