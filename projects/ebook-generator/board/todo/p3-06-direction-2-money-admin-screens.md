@@ -1,0 +1,72 @@
+---
+id: p3-06-direction-2-money-admin-screens
+title: "Direction 2 (Friendly workshop): the Part B screens"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/app/direction-2]
+depends_on: [p3-03-direction-2-user-screens]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-06-direction-2-money-admin-screens — Direction 2 (Friendly workshop): the Part B screens
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Direction 2, "Friendly workshop", gets its Part B screens of `design/screens.md`: paying (per book, packs, the plan, billing country), fixes and refunds, and the admin view, in all their states, with the tokens its first card defined. Then the direction covers every user action of the spec.
+
+## Acceptance criteria
+
+- [ ] AC1 — There is one self-contained HTML file per Part B screen of `design/screens.md`, each showing every state that screen lists, using only `tokens.md`; any new token is added there first.
+- [ ] AC2 — Every Part B user action in `design/screens.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
+- [ ] AC3 — The admin screens cover what F11 and feature-11 require: prices above zero in rupees and dollars, packs, the plan, preset image styles, a user's billing country, free sign-up credits, every user, book, payment and cost, orders and fixes past 30 minutes, fixes and refunds, and the 27 disclaimer wordings with the translations to approve.
+- [ ] AC4 — `design/app/direction-{n}/INDEX.md` lists every file with its line count and states the direction is complete.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `factory/standards/definition-of-done.md` | §Per-card-kind gates: "Design — an app screen card" |
+| `factory/agents/reviewer-design.md` | the checklist this card is graded against |
+| `projects/ebook-generator/design/screens.md` | the screens, actions and states every direction must cover (from `p3-01`) |
+| `projects/ebook-generator/specs/SPEC.md` | flows F1–F12, roles |
+| `projects/ebook-generator/specs/GLOSSARY.md` | exact meaning of terms |
+| `projects/ebook-generator/specs/features/` | the Part B feature files (09, 10, 11) for the detail behind each action |
+| `projects/ebook-generator/design/app/direction-2/` | this direction's tokens and Part A screens |
+
+## Out of scope
+
+- Part A screens, except a fix needed to keep one link or token working.
+- Any other direction's files.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.

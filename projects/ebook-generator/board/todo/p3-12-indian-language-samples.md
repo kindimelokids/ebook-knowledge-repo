@@ -1,0 +1,70 @@
+---
+id: p3-12-indian-language-samples
+title: "Show the themes in Hindi and Urdu"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/book-themes/indian-languages]
+depends_on: [p3-08-theme-course-workbook, p3-11-theme-picture-book]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-12-indian-language-samples — Show the themes in Hindi and Urdu
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Books come in nine languages, and Urdu reads right to left (F12, feature-12). This card renders the course / workbook theme in Hindi and the picture-book theme in Urdu, so the owner sees the themes hold in Indian scripts before picking.
+
+## Acceptance criteria
+
+- [ ] AC1 — A Hindi sample of the course / workbook theme (at least the front cover, title page, contents page and one full chapter with its extras) is rendered to PDF with the theme's tokens; every character shows, with no missing glyph boxes.
+- [ ] AC2 — An Urdu sample of the picture-book theme (covers, title page and one full titled part) is rendered: Nastaliq script, right to left, mirrored layout, pages in right-to-left order, numbers and English words left to right (feature-12 AC17).
+- [ ] AC3 — The Urdu wrap cover runs front, spine, back from left to right (feature-12 AC14, binding on the right).
+- [ ] AC4 — Every rendered page was looked at; `design/book-themes/indian-languages/INDEX.md` lists the files and records what was checked, and the PDFs are committed.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `factory/standards/definition-of-done.md` | §Per-card-kind gates: "Design — a themed document card" |
+| `factory/agents/reviewer-design.md` | the checklist |
+| `projects/ebook-generator/specs/features/feature-12-languages.md` | the nine languages, Urdu rules (AC14, AC17, AC18) |
+| `projects/ebook-generator/design/book-themes/course-workbook/` | the theme to reuse |
+| `projects/ebook-generator/design/book-themes/picture-book/` | the theme to reuse |
+
+## Out of scope
+
+- Changing a theme's tokens (file a card on that theme instead).
+- The other seven languages.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.

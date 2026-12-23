@@ -36,8 +36,11 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **Phase 3 (design):** no `p3-` cards exist yet. Plan them first (KICKOFF §7: `design/app/` with 3–4 UI
-   directions, `design/book-themes/` with sample PDFs per book type; gate: review + the owner picks). The ~150
+1. **Phase 3 (design):** 13 cards in `todo/`. `p3-01` lists screens, actions and states; three directions
+   (1 "Calm studio", 2 "Friendly workshop", 3 "Pro dashboard") each get a Part A card (`p3-02` to `p3-04`) and then a
+   Part B card (`p3-05` to `p3-07`); the four book themes (`p3-08` to `p3-11`) need nothing first; `p3-12` (Hindi, Urdu)
+   follows `p3-08` and `p3-11`; `p3-13` builds the comparison for the owner's pick, the Phase 3 gate. Samples render
+   with headless Chrome (installed); the production renderer is Phase 4's choice. The ~150
    Medium/Low `p2-` cards (`p2-20….m1` to `.m12` among them; `.m5` needs an owner answer) wait for each feature's
    Phase 5 planning card (SIGN-OFF.md §4).
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
@@ -57,7 +60,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | ~150 Medium/Low `p2-….m<n>` cards (`p2-20….m1` to `.m12` included) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
+| todo | `p3-01` to `p3-13` (Phase 3) · ~150 Medium/Low `p2-….m<n>` cards (`p2-20….m1` to `.m12` included) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
 | in-progress | — |
 | review | — |
 | blocked | — |
