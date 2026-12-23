@@ -4,7 +4,7 @@ title: "The reference / case book theme, rendered as a sample book"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: []
 repo: knowledge-repo
@@ -104,3 +104,4 @@ Medium and Low findings: card `p3-09-theme-reference-case-book.m1-round-1-low`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the authoring agent fixed the High findings; Medium and Low filed as `p3-09-theme-reference-case-book.m1-round-1-low`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its Medium added to `.m1-round-1-low` as AC3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
