@@ -3,7 +3,7 @@ id: p2-20-spec-reconcile
 title: "Bring SPEC.md and the feature files in line with the owner's sign-off decisions"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -149,3 +149,4 @@ left open.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; fixed findings 1 and 2; filed .m1 to .m9; findings 4 and 6 noted on their open cards. Cards to close after a pass: m6-disclaimer-wording-version, f1…m1-feature-12-print-covers, m7-n4-refunded-fix, p2-15.m4 (the reviewer judged them settled).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. Filed `.m10` to `.m12` from its Mediums. Closed the four cards both reviewers judged settled (m6-disclaimer-wording-version, f1…m1-feature-12-print-covers, m7-n4-refunded-fix, p2-15.m4), each with the verdict recorded. Left open, with notes: m1-picture-extras-per-book (feature-02 AC6/AC7) and m4-admin-fix-after-7-days (the open-rewrite-window case). Next: the owner signs off SPEC.md and the twelve feature files (the Phase 2 gate).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
