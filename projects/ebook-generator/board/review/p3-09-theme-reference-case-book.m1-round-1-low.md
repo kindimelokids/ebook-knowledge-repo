@@ -4,7 +4,7 @@ title: "Case-book theme: round-1 Low finding"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: [p3-09-theme-reference-case-book]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:23:15+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-09-theme-reference-case-book.m1-round-1-low — Case-book theme: round-1 Low finding
@@ -66,3 +68,4 @@ The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low fi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's Medium added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Cover hairline closed by an 841.92 pt page box (observed from Chrome's MediaBox, author's choice); worksheet intro now 'The line in italics is an example.'; build.py OUT path made relative (it had written into the -spec checkout once; restored, -spec verified clean); evidence images regenerated.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
