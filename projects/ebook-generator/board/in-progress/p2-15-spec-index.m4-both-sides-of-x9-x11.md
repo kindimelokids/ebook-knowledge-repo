@@ -33,8 +33,8 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 
 ## Acceptance criteria
 
-- [ ] AC1 — §3 names the criteria on both sides of X5, X9 and X11, each "as X<n> settles".
-- [ ] AC2 — Every other §2 row is checked the same way.
+- [x] AC1 — §3 names the criteria on both sides of X5, X9 and X11, each "as X<n> settles".
+- [x] AC2 — Every other §2 row is checked the same way.
 
 ## Files to load
 
@@ -51,7 +51,7 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-23 as part of `p2-20-spec-reconcile`, 0 items fixed here.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -59,7 +59,12 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
+  ```
+  VERDICT: PASS
+  SETTLED by p2-20-spec-reconcile: moot: the owner took the recommended option on every §2 row (2026-12-23), so §3 already names the edits for the side chosen.
+  Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
+  ```
 - Round 2: pending
 
 ## Handoff log
@@ -67,3 +72,4 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 2 (finding 1, Medium).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: moot once the owner took the recommended option on every §2 row (2026-12-23); `p2-20` no longer depends on it. Close it with a pointer to `p2-20`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.

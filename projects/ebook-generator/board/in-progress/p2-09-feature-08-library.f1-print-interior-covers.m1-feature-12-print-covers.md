@@ -32,8 +32,8 @@ Under feature-08's D3 the print interior has a title page and a blank page where
 
 ## Acceptance criteria
 
-- [ ] AC1 — Feature-12's language criteria name the print wrap cover (front, spine, back) and the print interior's title page instead of covers inside the print-ready PDF, or the need is recorded for `p2-15` with the exact change.
-- [ ] AC2 — Which side of the wrap cover the front is on for Urdu (binding on the right) is stated, from an owner answer or "owner-delegated".
+- [x] AC1 — Feature-12's language criteria name the print wrap cover (front, spine, back) and the print interior's title page instead of covers inside the print-ready PDF, or the need is recorded for `p2-15` with the exact change.
+- [x] AC2 — Which side of the wrap cover the front is on for Urdu (binding on the right) is stated, from an owner answer or "owner-delegated".
 
 ## Files to load
 
@@ -49,15 +49,21 @@ Under feature-08's D3 the print interior has a title page and a blank page where
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-23 as part of `p2-20-spec-reconcile`, 0 items fixed here.
 
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
+  ```
+  VERDICT: PASS
+  SETTLED by p2-20-spec-reconcile: feature-12 AC14 puts the covers on the wrap and the title page in the interior (X7); an Urdu wrap runs front, spine, back from left to right, from owner answer 1.
+  Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: filed from `p2-09-feature-08-library.f1-print-interior-covers` round 1 (finding 1). No card waits for it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.

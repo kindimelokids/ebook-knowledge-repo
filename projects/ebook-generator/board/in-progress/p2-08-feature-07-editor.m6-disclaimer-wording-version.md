@@ -32,7 +32,7 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
 
 ## Acceptance criteria
 
-- [ ] AC1 — The owner chooses (spec-interview, or "owner-delegated" if the owner has delegated) which wording an edited or rewritten version carries; AC15 states it, traced to that answer, and the answer is recorded on this card for `p2-15`.
+- [x] AC1 — The owner chooses (spec-interview, or "owner-delegated" if the owner has delegated) which wording an edited or rewritten version carries; AC15 states it, traced to that answer, and the answer is recorded on this card for `p2-15`.
 
 ## Files to load
 
@@ -49,15 +49,21 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-23 as part of `p2-20-spec-reconcile`, 0 items fixed here.
 
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
+  ```
+  VERDICT: PASS
+  SETTLED by p2-20-spec-reconcile: feature-07 AC15 now says the wording in force when the book was ordered, traced to feature-04 D2 (kept by the owner 2026-12-23).
+  Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: filed from `p2-08` round 2 (finding 2). No card waits for it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.
