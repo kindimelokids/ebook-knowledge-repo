@@ -4,7 +4,7 @@ title: "Direction 1: one written sample sheet behind every money and admin scree
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ The card `p3-05-direction-1-money-admin-screens.m2-sample-agreement` passed with
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Both findings sets closed per the author; the class closed with sample.md (5 accounts, 12 books, 47 movements with balances after) and /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-02/agree.py over the rendered HTML (26 of 26 figures, 238 checks; fails on a tampered file). Every HTML file ends with a newline so INDEX counts equal wc -l. Re-based sample facts listed in sample.md. acts.py 184/184; lint 0.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the thirteen findings filed as `p3-05-direction-1-money-admin-screens.m4-sample-coverage`, to run only if direction 1 is picked.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
