@@ -60,7 +60,23 @@ Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low finding
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 6 Medium, 4 Low), reviewer-design, 2026-12-23, pinned 7d8bd45
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b12 #s-recoverable; INDEX.md:276 | still "1 existing subscriber" while #s-progress and B14 have 2 |
+  | 2 | Medium | b04 #s-paused, #s-recoverable | plan says allowance removed; sidebar shows Allowance 12 |
+  | 3 | Medium | b06 #s-plan | plan month receipt dated 18 Dec; B07 lists the payment on 28 Nov |
+  | 4 | Medium | b06 #s-pack | phone account +91 98765 43210 is not in B14; balance 40 right after a 60-credit pack |
+  | 5 | Medium | b11 #s-success; b16 | B11 says 10 payment movements, B16 lists 11 |
+  | 6 | Medium | b16 #s-progress | per-book refund of Garden Birds Guide has no matching payment; B14 shows it delivered |
+  | 7 | Low | b09 #s-fatalbook | refunds Python for Beginners in its window, but it was paid 2 Dec (B07, B15); B18 says nothing returned |
+  | 8 | Low | b20 #s-progress | Kannada sample still has U+0D24 MALAYALAM LETTER TA |
+  | 9 | Low | b15 #s-recoverable | "Status: delivered" above "already refunded" |
+  | 10 | Low | b17 #s-empty | Kitchen Gardening shows ₹0.00 / nothing paid; other states show ₹33.90 and credits paid |
+  Other in-scope findings, round 2 and AC4 closed on the render; 184/184; tokens clean; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -71,3 +87,4 @@ Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All findings fixed per the author: round-1 2-10 (B15 returns per f11 AC34; B06 SMS receipt; B20 Urdu chrome; B09 per-book alternative; B05 two cases; B17 chooser and Costs links; sample figures found; B16 rows; B15 status and window note), round-2 (line counts exact; B20 in progress), AC4 Part A leftovers (A07 counters, A14 Save anyway off, A12 actions off). verify.py 184/184.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the ten findings filed as `p3-07-direction-3-money-admin-screens.m2-sample-agreement`.
