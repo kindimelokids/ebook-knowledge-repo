@@ -56,13 +56,14 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
 ## Review
 
 - Reviewer agent: `reviewer-spec`
+- Round 1: opened before the card reached review/; graded below
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 - Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
   ```
   VERDICT: PASS
   SETTLED by p2-20-spec-reconcile: feature-07 AC15 now says the wording in force when the book was ordered, traced to feature-04 D2 (kept by the owner 2026-12-23).
   Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
   ```
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
 

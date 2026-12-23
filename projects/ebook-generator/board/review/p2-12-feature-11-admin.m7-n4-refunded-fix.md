@@ -63,13 +63,14 @@ AC25 says a fix of an already-refunded book that ends unfixed returns nothing. N
 ## Review
 
 - Reviewer agent: `reviewer-spec`
+- Round 1: opened before the card reached review/; graded below
+- Round 2: pending
 - Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
   ```
   VERDICT: PASS
   SETTLED by p2-20-spec-reconcile: SPEC N4 and feature-10 AC32 count a failed fix of an already-refunded book as ended, matching feature-11 AC25.
   Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
   ```
-- Round 2: pending
 
 ## Handoff log
 

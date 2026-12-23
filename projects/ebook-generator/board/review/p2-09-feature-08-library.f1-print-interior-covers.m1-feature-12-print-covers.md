@@ -56,13 +56,14 @@ Under feature-08's D3 the print interior has a title page and a blank page where
 ## Review
 
 - Reviewer agent: `reviewer-spec`
+- Round 1: opened before the card reached review/; graded below
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 - Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
   ```
   VERDICT: PASS
   SETTLED by p2-20-spec-reconcile: feature-12 AC14 puts the covers on the wrap and the title page in the interior (X7); an Urdu wrap runs front, spine, back from left to right, from owner answer 1.
   Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
   ```
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
 

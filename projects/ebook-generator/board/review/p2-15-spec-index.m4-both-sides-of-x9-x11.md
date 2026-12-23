@@ -61,13 +61,14 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 ## Review
 
 - Reviewer agent: `reviewer-spec`
+- Round 1: opened before the card reached review/; graded below
+- Round 2: pending
 - Round 1: PASS, reviewer-spec, graded inside `p2-20-spec-reconcile`'s rounds 1 and 2 (2026-12-23, pinned 6dc74f8 and ea78130)
   ```
   VERDICT: PASS
   SETTLED by p2-20-spec-reconcile: moot: the owner took the recommended option on every §2 row (2026-12-23), so §3 already names the edits for the side chosen.
   Both p2-20 reviewers judged this card SETTLED; see board/done/p2-20-spec-reconcile.md.
   ```
-- Round 2: pending
 
 ## Handoff log
 
