@@ -22,24 +22,24 @@ Calm studio is editorial and book-first: generous white space on warm paper, a s
 |---|---|---|---|
 | [INDEX.md](INDEX.md) | file | 227 | this index |
 | [tokens.md](tokens.md) | file | 163 | every named colour, type size, spacing step, radius, elevation and size |
-| [a01-public-home.html](a01-public-home.html) | HTML, 6 views | 246 | A01 Public home, refused-topics list |
-| [a02-sign-up.html](a02-sign-up.html) | HTML, 6 views | 246 | A02 Sign up |
-| [a03-sign-in.html](a03-sign-in.html) | HTML, 6 views | 246 | A03 Sign in |
-| [a04-links-and-password-reset.html](a04-links-and-password-reset.html) | HTML, 6 views | 246 | A04 Links and password reset |
-| [a05-account-settings.html](a05-account-settings.html) | HTML, 7 views | 246 | A05 Account settings |
-| [a06-delete-account.html](a06-delete-account.html) | HTML, 8 views | 246 | A06 Delete account |
-| [a07-order-form.html](a07-order-form.html) | HTML, 8 views | 246 | A07 Order form |
-| [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | HTML, 8 views | 246 | A08 Order summary and price |
-| [a09-free-preview.html](a09-free-preview.html) | HTML, 8 views | 246 | A09 Free preview |
-| [a10-order-progress.html](a10-order-progress.html) | HTML, 9 views | 246 | A10 Order progress |
-| [a11-my-library.html](a11-my-library.html) | HTML, 7 views | 246 | A11 My Library |
-| [a12-book-page.html](a12-book-page.html) | HTML, 7 views | 246 | A12 Book page: versions, downloads |
-| [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | HTML, 6 views | 246 | A13 Link or access refused |
-| [a14-editor.html](a14-editor.html) | HTML, 6 views | 246 | A14 Editor |
-| [a15-image-swap.html](a15-image-swap.html) | HTML, 6 views | 246 | A15 Image swap |
-| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | HTML, 6 views | 246 | A16 Rewrite with AI |
-| [a17-check-with-ai.html](a17-check-with-ai.html) | HTML, 6 views | 246 | A17 Check with AI and its report |
-| [a18-notices.html](a18-notices.html) | HTML, 8 views | 246 | A18 Notices (in-app, email, SMS) |
+| [a01-public-home.html](a01-public-home.html) | HTML, 6 views | 248 | A01 Public home, refused-topics list |
+| [a02-sign-up.html](a02-sign-up.html) | HTML, 6 views | 248 | A02 Sign up |
+| [a03-sign-in.html](a03-sign-in.html) | HTML, 6 views | 248 | A03 Sign in |
+| [a04-links-and-password-reset.html](a04-links-and-password-reset.html) | HTML, 6 views | 248 | A04 Links and password reset |
+| [a05-account-settings.html](a05-account-settings.html) | HTML, 7 views | 248 | A05 Account settings |
+| [a06-delete-account.html](a06-delete-account.html) | HTML, 8 views | 248 | A06 Delete account |
+| [a07-order-form.html](a07-order-form.html) | HTML, 8 views | 248 | A07 Order form |
+| [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | HTML, 8 views | 248 | A08 Order summary and price |
+| [a09-free-preview.html](a09-free-preview.html) | HTML, 8 views | 248 | A09 Free preview |
+| [a10-order-progress.html](a10-order-progress.html) | HTML, 9 views | 248 | A10 Order progress |
+| [a11-my-library.html](a11-my-library.html) | HTML, 7 views | 248 | A11 My Library |
+| [a12-book-page.html](a12-book-page.html) | HTML, 7 views | 248 | A12 Book page: versions, downloads |
+| [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | HTML, 6 views | 248 | A13 Link or access refused |
+| [a14-editor.html](a14-editor.html) | HTML, 6 views | 248 | A14 Editor |
+| [a15-image-swap.html](a15-image-swap.html) | HTML, 6 views | 248 | A15 Image swap |
+| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | HTML, 6 views | 248 | A16 Rewrite with AI |
+| [a17-check-with-ai.html](a17-check-with-ai.html) | HTML, 6 views | 248 | A17 Check with AI and its report |
+| [a18-notices.html](a18-notices.html) | HTML, 8 views | 248 | A18 Notices (in-app, email, SMS) |
 
 There are no sub-folders. HTML files list their lines for interest; only the Markdown counts are checked. Each HTML file is self-contained (inline CSS, system fonts, no script, no image, no network) and shows its states as stacked sections with a row of jump links at the top.
 
@@ -138,7 +138,7 @@ All 132 actions of `screens-actions.md` whose screen is in A01 to A18 (183 actio
 | [x] | F2.25 Payment failed: back to the order, fields kept | a08 | 4 |
 | [x] | F2.27 Attach an upload to a chapter or the cover from the preview's contents | a07 | 3 |
 | [x] | F2.28 Order a listed free preview | a11 | 6 |
-| [x] | F2.29 See an accepted order's record: topic, type, language, tier, pages, ex | a10 | 2 |
+| [x] | F2.29 While the book is being made, or after the order ended unmade and was  | a10 | 2 |
 | [x] | F3.01 Open the progress page: stages, counts | a10 | 2, 3 |
 | [x] | F3.02 See stages change within 10 seconds without reloading | a10 | 3 |
 | [x] | F3.03 Leave, return, find the book "being made" with a link | a11 | 3 |

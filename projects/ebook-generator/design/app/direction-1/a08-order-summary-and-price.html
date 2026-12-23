@@ -166,6 +166,8 @@ main.stack{max-width:var(--w-frame);margin-inline:auto;padding:var(--s-5) var(--
 .list li{padding-block:var(--s-3);border-block-end:var(--bw-1) solid var(--c-line);display:flex;gap:var(--s-3);align-items:baseline;font-size:var(--t-sm)}
 .list li:last-child{border-block-end:0}
 .list .grow{flex:1}
+.list.stk li{flex-direction:column;gap:var(--s-1)}
+.list.stk li .grow{flex:none;color:var(--c-ink-3)}
 .kv{display:grid;grid-template-columns:var(--w-key) minmax(0,1fr);gap:var(--s-2) var(--s-4);font-size:var(--t-sm)}
 .kv dt{color:var(--c-ink-3)} .kv dd{color:var(--c-ink)}
 .bar{height:var(--h-bar);border-radius:var(--r-pill);background:var(--c-wash);overflow:hidden;border:var(--bw-1) solid var(--c-line)}
