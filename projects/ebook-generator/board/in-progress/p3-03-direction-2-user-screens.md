@@ -4,13 +4,13 @@ title: "Direction 2 (Friendly workshop): tokens and the Part A screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-01-screen-inventory, p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T16:10:29+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -74,3 +74,4 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: now also waits for `p3-01-screen-inventory.m1-round-1-gaps`, so the list it draws from is complete.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
