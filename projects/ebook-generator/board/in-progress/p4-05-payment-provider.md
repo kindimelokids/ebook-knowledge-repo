@@ -4,7 +4,7 @@ title: "ADR: the payment provider for an individual seller in India and abroad"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -89,3 +89,4 @@ R5 and research rows 31-38. The owner sells as an individual (2026-12-23). This 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: wrote `adr/0001-payment-provider.md` (proposed; 254 lines) and `adr/INDEX.md`. Decision: one Razorpay account; INR by Razorpay (Orders + Standard Checkout; the plan on Recurring Payments, app-scheduled); USD by PayPal linked to Razorpay, one-time only. Findings F1–F5 for the owner (F1: no USD plan for an individual; F5: refunds need a reserve balance); questions OQ1–LQ1 ready to send. Pre-flight against `reviewer-architecture.md` §ADR card done 2026-12-24, 4 items fixed. Not carded yet: follow-ups for `p4-01` (payments module), `p4-11` (fees), a Razorpay/PayPal test card once the owner has an account.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed until the owner accepts it at the Phase 4 gate. Follow-ups (payments test card once the owner has an account) to be filed after review.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
