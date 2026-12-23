@@ -160,7 +160,7 @@ td.wr { background: var(--c-write); height: var(--s4); }
 .opts { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s3); margin-left: var(--s6); font-family: var(--f-head); font-size: var(--t-note); line-height: var(--lh-tight); }
 .opts div { padding: calc(var(--s1) / 2) 0; }
 .opts b { display: inline-block; width: var(--s4); }
-.qna { margin-bottom: var(--s3); }
+.qna { margin-bottom: var(--s3); break-inside: avoid; }
 .qna .q { font-weight: var(--fw-bold); margin-bottom: var(--s1); }
 .check { width: 100%; font-family: var(--f-head); font-size: var(--t-note); }
 .check th { text-align: center; }

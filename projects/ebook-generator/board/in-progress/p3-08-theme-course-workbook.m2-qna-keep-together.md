@@ -31,8 +31,8 @@ The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low:
 
 ## Acceptance criteria
 
-- [ ] AC1 — `.qna` keeps a question with its writing lines across a page break, as `.mcq` does; the rendered PDFs are unchanged or re-rendered and looked at.
-- [ ] AC2 — INDEX line counts exact.
+- [x] AC1 — `.qna` keeps a question with its writing lines across a page break, as `.mcq` does; the rendered PDFs are unchanged or re-rendered and looked at.
+- [x] AC2 — INDEX line counts exact.
 
 ## Files to load
 
@@ -48,7 +48,7 @@ The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low:
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -63,3 +63,4 @@ The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low:
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` round 1 (finding 2).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. .qna has break-inside: avoid (theme.css:163), as .mcq does; the four HTML files regenerated and the PDFs re-rendered (26/26 pages, unchanged). The author could not view the pages: the reviewer must.
