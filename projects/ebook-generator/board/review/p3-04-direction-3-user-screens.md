@@ -94,7 +94,21 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-04-direction-3-user-screens.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (1 High, 2 Medium, 5 Low), reviewer-design, 2026-12-23, pinned 6407cc8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | a12-book-page.html (#s-success); a17-check-with-ai.html (#s-success) | F7.25 half drawn: A12 has no control to reopen a version's kept report (f07 AC31); "Check with AI" leads to paying for a new check |
+  | 2 | Medium | a10 #s-fatal | credits returned and card refund shown together as one outcome; no bank time |
+  | 3 | Medium | a15 #s-progress, #s-loading | "Confirm and pay" active while a paid swap runs |
+  | 4 | Low | a10 #s-loading | "Previewed and kept: Yes" but contents "to come" (f03 AC5) |
+  | 5 | Low | a07 #s-progress | preview picker lists another order's chapters |
+  | 6 | Low | a14 | title counter text inconsistent; breadcrumb mismatch |
+  | 7 | Low | a12 #s-progress | "Delete book" enabled beside "Delete is unavailable" |
+  | 8 | Low | a11 #s-success | Books tile 4 against 6 listed |
+  Round-1 Highs fixed on the render; 133 Part A actions present; tokens clean; genuinely different idea.
+  ```
 
 ## Handoff log
 
