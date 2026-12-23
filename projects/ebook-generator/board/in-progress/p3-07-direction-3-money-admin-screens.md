@@ -85,6 +85,14 @@ Direction 3, "Pro dashboard", gets its Part B screens of `design/screens.md`: pa
   | 11 | Low | b20 #s-progress | a Malayalam letter in the Kannada sample |
   184 actions present; tokens clean; digits 0-9; a different idea from directions 1 and 2.
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | B20: every one of the 27 grid cells has its own Edit control, plus a topic and language picker with "Open this wording"; In progress shows Financial, Tamil opened from the grid with its own Save; Success shows Legal, English opened (F11.19). 184 actions found; tokens clean |
+
+Medium and Low findings: card `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -95,3 +103,4 @@ Direction 3, "Pro dashboard", gets its Part B screens of `design/screens.md`: pa
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; the coverage script finds all 184 actions. Author's choices: sample date 18 Dec; prices ₹499 Basic / ₹899 Standard; packs 20/60/150; plan 120 credits for ₹899 / $12; B20 sample translations in eight scripts (need a native reader); admin in English, B20 Urdu view. A11's Books tile vs its table is on .m1 (AC3).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-07-direction-3-money-admin-screens.m1-round-1-mediums`.

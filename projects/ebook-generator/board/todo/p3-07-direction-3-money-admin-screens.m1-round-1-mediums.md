@@ -1,0 +1,64 @@
+---
+id: p3-07-direction-3-money-admin-screens.m1-round-1-mediums
+title: "Direction 3 Part B: round-1 Medium and Low findings"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/app/direction-3]
+depends_on: [p3-07-direction-3-money-admin-screens]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-07-direction-3-money-admin-screens.m1-round-1-mediums — Direction 3 Part B: round-1 Medium and Low findings
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low findings that are not fixed inside the review loop: B15 refund and check return disabled during a rewrite-window fix; B06 phone-only receipt sent to an email; B20 Urdu admin chrome in English; B09 per-book refund not drawn as its own alternative; B05 two branches in one frame; no B17 book chooser; disagreeing sample figures; B16 rows; B15 status and window closing; a Malayalam letter in the Kannada sample. They are quoted verbatim on `board/done/p3-07-direction-3-money-admin-screens.md`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [ ] AC2 — Tokens clean; INDEX line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-07-direction-3-money-admin-screens.md` | the findings, verbatim |
+| `projects/ebook-generator/design/app/direction-3/` | the output |
+
+## Out of scope
+
+- Anything the findings do not name.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-07-direction-3-money-admin-screens` round 1 (its Medium and Low findings).
