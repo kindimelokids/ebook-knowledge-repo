@@ -4,7 +4,7 @@ title: "The reference / case book theme, rendered as a sample book"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/reference-case-book]
 depends_on: []
 repo: knowledge-repo
@@ -84,3 +84,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Everyday Medicine": 24-page A4 screen PDF and interior, 11 cases in 3 chapters, disclaimer page 4 (sample wording, marked), wrap cover with no spine text, evidence PNGs. Author's choices, not the owner's: sample size, page numbers as file positions, a tint band on later case pages, fonts. Not drawn: the overflow continuation page (feature-05 D3, AC30), written as a rule only. UNVERIFIED: the spine rate and barcode area.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). output written; round 1 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1-2
