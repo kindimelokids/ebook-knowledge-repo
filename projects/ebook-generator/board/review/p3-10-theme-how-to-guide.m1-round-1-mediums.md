@@ -58,7 +58,14 @@ The round-1 review of `p3-10-theme-how-to-guide` raised Medium and Low findings 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (1 High), reviewer-design, 2026-12-23, pinned 9835cd5
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | sample-wrap-cover.html:67, :15; INDEX.md:69; tokens.md:64 | round-1 finding 5 left open in the wrap file: raw line-height 1 outside :root and --lh-solid not declared, while INDEX claims a three-file script check (the reviewer notes it does not render; graded High because the card's only AC is unmet) |
+  The other six findings closed on the rendered pages; no regression.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log

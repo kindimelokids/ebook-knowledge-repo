@@ -68,7 +68,21 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (3 High, 3 Medium, 3 Low), reviewer-design, 2026-12-23, pinned 8d9e7ef
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | a07-order-form.html (#s-progress, #s-loading, #s-success) | F2.09, F2.27: no controls for the upload's rights tick, keep or restyle, the place picker or "words on where"; the preview-contents picker is not drawn (f06 AC10, AC15, AC16) |
+  | 2 | High | a14-editor.html | F7.04 partly drawn: no way to reach worksheet, QnA, MCQs, checklist, back-cover description or other chapters |
+  | 3 | High | a11-my-library.html (#s-success) | F8.03 / f08 AC4: no failed, refunded order with no file |
+  | 4 | Medium | a07 | Uploads counter "0 / 5" beside 3 uploads (f06 AC9) |
+  | 5 | Medium | a08 | non-sensitive topic shows the sensitive confirm box (f02 AC13) |
+  | 6 | Medium | INDEX.md:22-39 | HTML line counts "n/a" |
+  | 7 | Low | a07 #s-recoverable | two different refusal reasons; a surplus 6th upload not in the table |
+  | 8 | Low | a12 #s-fatal | "other files stay downloadable" but all drawn unavailable |
+  | 9 | Low | a09 #s-success | chapter 1 said to have extras and images; one paragraph drawn |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
