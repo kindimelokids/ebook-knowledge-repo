@@ -4,7 +4,7 @@ title: "Direction 2 (Friendly workshop): tokens and the Part A screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-01-screen-inventory, p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
@@ -95,3 +95,4 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 18 screens, 132 Part A actions ticked and script-checked; wide and phone layouts on every screen; Urdu and Hindi A07, Urdu A11 and more. Contrast not measured (UNVERIFIED). Product name 'Book Workshop', prices, the Standard page limit are sample data (author's).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
