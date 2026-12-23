@@ -67,7 +67,20 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (3 High, 4 Medium, 1 Low), reviewer-design, 2026-12-23, pinned 7e6072d
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | tokens.md:101; STYLE.md:77; sample-wrap-cover*.html | wrap cover 17.1837 in wide, should be 17.3087 in (STYLE.md's own sum): no bleed on the front cover's outer edge (feature-08 AC19) |
+  | 2 | High | STYLE.md:60; tokens.md:80; sample-print-interior.html:80, :83 | running heads and page numbers at 0.24 in from trim, ink at 0.247/0.265 in, against AC18's 0.5 in margin on pages 5-24 |
+  | 3 | High | tokens.md:46; sample-print-interior.html:155, :163, :183 | 20 pt text in colour (contents numbers, extras sub-heads, answer-key head) against AC18's 100% black at 24 pt or below |
+  | 4 | Medium | STYLE.md:57-58; INDEX.md:37 | running heads on pages 22 and 24 contradict the written spec |
+  | 5 | Medium | INDEX.md:30; tokens.md:24-25 | Arial Rounded MT Bold is a Type3 font, not embedded, though INDEX says every font is |
+  | 6 | Medium | tokens.md:103-104 | live transparency beyond the recorded halo (113 opacity attributes) |
+  | 7 | Medium | STYLE.md:51 | the four extras do not share one heading level |
+  | 8 | Low | sample-screen.pdf p23 | QnA writing lines of unequal length |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
