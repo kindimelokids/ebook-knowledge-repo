@@ -4,7 +4,7 @@ title: "How-to theme: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/how-to-guide]
 depends_on: [p3-10-theme-how-to-guide]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T16:23:21+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -82,3 +82,4 @@ Fixes before round 2:
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed finding 1.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fix made
