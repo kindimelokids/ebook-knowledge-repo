@@ -4,13 +4,16 @@ title: "p2-15: SIGN-OFF.md §3 names only one side's edits for X5, X9 and X11"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
 severity: Medium
 source: p2-15-spec-index review round 2, 2026-12-23 (finding 1)
 created: 2026-12-23
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T08:45:24+0530
+branch: 
 ---
 
 # p2-15-spec-index.m4-both-sides-of-x9-x11 — p2-15: SIGN-OFF.md §3 names only one side's edits for X5, X9 and X11
@@ -63,3 +66,4 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 2 (finding 1, Medium).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: moot once the owner took the recommended option on every §2 row (2026-12-23); `p2-20` no longer depends on it. Close it with a pointer to `p2-20`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
