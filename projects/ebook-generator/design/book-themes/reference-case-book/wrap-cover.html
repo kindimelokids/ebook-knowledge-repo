@@ -60,8 +60,6 @@
   --spine-per-page:0.002347in;
   --barcode-w:2in;
   --barcode-h:1.2in;
-  --wrap-w:16.846667in;
-  --wrap-h:11.943333in;
   --page-count:24;
   --spine-w:calc(var(--page-count) * var(--spine-per-page));
 }
@@ -159,5 +157,6 @@ table.ws td.ex{color:var(--c-muted);font-style:italic}
 .wrap{display:flex;background:var(--c-navy);padding:var(--bleed);width:calc(2 * var(--page-w) + var(--spine-w) + 2 * var(--bleed));height:calc(var(--page-h) + 2 * var(--bleed));overflow:hidden;break-after:auto}
 .panel{width:var(--page-w);height:var(--page-h);position:relative;padding:var(--m-top) var(--m-side) var(--m-bottom);display:flex;flex-direction:column;flex:none}
 .spine{width:var(--spine-w);height:var(--page-h);flex:none;background:var(--c-navy)}
-.wrap{width:var(--wrap-w);height:var(--wrap-h)}
+html,body{background:var(--c-navy)}
+.wrap{box-shadow:0 0 0 var(--bleed) var(--c-navy)}
 </style></head><body><section class="wrap"><div class="panel cover cover-back"><div class="caps">About this book</div><div class="back-title">Everyday Medicine</div><div class="back-desc"><p>Everyday Medicine gathers eleven conditions that fill a primary-care clinic, from asthma to the urinary tract infection, and sets each one out on a single page.</p><p>Every page follows the same seven steps: what the patient complains of, the likely diagnosis, the tests to ask for, the treatment with its doses, the advice to give, when to see the patient again, and what can go wrong.</p><p>At the end of each chapter you will find tips, a worksheet, questions to test yourself and a short checklist, with the answers collected in a key at the back.</p><p>Use it at the desk, on the ward or at home to revise. It is a study aid and does not replace a doctor's judgement.</p></div><div class="back-author">Dr. Asha Verma</div><div class="barcode-zone"></div></div><div class="spine"></div><div class="panel cover cover-front"><div class="caps">A case book</div><div class="cover-title">Everyday Medicine</div><div class="cover-sub">A case book of common conditions seen in primary care</div><div class="cover-rule"></div><div class="cover-art"><svg viewBox="0 0 667 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder art"><rect width="667" height="600" style="fill:var(--c-navy-2)"/><circle cx="470" cy="120" r="170" style="fill:var(--c-navy);opacity:.6"/><circle cx="90" cy="440" r="140" style="fill:var(--c-navy);opacity:.6"/><g style="fill:var(--c-on-navy);opacity:.92"><path d="M310 268.8 C178.79999999999998 178.6 252.6 104.8 310 170.4 C367.4 104.8 441.20000000000005 178.6 310 268.8 Z" /></g><path d="M0 330 L180 330 L215 330 L240 250 L275 400 L305 190 L335 330 L400 330 L620 330" style="fill:none;stroke:var(--c-accent);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/><text x="16" y="494" style="font-family:var(--f-body);font-size:var(--t-small);fill:var(--c-on-navy-soft);letter-spacing:var(--ls-caps)">PLACEHOLDER COVER IMAGE</text></svg></div><div class="cover-author">Dr. Asha Verma</div></div></section></body></html>

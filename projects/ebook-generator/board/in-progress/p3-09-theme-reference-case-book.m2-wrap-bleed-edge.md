@@ -66,6 +66,14 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
   | 1 | High | wrap-cover.html:63,162 (wrap-cover.pdf); style-spec.md:111; AC1 | the ground stops 0.21 pt short of the right edge: Chrome snaps --wrap-w (1617.28 px) to 1617 px; at 300 dpi on magenta the last column is ~12% navy and both right corners magenta. Top, bottom and left reach the edge. AC1 is ticked but false for the right side |
   The bottom edge, the finding in scope, is closed; interior PDFs byte-identical; line counts exact. The reviewer notes the effect is Low-sized but it fails the card's only AC.
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | `@page` set to Chrome's own 1/300 in page size (MediaBox unchanged, 1212.96 x 859.92 pt); html/body painted navy and `.wrap` given a bleed-wide navy box-shadow, which paints past the snapped fills without shrinking the page; the wrap box keeps its exact size, so panel positions are unchanged. Measured on magenta: depth 0 navy on all four sides at 300 dpi (5054 x 3583, rounded up); 0.0 pt short on each side at 100 px/pt; 0 non-ground pixels in 0.05 pt strips at 4000 px/pt and in corner patches. Interior HTML byte-identical. |
+
+No Medium or Low findings.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -75,3 +83,4 @@ The review of `p3-09-theme-reference-case-book.m1-round-1-low` found a Low: the 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Chrome rounds the PDF page up to a 1/300 in step, leaving a 0.24 pt unpainted strip; the wrap now takes the rounded size from --wrap-w/--wrap-h. At 300 dpi the outer two pixel rows and columns on all four sides are the ground colour. The rounding rule is UNVERIFIED for other renderers (Phase 4).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the right-edge strip.

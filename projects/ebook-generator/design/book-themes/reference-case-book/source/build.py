@@ -369,13 +369,14 @@ def main():
     n = total  # interior pages = screen pages
     spine = n * SPINE_PER_PAGE
     ww = 2 * PAGE_W + spine + 2 * BLEED; hh = PAGE_H + 2 * BLEED
-    # Chrome sets the PDF page to the next step of 0.24 pt (1/300 in) above the CSS size; the wrap is sized to that page, so its ground reaches the file's edge.
+    # Chrome gives the PDF page the next 1/300 in step above this size (16.847 x 11.943 in). The wrap box itself keeps the exact size,
+    # and the navy ground on html and body fills the rest of the page. Page size is set to that step so Chrome's clip is not smaller than the page.
     import math
-    ww = (math.floor(ww * 300 + 1e-6) + 1) / 300; hh = (math.floor(hh * 300 + 1e-6) + 1) / 300
-    wpc = f"@page{{size:{ww:.6f}in {hh:.6f}in;margin:0}}\n"
+    pw_ = (math.floor(ww * 300 + 1e-6) + 1) / 300; ph_ = (math.floor(hh * 300 + 1e-6) + 1) / 300
+    wpc = f"@page{{size:{pw_:.6f}in {ph_:.6f}in;margin:0}}\n"
     body = (f'<section class="wrap"><div class="panel cover cover-back">{cover_back()}</div><div class="spine"></div>'
             f'<div class="panel cover cover-front">{cover_front()}</div></section>')
-    write("wrap-cover.html", doc(TITLE + " (wrap cover)", f"  --wrap-w:{ww:.6f}in;\n  --wrap-h:{hh:.6f}in;\n  --page-count:{n};\n  --spine-w:calc(var(--page-count) * var(--spine-per-page));\n", body, wpc, ".wrap{width:var(--wrap-w);height:var(--wrap-h)}\n"))
+    write("wrap-cover.html", doc(TITLE + " (wrap cover)", f"  --page-count:{n};\n  --spine-w:calc(var(--page-count) * var(--spine-per-page));\n", body, wpc, "html,body{background:var(--c-navy)}\n.wrap{box-shadow:0 0 0 var(--bleed) var(--c-navy)}\n"))
     print("spine in", spine, "wrap", ww, hh)
 
 main()

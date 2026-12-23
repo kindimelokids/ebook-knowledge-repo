@@ -108,7 +108,7 @@ What can go wrong) in the same seven rows (AC13); only the words change.
   A title page therefore appears on page 1 and again on page 2. This is what D3 says; the doubling is the price of keeping 24 pages.
 - Wrap cover (`wrap-cover.pdf`): back cover, spine, front cover from left to right (feature-05 AC26, feature-08 AC19). The file is
   `2 x 8.27 in + spine + 2 x 0.125 in` wide and `11.69 in + 2 x 0.125 in` high: 16.846 x 11.940 in before rounding. Headless Chrome rounds the page up to the next 1/300 in, so the PDF
-  is 16.847 x 11.943 in and the wrap is sized to it. Bleed is the navy ground running to the file's edge on all four sides (checked at 300 dpi); the panels' text sits inside the trim. The spine is 24 x `--spine-per-page` = 0.0563 in wide
+  is 16.847 x 11.943 in; the panels keep their exact size and the navy ground (page, body and a bleed-wide shadow round the wrap) fills the rest. Bleed is the navy ground running to the file's edge on all four sides and corners (checked at 300 dpi, and at 4000 dpi on a 0.05 pt strip at each edge and two corners); the panels' text sits inside the trim. The spine is 24 x `--spine-per-page` = 0.0563 in wide
   (UNVERIFIED rate). It carries no text, because the interior is under 80 pages (feature-08 D1). The back cover's barcode area is empty.
 
 ## Rules the renderer must keep
