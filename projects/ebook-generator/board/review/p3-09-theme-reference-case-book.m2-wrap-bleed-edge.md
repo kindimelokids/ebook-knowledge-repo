@@ -74,7 +74,14 @@ Fixes before round 2:
 
 No Medium or Low findings.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Low), reviewer-design, 2026-12-23, pinned 4d7f3d7
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | style-spec.md:111 | evidence note says "4000 dpi"; the check was at 4000 px/pt (about 288,000 dpi) |
+  Round-1 High fixed: at 300 dpi rounded up (5054 x 3583) on magenta, edge rows/columns 0-2 and corners all navy; 0.05 pt strips at 4000 px/pt clean; strip.swift 0.0 pt short on all sides. Render matches the previous commit except the old strip, so panels unchanged; MediaBox and page count unchanged; interior untouched; rebuild reproduces byte-identically; line counts exact.
+  ```
 
 ## Handoff log
 
@@ -85,3 +92,4 @@ No Medium or Low findings.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the right-edge strip.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS. The Low (a unit in one evidence note, dpi for px/pt) is recorded here and not carded: it changes no output and the check it describes was graded on the render; it is noted for the theme's next card.
