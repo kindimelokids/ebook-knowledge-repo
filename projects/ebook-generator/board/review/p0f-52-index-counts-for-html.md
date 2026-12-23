@@ -3,14 +3,14 @@ id: p0f-52-index-counts-for-html
 title: cleanup.sh checks the line count of any text file an INDEX lists, not only .md
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 repo: knowledge-repo
 severity: High
 source: p3-13 pre-flight, 2026-12-23. cleanup.sh reports 76 drift findings of the form "line N of design/app/direction-1/INDEX.md has a count that is no number, or names no document" for rows such as "| [a01-public-home.html](a01-public-home.html) | HTML, 6 views | 248 |".
 created: 2026-12-23
-review_round: 0
+review_round: 1
 review_lines: 1
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T21:41:02+0530
@@ -72,3 +72,4 @@ fix: any text file the row links or names is the row's document, and its count i
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from the p3-13 pre-flight. Blocks p3-13 AC4.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: `line_counts` takes as a row's document a link to, or a bare name of, any text file (md html css js json txt py sh swift yml yaml csv svg); an anchor ends the name. Tests 52 (7 checks) added to board-scripts.sh. Old cleanup.sh: 4 failures (52 AC1 anchor, HTML row, bare-name row, wrong HTML count), output /private/tmp/claude-501/s/379745701382/scratchpad/p0f52-old2.txt. New: 0 failures, whole suite, /private/tmp/claude-501/s/379745701382/scratchpad/p0f52-new.txt. On the real board the 76 "names no document" findings are gone; it now reads the HTML rows and finds 38 real off-by-one counts in direction-1/INDEX.md (files with no final newline), sent to `p3-05-direction-1-money-admin-screens.m3-sample-sheet`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
