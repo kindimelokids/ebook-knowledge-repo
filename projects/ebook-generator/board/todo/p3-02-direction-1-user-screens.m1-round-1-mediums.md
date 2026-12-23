@@ -32,7 +32,7 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 ## Acceptance criteria
 
 - [ ] AC1 — Findings 2 to 6 of round 1 are each closed on the screen they name, checked against the cited criterion.
-- [ ] AC4 — The list's later additions are drawn: A10's order record shows every f02 AC29 field (topic, type, language, tier, pages, extras, reader level, sensitive tick or confirmation, previewed and kept, price paid in credits or money) in In progress and in Fatal error beside what was returned; A12 Success shows the same record for a delivered or refunded book (F2.29a); INDEX ticks F2.29a (133 Part A actions).
+- [ ] AC4 — The list's later additions are drawn: A10's order record shows every f02 AC29 field (topic, type, language, tier, pages, extras, reader level, sensitive tick or confirmation, previewed and kept, price paid in credits or money) in In progress and in Fatal error beside what was returned (A12's record is card `.f1-a12-order-record`). Round 2's Medium is closed: A10 s7's "Paid by card" record says money, not credits. A06 s8's SMS carries f01 AC22/AC28's statements, as A18's deletion notice must (finding 4).
 - [ ] AC2 — A10's refund wording gives f03 AC15's times, as A06 now does.
 - [ ] AC3 — Tokens clean; INDEX line counts exact.
 
@@ -66,3 +66,4 @@ Round 1 of `p3-02` raised three Medium and two Low findings (quoted on `board/do
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-02-direction-1-user-screens` round 1 (findings 2 to 6).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: AC4 added: the order record on A10 and A12, as directions 2 and 3 drew it in their round-1 fixes.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: A12's record moved to `.f1-a12-order-record`; round 2's Medium and the A06 s8 SMS added to AC4.

@@ -1,13 +1,13 @@
 ---
 id: p3-02-direction-1-user-screens.f1-a12-order-record
-title: Fix surviving finding — a12-order-record
+title: "Direction 1: the order record on the book page (F2.29a)"
 phase: 3
 agent: ui-designer
 status: todo
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p3-02-direction-1-user-screens
 depth: 1
 source: review of p3-02-direction-1-user-screens round 2, 2026-12-23
@@ -34,20 +34,21 @@ branch:
 Paste the reviewer's row and its concrete failure from `p3-02-direction-1-user-screens`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | projects/ebook-generator/design/app/direction-1/a12-book-page.html:248 (all body markup is on this line; s6 Success, and every other A12 state); INDEX.md:79, 141 | Action F2.29a has no path. `screens-actions.md:85` gives it to A12: after delivery or a refund, see the order's record on the book. `screens-part-a.md:139` makes it part of A12 Success: topic, type, language, tier, pages, extras, reader level, the sensitive tick or confirmation, whether previewed and kept, and price paid (f02 AC29). A12 shows only "How-to guide · English · Standard · 96 pages" under the cover. There is no topic, extras, reader level, sensitive answer, preview status or price paid in any of its 7 states. The id is in no file. The INDEX claims "All 132 actions", but the list has 133 Part A rows, and F2.29a is not ticked. The card's own handoff log, written before the claim, says to draw f02 AC29's record "wherever the user sees one book, being made, delivered or refunded". | A user whose book was delivered, or refunded after delivery, has no screen that shows what they ordered and what they paid. A10 shows the record only while the book is being made or after an unmade order ended. A builder working from this mockup ships A12 without the record, and f02 AC29 fails for every delivered book. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+grep -l 'F2.29a' projects/ebook-generator/design/app/direction-1/*.html   # no file
+# and read A12 s6 Success: no topic, extras, level, sensitive answer, preview status or price paid
 ```
 
-Observed 2026-12-23: <what happens>
+Observed 2026-12-23: no file carries F2.29a; A12 shows only type, language, tier and pages; INDEX ticks 132 of 133 Part A actions.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing A12 Success (and a refunded-book view) showing every f02 AC29 field, F2.29a in its action tag, and INDEX ticking all 133 Part A actions, confirmed by a script over screens-actions.md.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +60,9 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/design/app/direction-1/` (a12-book-page.html, INDEX.md) | the defect |
+| `projects/ebook-generator/design/screens-actions.md`, `screens-part-a.md` | F2.29a and A12's states |
+| `projects/ebook-generator/specs/features/feature-02-order.md` | AC29's fields |
 | `projects/ebook-generator/board/done/p3-02-direction-1-user-screens.md` | the parent's round-2 verdict |
 
 ## Out of scope
