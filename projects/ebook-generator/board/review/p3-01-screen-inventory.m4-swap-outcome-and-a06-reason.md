@@ -4,7 +4,7 @@ title: "Screen list: the retired-model swap's outcome on A15; A06's empty-state 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/screens-part-a.md, projects/ebook-generator/design/INDEX.md]
 depends_on: [p3-01-screen-inventory.m3-failed-order-record-and-a15-notice]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T20:45:41+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-01-screen-inventory.m4-swap-outcome-and-a06-reason — Screen list: the retired-model swap's outcome on A15; A06's empty-state reason
@@ -65,3 +67,4 @@ Two small corrections to the list: the `.m3` review's Low (A15 Success leaves ou
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m3-failed-order-record-and-a15-notice` round 1 and from `p3-02` round-1 fixing.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. A15 Success states the remake with the tier's current model after a confirmed retired-model swap (f07 AC25a, f06 AC36); A06 Empty's reason matches f01 AC19; counts unchanged.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
