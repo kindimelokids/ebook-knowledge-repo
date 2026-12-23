@@ -37,8 +37,8 @@ Calm studio is editorial and book-first: generous white space on warm paper, a s
 | [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | HTML, 6 views | 248 | A13 Link or access refused |
 | [a14-editor.html](a14-editor.html) | HTML, 6 views | 248 | A14 Editor |
 | [a15-image-swap.html](a15-image-swap.html) | HTML, 6 views | 248 | A15 Image swap |
-| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | HTML, 6 views | 248 | A16 Rewrite with AI |
-| [a17-check-with-ai.html](a17-check-with-ai.html) | HTML, 6 views | 248 | A17 Check with AI and its report |
+| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | HTML, 7 views | 248 | A16 Rewrite with AI |
+| [a17-check-with-ai.html](a17-check-with-ai.html) | HTML, 7 views | 248 | A17 Check with AI and its report |
 | [a18-notices.html](a18-notices.html) | HTML, 8 views | 248 | A18 Notices (in-app, email, SMS) |
 | [b01-prices.html](b01-prices.html) | HTML, 7 views | 270 | B01 Prices |
 | [b02-billing-country.html](b02-billing-country.html) | HTML, 6 views | 270 | B02 Billing country |
@@ -80,12 +80,12 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 | A09 Free preview | Loading, Recoverable error, Success | Empty, In progress, Fatal error | Loading, after 5 minutes; An Urdu book: pages mirrored, opening from the right |
 | A10 Order progress | Loading, In progress, Recoverable error, Fatal error, Success | Empty | In progress, after a failure: attempt 2 of 4; In progress, after a preview; Variant: phone-only account |
 | A11 My Library | Empty, Loading, In progress, Success | Recoverable error, Fatal error | Urdu: the library, right to left and mirrored |
-| A12 Book page: versions, downloads | Loading, In progress, Recoverable error, Fatal error, Success | Empty | A refunded book: the same record; An Urdu book opens mirrored, from the right |
+| A12 Book page: versions, downloads | Loading, In progress, Recoverable error, Fatal error, Success | Empty | The same order after a refund; An Urdu book opens mirrored, from the right |
 | A13 Link or access refused | Recoverable error, Fatal error | Empty, Loading, In progress, Success | none |
 | A14 Editor | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | none |
 | A15 Image swap | Loading, In progress, Recoverable error, Fatal error, Success | Empty | none |
-| A16 Rewrite with AI | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | none |
-| A17 Check with AI and its report | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | none |
+| A16 Rewrite with AI | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | The admin's own account: no cost |
+| A17 Check with AI and its report | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | The admin's own account: no cost |
 | A18 Notices (in-app, email, SMS) | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | Catalogue: the book-ready message and its notes; Catalogue: every other message |
 | B01 Prices | Loading, Success | Empty, In progress, Recoverable error, Fatal error | A signed-in user: one currency |
 | B02 Billing country | Empty, Loading, Success | In progress, Recoverable error, Fatal error | none |
@@ -135,8 +135,8 @@ All 184 actions of `screens-actions.md`, Part A (133 on A01 to A18) and Part B (
 | A13 a13-link-or-access-refused.html | [x] F7.27 (5); [x] F8.12 (4) |
 | A14 a14-editor.html | [x] F5.01 (4); [x] F7.02 (2,3); [x] F7.03 (3,4); [x] F7.04 (1,3); [x] F7.05 (6); [x] F7.06 (3); [x] F7.07 (4); [x] F7.08 (4); [x] F7.09 (4); [x] F7.10 (4); [x] F7.11 (6); [x] F7.12 (6) |
 | A15 a15-image-swap.html | [x] F6.01 (6); [x] F6.02 (6); [x] F6.03 (4); [x] F6.04 (4); [x] F7.13 (3); [x] F7.14 (6); [x] F7.15 (6); [x] F7.16 (4); [x] F7.17 (4); [x] F7.18 (2,5) |
-| A16 a16-rewrite-with-ai.html | [x] F7.19 (1,2); [x] F7.20 (3); [x] F7.21 (5,6); [x] F7.22 (4); [x] F7.23 (6); [x] F12.06 (6) |
-| A17 a17-check-with-ai.html | [x] F7.24 (1); [x] F7.25 (6); [x] F7.26 (5,6); [x] F7.29 (2,3) |
+| A16 a16-rewrite-with-ai.html | [x] F7.19 (1,2,3); [x] F7.20 (4); [x] F7.21 (6,7); [x] F7.22 (5); [x] F7.23 (7); [x] F12.06 (7) |
+| A17 a17-check-with-ai.html | [x] F7.24 (1,2); [x] F7.25 (7); [x] F7.26 (6,7); [x] F7.29 (3,4) |
 | A18 a18-notices.html | [x] F1.29 (8); [x] F2.11 (7); [x] F3.10 (6,7); [x] F3.11 (7); [x] F3.12 (7); [x] F3.13 (7); [x] F7.28 (6); [x] F9.11 (8); [x] F9.15 (8); [x] F9.18 (8); [x] F10.09 (8); [x] F10.10 (8) |
 | B01 b01-prices.html | [x] F9.01 (2,6); [x] F9.03 (6,7) |
 | B02 b02-billing-country.html | [x] F9.02 (1,2,6) |
