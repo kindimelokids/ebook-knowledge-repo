@@ -33,7 +33,7 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 
 - [ ] AC1 — `design/app/direction-2/tokens.md` names every colour, type size, spacing step, radius and elevation; the mockups use them as CSS custom properties, and no raw colour or length appears outside the token definitions.
 - [ ] AC2 — There is one self-contained HTML file per Part A screen of `design/screens.md` in `design/app/direction-2/`, each showing every state that screen lists (a state switcher or stacked sections); no external font, script, image or CDN.
-- [ ] AC3 — Every Part A user action in `design/screens.md` has a path on some screen; the direction's INDEX ticks the list, action by action.
+- [ ] AC3 — Every Part A user action in `design/screens-actions.md` has a path on some screen; the direction's INDEX ticks the list, action by action.
 - [ ] AC4 — The order screen and the library screen are also shown in Urdu (right to left, mirrored, numbers and English left to right) and the order screen in Hindi, with system fonts only.
 - [ ] AC5 — `design/app/direction-2/INDEX.md` opens with a priority-sorted INDEX, states the direction's idea in two sentences, and lists every file with its line count (HTML files may exceed 300 lines; Markdown may not).
 
@@ -45,6 +45,7 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 | `factory/standards/definition-of-done.md` | §Per-card-kind gates: "Design — an app screen card" |
 | `factory/agents/reviewer-design.md` | the checklist this card is graded against |
 | `projects/ebook-generator/design/screens.md` | the screens, actions and states every direction must cover (from `p3-01`) |
+| `projects/ebook-generator/design/screens-actions.md` | the action checklist, F1.01 to F12.08, each with its screen (split out of `screens.md`) |
 | `projects/ebook-generator/specs/SPEC.md` | flows F1–F12, roles |
 | `projects/ebook-generator/specs/GLOSSARY.md` | exact meaning of terms |
 | `projects/ebook-generator/specs/features/` | the Part A feature files (01–08, 12) for the detail behind each action |
@@ -72,3 +73,4 @@ Direction 2, "Friendly workshop", is one of three different ideas for the app's 
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: now also waits for `p3-01-screen-inventory.m1-round-1-gaps`, so the list it draws from is complete.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).

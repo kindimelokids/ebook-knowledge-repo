@@ -32,7 +32,7 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 ## Acceptance criteria
 
 - [ ] AC1 — There is one self-contained HTML file per Part B screen of `design/screens.md`, each showing every state that screen lists, using only `tokens.md`; any new token is added there first.
-- [ ] AC2 — Every Part B user action in `design/screens.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
+- [ ] AC2 — Every Part B user action in `design/screens-actions.md` has a path, ticked in the direction's INDEX; with Part A, the direction now covers every action in the list.
 - [ ] AC3 — The admin screens cover what F11 and feature-11 require: prices above zero in rupees and dollars, packs, the plan, preset image styles, a user's billing country, free sign-up credits, every user, book, payment and cost, orders and fixes past 30 minutes, fixes and refunds, and the 27 disclaimer wordings with the translations to approve.
 - [ ] AC4 — `design/app/direction-{n}/INDEX.md` lists every file with its line count and states the direction is complete.
 
@@ -44,6 +44,7 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 | `factory/standards/definition-of-done.md` | §Per-card-kind gates: "Design — an app screen card" |
 | `factory/agents/reviewer-design.md` | the checklist this card is graded against |
 | `projects/ebook-generator/design/screens.md` | the screens, actions and states every direction must cover (from `p3-01`) |
+| `projects/ebook-generator/design/screens-actions.md` | the action checklist, F1.01 to F12.08, each with its screen (split out of `screens.md`) |
 | `projects/ebook-generator/specs/SPEC.md` | flows F1–F12, roles |
 | `projects/ebook-generator/specs/GLOSSARY.md` | exact meaning of terms |
 | `projects/ebook-generator/specs/features/` | the Part B feature files (09, 10, 11) for the detail behind each action |
@@ -70,3 +71,4 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).

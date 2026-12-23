@@ -63,7 +63,16 @@ Round 1 of `p3-01` found ten Medium and two Low gaps in the screen list (finding
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-design, 2026-12-23, pinned 74f91e0
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | screens-part-a.md:114; screens-actions.md:84 | F2.29's record (f02 AC29) is written in A10's "not applicable" Empty line; a delivered or refunded book has no screen showing what was ordered |
+  | 2 | Low | screens-part-a.md:205 | A18's post-swap "all images remade" notice is cited to f06 AC36, which asks for it only before a swap is confirmed |
+  | 3 | Low | board/todo/p3-02…p3-07 | the direction cards load only screens.md; the actions now live in screens-actions.md |
+  All 14 findings in scope checked against their criteria; 183 actions, 228 states (68 not applicable); no action lost; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -73,3 +82,4 @@ Round 1 of `p3-01` found ten Medium and two Low gaps in the screen list (finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Each fix checked against its cited criterion; actions, states and line counts re-counted. 183 actions, 228 states (68 not applicable); screens-actions.md split out of screens.md. Author's choices: F2.29 on A10; F9.13 reworded, not split; B17's empty line left as it is.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; finding 3 fixed on the direction cards; findings 1-2 filed as `.m2-order-record-and-swap-notice`.
