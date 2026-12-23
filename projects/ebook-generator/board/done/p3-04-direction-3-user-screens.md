@@ -35,7 +35,7 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 
 - [x] AC1 — `design/app/direction-3/tokens.md` names every colour, type size, spacing step, radius and elevation; the mockups use them as CSS custom properties, and no raw colour or length appears outside the token definitions.
 - [x] AC2 — There is one self-contained HTML file per Part A screen of `design/screens.md` in `design/app/direction-3/`, each showing every state that screen lists (a state switcher or stacked sections); no external font, script, image or CDN.
-- [ ] AC3 — (broken by round 2's finding 1: F7.25; see `p3-04-direction-3-user-screens.f1-reopen-check-report`) Every Part A user action in `design/screens-actions.md` has a path on some screen; the direction's INDEX ticks the list, action by action.
+- [x] AC3 — (restored by `p3-04-direction-3-user-screens.f1-reopen-check-report`, PASS 2026-12-23) Every Part A user action in `design/screens-actions.md` has a path on some screen; the direction's INDEX ticks the list, action by action.
 - [x] AC4 — The order screen and the library screen are also shown in Urdu (right to left, mirrored, numbers and English left to right) and the order screen in Hindi, with system fonts only.
 - [x] AC5 — `design/app/direction-3/INDEX.md` opens with a priority-sorted INDEX, states the direction's idea in two sentences, and lists every file with its line count (HTML files may exceed 300 lines; Markdown may not).
 

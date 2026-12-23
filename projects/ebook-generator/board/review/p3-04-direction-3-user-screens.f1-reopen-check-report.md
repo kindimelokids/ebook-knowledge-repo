@@ -77,7 +77,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending — **not** a reviewer who graded either round of `p3-04-direction-3-user-screens`
+- Round 1: PASS (0 Critical, 0 High, 1 Low), reviewer-design, 2026-12-23, pinned 1f9abcf
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | a17-check-with-ai.html #s-success | the "reopen later" pointer is a button whose label is an instruction, with no destination |
+  AC1-AC3 met: free "Open check report" on v3's row and panel, distinct from "Check with AI"; A17 #s-reopened; A18 notice links to the report; f1check.py fails on the old A12 and passes on the new. 133 Part A actions present. Not raised (pre-existing): INDEX says "all 132" but ticks 133.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -86,3 +93,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 3's ui-designer. A12 #s-success has a free "Open check report" on v3's row and in the v3 panel, distinct from "Check with AI" (F7.25); A17 adds #s-reopened ("no credits taken"); A18's check-done notice links to the report (the AC2 sweep's one other gap). Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-04/f1check.py (FAIL on the old A12, PASS now; re-run by the orchestrator).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; finding added to `p3-04-direction-3-user-screens.m1-round-1-mediums` as AC4.
