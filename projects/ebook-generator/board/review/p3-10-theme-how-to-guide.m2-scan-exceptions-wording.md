@@ -58,7 +58,13 @@ Round 2 of `p3-10-theme-how-to-guide.m1-round-1-mediums` found a Low: INDEX.md:6
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Low), reviewer-design, 2026-12-23, pinned f76ecff
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | INDEX.md:69; tokens.md:143 | the reason for unitless 0 says "no margin or padding" but the scan also leaves left:0, border-top:0 and border-radius:0 |
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -67,3 +73,4 @@ Round 2 of `p3-10-theme-how-to-guide.m1-round-1-mediums` found a Low: INDEX.md:6
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. INDEX.md:69 and tokens.md:143 name 100%, flex:1, 1fr and unitless 0 with reasons; no render change.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p3-10-theme-how-to-guide.m3-zero-reason`.
