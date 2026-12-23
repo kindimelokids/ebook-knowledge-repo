@@ -26,24 +26,24 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 |---|---|---|---|---|---|
 | [INDEX.md](INDEX.md) | 273 | this index | n/a | n/a | n/a |
 | [tokens.md](tokens.md) | 126 | the named values | n/a | n/a | n/a |
-| [a01-public-home.html](a01-public-home.html) | 239 | A01 Public home, refused-topics list | 3 | 3 | 7 |
-| [a02-sign-up.html](a02-sign-up.html) | 239 | A02 Sign up | 5 | 1 | 10 |
-| [a03-sign-in.html](a03-sign-in.html) | 239 | A03 Sign in | 5 | 1 | 8 |
-| [a04-links-and-password-reset.html](a04-links-and-password-reset.html) | 239 | A04 Links and password reset | 5 | 1 | 8 |
-| [a05-account-settings.html](a05-account-settings.html) | 239 | A05 Account settings | 2 | 4 | 9 |
-| [a06-delete-account.html](a06-delete-account.html) | 239 | A06 Delete account | 5 | 1 | 8 |
-| [a07-order-form.html](a07-order-form.html) | 239 | A07 Order form | 5 | 1 | 13 |
-| [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | 239 | A08 Order summary and price | 4 | 2 | 9 |
-| [a09-free-preview.html](a09-free-preview.html) | 239 | A09 Free preview | 3 | 3 | 8 |
-| [a10-order-progress.html](a10-order-progress.html) | 239 | A10 Order progress | 5 | 1 | 11 |
-| [a11-my-library.html](a11-my-library.html) | 239 | A11 My Library | 4 | 2 | 8 |
-| [a12-book-page.html](a12-book-page.html) | 239 | A12 Book page: versions, downloads | 5 | 1 | 10 |
-| [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | 239 | A13 Link or access refused | 2 | 4 | 7 |
-| [a14-editor.html](a14-editor.html) | 239 | A14 Editor | 6 | 0 | 9 |
-| [a15-image-swap.html](a15-image-swap.html) | 239 | A15 Image swap | 5 | 1 | 10 |
-| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | 239 | A16 Rewrite with AI | 6 | 0 | 9 |
-| [a17-check-with-ai.html](a17-check-with-ai.html) | 239 | A17 Check with AI and its report | 6 | 0 | 7 |
-| [a18-notices.html](a18-notices.html) | 239 | A18 Notices (in-app, email, SMS) | 6 | 0 | 9 |
+| [a01-public-home.html](a01-public-home.html) | 262 | A01 Public home, refused-topics list | 3 | 3 | 7 |
+| [a02-sign-up.html](a02-sign-up.html) | 262 | A02 Sign up | 5 | 1 | 10 |
+| [a03-sign-in.html](a03-sign-in.html) | 262 | A03 Sign in | 5 | 1 | 8 |
+| [a04-links-and-password-reset.html](a04-links-and-password-reset.html) | 262 | A04 Links and password reset | 5 | 1 | 8 |
+| [a05-account-settings.html](a05-account-settings.html) | 262 | A05 Account settings | 2 | 4 | 9 |
+| [a06-delete-account.html](a06-delete-account.html) | 262 | A06 Delete account | 5 | 1 | 8 |
+| [a07-order-form.html](a07-order-form.html) | 262 | A07 Order form | 5 | 1 | 13 |
+| [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | 262 | A08 Order summary and price | 4 | 2 | 9 |
+| [a09-free-preview.html](a09-free-preview.html) | 262 | A09 Free preview | 3 | 3 | 8 |
+| [a10-order-progress.html](a10-order-progress.html) | 262 | A10 Order progress | 5 | 1 | 11 |
+| [a11-my-library.html](a11-my-library.html) | 262 | A11 My Library | 4 | 2 | 8 |
+| [a12-book-page.html](a12-book-page.html) | 262 | A12 Book page: versions, downloads | 5 | 1 | 10 |
+| [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | 262 | A13 Link or access refused | 2 | 4 | 7 |
+| [a14-editor.html](a14-editor.html) | 262 | A14 Editor | 6 | 0 | 9 |
+| [a15-image-swap.html](a15-image-swap.html) | 262 | A15 Image swap | 5 | 1 | 10 |
+| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | 262 | A16 Rewrite with AI | 6 | 0 | 9 |
+| [a17-check-with-ai.html](a17-check-with-ai.html) | 262 | A17 Check with AI and its report | 6 | 0 | 7 |
+| [a18-notices.html](a18-notices.html) | 262 | A18 Notices (in-app, email, SMS) | 6 | 0 | 9 |
 | [b01-prices.html](b01-prices.html) | 258 | B01 Prices | 2 | 4 | 8 |
 | [b02-billing-country.html](b02-billing-country.html) | 258 | B02 Billing country | 3 | 3 | 7 |
 | [b03-credit-packs.html](b03-credit-packs.html) | 258 | B03 Credit packs | 5 | 1 | 8 |

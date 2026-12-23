@@ -31,9 +31,9 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
-- [ ] AC3 — Round 2's two findings are closed too: A12's record and disclaimer notice agree with f04 AC25; A11 Empty's balance matches the top bar.
-- [ ] AC2 — Tokens clean; INDEX line counts exact.
+- [x] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [x] AC3 — Round 2's two findings are closed too: A12's record and disclaimer notice agree with f04 AC25; A11 Empty's balance matches the top bar.
+- [x] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
 
@@ -49,7 +49,7 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 1 items fixed (A18 sample notice row named a confirmed book (reworded)).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -65,3 +65,4 @@ Round 1 of `p3-03-direction-2-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-03-direction-2-user-screens` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All eight findings fixed per the author: R1 6 A14 Urdu isolates; 7 A11 Urdu meta; 8 INDEX counts alone in Lines; 9 A07 headings; 10 A09 Nastaliq; 11 A18 failed-fix alternatives; R2 1 A12 disclaimer notice per f04 AC25 (and A18 catalogue made conditional); 2 A11 Empty balance. check2.py 184/184.
