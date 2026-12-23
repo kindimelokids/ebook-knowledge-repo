@@ -4,7 +4,7 @@ title: "Hindi and Urdu samples: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-12-indian-language-samples]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T20:45:13+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-12-indian-language-samples.m1-round-1-mediums — Hindi and Urdu samples: round-1 Medium and Low findings
@@ -66,3 +68,4 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Odd pages relabelled left-hand under R2L binding (geometry was right); the Urdu cover title moved to --m-cover, now 0.535 in from the top trim; round 2's figures recorded as measured (p7 0.038 in; ink ends 7.352-7.417 in); token table whole; leading per text kind. Extractable text from Chrome is wrong for Hindi and Urdu and cannot be fixed in HTML/CSS: recorded in INDEX.md as a known limit for Phase 4 to test (cause UNVERIFIED).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
