@@ -4,13 +4,13 @@ title: "Hindi and Urdu samples: the page-5 gap as measured"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-12-indian-language-samples.m2-actualtext-and-page-1]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T21:06:41+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -62,3 +62,4 @@ Round 1 of `p3-12-indian-language-samples.m2-actualtext-and-page-1` found a Medi
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples.m2-actualtext-and-page-1` round 1.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
