@@ -4,7 +4,7 @@ title: "Direction 2 (Friendly workshop): the Part B screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-03-direction-2-user-screens]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T20:42:36+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-06-direction-2-money-admin-screens — Direction 2 (Friendly workshop): the Part B screens
@@ -74,3 +76,4 @@ Direction 2, "Friendly workshop", gets its Part B screens of `design/screens.md`
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; check2.py finds all 184 actions; 161 drawn and 67 n/a states across 38 screens; admin AC3 clause by clause per the author. Author's choices: prices, packs (20/60/150), plan (40 credits, ₹399 / $4.99), bank times, product name, admin strip nav; Urdu drawn for B01, B07, B20; Hindi for B08.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
