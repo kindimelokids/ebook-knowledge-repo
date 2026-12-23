@@ -33,6 +33,7 @@ created: 2026-12-23
 
 - [ ] AC1 — Findings 3 and 4 of `p3-13-design-gate-packet`'s round-2 verdict are closed in compare.md, each checked against the file it names.
 - [ ] AC2 — Medium of `p3-13-design-gate-packet.f1-d1-hindi-typed` (quoted on its done card): the d3 Hindi cell gives A16 without a section id; it is #s-hindiinstr. Every entry in the row carries its section id.
+- [ ] AC3 — Findings 1-3 of `p3-13-design-gate-packet.f2-d1-followup-state` (quoted on its done card): the sequencing paragraph names every open sample-figure card of every direction; every open-items row gives its Medium/Low split; no card is called in progress that the board has elsewhere.
 
 ## Files to load
 

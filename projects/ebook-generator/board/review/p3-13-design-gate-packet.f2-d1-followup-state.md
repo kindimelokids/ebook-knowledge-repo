@@ -75,7 +75,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending — **not** a reviewer who graded either round of `p3-13-design-gate-packet`
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-design, 2026-12-24, pinned 3af32e3
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | compare.md:162 | sequencing paragraph names only p3-07.m3 as open sample-figure work; p3-05.m4 is too |
+  | 2 | Low | compare.md:158, :156 | p0f-53 row has no count (1 Medium, 4 Low); p3-13.m1 row gives no Medium/Low split |
+  | 3 | Low | compare.md:148 | calls this card in progress (expected) |
+  Defect gone; every card id compare.md names matches its column and counts; regression check works; diff scope clean; drift none.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -84,3 +93,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Class (AC2): every p3 card compare.md names was looked up in todo/in-progress/review/done on 2026-12-24 and matched, and each direction's open follow-ups listed with counts from the card; the B12 phone row's card status also corrected. Regression check (AC3): grep -c 'm4-sample-coverage' design/compare.md gives 0 on 8968656 and >0 now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings added to `p3-13-design-gate-packet.m2-round-2-mediums` as AC3.
