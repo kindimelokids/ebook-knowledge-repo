@@ -21,6 +21,7 @@ COLORS = {
     "art-kite-dark": "#B5322A", "art-kite-yellow": "#FFD45E", "art-kite-blue": "#4C8FD6", "art-water": "#6FB7E3",
     "art-water-light": "#A8D8F0", "art-eye": "#3A2A22", "art-string": "#7A6556", "art-flower-a": "#F4A3B5",
     "art-flower-b": "#FFFFFF", "art-white": "#FFFFFF", "art-paper-line": "#E4D6BC",
+    "art-sun-halo": "#D1E1C9", "art-sun-halo-eve": "#FACB8A", "art-hill-back": "#A3D79F", "art-hill-dark-back": "#82BE8C", "art-water-pale": "#97CEEC",
 }
 
 ROOT = """
@@ -43,7 +44,7 @@ ROOT = """
   --fs-body: 16pt; --fs-small: 12pt; --fs-folio: 14pt; --fs-qmark: 40pt; --fs-back-title: 30pt; --fs-back: 15pt;
   --lh-story: 1.42; --lh-body: 1.38; --lh-tight: 1.12;
   --track: 0.04em; --cover-art-h: 5.35in; --byline-top: 3.05in; --measure-copy: 4.4in; --vig-size: 2.6in; --wk-w: 0.9in; --wk-h: 1.8in; --toc-num-w: 0.5in; --barcode-w: 2in; --barcode-h: 1.2in; --barcode-inset: 0.25in;
-  --fw-bold: 700; --fw-regular: 400;
+  --fw-bold: 700; --fw-regular: 400; --fw-display: 400;
   /* colours */
 %COLORS%
 }
@@ -60,17 +61,17 @@ html, body { background: var(--c-paper); color: var(--c-ink); font-family: var(-
 .runhead { position: absolute; top: var(--m-edge); height: var(--band-h); line-height: var(--band-h); font: var(--fw-regular) var(--fs-small)/var(--band-h) var(--font-body); letter-spacing: var(--track); color: var(--c-ink); }
 .recto .runhead { right: var(--m-outer); text-align: right; }
 .verso .runhead { left: var(--m-outer); }
-.folio { position: absolute; bottom: var(--m-edge); height: var(--band-h); line-height: var(--band-h); font: var(--fw-bold) var(--fs-folio)/var(--band-h) var(--font-display); color: var(--c-ink); }
+.folio { position: absolute; bottom: var(--m-edge); height: var(--band-h); line-height: var(--band-h); font: var(--fw-display) var(--fs-folio)/var(--band-h) var(--font-display); color: var(--c-ink); }
 .recto .folio { right: var(--m-outer); }
 .verso .folio { left: var(--m-outer); }
 svg { display: block; width: 100%; height: 100%; }
 %FILLS%
 .qmark { font-family: var(--font-display); font-size: var(--fs-qmark); fill: var(--c-art-fox-dark); }
-.qmark.small { font-size: var(--fs-lead); }
+.qmark.small { font-size: var(--fs-lead); fill: var(--c-ink); }
 
 /* story page */
 .frame { position: relative; margin-top: var(--sp-2); height: var(--frame-h); border: var(--frame-border) solid var(--c-frame); border-radius: var(--frame-radius); overflow: hidden; background: var(--c-art-sky); }
-.tab { position: absolute; top: var(--zero); left: var(--sp-3); padding: var(--sp-1) var(--sp-3); background: var(--c-accent-soft); color: var(--c-ink); font: var(--fw-bold) var(--fs-tab)/var(--lh-tight) var(--font-display); border-radius: var(--zero) var(--zero) var(--tab-radius) var(--tab-radius); }
+.tab { position: absolute; top: var(--zero); left: var(--sp-3); padding: var(--sp-1) var(--sp-3); background: var(--c-accent-soft); color: var(--c-ink); font: var(--fw-display) var(--fs-tab)/var(--lh-tight) var(--font-display); border-radius: var(--zero) var(--zero) var(--tab-radius) var(--tab-radius); }
 .recto .tab { left: auto; right: var(--sp-3); }
 .story { margin-top: var(--sp-3); font: var(--fw-regular) var(--fs-story)/var(--lh-story) var(--font-story); color: var(--c-ink); }
 
@@ -78,21 +79,21 @@ svg { display: block; width: 100%; height: 100%; }
 .cover { background: var(--c-cover-bg); }
 .cover .bgx { position: absolute; background: var(--c-cover-bg); left: calc(var(--zero) - var(--bl)); right: calc(var(--zero) - var(--br)); top: calc(var(--zero) - var(--bt)); bottom: calc(var(--zero) - var(--bb)); }
 .cover .art { position: absolute; left: calc(var(--zero) - var(--bl)); right: calc(var(--zero) - var(--br)); bottom: calc(var(--zero) - var(--bb)); height: var(--cover-art-h); }
-.cover h1 { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); text-align: center; font: var(--fw-bold) var(--fs-cover-title)/var(--lh-tight) var(--font-display); color: var(--c-cover-title); }
-.cover .byline { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--byline-top); text-align: center; font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
+.cover h1 { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); text-align: center; font: var(--fw-display) var(--fs-cover-title)/var(--lh-tight) var(--font-display); color: var(--c-cover-title); }
+.cover .byline { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--byline-top); text-align: center; font: var(--fw-display) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
 .cover .byline span { display: inline-block; background: var(--c-paper); padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-m); }
 .page .cover { --bl: var(--zero); --br: var(--zero); --bt: var(--zero); --bb: var(--zero); }
 
 /* title, copyright, contents, blank */
 .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.title-page h1 { font: var(--fw-bold) var(--fs-title)/var(--lh-tight) var(--font-display); color: var(--c-cover-title); }
+.title-page h1 { font: var(--fw-display) var(--fs-title)/var(--lh-tight) var(--font-display); color: var(--c-cover-title); }
 .title-page .sub { margin-top: var(--sp-3); font: var(--fw-regular) var(--fs-lead)/var(--lh-body) var(--font-story); color: var(--c-ink); }
-.title-page .by { margin-top: var(--sp-5); font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
+.title-page .by { margin-top: var(--sp-5); font: var(--fw-display) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
 .title-page .vig { width: var(--vig-size); height: var(--vig-size); margin-bottom: var(--sp-4); }
 .copyright { display: flex; flex-direction: column; justify-content: flex-end; font: var(--fw-regular) var(--fs-small)/var(--lh-body) var(--font-body); color: var(--c-ink); }
 .copyright p { margin-top: var(--sp-2); max-width: var(--measure-copy); }
 .copyright .holder { font-weight: var(--fw-bold); }
-h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-tight) var(--font-display); color: var(--c-cover-title); }
+h2 { font: var(--fw-display) var(--fs-h2)/var(--lh-tight) var(--font-display); color: var(--c-cover-title); }
 .toc h2 { margin-top: var(--sp-5); margin-bottom: var(--sp-4); }
 .toc ol { list-style: none; }
 .toc li { display: flex; align-items: baseline; padding: var(--sp-2) var(--zero); font: var(--fw-regular) var(--fs-lead)/var(--lh-body) var(--font-story); color: var(--c-ink); }
@@ -105,9 +106,11 @@ h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-tight) var(--font-display); colo
 .extra h2 { margin-top: var(--zero); }
 .extra .lead { margin-top: var(--sp-2); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); color: var(--c-ink); }
 .sec { margin-top: var(--sp-3); }
-.sec h3 { font: var(--fw-bold) var(--fs-lead)/var(--lh-tight) var(--font-display); color: var(--c-ink); margin-bottom: var(--sp-2); }
+.sec.top { margin-top: var(--zero); }
+.sec.top .lead { margin-bottom: var(--sp-3); }
+.sec h3 { font: var(--fw-display) var(--fs-lead)/var(--lh-tight) var(--font-display); color: var(--c-ink); margin-bottom: var(--sp-2); }
 .tips li { list-style: none; display: flex; gap: var(--sp-3); margin-bottom: var(--sp-2); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); color: var(--c-ink); }
-.badge { flex: none; width: var(--sp-5); height: var(--sp-5); border-radius: 50%; background: var(--c-accent); color: var(--c-ink); display: flex; align-items: center; justify-content: center; font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); }
+.badge { flex: none; width: var(--sp-5); height: var(--sp-5); border-radius: 50%; background: var(--c-accent); color: var(--c-ink); display: flex; align-items: center; justify-content: center; font: var(--fw-display) var(--fs-lead)/1 var(--font-display); }
 .badge.sm { width: var(--sp-4); height: var(--sp-4); font-size: var(--fs-body); background: var(--c-accent-soft); }
 .worksheet { display: flex; gap: var(--sp-4); background: var(--c-card); border-radius: var(--radius-m); padding: var(--sp-3) var(--sp-4); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); color: var(--c-ink); }
 .worksheet .wk { width: var(--wk-w); height: var(--wk-h); flex: none; background: var(--c-paper); border-radius: var(--radius-s); }
@@ -118,21 +121,22 @@ h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-tight) var(--font-display); colo
 .q { display: flex; gap: var(--sp-3); margin-bottom: var(--sp-3); font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); color: var(--c-ink); }
 .q .opts { display: flex; gap: var(--sp-3); margin-top: var(--sp-1); flex-wrap: wrap; }
 .q .opt { display: inline-flex; align-items: center; gap: var(--sp-1); }
-.q .opt b { display: inline-flex; width: var(--sp-4); height: var(--sp-4); border: var(--rule-w) solid var(--c-ink); border-radius: 50%; align-items: center; justify-content: center; font: var(--fw-bold) var(--fs-small)/1 var(--font-display); flex: none; }
+.q .opt b { display: inline-flex; width: var(--sp-4); height: var(--sp-4); border: var(--rule-w) solid var(--c-ink); border-radius: 50%; align-items: center; justify-content: center; font: var(--fw-display) var(--fs-small)/1 var(--font-display); flex: none; }
 .q .text { font-weight: var(--fw-bold); }
+.q > div:last-child { flex: 1; }
 .lines { margin-top: var(--sp-2); }
 .lines i { display: block; height: var(--sp-4); border-bottom: var(--rule-w) solid var(--c-ink); }
 .key dl { margin-top: var(--sp-2); }
-.key dt { font: var(--fw-bold) var(--fs-body)/var(--lh-body) var(--font-display); color: var(--c-ink); margin-top: var(--sp-2); }
+.key dt { font: var(--fw-display) var(--fs-body)/var(--lh-body) var(--font-display); color: var(--c-ink); margin-top: var(--sp-2); }
 .key dd { font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body); color: var(--c-ink); }
-.key .keyh { font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
+.key .keyh { font: var(--fw-display) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
 .key .grp { margin-top: var(--sp-4); }
 
 /* back cover */
 .back .card { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); background: var(--c-card); border-radius: var(--frame-radius); padding: var(--sp-4) var(--sp-5); }
 .back h2 { font-size: var(--fs-back-title); text-align: center; margin-bottom: var(--sp-3); }
 .back p { font: var(--fw-regular) var(--fs-back)/var(--lh-body) var(--font-story); color: var(--c-ink); margin-bottom: var(--sp-2); }
-.back .author { position: absolute; left: var(--m-cover); bottom: var(--m-cover); font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); background: var(--c-paper); padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-m); }
+.back .author { position: absolute; left: var(--m-cover); bottom: var(--m-cover); font: var(--fw-display) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); background: var(--c-paper); padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-m); }
 
 /* wrap cover */
 .wrap { position: relative; width: var(--wrap-w); height: var(--wrap-h); overflow: hidden; background: var(--c-cover-bg); }
@@ -264,16 +268,16 @@ def extras_pages():
     for i, (t, o) in enumerate(mcq):
         opts = "".join(f'<span class="opt"><b>{"ABC"[k]}</b>{html.escape(x)}</span>' for k, x in enumerate(o))
         q += f'<div class="q"><span class="badge sm">{i+1}</span><div><div class="text">{html.escape(t)}</div><div class="opts">{opts}</div></div></div>'
-    P.append(page(22, "extra", f'<h2 >Pick the answer</h2><p class="lead">A grown-up reads each question and the three answers. Point to one.</p><div class="sec">{q}</div>', head="Let\u2019s talk and play"))
+    P.append(page(22, "extra", f'<div class="sec top"><h3>Pick the answer</h3><p class="lead">A grown-up reads each question and the three answers. Point to one.</p>{q}</div>', head=TITLE))
     qna = ["How did Pip\u2019s friends help him?", "How do you think Pip felt when the kite flew away?", "Who helps you when you feel stuck?"]
     qq = "".join(f'<div class="q"><span class="badge sm">{i+1}</span><div><div class="text">{t}</div><div class="lines"><i></i><i></i></div></div></div>' for i, t in enumerate(qna))
-    P.append(page(23, "extra", f'<h2 >Let\u2019s talk about it</h2><p class="lead">Talk about each question together. A grown-up can write down what the child says.</p><div class="sec">{qq}</div>', head="Let\u2019s talk and play"))
+    P.append(page(23, "extra", f'<div class="sec top"><h3>Let\u2019s talk about it</h3><p class="lead">Talk about each question together. A grown-up can write down what the child says.</p>{qq}</div>', head="Let\u2019s talk and play"))
     P.append(page(24, "extra key", f"""<h2>Answer key</h2>
 <div class="grp"><h3 class="keyh">Let\u2019s talk and play</h3>
 <dl><dt>Pick the answer</dt><dd>1. A &nbsp; 2. B &nbsp; 3. C &nbsp; 4. A &nbsp; 5. B</dd>
 <dt>1. How did Pip\u2019s friends help him?</dt><dd>Owl showed where the kite was. Turtle, Bunny and Pip stood one on top of the other, and Pip reached the kite.</dd>
 <dt>2. How do you think Pip felt when the kite flew away?</dt><dd>Sad and surprised. Later he felt happy, because his friends helped him.</dd>
-<dt>3. Who helps you when you feel stuck?</dt><dd>Any kind answer is right, for example a parent, a teacher, a brother, a sister or a friend.</dd></dl></div>""", head="Answer key"))
+<dt>3. Who helps you when you feel stuck?</dt><dd>Any kind answer is right, for example a parent, a teacher, a brother, a sister or a friend.</dd></dl></div>""", head=TITLE))
     return P
 
 

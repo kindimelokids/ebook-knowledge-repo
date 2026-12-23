@@ -39,8 +39,8 @@ The first page of a part carries a tab "Part n: Title" on the frame's top outer 
 right on a right-hand page). Images in this place carry no caption (D7).
 
 Fit rule: the text zone holds 3 lines of 24pt text (about 40 characters a line), so 1 to 3 short sentences of up to
-about 110 characters in all. The sample's longest page uses 2 lines. A fourth line would touch the page number, so text
-that long (D3: a user's own edit saved anyway) continues onto the next page, with the same type, picture left on its page.
+about 110 characters in all. The sample's longest page uses 2 lines. A fourth line (about 7.69 in from the top) still lies inside the text block, which ends at 7.7 in, so it does not touch the
+page number; text of more than four lines (D3: a user's own edit saved anyway) continues onto the next page, with the same type, picture left on its page.
 
 ## Front and back matter, extras
 
@@ -48,14 +48,14 @@ that long (D3: a user's own edit saved anyway) continues onto the next page, wit
   5.35 in to the page edge (bleeds off the wrap cover). The only coloured full-bleed pages are the covers.
 - Title and copyright pages: centred, white, no head or number. Copyright sits at the page foot.
 - Contents: number, title, dotted leader, page; the two extras sections after a gap.
-- Extras: `--fs-h2` heading, black sub-headings, round number badges (tips, questions), a cream card for the worksheet.
+- Extras: "Let's talk and play" is the one `--fs-h2` heading of the section (page 21). The four extras (tips, worksheet, MCQs, QnA) all start with the same black `--fs-lead` heading at one level (h3), on pages 21, 22 and 23. "Answer key" is its own `--fs-h2` section. round number badges (tips, questions), a cream card for the worksheet.
   Answer options are three lettered circles per MCQ. QnA gives two writing lines per question.
 - Back cover: cream card on sky; title, four paragraphs at `--fs-back`, author bottom left.
 
 ## Running heads, page numbers, margins
 
 - Running head, 12pt, in the outer top corner: the book title on left-hand pages; on right-hand pages the part title
-  ("Part 2: Where Did It Go?") in the story, "Let's talk and play" or "Answer key" in the back. Absent on pages 1 to 4 and 25.
+  ("Part 2: Where Did It Go?") in the story and "Let's talk and play" on pages 21 and 23. So pages 22 and 24 (left-hand) carry the book title too. Absent on pages 1 to 4 and 25.
 - Page number, 14pt bold, in the outer bottom corner, from page 5 to 24. The count includes the covers: the page number is the PDF page number.
 - Margins are mirrored: inner 0.8 in, outer 0.6 in, top and bottom 0.8 in. The top and bottom margins are the sum of three tokens: `--m-edge` 0.5 in + `--band-h` 0.2 in + `--band-gap` 0.1 in. The running head fills the top band (0.5 to 0.7 in from the top trim), the page number the bottom band (0.5 to 0.7 in from the bottom trim); the text block lies between 0.8 in and 7.7 in. A box in the text block cannot reach a band, so a long extras or contents page can only run into the next page, never under a number (measured: head and number ink at least 0.507 in and 0.521 in from the trim; the lowest content ink on pages 5 to 24 is at 7.68 in, the number starts at 7.82 in). feature-08 AC18 asks 0.5 in.
   Odd pages are right-hand pages.

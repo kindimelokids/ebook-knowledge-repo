@@ -4,7 +4,7 @@ dot eyes, pink cheeks. Colours only through classes that read the theme's colour
 PALETTE = ["sky", "sky-eve", "sky-night", "cloud", "sun", "moon", "star", "hill", "hill-dark", "trunk", "leaf", "leaf-light",
            "fox", "fox-dark", "cream", "bunny", "bunny-dark", "pink", "owl", "owl-light", "beak", "turtle", "shell",
            "shell-light", "kite", "kite-dark", "kite-yellow", "kite-blue", "water", "water-light", "eye", "string",
-           "flower-a", "flower-b", "white", "paper-line"]
+           "flower-a", "flower-b", "white", "paper-line", "sun-halo", "sun-halo-eve", "hill-back", "hill-dark-back", "water-pale"]
 
 
 def f(n):
@@ -37,7 +37,7 @@ def place(x, y, s=1.0, flip=False, rot=0, inner=""):
 
 # ---------------- scenery ----------------
 def sun(x, y, r=42):
-    return circ(x, y, r * 1.6, "sun", 'opacity="0.28"') + circ(x, y, r, "sun")
+    return circ(x, y, r * 1.6, "sun-halo") + circ(x, y, r, "sun")
 
 
 def moon(x, y):
@@ -60,13 +60,13 @@ def wind(x, y, s=1.0, n=3):
     g = ""
     for i in range(n):
         yy = i * 22
-        g += line(f"M0,{yy} C40,{yy-14} 80,{yy+14} 120,{yy} S{170+i*10},{yy-8} {190+i*10},{yy-2}", "white", 5, 'opacity="0.9"')
+        g += line(f"M0,{yy} C40,{yy-14} 80,{yy+14} 120,{yy} S{170+i*10},{yy-8} {190+i*10},{yy-2}", "white", 5)
     return place(x, y, s, inner=g)
 
 
 def hills(front=360, back=310, dark=False):
-    c1 = "hill-dark" if dark else "hill"
-    return (f'<path d="M-20,{back} C120,{back-70} 280,{back-40} 420,{back-10} S650,{back-60} 740,{back-20} L740,480 L-20,480 Z" {f(c1)} opacity="0.75"/>'
+    c1 = "hill-dark-back" if dark else "hill-back"
+    return (f'<path d="M-20,{back} C120,{back-70} 280,{back-40} 420,{back-10} S650,{back-60} 740,{back-20} L740,480 L-20,480 Z" {f(c1)}/>'
             f'<path d="M-20,{front} C150,{front-50} 330,{front-20} 470,{front-5} S660,{front-35} 740,{front-10} L740,480 L-20,480 Z" {f("hill-dark" if not dark else "hill")}/>')
 
 
@@ -105,7 +105,7 @@ def flowers(pts):
 
 
 def pond(x, y, rx=150, ry=44):
-    return (ell(x, y, rx, ry, "water") + ell(x - rx * .25, y - ry * .2, rx * .45, ry * .3, "water-light", 0, 'opacity="0.7"')
+    return (ell(x, y, rx, ry, "water") + ell(x - rx * .25, y - ry * .2, rx * .45, ry * .3, "water-pale")
             + ell(x + rx * .45, y + ry * .25, 22, 8, "leaf") + ell(x - rx * .6, y + ry * .35, 18, 7, "leaf"))
 
 
@@ -156,7 +156,7 @@ def fox(mood="happy", arms="down", tail=True):
     g += ell(8, -88, 25, 17, "cream")
     g += face(mood, 8, -108)
     g += ell(8, -96, 7, 5, "eye")
-    g += circ(-12, -92, 5, "pink", 'opacity="0.7"') + circ(28, -92, 5, "pink", 'opacity="0.7"')
+    g += circ(-12, -92, 5, "pink") + circ(28, -92, 5, "pink")
     return g
 
 
@@ -177,7 +177,7 @@ def bunny(mood="happy", arm="down"):
     g += circ(2, -86, 29, "bunny")
     g += face(mood, 2, -96, 24)
     g += ell(2, -84, 6, 4.5, "pink")
-    g += circ(-14, -82, 5, "pink", 'opacity="0.7"') + circ(18, -82, 5, "pink", 'opacity="0.7"')
+    g += circ(-14, -82, 5, "pink") + circ(18, -82, 5, "pink")
     return g
 
 
@@ -209,7 +209,7 @@ def turtle(mood="happy"):
     g += ell(84, -34, 22, 18, "turtle") + line("M72,-26 L74,-18", "turtle", 12)
     g += circ(90, -40, 4.2, "eye") + circ(91.6, -41.6, 1.4, "white")
     g += (line("M88,-28 Q94,-22 100,-28", "eye", 2.4) if mood != "sad" else line("M88,-24 Q94,-30 100,-24", "eye", 2.4))
-    g += circ(80, -30, 4, "pink", 'opacity="0.7"')
+    g += circ(80, -30, 4, "pink")
     return g
 
 
@@ -311,7 +311,7 @@ def scenes():
                   + place(300, 420, 1.0, inner=turtle("happy")) + place(430, 424, 1.1, inner=bunny("happy", "up"))
                   + place(560, 430, 1.3, inner=fox("happy", "up")) + butterfly(110, 330) + butterfly(640, 280, .9, 20))
     # 19: sunset, owl flies with the kite
-    S[19] = scene(circ(355, 335, 84, "sun", 'opacity="0.28"') + circ(355, 335, 62, "sun") + cloud(130, 110, 1, ) + cloud(580, 90, .9)
+    S[19] = scene(circ(355, 335, 84, "sun-halo-eve") + circ(355, 335, 62, "sun") + cloud(130, 110, 1, ) + cloud(580, 90, .9)
                   + hill_only(350, "hill-dark") + hill_only(410, "leaf") + kite(10, 0.6, True, 220, 110)
                   + place(450, 150, .85, inner=owl("happy", "open"))
                   + place(180, 425, 1.0, inner=turtle("happy")) + place(540, 428, 1.15, inner=bunny("happy", "down"))

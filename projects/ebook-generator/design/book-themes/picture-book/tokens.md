@@ -22,7 +22,7 @@ The art's SVG shapes use coordinates inside their own picture; their colours are
 
 The production font is Phase 4's choice: all three may carry a licence that does not allow embedding in a sold
 PDF or EPUB (UNVERIFIED), and the print files must embed every font (feature-08 AC18; `book-design` C6.4). The sample
-PDFs embed all fonts used (checked in the PDF's font list).
+PDFs embed all fonts used as real font programs (checked in the PDF's font list: 0 Type3 fonts in any of the four PDFs). Arial Rounded MT Bold is a single bold face, so it is set at `--fw-display` 400: asking Chrome for 700 makes it draw a synthetic bold, which it writes as a Type3 font (tested). Avenir Next and Chalkboard SE are set at their own weights.
 
 ## Type scale
 
@@ -41,9 +41,9 @@ PDFs embed all fonts used (checked in the PDF's font list).
 | `--fs-small` | 12pt | running head, copyright |
 | `--fs-qmark` | 40pt | "?" drawn inside a picture |
 
-Weights `--fw-regular` 400, `--fw-bold` 700; `--lh-tight` 1.12; `--track` 0.04em (running head). Story text is 24pt, inside
+Weights `--fw-regular` 400, `--fw-bold` 700, `--fw-display` 400 (the display face is already bold); `--lh-tight` 1.12; `--track` 0.04em (running head). Story text is 24pt, inside
 the 14 to 24 pt a children's guide gives for reading (`book-design` C4.5). Every interior text of 24pt or below is
-`--c-ink` (100% black), as feature-08 AC18 asks; only headings of 30pt and over take a colour (checked in the rendered print interior: every text of 24pt or below computes to rgb(0, 0, 0)).
+`--c-ink` (100% black), as feature-08 AC18 asks; only headings of 30pt and over take a colour; the "?" marks inside the picture on page 9 (SVG text) are black when small (20pt) and colour (`--c-art-fox-dark`) only at 40pt (checked in the rendered print interior: every text of 24pt or below computes to rgb(0, 0, 0)).
 
 ## Colours
 
@@ -66,7 +66,7 @@ Art palette (placeholder illustrations only): `--c-art-` plus sky #BFE6F2, sky-e
 #7CC070, fox #F08A3C, fox-dark #C9622A, cream #FFF1D6, bunny #C9BCE0, bunny-dark #A898C9, pink #F4A3B5, owl #9A6B4B,
 owl-light #D9B38C, beak #F2A93B, turtle #7CC59B, shell #3F9468, shell-light #8AD1A8, kite #E5483B, kite-dark #B5322A,
 kite-yellow #FFD45E, kite-blue #4C8FD6, water #6FB7E3, water-light #A8D8F0, eye #3A2A22, string #7A6556, flower-a #F4A3B5,
-flower-b #FFFFFF, white #FFFFFF, paper-line #E4D6BC. Colours are RGB here; the wrap cover must be CMYK (feature-08 AC19), so
+flower-b #FFFFFF, white #FFFFFF, paper-line #E4D6BC; flat stand-ins for what was transparent: sun-halo #D1E1C9 (sun at 28% over sky), sun-halo-eve #FACB8A (over sky-eve), hill-back #A3D79F and hill-dark-back #82BE8C (hills at 75% over sky), water-pale #97CEEC (water-light at 70% over water). Colours are RGB here; the wrap cover must be CMYK (feature-08 AC19), so
 Phase 4 converts them (UNVERIFIED how well these bright values survive it).
 
 ## Page, margins, spacing
@@ -102,8 +102,7 @@ The picture fills the frame (aspect 710:460, cropped if the file differs). A pic
 `--radius-s` 0.12in, `--radius-m` 0.2in, `--rule-w` 0.02in, `--dot-w` 0.03in; wrap cover: `--spine-w` 0.0587in,
 `--wrap-w` 17.32in (0.125 + 8.5 + 0.0587 + 8.5 + 0.125 = 17.3087 in, rounded up to Chrome's 1/75 in page step), `--wrap-h` 8.75in; `--cover-art-h` 5.35in, `--byline-top` 3.05in, `--measure-copy` 4.4in, `--vig-size`
 2.6in, `--wk-w` 0.9in, `--wk-h` 1.8in, `--toc-num-w` 0.5in, `--barcode-w` 2in, `--barcode-h` 1.2in, `--barcode-inset` 0.25in.
-Elevation: none (flat, print-safe; no shadows or transparency in text areas; the soft sun halo in the art uses 28%
-opacity and must be flattened for print, `book-design` C6.4).
+Elevation: none (flat, print-safe; no shadows and no transparency anywhere: no `opacity` attribute in the four HTML files, and every graphics state in the four PDFs is opacity 1, so nothing needs flattening for print, `book-design` C6.4; the sun halo, back hills and pond highlight are solid colours mixed in advance, the cheeks and wind lines solid pink and white).
 
 ## Sources
 
