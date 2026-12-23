@@ -4,7 +4,7 @@ title: "Direction 1: money and admin sample figures agree, and the last small sl
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 repo: knowledge-repo
@@ -82,3 +82,4 @@ The follow-up card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums` pa
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All ten findings fixed per the author, from one story per figure: fix windows (Kitchen Garden Basics, Tax Basics for Freelancers, the phone book paid 19 Dec), balances move on returns, 12 books (11 users' + admin test book) counted alike on B11, B14, B17, INDEX; A10 counter one rule; B05 strong; Hindi SMS. acts.py 184/184; lint 0.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the seven findings filed as `p3-05-direction-1-money-admin-screens.m3-sample-sheet`.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
