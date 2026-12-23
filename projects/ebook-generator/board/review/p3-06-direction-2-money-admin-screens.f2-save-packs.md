@@ -76,7 +76,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending — **not** a reviewer who graded either round of `p3-06-direction-2-money-admin-screens`
+- Round 1: FAIL (0 Critical, 1 High, 2 Medium), reviewer-design, 2026-12-23, pinned 6dbe462
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | b12 #s-recov (also b13 #s-recov) | AC2 not met: the refused price form (10 editable fields, 2 in error, "Not saved") has no control to save again; B13 #s-recov's free-credit fields have no Save. The refused-fix-save loop of f11 AC7 and AC12 can't be finished |
+  | 2 | Medium | b12 #s-packsaved | banner says Standard is 70 credits for ₹549/$7.49; the table under it still shows 60/499/6.99 |
+  | 3 | Medium | b12 #s-newpack | refuses ₹2.5 as "not a whole amount", a rule f11 does not state (prices need only be > 0) |
+  AC1 and AC3 pass; nothing else broke (184 actions, tokens, INDEX exact).
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
