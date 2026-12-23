@@ -85,6 +85,16 @@ Before any direction is drawn, one list says which screens the app has, which us
   | 13 | Low | screens-part-a.md:197 | "too few credits" cited to f09 AC23 (a paused plan) |
   | 14 | Low | design/INDEX.md:44 | who ticks actions whose flow is in one part and screen in the other is unclear |
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | F11.21 "List every book of every user, search it, and open one (B15)" on B14 (SPEC F11 step 2; f11 AC4, Data out); B14's empty and success states show the book list |
+| 2 (High) | F8.13 "Admin: see each version and format whose remade file was not ready at 30 minutes" on B18 (f08 AC23); B18's empty and in-progress states carry the file list |
+
+Counts are now 177 actions; screens.md is 300 lines and screens-part-b.md 220. Findings 3 to 14 are card
+`p3-01-screen-inventory.m1-round-1-gaps`, which the three Part A direction cards now wait for.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -104,3 +114,4 @@ Before any direction is drawn, one list says which screens the app has, which us
   - `tokens.md` joins INDEX when a direction card writes it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). inventory written; round 1 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; fixed findings 1 and 2; filed `.m1-round-1-gaps` for findings 3 to 14.

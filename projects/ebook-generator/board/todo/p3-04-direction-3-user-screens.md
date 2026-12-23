@@ -6,7 +6,7 @@ agent: ui-designer
 reviewer: reviewer-design
 status: todo
 modules: [projects/ebook-generator/design/app/direction-3]
-depends_on: [p3-01-screen-inventory]
+depends_on: [p3-01-screen-inventory, p3-01-screen-inventory.m1-round-1-gaps]
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -71,3 +71,4 @@ Direction 3, "Pro dashboard", is one of three different ideas for the app's look
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: now also waits for `p3-01-screen-inventory.m1-round-1-gaps`, so the list it draws from is complete.

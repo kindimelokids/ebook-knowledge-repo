@@ -219,6 +219,7 @@ Ids run F`flow`.`n`. A row marked (absence) is a control the spec says must not 
 | F8.10 | No way to delete one version (absence) | f08 AC25 | A12 |
 | F8.11 | Open the terms saying the user owns the book | f08 AC21 | A11 |
 | F8.12 | Expired link: download again; visitor: sign in | f08 AC10–AC12 | A13 |
+| F8.13 | Admin: see each version and format whose remade file was not ready at 30 minutes | f08 AC23 | B18 |
 | F12.01 | Public pages open in the browser's language, else English | f12 AC1 | A01 |
 | F12.02 | Pick one of nine book languages, apart from the app language | f12 AC11, AC13 | A07 |
 | F12.03 | Choose Urdu: every screen mirrored right to left | f12 AC8 | A05 |
@@ -289,6 +290,7 @@ Ids run F`flow`.`n`. A row marked (absence) is a control the spec says must not 
 | F11.18 | See the findings list | f11 AC18 | B19 |
 | F11.19 | Edit the 27 disclaimer wordings; approve or edit translations | f11 AC28–AC31; f12 AC25, AC26 | B20 |
 | F11.20 | Order, rewrite or check on the admin's own account with no payment | f11 AC19 | A08 |
+| F11.21 | List every book of every user, search it, and open one (B15) | SPEC F11 step 2; f11 AC4, Data out | B14 |
 
 ## Not screens
 

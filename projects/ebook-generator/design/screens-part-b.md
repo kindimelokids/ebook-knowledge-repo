@@ -146,13 +146,15 @@ Carries: F11.06, F11.07. Free sign-up credits, preset image styles (add, retire,
 - Urdu / phone-only: Urdu mirrors it; phone-only: not applicable: admin only.
 
 ## B14 Admin users
-Carries: F11.08–F11.10. Every account, search, one account's detail, billing country, a credit grant.
-- Empty: no accounts: "none" (f11 States table); a search with no match says so.
+Carries: F11.08–F11.10, F11.21. Every account, search, one account's detail, billing country, a credit grant; and
+every book of every user (SPEC F11 step 2: the admin "sees every user, book, payment"), searchable, each opening B15.
+- Empty: no accounts, or no books: "none" (f11 States table); a search with no match says so.
 - Loading: the list being fetched.
 - In progress: not applicable: a grant is applied at once.
 - Recoverable error: a grant of zero, negative or non-whole refused with the reason (AC21); no password shown anywhere (AC13).
 - Fatal error: not applicable: no failure ends the screen.
-- Success: each account with email or phone, creation date, app language, balance, plan and status, book count; a grant raises the balance at once, never expires, noted to the user (AC13, AC20); nothing lowers a balance (AC27); a deleted account is gone (f01 AC30).
+- Success: each account with email or phone, creation date, app language, balance, plan and status, book count; the book list shows each book's owner, title, type, tier, language and status, and opening one leads to
+  B15 (F11.21); a grant raises the balance at once, never expires, noted to the user (AC13, AC20); nothing lowers a balance (AC27); a deleted account is gone (f01 AC30).
 - Urdu / phone-only: Urdu mirrors it; a phone-only account shows its phone number where others show an email; search is by either (AC13).
 
 ## B15 Admin book
@@ -186,10 +188,12 @@ Carries: F11.16. A book's costs, one per item and total, beside what the user pa
 - Urdu / phone-only: Urdu mirrors it; phone-only: unchanged.
 
 ## B18 Admin overdue list
-Carries: F11.17. Orders and fixes 30 minutes or more old and not yet ended.
-- Empty: "nothing overdue" (f11 AC17, States table).
+Carries: F11.17, F8.13. Orders and fixes 30 minutes or more old and not yet ended; and each version and format
+whose remade file was still not ready 30 minutes after the request (f08 AC23).
+- Empty: "nothing overdue" (f11 AC17, States table); no file waiting: that list says so.
 - Loading: the list being fetched on open or reload.
-- In progress: each entry with user, book, start, time elapsed, current attempt number (AC17).
+- In progress: each entry with user, book, start, time elapsed, current attempt number (AC17); each file entry with
+  user, book, version and format (f08 AC23).
 - Recoverable error: not applicable: read-only.
 - Fatal error: not applicable: read-only.
 - Success: an entry leaves the list once it is delivered, fixed or refunded; a delivered order never appears (AC17); a failed admin-triggered fix after all windows is shown as failed (f10 AC30).
