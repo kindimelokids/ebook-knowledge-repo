@@ -4,13 +4,13 @@ title: "Screen list: a failed order's record on A10; A15's retired-model notice 
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/screens-actions.md, projects/ebook-generator/design/screens-part-a.md, projects/ebook-generator/design/INDEX.md]
 depends_on: [p3-01-screen-inventory.m2-order-record-and-swap-notice]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T16:30:04+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -64,3 +64,4 @@ The review of `p3-01-screen-inventory.m2-order-record-and-swap-notice` passed wi
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-01-screen-inventory.m2-order-record-and-swap-notice` round 1.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
