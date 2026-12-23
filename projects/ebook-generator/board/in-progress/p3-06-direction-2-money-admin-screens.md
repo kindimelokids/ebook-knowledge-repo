@@ -85,6 +85,15 @@ Direction 2, "Friendly workshop", gets its Part B screens of `design/screens.md`
   | 11 | Low | b14 | Hindi and Tamil titles in Latin script (f12 AC7) |
   184 actions present; tokens clean; digits 0-9; line counts exact; a different idea from directions 1 and 3.
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | B09 #s-fatal: a failed whole-book fix returns the book's price only, as paid (credits or money), and no rewrite's credits (f10 AC23, O8; f11 AC33); the panel agrees with its alternative A and B notices |
+| 2 (High) | B15: a "Paid actions on this book" table lists the chapter 2 rewrite (8 credits) and the Check with AI (5 credits, matching B17), each with its own return control, active in #s-success and disabled with the AC34 reason in #s-progress; new outcome #s-o5 "Return check credits"; the recoverable refusal names "rewrite or check" (F11.12). check2.py 184/184; tokens clean |
+
+Medium and Low findings: card `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -95,3 +104,4 @@ Direction 2, "Friendly workshop", gets its Part B screens of `design/screens.md`
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; check2.py finds all 184 actions; 161 drawn and 67 n/a states across 38 screens; admin AC3 clause by clause per the author. Author's choices: prices, packs (20/60/150), plan (40 credits, ₹399 / $4.99), bank times, product name, admin strip nav; Urdu drawn for B01, B07, B20; Hindi for B08.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`.

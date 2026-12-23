@@ -58,7 +58,7 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 | [b12-admin-prices-packs-and-plan.html](b12-admin-prices-packs-and-plan.html) | 257 | B12 Admin prices, packs and plan | 4 | 2 | 8 |
 | [b13-admin-settings.html](b13-admin-settings.html) | 257 | B13 Admin settings: free credits, image styles | 4 | 2 | 7 |
 | [b14-admin-users-and-books.html](b14-admin-users-and-books.html) | 257 | B14 Admin users and books | 4 | 2 | 8 |
-| [b15-admin-book.html](b15-admin-book.html) | 257 | B15 Admin book | 5 | 1 | 11 |
+| [b15-admin-book.html](b15-admin-book.html) | 257 | B15 Admin book | 5 | 1 | 12 |
 | [b16-admin-payments-and-credits.html](b16-admin-payments-and-credits.html) | 257 | B16 Admin payments and credits | 4 | 2 | 7 |
 | [b17-admin-costs.html](b17-admin-costs.html) | 257 | B17 Admin costs | 4 | 2 | 7 |
 | [b18-admin-overdue-list.html](b18-admin-overdue-list.html) | 257 | B18 Admin overdue list | 4 | 2 | 7 |
