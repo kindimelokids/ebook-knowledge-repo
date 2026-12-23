@@ -32,6 +32,7 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 ## Acceptance criteria
 
 - [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [ ] AC3 — Round 2's four findings are closed too (quoted on the done card, Round 2): the p7 clearance recorded as measured (0.038 in), the text-ink end recorded as measured, the token table whole, and style-spec.md:102 saying which leading applies to what.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -62,3 +63,4 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples` round 1 (its Medium and Low findings).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.

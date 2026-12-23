@@ -85,7 +85,17 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-12-indian-language-samples.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 3 Low), reviewer-design, 2026-12-23, pinned 5aa1205
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | tokens.md:57; INDEX.md:62 | recorded p7 clearance "about 0.07 in" is 0.038 in measured at 600/1200 dpi |
+  | 2 | Low | style-spec.md:77 | "text ink ends at 7.338" does not match 7.352-7.418 in measured |
+  | 3 | Low | tokens.md:65-67 | a paragraph inside the token table orphans the --m-folio and --m-head rows |
+  | 4 | Low | style-spec.md:102 | 2.1 and 2.85 given without saying which applies to what |
+  Both round-1 Highs fixed: no stroke touches the next line on Urdu p5-8 or the copyright and back-cover text; both book PDFs read Direction=R2L, PageLayout=TwoPageRight. No new Critical/High: ink >= 0.5 in from every edge; story in its box, clear of the page number.
+  ```
 
 ## Handoff log
 
@@ -96,3 +106,4 @@ Medium and Low findings: card `p3-12-indian-language-samples.m1-round-1-mediums`
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-12-indian-language-samples.m1-round-1-mediums`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `.m1-round-1-mediums` as AC3.
