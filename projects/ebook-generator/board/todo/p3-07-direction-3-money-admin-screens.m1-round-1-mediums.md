@@ -33,6 +33,7 @@ Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low finding
 
 - [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
 - [ ] AC3 — Round 2's two findings are closed too: direction-3/INDEX.md gives every HTML file's real line count; B20 In progress shows one wording open for editing at a time, with a saved one closed.
+- [ ] AC4 — `p3-04-direction-3-user-screens.m1-round-1-mediums`'s Medium and the three ungraded problems its reviewer noted are closed (quoted on its done card): A07 Urdu and Hindi uploads counter matches the uploads drawn (f06 AC9); A07 #s-empty uploads panel reads 0 / 5; A14 #s-recoverable "Save anyway" disabled while the page count blocks saving; A12 #s-progress disables the actions the running job blocks.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -64,3 +65,4 @@ Round 1 of `p3-07-direction-3-money-admin-screens` raised Medium and Low finding
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-07-direction-3-money-admin-screens` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: Part A leftovers from `p3-04...m1` added as AC4 (same direction, same designer).

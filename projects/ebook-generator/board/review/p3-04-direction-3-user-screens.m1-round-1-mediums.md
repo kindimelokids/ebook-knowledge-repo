@@ -60,7 +60,15 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium), reviewer-design, 2026-12-23, pinned edc7c48
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | a07-order-form.html #s-urdu, #s-hindi | round-1 finding 4 still open there: one accepted upload drawn, the "This order" panel reads 0 / 5 (f06 AC9) |
+  Ungraded old problems noted by the reviewer (no finding names them): A07 #s-empty bare "0" in the uploads panel; A14 #s-recoverable "Save anyway" enabled while the page count blocks saving; A12 #s-progress banner names a running job while Edit, Rewrite, Check and Request a fix stay enabled.
+  All other in-scope findings closed on the render; 184/184; tokens clean; line counts equal wc -l.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -71,3 +79,4 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All round-1, round-2 and .f1 findings fixed per the author; HTML line counts now real; verify.py 184/184, 0 raw values; f1check.py PASS. Viewed A07 recoverable, A10 loading and fatal, A09 success; the rest checked by script.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: PASS; the Medium and the noted problems added to `p3-07-direction-3-money-admin-screens.m1-round-1-mediums` as AC4.
