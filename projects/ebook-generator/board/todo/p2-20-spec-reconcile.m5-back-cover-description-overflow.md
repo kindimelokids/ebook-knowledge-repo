@@ -61,3 +61,4 @@ X4 (owner 2026-12-23) makes the back cover's description editable (feature-07 AC
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-20-spec-reconcile` round 1 (finding 9, Medium).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner answered (AskUserQuestion), recorded in HANDOFF §Decisions made since KICKOFF.

@@ -69,3 +69,4 @@ yet, so nothing is wrong today. Settle it before Phase 6.
 ## Handoff log
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed while working p0f-19.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner answered (AskUserQuestion), recorded in HANDOFF §Decisions made since KICKOFF.

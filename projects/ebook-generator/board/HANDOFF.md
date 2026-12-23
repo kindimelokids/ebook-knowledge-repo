@@ -28,8 +28,8 @@ are written and reviewed (`p2-01` to `p2-19`, with their fix cards). `p2-15` car
 (134 the owner's, 43 delegated) into `specs/ANSWERS-F01-F06.md` and `ANSWERS-F07-F12.md`, and wrote
 [specs/SIGN-OFF.md](../specs/SIGN-OFF.md). On 2026-12-23 the owner kept all 43 delegated answers and took the
 recommended option on all 11 conflicts (X1–X11); `p2-20` recorded that, made the edits in SPEC.md and the feature
-files, and moved the glossary to `specs/GLOSSARY.md` (round 2 PASS). Still undecided by the owner, and needed before
-Phase 4 picks a payment provider: the business type (it decides how foreign payments work).
+files, and moved the glossary to `specs/GLOSSARY.md` (round 2 PASS). On 2026-12-23 the owner chose the business type (individual), the launch order (core first) and five other
+questions: see §Decisions made since KICKOFF.
 
 The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of
 a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
@@ -106,6 +106,13 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-22 | **`p2-19` is the last spec card before the feature files.** Medium and Low findings of its own review that concern one flow go onto that flow's feature card as a criterion, not onto another spec card | Spec review findings were getting smaller each round; the feature cards ask the owner anyway | `p2-19` |
 | 2026-12-22 | **`AGENTS.md` is the router** in both repos; each `CLAUDE.md` is the one line `@AGENTS.md`. A tool other than Claude Code reads `factory/INDEX.md` §Working in any tool | Codex reads `AGENTS.md` itself; Claude Code documents the import; nothing to keep in step by hand. `factory/scripts/tests/any-tool.sh` checks it | `p0f-47`, `board/any-tool-dry-run-report.md` |
 | 2026-12-22 | **Codex claims only with `.git` writable**, so with its sandbox off (`-s danger-full-access`): the owner's choice per session, not a default | Its `workspace-write` sandbox keeps `.git` read-only; `claim.sh` exits 1. Seen with codex-cli 0.179.0 | README §First time setup |
+| 2026-12-23 | **Business type: individual (sole proprietor).** Phase 4 picks the payment provider for it: Indian payments in full; foreign payments as research allows an individual (Razorpay with PayPal; Stripe serves individuals domestically only). GST goes to an accountant | The owner's answer to `AskUserQuestion` ("Individual / sole prop") | this row; `research/INDEX.md` R5, Q31 |
+| 2026-12-23 | **Launch order: core first.** Build and launch order, pay and download the PDF in English and Hindi first; then the remaining features, to the same standard. The signed-off scope is unchanged; only its order | The owner's answer ("Core first (Recommended)") | this row; Phase 5 plans slices in this order |
+| 2026-12-23 | **Build at the current usage limit** (2-3 parallel sessions in Phase 6, no extra plan or API billing) | The owner's answer ("Keep current limit") | this row |
+| 2026-12-23 | **A split code card's branch never merges with its known defect.** It waits; the fix card branches from it, and both merge together once the fix passes. Main never holds a known Critical/High | The owner's answer ("No, keep main clean (Recommended)"); closes Q1 | `p0f-26` (to state it in `definition-of-done.md` and `review-loop.md` before Phase 6) |
+| 2026-12-23 | **The editable back-cover description has a hard character cap with a live counter**, sized to fit the cover at the theme's type size | The owner's answer ("Character limit (Recommended)") | `p2-20….m5` (to state in feature-07 and feature-05) |
+| 2026-12-23 | **Native readers: Hindi before the core launch; Urdu before Urdu ships** | The owner's answer ("Hindi now, Urdu later") | this row |
+| 2026-12-23 | **Speed-ups, owner-approved:** (a) Phase 4 starts alongside the Phase 3 gate, since architecture does not depend on the visual direction; (b) Medium/Low findings still each become a card, but gather as criteria on one todo follow-up card per module and run near the end of a phase, not chained after every card; in Phase 3 only the picked direction's run; (c) the model fits the job: strong for code, reviews, money and security; a cheaper one for mechanical steps (regeneration, counting, cleanup) | The owner: "Yes, do that" to the proposed levers 2, 4 and 5 | this row |
 
 ## Open risks / blocked
 
@@ -114,7 +121,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | B1 | ~~Session id changed on every command, so a claim holder could not release its own card~~ — **fixed** 2026-12-19: each checkout keeps one identity, and `FACTORY_SESSION` is optional | — | `p0h-01` |
 | B2 | ~~Research gate deadlocked Phase 1's first card~~ — **fixed and independently verified** 2026-12-19 | — | closed under `p0h-02` |
 | B3 | ~~The done gate demanded a PASS that split and accepted closures never have~~ — **fixed** 2026-12-19 | — | `p0f-19` |
-| Q1 | **Open question.** May a code card that closes by splitting merge its branch with the known defect in it? | Phase 6 | the owner; carded: `p0f-26` |
+| Q1 | ~~May a code card that closes by splitting merge its branch with the known defect in it?~~ **Answered 2026-12-23: no** (see Decisions); `p0f-26` writes it into the standards | Phase 6 | `p0f-26` |
 | R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
 
 Graded in [research/INDEX.md](../research/INDEX.md#kickoff-9-risks-after-phase-1) (`p1-08`): R1 serverless
