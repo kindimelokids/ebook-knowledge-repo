@@ -4,7 +4,7 @@ title: "Show the themes in Hindi and Urdu"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-08-theme-course-workbook, p3-11-theme-picture-book]
 repo: knowledge-repo
@@ -107,3 +107,4 @@ Medium and Low findings: card `p3-12-indian-language-samples.m1-round-1-mediums`
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-12-indian-language-samples.m1-round-1-mediums`.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `.m1-round-1-mediums` as AC3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
