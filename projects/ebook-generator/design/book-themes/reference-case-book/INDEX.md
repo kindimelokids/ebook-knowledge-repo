@@ -11,13 +11,13 @@
 
 | Path | Kind | Lines | Read it when |
 |---|---|---|---|
-| [style-spec.md](style-spec.md) | style spec | 131 | you build the theme: page order, templates, the case page, print files |
-| [tokens.md](tokens.md) | tokens | 152 | you need a colour, font, size, margin or frame value |
-| [INDEX.md](INDEX.md) | this index | 72 | you review the card |
+| [style-spec.md](style-spec.md) | style spec | 135 | you build the theme: page order, templates, the case page, print files |
+| [tokens.md](tokens.md) | tokens | 173 | you need a colour, font, size, margin or frame value |
+| [INDEX.md](INDEX.md) | this index | 75 | you review the card |
 | [sample-a4.html](sample-a4.html) / [sample-a4.pdf](sample-a4.pdf) | source HTML, screen PDF | n/a | you open the 24-page sample |
 | [print-interior.html](print-interior.html) / [print-interior.pdf](print-interior.pdf) | source HTML, print interior PDF | n/a | you check feature-08 AC15 |
 | [wrap-cover.html](wrap-cover.html) / [wrap-cover.pdf](wrap-cover.pdf) | source HTML, wrap cover PDF | n/a | you check the spine and wrap |
-| [evidence/](evidence/) | folder: 4 contact sheets of the screen PDF, 1 of the interior, 1 view of the wrap cover (PNG) | n/a | you want every page at a glance |
+| [evidence/](evidence/) | folder: 4 contact sheets of the screen PDF, 1 of the interior, 1 close-up of three interior pages, 1 view of the wrap cover (PNG) | n/a | you want every page at a glance |
 | [source/](source/) | folder: `build.py` (writes the three HTML files from the token table), `data.py` (the sample text) | n/a | you rebuild or change the sample |
 
 ## Rendered evidence
@@ -39,6 +39,9 @@ What was checked on every page, not only the first:
 - Margins: text keeps the same left and right edge on every page; nothing touches the edge; no text clipped; no blank page in the screen PDF.
 - Page numbers: 6 to 23, matching the contents page; none on the pages A1 names.
 - Colour: navy structure, orange doses, red complications only; the same on all 11 case pages.
+- Print interior, measured on page images of all 24 pages: closest ink to the top edge 0.616 in, bottom 0.644 in, left and right 0.787 in
+  (feature-08 AC18 asks 0.5 in on every side); page 24 is blank. A DOM check of the interior HTML found 705 text nodes, all computed colour
+  `rgb(0, 0, 0)`, none non-black at any size. Dose and complication roles are kept by underline and heavy-ruled boxes (tokens.md Print rule).
 - Script check: no hex colour and no length outside `:root` and `@page` in the three HTML files; no external file or font.
 
 Mockup and render agree: the PDFs are the render of the HTML; the HTML is the only source.

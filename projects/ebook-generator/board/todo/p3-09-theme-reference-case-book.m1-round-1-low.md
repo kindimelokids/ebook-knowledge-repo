@@ -1,0 +1,64 @@
+---
+id: p3-09-theme-reference-case-book.m1-round-1-low
+title: "Case-book theme: round-1 Low finding"
+phase: 3
+agent: ui-designer
+reviewer: reviewer-design
+status: todo
+modules: [projects/ebook-generator/design/book-themes/reference-case-book]
+depends_on: [p3-09-theme-reference-case-book]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p3-09-theme-reference-case-book.m1-round-1-low — Case-book theme: round-1 Low finding
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The round-1 review of `p3-09-theme-reference-case-book` raised Medium and Low findings that are not fixed inside the review loop: a 0.3 pt white hairline at the bottom of both covers in the screen PDF. They are quoted verbatim on `board/done/p3-09-theme-reference-case-book.md`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Each Medium and Low finding of the card's reviews is closed in the theme's files, re-rendered where it shows in a PDF, and checked on the rendered page.
+- [ ] AC2 — The theme's INDEX, style spec and tokens agree with the committed PDFs; line counts exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/ui-designer.md` | role |
+| `board/done/p3-09-theme-reference-case-book.md` | the findings, verbatim |
+| `projects/ebook-generator/design/book-themes/reference-case-book/` | the theme |
+
+## Out of scope
+
+- Changing the theme's look beyond what the findings name.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-design`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-09-theme-reference-case-book` round 1 (its Medium and Low findings).

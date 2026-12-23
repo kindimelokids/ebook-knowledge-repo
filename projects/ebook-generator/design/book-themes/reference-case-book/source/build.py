@@ -30,7 +30,7 @@ T = {
  "frame-cover-w": "6.67in", "frame-cover-h": "6.0in",
  "frame-case-h": "2.0in", "band-h": "0.72in", "label-w": "1.4in",
  # print
- "measure": "5.4in", "case-rows": "1.15fr .8fr 1fr 1.3fr 1.1fr .7fr 1fr", "bleed": "0.125in", "spine-per-page": "0.002347in", "barcode-w": "2in", "barcode-h": "1.2in",
+ "measure": "5.4in", "case-rows": "1.15fr .8fr 1fr 1.3fr 1.1fr .7fr 1fr", "p-black": "#000000", "p-rh-top": "0.6in", "p-pn-bottom": "0.6in", "bleed": "0.125in", "spine-per-page": "0.002347in", "barcode-w": "2in", "barcode-h": "1.2in",
 }
 PAGE_W, PAGE_H = 8.27, 11.69
 BLEED = 0.125
@@ -330,12 +330,32 @@ def build_pages(interior=False):
         pages.append(("cover cover-back", cover_back(), ""))
     return pages, total
 
-def doc(title, css_extra, body, page_css):
+def doc(title, css_extra, body, page_css, tail=""):
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title>'
-            f'<style>\n{root_css(css_extra)}{page_css}{CSS}</style></head><body>{body}</body></html>\n')
+            f'<style>\n{root_css(css_extra)}{page_css}{CSS}{tail}</style></head><body>{body}</body></html>\n')
 
 def write(name, s):
     with open(os.path.join(OUT, name), "w") as f: f.write(s)
+
+
+PRINT_ROOT = """  --rh-top:var(--p-rh-top);
+  --pn-bottom:var(--p-pn-bottom);
+  --c-ink:var(--p-black);
+  --c-muted:var(--p-black);
+  --c-navy:var(--p-black);
+  --c-navy-2:var(--p-black);
+  --c-dose:var(--p-black);
+  --c-alert:var(--p-black);
+"""
+# print: all text pure black; roles kept by non-colour cues (bold + underline for doses; box, heavy rule for complications; tinted bars)
+PRINT_CSS = """
+.band.first{background:var(--c-tint);color:var(--p-black);border-top:var(--rule-3) solid var(--p-black)}
+.band.first .small{color:var(--p-black)}
+table.ws th{background:var(--c-tint);color:var(--p-black);border-top:var(--rule-3) solid var(--p-black);border-bottom:var(--rule-2) solid var(--p-black)}
+.dose{text-decoration:underline}
+.part.cx{border-top-color:var(--p-black);border-left:var(--rule-3) solid var(--p-black)}
+.ak .mc span b{text-decoration:underline}
+"""
 
 def main():
     pw, ph = T["page-w"], T["page-h"]
@@ -343,7 +363,7 @@ def main():
     for interior, name in ((False, "sample-a4.html"), (True, "print-interior.html")):
         pages, total = build_pages(interior)
         body = "".join(f'<section class="page {cls}">{inner}</section>' for cls, inner, _ in pages)
-        write(name, doc(TITLE + (" (print interior)" if interior else " (screen)"), "", body, pc))
+        write(name, doc(TITLE + (" (print interior)" if interior else " (screen)"), PRINT_ROOT if interior else "", body, pc, PRINT_CSS if interior else ""))
         print(name, len(pages), "pages")
     n = total  # interior pages = screen pages
     spine = n * SPINE_PER_PAGE

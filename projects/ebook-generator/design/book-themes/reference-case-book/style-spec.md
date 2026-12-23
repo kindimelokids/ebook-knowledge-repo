@@ -80,13 +80,14 @@ What can go wrong) in the same seven rows (AC13); only the words change.
 
 ## Running heads, page numbers, margins
 
-- Running head on every page from page 6 to page 23: book title at the left, chapter title (or "Answer key") at the right, a hairline
-  below, `--rh-top` from the top edge, `--t-small`, `--c-muted`. None on the cover, title, copyright, disclaimer and contents pages, nor
+- Running head on every page from page 6 to page 23 (0.42 in from the top edge on screen, 0.6 in in the print interior): book title at the left, chapter title (or "Answer key") at the right, a hairline
+  below, `--t-small`, `--c-muted`. None on the cover, title, copyright, disclaimer and contents pages, nor
   on the back cover (A1, `book-design` C5.3; the disclaimer page is treated as front matter, the spec is silent).
-- Page number centred at `--pn-bottom` from the foot on the same pages. The printed number is the page's place in the file.
+- Page number centred at `--pn-bottom` (screen 0.38 in, print interior `--p-pn-bottom` 0.6 in) from the foot on the same pages. The printed number is the page's place in the file.
 - Margins: `--m-top` 0.85 in, `--m-bottom` 0.8 in, `--m-side` 0.8 in on both sides. The sample is single-sided (the print interior is the
   screen PDF page for page, AC25), so the side margins are equal. The inner margin clears KDP's 0.375 in minimum for 24 to 150 pages
-  (`book-design` C6.2).
+  (`book-design` C6.2). The spec's own rule is stricter: feature-08 AC18 wants at least 0.5 in on every side of the print interior,
+  so the print interior moves the running head and page number in (0.6 in) and all ink measures 0.616 in or more from every edge.
 - Type: titles and headings in `--f-display`; everything else in `--f-body` at `--t-body`, leading `--lh-body`.
 
 ## Disclaimer page
@@ -112,6 +113,9 @@ What can go wrong) in the same seven rows (AC13); only the words change.
 
 ## Rules the renderer must keep
 
+- Print colour (feature-08 AC18): in the print interior every text is 100% black (`#000000`); dose and complication roles are marked by
+  underline and a heavy-ruled box instead of orange and red; dark bars with white text become tint bars with black text and a heavy black
+  rule. See [tokens.md](tokens.md) Print rule. The screen PDF keeps its colours.
 - Fonts, colours and spacing are the same on every page of a type (feature-05 AC9; feature-04 AC14). Only text and images vary.
 - A required image place is always filled: cover image, each case photo (AC21). A case book has no section or step image places, so the
   sample has no captions and no page needs one (AC23, D7).

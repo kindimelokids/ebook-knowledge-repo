@@ -3,9 +3,10 @@
 ## INDEX
 1. [Token tables](#token-tables) — every colour, font, size, space, margin and frame the sample uses; read to build the theme
 2. [How the sample uses them](#how-the-sample-uses-them) — the rule that no value sits outside this file
-3. [Fonts and licensing](#fonts-and-licensing) — system fonts now, the production choice is Phase 4's
-4. [Values that are not tokens](#values-that-are-not-tokens) — the few structural numbers, named
-5. [Sources and UNVERIFIED values](#sources-and-unverified-values)
+3. [Print rule](#print-rule-interior-only) — pure black text and the 0.5 in edge rule in the print interior
+4. [Fonts and licensing](#fonts-and-licensing) — system fonts now, the production choice is Phase 4's
+5. [Values that are not tokens](#values-that-are-not-tokens) — the few structural numbers, named
+6. [Sources and UNVERIFIED values](#sources-and-unverified-values)
 
 Style spec: [style-spec.md](style-spec.md) · Theme index: [INDEX.md](INDEX.md)
 
@@ -105,6 +106,9 @@ The names below are the CSS custom properties in the `:root` block of each sampl
 
 | Token | Value | Used for |
 |---|---|---|
+| `--p-black` | `#000000` | Print interior only: the colour of every text. 100% black (feature-08 AC18; `book-design` C6.5) |
+| `--p-rh-top` | `0.6in` | Print interior only: running head distance from the top edge, to keep all ink 0.5 in from the trim |
+| `--p-pn-bottom` | `0.6in` | Print interior only: page number distance from the bottom edge |
 | `--bleed` | `0.125in` | Wrap cover bleed on all four sides (feature-08 AC19) |
 | `--spine-per-page` | `0.002347in` | Spine width per interior page. UNVERIFIED: a printer's real rule is taken in Phase 4 (feature-08 Q14) |
 | `--barcode-w` | `2in` | Barcode area kept clear on the back cover, width. UNVERIFIED size |
@@ -118,7 +122,24 @@ The names below are the CSS custom properties in the `:root` block of each sampl
   `page-h + 2 x bleed` high.
 - Spine width is `calc(page count x --spine-per-page)`. At 24 pages it is 0.0563 in.
 - Colour is used by role: navy carries structure, orange carries doses, red carries complications (`book-design` C9.4 names the same three
-  roles in the one case book seen). No other colour is used.
+  roles in the one case book seen). No other colour is used on screen; in print everything is black (see Print rule).
+
+## Print rule (interior only)
+
+Source: feature-08 AC18 (all text of 24 pt or below in 100% black; margins at least 0.5 in on every side; IngramSpark's 0.5 in is a
+recommended minimum applied there as a rule, `book-design` C6.5).
+
+- In `print-interior.html` the colour tokens used for text (`--c-ink`, `--c-muted`, `--c-navy`, `--c-navy-2`, `--c-dose`, `--c-alert`) are
+  all set to `--p-black`. Every text in the interior is `#000000`, whatever its size; the screen PDF keeps its colours.
+- A navy bar with white text cannot be pure-black text, so in print the chapter bar, the answer-key bar and the worksheet header are the tint
+  ground with black text and a heavy black top rule (`--rule-3`).
+- The roles that colour carried survive by cue, not colour. Doses: bold and underlined. Complications: the red-tint box becomes a
+  tint box with a heavy black left rule and a black top rule, under the black "Complications" heading. MCQ answer letters in the key:
+  bold and underlined. Chapter bars keep their weight through the black rule and larger serif type.
+- Running head and page number move to `--p-rh-top` and `--p-pn-bottom` (0.6 in). With the text margins (`--m-side` 0.8 in, `--m-top`
+  0.85 in, `--m-bottom` 0.8 in), all ink is at least 0.5 in from every trim edge. Measured in the rendered interior: closest ink
+  0.616 in to the top, 0.644 in to the bottom, 0.787 in left and right.
+- No art reaches the page edge in the interior, so no bleed is needed there (AC18); the covers are on the wrap cover.
 
 ## Fonts and licensing
 
@@ -144,7 +165,7 @@ The names below are the CSS custom properties in the `:root` block of each sampl
 |---|---|
 | A4 (8.27 x 11.69 in) for this type | feature-05 D5, AC24; `book-design` C4.2 |
 | No page numbers on cover, title, copyright, contents | feature-05 A1, AC7; `book-design` C5.3 |
-| Inner margin at least 0.375 in for 24 to 150 pages; this theme uses 0.8 in | `book-design` C6.2 |
+| Inner margin at least 0.375 in for 24 to 150 pages; this theme uses 0.8 in. All ink at least 0.5 in from every edge in the interior | `book-design` C6.2; feature-08 AC18 (0.5 in on every side, IngramSpark's recommendation applied as a rule: C6.5) |
 | Minimum text size 7 pt in KDP files; the smallest text here is `--t-small` at 8 pt | `book-design` C6.4 |
 | Navy main colour, orange doses, red complications | `book-design` C9.4 |
 | Spine text only from 80 pages: none at 24 | feature-08 D1, AC19; `book-design` C6.4 |

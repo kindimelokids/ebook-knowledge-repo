@@ -76,6 +76,15 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
   | 2 | High | tokens.md:79-80; print-interior.html:41-42, :69-70 | running head 0.42 in and page number 0.38 in from the trim, inside AC18's 0.5 in margin on pages 6-23 |
   | 3 | Low | sample-a4.pdf p1, p24 | a 0.3 pt white hairline at the bottom of both covers (page box 841.92 pt, page 841.68 pt) |
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | print token `--p-black` (#000000): every text colour in print-interior.html maps to it; dark bars become tint bars with black text and a heavy black top rule; doses bold and underlined; complications keep the tint box with heavy black left and top rules; "Print rule (interior only)" written in tokens.md and style-spec.md; DOM check: 705 text nodes, all rgb(0,0,0) |
+| 2 (High) | print tokens `--p-rh-top` and `--p-pn-bottom` place the running head and page number 0.6 in from the trim; closest ink over all 24 pages 0.616 / 0.644 / 0.787 / 0.787 in (top, bottom, left, right); margins justified against feature-08 AC18's 0.5 in |
+
+Medium and Low findings: card `p3-09-theme-reference-case-book.m1-round-1-low`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -85,3 +94,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Everyday Medicine": 24-page A4 screen PDF and interior, 11 cases in 3 chapters, disclaimer page 4 (sample wording, marked), wrap cover with no spine text, evidence PNGs. Author's choices, not the owner's: sample size, page numbers as file positions, a tint band on later case pages, fonts. Not drawn: the overflow continuation page (feature-05 D3, AC30), written as a rule only. UNVERIFIED: the spine rate and barcode area.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). output written; round 1 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1-2
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the authoring agent fixed the High findings; Medium and Low filed as `p3-09-theme-reference-case-book.m1-round-1-low`.
