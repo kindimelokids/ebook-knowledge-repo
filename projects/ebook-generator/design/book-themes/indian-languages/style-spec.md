@@ -61,24 +61,24 @@ a designer's aid, not a book page). The spine is the full book's 25 pages (0.058
 | Part tab | top outer corner of the frame | same corner, so left on page 5 |
 | Contents rows | number, title, dots, page | page number at the left end, title at the right: number and title swap sides |
 | Pictures | as drawn | flipped left to right |
-| Page order | left to right | pages run right to left; a spread has the earlier page on the right (contact sheets show it) |
+| Page order | left to right | pages run right to left; a spread has the earlier page on the right (contact sheets show it). In the screen and print-interior PDFs the catalog says so: `/ViewerPreferences /Direction /R2L` and `/PageLayout /TwoPageRight`, added by `set_r2l.py` |
 | Wrap cover | back, spine, front | front, spine, back |
 | Back cover | author lower left; barcode lower right | author lower left; barcode lower right (not mirrored, see decisions) |
 
 ## The page number and the text block
 
 Fix for the known picture-book issue (number at 0.5 in over a text block ending at 0.6 in). In the Urdu sample the
-text block ends at 1 in from the bottom trim and the page number sits in its own zone below it. Measured in the
+text block ends at 0.92 in from the bottom trim and the page number sits in its own zone below it. Measured in the
 rendered DOM (pages 5 to 8, in inches from the top of a page 8.5 in high) and in the rendered print interior:
 
 | Measure | Value |
 |---|---|
 | Picture frame bottom | 5.600 |
-| Story box bottom (2 lines, fixed height) | 7.400; text ink ends at 7.283; no overflow |
+| Story box bottom (2 lines, fixed height) | 7.580; text ink ends at 7.338; no overflow |
 | Page number box | 7.756 to 7.950 |
-| Gap, story box to page number | 0.356 in; the number is also at the outer corner, the text on the other side |
+| Gap, story box to page number | 0.176 in (7.580 to 7.756); the number is also at the outer corner, the text on the other side |
 | Ink to bottom trim, pages 5 to 8 | 0.567 in |
-| Ink to top trim (running head), pages 5 to 8 | 0.593 to 0.607 in |
+| Ink to top trim (running head), pages 5 to 8 | 0.587 to 0.593 in |
 | Ink to side trims | 0.600 in outer, 0.800 in inner |
 
 Ink was measured on a 150 dpi render of the print-interior PDF, non-white pixels per page (pages 1 to 4: 0.553 in or
@@ -99,7 +99,7 @@ right-to-left lines (feature-12 AC17):
 
 - Hindi digits and Urdu digits are 0 to 9, as AC9 says; the Hindi quiz options are क ख ग घ rather than A B C D.
 - Hindi captions upright, not italic. Hindi body in Devanagari Sangam MN, headings in Kohinoor Devanagari.
-- Urdu line height 2.1, story limited to 2 lines, new text limit at 1 in: Nastaliq needs the room; the English
+- Urdu line height 2.1, story limited to 2 lines, text limit 0.9 in, leading 2.85: Nastaliq needs the room; the English
   theme's 3-line rule does not carry over (a book generator must fit Urdu to 2 lines per page).
 - Pictures flipped in the Urdu book, so the fox runs the way the book is read. Placeholder art only; real pictures
   come from the image pipeline and may not flip well (a picture with writing or a handed object).

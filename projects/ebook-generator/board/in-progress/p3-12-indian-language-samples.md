@@ -76,6 +76,15 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
   | 5 | Medium | Hindi and Urdu screen PDFs | broken extractable text (ToUnicode) |
   | 6 | Low | INDEX.md:51 | stale "pending the commit" note |
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | Nastaliq leading raised until no stroke touches the next line, checked at 600 dpi on pages 5-8: `--lh-nq-story` 2.85 (2.1, 2.4 and 2.75 still clashed on p7), `--lh-nq-small` 2.8 (the copyright page had the same fault), `--lh-nq-back` 2.3; story still 2 lines, ink ends 7.338 in, 0.176 in clear of the page-number box; ink 0.567 in from the bottom trim; docs corrected to say 2.1 had been wrongly recorded as clean |
+| 2 (High) | `urdu-picture-book/set_r2l.py` (standard library) appends an incremental update setting /ViewerPreferences /Direction /R2L and /PageLayout /TwoPageRight on the screen and print-interior PDFs; checked by walking the xref chain, by CoreGraphics reading Direction=R2L, and by the orchestrator reading the catalog back |
+
+Medium and Low findings: card `p3-12-indian-language-samples.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -85,3 +94,4 @@ Books come in nine languages, and Urdu reads right to left (F12, feature-12). Th
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Noto Nastaliq Urdu (installed) embedded in all four Urdu PDFs; Hindi in Devanagari Sangam MN and Kohinoor Devanagari; 29 pages looked at. Author's choices: excerpts keep the full books' page numbers; Hindi and Urdu text is the author's translation, not yet read by a native reader; new Urdu tokens (line height 2.1, 2-line story, text limit 1 in, page number 0.55 in); barcode lower right on the right-bound back cover is UNVERIFIED.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing the High findings
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-12-indian-language-samples.m1-round-1-mediums`.

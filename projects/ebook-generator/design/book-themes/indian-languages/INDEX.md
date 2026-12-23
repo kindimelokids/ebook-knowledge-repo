@@ -20,7 +20,7 @@ The Hindi and Urdu text is the designer's own and has not had a native reader (P
 |---|---|---|
 | [INDEX.md](INDEX.md) | 95 | you want the files and what was checked |
 | [style-spec.md](style-spec.md) | 110 | you want the page maps, the Urdu mirroring rules, the measured clearances, the decisions |
-| [tokens.md](tokens.md) | 90 | you want the tokens, the fonts and what changed against the themes |
+| [tokens.md](tokens.md) | 93 | you want the tokens, the fonts and what changed against the themes |
 
 | PDF | Pages | Size | What it shows |
 |---|---|---|---|
@@ -31,7 +31,7 @@ The Hindi and Urdu text is the designer's own and has not had a native reader (P
 | [urdu-picture-book/sample-wrap-cover-guides.pdf](urdu-picture-book/sample-wrap-cover-guides.pdf) | 1 | 17.32 x 8.75 in | the same with trim, spine and barcode guides |
 
 Page counts were read from the PDFs (`/Type /Page` objects): 9, 9, 9, 1, 1. Beside them in each folder: the HTML each
-PDF was made from, `build.py` (writes the HTML; run `python3 build.py` there), the theme CSS or art copied from the
+PDF was made from, `build.py` (writes the HTML; run `python3 build.py` there; for Urdu, then render with Chrome and run `python3 set_r2l.py sample-screen.pdf sample-print-interior.pdf`), the theme CSS or art copied from the
 source themes, and contact sheets (`contact-sheet-*.png`, every page of a PDF side by side; the Urdu sheets run right to left).
 
 ## Fonts: what is installed, what is not claimed
@@ -59,13 +59,13 @@ cover 1, wrap cover with guides 1 (29 pages), most also at full size; the contac
 |---|---|
 | Missing glyphs | none: no empty box, question mark or blank in place of a letter, on any page of any file |
 | Shaping, Hindi | conjuncts (क्ष, त्र, भ्य, व्य, ठ्य), matras above and below, nukta forms (क़, ज़, फ़) and chandrabindu (ँ) drawn and placed; no clipped marks at the theme's leading |
-| Joining, Urdu | letters joined in Nastaliq's diagonal flow, dots and marks in place, the hamza form (ئ) and the Urdu question mark (؟) drawn; text not broken into separate letters |
+| Joining, Urdu | letters joined in Nastaliq's diagonal flow, dots and marks in place, the hamza form (ئ) and the Urdu question mark (؟) drawn. Line collisions: every story page (5 to 8), the copyright and the back cover were looked at in 300 to 600 dpi crops; no stroke of one line touches the next (page 7: kaf of کھینچنے clears پہاڑی by about 0.07 in; copyright: ظ clears تقسیم) |
 | Direction, Urdu | lines start at the right; part tab, head and page number at the outer corner of each side; page numbers at the outer bottom corner (left on odd pages, right on even); contents numbers and titles swapped |
-| Page order, Urdu | cover 1 is a right-hand page; contact sheets show 1 at the far right, later pages leftward |
+| Page order, Urdu | cover 1 is a right-hand page; contact sheets show 1 at the far right, later pages leftward. Catalog of both book PDFs carries `/Direction /R2L` and `/PageLayout /TwoPageRight`: read back with macOS CoreGraphics (`PageLayout=TwoPageRight Direction=R2L`, 9 pages each) and by walking the xref chain by hand (new xref at the end, `/Prev` to Chrome's, new catalog object with both keys); the wrap PDFs are single pages and carry neither |
 | Wrap cover | front cover (title, byline, fox with kite) on the left, spine orange strip at 8.625 in, back cover card on the right; barcode area lower right, 0.25 in from the trim |
 | Numbers, English | digits and "(read aloud)" keep left-to-right order inside right-to-left lines; page numbers 5 to 8 and contents numbers left to right |
 | Black text | all text of 24 pt or less computes to `rgb(0, 0, 0)` in the four Urdu files (script, 0 exceptions) |
-| Clearances (Urdu print interior) | ink at least 0.567 in from the bottom trim and 0.593 in from the top on pages 5 to 8; page number 0.356 in below the story block; table in [style-spec.md](style-spec.md) |
+| Clearances (Urdu print interior) | ink at least 0.567 in from the bottom trim and 0.587 in from the top on pages 5 to 8; page number 0.176 in below the story box (box bottom 7.58 in, number top 7.756 in); table in [style-spec.md](style-spec.md) |
 | Consistency across pages | Urdu: frame, tab, story start and page number at the same place on pages 5 to 8 (mirrored by side); Hindi: running head, folio, columns and spacing as the English course on pages 5 to 9 |
 | Self-contained | no script, link, external font or image in any HTML (grep: 0 hits); fonts are installed system faces embedded by Chrome |
 | Tokens | no raw colour or length outside `:root` in the five HTML files (script check, 0 hits) |
@@ -74,7 +74,7 @@ cover 1, wrap cover with guides 1 (29 pages), most also at full size; the contac
 
 - Urdu body text at first fell to Arial's Arabic letters (not Nastaliq): Arial removed from `--font-body`.
 - Running head of left-hand pages measured 0.493 in from the top trim (Nastaliq ink rises above its box): moved to 0.6 in.
-- A tall Nastaliq stroke touched the picture frame's bottom edge: more space below the frame (0.4 in).
+- Nastaliq strokes collided between lines (page 7 kaf into the line above; copyright ظ into تقسیم): story leading raised to 2.85, copyright to 2.8, back cover to 2.3, with the story box ending at 7.58 in. The earlier 2.1 had been recorded as clean; it was not.
 - A single word alone on the story's second line on three pages: `text-wrap: balance`.
 - Back cover paragraphs ran together: paragraph gap restored to the theme's step.
 
@@ -92,4 +92,4 @@ cover 1, wrap cover with guides 1 (29 pages), most also at full size; the contac
 | Folder | What |
 |---|---|
 | [hindi-course-workbook/](hindi-course-workbook/) | Hindi sample: PDF, HTML, `build.py`, theme CSS copy, art copy, contact sheet |
-| [urdu-picture-book/](urdu-picture-book/) | Urdu sample: four PDFs and HTML, `build.py`, art copy, two contact sheets |
+| [urdu-picture-book/](urdu-picture-book/) | Urdu sample: four PDFs and HTML, `build.py`, `set_r2l.py` (adds right-to-left catalog keys), art copy, two contact sheets |

@@ -21,8 +21,8 @@
   --fw-bold: 700; --fw-regular: 400;
   /* script tokens for Urdu (new; the theme has none): Nastaliq stacks its letters in tall diagonals, so a line needs
      more height than Latin, and the text block ends higher so the page number has a zone of its own. */
-  --lh-nq-story: 2.1; --lh-nq-head: 2.1; --lh-nq-body: 2.1; --lh-nq-small: 2.2;
-  --m-bottom-text: 1in; --m-folio: 0.55in; --m-head: 0.6in; --story-lines: 2;
+  --lh-nq-story: 2.85; --lh-nq-head: 2.1; --lh-nq-body: 2.1; --lh-nq-back: 2.3; --lh-nq-small: 2.8;
+  --m-bottom-text: 0.9in; --m-folio: 0.55in; --m-head: 0.6in; --story-lines: 2;
   /* colours (theme tokens, unchanged) */
   --c-paper: #FFFFFF;
   --c-ink: #000000;
@@ -81,7 +81,7 @@ html, body { background: var(--c-paper); color: var(--c-ink); font-family: var(-
 /* mirrored: the binding is on the right, so a right-hand page (odd) has its inner margin on the right */
 .recto { padding: var(--m-top) var(--m-inner) var(--m-bottom-text) var(--m-outer); }
 .verso { padding: var(--m-top) var(--m-outer) var(--m-bottom-text) var(--m-inner); }
-.runhead { position: absolute; top: var(--m-head); font: var(--fw-regular) var(--fs-small)/var(--lh-nq-small) var(--font-body); color: var(--c-ink); }
+.runhead { position: absolute; top: var(--m-head); font: var(--fw-regular) var(--fs-small)/var(--lh-nq-body) var(--font-body); color: var(--c-ink); }
 .recto .runhead { left: var(--m-outer); text-align: left; }
 .verso .runhead { right: var(--m-outer); text-align: right; }
 .folio { position: absolute; bottom: var(--m-folio); font: var(--fw-bold) var(--fs-folio)/1 var(--font-display); color: var(--c-ink); direction: ltr; }
@@ -130,7 +130,7 @@ svg { display: block; width: 100%; height: 100%; }
 .frame { position: relative; margin-top: var(--sp-4); height: var(--frame-h); border: var(--frame-border) solid var(--c-frame); border-radius: var(--frame-radius); overflow: hidden; background: var(--c-art-sky); }
 .tab { position: absolute; top: var(--zero); right: var(--sp-3); padding: var(--zero) var(--sp-3); background: var(--c-accent-soft); color: var(--c-ink); font: var(--fw-bold) var(--fs-tab)/var(--lh-nq-head) var(--font-display); border-radius: var(--zero) var(--zero) var(--tab-radius) var(--tab-radius); }
 .recto .tab { right: auto; left: var(--sp-3); }
-.story { margin-top: var(--sp-4); text-wrap: balance; height: calc(var(--story-lines) * var(--fs-story) * var(--lh-nq-story)); font: var(--fw-regular) var(--fs-story)/var(--lh-nq-story) var(--font-story); color: var(--c-ink); }
+.story { margin-top: var(--sp-1); text-wrap: balance; height: calc(var(--story-lines) * var(--fs-story) * var(--lh-nq-story)); font: var(--fw-regular) var(--fs-story)/var(--lh-nq-story) var(--font-story); color: var(--c-ink); }
 
 /* covers */
 .cover { background: var(--c-cover-bg); }
@@ -162,7 +162,7 @@ h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-nq-head) var(--font-display); co
 /* back cover. The author stays at the lower left: the barcode area is the printer's and keeps the lower right. */
 .back .card { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); background: var(--c-card); border-radius: var(--frame-radius); padding: var(--sp-4) var(--sp-5); }
 .back h2 { font-size: var(--fs-back-title); text-align: center; margin-bottom: var(--sp-2); }
-.back p { font: var(--fw-regular) var(--fs-back)/var(--lh-nq-body) var(--font-story); color: var(--c-ink); margin-bottom: var(--sp-2); }
+.back p { font: var(--fw-regular) var(--fs-back)/var(--lh-nq-back) var(--font-story); color: var(--c-ink); margin-bottom: var(--sp-2); }
 .back .author { position: absolute; left: var(--m-cover); bottom: var(--m-cover); font: var(--fw-bold) var(--fs-lead)/var(--lh-nq-head) var(--font-display); color: var(--c-ink); background: var(--c-paper); padding: var(--zero) var(--sp-3); border-radius: var(--radius-m); }
 
 /* wrap cover, left to right: front, spine, back (binding on the right) */

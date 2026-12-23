@@ -54,12 +54,15 @@ New tokens the theme does not have (script-specific; a card on the picture-book 
 
 | Token | Value | Use |
 |---|---|---|
-| `--lh-nq-story` | 2.1 | story line height: Nastaliq letters rise and fall in diagonals, so 1.42 clips them |
+| `--lh-nq-story` | 2.85 | story line height: Nastaliq letters rise and fall in diagonals; at 1.42 they clip, at 2.1 and again at 2.4 and 2.75 the kaf stroke of کھینچنے on page 7 still touched the heh mark of پہاڑی above it; at 2.85 the gap is about 0.07 in (600 dpi look) |
 | `--lh-nq-head` | 2.1 | cover title, title page, tab, h2, byline, author |
-| `--lh-nq-body` | 2.1 | contents rows, back cover paragraphs, subtitle |
-| `--lh-nq-small` | 2.2 | 12 pt running head and copyright |
-| `--story-lines` | 2 | the fit rule: 2 lines of 24 pt, not 3 (3 lines would end at 7.9 in) |
-| `--m-bottom-text` | 1 in | bottom padding of a page: the text block ends 1 in above the trim |
+| `--lh-nq-body` | 2.1 | contents rows, subtitle, running head (single lines) |
+| `--lh-nq-back` | 2.3 | back cover paragraphs (15 pt, several lines; 2.1 was tight, 2.6 pushed the card onto the author) |
+| `--lh-nq-small` | 2.8 | 12 pt copyright (two lines; at 2.2 a ظ tail touched تقسیم below) |
+| `--story-lines` | 2 | the fit rule: 2 lines of 24 pt, not 3 (3 lines would end near 8.5 in) |
+| `--m-bottom-text` | 0.9 in | bottom padding of a page; the story box ends at 7.58 in, 0.92 in above the trim, and the page number zone (7.756 to 7.95 in) is below it |
+
+The space between the picture frame and the story is the theme's `--sp-1` (0.08 in): the taller leading puts the room in the line box.
 | `--m-folio` | 0.55 in | page number's distance from the bottom trim (theme `--m-edge` is 0.5 in: the ink would sit on the limit) |
 | `--m-head` | 0.6 in | running head's distance from the top trim (Nastaliq ink rises above its line box; at 0.5 in it measured 0.493 in) |
 
@@ -86,5 +89,5 @@ Embedded fonts were read from each PDF's font list. Licences of these faces for 
 - Digits 0 to 9 in every language: feature-12 AC9 and Q4. Urdu rules: AC14, AC17, AC18.
 - Margins and the page number's zone: feature-08 AC18, and `book-design` C6.2, C6.4 (text 7 pt or more, fonts
   embedded) and C5.3 (no number on cover, title, copyright, contents).
-- Nastaliq line height 2.1, the 1 in text limit, 0.55 in and 0.6 in distances: the designer's values from the
+- Nastaliq line heights (2.85 story, 2.8 copyright, 2.3 back cover), the 0.9 in text limit, 0.55 in and 0.6 in distances: the designer's values from the
   renders; `UNVERIFIED` as conventions.
