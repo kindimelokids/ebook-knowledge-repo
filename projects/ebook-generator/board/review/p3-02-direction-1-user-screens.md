@@ -68,7 +68,19 @@ Direction 1, "Calm studio", is one of three different ideas for the app's look, 
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (1 High, 3 Medium, 2 Low), reviewer-design, 2026-12-23, pinned dd44f3e
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | a06-delete-account.html s7, s8 | F1.25's deletion screen contradicts f01 AC19/AC22/AC22a: "0 credits" while the top bar shows 24; running work omits that returned credits are given up, the per-book refund, no refund of delivered books, kept legal records; the announced debit is misstated and no bank time is given |
+  | 2 | Medium | a11-my-library.html s6, s7 | book cards show no control or link to A12; "Still yours to download" has no control |
+  | 3 | Medium | a16, a17 s1 | the admin's own rewrite or check shows a credit cost, not the no-cost path (f11 AC19) |
+  | 4 | Medium | a18-notices.html s8 | F9.18 notice has no bank time; F1.29 "Account deleted" omits f01 AC28's statements |
+  | 5 | Low | a15-image-swap.html s6 | restyled-upload confirm step drawn as a new AI image's, with a rights tick |
+  | 6 | Low | a03-sign-in.html s6 | Success says Hindi but the frame is English |
+  132 Part A ids ticked and present; tokens clean; Urdu and Hindi render correctly; genuinely different from directions 2 and 3.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
