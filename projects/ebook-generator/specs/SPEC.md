@@ -45,14 +45,16 @@
 | Role | Can do | Cannot do |
 |---|---|---|
 | Visitor | See the public pages, prices and refused-topics list; sign up | Generate anything |
-| User | Everything in [Core flows](#core-flows) F1–F10 on their own books and account | See or change another user's books; change a book's layout; remove a disclaimer page |
+| User | Everything in [Core flows](#core-flows) F1–F10 on their own books and account, deleting a whole book of their own included (F8) | See or change another user's books; change a book's layout; remove a disclaimer page |
 | Admin (the owner) | Everything a user can; plus F11: prices, credits, every user and book, costs, fixes and refunds, disclaimer wording | Read a user's password; take money back from a user outside F10 |
 
 ## Core flows
 
-Priority-ordered. Each flow names its feature file, which holds its acceptance criteria. The flows agree with every
-owner answer, as the owner settled them on 2026-12-23 ([SIGN-OFF.md](SIGN-OFF.md)); which answer adds to which flow, NFR
-or constraint is in the "Changes in SPEC.md" column of [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md).
+Priority-ordered. Each flow gives the behaviour in outline and names its feature file, whose acceptance criteria hold
+the detail. Which owner answer adds to which flow, NFR or constraint is in the "Changes in SPEC.md" column of
+[ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md); the conflicts between answers were settled
+by the owner on 2026-12-23 ([SIGN-OFF.md](SIGN-OFF.md)). Where a flow's words and an owner answer differ, the answer holds.
+Everywhere below, a phone-only account gets by SMS what other accounts get by email (feature-01 Q12).
 
 ### F1 — Sign up, sign in, delete the account → `features/feature-01-accounts.md`
 - **Trigger:** a visitor chooses to sign up or sign in.
@@ -86,7 +88,7 @@ or constraint is in the "Changes in SPEC.md" column of [ANSWERS-F01-F06.md](ANSW
 
 ### F3 — Generate the book, with progress → `features/feature-03-generation.md`
 - **Trigger:** an accepted (paid) order.
-- **Steps:** 1. A progress page shows each stage. 2. The user may leave; they get an email and an in-app notice
+- **Steps:** 1. A progress page shows each stage. 2. The user may leave; they get an email (an SMS for a phone-only account) and an in-app notice
   when the book is ready (R17). 3. The validator checks it (F4). 4. All four files are made (F8).
 - **Success:** a book with its files in the library, with a page count of N to N+2 for N pages ordered (R18),
   within 30 minutes of the order (N2).
@@ -143,8 +145,9 @@ or constraint is in the "Changes in SPEC.md" column of [ANSWERS-F01-F06.md](ANSW
   optional paid "check with AI" runs the AI judge on a version and reports what it finds; it changes nothing
   (R29).
 - **Success:** a new version, with its four files, in the library (F8).
-- **Failure modes:** an edit that takes the book outside N to N+2 pages cannot be saved; the editor shows the
-  page count while the user edits (R18, R28). Any other failed check is listed as a warning, and the user may
+- **Failure modes:** an edit that takes the book outside N to N+2 pages, or holds characters the book's language
+  cannot show, cannot be saved; the editor shows the page count while the user edits and names such characters
+  (R18, R28; feature-12 #2). Any other failed check is listed as a warning, and the user may
   fix it or save anyway (R28). A "rewrite with AI" or "check with AI" is done within 5 minutes; after 5 the
   user sees that it is taking longer. One that fails (cannot finish, or a rewrite that does not pass the validator; a check that reports problems
   has not failed)
@@ -152,8 +155,9 @@ or constraint is in the "Changes in SPEC.md" column of [ANSWERS-F01-F06.md](ANSW
   and the version stays as it was; the book's own payment is never touched (R38, R42). Too few credits offers a pack or the plan.
 
 ### F8 — Library and downloads → `features/feature-08-library.md`
-- **Trigger:** the user opens "My Library" or downloads a file.
-- **Steps:** every version of every book stays in "My Library", each downloadable any time as a screen PDF, a
+- **Trigger:** the user opens "My Library", downloads a file or deletes a book.
+- **Steps:** every version of a book stays in "My Library" until the user deletes the whole book (never a single
+  version), after confirming it cannot be undone; each version is downloadable any time as a screen PDF, a
   print-ready interior PDF, its wrap cover and an EPUB (R9). The EPUB reflows for text books and keeps fixed pages for children's picture
   books (R20). The user owns the books and may sell, print and publish them anywhere (R21).
 - **Success:** the file of the chosen version and format downloads.
@@ -227,7 +231,7 @@ or constraint is in the "Changes in SPEC.md" column of [ANSWERS-F01-F06.md](ANSW
 | N1 | Cost of making a Basic book | ≤ ₹10 to make a 50-page Basic book (AI text, images and rendering), which sells at about ₹20 (R34) | Phase 4 cost model: 3 measured books per tier, adding up the usage of every reply (`research/INDEX.md` P4-c) |
 | N2 | Time to a finished book | ≤ 30 minutes from the accepted (paid) order to files, for every book up to 300 pages that passes on its first attempt; the free contents page and chapter 1 within 5 minutes; a fix that passes on its first attempt within 30 minutes of the request (R35); a rewrite or check with AI that passes on its first attempt within 5 minutes (R42) | Phase 7: 10 sample books across types, tiers and lengths, 3 free previews, 3 fixes and 3 rewrites, timed end to end |
 | N3 | Page count | Pages from N to N+2 for N ordered, in 100% of versions, in the screen PDF, the print-ready interior PDF (a title page in the front cover's place, a blank page in the back cover's) and a fixed-layout EPUB. A reflowing EPUB has no fixed pages: it carries the same content as the PDF | The validator counts the pages of those files and compares the reflowing EPUB's content with the PDF's |
-| N4 | Nothing left hanging | 100% of accepted orders and fixes end delivered, or refunded (credits returned, or the per-book refund issued), within 24 hours; 100% of rewrites and checks with AI end, or return their credits, within 30 minutes; one not done at 30 minutes (5 for a rewrite or a check with AI) is reported to the user; no step after acceptance waits for the user (R32, R39, R40, R42). A fix of a book already refunded that ends unfixed, with nothing returned, has ended | Phase 7: the sample books plus forced failures of an order, a fix, a rewrite and a check with AI; the admin view lists any order or fix not yet ended after 30 minutes |
+| N4 | Nothing left hanging | 100% of accepted orders and fixes end delivered, or refunded (credits returned, or the per-book refund issued), within 24 hours; 100% of rewrites and checks with AI end, or return their credits, within 30 minutes; one not done at 30 minutes (5 for a rewrite or a check with AI) is reported to the user; no step after acceptance waits for the user (R32, R39, R40, R42). A fix that ends unfixed with nothing returned has ended when it is a fix of a book already refunded, or an admin-triggered fix after every fix window of the book has ended (feature-10 AC30, SIGN-OFF.md X1) | Phase 7: the sample books plus forced failures of an order, a fix, a rewrite and a check with AI; the admin view lists any order or fix not yet ended after 30 minutes |
 | N5 | Consistency | 0 pages of the PDFs and fixed-layout EPUBs whose fonts, colours or spacing differ from the type's template. In a reflowing EPUB: 0 text styles whose fonts differ from the template, body text at the reading app's default size and line height, and no font colour or background imposed on body text (`book-design` C7.2). Not counted: a page the user saved past a template warning (R28), and in a rewrite or fix a page it did not touch | The validator compares each page, or each style, with the template's values and with C7.2 |
 | N6 | Readability | Each chapter scores 4 or more out of 5 for simplicity at the reader level chosen (or the type's default), in all nine languages | The AI judge (F4) on every generated version, and on the part a rewrite with AI or a fix may change; on a user's own edit, only through the paid "check with AI" (R29) |
 | N7 | Disclaimer | 100% of ticked books carry the disclaimer page with the admin's wording; 100% of orders whose topic the topic check judges sensitive carry the tick or the user's recorded confirmation before payment; 100% of unticked books the AI judge finds sensitive carry the page, unless the user confirmed they are not (R36) | The validator, on every version; Phase 7 sample orders include an unticked medical topic and an unflagged topic with a medical chapter |

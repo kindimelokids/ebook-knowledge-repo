@@ -1,0 +1,63 @@
+---
+id: p2-20-spec-reconcile.m4-c4-swap-scope
+title: "SPEC C4 says "the next swap or fix"; feature-06 AC36 limits it to a paid swap or an image-making fix"
+phase: 2
+agent: spec-writer
+reviewer: reviewer-spec
+status: todo
+modules: []
+depends_on: [p2-20-spec-reconcile]
+repo: knowledge-repo
+severity: Medium
+source: p2-20-spec-reconcile review round 1, 2026-12-23 (finding 8)
+created: 2026-12-23
+---
+
+# p2-20-spec-reconcile.m4-c4-swap-scope — SPEC C4 says "the next swap or fix"; feature-06 AC36 limits it to a paid swap or an image-making fix
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+SPEC C4: after its image model is retired, "the next swap or fix" remakes every image. feature-06 AC36, feature-07 AC25a and feature-10 AC13a limit this to a paid swap, or a fix that makes a new image. Under C4 a free "keep original" swap would remake every image.
+
+## Acceptance criteria
+
+- [ ] AC1 — C4 words the trigger as feature-06 AC36 does (O21).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `specs/SPEC.md` | named in the goal |
+| `specs/features/feature-06-images.md` | named in the goal |
+| `board/done/p2-20-spec-reconcile.md` | round 1 finding 8 |
+
+## Out of scope
+
+- Every other finding of `p2-20`'s reviews; anything the owner has not decided is asked, never guessed.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-20-spec-reconcile` round 1 (finding 8, Medium).

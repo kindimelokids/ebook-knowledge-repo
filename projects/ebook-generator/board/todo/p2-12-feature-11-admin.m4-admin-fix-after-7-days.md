@@ -64,3 +64,4 @@ AC26's "returned as F10 and F3 say" is ambiguous after the book's 7 days, where 
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 1, finding 8, Medium).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner settled X1 (2026-12-23). `p2-20` changed feature-11 AC26 so that, after every window has ended, a failed admin fix returns nothing automatically. Still open here: the case after the book's 7 days with a rewrite window still open, where AC26 reads "what was paid for it as F10 and F3 say" (p2-20 round 1 finding 6).

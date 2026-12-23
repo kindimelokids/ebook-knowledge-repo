@@ -89,6 +89,17 @@ say one thing.
   Settled cards: m6-disclaimer-wording-version SETTLED; f1…m1-feature-12-print-covers SETTLED; m7-n4-refunded-fix SETTLED;
   p2-15.m4 SETTLED (moot); m1-picture-extras-per-book NOT SETTLED (finding 4); m4-admin-fix-after-7-days NOT SETTLED (finding 6).
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | SPEC.md Core flows intro once more says "where a flow's words and an owner answer differ, the answer holds", and that a phone-only account gets SMS wherever email is named (01 Q12). The flows the reviewer named are brought in line: F8 and its trigger (a user may delete a whole book, never one version; feature-08 Q4), Users and roles (User may delete a book of their own), F3 step 2 (SMS), F7 failure modes (characters the language cannot show block a save; feature-12 #2). The F3 and F7 answers in ANSWERS were checked against the flows' text |
+| 2 (High) | N4 counts as ended both a failed fix of an already-refunded book and a failed admin-triggered fix after every window (X1); feature-10 AC32 says the same, re-traced |
+
+Medium and Low findings 3, 5 and 7 to 13 are cards `p2-20-spec-reconcile.m1` to `.m9`. Finding 4 stays with
+`p2-06…m1-picture-extras-per-book` and finding 6 with `p2-12…m4-admin-fix-after-7-days`, both noted there and both
+left open.
+
 - Round 2: pending
 
 ## Handoff log
@@ -125,3 +136,4 @@ say one thing.
       `p2-06…m3-required-images-vs-n1` (§5, Phase 4).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). edits made; round 1 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; fixed findings 1 and 2; filed .m1 to .m9; findings 4 and 6 noted on their open cards. Cards to close after a pass: m6-disclaimer-wording-version, f1…m1-feature-12-print-covers, m7-n4-refunded-fix, p2-15.m4 (the reviewer judged them settled).

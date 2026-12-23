@@ -62,3 +62,4 @@ AC17 and AC19 put a picture book's extras once per book, but feature-04 AC8 chec
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: filed from `p2-06-feature-05-book-types` round 1 (finding 3). No card waits for it.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner settled X8 (SIGN-OFF.md, 2026-12-23): extras once at the end of a picture book. `p2-20` brought feature-04 AC8 and SPEC F2 in line. Still open here: feature-02 AC6 and AC7 offer picture books extras "after each chapter" (p2-20 round 1 finding 4).

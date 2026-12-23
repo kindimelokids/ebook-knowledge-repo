@@ -141,7 +141,9 @@ Times run from the fix request (A6).
   fixed or refunded, before the account, books, files and credits are deleted; no delivered book is refunded
   because of the deletion.
 - **AC32** — Given every accepted fix in a Phase 7 run, including forced failures, when 24 hours have passed
-  since each request, then 100% have ended fixed or refunded, and none waited for the user.
+  since each request, then 100% have ended fixed or refunded, or, for a fix of an already-refunded book (feature-11
+  AC25) or an admin-triggered fix after every window (AC30), ended unfixed with nothing returned (N4); none waited
+  for the user.
 
 ## States and edge cases
 
@@ -249,5 +251,5 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC29 | SPEC F10 Failure ("A failed order is refunded by F3, not here"); R32 |
 | AC30 | SPEC F10 Failure ("the admin may still trigger a fix, F11"); R23; O10 |
 | AC31 | R14, R48; SPEC F1 Failure |
-| AC32 | N4; R39, R40 |
+| AC32 | N4; R39, R40; feature-11 answer 13; owner 2026-12-23 (X1) |
 | AC33 | D1 (owner-delegated 2026-12-22); R28; SPEC F7 (failed free checks after an edit are warnings); feature-07 AC13 (an empty required section may be saved with a warning); O5 |

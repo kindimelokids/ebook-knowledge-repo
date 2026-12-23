@@ -5,7 +5,7 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 272 |
+| 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 276 |
 | 2 | [GLOSSARY.md](GLOSSARY.md) | You need the exact meaning of a term SPEC.md or a feature file uses | 43 |
 | 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23 | 115 |
 | 4 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 89 |
@@ -25,6 +25,6 @@
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 291 |
 | 08 | [features/feature-08-library.md](features/feature-08-library.md) | You build or test flow F8 | 256 |
 | 09 | [features/feature-09-payments.md](features/feature-09-payments.md) | You build or test flow F9 | 297 |
-| 10 | [features/feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | You build or test flow F10 | 253 |
+| 10 | [features/feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | You build or test flow F10 | 255 |
 | 11 | [features/feature-11-admin.md](features/feature-11-admin.md) | You build or test flow F11 | 269 |
 | 12 | [features/feature-12-languages.md](features/feature-12-languages.md) | You build or test flow F12 | 257 |
