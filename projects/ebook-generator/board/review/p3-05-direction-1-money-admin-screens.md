@@ -4,7 +4,7 @@ title: "Direction 1 (Calm studio): the Part B screens"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: [p3-02-direction-1-user-screens]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T20:44:09+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-05-direction-1-money-admin-screens — Direction 1 (Calm studio): the Part B screens
@@ -74,3 +76,4 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the action checklist moved to `design/screens-actions.md`; added to Files to load. Draw f02 AC29's order record wherever the user sees one book, being made, delivered or refunded (`p3-01-screen-inventory.m2-order-record-and-swap-notice` corrects the list itself).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; acts.py finds all 184 actions (exit 0, re-run by the orchestrator). Author's choices: prices by page range, packs 20/60/150, plan 40 credits for ₹799 / $10, bank time from f03 AC15 without the provider's name, B11 counts, B17 running-cost view; admin drawn in English except B20 Urdu.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
