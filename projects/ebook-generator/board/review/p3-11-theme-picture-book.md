@@ -91,7 +91,15 @@ Fixes before round 2:
 
 Medium and Low findings: card `p3-11-theme-picture-book.m1-round-1-mediums`.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (1 High, 1 Medium), reviewer-design, 2026-12-23, pinned d44fee1
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | sample-print-interior.html:82, :166; sample-screen.html:82, :166; STYLE.md:60; INDEX.md:38, :41 | new from the round-1 fix 2: the page number at `--m-edge` (0.5 in) covers 0.50-0.69 in from the bottom, 0.09 in inside the text block that ends at `--m-bottom` 0.6 in; on p21 "21" prints over the worksheet card, which itself runs to 0.56 in from the bottom trim |
+  | 2 | Medium | sample-print-interior.html:123; tokens.md:46 | p9's small "?" is SVG text about 18.8 pt in colour (#C9622A), against the recorded "no text at 24 pt or below other than black" |
+  Round-1 findings 1 and 3 fixed; finding 2 fixed as stated (0.59 / 0.60 / 0.51 / 0.52 in) but caused finding 1.
+  ```
 
 ## Handoff log
 
