@@ -31,11 +31,11 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 
 ## Acceptance criteria
 
-- [ ] AC1 — `design/book-themes/reference-case-book/tokens.md` names the theme's fonts (system or embedded, no web fonts), colours, type scale, spacing, margins and image frames; the sample's HTML uses only those tokens.
-- [ ] AC2 — A screen PDF of the sample at A4 (feature-05 D5), rendered with headless Chrome, has 24 to 26 pages and every section the reference / case book template requires, in order and non-empty: front cover, title page, copyright page (D8), with the disclaimer page in its place, checked by content against feature-04's wording rules, contents page, the chapters with the extras ordered in D4's numbers, the answer key when there are MCQs or QnA, images with captions as D7 says, and the back cover with title, description and author (D1).
-- [ ] AC3 — The print interior PDF (a title page in the front cover's place, a blank page in the back cover's; feature-08 AC15, D3) and the wrap cover PDF (back, spine, front, with D1's spine text rule applied to the page count) are rendered too.
-- [ ] AC4 — Every page of the rendered PDFs was looked at (page images or a contact sheet made from the PDFs); the theme's INDEX records the page counts and that type, spacing, running heads and margins hold on every page, not only the first.
-- [ ] AC5 — `design/book-themes/reference-case-book/INDEX.md` opens with a priority-sorted INDEX and lists the style spec, the tokens, the source HTML and the committed PDFs as evidence.
+- [x] AC1 — `design/book-themes/reference-case-book/tokens.md` names the theme's fonts (system or embedded, no web fonts), colours, type scale, spacing, margins and image frames; the sample's HTML uses only those tokens.
+- [x] AC2 — A screen PDF of the sample at A4 (feature-05 D5), rendered with headless Chrome, has 24 to 26 pages and every section the reference / case book template requires, in order and non-empty: front cover, title page, copyright page (D8), with the disclaimer page in its place, checked by content against feature-04's wording rules, contents page, the chapters with the extras ordered in D4's numbers, the answer key when there are MCQs or QnA, images with captions as D7 says, and the back cover with title, description and author (D1).
+- [x] AC3 — The print interior PDF (a title page in the front cover's place, a blank page in the back cover's; feature-08 AC15, D3) and the wrap cover PDF (back, spine, front, with D1's spine text rule applied to the page count) are rendered too.
+- [x] AC4 — Every page of the rendered PDFs was looked at (page images or a contact sheet made from the PDFs); the theme's INDEX records the page counts and that type, spacing, running heads and margins hold on every page, not only the first.
+- [x] AC5 — `design/book-themes/reference-case-book/INDEX.md` opens with a priority-sorted INDEX and lists the style spec, the tokens, the source HTML and the committed PDFs as evidence.
 
 ## Files to load
 
@@ -57,7 +57,7 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 4 items fixed (a cover image frame too small, case text too small, raw max-width values outside tokens, mismatched author line heights on the wrap cover).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -72,3 +72,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Everyday Medicine": 24-page A4 screen PDF and interior, 11 cases in 3 chapters, disclaimer page 4 (sample wording, marked), wrap cover with no spine text, evidence PNGs. Author's choices, not the owner's: sample size, page numbers as file positions, a tint band on later case pages, fonts. Not drawn: the overflow continuation page (feature-05 D3, AC30), written as a rule only. UNVERIFIED: the spine rate and barcode area.
