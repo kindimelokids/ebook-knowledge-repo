@@ -1,48 +1,70 @@
-# Direction 3, "Pro dashboard": Part A screens
+# Direction 3, "Pro dashboard": Part A and Part B screens
 
 ## INDEX
 1. [The idea](#the-idea) - what makes this direction different from 1 and 2
 2. [Files](#files) - every file and folder here, with line counts
-3. [Action checklist](#action-checklist) - all 132 Part A actions ticked, each with where to see it
-4. [State coverage](#state-coverage) - the six states per screen, plus the Urdu and Hindi variants
+3. [Action checklist](#action-checklist) - all 184 actions of the list ticked, each with where to see it
+4. [State coverage](#state-coverage) - the six states per screen, plus the extra views
 5. [How to read a screen file](#how-to-read-a-screen-file) - state bar, dark toggle, action tags
 6. [Choices the spec does not settle](#choices-the-spec-does-not-settle) - for the owner
 7. [Checks run](#checks-run) - what was scanned and rendered
 
 ## The idea
 
-Pro dashboard treats the app as a workspace for people who make many books: a permanent left sidebar, dense tables with status chips, 13px type and 28px controls, and a neutral grey palette whose only signal colour is one blue, with a dark variant defined in the tokens. Orders, versions, files and notices are rows you scan and open, and the order form, price and progress screens are split panes with a live summary beside the work.
+Pro dashboard treats the app as a workspace for people who make many books: a permanent left sidebar, dense tables with status chips, 13px type and 28px controls, and a neutral grey palette whose only signal colour is one blue, with a dark variant defined in the tokens. Orders, versions, files, payments and admin lists are rows you scan and open, and the order form, price and progress screens are split panes with a live summary beside the work.
 
 ## Files
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 229 | this index |
+| [INDEX.md](INDEX.md) | file | 282 | this index |
 | [tokens.md](tokens.md) | file | 119 | every colour (light and dark), type size, space step, radius, elevation, border and size |
-| [a01-public-home.html](a01-public-home.html) | file (HTML) | n/a | Part A screen A01, every state, in the same frame |
-| [a02-sign-up.html](a02-sign-up.html) | file (HTML) | n/a | Part A screen A02, every state, in the same frame |
-| [a03-sign-in.html](a03-sign-in.html) | file (HTML) | n/a | Part A screen A03, every state, in the same frame |
-| [a04-links-and-reset.html](a04-links-and-reset.html) | file (HTML) | n/a | Part A screen A04, every state, in the same frame |
-| [a05-account-settings.html](a05-account-settings.html) | file (HTML) | n/a | Part A screen A05, every state, in the same frame |
-| [a06-delete-account.html](a06-delete-account.html) | file (HTML) | n/a | Part A screen A06, every state, in the same frame |
-| [a07-order-form.html](a07-order-form.html) | file (HTML) | n/a | Part A screen A07, every state, in the same frame |
-| [a08-order-summary.html](a08-order-summary.html) | file (HTML) | n/a | Part A screen A08, every state, in the same frame |
-| [a09-free-preview.html](a09-free-preview.html) | file (HTML) | n/a | Part A screen A09, every state, in the same frame |
-| [a10-order-progress.html](a10-order-progress.html) | file (HTML) | n/a | Part A screen A10, every state, in the same frame |
-| [a11-my-library.html](a11-my-library.html) | file (HTML) | n/a | Part A screen A11, every state, in the same frame |
-| [a12-book-page.html](a12-book-page.html) | file (HTML) | n/a | Part A screen A12, every state, in the same frame |
-| [a13-access-refused.html](a13-access-refused.html) | file (HTML) | n/a | Part A screen A13, every state, in the same frame |
-| [a14-editor.html](a14-editor.html) | file (HTML) | n/a | Part A screen A14, every state, in the same frame |
-| [a15-image-swap.html](a15-image-swap.html) | file (HTML) | n/a | Part A screen A15, every state, in the same frame |
-| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | file (HTML) | n/a | Part A screen A16, every state, in the same frame |
-| [a17-check-with-ai.html](a17-check-with-ai.html) | file (HTML) | n/a | Part A screen A17, every state, in the same frame |
-| [a18-notices.html](a18-notices.html) | file (HTML) | n/a | Part A screen A18, every state, in the same frame |
+| [a01-public-home.html](a01-public-home.html) | HTML | n/a | A01 Public home, refused-topics list: 3 states drawn, 3 n/a with reason; extra views: Hindi (browser prefers Hindi) |
+| [a02-sign-up.html](a02-sign-up.html) | HTML | n/a | A02 Sign up: 5 states drawn, 1 n/a with reason |
+| [a03-sign-in.html](a03-sign-in.html) | HTML | n/a | A03 Sign in: 5 states drawn, 1 n/a with reason |
+| [a04-links-and-reset.html](a04-links-and-reset.html) | HTML | n/a | A04 Links and password reset: 5 states drawn, 1 n/a with reason |
+| [a05-account-settings.html](a05-account-settings.html) | HTML | n/a | A05 Account settings: 2 states drawn, 4 n/a with reason; extra views: Urdu chosen: whole app mirrored, Phone-only account |
+| [a06-delete-account.html](a06-delete-account.html) | HTML | n/a | A06 Delete account: 5 states drawn, 1 n/a with reason; extra views: Default view: what is given up, then confirm, Urdu |
+| [a07-order-form.html](a07-order-form.html) | HTML | n/a | A07 Order form: 5 states drawn, 1 n/a with reason; extra views: Urdu (app language, right to left, mirrored), Hindi (app language) |
+| [a08-order-summary.html](a08-order-summary.html) | HTML | n/a | A08 Order summary and price: 4 states drawn, 2 n/a with reason; extra views: Admin account, Urdu, Hindi |
+| [a09-free-preview.html](a09-free-preview.html) | HTML | n/a | A09 Free preview: 3 states drawn, 3 n/a with reason; extra views: Urdu book in an English app |
+| [a10-order-progress.html](a10-order-progress.html) | HTML | n/a | A10 Order progress: 4 states drawn, 2 n/a with reason; extra views: Attempt after a failure, Delayed at 30 minutes, After a preview |
+| [a11-my-library.html](a11-my-library.html) | HTML | n/a | A11 My Library: 4 states drawn, 2 n/a with reason; extra views: Urdu (mirrored; titles in their own script) |
+| [a12-book-page.html](a12-book-page.html) | HTML | n/a | A12 Book page: versions, downloads: 5 states drawn, 1 n/a with reason; extra views: Delete the whole book: confirm, Refunded delivered book, Urdu book |
+| [a13-access-refused.html](a13-access-refused.html) | HTML | n/a | A13 Link or access refused: 2 states drawn, 4 n/a with reason; extra views: Visitor asking for a file |
+| [a14-editor.html](a14-editor.html) | HTML | n/a | A14 Editor: 6 states drawn, 0 n/a with reason; extra views: MCQs and checklist editor, Back-cover description editor, Urdu book in the editor |
+| [a15-image-swap.html](a15-image-swap.html) | HTML | n/a | A15 Image swap: 5 states drawn, 1 n/a with reason; extra views: Before confirming: retired model |
+| [a16-rewrite-with-ai.html](a16-rewrite-with-ai.html) | HTML | n/a | A16 Rewrite with AI: 6 states drawn, 0 n/a with reason; extra views: Instructions in Hindi |
+| [a17-check-with-ai.html](a17-check-with-ai.html) | HTML | n/a | A17 Check with AI and its report: 6 states drawn, 0 n/a with reason; extra views: Reopened from the book page |
+| [a18-notices.html](a18-notices.html) | HTML | n/a | A18 Notices (in-app, email, SMS): 6 states drawn, 0 n/a with reason; extra views: Final message, Phone-only account, Message catalogue |
+| [b01-prices.html](b01-prices.html) | HTML | n/a | B01 Prices: 2 states drawn, 4 n/a with reason |
+| [b02-billing-country.html](b02-billing-country.html) | HTML | n/a | B02 Billing country: 3 states drawn, 3 n/a with reason |
+| [b03-credit-packs.html](b03-credit-packs.html) | HTML | n/a | B03 Credit packs: 5 states drawn, 1 n/a with reason |
+| [b04-monthly-plan.html](b04-monthly-plan.html) | HTML | n/a | B04 Monthly plan: 5 states drawn, 1 n/a with reason; extra views: Success: just subscribed, In progress: cancelled, still running, In progress: paused |
+| [b05-pay.html](b05-pay.html) | HTML | n/a | B05 Pay: 5 states drawn, 1 n/a with reason |
+| [b06-receipt.html](b06-receipt.html) | HTML | n/a | B06 Receipt: 2 states drawn, 4 n/a with reason; extra views: Success: a pack receipt (phone-only account), Success: a plan month receipt |
+| [b07-billing-and-balance.html](b07-billing-and-balance.html) | HTML | n/a | B07 Billing and balance: 4 states drawn, 2 n/a with reason |
+| [b08-request-a-fix.html](b08-request-a-fix.html) | HTML | n/a | B08 Request a fix: 5 states drawn, 1 n/a with reason; extra views: In progress: what is wrong typed in Hindi |
+| [b09-fix-progress.html](b09-fix-progress.html) | HTML | n/a | B09 Fix progress and result: 4 states drawn, 2 n/a with reason; extra views: In progress: delayed at 30 minutes |
+| [b10-admin-gate.html](b10-admin-gate.html) | HTML | n/a | B10 Admin gate: 4 states drawn, 2 n/a with reason |
+| [b11-admin-home.html](b11-admin-home.html) | HTML | n/a | B11 Admin home: 4 states drawn, 2 n/a with reason |
+| [b12-admin-prices.html](b12-admin-prices.html) | HTML | n/a | B12 Admin prices, packs and plan: 4 states drawn, 2 n/a with reason; extra views: Empty: no pack on sale |
+| [b13-admin-settings.html](b13-admin-settings.html) | HTML | n/a | B13 Admin settings: free credits, image styles: 4 states drawn, 2 n/a with reason |
+| [b14-admin-users-books.html](b14-admin-users-books.html) | HTML | n/a | B14 Admin users and books: 4 states drawn, 2 n/a with reason; extra views: Success: the Books tab |
+| [b15-admin-book.html](b15-admin-book.html) | HTML | n/a | B15 Admin book: 5 states drawn, 1 n/a with reason; extra views: Success: the three refund outcomes |
+| [b16-admin-payments.html](b16-admin-payments.html) | HTML | n/a | B16 Admin payments and credits: 4 states drawn, 2 n/a with reason |
+| [b17-admin-costs.html](b17-admin-costs.html) | HTML | n/a | B17 Admin costs: 4 states drawn, 2 n/a with reason |
+| [b18-admin-overdue.html](b18-admin-overdue.html) | HTML | n/a | B18 Admin overdue list: 4 states drawn, 2 n/a with reason |
+| [b19-admin-findings.html](b19-admin-findings.html) | HTML | n/a | B19 Admin findings list: 3 states drawn, 3 n/a with reason |
+| [b20-admin-disclaimer.html](b20-admin-disclaimer.html) | HTML | n/a | B20 Admin disclaimer wording: 4 states drawn, 2 n/a with reason; extra views: Urdu wording, page mirrored |
 
-No sub-folders. The mockups are static HTML with inline CSS: no external font, script, image or CDN. Part B screens (B01 to B20) are out of this card.
+No sub-folders. The mockups are static HTML with inline CSS: no external font, script, image or CDN.
+
+**This direction is complete:** all 38 screens (A01 to A18, B01 to B20) are drawn, and every one of the 184 actions in `screens-actions.md` has a path (ticked below).
 
 ## Action checklist
 
-Source: [screens-actions.md](../../screens-actions.md). Four of the 132 are absences (F3.04, F7.11, F8.10, F12.07): the screen shows no such control and says so in a note; the link goes to the state that carries the note.
+Source: [screens-actions.md](../../screens-actions.md). Five of the 184 are absences (F3.04, F7.11, F8.10, F9.04, F12.07): the screen shows no such control and says so in a note; the link goes to the state that carries the note.
 
 | Done | Id | Action | Where |
 |---|---|---|---|
@@ -166,6 +188,7 @@ Source: [screens-actions.md](../../screens-actions.md). Four of the 132 are abse
 | [x] | F8.10 | No way to delete one version (absence) | [A12 #success](a12-book-page.html#s-success) |
 | [x] | F8.11 | Open the terms saying the user owns the book | [A11 #success](a11-my-library.html#s-success) |
 | [x] | F8.12 | Expired link: download again; visitor: sign in | [A13 #recoverable](a13-access-refused.html#s-recoverable) |
+| [x] | F8.13 | Admin: see each version and format whose remade file was not ready at 30 minutes | [B18 #empty](b18-admin-overdue.html#s-empty) |
 | [x] | F12.01 | Public pages open in the browser's language, else English | [A01 #success](a01-public-home.html#s-success) |
 | [x] | F12.02 | Pick one of nine book languages, apart from the app language | [A07 #empty](a07-order-form.html#s-empty) |
 | [x] | F12.03 | Choose Urdu: every screen mirrored right to left | [A05 #success](a05-account-settings.html#s-success) |
@@ -173,39 +196,68 @@ Source: [screens-actions.md](../../screens-actions.md). Four of the 132 are abse
 | [x] | F12.05 | See titles in their own script in a library of mixed languages | [A11 #success](a11-my-library.html#s-success) |
 | [x] | F12.06 | Type rewrite instructions in any language | [A16 #hindiinstr](a16-rewrite-with-ai.html#s-hindiinstr) |
 | [x] | F12.07 | No way to change a book's language (absence) | [A12 #success](a12-book-page.html#s-success) |
+| [x] | F12.08 | Type a fix request in any language | [B08 #progress](b08-request-a-fix.html#s-progress) |
+| [x] | F9.01 | View prices in rupees and dollars | [B01 #loading](b01-prices.html#s-loading) |
+| [x] | F9.02 | Pick the billing country once | [B02 #empty](b02-billing-country.html#s-empty) |
+| [x] | F9.03 | See prices in the user's own currency | [B01 #success](b01-prices.html#s-success) |
+| [x] | F9.04 | See the billing country with no way to change it (absence) | [B07 #empty](b07-billing-and-balance.html#s-empty) |
+| [x] | F9.05 | Pay for a book; amount equals the amount shown | [B05 #empty](b05-pay.html#s-empty) |
+| [x] | F9.06 | See and receive a receipt | [B06 #loading](b06-receipt.html#s-loading) |
+| [x] | F9.07 | Buy a credit pack | [B03 #empty](b03-credit-packs.html#s-empty) |
+| [x] | F9.08 | See that pack credits never expire | [B07 #success](b07-billing-and-balance.html#s-success) |
+| [x] | F9.09 | Subscribe, registering the method with extra authentication | [B04 #empty](b04-monthly-plan.html#s-empty) |
+| [x] | F9.10 | See the plan's state and its renewal or end date | [B04 #progress](b04-monthly-plan.html#s-progress) |
 | [x] | F9.11 | Receive the notice 24 hours before a debit, with how to cancel | [A18 #success](a18-notices.html#s-success) |
+| [x] | F9.12 | Cancel the plan after seeing its end date and "nothing refunded" | [B04 #success](b04-monthly-plan.html#s-success) |
+| [x] | F9.13 | Undo a cancel: no payment taken; the method registered again with extra authentication | [B04 #ending](b04-monthly-plan.html#s-ending) |
+| [x] | F9.14 | Plan paused: pay now or change the method | [B04 #recoverable](b04-monthly-plan.html#s-recoverable) |
 | [x] | F9.15 | Told a renewal failed and the plan is paused | [A18 #recoverable](a18-notices.html#s-recoverable) |
+| [x] | F9.16 | Payment failed or cancelled: reason, try again | [B05 #recoverable](b05-pay.html#s-recoverable) |
+| [x] | F9.17 | Payment pending: see "pending", pay again | [B05 #progress](b05-pay.html#s-progress) |
 | [x] | F9.18 | Told an extra payment took nothing, or was refunded, with bank time | [A18 #recoverable](a18-notices.html#s-recoverable) |
+| [x] | F9.19 | See a saved card's last four digits and issuer only | [B07 #success](b07-billing-and-balance.html#s-success) |
+| [x] | F9.20 | See allowance apart from never-expiring credits; allowance spent first | [B07 #success](b07-billing-and-balance.html#s-success) |
+| [x] | F9.21 | See payments and receipts | [B07 #empty](b07-billing-and-balance.html#s-empty) |
+| [x] | F9.22 | Cancel a paused plan | [B04 #paused](b04-monthly-plan.html#s-paused) |
+| [x] | F9.23 | See own plan terms kept after an admin change | [B04 #success](b04-monthly-plan.html#s-success) |
+| [x] | F10.01 | Ask for a fix of a version, saying what is wrong | [B08 #empty](b08-request-a-fix.html#s-empty) |
+| [x] | F10.02 | After 7 days, choose parts with open rewrite windows | [B08 #progress](b08-request-a-fix.html#s-progress) |
+| [x] | F10.03 | See why a request is refused (ended, no window, empty, running, 3 used, refunded) | [B08 #recoverable](b08-request-a-fix.html#s-recoverable) |
+| [x] | F10.04 | See the running fix, the time asked, "within 24 hours" | [B09 #loading](b09-fix-progress.html#s-loading) |
+| [x] | F10.05 | Told a fix is delayed at 30 minutes | [B09 #progress](b09-fix-progress.html#s-progress) |
+| [x] | F10.06 | See the fixed version; ask again if still wrong | [B09 #success](b09-fix-progress.html#s-success) |
+| [x] | F10.07 | See a failed fix: credits or refund returned, with bank time | [B09 #fatal](b09-fix-progress.html#s-fatal) |
+| [x] | F10.08 | See each window's end time | [B08 #progress](b08-request-a-fix.html#s-progress) |
 | [x] | F10.09 | Receive fixed, delayed and failed notices | [A18 #fatal](a18-notices.html#s-fatal) |
 | [x] | F10.10 | Told in a fix's notice that every AI image and restyled upload was remade (retired image model) | [A18 #success](a18-notices.html#s-success) |
+| [x] | F10.11 | See warnings for a free-check failure found only in a part the fix may not change | [B09 #success](b09-fix-progress.html#s-success) |
+| [x] | F11.01 | Non-admin refused; visitor asked to sign in | [B10 #loading](b10-admin-gate.html#s-loading) |
+| [x] | F11.02 | Open the admin view with every part | [B11 #empty](b11-admin-home.html#s-empty) |
+| [x] | F11.03 | Set per-book prices per tier in rupees and dollars | [B12 #loading](b12-admin-prices.html#s-loading) |
+| [x] | F11.04 | Add, change, stop packs | [B12 #progress](b12-admin-prices.html#s-progress) |
+| [x] | F11.05 | Change the plan's price and allowance, or stop offering it | [B12 #progress](b12-admin-prices.html#s-progress) |
+| [x] | F11.06 | Set the free sign-up credits | [B13 #empty](b13-admin-settings.html#s-empty) |
+| [x] | F11.07 | Add or retire a preset image style | [B13 #empty](b13-admin-settings.html#s-empty) |
+| [x] | F11.08 | List and search users by email or phone | [B14 #empty](b14-admin-users-books.html#s-empty) |
+| [x] | F11.09 | Change a user's billing country | [B14 #success](b14-admin-users-books.html#s-success) |
+| [x] | F11.10 | Grant credits with a note | [B14 #recoverable](b14-admin-users-books.html#s-recoverable) |
+| [x] | F11.11 | Open a book: order record, versions, validator record, downloads | [B15 #loading](b15-admin-book.html#s-loading) |
+| [x] | F11.12 | Return a rewrite's or check's credits | [B15 #progress](b15-admin-book.html#s-progress) |
+| [x] | F11.13 | Refund a book (credits, money, or credits when too old) | [B15 #progress](b15-admin-book.html#s-progress) |
+| [x] | F11.14 | Trigger a fix, saying what is wrong | [B15 #recoverable](b15-admin-book.html#s-recoverable) |
+| [x] | F11.15 | See payments, refunds and credit movements | [B16 #empty](b16-admin-payments.html#s-empty) |
+| [x] | F11.16 | See a book's costs, itemised and totalled | [B17 #empty](b17-admin-costs.html#s-empty) |
+| [x] | F11.17 | See the overdue list | [B18 #empty](b18-admin-overdue.html#s-empty) |
+| [x] | F11.18 | See the findings list | [B19 #empty](b19-admin-findings.html#s-empty) |
+| [x] | F11.19 | Edit the 27 disclaimer wordings; approve or edit translations | [B20 #loading](b20-admin-disclaimer.html#s-loading) |
 | [x] | F11.20 | Order, rewrite or check on the admin's own account with no payment | [A08 #admin](a08-order-summary.html#s-admin) |
+| [x] | F11.21 | List every book of every user and open one (B15); no book search (f11 AC13 searches accounts only) | [B14 #empty](b14-admin-users-books.html#s-empty) |
 
 ## State coverage
 
-Each screen file has a sticky state bar: Empty, Loading, In progress, Recoverable error, Fatal error, Success. A state that cannot occur is a dashed box that says "Not applicable" with the reason from [screens-part-a.md](../../screens-part-a.md). Extra views (Urdu, Hindi, admin, phone-only) follow the six.
+Each screen file has a sticky state bar: Empty, Loading, In progress, Recoverable error, Fatal error, Success. A state that cannot occur is a dashed box that says "Not applicable" with the reason from [screens-part-a.md](../../screens-part-a.md) or [screens-part-b.md](../../screens-part-b.md). The Files table counts the states drawn per screen; extra views (Urdu, Hindi, admin, phone-only, alternatives) follow the six.
 
-| File | Screen | States | Extra views |
-|---|---|---|---|
-| [A01](a01-public-home.html) | Public home, refused-topics list | 3 drawn, 3 n/a with reason (empty, progress, fatal) | Hindi (browser prefers Hindi) |
-| [A02](a02-sign-up.html) | Sign up | 5 drawn, 1 n/a with reason (fatal) | - |
-| [A03](a03-sign-in.html) | Sign in | 5 drawn, 1 n/a with reason (fatal) | - |
-| [A04](a04-links-and-reset.html) | Links and password reset | 5 drawn, 1 n/a with reason (fatal) | - |
-| [A05](a05-account-settings.html) | Account settings | 2 drawn, 4 n/a with reason (empty, progress, recoverable, fatal) | Urdu chosen: whole app mirrored, Phone-only account |
-| [A06](a06-delete-account.html) | Delete account | 5 drawn, 1 n/a with reason (empty) | Default view: what is given up, then confirm, Urdu |
-| [A07](a07-order-form.html) | Order form | 5 drawn, 1 n/a with reason (fatal) | Urdu (app language, right to left, mirrored), Hindi (app language) |
-| [A08](a08-order-summary.html) | Order summary and price | 4 drawn, 2 n/a with reason (empty, fatal) | Admin account, Urdu, Hindi |
-| [A09](a09-free-preview.html) | Free preview | 3 drawn, 3 n/a with reason (empty, progress, fatal) | Urdu book in an English app |
-| [A10](a10-order-progress.html) | Order progress | 4 drawn, 2 n/a with reason (empty, recoverable) | Attempt after a failure, Delayed at 30 minutes, After a preview |
-| [A11](a11-my-library.html) | My Library | 4 drawn, 2 n/a with reason (recoverable, fatal) | Urdu (mirrored; titles in their own script) |
-| [A12](a12-book-page.html) | Book page: versions, downloads | 5 drawn, 1 n/a with reason (empty) | Delete the whole book: confirm, Refunded delivered book, Urdu book |
-| [A13](a13-access-refused.html) | Link or access refused | 2 drawn, 4 n/a with reason (empty, loading, progress, success) | Visitor asking for a file |
-| [A14](a14-editor.html) | Editor | 6 drawn, 0 n/a with reason (none) | MCQs and checklist editor, Back-cover description editor, Urdu book in the editor |
-| [A15](a15-image-swap.html) | Image swap | 5 drawn, 1 n/a with reason (empty) | Before confirming: retired model |
-| [A16](a16-rewrite-with-ai.html) | Rewrite with AI | 6 drawn, 0 n/a with reason (none) | Instructions in Hindi |
-| [A17](a17-check-with-ai.html) | Check with AI and its report | 6 drawn, 0 n/a with reason (none) | Reopened from the book page |
-| [A18](a18-notices.html) | Notices (in-app, email, SMS) | 6 drawn, 0 n/a with reason (none) | Final message, Phone-only account, Message catalogue |
-
-AC4: the order form (A07) and the order summary (A08) are drawn in Urdu (right to left, mirrored) and Hindi, the library (A11) in Urdu. Numbers, emails and file sizes stay left to right inside Urdu lines. Fonts are system fonts only.
+AC4 of the Part A card: A07 (order form) and A08 (order summary) are drawn in Urdu (right to left, mirrored) and Hindi, A11 (library) in Urdu. Part B has one mirrored view (B20, Urdu wording); its other Urdu lines ("mirrors it") are the general rule and are not redrawn. Numbers, emails and file sizes stay left to right inside Urdu lines; digits are 0-9 everywhere.
 
 ## How to read a screen file
 
@@ -221,9 +273,10 @@ AC4: the order form (A07) and the order summary (A08) are drawn in Urdu (right t
 - The "ask for a free preview" button is on A08, as the screen list has it, not on the order form A07.
 - The default deletion view of A06, the attempt and delayed views of A10, and the retired-model notice of A15 are extra views, because the six states do not hold them.
 - Dark-theme contrast was chosen, not measured (UNVERIFIED).
+- Part B choices: the sample date is 18 Dec; the plan on offer is 120 credits for 899 rupees or 12 dollars, and the one subscriber keeps 100 credits for 799; the admin's menu keeps English labels in the mirrored Urdu view; the sample refund outcome is credits, with the money and too-old outcomes drawn as alternatives; live costs of a running attempt (B17) and counts on the admin home (B11) are the list author's choice, as the spec says.
 
 ## Checks run
 
-- Every Part A action id is in the `acts` header of the state named above (scripted; 0 missing).
+- Every action id of the list (184, Part A and B) is in the `acts` header of the state named above (scripted; 0 missing).
 - CSS and markup scanned for raw colours, lengths, durations and inline styles outside the token block (0 found); no `http`, `<script>`, `<link>`, `@import` or `url(` in any file.
-- All 18 files were rendered with headless Chrome and at least one state of each was looked at, with the Urdu views of A05, A06, A07, A08 and A11, the dark variant (A11) and the extra views of A09, A10, A12, A15 and A18. Not every state of every file was looked at; the Hindi views of A01, A07 and A08 were checked by the scans only.
+- All 38 files were rendered with headless Chrome and at least one state of each was looked at, with the Urdu views of A05, A06, A07, A08 and A11, the dark variant (A11) and the extra views of A09, A10, A12, A15 and A18. Not every state of every file was looked at; the Hindi views of A01, A07 and A08 were checked by the scans only. Part B: a sample was looked at (B01, B04, B05, B08, B12, B14, B15, B18, B20 and the A10 and A12 changes).
