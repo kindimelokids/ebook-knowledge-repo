@@ -1,0 +1,69 @@
+---
+id: p0f-52-index-counts-for-html
+title: cleanup.sh checks the line count of any text file an INDEX lists, not only .md
+phase: 0
+agent: implementer
+status: todo
+modules: [factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh]
+depends_on: []
+repo: knowledge-repo
+severity: High
+source: p3-13 pre-flight, 2026-12-23. cleanup.sh reports 76 drift findings of the form "line N of design/app/direction-1/INDEX.md has a count that is no number, or names no document" for rows such as "| [a01-public-home.html](a01-public-home.html) | HTML, 6 views | 248 |".
+created: 2026-12-23
+review_round: 0
+review_lines: 1
+---
+
+# p0f-52 — cleanup.sh checks the line count of any text file an INDEX lists, not only .md
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Rule 4 asks for exact line counts in every INDEX, and the Phase 3 design folders list 38 HTML mockups each,
+with their real `wc -l` count. `cleanup.sh`'s `line_counts` only takes a `.md` link or name as the row's
+document, so every HTML row with a number is reported as "names no document". The check that should
+prove those counts can't read them, and a gate that needs "no INDEX drift" (p3-13 AC4) can't pass. The
+fix: any text file the row links or names is the row's document, and its count is checked like a `.md`'s.
+
+## Acceptance criteria
+
+- [ ] AC1 — A row whose document is a link to, or a bare name of, a text file (`.md`, `.html`, `.css`, `.js`,
+  `.json`, `.txt`, `.py`, `.sh`, `.swift`, `.yml`, `.yaml`, `.csv`, `.svg`) has its count checked against
+  `wc -l`: a right count is silent, a wrong one is reported as "<file> has N lines, not M". A link with an
+  anchor (`a07.html#s-empty`) names the file before the `#`.
+- [ ] AC2 — Nothing else changes: a row with no file is still "names no document"; a web link is still no
+  document; a dash or `n/a` is still skipped; a fenced table is still an example. Every existing test passes.
+- [ ] AC3 — Test first: the new tests in `factory/scripts/tests/board-scripts.sh` fail on the old
+  `cleanup.sh` and pass on the new one, and the card's log says so.
+
+## Files to load
+
+| File | Why |
+|---|---|
+| `factory/scripts/cleanup.sh` §6 index drift (`line_counts`) | the code to change |
+| `factory/scripts/tests/board-scripts.sh` (the `cleanup` drift block) | where the tests go |
+
+## Out of scope
+
+- Any other drift rule; what counts as a document for "is not listed".
+- The design INDEX files themselves.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from the p3-13 pre-flight. Blocks p3-13 AC4.
