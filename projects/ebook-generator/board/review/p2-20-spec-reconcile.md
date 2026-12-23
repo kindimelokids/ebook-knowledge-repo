@@ -3,7 +3,7 @@ id: p2-20-spec-reconcile
 title: "Bring SPEC.md and the feature files in line with the owner's sign-off decisions"
 phase: 2
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -11,7 +11,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T08:19:28+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -137,3 +137,4 @@ left open.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). edits made; round 1 next
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing findings 1 and 2
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; fixed findings 1 and 2; filed .m1 to .m9; findings 4 and 6 noted on their open cards. Cards to close after a pass: m6-disclaimer-wording-version, f1…m1-feature-12-print-covers, m7-n4-refunded-fix, p2-15.m4 (the reviewer judged them settled).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
