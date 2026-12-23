@@ -58,7 +58,14 @@ The review of `p3-08-theme-course-workbook.m1-fit-rules-and-tokens` found a Low:
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 findings), reviewer-design, 2026-12-23, pinned 059f5c6
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | (none) | | | |
+  .qna has break-inside: avoid as .mcq does; every QnA and MCQ page rendered and looked at (12 questions with their writing areas, 20 with their options); PDFs pixel-identical to before; line counts exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
