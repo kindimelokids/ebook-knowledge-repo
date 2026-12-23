@@ -83,6 +83,14 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
   | 9 | Low | INDEX.md:171 | "5 admin accounts" where B14 draws 5 users and f11 A1 allows one admin |
   184 actions present; tokens clean; digits 0-9; line counts exact; a different idea from directions 2 and 3.
   ```
+Fixes before round 2:
+
+| Finding | Fix |
+|---|---|
+| 1 (High) | B17: every state has a book chooser; Success lists all 11 books (as B14) with owner, title, type, tier, total cost and "Open costs", the open book marked "Showing"; Empty and In progress use the same book at two moments. B15: every book view links "See this book's costs" to B17. F11.16 tagged on both. acts.py 184/184; tokens clean |
+
+Medium and Low findings: card `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -93,3 +101,4 @@ Direction 1, "Calm studio", gets its Part B screens of `design/screens.md`: payi
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. 20 Part B files; acts.py finds all 184 actions (exit 0, re-run by the orchestrator). Author's choices: prices by page range, packs 20/60/150, plan 40 credits for ₹799 / $10, bank time from f03 AC15 without the provider's name, B11 counts, B17 running-cost view; admin drawn in English except B20 Urdu.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL; fixing
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; the author fixed the High findings; Medium and Low filed as `p3-05-direction-1-money-admin-screens.m1-round-1-mediums`.
