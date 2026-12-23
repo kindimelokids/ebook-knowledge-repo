@@ -3,15 +3,15 @@ id: p2-08-feature-07-editor.m6-disclaimer-wording-version
 title: "Feature 07: whose disclaimer wording an edited version carries"
 phase: 2
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: [p2-08-feature-07-editor]
 repo: knowledge-repo
 severity: Medium
 source: review of p2-08-feature-07-editor round 2, 2026-12-22 (finding 2, Medium)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T08:45:04+0530
+branch: 
 created: 2026-12-22
 ---
 
@@ -60,3 +60,4 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: filed from `p2-08` round 2 (finding 2). No card waits for it.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
