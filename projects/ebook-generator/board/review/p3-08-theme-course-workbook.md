@@ -4,7 +4,7 @@ title: "The course / workbook theme, rendered as a sample book"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/book-themes/course-workbook]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T15:43:07+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p3-08-theme-course-workbook — The course / workbook theme, rendered as a sample book
@@ -73,3 +75,4 @@ Each book type has one fixed theme: its fonts, colours and spacing (feature-05 Q
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 3 plan (`board/HANDOFF.md` §Next action), after the Phase 2 gate passed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Sample "Organise Your Home in Small Steps": 26-page A4 screen PDF and interior, wrap cover with a 1.49 mm spine and no spine text under 80 pages, contact sheets as evidence. Author's choices, not the owner's: topic, 4 chapters of 5 pages, physical page numbers, copyright page on a right-hand page (no blank pages allowed), margins, worksheet capped at 3 fields and 5 rows. UNVERIFIED: the spine rate and barcode area; RGB, so CMYK, 300 ppi and the font licence are Phase 4's.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). output written; round 1 next
