@@ -71,8 +71,6 @@ AC25 says a fix of an already-refunded book that ends unfixed returns nothing. N
   ```
 - Round 2: pending
 
-- Round 1: pending
-
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 2, finding 2, Medium).

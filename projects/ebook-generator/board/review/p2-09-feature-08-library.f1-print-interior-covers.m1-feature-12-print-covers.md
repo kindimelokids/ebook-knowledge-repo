@@ -64,8 +64,6 @@ Under feature-08's D3 the print interior has a title page and a blank page where
   ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
-- Round 1: pending
-
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: filed from `p2-09-feature-08-library.f1-print-interior-covers` round 1 (finding 1). No card waits for it.

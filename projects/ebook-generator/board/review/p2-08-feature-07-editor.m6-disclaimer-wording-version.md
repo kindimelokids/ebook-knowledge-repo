@@ -64,8 +64,6 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
   ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
-- Round 1: pending
-
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: filed from `p2-08` round 2 (finding 2). No card waits for it.

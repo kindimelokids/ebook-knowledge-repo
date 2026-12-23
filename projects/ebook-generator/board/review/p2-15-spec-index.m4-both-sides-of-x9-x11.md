@@ -69,8 +69,6 @@ For X9 and X11 (and X5), SIGN-OFF.md §3 lists the feature-file edits only for t
   ```
 - Round 2: pending
 
-- Round 1: pending
-
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 2 (finding 1, Medium).
