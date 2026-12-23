@@ -3,7 +3,7 @@ id: p3-02-direction-1-user-screens.f1-a12-order-record
 title: "Direction 1: the order record on the book page (F2.29a)"
 phase: 3
 agent: ui-designer
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-1]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p3-02-direction-1-user-screens
 depth: 1
 source: review of p3-02-direction-1-user-screens round 2, 2026-12-23
 created: 2026-12-23
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:38:13+0530
+branch: 
 ---
 
 # p3-02-direction-1-user-screens.f1-a12-order-record — fix surviving finding: a12-order-record
@@ -82,3 +82,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-02-direction-1-user-screens round 2 (depth 1).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
