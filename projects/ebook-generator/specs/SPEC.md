@@ -1,7 +1,7 @@
 # SPEC — AI ebook generator
 
 > The single source of truth for what v1 is. Behaviour only; no implementation.
-> Status: draft (`p2-01-spec`, `p2-14` to `p2-19`, `p2-15`, `p2-20`); sign-off by the owner is the Phase 2 gate ([SIGN-OFF.md](SIGN-OFF.md))
+> Status: signed off by the owner 2026-12-23, Phase 2 gate passed (`p2-01-spec`, `p2-14` to `p2-19`, `p2-15`, `p2-20`; [SIGN-OFF.md](SIGN-OFF.md))
 > Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX

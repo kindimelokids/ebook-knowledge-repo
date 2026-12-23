@@ -23,7 +23,7 @@ in its safe form), the six KICKOFF §9 risks graded, and 43 open questions, each
 person that would settle it. Phase 0 is closed except for `p0f-26` (waits for the owner) and `p0f-46`
 (nothing waits for it). No app code exists yet.
 
-**Phase 2 (spec) waits for the owner's sign-off.** [specs/SPEC.md](../specs/SPEC.md) and all twelve feature files
+**Phase 2 gate passed 2026-12-23: the owner signed off the spec.** [specs/SPEC.md](../specs/SPEC.md) and all twelve feature files
 are written and reviewed (`p2-01` to `p2-19`, with their fix cards). `p2-15` carried the feature cards' 177 answers
 (134 the owner's, 43 delegated) into `specs/ANSWERS-F01-F06.md` and `ANSWERS-F07-F12.md`, and wrote
 [specs/SIGN-OFF.md](../specs/SIGN-OFF.md). On 2026-12-23 the owner kept all 43 delegated answers and took the
@@ -36,10 +36,10 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-1. **Phase 2:** the owner signs off SPEC.md and the twelve feature files (asked with `AskUserQuestion`): with the
-   reviews, the Phase 2 gate. Record the answer in SIGN-OFF.md and here. The ~150 Medium/Low `p2-` cards (the
-   `p2-20….m1` to `.m12` cards among them; `.m5` needs an owner answer) wait for each feature's Phase 5 planning
-   card (SIGN-OFF.md §4).
+1. **Phase 3 (design):** no `p3-` cards exist yet. Plan them first (KICKOFF §7: `design/app/` with 3–4 UI
+   directions, `design/book-themes/` with sample PDFs per book type; gate: review + the owner picks). The ~150
+   Medium/Low `p2-` cards (`p2-20….m1` to `.m12` among them; `.m5` needs an owner answer) wait for each feature's
+   Phase 5 planning card (SIGN-OFF.md §4).
 2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
 3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
    `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
@@ -76,7 +76,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-28` closed |
 | 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
 | 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate passed** 2026-12-21 (`p1-08`, round 1 PASS) |
-| 2 | SPEC.md, 12 feature files, 177 feature answers, the sign-off sheet | `specs/INDEX.md`, `specs/SIGN-OFF.md` | all reviewed 2026-12-23; the owner's §1/§2 decisions made in `p2-20` (round 2 PASS); waits for the owner's sign-off |
+| 2 | SPEC.md, 12 feature files, 177 feature answers, the sign-off sheet | `specs/INDEX.md`, `specs/SIGN-OFF.md` | all reviewed; the owner's §1/§2 decisions made in `p2-20` (round 2 PASS); **Phase 2 gate passed** 2026-12-23 (owner sign-off, `specs/SIGN-OFF.md`) |
 
 ## Decisions made since KICKOFF
 
@@ -96,6 +96,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-20 | A calculation is judged by its results, each no safer than the weakest number it rests on | An estimate from our own sample text could have reached the spec as a confirmed cost | the research skill §Claims without a page, `p0f-43`, `p0f-45` |
 | 2026-12-22 | **Delegated answers.** The owner told the feature sessions to take the recommended option for each open choice (repeated 2026-12-23). Each is recorded "owner-delegated 2026-12-22: recommended option" with the options weighed, never as the owner's own, and is reviewed at the sign-off | The owner: "Go ahead with your recommended approach", "run in auto pilot mode" | `specs/SIGN-OFF.md` §1 |
 | 2026-12-23 | **Sign-off decisions: accept all.** The owner kept every delegated answer as their own and took the recommended option on X1–X11 | The owner's answer to `AskUserQuestion` ("Accept all") | `specs/SIGN-OFF.md`, `p2-20` |
+| 2026-12-23 | **Spec signed off; Phase 2 gate passed.** | The owner's answer to `AskUserQuestion` ("Sign off") | `specs/SIGN-OFF.md` header |
 | 2026-12-21 | **The factory must work with any agentic tool**, not only Claude Code. This replaces KICKOFF §3 "Coding environment" | The owner: "i want the project to work with any agentic model setup" | `p0f-47` |
 | 2026-12-22 | **The disclaimer page follows the user's tick.** If the order-time topic check judges an unticked topic medical, legal or financial, the user must tick or confirm it is not, before paying. The AI judge also adds the page to an unticked book it finds sensitive, unless the user confirmed it is not. This narrows KICKOFF §3 "mandatory disclaimer pages" | The owner's answers in the spec interview | `specs/TRACEABILITY.md` R24, `specs/SPEC.md` C6; `p2-01` |
 | 2026-12-22 | **An upload marked "keep original" is not restyled**; it gets only the theme's frame and caption style. This narrows KICKOFF §3 Images ("uploads follow the style guide") | The owner's answer in the spec interview | `specs/TRACEABILITY.md` R19, `specs/SPEC.md` C4; `p2-14` |

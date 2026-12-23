@@ -5,6 +5,8 @@
 > SPEC.md edits that follow once they are settled. Written by `p2-15`.
 > **Decided by the owner on 2026-12-23** (asked with `AskUserQuestion`; answer "Accept all"): every delegated answer
 > in §1 is kept, and every conflict in §2 takes its recommended option. `p2-20` made the §3 edits.
+> **Signed off by the owner on 2026-12-23** (asked with `AskUserQuestion`; answer "Sign off"): SPEC.md and the twelve
+> feature files as `p2-20` left them. **Phase 2 gate passed.** The Medium and Low cards wait (§4).
 > Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
