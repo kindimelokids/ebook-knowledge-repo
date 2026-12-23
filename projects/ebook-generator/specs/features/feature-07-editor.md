@@ -45,7 +45,7 @@ version.
   then the editor opens V's content and shows its page count and the allowed range N to N+2.
 - **AC2** — Given the editor open on V, when the user changes an editable part and saves, then a new version
   appears in My Library with its screen PDF, print-ready PDF and EPUB, holding the change; V is unchanged and
-  each of V's three files still downloads.
+  each of V's four files still downloads.
 - **AC3** — Given a user's own edit saved as in AC2, then the user's credit balance is the same as before, and
   the admin view's cost of making that book (F11) shows no AI cost for the new version.
 - **AC4** — Given a book with versions V1, V2 and V3, when the user edits V1 and saves, then the new version is
@@ -60,8 +60,8 @@ version.
 
 - **AC7** — Given the editor on V, then the user can change, where V has that part: the title, subtitle and
   author; each chapter's text; its tips, worksheet text and QnA text; its MCQs (question, options and the marked
-  answer); its "how much did you learn" checklist statements; and any image, the front cover's included, by a
-  swap (section E). A part the book does not have (an extra not ordered; a checklist in a picture book) is not
+  answer); its "how much did you learn" checklist statements; the back cover's description (feature-05 D1; owner
+  2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X4); and any image, the front cover's included, by a swap (section E). A part the book does not have (an extra not ordered; a checklist in a picture book) is not
   offered.
 - **AC8** — Given the editor on V, then it offers no way to change the cover layout, the page layout, the book
   type's sections, the number or order of chapters, or the disclaimer page and its wording.
@@ -84,7 +84,7 @@ version.
 - **AC14** — Given a user's own edit saved, then only the free checks run on the new version: no AI judge runs
   and no credits are spent, and the version shows its free checks' result and no AI judge result.
 - **AC15** — Given a book that has a disclaimer page, when the user saves an edit, then the new version still
-  has the page, with the admin's wording, counted within N to N+2. Given an unticked book with no
+  has the page, with the wording in force when the book was ordered (feature-04 D2), counted within N to N+2. Given an unticked book with no
   disclaimer page, a user's own edit adds none, whatever the user wrote; only the paid check with AI (section F)
   judges the content, and it adds nothing either.
 
@@ -99,7 +99,7 @@ version.
 - **AC18** — Given a rewrite that succeeds, then its version has passed the validator as feature-04 AC2 says: the
   free checks on the whole version, and the AI judge on the rewritten part (with the MCQs and checklist AC17
   remakes), its repetition judged against the rest of the book; it is laid out in its type's template (F5) and
-  appears in My Library as a new version with its three files, made from V; the user sees that it passed.
+  appears in My Library as a new version with its four files, made from V; the user sees that it passed.
 - **AC19** — Given a rewrite running on V, when the user meanwhile edits and saves V or another version, then
   that save succeeds as in AC2, and the rewrite still ends as its own new version made from V, without the edits
   saved meanwhile; every version stays in My Library.
@@ -132,6 +132,10 @@ version.
   user's unsaved edits are untouched.
 - **AC25** — Given any image, when the user describes a new image and confirms the cost (AC33), then a new AI
   image in the book's style guide (its one model, style prompt and reference image) is made and saved as in AC24.
+- **AC25a** — Given a book whose image model is retired (feature-06 AC36), when the user starts a swap of AC24 or
+  AC25, then before confirming they are told that the swap remakes every AI image and restyled upload of the book
+  with the tier's current model, for the swap's price alone, and may cancel free; confirmed, the saved version
+  has every such image remade (feature-06 O21; owner 2026-12-23, X6).
 - **AC26** — Error path: Given an upload the app cannot read, or one showing refused content (the public list),
   when the user swaps it in, then it is refused with the reason, nothing is charged, and no version changes.
 - **AC27** — Error path: Given a description asking for refused content (the public list), when the user asks
@@ -178,7 +182,7 @@ version.
 | partial / in progress | Unsaved edits, offered back after leaving; a paid AI action running while the user edits | AC5, AC19 |
 | error (recoverable) | Page count outside N to N+2: cannot save; other failed checks: warnings; too few credits: pack or plan; refused upload or description; failed paid action: credits back | AC12, AC13, AC34, AC26, AC27, AC36 |
 | error (fatal) | Another user's book: refused | AC6 |
-| success | A new version with its three files in My Library; a check's report, kept | AC2, AC18, AC24, AC31 |
+| success | A new version with its four files in My Library; a check's report, kept | AC2, AC18, AC24, AC31 |
 
 Edge cases: an edit to an older version (AC4); a rewrite and a user's save at the same time (AC19); a cover
 image swap (AC7, AC23); a rewrite that finds sensitive content (AC20); a check that finds problems (AC32); a
@@ -218,6 +222,8 @@ round-1 fix: its price is the owner's answer Q3, and where the swap goes is Q12.
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 Q1-Q11 were asked of the owner on 2026-12-22 through the spec interview, and the owner picked each answer;
 where the label alone is short, the option's own words are quoted. Q12 is "owner-delegated 2026-12-22:
 recommended option": the owner told the coordinating session to take the recommended option, and reviews it
@@ -237,8 +243,8 @@ this file follows it. None is open.
 | Q9 | Where does a paid image swap's result go? | AC24 | 2026-12-22 | Its own new version, as a rewrite |
 | Q10 | May the user swap the front cover's image? | AC7, AC23 | 2026-12-22 | Yes, like any image; the cover layout stays |
 | Q11 | Is a check with AI's report kept? | AC31 | 2026-12-22 | Kept with the version it checked |
-| Q12 | Does a free "keep original" swap join the user's unsaved edits, or become its own version at once? | AC23 | 2026-12-22 (delegated) | owner-delegated 2026-12-22: recommended option: it joins the unsaved edits and is saved with them |
-| Q13 | In a rewrite, are parts that were not rewritten (the user's own text included) judged, and may they be regenerated? | AC18, AC21, AC38 | not asked here: settled by feature-04 D1 | owner-delegated 2026-12-22: recommended option, decided in `p2-05` (feature-04 AC2, D1, narrowed by D4): only the rewritten part is judged and regenerated; a check failing only elsewhere is a warning, a template difference included, except the page count and a character that cannot be shown, which decide on any page |
+| Q12 | Does a free "keep original" swap join the user's unsaved edits, or become its own version at once? | AC23 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: it joins the unsaved edits and is saved with them |
+| Q13 | In a rewrite, are parts that were not rewritten (the user's own text included) judged, and may they be regenerated? | AC18, AC21, AC38 | not asked here: settled by feature-04 D1 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept), decided in `p2-05` (feature-04 AC2, D1, narrowed by D4): only the rewritten part is judged and regenerated; a check failing only elsewhere is a warning, a template difference included, except the page count and a character that cannot be shown, which decide on any page |
 
 ## Traceability
 
@@ -250,7 +256,7 @@ this file follows it. None is open.
 | AC4 | S2 |
 | AC5 | owner 2026-12-22 (Q6) |
 | AC6 | SPEC Roles (a user cannot see or change another user's books) |
-| AC7 | SPEC F7 steps; C5; KICKOFF §3 Editable; R33, R46; owner 2026-12-22 (Q2, Q10) |
+| AC7 | SPEC F7 steps; C5; KICKOFF §3 Editable; R33, R46; owner 2026-12-22 (Q2, Q10); feature-05 D1; owner 2026-12-23 (X4) |
 | AC8 | S1; SPEC Scope "not in v1" (cover and page layout) |
 | AC9 | owner 2026-12-22 (Q7); N5 |
 | AC10 | SPEC F7 ("the app never replaces the user's text"); R28 |
@@ -258,7 +264,7 @@ this file follows it. None is open.
 | AC12 | SPEC F7 failure modes; R18, R28; N3 |
 | AC13 | R28; R31 (the free checks check readability); F4 free checks |
 | AC14 | R28, R29; N6 (on a user's own edit, only through the paid check) |
-| AC15 | N7, N3, R13; S6 |
+| AC15 | N7, N3, R13; S6; feature-04 D2 |
 | AC16 | R47; C5; SPEC glossary "Rewrite with AI" |
 | AC17 | owner 2026-12-22 (Q1); card AC5 (`p2-19` round 1, finding 5) |
 | AC18 | SPEC F7 steps and success; F4 trigger; F5; R10; feature-04 AC2 and D1 (owner-delegated 2026-12-22, Q13) |
@@ -269,6 +275,7 @@ this file follows it. None is open.
 | AC23 | R19; C4; owner 2026-12-22 (Q3: "'keep original' for free"; Q10); owner-delegated 2026-12-22 (Q12) |
 | AC24 | owner 2026-12-22 (Q3, Q9); C4 |
 | AC25 | owner 2026-12-22 (Q3, Q9); C4; KICKOFF §3 Images |
+| AC25a | feature-06 O21, AC36; C4; owner 2026-12-23 (X6) |
 | AC26 | SPEC F6 failure modes; R16 |
 | AC27 | R16; S5 |
 | AC28 | S5; R28 |

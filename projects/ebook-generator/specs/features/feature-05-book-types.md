@@ -199,6 +199,9 @@ fit (AC27–AC31).
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below, D1 to D9 included, as their own: each is now "owner
+2026-12-23" ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 All asked of the owner with `AskUserQuestion` on 2026-12-22; none is open.
 
 | # | Question | Blocks | Answer |

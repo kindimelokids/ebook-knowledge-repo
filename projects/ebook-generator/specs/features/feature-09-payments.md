@@ -126,9 +126,11 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   it), the user's own payment for a paused plan (AC25), a retry (AC24) or a renewal (AC14), still pending at that
   moment, when it is confirmed after the cancellation or deletion, then it does not revive or extend the plan: no
   new month starts, no allowance is added, the renewal date does not move, its mandate is cancelled at once
-  (AC28), and the payment is refunded in full at once, with no action from the user, who is told by email, and in
-  the app while the account exists, with how long their bank may take to show it, as the payment provider
-  publishes it. An ending plan keeps running to its end date with the allowance it had (AC17) (delegated Q16).
+  (AC28), and the payment is refunded in full at once, with no action from the user. After a cancellation the
+  user is told by email and in the app, with how long their bank may take to show it, as the payment provider
+  publishes it; after an account deletion nothing is sent, since no address is kept (feature-01 AC28): the
+  deletion screen and final message said so in advance (feature-01 AC22a; owner 2026-12-23, SIGN-OFF.md X10).
+  An ending plan keeps running to its end date with the allowance it had (AC17) (delegated Q16).
 
 ### When a payment fails
 
@@ -234,6 +236,8 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 All asked of the owner on 2026-12-22 by this card's session; all answered.
 
 Q1–Q11: the owner's own answers. Q12–Q16: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`, Q16 in `.f2.f1`), after the owner delegated open choices
@@ -252,11 +256,11 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q9 | Before a billing country is picked, which currency are prices shown in? | AC1, AC2 | Visitors see both; a signed-in user is asked the country the first time a price is shown to them |
 | Q10 | A cancelled plan is still running: can the user subscribe again? | AC18 | They may undo the cancellation before the end date, with no payment then |
 | Q11 | Does a failed renewal debit get tried again automatically? | AC24 | Once a day for up to 3 days; then the plan waits for the user |
-| Q12 | While a payment is pending, may the user pay again for the same purchase, and which payment stands? | AC21, AC22 | owner-delegated 2026-12-22: recommended option. Yes; the first payment confirmed applies, and any later one for the same purchase is refunded in full |
-| Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner-delegated 2026-12-22: recommended option. Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
-| Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner-delegated 2026-12-22: recommended option. That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
-| Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner-delegated 2026-12-22: recommended option. Only the mandate registered with the payment that applied; every other is cancelled at once, including one whose payment ends unconfirmed or is refunded, so no failed or abandoned attempt leaves a live mandate |
-| Q16 | A plan payment still pending when the user cancels the plan (or deletes the account) is confirmed afterwards: what happens? | AC25, AC28, AC29 | owner-delegated 2026-12-22: recommended option. It is refunded in full at once and its mandate cancelled; the plan is not revived or extended |
+| Q12 | While a payment is pending, may the user pay again for the same purchase, and which payment stands? | AC21, AC22 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). Yes; the first payment confirmed applies, and any later one for the same purchase is refunded in full |
+| Q13 | RBI's rules apply only to domestic cards, a vendor says (`payments-india` C4.6): how does C7 apply to a plan paid with another method? | AC10, AC14, AC18, AC24 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). Every plan, in either currency, is registered with extra authentication, and the app itself tells every plan user at least 24 hours before each debit, with how to cancel; a method issued in India also gets its issuer's notice |
+| Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
+| Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). Only the mandate registered with the payment that applied; every other is cancelled at once, including one whose payment ends unconfirmed or is refunded, so no failed or abandoned attempt leaves a live mandate |
+| Q16 | A plan payment still pending when the user cancels the plan (or deletes the account) is confirmed afterwards: what happens? | AC25, AC28, AC29 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). It is refunded in full at once and its mandate cancelled; the plan is not revived or extended |
 
 ## Traceability
 
@@ -290,4 +294,4 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC26 | R37; owner Q3, Q2; assumption A6; AC28 |
 | AC27 | `payments-india` C4.4, C4.5 (both CONFIRMED) |
 | AC28 | delegated Q15; C7; owner Q2; R48; `payments-india` C4.1 (a mandate can be withdrawn) |
-| AC29 | delegated Q16; owner Q2 (a cancel takes no further debit); R48; R40 (telling the bank's time) |
+| AC29 | delegated Q16; owner Q2 (a cancel takes no further debit); R48; R40 (telling the bank's time); feature-01 Q10, AC22a (owner 2026-12-23, X10) |

@@ -2,7 +2,7 @@
 
 > Every answer recorded on the cards of feature files 01 to 06 (`p2-02` to `p2-07` and their fix cards), with what it
 > changes in [SPEC.md](SPEC.md). Carried in by `p2-15`; files 07 to 12 are in [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md).
-> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9 (`p2-20`: the owner kept every delegated answer)
 
 ## INDEX
 1. [How to read the tables](#how-to-read-the-tables) — read first
@@ -18,12 +18,12 @@
 - **Id** is the answer's id in the feature file's Open questions table, where the full question, the options and
   the criteria it settles are.
 - **By:** "owner" means the owner picked it in the card's interview, on 2026-12-22 unless another date is given.
-  "delegated" means "owner-delegated 2026-12-22: recommended option": the card's writer took the recommended option
+  "owner 2026-12-23 (delegated, kept)" was "owner-delegated 2026-12-22: recommended option": the card's writer took the recommended option
   under the owner's instruction of 2026-12-22, repeated on 2026-12-23. The options weighed and the reason are on the
-  card's handoff log. The owner reviews every delegated answer at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1).
+  card's handoff log. At the sign-off on 2026-12-23 the owner kept every one as their own ([SIGN-OFF.md](SIGN-OFF.md) §1).
 - **Changes in SPEC.md** names each flow (F), NFR (N), constraint (C) or requirement (R) the answer adds to or
-  narrows. "—" means it refines the feature file only. SPEC.md's flows point back here; the SPEC.md edits that
-  follow are made after the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §3).
+  narrows. "—" means it refines the feature file only. `p2-20` brought SPEC.md in line with every answer
+  ([SIGN-OFF.md](SIGN-OFF.md) §3).
 
 ## Feature 01 — accounts
 
@@ -43,9 +43,9 @@
 | Q10 | When the deletion is done, a final email (SMS for a phone-only account) in the user's language; then the address is not kept | owner | F1 failure modes, R14 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X10) |
 | Q11 | Before a language is picked, screens use the browser's language if it is one of the nine, else English | owner | F1 step 2, F12, R5 |
 | Q12 | A phone-only account gets SMS wherever other accounts get email | owner 2026-12-23 | F1, F3 and F7 notices (R17) |
-| D1 | A waiting email-and-password sign-up is voided when the address gets an account another way | delegated | — |
-| D2 | The deletion screen and the final message say that an announced debit taken anyway will be refunded | delegated | F1 failure modes, R40, R48 |
-| D3 | A sign-up gets the sign-up credit amount set when the account becomes usable | delegated | F1 step 3, R15 |
+| D1 | A waiting email-and-password sign-up is voided when the address gets an account another way | owner 2026-12-23 (delegated, kept) | — |
+| D2 | The deletion screen and the final message say that an announced debit taken anyway will be refunded | owner 2026-12-23 (delegated, kept) | F1 failure modes, R40, R48 |
+| D3 | A sign-up gets the sign-up credit amount set when the account becomes usable | owner 2026-12-23 (delegated, kept) | F1 step 3, R15 |
 
 ## Feature 02 — order
 
@@ -62,8 +62,8 @@
 | Q7 | "3 free previews a month" is the calendar month, India time | owner | F2 step 4, R45 |
 | Q8 | The preview's chapter 1 includes its extras, and the paid book keeps them | owner 2026-12-23 | F2 step 4, R45 |
 | Q9 | The preview's chapter 1 includes its images at the tier's quality, and the paid book keeps them | owner 2026-12-23 | F2 step 4, R45, N1, N2 |
-| D1 | Ticking the sensitive box, or confirming the book is not sensitive, after a preview keeps the preview | delegated | F2 step 4, R24 |
-| D2 | A preview counts toward the 3 from when it is asked for; one that fails is given back | delegated | F2 step 4, R45 |
+| D1 | Ticking the sensitive box, or confirming the book is not sensitive, after a preview keeps the preview | owner 2026-12-23 (delegated, kept) | F2 step 4, R24 |
+| D2 | A preview counts toward the 3 from when it is asked for; one that fails is given back | owner 2026-12-23 (delegated, kept) | F2 step 4, R45 |
 
 ## Feature 03 — generation
 
@@ -79,7 +79,7 @@
 | Q6 | A retry shows on the progress page as "attempt k of 4", with no reason | owner | F3 steps, R32 |
 | Q7 | A change on the progress page shows within 10 seconds, without reloading | owner | F3 steps, R17 |
 | Q8 | Every F3 notice (ready, delayed, could not be made) is sent within 1 minute of its event | owner 2026-12-23 | F3 steps, R17 |
-| Q9 | An attempt still running when the order ends refunded (attempt 4 failed, or the 24-hour mark passed) is stopped at that moment, and no new one starts | delegated | F3 failure modes, N4 |
+| Q9 | An attempt still running when the order ends refunded (attempt 4 failed, or the 24-hour mark passed) is stopped at that moment, and no new one starts | owner 2026-12-23 (delegated, kept) | F3 failure modes, N4 |
 
 ## Feature 04 — validator
 
@@ -91,11 +91,11 @@
 | Q2 | The free preview passes the free checks and the AI judge before it is shown; the paid book never regenerates the previewed parts, and a repetition with a later chapter is fixed in the later chapter; a preview that still fails is not shown and not counted | owner | F2 step 4, F4, R45 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X9) |
 | Q3 | The disclaimer page carries the admin's wording for each kind (medical, legal, financial) found; a ticked book where none was found carries all three | owner | F4, C6, R13, F11 |
 | Q4 | R43's calibration stops at 20 at-level and 20 harder chapters per pair; a pair still short of 5 has no free readability check, and the AI judge alone checks it | owner | Left to Phase 4 (readability limits), R43 |
-| D1 | In a rewrite with AI or a one-chapter fix, a check failing only on a part not rewritten is a warning; narrowed by D4 | delegated | F7, F10, N6, R28 |
-| D2 | A disclaimer page keeps the wording in force when the book was ordered; an admin's change reaches only later orders | delegated | F11 success, R13 |
-| D3 | In the paid book, the AI judge does not judge the previewed parts again; the free checks still run on them | delegated | F2 step 4, F4, R45 |
-| D4 | In a rewrite with AI or a one-chapter fix, the page count and characters that cannot be shown decide the result on every page; a template difference on a page not rewritten is a warning | delegated | F7, F10, N5 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
-| D5 | "The previewed parts are never regenerated" governs only the version made for the order; later rewrites, fixes and edits treat them like any part | delegated | F2 step 4, F10, R45 |
+| D1 | In a rewrite with AI or a one-chapter fix, a check failing only on a part not rewritten is a warning; narrowed by D4 | owner 2026-12-23 (delegated, kept) | F7, F10, N6, R28 |
+| D2 | A disclaimer page keeps the wording in force when the book was ordered; an admin's change reaches only later orders | owner 2026-12-23 (delegated, kept) | F11 success, R13 |
+| D3 | In the paid book, the AI judge does not judge the previewed parts again; the free checks still run on them | owner 2026-12-23 (delegated, kept) | F2 step 4, F4, R45 |
+| D4 | In a rewrite with AI or a one-chapter fix, the page count and characters that cannot be shown decide the result on every page; a template difference on a page not rewritten is a warning | owner 2026-12-23 (delegated, kept) | F7, F10, N5 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
+| D5 | "The previewed parts are never regenerated" governs only the version made for the order; later rewrites, fixes and edits treat them like any part | owner 2026-12-23 (delegated, kept) | F2 step 4, F10, R45 |
 
 ## Feature 05 — book types
 
@@ -115,15 +115,15 @@
 | Q10 | Every chapter starts on a new page; no blank page is ever added | owner | F5 steps, N3 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
 | Q11 | The required image places (cover, course chapter opener, case photo, picture-book page) are filled in every tier; the optional ones up to the tier's image count | owner | F6, R6, N1, Left to Phase 4 (image counts) |
 | Q12 | Each book type has one fixed theme | owner | N5, glossary |
-| D1 | The back cover holds the title, a short description written with the book, and the author, with the barcode area clear | delegated | F5 steps (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
-| D2 | A case book groups its cases into chapters by category, with the extras after each chapter | delegated | F5 steps |
-| D3 | Text the user saved past an overflow warning makes its place grow (a taller box, or the page continuing onto the next); nothing is shrunk or cut | delegated | F7 failure modes (R28 unchanged) |
-| D4 | Each chapter has 3 tips, 1 worksheet, 5 MCQs, 3 QnA and 4 checklist statements | delegated | F2 step 2, R2 |
-| D5 | Page size: A4 for course and case books, 6 × 9 in for how-to, 8.5 × 8.5 in for picture books; IngramSpark's support for A4 and 8.5 × 8.5 is `UNVERIFIED` | delegated | F5 steps, a new R-id, Left to Phase 4 |
-| D6 | Whether a case book gets the medical headings is decided by the order-time topic check, and kept for every version | delegated | F2, glossary "Topic check" |
-| D7 | Only section and step images carry captions | delegated | F6 |
-| D8 | The copyright page carries ©, the year, the author and the title, and nothing about the app | delegated | F5 steps, R21 |
-| D9 | A case book's contents page lists every case | delegated | F5 steps |
+| D1 | The back cover holds the title, a short description written with the book, and the author, with the barcode area clear | owner 2026-12-23 (delegated, kept) | F5 steps (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
+| D2 | A case book groups its cases into chapters by category, with the extras after each chapter | owner 2026-12-23 (delegated, kept) | F5 steps |
+| D3 | Text the user saved past an overflow warning makes its place grow (a taller box, or the page continuing onto the next); nothing is shrunk or cut | owner 2026-12-23 (delegated, kept) | F7 failure modes (R28 unchanged) |
+| D4 | Each chapter has 3 tips, 1 worksheet, 5 MCQs, 3 QnA and 4 checklist statements | owner 2026-12-23 (delegated, kept) | F2 step 2, R2 |
+| D5 | Page size: A4 for course and case books, 6 × 9 in for how-to, 8.5 × 8.5 in for picture books; IngramSpark's support for A4 and 8.5 × 8.5 is `UNVERIFIED` | owner 2026-12-23 (delegated, kept) | F5 steps, a new R-id, Left to Phase 4 |
+| D6 | Whether a case book gets the medical headings is decided by the order-time topic check, and kept for every version | owner 2026-12-23 (delegated, kept) | F2, glossary "Topic check" |
+| D7 | Only section and step images carry captions | owner 2026-12-23 (delegated, kept) | F6 |
+| D8 | The copyright page carries ©, the year, the author and the title, and nothing about the app | owner 2026-12-23 (delegated, kept) | F5 steps, R21 |
+| D9 | A case book's contents page lists every case | owner 2026-12-23 (delegated, kept) | F5 steps |
 
 ## Feature 06 — images
 
@@ -149,6 +149,6 @@
 | O16 | With no chapters yet, the user picks from the free preview's contents, else describes the place in a few words; it can be moved later, free | owner 2026-12-23 | F2 step 2, F7 |
 | O17 | More uploads in a chapter than its image places: the extras go to the nearest chapter with a free place, and the user is told | owner 2026-12-23 | F2 step 2 |
 | O18 | Moving an upload onto a place holding an AI image makes the two trade places, free | owner 2026-12-23 | F7 steps |
-| O19 | When an upload's place is unknown at payment, the low-resolution warning measures it against the template's largest image place | delegated | F2, F6 |
-| O20 | A few-words upload fitting several chapters goes to the first; fitting none, to the first chapter with a free place; the user is told where | delegated | F2 step 2 |
-| O21 | When a book's image model is retired by its provider, the next paid swap or fix remakes all its AI images and restyled uploads with the tier's current model; the user is told before a paid swap and may cancel free | delegated | C4, F6, F7, F10 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
+| O19 | When an upload's place is unknown at payment, the low-resolution warning measures it against the template's largest image place | owner 2026-12-23 (delegated, kept) | F2, F6 |
+| O20 | A few-words upload fitting several chapters goes to the first; fitting none, to the first chapter with a free place; the user is told where | owner 2026-12-23 (delegated, kept) | F2 step 2 |
+| O21 | When a book's image model is retired by its provider, the next paid swap or fix remakes all its AI images and restyled uploads with the tier's current model; the user is told before a paid swap and may cancel free | owner 2026-12-23 (delegated, kept) | C4, F6, F7, F10 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |

@@ -2,7 +2,7 @@
 
 > Every requirement R1 to R50 of [SPEC.md](SPEC.md), with where it comes from. Moved out of SPEC.md by `p2-16`
 > to keep it within 300 lines; SPEC.md's flows, NFRs and constraints cite these ids.
-> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9 (`p2-20`)
 
 ## INDEX
 1. [Requirements](#requirements) — R1 to R50, each with its source
@@ -22,7 +22,7 @@
 | R6 Three tiers: model, images, length; Basic ≤ 50 pages, Premium ≤ 300 | owner 2026-12-22; KICKOFF §3 Pricing | yes |
 | R7 Per-book price shown before ordering, packs and a monthly plan; low launch prices, raised later by the admin | owner 2026-12-22 | yes |
 | R8 Rupees in India, US dollars elsewhere | owner 2026-12-22 | yes |
-| R9 Screen PDF, print-ready PDF and EPUB per version | owner 2026-12-22; `book-design` C6.1, C6.5 | yes |
+| R9 Screen PDF, print-ready PDF and EPUB per version; the print-ready PDF is an interior plus a wrap cover, so four files (feature-08 Q1) | owner 2026-12-22; `book-design` C6.1, C6.5 | yes |
 | R10 Two-layer validator | KICKOFF §3 Content validator | yes |
 | R11 Pages 24 to 300 | owner 2026-12-22; `book-design` C6.1 (24-page minimum) | yes |
 | R12 Credits back on failure (after R32's attempts); free fix within 7 days, money back only if unfixable | owner 2026-12-22; `competitors` C3.2; `payments-india` C6.1 | yes |
@@ -61,7 +61,7 @@
 | R45 Up to 3 free previews a month per account; the paid book keeps the previewed contents and chapter 1 | owner 2026-12-22 | yes |
 | R46 "How much did you learn": a checklist of each chapter's key points the reader ticks off, at the end of each chapter; not in picture books | owner 2026-12-22; KICKOFF §6 Form inputs | yes |
 | R47 One "rewrite with AI" acts on one chapter, or its tips, worksheet or QnA, with the user's instructions | owner 2026-12-22 | yes |
-| R48 Account deletion: the user is shown their unspent credits and confirms giving them up; an active plan and its mandate are cancelled at once; an order or fix still running ends by its own rules (F3, F10) before everything is deleted; no delivered book is refunded because of a deletion | owner 2026-12-22 (three answers); R14 | yes |
+| R48 Account deletion: the user is shown their unspent credits and confirms giving them up; an active plan and every mandate registered for it are cancelled at once, and a plan payment confirmed after the deletion is refunded (feature-09 Q15, Q16; SIGN-OFF.md X10); an order or fix still running ends by its own rules (F3, F10) before everything is deleted; no delivered book is refunded because of a deletion | owner 2026-12-22 (three answers); R14 | yes |
 | R49 A failing part is regenerated up to 2 times within an attempt; still failing, the attempt fails and counts as one of the 3 retries | owner 2026-12-22 | yes |
 | R50 A failed fix returns only the credits of rewrites whose own 7-day window is still open | owner 2026-12-22 | yes |
 
@@ -69,11 +69,10 @@
 
 The interviews of the twelve feature cards (`p2-02` to `p2-13`) and their fix cards recorded 177 more answers. To keep
 this file within 300 lines they are in two files, one row per answer, each with the SPEC.md flows, NFRs, constraints
-and requirements it changes: [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md). SPEC.md's flows,
-NFRs and constraints each list the answers that change them ("Changed by"). "Delegated" answers were taken on the
-owner's behalf and are reviewed at the sign-off, with the conflicts between answers: [SIGN-OFF.md](SIGN-OFF.md).
+and requirements it changes: [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md). `p2-20` brought SPEC.md's
+flows, NFRs and constraints in line with them. "Delegated" answers were taken on the owner's behalf; the owner kept all of them on 2026-12-23, and settled the conflicts between answers: [SIGN-OFF.md](SIGN-OFF.md).
 
-| Feature file | Owner's own answers | Delegated | Where |
+| Feature file | Owner's own answers | Delegated (kept 2026-12-23) | Where |
 |---|---|---|---|
 | [feature-01-accounts.md](features/feature-01-accounts.md) | 12 | 3 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-01--accounts) |
 | [feature-02-order.md](features/feature-02-order.md) | 9 | 2 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#feature-02--order) |

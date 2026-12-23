@@ -122,7 +122,7 @@ Numbered, observable, independently checkable. "The book's style" means its styl
 
 - **AC27** — Given a version open in the editor, when the user swaps an image, the cover's included, then they may
   put in its place an upload (restyled, or marked "keep original") or a new AI image from a description they
-  write; the page layout does not change, and saving makes a new version with its three files (O4, C5, F7).
+  write; the page layout does not change, and saving makes a new version with its four files (O4, C5, F7).
 - **AC28** — Given a swap for an upload marked "keep original", when the user saves, then no credits are taken
   (O4).
 - **AC29** — Given a swap for a restyled upload or a new AI image, when the user confirms, then they first see
@@ -183,7 +183,7 @@ photos included unless I say otherwise, so that the book looks professionally ma
 ≤ 20 MB), the rights tick (required), a chapter or the cover from the preview's contents or a few words on where
 it belongs, and an optional "keep original" mark. At most the tier's number of images in uploads. In the editor:
 an upload or a description for a new AI image, and the image place.
-**Out:** a version whose images sit in their template places in all three files (R9), with a caption each where
+**Out:** a version whose images sit in their template places in all four files (R9), with a caption each where
 the template gives one; notices: low resolution (AC14), where moved uploads went (AC17), unrestyled uploads and
 why (AC22).
 **Persisted:** with the book (C2): its style guide (image model and preset style), the character reference pictures (AC5), each upload as sent,
@@ -198,6 +198,8 @@ its mark, placement and rights tick, and every version's images. All of it is de
 - Prices of a paid swap as numbers → the admin (F11), from Phase 4's costs.
 
 ## Open questions
+
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
 
 O1 to O18 were asked of the owner with `AskUserQuestion` in this card's interview. O19 and O20 arose in round 1
 of the review, and O21 in fix card `.f1-model-across-versions` (owner confirmed "go ahead with recommended" again
@@ -225,9 +227,9 @@ Phase 2 sign-off. None is open.
 | O16 | How does the user pick a chapter when chapters do not exist yet? | AC15, AC16, AC35 | 2026-12-23 | owner 2026-12-23: from the free preview's contents if taken, else a few words; the user may move it in the editor later, free |
 | O17 | More uploads in a chapter than its image places? | AC17 | 2026-12-23 | owner 2026-12-23: the extras go to the nearest chapter with a free place, and the user is told where |
 | O18 | Moving an upload onto a place that holds an AI image? | AC35 | 2026-12-23 | owner 2026-12-23: the two trade places, free; the AI image may then sit where it was not drawn for, and the user may swap it (paid) |
-| O19 | The low-resolution warning when an upload's place is not known before paying? | AC14 | delegated | owner-delegated 2026-12-22: recommended option: measure against the largest image place the template has, cover included, and say it may print blurred if placed that large |
-| O20 | A no-preview upload whose words fit several chapters or none? | AC16 | delegated | owner-delegated 2026-12-22: recommended option: several → the first in book order; none → the first chapter with a free image place; the user is told where each went |
-| O21 | A book's image model is retired by its provider, and a swap or fix needs a new image? | AC36 | delegated | owner-delegated 2026-12-22: recommended option: that version remakes all the book's AI images and restyled uploads with the tier's current model and the same style, at the swap's price alone; the user is told first and may cancel |
+| O19 | The low-resolution warning when an upload's place is not known before paying? | AC14 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: measure against the largest image place the template has, cover included, and say it may print blurred if placed that large |
+| O20 | A no-preview upload whose words fit several chapters or none? | AC16 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: several → the first in book order; none → the first chapter with a free image place; the user is told where each went |
+| O21 | A book's image model is retired by its provider, and a swap or fix needs a new image? | AC36 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: that version remakes all the book's AI images and restyled uploads with the tier's current model and the same style, at the swap's price alone; the user is told first and may cancel |
 
 ## Assumptions
 

@@ -79,8 +79,10 @@ script, so that I can order, read, sell and print books my readers understand, w
   (say Telugu), when the book is delivered, then the book is written in Telugu. Rewrite instructions (F7) and fix
   requests (F10) may also be typed in any language; what they produce is in the book's language.
 - **AC14** — Given a delivered version in book language X, for each X of the nine, when the user opens any of its
-  three files (screen PDF, print-ready PDF, EPUB), then every page the app wrote is in X: front cover, back cover,
-  contents page, chapter headings and text, tips, worksheets, MCQs and their answers, QnA and model answers, the
+  four files (screen PDF, print-ready interior PDF and its wrap cover, EPUB), then every page the app wrote is in X:
+  front cover and back cover (in the print-ready files these are on the wrap cover, and the interior has a title
+  page in the front cover's place; feature-08 D3; owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X7; an Urdu
+  book, bound on the right (answer 1), has its wrap cover run front, spine, back from left to right), contents page, chapter headings and text, tips, worksheets, MCQs and their answers, QnA and model answers, the
   "how much did you learn" checklist, image captions, the disclaimer page, and the template's own fixed words
   (such as "Contents", "Chapter", "Answers"). The same holds for the free contents page and chapter 1 (F2 step 4).
   Text the user typed (a title, subtitle, author's name or their own edit) appears as they typed it.
@@ -103,7 +105,7 @@ script, so that I can order, read, sell and print books my readers understand, w
 
 ### Characters and consistency in every language (N3, N5)
 
-- **AC18** — Given a version in any of the nine, when its three files are made, then every character on every page
+- **AC18** — Given a version in any of the nine, when its four files are made, then every character on every page
   is drawn as its letter: no empty boxes, no question marks or blank spaces in its place, Indian-script letters
   joined into their combined forms, and Urdu letters joined as the script joins them. The validator checks every
   page of every version for characters the page cannot show and records the result with the version.
@@ -200,6 +202,8 @@ each topic's approved disclaimer wording per language, and which wording each ve
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 None is open. 1–10 were answered by the owner; 11–12 came from round 1 of the review, after the owner told
 the sessions to go ahead with their recommended options, and are owner-delegated (reviewed at the Phase 2 sign-off).
 
@@ -215,8 +219,8 @@ the sessions to go ahead with their recommended options, and are owner-delegated
 | 8 | Does price depend on language? | AC12 | 2026-12-22 | No: one price for all nine |
 | 9 | Urdu script style? | AC17 | 2026-12-22 | Nastaliq |
 | 10 | Does N1's ₹10 hold in every language? | AC28 | 2026-12-22 | Yes, measured in each of the nine |
-| 11 | English as a book's subject (code, quotations, English lessons) in an Indian-language book? | AC15, AC22a | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: allowed when set apart as example, quotation or code |
-| 12 | A disclaimer topic with no approved wording in a book's language? | AC26a | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: every topic approved in all nine before launch |
+| 11 | English as a book's subject (code, quotations, English lessons) in an Indian-language book? | AC15, AC22a | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: allowed when set apart as example, quotation or code |
+| 12 | A disclaimer topic with no approved wording in a book's language? | AC26a | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: every topic approved in all nine before launch |
 
 ## Traceability
 
@@ -234,7 +238,7 @@ the sessions to go ahead with their recommended options, and are owner-delegated
 | AC11 | R4; F2 step 1; `competitors` C5.4 (CONFIRMED: a rival writes books in these nine) |
 | AC12 | owner 2026-12-22 (one price for all nine); `competitors` C5.2 (CONFIRMED: a rival charges more per page for Malayalam and Kannada) |
 | AC13 | R4; R47; F10 steps. Assumption: the book language, not the typing language, decides what is written |
-| AC14 | R4; F12 steps ("every book page"); F5 steps (the book's parts); R15, R33, R46 |
+| AC14 | R4; F12 steps ("every book page"); F5 steps (the book's parts); R15, R33, R46; feature-08 D3; owner 2026-12-23 (X7); answer 1 (binding on the right) for the Urdu wrap cover |
 | AC15 | owner 2026-12-22 (English words); owner-delegated 2026-12-22: recommended option (English as subject matter) |
 | AC16 | R4; F2 step 1; SPEC §Scope (translation is not in v1). Assumption: a version keeps its book's language |
 | AC17 | R4; F12 steps; owner 2026-12-22 (Urdu books open from the right; Nastaliq) |

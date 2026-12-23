@@ -74,9 +74,13 @@ Times run from the fix request (A6).
   required sections, MCQ and QnA answers, readability) found only in a part the fix may not change (AC11, AC12)
   is listed to the user as a warning, as after their own edit (F7), and does not fail the attempt (D1). A
   failure in a part the fix may change, and the checks of the whole book (N to N+2 pages in the screen PDF, the
-  print-ready PDF and a fixed-layout EPUB; every page matching the type's template; the disclaimer page where F4
-  requires it), decide the result: the fix meets them by changing only the parts it may change, and an attempt
-  that cannot fails (AC18).
+  print-ready interior PDF and a fixed-layout EPUB; every page the fix changed matching the type's template; the
+  disclaimer page where F4 requires it), decide the result: the fix meets them by changing only the parts it may
+  change, and an attempt that cannot fails (AC18). A template difference on a page the fix did not touch is a
+  warning (feature-04 AC2, D4; owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X11).
+- **AC13a** — Given a fix that must make a new image for a book whose image model is retired (feature-06 AC36),
+  when it runs, then it remakes every AI image and restyled upload of the book with the tier's current model and
+  the same style, and its notice says so (feature-06 O21; owner 2026-12-23, X6).
 - **AC33** — *Error path.* Given a version in which the user's own edits left chapter 3's worksheet empty and
   chapter 3's text failing the readability check (both saved with warnings, F7), when a fix naming chapter 5 only
   is validated, then the required-sections, counts and readability failures on chapter 3 are listed as warnings
@@ -111,7 +115,7 @@ Times run from the fix request (A6).
   long their bank may take to show it, as the chosen payment provider publishes it.
 - **AC23** — Given a book refunded under AC20 that had a chapter rewritten with AI on day 5, when the refund is
   made, then that rewrite's credits are not returned; only what was paid for the book.
-- **AC24** — Given a book refunded under AC20, when the user opens My Library, then every version is there,
+- **AC24** — Given a book refunded under AC20, or by the admin (feature-11 AC23, AC24; O11), when the user opens My Library, then every version is there,
   downloadable and editable; and when the user asks for any fix of that book, in its window or a rewrite's,
   then it is refused with the reason that the book was refunded.
 - **AC25** — *Error path.* Given a book whose window has ended and chapter 2 rewritten with AI twice, the first
@@ -123,7 +127,7 @@ Times run from the fix request (A6).
   the fix finally fails, then that rewrite's credits are returned.
 - **AC27** — Given a chapter that was rewritten twice with AI, both rewrites' windows open at the request, when a
   fix covering that chapter finally fails, then the credits of both rewrites return.
-- **AC28** — Given rewrite credits returned under AC25, when the user asks for another fix of that rewritten
+- **AC28** — Given rewrite credits returned under AC25, or by the admin (feature-11 AC22; its answer 15), when the user asks for another fix of that rewritten
   part, then it is refused with the reason; the windows of the book's other rewrites still accept requests.
 - **AC29** — Given an order that failed before delivery, when the user looks for a fix, then the order has no
   window and no fix is offered; its refund is F3's, and F10 returns nothing for it.
@@ -149,13 +153,13 @@ Times run from the fix request (A6).
 | delayed (30 min) | Notice that it is late and will end fixed or refunded within 24 hours | AC19 |
 | error (recoverable) | Refused request with the reason: window ended, part not in a window, empty complaint, fix running, 3 used, book refunded | AC4–AC8, AC24, AC28 |
 | error (fatal) | Book refunded (price) or rewrites' credits returned, with the bank's time for a refund | AC20–AC27 |
-| success | The fixed version in My Library, with its three files, and the user told | AC14 |
+| success | The fixed version in My Library, with its four files, and the user told | AC14 |
 
 ## Data in / data out
 
 **In:** a fix request: the version chosen (required), what is wrong (required, non-empty text), and, after the
 book's 7 days, the parts with open windows that it names (at least one).
-**Out:** a new version with its three files (success); or credits back in the balance, or a per-book refund issued
+**Out:** a new version with its four files (success); or credits back in the balance, or a per-book refund issued
 (failure); a notice to the user at success, delay and failure.
 **Persisted:** every request with its time, version, text, covered windows and outcome; each window's start, end,
 requests used, and whether it is closed by a refund; every version, kept as it was (C2).
@@ -169,6 +173,8 @@ requests used, and whether it is closed by a refund; every version, kept as it w
 - Each provider's published bank time → Left to Phase 4 (SPEC.md).
 
 ## Open questions
+
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
 
 All asked of the owner on 2026-12-22 with `AskUserQuestion`; every answer is recorded as "owner 2026-12-22 (On)".
 
@@ -192,7 +198,7 @@ after the interview; this one is recorded as owner-delegated, not as the owner's
 
 | # | Choice | Blocks | Answer |
 |---|---|---|---|
-| D1 | A fix may not touch some parts (AC11, AC12): are they judged? | AC13, AC33 | owner-delegated 2026-12-22: recommended option. A failure of any free check found only in a part the fix may not change is a warning, as in F7, and never fails the fix; failures in the parts it may change, and the whole-book checks (pages, template, disclaimer), decide. Stated per check by `.f1` (round 2 of `p2-11`): same choice, no new one |
+| D1 | A fix may not touch some parts (AC11, AC12): are they judged? | AC13, AC33 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). A failure of any free check found only in a part the fix may not change is a warning, as in F7, and never fails the fix; failures in the parts it may change, and the whole-book checks (pages, template, disclaimer), decide. Stated per check by `.f1` (round 2 of `p2-11`): same choice, no new one |
 
 ## Assumptions
 
@@ -200,7 +206,7 @@ Points with one real answer, stated here by the author; not owner answers.
 
 | # | Assumption | Rests on |
 |---|---|---|
-| A1 | "Delivery" is the moment a version, with its three files, is in My Library: the book's first version for the book's window, the rewritten version for a rewrite's | SPEC F3 Success, F10 Trigger |
+| A1 | "Delivery" is the moment a version, with its four files, is in My Library: the book's first version for the book's window, the rewritten version for a rewrite's | SPEC F3 Success, F10 Trigger |
 | A2 | A request must say what is wrong; an empty one is not a request | SPEC F10 Trigger ("saying what is wrong") |
 | A3 | A fix keeps every choice of the order; changing them is a new order | SPEC F10 Steps ("regenerated or corrected"); R18 |
 | A4 | A request made inside the book's window counts against the book's window only, even where a rewrite's window is also open | SPEC F10 Steps (within the 7 days "the whole book may be fixed"); O4 |
@@ -223,7 +229,8 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC10 | SPEC F10 Steps ("as a new version"); C2; F8; R18; A3 |
 | AC11 | O5; R28; SPEC F7 ("the app never replaces the user's text") |
 | AC12 | R41; O1 |
-| AC13 | SPEC F10 Steps ("validated (F4)"); R10; N3, N5, N6, N7 (whole-book checks hold for 100% of versions); D1 (owner-delegated 2026-12-22); feature-04 AC2, AC8–AC11 |
+| AC13 | SPEC F10 Steps ("validated (F4)"); R10; N3, N5, N6, N7 (whole-book checks hold for 100% of versions); D1 (owner-delegated 2026-12-22); feature-04 AC2, AC8–AC11, D4; owner 2026-12-23 (X11) |
+| AC13a | feature-06 O21, AC36; C4; owner 2026-12-23 (X6) |
 | AC14 | SPEC F10 Success; R9; O3; A5 |
 | AC15 | R35; N2 |
 | AC16 | O3, O4 |
@@ -234,11 +241,11 @@ Points with one real answer, stated here by the author; not owner answers.
 | AC21 | R44 |
 | AC22 | R40; `payments-india` C6.1 (CONFIRMED: Razorpay's 3-5 then 5-7 working days; provider chosen in Phase 4) |
 | AC23 | R41; O8 |
-| AC24 | O7, O11; F8 |
+| AC24 | O7, O11; F8; feature-11 AC23, AC24 |
 | AC25 | R41, R50; O2; SPEC F10 Failure ("not the book's price") |
 | AC26 | R50; O2 |
 | AC27 | R50 ("every rewrite the fix covered") |
-| AC28 | O12 |
+| AC28 | O12; feature-11 answer 15, AC22 |
 | AC29 | SPEC F10 Failure ("A failed order is refunded by F3, not here"); R32 |
 | AC30 | SPEC F10 Failure ("the admin may still trigger a fix, F11"); R23; O10 |
 | AC31 | R14, R48; SPEC F1 Failure |

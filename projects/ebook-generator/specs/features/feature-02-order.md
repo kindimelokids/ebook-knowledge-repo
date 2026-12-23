@@ -197,6 +197,8 @@ Points with one real answer, stated here rather than asked:
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were delegated by the owner; none is open.
 
 | # | Question | Blocks | Asked of the owner on | Answer |
@@ -210,8 +212,8 @@ Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were de
 | Q7 | Which month for 3 previews a month | AC18, AC19 | 2026-12-22 | Calendar month, India time |
 | Q8 | Does the preview's chapter 1 include its extras? | AC18, AC22 | 2026-12-23 | Yes, and the paid book keeps them |
 | Q9 | Does the preview's chapter 1 include its images? | AC18, AC22 | 2026-12-23 | Yes, at the tier's quality, and the paid book keeps them |
-| D1 | Does the sensitive tick, or AC11's confirmation, after a preview drop the preview? (round 1, finding 1) | AC24 | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: neither drops it |
-| D2 | When does a preview count toward the 3? (round 1, finding 2) | AC18, AC19, AC21 | delegated 2026-12-22 | owner-delegated 2026-12-22: recommended option: from when it is asked for; a failed one is given back |
+| D1 | Does the sensitive tick, or AC11's confirmation, after a preview drop the preview? (round 1, finding 1) | AC24 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: neither drops it |
+| D2 | When does a preview count toward the 3? (round 1, finding 2) | AC18, AC19, AC21 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: from when it is asked for; a failed one is given back |
 
 ## Traceability
 

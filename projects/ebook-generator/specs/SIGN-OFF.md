@@ -3,6 +3,8 @@
 > The owner's sign-off of SPEC.md and the twelve feature files is the Phase 2 gate. This page lists what that sign-off
 > must look at: the answers the writers took on the owner's behalf, the conflicts only the owner can settle, and the
 > SPEC.md edits that follow once they are settled. Written by `p2-15`.
+> **Decided by the owner on 2026-12-23** (asked with `AskUserQuestion`; answer "Accept all"): every delegated answer
+> in §1 is kept, and every conflict in §2 takes its recommended option. `p2-20` made the §3 edits.
 > Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
 
 ## INDEX
@@ -17,7 +19,7 @@
 On 2026-12-22, and again on 2026-12-23, the owner told the sessions to take the recommended option for each open
 choice. 43 answers were taken that way. Each is marked "delegated" in [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) and
 [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md), and each card's handoff log has the options weighed and the reason. None is
-the owner's own answer until the owner keeps it here.
+the owner's own answer until the owner keeps it here. **Owner 2026-12-23: all 43 kept.**
 
 | Feature file | Delegated answers | Count |
 |---|---|---|
@@ -37,7 +39,7 @@ the owner's own answer until the owner keeps it here.
 ## 2. Conflicts and gaps to settle
 
 Each row is a place where two answers, or an answer and SPEC.md, cannot both hold, or where a writer found a question
-no one asked. The recommendation is `p2-15`'s, not the owner's.
+no one asked. The recommendation is `p2-15`'s. **Owner 2026-12-23: the recommended option on every row, X1 to X11.**
 
 | # | What clashes | Options | Recommended, and why |
 |---|---|---|---|

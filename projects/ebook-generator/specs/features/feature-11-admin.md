@@ -77,7 +77,7 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
   password is shown anywhere (SPEC §Users and roles).
 - **AC14** — Given a user's book, when the admin opens it, then they see its type, tier, language, pages ordered,
   every version with its date and what made it (order, edit, rewrite, fix), each version's validator result, and
-  the book's status; and can open any version and download any of its three files, without being able to change
+  the book's status; and can open any version and download any of its four files, without being able to change
   the book (owner 2026-12-22).
 - **AC15** — Given any payment or credit movement, when the admin opens payments, then every per-book payment, pack
   purchase, plan payment and renewal (succeeded, failed or cancelled), refund, and every credit added, spent,
@@ -123,9 +123,12 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
   (AC26), and one that ends unfixed returns nothing, the user told the book was already refunded (owner-delegated 2026-12-22: recommended option).
 - **AC26** — Given a delivered version of any book, at any time, including after its 7 days, when the admin triggers
   a fix and says what is wrong, then it runs as a fix under F10: a new version within 30 minutes of the trigger,
-  up to 3 more attempts, the delayed notice at 30 minutes, and within 24 hours either fixed or, if the book cannot be
-  fixed, what was paid for it returned as F10 and F3 say, except anything already returned (AC25, AC33); the user is told at each of those points (R12, R35, R39,
-  R40, F10; owner 2026-12-22).
+  up to 3 more attempts, the delayed notice at 30 minutes, and within 24 hours either fixed or not. Within one of
+  the book's fix windows, a book that cannot be fixed gets back what was paid for it as F10 and F3 say, except
+  anything already returned (AC25, AC33). After every window has ended, nothing is returned automatically: the
+  admin view shows that the fix failed, and the admin decides, and may refund the book (AC23) (feature-10 O10,
+  AC30; owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X1). The user is told at each of those points (R12, R35,
+  R39, R40, F10).
 - **AC27** — Error path: Given any user, when the admin uses any part of the admin view, then nothing in it lowers a
   user's credit balance or charges a user (SPEC §Users and roles: the admin cannot take money back outside F10).
 - **AC32** — Error path: Given a book delivered on day 0, chapter 3 rewritten with AI on day 10 for 5 credits, and
@@ -152,8 +155,9 @@ app language (R5, R17). Every amount the admin enters for a price is a rupee amo
 ### Disclaimer wording (step 4; R13, N7)
 
 - **AC28** — Given the three topics (medical, legal, financial) and the nine languages, when the admin opens the
-  wording, then there is one wording for each topic in each language, 27 in all, each editable on its own; none is
-  made by translating another (owner 2026-12-22).
+  wording, then there is one wording for each topic in each language, 27 in all, each editable on its own; the
+  admin writes one, and the app offers its translation into the other eight, each used in books only once the
+  admin approves or edits it (feature-12 AC25, AC26; owner 2026-12-23, X2).
 - **AC29** — Given the admin changes the medical wording in Tamil and saves, when a Tamil book ordered afterwards
   gets a medical disclaimer page, then that page carries the new wording. Every version of a Tamil book ordered
   before the change, including one made afterwards by a rewrite, a user's edit or a fix, carries the wording in force
@@ -213,24 +217,26 @@ of grants, returns, refunds and fixes.
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 | # | Question | Blocks | Asked of Amit on 2026-12-22 | Answer |
 |---|---|---|---|---|
 | 1 | What may an admin refund cover? | AC23 | yes | One book's cost, any time; the user keeps the book |
-| 2 | A failed admin-triggered fix after 7 days? | AC26 | yes | Same as F10: what was paid returns |
+| 2 | A failed admin-triggered fix after 7 days? | AC26 | yes | Same as F10: what was paid returns. Replaced by the owner on 2026-12-23 (SIGN-OFF.md X1): after the windows, nothing returns automatically; the admin decides |
 | 3 | How do granted credits behave? | AC20 | yes | Never expire; the user is told, with the note |
 | 4 | A plan's price or allowance changes? | AC9 | yes | Existing subscribers keep their terms until they cancel |
-| 5 | Disclaimer wording per language? | AC28 | yes | The admin sets all nine per topic; never translated |
+| 5 | Disclaimer wording per language? | AC28 | yes | The admin sets all nine per topic; never translated. Replaced by the owner on 2026-12-23 (SIGN-OFF.md X2): the app translates, the admin approves each |
 | 6 | How are dollar prices set? | AC5 | yes | The admin sets both amounts |
 | 7 | The admin's own books? | AC19 | yes | Free, no preview limit; cost recorded |
 | 8 | A confirmed-not book found sensitive? | AC18 | yes | Seen only; no action |
 | 9 | What goes into a book's cost? | AC16 | yes | Every cost tied to it, per item and total, next to what was paid |
 | 10 | A payment too old to refund? | AC24 | yes | Returned as credits, the user told why |
 | 11 | How much of a user's book may the admin see? | AC14 | yes | Open and download any version, read-only |
-| 12 | May a price be zero? | AC7 | delegated | No: every price > 0 (owner-delegated 2026-12-22) |
-| 13 | Can a refunded book be paid back again by a failed fix? | AC25, AC26 | delegated | No: the admin may still fix it, but nothing returns twice; the user's own fix requests are refused, per feature-10 O7, O11 (owner-delegated 2026-12-22) |
-| 15 | Does the admin returning a rewrite's credits close its fix window? | AC22, AC32 | delegated | Yes, as feature-10 O12 does for a failed fix's return (owner-delegated 2026-12-22) |
-| 16 | May the admin pay back while a run that may pay it back itself is still going? | AC34 | delegated | No: refused until the run ends (owner-delegated 2026-12-22) |
-| 14 | Does a wording change reach later versions of older books? | AC29, AC31 | delegated | No: a book keeps the wording of its order date (owner-delegated 2026-12-22) |
+| 12 | May a price be zero? | AC7 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: every price > 0 (owner-delegated 2026-12-22) |
+| 13 | Can a refunded book be paid back again by a failed fix? | AC25, AC26 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: the admin may still fix it, but nothing returns twice; the user's own fix requests are refused, per feature-10 O7, O11 (owner-delegated 2026-12-22) |
+| 15 | Does the admin returning a rewrite's credits close its fix window? | AC22, AC32 | owner 2026-12-23 (delegated 2026-12-22, kept) | Yes, as feature-10 O12 does for a failed fix's return (owner-delegated 2026-12-22) |
+| 16 | May the admin pay back while a run that may pay it back itself is still going? | AC34 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: refused until the run ends (owner-delegated 2026-12-22) |
+| 14 | Does a wording change reach later versions of older books? | AC29, AC31 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: a book keeps the wording of its order date (owner-delegated 2026-12-22) |
 
 ## Traceability
 
@@ -255,9 +261,9 @@ of grants, returns, refunds and fixes.
 | AC23 | SPEC F11 step 3; R12, R40; `payments-india` C6.4; owner 2026-12-22 (Q1) |
 | AC24 | `payments-india` C6.1, C6.4; owner 2026-12-22 (Q10) |
 | AC25 | SPEC F3, F7, F10, F11 step 3; R12, R38, R50; feature-10 O7, O11; owner-delegated 2026-12-22 (Q13) |
-| AC26 | SPEC F10 Failure modes, F11 step 3; R12, R35, R39, R40, R41; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (Q13) |
+| AC26 | SPEC F10 Failure modes, F11 step 3; R12, R35, R39, R40, R41; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (Q13); feature-10 O10, AC30; owner 2026-12-23 (X1) |
 | AC27 | SPEC §Users and roles (Admin cannot) |
 | AC32 | Round 2 finding 1 of `p2-12`; AC22, AC25, AC26; R41, R50; feature-10 O12; owner-delegated 2026-12-22 (Q15) |
 | AC33 | SPEC F3, F7, F10, F11 step 3; R12, R32, R38, R40, R41, R50; feature-10 O8; owner 2026-12-22 (Q1) |
 | AC34 | SPEC F3, F7, F10 Failure modes; R32, R38, R39, R41, R50; feature-10 AC9, AC20, AC26, O2; round 1 finding 1 of `.f1`; owner-delegated 2026-12-22 (Q16) |
-| AC28–AC31 | SPEC F11 step 4, Success, C6; R13, R24, N7; C2; owner 2026-12-22 (Q5); owner-delegated 2026-12-22 (Q14); A6 |
+| AC28–AC31 | SPEC F11 step 4, Success, C6; R13, R24, N7; C2; owner 2026-12-22 (Q5); owner-delegated 2026-12-22 (Q14); A6; feature-12 AC25, AC26 for AC28 (owner 2026-12-23, X2) |

@@ -102,23 +102,27 @@ Numbered, observable, independently checkable. These become the test names.
   account, then they must sign in again by one of their methods before the deletion screen opens; within 10
   minutes it opens directly.
 - **AC19** — Given the deletion screen, when it opens, then it shows, in the user's language: their unspent
-  credits, including what remains of this month's plan allowance; that an active plan and its mandate are
-  cancelled at once and this month's plan fee is not refunded; each order, fix, rewrite or check with AI still
+  credits, including what remains of this month's plan allowance; that an active plan and every mandate
+  registered for it are cancelled at once and this month's plan fee is not refunded; each order, fix, rewrite or check with AI still
   running, with the statement that any credits it returns are given up too; that a per-book payment refunded by
   a failing order or fix is still refunded; that no delivered book is refunded; and that books, files and
   credits are then deleted and only the payment records the law requires are kept; and, when a renewal debit
-  was announced (C7), what AC22 says.
+  was announced (C7), what AC22 says; and, when a plan payment is pending, what AC22a says.
 - **AC20** — Given the deletion screen, when the user leaves it without confirming, then nothing changes: the plan,
   credits, books and running work are as before.
-- **AC21** — Given an active plan, when the user confirms the deletion, then the plan and its mandate are
-  cancelled at once: no later renewal debit is taken, the user is not charged again, and this month's fee is not
-  refunded.
+- **AC21** — Given an active plan, when the user confirms the deletion, then the plan and every mandate registered
+  for it, including one whose payment is still pending, are cancelled at once (feature-09 AC28, Q15): no later
+  renewal debit is taken, the user is not charged again, and this month's fee is not refunded.
 - **AC22** — Given a renewal debit whose 24-hour notice (C7) went out before the confirmation, when the deletion is
   confirmed, then that debit is not taken; if it is taken anyway, it is refunded in full at once, with no action
   from the user. Because no address or number is kept after deletion (AC28), the user is told this in advance:
   the deletion screen (AC19) and the final message (AC28) say that an announced debit, if taken anyway, is
   refunded in full at once, and how long their bank may take to show it (as in F3) (owner-delegated 2026-12-22:
   recommended option, D2).
+- **AC22a** — Given a plan payment still pending at confirmation, when it is confirmed after the deletion, then it
+  is refunded in full at once and its mandate cancelled, with no message after the deletion (feature-09 AC29, Q16);
+  the deletion screen (AC19) and the final message (AC28) say in advance that a pending payment, if confirmed, is
+  refunded in full, and how long their bank may take to show it (owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X10).
 - **AC23** — Given nothing is running at confirmation, when the user confirms, then the account, every version of
   every book, every file and all credits are deleted at once; the user is signed out everywhere.
 - **AC24** — Given an order, fix, rewrite or check with AI running at confirmation, when the user confirms, then
@@ -138,8 +142,8 @@ Numbered, observable, independently checkable. These become the test names.
   stays cancelled, and a new subscription needs a new mandate (C7; assumption, as the plan was cancelled at once).
 - **AC28** — Given the deletion has happened, when it completes, then a final message in the user's language, by
   email (or by SMS for a phone-only account), says the account, books and credits are deleted and that only the
-  payment records the law requires are kept, and, when a renewal debit was announced, says what AC22 says; after it
-  is sent, the address or number is not kept.
+  payment records the law requires are kept, and, when a renewal debit was announced or a plan payment was pending,
+  says what AC22 or AC22a says; after it is sent, the address or number is not kept.
 - **AC29** — Error path: given a deleted account, when anyone signs in with its Google account, address or phone
   number, then no account is found and they may sign up afresh, which makes a new, empty account with the
   sign-up credits (AC3; assumption: nothing but payment records remains to recognise the old account); any
@@ -186,6 +190,8 @@ only the payment records the law requires remain.
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 Q1–Q12 were asked of the owner with `AskUserQuestion` and answered by the owner. D1–D3 were settled after round 1
 by delegation: the owner told the coordinating session on 2026-12-22 to go ahead with the recommended option, so
 each is "owner-delegated 2026-12-22: recommended option", reviewed by the owner at the Phase 2 sign-off. None is
@@ -205,9 +211,9 @@ open.
 | Q10 | Telling the user the deletion is done | AC28 | 2026-12-22 | A final email, or SMS for a phone-only account |
 | Q11 | Sign-in screen language before picking | AC2 | 2026-12-22 | The browser's language if one of the nine, else English |
 | Q12 | Notices for a phone-only account | AC17 | 2026-12-23 | SMS instead of email, besides in-app |
-| D1 | A waiting password sign-up when the address gets an account another way | AC31 | delegated 2026-12-22 | The waiting sign-up is void; a password only by reset |
-| D2 | Telling the user of a refunded announced debit after deletion | AC22, AC28 | delegated 2026-12-22 | Told in advance, on the deletion screen and in the final message |
-| D3 | Which sign-up credit amount a waiting sign-up gets | AC4 | delegated 2026-12-22 | The amount set when the account becomes usable |
+| D1 | A waiting password sign-up when the address gets an account another way | AC31 | owner 2026-12-23 (delegated 2026-12-22, kept) | The waiting sign-up is void; a password only by reset |
+| D2 | Telling the user of a refunded announced debit after deletion | AC22, AC28 | owner 2026-12-23 (delegated 2026-12-22, kept) | Told in advance, on the deletion screen and in the final message |
+| D3 | Which sign-up credit amount a waiting sign-up gets | AC4 | owner 2026-12-23 (delegated 2026-12-22, kept) | The amount set when the account becomes usable |
 
 ## Traceability
 
@@ -233,8 +239,9 @@ open.
 | AC18 | R14; owner 2026-12-22 (p2-02) Q9 |
 | AC19 | R48, R14; owner 2026-12-22 (p2-02) Q2, Q3 |
 | AC20 | R48 (deletion only on confirmation) |
-| AC21 | R48; C7; owner 2026-12-22 (p2-02) Q2 |
+| AC21 | R48; C7; owner 2026-12-22 (p2-02) Q2; feature-09 Q15 (kept by the owner 2026-12-23) |
 | AC22 | C7; R40; owner 2026-12-22 (p2-02) Q1 (card AC5), Q10; owner-delegated 2026-12-22 D2 |
+| AC22a | R48; R40; feature-09 Q16; owner 2026-12-22 Q10; owner 2026-12-23 (SIGN-OFF.md X10) |
 | AC23 | R14, R48; SPEC F1 failure modes, F8 |
 | AC24 | R48; SPEC F3, F7, F10; N4; R32, R38, R39, R42; owner 2026-12-22 (p2-02) Q4 (card AC7); assumption (free preview) |
 | AC25 | owner 2026-12-22 (p2-02) Q4 (card AC7) |

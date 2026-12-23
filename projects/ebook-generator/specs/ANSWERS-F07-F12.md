@@ -3,7 +3,7 @@
 > Every answer recorded on the cards of feature files 07 to 12 (`p2-08` to `p2-13` and their fix cards), with what it
 > changes in [SPEC.md](SPEC.md). Carried in by `p2-15`; files 01 to 06, and how to read the tables, are in
 > [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md#how-to-read-the-tables).
-> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9 (`p2-20`: the owner kept every delegated answer)
 
 ## INDEX
 1. [Feature 07 — editor](#feature-07--editor)
@@ -13,8 +13,8 @@
 5. [Feature 11 — admin](#feature-11--admin)
 6. [Feature 12 — languages](#feature-12--languages)
 
-"owner" is an answer the owner picked, on 2026-12-22 unless dated; "delegated" is "owner-delegated 2026-12-22:
-recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). "—" changes nothing in SPEC.md.
+"owner" is an answer the owner picked, on 2026-12-22 unless dated; "owner 2026-12-23 (delegated, kept)" is an
+"owner-delegated 2026-12-22: recommended option" the owner kept as their own on 2026-12-23 ([SIGN-OFF.md](SIGN-OFF.md) §1). "—" changes nothing in SPEC.md.
 
 ## Feature 07 — editor
 
@@ -33,8 +33,8 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | Q9 | A paid image swap's result is saved at once as its own version | owner | F7 success |
 | Q10 | The front cover's image may be swapped like any image; the cover layout stays fixed | owner | F7 steps, C5 |
 | Q11 | A "check with AI" report is kept with the version it checked | owner | F7 steps, R29 |
-| Q12 | A free "keep original" swap joins the user's unsaved edits and is saved with them | delegated | F7 steps |
-| Q13 | In a rewrite, only the rewritten part is judged and may be regenerated; a check failing elsewhere is a warning (feature-04 D1, D4) | delegated | F7 steps, N6 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
+| Q12 | A free "keep original" swap joins the user's unsaved edits and is saved with them | owner 2026-12-23 (delegated, kept) | F7 steps |
+| Q13 | In a rewrite, only the rewritten part is judged and may be regenerated; a check failing elsewhere is a warning (feature-04 D1, D4) | owner 2026-12-23 (delegated, kept) | F7 steps, N6 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
 
 ## Feature 08 — library
 
@@ -58,11 +58,11 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | Q14 | The wrap cover's spine follows the printer the user picks at download (KDP or IngramSpark), colour on white paper | owner | F8 steps |
 | Q15 | Print files are for colour printing only | owner | F8, Scope |
 | Q16 | The admin may download any user's version files from the admin view, with the same 15-minute links | owner | F11, R23 |
-| D1 | The spine carries the title and author when the print interior has 80 pages or more, nothing below 80 | delegated | F5, F8 |
-| D2 | Downloads are free and unlimited | delegated | F8 |
-| D3 | The print interior has the screen PDF's page count: a title page in the front cover's place, a blank page in the back cover's; the covers are only on the wrap | delegated | N3, F5 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
-| D4 | After "not available yet", a later download request starts the remake again | delegated | F8 failure modes |
-| D5 | Each version shows when it was made and what made it (order, edit, rewrite with AI, fix) | delegated | F8 steps |
+| D1 | The spine carries the title and author when the print interior has 80 pages or more, nothing below 80 | owner 2026-12-23 (delegated, kept) | F5, F8 |
+| D2 | Downloads are free and unlimited | owner 2026-12-23 (delegated, kept) | F8 |
+| D3 | The print interior has the screen PDF's page count: a title page in the front cover's place, a blank page in the back cover's; the covers are only on the wrap | owner 2026-12-23 (delegated, kept) | N3, F5 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
+| D4 | After "not available yet", a later download request starts the remake again | owner 2026-12-23 (delegated, kept) | F8 failure modes |
+| D5 | Each version shows when it was made and what made it (order, edit, rewrite with AI, fix) | owner 2026-12-23 (delegated, kept) | F8 steps |
 
 ## Feature 09 — payments
 
@@ -81,11 +81,11 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | Q9 | Visitors see prices in both currencies; a signed-in user is asked the billing country the first time a price is shown | owner | F9 steps, R8 |
 | Q10 | A cancelled plan may have its cancellation undone before its end date, with no payment | owner | F9 steps |
 | Q11 | A failed renewal debit is retried once a day for up to 3 days; then the plan waits for the user | owner | F9 failure modes, R37 |
-| Q12 | While a payment is pending the user may pay again; the first confirmed applies, any later one is refunded in full | delegated | F9 failure modes |
-| Q13 | Every plan is registered with extra authentication, and the app tells every plan user 24 hours before each debit, with how to cancel | delegated | C7 |
-| Q14 | A payment that ends unconfirmed after another for the same purchase applied takes nothing; the user is told the purchase is already paid | delegated | F9 failure modes |
-| Q15 | A plan keeps only the mandate of the payment that applied; every other mandate is cancelled at once | delegated | F9, C7, F1 and R48 (every mandate cancelled at deletion) |
-| Q16 | A plan payment confirmed after the user cancelled the plan or deleted the account is refunded in full and its mandate cancelled | delegated | F9, F1 failure modes, R48 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X10) |
+| Q12 | While a payment is pending the user may pay again; the first confirmed applies, any later one is refunded in full | owner 2026-12-23 (delegated, kept) | F9 failure modes |
+| Q13 | Every plan is registered with extra authentication, and the app tells every plan user 24 hours before each debit, with how to cancel | owner 2026-12-23 (delegated, kept) | C7 |
+| Q14 | A payment that ends unconfirmed after another for the same purchase applied takes nothing; the user is told the purchase is already paid | owner 2026-12-23 (delegated, kept) | F9 failure modes |
+| Q15 | A plan keeps only the mandate of the payment that applied; every other mandate is cancelled at once | owner 2026-12-23 (delegated, kept) | F9, C7, F1 and R48 (every mandate cancelled at deletion) |
+| Q16 | A plan payment confirmed after the user cancelled the plan or deleted the account is refunded in full and its mandate cancelled | owner 2026-12-23 (delegated, kept) | F9, F1 failure modes, R48 (see [SIGN-OFF.md](SIGN-OFF.md) §2, X10) |
 
 ## Feature 10 — fixes and refunds
 
@@ -105,7 +105,7 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | O10 | An admin-triggered fix after the windows that fails returns nothing automatically; the admin decides | owner | F10, F11 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
 | O11 | A book refund closes every fix window on the book, rewrites' included | owner | F10 failure modes |
 | O12 | Returning a rewrite's credits closes that rewrite's window; other windows stay | owner | F10, R50 |
-| D1 | Parts a fix may not touch are not judged by the content checks; the whole-book checks apply to the whole version; an untouched part's failed free check is a warning | delegated | F10, F4 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
+| D1 | Parts a fix may not touch are not judged by the content checks; the whole-book checks apply to the whole version; an untouched part's failed free check is a warning | owner 2026-12-23 (delegated, kept) | F10, F4 (see [SIGN-OFF.md](SIGN-OFF.md) §2) |
 
 ## Feature 11 — admin
 
@@ -124,11 +124,11 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | 9 | A book's cost in the admin view is every AI, image and rendering cost tied to it, per item and totalled, next to what was paid | owner | F11 steps |
 | 10 | A per-book payment the provider can no longer refund is returned as credits, and the user is told why | owner | F11 failure modes, R40 |
 | 11 | The admin may open any version of any user's book and download its files, read-only | owner | F11 steps, R23 |
-| 12 | Every price is greater than zero | delegated | F11 failure modes |
-| 13 | A refunded book's own fix requests are refused (feature-10 O7, O11); the admin may still fix it, and a failed fix of it returns nothing | delegated | F11, F10 |
-| 14 | A book keeps the disclaimer wording of its order date in every later version | delegated | F11 success, R13 |
-| 15 | The admin returning a rewrite's credits closes that rewrite's fix window | delegated | F11, F10, R50 |
-| 16 | The admin may not refund or return credits while a run that may pay the same thing back is still going | delegated | F11 failure modes |
+| 12 | Every price is greater than zero | owner 2026-12-23 (delegated, kept) | F11 failure modes |
+| 13 | A refunded book's own fix requests are refused (feature-10 O7, O11); the admin may still fix it, and a failed fix of it returns nothing | owner 2026-12-23 (delegated, kept) | F11, F10 |
+| 14 | A book keeps the disclaimer wording of its order date in every later version | owner 2026-12-23 (delegated, kept) | F11 success, R13 |
+| 15 | The admin returning a rewrite's credits closes that rewrite's fix window | owner 2026-12-23 (delegated, kept) | F11, F10, R50 |
+| 16 | The admin may not refund or return credits while a run that may pay the same thing back is still going | owner 2026-12-23 (delegated, kept) | F11 failure modes |
 
 ## Feature 12 — languages
 
@@ -146,5 +146,5 @@ recommended option", reviewed at the sign-off ([SIGN-OFF.md](SIGN-OFF.md) §1). 
 | 8 | A book's price does not depend on its language | owner | F2, R7 |
 | 9 | Urdu books use the Nastaliq style | owner | F12 |
 | 10 | N1's ₹10 for a 50-page Basic book holds in each of the nine languages, measured in each in Phase 4 | owner | N1, R34 |
-| 11 | English as a book's subject (code, quotations, English lessons) is allowed when set apart as example, quotation or code | delegated | F4 |
-| 12 | Every topic's disclaimer wording is approved in all nine languages before the app opens to users | delegated | R13, N7, F11 |
+| 11 | English as a book's subject (code, quotations, English lessons) is allowed when set apart as example, quotation or code | owner 2026-12-23 (delegated, kept) | F4 |
+| 12 | Every topic's disclaimer wording is approved in all nine languages before the app opens to users | owner 2026-12-23 (delegated, kept) | R13, N7, F11 |

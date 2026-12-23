@@ -27,7 +27,7 @@ credits or money back without asking if it cannot be made, so that I never pay f
 
 ## Acceptance criteria
 
-Terms are SPEC.md's [Glossary](../SPEC.md#glossary). "Accepted" means the order was paid or its credits spent (F2,
+Terms are in [GLOSSARY.md](../GLOSSARY.md). "Accepted" means the order was paid or its credits spent (F2,
 F9); every time below counts from that moment. "Attempt" is the Glossary's: 1 first attempt plus up to 3 more, so
 4 in all (R32). "Notice" means an email and an in-app notice, both in the user's app language (R5), both sent
 within 1 minute of the event that causes them (owner 2026-12-23, Q8). "Running" means accepted and neither
@@ -39,7 +39,7 @@ again after it.
 - **AC1** — Given a running order, when the user opens its progress page, then the page lists these stages, each
   marked done, in progress or to come: contents; chapters written, as "k of n" where n is the number of chapters
   in the book's contents; images made, as "k of m" where m is the number of images the app makes or restyles for
-  the book; checking; making the three files; ready. A book with m = 0 shows no images stage.
+  the book; checking; making the four files; ready. A book with m = 0 shows no images stage.
 - **AC2** — Given a running order's progress page open, when a stage changes its mark or a count goes up, then the page shows
   the change within 10 seconds, without the user reloading it.
 - **AC3** — Given a running order, when the user closes the page or signs out and later signs in again while it
@@ -121,7 +121,7 @@ again after it.
 | delayed (30 min) | Notice and progress page: will arrive or be refunded within 24 hours | AC12 |
 | error (recoverable) | Another attempt starts by itself | AC11; R49's regeneration within an attempt is not shown |
 | error (fatal) | Notice: the book could not be made; credits returned or full refund issued, with the bank time | AC14, AC15, AC16 |
-| success | Book in "My Library" with three files; ready notice | AC6, AC8 |
+| success | Book in "My Library" with four files; ready notice | AC6, AC8 |
 | after a free preview | Contents and chapter 1 shown done from the start; chapter 1 changed only if it failed | AC5, AC9, AC10 |
 | user left the page | Library entry "being made" linking to the progress page | AC3 |
 
@@ -130,7 +130,7 @@ again after it.
 **In:** an accepted order (F2): topic, book type, language, tier, pages N (24 to 300, within the tier's maximum),
 the optional extras, uploads and the disclaimer tick or confirmation; how it was paid (credits of each kind, or a
 per-book payment and its amount); the free preview's contents and chapter 1 when there was one.
-**Out:** on success, one version in "My Library" with its validator pass and three files (F8); on final failure,
+**Out:** on success, one version in "My Library" with its validator pass and four files (F8); on final failure,
 the credits returned or the refund issued, and nothing in the library. A notice in each case, and one at 30
 minutes when not yet delivered.
 **Persisted:** the order's stage, attempt number and outcome survive the user leaving or reloading (AC3); the
@@ -161,6 +161,8 @@ The author's, each with one real answer; none is an owner answer.
 
 ## Open questions
 
+**Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
+
 | # | Question | Blocks | Asked of the owner (2026-12-22 unless shown) | Answer |
 |---|---|---|---|---|
 | Q1 | Can a user cancel a book being made? | AC4 | yes | No cancel: it runs to delivery or automatic refund |
@@ -171,7 +173,7 @@ The author's, each with one real answer; none is an owner answer.
 | Q6 | Are retries shown? | AC11 | yes | Yes, as "attempt k of 4", no reason |
 | Q7 | How fresh is the progress page? | AC2 | yes | A change shows within 10 seconds, no reload |
 | Q8 | How soon is a notice sent after its event? | AC8, AC12, AC14, AC15 | on 2026-12-23 | Within 1 minute |
-| Q9 | An attempt still running when the order ends at 24 hours? | AC17 | not asked: owner-delegated 2026-12-22 | Recommended option: stopped at that moment (not left to finish and be thrown away) |
+| Q9 | An attempt still running when the order ends at 24 hours? | AC17 | owner 2026-12-23 (delegated 2026-12-22, kept) | Recommended option: stopped at that moment (not left to finish and be thrown away) |
 
 ## Traceability
 
