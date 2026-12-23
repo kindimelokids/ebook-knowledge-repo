@@ -1,13 +1,13 @@
 ---
 id: p3-04-direction-3-user-screens.f1-reopen-check-report
-title: Fix surviving finding — reopen-check-report
+title: "Direction 3: reopen a version's check report from the book page (F7.25)"
 phase: 3
 agent: ui-designer
 status: todo
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p3-04-direction-3-user-screens
 depth: 1
 source: review of p3-04-direction-3-user-screens round 2, 2026-12-23
@@ -34,20 +34,21 @@ branch:
 Paste the reviewer's row and its concrete failure from `p3-04-direction-3-user-screens`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | design/app/direction-3/a12-book-page.html:163 (#s-success, Versions table and "On version v3" panel); a17-check-with-ai.html:163 (#s-success) | F7.25 is only half drawn. The report can be read, but there is no way to reopen it later. f07 AC31 says the user "can open it again from that version at any time". A17's only route back is a button, "Reopen later from the book page", which points at A12. A12 has no report link, indicator or control on any version row or in the v3 action panel. The page has no occurrence of "report" at all. | A user checks v3, leaves, and comes back next week to re-read the findings. On A12 the only check control on v3 is "Check with AI". That opens A17 Empty, which shows "Confirm and pay 5 credits". The drawn flow leads the user to pay for a new check, and the kept report cannot be reached. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+grep -ci 'report' projects/ebook-generator/design/app/direction-3/a12-book-page.html   # 0
+# and read A12 #s-success: no control on a version opens its kept report
 ```
 
-Observed 2026-12-23: <what happens>
+Observed 2026-12-23: A12 has no occurrence of "report"; the only check control opens a new paid check.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing, on A12, a visible control on each version that has a kept report which opens that report (A17's report state) at no cost, distinct from "Check with AI".
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +60,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/design/app/direction-3/` (a12-book-page.html, a17-check-with-ai.html, INDEX.md) | the defect |
+| `projects/ebook-generator/specs/features/feature-07-editor.md` | AC31 |
 | `projects/ebook-generator/board/done/p3-04-direction-3-user-screens.md` | the parent's round-2 verdict |
 
 ## Out of scope

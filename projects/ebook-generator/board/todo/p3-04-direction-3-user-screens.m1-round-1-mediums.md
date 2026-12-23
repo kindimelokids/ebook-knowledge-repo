@@ -32,6 +32,7 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 ## Acceptance criteria
 
 - [ ] AC1 — Each Medium and Low finding of the card's round-1 verdict is closed on the screen or page it names, checked against the cited criterion and on the render.
+- [ ] AC3 — Round 2's findings 2 to 8 are closed too (quoted on `board/done/p3-04-direction-3-user-screens.md`, Round 2): A10 fatal outcomes as alternatives with bank time; swap confirm disabled while a paid swap runs; A10 loading vs f03 AC5; A07 picker's chapters; A14 title counter and breadcrumb; A12 delete control while unavailable; A11 tile count.
 - [ ] AC2 — Tokens clean; INDEX line counts exact.
 
 ## Files to load
@@ -62,3 +63,4 @@ Round 1 of `p3-04-direction-3-user-screens` raised Medium and Low findings that 
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-04-direction-3-user-screens` round 1 (its Medium and Low findings).
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings 2-8 added as AC3.
