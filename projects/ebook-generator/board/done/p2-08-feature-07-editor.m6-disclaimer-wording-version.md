@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.m6-disclaimer-wording-version
 title: "Feature 07: whose disclaimer wording an edited version carries"
 phase: 2
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: [p2-08-feature-07-editor]
 repo: knowledge-repo
@@ -71,3 +71,4 @@ AC15 says the new version keeps the disclaimer page "with the admin's wording", 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: closed as settled by `p2-20-spec-reconcile`, whose reviewers graded it SETTLED in both rounds. No edit was made on this card.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). settled by p2-20
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS: settled by p2-20-spec-reconcile
