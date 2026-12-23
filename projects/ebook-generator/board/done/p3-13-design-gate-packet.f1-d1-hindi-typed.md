@@ -3,7 +3,7 @@ id: p3-13-design-gate-packet.f1-d1-hindi-typed
 title: Fix surviving finding — d1-hindi-typed
 phase: 3
 agent: ui-designer
-status: review
+status: done
 modules: [projects/ebook-generator/design/INDEX.md, projects/ebook-generator/design/compare.md, projects/ebook-generator/design/compare]
 depends_on: []
 repo: knowledge-repo
@@ -92,3 +92,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. Class (AC2): the whole Hindi row recounted from every section of every HTML file of all three directions; only d1's A16 was missing; book titles and the language-picker name are not counted, now said in the row heading. Regression check (AC3): grep -c 'A16 (#s4, #s7)' design/compare.md gives 0 on dfd71e8 and 1 now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; the Medium added to `p3-13-design-gate-packet.m2-round-2-mediums` as AC2.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
