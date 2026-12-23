@@ -86,6 +86,12 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   | 3 | Medium | b12 #s-newpack | refuses ₹2.5 as "not a whole amount", a rule f11 does not state (prices need only be > 0) |
   AC1 and AC3 pass; nothing else broke (184 actions, tokens, INDEX exact).
   ```
+Fixes before round 2:
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | High: B12 and B13 #s-recov have editable fields and no control to save again | B12 #s-recov "Save prices" (F11.03); B13 #s-recov "Save" (F11.06). Sweep of B10-B20 found three more, fixed: B12 #s-progress "Save prices", B14 #s-recov "Give credits" (F11.10), B15 #s-recov "Start the fix" (F11.14). Check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-03-direction-2/check_recov.py, FAIL on the round-1 files, PASS now |
+
 - Round 2: pending — fresh
 
 ## Handoff log
