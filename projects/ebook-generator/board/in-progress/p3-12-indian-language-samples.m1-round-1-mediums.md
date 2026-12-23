@@ -4,13 +4,13 @@ title: "Hindi and Urdu samples: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/book-themes/indian-languages]
 depends_on: [p3-12-indian-language-samples]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-23T20:45:13+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -64,3 +64,4 @@ Round 1 of `p3-12-indian-language-samples` raised Medium and Low findings that a
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-12-indian-language-samples` round 1 (its Medium and Low findings).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: round 2's findings added as AC3.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
