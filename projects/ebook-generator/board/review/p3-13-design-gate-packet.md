@@ -62,7 +62,21 @@ The Phase 3 gate is a review and the owner's pick (KICKOFF §7). This card makes
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 3 High, 3 Medium, 2 Low), reviewer-design, 2026-12-23, pinned e5c0fc1
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | compare.md:97 | says direction 3's Urdu admin menu keeps English labels; B20 Urdu and its INDEX show it in Urdu |
+  | 2 | High | compare.md:97 | Hindi coverage understated for d1 and d2 (d2: A03, A07, B08 full Hindi views; d1: A07, A03 success, Hindi SMS), against d3's three |
+  | 3 | High | compare.md:159 | presents "follow-ups only for the picked direction" as an author's choice to confirm; the owner decided it 2026-12-23 |
+  | 4 | Medium | compare.md:155 | p0f-52 listed in review; it is done, leftovers on p0f-53 |
+  | 5 | Medium | compare.md:163 | native reader timing ignores the owner's "Hindi before core launch, Urdu before Urdu ships"; core-first not noted by the Urdu comparison |
+  | 6 | Medium | compare.md:114 | p3-07's B20 finding summarised as 1 of 27 editable; it was 9 of 27 |
+  | 7 | Low | compare.md:41 | d1 A07 has nine numbered cards, not eight |
+  | 8 | Low | compare.md:95 | d3 phone-only-account views also on A18 and B06; wording mixes phone layout with phone-only account |
+  ACs, 31 links, PDF page counts, image renders (pixel match), review-history counts, INDEX and drift: all correct.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
