@@ -66,7 +66,7 @@ templates, not padded, and the answer key's last page is short as the key ends t
 
 | AC | Result | Where |
 |---|---|---|
-| AC1 tokens | met | [tokens.md](tokens.md); every CSS rule in the three HTML files reads a `var(--...)`, no raw colour, length or line-height outside `:root` (checked by script on all three files, after `var(...)` is removed: no hex, no px/pt/in/em/cm, no bare line-height; only layout keywords `100%` and `flex:1` remain) |
+| AC1 tokens | met | [tokens.md](tokens.md); every CSS rule in the three HTML files reads a `var(--...)`, no raw colour, length or line-height outside `:root` (checked by script on all three files, after `var(...)` is removed: no hex, no px/pt/in/em/cm, no bare line-height; only four values remain, none a design value: `100%` (fill the parent), `flex:1` (share free space), `1fr` (equal grid tracks) and unitless `0` (no margin or padding)) |
 | AC2 screen PDF | met | [sample-screen.pdf](sample-screen.pdf): 25 pages; page order, no disclaimer page, copyright page, contents, chapters with extras in D4's numbers, answer key, captions on the 9 step images, back cover (title, 4 paragraphs, author) in [style-spec.md](style-spec.md#page-order-of-the-sample) |
 | AC3 print interior and wrap cover | met | [sample-print-interior.pdf](sample-print-interior.pdf), [sample-wrap-cover.pdf](sample-wrap-cover.pdf) |
 | AC4 every page looked at | met | the page-by-page check above and the contact sheets |

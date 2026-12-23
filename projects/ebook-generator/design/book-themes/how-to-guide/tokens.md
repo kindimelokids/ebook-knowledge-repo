@@ -140,5 +140,5 @@ come from the tokens above. Real images replace the drawings and fill the same f
 ## How the sample uses them
 
 - Colours, sizes, spacing, radii and rules: every CSS rule reads `var(--...)`. A script (see [INDEX.md](INDEX.md)) stripped the `:root`
-  block from each HTML file and searched what remained (after removing `var(...)`) for hex colours, numbers with px, pt, in, em or cm, and bare line-height, weight or flex numbers: none were found in the three files except the layout keywords `100%` and `flex:1`.
+  block from each HTML file and searched what remained (after removing `var(...)`) for hex colours, numbers with px, pt, in, em or cm, and bare line-height, weight or flex numbers: none were found in the three files except four values that are not design values: `100%` (fill the parent), `flex:1` (share free space), `1fr` (equal grid tracks) and unitless `0` (no margin or padding).
 - Nothing is tuned page by page. A page that does not fit is shortened in its text, not squeezed with a one-off size.
