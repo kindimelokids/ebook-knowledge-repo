@@ -4,7 +4,7 @@ title: "Direction 2 Part B: round-1 Medium and Low findings"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-06-direction-2-money-admin-screens]
 repo: knowledge-repo
@@ -88,3 +88,4 @@ Round 1 of `p3-06-direction-2-money-admin-screens` raised Medium and Low finding
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. All seven ACs per the author: rounds 1-2, .f1, .f2 rounds, p3-03.m1 Lows. The class closed with sample-sheet.md (now 23 Dec 11:00; accounts, books with 168-hour windows, 14-entry ledger) and /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/check_sample.py over the built pages (68 figures agree; 37 fail on the old pages). Part A carries only the CSS it uses. check2.py 184/184; check_rw, check_savepacks, check_recov still pass.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
