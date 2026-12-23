@@ -20,7 +20,7 @@ Calm studio is editorial and book-first: generous white space on warm paper, a s
 
 | Path | Kind | Lines | What it holds |
 |---|---|---|---|
-| [INDEX.md](INDEX.md) | file | 227 | this index |
+| [INDEX.md](INDEX.md) | file | 228 | this index |
 | [tokens.md](tokens.md) | file | 163 | every named colour, type size, spacing step, radius, elevation and size |
 | [a01-public-home.html](a01-public-home.html) | HTML, 6 views | 248 | A01 Public home, refused-topics list |
 | [a02-sign-up.html](a02-sign-up.html) | HTML, 6 views | 248 | A02 Sign up |
@@ -33,7 +33,7 @@ Calm studio is editorial and book-first: generous white space on warm paper, a s
 | [a09-free-preview.html](a09-free-preview.html) | HTML, 8 views | 248 | A09 Free preview |
 | [a10-order-progress.html](a10-order-progress.html) | HTML, 9 views | 248 | A10 Order progress |
 | [a11-my-library.html](a11-my-library.html) | HTML, 7 views | 248 | A11 My Library |
-| [a12-book-page.html](a12-book-page.html) | HTML, 7 views | 248 | A12 Book page: versions, downloads |
+| [a12-book-page.html](a12-book-page.html) | HTML, 8 views | 248 | A12 Book page: versions, downloads |
 | [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | HTML, 6 views | 248 | A13 Link or access refused |
 | [a14-editor.html](a14-editor.html) | HTML, 6 views | 248 | A14 Editor |
 | [a15-image-swap.html](a15-image-swap.html) | HTML, 6 views | 248 | A15 Image swap |
@@ -60,7 +60,7 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 | A09 Free preview | Loading, Recoverable error, Success | Empty, In progress, Fatal error | Loading, after 5 minutes; An Urdu book: pages mirrored, opening from the right |
 | A10 Order progress | Loading, In progress, Recoverable error, Fatal error, Success | Empty | In progress, after a failure: attempt 2 of 4; In progress, after a preview; Variant: phone-only account |
 | A11 My Library | Empty, Loading, In progress, Success | Recoverable error, Fatal error | Urdu: the library, right to left and mirrored |
-| A12 Book page: versions, downloads | Loading, In progress, Recoverable error, Fatal error, Success | Empty | An Urdu book opens mirrored, from the right |
+| A12 Book page: versions, downloads | Loading, In progress, Recoverable error, Fatal error, Success | Empty | A refunded book: the same record; An Urdu book opens mirrored, from the right |
 | A13 Link or access refused | Recoverable error, Fatal error | Empty, Loading, In progress, Success | none |
 | A14 Editor | Empty, Loading, In progress, Recoverable error, Fatal error, Success | none | none |
 | A15 Image swap | Loading, In progress, Recoverable error, Fatal error, Success | Empty | none |
@@ -76,7 +76,7 @@ Every screen shows the six states in the order of `screens-part-a.md`. A state t
 
 ## Action checklist
 
-All 132 actions of `screens-actions.md` whose screen is in A01 to A18 (183 actions in all; the other 51 are on Part B screens). The state column is the number of the section on the page that draws it.
+All 133 actions of `screens-actions.md` whose screen is in A01 to A18 (184 rows in all, F2.29a included; the other 51 are on Part B screens). The state column is the number of the section on the page that draws it. A script checks every row against the "Actions shown here" lines of its screen file.
 
 | Done | Action | File | State |
 |---|---|---|---|
@@ -139,6 +139,7 @@ All 132 actions of `screens-actions.md` whose screen is in A01 to A18 (183 actio
 | [x] | F2.27 Attach an upload to a chapter or the cover from the preview's contents | a07 | 3 |
 | [x] | F2.28 Order a listed free preview | a11 | 6 |
 | [x] | F2.29 While the book is being made, or after the order ended unmade and was  | a10 | 2 |
+| [x] | F2.29a After delivery or a refund, see the same record on the book (every ord | a12 | 6, 7 |
 | [x] | F3.01 Open the progress page: stages, counts | a10 | 2, 3 |
 | [x] | F3.02 See stages change within 10 seconds without reloading | a10 | 3 |
 | [x] | F3.03 Leave, return, find the book "being made" with a link | a11 | 3 |
@@ -202,10 +203,10 @@ All 132 actions of `screens-actions.md` whose screen is in A01 to A18 (183 actio
 | [x] | F12.01 Public pages open in the browser's language, else English | a01 | 6 |
 | [x] | F12.02 Pick one of nine book languages, apart from the app language | a07 | 7, 8 |
 | [x] | F12.03 Choose Urdu: every screen mirrored right to left | a05 | 6 |
-| [x] | F12.04 Open an Urdu book mirrored, from the right; no change of book language | a12 | 7 |
+| [x] | F12.04 Open an Urdu book mirrored, from the right; no change of book language | a12 | 8 |
 | [x] | F12.05 See titles in their own script in a library of mixed languages | a11 | 6, 7 |
 | [x] | F12.06 Type rewrite instructions in any language | a16 | 6 |
-| [x] | F12.07 No way to change a book's language (absence) | a12 | 7 |
+| [x] | F12.07 No way to change a book's language (absence) | a12 | 8 |
 | [x] | F9.11 Receive the notice 24 hours before a debit, with how to cancel | a18 | 8 |
 | [x] | F9.15 Told a renewal failed and the plan is paused | a18 | 8 |
 | [x] | F9.18 Told an extra payment took nothing, or was refunded, with bank time | a18 | 8 |

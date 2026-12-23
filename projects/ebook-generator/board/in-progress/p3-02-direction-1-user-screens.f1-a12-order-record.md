@@ -47,11 +47,11 @@ Observed 2026-12-23: no file carries F2.29a; A12 shows only type, language, tier
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing A12 Success (and a refunded-book view) showing every f02 AC29 field, F2.29a in its action tag, and INDEX ticking all 133 Part A actions, confirmed by a script over screens-actions.md.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -71,7 +71,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist (two kinds: the app-screen checklist and this fix card's AC1-AC3) on 2026-12-23, 1 item fixed (the coverage script's id pattern missed suffixed ids such as F2.29a).
 
 ## Review
 
@@ -83,3 +83,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p3-02-direction-1-user-screens round 2 (depth 1).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: fixed by direction 1's ui-designer. A12 shows the full f02 AC29 record in every state, plus a refunded-book view (s7, F2.29a and F8.03); INDEX ticks 133 Part A actions. Regression check: /private/tmp/claude-501/s/379745701382/scratchpad/p3tmp/p3-02/acts.py (exit 1 with F2.29a removed, exit 0 now; re-run by the orchestrator: exit 0). AC2 sweep: A10's record shows price paid only in credits (on .m1's AC4); A08 shows the record before acceptance without the sensitive and preview rows (AC29 covers accepted orders, judged acceptable); A11 leads to A10 or A12; no other screen shows an accepted order's record.
