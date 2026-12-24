@@ -26,7 +26,7 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 |---|---|---|---|---|---|
 | [INDEX.md](INDEX.md) | 275 | this index | n/a | n/a | n/a |
 | [tokens.md](tokens.md) | 126 | the named values | n/a | n/a | n/a |
-| [sample-sheet.md](sample-sheet.md) | 185 | every sample figure of Part B, and where it appears | n/a | n/a | n/a |
+| [sample-sheet.md](sample-sheet.md) | 248 | every sample figure of Part B, and where it appears | n/a | n/a | n/a |
 | [a01-public-home.html](a01-public-home.html) | 132 | A01 Public home, refused-topics list | 3 | 3 | 7 |
 | [a02-sign-up.html](a02-sign-up.html) | 168 | A02 Sign up | 5 | 1 | 10 |
 | [a03-sign-in.html](a03-sign-in.html) | 153 | A03 Sign in | 5 | 1 | 8 |
@@ -36,7 +36,7 @@ States drawn and not applicable count the six named states; "Sections" counts ev
 | [a07-order-form.html](a07-order-form.html) | 174 | A07 Order form | 5 | 1 | 13 |
 | [a08-order-summary-and-price.html](a08-order-summary-and-price.html) | 157 | A08 Order summary and price | 4 | 2 | 9 |
 | [a09-free-preview.html](a09-free-preview.html) | 159 | A09 Free preview | 3 | 3 | 8 |
-| [a10-order-progress.html](a10-order-progress.html) | 160 | A10 Order progress | 5 | 1 | 11 |
+| [a10-order-progress.html](a10-order-progress.html) | 160 | A10 Order progress | 5 | 1 | 13 |
 | [a11-my-library.html](a11-my-library.html) | 146 | A11 My Library | 4 | 2 | 8 |
 | [a12-book-page.html](a12-book-page.html) | 156 | A12 Book page: versions, downloads | 5 | 1 | 10 |
 | [a13-link-or-access-refused.html](a13-link-or-access-refused.html) | 127 | A13 Link or access refused | 2 | 4 | 7 |
