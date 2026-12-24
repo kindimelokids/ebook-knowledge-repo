@@ -95,6 +95,13 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   | 6 | Low | adr/INDEX.md:11 | the 0007 row does not name OQ3 |
   AC1 instance walked (+971 known user now gets the code); AC3 greps fail on the parent pin and pass here; 300 lines, INDEX exact; consistent with 0006 and 0008 Decision 7.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: spend under abuse unbounded (₹1,000 + d x ₹15,000) | L2 3/day, L5 9/day; new shared caps L6 ₹500/day (known, unpaid) and L7 ₹500/day (known, paid); worst case at most ₹2,000/day (L4 + L6 + L7), ₹60,000 in 30 days; uncapped growth stated (day n: ₹1,000 + (n-1) x ₹9,000); rule sentence narrowed to the per-number limits; OQ3 rewritten as a choice (a) ₹2,000, (b) ₹500, (c) new numbers only, open bill, (d) other, with what each stops | yes: walked the reviewer's 564-US-numbers case (now ₹1,500/day) | arithmetic recomputed; AC3 check fails on pre-fix text |
+| 2 | High: the shared MSG91 balance not swept | Balance paragraph: codes and AC17/AC28 notices share it; codes take at most ₹2,000/day; low-balance alert at three days of caps plus notices; manual top-up only; alerts on each cap with per-country spend; owner's action per case; SES quota added to the sweep | yes | sweep re-read over every shared pool |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -105,3 +112,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Limits redesigned: no shared limit stops a known number; remaining refusals are owner question OQ3. AC3 regression greps in the architect's report; 0007 at 300 lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-2 fixed in `adr/0007-sign-in.md` §Limits (still 300 lines; INDEX row exact). Total spend now hard-capped at ₹2,000 a day (L4 new ₹1,000; L6 known-unpaid ₹500; L7 known-paid ₹500; L2 3 a day per number and requester; L5 9 a day per known number), worst case ₹14,000 a week, ₹60,000 in 30 days; uncapped alternative shown (₹55,000 on day 7, ₹1,96,000 in the week). MSG91 prepaid balance swept as a shared pool: what an empty balance stops, alert, manual top-up only, owner actions. OQ3 rewritten as the owner's choice (a) ₹2,000, (b) ₹500, (c) new numbers only, open bill, (d) other. Walk: 3 codes to the +92 number, the 4th refused for that requester only; the +971 known user is sent. AC3 check (L4-L7 rows, the ₹2,000 ceiling, balance, manual top-up, OQ3 (c)): FAIL on the pre-fix text, PASS now. Pre-flight re-walked (ADR and cost model checklists): 2 items fixed (overstated rule sentence; notices row wrongly under L4-L7). Findings 3-6 left.
