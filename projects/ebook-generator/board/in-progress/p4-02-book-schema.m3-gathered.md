@@ -31,8 +31,8 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-02-book-schema
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-3 of `p4-02-book-schema.m2-owner-answer-ripple`'s round 1 are closed: every count in the schema is in exactly one of Fixed or Free (picture-book parts, blankRows included, citing F07 AC8 or labelled the author's reading); the Choices heading credits m2 for C18-C19; the chapter count cites F07 AC8.
-- [ ] AC2 — ≤300 lines; §Validation run re-run if the schema changes; INDEX exact.
+- [x] AC1 — Findings 1-3 of `p4-02-book-schema.m2-owner-answer-ripple`'s round 1 are closed: every count in the schema is in exactly one of Fixed or Free (picture-book parts, blankRows included, citing F07 AC8 or labelled the author's reading); the Choices heading credits m2 for C18-C19; the chapter count cites F07 AC8.
+- [x] AC2 — ≤300 lines; §Validation run re-run if the schema changes; INDEX exact.
 
 ## Files to load
 
@@ -54,7 +54,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-02-book-schema
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (Schema card) on 2026-12-24, 3 items fixed (the count groups, the Choices credit, the chapter-count cite); json unchanged, so no re-run.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,5 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-02-book-schema
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m2-owner-answer-ripple`'s round-1 PASS.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 architect: findings 1-3 closed in book-schema.md (300 lines; json unchanged, INDEX still exact); parts and blankRows labelled the author's reading in C19.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Fixed/Free groups complete (picture-book parts and blankRows fixed under C19, author's reading); chapters cite F07 AC8; Choices heading credits m2; json unchanged.

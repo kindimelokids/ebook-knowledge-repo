@@ -39,11 +39,11 @@ Editable means feature-07 AC7, or the owner on 2026-12-24, lets the user change 
 | `Extras.mcqs` (question, options, `answer`) | feature-07 AC7 | Pages; an MCQ with no marked answer (`answer: null`) is a warning (feature-07 AC13) |
 | `Image.asset`, `Image.source` in any place, the cover's included | feature-07 AC7, AC23–AC25, by a swap only | the upload rules of feature-06 AC11–AC14; Pages |
 
-Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`. **Fixed counts** (a change goes through Rewrite with AI,
-F07 AC16): chapters (F05 AC1); sections, steps, cases, picture-book pages (owner, D-Q2); extras and their items, a
-case's seven parts (F05 AC12, AC19, C6); callouts, MCQ options, table rows (owner, D-Q4); worksheet items and options,
-table columns, a case part's table blocks (C19). **Free counts:** paragraphs and bullet points (owner, D-Q4), the back
-cover within 1 to 4 paragraphs (owner, D-C12), a case part's paragraph and list blocks (C19).
+Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`. **Fixed counts** (changed by Rewrite with AI, F07 AC16): chapters,
+sections, steps, cases, picture-book pages (F07 AC8; all but chapters also owner, D-Q2); picture-book parts, worksheet-table `blankRows`, worksheet items and options, table columns, a case part's table blocks (C19); extras
+and items, a case's seven parts (F05 AC12, AC19, C6); callouts, MCQ options, table rows (owner, D-Q4). **Free counts:**
+paragraphs and bullet points (owner, D-Q4), back-cover paragraphs, 1 to 4 (owner, D-C12), a case part's paragraph and
+list blocks (C19).
 
 ## How to read the schema
 
@@ -242,7 +242,7 @@ chapter 1 and Urdu Part 1 (no extras; a version 2 swaps page 2's picture for a k
 
 ## Choices this card made
 
-None is the owner's; each is this card's (p4-02 and its m1, 2026-12-24), with the alternative it beat.
+None is the owner's; each is this card's (p4-02, its m1 and m2, 2026-12-24), with the alternative it beat.
 
 - **C1** Samples in the schema's `examples`, because the card may write only two files. Beat: one fixture file per
   sample (needs a change to the card's modules). Revisit when app tests need the fixtures as files.
@@ -277,9 +277,9 @@ None is the owner's; each is this card's (p4-02 and its m1, 2026-12-24), with th
   outside the core slice before `orders` is planned). Revisit when Phase 5 plans F2's free preview.
 - **C18** `generation` writes every course chapter's `intro`; `CourseIntrosFrom11` refuses a 1.1+ book lacking one.
   Beat: naming only the writer and the validator (nothing refuses a missing intro before `layout`). Revisit at 2.0.
-- **C19** The author's reading of D-Q4's principle, not the owner's words: worksheet items, worksheet options and table
-  columns are boxes, so fixed; a case part's paragraph and list blocks are free text, its table blocks fixed. Beat:
-  free columns (a column changes every row) or fixed case blocks (they are the case's prose). Revisit if the owner differs.
+- **C19** The author's reading of D-Q4's "free text, fixed boxes", not the owner's words. Fixed: worksheet items, options,
+  table columns, `blankRows` (empty rows are a box), picture-book parts (the book's chapters, F07 AC8). Free: a case
+  part's paragraph and list blocks (fixed: its table blocks). Beat: free columns (one changes every row), fixed case blocks (its prose). Revisit if the owner differs.
 
 ## Decisions by the owner
 
