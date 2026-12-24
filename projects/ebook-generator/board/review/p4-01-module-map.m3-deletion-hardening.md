@@ -4,7 +4,7 @@ title: "Module map: deletion hardening and the round-1 follow-ons"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m2-round-1-mediums]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T11:04:38+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -103,3 +103,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: downloads and remakes stay open while a deletion waits (f01 AC25, f08 AC22); `library` refuses nothing and the `library`→`accounts` edge is gone. Sweep: each `isClosing` refusal now names exactly AC25's list (orders: order, preview, per-book payment; billing: pack, plan; fixes: fix; edits: rewrite, check); text edits and swaps are on neither list and are left to Phase 5 or the owner. `account-deletion.md` 105 lines, `module-map.md` 260, INDEX exact; check_map2.py: 123 edges, none up or sideways, no cycle, 49/49 fates, 14 eraseUser.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
