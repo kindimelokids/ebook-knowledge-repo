@@ -31,11 +31,11 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-2 of `p4-18-adr-messages.m3-gathered`'s round 1 are closed: the plan's state between the renewal date and a late Sent or a Dropped is defined (or put to the owner beside OQ7), the moved debit date is named and marked as a choice against 0001 F7, and F4's options are stated against the 3-day Dropped timeout.
-- [ ] AC2 — Findings 3-5 are closed: which pool rows count against which MSG91 balance and which threshold each balance uses; poolOf read before eraseUser for the AC28 final text; one 3-day clock shared with ADR 0007, and timed-out tries' spend stated.
-- [ ] AC3 — OQ2 still equals ADR 0007's OQ1 word for word; ≤300 lines; INDEX exact.
-- [ ] AC4 — From p4-17.m1 (2026-12-25): Decision 7 counts Dropped's 3 days from the send call (as ADR 0007 now does), not the first try; the f01 AC28 Spec fit row says a paying account's final text can drop too.
-- [ ] AC5 — From `p4-17-adr-sign-in.m1-round-1-mediums` round-1 finding 2: 0008's Follow-ups say billing calls markPaid on any payment, a pack included (ADR 0007 L7).
+- [x] AC1 — Findings 1-2 of `p4-18-adr-messages.m3-gathered`'s round 1 are closed: the plan's state between the renewal date and a late Sent or a Dropped is defined (or put to the owner beside OQ7), the moved debit date is named and marked as a choice against 0001 F7, and F4's options are stated against the 3-day Dropped timeout.
+- [x] AC2 — Findings 3-5 are closed: which pool rows count against which MSG91 balance and which threshold each balance uses; poolOf read before eraseUser for the AC28 final text; one 3-day clock shared with ADR 0007, and timed-out tries' spend stated.
+- [x] AC3 — OQ2 still equals ADR 0007's OQ1 word for word; ≤300 lines; INDEX exact.
+- [x] AC4 — From p4-17.m1 (2026-12-25): Decision 7 counts Dropped's 3 days from the send call (as ADR 0007 now does), not the first try; the f01 AC28 Spec fit row says a paying account's final text can drop too.
+- [x] AC5 — From `p4-17-adr-sign-in.m1-round-1-mediums` round-1 finding 2: 0008's Follow-ups say billing calls markPaid on any payment, a pack included (ADR 0007 L7).
 
 ## Files to load
 
@@ -50,7 +50,7 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 | `projects/ebook-generator/adr/0008-email-and-sms.md` | the ADR |
 | `projects/ebook-generator/adr/0007-sign-in.md` | §Limits, OQ1, OQ3 |
 | `projects/ebook-generator/adr/0001-payment-provider.md` | F5-F7 |
-| `projects/ebook-generator/specs/features/feature-09-billing.md` | AC11-AC14, AC23 |
+| `projects/ebook-generator/specs/features/feature-09-payments.md` | AC11-AC14, AC23 |
 
 ## Out of scope
 
@@ -58,7 +58,7 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 3 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -73,3 +73,5 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m3-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX row exact, OQ2 = 0007 OQ1 (899 bytes). AC1: from D to the debit's result the plan is a renewal pending on D, as 0001 F2's answer says (author's mapping); a late `Sent` moves the debit to D' = replacement notice's `send` call + 4 days (author's choice against 0001 F7; OQ7 now asks it too); F4 (a) pauses when `Dropped` comes, (b) re-notifies every 3 days, not daily. AC2: +91 rows draw on India's balance, others on the international one (or India's per MQ6); thresholds under OQ3 (a) India ₹3,330, abroad/shared ₹6,000, (b) a quarter; `account-closure` reads `poolOf` in deletion step 4, before `eraseUser`; a timed-out try and its retry both count. AC4: `Dropped` 3 days from the `send` call, one clock with 0007; AC28 row says a paying account's final text can drop. AC5: Follow-ups, `billing` calls `markPaid` on any payment, a pack included. Card's `feature-09-payments.md` is `feature-09-payments.md`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Plan pending on D per 0001 F2 (author's mapping); D' = replacement send + 4 days (author, OQ7 asks); F4 options against the 3-day Dropped; +91 rows draw on the India DLT balance, others international, thresholds ₹3,330/₹6,000 under (a); poolOf before eraseUser; timed-out tries count; Dropped from the send call; AC28 row; markPaid on any payment.
