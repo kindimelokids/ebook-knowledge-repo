@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout
 title: Fix surviving finding — sms-budget-lockout
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -139,3 +139,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 split into `.f1-final-text-cap` and `.f2-dear-country-pools` (depth 2); AC1 unticked with their ids; findings 3-4 on `p4-17-adr-sign-in.m1-round-1-mediums`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 2 fix card(s)
