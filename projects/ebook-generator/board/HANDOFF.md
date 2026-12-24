@@ -46,7 +46,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
   `p3-06…m4` (direction 2 ledger). Speed-up (b): new Mediums/Lows now gather on one todo m-card per module and run
   near the gate, not chained.
 - **Phase 4 gate, owner's list so far:** accept ADRs 0001, 0006-0008; 0006 OQ1 ($25/month fixed) and OQ2 (data in
-  India); 0007/0008 DLT registration (one question) and 0008 OQ6, OQ3 (country list), OQ1 domain, OQ5 sender name, OQ7 (what a renewal notice that never arrives does to the plan: pause, retry daily, debit on the in-app notice, or end; also belongs in f09);
+  India); 0007/0008 DLT registration (one question) and 0008 OQ6, OQ3 (country list), OQ1 domain, OQ5 sender name; account deletion OQ-D2 (a paid image swap running when a deletion is confirmed: f07 sends it to f01, f01 does not name it; meanwhile erasure waits for it); 0008 OQ7 (what a renewal notice that never arrives does to the plan: pause, retry daily, debit on the in-app notice, or end; also belongs in f09);
   0007 OQ2 Google brand;
   a pack payment pending when a deletion is confirmed (refund or deliver; `p4-01…m4`); 0006 OQ3: accept up to 60 s after a delete in which a stripped store URL still serves a book (f08 AC24, AC28), or stream every download (about $22.50 a month more at 1,000 books); lawyer questions LQ1-LQ2 (0006); and what p4-04/07/08/09/10 need (installs, Vercel account, API keys, printer).
 
