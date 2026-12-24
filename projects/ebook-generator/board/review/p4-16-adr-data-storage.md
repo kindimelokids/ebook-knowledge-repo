@@ -103,3 +103,16 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: re-read the Smart CDN page; E4 now quotes both halves (per-token cache keys, new URL per request hits origin, `cacheNonce`, delete invalidates all tokens; and the 60 s propagation, same-URL hits, expiry does not purge). A2 re-assessed: Supabase Storage is $10.65 vs about $31 at 1,000 books and one vendor fewer, with deletion as good as Blob except a refetch within the minute; Blob kept as the author's choice on one open point (whether an expired token is served from cache, AC10/AC11), with the prototype as the switch trigger (A2, follow-ups, Revisit when). Added E22, tightened E10. 256 lines; `adr/INDEX.md` 0006 row updated to 256.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| expired-url-cache | `p4-16-adr-data-storage.f1-expired-url-cache` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
