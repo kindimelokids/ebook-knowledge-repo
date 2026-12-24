@@ -4,7 +4,7 @@ title: "ADR 0008: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:12:57+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-18-adr-messages.m1-round-1-mediums — ADR 0008: round 1's Mediums and Lows
@@ -73,3 +75,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 273 -> 296 lines, INDEX row exact: round-1 findings 3-9 closed (each re-read on its page: vilpower FAQ, MSG91 DLT FAQ, Udyam, SES access doc, f07/f10/f11); sign-in kinds sent at once, fallback queue `messaging.signin` (Decision 4); `priceOf` added (Decision 7); round-2 findings 2-4 closed; OQ2 still matches 0007 OQ1. Map follow-up: `messaging.signin` and `priceOf`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 0008 now 296 lines. Sign-in kinds sent inline with their own retry queue messaging.signin; priceOf in Decision 7; OQ2 still matches 0007 OQ1.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
