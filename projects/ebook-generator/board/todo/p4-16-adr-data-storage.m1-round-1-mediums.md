@@ -36,6 +36,7 @@ created: 2026-12-24
 - [ ] AC3 — A list operation, if added to `blob-store`, is carried to the module map through `p4-01-module-map.m2-round-1-mediums` or a new card.
 - [ ] AC4 — ≤300 lines; adr/INDEX.md exact.
 - [ ] AC5 — Findings 4-5 of `p4-16-adr-data-storage.f1-expired-url-cache`'s round 1 (quoted on that card): Decision 3's cached reads for function inputs agree with the library/ fresh-only constraint; the 94.5 MB figure is cited to the row that states it.
+- [ ] AC6 — Round-2 findings of `p4-16-adr-data-storage.f1-expired-url-cache` (quoted on its done card): the per-pathname shared-copy open point is named, tested by the edge test (a second URL for the same object) and bounded; the 60 s after-delete gap is moved out of 'meets the spec' and follows the owner's Phase 4 gate answer; the edge test reads an outright refusal and separates delete invalidation from max age.
 
 ## Files to load
 

@@ -100,7 +100,16 @@ Fixes before round 2:
 | 2 | High: (b) omits Fast Origin Transfer | (b) = $10.65 + 50 GB x ($0.20 + $0.25) = $33.15, about $2 more than Blob; old figures removed; E11 quotes both charge pairs | yes: E11 page | arithmetic recomputed |
 | 3 | High: Vercel side has the same open points | Blob's two open points stated (cache=0 signed?; validUntil on cache hit?) with E10, E24; library/ uploaded at cacheControlMaxAge 60 s (E24 minimum; E9, E11 that it governs the CDN), bounding a URL to 120 s after issue and 60 s after delete; deletion table names the gap; streaming priced at about $22.50/month more; Vercel edge test with controls (X at 60 s, Y default, cache-hit control, expiry+5 s, delete repeat) and a matching Revisit trigger; A2 rests on documented limits on both sides, the $20.50 labelled author's choice | yes: E10 page | test design read against the three failure modes in the finding |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 2 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned d767505
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0006:47-50, :116, :179-182 | the 120 s bound assumes an edge copy belongs to one URL; if copies are shared per pathname (E10's overwrite note), a fresh stripped URL or a cached function read refills it for a leaked old URL; the edge test cannot detect it |
+  | 2 | Medium | 0006:70 vs :261 | the 60 s after-delete gap sits under "meets f08 AC24, AC28", yet line 261 says only the owner can accept such a window; no owner question asks |
+  | 3 | Low | 0006:179-182 | the edge test does not read an outright refusal of a stripped URL; the delete repeat on X cannot separate invalidation from max age |
+  Round-1 Highs closed: Supabase trigger dropped, (a) on a written vendor statement; (b) = $33.15 recomputed; Blob's open points stated, max age 60 s documented as the CDN duration and minimum; edge-test controls separate outcomes; AC1/AC3 greps hold; 270 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -112,3 +121,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 3 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-3 fixed. (1) A2's Supabase prototype trigger dropped: (a) is closed until Supabase states in writing that `cacheControl` caps the Smart CDN edge for signed URLs; the 120 s bound counts the entry from first fetch. (2) Option (b) now includes Fast Origin Transfer: $10.65 + 50 GB x $0.45 = $33.15, about $2 more than Blob. (3) Blob's open points (unsigned `cache=0`, `validUntil` on a hit) stated; `library/` uploads at `cacheControlMaxAge` 60 s (E24) bound the worst case to 120 s after issue and 60 s after a delete; a Vercel edge test with controls and a Revisit trigger added; A2 judged on both stores' open points, resting on the documented bound. ADR 270 lines; INDEX row 270. Reproduction greps still: nothing, nothing, 2.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to p4-16…m1; the 60 s window joins the Phase 4 gate list.
