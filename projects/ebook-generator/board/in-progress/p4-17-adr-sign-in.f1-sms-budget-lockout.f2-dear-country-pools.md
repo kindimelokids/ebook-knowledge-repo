@@ -49,11 +49,11 @@ Observed 2026-12-24 at 4a07ec8: dear-country normal traffic exhausts L7 (b) and 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing no shared pool that normal dear-country traffic can exhaust for cheap-country users (or, where one remains, OQ3 showing the owner the no-attacker refusal with numbers).
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -73,9 +73,52 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - The parent card's other scope — it passed and is closed.
 
+## Regression check
+
+Tests behaviour: the dear/cheap rule, the parts table recomputed (parts add to each share, shares to ₹2,000, every
+count is the part divided by the text's price, rounded down, under (a) and (b)), the owner's no-attack numbers in
+OQ3, and the absence of the three statements that said refusals happen only under attack. Fails at `b0c2bff`
+(10 failures), passes after the fix. Run from the repo root with `f=projects/ebook-generator/adr/0007-sign-in.md`:
+
+```sh
+ok=1; t=$(tr '\n' ' ' < "$f" | tr -s ' ')
+yes() { printf '%s' "$t" | grep -qE -- "$1" || { echo "FAIL: missing: $2"; ok=0; }; }
+no()  { printf '%s' "$t" | grep -qE -- "$1" && { echo "FAIL: still says: $2"; ok=0; }; }
+# Behaviour 1: dear traffic draws only on dear parts, so it cannot refuse a cheap-country user
+yes 'texts priced above ₹5 draw only on its dear part, the rest only on its cheap part' 'dear/cheap parts rule'
+yes 'dear-country traffic never refuses a user in India or another cheap country' 'cheap users protected'
+# Behaviour 2: the parts table exists for all five shares; parts add to the shares, shares to ₹2,000,
+# and every count is floor(part / price) at PK 72.87, SA 31.86, AE 17.11, UK 7.97, India 0.295
+awk -F'|' '
+  function cnt(r,p){return int(r/p+1e-9)}
+  /^\| (L4 codes|L6 codes|L6 notices|L7 codes|L7 notices) \|/ {
+    gsub(/,/,""); n++; d=$3+0; split($5,c," · "); ch=c[1]+0; ind=c[2]+0; split($4,a," · ")
+    want["L4 codes"]=1000; want["L6 codes"]=400; want["L6 notices"]=100; want["L7 codes"]=300; want["L7 notices"]=200
+    k=$2; gsub(/^ +| +$/,"",k); if (d+ch!=want[k]) {print "FAIL: " k " parts " d "+" ch " != " want[k]; bad=1}
+    tot+=d+ch
+    if (a[1]+0!=cnt(d,72.87)||a[2]+0!=cnt(d,31.86)||a[3]+0!=cnt(d,17.11)||a[4]+0!=cnt(d,7.97)) {print "FAIL: " k " dear counts"; bad=1}
+    if (ind!=cnt(ch,0.295)) {print "FAIL: " k " India count"; bad=1}
+    split($6,b," · "); q=d/4
+    if (b[1]+0!=cnt(q,72.87)||b[2]+0!=cnt(q,31.86)||b[3]+0!=cnt(q,17.11)||b[4]+0!=cnt(q,7.97)) {print "FAIL: " k " (b) dear counts"; bad=1}
+  }
+  END { if (n!=5) {print "FAIL: parts table has " n " of 5 shares"; bad=1}
+        if (tot!=2000) {print "FAIL: parts total " tot " != 2000"; bad=1}
+        exit bad }' "$f" || ok=0
+# Behaviour 3: the reviewer's two cases, as the owner is told them
+yes 'With no attack, \(a\) allows a day 4 Pakistani or 9 Saudi phone sign-ups and 1 Pakistani or 2–3 Saudi codes' 'OQ3 (a) no-attack counts'
+yes '\(b\) 1 Pakistani sign-up and no code or notice at all to an existing Pakistani or Saudi number' 'OQ3 (b) no-attack counts'
+yes 'Caps keep the bill under a set amount a day, but refuse people, attack or not' 'OQ3: refusals without attack'
+yes 'at most ₹2,000 a day\*\* \(L4 \+ L6 \+ L7\) for every text' 'ceiling unchanged'
+yes 'below three days of the pools, ₹6,000 under \(a\)' 'alert unchanged'
+no 'only if abusers paid for orders too' 'L7 refuses only under attack'
+no '₹300 of it for texts priced above ₹5' 'L4 dear cap without a cheap part'
+no 'under attack they stop phone sign-in' 'refusals only under attack'
+[ $ok = 1 ] && echo PASS
+```
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: the ADR card checklist, and the cost model card checklist for the parts arithmetic, recomputed by the regression check; module map, schema and prototype items n/a) on 2026-12-24, 2 items fixed (the notice shares' dear parts raised to hold at least one Pakistani text under (a); the sign-up-credit follow-up pointer restored after trimming).
 
 ## Review
 
@@ -87,3 +130,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-17-adr-sign-in.f1-sms-budget-lockout round 2 (depth 2).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in `adr/0007-sign-in.md` §Limits (300 lines; INDEX row exact). Every share (L4 codes, L6 codes and notices, L7 codes and notices) now has a dear part (texts above ₹5) and a cheap part, each drawn only by its own texts: (a) dear 300/120/75/90/80, cheap 700/280/25/210/120, total ₹2,000, alert ₹6,000 unchanged; (b) a quarter. Walk, case 1 (b), two paying Saudi users with resends: before, L7's code share went after two codes and every paying user, India included, was refused; after, L7's dear part (₹22.5) sends no Saudi code at all, India's cheap part (₹52.5, 177 codes) is untouched, and OQ3 tells the owner (b) sends no code or notice to an existing Pakistani or Saudi number. Case 2 (a), five Pakistani sign-ups: the 5th is still refused by L4's dear part (4 a day), now shown in OQ3; Indian sign-ups (₹700, 2,372) unaffected. AC2: all five shares swept, each split; normal traffic can still spend any part (table and OQ3). AC3: the regression check above fails at b0c2bff, passes now.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Every share split into dear (>₹5) and cheap parts; totals ₹2,000, alert ₹6,000; per-part daily counts table for PK/SA/AE/UK/IN under (a)/(b); OQ3 shows no-attack refusals with numbers; behaviour check inline (10 failures at b0c2bff copy, passes now).
