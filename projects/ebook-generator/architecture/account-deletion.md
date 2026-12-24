@@ -112,10 +112,10 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    attempt step (author's choice); and `billing.unclaimed(userId)` empty: a payment confirmed before the close
    committed whose `PaymentConfirmed` `orders` has not yet handled, one handler run away. That wait ends when the
    handler's `db.tx` commits the payment's move out of `unclaimed`; the provider's refund call comes after it
-   (`risk-001-provider-refund-outside-tx`), so a provider outage does not hold erasure back; only a handler that
-   cannot commit at all, the database down, does, and then no step runs either (stated, author's choice). Nothing
-   else holds erasure back: not a remake, not a pending payment. With none of these at confirmation, erasure
-   follows at once (AC23).
+   (`risk-001-provider-refund-outside-tx`), so a provider outage does not hold erasure back. Two outages do: the
+   database's (no step runs) and the file store's, since step 5 holds every erase step until `done` is stored
+   ([limitations](#after-a-database-restore)). Nothing else holds erasure back: not a remake, not a pending payment.
+   With none of these at confirmation, erasure follows at once (AC23), the store answering.
 4. One `db.tx`, **`beginErasure(closureId, stateAt, {bookIds?, recheck})`**: `accounts.setClosing(userId, erasing)`
    locks the user's row; with `recheck` (always, but in a replay) step 3's conditions are checked again under that
    lock, and if any holds, nothing is committed and step 3 runs again (an admin fix committed just before, say).
@@ -163,7 +163,8 @@ in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one 
   author's bound; `p4-06` picks the scheduler) puts it for every row with `recordDue` set, whatever its state, so
   `cancelled` and `erasing` rows and deleted books are included, retrying until the store accepts; only then is
   `recordDue` cleared. **Nothing that owes a record is removed**: step 8 waits, and a deleted book's row and blobs
-  stay until its record is stored. A store outage delays records, never a user's cancel or deletion.
+  stay until its record is stored. A store outage delays records and the start of erasure
+  (step 5 waits for `done`), never a cancel.
 - **Write.** `blob-store.put("closure", key, record, {expiresInDays: 8})`, never edited: a key that exists returns
   `exists`, which counts as written (the bytes are the same). `stateAt` is the time the committing `db.tx` stamped on
   the row. Ids, a state and a time only, never a name, contact, topic or content. A record expires 8 days after it is
@@ -239,19 +240,23 @@ jobs. `account-closure` lists `blob-store.list("closure", "erasures/")` and reco
 first**, by each closure's latest `stateAt`, so the newest sets the flag (ADR 0006). An older closure whose row comes
 back live is set `cancelled`, the row only: a newer closure followed it, so it was cancelled (a `done` erases the
 user, and a returning person gets a new id). For each closure **the latest committed state wins**: if its latest
-record is later than the restored row's `stateAt`, or the row is missing, or the record is `done`, it re-runs, each in
-its own `db.tx` with the record's closure id and `stateAt`, the functions that committed those states:
+record is later than the restored row's `stateAt`, or the row is missing, or the record is `done`, it re-runs, with the record's
+closure id and `stateAt`, the functions that committed those states. **One closure's replay is one `db.tx`**: all its
+functions commit together or none does, so a crash mid-replay leaves the row as restored, and the re-run, finding
+the same record later than it, replays it whole again. No partial replay can leave a `waiting` row at a
+`cancelled` record's `stateAt`, which would read as "not later" and resume:
 
 - `confirmed`: `confirmClosure`, C1-C6 above: the row back to `waiting` or recreated, the facts read again from the
   restored `billing` if it is recreated, the plan and every mandate cancelled again with their provider cancels
   enqueued (AC21), the flag set, `closure.steps` enqueued; it erases once running work ends.
-- `cancelled`: `confirmClosure`, then `cancelClosure`: the plan and mandates stay cancelled (AC27), the flag is off,
+- `cancelled`: `confirmClosure`, then `cancelClosure`, in the one `db.tx`: the plan and mandates stay cancelled (AC27), the flag is off,
   the sign-up grant made, the account back in use (p4-16.m3 brings ADR 0006 to the same).
 - `done`: `confirmClosure`, then `beginErasure(closureId, stateAt, {bookIds: the record's, recheck: false})`, row and
-  flag set to `erasing` (the record proves step 3 passed), with `billing.holdUnclaimed(userId)` in that `db.tx`: a
+  flag set to `erasing` (the record proves step 3 passed), with `billing.holdUnclaimed(userId)`, all in the one `db.tx`: a
   payment the backup holds as `unclaimed` was in fact claimed or refunded before erasure, so it is set `held`, and a
   replayed `PaymentConfirmed` neither refunds a delivered book (f01 AC19) nor delivers one; the admin settles it
-  against the provider. Then the replay puts any record a restored row owes and runs steps 6 and 8 itself. **Step 7
+  against the provider. After that commit the replay puts any record a restored row owes and runs steps 6 and 8 itself; a crash there
+  replays the `done` path again, every function idempotent on a partly erased user. **Step 7
   never runs**: a closure with a `done` record is finished by the replay whatever its restored row, one restored as
   `erasing` included, so nothing need be stored to skip it. Steps 1 and 5 wrote records, which a restore does not
   touch; a preview or running work the restored database brings back is rows, which step 6 erases.
@@ -269,6 +274,9 @@ restored row references, and **never an erasure record** (`closure/erasures/`, `
 - **Stale notice facts.** A recreated row's facts come from the restored `billing`, as of the backup, so a renewal
   notice or payment after the backup is missing from the final message (f01 AC28). Records hold ids only, so the
   facts cannot be re-derived.
+- **A store outage delays erasure.** f01 AC23 and AC24 say "at once"; step 5 holds every erase step until `done` is
+  stored, so erasure starts at most one sweep (10 minutes) after the store answers again, step 5's own retry often
+  sooner. Erasing first would let a restore bring back a cancellable row over erased data (ADR 0006), so the wait stays.
 - ADR 0006 keeps one window open: the live database lost while a record is owed.
 
 ## Open questions

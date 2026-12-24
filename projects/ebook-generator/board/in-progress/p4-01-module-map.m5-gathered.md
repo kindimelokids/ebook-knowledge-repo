@@ -47,7 +47,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m4-gathered` round 1 findin
 
 Save as `check_m5.py`; run `python3 -I check_m5.py projects/ebook-generator/architecture/account-deletion.md projects/ebook-generator/architecture/module-map.md`.
 One test per AC (AC4 is check_map2's), reading the map's rows as well as the doc. Exits 1 on the text this card
-started from (27 failures), 0 now. `check_m4.py` (on `p4-01-module-map.m4-gathered`) still passes, with two of its
+started from (34 failures) and at caa7b1e (10: the two round-1 Highs), 0 now. `check_m4.py` (on `p4-01-module-map.m4-gathered`) still passes, with two of its
 strings updated for this card's wording (L5 per number; the job runner paused).
 
 ```python
@@ -64,7 +64,7 @@ if "one user's closures oldest first" not in rs: f.append('AC1: replay order uns
 if not re.search(r'erase \*\*every\*\* `closure_requests` row of the user',steps): f.append('AC1: step 8 leaves earlier rows')
 if 'accounts.isErasing' not in row('| 3 | `notifications` |') or 'reads `accounts.isErasing` in its own `db.tx`' not in dn: f.append('AC1: notice after notifications.eraseUser')
 # AC2 recordDue outbox
-for w in ['`recordDue`','every 10 minutes','**Nothing that owes a record is removed**','A store outage delays records, never']:
+for w in ['`recordDue`','every 10 minutes','**Nothing that owes a record is removed**','A store outage delays records']:
     if w not in er: f.append('AC2: records lack '+w)
 if 'runs the record sweep until nothing is owed' not in rs: f.append('AC2: no runbook drain')
 # AC3 0007 alignment
@@ -81,7 +81,7 @@ if not re.search(r'older closure whose row comes back live is set `cancelled`',r
 if not re.search(r'with `stateAt` and `recordDue`, storing them: the `done` record is owed from this commit',steps): f.append('AC5: done not owed at erasing')
 if "a deleted book's row and blobs stay until its record is stored" not in er: f.append('AC5: book blobs not kept')
 # AC6 replay re-runs the confirmation in its own tx
-if 'each in its own `db.tx`' not in rs: f.append('AC6: replay tx unstated')
+if "replay is one `db.tx`" not in rs: f.append('AC6: replay tx unstated')
 if not re.search(r"- `done`: `confirmClosure`, then `beginErasure\(closureId, stateAt, \{bookIds",rs): f.append('AC6: done does not re-run confirmation then erasing')
 # AC7 (m4 r2 1-5)
 if 'holdUnclaimed(userId)' not in row('| 4 | `billing` |') or 'billing.holdUnclaimed(userId)' not in rs: f.append('AC7: restored unclaimed refunds a delivered book')
@@ -89,6 +89,16 @@ if 'runs steps 6 and 8 itself' not in rs or 'not as jobs' not in rs: f.append('A
 if '**Stale notice facts.**' not in rs: f.append('AC7: stale facts not a limitation')
 if 'beginErasure(closureId, stateAt, {bookIds?, recheck})' not in steps: f.append('AC7: beginErasure signature')
 if '**Step 7 never runs**' not in rs: f.append('AC7: skip-step-7 unstated')
+# round-1 High 1: one closure's replay is one db.tx, on every multi-function path
+if 'each in its own `db.tx`' in rs or 'its own `db.tx` with the record' in rs: f.append('H1: replay functions commit separately')
+if "**One closure's replay is one `db.tx`**" not in rs: f.append('H1: one-tx replay rule unstated')
+for w in ['- `cancelled`: `confirmClosure`, then `cancelClosure`, in the one `db.tx`','`billing.holdUnclaimed(userId)`, all in the one `db.tx`','After that commit the replay puts']:
+    if w not in rs: f.append('H1: path not one tx: '+w[:40])
+# round-1 High 2: a store outage delays the start of erasure; no text claims otherwise
+if re.search(r'never a user.s cancel or deletion',dn): f.append('H2: claims a store outage never delays deletion')
+if re.search(r'only a handler that cannot commit at all, the database down, does',dn): f.append('H2: claims only a database outage holds erasure')
+if 'A store outage delays records and the start of erasure' not in er: f.append('H2: records bullet does not say erasure waits')
+if '**A store outage delays erasure.**' not in rs or 'one sweep (10 minutes)' not in rs: f.append('H2: limitation and bound missing')
 # p4-16.m3 rule in the map
 if not re.search(r"blob sweep never deletes an erasure record \(`closure/erasures/`, `library/erasures/`\), per p4-16\.m3",mn): f.append('p4-16.m3 blob-sweep rule missing')
 # AC8 stays the owner's
@@ -141,6 +151,13 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
   | 7 | Low | module-map.md:75 | notifications' allowed calls omit the isErasing read |
   m4 round-1 findings 2-4 closed; 0007/0008 aligned; AC8 labelled provisional; check_map2 clean; check_m5 27 failures before, pass here; check_m4 and check_readonly pass; 273/285 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: replay ran each function in its own db.tx; a crash between confirmClosure and cancelClosure resumed and erased a kept account | one closure's replay is one db.tx on every path (confirmed; cancelled = confirmClosure + cancelClosure; done = confirmClosure + beginErasure + holdUnclaimed, steps 6 and 8 after the commit); a crash leaves the row as restored and the re-run replays it whole | yes: the reviewer's timeline at caa7b1e | check_m5 (5 of its 10 failures at caa7b1e), 0 now |
+| 2 | High: the doc said a store outage never delays a deletion, but step 5 holds erasure until done is stored | step 3 and the Erasure records bullet say a store outage delays the start of erasure, never a cancel (as ADR 0006); an accepted limitation bounds it at the outage plus one 10-minute sweep; no other "never delayed" claim remains | yes: at caa7b1e an outage holds step 5 while the text claims no delay | check_m5 (5 of its 10 failures at caa7b1e), 0 now |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -152,3 +169,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High); findings 3-7 filed as `p4-01-module-map.m6-gathered`.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed. H1: one closure's replay is one `db.tx` (confirmed; cancelled = confirmClosure + cancelClosure; done = confirmClosure + beginErasure + holdUnclaimed, steps 6 and 8 after the commit), so a crash mid-replay leaves the row as restored and the re-run replays it whole. H2: a store outage delays the start of erasure (step 5 waits for `done`), stated in step 3 and Erasure records, and listed as an accepted limitation bounded by the outage plus one 10-minute sweep. check_m5: 10 failures at caa7b1e, 0 now; check_m4, check_readonly pass; check_map2 clean. account-deletion.md 293, module-map.md 273, INDEX exact.
