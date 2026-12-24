@@ -82,9 +82,16 @@ Fixes before round 2:
 
 | # | Finding | Fix | Reproduced? | Verified by |
 |---|---|---|---|---|
-| 1 | High: A2 rejected on a reason E4's page contradicts | E4 re-read and quotes both halves (per-token keys, first miss, cacheNonce, delete invalidates; vs 60 s invalidation, same-URL hits, expiring a token does not purge); A2 re-assessed on true facts (0.50/month cheaper, one vendor fewer, same delete behaviour); Blob kept as author's choice on the one open point (whether an expired signed URL is refused when the cache answers, f08 AC10-AC11), with its price stated; A2's trigger is now a prototype result; E22 added, E10 tightened | yes: E4 page read 2026-12-24 | the page text against E4 and A2 |
+| 1 | High: A2 rejected on a reason E4's page contradicts | E4 re-read and quotes both halves (per-token keys, first miss, cacheNonce, delete invalidates; vs 60 s invalidation, same-URL hits, expiring a token does not purge); A2 re-assessed on true facts ($20.50/month cheaper, one vendor fewer, same delete behaviour); Blob kept as author's choice on the one open point (whether an expired signed URL is refused when the cache answers, f08 AC10-AC11), with its price stated; A2's trigger is now a prototype result; E22 added, E10 tightened | yes: E4 page read 2026-12-24 | the page text against E4 and A2 |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 0 Medium, 0 Low), reviewer-architecture, 2026-12-24, pinned 0470503
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0006:219 (E4), :113 (A2), :246, :172-173 | E4 says "whether an expired token is served from cache is not stated"; the same Smart CDN page says a cached response "can continue to be served for the same signed URL until the CDN cache duration expires, even if the token in that URL has already expired". A2's open point is already answered against Supabase; its limit is cacheControl, not eviction; the new trigger tests the opposite of documented behaviour |
+  E10, E11, E22 match; $10.65 vs $31.15 correct; costs recompute; Decision still meets f08 AC10/AC11/AC24/AC28 and f01 AC23/AC29/AC30; INDEX exact. The decision (Blob) is supported more strongly by the fact than the ADR claims.
+  ```
 
 ## Handoff log
 
