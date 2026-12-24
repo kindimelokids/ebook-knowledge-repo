@@ -57,7 +57,19 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 4 Medium, 2 Low), reviewer-design, 2026-12-24, pinned 142680c
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | b14 #s-granted | maya still shows 5 books; #s-success, #s-phone and the sheet say 4 |
+  | 2 | Medium | sample-sheet.md:53 vs b16 #s-success, b11 | Chess's spend and return (18-19 Dec) fall inside B16's window but are not among its 14 entries |
+  | 3 | Medium | a11 #s-success link to a10 #s-fatal | Chess's "See what happened" opens Growing vegetables' "all 4 attempts failed" frame; no frame shows the 24-hour no-attempt ending (f03 AC14, AC16) |
+  | 4 | Medium | a11 #s-progress, #s-success, #s-phone vs b08, b09 | A11 lists the Hindi book with 1 version; B08/B09 have v1 and v2 (20 Dec) |
+  | 5 | Low | b13 #s-success | "Retired: books keep it" wraps in a tight pill at 1440 |
+  | 6 | Low | b17 #s-empty; a11 #s-success | Chess called an order but shown under "Book"; "Refunded in full" for credits; spec ids in admin text |
+  All five ACs closed on the render; CSS pruner verified pixel-identical (38 pages, 1440 and 390); check_sample 75/75; check2 184/184; INDEX exact; drift none.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -66,3 +78,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. check2 184/184; check_sample 75/75; check_rw, check_savepacks, check_recov pass; INDEX exact. Chess for beginners is now an order refunded with no book (f03 AC14, AC16).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p3-06-direction-2-money-admin-screens.m3-sample-ripple`.

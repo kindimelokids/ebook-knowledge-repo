@@ -35,6 +35,7 @@ created: 2026-12-24
 - [ ] AC2 — The §Validation run is re-run and its output replaced; architecture/INDEX.md counts exact.
 - [ ] AC3 — Round-2 Medium of `p4-02-book-schema` (quoted on its done card): the three profile-to-disclaimerPage rules are enforced in the schema or listed in §What the schema does not check, each shown by a book the validator rejects or the list names.
 - [ ] AC4 — book-schema.md no longer calls the cross-version rules a module-map gap (its lines ~150-153, 167): the module map (after p4-01…m1) gives them to `library.addVersion`; point there.
+- [ ] AC5 — The owner's answers of 2026-12-24 (HANDOFF §Decisions) are in the schema and doc: captions editable (Q1); text-only editing, so every part count is fixed at the ordered shape and the editor refuses adding or removing parts (Q2); a per-chapter intro field for the course type as schema 1.1 (Q3); the back-cover description 1-4 paragraphs (C12, owner-confirmed). Q1-Q3 move from questions to decisions, credited to the owner.
 
 ## Files to load
 
