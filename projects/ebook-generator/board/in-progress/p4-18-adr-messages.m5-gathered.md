@@ -4,13 +4,13 @@ title: "Messages ADR: gathered findings (immediate Dropped, OQ7 limits)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m4-gathered]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-25T01:41:57+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -69,3 +69,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m4-gathered`'s round-1 PASS.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
