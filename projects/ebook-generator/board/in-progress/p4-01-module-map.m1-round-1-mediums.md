@@ -78,6 +78,12 @@ review_lines: 1
   | 7 | Low | card AC3; done/p4-01-module-map.md:82 | round-2 finding 6 (Fixes-table columns) called n/a but still open |
   Own script: 28 modules, 121 calls, none up or sideways, no cycle; 45 items each with a deletion row; 14 eraseUser all called; round-1 findings 2-5 closed; messaging and rank moves broke nothing; A8-A10 labelled; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: a disclaimer page kept only if in madeFrom | Rule 6 checks every cross-version rule against all the book's versions (`library_versions`); once any version had a page, every later version carries every kind and wording any version had; a new kind gets the order-time wording; `library.disclaimerOf(bookId)` added; the other rules swept (none madeFrom-only) | yes: the V1/V2/V4 case | the case is written into rule 6; check script re-run (28 modules, 121 edges, no up/sideways edge, no cycle, 45 items with deletion rows, 14 eraseUser) |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -88,3 +94,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. check_map.py: 28 modules, 121 calls, none up or sideways, no cycle, 45 owned items each with a deletion row, 14 eraseUser all called. New rank-1 module messaging (A8).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `architecture/module-map.md` (281 lines, INDEX exact): rule 6 is now book-wide; `library.addVersion` checks every rule against all the book's versions in `library_versions`, never `madeFrom` alone; once any version had a disclaimer page every later one keeps every kind and wording; new `library.disclaimerOf(bookId)` for `generation` and `edits`. Sweep: profile (vs version 1), numbering (library assigns highest+1) and `madeFrom` (any version of the book) were already book-wide, now said so. Check script: no upward/sideways edge, no cycle, 45/45 owned items in the deletion table.

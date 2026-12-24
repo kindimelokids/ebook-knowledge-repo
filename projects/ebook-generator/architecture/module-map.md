@@ -47,7 +47,7 @@ prefix and job queue below appears in one row only, and a module's tables share 
 | 4 | `images` | Makes, restyles and checks a book's images in its one style guide, behind the image-AI port, and keeps the preset styles and the image model per tier. | `styleGuide(bookId, presetId)`, `make(guide, prompt, costRef)`, `checkUpload(bytes)`, `restyle(upload, guide)`, `presets()`, `deleteForBook(bookId)`, `eraseUser(userId, bookIds)` | the routing table tier → image model; `images_presets`, `images_assets`, `images_guides`; storage `images/` |
 | 4 | `validator` | Judges a draft or version: the free checks, the AI judge, the readability limits per level and language. | `freeChecks(content, pageCounts)`, `judge(content, parts?, costRef) → Report`, `reports(filter)`, `eraseUser(userId, bookIds)` | `validator_reports`, `validator_readability_limits` |
 | 4 | `render` | Makes a file from a composed document and counts its pages, behind the renderer port. | `render(content, format) → {bytes, pages}` | nothing |
-| 5 | `library` | Keeps every user's books, versions and version files, enforces the rules across versions, and serves downloads. | `createBook`, `addVersion(bookId, content, files, origin, madeFrom)` (refuses a version that breaks a [cross-version rule](#rules-every-module-keeps)), `version(id)`, `list(userId)`, `download(versionId, format)`, `books(filter)`, `deleteBook`, `eraseUser(userId, bookIds)` | `library_books`, `library_versions`, `library_files`; storage `library/`; queue `library.remake` |
+| 5 | `library` | Keeps every user's books, versions and version files, enforces the rules across versions, and serves downloads. | `createBook`, `addVersion(bookId, content, files, origin, madeFrom)` (refuses a version that breaks a [cross-version rule](#rules-every-module-keeps)), `version(id)`, `disclaimerOf(bookId)`, `list(userId)`, `download(versionId, format)`, `books(filter)`, `deleteBook`, `eraseUser(userId, bookIds)` | `library_books`, `library_versions`, `library_files`; storage `library/`; queue `library.remake` |
 | 6 | `generation` | Runs attempts to make content (an order, a preview, a rewrite, a check, a fix) to a caller's retry and deadline policy, and saves a passing result. | `start(jobSpec, policy{maxAttempts, lateAt, endAt}) → JobId`, `stop(JobId)`, `status(JobId)`, `eraseUser(userId, bookIds)`; events `JobLate`, `JobSucceeded`, `JobEnded` | `generation_jobs`, `generation_attempts`; queues `generation.attempts`, `generation.events` |
 | 7 | `orders` | Takes an order from form to delivered or refunded: topic check, price, payment or credits, free previews, the order's deadlines and refunds. | `draft(form)`, `preview(orderId)`, `accept(orderId, payWith)`, `order(id)`, `notEnded(age)`, `running(userId)` (previews excluded), `stopPreviews(userId)`, `eraseUser(userId, bookIds)`, screens | `orders_orders`, `orders_previews` |
 | 7 | `edits` | Changes a version the user owns: text edits, image swaps, paid rewrite with AI and paid check with AI. | `saveEdit(versionId, patch)`, `swapImage`, `rewrite(versionId, partRef, instructions)`, `check(versionId)`, `running(userId)`, `eraseUser(userId, bookIds)`, screens | `edits_requests` |
@@ -238,11 +238,15 @@ A new message or screen touches its feature module and `languages`, because all 
    §Determinism over cleverness).
 5. Money is `{minor, currency: 'INR' | 'USD'}`; a price is charged as quoted (`catalog_quotes`, R7).
 6. A version's structured content is the source of truth; its files can always be remade from it (C2).
-   **Cross-version rules**, all `library.addVersion`'s, which refuses a version that breaks one: every version's
-   `profile` equals the first's; numbers run 1, 2, 3 without a gap; `madeFrom` is a version of the book numbered lower;
-   a disclaimer page in `madeFrom` stays, with its wordings (f04 AC27, f07 AC15); a page added for the first time
-   carries `content-policy.disclaimer(kind, lang, profile.orderedAt)` (f04 AC12, D2) (`book-schema.md` §What the
-   schema does not check).
+   **Cross-version rules**, all `library.addVersion`'s, which refuses a version that breaks one. Each is checked
+   against **all** the book's versions in `library_versions`, never against `madeFrom` alone: every version's
+   `profile` equals version 1's; `library` gives the number, the book's highest plus one, so numbers have no gap;
+   `madeFrom` is any version of the same book (always numbered lower). **Once any version of the book has had a
+   disclaimer page, every later version carries one, with every kind and wording any version had** (f04 AC27,
+   f07 AC15), whatever `madeFrom` holds: an edit of V1 made after rewrite V2 added the page keeps it. A kind added
+   for the first time carries `content-policy.disclaimer(kind, lang, profile.orderedAt)` (f04 AC12, D2).
+   `library.disclaimerOf(bookId)` returns the book's kinds and wordings so far, so `generation` and `edits` put the
+   page in before they call `addVersion` (`book-schema.md` §What the schema does not check).
 7. A change to a public interface here, or a new module, is a change to this map, reviewed as one.
 8. A new table, storage prefix or queue gets its row in [Account deletion](#account-deletion), and an `eraseUser` when it holds a user's or a book's data.
 

@@ -35,6 +35,7 @@ created: 2026-12-24
 - [ ] AC2 — From ADR 0007: `accounts.handle(request)` and the tables `accounts_verifications` and `accounts_rate_limits`, each with a deletion row.
 - [ ] AC3 — From ADR 0006: an expiry option on `blob-store.put`; the `closure/` prefix; the erasure-record prefixes `closure/erasures/` and `library/erasures/` with deletion rows; the post-restore replay step.
 - [ ] AC4 — The check script still finds no upward edge, no cycle, and every owned item with a deletion fate; INDEX exact.
+- [ ] AC5 — From ADR 0008: each SMS's DLT template ID lives in the `languages` catalogue beside its wording, and `messaging` reads it from there.
 
 ## Files to load
 
