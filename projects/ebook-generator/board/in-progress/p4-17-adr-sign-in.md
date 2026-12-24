@@ -4,13 +4,13 @@ title: "ADR: sign-in (Google, email link, phone code)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T10:36:12+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -67,3 +67,4 @@ The module map's `accounts` port has no deciding card. SPEC names three sign-in 
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
