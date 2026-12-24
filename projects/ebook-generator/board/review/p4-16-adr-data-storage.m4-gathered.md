@@ -4,7 +4,7 @@ title: "Storage ADR: gathered findings (done replay, drill, owner wording)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-16-adr-data-storage.m3-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:39:15+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-16-adr-data-storage.m4-gathered — Storage ADR: gathered findings (done replay, drill, owner wording)
@@ -70,3 +72,4 @@ Gathered per speed-up (b). Source: `p4-16-adr-data-storage.m3-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): 0006 item 3: a `done` record always replays (others only if later than the row or the row is missing), finishing erasure without the final message, so a backup between step 4's commit and step 5's put sends no second message (matches account-deletion.md). Drill: runbook blob sweep between the two restores; passes if the second reconcile finds every record and leaves each closure and book as the first did. 'once the owner opens the two accounts' restored. Map follow-up lists a store outage delaying the start of erasure. Two Revisit lines shortened to fit. 300 lines, INDEX 300; f1 greps nothing, nothing, 2; restore-cancel check 0 1 1 0 1 1.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. done always replays, without the final message; drill runs the sweep between restores with a pass rule; owner opens the two accounts; map follow-up names the store-outage delay.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
