@@ -4,13 +4,13 @@ title: "Book schema: gathered wording findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/book-schema.md]
 depends_on: [p4-02-book-schema.m3-gathered]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T20:45:06+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -67,3 +67,4 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m3-gathered` round 1 (quot
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m3-gathered`'s round-1 PASS.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
