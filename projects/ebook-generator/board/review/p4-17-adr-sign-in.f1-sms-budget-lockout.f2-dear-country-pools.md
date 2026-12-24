@@ -125,7 +125,16 @@ no 'under attack they stop phone sign-in' 'refusals only under attack'
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-17-adr-sign-in.f1-sms-budget-lockout`
+- Round 1: FAIL (0 Critical, 1 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned d9960f0
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0007:123, :241-244, :115, :117 | OQ3 gives no-attack numbers for codes only; notices priced at 2-3 credits (0008 Decision 7) exceed L6/L7's dear notice parts, so under (a) every Pakistani (and at 3 credits Saudi) AC17 notice and AC28 final text is never sent; L6's cheap notice part (₹25/₹6.25) fills with ~11 Indian ready notices a day under (b); line 123 says final texts are lost only under attack |
+  | 2 | Medium | 0007:106-108, :243 | the cheap part is shared by every text up to ₹5 (US, Canada); OQ3 labels its counts "India"; 13 Canadian codes exhaust L7's cheap part under (b) |
+  | 3 | Low | 0007:128 | "564 US numbers at ₹1.77" is stale (now 395 a day) |
+  Parts table recomputed at exact prices, all match; sums and ₹6,000 hold; (b) Pakistani/Saudi statement correct; dear/cheap isolation holds by construction; AC3 check PASS at d9960f0, 10 failures at b0c2bff; 300 lines, INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
