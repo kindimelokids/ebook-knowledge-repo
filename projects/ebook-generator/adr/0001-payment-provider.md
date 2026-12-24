@@ -33,10 +33,15 @@ card's session, and is the owner's only if accepted at the Phase 4 gate. `E<n>` 
    creates one Razorpay order per payment attempt, for the exact amount shown, and the user pays in Razorpay Standard
    Checkout by UPI, card or net banking (E2, E4). EMI and pay-later are not offered. The monthly plan uses Razorpay
    **Recurring Payments**, not Razorpay Subscriptions: the user registers a card or a UPI Autopay mandate with an
-   authorisation transaction whose amount is the first month's price, so registration and the first payment share
-   one extra authentication (E10, E21). The app, not Razorpay, schedules every renewal and retry: it sends its own
-   notice first, then raises the debit request about 26 hours before the renewal date, so the issuer's notice and
-   the debit follow (E22, E23).
+   authorisation transaction, the mandate's first payment (E21); that it may carry the first month's full price, so
+   registration and first payment share one authentication (E10), is RQ7 (e). The app, not Razorpay, raises every
+   renewal and retry, each only after its own notice has gone out (AC14), and within Razorpay's rules: no debit raised
+   on the last day of the mandate's frequency cycle, leaving a business day before the cycle resets; one UPI
+   debit per frequency cycle; one debit per token at a time; a failed card debit raised again no sooner than 36 hours
+   after the last (E22, E32). A debit lands 24 to 36 hours after it is raised (E22, E32). Razorpay's pages do not say
+   whether a monthly cycle runs from registration or by calendar month, nor whether a failed UPI debit uses the
+   cycle's one debit (RQ7). **So the day each renewal and retry is raised is not set here**: it waits on RQ7 and the
+   owner's answers to F6 and F7, and no card may build the plan's renewals or retries before them.
 3. **US dollars (any other billing country): PayPal, linked to the same Razorpay account.** Per-book payments and
    packs are Razorpay orders in USD at the admin's dollar price, paid through the PayPal option that Razorpay Standard
    Checkout shows for a non-INR amount (E15, E16). A foreign card is accepted only as PayPal's own flow accepts it.
@@ -56,9 +61,11 @@ none is changed here.
 | # | Gap | Criteria hit | Options for the owner | Blocks |
 |---|---|---|---|---|
 | F1 | **No US-dollar plan.** An individual's foreign payments go through PayPal (E14); Razorpay documents PayPal for one-time checkout only and lists cards, UPI and e-mandate for its Subscriptions (E16, E17). Whether PayPal itself runs subscriptions for an Indian individual is unclear (E26, E27) | feature-09 AC9, AC10, AC14, AC24, AC25 for a USD user | (a) Register as a sole proprietorship (two of Udyam, GST, Shop & Establishment, IEC, postpaid mobile bill, E13) and apply for Razorpay international cards, whose products include Subscriptions (E14): a new ADR; (b) offer the plan only in rupees until then: a spec change; (c) test a second provider for the USD plan (alternatives A3, A4) | The USD plan only; the core launch has no plan |
-| F2 | **A renewal still pending on its renewal date.** A card debit lands about 24 hours after its request, but the payment can take 36 to 72 hours, or a working day, to be confirmed (E22, E24). Feature-09 adds the new month when the renewal is confirmed (AC13) and removes the old allowance at the month's end (AC23), and says nothing about the hours between | feature-09 AC13, AC23 | (a) keep the old month's allowance until the renewal is confirmed or fails; (b) start the new month, allowance included, the moment the debit is raised and take it back if the debit fails; (c) leave a gap with no allowance | The plan (INR) |
+| F2 | **A renewal still pending on its renewal date.** A debit lands 24 to 36 hours after it is raised (E22, E32), a card's may take a working day more to be confirmed (E24), and it may not be raised on the cycle's last day (E32, F7), so a renewal can still be pending on, or for a day or two after, its renewal date. Feature-09 adds the new month when the renewal is confirmed (AC13) and removes the old allowance at the month's end (AC23), and says nothing about the hours between | feature-09 AC13, AC23 | (a) keep the old month's allowance until the renewal is confirmed or fails; (b) start the new month, allowance included, the moment the debit is raised and take it back if the debit fails; (c) leave a gap with no allowance | The plan (INR) |
 | F3 | **Registering a mandate costs ₹1, refunded.** Cards and UPI register with an authorisation payment of at least ₹1, auto-refunded (E21). Feature-09 AC18 ("undo cancel") says no payment is taken then | feature-09 AC18 | (a) accept a ₹1 authorisation, refunded, and say so on the screen; (b) register for AC18 with an e-mandate only (₹0, net banking or debit card, E21) | The plan (INR) |
 | F4 | **A plan price above ₹15,000 breaks recurring.** UPI Autopay stops at ₹15,000 a debit, and a card debit above ₹15,000 needs the user's authentication each time (E9, E23) | feature-09 AC14, AC24; feature-11 (the admin sets the plan price) | (a) the admin screen refuses a rupee plan price above ₹15,000; (b) allow it, with card-only plans that ask the user each month | No launch: a plan near ₹15,000 is unlikely |
+| F6 | **Retries cannot run once a day.** Razorpay does not retry; a failed card debit may be raised again on the same order only "every 36 hours" (E22), and no new debit may be raised on a token before the last one ends (E32). For UPI, only one debit is allowed per frequency cycle (E32): if a failed debit counts, no UPI retry is possible in that month (RQ7 (b)). Counted from a renewal that fails 36 hours after it was raised, three card retries 36 hours apart land up to about 1.5, 3 and 4.5 days after the failure, not within 3 days | feature-09 AC24, AC14 | (a) three retries, 36 hours apart, over about 4.5 days; (b) keep 3 days: two retries, 36 hours apart; (c) no automatic retry: the plan waits for the user (AC25). For UPI, (c) unless RQ7 (b) allows a retry in the cycle | The plan (INR) |
+| F7 | **The renewal day and the mandate's cycle.** A debit lands 24 to 36 hours after it is raised and must not be raised on a cycle's last day, with a business day's buffer before the cycle resets (E32). Raised before day D, a renewal's request may fall on the previous cycle's last day; raised on day D, it lands on D+1 or D+2 every month (F2). If the cycle is the calendar month, a renewal on a month's last day, which AC11 gives a plan started on the 29th to 31st, cannot be raised on that day at all (RQ7 (a)) | feature-09 AC11, AC13, AC14 | (a) if RQ7 says the cycle runs from registration: raise on day D and accept F2's gap; (b) if by calendar month: renew plans with a day D of 28 or later on an earlier day (a change to AC11), or by card only, if RQ7 (c) says cards have no such rule | The plan (INR) |
 | F5 | **A refund can fail.** Razorpay pays refunds from the account balance and a refund fails when it is short (E18). PayPal refunds need a PayPal balance (E15), and an Indian PayPal balance is moved to the bank daily (E28, `UNVERIFIED`) | feature-10 AC20, AC32; feature-09 AC22, AC29; N4 | (a) keep a Razorpay reserve balance (E19) sized to a day's refunds, and an admin alert on any failed refund; (b) the same for PayPal once PQ2 is answered | Core launch: N4 needs (a) |
 
 ## Open questions to send
@@ -83,6 +90,11 @@ Each can be pasted as it stands. The research row is the number in `research/IND
 - RQ5 — "Which purpose code fits an ebook sold online, and do I need one when foreign buyers pay only through PayPal?"
 - RQ6 — "Which webhook tells me a customer cancelled a card or UPI mandate at their bank or UPI app, and which API
   call cancels a token?"
+- RQ7 — "For Recurring Payments on a monthly mandate: (a) does the frequency cycle run from the registration date or
+  by calendar month, and how for a registration on the 29th to 31st? (b) For UPI, does a failed debit use up the
+  cycle's one debit, so no retry is possible in that cycle? (c) Do the last-day rule and the one-debit rule apply to
+  cards? (d) Below ₹15,000, is a card debited 24 hours after the request or 36 hours after the notice? Your cards FAQ
+  says both. (e) May the authorisation transaction be the first month's full price, kept, not ₹1 refunded?"
 
 **PayPal** (row 33).
 - PQ1 — "What does an Indian account pay today to receive a USD commercial payment from abroad, and to convert it
@@ -132,19 +144,19 @@ the provider plays no part. A gap is a [finding](#findings-for-the-owner); a ris
 | 09 AC5, AC7 | Say when a one-time payment is confirmed | Meets: one successful payment per order, webhooks (E4) | Meets, same orders; risk RQ1 |
 | 09 AC6 | A receipt | App: the app sends its own | App |
 | 09 AC9 | One plan in the user's currency | Meets | **Gap F1** |
-| 09 AC10 | Register a mandate with authentication before the first payment | Meets: authorisation transaction carrying the first price (E10, E21) | **Gap F1** |
-| 09 AC11 | Renew on day D, or the month's last day | Meets: the app picks each debit date (E20); risk: UPI debits must not fall on the mandate cycle's last day (E23) | Gap F1 |
+| 09 AC10 | Register a mandate with authentication before the first payment | Meets if the authorisation may carry the first price and be kept (E10, E21): risk RQ7 (e) | **Gap F1** |
+| 09 AC11 | Renew on day D, or the month's last day | **Gap F7**: no debit raised on a cycle's last day (E32); how the cycle is counted is RQ7 (a) | Gap F1 |
 | 09 AC13 | Confirm the renewal | Meets; **gap F2** for the hours it is pending | Gap F1 |
-| 09 AC14 | 24-hour notices; debit no earlier | Meets: the app's notice first; the issuer's notice, then the debit 24–25 hours after the request (E22, E23) | Gap F1 |
+| 09 AC14 | 24-hour notices; debit no earlier | Meets: the app's notice goes out before the debit is raised; the issuer's notice follows, and the debit lands 24 to 36 hours after it is raised (E22, E32) | Gap F1 |
 | 09 AC17, AC26, AC28 | Cancel a mandate at once | Meets: a token can be cancelled (E23); the API call is risk RQ6 | Gap F1 |
 | 09 AC18 | Register again with no payment | Partly: ₹1, refunded (**gap F3**) | Gap F1 |
 | 09 AC19 | Charge each subscriber their own price | Meets: the app sets each debit's amount (E20) | Gap F1 |
-| 09 AC20 | Say a payment failed, with the reason | Meets: failed-payment webhooks; the reason field is a risk until read in the build's test card | Same; PayPal's reason, risk |
+| 09 AC20 | Say a payment failed, with the reason | Meets: failed-payment webhooks carry `error_code` and `error_reason` (E32) | Same; PayPal's reason, risk |
 | 09 AC21 | Pending payments; pay again meanwhile | Meets: each attempt is its own order (E4), so the app maps one purchase to many orders | Same |
 | 09 AC22, AC29 | Refund a later payment at once | Meets, from the balance (E18, F5); the fee is not returned (E6) | Risk: PayPal balance (F5, PQ2) |
 | 09 AC23 | Learn of a failed debit or a mandate withdrawn | Meets: failed debit; a UPI mandate can be cancelled from the UPI app (E23); the webhook is risk RQ6 | Gap F1 |
-| 09 AC24 | Retry once a day, up to 3, each after a notice | Meets: the app raises each retry (E20) | Gap F1 |
-| 09 AC25 | A new mandate on paying a paused plan | Meets: a new authorisation transaction, new token (E21) | Gap F1 |
+| 09 AC24 | Retry once a day, up to 3, each after a notice | **Gap F6**: card retries 36 hours apart at the soonest (E22); UPI one debit per cycle (E32) | Gap F1 |
+| 09 AC25 | A new mandate on paying a paused plan | Meets: a new authorisation transaction, new token (E21); its amount is risk RQ7 (e) | Gap F1 |
 | 09 AC27 | Show only last four digits and issuer | Meets: the token holds `last4` and `issuer` (E31); one-time payments save no card (author's choice) | Nothing saved |
 | 10 AC20, AC32 | Issue a per-book refund at once, within 24 hours | Meets with a reserve balance (F5, E19) | Risk F5, PQ2 |
 | 10 AC22 | Tell the bank's time for a refund | Up to 12 working days (E6); RQ4 asks why another page says 5–7 | Unknown: RQ4, PQ2 |
@@ -163,6 +175,7 @@ the provider plays no part. A gap is a [finding](#findings-for-the-owner); a ris
 - No module but the `payments` adapter imports a provider library or sees a provider type (`factory/standards/design-principles.md`).
 - One provider order per payment attempt; the app's purchase, not the provider's order, is the unit of AC21 and AC22.
 - The app owns the plan's calendar, notices and retries; no card may turn on Razorpay Subscriptions or its retries.
+- No card may build the plan's renewals or retries until RQ7, F6 and F7 are answered; then within Decision 2's rules.
 - No card may plan the US-dollar monthly plan until F1 is answered. The core launch (per book, packs) does not need it.
 - PayPal shows only in live mode (E15): no PayPal payment can be tried in Razorpay's test mode.
 
@@ -177,7 +190,7 @@ the provider plays no part. A gap is a [finding](#findings-for-the-owner); a ris
 - An unregistered individual may use Recurring Payments and create USD orders paid by PayPal (RQ1).
 - A PayPal refund can be issued at once though the balance is moved to the bank daily (PQ2, E28).
 - PayPal's fees are still those of its page dated 28 March 2024, and Razorpay adds none (PQ1, RQ2).
-- Card and UPI debits land 24–25 hours after the request, as the FAQs say (E22, E23); the test card times them.
+- Card and UPI debits land 24 to 36 hours after the request (E22, E32); the test card times them.
 
 ## Context
 
@@ -200,7 +213,7 @@ the provider plays no part. A gap is a [finding](#findings-for-the-owner); a ris
 ## Evidence
 
 Rows E1–E13 are Phase 1 claims (`research/payments-india.md`, sources read 2026-12-19 or 2026-12-20; verdicts in
-`research/verification-payments-india.md`). Rows from E14 were read by this card on 2026-12-23 and have **not** been
+`research/verification-payments-india.md`). Rows from E14 were read by this card on 2026-12-23 or 2026-12-24 and have **not** been
 checked by a second party; a row marked `UNVERIFIED` was not read on its own page. **No fee, limit or time below
 was measured**: each is a published term, `UNVERIFIED` as a measurement until the test card in Follow-ups or the
 first live payment reads it (see [Revisit when](#revisit-when)).
@@ -227,8 +240,8 @@ first live payment reads it (see [Revisit when](#revisit-when)).
 | E18 | Refunds come from the balance; with too little, "The refund fails" | https://razorpay.com/docs/payments/dashboard/account-settings/balances.md · https://razorpay.com/docs/payments/refunds/faqs.md | 2026-12-23 |
 | E19 | "The amount you add as the reserve balance becomes the maximum negative limit for your account" | balances page above | 2026-12-23 |
 | E20 | Recurring Payments: "You decide when to charge each payment"; cards, UPI Autopay, e-mandate, Paper NACH | https://razorpay.com/docs/payments/recurring-payments.md | 2026-12-23 |
-| E21 | Authorisation amount: ₹1 for UPI and cards, ₹0 for e-mandate, minimum as stated; "auto-refunded … after the auto-capture window" unless capture is set to manual; `token.confirmed` webhook | https://razorpay.com/docs/payments/recurring-payments/overview/integrate.md | 2026-12-23 |
-| E22 | Card debit below ₹15,000: "the TAT is 24 hours after raising the debit request"; the bank sends the pre-debit notice at once | https://razorpay.com/docs/payments/recurring-payments/cards/faqs.md | 2026-12-23 |
+| E21 | "The amount field is the first payment charge: ₹1 (100 paise) for UPI and Cards, ₹0 for eMandate"; "The minimum amount is ₹1 for UPI and Cards"; "auto-refunded … after the auto-capture window" unless capture is set to manual; `token.confirmed` webhook | https://razorpay.com/docs/payments/recurring-payments/overview/integrate.md | 2026-12-23 |
+| E22 | Cards: "Raise the debit request 36 hours in advance"; "The amount will be debited 36 hours after the notification"; below ₹15,000 "the TAT is 24 hours after raising the debit request", the bank's notice sent "immediately"; "Payment re-tries are not automated"; re-initiate "for the same order id, repeatedly, every 36 hours" | https://razorpay.com/docs/payments/recurring-payments/cards/faqs.md | 2026-12-24 |
 | E23 | UPI: notice 24 hours before; debit 25 hours after it; ₹15,000 maximum; do not schedule on the cycle's last day; customers can cancel a mandate in their UPI app; merchants cancel then delete it | https://razorpay.com/docs/payments/recurring-payments/upi/faqs.md | 2026-12-23 |
 | E24 | A card's subsequent payment "may take 1 working day for confirmation" | https://razorpay.com/docs/payments/recurring-payments/cards.md | 2026-12-23 |
 | E25 | PayPal India: 4.40% + 0.30 USD per USD payment from abroad; 3.0% conversion spread; fees not returned on refund; page "Last Updated: 28, March 2024". Calc, our reading that the spread applies when it settles in INR: $1 → 0.044 + 0.30 = 0.344, 3% of 0.656 = 0.020, kept 0.636 (36% lost); $5 → 0.52 + 0.134, kept 4.346 (13%); $10 → 0.74 + 0.278, kept 8.982 (10%). `UNVERIFIED` as today's price: PQ1 | https://pep.paypal.com/in/webapps/mpp/merchant-fees (www.paypal.com refused an automated read) | 2026-12-23 |
@@ -238,6 +251,7 @@ first live payment reads it (see [Revisit when](#revisit-when)).
 | E29 | Dodo Payments: 4% + 40¢; +1.5% outside the US; +0.5% subscriptions; $1 per refund; $30 per dispute; handles VAT, GST and sales tax; "you don't need a Registered Company" | https://dodopayments.com/pricing · https://dodopayments.com/blogs/merchant-of-record-for-individuals | 2026-12-23 |
 | E30 | Paddle: 5% + 50¢; under $10, contact Paddle; files sales tax as merchant of record | https://www.paddle.com/pricing | 2026-12-23 |
 | E31 | Razorpay card token: `last4`, "Last 4 digits of the card"; `issuer`, "Name of the card-issuing bank". RBI: only issuers and networks store card numbers | https://razorpay.com/docs/api/payments/recurring-payments/cards/tokens.md · C4.4 (CONFIRMED) | 2026-12-23 |
+| E32 | "Avoid creating a debit on the last day of the mandate's frequency cycle"; "at least one business day of buffer before the cycle resets"; example "last day of the month for a monthly mandate"; "For UPI, NPCI enforces this strictly. Only one debit per frequency cycle is allowed"; UPI debit "typically arrives 24 to 36 hours after you trigger the payment"; "Avoid creating another debit for the same token until you have received a terminal status"; failed payments carry `error_code` and `error_reason`. How the cycle is counted is not stated | https://razorpay.com/docs/payments/recurring-payments/overview/integrate.md | 2026-12-24 |
 
 ## Revisit when
 

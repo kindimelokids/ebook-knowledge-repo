@@ -80,6 +80,14 @@ R5 and research rows 31-38. The owner sells as an individual (2026-12-23). This 
   | 8 | Low | adr/0001:149-151 | spec fit omits f10 AC21 and AC23 (app-only) |
   20 evidence rows checked against live pages; individuals accepted with PAN KYC; individuals must use PayPal; UPI ₹15,000 cap; INDEX exact; no TBD. Card's Files to load named feature-09-payments.md; the file is feature-09-payments.md.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: f09 AC24 daily retries marked Meets | Row now Gap F6; F6 gives the owner three options (3 retries 36 h apart, 2 retries in 3 days, no auto retry); E22 quotes the 36-hour rule | yes, cards FAQ re-read 2026-12-24 | the quoted wording in E22 |
+| 2 | High: debit ~26 h before day D lands on the cycle's last day; one UPI debit per cycle | Decision 2 states only the page's rules and sets no debit day; RQ7 asks Razorpay how the cycle is counted and four timing points; F7 covers month-end renewals; no card builds renewals before RQ7 is answered | yes, integrate page re-read | new E32 quotes it |
+| sweep | other Meets rows | AC10, AC25 conditional on RQ7(e); AC14 timing 24-36 h; AC20 cites error fields; F2 reworded; the rest re-checked | | |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -90,3 +98,4 @@ R5 and research rows 31-38. The owner sells as an individual (2026-12-23). This 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed until the owner accepts it at the Phase 4 gate. Follow-ups (payments test card once the owner has an account) to be filed after review.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round-1 Highs fixed in `adr/0001-payment-provider.md` (now 268 lines; `adr/INDEX.md` count updated). Re-read the cards FAQ and the integrate page: AC24 is now gap F6 (card retries only every 36 h; UPI one debit per cycle); Decision 2 no longer sets "26 h before"; it states the cycle rules and leaves the debit day to RQ7 (how the cycle is counted, failed UPI debits, cards, the 24 h vs 36 h timing, the authorisation amount) and gap F7 (AC11 month-end renewals). The sweep also changed AC10, AC14, AC20 and AC25 and the F2 wording; new evidence row E32. The Mediums on `.m1` are left as they were.
