@@ -31,10 +31,10 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 3-5 of `p4-18-adr-messages.m1-round-1-mediums`'s round 1 are closed: Decision 6 excepts sign-in kinds; priceOf's 'unknown' gives callers a defined fallback (e.g. a dearest-price value from messaging); the abroad credit rule is tagged with MQ2 and 'longest wording' includes the longest variable values.
-- [ ] AC2 — ≤300 lines; adr/INDEX.md exact.
-- [ ] AC3 — From ADR 0007's fix (p4-17…f1): `messaging` emails the owner when the MSG91 balance falls below three days of caps plus notices; the ADR says how it reads the balance (or tags it UNVERIFIED with a question to MSG91); 0007 OQ3 and 0008 OQ3 are asked together; SES's daily quota size is stated.
-- [ ] AC4 — From ADR 0007's final-text fix (p4-17…f1.f1): `messaging.send(…, pool)` returns sent | refused | queued; a `messaging_pools` table (daily spend per pool, no contacts); `priceOf` internal to messaging; queued notices drop after 3 days; the C7 renewal notice may be queued and the debit waits for it (ADR 0001).
+- [x] AC1 — Findings 3-5 of `p4-18-adr-messages.m1-round-1-mediums`'s round 1 are closed: Decision 6 excepts sign-in kinds; priceOf's 'unknown' gives callers a defined fallback (e.g. a dearest-price value from messaging); the abroad credit rule is tagged with MQ2 and 'longest wording' includes the longest variable values.
+- [x] AC2 — ≤300 lines; adr/INDEX.md exact.
+- [x] AC3 — From ADR 0007's fix (p4-17…f1): `messaging` emails the owner when the MSG91 balance falls below three days of caps plus notices; the ADR says how it reads the balance (or tags it UNVERIFIED with a question to MSG91); 0007 OQ3 and 0008 OQ3 are asked together; SES's daily quota size is stated.
+- [x] AC4 — From ADR 0007's final-text fix (p4-17…f1.f1): `messaging.send(…, pool)` returns sent | refused | queued; a `messaging_pools` table (daily spend per pool, no contacts); `priceOf` internal to messaging; queued notices drop after 3 days; the C7 renewal notice may be queued and the debit waits for it (ADR 0001).
 
 ## Files to load
 
@@ -54,7 +54,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 2 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,5 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m1-round-1-mediums`'s round-1 PASS (finding 1 is on p4-01-module-map.m4-gathered AC4; finding 2 on the job-runner card).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 296 -> 300 lines, INDEX row exact. AC1: Decision 6 excepts sign-in kinds; unknown country charged the dearest row; abroad credit rule tagged MQ2; longest wording includes longest variable values. AC3: balance alert below three days of pool caps, balance read UNVERIFIED (E30, MQ6; estimate from owner-entered top-up less pool spend); OQ3 asked with 0007 OQ3; SES quota requested 10,000/day (E29). AC4: Decision 7, `send(..., pool) -> sent | refused | queued`, `messaging_pools`, internal `priceOf`, queued notices dropped after 3 days, `Sent`/`Dropped` events so the C7 debit waits (ADR 0001); drain rule left to ADR 0007. Map follow-up updated. OQ2 still matches 0007 OQ1.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Decision 6 sign-in retry; priceOf internal, unknown country = dearest row (author's choice); MQ2 tags; low-balance alert with estimated balance (MQ6, E30); SES quota (E29); new Decision 7 send(…, pool) → sent|refused|queued, messaging_pools, messaging.events Sent/Dropped (author's addition for C7 renewal); OQ2 = 0007 OQ1 verbatim.

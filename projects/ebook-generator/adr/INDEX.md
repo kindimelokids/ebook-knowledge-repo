@@ -9,4 +9,4 @@
 | 0001 | [0001-payment-provider.md](0001-payment-provider.md) | You build or plan payments, the plan, refunds or prices in either currency, or you send the owner's questions to Razorpay, PayPal, an accountant or a lawyer | proposed 2026-12-23 | 273 |
 | 0006 | [0006-data-and-storage.md](0006-data-and-storage.md) | You build or plan anything that stores data or files, downloads, backups or deletion, or you send the lawyer or owner questions on retention and residency | proposed 2026-12-24 | 298 |
 | 0007 | [0007-sign-in.md](0007-sign-in.md) | You build or plan sign-in, sessions, codes or links, or you send the owner the DLT or Google brand questions | proposed 2026-12-24 | 300 |
-| 0008 | [0008-email-and-sms.md](0008-email-and-sms.md) | You build or plan any email or text message, the sending domain, or India DLT registration, or you send the owner, MSG91, AWS or DLT questions | proposed 2026-12-24 | 296 |
+| 0008 | [0008-email-and-sms.md](0008-email-and-sms.md) | You build or plan any email or text message, the sending domain, or India DLT registration, or you send the owner, MSG91, AWS or DLT questions | proposed 2026-12-24 | 300 |
