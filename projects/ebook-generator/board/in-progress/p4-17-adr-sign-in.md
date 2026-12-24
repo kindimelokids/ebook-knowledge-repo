@@ -82,6 +82,15 @@ The module map's `accounts` port has no deciding card. SPEC names three sign-in 
   | 12 | Low | 0007:121 | single-use code under parallel verify not stated; AC8 not on prototype list |
   17 evidence rows and Better Auth source re-read; prices and arithmetic match; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: verify/reset links called single-use | Read Better Auth source on main: verify link is an unstored JWT that returns success when already verified (E27); reset is stored and consumed but one error for expired and used; `accounts` adds its own one-time record per link (`accounts_links`) and a route that refuses used/voided/expired with the right reason (AC7, AC13); AC31 voids the waiting link; AC6-AC8 on the prototype list | yes: email-verification.ts on main | source read against Decision and Spec fit |
+| 2 | High: OQ1's DLT fallback disagrees with 0008 and overstates Firebase | OQ1 rewritten: Firebase for codes only, the other texts then have no sender (0008 OQ6), whether Firebase spares DLT is UNVERIFIED; A1 and Revisit match; 0008 OQ2 to quote it | yes | text compared with 0008 F1/OQ2/OQ6 |
+| 3 | High: Better Auth needs a DB handle 0006 forbids | Own adapter via `createAdapterFactory` over `db.tx`/`db.query`; no driver or pool; cost UNVERIFIED, risks stated, Better Auth's adapter test suite in CI, version pinned; Kysely-with-own-pool and exporting the pool rejected | yes | 0006 lines 35-39, 54-55, 158 |
+| 4 | High: no limit on sending codes | New section: L1 Turnstile bot check, L2 per number, L3 per IP, L4 ₹300/day for texts over ₹5, L5 ₹1,000/day all codes; refusal falls back to Google/email link and emails the owner; A1 re-weighed with Firebase's protections and still loses (codes only, wording, ~22x cost, US-only store); new trigger on L4/L5 spent twice a month | yes: phone plugin page | worst-day cost ₹1,300 computed |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -92,3 +101,4 @@ The module map's `accounts` port has no deciding card. SPEC names three sign-in 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed. Better Auth (MIT, in-app). Module-map follow-ups on p4-01-module-map.m2.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 4 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-4 fixed in `adr/0007-sign-in.md` (now 299 lines; INDEX row updated): (1) verification link is an unstored JWT that re-succeeds (E27), reset is a stored one-time row; `accounts` keeps its own one-time link record (`accounts_links`); AC6-AC8 on the prototype list; (2) OQ1 rewritten: Firebase for codes only, other texts are 0008 OQ6, Firebase-DLT point UNVERIFIED; (3) Better Auth through a custom `createAdapterFactory` adapter over `db.tx`/`db.query`, tested with `testAdapter`; ADR 0006 unchanged; (4) limits L1-L5 owned by `accounts` (Turnstile, per number, per IP, rupee budgets ₹300/₹1,000 a day), needs `messaging.priceOf`; A1 re-weighed, still rejected. Findings 5-12 left for the .m1 card.
