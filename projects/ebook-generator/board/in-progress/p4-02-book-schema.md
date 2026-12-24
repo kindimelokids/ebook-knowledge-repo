@@ -82,6 +82,12 @@ The writer, the validator, the editor, the renderer and the library all read one
   | 9 | Low | .md:19 | INDEX entry 10 has no "when" clause |
   Validation run reproduced; 48 own broken books fail, 13 legal edge cases pass; C1-C16 labelled; no vendor names; the JSON is data, not a document; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: Profile omits the topic, the order-time not-sensitive confirmation and the topic-check kinds | Profile gains required `topic`, `sensitiveTick`, `confirmedNotSensitive`, `topicCheckKinds`, and `orderedAt` (f04 AC12 wording in force at order time), each traced; three in-Profile rules enforced; six samples updated; sweep table §Order facts later versions read | yes: a rewrite path had no source for them | §Validation run re-run with jsonschema 4.26.0: 6 samples valid, 8 broken copies fail (2 new: topic removed; case book unticked with medical found and no confirmation) |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -93,3 +99,4 @@ The writer, the validator, the editor, the renderer and the library all read one
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Owner questions Q1-Q3 in book-schema.md go to the owner at review.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: Profile gains topic, orderedAt, sensitiveTick, confirmedNotSensitive, topicCheckKinds (traced, rules on tick/confirm/kinds and case headings in the schema); six samples updated; §Validation run re-run with jsonschema 4.26.0, 6/6 valid, 8/8 broken copies fail (two new); new §Order facts later versions read (sweep). book-schema.json 1127 lines (schema 1-664), book-schema.md 292 lines.

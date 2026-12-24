@@ -108,8 +108,20 @@
     "Profile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["type", "language", "pagesOrdered", "tier", "readerLevel", "extrasOrdered"],
-      "description": "Fixed when the order is accepted and the same in every version of the book (feature-12 AC16, feature-05 D6); not editable (feature-07 AC8).",
+      "required": [
+        "type",
+        "language",
+        "pagesOrdered",
+        "tier",
+        "readerLevel",
+        "extrasOrdered",
+        "topic",
+        "orderedAt",
+        "sensitiveTick",
+        "confirmedNotSensitive",
+        "topicCheckKinds"
+      ],
+      "description": "Fixed when the order is accepted and the same in every version of the book (feature-12 AC16, feature-05 D6). Copied into each version so that later versions (rewrite, fix, check with AI, image swap, remake) need nothing from orders (book-schema.md, C2). Not editable (feature-07 AC8).",
       "properties": {
         "type": {
           "type": "string",
@@ -150,6 +162,32 @@
           "type": "string",
           "enum": ["medical", "general"],
           "description": "Reference / case book only: which seven headings its cases use (feature-05 AC13, D6)."
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "The topic as the user typed it, in any language (feature-02 AC29, feature-12 AC13); the AI judge scores fit to it (feature-04 AC16, feature-07 AC29)."
+        },
+        "orderedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the order was accepted: picks the disclaimer wording in force for a page added by any later version (feature-04 AC12, D2)."
+        },
+        "sensitiveTick": {
+          "type": "boolean",
+          "description": "The user ticked the sensitive box (feature-02 AC12; feature-04 AC23, AC26)."
+        },
+        "confirmedNotSensitive": {
+          "type": "boolean",
+          "description": "The user confirmed at order time that the book is not medical, legal or financial (feature-02 AC11; feature-04 AC25; feature-07 AC20)."
+        },
+        "topicCheckKinds": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 3,
+          "items": {"type": "string", "enum": ["medical", "legal", "financial"]},
+          "description": "The kinds the order-time topic check found; empty when none (feature-04 AC26; feature-05 AC13, D6)."
         }
       },
       "allOf": [
@@ -161,6 +199,31 @@
         {
           "if": {"properties": {"type": {"const": "picture-book"}}},
           "then": {"properties": {"extrasOrdered": {"properties": {"checklist": {"const": false}}}}}
+        },
+        {
+          "if": {"properties": {"confirmedNotSensitive": {"const": true}}},
+          "then": {"properties": {"sensitiveTick": {"const": false}, "topicCheckKinds": {"minItems": 1}}}
+        },
+        {
+          "if": {"properties": {"topicCheckKinds": {"minItems": 1}}},
+          "then": {
+            "anyOf": [
+              {"properties": {"sensitiveTick": {"const": true}}},
+              {"properties": {"confirmedNotSensitive": {"const": true}}}
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "reference-case-book"}, "topicCheckKinds": {"contains": {"const": "medical"}}}
+          },
+          "then": {"properties": {"caseHeadingSet": {"const": "medical"}}}
+        },
+        {
+          "if": {
+            "properties": {"type": {"const": "reference-case-book"}, "topicCheckKinds": {"not": {"contains": {"const": "medical"}}}}
+          },
+          "then": {"properties": {"caseHeadingSet": {"const": "general"}}}
         }
       ]
     },
@@ -616,7 +679,12 @@
               "pagesOrdered": 24,
               "tier": "standard",
               "readerLevel": "adult",
-              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true}
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true},
+              "topic": "Organising a cluttered home in ten-minute steps",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
             },
             "cover": {
               "title": "Organise Your Home in Small Steps",
@@ -687,7 +755,12 @@
               "tier": "premium",
               "readerLevel": "expert",
               "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true},
-              "caseHeadingSet": "medical"
+              "caseHeadingSet": "medical",
+              "topic": "Common conditions seen in primary care, one case per page",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": true,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": ["medical"]
             },
             "cover": {
               "title": "Everyday Medicine",
@@ -754,7 +827,12 @@
               "pagesOrdered": 24,
               "tier": "standard",
               "readerLevel": "adult",
-              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true}
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true},
+              "topic": "How to mend a flat bicycle tyre at home",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
             },
             "cover": {
               "title": "Fix a Flat",
@@ -823,7 +901,12 @@
               "pagesOrdered": 24,
               "tier": "basic",
               "readerLevel": "child",
-              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": false}
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": false},
+              "topic": "A little fox loses a red kite and his friends help him find it",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
             },
             "cover": {
               "title": "Pip and the Big Red Kite",
@@ -904,7 +987,12 @@
               "pagesOrdered": 24,
               "tier": "standard",
               "readerLevel": "adult",
-              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true}
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true},
+              "topic": "Organising a cluttered home in ten-minute steps",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
             },
             "cover": {
               "title": "घर को सजाएँ, छोटे-छोटे क़दमों में",
@@ -953,7 +1041,12 @@
               "pagesOrdered": 24,
               "tier": "basic",
               "readerLevel": "child",
-              "extrasOrdered": {"tips": false, "worksheet": false, "mcqs": false, "qna": false, "checklist": false}
+              "extrasOrdered": {"tips": false, "worksheet": false, "mcqs": false, "qna": false, "checklist": false},
+              "topic": "A little fox loses a red kite and his friends help him find it",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
             },
             "cover": {
               "title": "پِپ اور بڑی سرخ پتنگ",
@@ -994,7 +1087,12 @@
               "pagesOrdered": 24,
               "tier": "basic",
               "readerLevel": "child",
-              "extrasOrdered": {"tips": false, "worksheet": false, "mcqs": false, "qna": false, "checklist": false}
+              "extrasOrdered": {"tips": false, "worksheet": false, "mcqs": false, "qna": false, "checklist": false},
+              "topic": "A little fox loses a red kite and his friends help him find it",
+              "orderedAt": "2026-12-23T09:40:00+05:30",
+              "sensitiveTick": false,
+              "confirmedNotSensitive": false,
+              "topicCheckKinds": []
             },
             "cover": {
               "title": "پِپ اور بڑی سرخ پتنگ",

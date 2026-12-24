@@ -6,5 +6,5 @@
 | # | File | Read it when | Lines |
 |---|---|---|---|
 | 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 254 |
-| 2 | [book-schema.md](book-schema.md) | You read or write a book's content: its fields, limits, versions, languages, and how to validate | 254 |
-| 3 | [book-schema.json](book-schema.json) | You validate a book (JSON Schema 2020-12; six sample books in `examples`) | 1029 |
+| 2 | [book-schema.md](book-schema.md) | You read or write a book's content: its fields, limits, versions, languages, and how to validate | 292 |
+| 3 | [book-schema.json](book-schema.json) | You validate a book (JSON Schema 2020-12; six sample books in `examples`) | 1127 |

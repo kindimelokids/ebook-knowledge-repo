@@ -12,11 +12,12 @@
 3. [Field trace](#field-trace) — before adding, changing or removing a field
 4. [Parts of a book: stored or composed](#parts-of-a-book-stored-or-composed) — when composing a page or a file
 5. [What the schema does not check](#what-the-schema-does-not-check) — when writing `book-model.validate` or the validator
-6. [Validation run](#validation-run) — to repeat the check of the six samples (AC2)
-7. [Versioning](#versioning) — before changing the schema or reading an old book
-8. [Choices this card made](#choices-this-card-made) — for the reviewer and the owner
-9. [Questions for the owner](#questions-for-the-owner) — what only the owner can settle
-10. [Sources](#sources)
+6. [Order facts later versions read](#order-facts-later-versions-read) — when building a rewrite, fix, check or swap
+7. [Validation run](#validation-run) — to repeat the check of the six samples (AC2)
+8. [Versioning](#versioning) — before changing the schema or reading an old book
+9. [Choices this card made](#choices-this-card-made) — for the reviewer and the owner
+10. [Questions for the owner](#questions-for-the-owner) — what only the owner can settle
+11. [Sources](#sources)
 
 ## Editable fields and their limits
 
@@ -47,7 +48,7 @@ Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`, and the number and o
 
 ## How to read the schema
 
-- **Lines 1 to 601 are the schema; the rest are six sample books** in its `examples` keyword (2020-12 §9.5:
+- **Lines 1 to 664 are the schema; the rest are six sample books** in its `examples` keyword (2020-12 §9.5:
   "sample JSON values associated with a particular schema" [js]). Read with a line limit to skip them.
 - The root is a `Book`: `schemaVersion`, `bookId`, `versions`. Each `Version` holds provenance and one `BookContent`.
   Validate one version's content alone against `#/$defs/BookContent`.
@@ -82,7 +83,12 @@ Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`, and the number and o
 | `Profile.tier` | F05 AC22, F06 AC7 (the tier's image count) |
 | `Profile.readerLevel` | F04 AC11 (readability per level and language) |
 | `Profile.extrasOrdered.*` | F05 AC17, AC18; F04 AC8 (each extra the order asked for) |
-| `Profile.caseHeadingSet` | F05 AC13, D6 (medical or general headings, kept for every version) |
+| `Profile.caseHeadingSet` | F05 AC13, D6 (medical or general headings, kept for every version); medical exactly when `topicCheckKinds` holds medical |
+| `Profile.topic` | F02 AC29 (recorded with the order); F04 AC16, F07 AC29 (the AI judge scores fit to the topic, in every rewrite, fix and check with AI); F12 AC13 (typed in any language) |
+| `Profile.orderedAt` | F04 AC12, D2 (the wording in force when the book was ordered, for a page a rewrite or fix adds later, F07 AC20) |
+| `Profile.sensitiveTick` | F02 AC12, AC29; F04 AC23, AC26 (a ticked book carries the page; all three wordings when no kind was found) |
+| `Profile.confirmedNotSensitive` | F02 AC11, AC29; F04 AC25, F07 AC20 (a confirmed book gets no page when the judge finds a kind) |
+| `Profile.topicCheckKinds` | F04 AC26 (a wording for each kind the topic check found); F05 D6 (case headings); F02 AC11 (tick or confirm when not empty) |
 | `BookContent.cover`, `Cover.title/subtitle/author` | F05 AC4, AC5 (front cover, title page); F07 AC7, AC9 |
 | `Cover.image` | F05 AC4, AC21 (one cover image, a required place) |
 | `BookContent.backCover`, `BackCover.description` | F05 AC6, D1 (3 or 4 paragraphs); F07 AC7; owner 2026-12-23 (cap); C12 |
@@ -110,7 +116,7 @@ Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`, and the number and o
 | `PictureBody.parts`: `title`, `pages`; page: `text`, `picture` | F05 AC15 (short titled parts; one picture and 1 to 3 sentences a page), AC21 |
 | `PictureBody.letsTalkAndPlay` | F05 AC16, AC17 (extras once, after the last part, no checklist; absent when none ordered) |
 
-No field names a vendor or a library (AC4): checked by listing all 74 property names from the schema; the four
+No field names a vendor or a library (AC4): checked by listing all 79 property names from the schema; the four
 file formats and the printers are not in it (C9).
 
 ## Parts of a book: stored or composed
@@ -133,8 +139,8 @@ the template's fixed words, which `languages` holds in all nine languages (F12 A
 
 ## What the schema does not check
 
-JSON Schema cannot compare one part of a document with another, so these rules are `book-model.validate`'s, or the
-validator's (feature-04), not the schema's:
+The schema checks rules inside one object (the tick, confirmation and kinds in `Profile`; a version's provenance). It
+cannot check these, which are `book-model.validate`'s, or the validator's (feature-04):
 
 - `Extras` holds exactly the extras `profile.extrasOrdered` names; `letsTalkAndPlay` is `null` only when none.
 - `Mcq.answer` is below the number of options; each table row has as many cells as columns.
@@ -145,9 +151,25 @@ validator's (feature-04), not the schema's:
   lower than `number`. `book-model.validate(content)` sees one version; which module checks these is a gap for the
   module map (`library` holds the versions).
 
+## Order facts later versions read
+
+Swept 2026-12-24 over every feature's Data in, for each path that makes or reads a later version: rewrite and check
+with AI (F7), fix (F10), image swap (F6, F7), file remake (F8 AC22). Order-time facts each needs, and where they live:
+
+| Fact | Read by | Carried in |
+|---|---|---|
+| type, language, N, tier, reader level, extras ordered, case headings | all paths (F04 In, F05 In) | `profile` |
+| topic; tick; confirmation; topic-check kinds; order time | rewrite, fix, check with AI (F04 In, AC12, AC16, AC23–AC26; F07 AC20, AC29) | `profile` (added after round 1) |
+| style guide (preset, image model), character references, uploads with mark, placement and rights tick | swap, fix (F06 AC3, AC36, Persisted) | `images` (`images_guides`, `images_assets`), by book; `edits` and `generation` may call it |
+| how it was paid, delivery date, fix windows | fix and its refund (F10 In, Persisted) | `orders`, `fixes`; `fixes` may call `orders` |
+| preview kept (F04 AC7) | the order's version only; later versions treat those parts like any other (F04 D5) | `orders` |
+
+`content-policy.disclaimer(kind, lang)` takes no date, so picking the wording in force at `orderedAt` is a gap for the
+module map.
+
 ## Validation run
 
-The check: each sample book validates, and a copy of it broken in one named way fails. Run from this folder:
+The check: each sample book validates, and each copy broken in one named way fails (two for course and case). Run from this folder:
 
 ```sh
 python3 - book-schema.json <<'EOF'
@@ -155,32 +177,45 @@ import json, sys, copy
 from jsonschema import Draft202012Validator as V
 S = json.load(open(sys.argv[1], encoding="utf-8")); V.check_schema(S); v = V(S)
 c = lambda b: b["versions"][0]["content"]
-breaks = {
- "sample-course-en": ("chapter 1 has 4 MCQs", lambda b: c(b)["body"]["chapters"][0]["extras"]["mcqs"].pop()),
- "sample-case-en": ("first case has 6 parts", lambda b: c(b)["body"]["chapters"][0]["cases"][0]["parts"].pop()),
- "sample-howto-en": ("step 1 image has no caption", lambda b: c(b)["body"]["chapters"][0]["steps"][0]["figure"].pop("caption")),
- "sample-picture-en": ("a checklist in Let's talk and play", lambda b: c(b)["body"]["letsTalkAndPlay"].update(checklist=["a"] * 4)),
- "sample-course-hi": ("Hindi set right to left", lambda b: c(b)["profile"]["language"].update(direction="rtl")),
- "sample-picture-ur": ("version 2 says the order made it", lambda b: b["versions"][1].update(origin="order"))}
+pr = lambda b: c(b)["profile"]
+breaks = [
+ ("sample-course-en", "chapter 1 has 4 MCQs", lambda b: c(b)["body"]["chapters"][0]["extras"]["mcqs"].pop()),
+ ("sample-course-en", "no topic", lambda b: pr(b).pop("topic")),
+ ("sample-case-en", "first case has 6 parts", lambda b: c(b)["body"]["chapters"][0]["cases"][0]["parts"].pop()),
+ ("sample-case-en", "medical topic, neither ticked nor confirmed", lambda b: pr(b).update(sensitiveTick=False)),
+ ("sample-howto-en", "step 1 image has no caption", lambda b: c(b)["body"]["chapters"][0]["steps"][0]["figure"].pop("caption")),
+ ("sample-picture-en", "a checklist in Let's talk and play", lambda b: c(b)["body"]["letsTalkAndPlay"].update(checklist=["a"] * 4)),
+ ("sample-course-hi", "Hindi set right to left", lambda b: pr(b)["language"].update(direction="rtl")),
+ ("sample-picture-ur", "version 2 says the order made it", lambda b: b["versions"][1].update(origin="order"))]
+books = {ex["bookId"]: ex for ex in S["examples"]}
 for ex in S["examples"]:
-    ok = not list(v.iter_errors(ex))
-    why, f = breaks[ex["bookId"]]; bad = copy.deepcopy(ex); f(bad)
-    errs = list(v.iter_errors(bad))
-    print(f'{ex["bookId"]}: sample {"valid" if ok else "INVALID"}; broken copy ({why}) {"fails" if errs else "PASSES"}')
+    print(f'{ex["bookId"]}: sample {"INVALID" if list(v.iter_errors(ex)) else "valid"}')
+for book, why, f in breaks:
+    bad = copy.deepcopy(books[book]); f(bad)
+    print(f'{book}: broken copy ({why}) {"fails" if list(v.iter_errors(bad)) else "PASSES"}')
 EOF
 ```
 
 **Output, run 2026-12-24** with `jsonschema` 4.26.0 (`Draft202012Validator`, a conforming validator) on Python
 3.10.6, installed with the owner's yes in a scratch virtual environment (`python3 -m venv`, `pip install jsonschema`);
-the command above run with that environment's `python`, from this folder. `check_schema` raised nothing. It printed:
+the command above run with that environment's `python -I`, from this folder; re-run after round 1 added the order
+facts. `check_schema` raised nothing. It printed:
 
 ```
-sample-course-en: sample valid; broken copy (chapter 1 has 4 MCQs) fails
-sample-case-en: sample valid; broken copy (first case has 6 parts) fails
-sample-howto-en: sample valid; broken copy (step 1 image has no caption) fails
-sample-picture-en: sample valid; broken copy (a checklist in Let's talk and play) fails
-sample-course-hi: sample valid; broken copy (Hindi set right to left) fails
-sample-picture-ur: sample valid; broken copy (version 2 says the order made it) fails
+sample-course-en: sample valid
+sample-case-en: sample valid
+sample-howto-en: sample valid
+sample-picture-en: sample valid
+sample-course-hi: sample valid
+sample-picture-ur: sample valid
+sample-course-en: broken copy (chapter 1 has 4 MCQs) fails
+sample-course-en: broken copy (no topic) fails
+sample-case-en: broken copy (first case has 6 parts) fails
+sample-case-en: broken copy (medical topic, neither ticked nor confirmed) fails
+sample-howto-en: broken copy (step 1 image has no caption) fails
+sample-picture-en: broken copy (a checklist in Let's talk and play) fails
+sample-course-hi: broken copy (Hindi set right to left) fails
+sample-picture-ur: broken copy (version 2 says the order made it) fails
 ```
 
 **The samples.** Course, case book, how-to and picture book are the four Phase 3 theme samples in full
@@ -205,8 +240,10 @@ None is the owner's; each is this card's (p4-02, 2026-12-24), with the alternati
 
 - **C1** Samples in the schema's `examples`, because the card may write only two files. Beat: one fixture file per
   sample (needs a change to the card's modules). Revisit when app tests need the fixtures as files.
-- **C2** `profile` copied into every version, so `layout.compose(content, format)` and `validator.freeChecks(content, …)`
-  get one self-contained object. Beat: profile once per book (a second argument everywhere). Cost: see [the gap](#what-the-schema-does-not-check).
+- **C2** `profile` copied into every version, so `layout.compose(content, format)`, `validator.freeChecks(content, …)`
+  and `validator.judge(content, …)` get one self-contained object, and no later version needs `orders` (which
+  `edits` and `generation` may not call). It holds every order-time fact a later version reads ([sweep](#order-facts-later-versions-read)).
+  Beat: profile once per book (a second argument everywhere). Cost: see [the gap](#what-the-schema-does-not-check).
 - **C3** Composed parts are not stored ([table](#parts-of-a-book-stored-or-composed)). Beat: storing them (two copies drift).
 - **C4** Plain text, no markup, one paragraph per array item. Beat: Markdown or HTML, which would let generated text
   carry layout (SPEC C3) and must be cleaned.
@@ -232,7 +269,8 @@ None is the owner's; each is this card's (p4-02, 2026-12-24), with the alternati
 - **C15** Ids are opaque strings of up to 128 letters, digits and `_ . : -`; a copyright year is 2026 or later.
 - **C16** In the samples, this card wrote: the Hindi back cover and QnA model answers (the excerpt shows neither;
   translated from the English course, not checked by a native reader), the case book's table columns, the Urdu
-  second version, and every image's `asset` and `source` (the samples' art is the designer's drawings).
+  second version, every image's `asset` and `source` (the samples' art is the designer's drawings), and every
+  `profile.topic`, `orderedAt` and topic-check result (the themes record none; the case book is ticked and medical).
 
 ## Questions for the owner
 
