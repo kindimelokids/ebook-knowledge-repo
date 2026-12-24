@@ -4,7 +4,7 @@ title: "ADR 0007: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: [p4-17-adr-sign-in]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:39:28+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-17-adr-sign-in.m1-round-1-mediums — ADR 0007: round 1's Mediums and Lows
@@ -78,3 +80,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC10 closed in `adr/0007-sign-in.md` (300 lines; INDEX row names the SMS-cap question). Plus the coordinator's items: a pack makes a user paid (author; L7, OQ3); balance alert per MSG91 balance (0008 MQ6); a notice's 3 days run from its `send` call and timed-out tries count (0008 to match). §Limits prose after the parts table became a case table. `.f2`'s regression check PASS; `.f1-final-text-cap`'s check already failed before this card (it expects f1's ₹400/₹100 shares, changed by `.f2`).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC10 plus four added items: §Limits case table; DLT ₹5,900/yr; L5 caps every number at 9/day; US·CA columns; length limits in Constraints/Follow-ups/Revisit with what breaks; any payment counts as paid (author's choice, in OQ3); alert per MSG91 balance; one 3-day clock from send; timed-out tries count. f2 check passes; f1.f1 check already superseded by f2.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
