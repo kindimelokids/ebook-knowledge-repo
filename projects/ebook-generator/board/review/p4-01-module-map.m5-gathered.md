@@ -41,7 +41,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m4-gathered` round 1 findin
 - [x] AC5 — account-deletion.md follows p4-16.m2's 0006: the runbook stops writes (maintenance page, job runner paused) before the drain until the reconcile ends; records expire 8 days after they are written; one user's closures reconcile oldest first, an older live row set to cancelled; done is owed by the tx that moves the row to erasing and no erase step starts before it is stored; book records owed through recordDue, blobs kept until written.
 - [x] AC6 — account-deletion.md §After a database restore matches 0006 item 3 after p4-16.m2: confirmed and done replays re-run the confirmation's own effects (flag, plan, mandates) in their own db.tx; done also sets row and flag to erasing before eraseUser (the shared function from p4-01.m4's round-2 fix).
 - [x] AC7 — Round-2 findings 1-5 of `p4-01-module-map.m4-gathered` (quoted on its done card): replay orders one user's closures oldest first (0006); done replay waits on billing.unclaimed or handles restored unclaimed payments without refunding a delivered book; replay's steps 6 and 8 run before the job runner starts, or restored queue entries are cancelled first; the stale notice facts after a recreated row are recorded as a limitation (or re-derived); beginErasure's signature and the skip-step-7 instruction are stated.
-- [ ] (owner) AC8 (open: no owner answer in HANDOFF §Decisions yet; OQ-D1's refund stays the author's provisional choice) — Moved from `p4-01-module-map.m4-gathered` AC2: round-1 finding 8 of `p4-01-module-map.m3-deletion-hardening` (a pack payment pending at confirmation) follows the owner's Phase 4 gate answer, recorded in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-01-module-map.m6-gathered`, waits on the owner) AC8 (open: no owner answer in HANDOFF §Decisions yet; OQ-D1's refund stays the author's provisional choice) — Moved from `p4-01-module-map.m4-gathered` AC2: round-1 finding 8 of `p4-01-module-map.m3-deletion-hardening` (a pack payment pending at confirmation) follows the owner's Phase 4 gate answer, recorded in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Regression check
 
@@ -158,7 +158,14 @@ Fixes before round 2:
 | 1 | High: replay ran each function in its own db.tx; a crash between confirmClosure and cancelClosure resumed and erased a kept account | one closure's replay is one db.tx on every path (confirmed; cancelled = confirmClosure + cancelClosure; done = confirmClosure + beginErasure + holdUnclaimed, steps 6 and 8 after the commit); a crash leaves the row as restored and the re-run replays it whole | yes: the reviewer's timeline at caa7b1e | check_m5 (5 of its 10 failures at caa7b1e), 0 now |
 | 2 | High: the doc said a store outage never delays a deletion, but step 5 holds erasure until done is stored | step 3 and the Erasure records bullet say a store outage delays the start of erasure, never a cancel (as ADR 0006); an accepted limitation bounds it at the outage plus one 10-minute sweep; no other "never delayed" claim remains | yes: at caa7b1e an outage holds step 5 while the text claims no delay | check_m5 (5 of its 10 failures at caa7b1e), 0 now |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium), reviewer-architecture, 2026-12-25, pinned c5968b8
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | account-deletion.md:277-279 (vs :74-75, :107, :126; module-map.md:31) | the store-outage bound "one 10-minute sweep" counts the record sweep, but step 6 then waits on step 5's jobs retry or the closure.steps lag sweep, neither with a stated cadence; step 1's put waits the same way |
+  Both Highs closed: one db.tx replay walked at both pins; crash in steps 6/8, lock order, two closures all hold; outage delay stated everywhere; check_map2 clean; check_m5 10 failures at caa7b1e, 0 here; check_m4 and check_readonly pass; 273/293 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -171,3 +178,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed. H1: one closure's replay is one `db.tx` (confirmed; cancelled = confirmClosure + cancelClosure; done = confirmClosure + beginErasure + holdUnclaimed, steps 6 and 8 after the commit), so a crash mid-replay leaves the row as restored and the re-run replays it whole. H2: a store outage delays the start of erasure (step 5 waits for `done`), stated in step 3 and Erasure records, and listed as an accepted limitation bounded by the outage plus one 10-minute sweep. check_m5: 10 failures at caa7b1e, 0 now; check_m4, check_readonly pass; check_map2 clean. account-deletion.md 293, module-map.md 273, INDEX exact.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium and AC8 (owner) moved to `p4-01-module-map.m6-gathered`.
