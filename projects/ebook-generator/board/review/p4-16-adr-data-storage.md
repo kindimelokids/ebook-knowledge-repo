@@ -33,7 +33,7 @@ The module map's `db` and `blob-store` ports have no deciding card and no eviden
 
 ## Acceptance criteria
 
-- [x] AC1 — `adr/0006-data-and-storage.md` follows `factory/templates/adr.md` and decides the database and file storage, citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact.
+- [ ] AC1 (split: `p4-16-adr-data-storage.f1-expired-url-cache`) — `adr/0006-data-and-storage.md` follows `factory/templates/adr.md` and decides the database and file storage, citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact.
 - [x] AC2 — It covers India data residency where the research names it, backups, cost at the expected scale, and how it works with the hosting the `p4-06` ADR picks (or states the assumption if `p4-06` is not yet accepted).
 - [x] AC3 — The decision names the port's module from the module map, keeps every vendor type inside that module's adapter, records at least two rejected alternatives with why, and states what would make the team revisit it.
 - [x] AC4 — `adr/INDEX.md` lists it with its exact line count.
@@ -116,3 +116,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL (1 High); split into `p4-16-adr-data-storage.f1-expired-url-cache`; AC1 unticked with its id. Mediums and Lows are on `p4-16-adr-data-storage.m1-round-1-mediums`.
