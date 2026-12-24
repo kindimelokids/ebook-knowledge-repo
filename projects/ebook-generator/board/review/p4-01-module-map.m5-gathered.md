@@ -127,7 +127,20 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 2 High, 4 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned caa7b1e
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:241-243 (vs 0006:101-102) | replay runs confirmClosure and cancelClosure each in its own db.tx; a crash between them leaves the row waiting at the cancelled record's stateAt, a re-run finds the record "not later", the row resumes and the kept account is erased (f01 AC27); contradicts 0006's one db.tx |
+  | 2 | High | account-deletion.md:166, :116-118 vs :126-127, :171 | says a store outage never delays a deletion, yet step 5 holds every erase step until done is stored; a Blob outage delays erasure (f01 AC23/AC24 "at once"), neither acknowledged nor a listed limitation |
+  | 3 | Medium | account-deletion.md:251-254; module-map.md:46 vs :55, :103, :207-208 | a held payment has no path out: admin refuses once isErasing, billing has no settle function; breaks "delivered or refunded, never neither" |
+  | 4 | Medium | account-deletion.md:259-261, :265-268 | restored messaging.send entries have no row to check: a delivered final text is resent after a done replay |
+  | 5 | Medium | account-deletion.md:262 vs :97, module-map.md:84 | library.replayErasures' deleteBook is refused while isClosing; a deleted book returns (f08 AC24) |
+  | 6 | Medium | account-deletion.md:245-247, :254 vs :50, :70 | done replay re-enqueues mandate cancels that run after billing.eraseUser and do nothing; the Razorpay token stays live (f01 AC21, f09 AC28) |
+  | 7 | Low | module-map.md:75 | notifications' allowed calls omit the isErasing read |
+  m4 round-1 findings 2-4 closed; 0007/0008 aligned; AC8 labelled provisional; check_map2 clean; check_m5 27 failures before, pass here; check_m4 and check_readonly pass; 273/285 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -137,3 +150,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC7 done, AC8 open (owner). Replay: writes stopped and records drained first, one user's closures oldest first, older live row set cancelled, each closure re-run through confirmClosure/cancelClosure/beginErasure in its own db.tx, done path holds restored unclaimed payments (`billing.holdUnclaimed`) and runs steps 6 and 8 itself, step 7 never; stale facts and lost message listed as accepted limitations. ADR 0006 recordDue outbox in Erasure records; step 8 erases every closure row of the user; notices silent from step 4 (`isErasing`). 0007: markPaid on a pack, L5 per number, L4 a rupee budget. Map rule 8 gains the blob-sweep rule per p4-16.m3. check_map2 clean (126 edges, 53/53 fates, 14 eraseUser); check_readonly and check_m4 pass; check_m5 27 failures before, 0 now. module-map.md 273, account-deletion.md 285, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC7; AC8 waits on the owner (OQ-D1). Oldest-first reconcile; step 8 erases every closure row; notify silent from step 4; recordDue outbox; markPaid on any payment; L5 per number; runbook stops writes; done owed at step 4; replay via confirmClosure/cancelClosure/beginErasure; holdUnclaimed in done replay; replay runs steps 6 and 8 itself; stale facts a limitation; sweep never deletes erasure records. check_m5 27 failures before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High); findings 3-7 filed as `p4-01-module-map.m6-gathered`.
