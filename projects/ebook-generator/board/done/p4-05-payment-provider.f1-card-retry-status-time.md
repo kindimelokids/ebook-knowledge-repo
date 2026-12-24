@@ -3,7 +3,7 @@ id: p4-05-payment-provider.f1-card-retry-status-time
 title: Fix surviving finding — card-retry-status-time
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: AC3's regression check replaced by the F6-row check in the Fixes table; the ADR is unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium added to `p4-05-payment-provider.m1-round-1-mediums` as AC5. Parent `p4-05-payment-provider` AC4 is closed by this card.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
