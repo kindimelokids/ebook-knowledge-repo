@@ -3,7 +3,7 @@ id: p4-16-adr-data-storage.m1-round-1-mediums.f1-restore-cancel
 title: Fix surviving finding — restore-cancel
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -138,3 +138,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in 0006 §Deletion and backups with option (b), marked the author's choice: the committing `db.tx` sets `recordDue` on the same row; the writer puts the record after commit and a 10-minute sweep selects by `recordDue`, not state, so terminal `cancelled`/`done` rows and deleted books are reached, retrying until the store accepts; nothing owing a record (book blobs included) is removed; a pre-restore drain runs while the live DB answers. AC1: put-failure timeline (confirm 10:00 with an order running, backup 10:30, cancel 11:00 put fails, restore 14:00): before, nothing wrote `cancelled` and the restore erased the kept account; after, the sweep writes it by 11:10 or when the store returns, and the runbook drains before restoring, account kept. AC2: `confirmed`, `cancelled`, `done` and book records share the one mechanism. True window named identically in Why it holds and Open risks: the live DB lost while a record is owed (one put, up to 10 min, or a Blob outage). Inline check extended: edfc2af `0 1 1 1 0 0`, fixed `0 1 1 0 1 1`; f1 greps nothing, nothing, 2. 0006 = 300 lines; INDEX row 300. account-deletion.md:69, :72 need the `recordDue` sweep (p4-01.m4 AC15); findings 2-3 left for p4-16.m2.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings on `p4-16-adr-data-storage.m2-gathered`; the map side (recordDue sweep rows) goes to the next p4-01 card.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
