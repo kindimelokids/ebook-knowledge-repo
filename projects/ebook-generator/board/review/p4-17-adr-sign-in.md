@@ -91,7 +91,18 @@ Fixes before round 2:
 | 3 | High: Better Auth needs a DB handle 0006 forbids | Own adapter via `createAdapterFactory` over `db.tx`/`db.query`; no driver or pool; cost UNVERIFIED, risks stated, Better Auth's adapter test suite in CI, version pinned; Kysely-with-own-pool and exporting the pool rejected | yes | 0006 lines 35-39, 54-55, 158 |
 | 4 | High: no limit on sending codes | New section: L1 Turnstile bot check, L2 per number, L3 per IP, L4 ₹300/day for texts over ₹5, L5 ₹1,000/day all codes; refusal falls back to Google/email link and emails the owner; A1 re-weighed with Firebase's protections and still loses (codes only, wording, ~22x cost, US-only store); new trigger on L4/L5 spent twice a month | yes: phone plugin page | worst-day cost ₹1,300 computed |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 2 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 173512b
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0007:121, :124-126 | L4 (₹300/day shared by all users for texts over ₹5, about 4 texts) locks every phone-only user abroad out for the day; Google/email-link fallback cannot reach a phone-code account (f01 AC9); breaks AC8 and AC11 without saying so, though the allow-list was left to the owner for the same reason; L5 likewise at ~3,390 texts |
+  | 2 | Medium | 0007:114, :127, :201 | budget/limit check and count not stated as one atomic DB step; 100 concurrent requests all pass L4 |
+  | 3 | Medium | 0007:83, :135, :240, :288 | points to 0008's OQ6, absent at this pin (0008's re-sync adds it) |
+  | 4 | Low | 0007:135 | "L1-L5 copy the first three" of Firebase's protections, but the third (region list) is not copied |
+  | 5 | Low | 0007:172-173, :205 | adapter cost omits ne/lte/sorted findMany and the consumeOne fallback; L1 not on the prototype list |
+  Round-1 Highs 1-3 closed (Better Auth source on main re-read; adapter API matches docs; 0006 boundary holds); pumping bounded in rupees; A1 weighed fairly; arithmetic checks; 299 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -103,3 +114,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 4 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-4 fixed in `adr/0007-sign-in.md` (now 299 lines; INDEX row updated): (1) verification link is an unstored JWT that re-succeeds (E27), reset is a stored one-time row; `accounts` keeps its own one-time link record (`accounts_links`); AC6-AC8 on the prototype list; (2) OQ1 rewritten: Firebase for codes only, other texts are 0008 OQ6, Firebase-DLT point UNVERIFIED; (3) Better Auth through a custom `createAdapterFactory` adapter over `db.tx`/`db.query`, tested with `testAdapter`; ADR 0006 unchanged; (4) limits L1-L5 owned by `accounts` (Turnstile, per number, per IP, rupee budgets ₹300/₹1,000 a day), needs `messaging.priceOf`; A1 re-weighed, still rejected. Findings 5-12 left for the .m1 card.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL (1 High); Mediums and Lows added to `p4-17-adr-sign-in.m1-round-1-mediums` (AC4); the High splits.

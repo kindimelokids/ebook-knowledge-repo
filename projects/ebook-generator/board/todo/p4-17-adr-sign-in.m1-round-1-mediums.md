@@ -34,6 +34,7 @@ created: 2026-12-24
 - [ ] AC1 — Findings 5-12 of `p4-17-adr-sign-in`'s round 1 are closed in adr/0007-sign-in.md, each checked against its cited page or source.
 - [ ] AC2 — The DLT fee and its period agree with ADR 0008's evidence.
 - [ ] AC3 — ≤300 lines; adr/INDEX.md exact.
+- [ ] AC4 — Round-2 findings 2, 4 and 5 of `p4-17-adr-sign-in` (quoted on its done card) are closed: the limit check and count are one atomic step, with a concurrent-request test on the prototype list; A1's 'copy the first three' is corrected; the adapter's cost names every operator it needs and the consumeOne fallback, and L1 is on the prototype list. Finding 3 (OQ6) closed when 0008's round-2 fix landed on master; confirm the pointers resolve.
 
 ## Files to load
 
