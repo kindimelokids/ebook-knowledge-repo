@@ -25,9 +25,10 @@ branch:
 3. [Acceptance criteria](#acceptance-criteria)
 4. [Files to load](#files-to-load)
 5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+6. [Regression check](#regression-check) — the AC3 check
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -49,11 +50,11 @@ Observed 2026-12-24 at 0fad244: the restored waiting row is resumed and the kept
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing every restore, whatever backup time, keeping an account whose deletion was cancelled and never silently keeping an erased one (or naming the remaining window in Open risks with its length), including the step-1-versus-cancel order and the failed-cancel pair.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -73,9 +74,22 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - The parent card's other scope — it passed and is closed.
 
+## Regression check
+
+From the repo root:
+
+```sh
+f=projects/ebook-generator/adr/0006-data-and-storage.md
+grep -c 'Neither has an expiry' $f                     # 0fad244: 1 (records removed on cancel); fixed: 0
+grep -c 'the latest committed' $f                      # 0fad244: 0; fixed: 1 (the reconcile rule)
+grep -c 'Confirm 10:00, backup 10:30, cancel' $f       # 0fad244: 0; fixed: 1 (the 10:30 timeline walked)
+```
+
+Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0`; after the fix, `0 1 1`.
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: ADR card, and Prototype or investigation card for the paper walk in the reproduction; no run) on 2026-12-24, 8 items fixed.
 
 ## Review
 
@@ -87,3 +101,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-16-adr-data-storage.m1-round-1-mediums round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in 0006 §Deletion and backups. Records are never removed: `confirmed`, `cancelled`, `done` per closure id, each written after its commit and carrying the row's `stateAt`, expiring after 8 days. After a restore the runbook reconciles each closure: the latest record wins if later than the restored row's `stateAt` (or the row is missing); otherwise the row resumes. AC1: 10:30 timeline: before, the restored waiting row resumed and erased the kept account; after, `cancelled` 11:00 beats the row's 10:00, account kept; 00:00 variant also kept. AC2: a late `confirmed` carries its own earlier time and loses to the cancel; a failed cancel writes no record, so a closure that went on to erase is re-erased from `done` or resumed from its row. Remaining window (commit to record write, one store write, UNVERIFIED under a second) named in Open risks. AC3: regression check above (`1 0 0` → `0 1 1`). 0006 = 299 lines; INDEX row 299; f1 greps still nothing, nothing, 2. No architecture files touched (p4-01.m4 AC15 carries them).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Write-once records per closure id and state (confirmed/cancelled/done) with stateAt, never removed, 8-day expiry, each written after its commit (closure.steps rewrites on its next pass); reconcile: latest record later than the restored row's stateAt wins; failed cancel writes nothing; sub-second window named in Open risks; inline greps 1 0 0 at 0fad244, 0 1 1 now.

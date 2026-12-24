@@ -79,33 +79,30 @@ erases; this section says how the stores chosen here make that true end to end, 
 **The restore rule.** A point-in-time restore "replaces the current database state"; a daily one restores "the desired
 backup data to your project" (E3). Either could bring back users and books erased since the backup. Therefore:
 
-1. **Erasure records** live outside the database, under the deleting module's own prefix, hold ids only (never a
-   name, contact, topic or content) and are never edited. `account-closure` keeps up to three per closure, under
-   `closure/erasures/<userId>/`:
-   - `<closureId>.confirmed.json`, written by `closure.steps`' first step, **after** the confirmation's `db.tx`
-     commits: a rolled-back confirmation leaves none, and a crash before the write reruns the step.
-   - `<closureId>.cancelled.json`, written on cancel (feature-01 AC27) **before** the cancel's `db.tx` commits; then
-     `confirmed`, then `cancelled`, are removed. Cancel is refused once erasure has begun. Neither has an expiry: one
-     a crash leaves behind belongs to an account that still exists.
-   - `<closureId>.done.json` (book ids), expiring after 8 days (`ttlDays`, E12), written after the last erasure step;
-     then every other record in the user's folder is removed.
-   - `library` writes `library/erasures/<bookId>.json` (8 days) as the first step of a whole-book deletion, after the
-     `db.tx` that marks the book as deleting commits. A book deletion cannot be cancelled.
+1. **Erasure records** live outside the database, under the deleting module's own prefix. Each holds ids, a state and
+   `stateAt` (never a name, contact, topic or content), is never edited, and expires after 8 days (`ttlDays`, E12),
+   longer than any backup lives (7 days). `account-closure` writes `closure/erasures/<userId>/<closureId>.<state>.json`
+   for each state a closure commits: `confirmed`, `cancelled` (feature-01 AC27) and `done` (with the book ids).
+   `stateAt` is the time the same `db.tx` stamped on the closure row. Each record is written **after** its commit:
+   if the process dies first, `closure.steps` writes it on its next pass over the row (writing a record that exists
+   does nothing). A failed or refused cancel commits nothing and writes nothing; cancel is refused once erasure begins.
+   `library` writes `library/erasures/<bookId>.json` in the `jobs.step` after the `db.tx` marking a whole book deleted.
 2. After any restore, before the app serves a request, the runbook lists both prefixes (`blob-store.list(prefix,
-   under)`, in the map by `p4-01-module-map.m2-round-1-mediums`) and replays by precedence: `done`, the same idempotent
-   `eraseUser` steps again; `cancelled`, nothing; `confirmed` alone, the closure request recreated in `waiting`, so
-   `closure.steps` re-checks running work and cancels the plan again (an idempotent call) before it erases; a book
-   record, `deleteBook` again. The runbook then sweeps blobs that no restored row references, and only those.
+   under)`, in the map by `p4-01-module-map.m2-round-1-mediums`) and reconciles each closure: **the latest committed
+   state wins.** If the closure's latest record is later than the restored row's `stateAt`, or the row is missing,
+   that record sets the row: `confirmed`, back to `waiting` (recreated if missing), so `closure.steps` re-checks
+   running work and cancels the plan again (an idempotent call) before it erases; `cancelled`, cancelled, the account
+   back in use; `done`, the erase steps again at once. Otherwise the restored row stands and resumes as it stood. A book
+   record runs `deleteBook` again. The runbook then sweeps blobs that no restored row references, and only those.
 3. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
 
-**Why the order holds.** An "erase" record is written only after the database commits that request; a cancel is on
-record before the database commits it. So a stale record can only keep an account, never erase one. A rolled-back
-confirmation leaves no record; a crash after its commit reruns the step; a crash between `cancelled` and the cancel's
-commit leaves the closure running (the user saw the cancel fail), and its `done` wins; a crash after the commit leaves
-`cancelled` beside `confirmed`, so the replay still does nothing. No other record the replay reads can go stale
-towards erasing: `done` follows erasure, which cannot be undone; a book record follows its commit, with no cancel; the
-sweep spares every referenced blob. Backup 00:00, confirm 10:00, cancel 11:00, restore 12:00: `confirmed` with
-`cancelled`, so the account stays. The cost runs the other way (open risk below).
+**Why it holds, whatever the backup time.** A record only ever copies a state the database committed, with that
+commit's time, so reconciling restores the last state committed before the loss. Confirm 10:00, backup 10:30, cancel
+11:00, restore 12:00: the row comes back `waiting` at 10:00, `cancelled` at 11:00 is later, so the closure is cancelled
+and the account kept (at 0fad244 the row resumed and erased it). With a backup at 00:00 the row is missing, and
+`confirmed` then `cancelled` leave it cancelled. A `confirmed` written late, after a cancel, carries 10:00 and loses to
+11:00. A failed cancel leaves no record, so a closure that went on to erase is erased again from `done`, or resumed
+from its row if `done` was not yet written. The one window left is in Open risks.
 
 So nothing erased outlives its deletion by over 7 days in a backup or 8 days as bare ids, unseen by app or admin (LQ1, LQ2).
 
@@ -207,7 +204,7 @@ ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with fun
   deletion; §Ports names this ADR for both ports.
 - A prototype card once the owner opens the two accounts: query round trip from a `bom1` function through the pooler;
   a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; one restore
-  drill on a throwaway project, replaying `confirmed`, `cancelled`, `done` and book records; and the Vercel edge test on
+  drill on a throwaway project, reconciling restored rows with `confirmed`, `cancelled`, `done` and book records; and the Vercel edge test on
   `library/` objects X (max age 60 s), Y and Z (default max age), each given 60 s URLs with `cache=0` removed:
   (1) X's first stripped fetch refused outright (4xx) means `cache=0` is signed and the edge gap is closed;
   (2) else a second fetch within 10 s must show a cache hit (control); (3) at expiry + 5 s, Y served means a hit
@@ -222,7 +219,9 @@ ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with fun
 - A `bom1` function and the Mumbai database are close enough that a page's queries stay fast (`UNVERIFIED`).
 - Micro compute (1 GB, 200 pooler clients, E6) carries launch traffic and the job runner `p4-06` picks.
 - Supabase keeps its backups in the project's region: its pages do not say (`UNVERIFIED`).
-- A deletion confirmed or a book deleted just before a database loss, before its record is written, returns on restore.
+- The database lost between a commit and its record's write (one store write, expected under a second, `UNVERIFIED`),
+  then restored from a backup before that commit: a cancelled closure resumes and erases, a confirmed one is lost, a
+  deleted book returns. Outside that window the reconcile step restores the last committed state.
 
 ## Context
 
