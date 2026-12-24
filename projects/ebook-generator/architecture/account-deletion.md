@@ -71,9 +71,8 @@ lost enqueue only delays.
 
 Each later step is its own `jobs.step`, in this order, and first stops if the row is no longer its expected state:
 
-1. `billing.closeAccount(userId)`: the plan and every mandate cancelled (AC21); any payment of the user confirmed
-   later, a per-book payment pending at confirmation included, is refunded in full at once (AC22a; for a per-book
-   payment, author's choice: the read-only account (Q4) can no longer accept it as an order, as AC24 reasons for a preview).
+1. `billing.closeAccount(userId)`: the plan and every mandate cancelled (AC21). Nothing is registered for later:
+   a payment is decided **when it is confirmed** (below), so no rule outlives a cancel.
 2. `orders.stopPreviews(userId)` (AC24): nothing is charged or returned for a preview.
 3. Wait until `running(userId)` is false in `orders`, `edits` and `fixes`: an accepted order, fix, rewrite or check
    not yet ended (AC24; each bounded by N4: 24 hours, or 30 minutes for a rewrite or check), and a preview being
@@ -98,6 +97,15 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
 **Cancel** (AC27) is one `db.tx`: a compare-and-set of the row from `waiting` to cancelled, and
 `accounts.setClosing(userId, false)`. It and step 4 race on the same row, so exactly one wins; a lost cancel
 changes nothing. The plan stays cancelled (AC27).
+
+**A payment confirmed while closing, after erasure, or after a cancel.** `billing.handleProviderEvent` decides a
+confirmed payment in the `db.tx` that records it, reading `accounts.isClosing(userId)`, which locks the user's row,
+so a cancel commits wholly before or after. If the account is closing or erased, the payment is refunded in full at
+once and no `PaymentConfirmed` is published: for a plan payment that is f01 AC22a and f09 AC29; for a per-book or
+pack payment pending at confirmation it is the author's choice (the read-only account, Q4, can no longer take an
+order, as AC24 reasons for a preview). Otherwise the usual rules apply: a plan payment for a cancelled plan is
+refunded (f09 AC29: the plan stays cancelled after a cancel, AC27), and any other is confirmed and accepted as in
+f09 AC21. Erasure never waits for a payment (step 3).
 
 ## What keeps the steps safe
 

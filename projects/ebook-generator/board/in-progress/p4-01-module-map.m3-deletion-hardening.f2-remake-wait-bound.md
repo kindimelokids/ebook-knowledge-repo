@@ -62,22 +62,35 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Regression check
 
-Save as `check_remake.py`; run `python3 -I check_remake.py projects/ebook-generator/architecture/account-deletion.md`.
-On the ed757f7 copy it exits 1 (9 failures: step 3 counts remakes and waits on `library`, no AC23 at-once case, a pending
-payment holds erasure, step 6 does not stop remakes); on the fixed file it exits 0.
+Save as `check_remake2.py`; run `python3 -I check_remake2.py projects/ebook-generator/architecture/account-deletion.md projects/ebook-generator/architecture/module-map.md`.
+Exits 1 on 3a76dfd (5 failures: step 1 registers a refund, does not defer to confirmation; the map's `closeAccount` still
+refunds and its `handleProviderEvent` decides nothing; no confirmation-time rule in the doc) and on ed757f7 (14); exits 0 now.
+It reads the map's `billing` row itself, not only words in the doc.
 
 ```python
+# usage: python3 -I check_remake2.py account-deletion.md module-map.md
 import re,sys
-d=open(sys.argv[1]).read(); f=[]
+d=open(sys.argv[1]).read(); m=open(sys.argv[2]).read(); f=[]
 st3=re.search(r'\n3\. Wait until.*?\n4\. ',d,re.S).group(0)
 if re.search(r'remake',st3) and not re.search(r'not a\s+remake',st3): f.append('step 3 counts remakes')
 if '`library`' in st3: f.append('step 3 waits on library')
 if 'at once (AC23)' not in st3: f.append('no AC23 at-once case')
 if re.search(r'pending, until it confirms',d): f.append('pending payment holds erasure')
-st6=re.search(r'\n6\. `eraseUser`.*?\n7\. ',d,re.S).group(0)
-for w in ['remake','in flight','before\n   `metering.eraseUser`',"author's choice"]:
-    if w.replace('\n   ',' ') not in st6.replace('\n   ',' '): f.append('step 6 lacks: '+w.split()[0])
+st6=re.search(r'\n6\. `eraseUser`.*?\n7\. ',d,re.S).group(0).replace('\n   ',' ')
+for w in ['remake','in flight','before `metering.eraseUser`',"author's choice"]:
+    if w not in st6: f.append('step 6 lacks: '+w)
 if 'counts in step 3' in d: f.append('a remake still counts in step 3')
+# f2 round 1: payments decided when confirmed, in the doc and in the map
+st1=re.search(r'\n1\. `billing\.closeAccount.*?\n2\. ',d,re.S).group(0)
+if re.search(r'refund',st1): f.append('step 1 registers a refund that outlives a cancel')
+if 'when it is confirmed' not in st1: f.append('step 1 does not defer to confirmation')
+row=[l for l in m.splitlines() if l.startswith('| 4 | `billing` |')][0]
+ca=re.search(r'`closeAccount\(userId\)` \(([^)]*)\)',row)
+if not ca or 'refund' in ca.group(1): f.append('map closeAccount still refunds or is missing')
+hp=re.search(r'`handleProviderEvent` \((.*?)\), `payments',row)
+if not hp or not all(w in hp.group(1) for w in ['isClosing','refunded','PaymentConfirmed']): f.append('map handleProviderEvent does not decide at confirmation')
+sec=re.search(r'\*\*A payment confirmed while closing.*?\n\n',d,re.S)
+if not sec or not all(w in sec.group(0) for w in ['locks','cancel','f09 AC21',"author's choice",'step 3']): f.append('doc lacks the confirmation-time rule')
 print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 ```
 
@@ -115,6 +128,13 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
   | 4 | Low | account-deletion.md:108 | "the one render in flight" vs one per remake step |
   Reproduction walked on both pins: erasure at minute 5 and at once with only a remake; in-flight render wait bounded; metering lands before metering.eraseUser; AC3 check fails on ed757f7, passes here (word match only); structure clean; 262 and 122 lines, INDEXes exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: map's billing.closeAccount refunds only plan payments | closeAccount only cancels plan and mandates; billing.handleProviderEvent decides at confirmation: closing or erased (or cancelled plan) → full refund, else PaymentConfirmed; accounts.isClosing true for an erased user, read under a row lock in the same db.tx | yes: walked case (1), neither refunded nor accepted at 3a76dfd | check_remake2 reads the map's billing row; fails at 3a76dfd (5) and ed757f7 (14), passes now |
+| 2 | High: step-1 refund survives a cancel | nothing registered at step 1; decision taken when the payment confirms, so a cancel commits wholly before or after; per-book/pack refund while closing marked author's choice; plan/mandate cancellation outliving a cancel is AC27's, later payments refunded under f09 AC29 | yes: walked case (2), refunded and refused or delivered at 3a76dfd | AC2 sweep of every step-1 effect; check_map2: 28 modules, 124 edges, clean |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -125,3 +145,4 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Step 3 counts only orders, fixes, rewrites, checks (+ a preview being stopped); remakes dropped at erasure, library.eraseUser deletes book rows first; pending per-book payment no longer holds erasure (refunded later, author's choice); check_remake inline (9 failures at ed757f7, passes now); check_map2: 28 modules, 124 edges, clean.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-2 fixed. A payment is decided when it is confirmed, not at step 1: `billing.handleProviderEvent` reads `accounts.isClosing` (true for a closing or erased user; locks the user's row) in the `db.tx` that records it; closing or erased: refunded in full, no `PaymentConfirmed` (plan: f01 AC22a, f09 AC29; per-book or pack: author's choice); otherwise the usual rules (a cancelled plan's payment refunded, f09 AC29; anything else accepted, f09 AC21). `closeAccount` in the map now registers nothing. AC1 walk after: (1) per-book payment confirmed during the wait: refunded, no order; (2) confirmed after a cancel: accepted and delivered, no refund. AC2 sweep of step-1 effects: plan cancelled and mandates cancelled outlive a cancel by the spec (AC27: plan stays cancelled, a new subscription needs a new mandate), so a later plan payment or a renewal taken anyway is refunded by f09 AC29/f01 AC22, decided at confirmation too; the flag is undone by cancel; a stopped preview stays stopped, and nothing was charged. Erasure still waits for no payment. Regression check replaced (fails on 3a76dfd and ed757f7, passes now; tests the map's billing row). check_map2.py clean (124 edges, no cycle, 49/49 fates). account-deletion.md 130, module-map.md 262, INDEX exact. Pre-flight re-walked 2026-12-24, 0 more items.
