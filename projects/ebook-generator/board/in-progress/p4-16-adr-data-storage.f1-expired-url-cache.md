@@ -92,6 +92,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   | 5 | Low | 0006:113, :238 | 94.5 MB cited to E20, which states only the 50-page 24 MB result |
   AC1 and AC3 greps: nothing, nothing, 2 at e2aa7c6; 219, 113/246, 0 at 0470503. E2, E4, E9, E10, E11, E13 quotes accurate; (a)'s $20.50 and the 94.5 MB, 300/800 s arithmetic correct; 260 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: A2 trigger has no controls; (a)'s bound ignores first fetch | Supabase prototype trigger dropped; (a) reopens only on Supabase's written statement that cacheControl caps the edge for private signed URLs; A2 states what is undocumented; (a)'s bound counts from first fetch | yes | A2, follow-up and Revisit text against the Smart CDN page |
+| 2 | High: (b) omits Fast Origin Transfer | (b) = $10.65 + 50 GB x ($0.20 + $0.25) = $33.15, about $2 more than Blob; old figures removed; E11 quotes both charge pairs | yes: E11 page | arithmetic recomputed |
+| 3 | High: Vercel side has the same open points | Blob's two open points stated (cache=0 signed?; validUntil on cache hit?) with E10, E24; library/ uploaded at cacheControlMaxAge 60 s (E24 minimum; E9, E11 that it governs the CDN), bounding a URL to 120 s after issue and 60 s after delete; deletion table names the gap; streaming priced at about $22.50/month more; Vercel edge test with controls (X at 60 s, Y default, cache-hit control, expiry+5 s, delete repeat) and a matching Revisit trigger; A2 rests on documented limits on both sides, the $20.50 labelled author's choice | yes: E10 page | test design read against the three failure modes in the finding |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -102,3 +110,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Reproduction greps: 'is not stated' 0, 'refuses an expired signed URL' 0, the page's sentence 2 (before: 1, 2, 0). AC2 sweep: E10, E9 and one Consequences line fixed; ten rows hold. 0006 now 260 lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 3 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-3 fixed. (1) A2's Supabase prototype trigger dropped: (a) is closed until Supabase states in writing that `cacheControl` caps the Smart CDN edge for signed URLs; the 120 s bound counts the entry from first fetch. (2) Option (b) now includes Fast Origin Transfer: $10.65 + 50 GB x $0.45 = $33.15, about $2 more than Blob. (3) Blob's open points (unsigned `cache=0`, `validUntil` on a hit) stated; `library/` uploads at `cacheControlMaxAge` 60 s (E24) bound the worst case to 120 s after issue and 60 s after a delete; a Vercel edge test with controls and a Revisit trigger added; A2 judged on both stores' open points, resting on the documented bound. ADR 270 lines; INDEX row 270. Reproduction greps still: nothing, nothing, 2.
