@@ -34,6 +34,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-16-adr-data-st
 - [ ] AC1 — Findings 2-8 of `p4-16-adr-data-storage.m1-round-1-mediums`'s round 1 are closed: the pending record agrees with account-deletion.md (or a map follow-up is filed) and which record wins is stated; A2's bound carries Decision 3's condition and the shared-copy AC11 exposure is in OQ3; edge-test step 4 waits out the first URL's copy and tests a cache=0 refill; step 1 has a positive control; ₹2,596; the stream price shows cached reads; OQ1 separates Supabase and Vercel Pro.
 - [ ] AC2 — ≤300 lines; adr/INDEX.md exact.
 - [ ] AC3 — Round-2 finding 5 of `p4-16-adr-data-storage.m1-round-1-mediums`: replay precedence is stated per closure, not per user folder.
+- [ ] AC4 — Round-1 findings 2-3 of `p4-16-adr-data-storage.m1-round-1-mediums.f1-restore-cancel` (quoted on its done card): reconcile order across one user's closures and the closing flag set by a recreated waiting row; :107 and LQ2 describe records as ids, states and times.
 
 ## Files to load
 

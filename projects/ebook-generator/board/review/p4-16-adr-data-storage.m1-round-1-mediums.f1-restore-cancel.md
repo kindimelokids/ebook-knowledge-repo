@@ -96,7 +96,16 @@ Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0`; after the fix, `0 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-16-adr-data-storage.m1-round-1-mediums`
+- Round 1: FAIL (0 Critical, 1 High, 2 Medium), reviewer-architecture, 2026-12-24, pinned edfc2af
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0006:86-88, :222-224 (account-deletion.md:69, :72) | the cancelled record can go unwritten indefinitely: if the cancel's put fails after commit, nothing guarantees a closure.steps pass for a terminal cancelled row; book records ride a separate jobs.step; a restore from a pre-cancel backup then erases the kept account for up to 7 days; "one store write, under a second" overclaims |
+  | 2 | Medium | 0006:92-95 | per-closure reconcile changes the user's closing flag; with two closures, order unset and a recreated waiting row may not set closing (f01 AC25/Q4) |
+  | 3 | Medium | 0006:107, :119 vs :82-83 | records now hold states and times, but :107 and LQ2 still say bare ids |
+  10:30 timeline: 0fad244 erases, edfc2af keeps; 00:00 keeps on both; clock skew, restore during erasure, >8-day backups, missing row, late confirmed, failed cancel, book records found nothing else; AC3 1 0 0 / 0 1 1; f1 greps hold; 299 lines, INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
