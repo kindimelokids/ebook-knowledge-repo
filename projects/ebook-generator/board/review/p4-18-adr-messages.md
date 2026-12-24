@@ -86,7 +86,17 @@ Fixes before round 2:
 | 1 | High: "one link with no variable part" presented as a DLT rule | Rule corrected to E5: one link as a `#url#` variable, fixed whitelisted domain and path, the changing part after "?"; per-book link taken (f03 AC8); app routes must give each book such an address; F3 (a) now "order number and the link to the book"; f01 AC17 row says link, no title | yes: E5 page | E5 text against Decision 3, Constraints, OQ1, F3 |
 | 2 | High: contradicts ADR 0007 on a "no" to DLT | OQ2 quotes 0007's rewritten OQ1 word for word (normalised match True); F1 (c), OQ6, Decision 4, S1, spec-fit f01 AC8 and Revisit now follow 0007: Firebase for India codes only after a "no", Google's written word and an OQ6 answer; the other texts (book ready, delayed, refunded, final message) left to the owner in OQ6 | yes: 0007:186-189 vs 0008 F1 | normalised-text script; read side by side |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 2 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 1ce1311
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0008:32-36, 153-160 vs 0007:128-129, 199, 208 | messaging.priceOf for 0007's L4 budget is not taken on or listed; international price depends on MQ2 |
+  | 2 | Medium | 0008:47, 146 | "at most one link" cited to E5, E7, E8, none of which limits the count; not marked author's choice |
+  | 3 | Low | 0008:258-259 | Firebase revisit trigger's grouping unclear; adds a registrar-refuses case 0007 lacks |
+  | 4 | Low | 0008:154-155, 176 | follow-up 1 (languages.sms) already in the map; f01 AC17 "no title" not marked India-only |
+  Both round-1 Highs closed: link rule matches E5 (re-read); OQ2 and 0007 OQ1 identical (893 chars); F1(c), Decision 4, S1, spec fit and triggers repeat 0007's three Firebase conditions; AC1-AC4 hold; 273 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -98,3 +108,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed in `adr/0008-email-and-sms.md` (now 265 lines, INDEX row updated): links in Indian texts follow E5 (fixed part whitelisted, parameters after `?`), so a text links to its book; on a DLT "no" sign-in codes go through Firebase as ADR 0007 decides, OQ2 quotes 0007 OQ1 word for word, and the other texts to India are owner question OQ6. Findings 3-9 left to `p4-18-adr-messages.m1-round-1-mediums`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings added to `p4-18-adr-messages.m1-round-1-mediums` (AC5).

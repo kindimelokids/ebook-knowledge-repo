@@ -35,6 +35,7 @@ created: 2026-12-24
 - [ ] AC2 — A sign-in message's priority over other mail is decided (finding 4) and is consistent with ADR 0007.
 - [ ] AC3 — ≤300 lines; adr/INDEX.md exact.
 - [ ] AC4 — From ADR 0007's round 1: `messaging` prices a text before sending (`priceOf(contact, kind)`) for 0007's daily SMS budgets L4 and L5; the ADR says where prices come from and how they stay current.
+- [ ] AC5 — Round-2 findings 2-4 of `p4-18-adr-messages` (quoted on its done card) are closed: the one-link limit is labelled the author's choice or sourced; the Firebase revisit trigger's conditions are grouped unambiguously and match ADR 0007; follow-up 1 is dropped (already in the map) and f01 AC17's 'no title' is marked India-only. Round-2 finding 1 is covered by the priceOf AC above.
 
 ## Files to load
 
