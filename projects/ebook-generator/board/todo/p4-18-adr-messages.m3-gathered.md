@@ -34,6 +34,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 - [ ] AC1 — Findings 3-6 of `p4-18-adr-messages.m2-gathered`'s round 1 are closed: what a dropped renewal notice does to the plan is stated or filed as an owner question with 0001/f09; the estimated balance states its unit per route, counts delivered-after-timeout texts, and defines the alert under 0007 OQ3 (c); messaging.events is marked the author's choice; the balance-API claim names the WhatsApp/RCS APIs and MQ6 asks about SMS.
 - [ ] AC2 — ≤300 lines; adr/INDEX.md exact.
 - [ ] AC3 — Round-2 findings of `p4-18-adr-messages.m2-gathered` (quoted on its done card): the renewal text's pool is supplied on the debit path (billing or notifications from accounts); what Sent means against delivery (suppression list, DLT scrub) and whether the debit should wait for it; a held notice's stated debit date follows the moved debit (f09 AC14).
+- [ ] AC4 — Decision 7 states that the code kind stays within one credit (70 Unicode characters with values filled in) and notices are priced at their longest wording (3 credits), as ADR 0007 counts them (from p4-17…f1.f2).
 
 ## Files to load
 
