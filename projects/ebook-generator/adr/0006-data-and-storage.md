@@ -97,18 +97,19 @@ backup data to your project" (E3). Either could bring back users and books erase
    the reconcile ends; then, if the live database still answers, it runs the record sweep itself until nothing is owed,
    waiting out any store outage. So no commit lands between the drain and the restore. After the restore it lists both
    prefixes (`blob-store.list`, in the map by `p4-01-module-map.m2-round-1-mediums`) and reconciles each closure on its
-   own, by closure id: **the latest committed state wins.** If the closure's latest record is later than the restored
-   row's `stateAt`, or the row is missing, that record sets the row in one `db.tx`. `confirmed`: back to `waiting`
-   (recreated if missing, notice facts read again from the restored `billing`), re-running the confirmation's own
-   effects as account-deletion.md lists them (flag, plan, mandates), idempotently, so a live or cancelled restored plan
-   ends cancelled; the steps then erase as usual. `cancelled`: the confirmation's effects again, then the cancel's
-   (flag off, sign-up grant), so the plan stays cancelled and the account is back in use. `done`: the confirmation's
-   own effects again, row and flag set to `erasing`, then the erase steps at once, so no backup leaves a live plan
-   behind an erased account. Otherwise the row resumes. One user's closures go oldest first by latest `stateAt`, so the
-   newest sets the flag; an older one restored live under a newer one was cancelled (a `done` erases the user, and a
-   returning person gets a new id: the author's reading of the map), so it is set cancelled. A book record runs
-   `deleteBook` again. The runbook then sweeps only blobs that no restored row references, never `closure/erasures/` or
-   `library/erasures/`, so a second restore from the same backup still finds every record.
+   own, by closure id: **the latest committed state wins.** A `done` record always replays; any other latest record
+   only if later than the restored row's `stateAt`, or the row is missing. It sets the row in one `db.tx`. `confirmed`:
+   back to `waiting` (recreated if missing, notice facts read again from the restored `billing`), re-running the
+   confirmation's own effects as account-deletion.md lists them (flag, plan, mandates), idempotently, so a live or
+   cancelled restored plan ends cancelled; the steps then erase as usual. `cancelled`: the confirmation's effects
+   again, then the cancel's (flag off, sign-up grant), so the plan stays cancelled and the account is back in use.
+   `done`: the confirmation's own effects again, row and flag set to `erasing`, then the erase steps at once without
+   the final message, so no backup leaves a live plan behind an erased account or sends that message twice. Otherwise
+   the row resumes. One user's closures go oldest first by latest `stateAt`, so the newest sets the flag; an older one
+   restored live under a newer one was cancelled (a `done` erases the user, and a returning person gets a new id: the
+   author's reading of the map), so it is set cancelled. A book record runs `deleteBook` again. The runbook then sweeps
+   only blobs that no restored row references, never `closure/erasures/` or `library/erasures/`, so a second restore
+   from the same backup still finds every record.
 4. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
 
 **Why it holds, whatever the backup time.** A record copies only a committed state and its time, and each commit owes
@@ -203,13 +204,14 @@ ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with fun
 **Follow-ups** (not yet carded; the coordinator files them)
 - Module map (next `p4-01` card): `blob-store.put` gains expiry and cache-max-age options; `account-closure` gets the
   prefix `closure/`; account-deletion.md gains the runbook's stopped writes, records expiring 8 days past the put,
-  oldest-first closure order, and book records owed through `recordDue` with their blobs kept until written; §Ports
-  names this ADR for both ports.
-- A prototype card once the two accounts exist: a query round trip from a `bom1` function through the pooler; a
-  presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; a restore
+  oldest-first closure order, a store outage delaying the start of erasure, and book records owed through `recordDue`
+  with their blobs kept until written; §Ports names this ADR for both ports.
+- A prototype card once the owner opens the two accounts: a query round trip from a `bom1` function through the pooler;
+  a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; a restore
   drill on a throwaway project, reconciling `confirmed`, `cancelled`, `done` and book records, one owed while the store
-  refuses writes, then restoring the same backup again; and the Vercel edge test on `library/` objects X
-  (max age 60 s), Y and Z (default), with 60 s URLs, in this order: (1) X fetched with its URL intact is served
+  refuses writes, then the runbook's blob sweep and the same backup restored again, passing if the second reconcile
+  finds every record and leaves each closure and book as the first did; and the Vercel edge test on `library/` objects
+  X (max age 60 s), Y and Z (default), with 60 s URLs, in this order: (1) X fetched with its URL intact is served
   (control), then stripped of `cache=0`: refused (4xx) means it is signed, the gap closed; (2) else a second stripped
   fetch within 10 s must show a cache hit (control); (3) Y served at expiry + 5 s means a hit ignores `validUntil`; (4)
   X refused from 60 s after its last cached fetch while Y is still served (max-age control); (5) 70 s after X's last
@@ -281,8 +283,7 @@ published term, `UNVERIFIED` as a measurement until the prototype or the first m
 
 ## Revisit when
 
-- `p4-06` is accepted with functions outside `bom1`, a worker or renderer off Vercel, or the web app off Vercel: check
-  each case in [Context](#context); a move of data or files supersedes this ADR.
+- `p4-06` puts functions outside `bom1` or any part off Vercel: check [Context](#context); moving data supersedes this.
 - The lawyer answers LQ1 yes, or LQ2 no: a new ADR for retention or for the backup tail.
 - The owner answers OQ1 no, or Neon opens a Mumbai region: reweigh A1. OQ1b no: reweigh A2 and A3 for files.
 - Supabase's bill exceeds 10% of a month's revenue for three months running (author's threshold): reweigh A1.
@@ -295,6 +296,5 @@ published term, `UNVERIFIED` as a measurement until the prototype or the first m
 - A day's lost orders would cost more than PITR's $100 a month (revenue above about ₹9,230 a day): adopt A6.
 - Pooler clients near Micro's 200, or the database's CPU stays high: move to Small (E6); a setting, not a new ADR.
 - The prototype measures a round trip, bytes per book or a delete behaviour unlike this ADR's: a new ADR corrects it.
-- The first full month's Supabase or Vercel Blob bill differs from [Cost](#cost-at-the-expected-scale) by more than
-  a quarter: correct the inputs in `p4-11`, and reweigh A1 to A3 if the order of the options changes.
+- A full month's Supabase or Blob bill a quarter off [Cost](#cost-at-the-expected-scale): fix `p4-11`, reweigh A1 to A3.
 - Any restore is ever run: confirm the replay erased every record; if it did not, supersede this ADR.

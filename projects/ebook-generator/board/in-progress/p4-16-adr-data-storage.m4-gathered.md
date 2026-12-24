@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-16-adr-data-storage.m3-gathered` round 1 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 2, 4, 5 of `p4-16-adr-data-storage.m3-gathered`'s round 1 are closed: a done record always replays (a restored erasing row at the same stateAt finishes erasure without step 7), matching account-deletion.md; the twice-restore drill runs the runbook sweep between the restores and states what passes; 'once the owner opens the two accounts' is restored.
-- [ ] AC2 — 0006's map follow-ups list 'a store outage delays the start of erasure'; ≤300 lines; INDEX exact; the f1 and restore-cancel checks still hold.
+- [x] AC1 — Findings 2, 4, 5 of `p4-16-adr-data-storage.m3-gathered`'s round 1 are closed: a done record always replays (a restored erasing row at the same stateAt finishes erasure without step 7), matching account-deletion.md; the twice-restore drill runs the runbook sweep between the restores and states what passes; 'once the owner opens the two accounts' is restored.
+- [x] AC2 — 0006's map follow-ups list 'a store outage delays the start of erasure'; ≤300 lines; INDEX exact; the f1 and restore-cancel checks still hold.
 
 ## Files to load
 
@@ -53,7 +53,7 @@ Gathered per speed-up (b). Source: `p4-16-adr-data-storage.m3-gathered` round 1 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (one kind: ADR card) on 2026-12-25, 4 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -68,3 +68,5 @@ Gathered per speed-up (b). Source: `p4-16-adr-data-storage.m3-gathered` round 1 
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-16-adr-data-storage.m3-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): 0006 item 3: a `done` record always replays (others only if later than the row or the row is missing), finishing erasure without the final message, so a backup between step 4's commit and step 5's put sends no second message (matches account-deletion.md). Drill: runbook blob sweep between the two restores; passes if the second reconcile finds every record and leaves each closure and book as the first did. 'once the owner opens the two accounts' restored. Map follow-up lists a store outage delaying the start of erasure. Two Revisit lines shortened to fit. 300 lines, INDEX 300; f1 greps nothing, nothing, 2; restore-cancel check 0 1 1 0 1 1.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. done always replays, without the final message; drill runs the sweep between restores with a pass rule; owner opens the two accounts; map follow-up names the store-outage delay.
