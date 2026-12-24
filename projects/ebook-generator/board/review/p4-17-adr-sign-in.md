@@ -4,7 +4,7 @@ title: "ADR: sign-in (Google, email link, phone code)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:36:12+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -102,3 +102,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 4 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-4 fixed in `adr/0007-sign-in.md` (now 299 lines; INDEX row updated): (1) verification link is an unstored JWT that re-succeeds (E27), reset is a stored one-time row; `accounts` keeps its own one-time link record (`accounts_links`); AC6-AC8 on the prototype list; (2) OQ1 rewritten: Firebase for codes only, other texts are 0008 OQ6, Firebase-DLT point UNVERIFIED; (3) Better Auth through a custom `createAdapterFactory` adapter over `db.tx`/`db.query`, tested with `testAdapter`; ADR 0006 unchanged; (4) limits L1-L5 owned by `accounts` (Turnstile, per number, per IP, rupee budgets ₹300/₹1,000 a day), needs `messaging.priceOf`; A1 re-weighed, still rejected. Findings 5-12 left for the .m1 card.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
