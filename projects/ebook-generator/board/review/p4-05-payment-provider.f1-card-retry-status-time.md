@@ -92,7 +92,14 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: the regression check does not fail when F6's old arithmetic returns | New check on the F6 row only: `grep '^| F6 |' adr/0001-payment-provider.md | grep -c '72 hours'` must print 1 and `... | grep -c 'two retries'` must print 0 | yes: the old check passes with 66e5c65's F6 restored | on 66e5c65 the new check prints 0 and 1 (fails); at HEAD 1 and 0 (passes) |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 0 Low), reviewer-architecture, 2026-12-24, pinned 8b07ba9
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | card check; adr/0001:68 | the F6 check's "72 hours" half is also met by option (b)'s "0, 36 and 72 hours"; deleting the 36-72 h status sentence, restoring "36 hours apart over 4.5 days", restoring the old gap text with new options, or "2 retries" all still pass |
+  The check fails on 66e5c65 and on its F6 row; passes at HEAD. AC1 and AC2 hold (F6 arithmetic re-done: 1.5/3/4.5 and 4/8/12 days; (b) worst one retry by 96 h). Round 2 touched only the card.
+  ```
 
 ## Handoff log
 
@@ -104,3 +111,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: the regression check
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: AC3's regression check replaced by the F6-row check in the Fixes table; the ADR is unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium added to `p4-05-payment-provider.m1-round-1-mediums` as AC5. Parent `p4-05-payment-provider` AC4 is closed by this card.
