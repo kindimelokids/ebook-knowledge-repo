@@ -4,7 +4,7 @@ title: "Module map: gathered findings (held payments, restored queue entries, re
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: [p4-01-module-map.m5-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:43:30+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m6-gathered — Module map: gathered findings (held payments, restored queue entries, replay bypasses)
@@ -129,3 +131,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 done, AC6 open (owner). Payments split into `architecture/deletion-payments.md` (93 lines). Held payments end by `billing.settleHeld` (admin, no user so not refused); done replay calls `messaging.dropQueued(contact)` before the runner starts; library replay deletes despite isClosing; `billing.mandates` entries carry the provider's ids and finish only when final (UPI `cancellation_initiated` is not); notifications calls list isErasing; stale 0001 Gaps line removed; a same-order duplicate is Razorpay's refund; step 1 no longer waits on the store, and the outage bound names jobs' retry and the 10-minute closure.steps sweep (requirement on p4-06). check_map2 clean (126 edges, 53/53 fates, 14 eraseUser); check_readonly, check_m4, check_m5 pass; check_m6 15 failures before, 0 now. module-map.md 272, account-deletion.md 268, deletion-payments.md 93, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC5; AC6 waits on the owner (OQ-D1). billing.settleHeld; messaging.dropQueued in the done replay; library replay not refused; mandate entries carry provider ids; notifications lists isErasing; UPI cancellation_initiated not final; same-order duplicates left to Razorpay; outage bound names the 10-minute closure.steps sweep (requirement on p4-06); payments split into deletion-payments.md. check_m6 15 failures before, 0 now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
