@@ -49,12 +49,23 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 **Confirmation.** `close(userId)` runs one `db.tx`, which every module called inside it joins (map: `db.tx`):
 it reads `billing.finalNoticeFacts(userId)` (an announced renewal debit, a pending plan payment, the bank's refund
 time) **as of the confirmation**, which is when f01 AC22 and AC22a judge them; inserts the `closure_requests` row
-as `waiting` with those facts; and sets `accounts.setClosing(userId, true)`. From the commit on, each module refuses
-exactly what f01 AC25 lists, through `accounts.isClosing`: `orders` an order, a preview or a per-book payment;
-`billing` a pack or the plan; `fixes` a fix; `edits` a rewrite or a check with AI. What AC25 allows stays open:
-watching running work, cancelling, and downloading any version, a `library.remake` of a missing file included
-(f08 AC22); a remake counts in step 3 and ends within 30 minutes (f08 AC23). A text edit or an image swap is on
-neither list of AC25 and is not refused here (spec silent; for Phase 5 or the owner). Then it
+as `waiting` with those facts; and sets `accounts.setClosing(userId, true)`. From the commit on **the account is
+read-only** (owner Q4, `ANSWERS-F01-F06.md`: "sign in, watch running work, download, cancel the deletion"; feature-01
+states table "read-only", Q4 row "nothing new", AC24's assumption, AC25). Every write the user starts is refused
+through `accounts.isClosing`, with the reason and a pointer to cancelling, unless it is on Q4's list:
+
+| Module | Refused while waiting (each a new write) | Stays open (Q4's list) |
+|---|---|---|
+| `accounts` | `setAppLanguage` | signing in, with what it writes: sessions, codes, links, rate counts, a reset to get in |
+| `orders` | `draft`, `preview`, `accept` (an order, a free preview, a per-book payment) | watching running orders |
+| `billing` | a pack, the plan, a per-book payment, `setBillingCountry` | none of its writes is on the list |
+| `edits` | `saveEdit` (a text edit), `swapImage` (a paid swap), `rewrite`, `check` | watching a running rewrite or check |
+| `fixes` | `request` (a fix) | watching a running fix |
+| `library` | `deleteBook` (the erasure deletes it anyway) | `download` of any version, a `library.remake` of a missing file included (f08 AC22); it counts in step 3 |
+| `account-closure` | a second `close` | `cancel` (AC27) |
+
+Not the user's writes, so not refused: running work ending by its own rules (AC24, AC26), and its notices; `notifications.markRead`, the
+mark left by watching (author's reading); the admin's actions (Q4 governs the user). Then it
 enqueues `closure.steps` keyed by the request; a sweep of that queue restarts any row whose steps are not done, so a
 lost enqueue only delays.
 

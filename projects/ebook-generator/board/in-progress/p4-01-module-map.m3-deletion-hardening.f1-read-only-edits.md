@@ -45,13 +45,32 @@ grep -n 'read-only' projects/ebook-generator/architecture/account-deletion.md  #
 
 Observed 2026-12-24 at 1c58855: account-deletion.md:56-57 allows text edits and image swaps while a deletion waits and calls the spec silent.
 
+Regression check (AC3), run as `python3 -I check.py projects/ebook-generator/architecture/account-deletion.md`; exits 1 at 1c58855, 0 after the fix:
+
+```python
+# Regression check for p4-01...f1: a waiting deletion makes the account read-only (owner Q4).
+import re,sys
+d=open(sys.argv[1]).read(); fails=[]
+if re.search(r'silent',d): fails.append('calls something spec-silent')
+for w in ['read-only','Q4']:
+    if w not in d: fails.append('missing '+w)
+m=re.search(r'\| Module \| Refused while waiting.*?\n\n',d,re.S)
+tbl=m.group(0) if m else ''
+refused=' '.join(l.split('|')[2] for l in tbl.splitlines()[2:] if l.startswith('| `'))
+for w in ['saveEdit','swapImage','rewrite','check','setAppLanguage','setBillingCountry','deleteBook','draft','preview','accept','request']:
+    if f'`{w}`' not in refused: fails.append('not refused: '+w)
+for w in ['download','cancel']:
+    if w not in tbl: fails.append('not kept open: '+w)
+print('FAIL' if fails else 'PASS', fails); sys.exit(1 if fails else 0)
+```
+
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing every new write (text edit, image swap, and anything else not on Q4's allowed list) refused while a deletion waits, citing Q4, feature-01:160, :205.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -74,7 +93,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s module-map checklist (one kind: a module map; no ADR, schema, cost model or prototype) on 2026-12-24, 1 item fixed.
 
 ## Review
 
@@ -86,3 +105,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-01-module-map.m3-deletion-hardening round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Reproduction before: `grep silent` hit account-deletion.md:57, `grep read-only` nothing; after: `silent` nothing, `read-only` at :53-54 citing Q4, the states table, the Q4 row and AC24. AC2 sweep: a table of every module's user-started writes (accounts `setAppLanguage`; orders `draft`/`preview`/`accept`; billing pack, plan, per-book payment, `setBillingCountry`; edits `saveEdit`/`swapImage`/`rewrite`/`check`; fixes `request`; library `deleteBook`; closure a second `close`) refused, against what Q4 keeps open (sign-in, watching, download with remake, cancel); `library`→`accounts` edge back for `deleteBook` only. AC3: `scratchpad/check_readonly.py` exits 1 on the 1c58855 copy (15 failures) and 0 now. check_map2.py: 124 edges, none up or sideways, no cycle, 49/49 fates. account-deletion.md 116, module-map.md 262, INDEX exact.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Refusal table per module against Q4; check_readonly embedded in the card (fails at 1c58855 with 15 failures, passes now); check_map2: 28 modules, 124 edges, none up or sideways, no cycle.
