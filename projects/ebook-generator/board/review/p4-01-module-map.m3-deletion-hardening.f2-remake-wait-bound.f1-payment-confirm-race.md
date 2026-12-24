@@ -182,3 +182,16 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High (redelivery) fixed. `billing.claim` and new `billing.refundUnclaimed` move a payment out of `unclaimed` only, by compare-and-set under its row lock, and return false once it has left; the `orders` handler accepts only if `claim` returns true; the first run that commits decides, and a redelivery does nothing whatever the flag says; the doc's "commits wholly before or after" claim is replaced. AC1 walk: (1) run 1 claims and accepts, crashes before the ack, the user then confirms deletion, run 2 sees closing but `refundUnclaimed` returns false: no refund, the order runs and step 3 waits for it (AC24); (2) run 1 refunds while closing, crashes, the user cancels, run 2 sees not closing but `claim` returns false: no order, no free book. AC2 sweep, now a row in the idempotency table: `billing` records a provider event once by payment id; `orders` on `PaymentFailed` ends a draft once; `orders`, `edits`, `fixes` on `generation.*` refund or notify only on their request's move to late or ended; `ledger` grants sign-up credits once per user; notices carry a key from the event so `messaging` sends once. Regression check replaced (exit 1 on 805558b and 7d4af63, 0 now). check_map2.py clean (124 edges, no cycle, 49/49 fates). account-deletion.md 151, module-map.md 262, INDEX exact. Pre-flight re-walked 2026-12-24, nothing more found.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: ACCEPTED LIMITATION
+
+VERDICT: FAIL (round 2) at decomposition depth 2. Further splitting was
+judged not to help, so the surviving finding was **accepted and recorded**
+rather than parked. This card is closed; the work proceeds.
+
+| Surviving finding | Recorded as |
+|---|---|
+| provider-refund-outside-tx | `risk-*-provider-refund-outside-tx` in `todo/` |
+
+See standards/review-loop.md#depth-guard. Nothing waits on this.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
