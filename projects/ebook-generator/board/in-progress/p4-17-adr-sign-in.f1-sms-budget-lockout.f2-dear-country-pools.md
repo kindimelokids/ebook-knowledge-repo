@@ -77,10 +77,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Regression check
 
-Tests behaviour: the dear/cheap rule, the parts table recomputed (parts add to each share, shares to ₹2,000, every
-count is the part divided by the text's price, rounded down, under (a) and (b)), the owner's no-attack numbers in
-OQ3, and the absence of the three statements that said refusals happen only under attack. Fails at `b0c2bff`
-(10 failures), passes after the fix. Run from the repo root with `f=projects/ebook-generator/adr/0007-sign-in.md`:
+Tests behaviour: the dear/cheap rule; the parts table recomputed (parts add to each share, shares to ₹2,000, every
+count is the part divided by the text's price, rounded down, codes at one credit and notices at three, 0008
+Decision 7, under (a) and (b)); every (a) dear notice part holding one 3-credit Pakistani notice (₹218.6), and where
+a (b) part cannot, the outright AC17/AC28 failure and the trade-off stated in §Limits and OQ3; OQ3's no-attack code
+and notice numbers matching the table; and the absence of the statements that refusals or lost final texts happen
+only under attack, or that notices cost one credit. Round 1's check failed at `b0c2bff` (10 failures); this one
+fails at `d9960f0` (23 failures) and passes after the fix. Run from the repo root with
+`f=projects/ebook-generator/adr/0007-sign-in.md`:
 
 ```sh
 ok=1; t=$(tr '\n' ' ' < "$f" | tr -s ' ')
@@ -89,38 +93,57 @@ no()  { printf '%s' "$t" | grep -qE -- "$1" && { echo "FAIL: still says: $2"; ok
 # Behaviour 1: dear traffic draws only on dear parts, so it cannot refuse a cheap-country user
 yes 'texts priced above ₹5 draw only on its dear part, the rest only on its cheap part' 'dear/cheap parts rule'
 yes 'dear-country traffic never refuses a user in India or another cheap country' 'cheap users protected'
-# Behaviour 2: the parts table exists for all five shares; parts add to the shares, shares to ₹2,000,
-# and every count is floor(part / price) at PK 72.87, SA 31.86, AE 17.11, UK 7.97, India 0.295
-awk -F'|' '
+# Behaviour 2: parts add to the shares, shares to ₹2,000; every count is floor(part / price), codes at 1 credit,
+# notices at 3 (0008 Decision 7), a credit ₹0.295, PK 247, SA 108, AE 58, UK 27 credits, India 1.
+# Behaviour 4: every (a) dear notice part holds one 3-credit Pakistani notice (₹218.6); a (b) part that cannot
+# is reported (NOPK) and must be stated as an outright failure below.
+out=$(awk -F'|' '
   function cnt(r,p){return int(r/p+1e-9)}
   /^\| (L4 codes|L6 codes|L6 notices|L7 codes|L7 notices) \|/ {
     gsub(/,/,""); n++; d=$3+0; split($5,c," · "); ch=c[1]+0; ind=c[2]+0; split($4,a," · ")
-    want["L4 codes"]=1000; want["L6 codes"]=400; want["L6 notices"]=100; want["L7 codes"]=300; want["L7 notices"]=200
-    k=$2; gsub(/^ +| +$/,"",k); if (d+ch!=want[k]) {print "FAIL: " k " parts " d "+" ch " != " want[k]; bad=1}
+    want["L4 codes"]=1000; want["L6 codes"]=175; want["L6 notices"]=325; want["L7 codes"]=175; want["L7 notices"]=325
+    k=$2; gsub(/^ +| +$/,"",k); cr=(k ~ /notices/) ? 3 : 1; u=0.295*cr
+    if (d+ch!=want[k]) {print "FAIL: " k " parts " d "+" ch " != " want[k]; bad=1}
     tot+=d+ch
-    if (a[1]+0!=cnt(d,72.87)||a[2]+0!=cnt(d,31.86)||a[3]+0!=cnt(d,17.11)||a[4]+0!=cnt(d,7.97)) {print "FAIL: " k " dear counts"; bad=1}
-    if (ind!=cnt(ch,0.295)) {print "FAIL: " k " India count"; bad=1}
-    split($6,b," · "); q=d/4
-    if (b[1]+0!=cnt(q,72.87)||b[2]+0!=cnt(q,31.86)||b[3]+0!=cnt(q,17.11)||b[4]+0!=cnt(q,7.97)) {print "FAIL: " k " (b) dear counts"; bad=1}
+    if (a[1]+0!=cnt(d,247*u)||a[2]+0!=cnt(d,108*u)||a[3]+0!=cnt(d,58*u)||a[4]+0!=cnt(d,27*u)) {print "FAIL: " k " dear counts at " cr " credit(s)"; bad=1}
+    if (ind!=cnt(ch,u)) {print "FAIL: " k " India count at " cr " credit(s)"; bad=1}
+    split($6,b," · "); split($7,e," · "); q=d/4
+    if (b[1]+0!=cnt(q,247*u)||b[2]+0!=cnt(q,108*u)||b[3]+0!=cnt(q,58*u)||b[4]+0!=cnt(q,27*u)) {print "FAIL: " k " (b) dear counts"; bad=1}
+    if (e[2]+0!=cnt(ch/4,u)) {print "FAIL: " k " (b) India count"; bad=1}
+    if (cr==3 && d<247*u) {print "FAIL: " k " (a) dear part " d " < one Pakistani notice " 247*u; bad=1}
+    if (cr==3 && q<247*u) nopk=1
+    if (k=="L6 codes") {ac=ind; bc=e[2]+0}; if (k=="L6 notices") {an=ind; bn=e[2]+0}
   }
   END { if (n!=5) {print "FAIL: parts table has " n " of 5 shares"; bad=1}
         if (tot!=2000) {print "FAIL: parts total " tot " != 2000"; bad=1}
-        exit bad }' "$f" || ok=0
-# Behaviour 3: the reviewer's two cases, as the owner is told them
-yes 'With no attack, \(a\) allows a day 4 Pakistani or 9 Saudi phone sign-ups and 1 Pakistani or 2–3 Saudi codes' 'OQ3 (a) no-attack counts'
-yes '\(b\) 1 Pakistani sign-up and no code or notice at all to an existing Pakistani or Saudi number' 'OQ3 (b) no-attack counts'
+        print "NUM " ac " " an " " bc " " bn " " nopk+0; exit bad }' "$f") || ok=0
+printf '%s\n' "$out" | grep '^FAIL'
+set -- $(printf '%s\n' "$out" | grep '^NUM'); ac=$2; an=$3; bc=$4; bn=$5; nopk=$6
+# Behaviour 3: OQ3 gives the owner the no-attack numbers, codes and notices, from the table
+yes 'With no attack, \(a\) allows a day 4 Pakistani or 9 Saudi phone sign-ups and, for unpaid and for paid users each, 1 Pakistani or 2 Saudi codes and 1 Pakistani or 2 Saudi notices' 'OQ3 (a) dear codes and notices'
+yes "each $ac codes and $an notices, ready and final texts together" 'OQ3 (a) India codes and notices = table'
+yes "each $bc codes and $bn notices" 'OQ3 (b) India codes and notices = table'
+yes '\(b\) allows 1 Pakistani sign-up and no code or notice at all to an existing Pakistani or Saudi number' 'OQ3 (b) dear counts'
 yes 'Caps keep the bill under a set amount a day, but refuse people, attack or not' 'OQ3: refusals without attack'
+# Behaviour 4, the failure stated: where a (b) notice part holds no Pakistani notice, the ADR and OQ3 say so
+if [ "$nopk" = 1 ]; then
+  yes '\*\*with no attack\*\*, notices over a part.s daily count \(table\) can drop, and \*\*under \(b\), AC17 and AC28 fail outright' 'AC17/AC28 outright failure under (b)'
+  yes 'they never get a book-ready text or the last text before deletion' 'OQ3: (b) outright failure'
+  yes '\(b2\) as \(b\) with ₹220 dear notice parts, one Pakistani notice each, ₹830 a day' 'OQ3: the trade-off'
+fi
 yes 'at most ₹2,000 a day\*\* \(L4 \+ L6 \+ L7\) for every text' 'ceiling unchanged'
 yes 'below three days of the pools, ₹6,000 under \(a\)' 'alert unchanged'
 no 'only if abusers paid for orders too' 'L7 refuses only under attack'
 no '₹300 of it for texts priced above ₹5' 'L4 dear cap without a cheap part'
 no 'under attack they stop phone sign-in' 'refusals only under attack'
+no 'under attack a final text can be lost' 'final texts lost only under attack'
+no 'two credits halve them' 'notices priced at one credit'
 [ $ok = 1 ] && echo PASS
 ```
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: the ADR card checklist, and the cost model card checklist for the parts arithmetic, recomputed by the regression check; module map, schema and prototype items n/a) on 2026-12-24, 2 items fixed (the notice shares' dear parts raised to hold at least one Pakistani text under (a); the sign-up-credit follow-up pointer restored after trimming).
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: the ADR card checklist, and the cost model card checklist for the parts arithmetic, recomputed by the regression check; module map, schema and prototype items n/a) on 2026-12-24, 2 items fixed (the notice shares' dear parts raised to hold at least one Pakistani text under (a); the sign-up-credit follow-up pointer restored after trimming). Round 2 fix re-walked against both kinds on 2026-12-24, 1 item fixed (the cost-model rule that every count shows its price: notice rows now at three credits, codes at one, stated above the table).
 
 ## Review
 
@@ -135,6 +158,12 @@ no 'under attack they stop phone sign-in' 'refusals only under attack'
   | 3 | Low | 0007:128 | "564 US numbers at ₹1.77" is stale (now 395 a day) |
   Parts table recomputed at exact prices, all match; sums and ₹6,000 hold; (b) Pakistani/Saudi statement correct; dear/cheap isolation holds by construction; AC3 check PASS at d9960f0, 10 failures at b0c2bff; 300 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: notices at 2-3 credits exceed the dear notice parts; Pakistani/Saudi AC17/AC28 never sent with no attack; India's cheap notice part too small; OQ3 silent | notices priced at 3 credits (0008 Decision 7, E15), codes at 1 (author's choice: a code fits 70 Unicode chars with values); L6/L7 rebalanced to codes ₹175 (75+100) and notices ₹325 (220+105) each, total ₹2,000, alert ₹6,000; each (a) dear notice part holds one Pakistani notice; under (b) the outright AC17/AC28 failure for PK/SA is stated, with new option (b2) keeping ₹220 dear notice parts at ₹830/day; OQ3 gives no-attack code and notice numbers per group and country; line 123 corrected | yes: walked PK/SA and India at d9960f0 | inline check recomputes every count at its price, checks each (a) dear notice part ≥ ₹218.6 and the (b) failure statement; 23 failures at d9960f0, passes now |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -145,3 +174,4 @@ no 'under attack they stop phone sign-in' 'refusals only under attack'
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Every share split into dear (>₹5) and cheap parts; totals ₹2,000, alert ₹6,000; per-part daily counts table for PK/SA/AE/UK/IN under (a)/(b); OQ3 shows no-attack refusals with numbers; behaviour check inline (10 failures at b0c2bff copy, passes now).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0007-sign-in.md` §Limits and OQ3 (300 lines; INDEX row exact). Notices priced at 3 credits (0008 Decision 7): PK ₹218.6, SA ₹95.6, AE ₹51.3, UK ₹23.9, India ₹0.885; codes at 1 (`languages` keeps a code within 70 Unicode characters, author). Parts rebalanced inside L6 and L7 (each still ₹500; total ₹2,000, alert ₹6,000): codes ₹175 (dear 75, cheap 100), notices ₹325 (dear 220, cheap 105). Walk, PK/SA: before, (a) dear notice parts ₹75/₹80 held no PK (₹218.6) or 3-credit SA (₹95.6) notice, so AC17/AC28 never reached them with no attack; after, (a) each holds 1 PK or 2 SA notices a day; (b) ₹55 holds none, now stated as an outright AC17/AC28 failure for PK, SA and any number above ₹55 a notice, with option (b2), ₹830 a day, keeping ₹220 dear notice parts. India: before, L6 cheap ₹25/₹6.25 held 28/7 three-credit notices; after ₹105/₹26.25 hold 118/29 per share (ready and final together); trade-off, India codes per share 949/711 -> 338 under (a). Line 123 corrected (no-attack drops and the (b) failure). AC2: all five parts re-swept at notice prices; US (₹5.31) and Canada notices are now dear. AC3: check above, 23 failures at d9960f0, PASS now.
