@@ -4,7 +4,7 @@ title: "Module map: the round-1 Mediums and Low"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p4-01-module-map]
 repo: knowledge-repo
@@ -87,3 +87,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 closed in `architecture/module-map.md` (277 lines, INDEX count exact): new rank-1 `messaging` (sign-in messages; `accounts` 2, `notifications`/`ledger` 3, `billing` 4); deletion-waiting flag in `accounts` (`setClosing`/`isClosing`); 4 missing edges added; image model per tier owned by `images`; closure keeps the contact in `closure_requests` until its last step, stops previews, refund notices carry their contact; quotes keyed by `userId`; rows in rank order; `library.addVersion(..., madeFrom)` owns the cross-version rules; `content-policy.disclaimer(kind, lang, at)`. Script: 28 modules, 121 edges, none up or sideways, no cycle, 45 owned items all in the deletion table, 14 `eraseUser` all called. Pre-flight walked 2026-12-24, 3 items fixed. Round-2 finding 6 (the done card's Fixes table columns) is a board record, not this file: n/a here. `book-schema.md` lines 150-153 and 167 now point at gaps this map closes.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. check_map.py: 28 modules, 121 calls, none up or sideways, no cycle, 45 owned items each with a deletion row, 14 eraseUser all called. New rank-1 module messaging (A8).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
