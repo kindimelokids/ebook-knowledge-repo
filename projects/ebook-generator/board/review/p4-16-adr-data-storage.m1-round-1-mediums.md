@@ -101,7 +101,18 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: the pending closure record survives a cancel or a rolled-back confirmation, and a restore erases a kept account | per-user folder `closure/erasures/<userId>/`, write-once records: `confirmed` written by closure.steps' first step after the confirmation commits; `cancelled` written before the cancel's commit, then `confirmed` and `cancelled` removed; cancel refused once erasure begins; `done` after the last erase step, 8-day expiry, then the folder cleared; replay: done > cancelled > confirmed-alone (recreate in waiting, recheck running work); crash points stated; the cost (a confirmation seconds before a database loss can come back) under Open risks | yes: walked backup 00:00, confirm 10:00, cancel 11:00, restore 12:00 at 241ecc4 | inline greps print 1 0 0 at 241ecc4, 0 1 1 now; f1 greps still nothing, nothing, 2 |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 0fad244
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0006:87-88, :94-98, :101-108 | a successful cancel removes both records, so a backup taken after the confirmation (10:30, inside the waiting window) restores a waiting row with no record; the sweep resumes it and erases a kept account; :101-102 and :108 overclaim |
+  | 2 | Medium | 0006:85-88 | step 1's write of confirmed can land after a cancel's removals, leaving confirmed alone forever |
+  | 3 | Medium | 0006:103-104, :225 | a failed cancel leaves cancelled beside confirmed for the whole wait and erasure; a database loss before done keeps an erased account; Open risks names only a seconds-long window |
+  | 4 | Medium | board/todo/p4-01-module-map.m4-gathered.md:48 | m4's AC15 still describes the superseded pending-record design |
+  | 5 | Low | 0006:95-97, :107-108 | precedence per closure or per user folder is not stated |
+  Inline check FAIL on 241ecc4, PASS on 0fad244; f1 greps hold; 300 lines, INDEX exact; AC1-AC6 not regressed; cancel refused once erasure begins matches AC27; done > cancelled sound; 8-day done outlasts 7-day backups.
+  ```
 
 ## Handoff log
 
