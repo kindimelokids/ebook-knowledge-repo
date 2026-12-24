@@ -47,13 +47,12 @@ other choice is the author's**, marked "(author)", the owner's only if accepted 
    one-time**: it is an unstored signed token, and opening it for an address already verified returns success (E27).
    So `accounts` keeps **its own one-time record** for every link it sends (verify, reset, email link): the token's
    hash, kind, issue time, and when it was used or voided. Each link opens an `accounts` route that refuses a used,
-   voided or expired record with that reason (AC7, AC13, AC31) before it hands the token to the library. A fresh
-   sign-in of 600 s before deletion (AC18; E8); Google is linked to the account with the same address because
-   Google confirms it (E8), and an email link reaches the account with its address (AC9). A phone-code account gets
+   voided or expired record with that reason (AC7, AC13, AC31) before handing the token on. A fresh sign-in of
+   600 s before deletion (AC18; E8); Google links to the account with its confirmed address (E8), and an email
+   link reaches the account with its address (AC9). A phone-code account gets
    a placeholder address under the reserved `.invalid` domain (author; E6, E26), so nothing is ever mailed to it.
-   Rate limits, L1–L7 among them ([Limits](#limits-on-sending-codes)), are stored in the database, not in memory,
-   because each Vercel instance has its own (E9). Sessions live in the database with no cookie cache, so a
-   deletion signs the user out everywhere at once (AC23; E10).
+   Limits ([L1–L7](#limits-on-sending-codes)) live in the database, not memory, as each Vercel instance has its
+   own (E9). Sessions live in the database, no cookie cache, so deletion signs out everywhere at once (AC23; E10).
 5. **Boundary.** Only `accounts/adapters/better-auth/` imports `better-auth`. `index.ts` keeps the map's interface
    in app types (`signIn(method, proof)`, `method` one of `google`, `emailLink`, `password`, `phoneCode`), plus
    `handle(request: Request): Promise<Response>`, which the route file `src/app/api/auth/[...all]/route.ts` calls
@@ -66,10 +65,9 @@ calls `messaging` (rank 1), and **the chosen option sends no message of its own*
 (core), `verifyEmail` and `resetPassword` (F1), emails of 1 hour, once (AC6, AC13, AC14), and `signInCode` by SMS
 to any country, 10 minutes, once (AC8) (author's names). What p4-18 must decide, and this ADR does not:
 - **Speed.** A code lives 10 minutes and a link an hour: a sign-in message must not wait behind other mail.
-- **India SMS rules fall on us.** The owner is the sender TRAI regulates: a registered principal entity, header,
-  and content template per message, fixed and variable parts (E12, E13, E14); one `signInCode` template per language
-  (author's reading of E12). Changing the Hindi code text is an edit in `languages` **and** a new DLT template. Whether
-  an individual may register is not stated (E14): [OQ1](#open-questions), 0008's OQ2; its OQ6 follows a "no".
+- **India SMS rules fall on us.** The owner is the sender TRAI regulates: a registered principal entity, header and
+  template per message (E12–E14), one `signInCode` template per language (author's reading of E12); a Hindi wording
+  change is a `languages` edit **and** a new DLT template. An individual's eligibility: [OQ1](#open-questions).
 - **Nothing kept.** A queue entry holds a link or code until sent, then is deleted; provider logs are p4-18's (AC28).
 
 ## Cost of a phone-code sign-in in India
@@ -107,36 +105,40 @@ on a capped pool. The pools and the balance can be used up by abuse, and then th
 | L3 | Per requester, **new numbers and addresses only** | 10 an hour | A sign-up behind a busy shared address, such as a carrier's |
 | L4 | **New numbers only**, all requesters | Codes to numbers with no account: ₹1,000 a day, ₹300 of it for texts priced above ₹5; known numbers are never counted or stopped | Phone sign-ups until midnight IST; Google and the email link still make an account |
 | L5 | Per **known** number, across requesters | 9 a day, three times L2, so no one requester can use it up | Its owner, only if three or more addresses flooded it |
-| L6 | Known numbers whose account has **not yet paid** | Every text to them, codes, notices and the AC28 final text: ₹500 a day together | Those users' codes until midnight IST; their notices wait |
-| L7 | Known numbers whose account **has paid** at least once | Every text to them, as L6: ₹500 a day together, about 1,690 texts to India | As L6, for paying users, only if abusers paid for orders too |
+| L6 | Known numbers whose account has **not yet paid** | Every text to them, in two separate shares: codes ₹400 a day; notices, the AC28 final text included, ₹100 a day | Codes: those users, until midnight IST. Notices: they wait (below) |
+| L7 | Known numbers whose account **has paid** at least once | As L6: codes ₹300 a day (about 1,000 to India at one credit); notices ₹200 a day | As L6, for paying users, only if abusers paid for orders too |
 
-**When a pool is spent**, `messaging` refuses a code (a late code is useless) and queues a notice until the pool
-resets at midnight IST; one unsent after 3 days is dropped and deleted (author). A phone-only account has no email
-to carry it, so under a long attack a never-paid account's AC28 final text can be lost: OQ3.
+**When a share is spent**, `messaging` refuses a code (a late code is useless) and queues a notice. **Notices draw
+only on their own notice share, so a backlog never touches codes: every code share is full again at midnight IST.**
+Each day the notice share sends AC17 notices of live accounts first, oldest first, then AC28 final texts **newest
+first**, so the next day's real deletions go before an attack's backlog; a notice unsent after 3 days is dropped
+and deleted (author). A phone-only account has no email, so under attack a final text can be lost: OQ3.
 
 **Worst case: at most ₹2,000 a day** (L4 + L6 + L7) for every text, whatever the loop and however long: ₹14,000
-a week, ₹60,000 in 30 days. Sign-up then delete at once costs one L4 code and one L6 final text. Without L6 and
-L7, each L4 rupee buys up to 9 rupees a day of L5 codes once known, so day n could cost ₹1,000 + (n − 1) ×
-₹9,000: ₹55,000 on day 7, ₹1,96,000 in the week (7 × 1,000 + 9,000 × 21), more with final texts. Example: 564 US
-numbers a day at ₹1.77 fill L4, then draw only on L6: the day stays at ₹1,500. An abuser must pay for orders to
-reach L7; `orders` calls `accounts.markPaid(userId)` on a first paid order (author). Pools need `messaging.send(…,
-pool) → sent | refused | queued` (an ADR 0008 change). A refusal says which limit and when it lifts; Google or the
-email link is offered only to a new number.
+a week, ₹60,000 in 30 days. Without L6 and L7, each L4 rupee buys up to 9 rupees a day of L5 codes once known:
+day n ≤ ₹1,000 + (n − 1) × ₹9,000, ₹55,000 on day 7, ₹1,96,000 in the week (7 × 1,000 + 9,000 × 21), more with
+final texts. **Sign-up then delete**, 564 US numbers a day at ₹1.77: L4's codes, then final texts of one to three
+credits (₹1.77 to ₹5.31) fill L6's ₹100 notice share and queue the rest, aged out in 3 days; L6's ₹400 code share
+is untouched, so no unpaid user's code is refused that day or after. An abuser must pay for orders to reach L7
+(`orders` calls `accounts.markPaid(userId)`, author). Pools need `messaging.send(…, pool) → sent | refused |
+queued` (an ADR 0008 change). A refusal says which limit and when it lifts; Google or the email link is offered
+only to a new number.
 
 **The prepaid balance.** Every text comes from one MSG91 balance (ADR 0008 Decision 3); users' texts take at most
 ₹2,000 of it a day. If it runs out, every text stops: no code, no notice. `messaging` emails the owner when it falls
 below three days of the pools, ₹6,000 under (a) (how it reads it is 0008's, `UNVERIFIED`); **the owner tops it up
 by hand** in MSG91, no automatic top-up. **Alerts:** an email each time a pool runs out, with the day's spend per
-pool and country. **The owner's action:** abuse, nothing (the cap lifts at midnight IST); real traffic, raise that
-pool for the day; repeated abuse, narrow countries (0008 OQ3) or take OQ3 (b). Limits are configuration (author).
+pool and country. **The owner's action:** abuse, nothing (code shares refill at midnight IST; a final-text backlog
+ages out within 3 days); real traffic, raise that pool for the day; repeated abuse, narrow countries (0008 OQ3) or take OQ3 (b). Limits are configuration (author).
 
-**Same shape elsewhere**, swept again 2026-12-24 over every pool and every text: L2 per number let anyone use up
-a victim's codes (now per requester); L3, L4 blocked shared addresses and known users (now new numbers only); L5
-codes and the AC28 text sat outside a cap (now every text in L4, L6, L7). A phone user's texts are codes, AC17
-notices (book ready, delayed, refunded, receipts, the C7 renewal notice, whose debit waits for it, ADR 0001) and
-AC28's: all pooled; owner alerts go by email. SES's quota is shared by every email (L1–L3 cover links; size: 0008).
-Better Auth's window (E9) lifts in seconds; f01 AC15 is the owner's rule (Q7). Not a text, same loop: with sign-up
-credits above 0, sign up, order, delete, sign up again (AC29) gives a free book per L4 code: for `p4-11` and F9.
+**Same shape elsewhere**, swept again 2026-12-24 over every pool, text and carry-over: L2 per number let anyone use
+up a victim's codes (now per requester); L3, L4 blocked shared addresses and known users (now new numbers only);
+L5 codes and the AC28 text sat outside a cap (now every text pooled); the notice queue drained into the next day's
+code pool (now notice shares only, live accounts first, finals newest first, 3 days at most). A phone user's texts
+are codes, AC17 notices (book ready, delayed, refunded, receipts, the C7 renewal notice, ADR 0001) and AC28's;
+owner alerts go by email. Texts held while the balance is empty resend within the shares. SES's quota is shared by
+every email (0008). Better Auth's window (E9) lifts in seconds; f01 AC15 is the owner's rule (Q7). Not a text: with
+sign-up credits above 0, sign up, order, delete, repeat (AC29) gives a free book per L4 code: for `p4-11` and F9.
 
 ## Alternatives rejected
 
@@ -232,16 +234,17 @@ For the owner only. Each blocks phone codes, not the core launch.
   relying on it." ADR 0008 asks this as its OQ2, and its OQ6 covers the other texts.
 - **OQ2** — "Do you want Google's consent screen to show the app's name and logo? That needs Google's brand
   verification, done by you in Google Cloud; without it sign-in still works with the basic scopes (E4)."
-- **OQ3** — asked with ADR 0008's OQ3: "Each text to a phone user costs us money, ₹0.30 in India and more abroad,
-  and anyone can ask for a code. Without daily caps an attack grows: by day 7 it could pass ₹55,000 a day, about ₹2
-  lakh in the week, until the prepaid balance runs out and every text stops for everyone. With caps on every text
-  the bill can never pass a set amount a day, but under attack they stop phone sign-in until midnight India time:
-  new phone sign-ups first, then phone users who have not paid yet, and paying users only if the attacker paid for
-  orders too. Notices then wait a day, and one unsent after 3 days is dropped: for a deleted phone account that never
-  paid, no final message. Google and email users are never affected. Choose: (a) ₹2,000 a day for every text
-  (₹60,000 in a month of non-stop attack; paying users share ₹500 a day, about 1,690 texts to India); (b) ₹500 a
-  day (₹15,000 a month; ₹125, about 420 texts, for paying users); (c) cap new numbers only, ₹1,000 a day, never stop
-  known users: the bill is open until the balance runs out; (d) other amounts." No card builds phone codes first.
+- **OQ3** — asked with ADR 0008's OQ3: "Each text to a phone user costs money, ₹0.30 in India and more abroad, and
+  anyone can ask for a code. Uncapped, an attack grows: by day 7 it could pass ₹55,000 a day, about ₹2 lakh a week,
+  until the prepaid balance runs out and every text stops for everyone. With caps on every text the bill never
+  passes a set amount a day, but under attack they stop phone sign-in until midnight India time: new phone
+  sign-ups first, then phone users who have not paid, and paying users only if the attacker paid for orders.
+  Notices never hold up codes; final texts after a deletion wait newest first and are dropped after 3 days, so in
+  and up to 3 days after an attack some never arrive. Google and email users are never affected. Choose: (a) ₹2,000
+  a day for every text (₹60,000 in a month of attack; paying users' codes share ₹300 a day, about 1,000 to India);
+  (b) ₹500, a quarter of each share (₹15,000 a month; about 250 codes for paying users); (c) cap new numbers only,
+  ₹1,000 a day, never stop known users: the bill is open until the balance runs out; (d) other amounts." No card
+  builds phone codes first.
 
 ## Evidence
 
@@ -289,12 +292,9 @@ statements); `UNVERIFIED` marks what no page read here states.
   0008's OQ6 is answered: reopen A1 for codes to India only. Or the first month of phone codes in India shows
   fewer than 90% of codes sent being entered (read from `accounts`): reopen A1 for phone codes only.
 - L4, L6 or L7 runs out from abuse twice in one month: reopen A1 for all codes, with SMS defense (E32).
-- Better Auth publishes a security advisory not fixed within 30 days, or makes no release for 6 months: reopen A4
-  and A3.
+- Better Auth leaves a security advisory unfixed 30 days, or makes no release for 6 months: reopen A4 and A3.
 - ADR 0006 picks Supabase and the prototype fails AC9, AC18, AC23 or AC31 with Better Auth: reopen A3.
 - SMS spend for sign-in passes 5% of a month's revenue: weigh email-first sign-in or another SMS route (p4-18).
 - India notifies a restriction (DPDP s. 16) covering the country where ADR 0006 keeps the database.
-- The first SMS bill shows a price per sign-in code other than E15–E17's for its route: recompute the cost table
-  and check the 5% trigger above.
-- The prototype shows a lifetime, linking or session behaviour other than E5–E10: supersede this ADR if the
-  decision no longer holds, else correct the numbers in a new one.
+- The first SMS bill shows a code price other than E15–E17's: recompute the cost table and the 5% trigger.
+- The prototype shows a lifetime, linking or session behaviour other than E5–E10, E27: a new ADR corrects this one.

@@ -78,18 +78,39 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Regression check
 
-Fails on the file at `4a07ec8`, passes after the fix. Run from the repo root with `f=projects/ebook-generator/adr/0007-sign-in.md`:
+Tests behaviour statements and the shares' sum, not only phrases. Fails on the file at `4a07ec8` and at `5fd58ab`
+(10 failures at `5fd58ab`: notices drained into the next day's code pool), passes after round-1's fix. Run from
+the repo root with `f=projects/ebook-generator/adr/0007-sign-in.md`:
 
 ```sh
-ok=1
-for pat in '^| L6 | .*Every text to them, codes, notices and the AC28 final text' \
-  '^| L7 | .*Every text to them, as L6' \
-  'When a pool is spent\*\*, `messaging` refuses a code' \
-  '(L4 + L6 + L7) for every text, whatever the loop' \
-  'below three days of the pools, ₹6,000 under (a)' \
-  'AC28 text sat outside a cap (now every text in L4, L6, L7)' \
-  '(a) ₹2,000 a day for every text'; do grep -q -- "$pat" "$f" || { echo "FAIL: missing /$pat/"; ok=0; }; done
-for bad in 'three days of the caps' 'bounded by L4 + L6 + L7, alerted'; do grep -q -- "$bad" "$f" && { echo "FAIL: old /$bad/"; ok=0; }; done
+ok=1; t=$(tr '\n' ' ' < "$f" | tr -s ' ')
+yes() { printf '%s' "$t" | grep -qE -- "$1" || { echo "FAIL: missing: $2"; ok=0; }; }
+no()  { printf '%s' "$t" | grep -qE -- "$1" && { echo "FAIL: still says: $2"; ok=0; }; }
+# Behaviour 1: every user-triggered text is pooled, AC28 final text included (f1.f1 loop)
+yes '\| L6 \| [^|]*not yet paid[^|]*\| Every text to them[^|]*AC28 final text' 'L6 covers every text, AC28 included'
+yes 'When a share is spent\*\*, `messaging` refuses a code' 'spent share refuses codes'
+# Behaviour 2: a notice backlog never spends a code share; code shares refill at midnight
+yes 'Notices draw only on their own notice share, so a backlog never touches codes' 'notices only on notice shares'
+yes 'every code share is full again at midnight IST' 'code shares refill at midnight'
+yes 'AC17 notices of live accounts first, oldest first, then AC28 final texts \*\*newest first' 'queue order'
+yes 'dropped and deleted' 'backlog bounded (dropped after 3 days)'
+# Behaviour 3: the reviewer's case ends with no code refused after the attack day
+yes 'no unpaid user.s code is refused that day or after' 'sign-up-delete case: no code lockout'
+# Behaviour 4: shares add up to the stated ceiling (L4 1,000 + L6 400+100 + L7 300+200 = 2,000)
+l4=$(printf '%s' "$t" | grep -oE '\| L4 \|[^|]*\|[^|]*₹1,000 a day' | wc -l | tr -d " ")
+l6=$(printf '%s' "$t" | grep -oE '\| L6 \|[^|]*\|[^|]*codes ₹400 a day; notices[^|]*₹100 a day' | wc -l | tr -d " ")
+l7=$(printf '%s' "$t" | grep -oE '\| L7 \|[^|]*\|[^|]*codes ₹300 a day[^|]*notices ₹200 a day' | wc -l | tr -d " ")
+[ "$l4$l6$l7" = 111 ] || { echo "FAIL: L4/L6/L7 shares do not add to ₹2,000"; ok=0; }
+yes 'at most ₹2,000 a day\*\* \(L4 \+ L6 \+ L7\) for every text, whatever the loop' 'ceiling for every text'
+yes 'below three days of the pools, ₹6,000 under \(a\)' 'alert sized on the pools'
+# Behaviour 5: the owner is told the truth about midnight and the backlog
+yes 'code shares refill at midnight IST; a final-text backlog ages out within 3 days' 'owner action'
+yes 'Notices never hold up codes; final texts after a deletion wait newest first and are dropped after 3 days' 'OQ3 backlog'
+yes '\(a\) ₹2,000 a day for every text' 'OQ3 (a)'
+no 'queues a notice until the pool resets' 'backlog drains into the next day'
+no 'abuse, nothing \(the cap lifts at midnight IST\)' 'cap lifts at midnight'
+no 'three days of the caps' 'old alert sizing'
+no 'bounded by L4 \+ L6 \+ L7, alerted' 'old sweep line'
 [ $ok = 1 ] && echo PASS
 ```
 
@@ -112,6 +133,12 @@ for bad in 'three days of the caps' 'bounded by L4 + L6 + L7, alerted'; do grep 
   | 5 | Low | 0007:161 | Spec fit AC8 still says L1-L5 |
   The finding itself is fixed (loop costs one L4 code + one L6 text); other loops tried stay within ₹2,000 per IST day; arithmetic recomputed; AC3 check fails on 4a07ec8 and passes here; 300 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: the notice backlog spends the next days' pool at midnight, locking unpaid users' codes 3+ days after an attack | L6 and L7 split into a code share and a notice share (L6 ₹400 + ₹100; L7 ₹300 + ₹200; total still ₹2,000, alert ₹6,000); notices draw only on notice shares, so code shares refill at midnight IST; daily queue order: live accounts' AC17 notices oldest first, then AC28 final texts newest first; unsent after 3 days dropped and deleted; :110, :130 and OQ3 corrected, OQ3 states final texts may not arrive during and up to 3 days after an attack | yes: walked 564 sign-up-deletes on day 1 at 5fd58ab (L6 spent at 00:00 on days 2-4) | inline check tests behaviour (shares, queue order, drop, reviewer's case, rows summing to ₹2,000, absent old statements); 10 failures at 5fd58ab copy, passes now |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -122,3 +149,4 @@ for bad in 'three days of the caps' 'bounded by L4 + L6 + L7, alerted'; do grep 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. messaging owns money pools L4/L6/L7; every text (codes, AC17, AC28) draws on one; spent pool refuses codes, queues notices to midnight IST (drop after 3 days); ceiling at most ₹2,000/day for every text; alert ₹6,000; check inline (FAIL at 4a07ec8 copy, PASS now).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0007-sign-in.md` (300 lines; INDEX row exact). L6 and L7 each split into a code share and a notice share (L6 ₹400 + ₹100, L7 ₹300 + ₹200; total still ₹2,000); notices draw only on notice shares, so a backlog never touches codes and code shares refill at midnight IST; each day AC17 notices of live accounts go first, oldest first, then AC28 final texts newest first; unsent after 3 days, dropped. Walk, 564 US sign-up-deletes on day 1: before, the final-text backlog spent L6 at 00:00 on days 2-4 and unpaid users' codes were refused; after, the finals fill L6's ₹100 notice share and queue the rest (aged out by day 4), L6's ₹400 code share is untouched on every day, and real day-2 finals and AC17 notices go before the backlog. :110 (L6 row), :130 (owner action) and OQ3 corrected; sweep now covers carry-over (queue, balance-empty resend). Regression check rewritten to test behaviour and the shares' sum: fails at 5fd58ab (10 failures), passes now. Findings 2-5 left on m1.
