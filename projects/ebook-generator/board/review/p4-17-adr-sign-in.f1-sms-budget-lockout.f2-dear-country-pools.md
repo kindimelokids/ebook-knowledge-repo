@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools
 title: Fix surviving finding — dear-country-pools
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:14:57+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -175,3 +175,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0007-sign-in.md` §Limits and OQ3 (300 lines; INDEX row exact). Notices priced at 3 credits (0008 Decision 7): PK ₹218.6, SA ₹95.6, AE ₹51.3, UK ₹23.9, India ₹0.885; codes at 1 (`languages` keeps a code within 70 Unicode characters, author). Parts rebalanced inside L6 and L7 (each still ₹500; total ₹2,000, alert ₹6,000): codes ₹175 (dear 75, cheap 100), notices ₹325 (dear 220, cheap 105). Walk, PK/SA: before, (a) dear notice parts ₹75/₹80 held no PK (₹218.6) or 3-credit SA (₹95.6) notice, so AC17/AC28 never reached them with no attack; after, (a) each holds 1 PK or 2 SA notices a day; (b) ₹55 holds none, now stated as an outright AC17/AC28 failure for PK, SA and any number above ₹55 a notice, with option (b2), ₹830 a day, keeping ₹220 dear notice parts. India: before, L6 cheap ₹25/₹6.25 held 28/7 three-credit notices; after ₹105/₹26.25 hold 118/29 per share (ready and final together); trade-off, India codes per share 949/711 -> 338 under (a). Line 123 corrected (no-attack drops and the (b) failure). AC2: all five parts re-swept at notice prices; US (₹5.31) and Canada notices are now dear. AC3: check above, 23 failures at d9960f0, PASS now.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
