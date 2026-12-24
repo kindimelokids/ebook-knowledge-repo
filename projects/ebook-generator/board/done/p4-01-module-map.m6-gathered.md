@@ -4,7 +4,7 @@ title: "Module map: gathered findings (held payments, restored queue entries, re
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: [p4-01-module-map.m5-gathered]
 repo: knowledge-repo
@@ -196,3 +196,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; finding 1 split to `p4-01-module-map.m6-gathered.f1-restore-outcome-states`; findings 2-4 and AC6 (owner) to `p4-01-module-map.m7-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 1 fix card(s)
