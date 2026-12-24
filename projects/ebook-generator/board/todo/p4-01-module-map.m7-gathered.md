@@ -33,6 +33,8 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m6-gathered` round 1 (quote
 
 - [ ] AC1 — Findings 4 and 6 of `p4-01-module-map.m6-gathered`'s round 1 are closed: jobs' interface (or messaging's own index) supports dropping a contact's queued entries without reading the runner's storage, as a requirement on p4-06 if jobs changes; a mandate cancel entry states its retry limit and what happens when it is reached (the owner alerted with the provider ids kept), so f09 AC28's cancel is never silently lost.
 - [ ] AC2 — check_map2 clean; every file ≤300 lines; INDEX exact.
+- [ ] AC3 — Round-2 findings 2-4 of `p4-01-module-map.m6-gathered` (quoted on its done card): the refund-read call is either verified against Razorpay's docs or listed in Gaps with a card, and the refund retry names its queue or defers to risk-001; the done record's payment outcomes and the replay's restoreOutcomes and dropQueued are listed in Gaps as additions to ADR 0006; the INDEX row for deletion-payments.md no longer says held payments.
+- [ ] AC4 — Moved from `p4-01-module-map.m6-gathered` AC6 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Files to load
 

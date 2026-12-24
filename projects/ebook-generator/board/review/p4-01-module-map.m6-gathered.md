@@ -34,12 +34,12 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m5-gathered` round 1 findin
 
 ## Acceptance criteria
 
-- [x] AC1 — Findings 3-7 of `p4-01-module-map.m5-gathered`'s round 1 are closed: a held payment has a settle path that records the outcome in billing (delivered or refunded, never neither); restored messaging.send entries for an erased contact are dropped before the runner starts; library's replay deletes a book despite isClosing; a done replay's mandate cancels run before billing.eraseUser or keep what they need; notifications' allowed calls list isErasing.
+- [ ] AC1 (broken by round-2 finding 1, fixed on `p4-01-module-map.m6-gathered.f1-restore-outcome-states`) — Findings 3-7 of `p4-01-module-map.m5-gathered`'s round 1 are closed: a held payment has a settle path that records the outcome in billing (delivered or refunded, never neither); restored messaging.send entries for an erased contact are dropped before the runner starts; library's replay deletes a book despite isClosing; a done replay's mandate cancels run before billing.eraseUser or keep what they need; notifications' allowed calls list isErasing.
 - [x] AC2 — ADR 0001 follow-ups: module-map Gaps line about payments vs billing is stale (0001 now says billing); billing.mandates must not treat a UPI token in cancellation_initiated as cancelled ("not a final state", 0001 E33).
 - [x] AC3 — check_map2.py clean; both files ≤300 lines; INDEX exact.
 - [x] AC4 — From `p4-05-payment-provider.m1-round-1-mediums` round-1 finding 3: handleProviderEvent leaves a second payment on the same Razorpay order to Razorpay's own refund (never captured; refunds FAQ, E18) and refunds only one on another order, as ADR 0001's AC22 row says after `p4-05-payment-provider.m2-gathered`.
 - [x] AC5 — Round-2 finding of `p4-01-module-map.m5-gathered` (quoted on its done card): the store-outage bound names what restarts step 6 (and step 1's put) after the store answers, with a cadence, or requires one of p4-06.
-- [ ] (owner) AC6 (open: no owner answer in HANDOFF §Decisions yet; OQ-D1's refund stays the author's provisional choice) — Moved from `p4-01-module-map.m5-gathered` AC8 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-01-module-map.m7-gathered`, waits on the owner) AC6 (open: no owner answer in HANDOFF §Decisions yet; OQ-D1's refund stays the author's provisional choice) — Moved from `p4-01-module-map.m5-gathered` AC8 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Regression check
 
@@ -195,3 +195,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; finding 1 split to `p4-01-module-map.m6-gathered.f1-restore-outcome-states`; findings 2-4 and AC6 (owner) to `p4-01-module-map.m7-gathered`.
