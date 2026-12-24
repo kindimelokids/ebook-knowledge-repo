@@ -4,7 +4,7 @@ title: "Storage ADR: gathered findings (restore sweep, cancelled replay, stream 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-16-adr-data-storage.m2-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:32:34+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-16-adr-data-storage.m3-gathered — Storage ADR: gathered findings (restore sweep, cancelled replay, stream floor)
@@ -72,3 +74,4 @@ Gathered per speed-up (b). Source: `p4-16-adr-data-storage.m2-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): 0006 restore rule item 3: a `cancelled` replay re-runs the confirmation's effects, then the cancel's (flag off, sign-up grant), matching account-deletion.md; the blob sweep never touches `closure/erasures/` or `library/erasures/`, so a second restore from the same backup still finds every record (restore drill now restores the same backup twice). OQ3 floor $10.00 (all hits: Blob Data Transfer $0.067 + Fast Data $0.20 + Fast Origin $0.25 = $0.517/GB x 50 GB = $25.85 vs $15.85), quote added to E9 from vercel.com/docs/vercel-blob §Blob Data Transfer, read 2026-12-25; item 2 says an outage delays records and the start of erasure, never a cancel; edge test renumbered 1-7 in dependency order (max-age control now 4, before the shared-copy 5 and refill 6; Decision 3 points at step 6). No sentence conflicts with the map's replay running steps 6 and 8 itself or `billing.holdUnclaimed`. 300 lines, INDEX 300; f1 greps nothing, nothing, 2; restore-cancel check 0 1 1 0 1 1.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Cancelled replay re-runs the confirmation's effects then the cancel's; the runbook sweep never deletes closure/erasures/ or library/erasures/ (drill restores twice); OQ3 floor 0.00 with the Blob Data Transfer quote (E9); outage delays the start of erasure; edge-test steps in dependency order.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
