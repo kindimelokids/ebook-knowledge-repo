@@ -161,7 +161,16 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: a redelivered PaymentConfirmed can deliver and refund, or claim a refunded payment | billing.claim and new billing.refundUnclaimed each move a payment out of `unclaimed` only, by compare-and-set under its row lock, returning false otherwise; orders' handler accepts only if claim returns true, else refundUnclaimed; the first committed run decides; handleProviderEvent ignores an event already recorded; idempotency table gains "an event is delivered twice" for every handler (billing, orders PaymentFailed, generation.* in orders/edits/fixes, ledger, notices keyed) | yes: walked both redelivery cases at 805558b | check_redeliver inline reads billing, orders, ledger, notifications, account-closure rows; 8 failures at 805558b, 13 at 7d4af63, passes now; check_map2 clean |
 
-- Round 2: pending — fresh
+- Round 2: FAIL (0 Critical, 1 High, 2 Medium), reviewer-architecture, 2026-12-24, pinned c942e1d
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:103-106, :112-122; module-map.md:46 | "first committed run decides" holds for database state only: the provider refund call cannot join the db.tx; order against the commit and retry unstated; billing owns no refund queue (0001 F5: a refund can fail); a refund made then rolled back, then cancel and redelivery, delivers and refunds; a refund after commit that fails ends neither |
+  | 2 | Medium | account-deletion.md:113-115; module-map.md:86 | a second payment for an already-accepted order is claimed and never refunded (f09 Q12, AC22) |
+  | 3 | Medium | account-deletion.md:135; module-map.md:46 | "records a provider event once, by its payment id" would drop payment.captured after payment.authorized |
+  Redelivery walks fail at 805558b, pass here; three deliveries, crash between claim and accept, racing workers, after-erasure redelivery, duplicated provider event hold for database state; original timeline holds; AC3 check 8/13 failures on the old pins, passes here; structure clean; 151 and 262 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
