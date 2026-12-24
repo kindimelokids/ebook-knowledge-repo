@@ -16,8 +16,8 @@ supersedes:
 3. [Open questions](#open-questions) — for the owner, MSG91 and a DLT registrar, ready to send
 4. [Alternatives rejected](#alternatives-rejected) — each with what would change our mind
 5. [Consequences](#consequences) — costs, constraints on later cards, follow-ups, open risks
-6. [Spec fit](#spec-fit) — the message criteria of F1, F3, F9 and F12
-7. [Context](#context) — the forces, the rules for texts in India, the assumption about sign-in
+6. [Spec fit](#spec-fit) — the message criteria of F1, F3 and F7 to F12
+7. [Context](#context) — the forces, the rules for texts in India, sign-in as ADR 0007 settles it
 8. [Evidence](#evidence) — every price and rule, with its source and the date it was read
 9. [Revisit when](#revisit-when) — the triggers that reopen this
 
@@ -37,27 +37,44 @@ reviewer may most want to question are marked "(author's choice)". `E<n>` points
 2. **Email: Amazon SES**, API v2, region Asia Pacific (Mumbai), `ap-south-1` (E19), from a domain the owner owns
    (OQ1). On that domain: Easy DKIM with a 2048-bit key (E20), a custom MAIL FROM subdomain so SPF aligns, and a
    DMARC record at `p=none` from the first send (E22). Production access is requested as "Transactional" once the
-   domain is verified, at least 4 days before launch, since AWS answers within 96 hours (E18). Each email has an
+   domain is verified, at least 14 days before launch: AWS answers within 96 hours, longer if it asks for more
+   information (E18), and A1 takes over if access is not granted 7 days before launch. Each email has an
    HTML and a plain-text part, charset UTF-8 (E21), `lang` and `dir` set from `languages.dir(lang)` (E25); no web
    font, no attachment (a link instead), no open or click tracking (author's choice).
 3. **Text messages: MSG91**, one prepaid account, for every number in every country (E12–E14).
    - **India** (+91), if the owner registers (OQ2): the owner registers on one operator's DLT platform as Principal
      Entity, one 6-letter header, and one content template per message kind and language, of type **Service
      Implicit** (E3), then binds MSG91 as the telemarketer (E11). Templates carry `#numeric#` variables and at most
-     one link, a `#url#` variable (E7, E8) whose fixed part (domain and path) is whitelisted and whose parameters
-     come after the `?` (E5): a text about one book links to that book in My Library, as f03 AC8 asks. No book title
+     one link (author's choice: no source read limits the count), a `#url#` variable (E7, E8) whose fixed part
+     (domain and path) is whitelisted and whose parameters come after the `?` (E5): a text about one book links to
+     that book in My Library, as f03 AC8 asks. No book title
      or other free text goes in a text ([F3](#findings-for-the-owner)). If the owner does not register, see
      [F1](#findings-for-the-owner).
    - **Elsewhere:** MSG91's international route, priced per country (E13, [F2](#findings-for-the-owner)).
-4. **Sign-in messages** (codes, email links, resets) go through the same port: the module map has `accounts` send them
-   through `messaging` (its A8), and ADR 0007 has the app send every code and link itself. If the owner answers
-   OQ2 no, sign-in codes to numbers in India can go through Firebase instead, once ADR 0007's own conditions hold
-   (its OQ1 and Revisit when); the other texts to India wait on OQ6 (assumption S1, [Context](#context)).
+4. **Sign-in messages** (codes, email links, verification and reset links) go through the same port: `accounts` sends
+   them through `messaging` (module map A8; ADR 0007 Decision 3). **They never wait behind other mail**, as ADR 0007
+   asks (the method is the author's choice): `send` tries a sign-in kind at once, inside the request that asked for
+   it; if the provider refuses or times out, it goes to its own queue, `messaging.signin`, which holds sign-in kinds
+   only, and is deleted when sent or when its code or link expires (10 minutes or 1 hour, f01 AC8, AC13). ADR 0007's
+   "queue entry holds a live link or code until sent" then means an entry of `messaging.signin`. Every other kind
+   goes to `messaging.send`. If the owner answers OQ2 no, codes to Indian numbers can go through Firebase instead,
+   once ADR 0007's own conditions hold (its OQ1 and Revisit when); the other texts to India wait on OQ6.
 5. **Order of work** (core first, owner 2026-12-23): the core launch needs the SES adapter only. The MSG91 adapter and
    the DLT registration come with F1's phone sign-in. DLT takes days, not hours (E2, E11), so the owner starts it
    when phone sign-in is planned, not when it is built.
 6. **Failure.** A send the provider refuses or times out is retried from the queue `messaging.send` (module map); there
    is no second provider for either channel (author's choice; [Revisit when](#revisit-when)).
+7. **Pricing before sending.** `messaging` also exposes `priceOf(contact, kind) → {minor, currency: 'INR'} | 'unknown'`,
+   so a caller such as ADR 0007's daily SMS budgets can price a text before sending it; `messaging` knows nothing of
+   any budget. For a number: credits per text for its country code (E13) × the credits the kind's longest wording
+   in any of the nine languages takes (E15; an upper bound, author's choice) × rupees per credit of the pack in use
+   (E12) × 1.18 for GST (E12). For an address: SES's price per email (E17). The prices come from a table in
+   `messaging`'s config, one row per country code, each with its source URL and the date it was read, and the
+   rupees a credit cost in the owner's last pack. Until MSG91 answers MQ2, every row outside India uses the India
+   price per credit, our reading (`UNVERIFIED`). A country with no row returns `'unknown'`, which a caller treats as
+   it would its dearest price (author's choice). The table stays current by data changes, not ADRs: the owner
+   updates it after buying a pack at a new price, when MSG91 changes its credit table (E13: "subject to change"),
+   and when an invoice differs from it ([Revisit when](#revisit-when)).
 
 ## Findings for the owner
 
@@ -65,7 +82,7 @@ Gaps between what the spec asks and what the rules or prices allow. Each needs t
 
 | # | Gap | Criteria hit | Options for the owner | Blocks |
 |---|---|---|---|---|
-| F1 | **DLT asks for business papers.** Vi lists "Individual" and "Sole Proprietor" as Principal Entity types, but asks for a "valid business PAN", "business proofs", the authorised person's ID and a letter of authorisation (E1). Whether an unregistered individual with a personal PAN and no business proof is accepted is not stated anywhere read (`UNVERIFIED`, DQ1). A vendor says a proprietor uses their own PAN and names Udyam, Shop & Establishment or a trade licence as business proof, and that Jio wants a GST number or another KYC paper (E10). Udyam is free, online and by self-declaration, but asks for PAN and GSTIN (E26). The owner's answer is OQ2, which is ADR 0007's OQ1 word for word | f01 AC8, AC17, AC28 for numbers in India | (a) apply as an Individual first and ask the registrar (DQ1); (b) get a Udyam certificate first: free, and it is also one of the two papers ADR 0001's sole-proprietorship route needs (ADR 0001 OQ1); whether it needs GST is ADR 0001's AQ1; (c) do not register: then sign-in codes to Indian numbers can go through Firebase instead (ADR 0007's OQ1), which ADR 0007 reopens only once Google confirms in writing that its sending needs no DLT registration of ours and OQ6 is answered (its Revisit when). Firebase sends sign-in codes only, so the other texts a phone-only user in India must get (book ready, delayed, refunded, and the final message after deleting the account; f01 AC17, AC28) would have no sender: OQ6 asks the owner, and this ADR does not answer it | Phone sign-in and texts in India only; the core launch has neither |
+| F1 | **DLT asks for business papers.** Vi lists "Individual" and "Sole Proprietor" as Principal Entity types, but its registration steps ask for a "valid business PAN", the authorised person's mobile and email, and "business proofs" (E1); MSG91 mentions an authorisation letter "on company letterhead" and a "GST certificate" in one case (E11). Whether an unregistered individual with a personal PAN and no business proof is accepted is not stated anywhere read (`UNVERIFIED`, DQ1). A vendor says a proprietor uses their own PAN and names Udyam, Shop & Establishment or a trade licence as business proof, and that Jio wants a GST number or another KYC paper (E10). Udyam is free, online and by self-declaration, and asks for PAN, and for GSTIN "As per applicablity of CGST Act 2017" (E26), so a seller not liable to GST may not need one (`UNVERIFIED`; ADR 0001's AQ1). The owner's answer is OQ2, which is ADR 0007's OQ1 word for word | f01 AC8, AC17, AC28 for numbers in India | (a) apply as an Individual first and ask the registrar (DQ1); (b) get a Udyam certificate first: free, and it is also one of the two papers ADR 0001's sole-proprietorship route needs (ADR 0001 OQ1); whether it needs GST is ADR 0001's AQ1; (c) do not register: then sign-in codes to Indian numbers can go through Firebase instead (ADR 0007's OQ1), which ADR 0007 reopens only once Google confirms in writing that its sending needs no DLT registration of ours and OQ6 is answered (its Revisit when). Firebase sends sign-in codes only, so the other texts a phone-only user in India must get (book ready, delayed, refunded, and the final message after deleting the account; f01 AC17, AC28) would have no sender: OQ6 asks the owner, and this ADR does not answer it | Phone sign-in and texts in India only; the core launch has neither |
 | F2 | **A text abroad can cost more than the book.** MSG91 charges per destination in credits: India 1, US 6, UK 27, UAE 58, Saudi Arabia 108, Nepal 200, Bangladesh 205, Pakistan 247 (E13). If a credit is worth an Indian text (₹0.25, E12; our reading, `UNVERIFIED`, MQ2), one text to Pakistan costs about ₹61.75 + 18% GST = ₹72.9, and a sign-in code costs the same. f01 Q8 allows phone codes from any country | f01 AC8, AC17 (phone accounts outside India) | (a) accept the cost; (b) allow phone sign-in only from a list of countries the admin keeps: a spec change to f01 AC8; (c) cap texts per account per day, with in-app notices beyond the cap: a spec change to AC17 | Phone sign-in abroad only; `p4-17` meets the same cost for codes |
 | F3 | **A text in India cannot name the book.** Since TRAI's direction of 18 November 2025, every template variable must be tagged by type, and generic variables are refused (E7, E8). `#url#` and `#numeric#` are confirmed (E7, E8); a tag for free text in any script, such as a book title, is not (`UNVERIFIED`, MQ3) | f03 AC8 ("naming the book") and f12 AC6, AC7 for phone-only accounts | (a) a text gives the order number (`#numeric#`) and the link to the book (Decision 3), and the in-app notice names the book (recommended by the author); (b) wait for MQ3, and name the book if a tag allows it | Phone-only accounts only |
 
@@ -109,13 +126,14 @@ account-level suppression list, and can I remove an address from both when its a
 **A DLT registrar** (Vi, Jio or the one the owner picks).
 - DQ1 — "Can an individual with a personal PAN and no Udyam, GST or Shop & Establishment certificate register as a
   Principal Entity? Which papers count as business proof for an individual?"
-- DQ2 — "After the first year, what does renewing a Principal Entity registration cost (E2)?"
+- DQ2 — "After the first year, what does renewing a Principal Entity registration cost (E2)? Is one registration on
+  one operator's platform enough to text every operator's users, or is the fee paid per operator (E9, E11)?"
 
 ## Alternatives rejected
 
 | # | Alternative | Why rejected | What would change our mind |
 |---|---|---|---|
-| A1 | Resend for email | Free up to 3,000 a month but capped at 100 a day (E23): a busy day's receipts and ready notices would fail, and f03 AC8 wants them within a minute. Pro is $20 a month for 50,000, about ₹1,846 (E23, E27), against SES's $0.10 per 1,000 (E17). Its gain is real: no sandbox review, a simpler setup | SES refuses production access (E18), or its setup holds up the core launch by more than a week |
+| A1 | Resend for email | Free up to 3,000 a month but capped at 100 a day (E23): a busy day's receipts and ready notices would fail, and f03 AC8 wants them within a minute. Pro is $20 a month for 50,000, about ₹1,846 (E23, E27), against SES's $0.10 per 1,000 (E17). Its gain is real: no sandbox review, a simpler setup | SES refuses production access, or has not granted it 7 days before launch (E18) |
 | A2 | Postmark for email | $15 a month (about ₹1,385) for 10,000, and the free plan stops at 100 a month (E24): a fixed cost before the first sale, for deliverability the same DKIM, SPF and DMARC give SES (E22) | Gmail or Outlook put SES mail in spam with authentication passing, for longer than a week |
 | A3 | Twilio for texts | $0.0832 a segment to India (E16): ₹7.68 at E27. A Hindi notice of up to 134 characters is 2 segments (E15), ₹15.36, against ₹0.59 at MSG91 (E12, E15): 26 times as much, near the ₹20 book. It still needs the same DLT registration for its domestic route (E8) | MSG91 answers MQ1 no and AWS (A4) has no usable India price |
 | A4 | AWS End User Messaging for texts, so one vendor sends both channels | Its per-country prices sit in a CSV this card did not read, and it asks India's rules for its local price (E28): no rupee figure to weigh (`UNVERIFIED`). One AWS account for both is a real gain | Its India and international prices, read, are no higher than MSG91's; or MSG91 answers MQ1 no |
@@ -131,7 +149,8 @@ account-level suppression list, and can I remove an address from both when its a
   credit carries 160 Latin or 70 Unicode characters; 134 Unicode characters take 2 (E15). So an English text costs
   ₹0.295, a Hindi one of 71 to 134 characters ₹0.59; a phone-only book's receipt and ready notice ₹0.59 to ₹1.18.
 - Texts abroad: see F2. Messaging is outside N1's ₹10 (AI, images, rendering) but comes out of the ₹20 price.
-- DLT: ₹5,000, non-refundable, valid one year (E2); ₹5,900 with GST (E9). E9 calls it one-time; E2 and E10 say a year.
+- DLT: ₹5,000, non-refundable, valid one year (E2); ₹5,900 with GST (E9). E9 calls it one-time; E2 and E10 say a
+  year. E9 says later platforms are free; E11 reads as ₹5,000 + GST per operator. DQ2 asks which.
 
 **Constraints this imposes**
 - No module but `messaging`'s two adapters imports an AWS or MSG91 library or sees their types (Decision 1).
@@ -143,21 +162,20 @@ account-level suppression list, and can I remove an address from both when its a
 - About 13 text kinds (f12 AC6's list, the renewal notice of f09 AC14, plan paused, a sign-in code) in 9 languages
   is about 117 templates for the owner to register (`UNVERIFIED` count; the feature cards fix the kinds).
 - Texts in India carry numbers only as `#numeric#` variables, with dots, dashes and currency signs in the fixed text
-  (a date as three numbers, a dollar amount as two), and at most one link: its domain and path fixed and
-  whitelisted, anything that varies, such as the book's id, after the `?` (E5, E7, E8). So the app's routes give
-  each book a library address of that shape.
+  (a date as three numbers, a dollar amount as two), and at most one link (author's choice): its domain and path
+  fixed and whitelisted, anything that varies, such as the book's id, after the `?` (E5, E7, E8). So the app's
+  routes give each book a library address of that shape.
 - Emails use the reader's own fonts: Gmail ignores web fonts (E25). Urdu may show in a Naskh face, not Nastaliq
   (`UNVERIFIED`); Gmail on the web sets a whole email right to left if it holds any right-to-left text (E25).
 - An email never attaches a book or a receipt file; it links to the app (author's choice; SES advises links, E18).
 
 **Follow-ups** (not yet carded; the coordinator files them)
-- Module map: a `languages` function giving an SMS kind's text with its DLT template id; `messaging`'s config holds
-  the entity id and header; the boundary-test row for SMS wording.
+- Module map: the queue `messaging.signin` with its Account deletion row (Decision 4), and `priceOf` (Decision 7,
+  also ADR 0007's follow-up).
 - `p4-11` cost model: messaging per book, per channel and country, from the rows above.
 - A test card once the owner has the domain and accounts: verify the domain in SES; send each core email in English
   and Hindi (then all nine) to Gmail on Android, iOS and the web and to Outlook; time each against f03 AC8's minute;
   the native readers check them (f12 AC27). Later, one text per language through MSG91 on the DLT route.
-- `p4-17`: confirm assumption S1 or record the change in ADR 0007.
 
 **Open risks** (no prototype: this card may open no account)
 - SES grants production access to an individual's new site (E18).
@@ -171,14 +189,17 @@ account-level suppression list, and can I remove an address from both when its a
 
 | Criteria | What messaging must do | How |
 |---|---|---|
-| f01 AC6, AC13, AC14 | Email a verification, sign-in or reset link in the user's language | SES, through `accounts` (Decision 4, S1) |
+| f01 AC6, AC13, AC14 | Email a verification, sign-in or reset link in the user's language, without delay | SES, through `accounts`, sent at once (Decision 4) |
 | f01 AC8, AC13 | Text a one-time code to any country | MSG91; India by DLT template, or Firebase on ADR 0007's conditions if OQ2 is no (F1); abroad at F2's price |
-| f01 AC17 | The same notices by text for a phone-only account | MSG91, one template per kind and language; a link to the book, no title (F3); India only if the owner registers (F1) |
+| f01 AC17 | The same notices by text for a phone-only account | MSG91; a link to the book. In India only if the owner registers (F1), one template per kind and language, and no title (F3) |
 | f01 AC28 | A final email or text, then keep no address or number | `messaging` keeps nothing after sending (module map); SES and MSG91 keep their own send logs: how long is `UNVERIFIED` |
 | f03 AC8, AC12, AC14, AC15; Q8 | A notice within 1 minute of its event | Queue `messaging.send`; provider time unmeasured (open risk, MQ4) |
 | f09 AC6, AC14, AC20–AC23 | Receipts and the 24-hour renewal notice, by email or text | Email by SES; text by MSG91 with numbers as `#numeric#` |
+| f07 AC37; f10 AC14, AC19, AC20, AC22; f11 AC20, AC22–AC26 | A paid AI action ended, a fix done, late or refunded, an admin's grant, return, refund or fix: "told" by email and in-app | SES, handed over by `notifications`; each a kind in `languages` |
+| Every emailed kind above, for a phone-only account (f01 AC17) | A text instead | MSG91, a kind each; India as in the f01 AC17 row |
+| f08 AC22 | A remade file: in-app notice only, no email | Not sent through `messaging` |
 | f12 AC4, AC6 | Every email in the app language at sending | `languages.t(key, lang, params)` at send time |
-| f12 AC7 | A book title in its own script inside an email | UTF-8 body and subject (E21); not in a text (F3) |
+| f12 AC7 | A book title in its own script inside an email | UTF-8 body and subject (E21); not in a text to India (F3) |
 | f12 AC8 | Urdu emails right to left | `dir="rtl"` (E25); Gmail's web bug is harmless for an all-Urdu email (author's reading) |
 | f12 AC9 | Digits 0 to 9 everywhere | `languages`' formatting; `#numeric#` takes digits only |
 | f12 AC27 | A fluent reader signs off every email | The test card's samples; texts too, before their templates are registered |
@@ -206,8 +227,8 @@ account-level suppression list, and can I remove an address from both when its a
   above 5,000 a day, SPF and DKIM and DMARC with the From domain aligned (E22). SES signs with DKIM (E20) and provides
   the reverse DNS and TLS of its own servers (`UNVERIFIED`, not read). One-click unsubscribe is for marketing and
   subscribed mail (E22); the app sends none.
-- **Assumption S1, about `p4-17`:** sign-in codes and links go through `messaging`, as the module map's A8 has it
-  and ADR 0007 (proposed) decides, MSG91 included. On a "no" to OQ2 (ADR 0007's OQ1), codes to India can go
+- **Sign-in, settled by ADR 0007** (proposed; its Decision 3): sign-in codes and links go through `messaging`, as the
+  module map's A8 has it, MSG91 included. On a "no" to OQ2 (ADR 0007's OQ1), codes to India can go
   through Firebase once Google confirms in writing that its sending needs no DLT registration of ours and OQ6 is
   answered (ADR 0007, Revisit when); this ADR still holds for every other message, and the texts Firebase does not
   send wait on OQ6.
@@ -223,7 +244,7 @@ Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last tr
 
 | # | Claim | Source / measurement | Date |
 |---|---|---|---|
-| E1 | Principal Entity types: "Individual", "Sole Proprietor", and others; "Provide valid business PAN, details of authorised person (mobile no. & email ID), business proofs"; "POI of authorised person"; "LOA addressed to TM" | https://www.vilpower.in/faq/ | 2026-12-24 |
+| E1 | Principal Entity types: "Individual", "Sole Proprietor", and others; registration step: "Provide valid business PAN, details of authorised person (mobile no. & email ID), business proofs". "POI of authorised person" and "LOA addressed to TM" are listed only under "additional documents" for Government and SEBI-certified entities | https://www.vilpower.in/faq/ | 2026-12-24 |
 | E2 | "PE registration fee is INR 5,000/- (non-refundable)"; "The validity of a Principal Entity (PE) registration is 1 Year", renewal "based on terms and conditions prevailing at that time", 30 days' grace; entity approved "within 72 working hours"; header and content template "within 60 mins" each; "Header is a unique 6-digit alpha string"; a header has "lifetime validity" | same page | 2026-12-24 |
 | E3 | "Service Implicit: Any messages, arising out of customer's actions or his relationship with the Sender", "will not be blocked for subscribers who have otherwise blocked service messages", examples include "OTP required for e-commerce website, app login"; one FAQ limits "Transactional" to OTPs for "a banking transaction initiated by the bank customer", another to messages within 30 minutes of a transaction | same page | 2026-12-24 |
 | E4 | Templates have a fixed part and variables; "Once the template is registered, only the variable part of template can be changed"; regional templates in "All languages that support unicode functionality"; consent templates in English only | same page | 2026-12-24 |
@@ -233,14 +254,14 @@ Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last tr
 | E8 | Twilio, India: "Generic variables (e.g., {#var#}) are no longer permitted"; tags "such as #numeric# or #url#"; mismatched data rejected; domestic route needs DLT registration; international route: "No DLT registration is required", sender "overwritten with a random short number", bypasses DND; operators "append a two-letter prefix" | https://www.twilio.com/en-us/guidelines/in/sms | 2026-12-24 |
 | E9 | "A one-time DLT registration fee of Rs. 5,900 in INR is required when you register on the first platform"; other platforms free | https://www.infobip.com/docs/essentials/asia-registration/dlt-registration | 2026-12-24 |
 | E10 | A proprietor uses the owner's PAN; business proof: Udyam, Shop and Establishment, trade licence, and others; a letter of authorisation; Jio wants "an active GST number or another KYC document"; "₹5,900 per year including GST". A vendor's help page, not a registrar's | https://www.fast2sms.com/help/dlt-registration-without-gst-proprietorship/ | 2026-12-24 |
-| E11 | "DLT is applicable to every Entity/Company"; "INR 5000 + GST for all Operators"; "Messages will not be delivered unless the PE–TM binding is completed"; header "synced on the Global Platform in around 24 hrs" | https://msg91.com/help/dlt-registration-in-india/dlt-faqs | 2026-12-24 |
+| E11 | "DLT is applicable to every Entity/Company"; "The Entity Registration process is paid on every telecom operator which is INR 5000 + GST for all Operators", which reads as per operator, against E9; where a signed letter cannot be given (its Q9), an "authorization letter (on company letterhead)" and a "GST certificate"; "Messages will not be delivered unless the PE–TM binding is completed"; header "synced on the Global Platform in around 24 hrs" | https://msg91.com/help/dlt-registration-in-india/dlt-faqs | 2026-12-24 |
 | E12 | MSG91 India: 5,000 at ₹0.25 (₹1,250); 16,500 at ₹0.20; 30,000 at ₹0.18; "+18% GST"; "up to ₹0.13" negotiated | https://msg91.com/in/pricing/sms | 2026-12-24 |
 | E13 | MSG91 credits per text: India 1, US 6, Canada 13, UK 27, UAE 58, Saudi Arabia 108, Nepal 200, Bangladesh 205, Pakistan 247; "subject to change"; a credit's rupee value not stated | https://msg91.com/help/credits/credit-count-for-different-countries | 2026-12-24 |
 | E14 | MSG91 registers sender IDs per destination country; international costs "vary by destination country and route quality" | https://msg91.com/help/how-to-send-sms-worldwide | 2026-12-24 |
 | E15 | MSG91: 160 Latin characters a credit; Unicode 70 = 1, 134 = 2, 201 = 3. Twilio: UCS-2 70 a segment, 67 when split | https://msg91.com/help/more/what-is-the-character-limit-for-a-single-credit-in-english-unicode-how-is-credit-calculated · https://www.twilio.com/docs/glossary/what-is-ucs-2-character-encoding | 2026-12-24 |
 | E16 | Twilio, outbound to India: $0.0832 a segment | https://www.twilio.com/en-us/sms/pricing/in | 2026-12-24 |
 | E17 | SES: "$0.10 / 1,000 emails"; "$0.12 per GB of attachment data"; new AWS customers "up to $200 in AWS Free Tier credits" | https://aws.amazon.com/ses/pricing/ | 2026-12-24 |
-| E18 | SES sandbox: verified recipients only, 200 a day, 1 a second; production access requested as Marketing or Transactional with the website's URL; "initial response to your request within 96 hours"; From identities must be verified; account-level suppression exists; attachments: SES recommends a link instead | https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html | 2026-12-24 |
+| E18 | SES sandbox: verified recipients only, 200 a day, 1 a second; production access requested as Marketing or Transactional with the website's URL; "initial response to your request within 96 hours", and "if we need to obtain additional information from you, it might take longer"; From identities must be verified; account-level suppression exists; attachments: SES recommends a link instead | https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html | 2026-12-24 |
 | E19 | SES API and SMTP endpoints in Asia Pacific (Mumbai), `ap-south-1` | https://docs.aws.amazon.com/general/latest/gr/ses.html | 2026-12-24 |
 | E20 | Easy DKIM adds "a 2048-bit DKIM key to every email"; DNS records on the domain are needed | https://docs.aws.amazon.com/ses/latest/dg/send-email-authentication-dkim-easy.html | 2026-12-24 |
 | E21 | SES "uses 7-bit ASCII by default. If the text includes characters outside of the ASCII range, you have to specify a character set", e.g. `UTF-8` | https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Content.html | 2026-12-24 |
@@ -248,20 +269,22 @@ Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last tr
 | E23 | Resend: Free 3,000 a month, 100 a day; Pro $20 a month for 50,000, $0.90 per extra 1,000; "Resend sends emails using a domain you own" | https://resend.com/pricing · https://resend.com/docs/dashboard/domains/introduction | 2026-12-24 |
 | E24 | Postmark: Developer 100 a month, "No overages"; Basic $15.00 a month from 10,000, $1.80 per extra 1,000 | https://postmarkapp.com/pricing | 2026-12-24 |
 | E25 | `@font-face`: Gmail webmail "Not supported" (tested 2023-12-19). `dir`: about 95% of clients; Gmail webmail applies `rtl` to the whole email if it holds right-to-left text (tested 2021-11-01) | https://www.caniemail.com/features/css-at-font-face/ · https://www.caniemail.com/features/html-dir/ | 2026-12-24 |
-| E26 | Udyam: "Registration Process is totally free"; "fully online, paperless and based on self-declaration"; PAN and GSTIN "required for Udyam Registration with effect from 01.04.2021" | https://udyamregistration.gov.in/ | 2026-12-24 |
+| E26 | Udyam: "Registration Process is totally free"; "fully online, paperless and based on self-declaration"; "Having PAN and GSTIN (As per applicablity of CGST Act 2017 and as notified by the ministry of MSME" … "is required for Udyam Registration with effect from 01.04.2021" (the page's spelling) | https://udyamregistration.gov.in/ | 2026-12-24 |
 | E27 | ₹92.31 = $1 on 18 December 2026 (`ai-cost` C7.1, PARTIAL; the rate and date are its safe form). Calcs: $0.0001 × 92.31 = ₹0.0092; $20 → ₹1,846; $15 → ₹1,385; $0.0832 → ₹7.68; 2 × 7.68 = ₹15.36; 2 × 0.25 × 1.18 = ₹0.59; 247 × 0.25 = ₹61.75, × 1.18 = ₹72.9 (our reading of a credit, MQ2) | https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR | 2026-12-18 |
 | E28 | AWS End User Messaging: per-country SMS prices in a downloadable CSV; "To qualify for the local route price, you must comply with India specific regulations" | https://aws.amazon.com/end-user-messaging/pricing/ | 2026-12-24 |
 
 ## Revisit when
 
 - MSG91 answers MQ1 no: reopen A3 and A4.
-- The owner answers OQ2 (ADR 0007's OQ1) no, or the registrar refuses an individual (DQ1) and the owner takes no
-  paper, and Google confirms in writing that its sending needs no DLT registration of ours, and OQ6 is answered:
-  sign-in codes to India go through Firebase as ADR 0007's Revisit when allows; write a new ADR superseding
-  Decision 3's India bullet and Decision 4 for India, with the owner's answer to OQ6 for the other texts.
+- All three of ADR 0007's conditions hold: (1) the owner answers OQ2 (ADR 0007's OQ1) no; (2) Google confirms in
+  writing that its sending needs no DLT registration of ours; (3) OQ6 is answered. Then ADR 0007 reopens Firebase
+  for codes to India only (its Revisit when); write a new ADR superseding Decision 3's India bullet and Decision 4
+  for India, with the owner's answer to OQ6 for the other texts.
 - MQ2 shows a credit worth more than ₹0.25 abroad, or texts cost more than ₹1 per delivered book in any month, read
   from MSG91's invoice: reopen A4 and F2.
-- AWS refuses or delays SES production access past a week before launch: take A1.
+- MSG91 answers MQ2, changes its credit table (E13), or an invoice differs from `priceOf`'s table by more than 10%
+  for any country: update the table (Decision 7; a data change, no new ADR).
+- AWS refuses SES production access, or has not granted it 7 days before launch: take A1.
 - The test card, or Gmail Postmaster Tools, shows a spam rate at or above 0.3% (E22), or SES mail in spam with
   DKIM, SPF and DMARC passing: reopen A2.
 - The test card times an email or a text past f03 AC8's minute: reopen the provider for that channel.

@@ -31,11 +31,11 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 3-9 of `p4-18-adr-messages`'s round 1 are closed in adr/0008-email-and-sms.md, each checked against its cited page.
-- [ ] AC2 — A sign-in message's priority over other mail is decided (finding 4) and is consistent with ADR 0007.
-- [ ] AC3 — ≤300 lines; adr/INDEX.md exact.
-- [ ] AC4 — From ADR 0007's round 1: `messaging` prices a text before sending (`priceOf(contact, kind)`) for 0007's daily SMS budgets L4 and L5; the ADR says where prices come from and how they stay current.
-- [ ] AC5 — Round-2 findings 2-4 of `p4-18-adr-messages` (quoted on its done card) are closed: the one-link limit is labelled the author's choice or sourced; the Firebase revisit trigger's conditions are grouped unambiguously and match ADR 0007; follow-up 1 is dropped (already in the map) and f01 AC17's 'no title' is marked India-only. Round-2 finding 1 is covered by the priceOf AC above.
+- [x] AC1 — Findings 3-9 of `p4-18-adr-messages`'s round 1 are closed in adr/0008-email-and-sms.md, each checked against its cited page.
+- [x] AC2 — A sign-in message's priority over other mail is decided (finding 4) and is consistent with ADR 0007.
+- [x] AC3 — ≤300 lines; adr/INDEX.md exact.
+- [x] AC4 — From ADR 0007's round 1: `messaging` prices a text before sending (`priceOf(contact, kind)`) for 0007's daily SMS budgets L4 and L5; the ADR says where prices come from and how they stay current.
+- [x] AC5 — Round-2 findings 2-4 of `p4-18-adr-messages` (quoted on its done card) are closed: the one-link limit is labelled the author's choice or sourced; the Firebase revisit trigger's conditions are grouped unambiguously and match ADR 0007; follow-up 1 is dropped (already in the map) and f01 AC17's 'no title' is marked India-only. Round-2 finding 1 is covered by the priceOf AC above.
 
 ## Files to load
 
@@ -56,7 +56,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 2 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -71,3 +71,5 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages`'s round-1 FAIL (its Mediums and Lows).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 273 -> 296 lines, INDEX row exact: round-1 findings 3-9 closed (each re-read on its page: vilpower FAQ, MSG91 DLT FAQ, Udyam, SES access doc, f07/f10/f11); sign-in kinds sent at once, fallback queue `messaging.signin` (Decision 4); `priceOf` added (Decision 7); round-2 findings 2-4 closed; OQ2 still matches 0007 OQ1. Map follow-up: `messaging.signin` and `priceOf`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 0008 now 296 lines. Sign-in kinds sent inline with their own retry queue messaging.signin; priceOf in Decision 7; OQ2 still matches 0007 OQ1.
