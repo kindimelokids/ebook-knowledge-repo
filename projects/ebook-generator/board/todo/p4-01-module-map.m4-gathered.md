@@ -45,6 +45,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC12 — Round-1 findings 3-4 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` (quoted on its done card): the deletion screen and final text tell the user in advance what happens to a pending per-book payment (AC22a / X10 pattern); the safety table says one render per remake step.
 - [ ] AC13 — Round-2 finding 2 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` (quoted on its done card): the plan and mandate are cancelled at confirmation itself (inside close's db.tx), so a cancel that wins before step 1 cannot leave them live (f01 AC21, AC27).
 - [ ] AC14 — messaging_pools keeps a dear (>₹5) and a cheap part per share (from p4-17…f1.f2); ADR 0008 follow-up carried on the next 0008 card.
+- [ ] AC15 — ADR 0006's pending closure record (`<closureId>.pending.json`) is in account-deletion.md: written in the confirmation tx's order, removed on cancel, and the replay recreates a waiting closure rather than erasing at once (from p4-16…m1 round 1).
 
 ## Files to load
 

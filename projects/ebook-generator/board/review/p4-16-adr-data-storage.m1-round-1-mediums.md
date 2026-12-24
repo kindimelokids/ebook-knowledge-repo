@@ -66,7 +66,21 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 3 Medium, 4 Low), reviewer-architecture, 2026-12-24, pinned 241ecc4
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0006:88-94 | the pending closure record is removed only when the closure finishes, not on cancel (f01 AC27) or a rolled-back confirmation; a restore replays it and erases an account the user chose to keep |
+  | 2 | Medium | 0006:88-95, :197-199 vs account-deletion.md | the pending record is not in the map or account-deletion.md; their replay erases every record at once; which record wins in steps 5-8; recreated request lacks finalNoticeFacts |
+  | 3 | Medium | 0006:135 (A2), :134 vs :50-53 | A2 still states the 120 s bound unconditionally; the shared-copy f08 AC11 exposure is not put to the owner |
+  | 4 | Medium | 0006:206-207, :52-53 | edge-test step 4 cannot separate shared from per-URL copies (timing; cache=0 reads may refill) |
+  | 5 | Low | 0006:204 | step 1 has no positive control |
+  | 6 | Low | 0006:160 | ₹2,595 should be ₹2,596 |
+  | 7 | Low | 0006:126 | the stream price assumes every read fresh; overstated |
+  | 8 | Low | 0006:115-120 | OQ1's "no" removes only Supabase, not Vercel Pro |
+  Figures recomputed and correct otherwise; E3, E9-E14, E25 quotes accurate; f1 greps hold; 298 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
