@@ -121,10 +121,11 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    locks the user's row; with `recheck` (always, but in a replay) step 3's conditions are checked again under that
    lock, and if any holds, nothing is committed and step 3 runs again (an admin fix committed just before, say).
    Then it reads the contact and language (`accounts.profile`), the text pool (`accounts.poolOf`) and the book ids
-   (`library.books`, with any `bookIds` passed), and moves the row from `waiting` to `erasing` (compare-and-set)
+   (`library.books`, with any `bookIds` passed), and each payment's outcome (`billing.outcomes`,
+   [after a restore](deletion-payments.md#payments-after-a-restore)), and moves the row from `waiting` to `erasing` (compare-and-set)
    with `stateAt` and `recordDue`, storing them: the `done` record is owed from this commit (ADR 0006). After it,
    `cancel` is refused, and so is every admin action and every notice for the user.
-5. Put the `done` record with the book ids, and clear `recordDue`. No erase step starts until it is stored, so a
+5. Put the `done` record with the book ids and payment outcomes, and clear `recordDue`. No erase step starts until it is stored, so a
    restore can never bring back a `waiting` row, open to a cancel, for an account already partly erased.
 6. `eraseUser` on `fixes`, `edits`, `orders`, `generation`, `library`, `validator`, `images`, `metering`, `ledger`,
    `billing`, `catalog`, `notifications`, `admin`, `accounts`. `library.eraseUser` first deletes the book rows in one
@@ -134,7 +135,7 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    land before `metering.eraseUser`, which runs later in this step. A remake still running here is dropped and its
    download lost (author's choice: the account is being erased). **No write lands after its module's `eraseUser`**:
    running work ended in step 3, admin actions are refused from step 4, and a remake ends inside `library.eraseUser`.
-7. `messaging.send(contact, lang, "accountDeleted", facts, {key: "final:<closureId>", pool})` (AC28, with AC22 and
+7. `messaging.send(contact, lang, "accountDeleted", facts, {key: "final:<closureId>", pool, ref: userId})` (AC28, with AC22 and
    AC22a's text from the stored facts). `jobs` keeps at most one entry per key, so a retry after a crash does not
    send it twice. A text draws on its pool's notice share and may wait up to 3 days (ADR 0007). Skipped after a
    restore that found a `done` record ([below](#after-a-database-restore)).
@@ -157,7 +158,7 @@ in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one 
 |---|---|---|
 | `confirmed` | `close` (C4) | user and closure ids, the state, `stateAt` |
 | `cancelled` | `cancel` (AC27) | the same |
-| `done` | step 4, which moves the row to `erasing`: erasure cannot be undone after it | the same, and the book ids |
+| `done` | step 4, which moves the row to `erasing`: erasure cannot be undone after it | the same, the book ids, and each payment id with `delivered` or `refunded` |
 
 - **Owed in the database first** (ADR 0006's `recordDue` outbox, the author's choice there). The committing `db.tx`
   sets `recordDue` on the row. The writer puts the record right after the commit; a sweep every 10 minutes (the
@@ -180,7 +181,7 @@ in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one 
 ## Payments while closing
 
 In [deletion-payments.md](deletion-payments.md): a payment confirmed while a deletion waits, during erasure or
-after it; the handoff to `orders`; payments `held` after a restore and how they are settled; mandates at the
+after it; the handoff to `orders`; payments after a restore and how each ends; mandates at the
 provider; and the rule that every refusal reads its flag in the write's own `db.tx`.
 
 ## What keeps the steps safe
@@ -221,13 +222,12 @@ the same record later than it, replays it whole again. No partial replay can lea
 - `cancelled`: `confirmClosure`, then `cancelClosure`, in the one `db.tx`: the plan and mandates stay cancelled (AC27), the flag is off,
   the sign-up grant made, the account back in use (p4-16.m3 brings ADR 0006 to the same).
 - `done`: `confirmClosure`, then `beginErasure(closureId, stateAt, {bookIds: the record's, recheck: false})`, row and
-  flag set to `erasing` (the record proves step 3 passed), with `billing.holdUnclaimed(userId)`, all in the one `db.tx`: a
-  payment the backup holds as `unclaimed` was in fact claimed or refunded before erasure, so it is set `held`, and a
-  replayed `PaymentConfirmed` neither refunds a delivered book (f01 AC19) nor delivers one; the admin settles it by
-  `billing.settleHeld` ([held payments](deletion-payments.md#held-payments)). After that commit the replay calls
-  `messaging.dropQueued(contact)` with the contact `beginErasure` read, so every restored `messaging.send` or
-  `messaging.signin` entry to it is dropped before the runner starts and a delivered final text or notice is not
-  sent again; then it puts any record a restored row owes and runs steps 6 and 8 itself; a crash there
+  flag set to `erasing` (the record proves step 3 passed), with `billing.restoreOutcomes(userId, the record's outcomes)`, all in the one
+  `db.tx`: a payment is `delivered` only if the record says so, any other refunded, a restored `unclaimed` one
+  included ([after a restore](deletion-payments.md#payments-after-a-restore)). After that commit the replay calls
+  `messaging.dropQueued(userId)`: every restored `messaging.send` or `messaging.signin` entry whose `ref` is the
+  user is dropped before the runner starts, the final text included, so none is sent again. It needs no contact,
+  which `accounts.profile` no longer has once step 6 ran; then it puts any record a restored row owes and runs steps 6 and 8 itself; a crash there
   replays the `done` path again, every function idempotent on a partly erased user. **Step 7
   never runs**: a closure with a `done` record is finished by the replay whatever its restored row, one restored as
   `erasing` included, so nothing need be stored to skip it. Steps 1 and 5 wrote records, which a restore does not

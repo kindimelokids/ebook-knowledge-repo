@@ -5,8 +5,8 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 272 |
+| 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 274 |
 | 2 | [account-deletion.md](account-deletion.md) | You build F1's deletion, add a table, prefix or queue, or write the restore runbook | 268 |
-| 3 | [deletion-payments.md](deletion-payments.md) | You build `billing`'s provider events, `orders`' payment handler, held payments or mandate cancels around a deletion | 93 |
+| 3 | [deletion-payments.md](deletion-payments.md) | You build `billing`'s provider events, `orders`' payment handler, held payments or mandate cancels around a deletion | 102 |
 | 4 | [book-schema.md](book-schema.md) | You read or write a book's content: its fields, limits, versions, languages, and how to validate | 300 |
 | 5 | [book-schema.json](book-schema.json) | You validate a book (JSON Schema 2020-12; six sample books in `examples`) | 1404 |

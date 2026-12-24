@@ -45,10 +45,10 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m5-gathered` round 1 findin
 
 Save as `check_m6.py`; from `projects/ebook-generator/architecture/` run
 `python3 -I check_m6.py account-deletion.md deletion-payments.md module-map.md INDEX.md`. One test per AC, reading the
-map's rows as well as the docs. Exits 1 on the text this card started from (15 failures, run in a copy of the
-directory), 0 now. With the payments section split out, `check_m4.py` and `check_m5.py` take the two deletion files
+map's rows as well as the docs. Exits 1 on the text this card started from (run in a copy of the directory) and at ec48bcf (16: the three
+round-1 Highs and the design they replace), 0 now. With the payments section split out, `check_m4.py` and `check_m5.py` take the two deletion files
 joined: `cat account-deletion.md deletion-payments.md > /tmp/ad.md` and pass `/tmp/ad.md`; both pass, `check_m5`
-with two strings updated for this card's wording.
+and `check_m4` with strings updated for this card's wording (`restoreOutcomes`, `ref`).
 
 ```python
 # usage (from architecture/): python3 -I check_m6.py account-deletion.md deletion-payments.md module-map.md INDEX.md
@@ -61,12 +61,28 @@ def row(start):
 rs=n(d.split('## After a database restore')[1].split('\n## ')[0]) if '## After a database restore' in d else ''
 bil=row('| 4 | `billing` |')
 # AC1: m5 round-1 findings 3-7
-if 'settleHeld(paymentId, delivered \\| refunded)' not in bil: f.append('AC1: billing has no settle path')
-if '## Held payments' not in dp or 'never neither' not in n(dp.split('## Held payments')[1].split('\n## ')[0]) or 'belongs to no user' not in pn: f.append('AC1: held payment has no end state or no settler')
-if 'dropQueued(contact)' not in row('| 1 | `messaging` |') or '`messaging.dropQueued(contact)`' not in rs or 'before the runner starts' not in rs: f.append('AC1: restored messaging entries resend')
+if 'restoreOutcomes(userId, outcomes)' not in bil: f.append('AC1: billing has no settle path')
+pr=n(dp.split('## Payments after a restore')[1].split('\n## ')[0]) if '## Payments after a restore' in dp else ''
+if '**No path leaves a user paid and unrefunded**' not in pr: f.append('AC1: a restored payment can end neither')
+if 'dropQueued(ref)' not in row('| 1 | `messaging` |') or '`messaging.dropQueued(userId)`' not in rs or 'before the runner starts' not in rs: f.append('AC1: restored messaging entries resend')
 if '`replayErasures` deletes regardless' not in row('| 5 | `library` |') or 'not refused while `isClosing` is set' not in rs: f.append('AC1: replay deleteBook refused while closing')
 if "provider's customer and token ids" not in bil or "provider's customer and token ids" not in pn: f.append('AC1: mandate cancels need erased rows')
 if 'isErasing' not in row('| `notifications` (3) |'): f.append('AC1: notifications calls lack isErasing')
+# round-1 High 1: a held payment never settles "delivered" from the absence of a refund
+if re.search(r'settleHeld|`held`',m+dp+d) : f.append('H1: held/settleHeld path remains')
+if '`delivered` **only if the record lists it so**' not in pr or 'issues one only if none is shown' not in pr: f.append('H1: delivered not from a surviving record')
+if 'each payment id with `delivered` or `refunded`' not in d or 'payment outcomes' not in d: f.append('H1: done record lacks payment outcomes')
+if '`billing.outcomes`' not in d: f.append('H1: beginErasure does not read outcomes')
+# round-1 High 2: restored queue entries dropped by an id that survives, never by contact
+if 'dropQueued(contact)' in m+d: f.append('H2: drops by contact')
+if "ref: userId})" not in d: f.append('H2: final message entry carries no ref')
+if 'ref?}' not in row('| 1 | `messaging` |') or 'never an address' not in row('| 1 | `messaging` |'): f.append('H2: send lacks ref')
+if 'user id as `ref`' not in row('| 3 | `notifications` |') or "a known user's id as `ref`" not in row('| 2 | `accounts` |'): f.append('H2: a sender passes no ref')
+if 'It needs no contact' not in rs: f.append('H2: replay still needs a contact')
+# round-1 High 3: every refunded duplicate is told
+if 'and the user is told with the bank' not in bil: f.append('H3: map: same-order duplicate untold')
+if '**still tells the user**' not in pn or 'processed at normal speed' not in pn: f.append('H3: doc: same-order duplicate untold')
+if '**Every refunded duplicate is told**' not in pn or 'refunds the later one and tells the user' not in pn: f.append('H3: other duplicates untold')
 # AC2: ADR 0001 follow-ups
 if 'one name must win' in m: f.append('AC2: stale payments-vs-billing gap')
 if '`cancellation_initiated` is not' not in bil or 'until it reads `cancelled`' not in pn: f.append('AC2: UPI cancellation_initiated taken as done')
@@ -79,7 +95,7 @@ for p in [sys.argv[1],sys.argv[2],sys.argv[3]]:
     if os.path.exists(p) and sum(1 for _ in open(p))>300: f.append('AC3: over 300 lines '+p)
 if dp and 'deletion-payments.md' not in ix: f.append('AC3: deletion-payments.md not in INDEX')
 # AC4: duplicate on the same provider order is the provider's to refund
-if 'second payment on the same provider order is only recorded' not in bil: f.append('AC4: map refunds a same-order duplicate')
+if 'second payment on the same provider order is recorded and never refunded by `billing`' not in bil: f.append('AC4: map refunds a same-order duplicate')
 if 'second payment on the same provider order' not in pn or 'on **another** provider order' not in pn: f.append('AC4: doc refunds a same-order duplicate')
 # AC5: what restarts erasure after a store outage, with a cadence
 for w in ["`jobs`' retry of step 5","`closure.steps` sweep every 10 minutes","a requirement on `p4-06`","at most 10 minutes after the store answers again"]:
@@ -135,6 +151,14 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
   | 6 | Low | deletion-payments.md:85-87 | a mandate entry done on token.cancelled has no stated retry limit; an abandoned entry loses its ids and the cancel is never confirmed (f09 AC28) |
   Fixed and held: library replay; UPI cancellation_initiated; notifications isErasing; stale Gaps line; step 1 once; held payment owner-free vs admin row and f01 AC30; provider ids in payloads. Split loses nothing; anchors resolve; check_m6 15 failures before, 0 at pin; check_map2, m4, m5, readonly pass; 272/268/93, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: settleHeld took "no refund at the provider" as delivered; a refused or lost refund left the user paid with no book | held/settleHeld removed; step 4 stores billing.outcomes(userId) in the done record; the done replay's billing.restoreOutcomes sets delivered only where the record says so, refunds every other payment (issuing one if the provider shows none) | yes: the reviewer's timeline at ec48bcf | check_m6 (H1 items), 0 now |
+| 2 | High: dropQueued(contact) had no contact once erased, so a restored final text was sent twice | messaging.send keeps ref (the user id, never an address) on each queued entry; step 7, notifications and accounts pass it; the replay calls dropQueued(userId) before the runner starts | yes: phone-only final text, backup after step 8, delivered, restored | check_m6 (H2 items), 0 now |
+| 3 | High: a same-order duplicate was "recorded and nothing more", user untold (f09 AC22) | billing records it, never refunds it itself, and tells the user by email and in the app with the bank's normal-refund time (E18); every refunded duplicate is told | yes: at ec48bcf no notice on any path | check_m6 (H3 items), 0 now |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -146,3 +170,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High) -> in-progress for the Highs; finding 5 added to p4-06, 4 and 6 filed as `p4-01-module-map.m7-gathered`.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 3 High
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed. H1: `held`/`settleHeld` replaced: step 4 reads `billing.outcomes(userId)` into the `done` record (payment ids with delivered or refunded); the done replay's `billing.restoreOutcomes` makes a payment `delivered` only where the record says so, every other refunded with a refund issued if the provider shows none. H2: `messaging.send(…, {ref?})` keeps the user id with a queued entry; the replay calls `messaging.dropQueued(userId)`, needing no contact. H3: a same-order duplicate is recorded, never refunded by billing, and told to the user with the bank's normal-refund time; every refunded duplicate is told. check_m6 16 failures at ec48bcf, 0 now; check_m4, check_m5, check_readonly pass; check_map2 clean. module-map.md 274, account-deletion.md 268, deletion-payments.md 102, INDEX exact.

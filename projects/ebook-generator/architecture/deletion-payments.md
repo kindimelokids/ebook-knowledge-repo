@@ -1,7 +1,7 @@
 # Payments while an account closes
 
 > How `billing` and `orders` settle money around F1's deletion: a payment confirmed while a deletion waits, during
-> erasure or after it; the handoff to `orders`; payments held after a restore; mandates at the provider. The steps
+> erasure or after it; the handoff to `orders`; payments after a restore; mandates at the provider. The steps
 > they refer to are [account-deletion.md](account-deletion.md#the-steps)'s. Split out of it by
 > `p4-01-module-map.m6-gathered`, 2026-12-25, to keep both ≤300 lines. Choices not traced to the spec, an owner
 > decision or an ADR are the author's and say so.
@@ -9,7 +9,7 @@
 ## INDEX
 1. [A payment confirmed while closing](#a-payment-confirmed-while-closing) — when building `billing.handleProviderEvent`
 2. [The handoff to orders](#the-handoff-to-orders) — when building `orders`' `PaymentConfirmed` handler
-3. [Held payments](#held-payments) — when building the admin's payments screen, or the restore runbook
+3. [Payments after a restore](#payments-after-a-restore) — when building `billing`'s restore path, or the runbook
 4. [Mandates at the provider](#mandates-at-the-provider) — when building `billing.mandates`
 5. [Every refusal in its write's transaction](#every-refusal-in-its-writes-transaction) — when adding a refusal or a handler
 
@@ -20,9 +20,11 @@ and only if it moves its payment's state forward (so `payment.captured` after `p
 payment id alone would drop it). It decides a confirmed payment in the `db.tx` that records it, reading
 `accounts.isClosing(userId)`, which locks the user's row, so a cancel commits wholly before or after.
 
-- **A second payment on the same provider order** is recorded and nothing more: Razorpay refunds "duplicate payments
-  on an already paid order" itself, never captured (ADR 0001 E18, its AC22 row). No `PaymentConfirmed`, never
-  `unclaimed`, never refunded by `billing`.
+- **A second payment on the same provider order** is never captured: Razorpay auto-refunds it "Immediately", and
+  "Auto-refunds are always processed at normal speed", no fee kept (ADR 0001 E18, its AC22 row). `billing` records
+  it, refunds nothing (a second refund would be wrong), publishes no `PaymentConfirmed`, and **still tells the user**
+  by email and in the app (f09 AC22, AC20's second clause) that it is refunded in full, with the bank's time of a
+  normal refund as the provider publishes it: the auto-refund reaches the user no sooner than that.
 - **Closing or erased:** the payment is refunded in full at once and no `PaymentConfirmed` is published. For a plan
   payment that is f01 AC22a and f09 AC29; for a per-book payment pending at confirmation it is the author's choice
   (the read-only account, Q4, can no longer take an order, as AC24 reasons for a preview); for a pack payment it is
@@ -30,11 +32,13 @@ payment id alone would drop it). It decides a confirmed payment in the `db.tx` t
   choice).
 - **Otherwise** the usual rules apply: a plan payment for a cancelled plan is refunded (f09 AC29: the plan stays
   cancelled after a cancel, AC27); a pack or plan month already paid by a payment on **another** provider order
-  refunds the later one (f09 AC22; ADR 0001 makes one provider order per attempt); a pack's credits or a plan's
+  refunds the later one and tells the user (f09 AC22; ADR 0001 makes one provider order per attempt); a pack's credits or a plan's
   allowance are added through `ledger` in that same `db.tx`; a per-book payment is recorded `unclaimed` and
   `PaymentConfirmed` published.
 
-A refund while closing is told to the user as F3 and F9 tell it; **once erasure begins (step 4) no receipt or notice
+**Every refunded duplicate is told** (f09 AC22): the same-order one above, the other-order pack or plan month, and
+the other-order per-book one through the [handoff](#the-handoff-to-orders). A refund while closing is told to the
+user as F3 and F9 tell it; **once erasure begins (step 4) no receipt or notice
 goes out**: `notifications.notify` reads `accounts.isErasing` in its own `db.tx` and writes and sends nothing, so a
 provider event during step 6, between `notifications.eraseUser` and `accounts.eraseUser`, leaves no notice row and
 sends no email (f01 AC22a, AC30); the refund lives only in the kept payment record (f01 AC28), and the final message
@@ -58,21 +62,26 @@ provider call after it is `risk-001`'s. Beat: (b) `billing` accepting the order 
 (rank 4 to 7); (c) `close` refusing while a payment is unclaimed, which turns a queue delay into a refused
 confirmation.
 
-## Held payments
+## Payments after a restore
 
-A `done` replay after a restore sets each restored `unclaimed` payment `held` (`billing.holdUnclaimed`,
-[account-deletion.md](account-deletion.md#after-a-database-restore)): it left `unclaimed` before erasure in fact, and
-the backup lost how. **`held` is not an end state.** `billing` alerts the owner of each held payment (author's choice),
-and the admin's payments screen lists them until settled. The admin checks the payment at the provider and calls
-`billing.settleHeld(paymentId, outcome)`, a compare-and-set from `held` that records the outcome in `billing`:
+A restore can bring back a user's payment in a state the live database had left: `unclaimed` when it was claimed or
+refunded; claimed when its order failed and was refunded; refunded in the database while the provider refused it
+(ADR 0001 F5) or the refund was lost. **The outcome comes from a record that survives, never from the absence of a
+refund at the provider.**
 
-- `refunded`, with the provider's refund id, if the provider shows a refund;
-- `delivered` if it shows none: step 3 let erasure start only once the payment had left `unclaimed`, and only a
-  claim leaves it with no refund at the provider (a refund made but never recorded is `risk-001`'s, not this path's).
-
-The admin's own refusal once `isErasing` (map: `admin`) covers actions **for a user**. A held payment belongs to no
-user: `billing.eraseUser` removed its user link (it is a kept payment record), so settling it is not refused. Every
-held payment ends `delivered` or `refunded`, never neither (f01 AC19: no delivered book refunded).
+- **What survives.** In step 4, `beginErasure` reads `billing.outcomes(userId)`: each of the user's payment ids with
+  `delivered` (a claimed per-book payment not refunded; a pack's credits or a plan's allowance added) or `refunded`
+  (a refund recorded, made at the provider or still owed). Step 3 left none `unclaimed`, so each has one. The `done`
+  record stores them beside the book ids: ids and states only, as ADR 0006 allows.
+- **The `done` replay**, in its one `db.tx`, calls `billing.restoreOutcomes(userId, outcomes)`. Each restored
+  payment of the user becomes `delivered` **only if the record lists it so**; every other one, a restored `unclaimed`
+  one included, becomes `refunded` and owes a refund: `billing`'s refund step reads the payment's refunds at the
+  provider and issues one only if none is shown (the adapter call is ADR 0001's, `UNVERIFIED`), retrying a refusal
+  (F5) with the owner alerted until it succeeds. A replayed `PaymentConfirmed` then finds nothing `unclaimed`.
+- **No path leaves a user paid and unrefunded** without a surviving record of delivery (f01 AC19 the other way: no
+  delivered book refunded). What remains is `risk-001`'s (the refund call's order and retry against its commit) and
+  ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt from the provider (its A6).
+- The `confirmed` and `cancelled` replays touch no payment: the account still lives, so the usual rules apply.
 
 ## Mandates at the provider
 
