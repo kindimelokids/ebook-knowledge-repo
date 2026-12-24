@@ -155,3 +155,16 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-2 fixed. A payment is decided when it is confirmed, not at step 1: `billing.handleProviderEvent` reads `accounts.isClosing` (true for a closing or erased user; locks the user's row) in the `db.tx` that records it; closing or erased: refunded in full, no `PaymentConfirmed` (plan: f01 AC22a, f09 AC29; per-book or pack: author's choice); otherwise the usual rules (a cancelled plan's payment refunded, f09 AC29; anything else accepted, f09 AC21). `closeAccount` in the map now registers nothing. AC1 walk after: (1) per-book payment confirmed during the wait: refunded, no order; (2) confirmed after a cancel: accepted and delivered, no refund. AC2 sweep of step-1 effects: plan cancelled and mandates cancelled outlive a cancel by the spec (AC27: plan stays cancelled, a new subscription needs a new mandate), so a later plan payment or a renewal taken anyway is refunded by f09 AC29/f01 AC22, decided at confirmation too; the flag is undone by cancel; a stopped preview stays stopped, and nothing was charged. Erasure still waits for no payment. Regression check replaced (fails on 3a76dfd and ed757f7, passes now; tests the map's billing row). check_map2.py clean (124 edges, no cycle, 49/49 fates). account-deletion.md 130, module-map.md 262, INDEX exact. Pre-flight re-walked 2026-12-24, 0 more items.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| payment-confirm-race | `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
