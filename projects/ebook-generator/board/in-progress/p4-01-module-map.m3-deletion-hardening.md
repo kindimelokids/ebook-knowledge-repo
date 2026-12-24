@@ -86,6 +86,12 @@ review_lines: 1
   | 12 | Low | account-deletion.md:49-55 | nothing stops two closure_requests rows for one user |
   m2 findings 1, 2, 8, 9, 10 closed cleanly; crash walk between every pair of steps resumes correctly; own script: 28 modules, 124 edges, none up or sideways, no cycle, 51 owned items with fates, 14 eraseUser called; 260/101/299 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: remakes refused while a deletion waits, refusing downloads | library no longer refuses remakes; downloads and remakes stay open (f01 AC25, f08 AC22); a remake still counts in step 3 and ends within 30 min (f08 AC23); library→accounts edge removed; every isClosing refusal swept against AC25 (orders, billing, fixes, edits refuse exactly AC25's list); text edits and image swaps noted as spec-silent, owner question at the gate | yes: AC25 against account-deletion.md:52-53 | check_map2.py on both files: 28 modules, 123 edges, none up or sideways, no cycle, 49/49 fates, 14 eraseUser |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -96,3 +102,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Split: account-deletion.md 101 lines, module-map.md 260; checker on both files: 28 modules, 124 edges, none up or sideways, no cycle, 49/49 owned items with a fate, 14 eraseUser in steps. Card modules widened to the new file and architecture/INDEX.md.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: downloads and remakes stay open while a deletion waits (f01 AC25, f08 AC22); `library` refuses nothing and the `library`→`accounts` edge is gone. Sweep: each `isClosing` refusal now names exactly AC25's list (orders: order, preview, per-book payment; billing: pack, plan; fixes: fix; edits: rewrite, check); text edits and swaps are on neither list and are left to Phase 5 or the owner. `account-deletion.md` 105 lines, `module-map.md` 260, INDEX exact; check_map2.py: 123 edges, none up or sideways, no cycle, 49/49 fates, 14 eraseUser.

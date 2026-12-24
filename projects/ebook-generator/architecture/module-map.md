@@ -81,7 +81,7 @@ are idempotent.
 | `images` (4) | `content-policy`, `blob-store`, `metering`, `book-model`, `db` | none |
 | `validator` (4) | `ai-text`, `content-policy`, `layout` (template values, N5), `book-model`, `languages`, `db` | none |
 | `render` (4) | `layout`, `metering`, `book-model` | none |
-| `library` (5) | `render`, `images`, `validator` (free checks of a raced page), `accounts` (`isClosing`), `content-policy` (order-time wording), `notifications` (file ready, F8), `ledger` (balance on the library screen), `jobs`, `blob-store`, `book-model`, `db` | none |
+| `library` (5) | `render`, `images`, `validator` (free checks of a raced page), `content-policy` (order-time wording), `notifications` (file ready, F8), `ledger` (balance on the library screen), `jobs`, `blob-store`, `book-model`, `db` | none |
 | `generation` (6) | `writer`, `images`, `validator`, `render`, `library`, `content-policy`, `metering`, `jobs`, `db` | none |
 | `orders` (7) | `generation`, `library`, `images` (preset styles on the form), `billing`, `ledger`, `catalog`, `content-policy`, `notifications`, `accounts`, `db` | `billing.PaymentConfirmed`/`PaymentFailed`; `generation.*` for its own jobs |
 | `edits` (7) | `generation`, `library`, `validator`, `render`, `images`, `layout`, `ledger`, `notifications`, `accounts` (`isClosing`), `book-model`, `db` | `generation.*` for its own jobs |
