@@ -4,13 +4,13 @@ title: "Direction 2: the four round-1 Lows of the m1 card"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T10:22:13+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -61,3 +61,4 @@ created: 2026-12-23
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`'s round-1 FAIL (its Lows).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
