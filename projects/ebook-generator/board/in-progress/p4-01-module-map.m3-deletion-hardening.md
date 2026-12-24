@@ -4,13 +4,13 @@ title: "Module map: deletion hardening and the round-1 follow-ons"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p4-01-module-map.m2-round-1-mediums]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T11:04:38+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -71,3 +71,4 @@ created: 2026-12-24
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map.m2-round-1-mediums`'s round-1 PASS (7 Medium, 3 Low) and the follow-ons from ADR 0007's round 1 and the schema's owner answers.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
