@@ -31,9 +31,9 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-4 of `p4-18-adr-messages.m4-gathered`'s round 1 are closed: F4's options cover an immediate Dropped (suppressed address, DLT scrub) without back-to-back re-sends or a pause before D; the longer pending period under 0001 F2 is stated; OQ7's D′ part gives its lower limit (3-day clock + 24 h); the three dropped statements are restored or deliberately removed.
-- [ ] AC2 — The alert thresholds cover every 0007 OQ3 option, (b2) and (d) included.
-- [ ] AC3 — OQ2 still equals ADR 0007's OQ1 word for word; ≤300 lines; INDEX exact.
+- [x] AC1 — Findings 1-4 of `p4-18-adr-messages.m4-gathered`'s round 1 are closed: F4's options cover an immediate Dropped (suppressed address, DLT scrub) without back-to-back re-sends or a pause before D; the longer pending period under 0001 F2 is stated; OQ7's D′ part gives its lower limit (3-day clock + 24 h); the three dropped statements are restored or deliberately removed.
+- [x] AC2 — The alert thresholds cover every 0007 OQ3 option, (b2) and (d) included.
+- [x] AC3 — OQ2 still equals ADR 0007's OQ1 word for word; ≤300 lines; INDEX exact.
 
 ## Files to load
 
@@ -55,7 +55,7 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 2 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -70,3 +70,5 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m4-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX row exact, OQ2 = 0007 OQ1. AC1: a `Dropped` takes effect for F4 no earlier than D and its notice's 3 days, even when immediate (suppressed address, DLT scrub), so (a) never pauses before D and (b) re-sends at most every 3 days, to the other contact if any (author's choice); pending period up to about 10 days against F2's 4, stated in Decision 7 and F4; OQ7 gives D′'s lower limit (3-day clock + 24 h); restored "worded as replacing the last", "sign-in reads `send`'s result", "(c) ... ₹3,000 (L4) plus". AC2: thresholds per balance for (a), (b), (b2) ₹832.5/₹2,490, (c) ₹2,100/₹3,000 plus uncapped pools, (d) same rule. Pre-flight: trimmed 306 -> 300, fixed two over-wide lines.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Dropped takes effect for F4 only after D and its 3-day clock (author); (a) never pauses before D, (b) at most once every 3 days and tries the other contact; pending up to about 10 days stated against 0001 F2; OQ7 lower limit; three trimmed statements restored; thresholds for (a), (b), (b2), (c), (d).

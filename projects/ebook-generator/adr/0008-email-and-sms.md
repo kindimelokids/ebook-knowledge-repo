@@ -77,25 +77,28 @@ the most questionable are marked "(author's choice)". `E<n>` is a row of [Eviden
      `notify(userId, kind, params, {key})` (rank 3), a key per renewal or retry notice, `params` stating its debit date
      D; `notifications` hands it to `messaging.send` (rank 1) with contact and pool. `billing` subscribes to
      `messaging.events` (events point up) and debits on D only after `Sent(key, at)` with `at` 24 hours or more before
-     D. A later `Sent` voids D: a replacement notice, new key, states **D′ = its `send` call + 4 days** (3-day clock +
-     24 h, or ADR 0001's next allowed day), so it is Sent in time or Dropped, never late. D′ is the author's choice
-     against ADR 0001 F7, which leaves the renewal day to RQ7 and the owner (OQ7 asks). From D to the debit's result,
-     the plan is a renewal pending on its date, as ADR 0001 F2's answer says (author's mapping); `Dropped(key)`: F4.
+     D. A later `Sent` voids D: a replacement notice, new key, worded as replacing the last, states **D′ = its `send`
+     call + 4 days** (3-day clock + 24 h, or ADR 0001's next allowed day), so it is Sent in time or Dropped, never late.
+     D′ is the author's choice against ADR 0001 F7, which leaves the renewal day to RQ7 and the owner (OQ7 asks). From
+     D to the debit's result the plan is a renewal pending on D, as ADR 0001 F2's answer says (author's mapping), for
+     up to about 10 days, not F2's 4: a late `Sent` up to 2 days after D, D′ 4 days on, then F2's 4 days to a result.
+     A `Dropped` takes effect for F4 no earlier than D and its notice's 3 days, even one that comes at once (a
+     suppressed address, a DLT scrub), so F4 never pauses a plan before D nor re-sends back to back; a re-send goes to
+     the user's other contact if they have one (author's choice). Sign-in reads `send`'s result and waits on nothing.
    - **Price** (internal; `priceOf` is not in `index.ts`): credits per text for the country (E13) × the kind's credits ×
      rupees per credit of the last pack (E12) × 1.18 GST (E12). As ADR 0007 counts them, a code stays within one
-     credit (70 Unicode characters, values filled in) and a notice is priced at its longest wording, 3 credits (201;
-     E15): a `languages` test fails a wording past either in any of the nine languages with its longest `#url#` and
-     `#numeric#` values (author's choice). Abroad, India's credit value and 70 characters a credit until MQ2
-     (`UNVERIFIED`); a country with no row pays the dearest row's (author's choice). The config table gives each row's
-     source and date, updated when E12 or E13 changes or an invoice differs.
+     credit (70 Unicode characters, values filled in), a notice is priced at its longest wording, 3 credits (201; E15):
+     a `languages` test fails a wording past either in any language with its longest `#url#` and `#numeric#` values
+     (author's choice). Abroad, India's credit value and 70 characters a credit until MQ2 (`UNVERIFIED`); no row: the
+     dearest row's (author's choice). Config rows give source and date, updated when E12, E13 or an invoice differs.
    - **The balances.** MSG91 keeps a balance per SMS type (E30); `messaging` estimates each in credits: the owner's
-     entry at each top-up less the credits of `messaging_pools` rows drawing on it since. Rows for +91 draw on India's
-     DLT-route balance, others on the international one, or India's if MQ6 says one serves both (author's choice). It
-     emails the owner when a balance, priced at the last pack with GST, falls below three days of the caps of the parts
-     its texts reach: under ADR 0007's OQ3 (a), India ₹3,330 (all its texts are cheap: 3 × ₹1,110, the five cheap
-     parts); abroad, or one shared balance, ₹6,000 (3 × ₹2,000); (b) a quarter; a pool uncapped under (c) (L6, L7) as
-     3 × its dearest day of the last 7 there (author's choice). The owner tops up by hand. No SMS balance API is
-     documented, unlike WhatsApp's and RCS's (E30): reading it is `UNVERIFIED` (MQ6); the estimate stands in.
+     entry at each top-up less the credits of `messaging_pools` rows on it since. Rows for +91 draw on India's DLT-route
+     balance, others on the international one, or India's if MQ6 says one serves both. The owner is emailed when a
+     balance, at the last pack's price with GST, falls below three days of the caps of the parts its texts reach
+     (author's choice). By ADR 0007's OQ3 answer, India (its texts all cheap) and abroad or shared (every part): (a)
+     ₹3,330, ₹6,000; (b) ₹832.5, ₹1,500; (b2) ₹832.5, ₹2,490; (c) ₹2,100, ₹3,000 (L4) plus 3 × the dearest day of the
+     last 7 of each uncapped pool; (d) the same rule. The owner tops up by hand. No SMS balance API is documented,
+     unlike WhatsApp's and RCS's (E30): reading it is `UNVERIFIED` (MQ6); the estimate stands in.
 
 ## Findings for the owner
 
@@ -106,7 +109,7 @@ Gaps between what the spec asks and what the rules or prices allow. Each needs t
 | F1 | **DLT asks for business papers.** Vi lists "Individual" and "Sole Proprietor" as Principal Entity types, but its registration steps ask for a "valid business PAN", the authorised person's mobile and email, and "business proofs" (E1); MSG91 mentions an authorisation letter "on company letterhead" and a "GST certificate" in one case (E11). Whether an unregistered individual with a personal PAN and no business proof is accepted is not stated anywhere read (`UNVERIFIED`, DQ1). A vendor says a proprietor uses their own PAN and names Udyam, Shop & Establishment or a trade licence as business proof, and that Jio wants a GST number or another KYC paper (E10). Udyam is free, online and by self-declaration, and asks for PAN, and for GSTIN "As per applicablity of CGST Act 2017" (E26), so a seller not liable to GST may not need one (`UNVERIFIED`; ADR 0001's AQ1). The owner's answer is OQ2, which is ADR 0007's OQ1 word for word | f01 AC8, AC17, AC28 for numbers in India | (a) apply as an Individual first and ask the registrar (DQ1); (b) get a Udyam certificate first: free, and it is also one of the two papers ADR 0001's sole-proprietorship route needs (ADR 0001 OQ1); whether it needs GST is ADR 0001's AQ1; (c) do not register: then sign-in codes to Indian numbers can go through Firebase instead (ADR 0007's OQ1), which ADR 0007 reopens only once Google confirms in writing that its sending needs no DLT registration of ours and OQ6 is answered (its Revisit when). Firebase sends sign-in codes only, so the other texts a phone-only user in India must get (book ready, delayed, refunded, and the final message after deleting the account; f01 AC17, AC28) would have no sender: OQ6 asks the owner, and this ADR does not answer it | Phone sign-in and texts in India only; the core launch has neither |
 | F2 | **A text abroad can cost more than the book.** MSG91 charges per destination in credits: India 1, US 6, UK 27, UAE 58, Saudi Arabia 108, Nepal 200, Bangladesh 205, Pakistan 247 (E13). If a credit is worth an Indian text (₹0.25, E12; our reading, `UNVERIFIED`, MQ2), one text to Pakistan costs about ₹61.75 + 18% GST = ₹72.9, and a sign-in code costs the same. f01 Q8 allows phone codes from any country | f01 AC8, AC17 (phone accounts outside India) | (a) accept the cost; (b) allow phone sign-in only from a list of countries the admin keeps: a spec change to f01 AC8; (c) rely on ADR 0007's daily caps on every text (its OQ3), which bound a day's spend, not one text's price | Phone sign-in abroad only; `p4-17` meets the same cost for codes |
 | F3 | **A text in India cannot name the book.** Since TRAI's direction of 18 November 2025, every template variable must be tagged by type, and generic variables are refused (E7, E8). `#url#` and `#numeric#` are confirmed (E7, E8); a tag for free text in any script, such as a book title, is not (`UNVERIFIED`, MQ3) | f03 AC8 ("naming the book") and f12 AC6, AC7 for phone-only accounts | (a) a text gives the order number (`#numeric#`) and the link to the book (Decision 3), and the in-app notice names the book (recommended by the author); (b) wait for MQ3, and name the book if a tag allows it | Phone-only accounts only |
-| F4 | **A renewal notice that never arrives.** The debit waits for its notice's delivery (Decision 7). f09 says the user is told 24 hours before each debit (AC14) and what a failed debit does (AC23), but not what happens when the email or text cannot be delivered (a bounced or suppressed address, a text failing DLT, no delivery within 3 days of the `send` call); ADR 0001 does not say either. `Dropped` comes up to 3 days after the call, so possibly after the renewal date D, while the plan waits as a renewal pending on D (ADR 0001 F2, Decision 7). A notice delivered late moves the debit to D′ (Decision 7), the author's choice | f09 AC11, AC13, AC14, AC23, AC24 | (a) a failed renewal: the plan pauses as in AC23 when `Dropped` comes, not at D, the user is told in the app, and each retry (AC24) waits for its own notice; (b) the plan stays as pending, no new allowance, and a new notice (new key and D′) follows each `Dropped`, so one every 3 days, not daily, until one arrives or the user cancels; (c) debit on the in-app notice alone, 24 hours after it is posted (a change to AC14); (d) the plan ends as at its end date (AC17) | The plan only; the core launch has none, and no card builds renewals before it is answered |
+| F4 | **A renewal notice that never arrives.** The debit waits for its notice's delivery (Decision 7). f09 says the user is told 24 hours before each debit (AC14) and what a failed debit does (AC23), but not what happens when the email or text cannot be delivered (a bounced or suppressed address, a text failing DLT, no delivery within 3 days of the `send` call); ADR 0001 does not say either. `Dropped` comes at once (a suppressed address, a DLT scrub) or up to 3 days after the call, and takes effect no earlier than D and those 3 days; until then the plan waits as a renewal pending on D (ADR 0001 F2), up to about 10 days when a late notice moves the debit to D′ (Decision 7, the author's choice), against F2's 4: weigh F2 with it | f09 AC11, AC13, AC14, AC23, AC24 | (a) a failed renewal: the plan pauses as in AC23 when `Dropped` takes effect, never before D, the user is told in the app, and each retry (AC24) waits for its own notice; (b) the plan stays as pending, no new allowance, and a new notice (new key and D′) follows each `Dropped` once it takes effect, to the other contact if any, so one every 3 days at most, not daily, even for an address that drops at once, until one arrives or the user cancels; (c) debit on the in-app notice alone, 24 hours after it is posted (a change to AC14); (d) the plan ends as at its end date (AC17) | The plan only; the core launch has none, and no card builds renewals before it is answered |
 
 ## Open questions
 
@@ -132,7 +135,8 @@ Each can be sent as it stands.
 - OQ6 (only if OQ2 is no) — "Firebase sends sign-in codes and no other text. How should a user in India with only a
   phone receive book ready, delayed, refunded, and the final message after deleting the account (f01 AC17, AC28)?"
 - OQ7 — F4: "(a), (b), (c) or (d)? And when a notice arrives late, may the debit move to 4 days after its
-  replacement notice is sent (D′), or should it be another day?" The gap is f09's too; the answer goes there as well.
+  replacement notice is sent (D′), or later? It cannot be sooner: a notice may take 3 days to arrive, and you must
+  warn 24 hours ahead." The gap is f09's too; the answer goes there as well.
 
 **MSG91.**
 - MQ1 — "Can an individual with no registered business open a prepaid account for DLT texts in India and abroad?"
@@ -233,9 +237,8 @@ account-level suppression list, and can I remove an address from both when its a
   only after the `?` (E5); variables tagged since 18 November 2025 (E7, E8).
 - **Nine languages** (f12: English, Hindi, Marathi, Bengali, Tamil, Telugu, Urdu, Malayalam, Kannada): SES sends
   7-bit ASCII unless told UTF-8 (E21); `dir` works in about 95% of clients (E25); Vi registers Unicode templates (E4).
-- **Deliverability.** Gmail asks every sender for SPF or DKIM, reverse DNS, TLS and a spam rate under 0.3%; above 5,000
-  a day, SPF, DKIM and DMARC with the From domain aligned (E22). SES signs with DKIM (E20); its servers' reverse DNS
-  and TLS are `UNVERIFIED`. One-click unsubscribe is for marketing and subscribed mail (E22); the app sends none.
+- **Deliverability.** Gmail asks all senders for SPF or DKIM, reverse DNS, TLS, spam under 0.3%; above 5,000 a day,
+  aligned SPF, DKIM and DMARC (E22). SES signs with DKIM (E20), its reverse DNS and TLS `UNVERIFIED`; no marketing mail.
 - **ADRs 0007, 0001** (proposed; none accepted): codes and links go through `messaging` (0007 Decision 3; OQ2 "no" is
   F1 (c)); 0001's own notice before each debit (its Decision 2) is carried here. Neither is contradicted.
 
@@ -285,15 +288,12 @@ below was measured**: each is a published term, `UNVERIFIED` until the test card
 - ADR 0007's three conditions hold (OQ2, its OQ1, is no; Google confirms in writing that its sending needs no DLT
   registration of ours; OQ6 is answered): it reopens Firebase for codes to India; a new ADR supersedes Decision 3's
   India bullet and Decision 4 for India, with OQ6's answer for the other texts.
-- MQ2 shows a credit worth more than ₹0.25 abroad, or texts cost more than ₹1 per delivered book in a month (read from
-  the invoice): reopen A4 and F2. MQ2 or MQ6 answered, E13 changed, or an invoice off the price table by more than
-  10% for a country: update the table or the balance reading (Decision 7; data, no new ADR).
+- MQ2 shows a credit above ₹0.25 abroad, or texts pass ₹1 per delivered book in a month (invoice): reopen A4, F2. MQ2
+  or MQ6 answered, E13 changed, or an invoice 10% off for a country: update the table or balance reading (no new ADR).
 - AWS refuses SES production access, or has not granted it 7 days before launch: take A1.
-- The test card, or Gmail Postmaster Tools, shows a spam rate at or above 0.3% (E22), or SES mail in spam with
-  DKIM, SPF and DMARC passing: reopen A2.
+- The test card or Gmail Postmaster shows spam at 0.3%+ (E22), or SES mail in spam with DKIM, SPF, DMARC passing: A2.
 - Sending passes 5,000 emails a day to Gmail: move DMARC past `p=none` (E22) in a new ADR if the policy matters then.
-- TRAI or the operators change the DLT rules (categories, tags, fees, international routes), or MQ3 finds a free-text
-  tag: revisit Decision 3 and F3.
+- TRAI or operators change DLT rules (categories, tags, fees, routes), or MQ3 finds a free-text tag: Decision 3, F3.
 - ADR 0007 is superseded by one that has a sign-in provider send codes in any other case: supersede Decision 4.
 - The test card times a send past f03 AC8's minute (reopen that channel's provider), finds a delivered message with
   no delivery report (reopen `Sent`, Decision 7), or shows a price, limit or time other than E2, E12, E15, E17 or
