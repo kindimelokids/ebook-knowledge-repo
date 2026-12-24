@@ -4,7 +4,7 @@ title: "Messages ADR: gathered findings (renewal timing, balances)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m3-gathered]
 repo: knowledge-repo
@@ -89,3 +89,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Plan pending on D per 0001 F2 (author's mapping); D' = replacement send + 4 days (author, OQ7 asks); F4 options against the 3-day Dropped; +91 rows draw on the India DLT balance, others international, thresholds ₹3,330/₹6,000 under (a); poolOf before eraseUser; timed-out tries count; Dropped from the send call; AC28 row; markPaid on any payment.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-18-adr-messages.m5-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
