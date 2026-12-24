@@ -64,7 +64,18 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 4 Low), reviewer-architecture, 2026-12-24, pinned 4590188
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | README.md:24, :83; fit.py run | the noisy writer's per-chapter ±15% cancels across chapters (book-level −3% to +4% at 60/120 pages); no one-directional bias run; seed ignores the book; the headline overstates robustness |
+  | 2 | Low | README.md:25, :67-68 | "each long case adds one page" holds only for "rows grow"; "share" gives 24, 25, 25, 26, 27 |
+  | 3 | Low | README.md:46 | "37% to 45% fewer words as bullets": Complications is 35% |
+  | 4 | Low | README.md:162-164 | substituted Hindi/Urdu parts keep English word counts; bias direction not stated |
+  | 5 | Low | README.md:102-103 | "111 of 120 every time" holds for English only; Hindi 112-119 |
+  Every headline recomputed from the CSVs; run_all.sh re-run in full (116 Chrome runs): all counts identical; nothing projected; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -74,3 +85,4 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): prototype run, all four ACs answered in `prototypes/page-fit/README.md` with 13 result files beside it; code uncommitted in ebook-app `card/p4-03-page-fit` `prototypes/page-fit`; stop rule not in an earlier commit; `prototypes/` has no INDEX.md yet.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Code: ebook-app branch card/p4-03-page-fit (a3b1783). The orchestrator added prototypes/INDEX.md and project INDEX row 8. Open: the stop rule was written before results but not in an earlier commit (README says so).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-03-page-fit.m1-round-1-findings` (feeds p4-11).
