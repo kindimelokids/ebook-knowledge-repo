@@ -4,7 +4,7 @@ title: "Module map and account deletion: gathered Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m3-deletion-hardening]
 repo: knowledge-repo
@@ -165,3 +165,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 18/19 ACs; AC2 waits on the owner (OQ-D1). Map rule 9 (transactions); close in one tx with billing.closeAccount, billing.mandates queue; 0006 records (stateAt, latest committed wins); messaging send/notify/pools/signin/handleReport; poolOf, markPaid callers; sameShape fixed counts only; isErasing admin refusals; refund of second payment; dedup by event id; OQ-D2 swap spec gap. check_map2 clean, check_m4 48 failures at cca0b31, passes now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; findings 2-4 and ADR alignment filed as `p4-01-module-map.m5-gathered`; finding 5 on p4-06.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
