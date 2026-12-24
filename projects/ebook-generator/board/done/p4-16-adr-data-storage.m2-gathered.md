@@ -4,7 +4,7 @@ title: "ADR 0006: gathered findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: [p4-16-adr-data-storage.m1-round-1-mediums]
 repo: knowledge-repo
@@ -89,3 +89,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-16-adr-data-st
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC5: replay matches the map (done owed at erasing; recreated waiting row sets flag, rereads notice facts); A2 bound conditional on per-URL edge copies; edge test 70 s wait plus 4b refill test; step 1 positive control; ₹2,596; streaming .65-2.50 (E11 quote); OQ1/OQ1b split; per-closure precedence, oldest first; runbook stops writes; records 8 days after written; plus: confirmed/done replay re-runs the confirmation's own effects in one tx (plan, mandates, flag).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-16-adr-data-storage.m3-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
