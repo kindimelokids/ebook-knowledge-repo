@@ -4,7 +4,7 @@ title: "Book schema: gathered findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json]
 depends_on: [p4-02-book-schema.m2-owner-answer-ripple]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:39:50+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema.m3-gathered — Book schema: gathered findings
@@ -71,3 +73,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-02-book-schema
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 architect: findings 1-3 closed in book-schema.md (300 lines; json unchanged, INDEX still exact); parts and blankRows labelled the author's reading in C19.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Fixed/Free groups complete (picture-book parts and blankRows fixed under C19, author's reading); chapters cite F07 AC8; Choices heading credits m2; json unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
