@@ -4,7 +4,7 @@ title: "The book schema: one JSON Schema for every book, its parts, versions and
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: []
 repo: knowledge-repo
@@ -109,3 +109,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: Profile gains topic, orderedAt, sensitiveTick, confirmedNotSensitive, topicCheckKinds (traced, rules on tick/confirm/kinds and case headings in the schema); six samples updated; §Validation run re-run with jsonschema 4.26.0, 6/6 valid, 8/8 broken copies fail (two new); new §Order facts later versions read (sweep). book-schema.json 1127 lines (schema 1-664), book-schema.md 292 lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium added to `p4-02-book-schema.m1-round-1-mediums` as AC3. Owner questions Q1-Q3 (and C12's paragraph count) asked next.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
