@@ -4,7 +4,7 @@ title: "ADR: the payment provider for an individual seller in India and abroad"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-23T22:30:44+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -99,3 +99,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round-1 Highs fixed in `adr/0001-payment-provider.md` (now 268 lines; `adr/INDEX.md` count updated). Re-read the cards FAQ and the integrate page: AC24 is now gap F6 (card retries only every 36 h; UPI one debit per cycle); Decision 2 no longer sets "26 h before"; it states the cycle rules and leaves the debit day to RQ7 (how the cycle is counted, failed UPI debits, cards, the 24 h vs 36 h timing, the authorisation amount) and gap F7 (AC11 month-end renewals). The sweep also changed AC10, AC14, AC20 and AC25 and the F2 wording; new evidence row E32. The Mediums on `.m1` are left as they were.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
