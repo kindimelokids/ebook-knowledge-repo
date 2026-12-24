@@ -4,7 +4,7 @@ title: "Messages ADR: other-contact fallback vs AC14, threshold derivations"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m5-gathered]
 repo: knowledge-repo
@@ -82,3 +82,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m5-gathered` round 1 (quo
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. text-only re-send departs from f09 AC14; it does not allow a debit until the owner answers OQ7 (new sub-question matches HANDOFF); threshold derivations restored, (d) as a formula, +91 to India the author's choice.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
