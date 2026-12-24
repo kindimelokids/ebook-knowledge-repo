@@ -4,7 +4,7 @@ title: "ADR: the email and text-message providers"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: []
 repo: knowledge-repo
@@ -88,3 +88,4 @@ The module map's `notifications` port has no deciding card.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): wrote `adr/0008-email-and-sms.md` (249 lines, proposed): SES for email, MSG91 for texts, port in `messaging` (rank 1, per the module-map follow-up); pre-flight walked against reviewer-architecture's ADR checklist 2026-12-24, 3 items fixed; `adr/INDEX.md` row left to the coordinator (parallel ADR cards).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed. Follow-up: DLT template IDs in languages (module map).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
