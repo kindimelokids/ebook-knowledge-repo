@@ -4,7 +4,7 @@ title: "Module map: the round-1 Mediums and Low"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p4-01-module-map]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:35:47+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -95,3 +95,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `architecture/module-map.md` (281 lines, INDEX exact): rule 6 is now book-wide; `library.addVersion` checks every rule against all the book's versions in `library_versions`, never `madeFrom` alone; once any version had a disclaimer page every later one keeps every kind and wording; new `library.disclaimerOf(bookId)` for `generation` and `edits`. Sweep: profile (vs version 1), numbering (library assigns highest+1) and `madeFrom` (any version of the book) were already book-wide, now said so. Check script: no upward/sideways edge, no cycle, 45/45 owned items in the deletion table.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
