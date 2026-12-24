@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-23 by session `s-Prashants-MacBook-Pro-fad310b9`
+> Last updated: 2026-12-24 by session `s-Prashants-MacBook-Pro-fad310b9`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -36,18 +36,14 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-**Resume here (2026-12-23, usage limit hit; orchestrator session s-Prashants-MacBook-Pro-fad310b9):**
-- `p3-13` gate packet is in `review/`, round 2, pinned at `scratchpad/pin-p3-13-design-gate-packet-r2` (dfd71e8): run a fresh
-  reviewer-design; on PASS, ask the owner (AskUserQuestion) to pick direction 1/2/3 and approve the themes, record it here.
-- `p3-06…m1` in `review/`: round 1 FAIL, 1 High (B17 Empty "a book with no costs, total 0" no longer drawn) + 4 Lows
-  (B13 `.chip` lost, Part A dead CSS, B12 dates, B08 histories). Record the verdict, fix the High in `knowledge-repo-p3-d2`,
-  round 2; file the Lows as `p3-06…m2` (run only if direction 2 is picked).
-- `p4-01` module map written in `knowledge-repo-p4-01` (uncommitted): tick pre-flight (6 fixed), commit, release to
-  review. It asks for ADR cards not yet filed: render engine, text AI and models per tier, image AI, file storage,
-  database, sign-in, email/SMS. The orchestrator updates `architecture/INDEX.md` and the project INDEX on each release.
-- `p4-05` payment ADR running in `knowledge-repo-p4-05` (in progress).
-- Done today: p3-02/03/04/05/07 follow-ups, p3-06 fix cards, p0f-52 (filed p0f-53). Filed for the picked direction only:
-  `p3-05…m4`, `p3-07…m3`; `p3-13…m1` (packet Mediums) runs after the gate packet passes.
+**Resume here (2026-12-24, orchestrator session s-Prashants-MacBook-Pro-fad310b9):**
+- **Phase 3 gate passed 2026-12-24:** direction 2 "Friendly workshop" picked, themes approved (Decisions below).
+  Direction 2's open follow-ups run now: `p3-06…m2`. `p3-05…m4` and `p3-07…m3` stay filed and do not run (owner's
+  speed-up (b)). `p3-13…m1`, `.m2`, `p3-12…m4`, `p0f-53` are batched housekeeping.
+- Phase 4: `p4-01` round 2 PASS (close it; its Mediums go on `p4-01…m1`); `p4-05` round-2 fix written in
+  `knowledge-repo-p4-05`; `p4-02` written, AC2 waits on installing a JSON Schema validator (owner's yes);
+  `p4-03` written (code in the app worktree, results in `knowledge-repo-p4-03`), to commit and review.
+
 0. **Phase 4 (architecture) started 2026-12-23 beside the Phase 3 gate** (owner's speed-up). Twelve cards `p4-01` to
    `p4-12` in `todo/`. Runnable now with nothing from the owner: `p4-01` module map, `p4-02` book schema, `p4-03` page
    fit (local Chrome), `p4-05` payment ADR (desk). Needing the owner: `p4-04` a yes to install free renderers;
@@ -129,6 +125,10 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-23 | **A split code card's branch never merges with its known defect.** It waits; the fix card branches from it, and both merge together once the fix passes. Main never holds a known Critical/High | The owner's answer ("No, keep main clean (Recommended)"); closes Q1 | `p0f-26` (to state it in `definition-of-done.md` and `review-loop.md` before Phase 6) |
 | 2026-12-23 | **The editable back-cover description has a hard character cap with a live counter**, sized to fit the cover at the theme's type size | The owner's answer ("Character limit (Recommended)") | `p2-20….m5` (to state in feature-07 and feature-05) |
 | 2026-12-23 | **Native readers: Hindi before the core launch; Urdu before Urdu ships** | The owner's answer ("Hindi now, Urdu later") | this row |
+| 2026-12-24 | **Phase 3 gate passed: app direction 2, "Friendly workshop"** (`design/app/direction-2/`), the only one with a drawn phone layout. Its open follow-ups run; directions 1 and 3's stay filed | The owner's answer to `AskUserQuestion` ("2 Friendly workshop") | `design/compare.md` |
+| 2026-12-24 | **Book themes approved** (course/workbook, reference/case book, how-to guide, picture book; Hindi and Urdu samples), native-reader checks as decided 2026-12-23 | The owner's answer ("Approve all (Recommended)") | `design/book-themes/` |
+| 2026-12-24 | **Phone matters for first buyers:** the core launch works fully on a phone (direction 2's phone views are built with each core screen) | The owner's answer ("Yes, design phone too (Recommended)") | this row |
+| 2026-12-24 | **A failed order's page shows the full order record beside what was refunded** (f02 AC29 with f03 AC17) | The owner's answer ("Yes, show the record (Recommended)") | `design/compare.md` open item 4 |
 | 2026-12-23 | **Speed-ups, owner-approved:** (a) Phase 4 starts alongside the Phase 3 gate, since architecture does not depend on the visual direction; (b) Medium/Low findings still each become a card, but gather as criteria on one todo follow-up card per module and run near the end of a phase, not chained after every card; in Phase 3 only the picked direction's run; (c) the model fits the job: strong for code, reviews, money and security; a cheaper one for mechanical steps (regeneration, counting, cleanup) | The owner: "Yes, do that" to the proposed levers 2, 4 and 5 | this row |
 
 ## Open risks / blocked
