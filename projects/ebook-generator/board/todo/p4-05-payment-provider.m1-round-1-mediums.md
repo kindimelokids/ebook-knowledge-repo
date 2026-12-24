@@ -33,6 +33,7 @@ created: 2026-12-23
 
 - [ ] AC1 — Findings 3-8 of `p4-05-payment-provider`'s round-1 verdict are closed in the ADR, each checked against the source page it cites: both timings quoted, the reserve balance stated as the owner's open choice with a fallback, the separable decisions split or justified, the questions the sources already answer removed, f10 AC21 and AC23 in the spec fit.
 - [ ] AC2 — adr/INDEX.md count exact; no TBD.
+- [ ] AC3 — Round-2 findings 2-4 of `p4-05-payment-provider` (quoted on its done card) are closed: debit timing is not benchmarked in test mode (E32), and Revisit-when cites E32; AC14's 24-hour minimum gap is checked for cards and eMandate as well as UPI, with F3(b) updated; AC19 cites the integrate page's amount rule (max_amount).
 
 ## Files to load
 

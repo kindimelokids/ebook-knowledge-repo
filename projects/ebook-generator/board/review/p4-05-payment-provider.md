@@ -88,7 +88,17 @@ Fixes before round 2:
 | 2 | High: debit ~26 h before day D lands on the cycle's last day; one UPI debit per cycle | Decision 2 states only the page's rules and sets no debit day; RQ7 asks Razorpay how the cycle is counted and four timing points; F7 covers month-end renewals; no card builds renewals before RQ7 is answered | yes, integrate page re-read | new E32 quotes it |
 | sweep | other Meets rows | AC10, AC25 conditional on RQ7(e); AC14 timing 24-36 h; AC20 cites error fields; F2 reworded; the rest re-checked | | |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 2 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 66e5c65
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | adr/0001:67 (F6), 64 (F2), 93-97 (RQ7), 244 (E22) | F6's retry timings assume status at 36 h; the cards FAQ says a card charge takes 36 to 72 h to reach authorized, plus a working day (E24); with no new debit before a terminal status (E32), retries can be ~72 h apart, so option (b) "two retries in 3 days" breaks in live mode; RQ7 never asks |
+  | 2 | Medium | adr/0001:185-186, 193, 267-268 | debit timing to be measured in test mode, which E32's page says does not enforce the UPI 24 h window and must not be used to benchmark |
+  | 3 | Medium | adr/0001:150, 37-38, 65 | AC14 "no earlier than 24 h after notice" marked Meets, but cards and eMandate debit faster; F3(b) offers eMandate |
+  | 4 | Low | adr/0001:153, 242 | AC19 cites E20 (timing), not the integrate page's amount rule (max_amount) |
+  Round-1 Highs closed as written; 15 Meets rows checked; INDEX exact; no TBD.
+  ```
 
 ## Handoff log
 
