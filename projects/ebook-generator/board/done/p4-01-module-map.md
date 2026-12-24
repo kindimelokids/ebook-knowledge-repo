@@ -4,7 +4,7 @@ title: "The module map: every feature's modules, their boundaries, and the core-
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -108,3 +108,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `architecture/module-map.md` (now 254 lines; INDEX count updated): `eraseUser(userId, bookIds)` on the 14 modules that hold user or book data; `account-closure` moved to rank 10 (`app` 11) and calls all 14; new §Account deletion walks every owned table, prefix and queue (erased, anonymised, or kept as payment records, `UNVERIFIED` which ones, for a lawyer); rule 8 added. The four mediums are untouched, except that closure now also calls `catalog`, `metering`, `images`, `validator`, `generation` and `admin`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its findings added to `p4-01-module-map.m1-round-1-mediums` as AC3.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
