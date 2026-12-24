@@ -124,3 +124,17 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-2 fixed in `adr/0007-sign-in.md` §Limits (still 300 lines; INDEX row exact). Total spend now hard-capped at ₹2,000 a day (L4 new ₹1,000; L6 known-unpaid ₹500; L7 known-paid ₹500; L2 3 a day per number and requester; L5 9 a day per known number), worst case ₹14,000 a week, ₹60,000 in 30 days; uncapped alternative shown (₹55,000 on day 7, ₹1,96,000 in the week). MSG91 prepaid balance swept as a shared pool: what an empty balance stops, alert, manual top-up only, owner actions. OQ3 rewritten as the owner's choice (a) ₹2,000, (b) ₹500, (c) new numbers only, open bill, (d) other. Walk: 3 codes to the +92 number, the 4th refused for that requester only; the +971 known user is sent. AC3 check (L4-L7 rows, the ₹2,000 ceiling, balance, manual top-up, OQ3 (c)): FAIL on the pre-fix text, PASS now. Pre-flight re-walked (ADR and cost model checklists): 2 items fixed (overstated rule sentence; notices row wrongly under L4-L7). Findings 3-6 left.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| final-text-cap | `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` |
+| dear-country-pools | `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
