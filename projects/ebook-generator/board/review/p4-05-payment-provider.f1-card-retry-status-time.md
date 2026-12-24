@@ -75,7 +75,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-05-payment-provider`
+- Round 1: FAIL (0 Critical, 1 High, 1 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 5db7b83
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | card AC3; adr/0001:68 | the regression check greps "36 to 72 hours" anywhere; it never appears in F6, so restoring the old F6 still passes |
+  | 2 | Medium | adr/0001:161, 65, 68 | the 36-72 h figure is for created-to-authorized (success); AC23, F2, F6 apply it to failures as fact without citing RQ7 (f) as the open question |
+  | 3 | Low | adr/0001:69 vs 65 | F7 says results 1.5 to 4 days after D; a UPI result can come at about D+1 |
+  | 4 | Low | adr/0001:259, 99-101 | RQ7 (f) never asks whether a card failure can come sooner than 36 h ("typically faster") |
+  F6 arithmetic re-done and matches; no option promises what its worst case breaks; class rows consistent; scope clean; INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
