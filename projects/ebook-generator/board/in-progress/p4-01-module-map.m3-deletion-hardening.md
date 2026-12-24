@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/architecture/module-map.md]
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m2-round-1-mediums]
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
@@ -31,11 +31,11 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — The map is split so every document stays ≤300 lines: §Account deletion (and anything else that needs room) moves to its own document under architecture/, with an INDEX row and links both ways.
-- [ ] AC2 — Findings 1-10 of `p4-01-module-map.m2-round-1-mediums`'s round 1 are closed (finding 2 by adding a prefix list to `blob-store`, or another stated way).
-- [ ] AC3 — From ADR 0007 (revised): `accounts_links` with a deletion row; `messaging.priceOf(contact, kind)` for the daily SMS budget; the code limits' counts in `accounts_rate_limits`.
-- [ ] AC4 — From the book schema (owner decision D-Q2): rule 6 adds that a user's own edit keeps the same set of parts as its madeFrom version.
-- [ ] AC5 — The check script still finds no upward edge, no cycle, and every owned item with a deletion fate; INDEX exact.
+- [x] AC1 — The map is split so every document stays ≤300 lines: §Account deletion (and anything else that needs room) moves to its own document under architecture/, with an INDEX row and links both ways.
+- [x] AC2 — Findings 1-10 of `p4-01-module-map.m2-round-1-mediums`'s round 1 are closed (finding 2 by adding a prefix list to `blob-store`, or another stated way).
+- [x] AC3 — From ADR 0007 (revised): `accounts_links` with a deletion row; `messaging.priceOf(contact, kind)` for the daily SMS budget; the code limits' counts in `accounts_rate_limits`.
+- [x] AC4 — From the book schema (owner decision D-Q2): rule 6 adds that a user's own edit keeps the same set of parts as its madeFrom version.
+- [x] AC5 — The check script still finds no upward edge, no cycle, and every owned item with a deletion fate; INDEX exact.
 
 ## Files to load
 
@@ -57,7 +57,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 1 items fixed (state names moved out of the closure row's owned-data column).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -72,3 +72,5 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map.m2-round-1-mediums`'s round-1 PASS (7 Medium, 3 Low) and the follow-ons from ADR 0007's round 1 and the schema's owner answers.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 done. Split: new `architecture/account-deletion.md` (101 lines; steps, safety table, deletion fates, restore replay), `module-map.md` 260 lines with a pointer section and links both ways; INDEX row added, counts exact. m2 findings 1-10 closed (put returns `exists`, `blob-store.list`, restored row erased without a second send, ambient `db.tx` makes close and cancel one commit each, `library.running` and a write-then-check backstop, raced page gets `validator.freeChecks`, pending per-book payment counts as running, facts read at confirmation, no render under the lock and `addVersion`'s return shown, step 7 keyed send). ADR 0007: `accounts_links`, `messaging.priceOf`, L2-L5 counts. D-Q2: `book-model.sameShape` in rule 6. ADR 0006: `library` reads `fresh` (useCache false). Script: 28 modules, 124 edges, none up or sideways, no cycle, 49/49 owned items with a fate, 14 eraseUser all in the steps. Pre-flight walked 2026-12-24, 1 item fixed (state names out of the Owns column).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Split: account-deletion.md 101 lines, module-map.md 260; checker on both files: 28 modules, 124 edges, none up or sideways, no cycle, 49/49 owned items with a fate, 14 eraseUser in steps. Card modules widened to the new file and architecture/INDEX.md.
