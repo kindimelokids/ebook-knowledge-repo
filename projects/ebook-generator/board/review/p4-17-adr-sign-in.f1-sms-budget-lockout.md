@@ -102,7 +102,17 @@ Fixes before round 2:
 | 1 | High: spend under abuse unbounded (₹1,000 + d x ₹15,000) | L2 3/day, L5 9/day; new shared caps L6 ₹500/day (known, unpaid) and L7 ₹500/day (known, paid); worst case at most ₹2,000/day (L4 + L6 + L7), ₹60,000 in 30 days; uncapped growth stated (day n: ₹1,000 + (n-1) x ₹9,000); rule sentence narrowed to the per-number limits; OQ3 rewritten as a choice (a) ₹2,000, (b) ₹500, (c) new numbers only, open bill, (d) other, with what each stops | yes: walked the reviewer's 564-US-numbers case (now ₹1,500/day) | arithmetic recomputed; AC3 check fails on pre-fix text |
 | 2 | High: the shared MSG91 balance not swept | Balance paragraph: codes and AC17/AC28 notices share it; codes take at most ₹2,000/day; low-balance alert at three days of caps plus notices; manual top-up only; alerts on each cap with per-country spend; owner's action per case; SES quota added to the sweep | yes | sweep re-read over every shared pool |
 
-- Round 2: pending — fresh
+- Round 2: FAIL (0 Critical, 2 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 4a07ec8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0007:103, :116, :125-126, :136, :237-242 | the ₹2,000 ceiling can be beaten: the f01 AC28 final text sits outside L4/L6/L7; sign up a new number, delete at once, the uncapped (multi-credit) final SMS goes out and the number is new again; ₹4,000-5,000/day under (a), ₹1,000-1,250 under (b); the low-balance alert covers ~1.2 days |
+  | 2 | High | 0007:111, :113-114, :239-243 | OQ3 says caps stop users only under attack; L6/L7 keep no dear-country share and L4's ₹300 share is not in OQ3, so normal traffic to dear countries exhausts them (two paying Saudi users resending under (b); 5th Pakistani sign-up under (a)); f01 AC8/AC11 refused with no attacker, not shown to the owner |
+  | 3 | Medium | 0007:109-111, :134-135 | L2 per requester removed the cap on texts to one non-account number across requesters (~3,390/day to one person under our DLT header) |
+  | 4 | Low | 0007:160 | the AC8 Spec fit row still says L1-L5 |
+  Round-1 High 1 closed as far as it went (no growth with attack length); arithmetic recomputed; balance paragraph complete; AC1 walked on both pins; AC3 greps absent on 173512b/2251fda, present at 4a07ec8; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
