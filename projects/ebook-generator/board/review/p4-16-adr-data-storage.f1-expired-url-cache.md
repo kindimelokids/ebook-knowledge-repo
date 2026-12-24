@@ -3,7 +3,7 @@ id: p4-16-adr-data-storage.f1-expired-url-cache
 title: Fix surviving finding — expired-url-cache
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T11:01:52+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p4-16-adr-data-storage.f1-expired-url-cache — fix surviving finding: expired-url-cache
@@ -87,3 +89,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Reproduction before: lines 219, 113/246, count 0; after: nothing, nothing, 2. E4 quotes the page's expiry/cacheControl paragraph and its "as long as possible" line; A2 now rejects Supabase Storage on that documented behaviour (breaks f08 AC10/AC11 unless the edge cache stays within the link's life), weighs (a) `cacheControl` ≤ 60 s (saves ~$20.50/month at 1,000 books, edge bound unsettled) and (b) streaming through a function (saves ~$10.50, but 300/800 s limits), keeps Blob as the author's choice; trigger and follow-up now test the open point (does 60 s `cacheControl` bound the edge, 20 of 20 fetches). AC2 sweep: E10 and E9 also stopped short (default cached presigned GETs; browsers keep old copies), fixed with quotes and a `library/`-reads-uncached constraint; a Consequences line contradicted Decision 3 (store URL never shown), fixed. ADR 260 lines; `adr/INDEX.md` row 260.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Reproduction greps: 'is not stated' 0, 'refuses an expired signed URL' 0, the page's sentence 2 (before: 1, 2, 0). AC2 sweep: E10, E9 and one Consequences line fixed; ten rows hold. 0006 now 260 lines.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
