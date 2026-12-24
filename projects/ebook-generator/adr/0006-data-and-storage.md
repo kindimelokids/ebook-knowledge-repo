@@ -21,10 +21,9 @@ supersedes:
 8. [Evidence](#evidence) — every price and rule, with its source and date
 9. [Revisit when](#revisit-when) — the triggers that reopen this
 
-Who chose what: Next.js on Vercel is locked (SPEC C1); core first and the individual seller are the owner's
-(2026-12-23, `board/HANDOFF.md`). **Every other choice here is the author's**, made by this card's session, and is the
-owner's only if accepted at the Phase 4 gate. `E<n>` points to a row of [Evidence](#evidence). **Nothing was measured**:
-this card may open no account, so every price and behaviour below is a vendor's published statement.
+Who chose what: Next.js on Vercel is locked (SPEC C1); core first and the individual seller are the owner's (2026-12-23,
+`board/HANDOFF.md`). **Every other choice is the author's**, the owner's only if accepted at the Phase 4 gate. `E<n>` is a
+row of [Evidence](#evidence). **Nothing was measured**: every price and behaviour is a vendor's published statement.
 
 ## Decision
 
@@ -77,26 +76,38 @@ erases; this section says how the stores chosen here make that true end to end, 
 | Supabase logs (7 days on Pro, E2) | Not edited. Postgres error lines can carry values from the failed statement, such as an email in a unique-violation detail (`UNVERIFIED` for Supabase's logs) | Our own log lines carry ids only (constraint below); the database's own error lines age out in 7 days, and LQ2 asks whether that is acceptable |
 | Kept payment records | Kept, live and in backups, as the map's deletion table says | SPEC F1 "the payment records the law requires" |
 
-**The restore rule.** A restore puts a backup's data back into the project: the page says a point-in-time restore
-"replaces the current database state", and for a daily backup that it restores "the desired backup data to your
-project" (E3). Either way it could bring back users and books erased after the backup was taken. Therefore:
+**The restore rule.** A point-in-time restore "replaces the current database state"; a daily one restores "the desired
+backup data to your project" (E3). Either could bring back users and books erased since the backup. Therefore:
 
-1. Each erasure writes an **erasure record** outside the database, under the deleting module's own prefix, that expires by
-   itself after **8 days** (7 days of backups plus 1): `account-closure` writes `closure/erasures/<closureId>.json`
-   holding the user id and book ids; `library` writes `library/erasures/<bookId>.json` for a whole-book deletion. A
-   record holds ids only, never a name, contact, topic or content. Vercel Blob sets such an expiry with `ttlDays` (E12).
-   A closure confirmed but still waiting for running work (feature-01 AC24) has a record too: at confirmation, before
-   it is reported, `account-closure` writes `closure/erasures/<closureId>.pending.json` (user id, no expiry); when the
-   closure finishes it writes the 8-day record above, then removes the pending one.
-2. After any restore, and before the app serves a request, the restore runbook lists both prefixes
-   (`blob-store.list(prefix, under)`, carried to the map by `p4-01-module-map.m2-round-1-mediums`) and replays every
-   record, calling the same idempotent `eraseUser` and `deleteBook` steps. A pending record whose closure request the
-   restored database lacks recreates it, so `closure.steps` runs again and cancels the plan again; that call must be
-   idempotent. Blobs created after the backup and no longer referenced are swept by the same runbook.
+1. **Erasure records** live outside the database, under the deleting module's own prefix, hold ids only (never a
+   name, contact, topic or content) and are never edited. `account-closure` keeps up to three per closure, under
+   `closure/erasures/<userId>/`:
+   - `<closureId>.confirmed.json`, written by `closure.steps`' first step, **after** the confirmation's `db.tx`
+     commits: a rolled-back confirmation leaves none, and a crash before the write reruns the step.
+   - `<closureId>.cancelled.json`, written on cancel (feature-01 AC27) **before** the cancel's `db.tx` commits; then
+     `confirmed`, then `cancelled`, are removed. Cancel is refused once erasure has begun. Neither has an expiry: one
+     a crash leaves behind belongs to an account that still exists.
+   - `<closureId>.done.json` (book ids), expiring after 8 days (`ttlDays`, E12), written after the last erasure step;
+     then every other record in the user's folder is removed.
+   - `library` writes `library/erasures/<bookId>.json` (8 days) as the first step of a whole-book deletion, after the
+     `db.tx` that marks the book as deleting commits. A book deletion cannot be cancelled.
+2. After any restore, before the app serves a request, the runbook lists both prefixes (`blob-store.list(prefix,
+   under)`, in the map by `p4-01-module-map.m2-round-1-mediums`) and replays by precedence: `done`, the same idempotent
+   `eraseUser` steps again; `cancelled`, nothing; `confirmed` alone, the closure request recreated in `waiting`, so
+   `closure.steps` re-checks running work and cancels the plan again (an idempotent call) before it erases; a book
+   record, `deleteBook` again. The runbook then sweeps blobs that no restored row references, and only those.
 3. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
 
-So nothing erased can outlive the deletion by more than 7 days in a backup, or 8 days as a bare id in an erasure
-record, and neither is visible to the app or the admin. Whether that tail is acceptable in law is LQ1 and LQ2 below.
+**Why the order holds.** An "erase" record is written only after the database commits that request; a cancel is on
+record before the database commits it. So a stale record can only keep an account, never erase one. A rolled-back
+confirmation leaves no record; a crash after its commit reruns the step; a crash between `cancelled` and the cancel's
+commit leaves the closure running (the user saw the cancel fail), and its `done` wins; a crash after the commit leaves
+`cancelled` beside `confirmed`, so the replay still does nothing. No other record the replay reads can go stale
+towards erasing: `done` follows erasure, which cannot be undone; a book record follows its commit, with no cancel; the
+sweep spares every referenced blob. Backup 00:00, confirm 10:00, cancel 11:00, restore 12:00: `confirmed` with
+`cancelled`, so the account stays. The cost runs the other way (open risk below).
+
+So nothing erased outlives its deletion by over 7 days in a backup or 8 days as bare ids, unseen by app or admin (LQ1, LQ2).
 
 ## Open questions
 
@@ -160,14 +171,12 @@ book, versions and jobs included (`UNVERIFIED`). About 60 blob uploads per book 
 | **Total a month** | | **$28.12 ≈ ₹2,595** | **$56.65 ≈ ₹5,229** |
 | **Per book made that month** | | **$0.281 ≈ ₹26.0** | **$0.0567 ≈ ₹5.23** |
 
-What this means, for `p4-11`: at 100 books a month the fixed database fee alone is ₹23 a book, more than a Basic
-book's price of about ₹20 (C8). N1 counts only the cost of making a book, so it is not broken, but the owner's margin
-is (OQ1). Reading downloads from origin (Decision 3) costs $1.25 more at 100 books and $12.50 more at 1,000 than cached
-reads at $0.067 per GB would; that is the price of AC24 and AC28. Blob storage grows each month that books are kept:
-at month 24 of 1,000 books a month it is $30. Two offsets are not netted: Pro's Flat Rate CDN covers Blob Data Transfer
-up to 1 TB a month, though not Fast Origin Transfer, which would cut $0.34 and $3.35 (E25), but it excludes "download
-services" and file delivery that is "a majority of bandwidth usage", so whether our downloads count is `UNVERIFIED`;
-and the Pro fee's $20 usage credit (E14) is shared with functions, so `p4-06` and `p4-11` place it.
+For `p4-11`: at 100 books a month the database fee alone is ₹23 a book, above a Basic book's ~₹20 (C8); N1 (cost of
+making) holds, the margin does not (OQ1). Origin reads (Decision 3) cost $1.25 more at 100 books and $12.50 more at
+1,000 than cached reads at $0.067 per GB: the price of AC24 and AC28. Blob storage grows: $30 at month 24 of 1,000 a
+month. Not netted: Pro's Flat Rate CDN covers Blob Data Transfer to 1 TB, not Fast Origin Transfer, cutting $0.34 and
+$3.35 (E25), but excludes "download services" and file delivery that is "a majority of bandwidth usage", so whether
+ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with functions, for `p4-06` and `p4-11`.
 
 ## Consequences
 
@@ -184,14 +193,13 @@ and the Pro fee's $20 usage credit (E14) is shared with functions, so `p4-06` an
   runs from a function through the transaction pooler (E5).
 - No blob is overwritten; no store is public; no store URL is stored in a table or shown on a page. The only one a
   browser receives is Decision 3's 60 s presigned GET, by redirect.
-- `library/` files are uploaded with `cacheControlMaxAge` 60 s and read only with `useCache: false`. This bounds, and
-  does not close, three open points: Vercel's pages do not say whether `cache=0` is signed, whether a cache hit checks
-  `validUntil`, nor whether an edge copy is per URL or per pathname (E10). Closing them means streaming downloads
-  (OQ3).
+- `library/` files are uploaded at `cacheControlMaxAge` 60 s and read only with `useCache: false`. This bounds, not closes,
+  three open points (E10): is `cache=0` signed, does a cache hit check `validUntil`, is an edge copy per URL or per
+  pathname. Closing them means streaming downloads (OQ3).
 - No module logs a topic, book content, name, contact or address; logs carry ids only.
 - No copy of the database or of the files is made outside this ADR (no exports, no dumps on a laptop) without a row in
   [Deletion and backups](#deletion-and-backups).
-- Every erasure of a user or a whole book writes its erasure record before it reports success.
+- Confirmation, cancel, erasure and book deletion write erasure records in the order [Deletion and backups](#deletion-and-backups) sets.
 
 **Follow-ups** (not yet carded; the coordinator files them)
 - Module map (`p4-01…m1` or a new card): `blob-store.put` gains expiry and cache-max-age options; `account-closure` gets the prefix
@@ -199,7 +207,7 @@ and the Pro fee's $20 usage credit (E14) is shared with functions, so `p4-06` an
   deletion; §Ports names this ADR for both ports.
 - A prototype card once the owner opens the two accounts: query round trip from a `bom1` function through the pooler;
   a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; one restore
-  drill on a throwaway project, replaying erasure records, a pending one included; and the Vercel edge test on
+  drill on a throwaway project, replaying `confirmed`, `cancelled`, `done` and book records; and the Vercel edge test on
   `library/` objects X (max age 60 s), Y and Z (default max age), each given 60 s URLs with `cache=0` removed:
   (1) X's first stripped fetch refused outright (4xx) means `cache=0` is signed and the edge gap is closed;
   (2) else a second fetch within 10 s must show a cache hit (control); (3) at expiry + 5 s, Y served means a hit
@@ -214,29 +222,23 @@ and the Pro fee's $20 usage credit (E14) is shared with functions, so `p4-06` an
 - A `bom1` function and the Mumbai database are close enough that a page's queries stay fast (`UNVERIFIED`).
 - Micro compute (1 GB, 200 pooler clients, E6) carries launch traffic and the job runner `p4-06` picks.
 - Supabase keeps its backups in the project's region: its pages do not say (`UNVERIFIED`).
+- A deletion confirmed or a book deleted just before a database loss, before its record is written, returns on restore.
 
 ## Context
 
-- **What the stores must hold** (SPEC C2, F8, KICKOFF §3 Book storage): a book is structured content, the source of
-  truth, plus rendered files, per user and versioned, downloadable any time through a link that works for 15 minutes
-  and fails once the book or account is deleted (feature-08 AC9, AC10, AC24, AC28). Uploads larger than a function's
-  4.5 MB request body can go straight to Blob (E19).
-- **Deletion** (SPEC F1, R14, R48; feature-01 AC23, AC29, AC30): account, books, files and credits go; only the payment
-  records the law requires stay. The map gives every module an `eraseUser`; this ADR makes the stores and backups obey it.
-- **Hosting, assumed** (author's, until `p4-06` is accepted): the web app and its functions run on Vercel (C1) in
-  `bom1`, Mumbai, whose prices research confirmed (E18); long jobs run where `p4-06` decides. What changes if `p4-06`
-  decides otherwise: (a) Vercel Workflows or Queues in `bom1`: nothing. (b) A Postgres-backed job queue: its worker
-  needs session-mode or direct connections (E5), counted against Micro's 60 direct connections (E6), and compute is
-  sized then. (c) A worker or render service off Vercel or outside Mumbai: it reaches Blob with a read-write token,
-  as Vercel advises for code outside Vercel (E9), and the database in session mode, with cross-region latency and
-  transfer to measure; if it is far from Mumbai, revisit. (d) The web app leaves Vercel: that supersedes C1, and A2
-  and A3 reopen.
-- **India data residency.** The research names no residency rule; it names only Mumbai prices for Vercel functions and
-  Blob (E13, E18). As reported, the DPDP Rules 2025 set no general rule that data stay in India; a localisation duty
-  is reported only for Significant Data Fiduciaries' traffic data (E17), which a small individual seller is not
-  expected to be (`UNVERIFIED`, LQ1). Keeping the app's own data in Mumbai is the author's choice: it costs nothing
-  extra here (Supabase and Vercel both have Mumbai, E1, E13), keeps functions, database and files in one region, and
-  leaves OQ2 open. Neon and R2 offer no India location (E7, E16).
+- **What the stores must hold** (SPEC C2, F8, F1, R14, R48; feature-08 AC9, AC10, AC24, AC28; feature-01 AC23, AC29,
+  AC30): versioned content and files per user, downloadable through a 15-minute link that fails once the book or
+  account is deleted; at deletion everything but the payment records the law requires goes. Large uploads can go
+  straight to Blob (E19).
+- **Hosting, assumed** (author's, until `p4-06` is accepted): the app and its functions run on Vercel (C1) in `bom1`
+  (E18). If `p4-06` decides otherwise: (a) Vercel Workflows or Queues in `bom1`: nothing changes. (b) A Postgres-backed
+  queue: its worker needs session-mode or direct connections (E5), against Micro's 60 (E6). (c) A worker off Vercel or
+  outside Mumbai: Blob by read-write token (E9), the database in session mode, latency to measure, revisit if far.
+  (d) The app leaves Vercel: that supersedes C1, and A2 and A3 reopen.
+- **India data residency.** The research names none, only Mumbai prices (E13, E18). As reported, the DPDP Rules 2025
+  impose no general localisation, only on Significant Data Fiduciaries' traffic data (E17), which a small seller is not
+  expected to be (`UNVERIFIED`, LQ1). Keeping data in Mumbai is the author's choice: it costs nothing extra (E1, E13),
+  keeps everything in one region and leaves OQ2 open. Neon and R2 have no India location (E7, E16).
 - **No accepted ADR exists**; `adr/0001` (proposed) is not contradicted: payment records are kept as it and the map say.
 
 ## Evidence

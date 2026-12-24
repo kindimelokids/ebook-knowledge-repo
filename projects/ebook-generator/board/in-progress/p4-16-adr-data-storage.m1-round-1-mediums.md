@@ -23,9 +23,10 @@ review_lines: 1
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
-5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+5. [Regression check](#regression-check) — round 1's High (stale pending closure record)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -56,9 +57,22 @@ review_lines: 1
 
 - Accepting the ADR (the Phase 4 gate does).
 
+## Regression check
+
+Round 1's High: a pending closure record outlived a cancel, so a restore erased a kept account. From the repo root:
+
+```sh
+f=projects/ebook-generator/adr/0006-data-and-storage.md
+grep -c 'then removes the pending one' $f                                  # 241ecc4: 1; fixed: 0
+grep -c '<closureId>.cancelled.json' $f                                    # 241ecc4: 0; fixed: 1
+grep -c 'Backup 00:00, confirm 10:00, cancel 11:00, restore 12:00' $f     # 241ecc4: 0; fixed: 1 (the timeline walked)
+```
+
+Seen 2026-12-24: on the text as reviewed at 241ecc4, `1 0 0`; after the fix, `0 1 1`.
+
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on 2026-12-24, 13 items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on 2026-12-24, 13 items fixed; re-checked for round 2 on 2026-12-24, 4 items fixed (the High; records' expiry needing an op the port lacks, replaced by removal; a lingering `confirmed` after a crash, closed by per-user folders and the `done` sweep; the f1 grep).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -81,6 +95,12 @@ review_lines: 1
   | 8 | Low | 0006:115-120 | OQ1's "no" removes only Supabase, not Vercel Pro |
   Figures recomputed and correct otherwise; E3, E9-E14, E25 quotes accurate; f1 greps hold; 298 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: the pending closure record survives a cancel or a rolled-back confirmation, and a restore erases a kept account | per-user folder `closure/erasures/<userId>/`, write-once records: `confirmed` written by closure.steps' first step after the confirmation commits; `cancelled` written before the cancel's commit, then `confirmed` and `cancelled` removed; cancel refused once erasure begins; `done` after the last erase step, 8-day expiry, then the folder cleared; replay: done > cancelled > confirmed-alone (recreate in waiting, recheck running work); crash points stated; the cost (a confirmation seconds before a database loss can come back) under Open risks | yes: walked backup 00:00, confirm 10:00, cancel 11:00, restore 12:00 at 241ecc4 | inline greps print 1 0 0 at 241ecc4, 0 1 1 now; f1 greps still nothing, nothing, 2 |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -91,3 +111,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Findings 2-8 and f1 round-2 items closed; OQ1 rewritten (₹23/book at 100, Pro needed, Neon = Singapore); library/ reads from origin; shared-copy open point bounded and tested; new OQ3 (accept the 60 s or stream, ~$22.50/month); f1 greps still pass.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in 0006's restore rule. Records per closure under `closure/erasures/<userId>/`: `confirmed` written after the confirmation tx commits (by closure.steps' first step); `cancelled` written before the cancel tx commits, then `confirmed` and `cancelled` removed; `done` (8 days) after erasure, then the user's other records removed. Replay precedence done > cancelled > confirmed; confirmed alone recreates the closure in `waiting`. Crash cases stated; residual (a closure or book deletion lost if the database fails before its record is written) is in Open risks. Timeline walked: before, the account is erased; after, `confirmed` + `cancelled` → kept. AC2-style sweep: done, book records and the blob sweep cannot go stale towards erasing. Regression check added to this card. Architecture files untouched (the matching account-deletion.md update is on p4-01.m4: per-user folder, three record kinds, precedence). 0006 = 300 lines; INDEX row 300; f1 greps still nothing, nothing, 2.
