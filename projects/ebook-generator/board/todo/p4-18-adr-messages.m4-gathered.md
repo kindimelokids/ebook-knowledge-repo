@@ -35,6 +35,7 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 - [ ] AC2 — Findings 3-5 are closed: which pool rows count against which MSG91 balance and which threshold each balance uses; poolOf read before eraseUser for the AC28 final text; one 3-day clock shared with ADR 0007, and timed-out tries' spend stated.
 - [ ] AC3 — OQ2 still equals ADR 0007's OQ1 word for word; ≤300 lines; INDEX exact.
 - [ ] AC4 — From p4-17.m1 (2026-12-25): Decision 7 counts Dropped's 3 days from the send call (as ADR 0007 now does), not the first try; the f01 AC28 Spec fit row says a paying account's final text can drop too.
+- [ ] AC5 — From `p4-17-adr-sign-in.m1-round-1-mediums` round-1 finding 2: 0008's Follow-ups say billing calls markPaid on any payment, a pack included (ADR 0007 L7).
 
 ## Files to load
 

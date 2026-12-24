@@ -71,7 +71,17 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 1 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned 50457a7
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | adr/INDEX.md:11 (card AC5; log line 81) | AC5 ticked but the 0007 INDEX row still names only "the DLT or Google brand questions"; a session sending the SMS-cap choice is not routed to 0007 |
+  | 2 | Medium | 0007:103, :125 vs module-map.md:39, :267; 0008:190 | billing calls markPaid on a pack per 0007, but the map and 0008 Follow-ups say only a plan's first payment, and 0007's Follow-ups do not hand it back |
+  | 3 | Low | 0007:122 | "at most 3 tries in its 3 days" vs midnight-IST part reset: 4 tries possible |
+  | 4 | Low | 0007:151 (E7, :261) | "makes no account (E7)" is the author's inference; E7 says only the same 200 |
+  Every other AC1-AC10 finding and the four coordinator items closed; all figures recomputed and match; OQ1 = 0008 OQ2; no fact lost; vendor spot-checks match; 300 lines, INDEX count exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -81,3 +91,4 @@ review_lines: 1
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC10 closed in `adr/0007-sign-in.md` (300 lines; INDEX row names the SMS-cap question). Plus the coordinator's items: a pack makes a user paid (author; L7, OQ3); balance alert per MSG91 balance (0008 MQ6); a notice's 3 days run from its `send` call and timed-out tries count (0008 to match). §Limits prose after the parts table became a case table. `.f2`'s regression check PASS; `.f1-final-text-cap`'s check already failed before this card (it expects f1's ₹400/₹100 shares, changed by `.f2`).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC10 plus four added items: §Limits case table; DLT ₹5,900/yr; L5 caps every number at 9/day; US·CA columns; length limits in Constraints/Follow-ups/Revisit with what breaks; any payment counts as paid (author's choice, in OQ3); alert per MSG91 balance; one 3-day clock from send; timed-out tries count. f2 check passes; f1.f1 check already superseded by f2.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL. Finding 1 was the coordinator's error: an INDEX checkout before pulling discarded the agent's row edit; restored for round 2. Findings 2-4 filed as `p4-17-adr-sign-in.m2-gathered` (0008 side on p4-18.m4; map side already on p4-01.m5).
