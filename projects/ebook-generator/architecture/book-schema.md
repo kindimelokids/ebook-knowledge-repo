@@ -3,7 +3,7 @@
 > One JSON Schema (draft 2020-12) for every book: its versions, each version's content, the four book types, images,
 > captions, the copyright, disclaimer and cover pages, and the language with its script direction. The writer, the
 > validator, the editor, `layout` and `library` all read it through `book-model` ([module-map.md](module-map.md)).
-> Schema 1.1. Written for `p4-02-book-schema` and `p4-02-book-schema.m1` on 2026-12-24 by the architect session. A
+> Schema 1.1. Written for `p4-02-book-schema` and its m1 and m2 on 2026-12-24 by the architect session. A
 > choice not traced to the spec, the owner or the module map is this card's own, in [Choices](#choices-this-card-made).
 
 ## INDEX
@@ -39,19 +39,22 @@ Editable means feature-07 AC7, or the owner on 2026-12-24, lets the user change 
 | `Extras.mcqs` (question, options, `answer`) | feature-07 AC7 | Pages; an MCQ with no marked answer (`answer: null`) is a warning (feature-07 AC13) |
 | `Image.asset`, `Image.source` in any place, the cover's included | feature-07 AC7, AC23–AC25, by a swap only | the upload rules of feature-06 AC11–AC14; Pages |
 
-Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`, and the number of anything (owner 2026-12-24, D-Q2):
-chapters, sections, cases, steps, picture-book parts and pages, extras, options, worksheet items, table rows. The editor
-offers no way to add or remove a part; a change of shape goes through Rewrite with AI (feature-07 AC16).
+Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`. **Fixed counts** (a change goes through Rewrite with AI,
+F07 AC16): chapters (F05 AC1); sections, steps, cases, picture-book pages (owner, D-Q2); extras and their items, a
+case's seven parts (F05 AC12, AC19, C6); callouts, MCQ options, table rows (owner, D-Q4); worksheet items and options,
+table columns, a case part's table blocks (C19). **Free counts:** paragraphs and bullet points (owner, D-Q4), the back
+cover within 1 to 4 paragraphs (owner, D-C12), a case part's paragraph and list blocks (C19).
 
 ## How to read the schema
 
-- **Lines 1 to 917 are the schema; the rest are six sample books** in its `examples` keyword (2020-12 §9.5:
+- **Lines 1 to 936 are the schema; the rest are six sample books** in its `examples` keyword (2020-12 §9.5:
   "sample JSON values associated with a particular schema" [js]). Read with a line limit to skip them.
 - The root is a `Book`: `schemaVersion`, `bookId`, `versions`. Each `Version` holds provenance and one `BookContent`.
   Validate one version's content alone against `#/$defs/BookContent`.
 - `BookContent` = `profile` (fixed at the order) + `cover` + `backCover` + `copyrightPage` + `disclaimerPage` + `body`.
   `profile.type` picks the body's shape: `CourseBody`, `CaseBody`, `HowToBody` or `PictureBody`. `ExtrasMatchOrder`
-  and `DisclaimerMatchesOrder` hold the rules between `profile` and the rest.
+  and `DisclaimerMatchesOrder` hold the rules between `profile` and the rest; `CourseIntrosFrom11`, applied to the
+  whole `Book`, requires every course chapter's `intro` from schema 1.1 (C18), so content validated alone skips it.
 - Image places: a **required** place holds an `Image` and has no caption (cover, chapter opener, case photo,
   picture-book page). An **optional** place holds `null` or a `Figure` (an `Image` with its caption): course sections
   and how-to steps (feature-05 AC21–AC23, D7).
@@ -127,8 +130,9 @@ The schema checks every rule inside one version, `profile` against the rest incl
   judge's findings (AC24, AC26), and a ticked book with no kind found carries all three; caps, sentence counts,
   page counts, image counts per tier, readability and characters (AC8–AC15).
 - **Across versions** (`library.addVersion`, module map §Rules every module keeps, rule 6): the same `profile` in every
-  version, numbers without a gap, `madeFrom` within the book, and a disclaimer page kept once any version had one.
-  Not yet in that rule: a user's own edit keeps its `madeFrom`'s shape (D-Q2); the editor enforces it meanwhile.
+  version, numbers without a gap, `madeFrom` within the book, a disclaimer page kept once any version had one, and a
+  user's own edit having `book-model.sameShape` with its `madeFrom` on the fixed counts above (D-Q2, D-Q4, C19;
+  `p4-01-module-map.m3-deletion-hardening` AC4).
 - **Not in the schema at all:** the free preview (contents page and chapter 1, F02, F08 AC5). It is not a version;
   `orders` owns it (`orders_previews`) and it is outside the core slice (module map A6). C17.
 
@@ -171,6 +175,7 @@ must_fail = [
  ("sample-course-en", "tips present, not ordered", lambda b: pr(b)["extrasOrdered"].update(tips=False)),
  ("sample-course-en", "chapter intro holds a line feed", lambda b: ch0(b).update(intro="Two\nlines")),
  ("sample-course-en", "confirmed not sensitive, yet a page", confirmed),
+ ("sample-course-en", "a 1.1 chapter without its intro", lambda b: ch0(b).pop("intro")),
  ("sample-case-en", "first case has 6 parts", lambda b: ch0(b)["cases"][0]["parts"].pop()),
  ("sample-case-en", "medical topic, neither ticked nor confirmed", lambda b: pr(b).update(sensitiveTick=False)),
  ("sample-case-en", "two medical wordings", lambda b: page(b)["wordings"].append(w("medical"))),
@@ -200,13 +205,12 @@ for want, rows in (("fails", must_fail), ("passes", must_pass)):
 EOF
 ```
 
-**Output, run 2026-12-24** with `jsonschema` 4.26.0 (`Draft202012Validator`, a conforming validator) on Python
-3.10.6, in a scratch virtual environment installed with the owner's yes; the command above run with its
-`python -I`, from this folder, after `p4-02-book-schema.m1`'s changes. `check_schema` raised nothing. It printed:
+**Output, run 2026-12-24** with `jsonschema` 4.26.0 (`Draft202012Validator`) on Python 3.10.6, a scratch venv installed
+with the owner's yes, as `python -I` from this folder after `p4-02-book-schema.m2`. `check_schema` raised nothing:
 
 ```
 samples: sample-course-en valid, sample-case-en valid, sample-howto-en valid, sample-picture-en valid, sample-course-hi valid, sample-picture-ur valid
-sample-course-en, each fails: chapter 1 has 4 MCQs; no topic; tips present, not ordered; chapter intro holds a line feed; confirmed not sensitive, yet a page
+sample-course-en, each fails: chapter 1 has 4 MCQs; no topic; tips present, not ordered; chapter intro holds a line feed; confirmed not sensitive, yet a page; a 1.1 chapter without its intro
 sample-case-en, each fails: first case has 6 parts; medical topic, neither ticked nor confirmed; two medical wordings; ticked, no page; ticked, page says the AI judge added it; medical found, page has only legal
 sample-howto-en, each fails: step 1 image has no caption; title ends in a line feed; title holds U+2028
 sample-picture-en, each fails: a checklist in Let's talk and play; extras ordered, Let's talk and play null; MCQ answer 3 of 3 options
@@ -216,15 +220,13 @@ sample-course-en, each passes: back cover of 1 paragraph; a 1.0 document with no
 sample-howto-en, each passes: version 2 edits a caption
 ```
 
-**The samples.** Course, case book, how-to and picture book are the four Phase 3 theme samples in full
-(`design/book-themes/<type>/`); Hindi and Urdu, the `indian-languages` excerpts as rendered (Hindi chapter 1; Urdu
-Part 1, no extras, and a second version swapping page 2's picture for a kept upload). The two course books are
-schema 1.1, with the theme's chapter intros; the other four stay 1.0, valid under 1.1. C16: what this card wrote.
+**The samples.** The four Phase 3 theme samples in full (`design/book-themes/<type>/`); the `indian-languages` Hindi
+chapter 1 and Urdu Part 1 (no extras; a version 2 swaps page 2's picture for a kept upload). The two course books are
+1.1, with the theme's intros; the other four stay 1.0, valid under 1.1. C16: what this card wrote.
 
 ## Versioning
 
-- Every document carries `schemaVersion` `1.<minor>`: the schema it was written with. The app ships one schema file,
-  the newest; validate every stored document with it.
+- Every document carries `schemaVersion` `1.<minor>`, the schema it was written with; validate all with the newest.
 - **A consumer may rely on**, for all of 1.x: every field name, type, required or optional status and enum value; the
   four body shapes; the fixed counts; and that **the newest 1.x schema accepts every 1.x document**. Not the
   reverse: an older schema refuses a newer document's added fields (`additionalProperties: false`), as 1.0 refuses a
@@ -232,10 +234,9 @@ schema 1.1, with the theme's chapter intros; the other four stay 1.0, valid unde
 - **A minor version** (1.1) only adds an optional field or loosens a limit. **A major version** (2.0) is any other
   change: renaming, removing or retyping a field, a new enum value, a tighter limit. It ships with an upgrade in
   `book-model` that reads every 1.x document; a stored version's content is never changed in meaning (F07 AC2).
-- **1.1** (2026-12-24) added `CourseBody` chapters' optional `intro` (owner, D-Q3). It also tightened: the rules
-  between `profile` and the rest, MCQ answers within their options, one wording per kind, every line break in
-  `Text`. Each refuses only what the spec already forbids, and no book has been stored yet (no app exists), so it
-  stays a minor version; once books are stored, a tightening is a major version as above.
+- **1.1** (2026-12-24) added `CourseBody` chapters' `intro` (owner, D-Q3), required from 1.1 on (C18), and tightened
+  the rules between `profile` and the rest, MCQ answers, one wording per kind and line breaks in `Text`. Each refuses
+  only what the spec forbids and no book is stored yet, so it stays minor; once books are stored, a tightening is major.
 - **May change with no schema change:** the caps (`layout`), the template's fixed words and heading words
   (`languages`), image counts and maximum pages per tier (`catalog`), readability limits (`validator`).
 
@@ -245,50 +246,50 @@ None is the owner's; each is this card's (p4-02 and its m1, 2026-12-24), with th
 
 - **C1** Samples in the schema's `examples`, because the card may write only two files. Beat: one fixture file per
   sample (needs a change to the card's modules). Revisit when app tests need the fixtures as files.
-- **C2** `profile` copied into every version, so `layout.compose(content, format)`, `validator.freeChecks(content, …)`
-  and `validator.judge(content, …)` get one self-contained object, and no later version needs `orders` (which
-  `edits` and `generation` may not call). It holds every order-time fact a later version reads ([sweep](#order-facts-later-versions-read)).
-  Beat: profile once per book (a second argument everywhere). Cost: `library.addVersion` checks it is the same.
+- **C2** `profile` copied into every version, so `layout.compose`, `validator.freeChecks` and `validator.judge` get
+  one self-contained object holding every order-time fact ([sweep](#order-facts-later-versions-read)), and no later
+  version needs `orders`. Beat: profile once per book (a second argument everywhere). Cost: `addVersion` compares it.
 - **C3** Composed parts are not stored ([table](#parts-of-a-book-stored-or-composed)). Beat: storing them (two copies drift).
 - **C4** Plain text, no markup, one paragraph per array item, no line break of any kind. Beat: Markdown or HTML, which
   would let generated text carry layout (SPEC C3) and must be cleaned.
-- **C5** The schema admits what a user may save past a warning (empty text, an MCQ with no marked answer, a long
-  picture-book page); feature-04's checks judge generated versions. Beat: a strict schema, which would refuse a
-  save feature-07 AC13 allows.
+- **C5** The schema admits what a user may save past a warning (empty text, no marked MCQ answer, a long picture-book
+  page); feature-04 judges generated versions. Beat: a strict schema, refusing saves feature-07 AC13 allows.
 - **C6** Feature-05 AC19's counts (3, 1, 5, 3, 4) and AC12's seven parts are in the schema: feature-05 says its
   criteria hold for every version, user-edited ones included.
 - **C7** No cap values in the schema; each editable capped field names its `layout.fieldLimits` entry (module map A5).
-- **C8** Language as one of nine fixed `{code, script, direction}` triples, codes from ISO 639-1 [loc] and ISO 15924
-  [iso]. Urdu is `Arab`; Nastaliq is the font the template sets (F12 AC17). Beat: `Aran`, "Arabic (Nastaliq
-  variant)" [iso], which would put a font decision in the data.
-- **C9** No files in the schema: `library` owns them (`library_files`) and remakes them from content (SPEC C2). This
-  also keeps printer names out of the data.
-- **C10** A paid image swap's version has `origin: "edit"`: F08 D5 (owner) shows four labels, and a swap sits in F7,
-  Edit. Beat: a fifth value `image-swap` (a label My Library's D5 lacks; the charge already tells a paid swap apart,
-  F07 AC24, AC33); `rewrite` (acts on a chapter's text, F07 AC16). Revisit if the owner wants swaps listed apart.
+- **C8** Language is one of nine `{code, script, direction}` triples, codes from ISO 639-1 [loc] and ISO 15924 [iso].
+  Urdu is `Arab`; Nastaliq is the template's font (F12 AC17). Beat: `Aran` [iso], a font decision in the data.
+- **C9** No files, so no printer names: `library` owns them (`library_files`) and remakes them from content (SPEC C2).
+- **C10** A paid image swap is `origin: "edit"`: F08 D5 (owner) shows four labels; a swap sits in F7, Edit. Beat:
+  `image-swap` (no D5 label; the charge marks a paid swap, F07 AC24, AC33); `rewrite` (F07 AC16). Revisit if asked.
 - **C11** Chapter, section, case, step and part titles count as "each chapter's text" (F07 AC7).
 - **C12** Shapes the spec leaves open, taken from the Phase 3 themes: tips may have a heading; MCQs have 2 to 4
   options and may have an explanation; worksheet items are write, choose, table or draw; a case part is paragraphs,
-  bulleted lists or a table (doses). (The back cover's 1 to 4 paragraphs is now the owner's, D-C12.)
+  bulleted lists or a table (doses).
 - **C13** The copyright year, 2026 or later, is stored with the version, so content alone remakes the page (SPEC C2).
 - **C14** The disclaimer wording is copied into the version with its `wordingRef`: `layout` may not call
   `content-policy` (module map, allowed calls), and the validator compares the copy with the wording in force.
 - **C15** Ids are opaque strings of up to 128 letters, digits and `_ . : -`.
-- **C16** In the samples, this card wrote: the Hindi back cover and QnA model answers (the excerpt shows neither;
-  translated from the English course, not checked by a native reader), the case book's table columns, the Urdu
-  second version, every image's `asset` and `source` (the samples' art is the designer's drawings), and every
-  `profile.topic`, `orderedAt` and topic-check result (the themes record none; the case book is ticked and medical).
+- **C16** In the samples, this card wrote: the Hindi back cover and QnA model answers (translated from the English
+  course, not checked by a native reader), the case book's table columns, the Urdu version 2, every image's `asset`
+  and `source`, and every `profile.topic`, `orderedAt` and topic-check result (the themes record none).
 - **C17** The free preview gets no shape here. Beat: a `Preview` definition now (it would fix the shape of a feature
   outside the core slice before `orders` is planned). Revisit when Phase 5 plans F2's free preview.
+- **C18** `generation` writes every course chapter's `intro`; `CourseIntrosFrom11` refuses a 1.1+ book lacking one.
+  Beat: naming only the writer and the validator (nothing refuses a missing intro before `layout`). Revisit at 2.0.
+- **C19** The author's reading of D-Q4's principle, not the owner's words: worksheet items, worksheet options and table
+  columns are boxes, so fixed; a case part's paragraph and list blocks are free text, its table blocks fixed. Beat:
+  free columns (a column changes every row) or fixed case blocks (they are the case's prose). Revisit if the owner differs.
 
 ## Decisions by the owner
 
-The owner's answers to `AskUserQuestion`, 2026-12-24, all four the recommended option (HANDOFF §Decisions):
+The owner's answers to `AskUserQuestion`, 2026-12-24, each the recommended option (HANDOFF §Decisions):
 - **D-Q1** An image's caption is editable text. Schema: `Figure.caption` is a `Text`; editor table above.
-- **D-Q2** The user changes text only: no section, step, case or page is added or removed, and every count stays
-  as ordered; a change of shape goes through Rewrite with AI. Schema: unchanged (it cannot compare versions).
-- **D-Q3** The course theme's one-line chapter intro stays, as an editable field: `CourseBody` chapters' `intro`,
-  schema 1.1, optional so 1.0 documents stay valid.
+- **D-Q2** The user changes text only: no section, step, case or picture-book page is added or removed; a change of
+  shape goes through Rewrite with AI. Checked by `library.addVersion` with `book-model.sameShape`, not the schema.
+- **D-Q3** The course theme's one-line chapter intro stays, editable: `CourseBody` chapters' `intro`, schema 1.1 (C18).
+- **D-Q4** "Free text, fixed boxes": inside the text, paragraphs and bullet points may be added or removed; callouts,
+  quiz answer options and table rows stay fixed, changed only by Rewrite with AI. Read wider by the author: C19.
 - **D-C12** The back-cover description may be 1 to 4 paragraphs when edited (3 or 4 when generated), under the cap.
 
 ## Sources

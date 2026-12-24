@@ -31,9 +31,9 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1 and 4 of `p4-02-book-schema.m1-round-1-mediums`'s round 1 are closed; finding 3 points to `p4-01-module-map.m3-deletion-hardening` AC4 (`book-model.sameShape`).
-- [ ] AC2 — Finding 2: the md lists exactly which counts stay fixed under D-Q2, per the owner's answer on paragraphs, list items, callouts, options and table rows (HANDOFF §Decisions); json:39's emptied part agrees; D-C12 is named beside it.
-- [ ] AC3 — §Validation run re-run with the installed validator and replaced; INDEX exact.
+- [x] AC1 — Findings 1 and 4 of `p4-02-book-schema.m1-round-1-mediums`'s round 1 are closed; finding 3 points to `p4-01-module-map.m3-deletion-hardening` AC4 (`book-model.sameShape`).
+- [x] AC2 — Finding 2: the md lists exactly which counts stay fixed under D-Q2, per the owner's answer on paragraphs, list items, callouts, options and table rows (HANDOFF §Decisions); json:39's emptied part agrees; D-C12 is named beside it.
+- [x] AC3 — §Validation run re-run with the installed validator and replaced; INDEX exact.
 
 ## Files to load
 
@@ -54,7 +54,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (Schema card) on 2026-12-24, 0 items fixed (3 of 3 held: every field typed and required explicit, checked by script; samples validated by the run; versioning stated).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,7 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m1-round-1-mediums`'s round-1 PASS (3 Medium, 1 Low).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1 and AC3 done; AC2 held for the owner's answer (md 'Not editable' paragraph now lists only settled counts and the open question; json:39 untouched). F1: Extras description names ExtrasMatchOrder. F3: cross-version shape rule pointed to book-model.sameShape (p4-01…m3 AC4). F4: CourseIntrosFrom11 requires every course chapter's intro from schema 1.1 (C18). venv jsonschema 4.26.0: 6 samples valid, 20 broken fail, 4 legal pass; output re-run identical. json 1404 lines (schema 1-936), md 300; INDEX rows updated.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC2 done on the owner's D-Q4 'Free text, fixed boxes' (2026-12-24): md lists the fixed counts (chapters; sections, steps, cases, pages D-Q2; extras, case parts F05; callouts, MCQ options, table rows D-Q4; worksheet items and options, table columns, case table blocks C19 = author's reading) and the free ones (paragraphs, bullets D-Q4; back cover 1-4 D-C12; case paragraph and list blocks C19); open line removed; json:39, Lines, Block, callouts descriptions agree. Descriptions only, validation re-run identical (6 valid, 20 fail, 4 pass). md 300, json 1404, INDEX exact. Pre-flight ticked. Follow-on for p4-01: book-model.sameShape must compare only the fixed counts (paragraphs, bullets, case paragraph/list blocks free).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. D-Q4 (owner, free text, fixed boxes) and C19 (author's reading) list fixed and free counts; json descriptions agree; CourseIntrosFrom11 (C18) with a new broken book; validation 6/20/4 unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. D-Q4 (owner, free text, fixed boxes) and C19 (author's reading) list fixed and free counts; json descriptions agree; CourseIntrosFrom11 (C18) with a new broken book; validation 6/20/4 unchanged.

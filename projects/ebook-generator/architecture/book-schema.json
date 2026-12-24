@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ebook-generator:schema:book:1",
   "title": "Book",
-  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Schema 1.1, written by p4-02-book-schema and p4-02-book-schema.m1, 2026-12-24. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
-  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras and the image places, $defs/Image and $defs/Figure; (5) $defs/ExtrasMatchOrder and DisclaimerMatchesOrder, the rules between profile and the rest; (6) $defs/Version, provenance; (7) examples, six sample books at the end of the file: skip them unless you are testing.",
+  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Schema 1.1, written by p4-02-book-schema and its m1 and m2, 2026-12-24. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
+  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras and the image places, $defs/Image and $defs/Figure; (5) $defs/ExtrasMatchOrder and DisclaimerMatchesOrder, the rules between profile and the rest, and CourseIntrosFrom11, the rule between schemaVersion and the course chapters; (6) $defs/Version, provenance; (7) examples, six sample books at the end of the file: skip them unless you are testing.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "bookId", "versions"],
@@ -21,6 +21,7 @@
       "description": "Oldest first. A version is never changed once made (feature-07 AC2, AC4)."
     }
   },
+  "allOf": [{"$ref": "#/$defs/CourseIntrosFrom11"}],
   "$defs": {
     "Id": {
       "type": "string",
@@ -36,9 +37,9 @@
       "type": "array",
       "minItems": 1,
       "items": {"$ref": "#/$defs/Text"},
-      "description": "One or more paragraphs, in order. An emptied part is one empty paragraph."
+      "description": "One or more paragraphs, in order. A user's edit may add or remove paragraphs (owner D-Q4, 2026-12-24), the back cover within 1 to 4 (D-C12); text emptied by the user is one empty paragraph, never none."
     },
-    "Lines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Text"}, "description": "A bulleted list, in order."},
+    "Lines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Text"}, "description": "A bulleted list, in order. A user's edit may add or remove bullet points (owner D-Q4, 2026-12-24); a list emptied by the user is one empty bullet point."},
     "Version": {
       "type": "object",
       "additionalProperties": false,
@@ -373,7 +374,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [],
-      "description": "Only the extras ordered (profile.extrasOrdered), each in the fixed number (feature-05 AC18, AC19). An empty object when none was ordered. Each property is optional here; book-model.validate checks presence against profile.extrasOrdered.",
+      "description": "Only the extras ordered (profile.extrasOrdered), each in the fixed number (feature-05 AC18, AC19). An empty object when none was ordered. Each property is optional here; ExtrasMatchOrder requires each ordered extra and forbids each other one, in every chapter and in a picture book's Let's talk and play.",
       "properties": {
         "tips": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/Tip"}},
         "worksheet": {"$ref": "#/$defs/Worksheet"},
@@ -501,7 +502,7 @@
               "title": {"$ref": "#/$defs/Text"},
               "intro": {
                 "$ref": "#/$defs/Text",
-                "description": "Schema 1.1: the one-line introduction on the opener page, editable (owner 2026-12-24). Optional, so 1.0 documents, which have none, stay valid."
+                "description": "Schema 1.1: the one-line introduction on the opener page, editable (owner 2026-12-24). generation writes one for every chapter; CourseIntrosFrom11 requires it in every document of schema 1.1 or later, and it is optional here only so 1.0 documents, which have none, stay valid."
               },
               "openerImage": {"$ref": "#/$defs/Image", "description": "Required place, no caption."},
               "sections": {
@@ -515,7 +516,7 @@
                     "heading": {"$ref": "#/$defs/Text"},
                     "paragraphs": {"$ref": "#/$defs/Paragraphs"},
                     "figure": {"$ref": "#/$defs/OptionalPlace"},
-                    "callouts": {"type": "array", "items": {"$ref": "#/$defs/Callout"}}
+                    "callouts": {"type": "array", "items": {"$ref": "#/$defs/Callout"}, "description": "Fixed in number by a user's edit (owner D-Q4)."}
                   }
                 }
               },
@@ -527,7 +528,7 @@
       }
     },
     "Block": {
-      "description": "One piece of a case's part: a paragraph, a bulleted list, or a table such as doses.",
+      "description": "One piece of a case's part: a paragraph, a bulleted list, or a table such as doses. A user's edit may add or remove paragraph and list blocks; table blocks, with their rows (owner D-Q4) and columns, stay fixed (C19, the author's reading of D-Q4).",
       "oneOf": [
         {
           "type": "object",
@@ -913,6 +914,24 @@
           }
         }
       ]
+    },
+    "CourseIntrosFrom11": {
+      "description": "Applied at the root, the one place that knows schemaVersion: in a document of schema 1.1 or later, every course chapter of every version has its intro (owner D-Q3). A 1.0 document has none. Content validated alone against BookContent skips this rule.",
+      "if": {"properties": {"schemaVersion": {"const": "1.0"}}},
+      "else": {
+        "properties": {
+          "versions": {
+            "items": {
+              "properties": {
+                "content": {
+                  "if": {"properties": {"profile": {"properties": {"type": {"const": "course-workbook"}}}}},
+                  "then": {"properties": {"body": {"properties": {"chapters": {"items": {"required": ["intro"]}}}}}}
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "examples": [
