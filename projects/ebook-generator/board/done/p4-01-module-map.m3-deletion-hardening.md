@@ -4,7 +4,7 @@ title: "Module map: deletion hardening and the round-1 follow-ons"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m2-round-1-mediums]
 repo: knowledge-repo
@@ -129,3 +129,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 split into `.f1-read-only-edits` and `.f2-remake-wait-bound`; AC2 unticked with their ids; findings 3-4 on `p4-01-module-map.m4-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 2 fix card(s)
