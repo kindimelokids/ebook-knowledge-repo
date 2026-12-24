@@ -4,13 +4,13 @@ title: "ADR 0008: gathered Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages.m1-round-1-mediums]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T15:49:39+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -68,3 +68,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m1-round-1-mediums`'s round-1 PASS (finding 1 is on p4-01-module-map.m4-gathered AC4; finding 2 on the job-runner card).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
