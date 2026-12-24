@@ -64,7 +64,16 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-02-book-schema
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 6623452
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | book-schema.md:42 | "(changed by Rewrite with AI, F07 AC16)" covers every Fixed count, but AC16 rewrites one chapter in place and F05 AC19/AC12 fix extras' items and a case's seven parts in every version; D-Q2's route covers only sections, steps, cases, pages |
+  | 2 | Low | book-schema.md:280-281 | fixing picture-book parts reads F07 AC8, not D-Q4; the revisit trigger fires only on D-Q4 |
+  | 3 | Low | book-schema.md:282 | no rejected alternative recorded for blankRows and picture-book parts |
+  Every counted array is in exactly one group; citations match HANDOFF word for word; parts-as-chapters and blankRows-as-box sound; heading credits m2; chapters cite F07 AC8; json unchanged; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -74,3 +83,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-02-book-schema
 - 2026-12-24 architect: findings 1-3 closed in book-schema.md (300 lines; json unchanged, INDEX still exact); parts and blankRows labelled the author's reading in C19.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Fixed/Free groups complete (picture-book parts and blankRows fixed under C19, author's reading); chapters cite F07 AC8; Choices heading credits m2; json unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-02-book-schema.m4-gathered`.
