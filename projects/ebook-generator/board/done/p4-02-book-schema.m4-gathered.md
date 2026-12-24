@@ -4,7 +4,7 @@ title: "Book schema: gathered wording findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/book-schema.md]
 depends_on: [p4-02-book-schema.m3-gathered]
 repo: knowledge-repo
@@ -83,3 +83,4 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m3-gathered` round 1 (quot
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Fixed counts grouped by what may change them (Rewrite with AI per D-Q2/D-Q4; no user edit, rewrite undecided under C19; never in any version per F07 AC8/AC16, F05 AC19/AC12); C19 narrowed with three beaten alternatives; new C20 for picture-book parts under F07 AC8 with its own trigger.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; Lows filed as `p4-02-book-schema.m5-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
