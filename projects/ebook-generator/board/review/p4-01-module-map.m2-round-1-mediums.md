@@ -4,7 +4,7 @@ title: "Module map: m1's round-1 Mediums, and the ADR follow-ons"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p4-01-module-map.m1-round-1-mediums]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:53:37+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m2-round-1-mediums — Module map: m1's round-1 Mediums, and the ADR follow-ons
@@ -75,3 +77,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC6 closed in `architecture/module-map.md` (298 lines, INDEX exact). m1 r1 findings: 2 closure steps are numbered `jobs.step`s with a restart sweep; 3 `cancel` only while `waiting`, a compare-and-set to `erasing`; 4 `billing.finalNoticeFacts` stored on the closure row before erasure; 5 `jobs` port must delete a done or abandoned payload (requirement on p4-06); 6 a stopped preview counts in `orders.running` until `JobEnded`; 7 (the done card's Fixes-table columns) cannot be reproduced after the fact, for the orchestrator to note. m1 r2 race: `addVersion` adds a raced kind under the book lock and re-renders; refuses only outside N..N+2 (A11). ADR 0007: `accounts.handle`, `accounts_verifications`, `accounts_rate_limits`; ADR 0006: `put` expiry, `closure/`, both erasure-record prefixes, `replayErasures` on closure and library; ADR 0008: `languages.sms` returns the DLT template id. Script: 28 modules, 122 edges, none up or sideways, no cycle, 50/50 owned items with a deletion fate, 14 eraseUser called. Pre-flight walked 2026-12-24, 1 item fixed (the race policy moved into `library` so one module holds it).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: AC1 finding 7 (done/p4-01-module-map.md's Fixes table lacks Reproduced?/Verified by) recorded as not reproducible after the fact; the table is history and is not edited.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. map 298 lines; check script: 28 modules, 122 edges, none up or sideways, no cycle, 50 owned items with deletion fates, 14 eraseUser
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
