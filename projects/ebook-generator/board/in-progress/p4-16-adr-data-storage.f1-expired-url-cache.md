@@ -3,7 +3,7 @@ id: p4-16-adr-data-storage.f1-expired-url-cache
 title: Fix surviving finding — expired-url-cache
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-16-adr-data-storage
 depth: 1
 source: review of p4-16-adr-data-storage round 2, 2026-12-24
 created: 2026-12-24
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T11:01:52+0530
+branch: 
 ---
 
 # p4-16-adr-data-storage.f1-expired-url-cache — fix surviving finding: expired-url-cache
@@ -84,3 +84,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-16-adr-data-storage round 2 (depth 1).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
