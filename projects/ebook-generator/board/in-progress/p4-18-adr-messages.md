@@ -79,6 +79,13 @@ The module map's `notifications` port has no deciding card.
   | 9 | Low | 0008:152-166 | Spec fit omits f07 AC37, f10, f11 messages and SMS for phone-only accounts |
   20 evidence rows re-read; arithmetic recomputes; DLT eligibility stated as open; f01 AC28 provider-log gap stated as a risk; 0001 consistent.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: "one link with no variable part" presented as a DLT rule | Rule corrected to E5: one link as a `#url#` variable, fixed whitelisted domain and path, the changing part after "?"; per-book link taken (f03 AC8); app routes must give each book such an address; F3 (a) now "order number and the link to the book"; f01 AC17 row says link, no title | yes: E5 page | E5 text against Decision 3, Constraints, OQ1, F3 |
+| 2 | High: contradicts ADR 0007 on a "no" to DLT | OQ2 quotes 0007's rewritten OQ1 word for word (normalised match True); F1 (c), OQ6, Decision 4, S1, spec-fit f01 AC8 and Revisit now follow 0007: Firebase for India codes only after a "no", Google's written word and an OQ6 answer; the other texts (book ready, delayed, refunded, final message) left to the owner in OQ6 | yes: 0007:186-189 vs 0008 F1 | normalised-text script; read side by side |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -89,3 +96,4 @@ The module map's `notifications` port has no deciding card.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed. Follow-up: DLT template IDs in languages (module map).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed in `adr/0008-email-and-sms.md` (now 265 lines, INDEX row updated): links in Indian texts follow E5 (fixed part whitelisted, parameters after `?`), so a text links to its book; on a DLT "no" sign-in codes go through Firebase as ADR 0007 decides, OQ2 quotes 0007 OQ1 word for word, and the other texts to India are owner question OQ6. Findings 3-9 left to `p4-18-adr-messages.m1-round-1-mediums`.

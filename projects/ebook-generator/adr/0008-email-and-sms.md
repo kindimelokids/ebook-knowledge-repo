@@ -41,14 +41,18 @@ reviewer may most want to question are marked "(author's choice)". `E<n>` points
    HTML and a plain-text part, charset UTF-8 (E21), `lang` and `dir` set from `languages.dir(lang)` (E25); no web
    font, no attachment (a link instead), no open or click tracking (author's choice).
 3. **Text messages: MSG91**, one prepaid account, for every number in every country (E12–E14).
-   - **India** (+91): the owner registers on one operator's DLT platform as Principal Entity, one 6-letter header,
-     and one content template per message kind and language, of type **Service Implicit** (E3), then binds MSG91 as
-     the telemarketer (E11). Templates carry only `#numeric#` variables and one whitelisted link to the library page
-     with no variable part (E5, E7, E8); no book title or other free text goes in a text ([F3](#findings-for-the-owner)).
+   - **India** (+91), if the owner registers (OQ2): the owner registers on one operator's DLT platform as Principal
+     Entity, one 6-letter header, and one content template per message kind and language, of type **Service
+     Implicit** (E3), then binds MSG91 as the telemarketer (E11). Templates carry `#numeric#` variables and at most
+     one link, a `#url#` variable (E7, E8) whose fixed part (domain and path) is whitelisted and whose parameters
+     come after the `?` (E5): a text about one book links to that book in My Library, as f03 AC8 asks. No book title
+     or other free text goes in a text ([F3](#findings-for-the-owner)). If the owner does not register, see
+     [F1](#findings-for-the-owner).
    - **Elsewhere:** MSG91's international route, priced per country (E13, [F2](#findings-for-the-owner)).
 4. **Sign-in messages** (codes, email links, resets) go through the same port: the module map has `accounts` send them
-   through `messaging` (its A8). If ADR 0007 (`p4-17`) instead lets a sign-in provider send its own, that traffic
-   leaves this ADR, and the provider's sending domain needs the same DKIM, SPF and DMARC (assumption S1, [Context](#context)).
+   through `messaging` (its A8), and ADR 0007 has the app send every code and link itself. If the owner answers
+   OQ2 no, sign-in codes to numbers in India can go through Firebase instead, once ADR 0007's own conditions hold
+   (its OQ1 and Revisit when); the other texts to India wait on OQ6 (assumption S1, [Context](#context)).
 5. **Order of work** (core first, owner 2026-12-23): the core launch needs the SES adapter only. The MSG91 adapter and
    the DLT registration come with F1's phone sign-in. DLT takes days, not hours (E2, E11), so the owner starts it
    when phone sign-in is planned, not when it is built.
@@ -61,9 +65,9 @@ Gaps between what the spec asks and what the rules or prices allow. Each needs t
 
 | # | Gap | Criteria hit | Options for the owner | Blocks |
 |---|---|---|---|---|
-| F1 | **DLT asks for business papers.** Vi lists "Individual" and "Sole Proprietor" as Principal Entity types, but asks for a "valid business PAN", "business proofs", the authorised person's ID and a letter of authorisation (E1). Whether an unregistered individual with a personal PAN and no business proof is accepted is not stated anywhere read (`UNVERIFIED`, DQ1). A vendor says a proprietor uses their own PAN and names Udyam, Shop & Establishment or a trade licence as business proof, and that Jio wants a GST number or another KYC paper (E10). Udyam is free, online and by self-declaration, but asks for PAN and GSTIN (E26) | f01 AC8, AC17, AC28 for numbers in India | (a) apply as an Individual first and ask the registrar (DQ1); (b) get a Udyam certificate first: free, and it is also one of the two papers ADR 0001's sole-proprietorship route needs (ADR 0001 OQ1); whether it needs GST is ADR 0001's AQ1; (c) offer phone sign-in only outside India until (a) or (b) works: a spec change | Phone sign-in and texts in India only; the core launch has neither |
+| F1 | **DLT asks for business papers.** Vi lists "Individual" and "Sole Proprietor" as Principal Entity types, but asks for a "valid business PAN", "business proofs", the authorised person's ID and a letter of authorisation (E1). Whether an unregistered individual with a personal PAN and no business proof is accepted is not stated anywhere read (`UNVERIFIED`, DQ1). A vendor says a proprietor uses their own PAN and names Udyam, Shop & Establishment or a trade licence as business proof, and that Jio wants a GST number or another KYC paper (E10). Udyam is free, online and by self-declaration, but asks for PAN and GSTIN (E26). The owner's answer is OQ2, which is ADR 0007's OQ1 word for word | f01 AC8, AC17, AC28 for numbers in India | (a) apply as an Individual first and ask the registrar (DQ1); (b) get a Udyam certificate first: free, and it is also one of the two papers ADR 0001's sole-proprietorship route needs (ADR 0001 OQ1); whether it needs GST is ADR 0001's AQ1; (c) do not register: then sign-in codes to Indian numbers can go through Firebase instead (ADR 0007's OQ1), which ADR 0007 reopens only once Google confirms in writing that its sending needs no DLT registration of ours and OQ6 is answered (its Revisit when). Firebase sends sign-in codes only, so the other texts a phone-only user in India must get (book ready, delayed, refunded, and the final message after deleting the account; f01 AC17, AC28) would have no sender: OQ6 asks the owner, and this ADR does not answer it | Phone sign-in and texts in India only; the core launch has neither |
 | F2 | **A text abroad can cost more than the book.** MSG91 charges per destination in credits: India 1, US 6, UK 27, UAE 58, Saudi Arabia 108, Nepal 200, Bangladesh 205, Pakistan 247 (E13). If a credit is worth an Indian text (₹0.25, E12; our reading, `UNVERIFIED`, MQ2), one text to Pakistan costs about ₹61.75 + 18% GST = ₹72.9, and a sign-in code costs the same. f01 Q8 allows phone codes from any country | f01 AC8, AC17 (phone accounts outside India) | (a) accept the cost; (b) allow phone sign-in only from a list of countries the admin keeps: a spec change to f01 AC8; (c) cap texts per account per day, with in-app notices beyond the cap: a spec change to AC17 | Phone sign-in abroad only; `p4-17` meets the same cost for codes |
-| F3 | **A text in India cannot name the book.** Since TRAI's direction of 18 November 2025, every template variable must be tagged by type, and generic variables are refused (E7, E8). `#url#` and `#numeric#` are confirmed (E7, E8); a tag for free text in any script, such as a book title, is not (`UNVERIFIED`, MQ3) | f03 AC8 ("naming the book") and f12 AC6, AC7 for phone-only accounts | (a) a text gives the order number (`#numeric#`) and the library link, and the in-app notice names the book (recommended by the author); (b) wait for MQ3, and name the book if a tag allows it | Phone-only accounts only |
+| F3 | **A text in India cannot name the book.** Since TRAI's direction of 18 November 2025, every template variable must be tagged by type, and generic variables are refused (E7, E8). `#url#` and `#numeric#` are confirmed (E7, E8); a tag for free text in any script, such as a book title, is not (`UNVERIFIED`, MQ3) | f03 AC8 ("naming the book") and f12 AC6, AC7 for phone-only accounts | (a) a text gives the order number (`#numeric#`) and the link to the book (Decision 3), and the in-app notice names the book (recommended by the author); (b) wait for MQ3, and name the book if a tag allows it | Phone-only accounts only |
 
 ## Open questions
 
@@ -71,11 +75,23 @@ Each can be sent as it stands.
 
 **The owner.**
 - OQ1 — "Which domain will the app use, and where is its DNS managed? Email needs DKIM, SPF and DMARC records on it,
-  and every text in India may link only to a web address registered on the DLT platform (E5, E20, E22)."
-- OQ2 — F1: "(a), (b) or (c)? Do you already hold a Udyam certificate or a GST number?"
+  and every link in a text in India must have its domain and path registered on the DLT platform (E5, E20, E22)."
+- OQ2 — F1, asked as ADR 0007's OQ1, word for word (its E14 and A1 are ADR 0007's rows; one answer serves both):
+  "Will you register on the telecom operators' DLT portal as the sender of our texts to Indian numbers
+  (a principal entity, a header, and a template per message and language; ₹5,900 at one operator by one source)?
+  The documents asked for are framed for companies (PAN, CIN, GST or TAN), so whether an individual may register is
+  unclear (E14). If you do not, sign-in codes to Indian numbers can go through Firebase instead, at about ₹6.46
+  each, worded by Firebase rather than by us. But Firebase sends sign-in codes only: the other texts a phone-only
+  user in India must get (book ready, delayed, refunded, and the final message after deleting the account) would
+  then have no sender, and ADR 0008 asks you about those separately. And no Google page we read says whether
+  Firebase's own sending spares us DLT registration at all (`UNVERIFIED`), so we would ask Google in writing before
+  relying on it." Ask with it: "Do you already hold a Udyam certificate or a GST number?"
 - OQ3 — F2: "(a), (b) or (c)? If (b), which countries?"
 - OQ4 — F3: "(a) or (b)?"
 - OQ5 — "Which 6-letter sender name should texts in India show (E2)? Operators add a two-letter prefix (E8)."
+- OQ6 (only if OQ2 is no) — "Firebase can send sign-in codes, but it sends no other text. How should a user in
+  India who signed up by phone, with no email address, receive the other texts: book ready, delayed, refunded,
+  and the final message after deleting the account (f01 AC17, AC28)?"
 
 **MSG91.**
 - MQ1 — "Can an individual in India, with no registered business, open a prepaid account and send both DLT texts in
@@ -104,7 +120,7 @@ account-level suppression list, and can I remove an address from both when its a
 | A3 | Twilio for texts | $0.0832 a segment to India (E16): ₹7.68 at E27. A Hindi notice of up to 134 characters is 2 segments (E15), ₹15.36, against ₹0.59 at MSG91 (E12, E15): 26 times as much, near the ₹20 book. It still needs the same DLT registration for its domestic route (E8) | MSG91 answers MQ1 no and AWS (A4) has no usable India price |
 | A4 | AWS End User Messaging for texts, so one vendor sends both channels | Its per-country prices sit in a CSV this card did not read, and it asks India's rules for its local price (E28): no rupee figure to weigh (`UNVERIFIED`). One AWS account for both is a real gain | Its India and international prices, read, are no higher than MSG91's; or MSG91 answers MQ1 no |
 | A5 | Texts to India over an international route, which needs no DLT (E8) | The sender name is replaced with a random number (E8), so a user cannot tell who wrote; Twilio's price is A3's; and TRAI says every Principal Entity, "Sender or Businesses", must follow TCCCPR (E6), so an Indian seller dodging DLT this way is a legal risk (`UNVERIFIED` as law) | A lawyer says an Indian individual may send this way, and F1 cannot be met |
-| A6 | No texts: phone-only accounts get in-app notices only | f01 AC17 and AC28 require a text, and a deleted account has no app to show a notice in | The owner drops phone sign-in (F1 (c) or F2 (b) taken to its end) |
+| A6 | No texts: phone-only accounts get in-app notices only | f01 AC17 and AC28 require a text, and a deleted account has no app to show a notice in | The owner drops phone sign-in (F2 (b) taken to its end), or answers OQ6 with in-app notices only |
 
 ## Consequences
 
@@ -127,7 +143,9 @@ account-level suppression list, and can I remove an address from both when its a
 - About 13 text kinds (f12 AC6's list, the renewal notice of f09 AC14, plan paused, a sign-in code) in 9 languages
   is about 117 templates for the owner to register (`UNVERIFIED` count; the feature cards fix the kinds).
 - Texts in India carry numbers only as `#numeric#` variables, with dots, dashes and currency signs in the fixed text
-  (a date as three numbers, a dollar amount as two), and one link with no variable part (E5, E7, E8).
+  (a date as three numbers, a dollar amount as two), and at most one link: its domain and path fixed and
+  whitelisted, anything that varies, such as the book's id, after the `?` (E5, E7, E8). So the app's routes give
+  each book a library address of that shape.
 - Emails use the reader's own fonts: Gmail ignores web fonts (E25). Urdu may show in a Naskh face, not Nastaliq
   (`UNVERIFIED`); Gmail on the web sets a whole email right to left if it holds any right-to-left text (E25).
 - An email never attaches a book or a receipt file; it links to the app (author's choice; SES advises links, E18).
@@ -154,8 +172,8 @@ account-level suppression list, and can I remove an address from both when its a
 | Criteria | What messaging must do | How |
 |---|---|---|
 | f01 AC6, AC13, AC14 | Email a verification, sign-in or reset link in the user's language | SES, through `accounts` (Decision 4, S1) |
-| f01 AC8, AC13 | Text a one-time code to any country | MSG91; India by DLT template (F1); abroad at F2's price |
-| f01 AC17 | The same notices by text for a phone-only account | MSG91, one template per kind and language; no book title (F3) |
+| f01 AC8, AC13 | Text a one-time code to any country | MSG91; India by DLT template, or Firebase on ADR 0007's conditions if OQ2 is no (F1); abroad at F2's price |
+| f01 AC17 | The same notices by text for a phone-only account | MSG91, one template per kind and language; a link to the book, no title (F3); India only if the owner registers (F1) |
 | f01 AC28 | A final email or text, then keep no address or number | `messaging` keeps nothing after sending (module map); SES and MSG91 keep their own send logs: how long is `UNVERIFIED` |
 | f03 AC8, AC12, AC14, AC15; Q8 | A notice within 1 minute of its event | Queue `messaging.send`; provider time unmeasured (open risk, MQ4) |
 | f09 AC6, AC14, AC20–AC23 | Receipts and the 24-hour renewal notice, by email or text | Email by SES; text by MSG91 with numbers as `#numeric#` |
@@ -188,9 +206,11 @@ account-level suppression list, and can I remove an address from both when its a
   above 5,000 a day, SPF and DKIM and DMARC with the From domain aligned (E22). SES signs with DKIM (E20) and provides
   the reverse DNS and TLS of its own servers (`UNVERIFIED`, not read). One-click unsubscribe is for marketing and
   subscribed mail (E22); the app sends none.
-- **Assumption S1, about `p4-17`** (in progress beside this card): sign-in codes and links go through `messaging`, as
-  the module map's A8 has it. If ADR 0007 picks a provider that sends its own codes, this ADR still holds for every
-  other message, and its DLT work for codes moves to that provider.
+- **Assumption S1, about `p4-17`:** sign-in codes and links go through `messaging`, as the module map's A8 has it
+  and ADR 0007 (proposed) decides, MSG91 included. On a "no" to OQ2 (ADR 0007's OQ1), codes to India can go
+  through Firebase once Google confirms in writing that its sending needs no DLT registration of ours and OQ6 is
+  answered (ADR 0007, Revisit when); this ADR still holds for every other message, and the texts Firebase does not
+  send wait on OQ6.
 - **ADR 0001** (proposed, not accepted) has the app send its own 24-hour notice before each debit (its Decision 2);
   this ADR carries that notice and contradicts nothing in it. No ADR is accepted yet.
 
@@ -234,7 +254,11 @@ Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last tr
 
 ## Revisit when
 
-- MSG91 answers MQ1 no, or the registrar refuses an individual (DQ1) and the owner takes no paper: reopen A3, A4, A6.
+- MSG91 answers MQ1 no: reopen A3 and A4.
+- The owner answers OQ2 (ADR 0007's OQ1) no, or the registrar refuses an individual (DQ1) and the owner takes no
+  paper, and Google confirms in writing that its sending needs no DLT registration of ours, and OQ6 is answered:
+  sign-in codes to India go through Firebase as ADR 0007's Revisit when allows; write a new ADR superseding
+  Decision 3's India bullet and Decision 4 for India, with the owner's answer to OQ6 for the other texts.
 - MQ2 shows a credit worth more than ₹0.25 abroad, or texts cost more than ₹1 per delivered book in any month, read
   from MSG91's invoice: reopen A4 and F2.
 - AWS refuses or delays SES production access past a week before launch: take A1.
@@ -244,6 +268,6 @@ Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last tr
 - Sending passes 5,000 emails a day to Gmail: move DMARC past `p=none` (E22) in a new ADR if the policy matters then.
 - TRAI or the operators change the DLT rules (categories, tags, fees, international routes), or MQ3 finds a free-text
   tag: revisit Decision 3 and F3.
-- ADR 0007 has a sign-in provider send its own codes: supersede Decision 4 in a new ADR.
+- ADR 0007 is superseded by one that has a sign-in provider send codes in any other case: supersede Decision 4.
 - The test card's first sends show a price, limit or time other than E12, E15, E17, E18 or E2: correct them in a new
   ADR, superseding this one if the decision no longer holds.
