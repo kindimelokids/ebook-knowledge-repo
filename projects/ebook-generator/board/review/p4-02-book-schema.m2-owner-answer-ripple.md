@@ -4,7 +4,7 @@ title: "Book schema: m1's round-1 findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json]
 depends_on: [p4-02-book-schema.m1-round-1-mediums]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:34:23+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema.m2-owner-answer-ripple — Book schema: m1's round-1 findings
@@ -73,3 +75,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC2 done on the owner's D-Q4 'Free text, fixed boxes' (2026-12-24): md lists the fixed counts (chapters; sections, steps, cases, pages D-Q2; extras, case parts F05; callouts, MCQ options, table rows D-Q4; worksheet items and options, table columns, case table blocks C19 = author's reading) and the free ones (paragraphs, bullets D-Q4; back cover 1-4 D-C12; case paragraph and list blocks C19); open line removed; json:39, Lines, Block, callouts descriptions agree. Descriptions only, validation re-run identical (6 valid, 20 fail, 4 pass). md 300, json 1404, INDEX exact. Pre-flight ticked. Follow-on for p4-01: book-model.sameShape must compare only the fixed counts (paragraphs, bullets, case paragraph/list blocks free).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. D-Q4 (owner, free text, fixed boxes) and C19 (author's reading) list fixed and free counts; json descriptions agree; CourseIntrosFrom11 (C18) with a new broken book; validation 6/20/4 unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. D-Q4 (owner, free text, fixed boxes) and C19 (author's reading) list fixed and free counts; json descriptions agree; CourseIntrosFrom11 (C18) with a new broken book; validation 6/20/4 unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
