@@ -34,6 +34,7 @@ R1 and R2. A book takes minutes to write and render; serverless functions have t
 - [ ] AC1 — One implementable decision: hosting for the web app, the background job runner, and the render service, with the measured limits from `p4-07` it rests on.
 - [ ] AC2 — Rejected alternatives with reasons and triggers; costs at 100 and 1,000 books a month, measured or UNVERIFIED with Revisit-when.
 - [ ] AC3 — The core-first slice runs on it end to end (the path traced through it).
+- [ ] AC4 — The runner gives `messaging.signin` its own capacity, so a sign-in retry never waits behind `messaging.send`, and retries within the code's life (10 minutes) or link's (1 hour), deleting the entry when sent or expired (ADR 0008 Decision 4; p4-18…m1 review finding 2).
 
 ## Files to load
 

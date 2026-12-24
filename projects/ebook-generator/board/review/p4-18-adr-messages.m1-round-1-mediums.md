@@ -66,7 +66,18 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 2 Medium, 3 Low), reviewer-architecture, 2026-12-24, pinned ca0e000
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0008:67, 173-174 vs module-map.md:38 | the map's priceOf returns Money; Decision 7 adds 'unknown'; the follow-up does not name the change |
+  | 2 | Medium | 0008:54-60 | a sign-in retry never waits only if the job runner gives messaging.signin its own capacity and retries within the code's life; not required of p4-06 |
+  | 3 | Low | 0008:65-66 | Decision 6 says every retry goes to messaging.send, with no sign-in exception |
+  | 4 | Low | 0008:74-75 | callers told to use "their dearest price" have no way to learn it |
+  | 5 | Low | 0008:69-74 | Unicode credits per length abroad is MSG91's India rule (MQ2); "longest wording" does not say it includes the longest #url# and #numeric# values |
+  All 5 ACs hold; E1, E9, E11, E12, E13, E18, E26 match; arithmetic recomputes; OQ2 = 0007 OQ1 (893/893); SES timing consistent; 296 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -76,3 +87,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 273 -> 296 lines, INDEX row exact: round-1 findings 3-9 closed (each re-read on its page: vilpower FAQ, MSG91 DLT FAQ, Udyam, SES access doc, f07/f10/f11); sign-in kinds sent at once, fallback queue `messaging.signin` (Decision 4); `priceOf` added (Decision 7); round-2 findings 2-4 closed; OQ2 still matches 0007 OQ1. Map follow-up: `messaging.signin` and `priceOf`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 0008 now 296 lines. Sign-in kinds sent inline with their own retry queue messaging.signin; priceOf in Decision 7; OQ2 still matches 0007 OQ1.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 3-5 filed as `p4-18-adr-messages.m2-gathered`, 1 on p4-01…m4, 2 on p4-06.
