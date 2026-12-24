@@ -3,7 +3,7 @@ id: p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confi
 title: Fix surviving finding — payment-confirm-race
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -196,3 +196,4 @@ rather than parked. This card is closed; the work proceeds.
 See standards/review-loop.md#depth-guard. Nothing waits on this.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 High accepted at depth 2 as `risk-001-provider-refund-outside-tx` (HANDOFF Known gaps); findings 2-3 on `p4-01-module-map.m4-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 accepted at depth 2
