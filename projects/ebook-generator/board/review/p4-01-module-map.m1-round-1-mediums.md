@@ -84,7 +84,14 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: a disclaimer page kept only if in madeFrom | Rule 6 checks every cross-version rule against all the book's versions (`library_versions`); once any version had a page, every later version carries every kind and wording any version had; a new kind gets the order-time wording; `library.disclaimerOf(bookId)` added; the other rules swept (none madeFrom-only) | yes: the V1/V2/V4 case | the case is written into rule 6; check script re-run (28 modules, 121 edges, no up/sideways edge, no cycle, 45 items with deletion rows, 14 eraseUser) |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 0 Low), reviewer-architecture, 2026-12-24, pinned f2c1c80
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | module-map.md:248-249, :50 | two jobs that can each add a disclaimer kind race: the later one's addVersion is refused; whether it re-reads disclaimerOf and re-renders, or fails and refunds, is unstated |
+  Round-1 High closed (V1/V2/V4 and two more cases walked); other cross-version rules book-wide; own script: 28 modules, 121 edges, none up or sideways, no cycle, 45 items with deletion fates, 14 eraseUser called; INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -96,3 +103,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `architecture/module-map.md` (281 lines, INDEX exact): rule 6 is now book-wide; `library.addVersion` checks every rule against all the book's versions in `library_versions`, never `madeFrom` alone; once any version had a disclaimer page every later one keeps every kind and wording; new `library.disclaimerOf(bookId)` for `generation` and `edits`. Sweep: profile (vs version 1), numbering (library assigns highest+1) and `madeFrom` (any version of the book) were already book-wide, now said so. Check script: no upward/sideways edge, no cycle, 45/45 owned items in the deletion table.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium added to `p4-01-module-map.m2-round-1-mediums` as AC6.
