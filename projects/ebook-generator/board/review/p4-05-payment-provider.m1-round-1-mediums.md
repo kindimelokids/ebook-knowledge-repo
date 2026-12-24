@@ -4,7 +4,7 @@ title: "Payment ADR: the round-1 Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0001-payment-provider.md]
 depends_on: [p4-05-payment-provider]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:22:23+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-05-payment-provider.m1-round-1-mediums — Payment ADR: the round-1 Mediums and Lows
@@ -91,3 +93,4 @@ created: 2026-12-23
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` 273 -> 300 lines, INDEX row exact, no TBD; 14 Razorpay pages re-read 2026-12-25 (new E33 webhooks/UPI tokens, E34 eMandate). Reserve is the owner's (OQ2, F5 (a)/(b)) with Decision 4's fallback; RQ2, RQ6 withdrawn; module named `billing`. Beyond the ACs, for 0008 Decision 7: each retry now waits 24 h after its own notice, so F6 is recomputed (results by 2.5/5/7.5 days at best, 5/10/15 at worst; (b) one retry). For other cards: the map's Gaps line on the name is stale (`p4-01…m5`); `billing.mandates` should not treat UPI `cancellation_initiated` as done (E33); `risk-001` may use Decision 4's fallback.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC6: both card timings quoted (E22); reserve balance the owner's OQ2 with a re-issue fallback; why one ADR; RQ2/RQ6 withdrawn; test mode not benchmarked (E32); AC14 via delivery-gated debit (0008 D7); 36-72 h success-path; F6 check; module billing. Also: F6 recomputed with 24 h after each retry notice; webhook dedup by x-razorpay-event-id (E33); Razorpay refunds a same-order second payment.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
