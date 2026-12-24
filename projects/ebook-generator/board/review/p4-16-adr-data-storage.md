@@ -4,7 +4,7 @@ title: "ADR: the database and file storage"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:36:00+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-16-adr-data-storage — ADR: the database and file storage
@@ -70,3 +72,4 @@ The module map's `db` and `blob-store` ports have no deciding card and no eviden
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): wrote `adr/0006-data-and-storage.md` (253 lines, proposed): Supabase Postgres in Mumbai `ap-south-1` + a private Vercel Blob store in `bom1`; downloads via the app then 60 s origin-read signed URLs; daily backups 7 days, erasure records (8-day TTL) replayed after any restore. Pre-flight against reviewer-architecture ADR checklist on 2026-12-24: 9 items fixed. Not done here: the `adr/INDEX.md` row (AC4, the coordinator adds it), ticking the pre-flight line, commit. Open: LQ1, LQ2 (lawyer), OQ1, OQ2 (owner); follow-ups listed in the ADR §Consequences.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed. Follow-ups filed on p4-01-module-map.m2 (blob expiry, closure/ prefix, erasure records, replay).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
