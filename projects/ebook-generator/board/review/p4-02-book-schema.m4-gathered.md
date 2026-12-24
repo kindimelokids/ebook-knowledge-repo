@@ -4,7 +4,7 @@ title: "Book schema: gathered wording findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.md]
 depends_on: [p4-02-book-schema.m3-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:45:06+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema.m4-gathered — Book schema: gathered wording findings
@@ -70,3 +72,4 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m3-gathered` round 1 (quot
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 architect: findings 1-3 closed in book-schema.md (300 lines; json unchanged; INDEX exact): Fixed counts grouped by what may change them; picture-book parts now C20 (F07 AC8); C19 and C20 record the alternatives blankRows and parts beat.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Fixed counts grouped by what may change them (Rewrite with AI per D-Q2/D-Q4; no user edit, rewrite undecided under C19; never in any version per F07 AC8/AC16, F05 AC19/AC12); C19 narrowed with three beaten alternatives; new C20 for picture-book parts under F07 AC8 with its own trigger.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
