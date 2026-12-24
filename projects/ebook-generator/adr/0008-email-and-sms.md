@@ -4,7 +4,7 @@ title: Send every email through Amazon SES and every text message through MSG91,
 status: proposed
 date: 2026-12-24
 deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
-modules: [messaging]   # rank 1 in architecture/module-map.md: send(contact, lang, kind, params, pool?), keeps no contact once sent
+modules: [messaging]   # rank 1 in architecture/module-map.md: send(contact, lang, kind, params, {key?, pool?}), keeps no contact once sent
 supersedes:
 ---
 
@@ -21,20 +21,18 @@ supersedes:
 8. [Evidence](#evidence) — every price and rule, with its source and the date it was read
 9. [Revisit when](#revisit-when) — the triggers that reopen this
 
-Who chose what: the individual seller and the core-first order are the owner's (2026-12-23, `board/HANDOFF.md`
-§Decisions made since KICKOFF); the `messaging` module is the module map's (choice A8). **Every other choice here is
-the author's**, made by this card's session, and is the owner's only if accepted at the Phase 4 gate; the ones a
-reviewer may most want to question are marked "(author's choice)". `E<n>` points to a row of [Evidence](#evidence).
+Who chose what: the individual seller and core-first order are the owner's (2026-12-23, `board/HANDOFF.md`); the
+`messaging` module is the module map's (A8). **Every other choice is the author's**, the owner's only if accepted at
+the Phase 4 gate; the most questionable are marked "(author's choice)". `E<n>` is a row of [Evidence](#evidence).
 **Nothing was measured**: this card may open no account, so every price, limit and time below is a published term.
 
 ## Decision
 
-1. **Port and boundary.** The `messaging` module (rank 1) holds the port: `send(contact, lang, kind, params, pool?)`,
-   with `contact` an email address or a phone number in E.164 form. The contact's kind picks the channel: an address
-   goes to `messaging/adapters/ses/`, a number to `messaging/adapters/msg91/`; a fake adapter serves tests. Only those
-   two adapters import an AWS or MSG91 library; `index.ts` exposes the app's own types (a contact, a kind, a pool, a
-   result `sent | refused | queued`). Every word comes from `languages`; `messaging` keeps no contact once a message
-   is sent or dropped (module map).
+1. **Port and boundary.** `messaging` (rank 1) holds the port: `send(contact, lang, kind, params, {key?, pool?})`,
+   `contact` an email address or an E.164 phone number. An address goes to `messaging/adapters/ses/`, a number to
+   `messaging/adapters/msg91/`; a fake serves tests. Only those adapters import an AWS or MSG91 library; `index.ts`
+   has the app's own types (contact, kind, pool, key, result `sent | refused | queued`). Every word comes from
+   `languages`; `messaging` keeps no contact once a message is sent or dropped (module map).
 2. **Email: Amazon SES**, API v2, region Asia Pacific (Mumbai), `ap-south-1` (E19), from a domain the owner owns
    (OQ1), with Easy DKIM's 2048-bit key (E20), a custom MAIL FROM subdomain so SPF aligns, and DMARC at `p=none` from
    the first send (E22). Production access is requested as "Transactional" once the domain is verified, at least 14
@@ -57,35 +55,41 @@ reviewer may most want to question are marked "(author's choice)". `E<n>` points
    provider refuses or times out, it goes to queue `messaging.signin`, which holds sign-in kinds only, until sent or
    until its code or link expires (10 minutes or 1 hour, f01 AC8, AC13). ADR 0007's queue entry holding "a live link
    or code until sent" is then one of `messaging.signin`. Other kinds go to `messaging.send`. A "no" to OQ2: F1 (c).
-5. **Order of work** (core first, owner 2026-12-23): the core launch needs the SES adapter only. The MSG91 adapter and
-   the DLT registration come with F1's phone sign-in. DLT takes days, not hours (E2, E11), so the owner starts it
-   when phone sign-in is planned, not when it is built.
-6. **Failure.** A send the provider refuses or times out is retried from the queue `messaging.send` (module map), a
-   sign-in kind from `messaging.signin` (Decision 4); there is no second provider for either channel (author's
-   choice; [Revisit when](#revisit-when)).
-7. **Pools, prices and the balance**: `messaging`'s side of ADR 0007's §Limits. The pools, their caps and the rule
-   for sending queued notices are ADR 0007's; this ADR does not set them.
-   - **Pools.** Every text names a pool (`new`, `unpaid` or `paid`, ADR 0007); an email draws on none. When a text
-     would pass its pool's cap for the day (from midnight IST), a code is `refused`, with the pool and when it lifts;
-     any other kind is `queued`, sent as ADR 0007 says, and dropped and deleted if unsent after 3 days (ADR 0007).
-     A sent text adds its price to table `messaging_pools`: pool, day, spend in paise, no contact.
-   - **Waiting for a queued notice.** `queued` hands back the caller's reference; `messaging` publishes `Sent(ref)` or
-     `Dropped(ref)` on `messaging.events`, no contact. The C7 renewal notice (f09 AC14) may be queued, and `billing`
-     raises the debit only after `Sent`, under ADR 0001's rules. What a dropped renewal notice does to the plan is
-     ADR 0001's and feature-09's to say, not this ADR's.
-   - **Price** (internal: `priceOf(contact, kind)` is not in `index.ts`). For a number: credits per text for its
-     country code (E13) × credits for the kind's longest wording in any of the nine languages, filled with its longest
-     variable values (longest `#url#`, most digits of each `#numeric#`) (E15; an upper bound, author's choice) ×
-     rupees per credit of the owner's last pack (E12) × 1.18 for GST (E12). Abroad, a credit's rupee value and the
-     70-Unicode-characters-a-credit rule are India's, assumed until MSG91 answers MQ2 (`UNVERIFIED`). A country with
-     no row is charged the dearest row's price (author's choice). The table, in `messaging`'s config, gives each row's
-     source URL and date read; the owner updates it after a pack at a new price, when E13 changes ("subject to
-     change"), and when an invoice differs from it.
+5. **Order of work** (core first, owner 2026-12-23): the core needs the SES adapter only; MSG91 and DLT come with F1's
+   phone sign-in. DLT takes days (E2, E11), so the owner starts it when phone sign-in is planned, not built.
+6. **Failure.** A send the provider refuses or times out is retried from `messaging.send` (module map), a sign-in
+   kind from `messaging.signin` (Decision 4); no second provider for either channel (author's choice; Revisit when).
+7. **Pools, shares, parts, outcomes and the balance**: `messaging`'s side of ADR 0007's §Limits. The pools (L4, L6,
+   L7), their code and notice shares, each share's cheap and dear part, every size, and the order and 3-day life of
+   queued notices are ADR 0007's; this ADR says only what `messaging` decides and stores.
+   - **Deciding.** A text names its pool (`new`, `unpaid` or `paid`); `messaging` takes the share from the kind (a
+     sign-in code draws on codes, any other kind on notices; `new` has codes only) and the part from the price (dear
+     above ₹5, else cheap). If the text would take its part past the day's size (days from midnight IST), a code is
+     `refused`, naming the limit and when it lifts, and a notice is `queued` (ADR 0007). An email draws on no part.
+   - **Storing.** Table `messaging_pools`, a row per day, pool, share, part and country code: spend in paise, texts
+     sent, no contact. A part's spend sums its rows; the owner's alert reports per part and country from them.
+   - **Outcomes** (author's choice). `send(…, {key?, pool?})`: the caller's `key` is also the job key, so one send per
+     key. For every send with a key, on any channel and through every retry, `messaging` publishes exactly one event
+     on `messaging.events`, with the key and no contact: `Sent(key)` once the provider has accepted the message, in
+     the job step after that acceptance (a crash can repeat a send, never report one that did not happen);
+     `Dropped(key)` when a code is refused, a queued notice ages out (ADR 0007), or an email or text still fails 3
+     days after its first try.
+   - **A debit waits for its notice** (f09 AC14, AC24; ADR 0001 Decision 2). `billing` (rank 4) calls
+     `notifications.notify(userId, kind, params, {key})` (rank 3), one key per renewal or retry notice, and
+     `notifications` passes it to `messaging.send` (rank 1) with the contact it picks, email or a phone-only text.
+     `billing` subscribes to `messaging.events` (events point up, as the map allows) and raises that debit only
+     after `Sent(key)`, 24 hours or more after it; no `Sent(key)`, no debit. A `Dropped` notice's effect on the plan
+     is not decided here. No other caller waits on an outcome: sign-in reads `send`'s result; AC28's text needs none.
+   - **Price** (internal; `priceOf` is not in `index.ts`). For a number: credits per text for its country (E13) ×
+     credits for the kind's longest wording in any of the nine languages with its longest variable values (`#url#`,
+     `#numeric#`) (E15; an upper bound, author's choice) × rupees per credit of the last pack (E12) × 1.18 GST (E12).
+     Abroad, a credit's rupee value and 70 Unicode characters a credit are India's, assumed until MQ2 (`UNVERIFIED`).
+     A country with no row pays the dearest row's price (author's choice). The table, in config, gives each row's
+     source and date; the owner updates it after a pack at a new price, when E13 changes, or an invoice differs.
    - **The balance.** `messaging` emails the owner when the MSG91 balance falls below three days of the pools' caps
      (₹6,000 under ADR 0007's OQ3 (a)); the owner tops it up by hand (ADR 0007). MSG91 shows the balance in its
      dashboard and documents no balance API (E30): how `messaging` reads it is `UNVERIFIED` (MQ6). Until MQ6 answers,
-     it estimates: the balance the owner enters in configuration at each top-up, less the pools' spend since, which
-     is every text's spend, since every text draws on a pool (ADR 0007).
+     it estimates: the balance the owner enters at each top-up, less `messaging_pools`' spend since (all texts pool).
 
 ## Findings for the owner
 
@@ -124,10 +128,8 @@ Each can be sent as it stands.
 
 **MSG91.**
 - MQ1 — "Can an individual with no registered business open a prepaid account for DLT texts in India and abroad?"
-- MQ2 — "What does one international credit cost in rupees, and does a Unicode text abroad cost one credit per 70
-  characters, as in India (E15)?"
-- MQ3 — "Under TRAI's variable-tagging rules, which tag lets a template carry free text in Hindi, Urdu or another
-  Indian script, such as a book title?"
+- MQ2 — "What is one international credit worth in rupees, and is a Unicode text abroad 70 characters a credit?"
+- MQ3 — "Which DLT variable tag lets a template carry free text in an Indian script, such as a book title?"
 - MQ4 — "On your service-implicit route, how long does a text usually take from the API call to the handset?"
 - MQ5 — "How long do you keep a recipient's number in your send logs and reports, and can I delete it on request?"
 - MQ6 — "Is there an API that returns my account's remaining prepaid balance, and do you send a low-balance alert?"
@@ -155,7 +157,7 @@ account-level suppression list, and can I remove an address from both when its a
 ## Consequences
 
 **Accepted costs** (published prices, not measured; ₹92.31 = $1, E27)
-- Email: $0.10 per 1,000 (E17), ₹0.0092 each; a book's receipt and ready notice ₹0.018; AWS's new-account credits help (E17).
+- Email: $0.10 per 1,000 (E17), ₹0.0092 each; a book's receipt and ready notice ₹0.018; new AWS credits help (E17).
 - Texts in India: ₹0.25 a credit at the smallest pack of 5,000 (₹1,250), ₹0.18 at 30,000, plus 18% GST (E12). A
   credit carries 160 Latin or 70 Unicode characters; 134 Unicode characters take 2 (E15). So an English text costs
   ₹0.295, a Hindi one of 71 to 134 characters ₹0.59; a phone-only book's receipt and ready notice ₹0.59 to ₹1.18.
@@ -180,8 +182,9 @@ account-level suppression list, and can I remove an address from both when its a
 - An email never attaches a book or a receipt file; it links to the app (author's choice; SES advises links, E18).
 
 **Follow-ups** (not yet carded; the coordinator files them)
-- Module map (with ADR 0007's same follow-up): queues `messaging.signin` and `messaging.events`, table
-  `messaging_pools` (no contact, nothing to erase), `send`'s pool and result; `priceOf` leaves `index.ts`.
+- Module map (with ADR 0007's): `send(…, {key?, pool?}) → sent | refused | queued`; `notify(…, {key?})`; queues
+  `messaging.signin`, `messaging.events` (`billing` subscribes); `messaging_pools` rows per day, pool, share, part,
+  country (no contact, nothing to erase); `priceOf` leaves `index.ts`.
 - `p4-11` cost model: messaging per book, per channel and country, from the rows above.
 - A test card once the owner has the domain and accounts: verify the domain in SES; send each core email in English
   and Hindi (then all nine) to Gmail on Android, iOS and the web and to Outlook; time each against f03 AC8's minute;
@@ -203,7 +206,7 @@ account-level suppression list, and can I remove an address from both when its a
 | f01 AC17 | The same notices by text for a phone-only account | MSG91; a link to the book. In India only if the owner registers (F1), one template per kind and language, and no title (F3) |
 | f01 AC28 | A final email or text, then keep no address or number | `messaging` keeps nothing after sending (module map); SES and MSG91 keep their own send logs: how long is `UNVERIFIED`; under ADR 0007's caps a never-paid account's final text can be dropped after 3 days (its OQ3) |
 | f03 AC8, AC12, AC14, AC15; Q8 | A notice within 1 minute of its event | Queue `messaging.send`; provider time unmeasured (open risk, MQ4) |
-| f09 AC6, AC14, AC20–AC23 | Receipts and the 24-hour renewal notice, by email or text | Email by SES; text by MSG91 with numbers as `#numeric#`; a queued renewal notice holds the debit (Decision 7) |
+| f09 AC6, AC14, AC20–AC23 | Receipts and the 24-hour renewal notice, by email or text | Email by SES; text by MSG91 with numbers as `#numeric#`; the debit waits for its notice's `Sent(key)` (Decision 7) |
 | f07 AC37; f10 AC14, AC19, AC20, AC22; f11 AC20, AC22–AC26 | A paid AI action ended, a fix done, late or refunded, an admin's grant, return, refund or fix: "told" by email and in-app | SES, handed over by `notifications`; each a kind in `languages` |
 | Every emailed kind above, for a phone-only account (f01 AC17) | A text instead | MSG91, a kind each; India as in the f01 AC17 row |
 | f08 AC22 | A remade file: in-app notice only, no email | Not sent through `messaging` |
@@ -215,8 +218,7 @@ account-level suppression list, and can I remove an address from both when its a
 
 ## Context
 
-- **One decision:** which providers stand behind the one messaging port, as the card asks. If either provider
-  changes, a new ADR supersedes this one and restates the other unchanged.
+- **One decision:** the providers behind the one messaging port; if one changes, a new ADR restates the other.
 - **The seller is an individual** (owner, 2026-12-23). Email providers ask only for an account and a domain the sender
   owns (E18, E23). Texts to Indian numbers are where an individual meets paperwork: F1.
 - **TRAI's rules for texts in India** (TCCCPR 2018 and its directions): every sender of commercial communication, the
@@ -240,10 +242,9 @@ account-level suppression list, and can I remove an address from both when its a
 
 ## Evidence
 
-Read by this card on 2026-12-24 unless the row says otherwise; none has been checked by a second party, and no
-Phase 1 research covered messaging. A row marked `UNVERIFIED` was not read on the provider's own page. **No price,
-limit or time below was measured**: each is a published term, `UNVERIFIED` as a measurement until the test card in
-Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last trigger).
+Read on 2026-12-24 unless the row says otherwise; none checked by a second party; no Phase 1 research covered
+messaging. **No price, limit or time below was measured**: each is a published term, `UNVERIFIED` as a measurement
+until the test card in Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last trigger).
 
 | # | Claim | Source / measurement | Date |
 |---|---|---|---|
@@ -291,10 +292,9 @@ Follow-ups or the first invoice reads it ([Revisit when](#revisit-when), last tr
 - AWS refuses SES production access, or has not granted it 7 days before launch: take A1.
 - The test card, or Gmail Postmaster Tools, shows a spam rate at or above 0.3% (E22), or SES mail in spam with
   DKIM, SPF and DMARC passing: reopen A2.
-- The test card times an email or a text past f03 AC8's minute: reopen the provider for that channel.
 - Sending passes 5,000 emails a day to Gmail: move DMARC past `p=none` (E22) in a new ADR if the policy matters then.
 - TRAI or the operators change the DLT rules (categories, tags, fees, international routes), or MQ3 finds a free-text
   tag: revisit Decision 3 and F3.
 - ADR 0007 is superseded by one that has a sign-in provider send codes in any other case: supersede Decision 4.
-- The test card's first sends show a price, limit or time other than E12, E15, E17, E18 or E2: correct them in a new
-  ADR, superseding this one if the decision no longer holds.
+- The test card times a send past f03 AC8's minute (reopen that channel's provider), or shows a price, limit or time
+  other than E2, E12, E15, E17 or E18: correct them in a new ADR, superseding this one if the decision fails.

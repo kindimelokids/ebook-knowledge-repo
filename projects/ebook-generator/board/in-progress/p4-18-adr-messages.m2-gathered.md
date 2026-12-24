@@ -56,7 +56,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 2 items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 3 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -77,6 +77,16 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
   | 6 | Low | 0008:86 | "no balance API" generalises one page; MSG91 lists WhatsApp/RCS balance APIs |
   m1 findings 3-5 closed; E29, E30 quotes match; UNVERIFIED and MQ6 in place; OQ2 = 0007 OQ1 (900/900); OQ3 cross-referenced; unknown-country rule marked; 300 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: rule per pool, table per pool | Decision 7: share from the kind (code or notice), part from the price (dear above ₹5); a code refused and a notice queued per part (ADR 0007); `messaging_pools` a row per day, pool, share, part and country, no contact; sizes, order and 3-day life left to 0007. Before: 564 US final texts fill L6, then unpaid users' codes are refused. After: they fill L6's notice share only; L6 codes untouched; a Pakistan flood spends only dear parts | yes: 0007:103-123 vs old 0008:68-71 | read side by side with 0007 §Limits |
+| 2 | High: debit may precede its notice | `billing` → `notifications.notify(…, {key})` → `messaging.send(…, {key})`; one `Sent(key)` or `Dropped(key)` per keyed send on `messaging.events`, every channel and retry, `Sent` only after the provider accepts; `billing` subscribes, debits only after `Sent(key)` + 24 h. Before: a renewal email throttled by SES sends nothing back, so the debit could go first. After: it retries in `messaging.send`; no `Sent(key)`, no debit; 3 days of failure gives `Dropped(key)`. AC2: retries (f09 AC24) same path; sign-in reads `send`'s result; AC28 waits on nothing. Map changes in Follow-ups | yes: map:41 `notify` has no key; old 0008:72-75 | ranks 4 → 3 → 1, event upward (map Allowed calls) |
+
+Regression check (FAIL on 0a85f73's text, PASS now; run from the repo root):
+`f=projects/ebook-generator/adr/0008-email-and-sms.md; grep -q 'row per day, pool, share, part and country code' $f && grep -q 'notifications.notify(userId, kind, params, {key})' $f && grep -q 'no `Sent(key)`, no debit' $f && echo PASS || echo FAIL`
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -87,3 +97,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Decision 6 sign-in retry; priceOf internal, unknown country = dearest row (author's choice); MQ2 tags; low-balance alert with estimated balance (MQ6, E30); SES quota (E29); new Decision 7 send(…, pool) → sent|refused|queued, messaging_pools, messaging.events Sent/Dropped (author's addition for C7 renewal); OQ2 = 0007 OQ1 verbatim.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed in `adr/0008-email-and-sms.md` (still 300 lines, INDEX exact): Decision 7 per share and part with `messaging_pools` per day, pool, share, part, country; keyed `Sent`/`Dropped` on `messaging.events` for every send, `notify(…, {key})`, debit only after `Sent(key)`. Regression check above fails on the pre-fix text (a copy of the file as reviewed), passes now. Findings 3-6 left to m3.
