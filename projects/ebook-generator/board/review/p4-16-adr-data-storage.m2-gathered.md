@@ -4,7 +4,7 @@ title: "ADR 0006: gathered findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: [p4-16-adr-data-storage.m1-round-1-mediums]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:13:04+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-16-adr-data-storage.m2-gathered — ADR 0006: gathered findings
@@ -74,3 +76,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-16-adr-data-st
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): 0006 revised. AC1: replay agrees with account-deletion.md (done owed at `erasing`, flag and facts on recreate); A2's bound now conditional on per-URL copies; OQ3 adds the shared-copy AC10/AC11 exposure; edge test step 1 has an intact-URL control, step 4 waits out X's copy and reads a hit on a new URL, new step 4b tests a `fresh` refill; ₹2,596; OQ3 stream price $6.65-$22.50 with cached reads (E11 re-read 2026-12-25); OQ1 split into OQ1 (Supabase) and OQ1b (Vercel Pro). AC2: 300 lines, INDEX row 300 (Open questions made a table to fit, no text dropped). AC3: precedence per closure id. AC4: one user's closures oldest first, the newest sets the closing flag, an older live one set cancelled; recreated row sets flag `waiting` and rereads facts; :107 and LQ2 say ids, states and times. AC5: runbook stops writes before the drain until reconcile ends; records live 8 days past the put (LQ2, :107, item 1); `done` owed at `erasing`, no erase step before it is stored. Checks: f1 greps nothing, nothing, 2; restore-cancel inline check 0 1 1 0 1 1. Map side for the next p4-01 card: account-deletion.md stopped writes, 8 days past the put, oldest-first order, book records via `recordDue` with blobs kept until written.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): added item from the module map's review (High there, same root at 0006:98-99): the restore rule no longer relies on `closure.steps` to cancel the plan. Replaying `confirmed` (recreate or reset) re-runs the confirmation's own effects, as account-deletion.md lists them, idempotently in the same `db.tx`; the `done` replay does the same before moving row and flag to `erasing` and erasing, so a backup older than the confirmation leaves no live plan. 0006 = 300 lines, INDEX 300; checks unchanged (f1: nothing, nothing, 2; inline 0 1 1 0 1 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC5: replay matches the map (done owed at erasing; recreated waiting row sets flag, rereads notice facts); A2 bound conditional on per-URL edge copies; edge test 70 s wait plus 4b refill test; step 1 positive control; ₹2,596; streaming .65-2.50 (E11 quote); OQ1/OQ1b split; per-closure precedence, oldest first; runbook stops writes; records 8 days after written; plus: confirmed/done replay re-runs the confirmation's own effects in one tx (plan, mandates, flag).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
