@@ -4,7 +4,7 @@ title: "Direction 2: the four round-1 Lows of the m1 card"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: []
 repo: knowledge-repo
@@ -79,3 +79,4 @@ review_lines: 1
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. check2 184/184; check_sample 75/75; check_rw, check_savepacks, check_recov pass; INDEX exact. Chess for beginners is now an order refunded with no book (f03 AC14, AC16).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p3-06-direction-2-money-admin-screens.m3-sample-ripple`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
