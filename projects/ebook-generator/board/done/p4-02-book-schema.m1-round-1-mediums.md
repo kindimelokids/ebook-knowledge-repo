@@ -4,7 +4,7 @@ title: "Book schema: the round-1 Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: [p4-02-book-schema]
 repo: knowledge-repo
@@ -86,3 +86,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. schema 1.1; venv jsonschema 4.26.0 run: 6 samples valid, 19 broken fail, 4 legal pass; output pasted and re-run identical; json 1385 lines, md 299
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-02-book-schema.m2-owner-answer-ripple`; spec updates as `p2-specs-owner-answers-2026-12-24`; the paragraph-count question joins the Phase 4 gate list.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
