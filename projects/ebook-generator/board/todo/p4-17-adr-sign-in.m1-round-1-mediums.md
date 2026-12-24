@@ -37,6 +37,7 @@ created: 2026-12-24
 - [ ] AC4 — Round-2 findings 2, 4 and 5 of `p4-17-adr-sign-in` (quoted on its done card) are closed: the limit check and count are one atomic step, with a concurrent-request test on the prototype list; A1's 'copy the first three' is corrected; the adapter's cost names every operator it needs and the consumeOne fallback, and L1 is on the prototype list. Finding 3 (OQ6) closed when 0008's round-2 fix landed on master; confirm the pointers resolve.
 - [ ] AC5 — Findings 4-6 of `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round 1 (quoted on that card): the spend alert has a threshold that normal traffic does not trip and fires each time, matching A1 and Revisit; OQ3 describes 0008's OQ3 correctly and sizes prices by the longest wording; the adr/INDEX.md row names the SMS-cap question.
 - [ ] AC6 — Round-2 findings 3-4 of `p4-17-adr-sign-in.f1-sms-budget-lockout` (quoted on its done card): a cap on texts to one non-account number across requesters, and the AC8 Spec fit row naming every limit.
+- [ ] AC7 — Round-1 findings 2-5 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): OQ3 says a paying account's final text can be lost too; what happens to a renewal whose C7 notice is dropped (0001 Decision 2, f09); the per-pool text counts use notice prices (~845 / ~210); Spec fit AC8 names L6/L7.
 
 ## Files to load
 

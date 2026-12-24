@@ -100,7 +100,18 @@ for bad in 'three days of the caps' 'bounded by L4 + L6 + L7, alerted'; do grep 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-17-adr-sign-in.f1-sms-budget-lockout`
+- Round 1: FAIL (0 Critical, 1 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 5fd58ab
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0007:110, :113-114, :130, :238-240 | queued notices draw on the next day's pool at midnight, so a one-day attack's backlog (564 sign-up-deletes, ₹2,000-3,000 of final texts) spends L6 at 00:00 for 3 days: unpaid users' codes refused 3+ days after the attack stops; real AC17 notices wait behind and are dropped; owner told "nothing, the cap lifts at midnight" |
+  | 2 | Medium | 0007:114-115, :240-241 | a paying account's final text (L7) can be lost too, not only never-paid |
+  | 3 | Medium | 0007:136 | a dropped C7 renewal notice means the debit is never raised (0001 Decision 2); f09 behaviour unstated |
+  | 4 | Medium | 0007:111, :242 | "about 1,690 texts" assumes one Latin credit; notices priced at 2+ credits give ~845 (a), ~210 (b) |
+  | 5 | Low | 0007:161 | Spec fit AC8 still says L1-L5 |
+  The finding itself is fixed (loop costs one L4 code + one L6 text); other loops tried stay within ₹2,000 per IST day; arithmetic recomputed; AC3 check fails on 4a07ec8 and passes here; 300 lines, INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
