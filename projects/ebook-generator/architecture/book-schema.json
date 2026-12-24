@@ -2,8 +2,8 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:ebook-generator:schema:book:1",
   "title": "Book",
-  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Written by p4-02-book-schema, 2026-12-24. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
-  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras and the image places, $defs/Image and $defs/Figure; (5) $defs/Version, provenance; (6) examples, six sample books at the end of the file: skip them unless you are testing.",
+  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Schema 1.1, written by p4-02-book-schema and p4-02-book-schema.m1, 2026-12-24. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
+  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras and the image places, $defs/Image and $defs/Figure; (5) $defs/ExtrasMatchOrder and DisclaimerMatchesOrder, the rules between profile and the rest; (6) $defs/Version, provenance; (7) examples, six sample books at the end of the file: skip them unless you are testing.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "bookId", "versions"],
@@ -11,7 +11,7 @@
     "schemaVersion": {
       "type": "string",
       "pattern": "^1\\.[0-9]+$",
-      "description": "Major.minor of this schema the document was written with. Every 1.x schema accepts every 1.x document (book-schema.md, Versioning)."
+      "description": "Major.minor of this schema the document was written with. The newest 1.x schema accepts every 1.x document; an older schema may refuse a newer document's added fields, so always validate with the newest (book-schema.md, Versioning)."
     },
     "bookId": {"$ref": "#/$defs/Id"},
     "versions": {
@@ -29,8 +29,8 @@
     },
     "Text": {
       "type": "string",
-      "pattern": "^[^\\r\\n]*$",
-      "description": "Plain Unicode text with no line break and no markup; layout escapes it and sets it in the template's style (SPEC C3). It may be empty: a user may save past a warning for an emptied part (feature-07 AC13); the validator, not the schema, fails empty generated text (feature-04 AC9, AC10)."
+      "not": {"pattern": "[\\r\\n\\u000b\\u000c\\u0085\\u2028\\u2029]"},
+      "description": "Plain Unicode text with no line break (CR, LF, VT, FF, NEL, U+2028, U+2029) and no markup; layout escapes it and sets it in the template's style (SPEC C3). It may be empty: a user may save past a warning for an emptied part (feature-07 AC13); the validator, not the schema, fails empty generated text (feature-04 AC9, AC10)."
     },
     "Paragraphs": {
       "type": "array",
@@ -102,7 +102,9 @@
         {
           "if": {"properties": {"profile": {"properties": {"type": {"const": "picture-book"}}}}},
           "then": {"properties": {"body": {"$ref": "#/$defs/PictureBody"}}}
-        }
+        },
+        {"$ref": "#/$defs/ExtrasMatchOrder"},
+        {"$ref": "#/$defs/DisclaimerMatchesOrder"}
       ]
     },
     "Profile": {
@@ -164,9 +166,8 @@
           "description": "Reference / case book only: which seven headings its cases use (feature-05 AC13, D6)."
         },
         "topic": {
-          "type": "string",
+          "$ref": "#/$defs/Text",
           "minLength": 1,
-          "pattern": "^[^\\r\\n]*$",
           "description": "The topic as the user typed it, in any language (feature-02 AC29, feature-12 AC13); the AI judge scores fit to it (feature-04 AC16, feature-07 AC29)."
         },
         "orderedAt": {
@@ -278,7 +279,7 @@
           "minItems": 1,
           "maxItems": 4,
           "items": {"$ref": "#/$defs/Text"},
-          "description": "Paragraphs; generated with 3 or 4 (feature-05 AC6). Editable (feature-07 AC7); hard cap layout.fieldLimits(type).backCoverDescription on all paragraphs together, with a live counter (owner 2026-12-23)."
+          "description": "Paragraphs: generated with 3 or 4 (feature-05 AC6); a user's edit may leave 1 to 4 (owner 2026-12-24). Editable (feature-07 AC7); hard cap layout.fieldLimits(type).backCoverDescription on all paragraphs together, with a live counter (owner 2026-12-23)."
         }
       }
     },
@@ -311,7 +312,7 @@
           "type": "array",
           "minItems": 1,
           "maxItems": 3,
-          "description": "One per kind found; all three for a ticked book where none was found (feature-04 AC26).",
+          "description": "One per kind, at most one each; all three for a ticked book where none was found (feature-04 AC26).",
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -328,7 +329,12 @@
                 "description": "A copy of that wording in the book language (feature-12 AC26), so layout needs no other module."
               }
             }
-          }
+          },
+          "allOf": [
+            {"contains": {"properties": {"kind": {"const": "medical"}}}, "minContains": 0, "maxContains": 1},
+            {"contains": {"properties": {"kind": {"const": "legal"}}}, "minContains": 0, "maxContains": 1},
+            {"contains": {"properties": {"kind": {"const": "financial"}}}, "minContains": 0, "maxContains": 1}
+          ]
         }
       }
     },
@@ -353,7 +359,10 @@
       "description": "A filled optional place: a course section's or a how-to step's image with its caption (feature-05 AC10, AC14, AC23).",
       "properties": {
         "image": {"$ref": "#/$defs/Image"},
-        "caption": {"$ref": "#/$defs/Text", "description": "In the book language (feature-05 AC23)."}
+        "caption": {
+          "$ref": "#/$defs/Text",
+          "description": "In the book language (feature-05 AC23). Editable text (owner 2026-12-24)."
+        }
       }
     },
     "OptionalPlace": {
@@ -450,10 +459,14 @@
           "type": ["integer", "null"],
           "minimum": 0,
           "maximum": 3,
-          "description": "Index of the option marked correct; null only after a user's edit saved past the warning (feature-07 AC13; feature-04 AC10 fails it otherwise). Printed only in the answer key (feature-05 AC20)."
+          "description": "Index of the option marked correct, below the number of options; null only after a user's edit saved past the warning (feature-07 AC13; feature-04 AC10 fails it otherwise). Printed only in the answer key (feature-05 AC20)."
         },
         "explanation": {"$ref": "#/$defs/Text", "description": "Optional line shown with the answer in the answer key."}
-      }
+      },
+      "allOf": [
+        {"if": {"properties": {"options": {"maxItems": 2}}}, "then": {"properties": {"answer": {"maximum": 1}}}},
+        {"if": {"properties": {"options": {"maxItems": 3}}}, "then": {"properties": {"answer": {"maximum": 2}}}}
+      ]
     },
     "Qna": {
       "type": "object",
@@ -486,6 +499,10 @@
             "description": "Opener page, numbered sections, summary, extras (feature-05 AC10). Numbers come from the order of chapters and sections.",
             "properties": {
               "title": {"$ref": "#/$defs/Text"},
+              "intro": {
+                "$ref": "#/$defs/Text",
+                "description": "Schema 1.1: the one-line introduction on the opener page, editable (owner 2026-12-24). Optional, so 1.0 documents, which have none, stay valid."
+              },
               "openerImage": {"$ref": "#/$defs/Image", "description": "Required place, no caption."},
               "sections": {
                 "type": "array",
@@ -660,11 +677,247 @@
           "oneOf": [{"type": "null"}, {"$ref": "#/$defs/Extras", "minProperties": 1, "properties": {"checklist": false}}]
         }
       }
+    },
+    "ExtrasMatchOrder": {
+      "description": "Every chapter's extras, or a picture book's Let's talk and play, hold exactly the extras profile.extrasOrdered names (feature-05 AC17, AC18; feature-04 AC8); Let's talk and play is null exactly when none was ordered.",
+      "allOf": [
+        {
+          "if": {"properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"tips": {"const": true}}}}}}},
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"required": ["tips"]}}}},
+                  "letsTalkAndPlay": {"required": ["tips"]}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"tips": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"tips": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"worksheet": {"const": true}}}}}}
+          },
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"required": ["worksheet"]}}}},
+                  "letsTalkAndPlay": {"required": ["worksheet"]}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"worksheet": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"worksheet": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"mcqs": {"const": true}}}}}}},
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"required": ["mcqs"]}}}},
+                  "letsTalkAndPlay": {"required": ["mcqs"]}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"mcqs": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"mcqs": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"qna": {"const": true}}}}}}},
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"required": ["qna"]}}}},
+                  "letsTalkAndPlay": {"required": ["qna"]}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"qna": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"qna": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"checklist": {"const": true}}}}}}
+          },
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"required": ["checklist"]}}}},
+                  "letsTalkAndPlay": {"required": ["checklist"]}
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "chapters": {"items": {"properties": {"extras": {"properties": {"checklist": false}}}}},
+                  "letsTalkAndPlay": {"properties": {"checklist": false}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {"properties": {"profile": {"properties": {"type": {"const": "picture-book"}}}}},
+              {
+                "anyOf": [
+                  {
+                    "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"tips": {"const": true}}}}}}
+                  },
+                  {
+                    "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"worksheet": {"const": true}}}}}}
+                  },
+                  {
+                    "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"mcqs": {"const": true}}}}}}
+                  },
+                  {
+                    "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"qna": {"const": true}}}}}}
+                  },
+                  {
+                    "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"checklist": {"const": true}}}}}}
+                  }
+                ]
+              }
+            ]
+          },
+          "then": {"properties": {"body": {"properties": {"letsTalkAndPlay": {"type": "object"}}}}}
+        },
+        {
+          "if": {
+            "allOf": [
+              {"properties": {"profile": {"properties": {"type": {"const": "picture-book"}}}}},
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"tips": {"const": true}}}}}}
+                    },
+                    {
+                      "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"worksheet": {"const": true}}}}}}
+                    },
+                    {
+                      "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"mcqs": {"const": true}}}}}}
+                    },
+                    {
+                      "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"qna": {"const": true}}}}}}
+                    },
+                    {
+                      "properties": {"profile": {"properties": {"extrasOrdered": {"properties": {"checklist": {"const": true}}}}}}
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "then": {"properties": {"body": {"properties": {"letsTalkAndPlay": {"type": "null"}}}}}
+        }
+      ]
+    },
+    "DisclaimerMatchesOrder": {
+      "description": "A ticked book carries the page, added for the tick; an unticked one carries it only when the AI judge added it; a book confirmed not sensitive carries none; the page has a wording for each kind the topic check found (feature-02 AC12; feature-04 AC23-AC26; feature-07 AC20).",
+      "allOf": [
+        {
+          "if": {"properties": {"profile": {"properties": {"sensitiveTick": {"const": true}}}}},
+          "then": {"properties": {"disclaimerPage": {"type": "object", "properties": {"addedBecause": {"const": "tick"}}}}}
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"sensitiveTick": {"const": false}}}}},
+          "then": {"properties": {"disclaimerPage": {"properties": {"addedBecause": {"const": "ai-judge"}}}}}
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"confirmedNotSensitive": {"const": true}}}}},
+          "then": {"properties": {"disclaimerPage": {"type": "null"}}}
+        },
+        {
+          "if": {
+            "allOf": [
+              {"properties": {"disclaimerPage": {"type": "object"}}},
+              {"properties": {"profile": {"properties": {"topicCheckKinds": {"contains": {"const": "medical"}}}}}}
+            ]
+          },
+          "then": {
+            "properties": {
+              "disclaimerPage": {"properties": {"wordings": {"contains": {"properties": {"kind": {"const": "medical"}}}}}}
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {"properties": {"disclaimerPage": {"type": "object"}}},
+              {"properties": {"profile": {"properties": {"topicCheckKinds": {"contains": {"const": "legal"}}}}}}
+            ]
+          },
+          "then": {
+            "properties": {
+              "disclaimerPage": {"properties": {"wordings": {"contains": {"properties": {"kind": {"const": "legal"}}}}}}
+            }
+          }
+        },
+        {
+          "if": {
+            "allOf": [
+              {"properties": {"disclaimerPage": {"type": "object"}}},
+              {"properties": {"profile": {"properties": {"topicCheckKinds": {"contains": {"const": "financial"}}}}}}
+            ]
+          },
+          "then": {
+            "properties": {
+              "disclaimerPage": {"properties": {"wordings": {"contains": {"properties": {"kind": {"const": "financial"}}}}}}
+            }
+          }
+        }
+      ]
     }
   },
   "examples": [
     {
-      "schemaVersion": "1.0",
+      "schemaVersion": "1.1",
       "bookId": "sample-course-en",
       "versions": [
         {
@@ -706,6 +959,7 @@
               "chapters": [
                 {
                   "title": "Start with a Plan",
+                  "intro": "Decide where you will begin, and how little time you need to make a real start.",
                   "openerImage": {"asset": "img-course-ch1-opener", "source": "generated"},
                   "sections": [{"heading": "Why small steps work", "paragraphs": ["A big clear-out depends on one long day of energy, and most weeks do not have one. A task of ten minutes fits into an ordinary day, so you can do it again tomorrow.", "After a week you have seven small wins, and the room already looks different. That change is what keeps you going."], "figure": {"image": {"asset": "img-course-1-1", "source": "generated"}, "caption": "A planner page with one short task for each day."}, "callouts": [{"kind": "key-point", "text": "Finish a small area completely before you start another."}]}, {"heading": "Choose one zone", "paragraphs": ["A zone is a small area with clear edges: one drawer, one shelf, one corner of a table. Pick a zone you see every day, so the result gives you a lift each time you pass it.", "Write the zone down. A named zone is much harder to drift away from than a vague plan to tidy up."], "figure": {"image": {"asset": "img-course-1-2", "source": "generated"}, "caption": "A floor plan with one zone marked in yellow."}, "callouts": [{"kind": "tip", "text": "Take a quick photo of the zone before you start. It is useful to look at later."}]}, {"heading": "Gather your tools", "paragraphs": ["You need very little: three boxes or bags, a marker for labels, a cloth for wiping the shelf, and a timer. Put them in one place before you begin, so you do not stop halfway to look for them.", "Keep the tools together in a basket. It becomes your starter kit for every zone that follows, and it saves the minutes that usually go on setting up."], "figure": null, "callouts": [{"kind": "key-point", "text": "A ready kit removes the excuse to start tomorrow."}]}],
                   "summary": ["Start small, name one zone, and keep your tools in one basket. A clear plan for ten minutes beats a vague plan for a whole weekend."],
@@ -713,6 +967,7 @@
                 },
                 {
                   "title": "Sort Without Stress",
+                  "intro": "Make quick decisions about each item, and keep the ones that are hard to decide on hold.",
                   "openerImage": {"asset": "img-course-ch2-opener", "source": "generated"},
                   "sections": [{"heading": "The four boxes", "paragraphs": ["Label four boxes: Keep, Donate, Recycle and Unsure. Take everything out of your zone and put each item into exactly one box. Aim for less than ten seconds per item.", "The Unsure box is the secret. It lets you move on without arguing with yourself, and you can come back to it later."], "figure": {"image": {"asset": "img-course-2-1", "source": "generated"}, "caption": "Four labelled boxes ready for sorting."}, "callouts": [{"kind": "key-point", "text": "Every item goes into a box. Nothing goes back on the shelf yet."}]}, {"heading": "Items with memories", "paragraphs": ["Some things are hard to sort because of the story behind them. Give memories a limit, such as one box for the whole house. When the box is full, a new keepsake means choosing one to let go.", "A photograph can hold the memory of a bulky item. You keep the story and free the space."], "figure": {"image": {"asset": "img-course-2-2", "source": "generated"}, "caption": "A single memory box with a photo frame and a keepsake."}, "callouts": [{"kind": "tip", "text": "Ask: would I miss it if it were gone? If not, it can go."}]}, {"heading": "The ten-minute rule", "paragraphs": ["Set the timer for ten minutes and stop when it rings, even if you are in a good flow. Stopping on time teaches you that the task is small, and you will look forward to the next one.", "Take the Donate box to the door or the car the same day. Write a date on the Unsure box, and open it again in one month. Anything you have not missed can go."], "figure": null, "callouts": [{"kind": "key-point", "text": "Stop when the timer rings. The plan works because it is small."}]}],
                   "summary": ["Use four boxes and a timer. Decide fast, park the doubts in the Unsure box, and move donations out of the house on the same day."],
@@ -720,6 +975,7 @@
                 },
                 {
                   "title": "Give Everything a Home",
+                  "intro": "Decide where each item lives, so putting it back takes seconds.",
                   "openerImage": {"asset": "img-course-ch3-opener", "source": "generated"},
                   "sections": [{"heading": "Store things where you use them", "paragraphs": ["Walk through a normal day and notice where you reach for each item. Keys, chargers and post belong near the door. Pans belong beside the cooker. The closer a home is to the place of use, the more likely the item returns to it.", "Rarely used things, such as party supplies, can move to high or far places."], "figure": {"image": {"asset": "img-course-3-1", "source": "generated"}, "caption": "Shelves with labelled baskets by the place of use."}, "callouts": [{"kind": "key-point", "text": "The home of an item is where you use it, not where there is spare space."}]}, {"heading": "Containers and labels", "paragraphs": ["Measure the space before you buy any container. Many people buy boxes first and find that they do not fit. Use what you already have, such as shoe boxes and jars, and buy only for the gaps that remain.", "A short label on the front tells everyone in the house where things go."], "figure": {"image": {"asset": "img-course-3-2", "source": "restyled-upload"}, "caption": "A drawer with dividers, each section holding one kind of item."}, "callouts": [{"kind": "tip", "text": "Label the shelf as well as the box, so the home is clear even when the box is out."}]}, {"heading": "Make it easy to put back", "paragraphs": ["Aim for one movement: open and drop. Lids that need two hands, deep stacks and crowded shelves make you leave things out. Put the items you use most at eye level and the heavy ones low.", "Leave a little space in each home. A full shelf has no room for the next thing, and a tidy home will not stay tidy for long without it."], "figure": null, "callouts": [{"kind": "key-point", "text": "If putting it back takes more than a few seconds, change the home, not the person."}]}],
                   "summary": ["Give every item one home close to where you use it. Measure first, label clearly, and make putting things back a single easy movement."],
@@ -727,6 +983,7 @@
                 },
                 {
                   "title": "Keep It Going",
+                  "intro": "Build two tiny habits that protect your result, and know how to restart when life gets busy.",
                   "openerImage": {"asset": "img-course-ch4-opener", "source": "generated"},
                   "sections": [{"heading": "The daily reset", "paragraphs": ["Spend five minutes each evening returning things to their homes. Start in the room you use most, and put everything that is out of place into a basket as you walk round.", "Do it at the same time each day, right after a regular event such as dinner. A reset that has a trigger happens without much thought."], "figure": {"image": {"asset": "img-course-4-1", "source": "generated"}, "caption": "A ten-minute timer, here set to five."}, "callouts": [{"kind": "key-point", "text": "Five minutes every day beats two hours once a month."}]}, {"heading": "The weekly check-in", "paragraphs": ["Once a week take fifteen minutes to look at one zone. Open the Unsure box if its date has come, empty the basket by the door, and ask whether one thing can go.", "Try one in, one out. When something new arrives, something of the same kind leaves. It keeps the total steady with almost no effort."], "figure": {"image": {"asset": "img-course-4-2", "source": "generated"}, "caption": "A calendar with the weekly check-in marked."}, "callouts": [{"kind": "tip", "text": "Put the check-in in your calendar, with the day and time."}]}, {"heading": "When life gets busy", "paragraphs": ["Some weeks the plan will slip, and that is normal. Do not try to catch up on everything. Return to the smallest step, a single zone for ten minutes, and rebuild from there.", "Celebrate what stays tidy. Look at your first photo from time to time and notice how far you have come. That is the best motivation to continue."], "figure": null, "callouts": [{"kind": "key-point", "text": "Slipping is not failing. Restart with one zone."}]}],
                   "summary": ["A five-minute reset each day and a fifteen-minute check each week keep your home in order. When life gets busy, restart with one zone."],
@@ -972,7 +1229,7 @@
       ]
     },
     {
-      "schemaVersion": "1.0",
+      "schemaVersion": "1.1",
       "bookId": "sample-course-hi",
       "versions": [
         {
@@ -1014,6 +1271,7 @@
               "chapters": [
                 {
                   "title": "योजना से शुरुआत करें",
+                  "intro": "तय करें कि आप कहाँ से शुरू करेंगे, और असली शुरुआत के लिए आपको कितने कम समय की ज़रूरत है।",
                   "openerImage": {"asset": "img-hi-ch1-opener", "source": "generated"},
                   "sections": [{"heading": "छोटे क़दम क्यों काम करते हैं", "paragraphs": ["बड़ी सफ़ाई के लिए एक लंबे दिन की ऊर्जा चाहिए, और ज़्यादातर हफ़्तों में ऐसा दिन नहीं होता। दस मिनट का काम सामान्य दिन में आसानी से समा जाता है, इसलिए आप उसे कल फिर कर सकते हैं।", "एक हफ़्ते बाद आपके पास सात छोटी जीतें होती हैं, और कमरा पहले से अलग दिखने लगता है। यही बदलाव आपको आगे बढ़ाता रहता है।"], "figure": {"image": {"asset": "img-hi-1-1", "source": "generated"}, "caption": "हर दिन के लिए एक छोटे काम वाला योजना-पृष्ठ।"}, "callouts": [{"kind": "key-point", "text": "एक छोटी जगह को पूरी तरह निपटाइए, फिर दूसरी शुरू कीजिए।"}]}, {"heading": "एक क्षेत्र चुनें", "paragraphs": ["क्षेत्र यानी साफ़ किनारों वाली एक छोटी जगह: एक दराज़, अलमारी का एक खाना या मेज़ का एक कोना। ऐसा क्षेत्र चुनें जो आपको रोज़ दिखता हो, ताकि हर बार वहाँ से गुज़रते हुए नतीजा आपको अच्छा लगे।", "क्षेत्र का नाम लिख लें। लिखा हुआ क्षेत्र, “कभी समेट लूँगा” जैसी धुँधली योजना की तुलना में कहीं ज़्यादा टिकता है।"], "figure": {"image": {"asset": "img-hi-1-2", "source": "generated"}, "caption": "एक क्षेत्र को पीले रंग से दिखाता हुआ नक़्शा।"}, "callouts": [{"kind": "tip", "text": "शुरू करने से पहले उस जगह की एक झटपट फ़ोटो ले लें। बाद में देखने के काम आएगी।"}]}, {"heading": "अपना सामान जुटाएँ", "paragraphs": ["ज़्यादा कुछ नहीं चाहिए: तीन डिब्बे या थैले, नाम लिखने के लिए मार्कर, अलमारी पोंछने का कपड़ा और एक टाइमर। इन्हें शुरू करने से पहले एक ही जगह रख लें, ताकि बीच में ढूँढ़ने न उठना पड़े।", "सामान को एक टोकरी में साथ रखें। यही आपकी शुरुआती किट बन जाएगी, और आगे हर क्षेत्र में तैयारी के वे मिनट बचेंगे जो अक्सर इंतज़ाम में निकल जाते हैं।"], "figure": null, "callouts": [{"kind": "key-point", "text": "तैयार किट, काम को कल पर टालने का बहाना ख़त्म कर देती है।"}]}],
                   "summary": ["छोटे से शुरू करें, एक क्षेत्र का नाम तय करें, और अपना सामान एक टोकरी में रखें। दस मिनट की साफ़ योजना, पूरे सप्ताहांत की धुँधली योजना से बेहतर है।"],

@@ -31,11 +31,11 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 2, 3, 4, 6, 7, 8 and 9 of `p4-02-book-schema`'s round 1 are closed in the schema and its doc, each shown by a broken or legal book run through the installed validator (`scratchpad/venv-js`).
-- [ ] AC2 — The §Validation run is re-run and its output replaced; architecture/INDEX.md counts exact.
-- [ ] AC3 — Round-2 Medium of `p4-02-book-schema` (quoted on its done card): the three profile-to-disclaimerPage rules are enforced in the schema or listed in §What the schema does not check, each shown by a book the validator rejects or the list names.
-- [ ] AC4 — book-schema.md no longer calls the cross-version rules a module-map gap (its lines ~150-153, 167): the module map (after p4-01…m1) gives them to `library.addVersion`; point there.
-- [ ] AC5 — The owner's answers of 2026-12-24 (HANDOFF §Decisions) are in the schema and doc: captions editable (Q1); text-only editing, so every part count is fixed at the ordered shape and the editor refuses adding or removing parts (Q2); a per-chapter intro field for the course type as schema 1.1 (Q3); the back-cover description 1-4 paragraphs (C12, owner-confirmed). Q1-Q3 move from questions to decisions, credited to the owner.
+- [x] AC1 — Findings 2, 3, 4, 6, 7, 8 and 9 of `p4-02-book-schema`'s round 1 are closed in the schema and its doc, each shown by a broken or legal book run through the installed validator (`scratchpad/venv-js`).
+- [x] AC2 — The §Validation run is re-run and its output replaced; architecture/INDEX.md counts exact.
+- [x] AC3 — Round-2 Medium of `p4-02-book-schema` (quoted on its done card): the three profile-to-disclaimerPage rules are enforced in the schema or listed in §What the schema does not check, each shown by a book the validator rejects or the list names.
+- [x] AC4 — book-schema.md no longer calls the cross-version rules a module-map gap (its lines ~150-153, 167): the module map (after p4-01…m1) gives them to `library.addVersion`; point there.
+- [x] AC5 — The owner's answers of 2026-12-24 (HANDOFF §Decisions) are in the schema and doc: captions editable (Q1); text-only editing, so every part count is fixed at the ordered shape and the editor refuses adding or removing parts (Q2); a per-chapter intro field for the course type as schema 1.1 (Q3); the back-cover description 1-4 paragraphs (C12, owner-confirmed). Q1-Q3 move from questions to decisions, credited to the owner.
 
 ## Files to load
 
@@ -54,7 +54,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,6 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema`'s round-1 FAIL (its Mediums and Lows).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 done. Schema 1.1: Text refuses every line break (not/pattern); ExtrasMatchOrder and DisclaimerMatchesOrder (round-2 Medium) and MCQ-answer and one-wording-per-kind rules in the schema; course chapter intro (owner Q3); caption editable, text-only editing, back cover 1-4 recorded as owner decisions D-Q1..D-Q3, D-C12; versioning promise corrected; preview deferred (C17); C10 alternatives; cross-version rules pointed to library.addVersion. Validation run re-run with jsonschema 4.26.0: 6 samples valid, 19 broken books fail, 4 legal books pass. book-schema.json 1385 lines (schema 1-917), book-schema.md 299 lines; architecture/INDEX.md rows updated. Pre-flight against reviewer-architecture Schema card: 0 open.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: follow-on for the module map (next p4-01 m-card): rule 6 gains 'a user's own edit keeps the same set of parts as its madeFrom version' (owner D-Q2).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. schema 1.1; venv jsonschema 4.26.0 run: 6 samples valid, 19 broken fail, 4 legal pass; output pasted and re-run identical; json 1385 lines, md 299
