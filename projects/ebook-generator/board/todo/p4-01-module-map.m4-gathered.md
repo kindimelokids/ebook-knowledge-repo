@@ -44,6 +44,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC11 — `book-model.sameShape` compares only the fixed counts of book-schema.md (owner D-Q2, D-Q4, author C19); paragraphs, bullet points and a case part's paragraph and list blocks are free (from p4-02…m2).
 - [ ] AC12 — Round-1 findings 3-4 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` (quoted on its done card): the deletion screen and final text tell the user in advance what happens to a pending per-book payment (AC22a / X10 pattern); the safety table says one render per remake step.
 - [ ] AC13 — Round-2 finding 2 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` (quoted on its done card): the plan and mandate are cancelled at confirmation itself (inside close's db.tx), so a cancel that wins before step 1 cannot leave them live (f01 AC21, AC27).
+- [ ] AC14 — messaging_pools keeps a dear (>₹5) and a cheap part per share (from p4-17…f1.f2); ADR 0008 follow-up carried on the next 0008 card.
 
 ## Files to load
 
