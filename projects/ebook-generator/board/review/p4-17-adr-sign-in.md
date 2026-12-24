@@ -115,3 +115,16 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-4 fixed in `adr/0007-sign-in.md` (now 299 lines; INDEX row updated): (1) verification link is an unstored JWT that re-succeeds (E27), reset is a stored one-time row; `accounts` keeps its own one-time link record (`accounts_links`); AC6-AC8 on the prototype list; (2) OQ1 rewritten: Firebase for codes only, other texts are 0008 OQ6, Firebase-DLT point UNVERIFIED; (3) Better Auth through a custom `createAdapterFactory` adapter over `db.tx`/`db.query`, tested with `testAdapter`; ADR 0006 unchanged; (4) limits L1-L5 owned by `accounts` (Turnstile, per number, per IP, rupee budgets ₹300/₹1,000 a day), needs `messaging.priceOf`; A1 re-weighed, still rejected. Findings 5-12 left for the .m1 card.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL (1 High); Mediums and Lows added to `p4-17-adr-sign-in.m1-round-1-mediums` (AC4); the High splits.
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| sms-budget-lockout | `p4-17-adr-sign-in.f1-sms-budget-lockout` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
