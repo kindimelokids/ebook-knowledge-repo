@@ -37,6 +37,8 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m4-gathered` round 1 findin
 - [ ] AC4 — check_map2.py clean; both files ≤300 lines; INDEX exact.
 - [ ] AC5 — account-deletion.md follows p4-16.m2's 0006: the runbook stops writes (maintenance page, job runner paused) before the drain until the reconcile ends; records expire 8 days after they are written; one user's closures reconcile oldest first, an older live row set to cancelled; done is owed by the tx that moves the row to erasing and no erase step starts before it is stored; book records owed through recordDue, blobs kept until written.
 - [ ] AC6 — account-deletion.md §After a database restore matches 0006 item 3 after p4-16.m2: confirmed and done replays re-run the confirmation's own effects (flag, plan, mandates) in their own db.tx; done also sets row and flag to erasing before eraseUser (the shared function from p4-01.m4's round-2 fix).
+- [ ] AC7 — Round-2 findings 1-5 of `p4-01-module-map.m4-gathered` (quoted on its done card): replay orders one user's closures oldest first (0006); done replay waits on billing.unclaimed or handles restored unclaimed payments without refunding a delivered book; replay's steps 6 and 8 run before the job runner starts, or restored queue entries are cancelled first; the stale notice facts after a recreated row are recorded as a limitation (or re-derived); beginErasure's signature and the skip-step-7 instruction are stated.
+- [ ] AC8 — Moved from `p4-01-module-map.m4-gathered` AC2: round-1 finding 8 of `p4-01-module-map.m3-deletion-hardening` (a pack payment pending at confirmation) follows the owner's Phase 4 gate answer, recorded in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Files to load
 

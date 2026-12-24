@@ -35,7 +35,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 ## Acceptance criteria
 
 - [x] AC1 — Findings 2-7 and 9-12 of `p4-01-module-map.m3-deletion-hardening`'s round 1 are closed (finding 11's book-schema.md note goes to `p4-02-book-schema.m2-owner-answer-ripple`).
-- [ ] (owner) AC2 (open: the owner's answer is not in HANDOFF §Decisions yet; account-deletion.md OQ-D1 holds a provisional refund) — Finding 8 (a pack payment pending at confirmation) follows the owner's Phase 4 gate answer, recorded in HANDOFF §Decisions.
+- [ ] (moved to `p4-01-module-map.m5-gathered`, waits on the owner) AC2 (open: the owner's answer is not in HANDOFF §Decisions yet; account-deletion.md OQ-D1 holds a provisional refund) — Finding 8 (a pack payment pending at confirmation) follows the owner's Phase 4 gate answer, recorded in HANDOFF §Decisions.
 - [x] AC3 — From ADR 0006 (round-1 fixes): `blob-store.put` takes a cache-max-age option; `library/` files are uploaded at the 60 s minimum.
 - [x] AC4 — From ADR 0008 (m1): the `messaging.signin` queue with its deletion row; `messaging.priceOf` matches Decision 7's return type.
 - [x] AC5 — The check script still passes; every document ≤300 lines; INDEX exact.
@@ -174,7 +174,18 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: the restore replay relied on closure.steps to cancel the plan again, which no step does since AC13 | close runs `confirmClosure(userId, closureId, stateAt)` (C1-C6, C7 record after commit); step 4 is `beginErasure`, cancel is `cancelClosure`; replay re-runs those same functions in one tx: confirmed -> confirmClosure; cancelled -> confirmClosure then cancelClosure; done -> confirmClosure then beginErasure, then steps 6 and 8; job runner held until the replay ends | yes: confirm 10:00, backup 00:00, restore 12:00 leaves the plan live at af744b8 | check_m4.py: 15 failures at af744b8, 0 now; check_map2.py clean |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 4 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 31dcc3a
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | account-deletion.md:139-141, :225-228, :233-234 | replay order across one user's closures still unset; a cancelled replay after a newer done grants sign-up credits and recreates a row for an erased user (f01 AC30); state 0006's oldest-first order |
+  | 2 | Medium | account-deletion.md:235-238 vs :111-116 | done replay skips step 4's re-check; a restored unclaimed payment survives step 6 and its replayed PaymentConfirmed refunds a delivered book (f01 AC19) |
+  | 3 | Medium | account-deletion.md:104, :74-75, :235-236, :241 | unclear whether replay's steps 6 and 8 run inside the replay or as jobs; restored queue entries can run alongside step 6 and leave metering rows (AC30) |
+  | 4 | Medium | account-deletion.md:230-231 | a recreated row re-reads notice facts from backup time; a renewal notice sent after the backup is missing from the final message (f01 AC28); not recorded as a limitation |
+  | 5 | Low | account-deletion.md:118 vs :235-236, :136 | beginErasure's signature lacks book ids; where the skip-step-7 instruction is stored is unstated |
+  Round-1 High closed: at af744b8 the plan stays live, at 31dcc3a confirmClosure cancels plan and mandates, runner held; cancelled replay sends nothing, charges nothing, never cancels a kept plan; check_map2 clean; check_m4 15 failures at af744b8, 0 here; 274/263 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -187,3 +198,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed. `close` runs `confirmClosure(userId, closureId, stateAt)` (C1-C6: lock, facts, `billing.closeAccount` with `billing.mandates`, row `waiting`, `setClosing`, `closure.steps`; C7 the record after commit); step 4 is `beginErasure`, cancel is `cancelClosure`; the restore replay re-runs those same functions in one `db.tx` (`confirmed`: confirmClosure; `cancelled`: + cancelClosure; `done`: + beginErasure, then steps 6 and 8), the job runner held until it ends. check_m4: 15 failures at af744b8, 0 now; check_map2 clean (126 edges, 53/53 fates, 14 eraseUser). account-deletion.md 263, module-map.md 274, INDEX exact. Findings 2-5 left to m5 and p4-06.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings 1-5 and AC2 (owner) moved to `p4-01-module-map.m5-gathered`.
