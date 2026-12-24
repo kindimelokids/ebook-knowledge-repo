@@ -10,7 +10,7 @@
 1. [What every owned item becomes](#what-every-owned-item-becomes) — when a module gains a table, prefix or queue (map rule 8)
 2. [The steps](#the-steps) — when building `account-closure`, or a module's `eraseUser`
 3. [Erasure records](#erasure-records) — when writing `close`, `cancel` or step 5 (ADR 0006)
-4. [Payments while closing](#payments-while-closing) — when building `billing`'s provider events or `orders`' handler
+4. [Payments while closing](#payments-while-closing) — points to [deletion-payments.md](deletion-payments.md), for `billing`'s provider events or `orders`' handler
 5. [What keeps the steps safe](#what-keeps-the-steps-safe) — when reviewing a race, a retry or a crash
 6. [After a database restore](#after-a-database-restore) — when writing the restore runbook
 7. [Open questions](#open-questions) — two for the owner at the Phase 4 gate, one of them a spec gap
@@ -37,7 +37,7 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | queues `messaging.send`, `messaging.signin` | an entry holds a contact until sent or dropped (a queued notice at most 3 days, ADR 0007), a sign-in entry until its code or link expires (10 minutes or 1 hour); then `jobs` deletes its payload and keeps only its key | AC26 (a refund notice still arrives), AC28 (nothing kept after); ADR 0008 Decision 4 |
 | `ledger_entries` | erased | AC19, AC23, AC26: credits given up and deleted; whether forfeiting is lawful: `UNVERIFIED`, for a lawyer (research Q41) |
 | `billing_payments`, `billing_refunds` | **kept**, with the link to orders and books and the user's contact removed | the payment records the law requires (SPEC F1; AC19, AC28, AC30). Which records, and how long: `UNVERIFIED`, for a lawyer (feature-01 §Out of scope; SPEC §Left to Phase 4) |
-| `billing_mandates` | cancelled at confirmation, in `close`'s `db.tx` (AC21), at the provider through `billing.mandates`; only the provider's mandate and payment ids kept, inside the kept payment record | AC22, AC22a: a debit taken or confirmed later is refunded at once |
+| `billing_mandates` | cancelled at confirmation, in `close`'s `db.tx` (AC21), at the provider through `billing.mandates`, whose entries carry the provider's customer and token ids and so run after `billing.eraseUser` too ([mandates](deletion-payments.md#mandates-at-the-provider)); only the provider's mandate and payment ids kept, inside the kept payment record | AC22, AC22a: a debit taken or confirmed later is refunded at once |
 | `billing_plans`, `billing_country` | erased | AC23 |
 | `images_assets`, `images_guides`, storage `images/` | erased | AC23 (uploads and generated images are the book's files) |
 | `validator_reports` | erased | AC30: no sensitive finding of the book left for the admin (R36) |
@@ -63,7 +63,7 @@ Each effect is idempotent, so a second run changes nothing a first one made:
 - **C2** Under that lock, `billing.finalNoticeFacts(userId)` (an announced renewal debit, a pending plan, pack or
   per-book payment, an unclaimed one, the bank's refund time) **as of the confirmation**, which is when f01 AC22 and
   AC22a judge them; a claim or refund of an unclaimed payment takes the same lock
-  ([below](#payments-while-closing)), so the facts never show a state it has left. A row that already holds facts
+  ([deletion-payments.md](deletion-payments.md#the-handoff-to-orders)), so the facts never show a state it has left. A row that already holds facts
   keeps them.
 - **C3** `billing.closeAccount(userId)`: the plan and every mandate cancelled in `billing`'s tables in this commit
   (AC21; one already cancelled stays so), and each mandate's cancellation at the provider enqueued on
@@ -71,8 +71,8 @@ Each effect is idempotent, so a second run changes nothing a first one made:
   step 1 cannot leave either live** (AC21, AC27).
 - **C4** The row written as `waiting` with the facts, `stateAt` and `recordDue` (inserted, or reset if it exists).
 - **C5** `accounts.setClosing(userId, waiting)`.
-- **C6** `closure.steps` enqueued, keyed by the closure; a sweep of that queue restarts any row whose steps lag its
-  state, so a lost enqueue, or a key already used, only delays.
+- **C6** `closure.steps` enqueued, keyed by the closure; a sweep of that queue every 10 minutes (author's bound;
+  `p4-06` picks the scheduler) restarts any row whose steps lag its state, so a lost enqueue, or a key already used, only delays.
 
 After the commit, `close` puts the `confirmed` record and clears `recordDue` (C7; `exists` counts as written); the
 [record sweep](#erasure-records) does it if `close` does not get to it.
@@ -95,7 +95,7 @@ unless it is on Q4's list; AC25 names the paid ones:
 | `billing` | `pay` (a pack, a per-book payment), `subscribe` (the plan), `setBillingCountry` | none of its writes is on the list |
 | `edits` | `saveEdit` (a text edit), `swapImage` (a paid swap), `rewrite`, `check` | watching a running rewrite, check or swap |
 | `fixes` | `request` (a fix) | watching a running fix |
-| `library` | `deleteBook` (the erasure deletes it anyway) | `download` of any version until step 6, a `library.remake` of a missing file included (f08 AC22); a remake does not hold erasure back (step 3) |
+| `library` | `deleteBook` asked by the user (the erasure deletes it anyway; a replay's is not the user's, so not refused) | `download` of any version until step 6, a `library.remake` of a missing file included (f08 AC22); a remake does not hold erasure back (step 3) |
 | `account-closure` | a second `close` | `cancel` (AC27) |
 
 Not the user's writes, so not refused while waiting: running work ending by its own rules (AC24, AC26), and its
@@ -104,7 +104,8 @@ user) **until erasure begins**: from step 4 every admin action for the user is r
 
 Each later step is its own `jobs.step`, in this order, and first stops if the row is no longer its expected state:
 
-1. Put the `confirmed` record if it is still owed, and clear `recordDue` ([Erasure records](#erasure-records)).
+1. Try once to put the `confirmed` record if it is still owed, and clear `recordDue`; on a store fault go on, the
+   record sweep still owing it ([Erasure records](#erasure-records)), so an outage never holds step 2 back.
 2. `orders.stopPreviews(userId)` (AC24): nothing is charged or returned for a preview.
 3. Wait until `running(userId)` is false in `orders`, `edits` and `fixes`: an accepted order, fix, rewrite, check or
    paid image swap not yet ended (AC24; each bounded by N4: 24 hours, or 30 minutes for a rewrite or check; a swap
@@ -178,41 +179,9 @@ in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one 
 
 ## Payments while closing
 
-**A payment confirmed while closing, after erasure, or after a cancel.** `billing.handleProviderEvent` acts on a
-provider event once, by its event id, and only if it moves its payment's state forward (so `payment.captured` after
-`payment.authorized` still counts; a payment id alone would drop it). It decides a confirmed payment in the `db.tx`
-that records it, reading `accounts.isClosing(userId)`, which locks the user's row, so a cancel commits wholly
-before or after. If the account is closing or erased, the payment is refunded in full at once and no
-`PaymentConfirmed` is published: for a plan payment that is f01 AC22a and f09 AC29; for a per-book payment pending
-at confirmation it is the author's choice (the read-only account, Q4, can no longer take an order, as AC24 reasons
-for a preview); for a pack payment it is **open** ([OQ-D1](#open-questions)), refunded until the owner answers.
-Otherwise the usual rules apply: a plan payment for a cancelled plan is refunded (f09 AC29: the plan stays cancelled
-after a cancel, AC27); a pack or plan month that already has a confirmed payment refunds the later one (f09 AC22); a
-pack's credits or a plan's allowance are added through `ledger` in that same `db.tx`; a per-book payment is
-recorded `unclaimed` and `PaymentConfirmed` published. A refund while closing is told to the user as F3 and F9 tell
-it; **once erasure begins (step 4) no receipt or notice goes out**: `notifications.notify` reads `accounts.isErasing`
-in its own `db.tx` and writes and sends nothing, so a provider event during step 6, between `notifications.eraseUser`
-and `accounts.eraseUser`, leaves no notice row and sends no email (f01 AC22a, AC30); the refund lives only in the kept
-payment record (f01 AC28), and the final message said it in advance.
-
-**The handoff to `orders`** (author's choice of three; option (a) of `…f1-payment-confirm-race`). The handler runs
-one `db.tx` that reads `accounts.isClosing(userId)` under the same row lock and then moves the payment out of
-`unclaimed`: if the account is not closing and the order is not yet accepted, `billing.claim(paymentId)` and, only if
-it returns true, accepts the order (f09 AC21) and, for a paid order, calls `accounts.markPaid`; if closing or erased,
-or the order is already accepted by another payment (f09 Q12, AC22: the later one refunded in full, the user told),
-`billing.refundUnclaimed(paymentId)`. Both are compare-and-sets from `unclaimed` under the payment's row lock, so
-**the first run that commits decides, once**: a close that commits before it gets a refund, one that commits after
-it finds an accepted order that `orders.running` holds in step 3 (AC24). Events come at least once, so a redelivery
-(after a crash before the ack, and a close or cancel since) finds the payment claimed or refunded and does nothing,
-whatever the flag now says: never delivered and refunded, never claimed after a refund. No payment confirmed after
-the close commits is ever `unclaimed`, so step 3's wait is fixed at the commit and ends once the handler has run:
-every confirmed payment ends delivered or refunded in the database, never neither (f09 AC5, AC21; f03); the provider
-call after it is `risk-001`'s. Beat: (b) `billing` accepting the order itself, which needs an upward call (rank 4 to
-7); (c) `close` refusing while a payment is unclaimed, which turns a queue delay into a refused confirmation.
-
-**Every refusal is in the write's own transaction.** Each `isClosing` or `isErasing` check above, and each event
-handler that writes for a user (`ledger` on `UserSignedUp` skips a closing or erased user), reads the flag in the
-`db.tx` that makes the write, so no write can slip between a check and a close.
+In [deletion-payments.md](deletion-payments.md): a payment confirmed while a deletion waits, during erasure or
+after it; the handoff to `orders`; payments `held` after a restore and how they are settled; mandates at the
+provider; and the rule that every refusal reads its flag in the write's own `db.tx`.
 
 ## What keeps the steps safe
 
@@ -254,17 +223,22 @@ the same record later than it, replays it whole again. No partial replay can lea
 - `done`: `confirmClosure`, then `beginErasure(closureId, stateAt, {bookIds: the record's, recheck: false})`, row and
   flag set to `erasing` (the record proves step 3 passed), with `billing.holdUnclaimed(userId)`, all in the one `db.tx`: a
   payment the backup holds as `unclaimed` was in fact claimed or refunded before erasure, so it is set `held`, and a
-  replayed `PaymentConfirmed` neither refunds a delivered book (f01 AC19) nor delivers one; the admin settles it
-  against the provider. After that commit the replay puts any record a restored row owes and runs steps 6 and 8 itself; a crash there
+  replayed `PaymentConfirmed` neither refunds a delivered book (f01 AC19) nor delivers one; the admin settles it by
+  `billing.settleHeld` ([held payments](deletion-payments.md#held-payments)). After that commit the replay calls
+  `messaging.dropQueued(contact)` with the contact `beginErasure` read, so every restored `messaging.send` or
+  `messaging.signin` entry to it is dropped before the runner starts and a delivered final text or notice is not
+  sent again; then it puts any record a restored row owes and runs steps 6 and 8 itself; a crash there
   replays the `done` path again, every function idempotent on a partly erased user. **Step 7
   never runs**: a closure with a `done` record is finished by the replay whatever its restored row, one restored as
   `erasing` included, so nothing need be stored to skip it. Steps 1 and 5 wrote records, which a restore does not
   touch; a preview or running work the restored database brings back is rows, which step 6 erases.
 
 Otherwise the restored row stands and resumes as it stood once the job runner starts. Restored queue entries run
-only after the replay, and every step first checks its own row, so an entry for an erased id does nothing and writes
+only after the replay, and every step but `messaging`'s (dropped above: they hold a contact, no row) first checks its
+own row, so an entry for an erased id does nothing and writes
 no `metering` row (AC30). A user the restored database does not hold has nothing to cancel or erase. `library` lists
-`library/erasures/` and runs `deleteBook` again for each book record. The runbook then sweeps only blobs that no
+`library/erasures/` and runs `deleteBook`'s erasure again for each book record; not being a user's request, it is not
+refused while `isClosing` is set (f08 AC24). The runbook then sweeps only blobs that no
 restored row references, and **never an erasure record** (`closure/erasures/`, `library/erasures/`), per p4-16.m3.
 
 **Accepted limitations** (author's choice).
@@ -275,8 +249,9 @@ restored row references, and **never an erasure record** (`closure/erasures/`, `
   notice or payment after the backup is missing from the final message (f01 AC28). Records hold ids only, so the
   facts cannot be re-derived.
 - **A store outage delays erasure.** f01 AC23 and AC24 say "at once"; step 5 holds every erase step until `done` is
-  stored, so erasure starts at most one sweep (10 minutes) after the store answers again, step 5's own retry often
-  sooner. Erasing first would let a restore bring back a cancellable row over erased data (ADR 0006), so the wait stays.
+  stored. What restarts it once the store answers: `jobs`' retry of step 5, and the `closure.steps` sweep every 10
+  minutes (C6; a requirement on `p4-06`), after which step 6 follows at once. So erasure starts at most 10 minutes
+  after the store answers again. Step 1 waits for nothing (it goes on past a store fault). Erasing first would let a restore bring back a cancellable row over erased data (ADR 0006), so the wait stays.
 - ADR 0006 keeps one window open: the live database lost while a record is owed.
 
 ## Open questions
