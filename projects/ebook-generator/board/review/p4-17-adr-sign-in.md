@@ -34,7 +34,7 @@ The module map's `accounts` port has no deciding card. SPEC names three sign-in 
 ## Acceptance criteria
 
 - [x] AC1 — `adr/0007-sign-in.md` follows `factory/templates/adr.md` and decides sign-in (google, email link, phone code), citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact.
-- [x] AC2 — It shows each of the three methods works for India users, including the cost of phone codes per sign-in.
+- [ ] AC2 (split: `p4-17-adr-sign-in.f1-sms-budget-lockout`) — It shows each of the three methods works for India users, including the cost of phone codes per sign-in.
 - [x] AC3 — The decision names the port's module from the module map, keeps every vendor type inside that module's adapter, records at least two rejected alternatives with why, and states what would make the team revisit it.
 - [x] AC4 — `adr/INDEX.md` lists it with its exact line count.
 
@@ -128,3 +128,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: split into `p4-17-adr-sign-in.f1-sms-budget-lockout`; AC2 unticked with its id.

@@ -7,7 +7,7 @@ status: todo
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p4-17-adr-sign-in
 depth: 1
 source: review of p4-17-adr-sign-in round 2, 2026-12-24
@@ -34,20 +34,23 @@ branch:
 Paste the reviewer's row and its concrete failure from `p4-17-adr-sign-in`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | adr/0007-sign-in.md:121, :124-126 | L4 is a ₹300 a day budget shared by every user, for any text priced above ₹5. That is about 4 texts a day. Row L4 says "AC8 stays true for normal use", and the fallback offers Google and the email link. But f01 AC9 says a phone-code account is "reached only by its phone number", so neither fallback reaches it. The ADR also leaves the country allow-list to the owner because it "changes f01 AC8", yet this cap changes AC8 the same way, and the author decided it alone. L5 does the same to every phone account, though only after about 3,390 texts. | One person, by hand and inside L1-L3, asks for 4 codes for one Pakistani number within a few minutes (4 × ₹72.9 = ₹291.6). For the rest of the IST day, no phone-only user in the UK, UAE, Saudi Arabia, Nepal, Bangladesh or Pakistan can sign in. Google or the email link would create a different, empty account (AC9), so their books and credits are out of reach. With no attacker at all, two users in the Gulf who each ask for a resend use up the budget the same way. Round 1's money risk is closed (pumping is bounded in rupees), but the fix breaks AC8 and AC11 for real users without saying so. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+Walk, on paper, against adr/0007-sign-in.md §Limits (L1-L5) and f01 AC8, AC9, AC11:
+1. One requester, inside L1-L3, asks 4 codes for one +92 number (4 x ₹72.9).
+2. Another phone-only user at +971 then asks for a sign-in code the same IST day.
+3. Read what L4 does to request 2, and what the fallback offers that account.
 ```
 
-Observed 2026-12-24: <what happens>
+Observed 2026-12-24 at 173512b: request 2 is refused until midnight IST; the fallback (Google, email link) cannot reach a phone-code account (AC9), so the user is locked out of their books and credits.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now showing request 2 succeeds (or a refusal the spec allows and the owner has decided), while total SMS spend under abuse stays bounded and stated.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +62,11 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/adr/0007-sign-in.md` | the defect (§Limits, A1, Revisit) |
+| `factory/agents/architect.md` | role |
+| `factory/agents/reviewer-architecture.md` | the ADR checklist |
+| `projects/ebook-generator/specs/features/feature-01-accounts.md` | AC8, AC9, AC11 |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` | prices, OQ3 (allow-list) |
 | `projects/ebook-generator/board/done/p4-17-adr-sign-in.md` | the parent's round-2 verdict |
 
 ## Out of scope
