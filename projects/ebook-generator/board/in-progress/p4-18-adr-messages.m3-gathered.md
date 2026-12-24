@@ -4,13 +4,13 @@ title: "ADR 0008: gathered findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages.m2-gathered]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T20:39:39+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -69,3 +69,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m2-gathered`'s round-1 FAIL (its Highs are fixed on that card).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
