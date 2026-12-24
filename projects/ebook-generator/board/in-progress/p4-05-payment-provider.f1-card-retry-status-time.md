@@ -86,6 +86,12 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   | 4 | Low | adr/0001:259, 99-101 | RQ7 (f) never asks whether a card failure can come sooner than 36 h ("typically faster") |
   F6 arithmetic re-done and matches; no option promises what its worst case breaks; class rows consistent; scope clean; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: the regression check does not fail when F6's old arithmetic returns | New check on the F6 row only: `grep '^| F6 |' adr/0001-payment-provider.md | grep -c '72 hours'` must print 1 and `... | grep -c 'two retries'` must print 0 | yes: the old check passes with 66e5c65's F6 restored | on 66e5c65 the new check prints 0 and 1 (fails); at HEAD 1 and 0 (passes) |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -96,3 +102,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Class (AC2): every timing that depends on when a debit's status is known re-checked (F2, F7, AC23, AC25, AC14, Decision 2, Open risks). Regression check (AC3): grep -c '36 to 72 hours' adr/0001-payment-provider.md gives 0 on 66e5c65 and >0 now; F6's table gives best and worst case per option.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: the regression check
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: AC3's regression check replaced by the F6-row check in the Fixes table; the ADR is unchanged.
