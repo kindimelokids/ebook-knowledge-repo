@@ -4,7 +4,7 @@ title: "ADR 0006: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: [p4-16-adr-data-storage]
 repo: knowledge-repo
@@ -90,3 +90,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in 0006 (298 lines; adr/INDEX.md row 298). AC1: OQ1 rewritten (F2); Flat Rate CDN and the $20 credit stated, not netted, with eligibility caveat, E25 (F3); restore replay lists prefixes via `blob-store.list` (F4); pending closure record at confirmation (F5); Postgres error lines in the logs row and LQ2 (F6); E3 re-read, daily vs PITR wording (F7); ₹25.9 → ₹26.0, ₹9,200 → ₹9,230 (F8). AC2: OQ1 has ₹23 vs ₹20, what no means (Neon, Singapore), Vercel Pro. AC3: `list(prefix, under)` already in the map via `p4-01-module-map.m2-round-1-mediums`, named. AC5: all `library/` reads fresh, functions included; E20 now states 200 pages 94.5 MB. AC6: shared-per-pathname copy named and bounded, edge test step 4; after-delete gap now 'not met as it stands', follows OQ3 at the gate; edge test step 1 reads outright refusal, step 6 separates delete invalidation (Z, default max age). f1 regression greps still: nothing, nothing, 2.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Findings 2-8 and f1 round-2 items closed; OQ1 rewritten (₹23/book at 100, Pro needed, Neon = Singapore); library/ reads from origin; shared-copy open point bounded and tested; new OQ3 (accept the 60 s or stream, ~$22.50/month); f1 greps still pass.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
