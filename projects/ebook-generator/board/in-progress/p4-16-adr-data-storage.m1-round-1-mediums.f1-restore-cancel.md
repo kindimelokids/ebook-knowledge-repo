@@ -3,7 +3,7 @@ id: p4-16-adr-data-storage.m1-round-1-mediums.f1-restore-cancel
 title: Fix surviving finding — restore-cancel
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -115,3 +115,4 @@ Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0`; after the fix, `0 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in 0006 §Deletion and backups. Records are never removed: `confirmed`, `cancelled`, `done` per closure id, each written after its commit and carrying the row's `stateAt`, expiring after 8 days. After a restore the runbook reconciles each closure: the latest record wins if later than the restored row's `stateAt` (or the row is missing); otherwise the row resumes. AC1: 10:30 timeline: before, the restored waiting row resumed and erased the kept account; after, `cancelled` 11:00 beats the row's 10:00, account kept; 00:00 variant also kept. AC2: a late `confirmed` carries its own earlier time and loses to the cancel; a failed cancel writes no record, so a closure that went on to erase is re-erased from `done` or resumed from its row. Remaining window (commit to record write, one store write, UNVERIFIED under a second) named in Open risks. AC3: regression check above (`1 0 0` → `0 1 1`). 0006 = 299 lines; INDEX row 299; f1 greps still nothing, nothing, 2. No architecture files touched (p4-01.m4 AC15 carries them).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Write-once records per closure id and state (confirmed/cancelled/done) with stateAt, never removed, 8-day expiry, each written after its commit (closure.steps rewrites on its next pass); reconcile: latest record later than the restored row's stateAt wins; failed cancel writes nothing; sub-second window named in Open risks; inline greps 1 0 0 at 0fad244, 0 1 1 now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
