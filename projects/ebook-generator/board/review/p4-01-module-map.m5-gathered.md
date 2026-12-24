@@ -4,7 +4,7 @@ title: "Module map: gathered findings (replay order, erasure leftovers, ADR alig
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m4-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:26:38+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m5-gathered — Module map: gathered findings (replay order, erasure leftovers, ADR alignment)
@@ -134,3 +136,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC7 done, AC8 open (owner). Replay: writes stopped and records drained first, one user's closures oldest first, older live row set cancelled, each closure re-run through confirmClosure/cancelClosure/beginErasure in its own db.tx, done path holds restored unclaimed payments (`billing.holdUnclaimed`) and runs steps 6 and 8 itself, step 7 never; stale facts and lost message listed as accepted limitations. ADR 0006 recordDue outbox in Erasure records; step 8 erases every closure row of the user; notices silent from step 4 (`isErasing`). 0007: markPaid on a pack, L5 per number, L4 a rupee budget. Map rule 8 gains the blob-sweep rule per p4-16.m3. check_map2 clean (126 edges, 53/53 fates, 14 eraseUser); check_readonly and check_m4 pass; check_m5 27 failures before, 0 now. module-map.md 273, account-deletion.md 285, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC7; AC8 waits on the owner (OQ-D1). Oldest-first reconcile; step 8 erases every closure row; notify silent from step 4; recordDue outbox; markPaid on any payment; L5 per number; runbook stops writes; done owed at step 4; replay via confirmClosure/cancelClosure/beginErasure; holdUnclaimed in done replay; replay runs steps 6 and 8 itself; stale facts a limitation; sweep never deletes erasure records. check_m5 27 failures before, 0 now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
