@@ -12,7 +12,7 @@
 | 5 | design/ | You need the UI (`design/app/`) or a book theme (`design/book-themes/`). | 3 | empty |
 | 6 | adr/ | You need to know why something is built this way. | 4 | 0001 proposed |
 | 7 | architecture/ | Module boundaries, schemas, measured cost model. | 4 | module map |
-| 8 | prototypes/ | You need the evidence behind an ADR, or want to re-run it. | 4 | not created yet |
+| 8 | prototypes/ | You need the evidence behind an ADR, or want to re-run it. | 4 | page-fit |
 | 9 | plans/ | You need a feature's phase table, or which cards may run side by side. | 5 | not created yet |
 | 10 | e2e/ | You need which flows were walked in the real app, and the evidence. | 7 | not created yet |
 

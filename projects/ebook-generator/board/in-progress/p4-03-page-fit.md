@@ -31,10 +31,10 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 
 ## Acceptance criteria
 
-- [ ] AC1 — For each of the four themes and the Hindi and Urdu samples: measured words per page for body text, and pages taken by each extra, from rendered PDFs (the numbers and the script that counts them).
-- [ ] AC2 — A fit loop (write, render, count, adjust) reaches the ordered page count for 24, 60 and 120-page books of each type; the README reports renders needed per book, the time each took, and the misses.
-- [ ] AC3 — Long case pages: what happens when a case's text exceeds one page, measured, with the rule the writer must follow.
-- [ ] AC4 — Every number is measured on this machine and says so; nothing is projected to Vercel (that is `p4-07`).
+- [x] AC1 — For each of the four themes and the Hindi and Urdu samples: measured words per page for body text, and pages taken by each extra, from rendered PDFs (the numbers and the script that counts them).
+- [x] AC2 — A fit loop (write, render, count, adjust) reaches the ordered page count for 24, 60 and 120-page books of each type; the README reports renders needed per book, the time each took, and the misses.
+- [x] AC3 — Long case pages: what happens when a case's text exceeds one page, measured, with the rule the writer must follow.
+- [x] AC4 — Every number is measured on this machine and says so; nothing is projected to Vercel (that is `p4-07`).
 
 ## Files to load
 
@@ -54,7 +54,7 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 6 items fixed (grow pages scaled by Chrome, grow page shared with contents, misleading PDF column, mislabelled timing, dead code, macOS version).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,5 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): prototype run, all four ACs answered in `prototypes/page-fit/README.md` with 13 result files beside it; code uncommitted in ebook-app `card/p4-03-page-fit` `prototypes/page-fit`; stop rule not in an earlier commit; `prototypes/` has no INDEX.md yet.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Code: ebook-app branch card/p4-03-page-fit (a3b1783). The orchestrator added prototypes/INDEX.md and project INDEX row 8. Open: the stop rule was written before results but not in an earlier commit (README says so).
