@@ -65,7 +65,18 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 3 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned f115a89
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0008:80-83, :107 | plan state between D and a late Sent or Dropped is undefined; the moved debit date D' is unnamed and not marked a choice (0001 F7 leaves the renewal day to the owner) |
+  | 2 | Medium | 0008:75, :107 | F4's options do not fit the 3-day Dropped timeout: (b) "daily" vs 3-day retries under one key; (a) "at once" vs Dropped up to 3 days later |
+  | 3 | Medium | 0008:91-96 vs 0007:132 | alert compares one balance; estimates are per balance; which pool rows subtract from which balance and which threshold applies is unstated |
+  | 4 | Low | 0008:61-63 | poolOf for the AC28 final text must be read before eraseUser |
+  | 5 | Low | 0008:67-68, :75 vs 0007 | a timed-out try and its retry both count against a part; the two 3-day clocks (queued vs first try) stack to about day 5 |
+  All four ACs closed; every new choice labelled; vendor quotes match; OQ2 = 0007 OQ1 byte-identical; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -75,3 +86,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` still 300 lines, INDEX row exact; OQ2 = 0007 OQ1 (899 bytes). AC1: F4 + OQ7 (a dropped renewal notice, owner's, a gap in f09 too); estimate per balance in its credits, timed-out tries counted, uncapped pools under OQ3 (c) at 3x the dearest of 7 days; `messaging.events` author's choice; E30 now names MSG91's WhatsApp/RCS balance APIs, MQ6 asks for SMS. AC3: `notifications` names the pool from `accounts.poolOf`; `Sent(key, at)` on the provider's delivery report, not acceptance (E31 SES suppression, E32 MSG91 DLR/DLT scrub); a notice delivered late voids its date and a new notice states the new one. AC4: Price bullet, code 1 credit (70 filled), notice 3 (201), as 0007. Pre-flight: trimmed 323 -> 300, merged E33 into E30, added a Revisit trigger for missing delivery reports.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F4/OQ7 dropped renewal notice (four options, owner); balance per MSG91 balance in credits; handed-off texts count as spent; (c) alert rule; messaging.events author's choice; E30 balance APIs, MQ6; poolOf on every non-code text; Sent on delivery report only (author), Dropped after failures or 3 days; held notice debits only if delivered >=24 h before its date; code/notice length limits.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-18-adr-messages.m4-gathered` (0007 side on p4-17.m1).

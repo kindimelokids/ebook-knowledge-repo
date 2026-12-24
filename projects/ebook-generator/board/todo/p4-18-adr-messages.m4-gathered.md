@@ -1,0 +1,72 @@
+---
+id: p4-18-adr-messages.m4-gathered
+title: "Messages ADR: gathered findings (renewal timing, balances)"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
+depends_on: [p4-18-adr-messages.m3-gathered]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-24
+---
+
+# p4-18-adr-messages.m4-gathered — Messages ADR: gathered findings (renewal timing, balances)
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quoted on its done card). The 0007 side of findings 3 and 5 rides on `p4-17-adr-sign-in.m1-round-1-mediums`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Findings 1-2 of `p4-18-adr-messages.m3-gathered`'s round 1 are closed: the plan's state between the renewal date and a late Sent or a Dropped is defined (or put to the owner beside OQ7), the moved debit date is named and marked as a choice against 0001 F7, and F4's options are stated against the 3-day Dropped timeout.
+- [ ] AC2 — Findings 3-5 are closed: which pool rows count against which MSG91 balance and which threshold each balance uses; poolOf read before eraseUser for the AC28 final text; one 3-day clock shared with ADR 0007, and timed-out tries' spend stated.
+- [ ] AC3 — OQ2 still equals ADR 0007's OQ1 word for word; ≤300 lines; INDEX exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `factory/standards/definition-of-done.md` | §the four Architecture gates |
+| `factory/agents/reviewer-architecture.md` | the checklist this card is graded against |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF |
+| `projects/ebook-generator/research/INDEX.md` | which claims may be cited |
+| `projects/ebook-generator/board/done/p4-18-adr-messages.m3-gathered.md` | the findings |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` | the ADR |
+| `projects/ebook-generator/adr/0007-sign-in.md` | §Limits, OQ1, OQ3 |
+| `projects/ebook-generator/adr/0001-stack.md` | F5-F7 |
+| `projects/ebook-generator/specs/features/feature-09-billing.md` | AC11-AC14, AC23 |
+
+## Out of scope
+
+- Owner answers (OQ7 stays a question).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m3-gathered`'s round-1 PASS.
