@@ -64,7 +64,20 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 5 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned f6e9b1d
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | module-map.md:242-243 (rule 6), :50 | a disclaimer page is kept only if it is in madeFrom; f04 AC27 and f07 AC15 cover any later version of the book: V2 (rewrite) gets the page, an edit of V1 makes V4 without it, and addVersion accepts it |
+  | 2 | Medium | module-map.md:120-124 | the confirmation steps (setClosing, stopPreviews, closeAccount, enqueue) are not durable steps and their order is unstated |
+  | 3 | Medium | module-map.md:122, :124-127 | nothing refuses cancel once the erase steps have started (AC27) |
+  | 4 | Medium | module-map.md:56, :123-127, :142 | the final message's AC22/AC22a text has no source after billing.eraseUser |
+  | 5 | Medium | module-map.md:38, :139, :187 | messaging.send keeps the contact in a job payload; the job-runner port does not require deleting finished payloads (AC28) |
+  | 6 | Medium | module-map.md:52, :121 | a preview attempt mid-step when stopPreviews is called can save after library.eraseUser (AC23, AC30) |
+  | 7 | Low | card AC3; done/p4-01-module-map.md:82 | round-2 finding 6 (Fixes-table columns) called n/a but still open |
+  Own script: 28 modules, 121 calls, none up or sideways, no cycle; 45 items each with a deletion row; 14 eraseUser all called; round-1 findings 2-5 closed; messaging and rank moves broke nothing; A8-A10 labelled; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
