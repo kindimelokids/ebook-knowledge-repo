@@ -100,7 +100,17 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-01-module-map.m3-deletion-hardening`
+- Round 1: PASS (0 Critical, 0 High, 2 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned ed757f7
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | account-deletion.md:76-80, :62 | a paid image swap already running at confirmation is not counted by edits.running (step 3 lists order, fix, rewrite, check); f07:31/:224 vs f01 AC24 is a spec gap the map does not flag |
+  | 2 | Medium | account-deletion.md:67-68 | admin actions are not refused and not limited to before erasure; an addCredits or adminFix during step 6 leaves a row or is never waited for |
+  | 3 | Low | module-map.md:248-249 | A9 says four copies of one fact; there are now five refusing modules |
+  | 4 | Low | card, embedded check | the check never tests billing's refusals (prose only) |
+  AC1 greps flip as required; AC3 check exits 1 on 1c58855 (15 failures), 0 here; refusal table complete against every interface write; Q4's open list stays open; library→accounts rank 5→2 allowed; 28 modules, no up or sideways edge, no cycle, 51/51 fates, 14 eraseUser; 116 and 262 lines, INDEXes exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -110,3 +120,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Reproduction before: `grep silent` hit account-deletion.md:57, `grep read-only` nothing; after: `silent` nothing, `read-only` at :53-54 citing Q4, the states table, the Q4 row and AC24. AC2 sweep: a table of every module's user-started writes (accounts `setAppLanguage`; orders `draft`/`preview`/`accept`; billing pack, plan, per-book payment, `setBillingCountry`; edits `saveEdit`/`swapImage`/`rewrite`/`check`; fixes `request`; library `deleteBook`; closure a second `close`) refused, against what Q4 keeps open (sign-in, watching, download with remake, cancel); `library`→`accounts` edge back for `deleteBook` only. AC3: `scratchpad/check_readonly.py` exits 1 on the 1c58855 copy (15 failures) and 0 now. check_map2.py: 124 edges, none up or sideways, no cycle, 49/49 fates. account-deletion.md 116, module-map.md 262, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Refusal table per module against Q4; check_readonly embedded in the card (fails at 1c58855 with 15 failures, passes now); check_map2: 28 modules, 124 edges, none up or sideways, no cycle.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-4 on `p4-01-module-map.m4-gathered`.
