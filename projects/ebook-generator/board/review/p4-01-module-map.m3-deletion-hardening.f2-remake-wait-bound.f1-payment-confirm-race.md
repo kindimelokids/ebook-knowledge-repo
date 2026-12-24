@@ -3,7 +3,7 @@ id: p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confi
 title: Fix surviving finding — payment-confirm-race
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:15:08+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -172,3 +172,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High (redelivery) fixed. `billing.claim` and new `billing.refundUnclaimed` move a payment out of `unclaimed` only, by compare-and-set under its row lock, and return false once it has left; the `orders` handler accepts only if `claim` returns true; the first run that commits decides, and a redelivery does nothing whatever the flag says; the doc's "commits wholly before or after" claim is replaced. AC1 walk: (1) run 1 claims and accepts, crashes before the ack, the user then confirms deletion, run 2 sees closing but `refundUnclaimed` returns false: no refund, the order runs and step 3 waits for it (AC24); (2) run 1 refunds while closing, crashes, the user cancels, run 2 sees not closing but `claim` returns false: no order, no free book. AC2 sweep, now a row in the idempotency table: `billing` records a provider event once by payment id; `orders` on `PaymentFailed` ends a draft once; `orders`, `edits`, `fixes` on `generation.*` refund or notify only on their request's move to late or ended; `ledger` grants sign-up credits once per user; notices carry a key from the event so `messaging` sends once. Regression check replaced (exit 1 on 805558b and 7d4af63, 0 now). check_map2.py clean (124 edges, no cycle, 49/49 fates). account-deletion.md 151, module-map.md 262, INDEX exact. Pre-flight re-walked 2026-12-24, nothing more found.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
