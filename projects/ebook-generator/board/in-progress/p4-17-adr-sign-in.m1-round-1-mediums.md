@@ -82,6 +82,12 @@ review_lines: 1
   | 4 | Low | 0007:151 (E7, :261) | "makes no account (E7)" is the author's inference; E7 says only the same 200 |
   Every other AC1-AC10 finding and the four coordinator items closed; all figures recomputed and match; OQ1 = 0008 OQ2; no fact lost; vendor spot-checks match; 300 lines, INDEX count exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: AC5 ticked but the 0007 INDEX row still named only the DLT or Google brand questions | the row now reads "…or you send the owner the DLT, SMS-cap or Google brand questions". Cause: the coordinator restored adr/INDEX.md before pulling, which discarded the agent's edit; the coordinator now checks every AC that touches an INDEX after that step | yes: row at 50457a7 lacks "SMS-cap" | `grep -c 'DLT, SMS-cap or Google brand' adr/INDEX.md` gives 0 at 50457a7, 1 now |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
