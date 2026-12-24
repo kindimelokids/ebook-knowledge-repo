@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout
 title: Fix surviving finding — sms-budget-lockout
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -104,3 +104,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in `adr/0007-sign-in.md` §Limits (300 lines; INDEX row 300). Before (walk on the pre-fix copy): request 2 refused till midnight IST, fallback cannot reach the account. After: L2 per number and requester (5 a day), L3 and L4 count new numbers only, L5 15 a day per known number; request 2 (+971, known) is sent; a +971 sign-up after the budget is refused, which is OQ3 (i) for the owner. Spend: new numbers at most ₹1,000 a day (₹300 dear); known at most 15 × price each; at most ₹1,000 + d × 4 × ₹1,093.5 a day after d days, owner emailed above ₹500. AC2 sweep: L2, L3, the fallback offer, Better Auth's window, AC15. AC3 check: the L4 row must read `**New numbers only**` and be `known numbers are never counted or stopped`, L5 per known number, the rule line and OQ3 present, and the old 'When L4 or L5 is spent' sentence absent: FAIL on the pre-fix text, PASS now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Limits redesigned: no shared limit stops a known number; remaining refusals are owner question OQ3. AC3 regression greps in the architect's report; 0007 at 300 lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
