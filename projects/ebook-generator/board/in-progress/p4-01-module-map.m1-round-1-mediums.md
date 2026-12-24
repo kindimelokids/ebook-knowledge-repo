@@ -35,6 +35,7 @@ created: 2026-12-23
 - [ ] AC2 — Allowed calls still have no upward or sideways edge and no cycle; INDEX counts exact.
 - [ ] AC3 — Round-2 findings 1-6 of `p4-01-module-map` (quoted on its done card) are closed: the deletion job keeps the contact where a resumed job can read it and nothing keeps it after; a waiting deletion stops free previews (f01 AC24); refund notices queued before the erase steps are sent (AC26); quotes carry a key `catalog.eraseUser` can find (AC30); tables in rank order.
 - [ ] AC4 — Finding 5 of `p4-02-book-schema`'s round 1 (quoted on its done card): one module owns the cross-version rules (same profile in every version, numbering without gaps, madeFrom lower than number, a disclaimer page keeps its order-time wording, f04 AC12, AC27, f07 AC15), and `library.addVersion` takes `madeFrom`.
+- [ ] AC5 — From p4-02 round 1 (the schema adds Profile.orderedAt): `content-policy.disclaimer` can return the wording in force at a given time (f04 AC12), so a later version adding a disclaimer page for the first time gets the order-time wording.
 
 ## Files to load
 
