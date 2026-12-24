@@ -87,7 +87,16 @@ Fixes before round 2:
 Regression check (FAIL on 0a85f73's text, PASS now; run from the repo root):
 `f=projects/ebook-generator/adr/0008-email-and-sms.md; grep -q 'row per day, pool, share, part and country code' $f && grep -q 'notifications.notify(userId, kind, params, {key})' $f && grep -q 'no `Sent(key)`, no debit' $f && echo PASS || echo FAIL`
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 3 Medium), reviewer-architecture, 2026-12-24, pinned e1164cd
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0008:65, :77-79, :185 | on the debit path no module supplies the pool: billing's notify carries only a key, so a phone-only renewal text has no pool |
+  | 2 | Medium | 0008:73, :80-81 | Sent(key) means accepted, not delivered (SES suppression list, DLT scrub after acceptance); the debit follows anyway |
+  | 3 | Medium | 0008:75-76, :80-81 | a held notice moves the debit to Sent+24 h, but the date stated in the notice does not follow |
+  Round-1 Highs closed: per pool/share/part matches 0007:106-123; messaging_pools holds every figure; no debit without Sent(key) after provider acceptance through throttles, timeouts, crashes, duplicates, queued and dropped notices; ranks 4→3→1 with the event up; AC3 check FAIL on 0a85f73, PASS here; OQ2 = 0007 OQ1 (897 bytes); E-refs complete; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -99,3 +108,4 @@ Regression check (FAIL on 0a85f73's text, PASS now; run from the repo root):
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed in `adr/0008-email-and-sms.md` (still 300 lines, INDEX exact): Decision 7 per share and part with `messaging_pools` per day, pool, share, part, country; keyed `Sent`/`Dropped` on `messaging.events` for every send, `notify(…, {key})`, debit only after `Sent(key)`. Regression check above fails on the pre-fix text (a copy of the file as reviewed), passes now. Findings 3-6 left to m3.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings on `p4-18-adr-messages.m3-gathered`.
