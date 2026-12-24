@@ -4,7 +4,7 @@ title: "The book schema: one JSON Schema for every book, its parts, versions and
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: []
 repo: knowledge-repo
@@ -92,3 +92,4 @@ The writer, the validator, the editor, the renderer and the library all read one
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (orchestrator): AC2 run with jsonschema 4.26.0 (owner's yes to install, scratch venv): 6/6 samples valid, 6/6 broken copies fail; output pasted into §Validation run, replacing the interim UNVERIFIED result. architecture/INDEX.md rows added.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Owner questions Q1-Q3 in book-schema.md go to the owner at review.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
