@@ -4,7 +4,7 @@ title: "The book schema: one JSON Schema for every book, its parts, versions and
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T02:25:12+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema — The book schema: one JSON Schema for every book, its parts, versions and languages
@@ -74,3 +76,4 @@ The writer, the validator, the editor, the renderer and the library all read one
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): wrote `architecture/book-schema.json` (1029 lines; schema lines 1-601, then six sample books in `examples`) and `book-schema.md` (256 lines); pre-flight against reviewer-architecture §Schema card, 3 fixed; AC1, AC3, AC4 met; AC2 waits for a JSON Schema validator (none on this Mac, none installed; command and interim subset-check output in `book-schema.md` §Validation run); owner questions Q1-Q3 and a cross-version-check gap for the module map in `book-schema.md`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (orchestrator): AC2 run with jsonschema 4.26.0 (owner's yes to install, scratch venv): 6/6 samples valid, 6/6 broken copies fail; output pasted into §Validation run, replacing the interim UNVERIFIED result. architecture/INDEX.md rows added.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Owner questions Q1-Q3 in book-schema.md go to the owner at review.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
