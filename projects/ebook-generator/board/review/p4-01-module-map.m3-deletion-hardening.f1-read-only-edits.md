@@ -3,7 +3,7 @@ id: p4-01-module-map.m3-deletion-hardening.f1-read-only-edits
 title: Fix surviving finding — read-only-edits
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:28:44+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m3-deletion-hardening.f1-read-only-edits — fix surviving finding: read-only-edits
@@ -107,3 +109,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Reproduction before: `grep silent` hit account-deletion.md:57, `grep read-only` nothing; after: `silent` nothing, `read-only` at :53-54 citing Q4, the states table, the Q4 row and AC24. AC2 sweep: a table of every module's user-started writes (accounts `setAppLanguage`; orders `draft`/`preview`/`accept`; billing pack, plan, per-book payment, `setBillingCountry`; edits `saveEdit`/`swapImage`/`rewrite`/`check`; fixes `request`; library `deleteBook`; closure a second `close`) refused, against what Q4 keeps open (sign-in, watching, download with remake, cancel); `library`→`accounts` edge back for `deleteBook` only. AC3: `scratchpad/check_readonly.py` exits 1 on the 1c58855 copy (15 failures) and 0 now. check_map2.py: 124 edges, none up or sideways, no cycle, 49/49 fates. account-deletion.md 116, module-map.md 262, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Refusal table per module against Q4; check_readonly embedded in the card (fails at 1c58855 with 15 failures, passes now); check_map2: 28 modules, 124 edges, none up or sideways, no cycle.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
