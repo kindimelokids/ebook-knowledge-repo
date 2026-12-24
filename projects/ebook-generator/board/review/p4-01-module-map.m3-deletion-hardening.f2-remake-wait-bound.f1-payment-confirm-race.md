@@ -3,7 +3,7 @@ id: p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confi
 title: Fix surviving finding — payment-confirm-race
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:15:08+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race — fix surviving finding: payment-confirm-race
@@ -138,3 +140,4 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed with option (a), marked the author's choice with (b) and (c) beaten. `billing` records a per-book payment `unclaimed`; the `orders` `PaymentConfirmed` handler runs one `db.tx` that reads `accounts.isClosing` under the row lock, then `billing.claim` and accepts, or `billing.refund`; step 3 also waits for `billing.unclaimed(userId)` empty. AC1 walk: payment confirmed 12:00:00.000, close commits .200, step 3 waits on the unclaimed payment, the handler sees closing and refunds, then erasure: refunded, never neither. Variant (handler between step 3 and `orders.eraseUser`): cannot happen, since step 3 waited for it and no payment confirmed after the close is ever unclaimed (billing refunds it directly); a handler that ran before the close accepted the order, and `orders.running` holds step 3 (AC24). AC2 sweep: `ledger` on `UserSignedUp` had the same gap (credits for an erased user): now skipped if `isClosing`, same tx; pack credits and plan allowance are added inside billing's own tx (no handoff); `edits` and `fixes` take credits or record requests in the tx of their `isClosing` check; `generation.*` handlers end work that counts as running until handled; `PaymentFailed` writes nothing once erased. New rule: every refusal and every user-writing handler reads the flag in the write's own tx. Regression check inline (exit 1 on 7d4af63 and 3a76dfd, 0 now). check_map2.py clean (124 edges, no cycle, 49/49 fates). account-deletion.md 146, module-map.md 262, INDEX exact. Pre-flight: 1 item fixed (`finalNoticeFacts` now names an unclaimed payment, so the final message can say it is refunded).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Option (a), author's choice: billing records unclaimed + PaymentConfirmed; orders' handler checks isClosing under the row lock and claims+accepts or refunds; step 3 waits on billing.unclaimed; ledger UserSignedUp skips closing users; check_race inline (7 failures at 7d4af63, 12 at 3a76dfd, passes now); check_map2 clean.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
