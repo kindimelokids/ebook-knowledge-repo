@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m3-gathered` round 1 (quot
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-3 of `p4-02-book-schema.m3-gathered`'s round 1 are closed: each Fixed count says what may change it (Rewrite with AI only for sections, steps, cases, pages per D-Q2; chapters, parts, extras' items and case parts never); picture-book parts cite F07 AC8 with their own revisit trigger; blankRows and parts record the alternative they beat.
-- [ ] AC2 — ≤300 lines; INDEX exact.
+- [x] AC1 — Findings 1-3 of `p4-02-book-schema.m3-gathered`'s round 1 are closed: each Fixed count says what may change it (Rewrite with AI only for sections, steps, cases, pages per D-Q2; chapters, parts, extras' items and case parts never); picture-book parts cite F07 AC8 with their own revisit trigger; blankRows and parts record the alternative they beat.
+- [x] AC2 — ≤300 lines; INDEX exact.
 
 ## Files to load
 
@@ -53,7 +53,7 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m3-gathered` round 1 (quot
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 3 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -68,3 +68,5 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m3-gathered` round 1 (quot
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m3-gathered`'s round-1 PASS.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 architect: findings 1-3 closed in book-schema.md (300 lines; json unchanged; INDEX exact): Fixed counts grouped by what may change them; picture-book parts now C20 (F07 AC8); C19 and C20 record the alternatives blankRows and parts beat.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Fixed counts grouped by what may change them (Rewrite with AI per D-Q2/D-Q4; no user edit, rewrite undecided under C19; never in any version per F07 AC8/AC16, F05 AC19/AC12); C19 narrowed with three beaten alternatives; new C20 for picture-book parts under F07 AC8 with its own trigger.
