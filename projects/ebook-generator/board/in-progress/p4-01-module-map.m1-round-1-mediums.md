@@ -31,11 +31,11 @@ created: 2026-12-23
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 2-5 of `p4-01-module-map`'s round-1 verdict are closed in module-map.md: the deletion-waiting state is readable by every module that must refuse work, the four missing downward edges are listed (or the flow is re-routed and says so), core sign-in messages have a delivery path that keeps wording in `languages`, and one module owns the image model per tier.
-- [ ] AC2 — Allowed calls still have no upward or sideways edge and no cycle; INDEX counts exact.
-- [ ] AC3 — Round-2 findings 1-6 of `p4-01-module-map` (quoted on its done card) are closed: the deletion job keeps the contact where a resumed job can read it and nothing keeps it after; a waiting deletion stops free previews (f01 AC24); refund notices queued before the erase steps are sent (AC26); quotes carry a key `catalog.eraseUser` can find (AC30); tables in rank order.
-- [ ] AC4 — Finding 5 of `p4-02-book-schema`'s round 1 (quoted on its done card): one module owns the cross-version rules (same profile in every version, numbering without gaps, madeFrom lower than number, a disclaimer page keeps its order-time wording, f04 AC12, AC27, f07 AC15), and `library.addVersion` takes `madeFrom`.
-- [ ] AC5 — From p4-02 round 1 (the schema adds Profile.orderedAt): `content-policy.disclaimer` can return the wording in force at a given time (f04 AC12), so a later version adding a disclaimer page for the first time gets the order-time wording.
+- [x] AC1 — Findings 2-5 of `p4-01-module-map`'s round-1 verdict are closed in module-map.md: the deletion-waiting state is readable by every module that must refuse work, the four missing downward edges are listed (or the flow is re-routed and says so), core sign-in messages have a delivery path that keeps wording in `languages`, and one module owns the image model per tier.
+- [x] AC2 — Allowed calls still have no upward or sideways edge and no cycle; INDEX counts exact.
+- [x] AC3 — Round-2 findings 1-6 of `p4-01-module-map` (quoted on its done card) are closed: the deletion job keeps the contact where a resumed job can read it and nothing keeps it after; a waiting deletion stops free previews (f01 AC24); refund notices queued before the erase steps are sent (AC26); quotes carry a key `catalog.eraseUser` can find (AC30); tables in rank order.
+- [x] AC4 — Finding 5 of `p4-02-book-schema`'s round 1 (quoted on its done card): one module owns the cross-version rules (same profile in every version, numbering without gaps, madeFrom lower than number, a disclaimer page keeps its order-time wording, f04 AC12, AC27, f07 AC15), and `library.addVersion` takes `madeFrom`.
+- [x] AC5 — From p4-02 round 1 (the schema adds Profile.orderedAt): `content-policy.disclaimer` can return the wording in force at a given time (f04 AC12), so a later version adding a disclaimer page for the first time gets the order-time wording.
 
 ## Files to load
 
@@ -54,7 +54,7 @@ created: 2026-12-23
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-24, 3 items fixed (a two-module boundary-test row, A8-A10 dated, stale no-ADR Gaps line).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -69,3 +69,5 @@ created: 2026-12-23
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map`'s round-1 FAIL (its Mediums and Low).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 closed in `architecture/module-map.md` (277 lines, INDEX count exact): new rank-1 `messaging` (sign-in messages; `accounts` 2, `notifications`/`ledger` 3, `billing` 4); deletion-waiting flag in `accounts` (`setClosing`/`isClosing`); 4 missing edges added; image model per tier owned by `images`; closure keeps the contact in `closure_requests` until its last step, stops previews, refund notices carry their contact; quotes keyed by `userId`; rows in rank order; `library.addVersion(..., madeFrom)` owns the cross-version rules; `content-policy.disclaimer(kind, lang, at)`. Script: 28 modules, 121 edges, none up or sideways, no cycle, 45 owned items all in the deletion table, 14 `eraseUser` all called. Pre-flight walked 2026-12-24, 3 items fixed. Round-2 finding 6 (the done card's Fixes table columns) is a board record, not this file: n/a here. `book-schema.md` lines 150-153 and 167 now point at gaps this map closes.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. check_map.py: 28 modules, 121 calls, none up or sideways, no cycle, 45 owned items each with a deletion row, 14 eraseUser all called. New rank-1 module messaging (A8).
