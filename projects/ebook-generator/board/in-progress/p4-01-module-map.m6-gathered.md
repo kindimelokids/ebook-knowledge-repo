@@ -4,7 +4,7 @@ title: "Module map: gathered findings (held payments, restored queue entries, re
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: [p4-01-module-map.m5-gathered]
 repo: knowledge-repo
@@ -145,3 +145,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC5; AC6 waits on the owner (OQ-D1). billing.settleHeld; messaging.dropQueued in the done replay; library replay not refused; mandate entries carry provider ids; notifications lists isErasing; UPI cancellation_initiated not final; same-order duplicates left to Razorpay; outage bound names the 10-minute closure.steps sweep (requirement on p4-06); payments split into deletion-payments.md. check_m6 15 failures before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High) -> in-progress for the Highs; finding 5 added to p4-06, 4 and 6 filed as `p4-01-module-map.m7-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 3 High
