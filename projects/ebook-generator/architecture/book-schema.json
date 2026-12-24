@@ -1,0 +1,1029 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ebook-generator:schema:book:1",
+  "title": "Book",
+  "description": "One book: every version of it, each holding the book's structured content (SPEC C2). Written by p4-02-book-schema, 2026-12-24. Read book-schema.md beside this file first: it traces every field to the criterion that needs it, names the editable fields and their limits, and says what may change between schema versions.",
+  "$comment": "INDEX, most needed first: (1) $defs/BookContent, what one version holds; (2) $defs/Profile, what is fixed at the order; (3) the four bodies, $defs/CourseBody, CaseBody, HowToBody, PictureBody; (4) $defs/Extras and the image places, $defs/Image and $defs/Figure; (5) $defs/Version, provenance; (6) examples, six sample books at the end of the file: skip them unless you are testing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "bookId", "versions"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$",
+      "description": "Major.minor of this schema the document was written with. Every 1.x schema accepts every 1.x document (book-schema.md, Versioning)."
+    },
+    "bookId": {"$ref": "#/$defs/Id"},
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/Version"},
+      "description": "Oldest first. A version is never changed once made (feature-07 AC2, AC4)."
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "description": "Opaque identifier issued by the module that owns the thing named."
+    },
+    "Text": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]*$",
+      "description": "Plain Unicode text with no line break and no markup; layout escapes it and sets it in the template's style (SPEC C3). It may be empty: a user may save past a warning for an emptied part (feature-07 AC13); the validator, not the schema, fails empty generated text (feature-04 AC9, AC10)."
+    },
+    "Paragraphs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/Text"},
+      "description": "One or more paragraphs, in order. An emptied part is one empty paragraph."
+    },
+    "Lines": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Text"}, "description": "A bulleted list, in order."},
+    "Version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "createdAt", "origin", "madeFrom", "content"],
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1 for the order's version, then one more for each version made (feature-08 AC2)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the version was made, shown in My Library (feature-08 AC1)."
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["order", "edit", "rewrite", "fix"],
+          "description": "What made it (feature-08 AC1, D5). A paid image swap counts as an edit (book-schema.md, Choices)."
+        },
+        "madeFrom": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "The number of the version it was made from (feature-07 AC4, AC19, AC24); null for the order's version."
+        },
+        "content": {"$ref": "#/$defs/BookContent"}
+      },
+      "if": {"properties": {"number": {"const": 1}}},
+      "then": {"properties": {"origin": {"const": "order"}, "madeFrom": {"const": null}}},
+      "else": {"properties": {"origin": {"enum": ["edit", "rewrite", "fix"]}, "madeFrom": {"type": "integer"}}}
+    },
+    "BookContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "cover", "backCover", "copyrightPage", "disclaimerPage", "body"],
+      "description": "Everything one version holds; its four files are made from this alone and can be made again from it (SPEC C2, feature-08 AC14, AC22). Contents page, title page, answer key, spine and the template's fixed words are composed by layout from these fields (book-schema.md, Parts).",
+      "properties": {
+        "profile": {"$ref": "#/$defs/Profile"},
+        "cover": {"$ref": "#/$defs/Cover"},
+        "backCover": {"$ref": "#/$defs/BackCover"},
+        "copyrightPage": {"$ref": "#/$defs/CopyrightPage"},
+        "disclaimerPage": {
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/DisclaimerPage"}],
+          "description": "null when the book has no disclaimer page."
+        },
+        "body": {"type": "object", "description": "The chapters or parts, shaped by profile.type: see the allOf below."}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"profile": {"properties": {"type": {"const": "course-workbook"}}}}},
+          "then": {"properties": {"body": {"$ref": "#/$defs/CourseBody"}}}
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"type": {"const": "reference-case-book"}}}}},
+          "then": {"properties": {"body": {"$ref": "#/$defs/CaseBody"}}}
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"type": {"const": "how-to-guide"}}}}},
+          "then": {"properties": {"body": {"$ref": "#/$defs/HowToBody"}}}
+        },
+        {
+          "if": {"properties": {"profile": {"properties": {"type": {"const": "picture-book"}}}}},
+          "then": {"properties": {"body": {"$ref": "#/$defs/PictureBody"}}}
+        }
+      ]
+    },
+    "Profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "language", "pagesOrdered", "tier", "readerLevel", "extrasOrdered"],
+      "description": "Fixed when the order is accepted and the same in every version of the book (feature-12 AC16, feature-05 D6); not editable (feature-07 AC8).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["course-workbook", "reference-case-book", "how-to-guide", "picture-book"],
+          "description": "The book type (SPEC Scope, feature-05)."
+        },
+        "language": {"$ref": "#/$defs/Language"},
+        "pagesOrdered": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 300,
+          "description": "N: every file has N to N+2 pages (feature-05 AC2, feature-08 AC15). The tier's own maximum is checked by catalog, not here."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["basic", "standard", "premium"],
+          "description": "Sets the book's image count (feature-05 AC22, feature-06 AC7)."
+        },
+        "readerLevel": {
+          "type": "string",
+          "enum": ["child", "teen", "adult", "expert"],
+          "description": "The level chosen, or the type's default when none was chosen (feature-04 AC11)."
+        },
+        "extrasOrdered": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tips", "worksheet", "mcqs", "qna", "checklist"],
+          "description": "Which extras the order asked for (feature-05 AC18, feature-04 AC8).",
+          "properties": {
+            "tips": {"type": "boolean"},
+            "worksheet": {"type": "boolean"},
+            "mcqs": {"type": "boolean"},
+            "qna": {"type": "boolean"},
+            "checklist": {"type": "boolean"}
+          }
+        },
+        "caseHeadingSet": {
+          "type": "string",
+          "enum": ["medical", "general"],
+          "description": "Reference / case book only: which seven headings its cases use (feature-05 AC13, D6)."
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "reference-case-book"}}},
+          "then": {"required": ["caseHeadingSet"]},
+          "else": {"not": {"required": ["caseHeadingSet"]}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "picture-book"}}},
+          "then": {"properties": {"extrasOrdered": {"properties": {"checklist": {"const": false}}}}}
+        }
+      ]
+    },
+    "Language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "script", "direction"],
+      "description": "The book language with its script and direction (feature-12 AC11, AC17). code is ISO 639-1, script ISO 15924; only these nine pairs are valid.",
+      "properties": {
+        "code": {"type": "string"},
+        "script": {"type": "string"},
+        "direction": {"type": "string", "enum": ["ltr", "rtl"]}
+      },
+      "enum": [
+        {"code": "en", "script": "Latn", "direction": "ltr"},
+        {"code": "hi", "script": "Deva", "direction": "ltr"},
+        {"code": "mr", "script": "Deva", "direction": "ltr"},
+        {"code": "bn", "script": "Beng", "direction": "ltr"},
+        {"code": "ta", "script": "Taml", "direction": "ltr"},
+        {"code": "te", "script": "Telu", "direction": "ltr"},
+        {"code": "ur", "script": "Arab", "direction": "rtl"},
+        {"code": "ml", "script": "Mlym", "direction": "ltr"},
+        {"code": "kn", "script": "Knda", "direction": "ltr"}
+      ]
+    },
+    "Cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "author", "image"],
+      "description": "The front cover's fields (feature-05 AC4). The title page, copyright page, spine and running heads reuse them; no copy is stored elsewhere.",
+      "properties": {
+        "title": {"$ref": "#/$defs/Text", "description": "Editable; hard cap layout.fieldLimits(type).title (feature-07 AC9)."},
+        "subtitle": {
+          "$ref": "#/$defs/Text",
+          "description": "Absent when the book has none. Editable; hard cap layout.fieldLimits(type).subtitle (feature-07 AC9)."
+        },
+        "author": {
+          "$ref": "#/$defs/Text",
+          "description": "Also the copyright holder (feature-05 AC5). Editable; hard cap layout.fieldLimits(type).author (feature-07 AC9)."
+        },
+        "image": {"$ref": "#/$defs/Image", "description": "Required place, no caption (feature-05 AC21, AC23)."}
+      }
+    },
+    "BackCover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "description": "The back cover's own text (feature-05 AC6). The back cover also shows cover.title and cover.author; the wrap cover is this back cover, the spine and the front cover (feature-05 AC26, feature-08 AC19).",
+      "properties": {
+        "description": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/Text"},
+          "description": "Paragraphs; generated with 3 or 4 (feature-05 AC6). Editable (feature-07 AC7); hard cap layout.fieldLimits(type).backCoverDescription on all paragraphs together, with a live counter (owner 2026-12-23)."
+        }
+      }
+    },
+    "CopyrightPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year"],
+      "description": "The page shows ©, this year, cover.author as holder and cover.title, and nothing of the app (feature-05 AC5, feature-08 AC21).",
+      "properties": {
+        "year": {
+          "type": "integer",
+          "minimum": 2026,
+          "maximum": 9999,
+          "description": "The year the version was made; set by the module that makes the version, never by the user."
+        }
+      }
+    },
+    "DisclaimerPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["addedBecause", "wordings"],
+      "description": "Its own page after the copyright page (feature-05 AC8). Not editable (feature-07 AC8); every later version keeps it (feature-04 AC27).",
+      "properties": {
+        "addedBecause": {
+          "type": "string",
+          "enum": ["tick", "ai-judge"],
+          "description": "The user's tick, or the AI judge on an unticked book; the version tells the user why (feature-04 AC23, AC24)."
+        },
+        "wordings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "One per kind found; all three for a ticked book where none was found (feature-04 AC26).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "wordingRef", "heading", "paragraphs"],
+            "properties": {
+              "kind": {"type": "string", "enum": ["medical", "legal", "financial"]},
+              "wordingRef": {
+                "$ref": "#/$defs/Id",
+                "description": "content-policy's id of the wording in force when the book was ordered (feature-04 AC12, D2)."
+              },
+              "heading": {"$ref": "#/$defs/Text"},
+              "paragraphs": {
+                "$ref": "#/$defs/Paragraphs",
+                "description": "A copy of that wording in the book language (feature-12 AC26), so layout needs no other module."
+              }
+            }
+          }
+        }
+      }
+    },
+    "Image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset", "source"],
+      "description": "One image in a place. The file and how it was made are the images module's.",
+      "properties": {
+        "asset": {"$ref": "#/$defs/Id", "description": "The images module's asset id."},
+        "source": {
+          "type": "string",
+          "enum": ["generated", "restyled-upload", "kept-upload"],
+          "description": "An AI image; the user's upload restyled to the book's style guide; the user's upload marked keep original (feature-06 AC2, AC18, AC19). Changed only by a swap (feature-07 AC23 to AC25)."
+        }
+      }
+    },
+    "Figure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "caption"],
+      "description": "A filled optional place: a course section's or a how-to step's image with its caption (feature-05 AC10, AC14, AC23).",
+      "properties": {
+        "image": {"$ref": "#/$defs/Image"},
+        "caption": {"$ref": "#/$defs/Text", "description": "In the book language (feature-05 AC23)."}
+      }
+    },
+    "OptionalPlace": {
+      "oneOf": [{"type": "null"}, {"$ref": "#/$defs/Figure"}],
+      "description": "null when the place is left unfilled; the text closes up (feature-05 AC22)."
+    },
+    "Extras": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "description": "Only the extras ordered (profile.extrasOrdered), each in the fixed number (feature-05 AC18, AC19). An empty object when none was ordered. Each property is optional here; book-model.validate checks presence against profile.extrasOrdered.",
+      "properties": {
+        "tips": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/Tip"}},
+        "worksheet": {"$ref": "#/$defs/Worksheet"},
+        "mcqs": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/Mcq"}},
+        "qna": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/Qna"}},
+        "checklist": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/Text"},
+          "description": "The \"how much did you learn\" statements (R46)."
+        }
+      }
+    },
+    "Tip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "heading": {"$ref": "#/$defs/Text", "description": "Optional short name of the tip."},
+        "text": {"$ref": "#/$defs/Text"}
+      }
+    },
+    "Worksheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["items"],
+      "properties": {
+        "title": {"$ref": "#/$defs/Text", "description": "Optional; the template's word for a worksheet is always shown."},
+        "instructions": {"$ref": "#/$defs/Text"},
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/WorksheetItem"}}
+      }
+    },
+    "WorksheetItem": {
+      "description": "write: a labelled blank to fill in; choose: tick one of the options; table: prefilled rows (\"\" for an empty cell) and blank rows; draw: a box to draw in.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label"],
+          "properties": {"kind": {"const": "write"}, "label": {"$ref": "#/$defs/Text"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label", "options"],
+          "properties": {
+            "kind": {"const": "choose"},
+            "label": {"$ref": "#/$defs/Text"},
+            "options": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"$ref": "#/$defs/Text"}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "columns", "rows"],
+          "properties": {
+            "kind": {"const": "table"},
+            "columns": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/Text"}},
+            "rows": {
+              "type": "array",
+              "items": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/Text"}}
+            },
+            "blankRows": {"type": "integer", "minimum": 0, "maximum": 20}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "label"],
+          "properties": {"kind": {"const": "draw"}, "label": {"$ref": "#/$defs/Text"}}
+        }
+      ]
+    },
+    "Mcq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "options", "answer"],
+      "properties": {
+        "question": {"$ref": "#/$defs/Text"},
+        "options": {"type": "array", "minItems": 2, "maxItems": 4, "items": {"$ref": "#/$defs/Text"}},
+        "answer": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 3,
+          "description": "Index of the option marked correct; null only after a user's edit saved past the warning (feature-07 AC13; feature-04 AC10 fails it otherwise). Printed only in the answer key (feature-05 AC20)."
+        },
+        "explanation": {"$ref": "#/$defs/Text", "description": "Optional line shown with the answer in the answer key."}
+      }
+    },
+    "Qna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "modelAnswer"],
+      "properties": {
+        "question": {"$ref": "#/$defs/Text"},
+        "modelAnswer": {"$ref": "#/$defs/Text", "description": "Printed only in the answer key (feature-05 AC20)."}
+      }
+    },
+    "Callout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text"],
+      "description": "A boxed Tip or Key point in a course section (feature-05 AC10).",
+      "properties": {"kind": {"type": "string", "enum": ["tip", "key-point"]}, "text": {"$ref": "#/$defs/Text"}}
+    },
+    "CourseBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chapters"],
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "openerImage", "sections", "summary", "extras"],
+            "description": "Opener page, numbered sections, summary, extras (feature-05 AC10). Numbers come from the order of chapters and sections.",
+            "properties": {
+              "title": {"$ref": "#/$defs/Text"},
+              "openerImage": {"$ref": "#/$defs/Image", "description": "Required place, no caption."},
+              "sections": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["heading", "paragraphs", "figure", "callouts"],
+                  "properties": {
+                    "heading": {"$ref": "#/$defs/Text"},
+                    "paragraphs": {"$ref": "#/$defs/Paragraphs"},
+                    "figure": {"$ref": "#/$defs/OptionalPlace"},
+                    "callouts": {"type": "array", "items": {"$ref": "#/$defs/Callout"}}
+                  }
+                }
+              },
+              "summary": {"$ref": "#/$defs/Paragraphs"},
+              "extras": {"$ref": "#/$defs/Extras"}
+            }
+          }
+        }
+      }
+    },
+    "Block": {
+      "description": "One piece of a case's part: a paragraph, a bulleted list, or a table such as doses.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "text"],
+          "properties": {"kind": {"const": "paragraph"}, "text": {"$ref": "#/$defs/Text"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "items"],
+          "properties": {"kind": {"const": "list"}, "items": {"$ref": "#/$defs/Lines"}}
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "columns", "rows"],
+          "properties": {
+            "kind": {"const": "table"},
+            "columns": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/Text"}},
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/Text"}}
+            }
+          }
+        }
+      ]
+    },
+    "CaseBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chapters"],
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "cases", "extras"],
+            "description": "Cases grouped by category; the title sits in a bar on the first case page; extras after the last case (feature-05 AC11).",
+            "properties": {
+              "title": {"$ref": "#/$defs/Text"},
+              "cases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["title", "photo", "parts"],
+                  "description": "One page: title, one photo, seven parts (feature-05 AC12).",
+                  "properties": {
+                    "title": {"$ref": "#/$defs/Text"},
+                    "photo": {"$ref": "#/$defs/Image", "description": "Required place, no caption."},
+                    "parts": {
+                      "type": "array",
+                      "minItems": 7,
+                      "maxItems": 7,
+                      "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/Block"}},
+                      "description": "In the order of profile.caseHeadingSet's seven headings; the heading words are the template's, in the book language (feature-05 AC13)."
+                    }
+                  }
+                }
+              },
+              "extras": {"$ref": "#/$defs/Extras"}
+            }
+          }
+        }
+      }
+    },
+    "HowToBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chapters"],
+      "properties": {
+        "chapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "achieve", "needs", "steps", "mistakes", "check", "extras"],
+            "description": "Title and five parts in this order, then extras (feature-05 AC14).",
+            "properties": {
+              "title": {"$ref": "#/$defs/Text"},
+              "achieve": {"$ref": "#/$defs/Paragraphs", "description": "What you will achieve."},
+              "needs": {"$ref": "#/$defs/Lines", "description": "What you need."},
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["title", "text", "figure"],
+                  "properties": {
+                    "title": {"$ref": "#/$defs/Text"},
+                    "text": {"$ref": "#/$defs/Paragraphs"},
+                    "figure": {"$ref": "#/$defs/OptionalPlace"}
+                  }
+                }
+              },
+              "mistakes": {"$ref": "#/$defs/Lines", "description": "Common mistakes."},
+              "check": {"$ref": "#/$defs/Paragraphs", "description": "How to check it worked."},
+              "extras": {"$ref": "#/$defs/Extras"}
+            }
+          }
+        }
+      }
+    },
+    "PictureBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parts", "letsTalkAndPlay"],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "pages"],
+            "description": "A short titled part; its title is on its first page (feature-05 AC15).",
+            "properties": {
+              "title": {"$ref": "#/$defs/Text"},
+              "pages": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text", "picture"],
+                  "properties": {
+                    "text": {
+                      "$ref": "#/$defs/Text",
+                      "description": "1 to 3 short sentences when generated; the validator counts them (feature-05 AC15, AC28, AC30)."
+                    },
+                    "picture": {"$ref": "#/$defs/Image", "description": "Required place, no caption."}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "letsTalkAndPlay": {
+          "description": "The extras, once, after the last part; null when none was ordered; never a checklist (feature-05 AC16, AC17).",
+          "oneOf": [{"type": "null"}, {"$ref": "#/$defs/Extras", "minProperties": 1, "properties": {"checklist": false}}]
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": "1.0",
+      "bookId": "sample-course-en",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-23T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "course-workbook",
+              "language": {"code": "en", "script": "Latn", "direction": "ltr"},
+              "pagesOrdered": 24,
+              "tier": "standard",
+              "readerLevel": "adult",
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true}
+            },
+            "cover": {
+              "title": "Organise Your Home in Small Steps",
+              "subtitle": "A practical course with exercises",
+              "author": "Maya Fernandes",
+              "image": {"asset": "img-course-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "A cluttered home does not need a free weekend or a big clear-out. It needs a plan you can start today and finish in small pieces.",
+                "This course takes you through four short chapters: making a plan, sorting without stress, giving every item a home, and keeping the result.",
+                "Each chapter ends with tips, a worksheet, quiz questions, short-answer questions and a self check, so you can see what you have learned.",
+                "All you need is a pen, a few boxes and ten minutes."
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "chapters": [
+                {
+                  "title": "Start with a Plan",
+                  "openerImage": {"asset": "img-course-ch1-opener", "source": "generated"},
+                  "sections": [{"heading": "Why small steps work", "paragraphs": ["A big clear-out depends on one long day of energy, and most weeks do not have one. A task of ten minutes fits into an ordinary day, so you can do it again tomorrow.", "After a week you have seven small wins, and the room already looks different. That change is what keeps you going."], "figure": {"image": {"asset": "img-course-1-1", "source": "generated"}, "caption": "A planner page with one short task for each day."}, "callouts": [{"kind": "key-point", "text": "Finish a small area completely before you start another."}]}, {"heading": "Choose one zone", "paragraphs": ["A zone is a small area with clear edges: one drawer, one shelf, one corner of a table. Pick a zone you see every day, so the result gives you a lift each time you pass it.", "Write the zone down. A named zone is much harder to drift away from than a vague plan to tidy up."], "figure": {"image": {"asset": "img-course-1-2", "source": "generated"}, "caption": "A floor plan with one zone marked in yellow."}, "callouts": [{"kind": "tip", "text": "Take a quick photo of the zone before you start. It is useful to look at later."}]}, {"heading": "Gather your tools", "paragraphs": ["You need very little: three boxes or bags, a marker for labels, a cloth for wiping the shelf, and a timer. Put them in one place before you begin, so you do not stop halfway to look for them.", "Keep the tools together in a basket. It becomes your starter kit for every zone that follows, and it saves the minutes that usually go on setting up."], "figure": null, "callouts": [{"kind": "key-point", "text": "A ready kit removes the excuse to start tomorrow."}]}],
+                  "summary": ["Start small, name one zone, and keep your tools in one basket. A clear plan for ten minutes beats a vague plan for a whole weekend."],
+                  "extras": {"tips": [{"text": "Pick the same time each day, such as after breakfast, so the habit attaches to something you already do."}, {"text": "Choose a zone you can finish in one week."}, {"text": "Tell one person your plan. Saying it aloud makes it real."}], "worksheet": {"title": "My first zone", "instructions": "Fill this in before you touch a single item.", "items": [{"kind": "write", "label": "The zone I will start with"}, {"kind": "write", "label": "Why I chose it"}, {"kind": "write", "label": "Tools I still need to find"}, {"kind": "table", "columns": ["Day", "The ten-minute task"], "rows": [["Mon", ""], ["Tue", ""], ["Wed", ""], ["Thu", ""], ["Fri", ""]]}]}, "mcqs": [{"question": "How long should each daily task take?", "options": ["Two hours", "About ten minutes", "A whole weekend", "One minute"], "answer": 1}, {"question": "What is a zone?", "options": ["A whole house", "A small area with clear edges", "A type of box", "A weekly goal"], "answer": 1}, {"question": "Why take a photo before you start?", "options": ["To post it online", "To compare with the result later", "It is required", "To count items"], "answer": 1}, {"question": "Where should your tools be kept?", "options": ["In different rooms", "Together in one basket", "In the car", "Nowhere in particular"], "answer": 1}, {"question": "What should you finish before starting another area?", "options": ["The first small area", "Every room", "The garage", "Nothing"], "answer": 0}], "qna": [{"question": "Why do small steps work better than a big clear-out?", "modelAnswer": "A small task fits into a normal day and can be repeated, so progress adds up. A big clear-out needs one long day of energy that rarely arrives."}, {"question": "What makes a good first zone?", "modelAnswer": "A small area with clear edges that you see every day, such as one drawer or one shelf, and that you can finish within a week."}, {"question": "What goes in your starter kit?", "modelAnswer": "Three boxes or bags, a marker, a cloth and a timer, all kept together in one basket."}], "checklist": ["I can name my first zone.", "I can explain why ten minutes is enough.", "I have gathered my starter kit.", "I know what I will do on each day this week."]}
+                },
+                {
+                  "title": "Sort Without Stress",
+                  "openerImage": {"asset": "img-course-ch2-opener", "source": "generated"},
+                  "sections": [{"heading": "The four boxes", "paragraphs": ["Label four boxes: Keep, Donate, Recycle and Unsure. Take everything out of your zone and put each item into exactly one box. Aim for less than ten seconds per item.", "The Unsure box is the secret. It lets you move on without arguing with yourself, and you can come back to it later."], "figure": {"image": {"asset": "img-course-2-1", "source": "generated"}, "caption": "Four labelled boxes ready for sorting."}, "callouts": [{"kind": "key-point", "text": "Every item goes into a box. Nothing goes back on the shelf yet."}]}, {"heading": "Items with memories", "paragraphs": ["Some things are hard to sort because of the story behind them. Give memories a limit, such as one box for the whole house. When the box is full, a new keepsake means choosing one to let go.", "A photograph can hold the memory of a bulky item. You keep the story and free the space."], "figure": {"image": {"asset": "img-course-2-2", "source": "generated"}, "caption": "A single memory box with a photo frame and a keepsake."}, "callouts": [{"kind": "tip", "text": "Ask: would I miss it if it were gone? If not, it can go."}]}, {"heading": "The ten-minute rule", "paragraphs": ["Set the timer for ten minutes and stop when it rings, even if you are in a good flow. Stopping on time teaches you that the task is small, and you will look forward to the next one.", "Take the Donate box to the door or the car the same day. Write a date on the Unsure box, and open it again in one month. Anything you have not missed can go."], "figure": null, "callouts": [{"kind": "key-point", "text": "Stop when the timer rings. The plan works because it is small."}]}],
+                  "summary": ["Use four boxes and a timer. Decide fast, park the doubts in the Unsure box, and move donations out of the house on the same day."],
+                  "extras": {"tips": [{"text": "Wear something comfortable and put on music. It changes the mood of the job."}, {"text": "Sort on a table or the floor, not inside the cupboard, so you see everything at once."}, {"text": "If you pick up an item three times without deciding, put it in the Unsure box."}], "worksheet": {"title": "My four boxes", "instructions": "Use this page while you sort your first zone.", "items": [{"kind": "write", "label": "Three items I put in Keep"}, {"kind": "write", "label": "Three items I put in Donate"}, {"kind": "write", "label": "What I will do with the Unsure box, and when"}, {"kind": "table", "columns": ["Box", "Number of items"], "rows": [["Keep", ""], ["Donate", ""], ["Recycle", ""], ["Unsure", ""]]}]}, "mcqs": [{"question": "How many boxes does the sorting method use?", "options": ["Two", "Three", "Four", "Five"], "answer": 2}, {"question": "What is the Unsure box for?", "options": ["Rubbish", "Items you cannot decide on yet", "Gifts", "Broken things"], "answer": 1}, {"question": "What should you do when the timer rings?", "options": ["Keep going", "Stop", "Start a new zone", "Restart the timer"], "answer": 1}, {"question": "When should the Donate box leave the house?", "options": ["The same day", "Next month", "Never", "At year end"], "answer": 0}, {"question": "How can a bulky keepsake be remembered?", "options": ["Hide it", "Take a photograph of it", "Buy another", "Forget it"], "answer": 1}], "qna": [{"question": "Why aim for less than ten seconds per item?", "modelAnswer": "Quick decisions stop you arguing with yourself. If an item takes longer, it belongs in the Unsure box."}, {"question": "How do you limit keepsakes?", "modelAnswer": "Give them one box. When the box is full, adding a new keepsake means letting one go."}, {"question": "What happens to the Unsure box?", "modelAnswer": "Write a date on it and open it again after one month. Anything you have not missed can go."}], "checklist": ["I can sort an item in about ten seconds.", "I know what the Unsure box is for.", "I have a limit for keepsakes.", "I took my donations out on the same day."]}
+                },
+                {
+                  "title": "Give Everything a Home",
+                  "openerImage": {"asset": "img-course-ch3-opener", "source": "generated"},
+                  "sections": [{"heading": "Store things where you use them", "paragraphs": ["Walk through a normal day and notice where you reach for each item. Keys, chargers and post belong near the door. Pans belong beside the cooker. The closer a home is to the place of use, the more likely the item returns to it.", "Rarely used things, such as party supplies, can move to high or far places."], "figure": {"image": {"asset": "img-course-3-1", "source": "generated"}, "caption": "Shelves with labelled baskets by the place of use."}, "callouts": [{"kind": "key-point", "text": "The home of an item is where you use it, not where there is spare space."}]}, {"heading": "Containers and labels", "paragraphs": ["Measure the space before you buy any container. Many people buy boxes first and find that they do not fit. Use what you already have, such as shoe boxes and jars, and buy only for the gaps that remain.", "A short label on the front tells everyone in the house where things go."], "figure": {"image": {"asset": "img-course-3-2", "source": "restyled-upload"}, "caption": "A drawer with dividers, each section holding one kind of item."}, "callouts": [{"kind": "tip", "text": "Label the shelf as well as the box, so the home is clear even when the box is out."}]}, {"heading": "Make it easy to put back", "paragraphs": ["Aim for one movement: open and drop. Lids that need two hands, deep stacks and crowded shelves make you leave things out. Put the items you use most at eye level and the heavy ones low.", "Leave a little space in each home. A full shelf has no room for the next thing, and a tidy home will not stay tidy for long without it."], "figure": null, "callouts": [{"kind": "key-point", "text": "If putting it back takes more than a few seconds, change the home, not the person."}]}],
+                  "summary": ["Give every item one home close to where you use it. Measure first, label clearly, and make putting things back a single easy movement."],
+                  "extras": {"tips": [{"text": "Use a basket by the door for items that belong in other rooms. Empty it once a day."}, {"text": "Group like with like: all batteries together, all cables together."}, {"text": "Leave about one fifth of each shelf empty."}], "worksheet": {"title": "Homes for my items", "instructions": "Choose five items that are often out of place.", "items": [{"kind": "write", "label": "Where I use these items"}, {"kind": "write", "label": "Containers I already have at home"}, {"kind": "write", "label": "What I still need to buy, if anything"}, {"kind": "table", "columns": ["Item", "Its new home"], "rows": [], "blankRows": 5}]}, "mcqs": [{"question": "Where should an everyday item live?", "options": ["Where there is spare space", "Close to where you use it", "In the loft", "In a box"], "answer": 1}, {"question": "What should you do before buying containers?", "options": ["Measure the space", "Choose a colour", "Ask a friend", "Wait a year"], "answer": 0}, {"question": "Where do the items you use most go?", "options": ["At eye level", "On the floor", "At the back", "In a box"], "answer": 0}, {"question": "Why leave some space in each home?", "options": ["To save money", "There is room for the next item", "It looks empty", "For dust"], "answer": 1}, {"question": "What does a label tell people?", "options": ["Where things go", "What things cost", "How old things are", "Nothing"], "answer": 0}], "qna": [{"question": "Why should homes be close to where things are used?", "modelAnswer": "The less effort it takes to put an item back, the more likely it is to be put back."}, {"question": "What is the risk of buying containers first?", "modelAnswer": "They may not fit the space, so money and room are wasted. Measure first and use what you already have."}, {"question": "What does one movement mean?", "modelAnswer": "Putting an item back by opening and dropping, without moving other things or using two hands."}], "checklist": ["I can say where each of my five items lives.", "I measure before I buy containers.", "I labelled at least one shelf or box.", "I left space in each home."]}
+                },
+                {
+                  "title": "Keep It Going",
+                  "openerImage": {"asset": "img-course-ch4-opener", "source": "generated"},
+                  "sections": [{"heading": "The daily reset", "paragraphs": ["Spend five minutes each evening returning things to their homes. Start in the room you use most, and put everything that is out of place into a basket as you walk round.", "Do it at the same time each day, right after a regular event such as dinner. A reset that has a trigger happens without much thought."], "figure": {"image": {"asset": "img-course-4-1", "source": "generated"}, "caption": "A ten-minute timer, here set to five."}, "callouts": [{"kind": "key-point", "text": "Five minutes every day beats two hours once a month."}]}, {"heading": "The weekly check-in", "paragraphs": ["Once a week take fifteen minutes to look at one zone. Open the Unsure box if its date has come, empty the basket by the door, and ask whether one thing can go.", "Try one in, one out. When something new arrives, something of the same kind leaves. It keeps the total steady with almost no effort."], "figure": {"image": {"asset": "img-course-4-2", "source": "generated"}, "caption": "A calendar with the weekly check-in marked."}, "callouts": [{"kind": "tip", "text": "Put the check-in in your calendar, with the day and time."}]}, {"heading": "When life gets busy", "paragraphs": ["Some weeks the plan will slip, and that is normal. Do not try to catch up on everything. Return to the smallest step, a single zone for ten minutes, and rebuild from there.", "Celebrate what stays tidy. Look at your first photo from time to time and notice how far you have come. That is the best motivation to continue."], "figure": null, "callouts": [{"kind": "key-point", "text": "Slipping is not failing. Restart with one zone."}]}],
+                  "summary": ["A five-minute reset each day and a fifteen-minute check each week keep your home in order. When life gets busy, restart with one zone."],
+                  "extras": {"tips": [{"text": "Link the reset to something you do anyway, such as the evening news or washing up."}, {"text": "Use one in, one out for clothes, books and kitchen items."}, {"text": "Keep your before photo where you can see it."}], "worksheet": {"title": "My upkeep plan", "instructions": "Make your two habits specific.", "items": [{"kind": "write", "label": "My daily reset: when and where"}, {"kind": "write", "label": "My weekly check-in: which day and time"}, {"kind": "write", "label": "What I will do if I miss a week"}, {"kind": "table", "columns": ["Week", "Zone I will check"], "rows": [["1", ""], ["2", ""], ["3", ""], ["4", ""]]}]}, "mcqs": [{"question": "How long should the daily reset take?", "options": ["About five minutes", "Two hours", "One minute", "All evening"], "answer": 0}, {"question": "What does one in, one out mean?", "options": ["A new item replaces an old one", "Buy more things", "Keep everything", "Move house"], "answer": 0}, {"question": "When should the weekly check-in happen?", "options": ["Whenever you feel like it", "On a set day and time", "Once a year", "Never"], "answer": 1}, {"question": "How do you restart after a busy week?", "options": ["Catch up on everything", "Start again with one zone", "Give up", "Wait a month"], "answer": 1}, {"question": "What helps a habit stick?", "options": ["A trigger such as dinner", "A very long list", "Luck", "A new box"], "answer": 0}], "qna": [{"question": "Why attach the reset to a regular event?", "modelAnswer": "The event acts as a reminder, so the habit happens without much thought or willpower."}, {"question": "What do you do at a weekly check-in?", "modelAnswer": "Look at one zone for fifteen minutes: open the Unsure box if it is due, empty the door basket, and see whether one thing can go."}, {"question": "What should you do when the plan slips?", "modelAnswer": "Do not try to catch up. Go back to the smallest step, one zone for ten minutes, and build again."}], "checklist": ["I know when my daily reset happens.", "I have my weekly check-in in the calendar.", "I can use one in, one out.", "I know how to restart after a busy week."]}
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "bookId": "sample-case-en",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-23T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "reference-case-book",
+              "language": {"code": "en", "script": "Latn", "direction": "ltr"},
+              "pagesOrdered": 24,
+              "tier": "premium",
+              "readerLevel": "expert",
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true},
+              "caseHeadingSet": "medical"
+            },
+            "cover": {
+              "title": "Everyday Medicine",
+              "subtitle": "A case book of common conditions seen in primary care",
+              "author": "Dr. Asha Verma",
+              "image": {"asset": "img-case-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "Everyday Medicine gathers eleven conditions that fill a primary-care clinic, from asthma to the urinary tract infection, and sets each one out on a single page.",
+                "Every page follows the same seven steps: what the patient complains of, the likely diagnosis, the tests to ask for, the treatment with its doses, the advice to give, when to see the patient again, and what can go wrong.",
+                "At the end of each chapter you will find tips, a worksheet, questions to test yourself and a short checklist, with the answers collected in a key at the back.",
+                "Use it at the desk, on the ward or at home to revise. It is a study aid and does not replace a doctor's judgement."
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": {
+              "addedBecause": "tick",
+              "wordings": [
+                {
+                  "kind": "medical",
+                  "wordingRef": "wording-medical-en-1",
+                  "heading": "Medical disclaimer",
+                  "paragraphs": ["This book is written to help you learn about common medical conditions. It is general information. It is not medical advice, and it does not replace the care of a doctor or other qualified health professional who knows you and your health.", "Doses, tests and treatments change between places and over time, and each person is different. Check every dose against a current, trusted source before you act on it. Never delay or stop treatment because of something you read here.", "If you think you or someone else has a medical emergency, call your local emergency number or go to the nearest hospital at once.", "The author and the publisher accept no responsibility for loss or harm that follows from using this book in place of professional advice."]
+                }
+              ]
+            },
+            "body": {
+              "chapters": [
+                {
+                  "title": "Chest and breathing",
+                  "cases": [{"title": "Bronchial asthma (adult)", "photo": {"asset": "img-case-1-1", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Wheeze and chest tightness, worse at night or near dust", "Dry cough and breathlessness on climbing stairs", "Symptoms come and go, often with colds or smoke"]}], [{"kind": "paragraph", "text": "Probable bronchial asthma: variable wheeze that eases with a reliever inhaler."}], [{"kind": "list", "items": ["Peak flow readings, morning and evening", "Spirometry before and after a reliever puff", "Chest X-ray only if the picture is unusual"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Salbutamol inhaler", "100 mcg, 1 to 2 puffs when needed", "quick relief"], ["Inhaled steroid", "low dose, twice a day", "prevents attacks"], ["Spacer device", "with every puff", "carries more medicine to the lungs"]]}], [{"kind": "list", "items": ["Keep a note of what sets symptoms off", "Rinse the mouth after the steroid inhaler", "Avoid smoke, dust and strong smells"]}], [{"kind": "paragraph", "text": "Review in 4 weeks, then every 3 months while symptoms settle."}], [{"kind": "list", "items": ["Severe attack: cannot speak a full sentence", "Lips turning blue, or the reliever not helping", "Missed school or work from poor control"]}]]}, {"title": "Community-acquired pneumonia", "photo": {"asset": "img-case-1-2", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Fever with chills for 2 to 3 days", "Cough with yellow or rust-coloured phlegm", "Sharp chest pain on a deep breath", "Fast breathing and tiredness"]}], [{"kind": "paragraph", "text": "Probable pneumonia of one zone of the lung, picked up outside hospital."}], [{"kind": "list", "items": ["Chest X-ray", "Oxygen level by finger probe", "Blood count and CRP, if available"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Amoxicillin", "500 mg three times a day for 5 days", "first choice"], ["Paracetamol", "500 to 1000 mg every 6 hours if needed", "fever and pain; most 4 g in a day"], ["Oral fluids", "at least 2 litres a day", "prevents drying out"]]}], [{"kind": "list", "items": ["Rest and drink plenty", "Stay at home until the fever has gone for a day", "Stop smoking"]}], [{"kind": "paragraph", "text": "Review in 48 hours if not better. Repeat the X-ray at 6 weeks for smokers and those over 50."}], [{"kind": "list", "items": ["Oxygen level below 94 percent, or breathless at rest", "Confusion or very low blood pressure", "Fluid collecting around the lung"]}]]}, {"title": "Allergic rhinitis", "photo": {"asset": "img-case-1-3", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Repeated sneezing, mostly in the morning", "Watery nose and itchy eyes", "Blocked nose, worse in some seasons"]}], [{"kind": "paragraph", "text": "Allergic rhinitis, seasonal or all year round."}], [{"kind": "list", "items": ["Usually none needed", "Allergy skin test or blood test if the cause is unclear", "Look inside the nose for pale, swollen lining"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Cetirizine", "10 mg once a day at night", "for sneezing and itching"], ["Steroid nasal spray", "2 sprays each side, once a day", "for a blocked nose"], ["Salt-water nose rinse", "once or twice a day", "washes allergens away"]]}], [{"kind": "list", "items": ["Wash bedding weekly in hot water", "Keep windows shut in pollen season", "Avoid the triggers you have found"]}], [{"kind": "paragraph", "text": "Review in 2 to 4 weeks; sooner if there is no relief."}], [{"kind": "list", "items": ["Sinus infection with pain over the face", "Blocked ears or reduced hearing", "Asthma starting alongside"]}]]}, {"title": "Acute bronchitis", "photo": {"asset": "img-case-1-4", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Cough for under 3 weeks, dry at first, then with phlegm", "Sore throat just before the cough", "Mild fever and body aches", "Chest sore from coughing"]}], [{"kind": "paragraph", "text": "Acute bronchitis, usually from a virus, with no signs of pneumonia."}], [{"kind": "list", "items": ["Listen to the chest and check the oxygen level", "X-ray only if fever stays high or breathing is fast"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Honey in warm water", "1 teaspoon, up to 3 times a day", "soothes the cough (adults)"], ["Paracetamol", "500 to 1000 mg every 6 hours if needed", "fever and aches"], ["Steam and fluids", "several times a day", "loosens phlegm"]]}], [{"kind": "list", "items": ["Antibiotics do not help a viral cough", "Rest and drink plenty of fluids", "Stay away from smoke"]}], [{"kind": "paragraph", "text": "The cough may last up to 3 weeks. Review if it goes beyond that."}], [{"kind": "list", "items": ["Pneumonia: high fever and fast breathing", "Wheeze that does not clear", "Coughing up blood"]}]]}],
+                  "extras": {"tips": [{"heading": "Use the spacer", "text": "Ask the patient to show the puff. Wrong technique is the commonest reason an inhaler seems not to work."}, {"heading": "Count the breaths", "text": "A breathing rate above 30 a minute in an adult is a warning sign, even when the chest sounds clear."}, {"heading": "Ask about smoke", "text": "Cooking smoke counts. Ask about the kitchen as well as cigarettes."}], "worksheet": {"title": "my breathing diary", "instructions": "Fill in one line each day for one week. Bring the sheet to the next visit.", "items": [{"kind": "table", "columns": ["Day", "Morning peak flow", "Night waking?", "Reliever puffs", "Trigger noticed"], "rows": [["Mon", "380", "No", "2", "Dust at work"]], "blankRows": 10}]}, "mcqs": [{"question": "Which inhaler gives quick relief in an asthma attack?", "options": ["Inhaled steroid", "Salbutamol", "Nasal spray", "Cetirizine"], "answer": 1, "explanation": "Salbutamol opens the airways within minutes."}, {"question": "Which finding in pneumonia needs urgent care?", "options": ["A mild sneeze", "Itchy eyes", "Oxygen level below 94 percent", "A sore throat"], "answer": 2, "explanation": "A low oxygen level means the lungs are failing to cope."}, {"question": "What usually causes acute bronchitis?", "options": ["A virus", "Bacteria only", "A fungus", "An allergy"], "answer": 0, "explanation": "Most cases are viral."}, {"question": "Which step lowers allergic rhinitis symptoms?", "options": ["Skipping meals", "Staying in bed all day", "Taking antibiotics", "Washing bedding weekly in hot water"], "answer": 3, "explanation": "Hot washing removes dust mites."}, {"question": "Why is a spacer used with an inhaler?", "options": ["It makes the inhaler cheaper", "More medicine reaches the lungs", "It replaces the inhaler", "It cools the puff"], "answer": 1, "explanation": "It holds the puff so it can be breathed in slowly."}], "qna": [{"question": "Why does a person with asthma keep a note of triggers?", "modelAnswer": "It shows what sets symptoms off, so the person can avoid it and tell the doctor."}, {"question": "When should a chest infection be reviewed within 48 hours?", "modelAnswer": "When the fever, cough or breathing is no better, or is worse, after treatment has started."}, {"question": "Why are antibiotics not given for most acute bronchitis?", "modelAnswer": "Most cases are caused by viruses, which antibiotics do not kill, and antibiotics have side effects."}], "checklist": ["I can name the quick-relief inhaler and when to use it", "I can list two warning signs of pneumonia", "I can explain why a viral cough needs no antibiotic", "I can name two ways to cut down allergy triggers"]}
+                },
+                {
+                  "title": "Heart and metabolism",
+                  "cases": [{"title": "Hypertension (high blood pressure)", "photo": {"asset": "img-case-2-1", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Often none; found at a routine check", "Morning headache at the back of the head", "Dizziness or a pounding heart at times"]}], [{"kind": "paragraph", "text": "Hypertension: readings of 140/90 or more on two visits."}], [{"kind": "list", "items": ["Blood pressure on two separate days", "Blood sugar, cholesterol and kidney tests", "ECG and urine test for protein"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Amlodipine", "5 mg once a day to begin", "raise the dose if needed"], ["Salt cut", "under 5 g (one teaspoon) a day", "lowers pressure without a tablet"], ["Walking", "30 minutes, 5 days a week", "helps weight and pressure"]]}], [{"kind": "list", "items": ["Check pressure at home and note it", "Eat less salt and fewer packaged foods", "Do not stop tablets when readings look normal"]}], [{"kind": "paragraph", "text": "Review in 4 weeks, then every 3 months once the target is reached."}], [{"kind": "list", "items": ["Stroke: weak face or arm, slurred speech", "Chest pain or a heart attack", "Kidney damage over the years"]}]]}, {"title": "Type 2 diabetes", "photo": {"asset": "img-case-2-2", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Thirst and passing urine often", "Tiredness and weight loss", "Cuts that heal slowly", "Tingling in the feet"]}], [{"kind": "paragraph", "text": "Type 2 diabetes: fasting sugar of 126 mg/dl or more, or HbA1c of 6.5 percent or more."}], [{"kind": "list", "items": ["Fasting and after-meal blood sugar", "HbA1c every 3 months", "Urine protein, eye and foot check once a year"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Metformin", "500 mg twice a day with meals", "first-line tablet"], ["Diet change", "smaller rice and sugar portions", "lowers sugar on its own"], ["Exercise", "30 minutes, most days", "helps the body use sugar"]]}], [{"kind": "list", "items": ["Look at both feet every day", "Never walk barefoot", "Keep a regular meal time"]}], [{"kind": "paragraph", "text": "Review in 4 weeks, then every 3 months with an HbA1c."}], [{"kind": "list", "items": ["Very low sugar: sweating, shaking, confusion", "Foot ulcer that does not heal", "Eye and kidney damage over the years"]}]]}, {"title": "Iron-deficiency anaemia", "photo": {"asset": "img-case-2-3", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Tiredness and weakness", "Pale skin, tongue and inside of the eyelids", "Breathless on mild effort", "Craving ice or clay"]}], [{"kind": "paragraph", "text": "Iron-deficiency anaemia, most often from blood loss or poor diet."}], [{"kind": "list", "items": ["Haemoglobin and red-cell size on a blood count", "Serum ferritin", "Look for the cause: periods, piles, worms, stool test"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Ferrous sulphate", "200 mg once or twice a day", "take with water or lemon juice"], ["Iron-rich food", "greens, pulses, jaggery, meat", "helps the stores refill"], ["Deworming", "single dose if indicated", "treats one cause"]]}], [{"kind": "list", "items": ["Tell the patient that stools turn dark", "Do not take iron with tea or milk", "Treat the cause, not only the number"]}], [{"kind": "paragraph", "text": "Check haemoglobin at 4 weeks; continue iron for 3 months after it is normal."}], [{"kind": "list", "items": ["Breathlessness at rest or fainting", "Heavy bleeding that continues", "Stomach upset making the patient stop iron"]}]]}, {"title": "Hypothyroidism", "photo": {"asset": "img-case-2-4", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Tiredness and feeling cold", "Weight gain and constipation", "Dry skin and hair loss", "Slow thinking and low mood"]}], [{"kind": "paragraph", "text": "Primary hypothyroidism: high TSH with a low or normal thyroxine."}], [{"kind": "list", "items": ["TSH and free T4", "Cholesterol and haemoglobin", "Thyroid antibodies if the cause is unclear"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Levothyroxine", "start 25 to 50 mcg once a day", "dose set by TSH"], ["Timing", "empty stomach, 30 minutes before food", "better absorbed"], ["Spacing", "4 hours from iron and calcium", "they block absorption"]]}], [{"kind": "list", "items": ["Take the tablet at the same time each day", "Do not skip when feeling well", "Report palpitations or sweating"]}], [{"kind": "paragraph", "text": "Check TSH 6 to 8 weeks after any dose change; once a year when stable."}], [{"kind": "list", "items": ["Myxoedema coma: drowsy, very cold, slow heart", "Too much tablet: racing heart, tremor", "Raised cholesterol, if left untreated"]}]]}],
+                  "extras": {"tips": [{"heading": "Say it in numbers", "text": "Give the patient the target: for example below 140/90. A number is easier to follow than 'keep it down'."}, {"heading": "Check the feet", "text": "A two-minute foot look at every diabetes visit finds problems that no blood test shows."}, {"heading": "Same time, same way", "text": "Ask the patient to link the tablet to a daily habit such as brushing teeth."}], "worksheet": {"title": "my weekly readings", "instructions": "Write each reading as you take it. Show the page at every clinic visit.", "items": [{"kind": "table", "columns": ["Date", "Blood pressure", "Fasting sugar", "Weight (kg)", "Tablets taken?"], "rows": [["12 Mar", "138/86", "112", "68", "Yes"]], "blankRows": 10}]}, "mcqs": [{"question": "What is a usual blood pressure target for most adults?", "options": ["Below 200/100", "Exactly 100/60", "Above 160/100", "Below 140/90"], "answer": 3, "explanation": "Below 140/90 is the common aim."}, {"question": "Which test shows sugar control over about 3 months?", "options": ["HbA1c", "Pulse rate", "Chest X-ray", "Peak flow"], "answer": 0, "explanation": "HbA1c reflects the average of the last 3 months."}, {"question": "Which is a common cause of iron-deficiency anaemia in women?", "options": ["Too much sleep", "Too much salt", "Heavy periods", "Too much exercise"], "answer": 2, "explanation": "Regular blood loss uses up iron."}, {"question": "Which result is typical in an under-active thyroid?", "options": ["A very low TSH", "A raised TSH", "A raised sodium", "A low potassium"], "answer": 1, "explanation": "The pituitary pushes harder, so TSH rises."}, {"question": "Which medicine treats hypothyroidism?", "options": ["Levothyroxine", "Amoxicillin", "Salbutamol", "Cetirizine"], "answer": 0, "explanation": "It replaces the missing hormone."}], "qna": [{"question": "Why should a patient measure blood pressure at home?", "modelAnswer": "Home readings show the usual pressure and avoid the rise some people have in a clinic."}, {"question": "Why must diabetes tablets continue when sugar looks normal?", "modelAnswer": "The sugar is normal because of the tablets; stopping lets it rise again."}, {"question": "Why is levothyroxine taken on an empty stomach?", "modelAnswer": "Food, iron and calcium reduce how much is absorbed, so the dose would act less."}], "checklist": ["I can state the usual blood pressure target", "I can name the test that shows 3-month sugar control", "I can list two causes to look for in anaemia", "I can explain how to take levothyroxine"]}
+                },
+                {
+                  "title": "Stomach, fever and urine",
+                  "cases": [{"title": "Acute gastroenteritis", "photo": {"asset": "img-case-3-1", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Loose watery stools, 3 or more in a day", "Vomiting and stomach cramps", "Mild fever and thirst"]}], [{"kind": "paragraph", "text": "Acute gastroenteritis, usually viral or from food or water."}], [{"kind": "list", "items": ["Look for signs of drying out: dry mouth, sunken eyes", "Stool test only if there is blood or it lasts over 7 days"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Oral rehydration solution", "200 ml after each loose stool", "the key treatment"], ["Zinc (children)", "20 mg a day for 10 days", "shortens the illness"], ["Normal food", "continue as soon as it is tolerated", "do not starve"]]}], [{"kind": "list", "items": ["Wash hands with soap before eating", "Boil or filter drinking water", "Avoid anti-diarrhoea tablets in fever or blood"]}], [{"kind": "paragraph", "text": "Review at once if no improvement in 2 days or if passing little urine."}], [{"kind": "list", "items": ["Severe drying out: very thirsty, no urine, drowsy", "Blood in the stool", "Vomiting so much that fluid cannot stay down"]}]]}, {"title": "Dengue fever", "photo": {"asset": "img-case-3-2", "source": "generated"}, "parts": [[{"kind": "list", "items": ["High fever for 2 to 7 days", "Severe headache and pain behind the eyes", "Body and joint pain", "Rash and nausea"]}], [{"kind": "paragraph", "text": "Probable dengue fever, in a place and season where it is common."}], [{"kind": "list", "items": ["NS1 antigen in the first 5 days, then antibody test", "Platelet count and haematocrit, daily from day 3", "Liver tests if the patient is very unwell"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Paracetamol", "500 to 1000 mg every 6 hours if needed", "the only painkiller to use"], ["Oral fluids", "3 litres a day or more", "ORS, juice, soup"], ["Bed rest", "until the fever has been gone 2 days", "avoid injections"]]}], [{"kind": "list", "items": ["Do not take aspirin or ibuprofen", "Use a mosquito net by day and night", "Empty standing water around the house"]}], [{"kind": "paragraph", "text": "Review daily until two days after the fever settles."}], [{"kind": "list", "items": ["Warning signs: belly pain, repeated vomiting, bleeding", "Falling platelets with rising haematocrit", "Shock: cold hands, weak fast pulse"]}]]}, {"title": "Urinary tract infection (adult woman)", "photo": {"asset": "img-case-3-3", "source": "generated"}, "parts": [[{"kind": "list", "items": ["Burning when passing urine", "Passing urine often, in small amounts", "Lower belly discomfort", "Cloudy or strong-smelling urine"]}], [{"kind": "paragraph", "text": "Uncomplicated lower urinary tract infection."}], [{"kind": "list", "items": ["Urine dipstick for white cells and nitrite", "Urine culture if it returns or is not settling", "Kidney scan only if repeated or in a man"]}], [{"kind": "table", "columns": ["Medicine or measure", "Dose", "Note"], "rows": [["Nitrofurantoin", "100 mg twice a day for 5 days", "first choice if available"], ["Fluids", "2 to 3 litres a day", "flushes the bladder"], ["Paracetamol", "500 to 1000 mg every 6 hours if needed", "for discomfort"]]}], [{"kind": "list", "items": ["Pass urine when needed; do not hold it", "Wipe front to back", "Finish the full course"]}], [{"kind": "paragraph", "text": "Review in 3 days if symptoms persist; send a urine culture."}], [{"kind": "list", "items": ["Fever with back pain: the kidney is infected", "Blood in the urine that continues", "Infection returning three or more times a year"]}]]}],
+                  "extras": {"tips": [{"heading": "Start with fluid", "text": "In diarrhoea, oral rehydration comes first. The tablet is secondary."}, {"heading": "Name the painkiller", "text": "In a fever with body pain, write the allowed painkiller on the slip. Patients often buy aspirin from the shop."}, {"heading": "Ask about the water", "text": "A change in the drinking-water source often explains several cases in one street."}], "worksheet": {"title": "fluids and fever chart", "instructions": "Record each day while you are unwell. Show it to the doctor if you come back.", "items": [{"kind": "table", "columns": ["Day", "Highest fever", "Fluids drunk (litres)", "Urine passed?", "How I feel"], "rows": [["Day 1", "39.2", "2.0", "Yes", "Aching all over"]], "blankRows": 10}]}, "mcqs": [{"question": "What is the main treatment of watery diarrhoea?", "options": ["An antibiotic", "A cough syrup", "Oral rehydration solution", "Bed rest without fluids"], "answer": 2, "explanation": "Replacing lost fluid prevents most harm."}, {"question": "Which painkiller should be avoided in dengue?", "options": ["Paracetamol", "Oral rehydration", "Plain water", "Aspirin"], "answer": 3, "explanation": "Aspirin and ibuprofen raise the risk of bleeding."}, {"question": "When is zinc given in diarrhoea?", "options": ["In every adult", "In children, for 10 days", "Only when blood is passed", "Only in the first hour"], "answer": 1, "explanation": "Zinc shortens the illness in children."}, {"question": "Which sign in dengue is a warning sign?", "options": ["Repeated vomiting and belly pain", "A mild headache", "An itchy rash alone", "A runny nose"], "answer": 0, "explanation": "These signs may come before shock."}, {"question": "Which finding suggests a kidney infection?", "options": ["Burning alone", "A cloudy urine alone", "Fever with back pain", "Passing urine often"], "answer": 2, "explanation": "It means the infection has climbed above the bladder."}], "qna": [{"question": "Why is the stool not tested in most gastroenteritis?", "modelAnswer": "Most cases settle with fluid, so a test changes nothing unless there is blood or it lasts over 7 days."}, {"question": "Why is a patient with dengue told to drink so much fluid?", "modelAnswer": "Fever and leaking vessels dry the body, and fluid lowers the risk of shock."}, {"question": "Why should a urinary infection course be finished?", "modelAnswer": "Stopping early can leave bacteria behind, and the infection can return."}], "checklist": ["I can explain how oral rehydration is given", "I can name the one safe painkiller in dengue", "I can list two warning signs of dengue", "I can tell a bladder from a kidney infection"]}
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "bookId": "sample-howto-en",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-23T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "how-to-guide",
+              "language": {"code": "en", "script": "Latn", "direction": "ltr"},
+              "pagesOrdered": 24,
+              "tier": "standard",
+              "readerLevel": "adult",
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true}
+            },
+            "cover": {
+              "title": "Fix a Flat",
+              "subtitle": "A hands-on guide to mending a bicycle tyre, step by step",
+              "author": "Maya Rao",
+              "image": {"asset": "img-howto-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "A flat tyre is the most common thing to go wrong on a bike, and one of the easiest to fix. You do not need a workshop. You need a few tools, a clean patch of floor and about an hour.",
+                "This guide takes you through it one small step at a time, with a picture beside the hard parts. You will learn to take the wheel off, find the hole, mend the tube and put everything back.",
+                "Every chapter ends with questions and a short worksheet, so you can check what stuck before the next flat.",
+                "Next time the tyre goes soft, you will know exactly what to do."
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "chapters": [
+                {
+                  "title": "Take the Wheel Off",
+                  "achieve": ["By the end you will have the flat wheel off your bike, safely and without bending anything. About ten minutes."],
+                  "needs": ["A bike with a flat tyre", "An old towel or clean floor", "A spanner, if the wheel has nuts", "Gloves, if you like"],
+                  "steps": [{"title": "Turn the bike over", "text": ["Rest the bike upside down on its saddle and handlebars, or lean it on a wall. A bike that cannot roll cannot surprise you."], "figure": {"image": {"asset": "img-howto-1-1", "source": "generated"}, "caption": "Step 1: the bike rests on its saddle and handlebars."}}, {"title": "Let the brake go loose", "text": ["Squeeze the pads wide or flip the small release lever, so the tyre can slip between them."], "figure": {"image": {"asset": "img-howto-1-2", "source": "generated"}, "caption": "Step 2: the brake released, with room for the tyre."}}, {"title": "Open the wheel’s hold", "text": ["Swing the quick-release lever open. Do not unscrew it like a nut. If your wheel has nuts, loosen them with the spanner."], "figure": null}, {"title": "Slide the wheel out", "text": ["Lift the frame and let the wheel drop free. At the back, first shift to the smallest gear so the chain lets go easily."], "figure": {"image": {"asset": "img-howto-1-4", "source": "generated"}, "caption": "Step 4: the wheel drops out of the fork."}}],
+                  "mistakes": ["Forgetting to release the brake, so the tyre jams between the pads.", "Twisting the quick-release lever like a nut instead of swinging it open.", "Putting the wheel down on a dirty floor where grit sticks to the tyre."],
+                  "check": ["The wheel lifts out with no sticking. It spins freely in your hands, and the chain hangs loose and untangled."],
+                  "extras": {"tips": [{"heading": "Shift first", "text": "Before you take a back wheel off, shift to the smallest gear at the back. The chain then sits on the smallest cog and the wheel slides out in one move."}, {"heading": "Take a photo", "text": "Snap a quick picture of the wheel in the bike before you remove it. When it is time to put everything back, you have a guide."}, {"heading": "Use a cup", "text": "Keep nuts, washers and small parts in a cup. A part that rolls under the sofa can cost you the whole afternoon."}], "worksheet": {"instructions": "Fill this in before you touch a tool. It takes two minutes.", "items": [{"kind": "choose", "label": "The flat wheel is the", "options": ["front", "back"]}, {"kind": "choose", "label": "My wheel is held by", "options": ["quick-release lever", "nuts"]}, {"kind": "choose", "label": "My brakes are", "options": ["rim brakes", "disc brakes", "not sure"]}, {"kind": "write", "label": "Tools I have"}, {"kind": "write", "label": "Where I will work"}, {"kind": "draw", "label": "Sketch where the chain sits at the back"}]}, "mcqs": [{"question": "Why shift to the smallest back gear before removing the back wheel?", "options": ["It makes the wheel lighter", "The chain sits on the smallest cog, so the wheel slides out easily", "It stops the tyre going flat", "It tightens the brake"], "answer": 1, "explanation": "The chain lets go of the smallest cog easily."}, {"question": "What should you do to the brake before taking the wheel off?", "options": ["Tighten it", "Take off the lever", "Release it so the tyre can pass the pads", "Oil it"], "answer": 2, "explanation": "A released brake leaves room for the tyre."}, {"question": "How do you open a quick-release lever?", "options": ["Swing it open", "Unscrew it with a hammer", "Press it down", "Cut it"], "answer": 0, "explanation": "A quick-release lever swings open. It is not a nut."}, {"question": "Where is a good place to rest the wheel once it is off?", "options": ["On a gritty road", "On a clean towel or flat floor", "Hanging from the chain", "In a puddle"], "answer": 1, "explanation": "A clean surface keeps grit off the tyre."}, {"question": "Which sign tells you the wheel is free?", "options": ["It lifts out with no sticking", "It is still held by the brake", "The chain is tight around it", "The lever is closed"], "answer": 0, "explanation": "A free wheel lifts out with no sticking."}], "qna": [{"question": "Why do you release the brake first?", "modelAnswer": "The tyre is wider than the closed brake pads, so it jams. Releasing the brake gives it room and protects the brake arm."}, {"question": "What do you do if the chain tangles as the wheel comes out?", "modelAnswer": "Stop and lift the chain back onto the frame by hand, then check the gear is on the smallest cog and try again."}, {"question": "Why take a photo before you remove the wheel?", "modelAnswer": "The photo shows how wheel, chain and brake sat, and guides you when you put things back."}], "checklist": ["I can turn my bike over without scratching it.", "I can release the brake so the tyre passes the pads.", "I can open a quick-release lever or loosen wheel nuts.", "I can slide the wheel out without tangling the chain."]}
+                },
+                {
+                  "title": "Find the Hole and Mend the Tube",
+                  "achieve": ["By the end of this chapter you will have found what made the tyre go flat, and mended the tube so it holds air again. It takes about twenty minutes."],
+                  "needs": ["Two tyre levers", "A repair kit with patches and glue", "A small bowl or bucket of water", "A pump"],
+                  "steps": [{"title": "Pull one side of the tyre off", "text": ["Let all the air out. Hook a lever under the tyre edge, called the bead, and pull it over the rim. Slide the second lever along to free one whole side."], "figure": {"image": {"asset": "img-howto-2-1", "source": "generated"}, "caption": "Step 1: a lever lifts the bead over the rim."}}, {"title": "Take the tube out", "text": ["Pull the valve out of its hole in the rim, then lift the tube clear of the tyre. Leave the other side of the tyre on the rim."], "figure": null}, {"title": "Find the hole", "text": ["Pump a little air into the tube and listen. Still no luck? Dip the tube in water bit by bit and watch for a trail of bubbles."], "figure": {"image": {"asset": "img-howto-2-3", "source": "kept-upload"}, "caption": "Step 3: a stream of bubbles marks the hole."}}, {"title": "Patch it and check the tyre", "text": ["Rough the tube with sandpaper, spread glue, wait five minutes until it is tacky, then press a patch on firmly. Run your fingers inside the tyre to find the thorn that did it."], "figure": {"image": {"asset": "img-howto-2-4", "source": "generated"}, "caption": "Step 4: the patch goes on once the glue is tacky."}}],
+                  "mistakes": ["Pressing the patch on while the glue is still wet.", "Using a screwdriver instead of tyre levers, which can cut the tube.", "Fixing the hole but leaving the thorn in the tyre, so the tube goes flat again."],
+                  "check": ["Pump the tube up a little and hold it near your lip or dip it in water again. No hiss and no bubbles means the patch has worked."],
+                  "extras": {"tips": [{"heading": "Mark the hole", "text": "Hold a pen next to the hole before you let go. Air hissing out is easy to lose track of once your hands are busy."}, {"heading": "Patch in a clean place", "text": "Dust and oil stop glue from sticking. Wipe your fingers and the tube before you reach for the patch."}, {"heading": "Check the tyre twice", "text": "Run your fingers inside the tyre slowly, then again the other way. A tiny thorn feels like a small prick, so go gently."}], "worksheet": {"instructions": "Keep a record of every flat. Patterns show you what to fix for good.", "items": [{"kind": "write", "label": "Date"}, {"kind": "write", "label": "Where the hole was"}, {"kind": "write", "label": "What caused it"}, {"kind": "write", "label": "How I fixed it"}, {"kind": "write", "label": "The tool I used most"}, {"kind": "write", "label": "Next time I will"}]}, "mcqs": [{"question": "What are tyre levers used for?", "options": ["Pumping the tyre", "Tightening the brake", "Cleaning the chain", "Lifting the tyre edge over the rim"], "answer": 3, "explanation": "They hook under the bead and lift it over the rim."}, {"question": "What can you do first if you cannot hear the leak?", "options": ["Throw the tube away", "Add more air", "Paint the tube", "Dip the tube in water and watch for bubbles"], "answer": 3, "explanation": "Bubbles show exactly where the air escapes."}, {"question": "Why run your fingers inside the tyre?", "options": ["To find the thorn or glass that caused the hole", "To warm it", "To measure the pressure", "To clean it"], "answer": 0, "explanation": "The thing that made the hole may still be in the tyre."}, {"question": "How long should glue wait before you press the patch on?", "options": ["Not at all", "A whole day", "Until it is tacky, about five minutes", "Until it is frozen"], "answer": 2, "explanation": "Tacky glue grips the patch."}, {"question": "Which tool can cut the tube if used to lift the tyre?", "options": ["A screwdriver", "Tyre lever", "A pump", "A patch"], "answer": 0, "explanation": "Sharp tools are not for tyres, so use levers."}], "qna": [{"question": "How do you find a small hole?", "modelAnswer": "Pump in a little air and listen. If you hear nothing, dip the tube in water bit by bit and watch where bubbles rise."}, {"question": "Why rough the tube with sandpaper before gluing?", "modelAnswer": "A rough, clean surface lets the glue grip, while a smooth, dusty one lets the patch peel off."}, {"question": "What do you do after you patch the tube?", "modelAnswer": "Run your fingers inside the tyre and remove whatever made the hole, or the new patch will not last."}], "checklist": ["I can lift one side of the tyre off the rim with levers.", "I can find a hole by sound or by bubbles in water.", "I can put a patch on so it stays.", "I can check inside the tyre for what caused the flat."]}
+                },
+                {
+                  "title": "Refit, Pump and Ride",
+                  "achieve": ["By the end of this chapter the mended tube is back in the tyre, pumped up, and the wheel is back on your bike. It takes about fifteen minutes."],
+                  "needs": ["Your mended tube and tyre", "A pump with a pressure gauge", "The towel from chapter 1", "A few quiet minutes to double-check"],
+                  "steps": [{"title": "Tuck the tube in", "text": ["Put a little air in the tube so it holds its shape. Push the valve through the rim hole, then ease the tube inside the tyre all the way round."], "figure": null}, {"title": "Push the tyre back on", "text": ["Start at the valve and use only your thumbs. Roll the last section onto the rim. Do not use levers here, because they can pinch the tube."], "figure": {"image": {"asset": "img-howto-3-2", "source": "generated"}, "caption": "Step 2: thumbs roll the last bit of tyre onto the rim."}}, {"title": "Pump to the right pressure", "text": ["Look for the pressure range printed on the side of the tyre. Pump until the gauge sits inside it, then squeeze the tyre to feel that it is firm."], "figure": {"image": {"asset": "img-howto-3-3", "source": "generated"}, "caption": "Step 3: the gauge shows a pressure inside the printed range."}}, {"title": "Put the wheel back", "text": ["Drop the wheel into the frame, close the quick-release or tighten the nuts, then reconnect the brake. Turn the bike upright."], "figure": {"image": {"asset": "img-howto-3-4", "source": "generated"}, "caption": "Step 4: the wheel seats fully in the fork."}}],
+                  "mistakes": ["Pinching the tube between the tyre and rim.", "Pumping past the maximum pressure printed on the tyre.", "Forgetting to close the brake again before you ride."],
+                  "check": ["Spin the wheel: it should run straight and quietly. Squeeze the brake lever, and the bike should stop the wheel. Press the tyre and it should feel firm."],
+                  "extras": {"tips": [{"heading": "Valve first", "text": "Start tucking the tyre from the valve and finish on the opposite side. This keeps the valve straight and the tube in place."}, {"heading": "Pump a little, check a lot", "text": "Stop at half pressure and look round the rim. If the tyre sits evenly, carry on. If not, let the air out and reseat it."}, {"heading": "Test before you go", "text": "Before you set off, spin the wheel and squeeze the brake. It takes ten seconds and could stop a nasty surprise."}], "worksheet": {"instructions": "Plan your pressure, then check it every week.", "items": [{"kind": "write", "label": "My tyre size"}, {"kind": "write", "label": "Pressure range on the tyre, from and to"}, {"kind": "choose", "label": "My pump has", "options": ["a gauge", "no gauge"]}, {"kind": "table", "columns": ["When", "Pressure I read", "Looks firm", "Brake works"], "rows": [["Week 1", "", "", ""], ["Week 2", "", "", ""], ["Week 3", "", "", ""], ["Week 4", "", "", ""]]}, {"kind": "write", "label": "Day I will check each week"}]}, "mcqs": [{"question": "Why put a little air in the tube before tucking it in?", "options": ["It looks nice", "It cools the tube", "The tube keeps its shape and does not twist", "It stops leaks forever"], "answer": 2, "explanation": "A little air stops the tube folding and twisting."}, {"question": "Why should you avoid levers when you put the tyre back?", "options": ["They can pinch the tube", "They are too heavy", "They are for chains", "They stop the pump"], "answer": 0, "explanation": "A pinched tube makes a new hole."}, {"question": "Where do you find the right tyre pressure?", "options": ["On the saddle", "On the chain", "On the brake", "On the side of the tyre"], "answer": 3, "explanation": "The range is printed on the tyre’s side."}, {"question": "What must you close or tighten before you ride?", "options": ["Only the saddle", "The tyre valve cap only", "The quick-release or nuts, and the brake", "Nothing"], "answer": 2, "explanation": "A loose wheel or open brake is unsafe."}, {"question": "What is the last check once the wheel is back?", "options": ["Skip it", "Spin the wheel and squeeze the brake", "Paint the tyre", "Weigh the bike"], "answer": 1, "explanation": "Spinning and braking shows if everything sits right."}], "qna": [{"question": "Why is it important to avoid pinching the tube?", "modelAnswer": "A pinched tube is squeezed between tyre and rim, which makes a new hole, often just after you pump up."}, {"question": "How do you know how hard to pump the tyre?", "modelAnswer": "Read the range printed on the tyre’s side, pump until the gauge sits in it, and never go above the maximum."}, {"question": "What do you check before you ride off?", "modelAnswer": "Check the wheel is seated, the quick-release or nuts are closed and the brake is connected, then spin the wheel and squeeze the brake."}], "checklist": ["I can tuck the tube into the tyre without twisting it.", "I can roll the tyre onto the rim using my thumbs.", "I can read the right pressure and pump to it.", "I can refit the wheel and test the brake before riding."]}
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "bookId": "sample-picture-en",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-23T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "picture-book",
+              "language": {"code": "en", "script": "Latn", "direction": "ltr"},
+              "pagesOrdered": 24,
+              "tier": "basic",
+              "readerLevel": "child",
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": false}
+            },
+            "cover": {
+              "title": "Pip and the Big Red Kite",
+              "subtitle": "A story about friends who help",
+              "author": "Mira Anand",
+              "image": {"asset": "img-pic-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "Pip the little fox found a big red kite, and then the wind took it away.",
+                "Where did it go? Bunny, Turtle and Owl each know a little bit, and together they know enough.",
+                "A gentle story about asking for help, saying thank you and sharing a good day. One picture and a few words on every page, made for reading aloud.",
+                "At the end, a few tips, questions and a little game to enjoy together."
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "parts": [
+                {
+                  "title": "A Windy Morning",
+                  "pages": [{"text": "Pip the fox woke up. The sun was bright and the wind was playing.", "picture": {"asset": "img-pic-1-1", "source": "generated"}}, {"text": "Under the big tree, Pip found a red kite. “Oh, how lovely!”", "picture": {"asset": "img-pic-1-2", "source": "generated"}}, {"text": "Pip ran up the hill with the kite. The wind pulled and tugged.", "picture": {"asset": "img-pic-1-3", "source": "generated"}}, {"text": "Whoosh! The string slipped away. The kite flew up, up, up!", "picture": {"asset": "img-pic-1-4", "source": "generated"}}]
+                },
+                {
+                  "title": "Where Did It Go?",
+                  "pages": [{"text": "Pip looked left. Pip looked right. There was no kite anywhere.", "picture": {"asset": "img-pic-2-1", "source": "generated"}}, {"text": "Bunny hopped over. “I saw it fly toward the pond!”", "picture": {"asset": "img-pic-2-2", "source": "generated"}}, {"text": "At the pond, Turtle looked up. “Not here, Pip. Try the old oak.”", "picture": {"asset": "img-pic-2-3", "source": "generated"}}, {"text": "High in the oak sat Owl. “Hoo! I can see your kite,” said Owl.", "picture": {"asset": "img-pic-2-4", "source": "generated"}}]
+                },
+                {
+                  "title": "A Little Help",
+                  "pages": [{"text": "The kite was stuck in the tallest branch. Pip could not reach it.", "picture": {"asset": "img-pic-3-1", "source": "generated"}}, {"text": "Turtle stood still. Bunny climbed up. Pip climbed up too.", "picture": {"asset": "img-pic-3-2", "source": "generated"}}, {"text": "Pip stretched and stretched. “Got it!”", "picture": {"asset": "img-pic-3-3", "source": "generated"}}, {"text": "Down they came, safe and sound, with the red kite.", "picture": {"asset": "img-pic-3-4", "source": "generated"}}]
+                },
+                {
+                  "title": "Up, Up, Together",
+                  "pages": [{"text": "“Let’s fly it together!” said Pip. Everyone held the string.", "picture": {"asset": "img-pic-4-1", "source": "generated"}}, {"text": "The wind blew soft and kind. The kite danced and danced.", "picture": {"asset": "img-pic-4-2", "source": "generated"}}, {"text": "Owl flew beside the kite as the sun turned gold.", "picture": {"asset": "img-pic-4-3", "source": "generated"}}, {"text": "Pip smiled. Good friends make every day bright. The end.", "picture": {"asset": "img-pic-4-4", "source": "generated"}}]
+                }
+              ],
+              "letsTalkAndPlay": {
+                "tips": [
+                  {"text": "Read slowly, and let your child say “whoosh” each time the wind blows."},
+                  {"text": "Stop on each picture and ask, “What can you see?” before you read the words."},
+                  {"text": "Read it again tomorrow. Children love to hear a favourite story twice."}
+                ],
+                "worksheet": {
+                  "title": "Make a kite",
+                  "items": [{"kind": "draw", "label": "Colour the kite with your favourite colours."}, {"kind": "draw", "label": "Draw three bows on the tail."}, {"kind": "write", "label": "How many friends helped Pip? Write the number:"}]
+                },
+                "mcqs": [
+                  {"question": "What did Pip find under the big tree?", "options": ["a red kite", "a blue ball", "a yellow hat"], "answer": 0},
+                  {"question": "Who saw the kite fly toward the pond?", "options": ["Owl", "Bunny", "Turtle"], "answer": 1},
+                  {"question": "Where was the kite stuck?", "options": ["in the pond", "on the hill", "in the tallest branch"], "answer": 2},
+                  {"question": "Who stood at the bottom of the tower?", "options": ["Turtle", "Bunny", "Pip"], "answer": 0},
+                  {"question": "How does the story end?", "options": ["Pip is sad", "Friends fly the kite together", "The kite is lost"], "answer": 1}
+                ],
+                "qna": [
+                  {"question": "How did Pip’s friends help him?", "modelAnswer": "Owl showed where the kite was. Turtle, Bunny and Pip stood one on top of the other, and Pip reached the kite."},
+                  {"question": "How do you think Pip felt when the kite flew away?", "modelAnswer": "Sad and surprised. Later he felt happy, because his friends helped him."},
+                  {"question": "Who helps you when you feel stuck?", "modelAnswer": "Any kind answer is right, for example a parent, a teacher, a brother, a sister or a friend."}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "bookId": "sample-course-hi",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-23T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "course-workbook",
+              "language": {"code": "hi", "script": "Deva", "direction": "ltr"},
+              "pagesOrdered": 24,
+              "tier": "standard",
+              "readerLevel": "adult",
+              "extrasOrdered": {"tips": true, "worksheet": true, "mcqs": true, "qna": true, "checklist": true}
+            },
+            "cover": {
+              "title": "घर को सजाएँ, छोटे-छोटे क़दमों में",
+              "subtitle": "अभ्यासों के साथ एक व्यावहारिक पाठ्यक्रम",
+              "author": "माया फ़र्नांडिस",
+              "image": {"asset": "img-hi-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "बिखरे घर के लिए खाली सप्ताहांत या बड़ी सफ़ाई की ज़रूरत नहीं होती। उसे ऐसी योजना चाहिए जिसे आप आज शुरू कर सकें और छोटे-छोटे हिस्सों में पूरा कर सकें।",
+                "यह पाठ्यक्रम आपको चार छोटे अध्यायों से ले जाता है: योजना बनाना, बिना तनाव के छाँटना, हर चीज़ को उसका घर देना, और व्यवस्था बनाए रखना।",
+                "हर अध्याय के अंत में सुझाव, एक कार्यपत्रक, प्रश्नोत्तरी, छोटे उत्तर वाले प्रश्न और एक स्व-जाँच है, ताकि आप देख सकें कि आपने क्या सीखा।",
+                "आपको बस एक पेन, कुछ डिब्बे और दस मिनट चाहिए।"
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "chapters": [
+                {
+                  "title": "योजना से शुरुआत करें",
+                  "openerImage": {"asset": "img-hi-ch1-opener", "source": "generated"},
+                  "sections": [{"heading": "छोटे क़दम क्यों काम करते हैं", "paragraphs": ["बड़ी सफ़ाई के लिए एक लंबे दिन की ऊर्जा चाहिए, और ज़्यादातर हफ़्तों में ऐसा दिन नहीं होता। दस मिनट का काम सामान्य दिन में आसानी से समा जाता है, इसलिए आप उसे कल फिर कर सकते हैं।", "एक हफ़्ते बाद आपके पास सात छोटी जीतें होती हैं, और कमरा पहले से अलग दिखने लगता है। यही बदलाव आपको आगे बढ़ाता रहता है।"], "figure": {"image": {"asset": "img-hi-1-1", "source": "generated"}, "caption": "हर दिन के लिए एक छोटे काम वाला योजना-पृष्ठ।"}, "callouts": [{"kind": "key-point", "text": "एक छोटी जगह को पूरी तरह निपटाइए, फिर दूसरी शुरू कीजिए।"}]}, {"heading": "एक क्षेत्र चुनें", "paragraphs": ["क्षेत्र यानी साफ़ किनारों वाली एक छोटी जगह: एक दराज़, अलमारी का एक खाना या मेज़ का एक कोना। ऐसा क्षेत्र चुनें जो आपको रोज़ दिखता हो, ताकि हर बार वहाँ से गुज़रते हुए नतीजा आपको अच्छा लगे।", "क्षेत्र का नाम लिख लें। लिखा हुआ क्षेत्र, “कभी समेट लूँगा” जैसी धुँधली योजना की तुलना में कहीं ज़्यादा टिकता है।"], "figure": {"image": {"asset": "img-hi-1-2", "source": "generated"}, "caption": "एक क्षेत्र को पीले रंग से दिखाता हुआ नक़्शा।"}, "callouts": [{"kind": "tip", "text": "शुरू करने से पहले उस जगह की एक झटपट फ़ोटो ले लें। बाद में देखने के काम आएगी।"}]}, {"heading": "अपना सामान जुटाएँ", "paragraphs": ["ज़्यादा कुछ नहीं चाहिए: तीन डिब्बे या थैले, नाम लिखने के लिए मार्कर, अलमारी पोंछने का कपड़ा और एक टाइमर। इन्हें शुरू करने से पहले एक ही जगह रख लें, ताकि बीच में ढूँढ़ने न उठना पड़े।", "सामान को एक टोकरी में साथ रखें। यही आपकी शुरुआती किट बन जाएगी, और आगे हर क्षेत्र में तैयारी के वे मिनट बचेंगे जो अक्सर इंतज़ाम में निकल जाते हैं।"], "figure": null, "callouts": [{"kind": "key-point", "text": "तैयार किट, काम को कल पर टालने का बहाना ख़त्म कर देती है।"}]}],
+                  "summary": ["छोटे से शुरू करें, एक क्षेत्र का नाम तय करें, और अपना सामान एक टोकरी में रखें। दस मिनट की साफ़ योजना, पूरे सप्ताहांत की धुँधली योजना से बेहतर है।"],
+                  "extras": {"tips": [{"text": "हर दिन एक ही समय चुनें, जैसे नाश्ते के बाद, ताकि यह आदत किसी पुरानी आदत से जुड़ जाए।"}, {"text": "ऐसा क्षेत्र चुनें जिसे आप एक हफ़्ते में निपटा सकें।"}, {"text": "अपनी योजना किसी एक व्यक्ति को बताएँ। ज़ुबान पर आने से वह पक्की हो जाती है।"}], "worksheet": {"title": "मेरा पहला क्षेत्र", "instructions": "किसी भी चीज़ को छूने से पहले इसे भरें।", "items": [{"kind": "write", "label": "जिस क्षेत्र से मैं शुरू करूँगा/करूँगी"}, {"kind": "write", "label": "मैंने इसे क्यों चुना"}, {"kind": "write", "label": "जो सामान मुझे अभी ढूँढ़ना है"}, {"kind": "table", "columns": ["दिन", "दस मिनट का काम"], "rows": [["सोम", ""], ["मंगल", ""], ["बुध", ""], ["गुरु", ""], ["शुक्र", ""]]}]}, "mcqs": [{"question": "हर दिन का काम कितनी देर का होना चाहिए?", "options": ["दो घंटे", "लगभग दस मिनट", "पूरा सप्ताहांत", "एक मिनट"], "answer": 1}, {"question": "“क्षेत्र” क्या है?", "options": ["पूरा घर", "साफ़ किनारों वाली एक छोटी जगह", "डिब्बे का एक प्रकार", "साप्ताहिक लक्ष्य"], "answer": 1}, {"question": "शुरू करने से पहले फ़ोटो क्यों लें?", "options": ["इंटरनेट पर डालने के लिए", "बाद में नतीजे से तुलना करने के लिए", "यह ज़रूरी नियम है", "सामान गिनने के लिए"], "answer": 1}, {"question": "सामान कहाँ रखना चाहिए?", "options": ["अलग-अलग कमरों में", "एक टोकरी में साथ-साथ", "गाड़ी में", "कहीं भी"], "answer": 1}, {"question": "दूसरा क्षेत्र शुरू करने से पहले क्या पूरा करना चाहिए?", "options": ["पहला छोटा क्षेत्र", "हर कमरा", "गैराज", "कुछ नहीं"], "answer": 0}], "qna": [{"question": "छोटे क़दम बड़ी सफ़ाई से बेहतर क्यों काम करते हैं?", "modelAnswer": "छोटा काम सामान्य दिन में समा जाता है और रोज़ दोहराया जा सकता है, इसलिए प्रगति जुड़ती जाती है। बड़ी सफ़ाई के लिए एक लंबे दिन की ऊर्जा चाहिए, जो कम ही मिलती है।"}, {"question": "पहला क्षेत्र कैसा होना चाहिए?", "modelAnswer": "साफ़ किनारों वाली एक छोटी जगह जो आपको रोज़ दिखती हो, जैसे एक दराज़ या अलमारी का एक खाना, और जिसे आप एक हफ़्ते में निपटा सकें।"}, {"question": "शुरुआती किट में क्या-क्या होता है?", "modelAnswer": "तीन डिब्बे या थैले, एक मार्कर, एक कपड़ा और एक टाइमर, सब एक टोकरी में साथ रखे हुए।"}], "checklist": ["मैं अपने पहले क्षेत्र का नाम बता सकता/सकती हूँ।", "मैं समझा सकता/सकती हूँ कि दस मिनट काफ़ी क्यों हैं।", "मैंने अपनी शुरुआती किट जुटा ली है।", "मुझे पता है कि इस हफ़्ते हर दिन मैं क्या करूँगा/करूँगी।"]}
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "1.0",
+      "bookId": "sample-picture-ur",
+      "versions": [
+        {
+          "number": 1,
+          "createdAt": "2026-12-23T10:00:00+05:30",
+          "origin": "order",
+          "madeFrom": null,
+          "content": {
+            "profile": {
+              "type": "picture-book",
+              "language": {"code": "ur", "script": "Arab", "direction": "rtl"},
+              "pagesOrdered": 24,
+              "tier": "basic",
+              "readerLevel": "child",
+              "extrasOrdered": {"tips": false, "worksheet": false, "mcqs": false, "qna": false, "checklist": false}
+            },
+            "cover": {
+              "title": "پِپ اور بڑی سرخ پتنگ",
+              "subtitle": "دوستوں کی مدد کی ایک کہانی",
+              "author": "میرا آنند",
+              "image": {"asset": "img-ur-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "چھوٹے لومڑ پِپ کو ایک بڑی سرخ پتنگ ملی، اور پھر ہوا اسے اڑا لے گئی۔",
+                "وہ کہاں گئی؟ خرگوش، کچھوا اور الّو ہر ایک کچھ نہ کچھ جانتا ہے، اور سب مل کر کافی جانتے ہیں۔",
+                "مدد مانگنے، شکریہ کہنے اور اچھا دن بانٹنے کی ایک نرم سی کہانی۔ ہر صفحے پر ایک تصویر اور چند الفاظ، بلند آواز سے پڑھنے (read aloud) کے لیے۔",
+                "آخر میں چند مشورے، سوال اور ایک چھوٹا سا کھیل، مل کر لطف اٹھانے کے لیے۔"
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "parts": [
+                {
+                  "title": "ہوا والی صبح",
+                  "pages": [{"text": "پِپ لومڑ جاگ اٹھا۔ دھوپ تیز تھی اور ہوا کھیل رہی تھی۔", "picture": {"asset": "img-ur-1-1", "source": "generated"}}, {"text": "بڑے درخت کے نیچے پِپ کو ایک سرخ پتنگ ملی۔ “واہ، کتنی پیاری!”", "picture": {"asset": "img-ur-1-2", "source": "generated"}}, {"text": "پِپ پتنگ لے کر پہاڑی پر دوڑا۔ ہوا زور سے کھینچنے لگی۔", "picture": {"asset": "img-ur-1-3", "source": "generated"}}, {"text": "سنسن! ڈور ہاتھ سے پھسل گئی۔ پتنگ اوپر، اوپر، اوپر اڑ گئی!", "picture": {"asset": "img-ur-1-4", "source": "generated"}}]
+                }
+              ],
+              "letsTalkAndPlay": null
+            }
+          }
+        },
+        {
+          "number": 2,
+          "createdAt": "2026-12-24T09:30:00+05:30",
+          "origin": "edit",
+          "madeFrom": 1,
+          "content": {
+            "profile": {
+              "type": "picture-book",
+              "language": {"code": "ur", "script": "Arab", "direction": "rtl"},
+              "pagesOrdered": 24,
+              "tier": "basic",
+              "readerLevel": "child",
+              "extrasOrdered": {"tips": false, "worksheet": false, "mcqs": false, "qna": false, "checklist": false}
+            },
+            "cover": {
+              "title": "پِپ اور بڑی سرخ پتنگ",
+              "subtitle": "دوستوں کی مدد کی ایک کہانی",
+              "author": "میرا آنند",
+              "image": {"asset": "img-ur-cover", "source": "generated"}
+            },
+            "backCover": {
+              "description": [
+                "چھوٹے لومڑ پِپ کو ایک بڑی سرخ پتنگ ملی، اور پھر ہوا اسے اڑا لے گئی۔",
+                "وہ کہاں گئی؟ خرگوش، کچھوا اور الّو ہر ایک کچھ نہ کچھ جانتا ہے، اور سب مل کر کافی جانتے ہیں۔",
+                "مدد مانگنے، شکریہ کہنے اور اچھا دن بانٹنے کی ایک نرم سی کہانی۔ ہر صفحے پر ایک تصویر اور چند الفاظ، بلند آواز سے پڑھنے (read aloud) کے لیے۔",
+                "آخر میں چند مشورے، سوال اور ایک چھوٹا سا کھیل، مل کر لطف اٹھانے کے لیے۔"
+              ]
+            },
+            "copyrightPage": {"year": 2026},
+            "disclaimerPage": null,
+            "body": {
+              "parts": [
+                {
+                  "title": "ہوا والی صبح",
+                  "pages": [{"text": "پِپ لومڑ جاگ اٹھا۔ دھوپ تیز تھی اور ہوا کھیل رہی تھی۔", "picture": {"asset": "img-ur-1-1", "source": "generated"}}, {"text": "بڑے درخت کے نیچے پِپ کو ایک سرخ پتنگ ملی۔ “واہ، کتنی پیاری!”", "picture": {"asset": "img-ur-upload-1", "source": "kept-upload"}}, {"text": "پِپ پتنگ لے کر پہاڑی پر دوڑا۔ ہوا زور سے کھینچنے لگی۔", "picture": {"asset": "img-ur-1-3", "source": "generated"}}, {"text": "سنسن! ڈور ہاتھ سے پھسل گئی۔ پتنگ اوپر، اوپر، اوپر اڑ گئی!", "picture": {"asset": "img-ur-1-4", "source": "generated"}}]
+                }
+              ],
+              "letsTalkAndPlay": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
