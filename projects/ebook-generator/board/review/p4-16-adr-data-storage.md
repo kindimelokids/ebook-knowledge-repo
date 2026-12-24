@@ -63,7 +63,21 @@ The module map's `db` and `blob-store` ports have no deciding card and no eviden
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 5 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned dbce71e
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0006:113 (A2), :218 (E4) | A2's rejection reason is contradicted by E4's page: Smart CDN keys each signed token separately, offers cacheNonce, and a delete invalidates every token; with a new 60 s URL per open, Supabase Storage fails at once for any URL first fetched after the delete. E4 quotes only the supporting half |
+  | 2 | Medium | 0006:101-103 (OQ1) | OQ1 omits the ₹23 vs ₹20 comparison, what "no" means (Neon, Singapore), and that bom1 Blob needs Vercel Pro |
+  | 3 | Medium | 0006:136, :141-146 | Blob costs ignore Pro's included transfer and $20 usage credit |
+  | 4 | Medium | 0006:79-81, :54 | the replay and sweep need to list a prefix; blob-store has no list operation |
+  | 5 | Medium | 0006:72-85 | a deletion confirmed but still waiting for work has no erasure record; a restore from before it drops the closure |
+  | 6 | Medium | 0006:69, :162 | Postgres error lines (e.g. unique-violation DETAIL) can hold an email for 7 days; LQ2 does not ask about logs |
+  | 7 | Low | 0006:72, :217 | E3's quote is from the PITR section, not daily backups |
+  | 8 | Low | 0006:138-139 | rupee figures truncated, not rounded |
+  16 evidence rows re-read; cost arithmetic recomputes; no download path serves a deleted file; 6-day restore walk holds for finished erasures; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
