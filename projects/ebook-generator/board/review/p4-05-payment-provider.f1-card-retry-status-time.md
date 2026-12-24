@@ -3,7 +3,7 @@ id: p4-05-payment-provider.f1-card-retry-status-time
 title: Fix surviving finding — card-retry-status-time
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:27:11+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -103,3 +103,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: the regression check
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: AC3's regression check replaced by the F6-row check in the Fixes table; the ADR is unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
