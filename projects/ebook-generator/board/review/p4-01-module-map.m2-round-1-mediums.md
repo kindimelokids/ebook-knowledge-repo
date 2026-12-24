@@ -67,7 +67,23 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 7 Medium, 3 Low), reviewer-architecture, 2026-12-24, pinned 294d6b9
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | module-map.md:130; 0006 Decision 2 | step 6's fixed-key put is refused on retry (no overwrite); "already exists" not treated as done |
+  | 2 | Medium | module-map.md:32, :136-138 | replayErasures needs to list a prefix; blob-store has no list |
+  | 3 | Medium | module-map.md:136-138, :161, :131-132 | a restored closure_requests row is not handled by the replay (second final message, or contact left) |
+  | 4 | Medium | module-map.md:121, :125-126, :56 | cancel's two writes not atomic; step 1 check-then-set races cancel |
+  | 5 | Medium | module-map.md:125, :163, :50 | a library.remake during the wait, or an in-flight preview image write, can land after library.eraseUser |
+  | 6 | Medium | module-map.md:262-266 | addVersion's added page and re-render bypass the validator; the stored check record is stale |
+  | 7 | Medium | module-map.md:52, :125, :46 | orders.running vs an accepted order awaiting per-book payment unstated |
+  | 8 | Low | module-map.md:127-128, :46 | finalNoticeFacts read at step 5, not as of confirmation |
+  | 9 | Low | module-map.md:262-263, :50 | book-row lock held across a multi-format render; addVersion's return not shown |
+  | 10 | Low | module-map.md:120-122, :133 | step 1 async leaves an ordering gap; step 8 send-then-erase not idempotent |
+  AC1-AC5 met; round-1 findings 2-6 of m1 closed; own script: 28 modules, 122 edges, none up or sideways, no cycle, 50/50 deletion fates, 14 eraseUser called; 298 lines; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -78,3 +94,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: AC1 finding 7 (done/p4-01-module-map.md's Fixes table lacks Reproduced?/Verified by) recorded as not reproducible after the fact; the table is history and is not edited.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. map 298 lines; check script: 28 modules, 122 edges, none up or sideways, no cycle, 50 owned items with deletion fates, 14 eraseUser
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-01-module-map.m3-deletion-hardening`.

@@ -34,6 +34,7 @@ created: 2026-12-24
 - [ ] AC1 — Findings 3-9 of `p4-18-adr-messages`'s round 1 are closed in adr/0008-email-and-sms.md, each checked against its cited page.
 - [ ] AC2 — A sign-in message's priority over other mail is decided (finding 4) and is consistent with ADR 0007.
 - [ ] AC3 — ≤300 lines; adr/INDEX.md exact.
+- [ ] AC4 — From ADR 0007's round 1: `messaging` prices a text before sending (`priceOf(contact, kind)`) for 0007's daily SMS budgets L4 and L5; the ADR says where prices come from and how they stay current.
 
 ## Files to load
 
