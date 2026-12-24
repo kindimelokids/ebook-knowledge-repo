@@ -31,9 +31,9 @@ created: 2026-12-23
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each of findings 2-5 of `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it.
-- [ ] AC2 — Tokens clean; INDEX line counts exact; the action check still finds 184/184.
-- [ ] AC3 — Round 2 Medium of `p3-06-direction-2-money-admin-screens.m1-round-1-mediums` (quoted on its done card): B17 #s-empty and the sheet have Chess for beginners refunded before any attempt and never made, while A11 #s-success shows it downloadable; make the two agree with the spec's path for an order refunded before any attempt starts.
+- [x] AC1 — Each of findings 2-5 of `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`'s round-1 verdict is closed on the screen it names, checked by rendering it.
+- [x] AC2 — Tokens clean; INDEX line counts exact; the action check still finds 184/184.
+- [x] AC3 — Round 2 Medium of `p3-06-direction-2-money-admin-screens.m1-round-1-mediums` (quoted on its done card): B17 #s-empty and the sheet have Chess for beginners refunded before any attempt and never made, while A11 #s-success shows it downloadable; make the two agree with the spec's path for an order refunded before any attempt starts.
 
 ## Files to load
 
@@ -47,7 +47,7 @@ created: 2026-12-23
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -62,3 +62,4 @@ created: 2026-12-23
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens.m1-round-1-mediums`'s round-1 FAIL (its Lows).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. check2 184/184; check_sample 75/75; check_rw, check_savepacks, check_recov pass; INDEX exact. Chess for beginners is now an order refunded with no book (f03 AC14, AC16).

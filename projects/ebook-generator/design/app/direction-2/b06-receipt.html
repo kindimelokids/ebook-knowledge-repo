@@ -47,9 +47,6 @@ body{margin:0;background:var(--c-stage);color:var(--c-ink);font-family:var(--fon
 a{color:var(--c-teal);font-weight:var(--fw-bold)}
 h1,h2,h3,h4{font-family:var(--font-display);line-height:var(--lh-tight);margin:0}
 p{margin:0}
-[lang=ur]{font-family:var(--font-urdu);line-height:var(--lh-urdu)}
-[lang=hi]{font-family:var(--font-hindi);line-height:var(--lh-hindi)}
-[lang=ur] h1,[lang=ur] h2,[lang=ur] h3,[lang=ur] .btn,[lang=ur] .tab,[lang=hi] h1,[lang=hi] h2,[lang=hi] h3{font-family:inherit}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 /* ---- document furniture (not part of the app) ---- */
 .doc{max-width:var(--w-frame);margin:0 auto;padding:var(--s-6) var(--s-4) var(--s-4)}
@@ -105,14 +102,10 @@ p{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center}
 .row.sb{justify-content:space-between}
 .card{background:var(--c-card);border-radius:var(--r-lg);box-shadow:var(--e-1);padding:var(--s-5);border:var(--bw-1) solid var(--c-line)}
-.card.soft{background:var(--c-sand);box-shadow:var(--e-0)}
-.card h3{font-size:var(--fs-lg);margin-block-end:var(--s-2)}
 .title{font-size:var(--fs-xl)}
 .small{font-size:var(--fs-sm)}.soft{color:var(--c-ink-soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:var(--size-tap);padding:var(--s-2) var(--s-5);border-radius:var(--r-pill);border:var(--bw-2) solid var(--c-orange);background:var(--c-orange);color:var(--c-on-color);font:inherit;font-weight:var(--fw-bold);text-decoration:none;cursor:pointer}
 .btn.ghost{background:var(--c-card);color:var(--c-ink);border-color:var(--c-line)}
-.btn.soft{background:var(--c-teal-soft);color:var(--c-teal-ink);border-color:var(--c-teal-soft)}
-.btn.sm{min-height:var(--size-icon-lg);padding:var(--s-1) var(--s-4);font-size:var(--fs-sm)}
 .skel{height:var(--s-4);border-radius:var(--r-sm);background:var(--c-sand);width:calc(var(--p, 100) * 1%);animation:pulse var(--t-pulse) ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.45}}
 .spin{width:var(--size-icon);height:var(--size-icon);border-radius:var(--r-pill);border:var(--bw-3) solid var(--c-sand);border-block-start-color:var(--c-orange);animation:spin var(--t-spin) linear infinite;flex:none}
