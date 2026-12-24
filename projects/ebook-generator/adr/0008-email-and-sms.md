@@ -56,8 +56,7 @@ the most questionable are marked "(author's choice)". `E<n>` is a row of [Eviden
    phone sign-in. DLT takes days (E2, E11), so the owner starts it when phone sign-in is planned, not built.
 6. **Failure.** A send refused, timed out or reported failed is retried from `messaging.send` (module map), a sign-in
    kind from `messaging.signin` (Decision 4); no second provider for either channel (author's choice; Revisit when).
-7. **Pools, shares, parts, outcomes and the balances**: `messaging`'s side of ADR 0007's §Limits, whose pools (L4, L6,
-   L7), shares, parts, sizes, and queued notices' order and 3-day life are not restated here.
+7. **Pools, shares, parts, outcomes and the balances**: `messaging`'s side of ADR 0007's §Limits, not restated here.
    - **Deciding.** A text names its pool (`new`, `unpaid` or `paid`): `accounts` a code's; `notifications` every other
      text's from `accounts.poolOf(userId)`, renewal notices included; `account-closure` the AC28 final text's, read
      with the contact in its step 4, before any `eraseUser` (account-deletion.md) (author's choice). Share by kind
@@ -84,7 +83,8 @@ the most questionable are marked "(author's choice)". `E<n>` is a row of [Eviden
      up to about 10 days, not F2's 4: a late `Sent` up to 2 days after D, D′ 4 days on, then F2's 4 days to a result.
      A `Dropped` takes effect for F4 no earlier than D and its notice's 3 days, even one that comes at once (a
      suppressed address, a DLT scrub), so F4 never pauses a plan before D nor re-sends back to back; a re-send goes to
-     the user's other contact if they have one (author's choice). Sign-in reads `send`'s result and waits on nothing.
+     the user's other contact if any (author's choice). A text-only re-send (email suppressed) departs from f09 AC14's
+     "by email and in the app": whether its `Sent` may gate a debit is OQ7; until then, no. Sign-in reads `send`'s result.
    - **Price** (internal; `priceOf` is not in `index.ts`): credits per text for the country (E13) × the kind's credits ×
      rupees per credit of the last pack (E12) × 1.18 GST (E12). As ADR 0007 counts them, a code stays within one
      credit (70 Unicode characters, values filled in), a notice is priced at its longest wording, 3 credits (201; E15):
@@ -93,12 +93,14 @@ the most questionable are marked "(author's choice)". `E<n>` is a row of [Eviden
      dearest row's (author's choice). Config rows give source and date, updated when E12, E13 or an invoice differs.
    - **The balances.** MSG91 keeps a balance per SMS type (E30); `messaging` estimates each in credits: the owner's
      entry at each top-up less the credits of `messaging_pools` rows on it since. Rows for +91 draw on India's DLT-route
-     balance, others on the international one, or India's if MQ6 says one serves both. The owner is emailed when a
-     balance, at the last pack's price with GST, falls below three days of the caps of the parts its texts reach
-     (author's choice). By ADR 0007's OQ3 answer, India (its texts all cheap) and abroad or shared (every part): (a)
-     ₹3,330, ₹6,000; (b) ₹832.5, ₹1,500; (b2) ₹832.5, ₹2,490; (c) ₹2,100, ₹3,000 (L4) plus 3 × the dearest day of the
-     last 7 of each uncapped pool; (d) the same rule. The owner tops up by hand. No SMS balance API is documented,
-     unlike WhatsApp's and RCS's (E30): reading it is `UNVERIFIED` (MQ6); the estimate stands in.
+     balance, others on the international one, or India's if MQ6 says one serves both (author's choice). The owner is
+     emailed when a balance, at the last pack's price with GST, falls below 3 × the daily caps of the parts its texts
+     reach (author's choice). By ADR 0007's OQ3 answer, India (its texts all cheap: the five cheap parts) and abroad
+     or shared (every part): (a) ₹3,330 (3 × ₹1,110), ₹6,000 (3 × ₹2,000); (b) ₹832.5, ₹1,500, a quarter; (b2)
+     ₹832.5, ₹2,490 (3 × ₹830); (c) ₹2,100 (3 × ₹700, L4's cheap part), ₹3,000 (3 × ₹1,000, L4), each plus 3 × the
+     dearest day of the last 7 of each uncapped pool (L6, L7); (d) 3 × the sum of the daily caps the owner sets on
+     the cheap parts (India) or on every part (abroad or shared). The owner tops up by hand. No SMS balance API is
+     documented, unlike WhatsApp's and RCS's (E30): reading it is `UNVERIFIED` (MQ6); the estimate stands in.
 
 ## Findings for the owner
 
@@ -113,9 +115,7 @@ Gaps between what the spec asks and what the rules or prices allow. Each needs t
 
 ## Open questions
 
-Each can be sent as it stands.
-
-**The owner.**
+Each can be sent as it stands. **The owner.**
 - OQ1 — "Which domain will the app use, and where is its DNS managed? Email needs DKIM, SPF and DMARC records on it,
   and every link in a text in India must have its domain and path registered on the DLT platform (E5, E20, E22)."
 - OQ2 — F1, asked as ADR 0007's OQ1, word for word (its E14 and A1 are ADR 0007's rows; one answer serves both):
@@ -136,7 +136,8 @@ Each can be sent as it stands.
   phone receive book ready, delayed, refunded, and the final message after deleting the account (f01 AC17, AC28)?"
 - OQ7 — F4: "(a), (b), (c) or (d)? And when a notice arrives late, may the debit move to 4 days after its
   replacement notice is sent (D′), or later? It cannot be sooner: a notice may take 3 days to arrive, and you must
-  warn 24 hours ahead." The gap is f09's too; the answer goes there as well.
+  warn 24 hours ahead. And if your email address bounces or is blocked, may a re-send by text alone stand for the
+  notice 'by email and in the app' that f09 AC14 asks for?" The gap is f09's too; the answer goes there as well.
 
 **MSG91.**
 - MQ1 — "Can an individual with no registered business open a prepaid account for DLT texts in India and abroad?"
@@ -285,9 +286,8 @@ below was measured**: each is a published term, `UNVERIFIED` until the test card
 ## Revisit when
 
 - MSG91 answers MQ1 no: reopen A3 and A4.
-- ADR 0007's three conditions hold (OQ2, its OQ1, is no; Google confirms in writing that its sending needs no DLT
-  registration of ours; OQ6 is answered): it reopens Firebase for codes to India; a new ADR supersedes Decision 3's
-  India bullet and Decision 4 for India, with OQ6's answer for the other texts.
+- ADR 0007's three conditions hold (OQ2 no; Google confirms in writing that its sending needs no DLT registration of
+  ours; OQ6 answered): a new ADR supersedes Decision 3's India bullet and Decision 4 for India, with OQ6's answer.
 - MQ2 shows a credit above ₹0.25 abroad, or texts pass ₹1 per delivered book in a month (invoice): reopen A4, F2. MQ2
   or MQ6 answered, E13 changed, or an invoice 10% off for a country: update the table or balance reading (no new ADR).
 - AWS refuses SES production access, or has not granted it 7 days before launch: take A1.
