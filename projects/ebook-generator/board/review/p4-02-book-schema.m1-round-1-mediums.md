@@ -4,7 +4,7 @@ title: "Book schema: the round-1 Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: [p4-02-book-schema]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:53:47+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema.m1-round-1-mediums — Book schema: the round-1 Mediums and Lows
@@ -72,3 +74,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 done. Schema 1.1: Text refuses every line break (not/pattern); ExtrasMatchOrder and DisclaimerMatchesOrder (round-2 Medium) and MCQ-answer and one-wording-per-kind rules in the schema; course chapter intro (owner Q3); caption editable, text-only editing, back cover 1-4 recorded as owner decisions D-Q1..D-Q3, D-C12; versioning promise corrected; preview deferred (C17); C10 alternatives; cross-version rules pointed to library.addVersion. Validation run re-run with jsonschema 4.26.0: 6 samples valid, 19 broken books fail, 4 legal books pass. book-schema.json 1385 lines (schema 1-917), book-schema.md 299 lines; architecture/INDEX.md rows updated. Pre-flight against reviewer-architecture Schema card: 0 open.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: follow-on for the module map (next p4-01 m-card): rule 6 gains 'a user's own edit keeps the same set of parts as its madeFrom version' (owner D-Q2).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. schema 1.1; venv jsonschema 4.26.0 run: 6 samples valid, 19 broken fail, 4 legal pass; output pasted and re-run identical; json 1385 lines, md 299
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
