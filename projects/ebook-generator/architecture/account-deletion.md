@@ -47,7 +47,7 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 ## The steps
 
 **Confirmation.** `close(userId)` runs one `db.tx`, which every module called inside it joins (map: `db.tx`):
-it reads `billing.finalNoticeFacts(userId)` (an announced renewal debit, a pending plan payment, the bank's refund
+it reads `billing.finalNoticeFacts(userId)` (an announced renewal debit, a pending plan or per-book payment, the bank's refund
 time) **as of the confirmation**, which is when f01 AC22 and AC22a judge them; inserts the `closure_requests` row
 as `waiting` with those facts; and sets `accounts.setClosing(userId, true)`. From the commit on **the account is
 read-only** (owner Q4, `ANSWERS-F01-F06.md`: "sign in, watch running work, download, cancel the deletion"; feature-01
@@ -61,7 +61,7 @@ through `accounts.isClosing`, with the reason and a pointer to cancelling, unles
 | `billing` | a pack, the plan, a per-book payment, `setBillingCountry` | none of its writes is on the list |
 | `edits` | `saveEdit` (a text edit), `swapImage` (a paid swap), `rewrite`, `check` | watching a running rewrite or check |
 | `fixes` | `request` (a fix) | watching a running fix |
-| `library` | `deleteBook` (the erasure deletes it anyway) | `download` of any version, a `library.remake` of a missing file included (f08 AC22); it counts in step 3 |
+| `library` | `deleteBook` (the erasure deletes it anyway) | `download` of any version until step 6, a `library.remake` of a missing file included (f08 AC22); a remake does not hold erasure back (step 3) |
 | `account-closure` | a second `close` | `cancel` (AC27) |
 
 Not the user's writes, so not refused: running work ending by its own rules (AC24, AC26), and its notices; `notifications.markRead`, the
@@ -71,19 +71,25 @@ lost enqueue only delays.
 
 Each later step is its own `jobs.step`, in this order, and first stops if the row is no longer its expected state:
 
-1. `billing.closeAccount(userId)`: the plan and every mandate cancelled (AC21); a payment confirmed later is refunded.
+1. `billing.closeAccount(userId)`: the plan and every mandate cancelled (AC21); any payment of the user confirmed
+   later, a per-book payment pending at confirmation included, is refunded in full at once (AC22a; for a per-book
+   payment, author's choice: the read-only account (Q4) can no longer accept it as an order, as AC24 reasons for a preview).
 2. `orders.stopPreviews(userId)` (AC24): nothing is charged or returned for a preview.
-3. Wait until `running(userId)` is false in `orders`, `edits`, `fixes` and `library` (AC24). It counts: an
-   accepted order, fix, rewrite or check not yet ended; a preview being stopped, until its `JobEnded`; an order
-   whose per-book payment is pending, until it confirms or fails (author's choice: a confirmed one is accepted and
-   ends by F3's rules, as AC24 does for running orders; a failed one charges nothing); and a `library.remake`
-   queued or running.
+3. Wait until `running(userId)` is false in `orders`, `edits` and `fixes`: an accepted order, fix, rewrite or check
+   not yet ended (AC24; each bounded by N4: 24 hours, or 30 minutes for a rewrite or check), and a preview being
+   stopped, until its `JobEnded`, at most one attempt step (author's choice). Nothing else holds erasure back: not a
+   remake, not a pending payment (step 1). With none of these at confirmation, erasure follows at once (AC23).
 4. Read the contact and language (`accounts.profile`) and the book ids (`library.books`); then one `db.tx` on its
    own row moves it from `waiting` to `erasing` (compare-and-set) and stores them. After this, `cancel` is refused.
 5. `blob-store.put("closure", "erasures/<closureId>.json", ids, {expiresInDays: 8})`: user and book ids only. The
    key is fixed and never overwritten, so a retry gets `exists`, which counts as done (the bytes are the same).
 6. `eraseUser` on `fixes`, `edits`, `orders`, `generation`, `library`, `validator`, `images`, `metering`, `ledger`,
-   `billing`, `catalog`, `notifications`, `admin`, `accounts`.
+   `billing`, `catalog`, `notifications`, `admin`, `accounts`. `library.eraseUser` first deletes the book rows in one
+   `db.tx`, so a queued remake finds no book and ends and a new download fails (f08 AC24); it then waits until no
+   remake step of those books is in flight (each checks the book before it renders and before it stores, so at
+   most one render), and only then erases files. So a remake's render and its `metering` record land before
+   `metering.eraseUser`, which runs later in this step. A remake still running here is dropped and its download
+   lost (author's choice: the account is being erased).
 7. `messaging.send(contact, lang, "accountDeleted", facts, {key: "final:<closureId>"})` (AC28, with AC22 and
    AC22a's text from the stored facts). `jobs` keeps at most one entry per key, so a retry after a crash does not
    send it twice.
@@ -99,7 +105,7 @@ changes nothing. The plan stays cancelled (AC27).
 |---|---|
 | A step crashes and is retried | Every step is idempotent: `eraseUser` deletes what is there; step 5's `exists` counts as done; step 7's key stops a second send; step 8 deletes a row or finds none |
 | A refund notice from the last failing work (AC26) is lost | The work hands it to `messaging` with its contact before it counts as ended, so it is queued before step 4 |
-| A write lands after `eraseUser` (a preview's image, a file remake) | Step 3 waits for both. `JobEnded` follows only after the attempt's last call has returned. Backstop: a module that writes a blob then inserts its row checks in that `db.tx` that the book still exists, and removes the blob if not |
+| A write lands after `eraseUser` (a preview's image, a file remake) | Step 3 waits for a stopped preview; `JobEnded` follows only after the attempt's last call has returned. `library.eraseUser` drops remakes and waits out the one render in flight (step 6). Backstop: a module that writes a blob then inserts its row checks in that `db.tx` that the book still exists, and removes the blob if not |
 | A user acts during confirmation | The flag is set in the same commit as the row, so there is no gap between "confirmed" and "refused" |
 | The final message names facts that changed later | They were stored at confirmation (above); `billing.eraseUser` does not touch them |
 

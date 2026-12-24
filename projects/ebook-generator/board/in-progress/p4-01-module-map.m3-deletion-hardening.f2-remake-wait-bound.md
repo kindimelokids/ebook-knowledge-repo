@@ -49,14 +49,35 @@ Observed 2026-12-24 at 1c58855: erasure waits for every remake (about minute 35,
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing erasure happening when the last order, fix, rewrite or check ends (AC24), with remakes neither extending it without bound nor blocking AC23's 'at once', and no remake write landing after erasure.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+## Regression check
+
+Save as `check_remake.py`; run `python3 -I check_remake.py projects/ebook-generator/architecture/account-deletion.md`.
+On the ed757f7 copy it exits 1 (9 failures: step 3 counts remakes and waits on `library`, no AC23 at-once case, a pending
+payment holds erasure, step 6 does not stop remakes); on the fixed file it exits 0.
+
+```python
+import re,sys
+d=open(sys.argv[1]).read(); f=[]
+st3=re.search(r'\n3\. Wait until.*?\n4\. ',d,re.S).group(0)
+if re.search(r'remake',st3) and not re.search(r'not a\s+remake',st3): f.append('step 3 counts remakes')
+if '`library`' in st3: f.append('step 3 waits on library')
+if 'at once (AC23)' not in st3: f.append('no AC23 at-once case')
+if re.search(r'pending, until it confirms',d): f.append('pending payment holds erasure')
+st6=re.search(r'\n6\. `eraseUser`.*?\n7\. ',d,re.S).group(0)
+for w in ['remake','in flight','before\n   `metering.eraseUser`',"author's choice"]:
+    if w.replace('\n   ',' ') not in st6.replace('\n   ',' '): f.append('step 6 lacks: '+w.split()[0])
+if 'counts in step 3' in d: f.append('a remake still counts in step 3')
+print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
+```
 
 ## Files to load
 
@@ -76,7 +97,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s module-map checklist (one kind: a module map; no ADR, schema, cost model or prototype) on 2026-12-24, 1 item fixed.
 
 ## Review
 
@@ -88,3 +109,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-01-module-map.m3-deletion-hardening round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. AC1 walk after: a rewrite ending at minute 5 starts erasure at minute 5 whatever downloads start remakes (step 3 counts only orders, fixes, rewrites, checks and a stopped preview); `library.eraseUser` deletes the book rows first, waits out at most one in-flight render, then erases files, so no remake write or metering record lands after; a confirmation with only a remake erases at once (AC23). Remake drop and preview wait marked author's choices. AC2 sweep: a pending per-book payment also held erasure with no bound; it no longer counts, and one confirmed later is refunded at once (author's, like AC22a); orders, fixes, rewrites, checks bounded by N4; messaging and event queues carry ids or a contact only and write nothing of ours after erasure but a job key and the kept refund record; swap-at-confirmation and admin-during-step-6 left for m4. AC3 inline under Regression check (exit 1 on ed757f7, 0 now). check_map2.py: 124 edges, none up or sideways, no cycle, 49/49 fates. account-deletion.md 122, module-map.md 262, INDEX exact.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Step 3 counts only orders, fixes, rewrites, checks (+ a preview being stopped); remakes dropped at erasure, library.eraseUser deletes book rows first; pending per-book payment no longer holds erasure (refunded later, author's choice); check_remake inline (9 failures at ed757f7, passes now); check_map2: 28 modules, 124 edges, clean.
