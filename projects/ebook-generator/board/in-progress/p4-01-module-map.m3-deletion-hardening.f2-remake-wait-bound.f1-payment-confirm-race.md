@@ -62,16 +62,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Regression check
 
-Save as `check_race.py`; run `python3 -I check_race.py projects/ebook-generator/architecture/account-deletion.md projects/ebook-generator/architecture/module-map.md`.
-It reads the map's `billing`, `orders`, `ledger` and `account-closure` rows. Exits 1 on 7d4af63 (7 failures: no `claim`/`unclaimed`,
-the `orders` handler does not re-check under the lock, closure and step 3 do not wait for unclaimed payments, the `ledger` sign-up
-handler has the same gap, no handoff or same-transaction rule in the doc) and on 3a76dfd (12); exits 0 now. It keeps the
-parent's checks (remakes, step 1, confirmation-time decision).
+Save as `check_redeliver.py`; run `python3 -I check_redeliver.py projects/ebook-generator/architecture/account-deletion.md projects/ebook-generator/architecture/module-map.md`.
+It reads the map's `billing`, `orders`, `ledger`, `notifications` and `account-closure` rows and keeps every earlier check.
+Exits 1 on 805558b (8 failures: no guarded move out of `unclaimed`, the `orders` handler not idempotent and refunding unguarded,
+`ledger`'s grant not once per user, notices sent twice, the before-or-after claim kept, no idempotent handoff, no table row for
+redelivery) and on 7d4af63 (13); exits 0 now.
 
 ```python
-# usage: python3 -I check_race.py account-deletion.md module-map.md
+# usage: python3 -I check_redeliver.py account-deletion.md module-map.md
 import re,sys
-d=open(sys.argv[1]).read(); m=open(sys.argv[2]).read(); f=[]
+d=open(sys.argv[1]).read(); dn=d.replace('\n',' '); m=open(sys.argv[2]).read(); f=[]
 st3=re.search(r'\n3\. Wait until.*?\n4\. ',d,re.S).group(0)
 if re.search(r'remake',st3) and not re.search(r'not a\s+remake',st3): f.append('step 3 counts remakes')
 if '`library`' in st3: f.append('step 3 waits on library')
@@ -93,7 +93,7 @@ if not hp or not all(w in hp.group(1) for w in ['isClosing','refunded','PaymentC
 sec=re.search(r'\*\*A payment confirmed while closing.*?\n\n',d,re.S)
 if not sec or not all(w in sec.group(0) for w in ['locks','cancel',"author's choice"]): f.append('doc lacks the confirmation-time rule')
 # f2.f1: the PaymentConfirmed handoff to orders is decided under the same lock; step 3 waits for unclaimed payments
-if not all(w in row for w in ['`claim(paymentId)`','`unclaimed(userId)`']) or 'unclaimed' not in (hp.group(1) if hp else ''): f.append('map billing lacks claim/unclaimed')
+if not all(w in row for w in ['`claim(paymentId)','`unclaimed(userId)`']) or 'unclaimed' not in (hp.group(1) if hp else ''): f.append('map billing lacks claim/unclaimed')
 orow=[l for l in m.splitlines() if l.startswith('| `orders` (7) |')][0].split('|')[3]
 if not all(w in orow for w in ['isClosing','billing.claim','billing.refund']): f.append('map orders handler does not re-check under the lock')
 crow=[l for l in m.splitlines() if l.startswith('| `account-closure` (10) |')][0]
@@ -101,9 +101,21 @@ if 'billing.unclaimed' not in crow: f.append('map closure does not wait for uncl
 lrow=[l for l in m.splitlines() if l.startswith('| `ledger` (3) |')][0]
 if 'isClosing' not in lrow: f.append('map ledger sign-up handler has the same gap')
 if 'billing.unclaimed' not in st3: f.append('step 3 does not wait for unclaimed payments')
-ho=re.search(r'\*\*The handoff to `orders`\*\*.*?\n\n',d,re.S)
+ho=re.search(r'\*\*The handoff to `orders`\*\*.*?\n\n',d,re.S); ho=re.search(r'.*',ho.group(0).replace('\n',' ')) if ho else None
 if not ho or not all(w in ho.group(0) for w in ['same row lock','never neither',"author's choice",'Beat']): f.append('doc lacks the handoff rule')
 if '**Every refusal is in the write' not in d: f.append('doc lacks the same-transaction rule')
+# race.f1 round 1: at-least-once redelivery; handlers act only on a state transition
+if not all(w in row for w in ['`refundUnclaimed(paymentId)','compare-and-set','already recorded does nothing']): f.append('map billing: no guarded transition out of unclaimed')
+osub=[l for l in m.splitlines() if l.startswith('| `orders` (7) |')][0].split('|')[3]
+if 'only if it returns true' not in osub or 'billing.refundUnclaimed' not in osub or 'redelivery' not in osub: f.append('map orders handler not idempotent on the payment state')
+if 'or `billing.refund`)' in osub: f.append('map orders handler still refunds unguarded')
+if 'one grant per user' not in lrow: f.append('map ledger grant not once per user')
+nrow=[l for l in m.splitlines() if l.startswith('| 3 | `notifications` |')][0]
+if '{key?}' not in nrow: f.append('map notifications: a redelivered event sends twice')
+if 'commits wholly before the handler' in d: f.append('doc keeps the before-or-after claim')
+if not ho or not all(w in ho.group(0) for w in ['first run that commits decides','redelivery','does nothing']): f.append('doc handoff not idempotent')
+tw=[l for l in d.splitlines() if l.startswith('| An event is delivered twice')]
+if not tw or not all(w in tw[0] for w in ['`billing`','`orders`','`edits`','`fixes`','`ledger`','`messaging`']): f.append('doc idempotency table lacks every handler')
 print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 ```
 
@@ -143,6 +155,12 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
   | 5 | Low | module-map.md:46; account-deletion.md:50 | finalNoticeFacts read without the row lock can show a payment as unclaimed that was claimed |
   Reviewer's timeline and variant hold at 805558b, fail at 7d4af63; cancel during wait, after-close and after-erasure payments, second payment handled; option (a) marked, (b)/(c) rejected; AC3 check 7 failures at 7d4af63, passes here; structure clean; 146 and 262 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: a redelivered PaymentConfirmed can deliver and refund, or claim a refunded payment | billing.claim and new billing.refundUnclaimed each move a payment out of `unclaimed` only, by compare-and-set under its row lock, returning false otherwise; orders' handler accepts only if claim returns true, else refundUnclaimed; the first committed run decides; handleProviderEvent ignores an event already recorded; idempotency table gains "an event is delivered twice" for every handler (billing, orders PaymentFailed, generation.* in orders/edits/fixes, ledger, notices keyed) | yes: walked both redelivery cases at 805558b | check_redeliver inline reads billing, orders, ledger, notifications, account-closure rows; 8 failures at 805558b, 13 at 7d4af63, passes now; check_map2 clean |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -153,3 +171,4 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Option (a), author's choice: billing records unclaimed + PaymentConfirmed; orders' handler checks isClosing under the row lock and claims+accepts or refunds; step 3 waits on billing.unclaimed; ledger UserSignedUp skips closing users; check_race inline (7 failures at 7d4af63, 12 at 3a76dfd, passes now); check_map2 clean.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High (redelivery) fixed. `billing.claim` and new `billing.refundUnclaimed` move a payment out of `unclaimed` only, by compare-and-set under its row lock, and return false once it has left; the `orders` handler accepts only if `claim` returns true; the first run that commits decides, and a redelivery does nothing whatever the flag says; the doc's "commits wholly before or after" claim is replaced. AC1 walk: (1) run 1 claims and accepts, crashes before the ack, the user then confirms deletion, run 2 sees closing but `refundUnclaimed` returns false: no refund, the order runs and step 3 waits for it (AC24); (2) run 1 refunds while closing, crashes, the user cancels, run 2 sees not closing but `claim` returns false: no order, no free book. AC2 sweep, now a row in the idempotency table: `billing` records a provider event once by payment id; `orders` on `PaymentFailed` ends a draft once; `orders`, `edits`, `fixes` on `generation.*` refund or notify only on their request's move to late or ended; `ledger` grants sign-up credits once per user; notices carry a key from the event so `messaging` sends once. Regression check replaced (exit 1 on 805558b and 7d4af63, 0 now). check_map2.py clean (124 edges, no cycle, 49/49 fates). account-deletion.md 151, module-map.md 262, INDEX exact. Pre-flight re-walked 2026-12-24, nothing more found.

@@ -110,12 +110,16 @@ refunded (f09 AC29: the plan stays cancelled after a cancel, AC27); a pack's cre
 through `ledger` in that same `db.tx`; a per-book payment is recorded `unclaimed` and `PaymentConfirmed` published.
 
 **The handoff to `orders`** (author's choice of three; option (a) of `…f1-payment-confirm-race`). The handler runs
-one `db.tx` that reads `accounts.isClosing(userId)` under the same row lock: if the account is not closing it calls
-`billing.claim(paymentId)` and accepts the order (f09 AC21); if it is closing or erased it calls
-`billing.refund(paymentId)`, which also clears `unclaimed`. A `close` therefore commits wholly before the handler
-(the payment is refunded) or after it (the order is accepted and `orders.running` holds step 3, AC24). No payment
-confirmed after the close commits is ever `unclaimed`, so step 3's wait is fixed at the commit and ends once the
-handler has run: every confirmed payment ends delivered or refunded, never neither (f09 AC5, AC21; f03). Beat:
+one `db.tx` that reads `accounts.isClosing(userId)` under the same row lock and then moves the payment out of
+`unclaimed`: if the account is not closing, `billing.claim(paymentId)` and, only if it returns true, accepts the
+order (f09 AC21); if closing or erased, `billing.refundUnclaimed(paymentId)`. Both are compare-and-sets from
+`unclaimed` under the payment's row lock, so **the first run that commits decides, once**: a close that commits
+before it gets a refund, one that commits after it finds an accepted order that `orders.running` holds in step 3
+(AC24). Events come at least once, so a redelivery (after a crash before the ack, and a close or cancel since)
+finds the payment claimed or refunded and does nothing, whatever the flag now says: never delivered and refunded,
+never claimed after a refund. No payment confirmed after the close commits is ever `unclaimed`, so step 3's wait is
+fixed at the commit and ends once the handler has run: every confirmed payment ends delivered or refunded, never
+neither (f09 AC5, AC21; f03). Beat:
 (b) `billing` accepting the order itself, which needs an upward call (rank 4 to 7); (c) `close` refusing while a
 payment is unclaimed, which turns a queue delay into a refused confirmation.
 
@@ -128,6 +132,7 @@ makes the write, so no write can slip between a check and a close.
 | Hazard | What stops it |
 |---|---|
 | A step crashes and is retried | Every step is idempotent: `eraseUser` deletes what is there; step 5's `exists` counts as done; step 7's key stops a second send; step 8 deletes a row or finds none |
+| An event is delivered twice (at least once, `jobs`) | Every handler that writes for a user acts only on a state transition, under the row it moves: `billing` records a provider event once, by its payment id; `orders` on `PaymentConfirmed` moves the payment out of `unclaimed` (above), on `PaymentFailed` ends a pending draft once; `orders`, `edits` and `fixes` on `generation.*` move their request to late or ended once, and refund or notify only on that move; `ledger` grants sign-up credits once per user. A notice carries a key from its event, so `messaging` sends it once |
 | A refund notice from the last failing work (AC26) is lost | The work hands it to `messaging` with its contact before it counts as ended, so it is queued before step 4 |
 | A write lands after `eraseUser` (a preview's image, a file remake) | Step 3 waits for a stopped preview; `JobEnded` follows only after the attempt's last call has returned. `library.eraseUser` drops remakes and waits out the one render in flight (step 6). Backstop: a module that writes a blob then inserts its row checks in that `db.tx` that the book still exists, and removes the blob if not |
 | A user acts during confirmation | The flag is set in the same commit as the row, so there is no gap between "confirmed" and "refused" |
