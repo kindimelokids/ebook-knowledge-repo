@@ -35,6 +35,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m4-gathered` round 1 findin
 - [ ] AC2 — account-deletion.md follows ADR 0006's `recordDue` outbox (flag set in the committing tx, sweep by flag every 10 minutes, nothing owing a record removed, runbook drain) and the m2 card's final text.
 - [ ] AC3 — Alignment: billing calls accounts.markPaid when a pack is bought (0007: any payment counts as paid, author's choice); L4/L5 described as rupee budgets with no user; L5 is now a per-number count for every number (9/day across requesters).
 - [ ] AC4 — check_map2.py clean; both files ≤300 lines; INDEX exact.
+- [ ] AC5 — account-deletion.md follows p4-16.m2's 0006: the runbook stops writes (maintenance page, job runner paused) before the drain until the reconcile ends; records expire 8 days after they are written; one user's closures reconcile oldest first, an older live row set to cancelled; done is owed by the tx that moves the row to erasing and no erase step starts before it is stored; book records owed through recordDue, blobs kept until written.
 
 ## Files to load
 
