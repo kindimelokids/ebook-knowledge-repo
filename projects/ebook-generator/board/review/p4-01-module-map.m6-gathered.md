@@ -182,3 +182,16 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 3 High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed. H1: `held`/`settleHeld` replaced: step 4 reads `billing.outcomes(userId)` into the `done` record (payment ids with delivered or refunded); the done replay's `billing.restoreOutcomes` makes a payment `delivered` only where the record says so, every other refunded with a refund issued if the provider shows none. H2: `messaging.send(…, {ref?})` keeps the user id with a queued entry; the replay calls `messaging.dropQueued(userId)`, needing no contact. H3: a same-order duplicate is recorded, never refunded by billing, and told to the user with the bank's normal-refund time; every refunded duplicate is told. check_m6 16 failures at ec48bcf, 0 now; check_m4, check_m5, check_readonly pass; check_map2 clean. module-map.md 274, account-deletion.md 268, deletion-payments.md 102, INDEX exact.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| restore-outcome-states | `p4-01-module-map.m6-gathered.f1-restore-outcome-states` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
