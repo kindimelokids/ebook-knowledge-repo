@@ -114,3 +114,17 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: downloads and remakes stay open while a deletion waits (f01 AC25, f08 AC22); `library` refuses nothing and the `library`→`accounts` edge is gone. Sweep: each `isClosing` refusal now names exactly AC25's list (orders: order, preview, per-book payment; billing: pack, plan; fixes: fix; edits: rewrite, check); text edits and swaps are on neither list and are left to Phase 5 or the owner. `account-deletion.md` 105 lines, `module-map.md` 260, INDEX exact; check_map2.py: 123 edges, none up or sideways, no cycle, 49/49 fates, 14 eraseUser.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| read-only-edits | `p4-01-module-map.m3-deletion-hardening.f1-read-only-edits` |
+| remake-wait-bound | `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
