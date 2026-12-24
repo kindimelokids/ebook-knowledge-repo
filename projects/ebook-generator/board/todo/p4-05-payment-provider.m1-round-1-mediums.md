@@ -36,6 +36,7 @@ created: 2026-12-23
 - [ ] AC3 — Round-2 findings 2-4 of `p4-05-payment-provider` (quoted on its done card) are closed: debit timing is not benchmarked in test mode (E32), and Revisit-when cites E32; AC14's 24-hour minimum gap is checked for cards and eMandate as well as UPI, with F3(b) updated; AC19 cites the integrate page's amount rule (max_amount).
 - [ ] AC4 — Findings 2-4 of `p4-05-payment-provider.f1-card-retry-status-time`'s round 1 (quoted on its done card) are closed: the 36-72 h figure is labelled as the success-path time and AC23, F2, F6 cite RQ7 (f) as open for failures; F7's earliest UPI result is about D+1; RQ7 (f) also asks whether a card failure can come sooner.
 - [ ] AC5 — Round-2 Medium of `p4-05-payment-provider.f1-card-retry-status-time` (quoted on its done card): F6 carries a regression check that fails if the 36-72 h status sentence or the worst cases are removed, if the old gap text returns, or if any option again promises a fixed spacing it cannot keep; show each of those four edits failing it.
+- [ ] AC6 — The ADR names the module as the module map does (`billing`, not `payments`), or the map's Gaps entry is resolved the other way with the map changed by its own card.
 
 ## Files to load
 
