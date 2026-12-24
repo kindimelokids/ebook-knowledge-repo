@@ -4,7 +4,7 @@ title: "ADR 0006: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: [p4-16-adr-data-storage]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:49:32+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -112,3 +112,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in 0006's restore rule. Records per closure under `closure/erasures/<userId>/`: `confirmed` written after the confirmation tx commits (by closure.steps' first step); `cancelled` written before the cancel tx commits, then `confirmed` and `cancelled` removed; `done` (8 days) after erasure, then the user's other records removed. Replay precedence done > cancelled > confirmed; confirmed alone recreates the closure in `waiting`. Crash cases stated; residual (a closure or book deletion lost if the database fails before its record is written) is in Open risks. Timeline walked: before, the account is erased; after, `confirmed` + `cancelled` → kept. AC2-style sweep: done, book records and the blob sweep cannot go stale towards erasing. Regression check added to this card. Architecture files untouched (the matching account-deletion.md update is on p4-01.m4: per-user folder, three record kinds, precedence). 0006 = 300 lines; INDEX row 300; f1 greps still nothing, nothing, 2.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
