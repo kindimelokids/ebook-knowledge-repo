@@ -4,7 +4,7 @@ title: "ADR 0008: gathered Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages.m1-round-1-mediums]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:49:39+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -98,3 +98,4 @@ Regression check (FAIL on 0a85f73's text, PASS now; run from the repo root):
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed in `adr/0008-email-and-sms.md` (still 300 lines, INDEX exact): Decision 7 per share and part with `messaging_pools` per day, pool, share, part, country; keyed `Sent`/`Dropped` on `messaging.events` for every send, `notify(…, {key})`, debit only after `Sent(key)`. Regression check above fails on the pre-fix text (a copy of the file as reviewed), passes now. Findings 3-6 left to m3.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
