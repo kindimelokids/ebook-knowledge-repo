@@ -139,7 +139,16 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: the notice backlog spends the next days' pool at midnight, locking unpaid users' codes 3+ days after an attack | L6 and L7 split into a code share and a notice share (L6 ₹400 + ₹100; L7 ₹300 + ₹200; total still ₹2,000, alert ₹6,000); notices draw only on notice shares, so code shares refill at midnight IST; daily queue order: live accounts' AC17 notices oldest first, then AC28 final texts newest first; unsent after 3 days dropped and deleted; :110, :130 and OQ3 corrected, OQ3 states final texts may not arrive during and up to 3 days after an attack | yes: walked 564 sign-up-deletes on day 1 at 5fd58ab (L6 spent at 00:00 on days 2-4) | inline check tests behaviour (shares, queue order, drop, reviewer's case, rows summing to ₹2,000, absent old statements); 10 failures at 5fd58ab copy, passes now |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 2 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned b0c2bff
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0007:108, :113-115, :242-243 | L6's ₹100 notice share fills with ~170 two-credit Hindi notices a day with no attack; AC17 notices of live accounts can be dropped after 3 days; OQ3 mentions only final texts |
+  | 2 | Medium | 0007:139 | "texts held while the balance is empty resend within the shares" does not say whether codes are held or whether the 3-day drop counts during an empty balance |
+  | 3 | Low | 0007:50-55, :68-70, :295, :299-300 | round-1 fix shortened sections the finding did not name (wording only, nothing lost) |
+  Round-1 High closed: 564 sign-up-deletes only fill L6's notice share; code share untouched; AC17 first, next day's finals before the backlog; multi-day, L7 and empty-balance paths stay inside notice shares; arithmetic recomputed; AC3 check 10 FAIL on 5fd58ab, PASS here; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -151,3 +160,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0007-sign-in.md` (300 lines; INDEX row exact). L6 and L7 each split into a code share and a notice share (L6 ₹400 + ₹100, L7 ₹300 + ₹200; total still ₹2,000); notices draw only on notice shares, so a backlog never touches codes and code shares refill at midnight IST; each day AC17 notices of live accounts go first, oldest first, then AC28 final texts newest first; unsent after 3 days, dropped. Walk, 564 US sign-up-deletes on day 1: before, the final-text backlog spent L6 at 00:00 on days 2-4 and unpaid users' codes were refused; after, the finals fill L6's ₹100 notice share and queue the rest (aged out by day 4), L6's ₹400 code share is untouched on every day, and real day-2 finals and AC17 notices go before the backlog. :110 (L6 row), :130 (owner action) and OQ3 corrected; sweep now covers carry-over (queue, balance-empty resend). Regression check rewritten to test behaviour and the shares' sum: fails at 5fd58ab (10 failures), passes now. Findings 2-5 left on m1.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings 1-2 on `p4-17-adr-sign-in.m1-round-1-mediums`.

@@ -38,6 +38,7 @@ created: 2026-12-24
 - [ ] AC5 — Findings 4-6 of `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round 1 (quoted on that card): the spend alert has a threshold that normal traffic does not trip and fires each time, matching A1 and Revisit; OQ3 describes 0008's OQ3 correctly and sizes prices by the longest wording; the adr/INDEX.md row names the SMS-cap question.
 - [ ] AC6 — Round-2 findings 3-4 of `p4-17-adr-sign-in.f1-sms-budget-lockout` (quoted on its done card): a cap on texts to one non-account number across requesters, and the AC8 Spec fit row naming every limit.
 - [ ] AC7 — Round-1 findings 2-5 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): OQ3 says a paying account's final text can be lost too; what happens to a renewal whose C7 notice is dropped (0001 Decision 2, f09); the per-pool text counts use notice prices (~845 / ~210); Spec fit AC8 names L6/L7.
+- [ ] AC8 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): notice shares sized so normal AC17 traffic is not queued or dropped (or OQ3 tells the owner, with numbers); codes are never held across an empty balance and the 3-day drop rule during an empty balance is stated.
 
 ## Files to load
 
