@@ -1,0 +1,67 @@
+---
+id: p2-specs-owner-answers-2026-12-24
+title: "Specs: carry the owner's 2026-12-24 editor answers into the feature files"
+phase: 2
+agent: spec-writer
+reviewer: reviewer-spec
+status: todo
+modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/feature-07-editor.md]
+depends_on: [p4-02-book-schema.m1-round-1-mediums]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-24
+---
+
+# p2-specs-owner-answers-2026-12-24 — Specs: carry the owner's 2026-12-24 editor answers into the feature files
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): captions editable; text only; the course chapter intro kept; back cover 1-4 paragraphs. The book schema encodes them; two feature files still say otherwise.
+
+## Acceptance criteria
+
+- [ ] AC1 — feature-05 AC6 allows a back-cover description of 1-4 paragraphs as written by the user (3 or 4 as generated), and the course type's chapter intro is listed where feature-05 lists what a course chapter contains; traceability rows cite 'owner 2026-12-24'.
+- [ ] AC2 — feature-07 states captions are editable text (AC7) and that a user's edit changes text only, never the number of parts, with shape changes through Rewrite with AI; traceability rows cite 'owner 2026-12-24'.
+- [ ] AC3 — No other acceptance criterion changes meaning; INDEX counts exact; no TBD.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions, the 2026-12-24 editor row |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` | AC6, course contents |
+| `projects/ebook-generator/specs/features/feature-07-editor.md` | AC7 and the editing criteria |
+| `projects/ebook-generator/architecture/book-schema.md` | D-Q1..D-Q3, D-C12 |
+
+## Out of scope
+
+- The paragraph-count question (asked at the Phase 4 gate).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m1-round-1-mediums`'s round-1 review notes.

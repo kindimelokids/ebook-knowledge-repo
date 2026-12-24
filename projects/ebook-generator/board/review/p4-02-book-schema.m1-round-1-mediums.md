@@ -64,7 +64,17 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned b3372d3
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | book-schema.json:376 vs md:122-125 | Extras description still gives the presence check to book-model.validate; ExtrasMatchOrder now enforces it |
+  | 2 | Medium | md:42-44 vs json:39, md:292 | whether "the number of anything" (D-Q2) covers paragraphs, Lines items and callouts is unclear; json:39's emptied part changes a count; D-C12's 1-4 not named beside it |
+  | 3 | Medium | md:131; card handoff line 4 | the D-Q2 cross-version rule is on no board card at the pin (now p4-01-module-map.m3 AC4, in review) |
+  | 4 | Low | json:502-505; md:290-291 | nothing names who ensures a generated 1.1 course chapter has its intro |
+  Validation run re-run word for word (6 valid, 19 fail, 4 pass); 49 own cases as expected; 1.0 samples valid under 1.1; owner answers encoded and credited; feature-05 AC6 and feature-07 AC7 still to update to the owner's answers; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -75,3 +85,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: follow-on for the module map (next p4-01 m-card): rule 6 gains 'a user's own edit keeps the same set of parts as its madeFrom version' (owner D-Q2).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. schema 1.1; venv jsonschema 4.26.0 run: 6 samples valid, 19 broken fail, 4 legal pass; output pasted and re-run identical; json 1385 lines, md 299
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-02-book-schema.m2-owner-answer-ripple`; spec updates as `p2-specs-owner-answers-2026-12-24`; the paragraph-count question joins the Phase 4 gate list.
