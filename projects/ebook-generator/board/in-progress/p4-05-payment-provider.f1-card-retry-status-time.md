@@ -46,11 +46,11 @@ Observed 2026-12-24: F6's options assume a failed card renewal is known 36 h aft
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing F6's timings and options computed with 36-72 h to a terminal status plus E24's working day, the 72 h quote back in E22, and RQ7 asking Razorpay when a failed card debit reaches a terminal status.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -68,7 +68,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on 2026-12-24, 0 items fixed (none).
 
 ## Review
 
@@ -80,3 +80,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-05-payment-provider round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: fixed in `adr/0001-payment-provider.md` (273 lines; `adr/INDEX.md` count updated). E22 quotes the cards FAQ again: "the status update takes 36 to 72 hours". F6 is recomputed with 36-72 h plus E24's working day (best and worst case per option): old (b) "two retries in 3 days" is replaced by "at most three, none raised after day 3" (three at best, one at worst). RQ7 (f) asks when a failed card debit becomes final and whether a retry may start before. The same class was checked in F2, F7, AC14 (unchanged), AC23 and AC25, and in Decision 2, Open risks and E32.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Class (AC2): every timing that depends on when a debit's status is known re-checked (F2, F7, AC23, AC25, AC14, Decision 2, Open risks). Regression check (AC3): grep -c '36 to 72 hours' adr/0001-payment-provider.md gives 0 on 66e5c65 and >0 now; F6's table gives best and worst case per option.
