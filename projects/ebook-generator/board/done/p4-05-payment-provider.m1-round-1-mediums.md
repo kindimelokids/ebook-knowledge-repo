@@ -4,7 +4,7 @@ title: "Payment ADR: the round-1 Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0001-payment-provider.md]
 depends_on: [p4-05-payment-provider]
 repo: knowledge-repo
@@ -106,3 +106,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC6: both card timings quoted (E22); reserve balance the owner's OQ2 with a re-issue fallback; why one ADR; RQ2/RQ6 withdrawn; test mode not benchmarked (E32); AC14 via delivery-gated debit (0008 D7); 36-72 h success-path; F6 check; module billing. Also: F6 recomputed with 24 h after each retry notice; webhook dedup by x-razorpay-event-id (E33); Razorpay refunds a same-order second payment.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-05-payment-provider.m2-gathered` (map side on p4-01.m6).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
