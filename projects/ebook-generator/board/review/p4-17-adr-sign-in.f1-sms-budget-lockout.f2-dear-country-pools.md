@@ -164,7 +164,15 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: notices at 2-3 credits exceed the dear notice parts; Pakistani/Saudi AC17/AC28 never sent with no attack; India's cheap notice part too small; OQ3 silent | notices priced at 3 credits (0008 Decision 7, E15), codes at 1 (author's choice: a code fits 70 Unicode chars with values); L6/L7 rebalanced to codes ₹175 (75+100) and notices ₹325 (220+105) each, total ₹2,000, alert ₹6,000; each (a) dear notice part holds one Pakistani notice; under (b) the outright AC17/AC28 failure for PK/SA is stated, with new option (b2) keeping ₹220 dear notice parts at ₹830/day; OQ3 gives no-attack code and notice numbers per group and country; line 123 corrected | yes: walked PK/SA and India at d9960f0 | inline check recomputes every count at its price, checks each (a) dear notice part ≥ ₹218.6 and the (b) failure statement; 23 failures at d9960f0, passes now |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 2 Medium), reviewer-architecture, 2026-12-24, pinned 84bdd17
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0007:107-108 (missing from :193-201, :206, :289-300) | the 70-character code and 201-character notice limits are only in §Limits, not in Constraints, Follow-ups for languages/p4-18, UNVERIFIED or Revisit; drafts of the AC28 final text run 208-224 characters (4 credits, ₹291.5 to Pakistan, above ₹220) and a Tamil code 89 |
+  | 2 | Medium | 0007:113, :115, :240-242 | the cheap code parts fell to ₹100 (₹25 under (b)); US and Canada codes share them, US notices share the dear part with Pakistan; 6 Canadian codes exhaust L7's cheap code part under (b); OQ3 names neither country |
+  Round-1 High closed: (a) holds 1 PK or 2 SA notices, (b) failure stated with (b2); India 118/29 notices; all 50 cells recomputed; sums ₹2,000, alert ₹6,000, (b2) ₹830/₹24,900; dear and cheap isolated; AC3 check passes here, 23 failures at d9960f0; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -176,3 +184,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0007-sign-in.md` §Limits and OQ3 (300 lines; INDEX row exact). Notices priced at 3 credits (0008 Decision 7): PK ₹218.6, SA ₹95.6, AE ₹51.3, UK ₹23.9, India ₹0.885; codes at 1 (`languages` keeps a code within 70 Unicode characters, author). Parts rebalanced inside L6 and L7 (each still ₹500; total ₹2,000, alert ₹6,000): codes ₹175 (dear 75, cheap 100), notices ₹325 (dear 220, cheap 105). Walk, PK/SA: before, (a) dear notice parts ₹75/₹80 held no PK (₹218.6) or 3-credit SA (₹95.6) notice, so AC17/AC28 never reached them with no attack; after, (a) each holds 1 PK or 2 SA notices a day; (b) ₹55 holds none, now stated as an outright AC17/AC28 failure for PK, SA and any number above ₹55 a notice, with option (b2), ₹830 a day, keeping ₹220 dear notice parts. India: before, L6 cheap ₹25/₹6.25 held 28/7 three-credit notices; after ₹105/₹26.25 hold 118/29 per share (ready and final together); trade-off, India codes per share 949/711 -> 338 under (a). Line 123 corrected (no-attack drops and the (b) failure). AC2: all five parts re-swept at notice prices; US (₹5.31) and Canada notices are now dear. AC3: check above, 23 failures at d9960f0, PASS now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings on `p4-17-adr-sign-in.m1-round-1-mediums`.

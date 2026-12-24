@@ -40,6 +40,7 @@ created: 2026-12-24
 - [ ] AC7 — Round-1 findings 2-5 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): OQ3 says a paying account's final text can be lost too; what happens to a renewal whose C7 notice is dropped (0001 Decision 2, f09); the per-pool text counts use notice prices (~845 / ~210); Spec fit AC8 names L6/L7.
 - [ ] AC8 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): notice shares sized so normal AC17 traffic is not queued or dropped (or OQ3 tells the owner, with numbers); codes are never held across an empty balance and the 3-day drop rule during an empty balance is stated.
 - [ ] AC9 — Round-1 findings 2-3 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` (quoted on its done card): OQ3 labels the cheap part as every text up to ₹5 (US, Canada included) with an example; the attack example uses the current split (395 US a day).
+- [ ] AC10 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` (quoted on its done card): the code (70 chars) and notice (201 chars) wording limits sit in Constraints, a languages/p4-18 follow-up, UNVERIFIED and a Revisit trigger, with what breaks if the AC28 text needs 4 credits; OQ3 names US/Canada on the cheap code parts and US notices on the dear part, with counts.
 
 ## Files to load
 
