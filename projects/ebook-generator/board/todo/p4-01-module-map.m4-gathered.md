@@ -36,6 +36,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC3 — From ADR 0006 (round-1 fixes): `blob-store.put` takes a cache-max-age option; `library/` files are uploaded at the 60 s minimum.
 - [ ] AC4 — From ADR 0008 (m1): the `messaging.signin` queue with its deletion row; `messaging.priceOf` matches Decision 7's return type.
 - [ ] AC5 — The check script still passes; every document ≤300 lines; INDEX exact.
+- [ ] AC6 — Finding 3 of `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round 1: account-deletion.md's `accounts_rate_limits` row erases every row keyed by the user's number (L2, L3 new-number, L5) and keeps only user-free totals.
 
 ## Files to load
 

@@ -82,7 +82,19 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-17-adr-sign-in`
+- Round 1: FAIL (0 Critical, 2 High, 2 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 2251fda
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0007:117, :120-124, :236-242 | spend under abuse is unbounded: each L4 rupee on a new number buys up to 15 rupees a day of L5 spend once known; ceiling ₹1,000 + d x ₹15,000, not d x ₹4,374; no cap on known-number spend; one email, no owner action |
+  | 2 | High | 0007:108-110, :128-132 (0008:44) | the sweep misses the shared prepaid MSG91 balance: finding 1 drains it, then every known number gets no code (AC8, AC11 broken for all) and AC17/AC28 texts fail |
+  | 3 | Medium | account-deletion.md:27 vs 0007:115-118 | deletion table still treats L4/L5 as user-free and erases only L2; L5 and L3 rows keep the number |
+  | 4 | Medium | 0007:123-124, :138, :290-291 | the ₹500 alert fires on normal traffic and is sent only on the first day, while A1/Revisit wait for it to fire twice |
+  | 5 | Low | 0007:235-236 | OQ3 calls 0008's OQ3 "a country list"; "up to about ₹73" ignores two-credit wordings |
+  | 6 | Low | adr/INDEX.md:11 | the 0007 row does not name OQ3 |
+  AC1 instance walked (+971 known user now gets the code); AC3 greps fail on the parent pin and pass here; 300 lines, INDEX exact; consistent with 0006 and 0008 Decision 7.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
