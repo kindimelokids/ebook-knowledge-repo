@@ -51,7 +51,7 @@ Observed 2026-12-24 at 1c58855: erasure waits for every remake (about minute 35,
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [ ] AC1 (split: `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race`) — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing erasure happening when the last order, fix, rewrite or check ends (AC24), with remakes neither extending it without bound nor blocking AC23's 'at once', and no remake write landing after erasure.
 - [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
@@ -168,3 +168,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 split into `.f1-payment-confirm-race` (depth 2); AC1 unticked with its id; finding 2 on `p4-01-module-map.m4-gathered`.
