@@ -4,7 +4,7 @@ title: "ADR 0007: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: [p4-17-adr-sign-in]
 repo: knowledge-repo
@@ -92,3 +92,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC10 plus four added items: §Limits case table; DLT ₹5,900/yr; L5 caps every number at 9/day; US·CA columns; length limits in Constraints/Follow-ups/Revisit with what breaks; any payment counts as paid (author's choice, in OQ3); alert per MSG91 balance; one 3-day clock from send; timed-out tries count. f2 check passes; f1.f1 check already superseded by f2.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL. Finding 1 was the coordinator's error: an INDEX checkout before pulling discarded the agent's row edit; restored for round 2. Findings 2-4 filed as `p4-17-adr-sign-in.m2-gathered` (0008 side on p4-18.m4; map side already on p4-01.m5).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
