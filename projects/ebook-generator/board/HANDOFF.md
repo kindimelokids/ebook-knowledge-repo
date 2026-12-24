@@ -40,9 +40,15 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 - **Phase 3 gate passed 2026-12-24:** direction 2 "Friendly workshop" picked, themes approved (Decisions below).
   Direction 2's open follow-ups run now: `p3-06…m2`. `p3-05…m4` and `p3-07…m3` stay filed and do not run (owner's
   speed-up (b)). `p3-13…m1`, `.m2`, `p3-12…m4`, `p0f-53` are batched housekeeping.
-- Phase 4: `p4-01` round 2 PASS (close it; its Mediums go on `p4-01…m1`); `p4-05` round-2 fix written in
-  `knowledge-repo-p4-05`; `p4-02` written, AC2 waits on installing a JSON Schema validator (owner's yes);
-  `p4-03` written (code in the app worktree, results in `knowledge-repo-p4-03`), to commit and review.
+- Phase 4 (2026-12-24): done `p4-01`, `.m1`, `.m2`; `p4-02`, `.m1`; `p4-03`; `p4-05` (+`.f1`); `p4-16` and `p4-17`
+  (both closed by split); `p4-18`. In flight: `p4-01…m3` (map split, deletion hardening), `p4-16…f1` (expired-URL
+  cache, round-1 fixes), `p4-17…f1` (SMS budget lockout), `p4-18…m1`, `p2-specs-owner-answers-2026-12-24`, and
+  `p3-06…m4` (direction 2 ledger). Speed-up (b): new Mediums/Lows now gather on one todo m-card per module and run
+  near the gate, not chained.
+- **Phase 4 gate, owner's list so far:** accept ADRs 0001, 0006-0008; 0006 OQ1 ($25/month fixed) and OQ2 (data in
+  India); 0007/0008 DLT registration (one question) and 0008 OQ6, OQ3 (country list), OQ1 domain, OQ5 sender name;
+  0007 OQ2 Google brand; whether "text only" fixes paragraph, list-item, callout, option and table-row counts;
+  lawyer questions LQ1-LQ2 (0006); and what p4-04/07/08/09/10 need (installs, Vercel account, API keys, printer).
 
 0. **Phase 4 (architecture) started 2026-12-23 beside the Phase 3 gate** (owner's speed-up). Twelve cards `p4-01` to
    `p4-12` in `todo/`. Runnable now with nothing from the owner: `p4-01` module map, `p4-02` book schema, `p4-03` page
