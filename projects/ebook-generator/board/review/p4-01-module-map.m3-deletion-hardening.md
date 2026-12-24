@@ -67,7 +67,25 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 7 Medium, 4 Low), reviewer-architecture, 2026-12-24, pinned ea18333
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:52-53; module-map.md:84 | library (remakes) now refuses work while isClosing, but f01 AC25 allows downloads during a waiting deletion and f08 AC22 remakes a missing file on download: the download is refused |
+  | 2 | Medium | account-deletion.md:57, :59, :77-79 | a cancel before step 1 runs leaves the plan uncancelled, contradicting "the plan stays cancelled" (AC21, AC27) |
+  | 3 | Medium | account-deletion.md:99-100 | a restore to a backup before a cancel resumes and erases an account the user kept |
+  | 4 | Medium | module-map.md:90 vs account-deletion.md:61 | §Allowed calls omits library.running from closure's polls |
+  | 5 | Medium | account-deletion.md:87 | the write-then-row backstop for images (rank 4) cannot check library's book |
+  | 6 | Medium | module-map.md:30, :217-219, :251-252 | ambient db.tx (A12) has no rule for calls that must not join a caller's tx; addVersion's short lock and enqueue side effects depend on it |
+  | 7 | Medium | module-map.md:221, :48, :50 | the post-race freeChecks record has no owning module or table |
+  | 8 | Medium | account-deletion.md:61-65; module-map.md:46 | a pack payment pending at confirmation has no fate (spec silent: owner question) |
+  | 9 | Low | account-deletion.md:98-99 | the accepted restore gap lasts until delivery, not "steps 5-7" |
+  | 10 | Low | module-map.md:33, :216, :50, :218-219 | sameShape's interface does not say it ignores the disclaimer page; addVersion lacks the revision parameter |
+  | 11 | Low | module-map.md:159; book-schema.md:131 | Ports table lacks list and remove; book-schema.md's D-Q2 note stale |
+  | 12 | Low | account-deletion.md:49-55 | nothing stops two closure_requests rows for one user |
+  m2 findings 1, 2, 8, 9, 10 closed cleanly; crash walk between every pair of steps resumes correctly; own script: 28 modules, 124 edges, none up or sideways, no cycle, 51 owned items with fates, 14 eraseUser called; 260/101/299 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log

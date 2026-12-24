@@ -1,0 +1,73 @@
+---
+id: p4-01-module-map.m4-gathered
+title: "Module map and account deletion: gathered Mediums and Lows"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md]
+depends_on: [p4-01-module-map.m3-deletion-hardening]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-24
+---
+
+# p4-01-module-map.m4-gathered — Module map and account deletion: gathered Mediums and Lows
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map.m3-deletion-hardening` round 1 (findings 2-12, quoted on its card) and later ADR follow-ons.
+
+## Acceptance criteria
+
+- [ ] AC1 — Findings 2-7 and 9-12 of `p4-01-module-map.m3-deletion-hardening`'s round 1 are closed (finding 11's book-schema.md note goes to `p4-02-book-schema.m2-owner-answer-ripple`).
+- [ ] AC2 — Finding 8 (a pack payment pending at confirmation) follows the owner's Phase 4 gate answer, recorded in HANDOFF §Decisions.
+- [ ] AC3 — From ADR 0006 (round-1 fixes): `blob-store.put` takes a cache-max-age option; `library/` files are uploaded at the 60 s minimum.
+- [ ] AC4 — From ADR 0008 (m1): the `messaging.signin` queue with its deletion row; `messaging.priceOf` matches Decision 7's return type.
+- [ ] AC5 — The check script still passes; every document ≤300 lines; INDEX exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `factory/standards/definition-of-done.md` | §the four Architecture gates |
+| `factory/agents/reviewer-architecture.md` | the checklist this card is graded against |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF |
+| `projects/ebook-generator/research/INDEX.md` | which claims may be cited |
+| `projects/ebook-generator/board/done/p4-01-module-map.m3-deletion-hardening.md` | the findings |
+| `projects/ebook-generator/architecture/account-deletion.md` | the deletion doc |
+| `projects/ebook-generator/adr/0006-data-and-storage.md` | blob-store |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` | messaging |
+
+## Out of scope
+
+- Accepting any ADR (the Phase 4 gate does).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map.m3-deletion-hardening`'s round-1 FAIL (its Mediums and Lows) and the ADR follow-ons.
