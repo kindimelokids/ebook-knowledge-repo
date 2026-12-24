@@ -4,13 +4,13 @@ title: "Book schema: m1's round-1 findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json]
 depends_on: [p4-02-book-schema.m1-round-1-mediums]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T15:34:23+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -68,3 +68,4 @@ created: 2026-12-24
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m1-round-1-mediums`'s round-1 PASS (3 Medium, 1 Low).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
