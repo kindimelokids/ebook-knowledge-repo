@@ -65,7 +65,15 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 80eb5eb
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0008:90-91, :112; f09 AC14 | re-sending "to the user's other contact" is not set against AC14 ("by email and in the app"); a text-only notice can gate a debit; OQ7 does not ask |
+  | 2 | Low | 0008:96-99 | threshold derivations trimmed: ₹2,100 = 3 × ₹700 unexplained, (d) has no figure, "(author's choice)" on +91 to India dropped |
+  F4 walks hold ((a) never pauses before D; (b) at most every 3 days; no debit without a notice delivered 24 h ahead); 10 days stated; OQ7 lower limit right; restored statements present; thresholds recomputed; OQ2 = 0007 OQ1; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -75,3 +83,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX row exact, OQ2 = 0007 OQ1. AC1: a `Dropped` takes effect for F4 no earlier than D and its notice's 3 days, even when immediate (suppressed address, DLT scrub), so (a) never pauses before D and (b) re-sends at most every 3 days, to the other contact if any (author's choice); pending period up to about 10 days against F2's 4, stated in Decision 7 and F4; OQ7 gives D′'s lower limit (3-day clock + 24 h); restored "worded as replacing the last", "sign-in reads `send`'s result", "(c) ... ₹3,000 (L4) plus". AC2: thresholds per balance for (a), (b), (b2) ₹832.5/₹2,490, (c) ₹2,100/₹3,000 plus uncapped pools, (d) same rule. Pre-flight: trimmed 306 -> 300, fixed two over-wide lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Dropped takes effect for F4 only after D and its 3-day clock (author); (a) never pauses before D, (b) at most once every 3 days and tries the other contact; pending up to about 10 days stated against 0001 F2; OQ7 lower limit; three trimmed statements restored; thresholds for (a), (b), (b2), (c), (d).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-18-adr-messages.m6-gathered`.
