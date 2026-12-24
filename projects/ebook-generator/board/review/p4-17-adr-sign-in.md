@@ -63,7 +63,25 @@ The module map's `accounts` port has no deciding card. SPEC names three sign-in 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 4 High, 4 Medium, 4 Low), reviewer-architecture, 2026-12-24, pinned 4b49f90
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0007:44 (also :120, :129) | verification/reset links called "used once" citing the magic-link page; Better Auth's verify link is an unstored JWT and returns success when already verified (f01 AC7, AC31); not on the prototype list |
+  | 2 | High | 0007:186-189 (also :104, :230) | OQ1's "no → Firebase, one answer serves both" disagrees with 0008's F1/OQ2; Firebase covers codes only, AC17/AC28 texts still need DLT; A1's UNVERIFIED DLT point left out of the question |
+  | 3 | High | 0007:32-35, :180-181 | Better Auth needs its own DB handle; ADR 0006 says only db/adapters/postgres imports a driver and db exposes tx/query/migrate; neither ADR resolves it |
+  | 4 | High | 0007:47-48, :80-98, :104 | no per-number, per-country or per-account limit on sending codes (only per-IP); SMS pumping to costly foreign numbers drains the balance; A1 rejected without weighing Firebase's region policy, per-number limit, reCAPTCHA |
+  | 5 | Medium | 0007:115-129 | Spec fit skips AC10; requireEmailVerification gives the same 200 for an existing address |
+  | 6 | Medium | 0007:89 | "₹5,900 per operator" not in E14; 0008 says first platform only, yearly |
+  | 7 | Medium | 0007:54 vs :50, :152 | client imported in screens, outside the adapter (AC3) |
+  | 8 | Medium | 0007:142-144 | Google revoke with an hour-long access token fails later; refresh token not discussed |
+  | 9 | Low | 0007:126, :166 | AC18 freshness already answered (createdAt) |
+  | 10 | Low | 0007:129 | email-link half of AC31 is library behaviour |
+  | 11 | Low | 0007:95-96 | "once a week per device" misreads renew-on-use |
+  | 12 | Low | 0007:121 | single-use code under parallel verify not stated; AC8 not on prototype list |
+  17 evidence rows and Better Auth source re-read; prices and arithmetic match; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log

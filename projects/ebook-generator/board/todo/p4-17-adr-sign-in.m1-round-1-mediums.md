@@ -1,0 +1,70 @@
+---
+id: p4-17-adr-sign-in.m1-round-1-mediums
+title: "ADR 0007: round 1's Mediums and Lows"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/adr/0007-sign-in.md]
+depends_on: [p4-17-adr-sign-in]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-24
+---
+
+# p4-17-adr-sign-in.m1-round-1-mediums — ADR 0007: round 1's Mediums and Lows
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`p4-17-adr-sign-in` round 1 had 4 Medium and 4 Low (quoted on its card). ADR 0007 is proposed, so it can still be edited until the Phase 4 gate.
+
+## Acceptance criteria
+
+- [ ] AC1 — Findings 5-12 of `p4-17-adr-sign-in`'s round 1 are closed in adr/0007-sign-in.md, each checked against its cited page or source.
+- [ ] AC2 — The DLT fee and its period agree with ADR 0008's evidence.
+- [ ] AC3 — ≤300 lines; adr/INDEX.md exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `factory/standards/definition-of-done.md` | §the four Architecture gates |
+| `factory/agents/reviewer-architecture.md` | the checklist this card is graded against |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF |
+| `projects/ebook-generator/research/INDEX.md` | which claims may be cited |
+| `projects/ebook-generator/board/done/p4-17-adr-sign-in.md` | the findings |
+| `projects/ebook-generator/adr/0007-sign-in.md` | the ADR |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` | consistency |
+
+## Out of scope
+
+- Accepting the ADR (the Phase 4 gate does).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-17-adr-sign-in`'s round-1 FAIL (its Mediums and Lows).
