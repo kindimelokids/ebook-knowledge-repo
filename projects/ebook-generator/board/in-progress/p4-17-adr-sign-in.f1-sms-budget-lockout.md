@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout
 title: Fix surviving finding — sms-budget-lockout
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-17-adr-sign-in
 depth: 1
 source: review of p4-17-adr-sign-in round 2, 2026-12-24
 created: 2026-12-24
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T15:14:06+0530
+branch: 
 ---
 
 # p4-17-adr-sign-in.f1-sms-budget-lockout — fix surviving finding: sms-budget-lockout
@@ -86,3 +86,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-17-adr-sign-in round 2 (depth 1).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
