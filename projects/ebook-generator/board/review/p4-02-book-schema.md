@@ -66,7 +66,22 @@ The writer, the validator, the editor, the renderer and the library all read one
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 6 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned da2957c
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | book-schema.json:108-153 (Profile); .md:208-209 (C2) | Profile omits the topic, the order-time "not medical, legal or financial" confirmation and the kinds the topic check found (f04 Data in); a rewrite or AI check cannot get them (edits/generation cannot call orders; validator.judge takes only content): breaks f04 AC16, AC24-26, f07 AC20, AC29 |
+  | 2 | Medium | .json:213-218; .md:226-228 (C12) | back-cover description accepts 1-4 paragraphs; f05 AC6 says 3 or 4; whether a user may change a count is the owner's Q2 |
+  | 3 | Medium | .json:14 vs .md:194-196 | JSON promises every 1.x schema accepts every 1.x document; additionalProperties:false makes 1.0 reject 1.1 |
+  | 4 | Medium | .md:136-146 | several cross-part rules within one BookContent are expressible (if/then, contains): extras vs extrasOrdered, letsTalkAndPlay, Mcq.answer within options, one wording per kind |
+  | 5 | Medium | .md:144-146 | cross-version rules (and the disclaimer keeping its order-time wording) have no owner module or card; library.addVersion takes no madeFrom |
+  | 6 | Medium | .json:73-87 | the free preview (contents + chapter 1) has no shape and is not deferred |
+  | 7 | Medium | .json:30-33 (Text) | "^[^\r\n]*$" accepts a trailing \n under Python re.search; U+2028 and U+0085 pass |
+  | 8 | Low | .md:224 (C10) | a paid AI image swap labelled "edit"; f07 treats it as a paid AI action; no rejected alternative |
+  | 9 | Low | .md:19 | INDEX entry 10 has no "when" clause |
+  Validation run reproduced; 48 own broken books fail, 13 legal edge cases pass; C1-C16 labelled; no vendor names; the JSON is data, not a document; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
