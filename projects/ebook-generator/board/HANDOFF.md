@@ -47,7 +47,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
   near the gate, not chained.
 - **Phase 4 gate, owner's list so far:** accept ADRs 0001, 0006-0008; 0006 OQ1 ($25/month fixed) and OQ2 (data in
   India); 0007/0008 DLT registration (one question) and 0008 OQ6, OQ3 (country list), OQ1 domain, OQ5 sender name;
-  0007 OQ2 Google brand; whether "text only" fixes paragraph, list-item, callout, option and table-row counts;
+  0007 OQ2 Google brand;
   a pack payment pending when a deletion is confirmed (refund or deliver; `p4-01…m4`); accepting up to 60 s after a delete in which a stripped store URL still serves a book (0006; f08 AC24, AC28); lawyer questions LQ1-LQ2 (0006); and what p4-04/07/08/09/10 need (installs, Vercel account, API keys, printer).
 
 0. **Phase 4 (architecture) started 2026-12-23 beside the Phase 3 gate** (owner's speed-up). Twelve cards `p4-01` to
@@ -136,6 +136,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-24 | **Phone matters for first buyers:** the core launch works fully on a phone (direction 2's phone views are built with each core screen) | The owner's answer ("Yes, design phone too (Recommended)") | this row |
 | 2026-12-24 | **A failed order's page shows the full order record beside what was refunded** (f02 AC29 with f03 AC17) | The owner's answer ("Yes, show the record (Recommended)") | `design/compare.md` open item 4 |
 | 2026-12-24 | **Book editor scope:** image captions are editable text; the buyer changes text only (no adding or removing sections, steps, cases or pages; shape changes go through Rewrite with AI); the course theme keeps its one-line chapter intro as an editable field (schema 1.1); the back-cover description may be 1 to 4 paragraphs under the character cap | The owner's answers to `AskUserQuestion` (all four "Recommended") | `architecture/book-schema.md` Q1-Q3, C12 |
+| 2026-12-24 | **Text only, inside a section:** the buyer may add or remove paragraphs and bullet points freely; callouts, quiz answer options and table rows stay fixed (changed through Rewrite with AI) | The owner's answer to `AskUserQuestion` ("Free text, fixed boxes"), asked from `p4-02-book-schema.m2-owner-answer-ripple` |
 | 2026-12-23 | **Speed-ups, owner-approved:** (a) Phase 4 starts alongside the Phase 3 gate, since architecture does not depend on the visual direction; (b) Medium/Low findings still each become a card, but gather as criteria on one todo follow-up card per module and run near the end of a phase, not chained after every card; in Phase 3 only the picked direction's run; (c) the model fits the job: strong for code, reviews, money and security; a cheaper one for mechanical steps (regeneration, counting, cleanup) | The owner: "Yes, do that" to the proposed levers 2, 4 and 5 | this row |
 
 ## Open risks / blocked

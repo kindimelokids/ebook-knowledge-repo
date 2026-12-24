@@ -34,6 +34,7 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 - [ ] AC1 — `architecture/cost-model.md` gives ₹ per book per tier and type from the measured numbers of `p4-08`, `p4-09`, `p4-06` and `p4-05` only, each traced to its README row.
 - [ ] AC2 — Payment fees for an individual seller, refunds and failed books are in it; what stays UNVERIFIED is listed with what would settle it.
 - [ ] AC3 — Price per tier the owner could set at a stated margin, as options for the owner, not decisions.
+- [ ] AC4 — The loop sign up → order with sign-up credits → delete → sign up again (f01 AC29) yields a free book per L4 code; the cost model prices it, and F9 or the owner is asked whether sign-up credits need a guard (from p4-17…f1.f1).
 
 ## Files to load
 

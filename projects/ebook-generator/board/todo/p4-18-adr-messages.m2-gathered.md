@@ -34,6 +34,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 - [ ] AC1 — Findings 3-5 of `p4-18-adr-messages.m1-round-1-mediums`'s round 1 are closed: Decision 6 excepts sign-in kinds; priceOf's 'unknown' gives callers a defined fallback (e.g. a dearest-price value from messaging); the abroad credit rule is tagged with MQ2 and 'longest wording' includes the longest variable values.
 - [ ] AC2 — ≤300 lines; adr/INDEX.md exact.
 - [ ] AC3 — From ADR 0007's fix (p4-17…f1): `messaging` emails the owner when the MSG91 balance falls below three days of caps plus notices; the ADR says how it reads the balance (or tags it UNVERIFIED with a question to MSG91); 0007 OQ3 and 0008 OQ3 are asked together; SES's daily quota size is stated.
+- [ ] AC4 — From ADR 0007's final-text fix (p4-17…f1.f1): `messaging.send(…, pool)` returns sent | refused | queued; a `messaging_pools` table (daily spend per pool, no contacts); `priceOf` internal to messaging; queued notices drop after 3 days; the C7 renewal notice may be queued and the debit waits for it (ADR 0001).
 
 ## Files to load
 
