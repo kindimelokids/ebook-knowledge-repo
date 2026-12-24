@@ -4,7 +4,7 @@ title: "Storage ADR: gathered findings (restore sweep, cancelled replay, stream 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-16-adr-data-storage.m2-gathered]
 repo: knowledge-repo
@@ -87,3 +87,4 @@ Gathered per speed-up (b). Source: `p4-16-adr-data-storage.m2-gathered` round 1 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Cancelled replay re-runs the confirmation's effects then the cancel's; the runbook sweep never deletes closure/erasures/ or library/erasures/ (drill restores twice); OQ3 floor 0.00 with the Blob Data Transfer quote (E9); outage delays the start of erasure; edge-test steps in dependency order.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 2, 4, 5 filed as `p4-16-adr-data-storage.m4-gathered`; 1 and 3 are p4-01.m5's round-1 Highs, being fixed there.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
