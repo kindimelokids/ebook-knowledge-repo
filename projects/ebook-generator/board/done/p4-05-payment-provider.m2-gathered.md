@@ -4,7 +4,7 @@ title: "Payment ADR: gathered findings (F6 worst cases, eMandate notice, duplica
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-05-payment-provider.m1-round-1-mediums]
 repo: knowledge-repo
@@ -83,3 +83,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m1-round-1-mediums` r
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F6 worst cases with late notices (25 h slack, author; +6 days per late notice); F2 about 10 days; AC14 per method (eMandate a gap under F3 (b)); AC22 Razorpay auto-refund 'Immediately' (E18); payment.failed after cancel scoped to UPI; re-issue of refused refunds deferred to risk-001; RQ7 (g).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; Lows filed as `p4-05-payment-provider.m3-gathered` (gates nothing).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
