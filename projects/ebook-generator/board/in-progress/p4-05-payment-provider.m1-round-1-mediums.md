@@ -4,13 +4,13 @@ title: "Payment ADR: the round-1 Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0001-payment-provider.md]
 depends_on: [p4-05-payment-provider]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-25T01:22:23+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -69,3 +69,4 @@ created: 2026-12-23
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-05-payment-provider`'s round-1 FAIL (its Mediums and Lows).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
