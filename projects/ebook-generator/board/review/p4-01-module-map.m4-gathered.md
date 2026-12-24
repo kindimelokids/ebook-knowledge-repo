@@ -4,7 +4,7 @@ title: "Module map and account deletion: gathered Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m3-deletion-hardening]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:39:17+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -186,3 +186,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; findings 2-4 and ADR alignment filed as `p4-01-module-map.m5-gathered`; finding 5 on p4-06.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed. `close` runs `confirmClosure(userId, closureId, stateAt)` (C1-C6: lock, facts, `billing.closeAccount` with `billing.mandates`, row `waiting`, `setClosing`, `closure.steps`; C7 the record after commit); step 4 is `beginErasure`, cancel is `cancelClosure`; the restore replay re-runs those same functions in one `db.tx` (`confirmed`: confirmClosure; `cancelled`: + cancelClosure; `done`: + beginErasure, then steps 6 and 8), the job runner held until it ends. check_m4: 15 failures at af744b8, 0 now; check_map2 clean (126 edges, 53/53 fates, 14 eraseUser). account-deletion.md 263, module-map.md 274, INDEX exact. Findings 2-5 left to m5 and p4-06.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
