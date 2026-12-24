@@ -36,7 +36,7 @@ R5 and research rows 31-38. The owner sells as an individual (2026-12-23). This 
 - [x] AC1 — `adr/0001-payment-provider.md` (template `factory/templates/adr.md`) states one implementable decision for Indian payments (UPI, cards, recurring) and one for foreign cards, for an individual seller.
 - [x] AC2 — Rejected alternatives each have a concrete reason and a change-our-mind trigger (a registered company, a Stripe invitation).
 - [x] AC3 — Every fee and rule is sourced (URL, date) or tagged UNVERIFIED with a Revisit-when; the rows that need Razorpay, PayPal, a lawyer or an accountant are listed as open questions for the owner, worded so they can be sent.
-- [x] AC4 — What the spec's flows need from the provider (feature-09, feature-10) is checked against it, criterion by criterion; a gap is a finding, not a silent change.
+- [ ] AC4 (split: `p4-05-payment-provider.f1-card-retry-status-time`) — What the spec's flows need from the provider (feature-09, feature-10) is checked against it, criterion by criterion; a gap is a finding, not a silent change.
 
 ## Files to load
 
