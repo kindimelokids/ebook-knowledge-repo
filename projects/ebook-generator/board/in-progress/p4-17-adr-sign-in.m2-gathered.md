@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-17-adr-sign-in.m1-round-1-mediums` round 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 2-4 of `p4-17-adr-sign-in.m1-round-1-mediums`'s round 1 are closed: 0007's Follow-ups hand 'billing calls markPaid on a pack' to the module map and p4-18; the retry count is stated against the midnight-IST reset; 'makes no account' is marked the author's inference.
-- [ ] AC2 — OQ1 still equals ADR 0008's OQ2 word for word; ≤300 lines; INDEX exact.
+- [x] AC1 — Findings 2-4 of `p4-17-adr-sign-in.m1-round-1-mediums`'s round 1 are closed: 0007's Follow-ups hand 'billing calls markPaid on a pack' to the module map and p4-18; the retry count is stated against the midnight-IST reset; 'makes no account' is marked the author's inference.
+- [x] AC2 — OQ1 still equals ADR 0008's OQ2 word for word; ≤300 lines; INDEX exact.
 
 ## Files to load
 
@@ -52,7 +52,7 @@ Gathered per speed-up (b). Source: `p4-17-adr-sign-in.m1-round-1-mediums` round 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; cost model for the retry count; module map, schema, prototype n/a) on 2026-12-25, 1 item fixed (the `markPaid` hand-off also put on the Constraints map bullet, so Follow-ups' pointer resolves).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,5 @@ Gathered per speed-up (b). Source: `p4-17-adr-sign-in.m1-round-1-mediums` round 
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-17-adr-sign-in.m1-round-1-mediums`'s round 1.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): m1 round-1 findings 2-4 closed in `adr/0007-sign-in.md`: `markPaid` on a pack in Constraints and handed to the module map and 0008's Follow-ups (p4-18); retries one per IST day its 3 days touch, at most 4; 'makes no account' marked the author's reading. OQ1 = 0008 OQ2 (worktree and master); 300 lines; INDEX row 300; `.f2` regression check PASS.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. markPaid on a pack handed to the map and 0008; retries at most 4 against the midnight-IST reset; E7 'no account' marked the author's reading; OQ1 = 0008 OQ2.
