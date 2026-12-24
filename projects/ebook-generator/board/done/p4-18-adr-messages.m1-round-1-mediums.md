@@ -4,7 +4,7 @@ title: "ADR 0008: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages]
 repo: knowledge-repo
@@ -88,3 +88,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 0008 now 296 lines. Sign-in kinds sent inline with their own retry queue messaging.signin; priceOf in Decision 7; OQ2 still matches 0007 OQ1.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 3-5 filed as `p4-18-adr-messages.m2-gathered`, 1 on p4-01…m4, 2 on p4-06.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
