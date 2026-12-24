@@ -20,9 +20,9 @@
 | 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 250 |
 | 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 200 |
 | 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 258 |
-| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 283 |
+| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 285 |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | You build or test flow F6 | 288 |
-| 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 291 |
+| 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 295 |
 | 08 | [features/feature-08-library.md](features/feature-08-library.md) | You build or test flow F8 | 256 |
 | 09 | [features/feature-09-payments.md](features/feature-09-payments.md) | You build or test flow F9 | 297 |
 | 10 | [features/feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | You build or test flow F10 | 255 |

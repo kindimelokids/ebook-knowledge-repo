@@ -31,9 +31,9 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 
 ## Acceptance criteria
 
-- [ ] AC1 — feature-05 AC6 allows a back-cover description of 1-4 paragraphs as written by the user (3 or 4 as generated), and the course type's chapter intro is listed where feature-05 lists what a course chapter contains; traceability rows cite 'owner 2026-12-24'.
-- [ ] AC2 — feature-07 states captions are editable text (AC7) and that a user's edit changes text only, never the number of parts, with shape changes through Rewrite with AI; traceability rows cite 'owner 2026-12-24'.
-- [ ] AC3 — No other acceptance criterion changes meaning; INDEX counts exact; no TBD.
+- [x] AC1 — feature-05 AC6 allows a back-cover description of 1-4 paragraphs as written by the user (3 or 4 as generated), and the course type's chapter intro is listed where feature-05 lists what a course chapter contains; traceability rows cite 'owner 2026-12-24'.
+- [x] AC2 — feature-07 states captions are editable text (AC7) and that a user's edit changes text only, never the number of parts, with shape changes through Rewrite with AI; traceability rows cite 'owner 2026-12-24'.
+- [x] AC3 — No other acceptance criterion changes meaning; INDEX counts exact; no TBD.
 
 ## Files to load
 
@@ -51,7 +51,7 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-24, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -66,3 +66,5 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m1-round-1-mediums`'s round-1 review notes.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 spec-writer: feature-05 AC6, AC10, D1 and feature-07 AC7, AC8 carry the owner's four answers; traceability rows cite owner 2026-12-24; specs/INDEX line counts updated (285, 295).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a spec-writer agent, for review. feature-05 285 lines (AC6, AC10, D1, traceability); feature-07 295 (AC7, AC8, traceability); specs/INDEX.md counts updated. The paragraph-count question is left open for the Phase 4 gate.

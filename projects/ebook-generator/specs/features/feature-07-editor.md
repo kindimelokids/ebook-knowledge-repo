@@ -59,12 +59,16 @@ version.
 ### B. What the user may edit
 
 - **AC7** — Given the editor on V, then the user can change, where V has that part: the title, subtitle and
-  author; each chapter's text; its tips, worksheet text and QnA text; its MCQs (question, options and the marked
-  answer); its "how much did you learn" checklist statements; the back cover's description (feature-05 D1; owner
-  2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X4); and any image, the front cover's included, by a swap (section E). A part the book does not have (an extra not ordered; a checklist in a picture book) is not
+  author; each chapter's text, a course chapter's one-line intro included; its tips, worksheet text and QnA text;
+  its MCQs (question, options and the marked answer); its "how much did you learn" checklist statements; the back
+  cover's description, of 1 to 4 paragraphs (feature-05 AC6, D1; owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md)
+  X4; owner 2026-12-24); every image's caption, which is editable text; and any image, the front cover's included,
+  by a swap (section E). A part the book does not have (an extra not ordered; a checklist in a picture book) is not
   offered.
 - **AC8** — Given the editor on V, then it offers no way to change the cover layout, the page layout, the book
-  type's sections, the number or order of chapters, or the disclaimer page and its wording.
+  type's sections, the number or order of chapters, or the disclaimer page and its wording. A user's edit
+  changes text only: it adds or removes no section, step, case or page; a change of shape goes through Rewrite
+  with AI (section D; owner 2026-12-24).
 - **AC9** — Given the title, subtitle or author field, when the user types past the length the fixed cover
   fits, then the editor shows the limit and takes no more characters; every saved cover matches its template.
 - **AC10** — Given a user's own edit saved, then every word the user typed is in the new version as typed: no
@@ -256,8 +260,8 @@ this file follows it. None is open.
 | AC4 | S2 |
 | AC5 | owner 2026-12-22 (Q6) |
 | AC6 | SPEC Roles (a user cannot see or change another user's books) |
-| AC7 | SPEC F7 steps; C5; KICKOFF §3 Editable; R33, R46; owner 2026-12-22 (Q2, Q10); feature-05 D1; owner 2026-12-23 (X4) |
-| AC8 | S1; SPEC Scope "not in v1" (cover and page layout) |
+| AC7 | SPEC F7 steps; C5; KICKOFF §3 Editable; R33, R46; owner 2026-12-22 (Q2, Q10); feature-05 D1; owner 2026-12-23 (X4); owner 2026-12-24 (captions editable; the course chapter intro; back cover 1 to 4 paragraphs) |
+| AC8 | S1; SPEC Scope "not in v1" (cover and page layout); owner 2026-12-24 (text only; shape changes through Rewrite with AI) |
 | AC9 | owner 2026-12-22 (Q7); N5 |
 | AC10 | SPEC F7 ("the app never replaces the user's text"); R28 |
 | AC11 | R28; R18 |

@@ -61,7 +61,8 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
   its copyright page shows "©", the year the version was made and the author's name as the holder, the book's
   title, and no name, logo or link of the app (D8; R21).
 - **AC6** — Given a version, when its back cover is opened, then it shows the title, a description of the book of
-  3 or 4 short paragraphs written with the book, and the author's name; no image place (D1; `book-design` C5.7).
+  3 or 4 short paragraphs as written with the book, 1 to 4 once the user has edited it (feature-07 AC7), and the
+  author's name; no image place (D1; `book-design` C5.7).
 - **AC7** — Given a version, when its contents page is opened, then it lists every chapter with the page it starts
   on, a picture book's "Let's talk and play" section (AC17) and the answer key when there is one; a case book
   also lists every case under its chapter (D9). It runs onto more pages when it needs them (A3). The cover, title,
@@ -75,7 +76,8 @@ parts in the same order (N3). In an Urdu book every page is the template mirrore
 ### B. Course / workbook
 
 - **AC10** — Given a course / workbook chapter, when it is laid out, then it opens with an opener page showing the
-  chapter's number, its title and one image (a required image place); then one or more numbered sections
+  chapter's number, its title, a one-line intro the user may edit (feature-07 AC7) and one image (a required image
+  place); then one or more numbered sections
   (1.1, 1.2 ...), each with its heading and short text, one optional image place with a caption (D7), and any
   number of boxed "Tip" or "Key point" callouts; then a short summary; then its extras (Q1;
   `book-design` C8.1–C8.3).
@@ -225,7 +227,7 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 
 | # | Choice | Taken | Weighed against |
 |---|---|---|---|
-| D1 | Back cover | Title, 3–4 paragraph description, author; barcode area clear in print | Also an author bio (a new F2 field); title and author only (sells less well) |
+| D1 | Back cover | Title, 3–4 paragraph description (1–4 once edited, owner 2026-12-24), author; barcode area clear in print | Also an author bio (a new F2 field); title and author only (sells less well) |
 | D2 | Case grouping | Chapters by category, title bar on the first case page, extras after each chapter | One A to Z run, extras once at the end (`book-design` C3.2) |
 | D3 | How a user's edit that overflows a fixed-size place is laid out when saved anyway (R28 makes it a warning; corrected in round 1, see the card) | The place grows: a taller box, or the case or picture-book page continues onto the next page; type unchanged, nothing cut | Text set smaller to fit (breaks N5's type sizes); overflowing text cut from the files (loses the user's words, against feature-07 AC10) |
 | D4 | Extras per chapter | Fixed: 3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements | Scaled to chapter length (harder to check); set by tier (more for higher tiers, one more tier rule) |
@@ -258,11 +260,11 @@ recommended option", and is reviewed by the owner at the Phase 2 sign-off.
 | AC2, AC3 | N3; R18; owner 2026-12-22 (Q10); `book-design` C5.4 (not followed: Q10) |
 | AC4 | SPEC F5 steps; C5 (KICKOFF §3 Editable); feature-07 AC9; owner 2026-12-22 (Q11); A7 |
 | AC5 | owner 2026-12-22 (Q8); R21; owner-delegated 2026-12-22: recommended option (D8); `book-design` C5.3 |
-| AC6 | SPEC F5 steps; owner-delegated 2026-12-22: recommended option (D1); `book-design` C5.7 (PARTIAL: what two covers carry) |
+| AC6 | SPEC F5 steps; owner-delegated 2026-12-22: recommended option (D1); owner 2026-12-24 (1 to 4 paragraphs once edited); `book-design` C5.7 (PARTIAL: what two covers carry) |
 | AC7 | SPEC F5 steps; KICKOFF §6; owner-delegated 2026-12-22: recommended option (D9); A1, A3 |
 | AC8 | SPEC F5 steps, C6; R24, R36; owner 2026-12-22 (Q9); `book-design` C5.5 |
 | AC9 | N5; C3; R3; owner 2026-12-22 (Q12) |
-| AC10 | owner 2026-12-22 (Q1); owner-delegated 2026-12-22: recommended option (D7); `book-design` C8.1, C8.3 (PARTIAL, as seen), C8.2 |
+| AC10 | owner 2026-12-22 (Q1); owner-delegated 2026-12-22: recommended option (D7); owner 2026-12-24 (the chapter intro); `book-design` C8.1, C8.3 (PARTIAL, as seen), C8.2 |
 | AC11 | owner-delegated 2026-12-22: recommended option (D2) |
 | AC12 | KICKOFF §3 Book types; owner 2026-12-22 (Q2); `book-design` C3.3, C9.1 (PARTIAL: case pages only), C9.4 |
 | AC13 | KICKOFF §3 Book types; owner 2026-12-22 (Q5); owner-delegated 2026-12-22: recommended option (D6); feature-12 AC14 |
