@@ -3,7 +3,7 @@ id: p4-05-payment-provider.f1-card-retry-status-time
 title: Fix surviving finding — card-retry-status-time
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -95,3 +95,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: fixed in `adr/0001-payment-provider.md` (273 lines; `adr/INDEX.md` count updated). E22 quotes the cards FAQ again: "the status update takes 36 to 72 hours". F6 is recomputed with 36-72 h plus E24's working day (best and worst case per option): old (b) "two retries in 3 days" is replaced by "at most three, none raised after day 3" (three at best, one at worst). RQ7 (f) asks when a failed card debit becomes final and whether a retry may start before. The same class was checked in F2, F7, AC14 (unchanged), AC23 and AC25, and in Decision 2, Open risks and E32.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Class (AC2): every timing that depends on when a debit's status is known re-checked (F2, F7, AC23, AC25, AC14, Decision 2, Open risks). Regression check (AC3): grep -c '36 to 72 hours' adr/0001-payment-provider.md gives 0 on 66e5c65 and >0 now; F6's table gives best and worst case per option.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: the regression check
