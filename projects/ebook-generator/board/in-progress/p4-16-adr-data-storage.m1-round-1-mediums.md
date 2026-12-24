@@ -31,12 +31,12 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 2-8 of `p4-16-adr-data-storage`'s round 1 are closed in adr/0006-data-and-storage.md, each checked against its cited page.
-- [ ] AC2 — OQ1 as asked of the owner states the per-book comparison with the Basic price, what a 'no' means, and any plan the choice requires.
-- [ ] AC3 — A list operation, if added to `blob-store`, is carried to the module map through `p4-01-module-map.m2-round-1-mediums` or a new card.
-- [ ] AC4 — ≤300 lines; adr/INDEX.md exact.
-- [ ] AC5 — Findings 4-5 of `p4-16-adr-data-storage.f1-expired-url-cache`'s round 1 (quoted on that card): Decision 3's cached reads for function inputs agree with the library/ fresh-only constraint; the 94.5 MB figure is cited to the row that states it.
-- [ ] AC6 — Round-2 findings of `p4-16-adr-data-storage.f1-expired-url-cache` (quoted on its done card): the per-pathname shared-copy open point is named, tested by the edge test (a second URL for the same object) and bounded; the 60 s after-delete gap is moved out of 'meets the spec' and follows the owner's Phase 4 gate answer; the edge test reads an outright refusal and separates delete invalidation from max age.
+- [x] AC1 — Findings 2-8 of `p4-16-adr-data-storage`'s round 1 are closed in adr/0006-data-and-storage.md, each checked against its cited page.
+- [x] AC2 — OQ1 as asked of the owner states the per-book comparison with the Basic price, what a 'no' means, and any plan the choice requires.
+- [x] AC3 — A list operation, if added to `blob-store`, is carried to the module map through `p4-01-module-map.m2-round-1-mediums` or a new card.
+- [x] AC4 — ≤300 lines; adr/INDEX.md exact.
+- [x] AC5 — Findings 4-5 of `p4-16-adr-data-storage.f1-expired-url-cache`'s round 1 (quoted on that card): Decision 3's cached reads for function inputs agree with the library/ fresh-only constraint; the 94.5 MB figure is cited to the row that states it.
+- [x] AC6 — Round-2 findings of `p4-16-adr-data-storage.f1-expired-url-cache` (quoted on its done card): the per-pathname shared-copy open point is named, tested by the edge test (a second URL for the same object) and bounded; the 60 s after-delete gap is moved out of 'meets the spec' and follows the owner's Phase 4 gate answer; the edge test reads an outright refusal and separates delete invalidation from max age.
 
 ## Files to load
 
@@ -56,7 +56,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on 2026-12-24, 13 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -71,3 +71,5 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-16-adr-data-storage`'s round-1 FAIL (its Mediums and Lows).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in 0006 (298 lines; adr/INDEX.md row 298). AC1: OQ1 rewritten (F2); Flat Rate CDN and the $20 credit stated, not netted, with eligibility caveat, E25 (F3); restore replay lists prefixes via `blob-store.list` (F4); pending closure record at confirmation (F5); Postgres error lines in the logs row and LQ2 (F6); E3 re-read, daily vs PITR wording (F7); ₹25.9 → ₹26.0, ₹9,200 → ₹9,230 (F8). AC2: OQ1 has ₹23 vs ₹20, what no means (Neon, Singapore), Vercel Pro. AC3: `list(prefix, under)` already in the map via `p4-01-module-map.m2-round-1-mediums`, named. AC5: all `library/` reads fresh, functions included; E20 now states 200 pages 94.5 MB. AC6: shared-per-pathname copy named and bounded, edge test step 4; after-delete gap now 'not met as it stands', follows OQ3 at the gate; edge test step 1 reads outright refusal, step 6 separates delete invalidation (Z, default max age). f1 regression greps still: nothing, nothing, 2.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Findings 2-8 and f1 round-2 items closed; OQ1 rewritten (₹23/book at 100, Pro needed, Neon = Singapore); library/ reads from origin; shared-copy open point bounded and tested; new OQ3 (accept the 60 s or stream, ~$22.50/month); f1 greps still pass.

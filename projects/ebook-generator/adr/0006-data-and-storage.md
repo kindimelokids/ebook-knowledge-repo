@@ -43,12 +43,16 @@ half may be superseded by a new ADR that restates the other unchanged.
    never overwritten: each new file gets a new key (E9 advises immutable blobs; overwrites are refused by default).
 3. **Downloads.** The link the app gives (feature-08 AC9, 15 minutes) points at the app, never at the store. Each time
    it is opened, `library` checks in the database that the version still exists and the link is unexpired, then
-   redirects to `blob-store.signedUrl(prefix, key, 60 s)`: a presigned GET with `useCache: false`, read from origin
-   storage (E10, E11). Every `library/` file is uploaded with `cacheControlMaxAge` 60 s, the minimum (E24), which sets
-   the CDN's cache duration (E9, E11). So if a URL's holder strips `cache=0` and the edge caches the file, that copy
-   lives at most 60 s: a book URL serves at most 120 s after it was issued, and at most 60 s after a delete, whatever
-   the open points in E10 turn out to be. Functions that read a blob as input (rendering, image checks) use cached
-   reads, which is safe because keys are never reused.
+   redirects to `blob-store.signedUrl(prefix, key, 60 s, {fresh})`: a presigned GET with `useCache: false`, read from
+   origin storage (E10, E11). Every `library/` file is uploaded with `cacheControlMaxAge` 60 s, the minimum (E24), which
+   sets the CDN's cache duration (E9, E11), and **every** read of a `library/` file, by a browser or by a function (a
+   print file sent on, say), is `fresh`. If a URL's holder strips `cache=0` and the edge caches the file, that copy
+   lives at most 60 s. E10 does not say whether the copy belongs to that URL or is shared by every URL for the
+   pathname. Per URL: a book URL serves at most 120 s after issue. Shared, and if a cache hit ignores `validUntil`: an
+   expired URL that was passed on is served only within 60 s of an authorised holder's own stripped fetch of the same
+   file, since only a fetch with a current URL passes origin to refill it. Either way the copy lasts at most 60 s past
+   a delete, the gap OQ3 puts to the owner. Functions read `images/` blobs as input with cached reads, which is safe
+   because keys are never reused.
 4. **Backups.** The database relies on Supabase's daily backups, kept 7 days on Pro (E2, E3). Point-in-time recovery
    stays off and no extra `pg_dump` copy is kept, so that every copy of a user's data is one this ADR can account for.
    Files are not backed up: `library/` files are remade from the version's content (C2, module-map rule 6), and
@@ -67,21 +71,28 @@ erases; this section says how the stores chosen here make that true end to end, 
 |---|---|---|
 | Live database rows | Each module's `eraseUser` (or `library.deleteBook`) deletes them in one `db.tx` per step | feature-01 AC23, AC29, AC30; feature-08 AC24 |
 | Daily database backups (7 on Pro) | Not edited: the backups page describes no way to edit or delete a backup (E3). Each backup holding the erased rows ages out within 7 days of the erasure | The app and the admin cannot read a backup; only a restore can bring rows back, and the rule below stops that |
-| Blob files (`library/`, `images/`) | `blob-store.remove` deletes them at once; the pages read describe no backup, version history or undelete for blobs (E9, E12) | Downloads read from origin (Decision 3), so a link fails once the file is gone: feature-08 AC24, AC28. One gap: a URL issued in the last minute whose holder stripped `cache=0` may be served from the edge for up to 60 s after the delete (Decision 3) |
-| Blob CDN copies | A function's cached read may see a deleted blob for up to 60 s (E9); it is reached only through `library`, whose database check already fails | No user-facing path reaches it |
-| Supabase logs (7 days on Pro, E2) | Not edited | Constraint below: no module logs a topic, content, contact or address, only ids |
+| Blob files (`library/`, `images/`) | `blob-store.remove` deletes them at once; the pages read describe no backup, version history or undelete for blobs (E9, E12) | Downloads read from origin (Decision 3), so a link fails once the file is gone: feature-08 AC24, AC28, except the next row |
+| Edge copy of a book file whose URL had `cache=0` stripped (Decision 3) | Lasts up to 60 s after the delete (E9, E24) | **Not met as it stands**: AC24 and AC28 allow no window. Follows the owner's answer to OQ3 at the Phase 4 gate |
+| Edge copies of `images/` blobs | A function's cached read may see a deleted image for up to 60 s (E9); it is reached only through modules whose database check already fails | No user-facing path reaches it |
+| Supabase logs (7 days on Pro, E2) | Not edited. Postgres error lines can carry values from the failed statement, such as an email in a unique-violation detail (`UNVERIFIED` for Supabase's logs) | Our own log lines carry ids only (constraint below); the database's own error lines age out in 7 days, and LQ2 asks whether that is acceptable |
 | Kept payment records | Kept, live and in backups, as the map's deletion table says | SPEC F1 "the payment records the law requires" |
 
-**The restore rule.** A restore replaces the whole database (E3), so it would bring back users and books erased after
-the backup was taken. Therefore:
+**The restore rule.** A restore puts a backup's data back into the project: the page says a point-in-time restore
+"replaces the current database state", and for a daily backup that it restores "the desired backup data to your
+project" (E3). Either way it could bring back users and books erased after the backup was taken. Therefore:
 
 1. Each erasure writes an **erasure record** outside the database, under the deleting module's own prefix, that expires by
    itself after **8 days** (7 days of backups plus 1): `account-closure` writes `closure/erasures/<closureId>.json`
    holding the user id and book ids; `library` writes `library/erasures/<bookId>.json` for a whole-book deletion. A
    record holds ids only, never a name, contact, topic or content. Vercel Blob sets such an expiry with `ttlDays` (E12).
-2. After any restore, and before the app serves a request, the restore runbook replays every erasure record still in
-   the store, calling the same idempotent `eraseUser` and `deleteBook` steps. Blobs created after the backup and no
-   longer referenced are swept by the same runbook.
+   A closure confirmed but still waiting for running work (feature-01 AC24) has a record too: at confirmation, before
+   it is reported, `account-closure` writes `closure/erasures/<closureId>.pending.json` (user id, no expiry); when the
+   closure finishes it writes the 8-day record above, then removes the pending one.
+2. After any restore, and before the app serves a request, the restore runbook lists both prefixes
+   (`blob-store.list(prefix, under)`, carried to the map by `p4-01-module-map.m2-round-1-mediums`) and replays every
+   record, calling the same idempotent `eraseUser` and `deleteBook` steps. A pending record whose closure request the
+   restored database lacks recreates it, so `closure.steps` runs again and cancels the plan again; that call must be
+   idempotent. Blobs created after the backup and no longer referenced are swept by the same runbook.
 3. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
 
 So nothing erased can outlive the deletion by more than 7 days in a backup, or 8 days as a bare id in an erasure
@@ -97,23 +108,31 @@ Only the owner or a lawyer can answer these; none is assumed in the decision.
   this apply to a small individual seller of ebooks, and does it override our promise to delete an account's data at
   once when the user asks?" If yes, a new ADR adds a sealed retention store and the deletion screen changes.
 - LQ2 — "After a user deletes their account, our database backups keep their data for up to 7 more days, and a list of
-  internal ids for 8 days, so that a restore cannot bring it back. Is that acceptable, and must the deletion screen
-  or our privacy notice say so?"
+  internal ids for 8 days, so that a restore cannot bring it back; our database provider's logs keep error lines,
+  which can hold an email, for 7 days. Is that acceptable, and must the deletion screen or our privacy notice say so?"
 
 **The owner.**
 - OQ1 — "The database costs $25 a month on Supabase Pro from the first sale (the free plan pauses after a week without
-  use and has no backups, E2). At 100 books a month that is about ₹23 a book ([Cost](#cost-at-the-expected-scale)).
-  Do you accept that fixed cost?"
+  use and has no backups, E2). At 100 books a month that is about ₹23 a book, more than a Basic book's price of about
+  ₹20; at 1,000 books about ₹2.3 ([Cost](#cost-at-the-expected-scale)). Files in Mumbai also need Vercel Pro ($20 a
+  month, E14): Mumbai Blob prices apply only to Pro (E13), and Hobby shuts Blob for 30 days past its limit (E12). If
+  you say no, Neon replaces Supabase (A1): no monthly minimum, but no India region, so the app would run from
+  Singapore (`p4-06`) and OQ2 could not be answered yes. Do you accept the fixed cost?"
 - OQ2 — "Do you want to tell buyers their data is stored in India? This ADR keeps the app's own data in Mumbai, but
   the AI, sign-in and email providers (`p4-14`, `p4-15`, `p4-17`, `p4-18`) would also have to, before the app could
   say so."
+- OQ3 — "After a book or an account is deleted, a download started in the minute before can keep working for up to 60
+  seconds, but only if someone deliberately edits the file's address. Closing that minute means sending every
+  download through our own server: about $22.50 a month more at 1,000 books ($12.50 if Vercel's flat CDN rate covers
+  it, E25), and a very large print file may fail on a slow connection (A2 (b)). Accept the minute, or stream?" Until
+  you answer, Decision 3 stands; "stream" supersedes it in a new ADR.
 
 ## Alternatives rejected
 
 | # | Alternative | Why rejected | What would change our mind |
 |---|---|---|---|
 | A1 | Neon Postgres | No India region: the nearest of its 8 AWS regions is Singapore (E7), so every query from a Mumbai function crosses borders and adds a round trip (size `UNVERIFIED`). It would cost less at low volume: no monthly minimum, $0.106 per CU-hour, $0.35 per GB-month (E8), against Supabase's fixed $25 | Neon opens a Mumbai region; or the owner answers OQ1 no and `p4-06` places functions in Singapore |
-| A2 | Supabase Storage for files, so one vendor holds all user data | Cheaper: Pro includes 100 GB of files and 250 GB of transfer (E2), so at 1,000 books a month it costs (600 − 100) GB × $0.0213 = $10.65, transfer included, against about $31 for Blob ([Cost](#cost-at-the-expected-scale)); files sit in the project's region (E22); one vendor fewer to erase from. Its deletion matches Blob's but for a URL fetched before the delete and fetched again within the minute: each token is its own cache key, so a new 60 s URL per opened link (Decision 3) reaches the origin first, and a delete invalidates every token within 60 s (E4). **Its expiry does not hold, by its own documentation:** a cached response "can continue to be served for the same signed URL until the CDN cache duration expires, even if the token in that URL has already expired", and to cut off access the page says to delete the object (E4). So a URL fetched once and passed on keeps serving a live book until that cache duration runs out, which breaks feature-08 AC10 and AC11 unless the duration is short. **What sets it is not documented:** the page names `cacheControl` as "the object's response cache TTL", yet also says that with Smart CDN "the asset is cached on the CDN for as long as possible" and that `cacheControl` sets the browser's (E4). Two ways around it, weighed: (a) every upload at `cacheControl` 60 s: saves about $20.50 a month at 1,000 books, and if `cacheControl` did bound the edge, an entry cached at the URL's last second would end 120 s after issue, the same bound as Blob's below; but that rests on the undocumented point; (b) stream every download through a function, never handing out a storage URL: $10.65 + 50 GB × ($0.20 Fast Data + $0.25 Fast Origin Transfer) = $33.15 (E11, E13), about $2 more than Blob, and a download then holds a function open: a 200-page print file of about 94.5 MB (E20) needs 2.5 Mbit/s to finish inside the 300 s default limit (E23; 0.95 Mbit/s for 800 s), and Vercel advises against streaming files over 100 MB (E11). **Both stores have open points** (for Blob, whether a cache hit checks `validUntil` and whether `cache=0` is signed, E10), so the decision rests on what is documented: Blob's worst case is bounded by a setting its pages define, `cacheControlMaxAge` of at least 60 s for the CDN (E9, E11, E24), so a book URL serves at most 120 s after issue and 60 s after a delete (Decision 3); Supabase's worst case has no documented bound. Paying about $20.50 a month at 1,000 books (`UNVERIFIED`) for that is the **author's choice** | Supabase states in writing that, with Smart CDN on, an object's `cacheControl` caps how long the edge serves a cached signed-URL response from a private bucket: supersede Decision 2 with (a). Until then (a) is closed. Or Blob costs pass the trigger in [Revisit when](#revisit-when) |
+| A2 | Supabase Storage for files, so one vendor holds all user data | Cheaper: Pro includes 100 GB of files and 250 GB of transfer (E2), so at 1,000 books a month it costs (600 − 100) GB × $0.0213 = $10.65, transfer included, against about $31 for Blob ([Cost](#cost-at-the-expected-scale)); files sit in the project's region (E22); one vendor fewer to erase from. Its deletion matches Blob's but for a URL fetched before the delete and fetched again within the minute: each token is its own cache key, so a new 60 s URL per opened link (Decision 3) reaches the origin first, and a delete invalidates every token within 60 s (E4). **Its expiry does not hold, by its own documentation:** a cached response "can continue to be served for the same signed URL until the CDN cache duration expires, even if the token in that URL has already expired", and to cut off access the page says to delete the object (E4). So a URL fetched once and passed on keeps serving a live book until that cache duration runs out, which breaks feature-08 AC10 and AC11 unless the duration is short. **What sets it is not documented:** the page names `cacheControl` as "the object's response cache TTL", yet also says that with Smart CDN "the asset is cached on the CDN for as long as possible" and that `cacheControl` sets the browser's (E4). Two ways around it, weighed: (a) every upload at `cacheControl` 60 s: saves about $20.50 a month at 1,000 books, and if `cacheControl` did bound the edge, an entry cached at the URL's last second would end 120 s after issue, the same bound as Blob's below; but that rests on the undocumented point; (b) stream every download through a function, never handing out a storage URL: $10.65 + 50 GB × ($0.20 Fast Data + $0.25 Fast Origin Transfer) = $33.15 (E11, E13), about $2 more than Blob ($23.15 if Flat Rate CDN covers the Fast Data Transfer, E25: then about $4.65 less than Blob on the same footing), but a download then holds a function open: a 200-page print file of about 94.5 MB (E20, the 200-page result) needs 2.5 Mbit/s to finish inside the 300 s default limit (E23; 0.95 Mbit/s for 800 s), and Vercel advises against streaming files over 100 MB (E11). **Both stores have open points** (for Blob, whether a cache hit checks `validUntil` and whether `cache=0` is signed, E10), so the decision rests on what is documented: Blob's worst case is bounded by a setting its pages define, `cacheControlMaxAge` of at least 60 s for the CDN (E9, E11, E24), so a book URL serves at most 120 s after issue and 60 s after a delete (Decision 3); Supabase's worst case has no documented bound. Paying about $20.50 a month at 1,000 books ($17.15 if Flat Rate CDN covers Blob transfer, E25; `UNVERIFIED`) for that is the **author's choice** | Supabase states in writing that, with Smart CDN on, an object's `cacheControl` caps how long the edge serves a cached signed-URL response from a private bucket: supersede Decision 2 with (a). Until then (a) is closed. Or Blob costs pass the trigger in [Revisit when](#revisit-when) |
 | A3 | Cloudflare R2 for files | No charge for downloads (E15), the largest variable cost here. But no India location: jurisdictions are EU, FedRAMP and US, and the `apac` hint is "best effort" (E16); a third account and a second CDN | Download transfer becomes the largest storage cost line, and OQ2 is answered no |
 | A4 | AWS directly: RDS Postgres and S3 in `ap-south-1` | Both in Mumbai and fully under our control, but a third cloud account whose network, access rules, pooling and backups an individual seller must run alone. Prices were not read for this ADR (`UNVERIFIED`) | Supabase fails a need it cannot meet (a lawyer requires backups provably in India, say); or the business takes on someone to run infrastructure |
 | A5 | Keep only content and images; treat rendered files as a cache that expires and is remade on demand | Cuts stored bytes by about half, since the PDF is about as large as its images (E20, `UNVERIFIED`), but F8 promises a download any time, and a remade file makes the user wait (feature-08 AC22) | Blob storage passes its trigger in [Revisit when](#revisit-when) |
@@ -139,14 +158,16 @@ book, versions and jobs included (`UNVERIFIED`). About 60 blob uploads per book 
 | Downloads from origin | $0.067 Blob transfer + $0.25 Fast Origin Transfer per GB (E11, E13) | 100 × 0.05 × 0.317 = $1.59 | 1,000 × 0.05 × 0.317 = $15.85 |
 | Blob uploads | $5.00 per million (E13) | 6,000 ops: $0.03 | 60,000 ops: $0.30 |
 | **Total a month** | | **$28.12 ≈ ₹2,595** | **$56.65 ≈ ₹5,229** |
-| **Per book made that month** | | **$0.281 ≈ ₹25.9** | **$0.0567 ≈ ₹5.23** |
+| **Per book made that month** | | **$0.281 ≈ ₹26.0** | **$0.0567 ≈ ₹5.23** |
 
 What this means, for `p4-11`: at 100 books a month the fixed database fee alone is ₹23 a book, more than a Basic
 book's price of about ₹20 (C8). N1 counts only the cost of making a book, so it is not broken, but the owner's margin
 is (OQ1). Reading downloads from origin (Decision 3) costs $1.25 more at 100 books and $12.50 more at 1,000 than cached
 reads at $0.067 per GB would; that is the price of AC24 and AC28. Blob storage grows each month that books are kept:
-at month 24 of 1,000 books a month it is $30. The Vercel Pro fee ($20 with $20 of usage credit, E14) is `p4-06`'s line
-and is not counted here.
+at month 24 of 1,000 books a month it is $30. Two offsets are not netted: Pro's Flat Rate CDN covers Blob Data Transfer
+up to 1 TB a month, though not Fast Origin Transfer, which would cut $0.34 and $3.35 (E25), but it excludes "download
+services" and file delivery that is "a majority of bandwidth usage", so whether our downloads count is `UNVERIFIED`;
+and the Pro fee's $20 usage credit (E14) is shared with functions, so `p4-06` and `p4-11` place it.
 
 ## Consequences
 
@@ -164,8 +185,9 @@ and is not counted here.
 - No blob is overwritten; no store is public; no store URL is stored in a table or shown on a page. The only one a
   browser receives is Decision 3's 60 s presigned GET, by redirect.
 - `library/` files are uploaded with `cacheControlMaxAge` 60 s and read only with `useCache: false`. This bounds, and
-  does not close, two open points: Vercel's pages do not say whether `cache=0` is signed, nor whether a cache hit
-  checks `validUntil` (E10). Closing them means streaming downloads, about $22.50 a month more at 1,000 books.
+  does not close, three open points: Vercel's pages do not say whether `cache=0` is signed, whether a cache hit checks
+  `validUntil`, nor whether an edge copy is per URL or per pathname (E10). Closing them means streaming downloads
+  (OQ3).
 - No module logs a topic, book content, name, contact or address; logs carry ids only.
 - No copy of the database or of the files is made outside this ADR (no exports, no dumps on a laptop) without a row in
   [Deletion and backups](#deletion-and-backups).
@@ -176,11 +198,15 @@ and is not counted here.
   `closure/`; both erasure-record prefixes, and a replay step on `account-closure` and `library`, get rows in §Account
   deletion; §Ports names this ADR for both ports.
 - A prototype card once the owner opens the two accounts: query round trip from a `bom1` function through the pooler;
-  a presigned GET with `useCache: false` failing at once after a delete; the Vercel edge test: objects X
-  (`cacheControlMaxAge` 60 s) and Y (default), each given a 60 s URL with `cache=0` stripped; a second fetch within
-  10 s must show a cache hit (control); at expiry + 5 s, Y served means a hit ignores `validUntil`; X must be refused
-  from 60 s after its first cached fetch while Y is still served (control); repeat with X deleted after caching; bytes per book from real renders; one restore drill on a throwaway
-  project, replaying erasure records.
+  a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; one restore
+  drill on a throwaway project, replaying erasure records, a pending one included; and the Vercel edge test on
+  `library/` objects X (max age 60 s), Y and Z (default max age), each given 60 s URLs with `cache=0` removed:
+  (1) X's first stripped fetch refused outright (4xx) means `cache=0` is signed and the edge gap is closed;
+  (2) else a second fetch within 10 s must show a cache hit (control); (3) at expiry + 5 s, Y served means a hit
+  ignores `validUntil`; (4) a second URL for X, issued after the first expired, stripped and fetched, then the first
+  fetched: served means copies are shared per pathname; (5) X refused from 60 s after its last cached fetch while Y is
+  still served (control for max age); (6) Z cached, then deleted: its refusal time, with Y still served, measures delete
+  invalidation apart from max age.
 - `p4-11` cost model: the lines above, per tier, with measured S and D.
 - The restore runbook, with the replay, before the first deletion feature ships (F1 or F8 deletion; not in the core).
 
@@ -224,7 +250,7 @@ it (see [Revisit when](#revisit-when)).
 |---|---|---|---|
 | E1 | Supabase region list includes "South Asia (Mumbai)", `ap-south-1`; the page says the region decides where the primary project data is stored, and says nothing of backups | https://supabase.com/docs/guides/platform/regions | 2026-12-24 |
 | E2 | Free: 500 MB database, 1 GB files, "paused after 1 week of inactivity", no automatic backups. Pro: from $25/month; $10 a month of compute credits, enough for one Micro instance; 8 GB disk then $0.125/GB; 100 GB files then $0.0213/GB; 250 GB egress then $0.09/GB; daily backups kept 7 days; logs 7 days. PITR $100/month per 7 days | https://supabase.com/pricing | 2026-12-24 |
-| E3 | "Pro Plan projects can access the last 7 days of daily backups"; "Database backups do not include objects you store via the Storage API"; PITR RPO 2 minutes, and with PITR "we will no longer take Daily Backups"; during a restore "The project is inaccessible", and it "replaces the current database state"; deleting a project removes "all associated data, including any backups". No way to delete a single backup is described | https://supabase.com/docs/guides/platform/backups | 2026-12-24 |
+| E3 | "Pro Plan projects can access the last 7 days of daily backups"; "Database backups do not include objects you store via the Storage API"; PITR RPO 2 minutes, and with PITR "we will no longer take Daily Backups"; a daily restore puts "the desired backup data to your project" and "The project is inaccessible during this process"; under PITR, "Restoring to an earlier point in time replaces the current database state"; deleting a project removes "all associated data, including any backups". No way to delete a single backup is described | https://supabase.com/docs/guides/platform/backups | 2026-12-24 |
 | E4 | Smart CDN, on Pro and above. "Smart CDN treats each unique token as a separate cache key"; "the first request with any given signed URL results in a cache miss"; "If you generate a new signed URL on every request, the cache will never be warm and every request hits the origin"; a `cacheNonce` query string bypasses it; "Deleting the object invalidates all cached entries for that object across all tokens", in "up to 60 seconds"; "subsequent requests using that exact same URL will receive a cache hit"; "Revoking or expiring a token does not purge its CDN cache entry". "Token expiry (`expiresIn`) and the object's response cache TTL (`cacheControl`) are independent. Once a response is cached at the edge, that cached response can continue to be served for the same signed URL until the CDN cache duration expires, even if the token in that URL has already expired. If you need to cut off access to an asset, delete the object from the bucket rather than relying on token expiry alone." Elsewhere: "When Smart CDN is enabled, the asset is cached on the CDN for as long as possible. You can still control how long assets are stored in the browser using the `cacheControl` option"; a browser TTL "typically set to 1 hour" by default (re-read for this fix) | https://supabase.com/docs/guides/storage/cdn/smart-cdn | 2026-12-24 |
 | E5 | Transaction-mode pooler, port 6543, "for serverless and edge functions"; no prepared statements in transaction mode; `listen`/`notify`, session advisory locks and temporary tables are "lost between transactions"; direct connections for migrations, on IPv6 unless the IPv4 add-on; session mode on port 5432 | https://supabase.com/docs/guides/database/connecting-to-postgres | 2026-12-24 |
 | E6 | Micro: ~$10/month, 1 GB, 60 direct connections, 200 pooler clients. Small: ~$15/month, 2 GB, 90 and 400 | https://supabase.com/docs/guides/platform/compute-and-disk | 2026-12-24 |
@@ -241,11 +267,12 @@ it (see [Revisit when](#revisit-when)).
 | E17 | `UNVERIFIED` as law: DPDP Rules 2025 notified 13 November 2025; Rules 3, 5–16, 22, 23 from 13 May 2027; Rule 8(3) keeps personal data, traffic data and logs "at least one year from the date of processing for the purposes listed in the Seventh Schedule"; Rule 13(4) bars Significant Data Fiduciaries from moving traffic data abroad; no general localisation rule identified. Law-firm and publisher summaries; the gazette text was not read (pib.gov.in refused the read) | https://www.barandbench.com/law-firms/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025 · https://www.scconline.com/blog/post/2025/11/14/meity-notified-digital-personal-data-protection-rules-2025/ | 2026-12-24 |
 | E18 | Vercel functions in Mumbai: $0.140 per hour of active CPU, $0.0116 per GB-hour | `pdf-rendering` C1.6 (CONFIRMED) | 2026-12-20 |
 | E19 | Function request bodies capped at 4.5 MB; "larger uploads can go straight to Vercel Blob" | `pdf-rendering` C1.5 (CONFIRMED) | 2026-12-20 |
-| E20 | `UNVERIFIED`: 50 pages with one photo a page made a 24 MB PDF; the file grew by about the size of the photos | `pdf-rendering` C7.3, C7.4 (UNSOURCED: our laptop test), used only as a planning input | 2026-12-20 |
+| E20 | `UNVERIFIED`: with one photo a page, 50 pages made a 24 MB PDF and 200 pages a 94.5 MB one; the file grew by about the size of the photos | `pdf-rendering` C7.3, C7.4 (UNSOURCED: our laptop test), used only as a planning input | 2026-12-20 |
 | E21 | ₹92.31 = $1, dated 18 December 2026 | `ai-cost` C7.1 (PARTIAL; cited in its safe form: the rate and its date) | 2026-12-20 |
 | E22 | Storage's origin is "the storage server running in the same region as your project"; the page says nothing of signed URLs or token expiry | https://supabase.com/docs/guides/storage/cdn/fundamentals | 2026-12-24 |
 | E23 | Vercel function time limit: 300 s default; Pro and Enterprise up to 800 s | `pdf-rendering` C1.1 (CONFIRMED) | 2026-12-20 |
 | E24 | `put()` option `cacheControlMaxAge`: "A number in seconds to configure how long Blobs are cached. Defaults to one month. Cannot be set to a value lower than 1 minute." Whether `cache=0` is signed, or `validUntil` checked on a cache hit, is not on this page either | https://vercel.com/docs/vercel-blob/using-blob-sdk | 2026-12-24 |
+| E25 | Flat Rate CDN, Pro: the included tier is "1M" CDN requests and "1 TB" of data transfer; it covers "Fast Data Transfer" and "Blob Data Transfer" (Fast Origin Transfer is not listed); not eligible: "Bulk file distribution or download services" and delivery of files "where such delivery constitutes a majority of bandwidth usage" | https://vercel.com/docs/pricing/flat-rate-cdn | 2026-12-24 |
 
 ## Revisit when
 
@@ -256,11 +283,12 @@ it (see [Revisit when](#revisit-when)).
 - Supabase's bill exceeds 10% of a month's revenue for three months running (author's threshold): reweigh A1.
 - Supabase states in writing that `cacheControl` caps its Smart CDN edge cache for signed URLs: supersede Decision 2
   with A2 (a).
-- The Vercel edge test serves X more than 60 s after its first cached fetch, with its controls passing: stream
-  `library/` downloads (about $22.50 a month more at 1,000 books) or reopen A2, in a new ADR.
+- The Vercel edge test serves X more than 60 s after its last cached fetch, or Z more than 60 s after its delete, with
+  the controls passing: stream `library/` downloads (OQ3's cost) or reopen A2, in a new ADR.
+- The owner answers OQ3 "stream": supersede Decision 3.
 - Download transfer passes $25 a month: reweigh A2 and A3, or cached Blob reads if the owner accepts a 60-second window.
 - Blob storage passes $25 a month: reweigh A5.
-- A day's lost orders would cost more than PITR's $100 a month (a day's revenue above about ₹9,200): supersede
+- A day's lost orders would cost more than PITR's $100 a month (a day's revenue above about ₹9,230): supersede
   Decision 4 with PITR (A6).
 - Pooler clients near Micro's 200, or the database's CPU stays high: move to Small (E6); a setting, not a new ADR.
 - The prototype follow-up measures a round trip, bytes per book or a delete behaviour other than assumed here: correct
