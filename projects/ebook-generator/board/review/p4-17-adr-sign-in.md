@@ -4,7 +4,7 @@ title: "ADR: sign-in (Google, email link, phone code)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:36:12+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-17-adr-sign-in — ADR: sign-in (Google, email link, phone code)
@@ -70,3 +72,4 @@ The module map's `accounts` port has no deciding card. SPEC names three sign-in 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): wrote `adr/0007-sign-in.md` (240 lines): Better Auth in the `accounts` adapter, all four F1 methods, every code and link sent by the app through `messaging` (wording in `languages`); phone code ₹0.30 (MSG91 + GST) to ₹7.68 (Twilio) per SMS, Firebase ₹6.46; DLT falls on us (owner OQ1). Rejected Firebase, Clerk, Supabase Auth, Auth.js. Not done here: `adr/INDEX.md` row (parallel ADR cards), the module-map additions (`accounts.handle`, `accounts_verifications`, `accounts_rate_limits`), the prototype card. Pre-flight walked against reviewer-architecture.md (ADR checklist; module-map items n/a), 5 items fixed; the card line is not ticked by this session.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed. Better Auth (MIT, in-app). Module-map follow-ups on p4-01-module-map.m2.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
