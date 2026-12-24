@@ -159,7 +159,17 @@ Fixes before round 2:
 | 2 | High: dropQueued(contact) had no contact once erased, so a restored final text was sent twice | messaging.send keeps ref (the user id, never an address) on each queued entry; step 7, notifications and accounts pass it; the replay calls dropQueued(userId) before the runner starts | yes: phone-only final text, backup after step 8, delivered, restored | check_m6 (H2 items), 0 now |
 | 3 | High: a same-order duplicate was "recorded and nothing more", user untold (f09 AC22) | billing records it, never refunds it itself, and tells the user by email and in the app with the bank's normal-refund time (E18); every refunded duplicate is told | yes: at ec48bcf no notice on any path | check_m6 (H3 items), 0 now |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 2 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned fb8c4f0
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | deletion-payments.md:72-80 (module-map.md:46; account-deletion.md:118) | restoreOutcomes assumes every payment is delivered or refunded, but step 3 does not wait for a pending payment, and a declined attempt or an auto-refunded same-order duplicate is neither; "every other" is marked refunded and a refund retried forever, which Razorpay refuses for a non-captured payment (refunds/create-normal); a false refund enters the legally kept payment records (SPEC F1) |
+  | 2 | Medium | deletion-payments.md:79 | the refund-read call is credited to ADR 0001, which names none; not in Gaps or on a card; the retry needs a refund queue billing does not own (risk-001) |
+  | 3 | Medium | account-deletion.md:161, :224-230 vs 0006:84-86, :106-107 | the done record's payment outcomes and the replay's restoreOutcomes and dropQueued extend ADR 0006 without a Gaps entry |
+  | 4 | Low | INDEX.md:9 | the deletion-payments.md row still says "held payments" |
+  Round-1 Highs closed on both pins (outcomes in the done record; ref and dropQueued(userId) before the runner; duplicates told, none after step 4). check_m6 16 at ec48bcf, 0 here; check_map2, m4, m5, readonly pass; 274/268/102, INDEX exact. Finding 1 was introduced by the H1 fix.
+  ```
 
 ## Handoff log
 
