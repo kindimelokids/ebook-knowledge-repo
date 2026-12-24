@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap
 title: Fix surviving finding — final-text-cap
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -121,3 +121,4 @@ for bad in 'three days of the caps' 'bounded by L4 + L6 + L7, alerted'; do grep 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in `adr/0007-sign-in.md` §Limits (300 lines; INDEX row exact). Before: sign-up (one L4 code), delete at once, the AC28 final text outside every cap, AC29 makes the number new; a day ₹4,000-5,000 against ₹2,000. After: `messaging` owns the money pools; every text to a phone user draws on L4 (codes to new numbers), L6 (not yet paid: codes, AC17 notices, the AC28 final text) or L7 (paid); a spent pool refuses codes and queues notices to midnight IST, dropped after 3 days (the AC28 loss for a never-paid account is in OQ3); the loop costs one L4 code plus one L6 final text, the day at most ₹2,000 for every text; the alert is 3 days of the pools (₹6,000 under (a)). AC2: every text swept (codes, AC17 notices incl. receipts and the C7 renewal notice, AC28, owner alerts by email); a non-text loop found: sign-up credits farming via AC29, for p4-11 and F9. AC3: the check under Regression check fails on the 4a07ec8 text, passes now. For 0008: `messaging.send(…, pool) → sent | refused | queued` and `messaging_pools`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. messaging owns money pools L4/L6/L7; every text (codes, AC17, AC28) draws on one; spent pool refuses codes, queues notices to midnight IST (drop after 3 days); ceiling at most ₹2,000/day for every text; alert ₹6,000; check inline (FAIL at 4a07ec8 copy, PASS now).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
