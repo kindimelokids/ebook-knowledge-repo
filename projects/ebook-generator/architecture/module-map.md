@@ -28,32 +28,32 @@ prefix and job queue below appears in one row only, and a module's tables share 
 | Rank | Module | Responsibility (one sentence) | Public interface (`index.ts`) | Owns (tables · storage · queues) |
 |---|---|---|---|---|
 | 0 | `db` | Gives every module a connection, transactions and a migration runner, and owns no table. | `tx(fn)`, `query(sql, args)`, `migrate(moduleName, dir)` | nothing |
-| 0 | `jobs` | Runs named background queues durably, with delays and resumable steps, behind the job-runner port. | `defineQueue(name, owner, handler)`, `enqueue(name, payload, {runAt?})`, `step(name, fn)` | nothing; each queue belongs to the module that defines it |
-| 0 | `blob-store` | Stores and serves files under a prefix behind the storage port, and owns no prefix itself. | `put(prefix, key, bytes)`, `get(prefix, key)`, `signedUrl(prefix, key, ttl)`, `remove(prefix, key)` | nothing; each prefix belongs to one module |
+| 0 | `jobs` | Runs named background queues durably, with delays and resumable steps, behind the job-runner port. | `defineQueue(name, owner, handler)`, `enqueue(name, payload, {runAt?})`, `step(name, fn)`; the port deletes an entry's payload once it is done or abandoned (a requirement on `p4-06`) | nothing; each queue belongs to the module that defines it |
+| 0 | `blob-store` | Stores and serves files under a prefix behind the storage port, and owns no prefix itself. | `put(prefix, key, bytes, {expiresInDays?})`, `get(prefix, key)`, `signedUrl(prefix, key, ttl)`, `remove(prefix, key)` | nothing; each prefix belongs to one module |
 | 0 | `book-model` | Defines a book's structured content (from `architecture/book-schema.json`, `p4-02`), the four types' section lists and order, and validates content against them. | types `BookContent`, `Part`, `BookType`, `SectionList`; `validate(content)`, `sectionsOf(type)`, `pageRange(n) → [n, n+2]` | nothing |
-| 0 | `languages` | Knows the nine languages (script, direction, allowed characters) and holds every word the app shows or sends, in all nine. | `LANGS`, `dir(lang)`, `badChars(text, lang)`, `t(key, lang, params)` | the message catalogue files |
+| 0 | `languages` | Knows the nine languages (script, direction, allowed characters) and holds every word the app shows or sends, in all nine. | `LANGS`, `dir(lang)`, `badChars(text, lang)`, `t(key, lang, params)`, `sms(kind, lang, params) → {text, dltTemplateId}` | the message catalogue files, each SMS wording beside its DLT template id (ADR 0008) |
 | 0 | `ui-kit` | Turns the Phase 3 design tokens into shared screen components. | components, `tokens` | the token files |
 | 1 | `metering` | Records what each AI call, image and render cost, per book and per attempt. | `record(ref, kind, units, costMinor)`, `totalFor(bookId)`, `eraseUser(userId, bookIds)` (anonymises) | `metering_usage` |
 | 1 | `catalog` | Holds what is for sale and at what price: tiers, per-book prices, packs, the plan, sign-up credits, and quotes a price. | `tier(id)`, `quote(userId, orderSpec, currency) → Quote` (stored with `userId`), `packs()`, `plan()`, `signUpCredits()`, setters for the admin, `eraseUser(userId, bookIds)` | `catalog_tiers`, `catalog_prices`, `catalog_packs`, `catalog_plan`, `catalog_quotes` |
-| 1 | `messaging` | Sends one email or text, worded by `languages`, to a contact it is given, behind the messaging port, and keeps nothing once it is sent. | `send(contact, lang, kind, params)` | queue `messaging.send` (an entry holds the contact until it is sent, then is deleted) |
-| 2 | `accounts` | Signs people in and out (sending codes and links through `messaging`), keeps their profile, app language, role and whether a deletion is waiting. | `signUp`, `signIn(method, proof)`, `session(req)`, `profile(userId)`, `setAppLanguage`, `isAdmin`, `users(filter)`, `setClosing(userId, on)`, `isClosing(userId)` (a deletion is waiting, f01 AC25), `eraseUser(userId, bookIds)`; event `UserSignedUp` | `accounts_users`, `accounts_identities`, `accounts_sessions`; queue `accounts.events` |
+| 1 | `messaging` | Sends one email or text, worded by `languages`, to a contact it is given, behind the messaging port, and keeps nothing once it is sent. | `send(contact, lang, kind, params)`; a text's words and DLT template id come from `languages.sms`, the DLT entity id and header from its own config | queue `messaging.send` (an entry holds the contact until it is sent, then is deleted) |
+| 2 | `accounts` | Signs people in and out (sending codes and links through `messaging`), keeps their profile, app language, role and whether a deletion is waiting. | `signUp`, `signIn(method, proof)`, `handle(request) → Response` (the sign-in routes, ADR 0007), `session(req)`, `profile(userId)`, `setAppLanguage`, `isAdmin`, `users(filter)`, `setClosing(userId, on)`, `isClosing(userId)` (a deletion is waiting, f01 AC25), `eraseUser(userId, bookIds)`; event `UserSignedUp` | `accounts_users`, `accounts_identities`, `accounts_sessions`, `accounts_verifications`, `accounts_rate_limits`; queue `accounts.events` |
 | 2 | `ai-text` | Sends a prompt to the text model chosen for a purpose and tier, and returns JSON and its usage, behind the text-AI port. | `complete({purpose, tier, prompt, schema, costRef}) → {json, usage}` | the routing table purpose × tier → model |
 | 3 | `notifications` | Keeps a user's in-app notices and hands each email or text to `messaging` with the user's contact and app language, read when the notice is made. | `notify(userId, kind, params)`, `notices(userId)`, `markRead`, `eraseUser(userId, bookIds)` | `notifications_notices`, `notifications_sent` (kind and time, no address) |
 | 3 | `ledger` | Keeps every user's credits: allowance and never-expiring credits, spends, returns and grants. | `balance(userId)`, `spend(userId, n, ref) → SpendId`, `returnSpend(SpendId)`, `addCredits(userId, n, source)`, `startAllowanceMonth`, `endAllowanceMonth`, `eraseUser(userId, bookIds)` (forfeits every credit) | `ledger_entries` |
 | 3 | `content-policy` | Decides what may be written: the refused-topics list, the order-time topic check, and the disclaimer wording per kind and language. | `checkTopic(topic, lang) → {refused, reason?, kind?}`, `disclaimer(kind, lang, at)` (the wording in force at `at`, f04 AC12, D2), `setDisclaimer` (adds a dated wording, never overwrites) | `policy_refused_topics`, `policy_disclaimers` |
 | 3 | `writer` | Writes and regenerates a book's parts as structured content, per type, from an order, a rewrite instruction or a fix request. | `outline(spec)`, `writePart(spec, partRef, feedback?)` | the prompt files |
 | 3 | `layout` | Turns content into a printable document by the type's fixed template and theme, for each file format, and owns limits a theme sets. | `compose(content, format) → RenderInput`, `fieldLimits(type)` (the back-cover cap among them), `spineFrom(pages)` | the four templates, themes and fonts |
-| 4 | `billing` | Takes and refunds money and runs the plan: payments, receipts, mandates, renewals, billing country, behind the payment port. | `pay(purpose, ref, Quote)`, `refund(paymentId)`, `subscribe`, `cancelPlan`, `closeAccount(userId)` (cancel every mandate, refund any plan payment confirmed later), `currencyFor(userId)`, `setBillingCountry`, `handleProviderEvent`, `payments(filter)`, `eraseUser(userId, bookIds)`; events `PaymentConfirmed`, `PaymentFailed` | `billing_payments`, `billing_refunds`, `billing_plans`, `billing_mandates`, `billing_country`; queues `billing.renewals`, `billing.events` |
+| 4 | `billing` | Takes and refunds money and runs the plan: payments, receipts, mandates, renewals, billing country, behind the payment port. | `pay(purpose, ref, Quote)`, `refund(paymentId)`, `subscribe`, `cancelPlan`, `closeAccount(userId)` (cancel every mandate, refund any plan payment confirmed later), `currencyFor(userId)`, `setBillingCountry`, `handleProviderEvent`, `payments(filter)`, `finalNoticeFacts(userId)` (an announced debit, a pending payment, the bank's refund time: f01 AC22, AC22a), `eraseUser(userId, bookIds)`; events `PaymentConfirmed`, `PaymentFailed` | `billing_payments`, `billing_refunds`, `billing_plans`, `billing_mandates`, `billing_country`; queues `billing.renewals`, `billing.events` |
 | 4 | `images` | Makes, restyles and checks a book's images in its one style guide, behind the image-AI port, and keeps the preset styles and the image model per tier. | `styleGuide(bookId, presetId)`, `make(guide, prompt, costRef)`, `checkUpload(bytes)`, `restyle(upload, guide)`, `presets()`, `deleteForBook(bookId)`, `eraseUser(userId, bookIds)` | the routing table tier → image model; `images_presets`, `images_assets`, `images_guides`; storage `images/` |
 | 4 | `validator` | Judges a draft or version: the free checks, the AI judge, the readability limits per level and language. | `freeChecks(content, pageCounts)`, `judge(content, parts?, costRef) → Report`, `reports(filter)`, `eraseUser(userId, bookIds)` | `validator_reports`, `validator_readability_limits` |
 | 4 | `render` | Makes a file from a composed document and counts its pages, behind the renderer port. | `render(content, format) → {bytes, pages}` | nothing |
-| 5 | `library` | Keeps every user's books, versions and version files, enforces the rules across versions, and serves downloads. | `createBook`, `addVersion(bookId, content, files, origin, madeFrom)` (refuses a version that breaks a [cross-version rule](#rules-every-module-keeps)), `version(id)`, `disclaimerOf(bookId)`, `list(userId)`, `download(versionId, format)`, `books(filter)`, `deleteBook`, `eraseUser(userId, bookIds)` | `library_books`, `library_versions`, `library_files`; storage `library/`; queue `library.remake` |
-| 6 | `generation` | Runs attempts to make content (an order, a preview, a rewrite, a check, a fix) to a caller's retry and deadline policy, and saves a passing result. | `start(jobSpec, policy{maxAttempts, lateAt, endAt}) → JobId`, `stop(JobId)`, `status(JobId)`, `eraseUser(userId, bookIds)`; events `JobLate`, `JobSucceeded`, `JobEnded` | `generation_jobs`, `generation_attempts`; queues `generation.attempts`, `generation.events` |
-| 7 | `orders` | Takes an order from form to delivered or refunded: topic check, price, payment or credits, free previews, the order's deadlines and refunds. | `draft(form)`, `preview(orderId)`, `accept(orderId, payWith)`, `order(id)`, `notEnded(age)`, `running(userId)` (previews excluded), `stopPreviews(userId)`, `eraseUser(userId, bookIds)`, screens | `orders_orders`, `orders_previews` |
+| 5 | `library` | Keeps every user's books, versions and version files, enforces the rules across versions, and serves downloads. | `createBook`, `addVersion(bookId, content, files, origin, madeFrom)` (refuses a version that breaks a [cross-version rule](#rules-every-module-keeps)), `version(id)`, `disclaimerOf(bookId)`, `list(userId)`, `download(versionId, format)`, `books(filter)`, `deleteBook`, `eraseUser(userId, bookIds)`, `replayErasures()` | `library_books`, `library_versions`, `library_files`; storage `library/`, its erasure records `library/erasures/`; queue `library.remake` |
+| 6 | `generation` | Runs attempts to make content (an order, a preview, a rewrite, a check, a fix) to a caller's retry and deadline policy, and saves a passing result. | `start(jobSpec, policy{maxAttempts, lateAt, endAt}) → JobId`, `stop(JobId)` (no attempt starts or saves after the mark; `JobEnded` follows), `status(JobId)`, `eraseUser(userId, bookIds)`; events `JobLate`, `JobSucceeded`, `JobEnded` | `generation_jobs`, `generation_attempts`; queues `generation.attempts`, `generation.events` |
+| 7 | `orders` | Takes an order from form to delivered or refunded: topic check, price, payment or credits, free previews, the order's deadlines and refunds. | `draft(form)`, `preview(orderId)`, `accept(orderId, payWith)`, `order(id)`, `notEnded(age)`, `running(userId)` (a preview counts only while being stopped, until its `JobEnded`), `stopPreviews(userId)`, `eraseUser(userId, bookIds)`, screens | `orders_orders`, `orders_previews` |
 | 7 | `edits` | Changes a version the user owns: text edits, image swaps, paid rewrite with AI and paid check with AI. | `saveEdit(versionId, patch)`, `swapImage`, `rewrite(versionId, partRef, instructions)`, `check(versionId)`, `running(userId)`, `eraseUser(userId, bookIds)`, screens | `edits_requests` |
 | 8 | `fixes` | Handles a fix request within its window, and the refund of a fix that fails. | `request(versionId, what)`, `adminFix(versionId)`, `windowOf(versionId)`, `notEnded(age)`, `running(userId)`, `eraseUser(userId, bookIds)`, screens | `fixes_requests` |
 | 9 | `admin` | Gives the owner the admin view over prices, styles, users, books, payments, costs, fixes, refunds and disclaimers. | screens and actions, each guarded by `accounts.isAdmin`; `eraseUser(userId, bookIds)` (anonymises the log) | `admin_actions` (audit log) |
-| 10 | `account-closure` | Deletes an account: shows what is given up, cancels the plan, waits for running work to end, then has every module erase it ([Account deletion](#account-deletion)). | `preview(userId)`, `close(userId)`, `cancel(userId)`, screens | `closure_requests` (progress; the contact and language until the last step); queue `closure.steps` |
+| 10 | `account-closure` | Deletes an account: shows what is given up, cancels the plan, waits for running work to end, then has every module erase it ([Account deletion](#account-deletion)). | `preview(userId)`, `close(userId)`, `cancel(userId)` (only while `waiting`), `replayErasures()`, screens | `closure_requests` (state `waiting` → `erasing`; the contact, language and final-notice facts until the last step); storage `closure/`, its erasure records `closure/erasures/`; queue `closure.steps` |
 | 11 | `app` | Wires everything: route files, adapters chosen by configuration, event subscriptions; no behaviour of its own. | Next.js route files in `src/app/` | route files only |
 
 ## Allowed calls
@@ -87,7 +87,7 @@ are idempotent.
 | `edits` (7) | `generation`, `library`, `validator`, `render`, `images`, `layout`, `ledger`, `notifications`, `accounts` (`isClosing`), `book-model`, `db` | `generation.*` for its own jobs |
 | `fixes` (8) | `orders`, `edits`, `generation`, `library`, `billing`, `ledger`, `notifications`, `accounts` (`isClosing`), `db` | `generation.*` for its own jobs |
 | `admin` (9) | `accounts`, `catalog`, `images`, `billing`, `content-policy`, `ledger`, `orders`, `fixes`, `validator`, `metering`, `library`, `db` | none |
-| `account-closure` (10) | `accounts`, `catalog`, `metering`, `messaging`, `notifications`, `ledger`, `billing`, `images`, `validator`, `library`, `generation`, `orders`, `edits`, `fixes`, `admin`, `jobs`, `db` | none; its queue asks `running(userId)` of `orders`, `edits` and `fixes` until all are false |
+| `account-closure` (10) | `accounts`, `catalog`, `metering`, `messaging`, `notifications`, `ledger`, `billing`, `images`, `validator`, `library`, `generation`, `orders`, `edits`, `fixes`, `admin`, `blob-store`, `jobs`, `db` | none; its queue asks `running(userId)` of `orders`, `edits` and `fixes` until all are false |
 | `app` (11) | every module's `index.ts` | wires all subscriptions |
 
 Each `generation` job carries its owner (`orders`, `edits` or `fixes`); a subscriber acts only on its own jobs.
@@ -117,21 +117,32 @@ F1 deletes "the account, books, files and credits", keeping "only the payment re
 (SPEC F1, R14, R48); afterwards the admin finds "no user, book, file or credit balance of it" and nothing that
 leads to its books (feature-01 AC23, AC28-AC30). **How:** every module that holds a user's or a book's data
 has `eraseUser(userId, bookIds)`, idempotent; `account-closure` (rank 10) calls them, so every call points down.
-At confirmation it sets `accounts.setClosing(userId, true)`, which `orders`, `billing`, `edits` and `fixes` read
-through `accounts.isClosing` to refuse new work (AC25); calls `orders.stopPreviews` (AC24: nothing charged or
-returned); and `billing.closeAccount` (AC21). `cancel` clears the flag (AC27). When `running(userId)` is false in
-`orders`, `edits` and `fixes`, its queue `closure.steps` copies the contact and language (`accounts.profile`) and the
-book ids (`library.books`) into `closure_requests`, where a resumed step reads them; then calls, one `jobs.step`
-each: `fixes`, `edits`, `orders`, `generation`, `library`, `validator`, `images`, `metering`, `ledger`, `billing`,
-`catalog`, `notifications`, `admin`, `accounts`; then `messaging.send` for the final message (AC28); then erases
-its own request, and with it the last copy of the contact. A refund notice made by the last failing work (AC26)
-was handed to `messaging`, with its contact, before that work counted as ended, so it is still sent.
+`close` writes the `closure_requests` row (`waiting`) and enqueues `closure.steps`; a sweep of that queue restarts
+any row whose steps are not done. Each step is its own `jobs.step`, in order, and first stops if the row is cancelled:
+1. `accounts.setClosing(userId, true)`: `orders`, `billing`, `edits`, `fixes` read `isClosing` and refuse new work (AC25).
+2. `billing.closeAccount` (AC21). 3. `orders.stopPreviews` (AC24): nothing is charged or returned, and the preview
+   counts in `orders.running` until its `JobEnded`, so no attempt saves after the erase begins (AC23, AC30).
+4. Wait until `running(userId)` is false in `orders`, `edits` and `fixes` (AC24). Until then `cancel` may move the
+   row from `waiting` to cancelled and clear the flag (AC27).
+5. Read the contact and language (`accounts.profile`), the book ids (`library.books`) and `billing.finalNoticeFacts`
+   (the final message's AC22, AC22a text); then, in one `db.tx` on its own row, a compare-and-set moves it from
+   `waiting` to `erasing` and stores them, so a racing `cancel` wins or loses whole; after it `cancel` is refused.
+6. Write `closure/erasures/<closureId>.json` (user and book ids only, expires after 8 days, ADR 0006 proposed).
+7. `eraseUser` on `fixes`, `edits`, `orders`, `generation`, `library`, `validator`, `images`, `metering`, `ledger`,
+   `billing`, `catalog`, `notifications`, `admin`, `accounts`.
+8. `messaging.send` the final message from the row (AC28); then erase the row, the last copy of the contact.
+
+A refund notice made by the last failing work (AC26) was handed to `messaging`, with its contact, before that
+work counted as ended, so it is still sent; `jobs` deletes each sent entry's payload. After a database restore,
+before the app serves a request, the runbook calls `account-closure.replayErasures()` and
+`library.replayErasures()`, which repeat the idempotent erasures for every record still stored (ADR 0006).
 
 Every item §Modules lists as owned, checked:
 
 | Owned item | At deletion | Why |
 |---|---|---|
-| `accounts_users` (with the closing flag), `accounts_identities`, `accounts_sessions` | erased | AC23 (signed out everywhere), AC29 (no account found) |
+| `accounts_users` (with the closing flag), `accounts_identities`, `accounts_sessions`, `accounts_verifications` | erased | AC23 (signed out everywhere), AC29 (no account found) |
+| `accounts_rate_limits` | rows keyed by the user or its contact erased; the rest expire with their window | AC30; ADR 0007 (proposed) |
 | `catalog_quotes` | the user's erased, found by `userId` | AC30 |
 | `catalog_tiers`, `_prices`, `_packs`, `_plan`; `policy_refused_topics`, `policy_disclaimers`; `images_presets`; `validator_readability_limits`; prompt, template, theme, catalogue, token and both routing files | nothing to erase | admin or product data; no user or book in them |
 | `metering_usage` | anonymised: user and book removed, cost and date kept | AC30; the owner's cost totals stay right (author's choice) |
@@ -147,7 +158,8 @@ Every item §Modules lists as owned, checked:
 | `generation_jobs`, `generation_attempts` | erased | AC30: they hold topics and instructions |
 | `orders_orders`, `orders_previews`, `edits_requests`, `fixes_requests` | erased | AC30: they hold topics, instructions and complaints |
 | `admin_actions` | anonymised: user and book removed, the action and date kept | AC30 (author's choice: the owner keeps a record of grants and refunds) |
-| `closure_requests` | erased, as the last step, contact and language with it | AC28, AC29: nothing but payment records remains |
+| `closure_requests` | erased, as the last step, contact, language and final-notice facts with it | AC28, AC29: nothing but payment records remains |
+| storage `closure/`, `closure/erasures/`, `library/erasures/` | records hold ids only and expire by themselves after 8 days | ADR 0006 (proposed): a restore cannot bring an erased user or book back; lawful for 8 days: `UNVERIFIED`, its LQ2 |
 | every other queue (`*.events`, `billing.renewals`, `generation.attempts`, `library.remake`, `closure.steps`) | entries carry ids, never content or addresses; a step for an erased id does nothing | AC24: running work has ended before erasure |
 
 ## Core-first slice
@@ -211,10 +223,10 @@ finding against this map.
 | A rewrite's 5-minute notice or its 3 retries | `edits` |
 | Readability limits for one level and language, or what the AI judge scores | `validator` |
 | Add a refused topic; change the disclaimer wording | `content-policy` |
-| The Hindi wording of any screen or message | `languages` |
+| The Hindi wording of any screen or message, or an SMS's wording with its DLT template id | `languages` |
 | The text model used by Basic | `ai-text` |
 | The image model used by Basic | `images` |
-| A rule across a book's versions (same profile, numbering, `madeFrom`, a kept disclaimer page) | `library` |
+| A rule across a book's versions (same profile, numbering, `madeFrom`, a kept disclaimer page, a kind raced in) | `library` |
 | Which disclaimer wording a book ordered on a given date carries | `content-policy` |
 | When a deletion starts or stops waiting, and stopping its free previews | `account-closure` |
 | Basic's image count or maximum pages | `catalog` |
@@ -246,13 +258,18 @@ A new message or screen touches its feature module and `languages`, because all 
    f07 AC15), whatever `madeFrom` holds: an edit of V1 made after rewrite V2 added the page keeps it. A kind added
    for the first time carries `content-policy.disclaimer(kind, lang, profile.orderedAt)` (f04 AC12, D2).
    `library.disclaimerOf(bookId)` returns the book's kinds and wordings so far, so `generation` and `edits` put the
-   page in before they call `addVersion` (`book-schema.md` §What the schema does not check).
+   page in before they call `addVersion` (`book-schema.md` §What the schema does not check). `addVersion` checks
+   under a lock on the book's row. **If another job added a kind meanwhile**, `addVersion` itself adds the missing
+   kinds with their wordings, re-renders through `render` and re-counts, under the same lock; this is not a failed
+   attempt. A rewrite still ends as its own version made from V (f07 AC19): only the page is added (f04 AC27). Only
+   if the count then leaves N to N+2 does it refuse, with the count: a rewrite or fix regenerates the parts it may
+   change in the same attempt, and fails it if it cannot (f10 AC11, AC18); a user's save is refused (f07 AC12).
 7. A change to a public interface here, or a new module, is a change to this map, reviewed as one.
 8. A new table, storage prefix or queue gets its row in [Account deletion](#account-deletion), and an `eraseUser` when it holds a user's or a book's data.
 
 ## Choices this map makes
 
-None of these is the owner's; each is the author's (A1-A7 p4-01, 2026-12-23; A8-A10 p4-01.m1, 2026-12-24) and open to review.
+None of these is the owner's; each is the author's (A1-A7 p4-01, 2026-12-23; A8-A10 p4-01.m1, A11 p4-01.m2, 2026-12-24) and open to review.
 
 - **A1** Modules under `src/modules/`, routes under `src/app/` only, as Next.js allows ([nx]).
 - **A2** All wording in nine languages in `languages`, so the Hindi native reader (owner 2026-12-23) reviews one place.
@@ -269,13 +286,13 @@ None of these is the owner's; each is the author's (A1-A7 p4-01, 2026-12-23; A8-
 - **A9** The deletion-waiting flag lives in `accounts`, which every refusing module may read; the progress stays in
   `closure_requests`. Beat: an event to each module (four copies of one fact).
 - **A10** `library` owns the cross-version rules: it holds the versions. Beat: `book-model` (sees one version only).
+- **A11** `addVersion` completes a page raced by another job's new kind (rule 6), so one module holds that policy.
+  Beat: each caller re-reads and retries (two modules); failing the attempt (the user pays for a race).
 
 ## Gaps
 
-- The render engine, text and image AI, file storage and database, sign-in, and email and text messages were
-  undecided when this map was written; the orchestrator filed `p4-13` to `p4-18` for them on 2026-12-24.
+- No ADR is accepted on 2026-12-24. ADRs 0006-0008 are `proposed`; their adapter details here (erasure records,
+  `handle`, DLT ids) follow them as proposed. ADR 0001 names this map's `billing` `payments`: one name must win.
 - `p4-02`, `p4-11` and `p4-12` add files to `architecture/` but do not list `architecture/INDEX.md` in `modules`.
-- No accepted ADR exists on 2026-12-24: `adr/0001-payment-provider.md` is `proposed` and names the module `payments`;
-  it is this map's `billing`, and one name must win when it is accepted.
 
 [nx]: https://nextjs.org/docs/app/getting-started/project-structure
