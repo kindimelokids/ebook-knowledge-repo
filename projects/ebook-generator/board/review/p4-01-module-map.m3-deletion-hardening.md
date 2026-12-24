@@ -4,7 +4,7 @@ title: "Module map: deletion hardening and the round-1 follow-ons"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m2-round-1-mediums]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T11:04:38+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m3-deletion-hardening — Module map: deletion hardening and the round-1 follow-ons
@@ -74,3 +76,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 done. Split: new `architecture/account-deletion.md` (101 lines; steps, safety table, deletion fates, restore replay), `module-map.md` 260 lines with a pointer section and links both ways; INDEX row added, counts exact. m2 findings 1-10 closed (put returns `exists`, `blob-store.list`, restored row erased without a second send, ambient `db.tx` makes close and cancel one commit each, `library.running` and a write-then-check backstop, raced page gets `validator.freeChecks`, pending per-book payment counts as running, facts read at confirmation, no render under the lock and `addVersion`'s return shown, step 7 keyed send). ADR 0007: `accounts_links`, `messaging.priceOf`, L2-L5 counts. D-Q2: `book-model.sameShape` in rule 6. ADR 0006: `library` reads `fresh` (useCache false). Script: 28 modules, 124 edges, none up or sideways, no cycle, 49/49 owned items with a fate, 14 eraseUser all in the steps. Pre-flight walked 2026-12-24, 1 item fixed (state names out of the Owns column).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Split: account-deletion.md 101 lines, module-map.md 260; checker on both files: 28 modules, 124 edges, none up or sideways, no cycle, 49/49 owned items with a fate, 14 eraseUser in steps. Card modules widened to the new file and architecture/INDEX.md.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
