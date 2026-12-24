@@ -4,7 +4,7 @@ title: "Module map: gathered findings (replay order, erasure leftovers, ADR alig
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m4-gathered]
 repo: knowledge-repo
@@ -179,3 +179,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed. H1: one closure's replay is one `db.tx` (confirmed; cancelled = confirmClosure + cancelClosure; done = confirmClosure + beginErasure + holdUnclaimed, steps 6 and 8 after the commit), so a crash mid-replay leaves the row as restored and the re-run replays it whole. H2: a store outage delays the start of erasure (step 5 waits for `done`), stated in step 3 and Erasure records, and listed as an accepted limitation bounded by the outage plus one 10-minute sweep. check_m5: 10 failures at caa7b1e, 0 now; check_m4, check_readonly pass; check_map2 clean. account-deletion.md 293, module-map.md 273, INDEX exact.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium and AC8 (owner) moved to `p4-01-module-map.m6-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2); AC8 moved to m6 (owner)
