@@ -135,7 +135,15 @@ Fixes before round 2:
 | 1 | High: map's billing.closeAccount refunds only plan payments | closeAccount only cancels plan and mandates; billing.handleProviderEvent decides at confirmation: closing or erased (or cancelled plan) → full refund, else PaymentConfirmed; accounts.isClosing true for an erased user, read under a row lock in the same db.tx | yes: walked case (1), neither refunded nor accepted at 3a76dfd | check_remake2 reads the map's billing row; fails at 3a76dfd (5) and ed757f7 (14), passes now |
 | 2 | High: step-1 refund survives a cancel | nothing registered at step 1; decision taken when the payment confirms, so a cancel commits wholly before or after; per-book/pack refund while closing marked author's choice; plan/mandate cancellation outliving a cancel is AC27's, later payments refunded under f09 AC29 | yes: walked case (2), refunded and refused or delivered at 3a76dfd | AC2 sweep of every step-1 effect; check_map2: 28 modules, 124 edges, clean |
 
-- Round 2: pending — fresh
+- Round 2: FAIL (0 Critical, 1 High, 1 Medium), reviewer-architecture, 2026-12-24, pinned 7d4af63
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:77-80, :101-108; module-map.md:46, :52, :86 | billing decides under the row lock, but orders accepts later from billing.events outside it; a close committing in between leaves the PaymentConfirmed neither accepted nor refunded (or accepted after step 3, so attempt writes land after eraseUser); step 3 does not wait for it |
+  | 2 | Medium | account-deletion.md:72-75, :106-107 | the plan is cancelled in step 1, a later job step that stops if the row changed; a cancel before step 1 runs leaves plan and mandate live (f01 AC21, AC27) |
+  Walked: per-book during the wait refunded, after a cancel accepted, pack and renewal correct, after erasure refunded; original finding holds; AC3 check fails on 3a76dfd (5), passes at 7d4af63; structure clean; 130, 262, 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
