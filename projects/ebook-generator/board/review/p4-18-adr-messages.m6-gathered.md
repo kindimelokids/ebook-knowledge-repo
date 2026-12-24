@@ -81,7 +81,18 @@ Fixes before round 2:
 Regression check (FAIL on 2fc62cf's text, PASS now; run from the repo root):
 `f=projects/ebook-generator/adr/0008-email-and-sms.md; grep -q 'until then it enters F4 at T, as a `Dropped` does' $f && grep -q 'f01 AC17 gives texts in place of email' $f && grep -q 'no event by the 3-day clock' $f && echo PASS || echo FAIL`
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 2 Medium, 3 Low), reviewer-architecture, 2026-12-25, pinned 4872d4e
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0008:75 vs :85-86, :117 | "only notices that gate a debit wait on an event", yet case 3 acts on a non-gating text's Sent; under F4 (b) a keyed extra text could give one notice two conflicting outcomes; case 3 covers only "email suppressed" |
+  | 2 | Medium | 0008:117, :91-92 | (b)'s open-ended wait is admitted but not spelled out for the owner: a suppressed email never gates, the plan stays pending with no allowance, no pay-now (AC25 is for paused plans), changing the email not named as a way out |
+  | 3 | Low | 0008:92 (and HANDOFF OQ7) | re-sends come every 4 days (T = call + 4), not every 3 |
+  | 4 | Low | 0008:204-205 | trim lost "one text per language through MSG91 on the DLT route" |
+  | 5 | Low | 0008:238-239 | trim weakened "variable parts only after the ?" |
+  High closed: every outcome bounded (T in [D, D+2], D′ ≤ D+6, about 10 days with F2); phone-only carve-out follows f01 AC17 and the owner's Q12; inline check FAIL on 2fc62cf, PASS here; OQ2 = 0007 OQ1; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -94,3 +105,4 @@ Regression check (FAIL on 2fc62cf's text, PASS now; run from the repo root):
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0008-email-and-sms.md` (300 lines, INDEX exact, OQ2 = 0007 OQ1): Decision 7 lists the four notice outcomes (gating `Sent` in time or late, non-gating `Sent`, `Dropped` or no event), each acted on by T = max(D, call + 3 days); a non-gating text enters F4 as a `Dropped` does; a phone-only account's text gates (f01 AC17); F4 (b) re-sends by a gating channel. Regression check above: FAIL on a copy of 2fc62cf's file, PASS now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings filed as `p4-18-adr-messages.m7-gathered`; HANDOFF OQ7 now says every 4 days and names (b)'s open end.
