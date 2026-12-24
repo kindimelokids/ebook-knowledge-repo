@@ -88,7 +88,12 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: AC5 ticked but the 0007 INDEX row still named only the DLT or Google brand questions | the row now reads "…or you send the owner the DLT, SMS-cap or Google brand questions". Cause: the coordinator restored adr/INDEX.md before pulling, which discarded the agent's edit; the coordinator now checks every AC that touches an INDEX after that step | yes: row at 50457a7 lacks "SMS-cap" | `grep -c 'DLT, SMS-cap or Google brand' adr/INDEX.md` gives 0 at 50457a7, 1 now |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High), reviewer-architecture, 2026-12-25, pinned aa9a7d7
+  ```
+  VERDICT: PASS
+  No Critical or High findings.
+  High closed: grep gives 0 at 50457a7, 1 at aa9a7d7; 0007 byte-identical between pins, INDEX differs only at line 11; AC1-AC10 verification holds; figures spot-checked (₹0.295, ₹7.68, ₹6.46, ₹5,900); OQ1 = 0008 OQ2 word for word; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -100,3 +105,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL. Finding 1 was the coordinator's error: an INDEX checkout before pulling discarded the agent's row edit; restored for round 2. Findings 2-4 filed as `p4-17-adr-sign-in.m2-gathered` (0008 side on p4-18.m4; map side already on p4-01.m5).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS.
