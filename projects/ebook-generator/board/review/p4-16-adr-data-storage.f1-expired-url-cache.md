@@ -3,7 +3,7 @@ id: p4-16-adr-data-storage.f1-expired-url-cache
 title: Fix surviving finding — expired-url-cache
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T11:01:52+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -111,3 +111,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 3 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs 1-3 fixed. (1) A2's Supabase prototype trigger dropped: (a) is closed until Supabase states in writing that `cacheControl` caps the Smart CDN edge for signed URLs; the 120 s bound counts the entry from first fetch. (2) Option (b) now includes Fast Origin Transfer: $10.65 + 50 GB x $0.45 = $33.15, about $2 more than Blob. (3) Blob's open points (unsigned `cache=0`, `validUntil` on a hit) stated; `library/` uploads at `cacheControlMaxAge` 60 s (E24) bound the worst case to 120 s after issue and 60 s after a delete; a Vercel edge test with controls and a Revisit trigger added; A2 judged on both stores' open points, resting on the documented bound. ADR 270 lines; INDEX row 270. Reproduction greps still: nothing, nothing, 2.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
