@@ -35,6 +35,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-16-adr-data-st
 - [ ] AC2 — ≤300 lines; adr/INDEX.md exact.
 - [ ] AC3 — Round-2 finding 5 of `p4-16-adr-data-storage.m1-round-1-mediums`: replay precedence is stated per closure, not per user folder.
 - [ ] AC4 — Round-1 findings 2-3 of `p4-16-adr-data-storage.m1-round-1-mediums.f1-restore-cancel` (quoted on its done card): reconcile order across one user's closures and the closing flag set by a recreated waiting row; :107 and LQ2 describe records as ids, states and times.
+- [ ] AC5 — Round-2 findings of `p4-16-adr-data-storage.m1-round-1-mediums.f1-restore-cancel` (quoted on its done card): the restore runbook stops writes (or re-drains) before replacing the database, or the window names a post-drain commit; LQ2 and :93 state record life as 8 days past the put; erasing gets a record or the mid-erasure restore case and done's timing are stated.
 
 ## Files to load
 

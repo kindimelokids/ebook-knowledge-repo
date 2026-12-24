@@ -116,7 +116,16 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: the cancelled record can go unwritten indefinitely after a failed put; nothing reaches terminal rows; "one store write" overclaims | outbox flag (author's choice, option b): the committing db.tx sets `recordDue` on the row; a 10-minute sweep selects by `recordDue` whatever the state (terminal cancelled/done rows, deleted books) and retries until the store accepts; nothing owing a record is removed; restore runbook drains the sweep first when the live database answers; the remaining window (database lost while a record is owed: under a second, up to 10 minutes after a failed put, or a Blob outage) named identically in "Why it holds" and Open risks | yes: the reviewer's put-failure timeline walked at edfc2af | inline check extended to six greps: 0 1 1 1 0 0 at edfc2af, 0 1 1 0 1 1 now; f1 greps unchanged |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned 3ac2352
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0006:94-95, :230-231 | "a restore chosen while the database still answers drains first, so it has no such window" overclaims: writes continue after the drain, so a commit between drain end and restore start can still owe its record |
+  | 2 | Low | 0006:115, :126-127 (LQ2) | a Blob outage delays the put, so ids live 8 days past the put (11 after a 3-day outage), not 8 past the deletion as LQ2 tells the lawyer; :93 vs :92 |
+  | 3 | Low | 0006:84-86, :104-105 | `erasing` has no record and done's timing vs the erase steps is unstated; a loss mid-erasure restores a cancellable waiting row although cancel is refused once erasure begins |
+  Original finding and round-1 High closed: 10:30 and put-failure timelines erase at 0fad244/edfc2af, keep at PIN; 00:00 keeps on all; recordDue flag same tx, sweep by flag, nothing owing removed, idempotent rewrites; AC2 one mechanism; AC3 fails on both old pins, passes here; 300 lines, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -128,3 +137,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in 0006 §Deletion and backups with option (b), marked the author's choice: the committing `db.tx` sets `recordDue` on the same row; the writer puts the record after commit and a 10-minute sweep selects by `recordDue`, not state, so terminal `cancelled`/`done` rows and deleted books are reached, retrying until the store accepts; nothing owing a record (book blobs included) is removed; a pre-restore drain runs while the live DB answers. AC1: put-failure timeline (confirm 10:00 with an order running, backup 10:30, cancel 11:00 put fails, restore 14:00): before, nothing wrote `cancelled` and the restore erased the kept account; after, the sweep writes it by 11:10 or when the store returns, and the runbook drains before restoring, account kept. AC2: `confirmed`, `cancelled`, `done` and book records share the one mechanism. True window named identically in Why it holds and Open risks: the live DB lost while a record is owed (one put, up to 10 min, or a Blob outage). Inline check extended: edfc2af `0 1 1 1 0 0`, fixed `0 1 1 0 1 1`; f1 greps nothing, nothing, 2. 0006 = 300 lines; INDEX row 300. account-deletion.md:69, :72 need the `recordDue` sweep (p4-01.m4 AC15); findings 2-3 left for p4-16.m2.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings on `p4-16-adr-data-storage.m2-gathered`; the map side (recordDue sweep rows) goes to the next p4-01 card.
