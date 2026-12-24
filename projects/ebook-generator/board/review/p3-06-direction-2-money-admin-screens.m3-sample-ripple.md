@@ -58,7 +58,20 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-design`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 5 Medium, 2 Low), reviewer-design, 2026-12-24, pinned 3133a25
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | sample-sheet.md:26; b07 #s-success; b04 #progress, #ending, #paused, #recov | allowance vs never-expire split omits Chess's 18 Dec spend: ledger replay gives allowance 4 / never-expire 38, screens show 10 / 32 |
+  | 2 | Medium | sample-sheet.md:101; a11 #s-progress; a10 #s-sour | A11 in-progress dated 21 Dec 14:10 but shows the 22 Dec refund and 42 credits (ledger: 33); A10 #s-sour not listed as not-now |
+  | 3 | Medium | a11 #s-success, #s-urdu, #s-phone | Weekend sourdough (delivered 21 Dec, fix running) missing from My Library; B14 says 4 books |
+  | 4 | Medium | sample-sheet.md:206-243; check_sample spec-id checks | the parser ends frame scope early (~80 chars a page); a planted spec id passes; corrected parser finds none today |
+  | 5 | Medium | sample-sheet.md:194-196; A11 version check | reads only #s-success; #s-progress and #s-phone reverted still pass |
+  | 6 | Low | a11 #s-success | Chess's cover tile still says "Book" |
+  | 7 | Low | a10 #s-fatalz | orphaned comma at 390 px |
+  All six round-1 findings of m2 closed on the render; #s-fatalz meets f03 AC14/AC16; check2 184/184; check_sample 135/135; INDEX exact (225 rows); B14, B16-window, A11-link checks fail on mutation.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -67,3 +80,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. check2 184/184; check_sample 135/135 (up from 75); check_rw, check_savepacks, check_recov pass; INDEX exact. New A10 states #s-fatalz (order ended, no attempt) and #s-sour (sourdough record).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p3-06-direction-2-money-admin-screens.m4-allowance-split`.
