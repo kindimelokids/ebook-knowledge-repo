@@ -54,16 +54,27 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 **Confirmation.** `close(userId)` runs one `db.tx`, which every module called inside it joins (map rule 9). It calls
 `accounts.isClosing(userId)`, which locks the user's row, and is refused if a deletion already waits or erases: two
 closes at once serialise there, so a user never has two live rows (a unique index on `closure_requests` over
-`userId` for `waiting` and `erasing` rows backs it). Under that lock it reads `billing.finalNoticeFacts(userId)` (an
-announced renewal debit, a pending plan, pack or per-book payment, an unclaimed one, the bank's refund time) **as of
-the confirmation**, which is when f01 AC22 and AC22a judge them; a claim or refund of an unclaimed payment takes the
-same lock ([below](#payments-while-closing)), so the facts never show a state it has left. It calls
-`billing.closeAccount(userId)`: the plan and every mandate are cancelled in `billing`'s tables in this commit (AC21),
-and each mandate's cancellation at the provider is enqueued on `billing.mandates`, which runs whatever the closure
-does next, so **a cancel that wins before step 1 cannot leave either live** (AC21, AC27). It inserts the row as
-`waiting` with those facts and `stateAt`, calls `accounts.setClosing(userId, waiting)`, and enqueues `closure.steps`
-keyed by the request; a sweep of that queue restarts any row whose steps or [record](#erasure-records) lag its
-state, so a lost enqueue only delays. After the commit it writes the `confirmed` record.
+`userId` for `waiting` and `erasing` rows backs it). Otherwise it takes a new closure id and `stateAt` and, in the
+same `db.tx`, runs **`confirmClosure(userId, closureId, stateAt)`**, internal to `account-closure`: the one place the
+confirmation's effects live, shared with the [restore replay](#after-a-database-restore) so the two cannot drift.
+Each effect is idempotent, so a second run changes nothing a first one made:
+
+- **C1** `accounts.isClosing(userId)`: the user's row locked (again, for a replay).
+- **C2** Under that lock, `billing.finalNoticeFacts(userId)` (an announced renewal debit, a pending plan, pack or
+  per-book payment, an unclaimed one, the bank's refund time) **as of the confirmation**, which is when f01 AC22 and
+  AC22a judge them; a claim or refund of an unclaimed payment takes the same lock
+  ([below](#payments-while-closing)), so the facts never show a state it has left. A row that already holds facts
+  keeps them.
+- **C3** `billing.closeAccount(userId)`: the plan and every mandate cancelled in `billing`'s tables in this commit
+  (AC21; one already cancelled stays so), and each mandate's cancellation at the provider enqueued on
+  `billing.mandates`, keyed by mandate, which runs whatever the closure does next, so **a cancel that wins before
+  step 1 cannot leave either live** (AC21, AC27).
+- **C4** The row written as `waiting` with the facts and `stateAt` (inserted, or reset if it exists).
+- **C5** `accounts.setClosing(userId, waiting)`.
+- **C6** `closure.steps` enqueued, keyed by the closure; a sweep of that queue restarts any row whose steps or
+  [record](#erasure-records) lag its state, so a lost enqueue, or a key already used, only delays.
+
+After the commit, `close` writes the `confirmed` record (C7; `exists` counts as written).
 
 **Told in advance.** `preview(userId)` reads the same facts, and the deletion screen says, as the final message will
 (AC19, AC22, AC22a): an announced debit, if taken anyway, is refunded in full; a pending plan payment, if confirmed,
@@ -104,7 +115,7 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    cannot commit at all, the database down, does, and then no step runs either (stated, author's choice). Nothing
    else holds erasure back: not a remake, not a pending payment. With none of these at confirmation, erasure
    follows at once (AC23).
-4. One `db.tx`: `accounts.setClosing(userId, erasing)` locks the user's row; step 3's conditions are checked again
+4. One `db.tx`, **`beginErasure(closureId, stateAt)`**: `accounts.setClosing(userId, erasing)` locks the user's row; step 3's conditions are checked again
    under that lock, and if any holds, nothing is committed and step 3 runs again (an admin fix committed just
    before, say). Then it reads the contact and language (`accounts.profile`), the text pool (`accounts.poolOf`) and the book ids
    (`library.books`), and moves the row from `waiting` to `erasing` (compare-and-set) with `stateAt`, storing them.
@@ -125,7 +136,7 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    restore that found a `done` record ([below](#after-a-database-restore)).
 8. Erase the row: the last copy of the contact.
 
-**Cancel** (AC27) is one `db.tx`: a compare-and-set of the row from `waiting` to `cancelled` with `stateAt`,
+**Cancel** (AC27) is one `db.tx`, **`cancelClosure(closureId, stateAt)`**: a compare-and-set of the row from `waiting` to `cancelled` with `stateAt`,
 `accounts.setClosing(userId, off)`, and `ledger.grantSignUp(userId)`, so a sign-up grant skipped while closing is
 added now (f01 AC3; once per user, so one already made adds nothing). After the commit it writes the `cancelled`
 record. It and step 4 race on the same row, so exactly one wins; a lost cancel commits and writes nothing. The plan
@@ -213,12 +224,23 @@ A restore replaces the whole database (ADR 0006), so it can bring back rows eras
 backup. Before the app serves a request, the runbook calls `account-closure.replayErasures()` and
 `library.replayErasures()`. `account-closure` lists `blob-store.list("closure", "erasures/")` and takes each closure's
 latest record by `stateAt`: **the latest committed state wins.** If that record is later than the restored row's
-`stateAt`, or the row is missing, it sets the row: `confirmed`, back to `waiting` with `accounts.setClosing(userId,
-waiting)` (recreated if missing, its facts read again from the restored `billing`, author's choice), so
-`closure.steps` re-checks running work and cancels the plan again (an idempotent call) before it erases;
-`cancelled`, cancelled with the flag off, the account back in use; `done`, `eraseUser` on every module with its ids
-at once, then the row erased. Otherwise the restored row stands and resumes as it stood. `library` lists
-`library/erasures/` and runs `deleteBook` again for each book record.
+`stateAt`, or the row is missing, it re-runs, in one `db.tx` with the record's closure id and `stateAt`, **the same
+functions that committed those states**, so it cannot miss an effect the restored database lost:
+
+- `confirmed`: `confirmClosure`, C1-C6 above: the row back to `waiting` or recreated, the facts read again from the
+  restored `billing` if it is recreated (author's choice), the plan and every mandate cancelled again with their
+  provider cancels enqueued (AC21), the flag set, `closure.steps` enqueued; it erases once running work ends.
+- `cancelled`: `confirmClosure`, then `cancelClosure`: the plan and mandates stay cancelled (AC27), the flag is off,
+  the sign-up grant made, the account back in use.
+- `done`: `confirmClosure`, then `beginErasure` with the record's book ids and any the restored `library` holds,
+  without step 4's re-check (the record proves it passed); then steps 6 and 8, never 7 (below). Steps 1 and 5 wrote
+  records, which a restore does not touch; a preview (step 2) or running work (step 3) the restored database brings
+  back is rows, which step 6 erases. So nothing steps 1-5 did is lost.
+
+Otherwise the restored row stands and resumes as it stood: its commit, with every effect of it, is in the restored
+database. The runbook starts the job runner only after the replay, so no restored job acts on a closure being reset;
+a user the restored database does not hold has nothing to cancel or erase. `library` lists `library/erasures/` and
+runs `deleteBook` again for each book record.
 
 **No second final message.** A closure whose `done` record existed before the restore skips step 7: the message was
 sent before the restore, or is lost. It is lost when the restore lands after step 5 and before `messaging` has

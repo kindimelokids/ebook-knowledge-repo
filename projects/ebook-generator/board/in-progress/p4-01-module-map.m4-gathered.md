@@ -58,7 +58,8 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 
 Save as `check_m4.py`; run `python3 -I check_m4.py projects/ebook-generator/architecture/account-deletion.md projects/ebook-generator/architecture/module-map.md`.
 It carries the read-only check of `…f1-read-only-edits` with billing's refusals (`pay`, `subscribe`, `setBillingCountry`), and
-tests each AC here against the map's rows, not only words in the doc. Exits 1 at cca0b31 (48 failures), 0 now.
+tests each AC here against the map's rows, not only words in the doc. Exits 1 at cca0b31 (62 failures) and at af744b8
+(15: the round-1 High, a replay that does not re-run the confirmation's effects), 0 now.
 
 ```python
 # usage: python3 -I check_m4.py account-deletion.md module-map.md
@@ -97,10 +98,22 @@ if 'handleReport(request)' not in ms or 'only on a delivery report' not in ms: f
 if 'markPaid' not in row('| `billing` (4) |'): f.append('billing does not call markPaid')
 gaps=re.sub(r'\s+',' ',m.split('## Gaps')[-1])
 if not re.search(r'`messaging.handleReport`[^.]*MSG91[^.]*`UNVERIFIED`',gaps): f.append('MSG91 report check not an open item')
+# round-1 High: the replay re-runs the confirmation's effects through the function close uses
+cf=re.search(r'\*\*Confirmation\.\*\*.*?\n\nAfter the commit',d,re.S); cf=re.sub(r'\s+',' ',cf.group(0)) if cf else ''
+if '**`confirmClosure(userId, closureId, stateAt)`**' not in cf: f.append('close has no shared confirmation function')
+for c,w in [('C1','`accounts.isClosing(userId)`'),('C2','`billing.finalNoticeFacts(userId)`'),('C3','`billing.closeAccount(userId)`'),('C3','`billing.mandates`'),('C5','`accounts.setClosing(userId, waiting)`'),('C6','`closure.steps` enqueued')]:
+    if not re.search(r'\*\*'+c+r'\*\* [^*]*'+re.escape(w),cf): f.append(f'{c} lacks {w}')
+st=re.search(r'\n4\. One `db.tx`, \*\*`beginErasure',d); cc=re.search(r'\*\*Cancel\*\* \(AC27\) is one `db.tx`, \*\*`cancelClosure',d)
+if not st: f.append('step 4 not a named function')
+if not cc: f.append('cancel not a named function')
+rs=re.sub(r'\s+',' ',d.split('## After a database restore')[1].split('**No second final message')[0])
+if 'cancels the plan again (an idempotent call)' in rs: f.append('replay relies on closure.steps to cancel the plan')
+for w in ['- `confirmed`: `confirmClosure`','- `cancelled`: `confirmClosure`, then `cancelClosure`','- `done`: `confirmClosure`, then `beginErasure`','provider cancels enqueued (AC21)','job runner only after the replay']:
+    if w not in rs: f.append('replay lacks: '+w)
 # deletion doc
-conf=re.search(r'\*\*Confirmation\.\*\*.*?\n\n',d,re.S); conf=re.sub(r'\s+',' ',conf.group(0)) if conf else ''
+conf=re.search(r'\*\*Confirmation\.\*\*.*?(?:\n\nAfter the commit|\n\n\*\*)',d,re.S); conf=re.sub(r'\s+',' ',conf.group(0)) if conf else ''
 if '`billing.closeAccount(userId)`' not in conf or 'cancel that wins before step 1' not in conf: f.append('plan not cancelled in close')
-if not re.search(r'Under that lock it reads `billing.finalNoticeFacts',conf): f.append('facts not read under the lock')
+if not re.search(r'Under that lock,? (?:it reads )?`billing.finalNoticeFacts',conf): f.append('facts not read under the lock')
 if 'unique index' not in conf: f.append('two live rows possible')
 for w in ['closure/erasures/<userId>/<closureId>.<state>.json','`confirmed`','`cancelled`','`done`','`stateAt`','expiresInDays: 8','latest committed state wins']:
     if w not in d: f.append('records lack '+w)
@@ -155,6 +168,12 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
   | 5 | Medium | module-map.md:31, :232-234 | rule 9's three jobs requirements are not on p4-06's card |
   All quoted findings closed; interfaces match 0006/0007/0008 apart from finding 1; check_map2 clean; check_m4 fails at 3ac2352/cca0b31, passes here; 274/241 lines, INDEX exact; done = step 4's commit sound; rule 9 consistent with risk-001.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: the restore replay relied on closure.steps to cancel the plan again, which no step does since AC13 | close runs `confirmClosure(userId, closureId, stateAt)` (C1-C6, C7 record after commit); step 4 is `beginErasure`, cancel is `cancelClosure`; replay re-runs those same functions in one tx: confirmed -> confirmClosure; cancelled -> confirmClosure then cancelClosure; done -> confirmClosure then beginErasure, then steps 6 and 8; job runner held until the replay ends | yes: confirm 10:00, backup 00:00, restore 12:00 leaves the plan live at af744b8 | check_m4.py: 15 failures at af744b8, 0 now; check_map2.py clean |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -166,3 +185,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; findings 2-4 and ADR alignment filed as `p4-01-module-map.m5-gathered`; finding 5 on p4-06.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed. `close` runs `confirmClosure(userId, closureId, stateAt)` (C1-C6: lock, facts, `billing.closeAccount` with `billing.mandates`, row `waiting`, `setClosing`, `closure.steps`; C7 the record after commit); step 4 is `beginErasure`, cancel is `cancelClosure`; the restore replay re-runs those same functions in one `db.tx` (`confirmed`: confirmClosure; `cancelled`: + cancelClosure; `done`: + beginErasure, then steps 6 and 8), the job runner held until it ends. check_m4: 15 failures at af744b8, 0 now; check_map2 clean (126 edges, 53/53 fates, 14 eraseUser). account-deletion.md 263, module-map.md 274, INDEX exact. Findings 2-5 left to m5 and p4-06.
