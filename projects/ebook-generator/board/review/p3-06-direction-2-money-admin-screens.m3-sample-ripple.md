@@ -4,7 +4,7 @@ title: "Direction 2: the sample ripple from m2"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: in-progress
+status: review
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-06-direction-2-money-admin-screens.m2-round-1-lows]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:51:11+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p3-06-direction-2-money-admin-screens.m3-sample-ripple — Direction 2: the sample ripple from m2
@@ -64,3 +66,4 @@ created: 2026-12-24
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens.m2-round-1-lows`'s round-1 PASS (4 Medium, 2 Low).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. check2 184/184; check_sample 135/135 (up from 75); check_rw, check_savepacks, check_recov pass; INDEX exact. New A10 states #s-fatalz (order ended, no attempt) and #s-sour (sourdough record).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
