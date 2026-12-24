@@ -51,7 +51,7 @@ Observed 2026-12-24 at 173512b: request 2 is refused until midnight IST; the fal
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [ ] AC1 (split: `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap`, `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools`) — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing request 2 succeeds (or a refusal the spec allows and the owner has decided), while total SMS spend under abuse stays bounded and stated.
 - [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
@@ -138,3 +138,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 split into `.f1-final-text-cap` and `.f2-dear-country-pools` (depth 2); AC1 unticked with their ids; findings 3-4 on `p4-17-adr-sign-in.m1-round-1-mediums`.

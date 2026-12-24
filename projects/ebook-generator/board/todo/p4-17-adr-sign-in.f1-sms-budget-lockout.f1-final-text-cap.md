@@ -7,7 +7,7 @@ status: todo
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p4-17-adr-sign-in.f1-sms-budget-lockout
 depth: 2
 source: review of p4-17-adr-sign-in.f1-sms-budget-lockout round 2, 2026-12-24
@@ -34,20 +34,24 @@ branch:
 Paste the reviewer's row and its concrete failure from `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | adr/0007-sign-in.md:103, :116, :125-126, :136, :237-242 | The "hard ceiling" of ₹2,000 a day can be beaten. Line 201 caps only codes, and lines 125-126 leave the f01 AC28 final text outside L4/L6/L7. An attacker can trigger that text, and the number then counts as new again. The sweep (:136) says the balance is "bounded by L4 + L6 + L7", which is wrong. OQ3 (a) tells the owner "₹2,000 a day in all (₹60,000 in a month)". | One loop, repeated: sign up a new number (one L4 code), then delete at once. AC18 needs no new sign-in within 10 minutes, and AC23 deletes at once. AC28 then sends an uncapped final SMS, multi-credit in Hindi or Urdu, at the same country price. AC28 keeps no number, so AC29 makes it new again and L4 counts it afresh. Each L4 rupee therefore buys k more rupees outside every cap. With k = 2-3 credits, a day costs ₹4,000-5,000, which is ₹1.2-1.5 lakh in 30 days. Under (b) it is ₹1,000-1,250 a day, not ₹500. The total stays bounded, but the owner picks a cap from a worst case that is 2-2.5 times too low. The "three days of caps" low-balance alert then covers about 1.2 days. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+Walk on paper against 0007 §Limits and f01 AC18/AC23/AC28/AC29:
+1. Sign up a new number (one L4 code).
+2. Delete the account at once.
+3. Count the AC28 final text against L4/L6/L7, then sign the same number up again.
+4. Repeat; total a day's spend against OQ3's stated ceiling.
 ```
 
-Observed 2026-12-24: <what happens>
+Observed 2026-12-24 at 4a07ec8: the AC28 text is outside every cap; a day reaches ₹4,000-5,000 against a stated ₹2,000.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now showing every text the user can trigger (codes and the AC17/AC28 notices) inside a stated cap, so OQ3's ceiling, the sweep line and the low-balance alert hold for any loop.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +63,11 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/adr/0007-sign-in.md` | the defect: §Limits, the balance paragraph, OQ3 |
+| `factory/agents/architect.md` | role |
+| `factory/agents/reviewer-architecture.md` | ADR and cost-model checklists |
+| `projects/ebook-generator/specs/features/feature-01-accounts.md` | AC8, AC11, AC18, AC23, AC28, AC29 |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` | prices, Decision 7, OQ3 |
 | `projects/ebook-generator/board/done/p4-17-adr-sign-in.f1-sms-budget-lockout.md` | the parent's round-2 verdict |
 
 ## Out of scope
