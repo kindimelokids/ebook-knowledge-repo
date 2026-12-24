@@ -4,7 +4,7 @@ title: "ADR: the email and text-message providers"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:36:23+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -97,3 +97,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed in `adr/0008-email-and-sms.md` (now 265 lines, INDEX row updated): links in Indian texts follow E5 (fixed part whitelisted, parameters after `?`), so a text links to its book; on a DLT "no" sign-in codes go through Firebase as ADR 0007 decides, OQ2 quotes 0007 OQ1 word for word, and the other texts to India are owner question OQ6. Findings 3-9 left to `p4-18-adr-messages.m1-round-1-mediums`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
