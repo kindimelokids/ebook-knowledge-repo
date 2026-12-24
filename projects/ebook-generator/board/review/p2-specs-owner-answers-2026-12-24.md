@@ -61,7 +61,15 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-spec, 2026-12-24, pinned 36f175f
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | feature-07-editor.md:69-71 (AC8) vs :65-66 (AC7), :30-32 | "A user's edit changes text only" contradicts image swaps and keep-original uploads (AC7, AC23); the owner's answer was "adds or removes no section, step, case or page" |
+  | 2 | Low | feature-05-book-types.md:211 (Q1 row) | Q1's course-chapter list omits the intro (the 2026-12-22 answer; defensible) |
+  Owner answers faithful and traced; the open count question untouched; no other criterion changed; INDEX counts exact; no TBD.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -71,3 +79,4 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 - 2026-12-24 spec-writer: feature-05 AC6, AC10, D1 and feature-07 AC7, AC8 carry the owner's four answers; traceability rows cite owner 2026-12-24; specs/INDEX line counts updated (285, 295).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a spec-writer agent, for review. feature-05 285 lines (AC6, AC10, D1, traceability); feature-07 295 (AC7, AC8, traceability); specs/INDEX.md counts updated. The paragraph-count question is left open for the Phase 4 gate.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p2-specs-owner-answers-2026-12-24.m1-round-1-findings`.
