@@ -4,7 +4,7 @@ title: "ADR 0008: gathered findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages.m2-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:39:39+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-18-adr-messages.m3-gathered — ADR 0008: gathered findings
@@ -72,3 +74,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` still 300 lines, INDEX row exact; OQ2 = 0007 OQ1 (899 bytes). AC1: F4 + OQ7 (a dropped renewal notice, owner's, a gap in f09 too); estimate per balance in its credits, timed-out tries counted, uncapped pools under OQ3 (c) at 3x the dearest of 7 days; `messaging.events` author's choice; E30 now names MSG91's WhatsApp/RCS balance APIs, MQ6 asks for SMS. AC3: `notifications` names the pool from `accounts.poolOf`; `Sent(key, at)` on the provider's delivery report, not acceptance (E31 SES suppression, E32 MSG91 DLR/DLT scrub); a notice delivered late voids its date and a new notice states the new one. AC4: Price bullet, code 1 credit (70 filled), notice 3 (201), as 0007. Pre-flight: trimmed 323 -> 300, merged E33 into E30, added a Revisit trigger for missing delivery reports.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F4/OQ7 dropped renewal notice (four options, owner); balance per MSG91 balance in credits; handed-off texts count as spent; (c) alert rule; messaging.events author's choice; E30 balance APIs, MQ6; poolOf on every non-code text; Sent on delivery report only (author), Dropped after failures or 3 days; held notice debits only if delivered >=24 h before its date; code/notice length limits.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
