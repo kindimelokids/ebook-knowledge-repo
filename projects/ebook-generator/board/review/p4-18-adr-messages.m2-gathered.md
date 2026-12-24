@@ -64,7 +64,19 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 2 High, 2 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 0a85f73
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0008:68-71, :183-184 vs 0007:106-113, :130-131 | Decision 7 applies the code-refused/notice-queued rule per pool, 0007 per share; messaging_pools (pool, day, spend) cannot hold code/notice shares, the dear sub-cap, or per-country spend for the alert; notices eat codes or codes stop early |
+  | 2 | High | 0008:72-75, :7, :32 vs module-map.md:41, :46, :80, :109; 0001:38; f09 AC14 | the debit-waits-for-notice path does not work: billing sends via notifications, which returns nothing; send takes no reference; Sent/Dropped only for pool-held texts, not a throttled renewal email; the debit can land before the notice |
+  | 3 | Medium | 0008:74-75 | a dropped renewal notice is handed to 0001/f09, which do not cover it; plan state undefined |
+  | 4 | Medium | 0008:84-88 | estimated balance: unit unstated (dashboard is per SMS route), delivered-after-timeout not counted, undefined under 0007 OQ3 (c) |
+  | 5 | Low | 0008:72-75 | messaging.events not marked author's choice |
+  | 6 | Low | 0008:86 | "no balance API" generalises one page; MSG91 lists WhatsApp/RCS balance APIs |
+  m1 findings 3-5 closed; E29, E30 quotes match; UNVERIFIED and MQ6 in place; OQ2 = 0007 OQ1 (900/900); OQ3 cross-referenced; unknown-country rule marked; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
