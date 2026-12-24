@@ -66,7 +66,18 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-16-adr-data-st
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 3 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned 3796b6b
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0006:140 (OQ3) vs :175-176 | streaming floor $6.65 treats a cached function read as free; Vercel charges Blob Data Transfer when a function fetches a private blob; at all hits it is $10.00 more, not $6.65 |
+  | 2 | Medium | 0006:105, :113-114 | cancelled replay does not re-run the confirmation's effects; a backup from before the confirm brings the plan back live behind a kept account (f01 AC27, AC21) |
+  | 3 | Medium | 0006:110 | the runbook sweeps blobs no restored row references, which includes every erasure record; a second restore then brings back an erased account (f01 AC29/AC30) |
+  | 4 | Low | 0006:95 vs :85-86 | "a store outage never delays a deletion" no longer holds now that done is owed at erasing |
+  | 5 | Low | 0006:215-218 | edge-test step 4 depends on step 5, listed after it |
+  Findings of AC1-AC5 closed; all figures recomputed apart from #1; restore walks hold apart from #2-#3; Open questions word for word where required; 300 lines, INDEX exact; f1 and restore-cancel checks hold.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -77,3 +88,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-16-adr-data-st
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): added item from the module map's review (High there, same root at 0006:98-99): the restore rule no longer relies on `closure.steps` to cancel the plan. Replaying `confirmed` (recreate or reset) re-runs the confirmation's own effects, as account-deletion.md lists them, idempotently in the same `db.tx`; the `done` replay does the same before moving row and flag to `erasing` and erasing, so a backup older than the confirmation leaves no live plan. 0006 = 300 lines, INDEX 300; checks unchanged (f1: nothing, nothing, 2; inline 0 1 1 0 1 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC5: replay matches the map (done owed at erasing; recreated waiting row sets flag, rereads notice facts); A2 bound conditional on per-URL edge copies; edge test 70 s wait plus 4b refill test; step 1 positive control; ₹2,596; streaming .65-2.50 (E11 quote); OQ1/OQ1b split; per-closure precedence, oldest first; runbook stops writes; records 8 days after written; plus: confirmed/done replay re-runs the confirmation's own effects in one tx (plan, mandates, flag).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-16-adr-data-storage.m3-gathered`.
