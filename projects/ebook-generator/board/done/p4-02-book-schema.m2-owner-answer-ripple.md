@@ -4,7 +4,7 @@ title: "Book schema: m1's round-1 findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema.json]
 depends_on: [p4-02-book-schema.m1-round-1-mediums]
 repo: knowledge-repo
@@ -86,3 +86,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. D-Q4 (owner, free text, fixed boxes) and C19 (author's reading) list fixed and free counts; json descriptions agree; CourseIntrosFrom11 (C18) with a new broken book; validation 6/20/4 unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-3 filed as `p4-02-book-schema.m3-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
