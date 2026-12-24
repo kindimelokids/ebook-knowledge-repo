@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools
 title: Fix surviving finding — dear-country-pools
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -144,3 +144,4 @@ no 'under attack they stop phone sign-in' 'refusals only under attack'
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed in `adr/0007-sign-in.md` §Limits (300 lines; INDEX row exact). Every share (L4 codes, L6 codes and notices, L7 codes and notices) now has a dear part (texts above ₹5) and a cheap part, each drawn only by its own texts: (a) dear 300/120/75/90/80, cheap 700/280/25/210/120, total ₹2,000, alert ₹6,000 unchanged; (b) a quarter. Walk, case 1 (b), two paying Saudi users with resends: before, L7's code share went after two codes and every paying user, India included, was refused; after, L7's dear part (₹22.5) sends no Saudi code at all, India's cheap part (₹52.5, 177 codes) is untouched, and OQ3 tells the owner (b) sends no code or notice to an existing Pakistani or Saudi number. Case 2 (a), five Pakistani sign-ups: the 5th is still refused by L4's dear part (4 a day), now shown in OQ3; Indian sign-ups (₹700, 2,372) unaffected. AC2: all five shares swept, each split; normal traffic can still spend any part (table and OQ3). AC3: the regression check above fails at b0c2bff, passes now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Every share split into dear (>₹5) and cheap parts; totals ₹2,000, alert ₹6,000; per-part daily counts table for PK/SA/AE/UK/IN under (a)/(b); OQ3 shows no-attack refusals with numbers; behaviour check inline (10 failures at b0c2bff copy, passes now).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
