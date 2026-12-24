@@ -47,7 +47,7 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m3-gathered` round 1 (quo
 | `projects/ebook-generator/board/done/p4-18-adr-messages.m3-gathered.md` | the findings |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` | the ADR |
 | `projects/ebook-generator/adr/0007-sign-in.md` | §Limits, OQ1, OQ3 |
-| `projects/ebook-generator/adr/0001-stack.md` | F5-F7 |
+| `projects/ebook-generator/adr/0001-payment-provider.md` | F5-F7 |
 | `projects/ebook-generator/specs/features/feature-09-billing.md` | AC11-AC14, AC23 |
 
 ## Out of scope
