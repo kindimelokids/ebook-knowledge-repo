@@ -33,6 +33,7 @@ created: 2026-12-23
 
 - [ ] AC1 — Findings 2-5 of `p4-01-module-map`'s round-1 verdict are closed in module-map.md: the deletion-waiting state is readable by every module that must refuse work, the four missing downward edges are listed (or the flow is re-routed and says so), core sign-in messages have a delivery path that keeps wording in `languages`, and one module owns the image model per tier.
 - [ ] AC2 — Allowed calls still have no upward or sideways edge and no cycle; INDEX counts exact.
+- [ ] AC3 — Round-2 findings 1-6 of `p4-01-module-map` (quoted on its done card) are closed: the deletion job keeps the contact where a resumed job can read it and nothing keeps it after; a waiting deletion stops free previews (f01 AC24); refund notices queued before the erase steps are sent (AC26); quotes carry a key `catalog.eraseUser` can find (AC30); tables in rank order.
 
 ## Files to load
 

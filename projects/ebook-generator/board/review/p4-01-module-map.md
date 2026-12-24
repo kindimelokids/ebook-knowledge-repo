@@ -83,7 +83,19 @@ Fixes before round 2:
 |---|---|---|
 | 1 | High: F1 deletion only partly mapped | 14 modules gain an idempotent `eraseUser(userId, bookIds)`; `account-closure` moves to rank 10 (`app` 11) and calls each as its own `jobs.step` after `running(userId)` is false; `notifications.sendFinal` keeps no address; new §Account deletion table gives every owned table, prefix and queue its fate (erased, anonymised, kept for a stated legal reason tagged UNVERIFIED, or nothing to erase); rule 8 keeps it complete |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 4 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned a47b17e
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | module-map.md:118-122, :144 | closure reads contact once; where it is kept between steps is unnamed: a resumed job loses it or the runner keeps it (AC28) |
+  | 2 | Medium | module-map.md:87, :118, :51 | nothing stops a free preview at confirmation (AC24); closure never calls generation.stop |
+  | 3 | Medium | module-map.md:144, :118 | a refund notice queued by the last failing order is dropped by "a step for an erased id does nothing" (AC26) |
+  | 4 | Medium | module-map.md:38, :129 | catalog.quote takes no user or book, so catalog.eraseUser cannot find the user's quotes (AC30) |
+  | 5 | Low | module-map.md:54-55, :87-88 | rank-10 row listed before rank-9 |
+  | 6 | Low | card Fixes table | no "Reproduced?"/"Verified by" columns |
+  Round-1 High closed (script: 44 items each with a deletion fate; 14 eraseUser, all called; no upward edge, no cycle); AC1-AC5 hold; INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -95,3 +107,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `architecture/module-map.md` (now 254 lines; INDEX count updated): `eraseUser(userId, bookIds)` on the 14 modules that hold user or book data; `account-closure` moved to rank 10 (`app` 11) and calls all 14; new §Account deletion walks every owned table, prefix and queue (erased, anonymised, or kept as payment records, `UNVERIFIED` which ones, for a lawyer); rule 8 added. The four mediums are untouched, except that closure now also calls `catalog`, `metering`, `images`, `validator`, `generation` and `admin`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; its findings added to `p4-01-module-map.m1-round-1-mediums` as AC3.
