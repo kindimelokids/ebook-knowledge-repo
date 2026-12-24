@@ -4,7 +4,7 @@ title: "Module map and account deletion: gathered Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m3-deletion-hardening]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T20:39:17+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m4-gathered — Module map and account deletion: gathered Mediums and Lows
@@ -150,3 +152,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1, AC3-AC19 done, AC2 open (owner). Map: messaging `send(…, {key?, pool?}) → sent | refused | queued`, `handleReport`, `Sent(key, at)` on delivery only, `Dropped`, `messaging_pools`, `messaging.signin`, `messaging.events`, `priceOf` gone; `accounts.markPaid` (orders, billing on a plan's first payment), `poolOf`, `isErasing`; `ledger.grantSignUp`; `billing.mandates`; put `cacheMaxAge`; `sameShape` fixed counts only; rule 9 on transactions. Deletion: plan and mandates cancelled in close's tx, ADR 0006 records (confirmed/cancelled/done, per-user folder, latest state wins), step 4 re-check under the row lock, admin refused from step 4, OQ-D1 (pack) and OQ-D2 (swap, spec gap) for the owner. check_map2: 28 modules, 126 edges, none up or sideways, no cycle, 53/53 fates, 14 eraseUser called; check_m4 48 failures at cca0b31, 0 now. module-map.md 274, account-deletion.md 241, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 18/19 ACs; AC2 waits on the owner (OQ-D1). Map rule 9 (transactions); close in one tx with billing.closeAccount, billing.mandates queue; 0006 records (stateAt, latest committed wins); messaging send/notify/pools/signin/handleReport; poolOf, markPaid callers; sameShape fixed counts only; isErasing admin refusals; refund of second payment; dedup by event id; OQ-D2 swap spec gap. check_map2 clean, check_m4 48 failures at cca0b31, passes now.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
