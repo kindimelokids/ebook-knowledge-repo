@@ -84,7 +84,18 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 3 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned 5d2358c
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0001:82 (F6 (a), after (c)) | worst cases ignore a late notice moving D to D′ = send + 4 days; (a)'s exact D needs slack; one late notice takes a retry result to about 8 days, (b) to none in 3 days |
+  | 2 | Medium | 0001:169 (09 AC14 row) | "Meets for cards, UPI and eMandate alike", but AC14 needs an issuer's notice with opt-out; E34 shows none for eMandate |
+  | 3 | Medium | 0001:175, :268 (09 AC22 row, E18) | Razorpay's same-order duplicate refund is "processed at normal speed", not at once; the map's handleProviderEvent refunds any duplicate with no same-order exception and no follow-up asks it to change |
+  | 4 | Low | 0001:176, :283 (E33) | "cancelled after the bank's notice, also payment.failed" sourced only for UPI |
+  | 5 | Low | 0001:62-63, :204 | the refund re-issue fallback needs a queue the map's billing lacks (risk-001) |
+  AC1-AC6 closed; 8 Razorpay pages re-read, every quote found; F6 recomputed (2.5/5/7.5 best, 5/10/15 worst; (b) one or two); AC14's 24 h holds for an instant eMandate debit; reserve fallback labelled the author's and does not claim to close risk-001; nothing lost; F6 check passes and catches each edit; 300 lines, INDEX exact, no TBD.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -94,3 +105,4 @@ review_lines: 1
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` 273 -> 300 lines, INDEX row exact, no TBD; 14 Razorpay pages re-read 2026-12-25 (new E33 webhooks/UPI tokens, E34 eMandate). Reserve is the owner's (OQ2, F5 (a)/(b)) with Decision 4's fallback; RQ2, RQ6 withdrawn; module named `billing`. Beyond the ACs, for 0008 Decision 7: each retry now waits 24 h after its own notice, so F6 is recomputed (results by 2.5/5/7.5 days at best, 5/10/15 at worst; (b) one retry). For other cards: the map's Gaps line on the name is stale (`p4-01…m5`); `billing.mandates` should not treat UPI `cancellation_initiated` as done (E33); `risk-001` may use Decision 4's fallback.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC6: both card timings quoted (E22); reserve balance the owner's OQ2 with a re-issue fallback; why one ADR; RQ2/RQ6 withdrawn; test mode not benchmarked (E32); AC14 via delivery-gated debit (0008 D7); 36-72 h success-path; F6 check; module billing. Also: F6 recomputed with 24 h after each retry notice; webhook dedup by x-razorpay-event-id (E33); Razorpay refunds a same-order second payment.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-05-payment-provider.m2-gathered` (map side on p4-01.m6).

@@ -34,6 +34,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m5-gathered` round 1 findin
 - [ ] AC1 — Findings 3-7 of `p4-01-module-map.m5-gathered`'s round 1 are closed: a held payment has a settle path that records the outcome in billing (delivered or refunded, never neither); restored messaging.send entries for an erased contact are dropped before the runner starts; library's replay deletes a book despite isClosing; a done replay's mandate cancels run before billing.eraseUser or keep what they need; notifications' allowed calls list isErasing.
 - [ ] AC2 — ADR 0001 follow-ups: module-map Gaps line about payments vs billing is stale (0001 now says billing); billing.mandates must not treat a UPI token in cancellation_initiated as cancelled ("not a final state", 0001 E33).
 - [ ] AC3 — check_map2.py clean; both files ≤300 lines; INDEX exact.
+- [ ] AC4 — From `p4-05-payment-provider.m1-round-1-mediums` round-1 finding 3: handleProviderEvent leaves a second payment on the same Razorpay order to Razorpay's own refund (never captured; refunds FAQ, E18) and refunds only one on another order, as ADR 0001's AC22 row says after `p4-05-payment-provider.m2-gathered`.
 
 ## Files to load
 
