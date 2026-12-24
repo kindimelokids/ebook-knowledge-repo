@@ -4,7 +4,7 @@ title: "Module map: gathered findings (held payments, restored queue entries, re
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: [p4-01-module-map.m5-gathered]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:43:30+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -171,3 +171,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High) -> in-progress for the Highs; finding 5 added to p4-06, 4 and 6 filed as `p4-01-module-map.m7-gathered`.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 3 High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 Highs fixed. H1: `held`/`settleHeld` replaced: step 4 reads `billing.outcomes(userId)` into the `done` record (payment ids with delivered or refunded); the done replay's `billing.restoreOutcomes` makes a payment `delivered` only where the record says so, every other refunded with a refund issued if the provider shows none. H2: `messaging.send(…, {ref?})` keeps the user id with a queued entry; the replay calls `messaging.dropQueued(userId)`, needing no contact. H3: a same-order duplicate is recorded, never refunded by billing, and told to the user with the bank's normal-refund time; every refunded duplicate is told. check_m6 16 failures at ec48bcf, 0 now; check_m4, check_m5, check_readonly pass; check_map2 clean. module-map.md 274, account-deletion.md 268, deletion-payments.md 102, INDEX exact.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
