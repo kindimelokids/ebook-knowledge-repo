@@ -23,24 +23,38 @@ All of Part B (B01 to B20) is drawn from this sheet. "Now" is **23 Dec 2026, 11:
 | sana@example.com | 2 Jun | Urdu | 12 | Cancelled | 2 |
 | dev@example.com | 20 Nov | English | 15 | None | 1 |
 
-Maya (maya@example.com): balance 42 = allowance 10 + credits that never expire 32. Her plan was paid on 12 Dec 20:10 (₹ 399, Visa ending 4242) and added 40 credits; she has used 30 of them (check 5 on 14 Dec, rewrite 8 on 20 Dec, order 9 on 21 Dec, rewrite 8 on 23 Dec). The plan month is 12 Dec to 12 Jan, so the next renewal is 12 Jan. Her credits that never expire were 15 on 12 Dec and still 15 on 17 Dec; the 9 and 8 credits returned on 22 and 23 Dec brought them to 32.
+Maya (maya@example.com): balance 42 = allowance 4 + credits that never expire 38. Her plan was paid on 12 Dec 20:10 (₹ 399, Visa ending 4242) and added 40 credits; she has used 36 of them (check 5 on 14 Dec, Chess 6 on 18 Dec, rewrite 8 on 20 Dec, order 9 on 21 Dec, rewrite 8 on 23 Dec). The plan month is 12 Dec to 12 Jan, so the next renewal is 12 Jan. The rule (f09 AC15, AC16): a spend takes the allowance first, and a returned or granted credit never expires. So the 6 (19 Dec), 9 (22 Dec) and 8 (23 Dec) credits returned moved from the allowance side to the never-expire side: 15 + 6 + 9 + 8 = 38.
 
-Opening balances on 17 Dec 00:00, to which the ledger entries are added: maya 50 (allowance 35 + 15), +91 98765 43210 10, ravi 0, sana 12, dev 7. The script in section 7 adds the entries and checks each result against the balance in B14.
+The script `checks/check_sample.py` replays the ledger below from these starting points and gives the allowance, the never-expire part and the total at any moment. Every frame of a user page carries its moment and the credits it shows (`data-at`, `data-credits`), and the script compares them with the replay.
+
+| Maya, before the ledger | Allowance | Never expire |
+|---|---|---|
+| 12 Dec 20:05, before the plan | 0 | 15 |
+| 12 Dec 20:10, plan paid, allowance added | 40 | 15 |
+| 14 Dec, Check with AI (5 credits) | 35 | 15 |
+
+| Opening on 17 Dec 00:00 | Allowance | Never expire | Total |
+|---|---|---|---|
+| maya@example.com | 35 | 15 | 50 |
+| +91 98765 43210 | 0 | 10 | 10 |
+| ravi@example.com | 0 | 0 | 0 |
+| sana@example.com | 0 | 12 | 12 |
+| dev@example.com | 0 | 7 | 7 |
 
 ## Books, payments and windows
 
-| # | Owner | Title | Tier | Language | Status now |
-|---|---|---|---|---|---|
-| 1 | maya@example.com | Growing vegetables on a balcony | Premium | English | Delivered |
-| 2 | maya@example.com | Weekend sourdough | Standard | English | Delivered |
-| 3 | maya@example.com | बालकनी में सब्ज़ियाँ उगाना | Standard | Hindi | Delivered |
-| 4 | maya@example.com | بالکونی میں سبزیاں اگانا | Standard | Urdu | Refunded |
-| 5 | +91 98765 43210 | खेती की शुरुआत | Basic | Hindi | Delivered |
-| 6 | ravi@example.com | மண் அடிப்படைகள் | Premium | Tamil | Being made |
-| 7 | ravi@example.com | Pots and planters | Standard | English | Delivered |
-| 8 | sana@example.com | Home remedies for colds | Basic | English | Delivered |
-| 9 | sana@example.com | بچوں کی اردو نظمیں | Standard | Urdu | Refunded |
-| 10 | dev@example.com | Pots and gardens | Standard | English | Delivered |
+| # | Owner | Title | Tier | Language | Status now | Versions |
+|---|---|---|---|---|---|---|
+| 1 | maya@example.com | Growing vegetables on a balcony | Premium | English | Delivered | 3 |
+| 2 | maya@example.com | Weekend sourdough | Standard | English | Delivered | 1 |
+| 3 | maya@example.com | बालकनी में सब्ज़ियाँ उगाना | Standard | Hindi | Delivered | 2 |
+| 4 | maya@example.com | بالکونی میں سبزیاں اگانا | Standard | Urdu | Refunded | 1 |
+| 5 | +91 98765 43210 | खेती की शुरुआत | Basic | Hindi | Delivered | 1 |
+| 6 | ravi@example.com | மண் அடிப்படைகள் | Premium | Tamil | Being made | 1 |
+| 7 | ravi@example.com | Pots and planters | Standard | English | Delivered | 1 |
+| 8 | sana@example.com | Home remedies for colds | Basic | English | Delivered | 1 |
+| 9 | sana@example.com | بچوں کی اردو نظمیں | Standard | Urdu | Refunded | 1 |
+| 10 | dev@example.com | Pots and gardens | Standard | English | Delivered | 1 |
 
 The books with a story on the screens:
 
@@ -97,9 +111,9 @@ Credit prices of a book (sample): Basic 6, Standard 9, Premium 18. A rewrite cos
 
 ## Frames that are not "now"
 
-- B04 "No plan yet" and "Registering the method": 12 Dec 20:05, balance 15. B04 "You are subscribed": 12 Dec 20:10, balance 55 (15 + 40). The other B04 frames are now.
-- A11 "In progress" frame: 21 Dec 14:10, Weekend sourdough still being made; its "Watch it" link opens the A10 frame "Other order", the sourdough's own record.
-- B08 second request form (the Hindi book, versions v1 order 10 Dec and v2 rewrite 20 Dec): 22 Dec 17:55, before the fix of the Hindi book's chapter 2 rewrite was asked. B09 "rewrite credits returned" is how that fix ended on 23 Dec 06:10. Now, that rewrite's window is closed (credits returned close it, f10 AC28), which B08 "Refused" says.
+- B04 "No plan yet" and "Registering the method": 12 Dec 20:05, balance 15. B04 "You are subscribed": 12 Dec 20:10, balance 55 (15 + 40). The other B04 frames are now; "paused" and "failed" show the credits that never expire only (38), because a paused plan has no allowance.
+- A11 "In progress" frame and A10 "Other order" frame: 21 Dec 14:10. Weekend sourdough is still being made (paid 14:02, delivered 14:30), the Urdu book is delivered and not yet refunded, and the balance is 33 (replay: 50 - 6 + 6 - 8 - 9). The "Watch it" link opens the A10 frame, the sourdough's own record.
+- B08 second request form, also its phone view (the Hindi book, versions v1 order 10 Dec and v2 rewrite 20 Dec): 22 Dec 17:55, balance 33, before the fix of the Hindi book's chapter 2 rewrite was asked. B09 "rewrite credits returned" is how that fix ended on 23 Dec 06:10. Now, that rewrite's window is closed (credits returned close it, f10 AC28), which B08 "Refused" says.
 - B09 "credits returned" (alternative A): the Urdu book's fix, asked 22 Dec 09:30, ended 22 Dec 21:40.
 - B09 "refund issued" (alternative B): how the sourdough fix running now would end if it failed (by 24 Dec 10:20). The running frames are now.
 - B05 "pending" and B03 "pending": the pack bought on 23 Dec 10:02. B03 "credits added" is the same pack once it is confirmed: 42 + 60 = 102.
@@ -107,36 +121,41 @@ Credit prices of a book (sample): Basic 6, Standard 9, Premium 18. A rewrite cos
 
 ## Where each figure appears
 
-Generated by a script that reads the built pages (`check_sample.py`, kept with the generator scripts outside the repository). A row says where the value must appear; "agrees" means every listed state contains it, and an "absent" row means none of the pages contains it.
+Generated by a script that reads the built pages (`checks/check_sample.py`, in the repository). A row says where the value must appear; "agrees" means every listed state contains it, and an "absent" row means none of the pages contains it.
 
 | Figure | Value | Where | Result |
 |---|---|---|---|
 | Maya balance | Balance 42 credits | b07#success | agrees |
-| Maya allowance left | Plan allowance 10 ends 12 Jan | b07#success | agrees |
-| Maya never-expire | Never expire 32 | b07#success | agrees |
-| Plan card allowance | 10 left | b04#progress | agrees |
-| Plan ending allowance | 10 credits left | b04#ending | agrees |
-| Paused: credits kept | 32 credits that never expire | b04#paused | agrees |
+| Maya allowance left | Plan allowance 4 ends 12 Jan | b07#success | agrees |
+| Maya never-expire | Never expire 38 | b07#success | agrees |
+| Plan card allowance | 4 left | b04#progress | agrees |
+| Plan ending allowance | 4 credits left | b04#ending | agrees |
+| Paused: credits kept | 38 credits that never expire | b04#paused | agrees |
 | Topbar before the plan, 12 Dec (credits that never expire then) | 15 credits English | b04#empty, b04#loading | agrees |
-| Topbar with the allowance removed, now | 32 credits English | b04#paused, b04#recov | agrees |
+| Topbar with the allowance removed, now | 38 credits English | b04#paused, b04#recov | agrees |
 | Balance after subscribing on 12 Dec (15 + 40) | now 55 | b04#success | agrees |
 | Balance today in the topbar | 42 credits English | b04#progress, b03#recov, b07#progress | agrees |
 | Pack on top of 42 | now 102 credits | b03#success | agrees |
 | Admin grant on top of 42 | balance is now 52 | b14#granted | agrees |
-| Ledger arithmetic maya@example.com | 50 -8 = 42 | B16 entries, B14 balance | agrees |
-| Ledger arithmetic +91 98765 43210 | 10 +10 = 20 | B16 entries, B14 balance | agrees |
-| Ledger arithmetic ravi@example.com | 0 +0 = 0 | B16 entries, B14 balance | agrees |
-| Ledger arithmetic sana@example.com | 12 +0 = 12 | B16 entries, B14 balance | agrees |
-| Ledger arithmetic dev@example.com | 7 +8 = 15 | B16 entries, B14 balance | agrees |
+| Replay maya@example.com: balance now | allowance 4 + never expire 38 = 42; B14 shows 42 | sheet ledger, B14 balance | agrees |
+| Replay +91 98765 43210: balance now | allowance 0 + never expire 20 = 20; B14 shows 20 | sheet ledger, B14 balance | agrees |
+| Replay ravi@example.com: balance now | allowance 0 + never expire 0 = 0; B14 shows 0 | sheet ledger, B14 balance | agrees |
+| Replay sana@example.com: balance now | allowance 0 + never expire 12 = 12; B14 shows 12 | sheet ledger, B14 balance | agrees |
+| Replay dev@example.com: balance now | allowance 0 + never expire 15 = 15; B14 shows 15 | sheet ledger, B14 balance | agrees |
+| Replay Maya: allowance now (B07, B04) | Plan allowance 4 ends 12 Jan | b07#success | agrees |
+| Replay Maya: never-expire now (B07) | Never expire 38 | b07#success | agrees |
+| Replay Maya: B04 plan card allowance | 4 left | b04#progress | agrees |
+| Replay Maya: B04 ending allowance | 4 credits left | b04#ending | agrees |
+| Replay Maya: B04 paused keeps the never-expire part | 38 credits that never expire | b04#paused | agrees |
 | Ledger count in B16 | 16 entries | b16#success | agrees |
 | Ledger count on the home | 16 entries | b11#success | agrees |
 | Accounts count | 5 accounts | b14#success, b11#success | agrees |
 | Books count | 10 books | b14#success, b11#success | agrees |
-| Books of maya@example.com | 4 = column 4 | B14 list | agrees |
-| Books of +91 98765 43210 | 1 = column 1 | B14 list | agrees |
-| Books of ravi@example.com | 2 = column 2 | B14 list | agrees |
-| Books of sana@example.com | 2 = column 2 | B14 list | agrees |
-| Books of dev@example.com | 1 = column 1 | B14 list | agrees |
+| Books of maya@example.com | 4 = column 4 | sheet books, accounts | agrees |
+| Books of +91 98765 43210 | 1 = column 1 | sheet books, accounts | agrees |
+| Books of ravi@example.com | 2 = column 2 | sheet books, accounts | agrees |
+| Books of sana@example.com | 2 = column 2 | sheet books, accounts | agrees |
+| Books of dev@example.com | 1 = column 1 | sheet books, accounts | agrees |
 | Plan paid 12 Dec, month 12 Dec to 12 Jan | Plan month: 12 Dec to 12 Jan | b06#success | agrees |
 | Plan receipt date | 12 Dec 2026 | b06#success | agrees |
 | Pack receipt date | 12 Nov 2026 | b06#success | agrees |
@@ -186,61 +205,49 @@ Generated by a script that reads the built pages (`check_sample.py`, kept with t
 | Costs total with the running rewrite | ₹ 39.30 | b17#success | agrees |
 | Credits paid total | 39 credits | b17#success | agrees |
 | Sourdough fix running (B09, B11, B18) | 23 Dec 10:20 | b09#progress, b11#progress, b18#progress | agrees |
+| Credits in every frame of (all pages) | A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | each page | agrees |
+| A10 frame dated 21 Dec 14:10 is listed in the sheet | A10 and 21 Dec 14:10 on one line of section 6 | a10 | agrees |
+| A11 frame dated 21 Dec 14:10 is listed in the sheet | A11 and 21 Dec 14:10 on one line of section 6 | a11 | agrees |
+| B04 frame dated 12 Dec 20:05 is listed in the sheet | B04 and 12 Dec 20:05 on one line of section 6 | b04 | agrees |
+| B04 frame dated 12 Dec 20:10 is listed in the sheet | B04 and 12 Dec 20:10 on one line of section 6 | b04 | agrees |
+| B08 frame dated 22 Dec 17:55 is listed in the sheet | B08 and 22 Dec 17:55 on one line of section 6 | b08 | agrees |
+| A11 #progress: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#progress | agrees |
+| A11 #progress: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#progress | agrees |
+| A11 #success: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#success | agrees |
+| A11 #success: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#success | agrees |
+| A11 #urdu: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#urdu | agrees |
+| A11 #urdu: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#urdu | agrees |
+| A11 #phone: every one of Maya's 4 books is listed | Growing vegetables on a balcony, Weekend sourdough, बालकनी में सब्ज़ियाँ उगाना, بالکونی میں سبزیاں اگانا | a11#phone | agrees |
+| A11 #phone: version rows and stated counts match the sheet | 3, 1, 2, 1 | a11#phone | agrees |
+| A11 #success: Chess cover tile says Order | Order | a11#success | agrees |
+| A11 #phone: Chess cover tile says Order | Order | a11#phone | agrees |
+| No spec ids inside the frames of (all pages) | A01, A02, A03, A04, A05, A06, A07, A08, A09, A10, A11, A12, A13, A14, A15, A16, A17, A18, B01, B02, B03, B04, B05, B06, B07, B08, B09, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20 | each page | agrees |
+| A02: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | a02 | agrees |
+| A03: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | a03 | agrees |
+| B04: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b04 | agrees |
+| B07: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b07 | agrees |
+| B08: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b08 | agrees |
+| B09: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b09 | agrees |
+| B11: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b11 | agrees |
+| B12: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b12 | agrees |
+| B14: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b14 | agrees |
+| B15: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b15 | agrees |
+| B17: a comma after a number span cannot start a line | span.ltr is inline, not inline-block | b17 | agrees |
 | B14 every state: Maya has 4 books | 4 in each user row and detail | b14, all states | agrees |
-| B16: Chess spend is in the window | 18 Dec 10:00 maya@example.com Credits spent: an order (Chess for beginners) 6 credits | b16#success | agrees |
-| B16: Chess return is in the window | 19 Dec 10:00 maya@example.com Credits returned: the order for Chess for beginners was not started in 24 hours, so no book was made 6 credits | b16#success | agrees |
-| B16: table rows equal the ledger | 16 = 16 rows | b16#success | agrees |
+| B16: the sheet ledger entry of 19 Dec 10:00 (Chess) is in B16 | 19 Dec 10:00 maya@example.com Credits returned: the order for Chess for beginners was not started in 24 hours, so no book was made 6 credits | b16#success | agrees |
+| B16: the sheet ledger entry of 18 Dec 10:00 (Chess) is in B16 | 18 Dec 10:00 maya@example.com Credits spent: an order (Chess for beginners) 6 credits | b16#success | agrees |
+| B16: table rows equal the sheet ledger | 16 = 16 rows | b16#success | agrees |
 | B16 carries the entry count | 16 entries from 17 Dec 00:00 | b16 | agrees |
-| A11 version count: Growing vegetables on a  | 3 stated = 3, v-rows 3 | a11#success | agrees |
-| A11 version count: बालकनी में सब्ज़ियाँ उगा | 2 stated = 2, v-rows 2 | a11#success | agrees |
-| A11 version count: بالکونی میں سبزیاں اگانا | 1 stated = 1, v-rows 1 | a11#success | agrees |
 | B08 Hindi book has v1 and v2 like A11 | v1 · Order · 10 Dec v2 · Rewrite with AI · 20 Dec | b08#progress | agrees |
-| A11 link "Weekend sourdough" -> a10-order-progress.html#s-sour is about the same order | Weekend sourdough | a10-order-progress.html#s-sour | agrees |
-| A11 link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
-| A11 link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
-| A11 link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
-| A11 link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
-| A11 link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
+| A11 #progress link "Weekend sourdough" -> a10-order-progress.html#s-sour is about the same order | Weekend sourdough | a10-order-progress.html#s-sour | agrees |
+| A11 #progress link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
+| A11 #success link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
+| A11 #success link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
+| A11 #urdu link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
+| A11 #phone link "Chess for beginners" -> a10-order-progress.html#s-fatalz is about the same order | Chess for beginners | a10-order-progress.html#s-fatalz | agrees |
+| A11 #phone link "Growing vegetables on a balcony" -> a12-book-page.html is about the same order | Growing vegetables on a balcony | a12-book-page.html | agrees |
 | B13 retired style: short pill | Retired Books already made keep it | b13#success | agrees |
 | B13: the long pill is gone | absent: Retired: books keep it | b13#success | agrees |
-| No spec ids in UI text of a01 | none inside frames | a01-public-home.html | agrees |
-| No spec ids in UI text of a02 | none inside frames | a02-sign-up.html | agrees |
-| No spec ids in UI text of a03 | none inside frames | a03-sign-in.html | agrees |
-| No spec ids in UI text of a04 | none inside frames | a04-links-and-password-reset.html | agrees |
-| No spec ids in UI text of a05 | none inside frames | a05-account-settings.html | agrees |
-| No spec ids in UI text of a06 | none inside frames | a06-delete-account.html | agrees |
-| No spec ids in UI text of a07 | none inside frames | a07-order-form.html | agrees |
-| No spec ids in UI text of a08 | none inside frames | a08-order-summary-and-price.html | agrees |
-| No spec ids in UI text of a09 | none inside frames | a09-free-preview.html | agrees |
-| No spec ids in UI text of a10 | none inside frames | a10-order-progress.html | agrees |
-| No spec ids in UI text of a11 | none inside frames | a11-my-library.html | agrees |
-| No spec ids in UI text of a12 | none inside frames | a12-book-page.html | agrees |
-| No spec ids in UI text of a13 | none inside frames | a13-link-or-access-refused.html | agrees |
-| No spec ids in UI text of a14 | none inside frames | a14-editor.html | agrees |
-| No spec ids in UI text of a15 | none inside frames | a15-image-swap.html | agrees |
-| No spec ids in UI text of a16 | none inside frames | a16-rewrite-with-ai.html | agrees |
-| No spec ids in UI text of a17 | none inside frames | a17-check-with-ai.html | agrees |
-| No spec ids in UI text of a18 | none inside frames | a18-notices.html | agrees |
-| No spec ids in UI text of b01 | none inside frames | b01-prices.html | agrees |
-| No spec ids in UI text of b02 | none inside frames | b02-billing-country.html | agrees |
-| No spec ids in UI text of b03 | none inside frames | b03-credit-packs.html | agrees |
-| No spec ids in UI text of b04 | none inside frames | b04-monthly-plan.html | agrees |
-| No spec ids in UI text of b05 | none inside frames | b05-pay.html | agrees |
-| No spec ids in UI text of b06 | none inside frames | b06-receipt.html | agrees |
-| No spec ids in UI text of b07 | none inside frames | b07-billing-and-balance.html | agrees |
-| No spec ids in UI text of b08 | none inside frames | b08-request-a-fix.html | agrees |
-| No spec ids in UI text of b09 | none inside frames | b09-fix-progress-and-result.html | agrees |
-| No spec ids in UI text of b10 | none inside frames | b10-admin-gate.html | agrees |
-| No spec ids in UI text of b11 | none inside frames | b11-admin-home.html | agrees |
-| No spec ids in UI text of b12 | none inside frames | b12-admin-prices-packs-and-plan.html | agrees |
-| No spec ids in UI text of b13 | none inside frames | b13-admin-settings.html | agrees |
-| No spec ids in UI text of b14 | none inside frames | b14-admin-users-and-books.html | agrees |
-| No spec ids in UI text of b15 | none inside frames | b15-admin-book.html | agrees |
-| No spec ids in UI text of b16 | none inside frames | b16-admin-payments-and-credits.html | agrees |
-| No spec ids in UI text of b17 | none inside frames | b17-admin-costs.html | agrees |
-| No spec ids in UI text of b18 | none inside frames | b18-admin-overdue-list.html | agrees |
-| No spec ids in UI text of b19 | none inside frames | b19-admin-findings-list.html | agrees |
-| No spec ids in UI text of b20 | none inside frames | b20-admin-disclaimer-wording.html | agrees |
 | Credit order never "Refunded in full" | absent: Refunded in full | b17#empty | agrees |
 | B17 Empty calls Chess an order, not a book | Book or order Chess for beginners (maya@example.com), order | b17#empty | agrees |
 | B17 Empty header says order | Order by maya@example.com. No book was made. | b17#empty | agrees |

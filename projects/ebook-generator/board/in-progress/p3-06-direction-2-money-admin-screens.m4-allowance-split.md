@@ -31,9 +31,9 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — Each of the seven findings of `p3-06-direction-2-money-admin-screens.m3-sample-ripple`'s round 1 is closed on the screen it names, checked by rendering it.
-- [ ] AC2 — check_sample.py checks the allowance and never-expire split by replaying the ledger, the credits shown in every dated frame, and that every book of Maya's appears in My Library; its spec-id check reads the whole frame (a planted id fails) and its A11 version check reads every A11 state. Each new or fixed check is shown failing on a mutated copy.
-- [ ] AC3 — check_sample.py and check2.py move into the repo beside the sample (design/app/direction-2/checks/) with no hard-coded clone path; check2 184/184; INDEX exact.
+- [x] AC1 — Each of the seven findings of `p3-06-direction-2-money-admin-screens.m3-sample-ripple`'s round 1 is closed on the screen it names, checked by rendering it.
+- [x] AC2 — check_sample.py checks the allowance and never-expire split by replaying the ledger, the credits shown in every dated frame, and that every book of Maya's appears in My Library; its spec-id check reads the whole frame (a planted id fails) and its A11 version check reads every A11 state. Each new or fixed check is shown failing on a mutated copy.
+- [x] AC3 — check_sample.py and check2.py move into the repo beside the sample (design/app/direction-2/checks/) with no hard-coded clone path; check2 184/184; INDEX exact.
 
 ## Files to load
 
@@ -49,7 +49,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-design.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-design.md`'s checklist on 2026-12-23, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -64,3 +64,4 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p3-06-direction-2-money-admin-screens.m3-sample-ripple`'s round-1 PASS (5 Medium, 2 Low).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. In-repo checks: check_sample 188/188, check2 bad 0, mutate.py 16/16 caught. Known gap: A10 Growing vegetables record (1 Dec) shows today's balance (undated frames).
