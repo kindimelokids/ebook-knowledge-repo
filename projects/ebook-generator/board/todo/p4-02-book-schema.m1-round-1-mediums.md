@@ -33,6 +33,7 @@ created: 2026-12-24
 
 - [ ] AC1 — Findings 2, 3, 4, 6, 7, 8 and 9 of `p4-02-book-schema`'s round 1 are closed in the schema and its doc, each shown by a broken or legal book run through the installed validator (`scratchpad/venv-js`).
 - [ ] AC2 — The §Validation run is re-run and its output replaced; architecture/INDEX.md counts exact.
+- [ ] AC3 — Round-2 Medium of `p4-02-book-schema` (quoted on its done card): the three profile-to-disclaimerPage rules are enforced in the schema or listed in §What the schema does not check, each shown by a book the validator rejects or the list names.
 
 ## Files to load
 

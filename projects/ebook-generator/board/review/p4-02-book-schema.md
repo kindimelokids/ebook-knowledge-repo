@@ -88,7 +88,14 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: Profile omits the topic, the order-time not-sensitive confirmation and the topic-check kinds | Profile gains required `topic`, `sensitiveTick`, `confirmedNotSensitive`, `topicCheckKinds`, and `orderedAt` (f04 AC12 wording in force at order time), each traced; three in-Profile rules enforced; six samples updated; sweep table §Order facts later versions read | yes: a rewrite path had no source for them | §Validation run re-run with jsonschema 4.26.0: 6 samples valid, 8 broken copies fail (2 new: topic removed; case book unticked with medical found and no confirmation) |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 0 Low), reviewer-architecture, 2026-12-24, pinned b5ad09d
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | book-schema.md:140-152; .json:73-107 | three new profile-to-disclaimerPage rules (ticked book has a page; confirmed book has none; addedBecause "tick" only when sensitiveTick) are neither in the schema nor in §What the schema does not check |
+  Round-1 High closed; validation run reproduced (6 valid, 8 broken fail); own tests: 23 broken fail, 19 legal pass; sweep rows spot-checked; no regression; INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -101,3 +108,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: Profile gains topic, orderedAt, sensitiveTick, confirmedNotSensitive, topicCheckKinds (traced, rules on tick/confirm/kinds and case headings in the schema); six samples updated; §Validation run re-run with jsonschema 4.26.0, 6/6 valid, 8/8 broken copies fail (two new); new §Order facts later versions read (sweep). book-schema.json 1127 lines (schema 1-664), book-schema.md 292 lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the Medium added to `p4-02-book-schema.m1-round-1-mediums` as AC3. Owner questions Q1-Q3 (and C12's paragraph count) asked next.
