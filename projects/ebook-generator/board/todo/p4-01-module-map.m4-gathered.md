@@ -42,6 +42,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC9 — Findings 1-4 of `p4-01-module-map.m3-deletion-hardening.f1-read-only-edits`'s round 1 (quoted on its done card): a paid image swap running at confirmation is either counted by step 3 or flagged as a spec gap (f07:31/:224 vs f01 AC24) for the owner; admin actions cannot write after their module's eraseUser; A9 counts five copies; the read-only check tests billing's refusals.
 - [ ] AC10 — From ADR 0007's final-text fix (p4-17…f1.f1): the pool argument from accounts to messaging, `messaging_pools` owned by messaging with an Account deletion row; priceOf no longer called by accounts.
 - [ ] AC11 — `book-model.sameShape` compares only the fixed counts of book-schema.md (owner D-Q2, D-Q4, author C19); paragraphs, bullet points and a case part's paragraph and list blocks are free (from p4-02…m2).
+- [ ] AC12 — Round-1 findings 3-4 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` (quoted on its done card): the deletion screen and final text tell the user in advance what happens to a pending per-book payment (AC22a / X10 pattern); the safety table says one render per remake step.
 
 ## Files to load
 

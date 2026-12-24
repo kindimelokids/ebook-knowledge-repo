@@ -104,7 +104,17 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-01-module-map.m3-deletion-hardening`
+- Round 1: FAIL (0 Critical, 2 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 3a76dfd
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | module-map.md:46 vs account-deletion.md:74-76 | billing.closeAccount in the map still refunds only plan payments; a per-book payment confirmed after confirmation is neither refunded nor accepted (orders refuses while closing) |
+  | 2 | High | account-deletion.md:74-76, :98-100 | the refund registered at step 1 survives a cancel (AC27); a payment confirmed after cancel is either refused (breaks f09 AC21) or both delivered and refunded (breaks f03) |
+  | 3 | Medium | account-deletion.md:50-51, :93-94 | no wording tells the user in advance that a pending per-book payment will be refunded and no order made (AC22a / X10 pattern) |
+  | 4 | Low | account-deletion.md:108 | "the one render in flight" vs one per remake step |
+  Reproduction walked on both pins: erasure at minute 5 and at once with only a remake; in-flight render wait bounded; metering lands before metering.eraseUser; AC3 check fails on ed757f7, passes here (word match only); structure clean; 262 and 122 lines, INDEXes exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
