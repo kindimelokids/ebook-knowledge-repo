@@ -64,7 +64,14 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m5-gathered` round 1 (quo
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High), reviewer-architecture, 2026-12-25, pinned 2fc62cf
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0008:85-87 (with F4 (b) :114, pending period :81-83) | the interim "a text-only Sent may not gate a debit" has no exit: a delivered text produces Sent, not Dropped, so neither F4 (a) nor (b) acts; email suppressed + phone: renewal pending on D forever (and AC24 retries), breaking the 10-day bound; unclear whether a phone-only user's first notice (text-only by design, :169, :222) is barred too |
+  OQ7 sub-question matches HANDOFF; thresholds recomputed ((a) 3,330/6,000; (b) 832.5/1,500; (b2) 832.5/2,490; (c) 2,100/3,000 + pools; (d) formula); "(author's choice)" on +91; trims lose no fact; OQ2 = 0007 OQ1; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -74,3 +81,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m5-gathered` round 1 (quo
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX row exact, OQ2 = 0007 OQ1. AC1: Decision 7 says a text-only re-send (email suppressed) departs from f09 AC14's "by email and in the app" and gates no debit until OQ7 answers; OQ7 asks it, worded as in HANDOFF; thresholds show their arithmetic again ((a) 3 x ₹1,110 / 3 x ₹2,000; (b2) 3 x ₹830; (c) ₹2,100 = 3 x ₹700, L4's cheap part, ₹3,000 = 3 x ₹1,000; (d) 3 x the owner's daily caps on the parts each balance reaches), +91 to India's balance marked the author's choice. Pre-flight: trimmed 305 -> 300.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. text-only re-send departs from f09 AC14; it does not allow a debit until the owner answers OQ7 (new sub-question matches HANDOFF); threshold derivations restored, (d) as a formula, +91 to India the author's choice.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress.
