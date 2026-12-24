@@ -4,7 +4,7 @@ title: "ADR: the database and file storage"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T10:36:00+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -95,3 +95,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: re-read the Smart CDN page; E4 now quotes both halves (per-token cache keys, new URL per request hits origin, `cacheNonce`, delete invalidates all tokens; and the 60 s propagation, same-URL hits, expiry does not purge). A2 re-assessed: Supabase Storage is $10.65 vs about $31 at 1,000 books and one vendor fewer, with deletion as good as Blob except a refetch within the minute; Blob kept as the author's choice on one open point (whether an expired token is served from cache, AC10/AC11), with the prototype as the switch trigger (A2, follow-ups, Revisit when). Added E22, tightened E10. 256 lines; `adr/INDEX.md` 0006 row updated to 256.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
