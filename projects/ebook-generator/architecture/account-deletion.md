@@ -76,8 +76,10 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
 2. `orders.stopPreviews(userId)` (AC24): nothing is charged or returned for a preview.
 3. Wait until `running(userId)` is false in `orders`, `edits` and `fixes`: an accepted order, fix, rewrite or check
    not yet ended (AC24; each bounded by N4: 24 hours, or 30 minutes for a rewrite or check), and a preview being
-   stopped, until its `JobEnded`, at most one attempt step (author's choice). Nothing else holds erasure back: not a
-   remake, not a pending payment (step 1). With none of these at confirmation, erasure follows at once (AC23).
+   stopped, until its `JobEnded`, at most one attempt step (author's choice); and `billing.unclaimed(userId)` empty: a
+   payment confirmed before the close committed whose `PaymentConfirmed` `orders` has not yet handled (below), one
+   handler run away. Nothing else holds erasure back: not a remake, not a pending payment. With none of these at
+   confirmation, erasure follows at once (AC23).
 4. Read the contact and language (`accounts.profile`) and the book ids (`library.books`); then one `db.tx` on its
    own row moves it from `waiting` to `erasing` (compare-and-set) and stores them. After this, `cancel` is refused.
 5. `blob-store.put("closure", "erasures/<closureId>.json", ids, {expiresInDays: 8})`: user and book ids only. The
@@ -104,8 +106,22 @@ so a cancel commits wholly before or after. If the account is closing or erased,
 once and no `PaymentConfirmed` is published: for a plan payment that is f01 AC22a and f09 AC29; for a per-book or
 pack payment pending at confirmation it is the author's choice (the read-only account, Q4, can no longer take an
 order, as AC24 reasons for a preview). Otherwise the usual rules apply: a plan payment for a cancelled plan is
-refunded (f09 AC29: the plan stays cancelled after a cancel, AC27), and any other is confirmed and accepted as in
-f09 AC21. Erasure never waits for a payment (step 3).
+refunded (f09 AC29: the plan stays cancelled after a cancel, AC27); a pack's credits or a plan's allowance are added
+through `ledger` in that same `db.tx`; a per-book payment is recorded `unclaimed` and `PaymentConfirmed` published.
+
+**The handoff to `orders`** (author's choice of three; option (a) of `…f1-payment-confirm-race`). The handler runs
+one `db.tx` that reads `accounts.isClosing(userId)` under the same row lock: if the account is not closing it calls
+`billing.claim(paymentId)` and accepts the order (f09 AC21); if it is closing or erased it calls
+`billing.refund(paymentId)`, which also clears `unclaimed`. A `close` therefore commits wholly before the handler
+(the payment is refunded) or after it (the order is accepted and `orders.running` holds step 3, AC24). No payment
+confirmed after the close commits is ever `unclaimed`, so step 3's wait is fixed at the commit and ends once the
+handler has run: every confirmed payment ends delivered or refunded, never neither (f09 AC5, AC21; f03). Beat:
+(b) `billing` accepting the order itself, which needs an upward call (rank 4 to 7); (c) `close` refusing while a
+payment is unclaimed, which turns a queue delay into a refused confirmation.
+
+**Every refusal is in the write's own transaction.** Each `isClosing` check above, and each event handler that
+writes for a user (`ledger` on `UserSignedUp` skips a closing or erased user), reads the flag in the `db.tx` that
+makes the write, so no write can slip between a check and a close.
 
 ## What keeps the steps safe
 
