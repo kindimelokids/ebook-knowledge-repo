@@ -4,7 +4,7 @@ title: "Messages ADR: other-contact fallback vs AC14, threshold derivations"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m5-gathered]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:52:16+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -93,3 +93,4 @@ Regression check (FAIL on 2fc62cf's text, PASS now; run from the repo root):
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0008-email-and-sms.md` (300 lines, INDEX exact, OQ2 = 0007 OQ1): Decision 7 lists the four notice outcomes (gating `Sent` in time or late, non-gating `Sent`, `Dropped` or no event), each acted on by T = max(D, call + 3 days); a non-gating text enters F4 as a `Dropped` does; a phone-only account's text gates (f01 AC17); F4 (b) re-sends by a gating channel. Regression check above: FAIL on a copy of 2fc62cf's file, PASS now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
