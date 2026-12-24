@@ -4,13 +4,13 @@ title: "Specs: carry the owner's 2026-12-24 editor answers into the feature file
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/feature-07-editor.md]
 depends_on: [p4-02-book-schema.m1-round-1-mediums]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T15:17:18+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -65,3 +65,4 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m1-round-1-mediums`'s round-1 review notes.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
