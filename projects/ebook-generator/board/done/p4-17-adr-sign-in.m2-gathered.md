@@ -4,7 +4,7 @@ title: "Sign-in ADR: gathered Lows and the markPaid hand-back"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0007-sign-in.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-17-adr-sign-in.m1-round-1-mediums]
 repo: knowledge-repo
@@ -80,3 +80,4 @@ Gathered per speed-up (b). Source: `p4-17-adr-sign-in.m1-round-1-mediums` round 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. markPaid on a pack handed to the map and 0008; retries at most 4 against the midnight-IST reset; E7 'no account' marked the author's reading; OQ1 = 0008 OQ2.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS. The Low names no failure and loses no fact (the reviewer says so); recorded here, not carded.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
