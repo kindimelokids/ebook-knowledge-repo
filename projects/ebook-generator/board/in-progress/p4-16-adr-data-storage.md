@@ -78,6 +78,12 @@ The module map's `db` and `blob-store` ports have no deciding card and no eviden
   | 8 | Low | 0006:138-139 | rupee figures truncated, not rounded |
   16 evidence rows re-read; cost arithmetic recomputes; no download path serves a deleted file; 6-day restore walk holds for finished erasures; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: A2 rejected on a reason E4's page contradicts | E4 re-read and quotes both halves (per-token keys, first miss, cacheNonce, delete invalidates; vs 60 s invalidation, same-URL hits, expiring a token does not purge); A2 re-assessed on true facts (0.50/month cheaper, one vendor fewer, same delete behaviour); Blob kept as author's choice on the one open point (whether an expired signed URL is refused when the cache answers, f08 AC10-AC11), with its price stated; A2's trigger is now a prototype result; E22 added, E10 tightened | yes: E4 page read 2026-12-24 | the page text against E4 and A2 |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -88,3 +94,4 @@ The module map's `db` and `blob-store` ports have no deciding card and no eviden
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Status proposed. Follow-ups filed on p4-01-module-map.m2 (blob expiry, closure/ prefix, erasure records, replay).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: re-read the Smart CDN page; E4 now quotes both halves (per-token cache keys, new URL per request hits origin, `cacheNonce`, delete invalidates all tokens; and the 60 s propagation, same-URL hits, expiry does not purge). A2 re-assessed: Supabase Storage is $10.65 vs about $31 at 1,000 books and one vendor fewer, with deletion as good as Blob except a refetch within the minute; Blob kept as the author's choice on one open point (whether an expired token is served from cache, AC10/AC11), with the prototype as the switch trigger (A2, follow-ups, Revisit when). Added E22, tightened E10. 256 lines; `adr/INDEX.md` 0006 row updated to 256.
