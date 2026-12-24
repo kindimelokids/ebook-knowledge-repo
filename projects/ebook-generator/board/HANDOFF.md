@@ -156,6 +156,7 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 
+- **Accepted limitation `risk-001-provider-refund-outside-tx` (High, 2026-12-24):** in the deletion design, a provider refund call sits outside the deciding db.tx with no stated order or retry, so a crash at the wrong moment around a deletion can deliver and refund a book, or leave a payment neither. Must be closed before Phase 6 builds F1 deletion or F9 refunds (likely with p4-06 and ADR 0001).
 - **Codex has run only the board steps, in a throwaway copy** with a local remote (`p0f-47` AC6): claim,
   release, cleanup. It has not yet done a real card or pushed to GitHub. No Claude Code session has yet
   listed the six skills from `ebook-app` (`p0f-49`).

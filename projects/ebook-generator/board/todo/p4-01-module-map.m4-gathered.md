@@ -49,6 +49,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC16 — Round-1 findings 2-5 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race` (quoted on its done card): a sign-up credit skipped while closing is added on cancel; no receipt or notice for a payment refunded after erasure; the unclaimed wait is bounded during refund failures (or stated); close reads finalNoticeFacts under the row lock.
 - [ ] AC17 — From ADR 0008 (p4-18…m2): notifications.notify(…, {key?}); messaging.send(…, {key?, pool?}) → sent|refused|queued; messaging.events Sent(key)/Dropped(key) with billing subscribing and raising a renewal debit only after Sent; messaging_pools per day, pool, share, part, country.
 - [ ] AC18 — account-deletion.md carries ADR 0006s erasure records: per-user folder, confirmed/cancelled/done, write order, precedence on replay, cancel refused once erasure begins (from p4-16…m1).
+- [ ] AC19 — Round-2 findings 2-3 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race` (quoted on its done card): a second payment for an already-accepted order is refunded (f09 Q12, AC22); billing dedups provider events by event id or state transition, not payment id.
 
 ## Files to load
 

@@ -51,7 +51,7 @@ Observed 2026-12-24 at 7d4af63: the payment is neither refunded nor delivered, o
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [ ] AC1 (accepted: `risk-001-provider-refund-outside-tx`) — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing every confirmed payment ending delivered or refunded, never neither, whatever the order of close and PaymentConfirmed, with no write after its module's eraseUser.
 - [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
@@ -195,3 +195,4 @@ rather than parked. This card is closed; the work proceeds.
 
 See standards/review-loop.md#depth-guard. Nothing waits on this.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL at depth 2; finding(s) accepted and recorded as risk cards. Closed, not parked.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 High accepted at depth 2 as `risk-001-provider-refund-outside-tx` (HANDOFF Known gaps); findings 2-3 on `p4-01-module-map.m4-gathered`.
