@@ -49,12 +49,12 @@ owner's only if accepted at the Phase 4 gate. `E<n>` points to a row of [Evidenc
    So `accounts` keeps **its own one-time record** for every link it sends (verify, reset, email link): the token's
    hash, kind, issue time, and when it was used or voided. Each link opens an `accounts` route that refuses a used,
    voided or expired record with that reason (AC7, AC13, AC31) before it hands the token to the library. A fresh
-   sign-in of 600 s before deletion (AC18; E8); Google is linked to the account with the
-   same address because Google confirms it (E8), and an email link reaches the account with its address (AC9). A
-   phone-code account gets a placeholder address under the reserved `.invalid` domain (author; E6, E26), so nothing
-   is ever mailed to it. Rate limits, L1–L5 among them ([Limits](#limits-on-sending-codes)), are stored in the database,
-   not in memory, because each Vercel instance has its own memory (E9). Sessions live in the database with no
-   cookie cache, so a deletion signs the user out everywhere at once (AC23; E10).
+   sign-in of 600 s before deletion (AC18; E8); Google is linked to the account with the same address because
+   Google confirms it (E8), and an email link reaches the account with its address (AC9). A phone-code account gets
+   a placeholder address under the reserved `.invalid` domain (author; E6, E26), so nothing is ever mailed to it.
+   Rate limits, L1–L5 among them ([Limits](#limits-on-sending-codes)), are stored in the database, not in memory,
+   because each Vercel instance has its own (E9). Sessions live in the database with no cookie cache, so a
+   deletion signs the user out everywhere at once (AC23; E10).
 5. **Boundary.** Only `accounts/adapters/better-auth/` imports `better-auth`. `index.ts` keeps the module map's
    interface in app types (`signIn(method, proof)` with `method` one of `google`, `emailLink`, `password`,
    `phoneCode`), plus one addition for the map: `handle(request: Request): Promise<Response>` in web-standard
@@ -63,9 +63,8 @@ owner's only if accepted at the Phase 4 gate. `E<n>` points to a row of [Evidenc
 
 ## What this means for p4-18
 
-The module map's open finding (p4-01 round 1, finding 4) was that core sign-in messages had no delivery path
-that keeps wording in `languages`. The map now has `messaging` (rank 1), which `accounts` (rank 2) calls. This
-decision fits it exactly: **the chosen option sends no message of its own**, so `messaging` must carry these:
+The map's open finding (p4-01 round 1, 4): sign-in messages had no path keeping wording in `languages`. Now
+`accounts` (rank 2) calls `messaging` (rank 1), and **the chosen option sends no message of its own**, so:
 
 | Kind (author's names) | Channel | When it ships | Life of what it carries |
 |---|---|---|---|
@@ -75,22 +74,18 @@ decision fits it exactly: **the chosen option sends no message of its own**, so 
 
 What p4-18 must therefore decide, and this ADR does not:
 - **Speed.** A code lives 10 minutes and a link an hour, so a sign-in message must not wait behind other mail.
-- **India SMS rules fall on us.** Because the app sends the codes, the owner is the sender TRAI regulates: a
-  principal entity registered with an operator, a registered header, and a registered content template for each
-  message, fixed and variable parts (E12, E13, E14). One `signInCode` template per language used for SMS (author's
-  reading of E12). So changing the Hindi wording of the code message is one edit in `languages` **and** a new
-  template on the DLT portal before it is sent. Whether an unregistered individual may register is not stated
-  (E14): [OQ1](#open-questions), which ADR 0008 asks as its OQ2; its OQ6 follows from a "no".
-- **Nothing kept.** The `messaging.send` queue entry holds a live link or code until sent; the map deletes it then.
-  What the email and SMS providers keep in their own logs (the address, the number, the code) is p4-18's question,
-  against AC28.
+- **India SMS rules fall on us.** The owner is the sender TRAI regulates: a registered principal entity, header,
+  and content template per message, fixed and variable parts (E12, E13, E14); one `signInCode` template per language
+  (author's reading of E12). Changing the Hindi code text is an edit in `languages` **and** a new DLT template. Whether
+  an individual may register is not stated (E14): [OQ1](#open-questions), 0008's OQ2; its OQ6 follows a "no".
+- **Nothing kept.** A `messaging.send` queue entry holds a live link or code until sent, then is deleted; what the
+  providers keep in their own logs (address, number, code) is p4-18's question, against AC28.
 
 ## Cost of a phone-code sign-in in India
 
-One sign-in sends one SMS; a resend sends another. Rate: ₹92.31 = $1, 18 December 2026 (`ai-cost` C7.1, safe form).
-Published prices, **not measured** (no account may be opened by this card): every figure below is `UNVERIFIED` as
-a measurement until the first SMS bill ([Revisit](#revisit-when)). Any Indian tax on a foreign bill is research
-row 42, for an accountant.
+One sign-in sends one SMS; a resend another. ₹92.31 = $1, 18 December 2026 (`ai-cost` C7.1, safe form). Published
+prices, **not measured** (this card may open no account): each is `UNVERIFIED` as a measurement until the first SMS
+bill ([Revisit](#revisit-when)). Indian tax on a foreign bill is research row 42, for an accountant.
 
 | Route | Price per SMS (source) | ₹ per SMS | ₹ per sign-in, 1 SMS | ₹ with 1 resend | Fixed |
 |---|---|---|---|---|---|
@@ -99,40 +94,48 @@ row 42, for an accountant.
 | Firebase / Identity Platform sends (A1) | $0.07 per SMS to India; 10 a day free (E17) | 0.07 × 92.31 = **6.46** | 6.46 | 12.92 | none |
 | Clerk sends (A2) | "market rate" outside US and Canada; Pro $25 a month (E18) | `UNVERIFIED` | `UNVERIFIED` | `UNVERIFIED` | $25 a month |
 
-Against a Basic book at about ₹20 (SPEC C8), an SMS sent through an Indian route costs about 1.5% of a sale;
-through Firebase or Twilio about a third of it. Sessions last 7 days and renew on use (E10), so a regular user
-pays for a code about once a week per device, not per order (author's reading of E10). Google and email-link
-sign-in send no SMS; Google's OAuth client has no published price (`UNVERIFIED`: no Google price page found for it,
-E4); an email's price is p4-18's.
+Against a Basic book at about ₹20 (SPEC C8), an SMS through an Indian route costs about 1.5% of a sale; through
+Firebase or Twilio about a third. Sessions last 7 days and renew on use (E10), so a regular user pays for a code
+about once a week per device, not per order (author's reading of E10). Google and email-link sign-in send no SMS;
+Google's OAuth client has no published price (`UNVERIFIED`, E4); an email's price is p4-18's.
 
 ## Limits on sending codes
 
-A code request costs us money before anyone proves anything, and f01 AC8 allows any country: one text to Pakistan
-costs about ₹72.9 (ADR 0008 F2, its E13). The library limits wrong entries per code (E6) and requests per IP in
-a short window (E9); the phone-number page names no limit per number or per account (E6). So SMS pumping, fake requests to dear numbers,
-could drain the prepaid balance. `accounts` owns these limits (author), because it decides whether to ask
-`messaging` for a code; counts live in `accounts_rate_limits`. All values are the author's.
+A code costs money before anyone proves anything, and f01 AC8 allows any country: a text to Pakistan is about
+₹72.9 (ADR 0008 F2: `UNVERIFIED`, its MQ2). The library limits wrong entries per code (E6) and requests per IP in a short window
+(E9), not codes per number or account (E6), so fake requests to dear numbers (SMS pumping) could drain the balance.
+`accounts` owns these limits (author), as it decides whether to ask `messaging` for a code; counts live in
+`accounts_rate_limits`. **Rule: no shared limit may stop a known number** (one with a phone-code account), since
+f01 AC9 lets nothing else reach that account. A requester is one IP address that passed L1. Values are the
+author's; whom each can still refuse is OQ3.
 
-| # | Limit | Value | Why this value |
+| # | Limit | Value | Whom it can refuse |
 |---|---|---|---|
-| L1 | Bot check before any code or email link is sent | Cloudflare Turnstile through Better Auth's captcha plugin, its `endpoints` set to the code and link requests (E29); free, unlimited challenges (E30) | Firebase requires reCAPTCHA for the same reason (E19) |
-| L2 | Per number (a phone account is its number, so also per account) | 1 code a minute; 5 in 4 hours; 10 a day; a resend counts | Firebase's own limit is 5 per 4 hours (E31) |
-| L3 | Per IP address, across numbers | 10 code requests an hour | Stops one client cycling numbers; Firebase allows far more per IP (E31) |
-| L4 | Daily budget for dear destinations (a text priced above ₹5) | ₹300 a day, priced per text by `messaging` before sending | Bounds pumping in rupees, not texts: about 4 codes to Pakistan; AC8 stays true for normal use |
-| L5 | Daily budget for all codes | ₹1,000 a day, about 3,390 codes to India at ₹0.295 | Far above launch traffic (author's guess, `UNVERIFIED`) |
+| L1 | Bot check on every code or email-link request | Cloudflare Turnstile through Better Auth's captcha plugin, `endpoints` set to those requests (E29); free (E30) | Only a person who fails the check, who may retry |
+| L2 | Per number **and requester** | 1 code a minute; 5 a day (Firebase allows 5 in 4 hours, E31); a resend counts | Only that requester, for that number |
+| L3 | Per requester, **new numbers only** | 10 new numbers an hour; known numbers are not counted | A sign-up behind a busy shared address, such as a carrier's (OQ3 ii) |
+| L4 | **New numbers only**, all requesters | ₹300 a day for texts priced above ₹5, ₹1,000 a day in all, priced by `messaging` before sending; known numbers are never counted or stopped | A phone sign-up after the budget is spent, until midnight IST (OQ3 i); Google and the email link still make an account, and nothing is lost: there is none yet |
+| L5 | Per **known** number, across requesters | 15 codes a day, three times one requester's L2, so no single requester can use it up | That account's owner, only if others asked codes for the number from three or more addresses that day (OQ3 iii) |
 
-When L4 or L5 is spent, codes to the affected numbers are refused until midnight IST, the screen offers Google and
-the email link instead (as AC16 keeps every method offered), and the owner gets an email through `messaging`. No
-country allow-list is decided here: that changes f01 AC8 and is ADR 0008's OQ3 for the owner. **Cost:** an honest
-sign-in pays nothing more (Turnstile is free); the worst day of abuse costs at most L4 + L5 = ₹1,300, and the owner
-knows the same day. L4 needs `messaging` to price a text before sending it (`priceOf(contact, kind)`), from its
-provider's price table: an addition for ADR 0008 and the module map.
+**Spend under abuse, per day:** new numbers at most ₹1,000, ₹300 of it dear (L4, hard); each known number at most
+15 × its text price (L5), ₹1,093.5 for Pakistan. A number becomes known only by entering a code, so an abuser's dear
+numbers grow no faster than L4 lets them sign up: 4 a day at Pakistan's price (₹300 ÷ ₹72.9). After d days the
+day's bill is at most ₹1,000 + d × 4 × ₹1,093.5; the owner is emailed the first day known-number spend passes ₹500
+(day 1 here). An honest sign-in pays nothing more. L4 needs `messaging.priceOf(contact, kind)`: an addition for
+ADR 0008 and the map. A refusal says which limit and when it lifts; Google or the email link is offered only to a
+new number, never as a way into a phone-code account.
+
+**Same shape elsewhere** (one person's use blocking another; a fallback that cannot reach the account), swept
+2026-12-24: L2 per number let anyone use up a victim's codes, now per number and requester; L3 per address blocked
+users behind a shared carrier address, now new numbers only; the shared L4/L5 pool locked out known users, now new
+numbers only plus L5 per number; the fallback offer, now new numbers only. Better Auth's per-address window (E9)
+lifts in seconds: accepted. f01 AC15 lets others' wrong codes pause an account 15 minutes: the owner's rule (Q7).
 
 ## Alternatives rejected
 
 | # | Alternative | Why rejected | What would change our mind |
 |---|---|---|---|
-| A1 | **Firebase Authentication** (Google Identity Platform): Google sends the codes and links | **Its real gain is abuse control**, ready made: reCAPTCHA on every code (E19), 5 codes per number per 4 hours and per-IP and per-project caps (E31), an allow or deny list of SMS regions (E19), and reCAPTCHA SMS defense, a toll-fraud risk score per number that blocks the send (E32; its price `UNVERIFIED`). L1–L5 copy the first three and bound the loss in rupees, but have no risk score. It still loses: it sends codes only, so the app needs its own SMS sender for f01 AC17 and AC28 anyway (ADR 0008) and Firebase would be a second one; its SMS is worded by Firebase (E19), not in `languages` (map A2); $0.07 a text, ₹6.46, about 22 times our Indian route (E15, E17); users live in a second store, "only from US data centers", leaving backups "within 180 days" (E20), a second place AC29 and AC30 must reach | The owner answers OQ1 no **and** Google confirms in writing that its sending needs no DLT registration of ours **and** the owner answers ADR 0008's OQ6: then Firebase for codes to India only, as a new ADR. Or L4 or L5 is spent by abuse twice in a month: Firebase for all codes, with SMS defense on |
+| A1 | **Firebase Authentication** (Google Identity Platform): Google sends the codes and links | **Its real gain is abuse control**, ready made: reCAPTCHA on every code (E19), 5 codes per number per 4 hours and per-IP and per-project caps (E31), an allow or deny list of SMS regions (E19), and reCAPTCHA SMS defense, a toll-fraud risk score per number that blocks the send (E32; its price `UNVERIFIED`). L1–L5 copy the first three and bound the loss in rupees, but have no risk score. It still loses: it sends codes only, so the app needs its own SMS sender for f01 AC17 and AC28 anyway (ADR 0008) and Firebase would be a second one; its SMS is worded by Firebase (E19), not in `languages` (map A2); $0.07 a text, ₹6.46, about 22 times our Indian route (E15, E17); users live in a second store, "only from US data centers", leaving backups "within 180 days" (E20), a second place AC29 and AC30 must reach | The owner answers OQ1 no **and** Google confirms in writing that its sending needs no DLT registration of ours **and** the owner answers ADR 0008's OQ6: then Firebase for codes to India only, as a new ADR. Or L4 is spent by abuse, or the known-number alert fires, twice in a month: Firebase for all codes, with SMS defense on |
 | A2 | **Clerk** (hosted users, its own screens and messages) | SMS codes only on Pro ($25 a month), "market rate" outside the US and Canada with no India price (E18); "Clerk does not offer regional data residency", US-hosted (E21); users and messages live with Clerk, so the same three objections as A1 | Clerk publishes an India SMS price below ₹1 and lets the app send its own messages; or the owner prefers a hosted service to maintaining the library |
 | A3 | **Supabase Auth**, on the Supabase project ADR 0006 (proposed) chooses | ADR 0006 uses Supabase as plain Postgres and excludes Supabase Auth unless an ADR adopts it. Its users live in Supabase's own Auth schema (E22), not under the `accounts_` prefix that map rule 2 needs, reached by Supabase's client, not through `db`, and they move only with that vendor. It can hand SMS to our code (Send SMS hook, E22), so wording would not be the objection | The Better Auth prototype fails a criterion below that Supabase Auth meets |
 | A4 | **Auth.js** (NextAuth), or our own code | No phone-code sign-in to reuse; its password provider is discouraged, stores nothing by default, and leaves hashing and rate limiting to us (E23). The owner's lockout (AC15) and three of four methods would be our own security code | Better Auth stops being maintained (see Revisit) |
@@ -168,27 +171,22 @@ Feature-01 against this decision. "App" means `accounts` code around the library
   `accounts_verifications`; rate limits and L1–L5 counts need `accounts_rate_limits` (E2, E9); the one-time link
   records need `accounts_links` (author). Sessions hold IP and user agent (E10).
 
-**Database boundary** (finding 3 of round 1). Better Auth gets a custom adapter in `accounts/adapters/better-auth/`,
-built with `createAdapterFactory` over `db.tx` and `db.query` (E28). **Cost:** our code for eight methods (create,
-findOne, findMany, update, updateMany, delete, deleteMany, count), AND/OR clauses and the text operators, size
-`UNVERIFIED`. **Risk:** a wrong where clause can let a token match the wrong row or block sign-in, and a library
-upgrade can change the adapter contract. **Mitigation:** Better Auth's own adapter test suite (`testAdapter`,
-`@better-auth/test-utils/adapter`, E28) runs against it in CI, and the library is pinned. Rejected: Better Auth's
-Kysely adapter with its own pool (a second driver outside `db`, breaking ADR 0006 Decision 5, and a second set of
-pooler clients against Micro's 200); exporting the pool from `db` (a driver type in a rank-0 interface, map rule 3).
+**Database boundary.** A custom adapter in `accounts/adapters/better-auth/`, by `createAdapterFactory` over `db.tx`
+and `db.query` (E28). **Cost:** our code for eight methods, AND/OR clauses and text operators, size `UNVERIFIED`.
+**Risk:** a wrong where clause lets a token match the wrong row or blocks sign-in; an upgrade can change the
+contract. **Mitigation:** Better Auth's `testAdapter` suite (E28) runs against it in CI; the library is pinned.
+Rejected: its Kysely adapter with its own pool (a second driver outside `db`, against ADR 0006 Decision 5, and
+more pooler clients against Micro's 200); exporting the pool from `db` (a driver type in a rank-0 interface).
 **ADR 0006 needs no change.**
 
 **Deletion of the identity at the provider**
-- The identity is in our database, so `accounts.eraseUser` deletes it at once: no provider copy, no 180-day backup
-  tail (contrast A1, E20). Backups of our own database are ADR 0006's.
+- `accounts.eraseUser` deletes the identity at once: no provider copy, no 180-day tail (contrast A1, E20).
 - Google keeps the user's grant to the app. At erasure `accounts` calls Google's revoke endpoint with the stored
   token, which "revokes permissions that the user has already granted" (E24), then deletes the token (author:
   AC29 does not need it, but the user's Google account then shows no link to us).
-- The SMS and email providers' own logs are p4-18's (above).
 
-**Data residency.** The research names none (`research/INDEX.md` has no claim on it). This decision adds no
-location of its own: sign-in data sits wherever ADR 0006 puts the database. India's DPDP Act lets the government
-restrict transfers to notified countries (s. 16(1), E25); whether any is notified is `UNVERIFIED`, for a lawyer.
+**Data residency.** The research names none. Sign-in data sits wherever ADR 0006 puts the database. India's DPDP
+Act lets the government restrict transfers to notified countries (s. 16(1), E25); any notified: `UNVERIFIED`, lawyer.
 
 **Constraints this imposes**
 - No module but `accounts/adapters/better-auth/` imports `better-auth`; no Better Auth type in any `index.ts`.
@@ -204,27 +202,21 @@ restrict transfers to notified countries (s. 16(1), E25); whether any is notifie
 - A prototype card in `ebook-app`: Better Auth through the custom adapter on a local Postgres with a fake
   `messaging`, proving AC6, AC7, AC8, AC9, AC13, AC15, AC16, AC18, AC23, AC29 and AC31, and L2–L5, with the numbers
   committed; `testAdapter` passing. Until it runs, the "risk" rows above stand.
-- The module-map change in Constraints.
-- p4-18: the four sign-in kinds, their speed, DLT templates per language, provider log retention, `priceOf`.
+- The module-map change in Constraints; p4-18: the four sign-in kinds, their speed, DLT templates, logs, `priceOf`.
 
 **Open risks** (no prototype: this card may download nothing)
-- AC31's override and AC18's freshness work as the Spec fit says.
-- A placeholder address on a phone account never collides with AC9's email matching.
-- Better Auth, at the version installed, behaves as its docs read on 2026-12-24.
+- AC31's override and AC18's freshness work as the Spec fit says; a phone account's placeholder never meets AC9's
+  email matching; Better Auth, at the version installed, behaves as its docs and source read on 2026-12-24.
 
 ## Context
 
-- **Four methods, owner-fixed** (SPEC F1; feature-01 AC3–AC18): Google, email link, phone code from any country,
-  email and password, with lifetimes, a lockout and a re-sign-in before deletion. The card's title names three; the
-  password method is in F1 too, so this decision covers it.
+- **Four methods, owner-fixed** (SPEC F1; f01 AC3–AC18), password included though the card's title names three,
+  with lifetimes, a lockout and a re-sign-in before deletion. Phone codes from any country (AC8).
 - **Wording in one place** (map A2): the Hindi native reader checks `languages` before the core launch (owner
-  2026-12-23). A provider that words its own messages breaks that.
-- **Deletion leaves nothing** but payment records (AC23, AC29, AC30); the fewer copies of a user, the fewer places
-  `eraseUser` must reach.
+  2026-12-23). **Deletion leaves nothing** but payment records (AC23, AC29, AC30): fewer copies, fewer places to erase.
 - **Next.js on Vercel** (SPEC C1); no sign-in research in Phase 1, so every fact below was read by this card.
-- **Earlier ADRs:** ADR 0001 (payments) touches no sign-in. ADR 0006 (proposed: Supabase Postgres in Mumbai, one
-  driver in `db/adapters/postgres/`, `db` exposing `tx`, `query`, `migrate`) holds unchanged: Better Auth goes
-  through `db` (Decision 1). None is contradicted.
+- **Earlier ADRs:** 0001 touches no sign-in; 0006 (proposed: one driver in `db/adapters/postgres/`, `db` exposing
+  `tx`, `query`, `migrate`) holds unchanged (Decision 1); 0008 sends what this one asks. None is contradicted.
 
 ## Open questions
 
@@ -240,6 +232,14 @@ For the owner only. Each blocks phone codes, not the core launch.
   relying on it." ADR 0008 asks this as its OQ2, and its OQ6 covers the other texts.
 - **OQ2** — "Do you want Google's consent screen to show the app's name and logo? That needs Google's brand
   verification, done by you in Google Cloud; without it sign-in still works with the basic scopes (E4)."
+- **OQ3** — asked beside ADR 0008's OQ3 (a country list): "Texts abroad cost up to about ₹73 each. To stop fake
+  sign-ups running up the bill, we cap codes to new phone numbers at ₹300 a day for dear countries and ₹1,000 a day
+  in all; a number with an account gets at most 15 a day. Nobody else's sign-ups can block an existing phone user.
+  A cap can still refuse a real person: (i) a phone sign-up after the day's budget is spent, until midnight India
+  time (Google or email still make an account); (ii) a phone sign-up from a busy shared connection; (iii) a phone
+  user whose number others asked 15 codes for that day, from three or more connections; (iv) a person asking a
+  sixth code in a day, or failing the bot check. Keep these caps, change their values, or drop them and accept an
+  open bill under attack?" No card builds phone codes before the answer.
 
 ## Evidence
 
@@ -287,7 +287,8 @@ read here states.
 - OQ1 is answered no, Google confirms in writing that its sending needs no DLT registration of ours, and ADR
   0008's OQ6 is answered: reopen A1 for codes to India only. Or the first month of phone codes in India shows
   fewer than 90% of codes sent being entered (read from `accounts`): reopen A1 for phone codes only.
-- L4 or L5 is spent by abuse twice in one month: reopen A1 for all codes, with reCAPTCHA SMS defense (E32).
+- L4 is spent by abuse, or the known-number alert fires, twice in one month: reopen A1 for all codes, with
+  reCAPTCHA SMS defense (E32).
 - Better Auth publishes a security advisory not fixed within 30 days, or makes no release for 6 months: reopen A4
   and A3.
 - ADR 0006 picks Supabase and the prototype fails AC9, AC18, AC23 or AC31 with Better Auth: reopen A3.
