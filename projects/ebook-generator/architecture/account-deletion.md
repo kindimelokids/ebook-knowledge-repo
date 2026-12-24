@@ -28,8 +28,8 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | Owned item | At deletion | Why |
 |---|---|---|
 | `accounts_users` (with the paid mark and the closing state), `accounts_identities`, `accounts_sessions`, `accounts_verifications`, `accounts_links` | erased | AC23 (signed out everywhere), AC29 (no account found); `accounts_links` holds one-time link records (ADR 0007) |
-| `accounts_rate_limits` | every row keyed by the user's number or address erased: L2 (per number and requester), L3's record of a new number counted against a requester, L5 (per known number); kept only counts with no number or address in them (L3's per-requester totals), which lapse within their hour | AC28 (no number kept), AC30; ADR 0007 L2, L3, L5 |
-| `messaging_pools` | nothing to erase: spend and counts per day, pool, share, part and country, no user or contact | ADR 0008 Decision 7; AC28, AC30 |
+| `accounts_rate_limits` | every row keyed by the user's number or address erased: L2 (per number and requester), L3's record of a new number counted against a requester, L5 (per number across requesters, known or new); kept only counts with no number or address in them (L3's per-requester totals), which lapse within their hour | AC28 (no number kept), AC30; ADR 0007 L2, L3, L5 |
+| `messaging_pools` | nothing to erase: rupee spend and counts per day, pool, share, part and country (L4, L6, L7), no user or contact | ADR 0008 Decision 7; AC28, AC30 |
 | `catalog_quotes` | the user's erased, found by `userId` | AC30 |
 | `catalog_tiers`, `_prices`, `_packs`, `_plan`; `policy_refused_topics`, `policy_disclaimers`; `images_presets`; `validator_readability_limits`; prompt, template, theme, catalogue, token and both routing files | nothing to erase | admin or product data; no user or book in them |
 | `metering_usage` | anonymised: user and book removed, cost and date kept | AC30; the owner's cost totals stay right (author's choice) |
@@ -45,8 +45,8 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | `generation_jobs`, `generation_attempts` | erased | AC30: they hold topics and instructions |
 | `orders_orders`, `orders_previews`, `edits_requests`, `fixes_requests` | erased | AC30: they hold topics, instructions and complaints |
 | `admin_actions` | anonymised: user and book removed, the action and date kept | AC30 (author's choice: the owner keeps a record of grants and refunds) |
-| `closure_requests` | erased in step 8, contact, language, pool and final-notice facts with it | AC28, AC29: nothing but payment records remains |
-| storage `closure/`, `closure/erasures/`, `library/erasures/` | write-once records of ids, a state and a time; each expires by itself after 8 days | ADR 0006: a restore cannot bring an erased user or book back; lawful for 8 days: `UNVERIFIED`, its LQ2 |
+| `closure_requests` | every row of the user erased in step 8, once none owes a record: the closing one with its contact, language, pool and final-notice facts, and any earlier cancelled one | AC28, AC29: nothing but payment records remains |
+| storage `closure/`, `closure/erasures/`, `library/erasures/` | write-once records of ids, a state and a time; each expires by itself 8 days after it is written | ADR 0006: a restore cannot bring an erased user or book back; lawful for 8 days: `UNVERIFIED`, its LQ2 |
 | every other queue (`*.events`, `messaging.events` among them, `billing.renewals`, `billing.mandates`, `generation.attempts`, `library.remake`, `closure.steps`) | entries carry ids or keys, never content or addresses; a step for an erased id does nothing; `jobs` deletes each finished payload | AC24: running work has ended before erasure |
 
 ## The steps
@@ -69,12 +69,13 @@ Each effect is idempotent, so a second run changes nothing a first one made:
   (AC21; one already cancelled stays so), and each mandate's cancellation at the provider enqueued on
   `billing.mandates`, keyed by mandate, which runs whatever the closure does next, so **a cancel that wins before
   step 1 cannot leave either live** (AC21, AC27).
-- **C4** The row written as `waiting` with the facts and `stateAt` (inserted, or reset if it exists).
+- **C4** The row written as `waiting` with the facts, `stateAt` and `recordDue` (inserted, or reset if it exists).
 - **C5** `accounts.setClosing(userId, waiting)`.
-- **C6** `closure.steps` enqueued, keyed by the closure; a sweep of that queue restarts any row whose steps or
-  [record](#erasure-records) lag its state, so a lost enqueue, or a key already used, only delays.
+- **C6** `closure.steps` enqueued, keyed by the closure; a sweep of that queue restarts any row whose steps lag its
+  state, so a lost enqueue, or a key already used, only delays.
 
-After the commit, `close` writes the `confirmed` record (C7; `exists` counts as written).
+After the commit, `close` puts the `confirmed` record and clears `recordDue` (C7; `exists` counts as written); the
+[record sweep](#erasure-records) does it if `close` does not get to it.
 
 **Told in advance.** `preview(userId)` reads the same facts, and the deletion screen says, as the final message will
 (AC19, AC22, AC22a): an announced debit, if taken anyway, is refunded in full; a pending plan payment, if confirmed,
@@ -103,7 +104,7 @@ user) **until erasure begins**: from step 4 every admin action for the user is r
 
 Each later step is its own `jobs.step`, in this order, and first stops if the row is no longer its expected state:
 
-1. Put the `confirmed` record if `close` did not get to it ([Erasure records](#erasure-records)).
+1. Put the `confirmed` record if it is still owed, and clear `recordDue` ([Erasure records](#erasure-records)).
 2. `orders.stopPreviews(userId)` (AC24): nothing is charged or returned for a preview.
 3. Wait until `running(userId)` is false in `orders`, `edits` and `fixes`: an accepted order, fix, rewrite, check or
    paid image swap not yet ended (AC24; each bounded by N4: 24 hours, or 30 minutes for a rewrite or check; a swap
@@ -115,13 +116,15 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    cannot commit at all, the database down, does, and then no step runs either (stated, author's choice). Nothing
    else holds erasure back: not a remake, not a pending payment. With none of these at confirmation, erasure
    follows at once (AC23).
-4. One `db.tx`, **`beginErasure(closureId, stateAt)`**: `accounts.setClosing(userId, erasing)` locks the user's row; step 3's conditions are checked again
-   under that lock, and if any holds, nothing is committed and step 3 runs again (an admin fix committed just
-   before, say). Then it reads the contact and language (`accounts.profile`), the text pool (`accounts.poolOf`) and the book ids
-   (`library.books`), and moves the row from `waiting` to `erasing` (compare-and-set) with `stateAt`, storing them.
-   After this, `cancel` is refused, and so is every admin action for the user.
-5. Put the `done` record with the book ids. Erasure starts only once it is stored, so a restore can never bring
-   back a `waiting` row, open to a cancel, for an account already partly erased.
+4. One `db.tx`, **`beginErasure(closureId, stateAt, {bookIds?, recheck})`**: `accounts.setClosing(userId, erasing)`
+   locks the user's row; with `recheck` (always, but in a replay) step 3's conditions are checked again under that
+   lock, and if any holds, nothing is committed and step 3 runs again (an admin fix committed just before, say).
+   Then it reads the contact and language (`accounts.profile`), the text pool (`accounts.poolOf`) and the book ids
+   (`library.books`, with any `bookIds` passed), and moves the row from `waiting` to `erasing` (compare-and-set)
+   with `stateAt` and `recordDue`, storing them: the `done` record is owed from this commit (ADR 0006). After it,
+   `cancel` is refused, and so is every admin action and every notice for the user.
+5. Put the `done` record with the book ids, and clear `recordDue`. No erase step starts until it is stored, so a
+   restore can never bring back a `waiting` row, open to a cancel, for an account already partly erased.
 6. `eraseUser` on `fixes`, `edits`, `orders`, `generation`, `library`, `validator`, `images`, `metering`, `ledger`,
    `billing`, `catalog`, `notifications`, `admin`, `accounts`. `library.eraseUser` first deletes the book rows in one
    `db.tx`, so a queued remake finds no book and ends and a new download fails (f08 AC24); it then waits until no
@@ -134,37 +137,42 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    AC22a's text from the stored facts). `jobs` keeps at most one entry per key, so a retry after a crash does not
    send it twice. A text draws on its pool's notice share and may wait up to 3 days (ADR 0007). Skipped after a
    restore that found a `done` record ([below](#after-a-database-restore)).
-8. Erase the row: the last copy of the contact.
+8. Once no row of the user owes a record, erase **every** `closure_requests` row of the user: this one, the last
+   copy of the contact, and any earlier cancelled one with its `stateAt` and facts (AC30).
 
-**Cancel** (AC27) is one `db.tx`, **`cancelClosure(closureId, stateAt)`**: a compare-and-set of the row from `waiting` to `cancelled` with `stateAt`,
-`accounts.setClosing(userId, off)`, and `ledger.grantSignUp(userId)`, so a sign-up grant skipped while closing is
-added now (f01 AC3; once per user, so one already made adds nothing). After the commit it writes the `cancelled`
-record. It and step 4 race on the same row, so exactly one wins; a lost cancel commits and writes nothing. The plan
+**Cancel** (AC27) is one `db.tx`, **`cancelClosure(closureId, stateAt)`**: a compare-and-set of the row from `waiting`
+to `cancelled` with `stateAt` and `recordDue`, `accounts.setClosing(userId, off)`, and `ledger.grantSignUp(userId)`, so a sign-up grant skipped while closing is
+added now (f01 AC3; once per user, so one already made adds nothing). After the commit it puts the `cancelled`
+record (or the sweep does). It and step 4 race on the same row, so exactly one wins; a lost cancel commits and owes
+nothing. The plan
 stays cancelled and `billing.mandates` runs on (AC27).
 
 ## Erasure records
 
-ADR 0006's design, as it stands after `p4-16-adr-data-storage.m1-round-1-mediums.f1-restore-cancel`. `account-closure`
-keeps write-once records in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one for each
-state a closure commits:
+ADR 0006's design, as it stands after `p4-16-adr-data-storage.m2-gathered`. `account-closure` keeps write-once records
+in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one for each state a closure commits:
 
-| Record | Written after the commit of | Holds |
+| Record | Owed by the commit of | Holds |
 |---|---|---|
-| `confirmed` | `close` | user and closure ids, the state, `stateAt` |
+| `confirmed` | `close` (C4) | user and closure ids, the state, `stateAt` |
 | `cancelled` | `cancel` (AC27) | the same |
-| `done` | step 4, after which erasure cannot be undone | the same, and the book ids |
+| `done` | step 4, which moves the row to `erasing`: erasure cannot be undone after it | the same, and the book ids |
 
+- **Owed in the database first** (ADR 0006's `recordDue` outbox, the author's choice there). The committing `db.tx`
+  sets `recordDue` on the row. The writer puts the record right after the commit; a sweep every 10 minutes (the
+  author's bound; `p4-06` picks the scheduler) puts it for every row with `recordDue` set, whatever its state, so
+  `cancelled` and `erasing` rows and deleted books are included, retrying until the store accepts; only then is
+  `recordDue` cleared. **Nothing that owes a record is removed**: step 8 waits, and a deleted book's row and blobs
+  stay until its record is stored. A store outage delays records, never a user's cancel or deletion.
 - **Write.** `blob-store.put("closure", key, record, {expiresInDays: 8})`, never edited: a key that exists returns
-  `exists`, which counts as written (the bytes are the same). `stateAt` is the time the same `db.tx` stamped on the
-  row. Ids, a state and a time only, never a name, contact, topic or content; 8 days outlive every backup (7 days).
-- **Order.** The commit first, then its record. The row keeps the last state whose record is stored, and the sweep
-  restarts a row whose record lags, a cancelled one included, so a crash between the two only delays the record.
-  Step 6 starts only after `done` is stored. A failed or refused cancel commits nothing and writes nothing; cancel is
-  refused once erasure begins (step 4).
-- **`done`** names the commit after which erasure cannot be undone, not the end of step 8: the book ids it holds are
-  read in step 4 (author's reading of ADR 0006).
-- **Books.** `library` writes `library/erasures/<bookId>.json` in the `jobs.step` after the `db.tx` that deletes a
-  whole book (`deleteBook`).
+  `exists`, which counts as written (the bytes are the same). `stateAt` is the time the committing `db.tx` stamped on
+  the row. Ids, a state and a time only, never a name, contact, topic or content. A record expires 8 days after it is
+  written, so it outlives every backup older than its commit (7 days).
+- **Order.** No erase step starts until `done` is stored (step 5). A failed or refused cancel commits nothing and
+  owes nothing; cancel is refused once erasure begins (step 4).
+- **Books.** `library.deleteBook`'s `db.tx` marks the whole book deleted and sets `recordDue` on its row; the record
+  `library/erasures/<bookId>.json` is put after the commit, or by the same sweep, and only then are the book's rows
+  and blobs removed.
 - **Precedence on replay:** the latest committed state wins ([After a database restore](#after-a-database-restore)).
 
 ## Payments while closing
@@ -181,8 +189,10 @@ Otherwise the usual rules apply: a plan payment for a cancelled plan is refunded
 after a cancel, AC27); a pack or plan month that already has a confirmed payment refunds the later one (f09 AC22); a
 pack's credits or a plan's allowance are added through `ledger` in that same `db.tx`; a per-book payment is
 recorded `unclaimed` and `PaymentConfirmed` published. A refund while closing is told to the user as F3 and F9 tell
-it; **after erasure no receipt or notice goes out**: `notifications.notify` finds no profile and writes nothing, and
-the refund lives only in the kept payment record (f01 AC28).
+it; **once erasure begins (step 4) no receipt or notice goes out**: `notifications.notify` reads `accounts.isErasing`
+in its own `db.tx` and writes and sends nothing, so a provider event during step 6, between `notifications.eraseUser`
+and `accounts.eraseUser`, leaves no notice row and sends no email (f01 AC22a, AC30); the refund lives only in the kept
+payment record (f01 AC28), and the final message said it in advance.
 
 **The handoff to `orders`** (author's choice of three; option (a) of `…f1-payment-confirm-race`). The handler runs
 one `db.tx` that reads `accounts.isClosing(userId)` under the same row lock and then moves the payment out of
@@ -214,40 +224,52 @@ handler that writes for a user (`ledger` on `UserSignedUp` skips a closing or er
 | Two closes at once | The first locks the user's row; the second sees a deletion waiting and is refused; the unique index backs it |
 | An admin action races step 4 | Both take the user's row lock: one that commits first is seen by step 4's re-check (step 3 runs again); one after is refused |
 | A write lands after `eraseUser` (a preview's image, a swap, a file remake, an admin grant) | Step 3 waits for a stopped preview and a running swap; `JobEnded` follows only after the attempt's last call has returned. `library.eraseUser` drops remakes and waits out the steps in flight, at most one render per remake step (step 6). Admin actions are refused from step 4. Backstop: a module that writes a blob then inserts its row checks, in that `db.tx`, a row **of its own** for the book (`library` its book row; `images` the book's style guide in `images_guides`, deleted by its `eraseUser` and `deleteForBook`), and removes the blob if the row is gone |
-| A payment is refunded after erasure | No receipt or notice: `notifications` finds no profile and writes nothing; the kept payment record holds the refund |
+| A payment is refunded once erasure has begun (step 6 included) | No receipt or notice: `notifications.notify` reads `accounts.isErasing` in its own `db.tx` and writes and sends nothing; the kept payment record holds the refund |
 | A user acts during confirmation | The flag is set in the same commit as the row, so there is no gap between "confirmed" and "refused" |
 | The final message names facts that changed later | They were stored at confirmation (above); `billing.eraseUser` does not touch them |
 
 ## After a database restore
 
 A restore replaces the whole database (ADR 0006), so it can bring back rows erased, or states changed, after the
-backup. Before the app serves a request, the runbook calls `account-closure.replayErasures()` and
-`library.replayErasures()`. `account-closure` lists `blob-store.list("closure", "erasures/")` and takes each closure's
-latest record by `stateAt`: **the latest committed state wins.** If that record is later than the restored row's
-`stateAt`, or the row is missing, it re-runs, in one `db.tx` with the record's closure id and `stateAt`, **the same
-functions that committed those states**, so it cannot miss an effect the restored database lost:
+backup. **Before it**, the runbook stops writes (the app shows a maintenance page and the job runner is paused) until
+the reconcile ends, and, if the live database still answers, runs the record sweep until nothing is owed, waiting
+out a store outage, so no commit lands between the drain and the restore. **After it**, still with writes stopped,
+it calls `account-closure.replayErasures()` and `library.replayErasures()`, which run every step themselves, not as
+jobs. `account-closure` lists `blob-store.list("closure", "erasures/")` and reconciles **one user's closures oldest
+first**, by each closure's latest `stateAt`, so the newest sets the flag (ADR 0006). An older closure whose row comes
+back live is set `cancelled`, the row only: a newer closure followed it, so it was cancelled (a `done` erases the
+user, and a returning person gets a new id). For each closure **the latest committed state wins**: if its latest
+record is later than the restored row's `stateAt`, or the row is missing, or the record is `done`, it re-runs, each in
+its own `db.tx` with the record's closure id and `stateAt`, the functions that committed those states:
 
 - `confirmed`: `confirmClosure`, C1-C6 above: the row back to `waiting` or recreated, the facts read again from the
-  restored `billing` if it is recreated (author's choice), the plan and every mandate cancelled again with their
-  provider cancels enqueued (AC21), the flag set, `closure.steps` enqueued; it erases once running work ends.
+  restored `billing` if it is recreated, the plan and every mandate cancelled again with their provider cancels
+  enqueued (AC21), the flag set, `closure.steps` enqueued; it erases once running work ends.
 - `cancelled`: `confirmClosure`, then `cancelClosure`: the plan and mandates stay cancelled (AC27), the flag is off,
-  the sign-up grant made, the account back in use.
-- `done`: `confirmClosure`, then `beginErasure` with the record's book ids and any the restored `library` holds,
-  without step 4's re-check (the record proves it passed); then steps 6 and 8, never 7 (below). Steps 1 and 5 wrote
-  records, which a restore does not touch; a preview (step 2) or running work (step 3) the restored database brings
-  back is rows, which step 6 erases. So nothing steps 1-5 did is lost.
+  the sign-up grant made, the account back in use (p4-16.m3 brings ADR 0006 to the same).
+- `done`: `confirmClosure`, then `beginErasure(closureId, stateAt, {bookIds: the record's, recheck: false})`, row and
+  flag set to `erasing` (the record proves step 3 passed), with `billing.holdUnclaimed(userId)` in that `db.tx`: a
+  payment the backup holds as `unclaimed` was in fact claimed or refunded before erasure, so it is set `held`, and a
+  replayed `PaymentConfirmed` neither refunds a delivered book (f01 AC19) nor delivers one; the admin settles it
+  against the provider. Then the replay puts any record a restored row owes and runs steps 6 and 8 itself. **Step 7
+  never runs**: a closure with a `done` record is finished by the replay whatever its restored row, one restored as
+  `erasing` included, so nothing need be stored to skip it. Steps 1 and 5 wrote records, which a restore does not
+  touch; a preview or running work the restored database brings back is rows, which step 6 erases.
 
-Otherwise the restored row stands and resumes as it stood: its commit, with every effect of it, is in the restored
-database. The runbook starts the job runner only after the replay, so no restored job acts on a closure being reset;
-a user the restored database does not hold has nothing to cancel or erase. `library` lists `library/erasures/` and
-runs `deleteBook` again for each book record.
+Otherwise the restored row stands and resumes as it stood once the job runner starts. Restored queue entries run
+only after the replay, and every step first checks its own row, so an entry for an erased id does nothing and writes
+no `metering` row (AC30). A user the restored database does not hold has nothing to cancel or erase. `library` lists
+`library/erasures/` and runs `deleteBook` again for each book record. The runbook then sweeps only blobs that no
+restored row references, and **never an erasure record** (`closure/erasures/`, `library/erasures/`), per p4-16.m3.
 
-**No second final message.** A closure whose `done` record existed before the restore skips step 7: the message was
-sent before the restore, or is lost. It is lost when the restore lands after step 5 and before `messaging` has
-had the provider's delivery report (`Sent`), which for a queued phone text can be up to 3 days (accepted, author's
-choice; sending again could send a second message). ADR 0006 keeps one more window open: the database lost between
-a commit and its record's write, then restored from before that commit. Blobs written after the backup and no
-longer referenced are swept by the same runbook (ADR 0006).
+**Accepted limitations** (author's choice).
+- **No second final message.** It is lost when the restore lands after step 5 and before `messaging` has had the
+  provider's delivery report (`Sent`), which for a queued phone text can be up to 3 days; sending again could send a
+  second one.
+- **Stale notice facts.** A recreated row's facts come from the restored `billing`, as of the backup, so a renewal
+  notice or payment after the backup is missing from the final message (f01 AC28). Records hold ids only, so the
+  facts cannot be re-derived.
+- ADR 0006 keeps one window open: the live database lost while a record is owed.
 
 ## Open questions
 
