@@ -4,7 +4,7 @@ title: "ADR 0006: round 1's Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0006-data-and-storage.md]
 depends_on: [p4-16-adr-data-storage]
 repo: knowledge-repo
@@ -138,3 +138,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 split into `.f1-restore-cancel` (findings 2-3 ride on its AC2); AC5 unticked (the pending record came with AC5's closure work); finding 4 fixed on p4-01.m4 AC15; finding 5 on `p4-16-adr-data-storage.m2-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 1 fix card(s)
