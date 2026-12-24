@@ -4,7 +4,7 @@ title: "The book schema: one JSON Schema for every book, its parts, versions and
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.json, projects/ebook-generator/architecture/book-schema.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T02:25:12+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -100,3 +100,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: Profile gains topic, orderedAt, sensitiveTick, confirmedNotSensitive, topicCheckKinds (traced, rules on tick/confirm/kinds and case headings in the schema); six samples updated; §Validation run re-run with jsonschema 4.26.0, 6/6 valid, 8/8 broken copies fail (two new); new §Order facts later versions read (sweep). book-schema.json 1127 lines (schema 1-664), book-schema.md 292 lines.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
