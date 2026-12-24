@@ -3,7 +3,7 @@ id: p4-01-module-map.m3-deletion-hardening.f1-read-only-edits
 title: Fix surviving finding — read-only-edits
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -121,3 +121,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Refusal table per module against Q4; check_readonly embedded in the card (fails at 1c58855 with 15 failures, passes now); check_map2: 28 modules, 124 edges, none up or sideways, no cycle.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-4 on `p4-01-module-map.m4-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
