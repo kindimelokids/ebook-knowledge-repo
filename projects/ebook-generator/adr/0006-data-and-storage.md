@@ -21,9 +21,8 @@ supersedes:
 8. [Evidence](#evidence) — every price and rule, with its source and date
 9. [Revisit when](#revisit-when) — the triggers that reopen this
 
-Who chose what: Next.js on Vercel is locked (SPEC C1); core first and the individual seller are the owner's (2026-12-23,
-`board/HANDOFF.md`). **Every other choice is the author's**, the owner's only if accepted at the Phase 4 gate. `E<n>` is a
-row of [Evidence](#evidence). **Nothing was measured**: every price and behaviour is a vendor's published statement.
+Who chose what: SPEC C1 locks Next.js on Vercel; the owner chose core first and the individual seller (2026-12-23,
+`board/HANDOFF.md`). **Every other choice is the author's**, pending the Phase 4 gate. `E<n>`: an [Evidence](#evidence) row.
 
 ## Decision
 
@@ -80,29 +79,38 @@ erases; this section says how the stores chosen here make that true end to end, 
 backup data to your project" (E3). Either could bring back users and books erased since the backup. Therefore:
 
 1. **Erasure records** live outside the database, under the deleting module's own prefix. Each holds ids, a state and
-   `stateAt` (never a name, contact, topic or content), is never edited, and expires after 8 days (`ttlDays`, E12),
-   longer than any backup lives (7 days). `account-closure` writes `closure/erasures/<userId>/<closureId>.<state>.json`
-   for each state a closure commits: `confirmed`, `cancelled` (feature-01 AC27) and `done` (with the book ids).
-   `stateAt` is the time the same `db.tx` stamped on the closure row. Each record is written **after** its commit:
-   if the process dies first, `closure.steps` writes it on its next pass over the row (writing a record that exists
-   does nothing). A failed or refused cancel commits nothing and writes nothing; cancel is refused once erasure begins.
-   `library` writes `library/erasures/<bookId>.json` in the `jobs.step` after the `db.tx` marking a whole book deleted.
-2. After any restore, before the app serves a request, the runbook lists both prefixes (`blob-store.list(prefix,
-   under)`, in the map by `p4-01-module-map.m2-round-1-mediums`) and reconciles each closure: **the latest committed
-   state wins.** If the closure's latest record is later than the restored row's `stateAt`, or the row is missing,
-   that record sets the row: `confirmed`, back to `waiting` (recreated if missing), so `closure.steps` re-checks
-   running work and cancels the plan again (an idempotent call) before it erases; `cancelled`, cancelled, the account
-   back in use; `done`, the erase steps again at once. Otherwise the restored row stands and resumes as it stood. A book
-   record runs `deleteBook` again. The runbook then sweeps blobs that no restored row references, and only those.
-3. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
+   `stateAt`, the time the committing `db.tx` stamped on the row (never a name, contact, topic or content); it is never
+   edited and expires after 8 days (`ttlDays`, E12), longer than any backup lives (7 days). `account-closure` writes
+   `closure/erasures/<userId>/<closureId>.<state>.json` for `confirmed`, `cancelled` (feature-01 AC27) and `done`
+   (with the book ids); `library` writes `library/erasures/<bookId>.json` for a whole book marked deleted. A failed or
+   refused cancel commits nothing and owes nothing; cancel is refused once erasure begins.
+2. **Each record is owed in the database first** (the author's choice: a put inside the commit can leave a record with
+   no commit; failing a cancel on a store fault gives the user an error they cannot fix). The committing `db.tx` also
+   sets `recordDue` on that row. The writer puts the record right after the commit; a sweep every 10 minutes (the
+   author's bound; `p4-06` picks the scheduler) puts it for every row with `recordDue` set, whatever its state, so
+   terminal `cancelled` and `done` rows and deleted books are included, retrying until the store accepts. Only then is
+   `recordDue` cleared (a record that exists counts as written). Nothing that owes a record is removed, a deleted
+   book's blobs included. A store outage delays records, never a user's cancel or deletion.
+3. Before a restore, if the live database still answers, the runbook runs the record sweep until nothing is owed,
+   waiting out any store outage. After the restore, before the app serves anyone, it lists both prefixes
+   (`blob-store.list`, in the map by `p4-01-module-map.m2-round-1-mediums`) and reconciles each closure:
+   **the latest committed state wins.** If the closure's latest record is later than the restored row's `stateAt`, or
+   the row is missing, that record sets the row's state and `stateAt`: `confirmed`, back to `waiting` (recreated if
+   missing), so `closure.steps` re-checks running work and cancels the plan again (idempotent) before it erases;
+   `cancelled`, cancelled, the account back in use; `done`, the erase steps again at once. Otherwise the row resumes. A
+   book record runs `deleteBook` again. The runbook then sweeps only blobs that no restored row references.
+4. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
 
-**Why it holds, whatever the backup time.** A record only ever copies a state the database committed, with that
-commit's time, so reconciling restores the last state committed before the loss. Confirm 10:00, backup 10:30, cancel
-11:00, restore 12:00: the row comes back `waiting` at 10:00, `cancelled` at 11:00 is later, so the closure is cancelled
-and the account kept (at 0fad244 the row resumed and erased it). With a backup at 00:00 the row is missing, and
-`confirmed` then `cancelled` leave it cancelled. A `confirmed` written late, after a cancel, carries 10:00 and loses to
-11:00. A failed cancel leaves no record, so a closure that went on to erase is erased again from `done`, or resumed
-from its row if `done` was not yet written. The one window left is in Open risks.
+**Why it holds, whatever the backup time.** A record copies only a committed state and its time, and each commit owes
+its record until the store holds it, so reconciling restores the last state committed before the loss.
+Confirm 10:00, backup 10:30, cancel 11:00, restore 12:00: the row comes back `waiting` at 10:00, `cancelled` at 11:00
+is later, so the account is kept (at 0fad244 it was erased). With a backup at 00:00 the row is missing, and `confirmed`
+then `cancelled` leave it cancelled. A late `confirmed` carries 10:00 and loses to 11:00. A failed cancel owes nothing,
+so a closure that went on to erase is erased again from `done`, or resumed from its row. Confirm 10:00 with an order
+running, backup 10:30, cancel 11:00 and its put fails, restore 14:00 from the 10:30 backup: the row still owes
+`cancelled`, the sweep writes it by 11:10 or once the store is back, and the runbook drains it before restoring, so the
+account is kept (at edfc2af nothing wrote it and the restore erased it). `confirmed`, `done` and book records are owed
+the same way. The one window left, the live database lost while a record is owed, is in Open risks.
 
 So nothing erased outlives its deletion by over 7 days in a backup or 8 days as bare ids, unseen by app or admin (LQ1, LQ2).
 
@@ -126,9 +134,8 @@ Only the owner or a lawyer can answer these; none is assumed in the decision.
   month, E14): Mumbai Blob prices apply only to Pro (E13), and Hobby shuts Blob for 30 days past its limit (E12). If
   you say no, Neon replaces Supabase (A1): no monthly minimum, but no India region, so the app would run from
   Singapore (`p4-06`) and OQ2 could not be answered yes. Do you accept the fixed cost?"
-- OQ2 — "Do you want to tell buyers their data is stored in India? This ADR keeps the app's own data in Mumbai, but
-  the AI, sign-in and email providers (`p4-14`, `p4-15`, `p4-17`, `p4-18`) would also have to, before the app could
-  say so."
+- OQ2 — "Do you want to tell buyers their data is stored in India? This ADR keeps our own data in Mumbai, but the AI,
+  sign-in and email providers (`p4-14`, `p4-15`, `p4-17`, `p4-18`) would have to as well before the app could say so."
 - OQ3 — "After a book or an account is deleted, a download started in the minute before can keep working for up to 60
   seconds, but only if someone deliberately edits the file's address. Closing that minute means sending every
   download through our own server: about $22.50 a month more at 1,000 books ($12.50 if Vercel's flat CDN rate covers
@@ -148,10 +155,9 @@ Only the owner or a lawyer can answer these; none is assumed in the decision.
 
 ## Cost at the expected scale
 
-The scale is `p4-06`'s: 100 and 1,000 books a month, read at month 12 of steady sales (the stock of books kept is 12
-months' worth, as F8 keeps every book). Prices are published (E2, E13), not measured; the per-book inputs are
-`UNVERIFIED` planning figures until `p4-07` and the follow-up prototype measure them, **so every total below is
-`UNVERIFIED`**. Rupees at ₹92.31 = $1 (E21).
+The scale is `p4-06`'s: 100 and 1,000 books a month, read at month 12 of steady sales (12 months of books kept, as F8
+keeps every book). Prices are published (E2, E13), not measured; the per-book inputs are `UNVERIFIED` until `p4-07` and
+the prototype measure them, **so every total below is `UNVERIFIED`**. Rupees at ₹92.31 = $1 (E21).
 
 **Inputs.** S = 0.05 GB stored per book in the core (its images plus the screen PDF: research's laptop test made a
 50-page book with a photo on every page at 24 MB, and the PDF grew by the size of its photos, E20; `UNVERIFIED`).
@@ -190,27 +196,26 @@ ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with fun
   runs from a function through the transaction pooler (E5).
 - No blob is overwritten; no store is public; no store URL is stored in a table or shown on a page. The only one a
   browser receives is Decision 3's 60 s presigned GET, by redirect.
-- `library/` files are uploaded at `cacheControlMaxAge` 60 s and read only with `useCache: false`. This bounds, not closes,
-  three open points (E10): is `cache=0` signed, does a cache hit check `validUntil`, is an edge copy per URL or per
-  pathname. Closing them means streaming downloads (OQ3).
+- `library/` files are uploaded at `cacheControlMaxAge` 60 s and read only with `useCache: false`. That bounds, not
+  closes, E10's three open points (Decision 3); closing them means streaming downloads (OQ3).
 - No module logs a topic, book content, name, contact or address; logs carry ids only.
 - No copy of the database or of the files is made outside this ADR (no exports, no dumps on a laptop) without a row in
   [Deletion and backups](#deletion-and-backups).
-- Confirmation, cancel, erasure and book deletion write erasure records in the order [Deletion and backups](#deletion-and-backups) sets.
+- A commit that owes an erasure record sets `recordDue` in its own `db.tx`; the sweep selects by it, never by state.
 
 **Follow-ups** (not yet carded; the coordinator files them)
-- Module map (`p4-01…m1` or a new card): `blob-store.put` gains expiry and cache-max-age options; `account-closure` gets the prefix
-  `closure/`; both erasure-record prefixes, and a replay step on `account-closure` and `library`, get rows in §Account
-  deletion; §Ports names this ADR for both ports.
-- A prototype card once the owner opens the two accounts: query round trip from a `bom1` function through the pooler;
-  a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; one restore
-  drill on a throwaway project, reconciling restored rows with `confirmed`, `cancelled`, `done` and book records; and the Vercel edge test on
-  `library/` objects X (max age 60 s), Y and Z (default max age), each given 60 s URLs with `cache=0` removed:
-  (1) X's first stripped fetch refused outright (4xx) means `cache=0` is signed and the edge gap is closed;
-  (2) else a second fetch within 10 s must show a cache hit (control); (3) at expiry + 5 s, Y served means a hit
-  ignores `validUntil`; (4) a second URL for X, issued after the first expired, stripped and fetched, then the first
-  fetched: served means copies are shared per pathname; (5) X refused from 60 s after its last cached fetch while Y is
-  still served (control for max age); (6) Z cached, then deleted: its refusal time, with Y still served, measures delete
+- Module map (`p4-01…m1` or a new card): `blob-store.put` gains expiry and cache-max-age options; `account-closure`
+  gets the prefix `closure/`; both erasure-record prefixes, the replay and the `recordDue` sweep get rows in §Account
+  deletion (account-deletion.md:69, :72); §Ports names this ADR for both ports.
+- A prototype card once the owner opens the two accounts: a query round trip from a `bom1` function through the
+  pooler; a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; a
+  restore drill on a throwaway project, reconciling `confirmed`, `cancelled`, `done` and book records, one owed while
+  the store refuses writes; and the Vercel edge test on `library/` objects X (max age 60 s), Y and Z (default), each
+  given 60 s URLs with `cache=0` removed: (1) X's first stripped fetch refused (4xx) means `cache=0` is signed and the
+  gap closed; (2) else a second fetch within 10 s must hit the cache (control); (3) Y served at expiry + 5 s means a
+  hit ignores `validUntil`; (4) a second URL for X, issued after the first expired, stripped and fetched, then the
+  first fetched: served means copies are shared per pathname; (5) X refused from 60 s after its last cached fetch while
+  Y is still served (max-age control); (6) Z cached, then deleted: its refusal time, Y still served, measures delete
   invalidation apart from max age.
 - `p4-11` cost model: the lines above, per tier, with measured S and D.
 - The restore runbook, with the replay, before the first deletion feature ships (F1 or F8 deletion; not in the core).
@@ -219,21 +224,21 @@ ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with fun
 - A `bom1` function and the Mumbai database are close enough that a page's queries stay fast (`UNVERIFIED`).
 - Micro compute (1 GB, 200 pooler clients, E6) carries launch traffic and the job runner `p4-06` picks.
 - Supabase keeps its backups in the project's region: its pages do not say (`UNVERIFIED`).
-- The database lost between a commit and its record's write (one store write, expected under a second, `UNVERIFIED`),
-  then restored from a backup before that commit: a cancelled closure resumes and erases, a confirmed one is lost, a
-  deleted book returns. Outside that window the reconcile step restores the last committed state.
+- The live database lost while a row owes its record (from the commit to the first accepted put: one store write,
+  under a second, `UNVERIFIED`; up to 10 minutes if that put fails; as long as a Blob outage lasts), then restored
+  from a backup older than that commit: a cancelled closure resumes and erases, a confirmation is lost, a `done`
+  closure erases again, a deleted book returns whole. A restore chosen while the database still answers drains first,
+  so it has no such window.
 
 ## Context
 
 - **What the stores must hold** (SPEC C2, F8, F1, R14, R48; feature-08 AC9, AC10, AC24, AC28; feature-01 AC23, AC29,
-  AC30): versioned content and files per user, downloadable through a 15-minute link that fails once the book or
-  account is deleted; at deletion everything but the payment records the law requires goes. Large uploads can go
-  straight to Blob (E19).
-- **Hosting, assumed** (author's, until `p4-06` is accepted): the app and its functions run on Vercel (C1) in `bom1`
-  (E18). If `p4-06` decides otherwise: (a) Vercel Workflows or Queues in `bom1`: nothing changes. (b) A Postgres-backed
-  queue: its worker needs session-mode or direct connections (E5), against Micro's 60 (E6). (c) A worker off Vercel or
-  outside Mumbai: Blob by read-write token (E9), the database in session mode, latency to measure, revisit if far.
-  (d) The app leaves Vercel: that supersedes C1, and A2 and A3 reopen.
+  AC30): versioned content and files per user, behind a 15-minute link that fails once the book or account is deleted;
+  deletion leaves only the payment records the law requires. Large uploads can go straight to Blob (E19).
+- **Hosting, assumed** (author's, until `p4-06`): the app runs on Vercel (C1) in `bom1` (E18). Otherwise: (a) Vercel
+  Workflows or Queues in `bom1`: no change; (b) a Postgres-backed queue: its worker needs session-mode or direct
+  connections (E5), of Micro's 60 (E6); (c) a worker off Vercel or outside Mumbai: Blob by read-write token (E9), the
+  database in session mode, latency to measure; (d) the app leaves Vercel: that supersedes C1; A2 and A3 reopen.
 - **India data residency.** The research names none, only Mumbai prices (E13, E18). As reported, the DPDP Rules 2025
   impose no general localisation, only on Significant Data Fiduciaries' traffic data (E17), which a small seller is not
   expected to be (`UNVERIFIED`, LQ1). Keeping data in Mumbai is the author's choice: it costs nothing extra (E1, E13),
@@ -242,10 +247,9 @@ ours counts is `UNVERIFIED`; and Pro's $20 usage credit (E14) is shared with fun
 
 ## Evidence
 
-Rows E18 to E21 and E23 are Phase 1 claims (`research/INDEX.md`, cited only as it allows). Every other row was read by this
-card on 2026-12-24 and has **not** been checked by a second party. **No price, limit or time below was measured**:
-each is a published term, `UNVERIFIED` as a measurement until the prototype follow-up or the first month's bills read
-it (see [Revisit when](#revisit-when)).
+Rows E18 to E21 and E23 are Phase 1 claims (`research/INDEX.md`, cited only as it allows). Every other row was read by
+this card on 2026-12-24, not checked by a second party. **No price, limit or time below was measured**: each is a
+published term, `UNVERIFIED` as a measurement until the prototype or the first month's bills read it.
 
 | # | Claim | Source / measurement | Date |
 |---|---|---|---|
@@ -282,18 +286,15 @@ it (see [Revisit when](#revisit-when)).
 - The lawyer answers LQ1 yes, or LQ2 no: a new ADR for retention or for the backup tail.
 - The owner answers OQ1 no, or Neon opens a Mumbai region: reweigh A1.
 - Supabase's bill exceeds 10% of a month's revenue for three months running (author's threshold): reweigh A1.
-- Supabase states in writing that `cacheControl` caps its Smart CDN edge cache for signed URLs: supersede Decision 2
-  with A2 (a).
+- Supabase states in writing that `cacheControl` caps its Smart CDN edge cache for signed URLs: adopt A2 (a).
 - The Vercel edge test serves X more than 60 s after its last cached fetch, or Z more than 60 s after its delete, with
   the controls passing: stream `library/` downloads (OQ3's cost) or reopen A2, in a new ADR.
 - The owner answers OQ3 "stream": supersede Decision 3.
 - Download transfer passes $25 a month: reweigh A2 and A3, or cached Blob reads if the owner accepts a 60-second window.
 - Blob storage passes $25 a month: reweigh A5.
-- A day's lost orders would cost more than PITR's $100 a month (a day's revenue above about ₹9,230): supersede
-  Decision 4 with PITR (A6).
+- A day's lost orders would cost more than PITR's $100 a month (revenue above about ₹9,230 a day): adopt A6.
 - Pooler clients near Micro's 200, or the database's CPU stays high: move to Small (E6); a setting, not a new ADR.
-- The prototype follow-up measures a round trip, bytes per book or a delete behaviour other than assumed here: correct
-  [Cost](#cost-at-the-expected-scale) in a new ADR, or supersede this one if the decision no longer holds.
+- The prototype measures a round trip, bytes per book or a delete behaviour unlike this ADR's: a new ADR corrects it.
 - The first full month's Supabase or Vercel Blob bill differs from [Cost](#cost-at-the-expected-scale) by more than
   a quarter: correct the inputs in `p4-11`, and reweigh A1 to A3 if the order of the options changes.
 - Any restore is ever run: confirm the replay erased every record; if it did not, supersede this ADR.

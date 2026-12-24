@@ -85,13 +85,17 @@ f=projects/ebook-generator/adr/0006-data-and-storage.md
 grep -c 'Neither has an expiry' $f                     # 0fad244: 1 (records removed on cancel); fixed: 0
 grep -c 'the latest committed' $f                      # 0fad244: 0; fixed: 1 (the reconcile rule)
 grep -c 'Confirm 10:00, backup 10:30, cancel' $f       # 0fad244: 0; fixed: 1 (the 10:30 timeline walked)
+grep -c 'on its next pass over the row' $f             # edfc2af: 1 (record left to a pass that never comes); fixed: 0
+grep -c 'whatever its state' $f                        # edfc2af: 0; fixed: 1 (the recordDue sweep reaches terminal rows)
+grep -c 'cancel 11:00 and its put fails' $f            # edfc2af: 0; fixed: 1 (the put-failure timeline walked)
 ```
 
-Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0`; after the fix, `0 1 1`.
+Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0` for the first three; after round 1's fix, `0 1 1`. Round 1
+FAIL (put failure): on the text as reviewed at edfc2af, all six give `0 1 1 1 0 0`; after the fix, `0 1 1 0 1 1`.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: ADR card, and Prototype or investigation card for the paper walk in the reproduction; no run) on 2026-12-24, 8 items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: ADR card, and Prototype or investigation card for the paper walk in the reproduction; no run) on 2026-12-24, 8 items fixed; walked again after round 1 FAIL, same two kinds, 2026-12-24, 1 item fixed (the High).
 
 ## Review
 
@@ -106,6 +110,12 @@ Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0`; after the fix, `0 
   | 3 | Medium | 0006:107, :119 vs :82-83 | records now hold states and times, but :107 and LQ2 still say bare ids |
   10:30 timeline: 0fad244 erases, edfc2af keeps; 00:00 keeps on both; clock skew, restore during erasure, >8-day backups, missing row, late confirmed, failed cancel, book records found nothing else; AC3 1 0 0 / 0 1 1; f1 greps hold; 299 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: the cancelled record can go unwritten indefinitely after a failed put; nothing reaches terminal rows; "one store write" overclaims | outbox flag (author's choice, option b): the committing db.tx sets `recordDue` on the row; a 10-minute sweep selects by `recordDue` whatever the state (terminal cancelled/done rows, deleted books) and retries until the store accepts; nothing owing a record is removed; restore runbook drains the sweep first when the live database answers; the remaining window (database lost while a record is owed: under a second, up to 10 minutes after a failed put, or a Blob outage) named identically in "Why it holds" and Open risks | yes: the reviewer's put-failure timeline walked at edfc2af | inline check extended to six greps: 0 1 1 1 0 0 at edfc2af, 0 1 1 0 1 1 now; f1 greps unchanged |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -116,3 +126,4 @@ Seen 2026-12-24: on the text as reviewed at 0fad244, `1 0 0`; after the fix, `0 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Write-once records per closure id and state (confirmed/cancelled/done) with stateAt, never removed, 8-day expiry, each written after its commit (closure.steps rewrites on its next pass); reconcile: latest record later than the restored row's stateAt wins; failed cancel writes nothing; sub-second window named in Open risks; inline greps 1 0 0 at 0fad244, 0 1 1 now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in 0006 §Deletion and backups with option (b), marked the author's choice: the committing `db.tx` sets `recordDue` on the same row; the writer puts the record after commit and a 10-minute sweep selects by `recordDue`, not state, so terminal `cancelled`/`done` rows and deleted books are reached, retrying until the store accepts; nothing owing a record (book blobs included) is removed; a pre-restore drain runs while the live DB answers. AC1: put-failure timeline (confirm 10:00 with an order running, backup 10:30, cancel 11:00 put fails, restore 14:00): before, nothing wrote `cancelled` and the restore erased the kept account; after, the sweep writes it by 11:10 or when the store returns, and the runbook drains before restoring, account kept. AC2: `confirmed`, `cancelled`, `done` and book records share the one mechanism. True window named identically in Why it holds and Open risks: the live DB lost while a record is owed (one put, up to 10 min, or a Blob outage). Inline check extended: edfc2af `0 1 1 1 0 0`, fixed `0 1 1 0 1 1`; f1 greps nothing, nothing, 2. 0006 = 300 lines; INDEX row 300. account-deletion.md:69, :72 need the `recordDue` sweep (p4-01.m4 AC15); findings 2-3 left for p4-16.m2.
