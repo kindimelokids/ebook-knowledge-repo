@@ -35,6 +35,7 @@ created: 2026-12-24
 - [ ] AC2 — OQ1 as asked of the owner states the per-book comparison with the Basic price, what a 'no' means, and any plan the choice requires.
 - [ ] AC3 — A list operation, if added to `blob-store`, is carried to the module map through `p4-01-module-map.m2-round-1-mediums` or a new card.
 - [ ] AC4 — ≤300 lines; adr/INDEX.md exact.
+- [ ] AC5 — Findings 4-5 of `p4-16-adr-data-storage.f1-expired-url-cache`'s round 1 (quoted on that card): Decision 3's cached reads for function inputs agree with the library/ fresh-only constraint; the 94.5 MB figure is cited to the row that states it.
 
 ## Files to load
 

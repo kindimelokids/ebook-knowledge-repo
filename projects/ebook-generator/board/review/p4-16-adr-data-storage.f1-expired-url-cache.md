@@ -80,7 +80,18 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-16-adr-data-storage`
+- Round 1: FAIL (0 Critical, 3 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned e2aa7c6
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0006:113, :176, :250 | the new trigger (20 refusals 2-5 min after expiry) has no positive control (prior cache hit at that edge; a long-cacheControl object still served); eviction gives the same result; (a)'s "at or under the link's lifetime" ignores that the edge entry starts at first fetch, up to 60 s in |
+  | 2 | High | 0006:113 (option b) | (b) omits Fast Origin Transfer ($0.25/GB, E11, E13): $10.65 + 50 GB x $0.45 = $33.15, about $2 more than Blob, not $10.50 less |
+  | 3 | High | 0006:163-164, :113, :174-176 | the useCache:false constraint covers only the app's own reads; if cache=0 is unsigned, a holder can drop it and the edge caches library/ for a month (E9); whether a cache hit checks validUntil is open (E10); no test or trigger; Blob's "checks at origin on every request" rests on the same kind of open point |
+  | 4 | Medium | 0006:47-48 vs :163 | Decision 3's "cached reads" for function inputs contradicts the library/ fresh-only constraint (e.g. print file, f08 AC20) |
+  | 5 | Low | 0006:113, :238 | 94.5 MB cited to E20, which states only the 50-page 24 MB result |
+  AC1 and AC3 greps: nothing, nothing, 2 at e2aa7c6; 219, 113/246, 0 at 0470503. E2, E4, E9, E10, E11, E13 quotes accurate; (a)'s $20.50 and the 94.5 MB, 300/800 s arithmetic correct; 260 lines, INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
