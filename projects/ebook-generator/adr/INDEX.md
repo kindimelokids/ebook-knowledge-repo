@@ -7,3 +7,4 @@
 | # | File | Read it when | Status | Lines |
 |---|---|---|---|---|
 | 0001 | [0001-payment-provider.md](0001-payment-provider.md) | You build or plan payments, the plan, refunds or prices in either currency, or you send the owner's questions to Razorpay, PayPal, an accountant or a lawyer | proposed 2026-12-23 | 273 |
+| 0006 | [0006-data-and-storage.md](0006-data-and-storage.md) | You build or plan anything that stores data or files, downloads, backups or deletion, or you send the lawyer or owner questions on retention and residency | proposed 2026-12-24 | 253 |

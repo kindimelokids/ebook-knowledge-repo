@@ -1,0 +1,253 @@
+---
+id: 0006
+title: Keep the app's data in Supabase Postgres in Mumbai and its files in a private Vercel Blob store in Mumbai
+status: proposed
+date: 2026-12-24
+deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
+modules: [db, blob-store]   # rank-0 modules of architecture/module-map.md; constrains every module that owns a table or a prefix
+supersedes:
+---
+
+# ADR-0006 — Keep the app's data in Supabase Postgres in Mumbai and its files in a private Vercel Blob store in Mumbai
+
+## INDEX
+1. [Decision](#decision) — read this alone if you only need the outcome
+2. [Deletion and backups](#deletion-and-backups) — when building account deletion, book deletion, or a restore
+3. [Open questions](#open-questions) — for the owner and a lawyer; nothing here is guessed
+4. [Alternatives rejected](#alternatives-rejected) — each with what would change our mind
+5. [Cost at the expected scale](#cost-at-the-expected-scale) — the arithmetic, for `p4-11`
+6. [Consequences](#consequences) — what this costs us, and what later cards may no longer do
+7. [Context](#context) — the forces, the hosting assumption, India data residency
+8. [Evidence](#evidence) — every price and rule, with its source and date
+9. [Revisit when](#revisit-when) — the triggers that reopen this
+
+Who chose what: Next.js on Vercel is locked (SPEC C1); core first and the individual seller are the owner's
+(2026-12-23, `board/HANDOFF.md`). **Every other choice here is the author's**, made by this card's session, and is the
+owner's only if accepted at the Phase 4 gate. `E<n>` points to a row of [Evidence](#evidence). **Nothing was measured**:
+this card may open no account, so every price and behaviour below is a vendor's published statement.
+
+## Decision
+
+One decision: **where the app's own data lives, and how it is erased** (the card scopes the `db` and `blob-store`
+ports together, module map §Ports). Its two halves share one region, one deletion path and one backup rule; either
+half may be superseded by a new ADR that restates the other unchanged.
+
+1. **Database: one Supabase project on the Pro plan, region South Asia (Mumbai), `ap-south-1`** (E1, E2), used as
+   plain Postgres. Only `db/adapters/postgres/` imports a Postgres driver. App functions connect through Supabase's
+   transaction-mode pooler on port 6543 with prepared statements off; `db.migrate` connects in session mode (port
+   5432) or directly, never through the transaction pooler (E5). No module uses Supabase Auth, Storage, Realtime,
+   Edge Functions, row-level security or `supabase-js`; using any of them needs its own ADR (`p4-17` may propose
+   Supabase Auth for `accounts` there). Compute starts at Micro, covered by the plan's compute credit (E2, E6).
+2. **Files: one private Vercel Blob store, region `bom1` (Mumbai)**, in the Vercel team that SPEC C1 already needs
+   (E9, E13). Only `blob-store/adapters/vercel-blob/` imports `@vercel/blob`. A pathname is `<prefix>/<key>` and is
+   never overwritten: each new file gets a new key (E9 advises immutable blobs; overwrites are refused by default).
+3. **Downloads.** The link the app gives (feature-08 AC9, 15 minutes) points at the app, never at the store. Each time
+   it is opened, `library` checks in the database that the version still exists and the link is unexpired, then
+   redirects to `blob-store.signedUrl(prefix, key, 60 s)`: a presigned GET with `useCache: false`, read from origin
+   storage (E10, E11), so a file deleted a moment ago is not served from a cache. Functions that read a blob as input
+   (rendering, image checks) use cached reads, which is safe because keys are never reused.
+4. **Backups.** The database relies on Supabase's daily backups, kept 7 days on Pro (E2, E3). Point-in-time recovery
+   stays off and no extra `pg_dump` copy is kept, so that every copy of a user's data is one this ADR can account for.
+   Files are not backed up: `library/` files are remade from the version's content (C2, module-map rule 6), and
+   `images/` rely on the store's S3 durability (E9). Deleting erases at once; backups expire on their own
+   ([Deletion and backups](#deletion-and-backups)).
+5. **Boundary.** `db`'s `index.ts` exposes `tx`, `query` and `migrate` with plain rows; `blob-store`'s exposes bytes,
+   streams and URL strings. No Supabase, driver or `@vercel/blob` type leaves an adapter. Moving either store to another
+   vendor adds an adapter and touches no other module.
+
+## Deletion and backups
+
+The module map's [Account deletion](../architecture/module-map.md#account-deletion) table says what each module
+erases; this section says how the stores chosen here make that true end to end, backups included.
+
+| Copy of the data | What happens at deletion | Why that meets the spec |
+|---|---|---|
+| Live database rows | Each module's `eraseUser` (or `library.deleteBook`) deletes them in one `db.tx` per step | feature-01 AC23, AC29, AC30; feature-08 AC24 |
+| Daily database backups (7 on Pro) | Not edited: the backups page describes no way to edit or delete a backup (E3). Each backup holding the erased rows ages out within 7 days of the erasure | The app and the admin cannot read a backup; only a restore can bring rows back, and the rule below stops that |
+| Blob files (`library/`, `images/`) | `blob-store.remove` deletes them at once; the pages read describe no backup, version history or undelete for blobs (E9, E12) | Downloads read from origin (Decision 3), so a link fails once the file is gone: feature-08 AC24, AC28 |
+| Blob CDN copies | A function's cached read may see a deleted blob for up to 60 s (E9); it is reached only through `library`, whose database check already fails | No user-facing path reaches it |
+| Supabase logs (7 days on Pro, E2) | Not edited | Constraint below: no module logs a topic, content, contact or address, only ids |
+| Kept payment records | Kept, live and in backups, as the map's deletion table says | SPEC F1 "the payment records the law requires" |
+
+**The restore rule.** A restore replaces the whole database (E3), so it would bring back users and books erased after
+the backup was taken. Therefore:
+
+1. Each erasure writes an **erasure record** outside the database, under the deleting module's own prefix, that expires by
+   itself after **8 days** (7 days of backups plus 1): `account-closure` writes `closure/erasures/<closureId>.json`
+   holding the user id and book ids; `library` writes `library/erasures/<bookId>.json` for a whole-book deletion. A
+   record holds ids only, never a name, contact, topic or content. Vercel Blob sets such an expiry with `ttlDays` (E12).
+2. After any restore, and before the app serves a request, the restore runbook replays every erasure record still in
+   the store, calling the same idempotent `eraseUser` and `deleteBook` steps. Blobs created after the backup and no
+   longer referenced are swept by the same runbook.
+3. Deleting the Supabase project removes its backups too (E3); that is the end-of-life path.
+
+So nothing erased can outlive the deletion by more than 7 days in a backup, or 8 days as a bare id in an erasure
+record, and neither is visible to the app or the admin. Whether that tail is acceptable in law is LQ1 and LQ2 below.
+
+## Open questions
+
+Only the owner or a lawyer can answer these; none is assumed in the decision.
+
+**A lawyer** (adds to research row 41 and `adr/0001` LQ1).
+- LQ1 — "India's DPDP Rules 2025, Rule 8(3), as reported, require a data fiduciary to keep personal data, traffic data
+  and processing logs for at least one year, for the purposes in the Seventh Schedule, from 13 May 2027 (E17). Does
+  this apply to a small individual seller of ebooks, and does it override our promise to delete an account's data at
+  once when the user asks?" If yes, a new ADR adds a sealed retention store and the deletion screen changes.
+- LQ2 — "After a user deletes their account, our database backups keep their data for up to 7 more days, and a list of
+  internal ids for 8 days, so that a restore cannot bring it back. Is that acceptable, and must the deletion screen
+  or our privacy notice say so?"
+
+**The owner.**
+- OQ1 — "The database costs $25 a month on Supabase Pro from the first sale (the free plan pauses after a week without
+  use and has no backups, E2). At 100 books a month that is about ₹23 a book ([Cost](#cost-at-the-expected-scale)).
+  Do you accept that fixed cost?"
+- OQ2 — "Do you want to tell buyers their data is stored in India? This ADR keeps the app's own data in Mumbai, but
+  the AI, sign-in and email providers (`p4-14`, `p4-15`, `p4-17`, `p4-18`) would also have to, before the app could
+  say so."
+
+## Alternatives rejected
+
+| # | Alternative | Why rejected | What would change our mind |
+|---|---|---|---|
+| A1 | Neon Postgres | No India region: the nearest of its 8 AWS regions is Singapore (E7), so every query from a Mumbai function crosses borders and adds a round trip (size `UNVERIFIED`). It would cost less at low volume: no monthly minimum, $0.106 per CU-hour, $0.35 per GB-month (E8), against Supabase's fixed $25 | Neon opens a Mumbai region; or the owner answers OQ1 no and `p4-06` places functions in Singapore |
+| A2 | Supabase Storage for files, so one vendor holds everything | Pro includes 100 GB of files and 250 GB of transfer (E2), so it is cheaper at 1,000 books a month: (600 − 100) GB × $0.0213 = $10.65, transfer within the 250 GB, against about $31 for Blob ([Cost](#cost-at-the-expected-scale)). But its CDN caches signed-URL responses and takes up to 60 s to drop a deleted file (E4), and that page names no way to bypass the cache for a signed URL, so a link could serve a deleted book for a minute: feature-08 AC24 and AC28 say no link works after deletion | The owner accepts a 60-second window after deletion; or Blob costs pass the trigger in [Revisit when](#revisit-when) |
+| A3 | Cloudflare R2 for files | No charge for downloads (E15), the largest variable cost here. But no India location: jurisdictions are EU, FedRAMP and US, and the `apac` hint is "best effort" (E16); a third account and a second CDN | Download transfer becomes the largest storage cost line, and OQ2 is answered no |
+| A4 | AWS directly: RDS Postgres and S3 in `ap-south-1` | Both in Mumbai and fully under our control, but a third cloud account whose network, access rules, pooling and backups an individual seller must run alone. Prices were not read for this ADR (`UNVERIFIED`) | Supabase fails a need it cannot meet (a lawyer requires backups provably in India, say); or the business takes on someone to run infrastructure |
+| A5 | Keep only content and images; treat rendered files as a cache that expires and is remade on demand | Cuts stored bytes by about half, since the PDF is about as large as its images (E20, `UNVERIFIED`), but F8 promises a download any time, and a remade file makes the user wait (feature-08 AC22) | Blob storage passes its trigger in [Revisit when](#revisit-when) |
+| A6 | Point-in-time recovery from launch | $100 a month per 7 days (E2), four times the plan itself, to cut the worst data loss from a day to 2 minutes (E3). Payments are also recorded by Razorpay (`adr/0001`), so a lost day's orders can be rebuilt and refunded | The trigger in [Revisit when](#revisit-when) |
+
+## Cost at the expected scale
+
+The scale is `p4-06`'s: 100 and 1,000 books a month, read at month 12 of steady sales (the stock of books kept is 12
+months' worth, as F8 keeps every book). Prices are published (E2, E13), not measured; the per-book inputs are
+`UNVERIFIED` planning figures until `p4-07` and the follow-up prototype measure them, **so every total below is
+`UNVERIFIED`**. Rupees at ₹92.31 = $1 (E21).
+
+**Inputs.** S = 0.05 GB stored per book in the core (its images plus the screen PDF: research's laptop test made a
+50-page book with a photo on every page at 24 MB, and the PDF grew by the size of its photos, E20; `UNVERIFIED`).
+D = 0.05 GB downloaded per book in its first month (two downloads of the PDF, `UNVERIFIED`). 1 MB of database per
+book, versions and jobs included (`UNVERIFIED`). About 60 blob uploads per book (`UNVERIFIED`).
+
+| Line | Rate | 100 books a month (1,200 kept) | 1,000 books a month (12,000 kept) |
+|---|---|---|---|
+| Supabase Pro, Micro compute | $25 a month (E2) | $25.00 | $25.00 |
+| Database disk above 8 GB | $0.125 per GB (E2) | 1.2 GB: $0.00 | (12 − 8) × 0.125 = $0.50 |
+| Blob storage | $0.025 per GB-month (E13) | 1,200 × 0.05 × 0.025 = $1.50 | 12,000 × 0.05 × 0.025 = $15.00 |
+| Downloads from origin | $0.067 Blob transfer + $0.25 Fast Origin Transfer per GB (E11, E13) | 100 × 0.05 × 0.317 = $1.59 | 1,000 × 0.05 × 0.317 = $15.85 |
+| Blob uploads | $5.00 per million (E13) | 6,000 ops: $0.03 | 60,000 ops: $0.30 |
+| **Total a month** | | **$28.12 ≈ ₹2,595** | **$56.65 ≈ ₹5,229** |
+| **Per book made that month** | | **$0.281 ≈ ₹25.9** | **$0.0567 ≈ ₹5.23** |
+
+What this means, for `p4-11`: at 100 books a month the fixed database fee alone is ₹23 a book, more than a Basic
+book's price of about ₹20 (C8). N1 counts only the cost of making a book, so it is not broken, but the owner's margin
+is (OQ1). Reading downloads from origin (Decision 3) costs $1.25 more at 100 books and $12.50 more at 1,000 than cached
+reads at $0.067 per GB would; that is the price of AC24 and AC28. Blob storage grows each month that books are kept:
+at month 24 of 1,000 books a month it is $30. The Vercel Pro fee ($20 with $20 of usage credit, E14) is `p4-06`'s line
+and is not counted here.
+
+## Consequences
+
+**Accepted costs**
+- A fixed $25 a month from the first sale (OQ1), and storage that grows for as long as books are kept.
+- Two vendors hold user data, so deletion and the restore rule cover both.
+- Up to a day of database writes can be lost (daily backups, A6), and a restore takes the app offline (E3).
+- A lost image is remade with the book's model and style guide (C4), not restored.
+
+**Constraints this imposes**
+- Only `db/adapters/postgres/` imports a Postgres driver, and only `blob-store/adapters/vercel-blob/` imports
+  `@vercel/blob` (module-map rule 3). No other module may reach Supabase or Vercel Blob directly.
+- No SQL that needs a session (prepared statements, `LISTEN`/`NOTIFY`, session advisory locks, temporary tables)
+  runs from a function through the transaction pooler (E5).
+- No blob is overwritten; no store is public; no file URL from the store is shown to a user or stored in a table.
+- No module logs a topic, book content, name, contact or address; logs carry ids only.
+- No copy of the database or of the files is made outside this ADR (no exports, no dumps on a laptop) without a row in
+  [Deletion and backups](#deletion-and-backups).
+- Every erasure of a user or a whole book writes its erasure record before it reports success.
+
+**Follow-ups** (not yet carded; the coordinator files them)
+- Module map (`p4-01…m1` or a new card): `blob-store.put` gains an expiry option; `account-closure` gets the prefix
+  `closure/`; both erasure-record prefixes, and a replay step on `account-closure` and `library`, get rows in §Account
+  deletion; §Ports names this ADR for both ports.
+- A prototype card once the owner opens the two accounts: query round trip from a `bom1` function through the pooler;
+  a presigned GET with `useCache: false` failing at once after a delete; bytes per book from real renders; one restore
+  drill on a throwaway project, replaying erasure records.
+- `p4-11` cost model: the lines above, per tier, with measured S and D.
+- The restore runbook, with the replay, before the first deletion feature ships (F1 or F8 deletion; not in the core).
+
+**Open risks** (risky assumptions with no prototype: this card may open no account)
+- A `bom1` function and the Mumbai database are close enough that a page's queries stay fast (`UNVERIFIED`).
+- Micro compute (1 GB, 200 pooler clients, E6) carries launch traffic and the job runner `p4-06` picks.
+- Supabase keeps its backups in the project's region: its pages do not say (`UNVERIFIED`).
+
+## Context
+
+- **What the stores must hold** (SPEC C2, F8, KICKOFF §3 Book storage): a book is structured content, the source of
+  truth, plus rendered files, per user and versioned, downloadable any time through a link that works for 15 minutes
+  and fails once the book or account is deleted (feature-08 AC9, AC10, AC24, AC28). Uploads larger than a function's
+  4.5 MB request body can go straight to Blob (E19).
+- **Deletion** (SPEC F1, R14, R48; feature-01 AC23, AC29, AC30): account, books, files and credits go; only the payment
+  records the law requires stay. The map gives every module an `eraseUser`; this ADR makes the stores and backups obey it.
+- **Hosting, assumed** (author's, until `p4-06` is accepted): the web app and its functions run on Vercel (C1) in
+  `bom1`, Mumbai, whose prices research confirmed (E18); long jobs run where `p4-06` decides. What changes if `p4-06`
+  decides otherwise: (a) Vercel Workflows or Queues in `bom1`: nothing. (b) A Postgres-backed job queue: its worker
+  needs session-mode or direct connections (E5), counted against Micro's 60 direct connections (E6), and compute is
+  sized then. (c) A worker or render service off Vercel or outside Mumbai: it reaches Blob with a read-write token,
+  as Vercel advises for code outside Vercel (E9), and the database in session mode, with cross-region latency and
+  transfer to measure; if it is far from Mumbai, revisit. (d) The web app leaves Vercel: that supersedes C1, and A2
+  and A3 reopen.
+- **India data residency.** The research names no residency rule; it names only Mumbai prices for Vercel functions and
+  Blob (E13, E18). As reported, the DPDP Rules 2025 set no general rule that data stay in India; a localisation duty
+  is reported only for Significant Data Fiduciaries' traffic data (E17), which a small individual seller is not
+  expected to be (`UNVERIFIED`, LQ1). Keeping the app's own data in Mumbai is the author's choice: it costs nothing
+  extra here (Supabase and Vercel both have Mumbai, E1, E13), keeps functions, database and files in one region, and
+  leaves OQ2 open. Neon and R2 offer no India location (E7, E16).
+- **No accepted ADR exists**; `adr/0001` (proposed) is not contradicted: payment records are kept as it and the map say.
+
+## Evidence
+
+Rows E18 to E21 are Phase 1 claims (`research/INDEX.md`, cited only as it allows). Every other row was read by this
+card on 2026-12-24 and has **not** been checked by a second party. **No price, limit or time below was measured**:
+each is a published term, `UNVERIFIED` as a measurement until the prototype follow-up or the first month's bills read
+it (see [Revisit when](#revisit-when)).
+
+| # | Claim | Source / measurement | Date |
+|---|---|---|---|
+| E1 | Supabase region list includes "South Asia (Mumbai)", `ap-south-1`; the page says the region decides where the primary project data is stored, and says nothing of backups | https://supabase.com/docs/guides/platform/regions | 2026-12-24 |
+| E2 | Free: 500 MB database, 1 GB files, "paused after 1 week of inactivity", no automatic backups. Pro: from $25/month; $10 a month of compute credits, enough for one Micro instance; 8 GB disk then $0.125/GB; 100 GB files then $0.0213/GB; 250 GB egress then $0.09/GB; daily backups kept 7 days; logs 7 days. PITR $100/month per 7 days | https://supabase.com/pricing | 2026-12-24 |
+| E3 | "Pro Plan projects can access the last 7 days of daily backups"; "Database backups do not include objects you store via the Storage API"; PITR RPO 2 minutes, and with PITR "we will no longer take Daily Backups"; during a restore "The project is inaccessible", and it "replaces the current database state"; deleting a project removes "all associated data, including any backups". No way to delete a single backup is described | https://supabase.com/docs/guides/platform/backups | 2026-12-24 |
+| E4 | Smart CDN: "up to 60 seconds" to invalidate after an update or delete; "signed URL responses are cached at the CDN edge"; on Pro and above | https://supabase.com/docs/guides/storage/cdn/smart-cdn | 2026-12-24 |
+| E5 | Transaction-mode pooler, port 6543, "for serverless and edge functions"; no prepared statements in transaction mode; `listen`/`notify`, session advisory locks and temporary tables are "lost between transactions"; direct connections for migrations, on IPv6 unless the IPv4 add-on; session mode on port 5432 | https://supabase.com/docs/guides/database/connecting-to-postgres | 2026-12-24 |
+| E6 | Micro: ~$10/month, 1 GB, 60 direct connections, 200 pooler clients. Small: ~$15/month, 2 GB, 90 and 400 | https://supabase.com/docs/guides/platform/compute-and-disk | 2026-12-24 |
+| E7 | Neon's AWS regions: N. Virginia, Ohio, Oregon, Frankfurt, London, Singapore, Sydney, São Paulo; Azure regions closed to new projects; none in India | https://neon.com/docs/introduction/regions | 2026-12-24 |
+| E8 | Neon Launch: $0.106 per CU-hour, $0.35 per GB-month, "no monthly minimum"; history window up to 7 days; instant restore $0.20 per GB-month | https://neon.com/pricing | 2026-12-24 |
+| E9 | Vercel Blob: private or public chosen at creation, "You can't change the mode later"; private files are streamed by a function or given by signed URL; "Each store lives in one region that you choose", any of 19, not changeable; CDN caches blobs up to one month by default; after a delete or overwrite "the CDN can take up to 60 seconds"; "Treat blobs as immutable"; overwrites refused by default; stored on S3, designed for 99.999999999% durability; a read-write token is for code "outside Vercel" | https://vercel.com/docs/vercel-blob | 2026-12-24 |
+| E10 | Signed URLs: `validUntil` defaults to 1 hour, maximum 7 days; `useCache: false` makes a presigned GET "read the latest content directly from origin storage", private blobs only | https://vercel.com/docs/vercel-blob/vercel-signed-urls | 2026-12-24 |
+| E11 | Origin reads "are slower and incur Fast Origin Transfer on each request"; "Presigned GET URLs accept the same useCache option"; avoid streaming files over 100 MB through a function | https://vercel.com/docs/vercel-blob/private-storage | 2026-12-24 |
+| E12 | Hobby: 1 GB included, and past a limit "you lose access to Blob and must wait 30 days"; deletes cost nothing; `ttlDays` expiry, one operation per started 60 days, up to 730 days; Pro rate limits 120 simple and 75 advanced operations a second | https://vercel.com/docs/vercel-blob/usage-and-pricing | 2026-12-24 |
+| E13 | `bom1`: Blob storage $0.025 per GB, simple operations $0.40 per million, advanced $5.00 per million, Blob Data Transfer $0.067 per GB, Fast Origin Transfer $0.25 per GB; "available only to Pro plan users". Storage and transfer match `pdf-rendering` C5.7 (safe form) | https://vercel.com/docs/pricing/regional-pricing/bom1 | 2026-12-24 |
+| E14 | Vercel Pro: "$20/month Pro platform fee", including "$20/month in usage credit" | https://vercel.com/docs/plans/pro-plan | 2026-12-24 |
+| E15 | R2: $0.0185 per GB-month for new subscriptions from 1 January 2027 ($0.015 before); egress free; Class A $4.50, Class B $0.36 per million | https://developers.cloudflare.com/r2/pricing/ | 2026-12-24 |
+| E16 | R2 location hints `wnam`, `enam`, `weur`, `eeur`, `apac`, `oc` are "a best effort and not a guarantee"; jurisdictions `eu`, `fedramp`, `us`; none for India | https://developers.cloudflare.com/r2/reference/data-location/ | 2026-12-24 |
+| E17 | `UNVERIFIED` as law: DPDP Rules 2025 notified 13 November 2025; Rules 3, 5–16, 22, 23 from 13 May 2027; Rule 8(3) keeps personal data, traffic data and logs "at least one year from the date of processing for the purposes listed in the Seventh Schedule"; Rule 13(4) bars Significant Data Fiduciaries from moving traffic data abroad; no general localisation rule identified. Law-firm and publisher summaries; the gazette text was not read (pib.gov.in refused the read) | https://www.barandbench.com/law-firms/view-point/meity-notifies-final-digital-personal-data-protection-rules-2025 · https://www.scconline.com/blog/post/2025/11/14/meity-notified-digital-personal-data-protection-rules-2025/ | 2026-12-24 |
+| E18 | Vercel functions in Mumbai: $0.140 per hour of active CPU, $0.0116 per GB-hour | `pdf-rendering` C1.6 (CONFIRMED) | 2026-12-20 |
+| E19 | Function request bodies capped at 4.5 MB; "larger uploads can go straight to Vercel Blob" | `pdf-rendering` C1.5 (CONFIRMED) | 2026-12-20 |
+| E20 | `UNVERIFIED`: 50 pages with one photo a page made a 24 MB PDF; the file grew by about the size of the photos | `pdf-rendering` C7.3, C7.4 (UNSOURCED: our laptop test), used only as a planning input | 2026-12-20 |
+| E21 | ₹92.31 = $1, dated 18 December 2026 | `ai-cost` C7.1 (PARTIAL; cited in its safe form: the rate and its date) | 2026-12-20 |
+
+## Revisit when
+
+- `p4-06` is accepted with functions outside `bom1`, a worker or renderer off Vercel, or the web app off Vercel: check
+  each case in [Context](#context); a move of data or files supersedes this ADR.
+- The lawyer answers LQ1 yes, or LQ2 no: a new ADR for retention or for the backup tail.
+- The owner answers OQ1 no, or Neon opens a Mumbai region: reweigh A1.
+- Supabase's bill exceeds 10% of a month's revenue for three months running (author's threshold): reweigh A1.
+- Download transfer passes $25 a month: reweigh A2 and A3, or cached downloads if the owner accepts a 60-second window.
+- Blob storage passes $25 a month: reweigh A5.
+- A day's lost orders would cost more than PITR's $100 a month (a day's revenue above about ₹9,200): supersede
+  Decision 4 with PITR (A6).
+- Pooler clients near Micro's 200, or the database's CPU stays high: move to Small (E6); a setting, not a new ADR.
+- The prototype follow-up measures a round trip, bytes per book or a delete behaviour other than assumed here: correct
+  [Cost](#cost-at-the-expected-scale) in a new ADR, or supersede this one if the decision no longer holds.
+- The first full month's Supabase or Vercel Blob bill differs from [Cost](#cost-at-the-expected-scale) by more than
+  a quarter: correct the inputs in `p4-11`, and reweigh A1 to A3 if the order of the options changes.
+- Any restore is ever run: confirm the replay erased every record; if it did not, supersede this ADR.
