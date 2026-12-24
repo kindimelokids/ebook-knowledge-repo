@@ -3,7 +3,7 @@ id: p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound
 title: Fix surviving finding — remake-wait-bound
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -124,3 +124,4 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. AC1 walk after: a rewrite ending at minute 5 starts erasure at minute 5 whatever downloads start remakes (step 3 counts only orders, fixes, rewrites, checks and a stopped preview); `library.eraseUser` deletes the book rows first, waits out at most one in-flight render, then erases files, so no remake write or metering record lands after; a confirmation with only a remake erases at once (AC23). Remake drop and preview wait marked author's choices. AC2 sweep: a pending per-book payment also held erasure with no bound; it no longer counts, and one confirmed later is refunded at once (author's, like AC22a); orders, fixes, rewrites, checks bounded by N4; messaging and event queues carry ids or a contact only and write nothing of ours after erasure but a job key and the kept refund record; swap-at-confirmation and admin-during-step-6 left for m4. AC3 inline under Regression check (exit 1 on ed757f7, 0 now). check_map2.py: 124 edges, none up or sideways, no cycle, 49/49 fates. account-deletion.md 122, module-map.md 262, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Step 3 counts only orders, fixes, rewrites, checks (+ a preview being stopped); remakes dropped at erasure, library.eraseUser deletes book rows first; pending per-book payment no longer holds erasure (refunded later, author's choice); check_remake inline (9 failures at ed757f7, passes now); check_map2: 28 modules, 124 edges, clean.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the 2 Highs
