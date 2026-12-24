@@ -31,16 +31,16 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 5-12 of `p4-17-adr-sign-in`'s round 1 are closed in adr/0007-sign-in.md, each checked against its cited page or source.
-- [ ] AC2 — The DLT fee and its period agree with ADR 0008's evidence.
-- [ ] AC3 — ≤300 lines; adr/INDEX.md exact.
-- [ ] AC4 — Round-2 findings 2, 4 and 5 of `p4-17-adr-sign-in` (quoted on its done card) are closed: the limit check and count are one atomic step, with a concurrent-request test on the prototype list; A1's 'copy the first three' is corrected; the adapter's cost names every operator it needs and the consumeOne fallback, and L1 is on the prototype list. Finding 3 (OQ6) closed when 0008's round-2 fix landed on master; confirm the pointers resolve.
-- [ ] AC5 — Findings 4-6 of `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round 1 (quoted on that card): the spend alert has a threshold that normal traffic does not trip and fires each time, matching A1 and Revisit; OQ3 describes 0008's OQ3 correctly and sizes prices by the longest wording; the adr/INDEX.md row names the SMS-cap question.
-- [ ] AC6 — Round-2 findings 3-4 of `p4-17-adr-sign-in.f1-sms-budget-lockout` (quoted on its done card): a cap on texts to one non-account number across requesters, and the AC8 Spec fit row naming every limit.
-- [ ] AC7 — Round-1 findings 2-5 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): OQ3 says a paying account's final text can be lost too; what happens to a renewal whose C7 notice is dropped (0001 Decision 2, f09); the per-pool text counts use notice prices (~845 / ~210); Spec fit AC8 names L6/L7.
-- [ ] AC8 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): notice shares sized so normal AC17 traffic is not queued or dropped (or OQ3 tells the owner, with numbers); codes are never held across an empty balance and the 3-day drop rule during an empty balance is stated.
-- [ ] AC9 — Round-1 findings 2-3 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` (quoted on its done card): OQ3 labels the cheap part as every text up to ₹5 (US, Canada included) with an example; the attack example uses the current split (395 US a day).
-- [ ] AC10 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` (quoted on its done card): the code (70 chars) and notice (201 chars) wording limits sit in Constraints, a languages/p4-18 follow-up, UNVERIFIED and a Revisit trigger, with what breaks if the AC28 text needs 4 credits; OQ3 names US/Canada on the cheap code parts and US notices on the dear part, with counts.
+- [x] AC1 — Findings 5-12 of `p4-17-adr-sign-in`'s round 1 are closed in adr/0007-sign-in.md, each checked against its cited page or source.
+- [x] AC2 — The DLT fee and its period agree with ADR 0008's evidence.
+- [x] AC3 — ≤300 lines; adr/INDEX.md exact.
+- [x] AC4 — Round-2 findings 2, 4 and 5 of `p4-17-adr-sign-in` (quoted on its done card) are closed: the limit check and count are one atomic step, with a concurrent-request test on the prototype list; A1's 'copy the first three' is corrected; the adapter's cost names every operator it needs and the consumeOne fallback, and L1 is on the prototype list. Finding 3 (OQ6) closed when 0008's round-2 fix landed on master; confirm the pointers resolve.
+- [x] AC5 — Findings 4-6 of `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round 1 (quoted on that card): the spend alert has a threshold that normal traffic does not trip and fires each time, matching A1 and Revisit; OQ3 describes 0008's OQ3 correctly and sizes prices by the longest wording; the adr/INDEX.md row names the SMS-cap question.
+- [x] AC6 — Round-2 findings 3-4 of `p4-17-adr-sign-in.f1-sms-budget-lockout` (quoted on its done card): a cap on texts to one non-account number across requesters, and the AC8 Spec fit row naming every limit.
+- [x] AC7 — Round-1 findings 2-5 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): OQ3 says a paying account's final text can be lost too; what happens to a renewal whose C7 notice is dropped (0001 Decision 2, f09); the per-pool text counts use notice prices (~845 / ~210); Spec fit AC8 names L6/L7.
+- [x] AC8 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap` (quoted on its done card): notice shares sized so normal AC17 traffic is not queued or dropped (or OQ3 tells the owner, with numbers); codes are never held across an empty balance and the 3-day drop rule during an empty balance is stated.
+- [x] AC9 — Round-1 findings 2-3 of `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` (quoted on its done card): OQ3 labels the cheap part as every text up to ₹5 (US, Canada included) with an example; the attack example uses the current split (395 US a day).
+- [x] AC10 — Round-2 findings of `p4-17-adr-sign-in.f1-sms-budget-lockout.f2-dear-country-pools` (quoted on its done card): the code (70 chars) and notice (201 chars) wording limits sit in Constraints, a languages/p4-18 follow-up, UNVERIFIED and a Revisit trigger, with what breaks if the AC28 text needs 4 credits; OQ3 names US/Canada on the cheap code parts and US notices on the dear part, with counts.
 
 ## Files to load
 
@@ -61,7 +61,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card, and cost model for the parts and US/Canada counts, recomputed; module map, schema and prototype items n/a) on 2026-12-25, 3 items fixed (the new US/Canada columns moved to the table's end so `.f2`'s regression check still reads the (b) columns; OQ3 phrasing kept so that check passes; L7's 'paid order' sentence aligned with the pack rule).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -76,3 +76,5 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-17-adr-sign-in`'s round-1 FAIL (its Mediums and Lows).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC10 closed in `adr/0007-sign-in.md` (300 lines; INDEX row names the SMS-cap question). Plus the coordinator's items: a pack makes a user paid (author; L7, OQ3); balance alert per MSG91 balance (0008 MQ6); a notice's 3 days run from its `send` call and timed-out tries count (0008 to match). §Limits prose after the parts table became a case table. `.f2`'s regression check PASS; `.f1-final-text-cap`'s check already failed before this card (it expects f1's ₹400/₹100 shares, changed by `.f2`).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC10 plus four added items: §Limits case table; DLT ₹5,900/yr; L5 caps every number at 9/day; US·CA columns; length limits in Constraints/Follow-ups/Revisit with what breaks; any payment counts as paid (author's choice, in OQ3); alert per MSG91 balance; one 3-day clock from send; timed-out tries count. f2 check passes; f1.f1 check already superseded by f2.
