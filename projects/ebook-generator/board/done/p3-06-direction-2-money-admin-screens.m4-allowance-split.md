@@ -4,7 +4,7 @@ title: "Direction 2: the allowance split, frame timing and two blind checks"
 phase: 3
 agent: ui-designer
 reviewer: reviewer-design
-status: review
+status: done
 modules: [projects/ebook-generator/design/app/direction-2]
 depends_on: [p3-06-direction-2-money-admin-screens.m3-sample-ripple]
 repo: knowledge-repo
@@ -79,3 +79,4 @@ review_lines: 1
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: written by a ui-designer agent, for review. In-repo checks: check_sample 188/188, check2 bad 0, mutate.py 16/16 caught. Known gap: A10 Growing vegetables record (1 Dec) shows today's balance (undated frames).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-4 filed as `p3-06-direction-2-money-admin-screens.m5-gathered`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
