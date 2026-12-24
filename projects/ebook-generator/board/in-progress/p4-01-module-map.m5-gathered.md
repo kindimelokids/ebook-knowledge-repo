@@ -4,7 +4,7 @@ title: "Module map: gathered findings (replay order, erasure leftovers, ADR alig
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m4-gathered]
 repo: knowledge-repo
@@ -151,3 +151,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC7; AC8 waits on the owner (OQ-D1). Oldest-first reconcile; step 8 erases every closure row; notify silent from step 4; recordDue outbox; markPaid on any payment; L5 per number; runbook stops writes; done owed at step 4; replay via confirmClosure/cancelClosure/beginErasure; holdUnclaimed in done replay; replay runs steps 6 and 8 itself; stale facts a limitation; sweep never deletes erasure records. check_m5 27 failures before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (2 High); findings 3-7 filed as `p4-01-module-map.m6-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the Highs
