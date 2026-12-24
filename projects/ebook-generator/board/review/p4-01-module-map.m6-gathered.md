@@ -122,7 +122,19 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 3 High, 2 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned ec48bcf
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | deletion-payments.md:69-71 (vs account-deletion.md:114-117) | settleHeld's provider check is unsound: refundUnclaimed commits before the provider refund, which may be refused (0001 F5 low balance) or lost to a restore; the admin sees no refund and settles "delivered" for a user who paid, got no book and is never refunded |
+  | 2 | High | account-deletion.md:227-230 (with :120-123, :129-130, :137; module-map.md:39) | dropQueued uses the contact beginErasure read from accounts.profile, which returns none once erased; step 7 enqueues the final text after step 6, so every backup holding it lacks the contact and the final text is sent twice after a restore |
+  | 3 | High | deletion-payments.md:23-25; module-map.md:46 | a same-order second payment is "recorded and nothing more"; f09 AC22 (and AC20's second clause) require telling the user by email and in the app with the bank's time |
+  | 4 | Medium | module-map.md:31, :38 | dropQueued cannot be built on jobs' interface (defineQueue, enqueue, step) and messaging keeps no contact index |
+  | 5 | Medium | account-deletion.md:74-75, :251-254; p4-06 card | the 10-minute closure.steps sweep is a "requirement on p4-06" that p4-06's card does not carry |
+  | 6 | Low | deletion-payments.md:85-87 | a mandate entry done on token.cancelled has no stated retry limit; an abandoned entry loses its ids and the cancel is never confirmed (f09 AC28) |
+  Fixed and held: library replay; UPI cancellation_initiated; notifications isErasing; stale Gaps line; step 1 once; held payment owner-free vs admin row and f01 AC30; provider ids in payloads. Split loses nothing; anchors resolve; check_m6 15 failures before, 0 at pin; check_map2, m4, m5, readonly pass; 272/268/93, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -132,3 +144,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1-AC5 done, AC6 open (owner). Payments split into `architecture/deletion-payments.md` (93 lines). Held payments end by `billing.settleHeld` (admin, no user so not refused); done replay calls `messaging.dropQueued(contact)` before the runner starts; library replay deletes despite isClosing; `billing.mandates` entries carry the provider's ids and finish only when final (UPI `cancellation_initiated` is not); notifications calls list isErasing; stale 0001 Gaps line removed; a same-order duplicate is Razorpay's refund; step 1 no longer waits on the store, and the outage bound names jobs' retry and the 10-minute closure.steps sweep (requirement on p4-06). check_map2 clean (126 edges, 53/53 fates, 14 eraseUser); check_readonly, check_m4, check_m5 pass; check_m6 15 failures before, 0 now. module-map.md 272, account-deletion.md 268, deletion-payments.md 93, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC1-AC5; AC6 waits on the owner (OQ-D1). billing.settleHeld; messaging.dropQueued in the done replay; library replay not refused; mandate entries carry provider ids; notifications lists isErasing; UPI cancellation_initiated not final; same-order duplicates left to Razorpay; outage bound names the 10-minute closure.steps sweep (requirement on p4-06); payments split into deletion-payments.md. check_m6 15 failures before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High) -> in-progress for the Highs; finding 5 added to p4-06, 4 and 6 filed as `p4-01-module-map.m7-gathered`.
