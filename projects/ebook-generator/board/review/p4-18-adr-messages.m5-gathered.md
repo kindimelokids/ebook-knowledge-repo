@@ -4,7 +4,7 @@ title: "Messages ADR: gathered findings (immediate Dropped, OQ7 limits)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m4-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:41:57+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-18-adr-messages.m5-gathered — Messages ADR: gathered findings (immediate Dropped, OQ7 limits)
@@ -72,3 +74,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m4-gathered` round 1 (quo
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX row exact, OQ2 = 0007 OQ1. AC1: a `Dropped` takes effect for F4 no earlier than D and its notice's 3 days, even when immediate (suppressed address, DLT scrub), so (a) never pauses before D and (b) re-sends at most every 3 days, to the other contact if any (author's choice); pending period up to about 10 days against F2's 4, stated in Decision 7 and F4; OQ7 gives D′'s lower limit (3-day clock + 24 h); restored "worded as replacing the last", "sign-in reads `send`'s result", "(c) ... ₹3,000 (L4) plus". AC2: thresholds per balance for (a), (b), (b2) ₹832.5/₹2,490, (c) ₹2,100/₹3,000 plus uncapped pools, (d) same rule. Pre-flight: trimmed 306 -> 300, fixed two over-wide lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Dropped takes effect for F4 only after D and its 3-day clock (author); (a) never pauses before D, (b) at most once every 3 days and tries the other contact; pending up to about 10 days stated against 0001 F2; OQ7 lower limit; three trimmed statements restored; thresholds for (a), (b), (b2), (c), (d).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
