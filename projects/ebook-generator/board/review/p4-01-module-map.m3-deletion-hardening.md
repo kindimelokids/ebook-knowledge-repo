@@ -34,7 +34,7 @@ review_lines: 1
 ## Acceptance criteria
 
 - [x] AC1 — The map is split so every document stays ≤300 lines: §Account deletion (and anything else that needs room) moves to its own document under architecture/, with an INDEX row and links both ways.
-- [x] AC2 — Findings 1-10 of `p4-01-module-map.m2-round-1-mediums`'s round 1 are closed (finding 2 by adding a prefix list to `blob-store`, or another stated way).
+- [ ] AC2 (split: `p4-01-module-map.m3-deletion-hardening.f1-read-only-edits`, `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound`) — Findings 1-10 of `p4-01-module-map.m2-round-1-mediums`'s round 1 are closed (finding 2 by adding a prefix list to `blob-store`, or another stated way).
 - [x] AC3 — From ADR 0007 (revised): `accounts_links` with a deletion row; `messaging.priceOf(contact, kind)` for the daily SMS budget; the code limits' counts in `accounts_rate_limits`.
 - [x] AC4 — From the book schema (owner decision D-Q2): rule 6 adds that a user's own edit keeps the same set of parts as its madeFrom version.
 - [x] AC5 — The check script still finds no upward edge, no cycle, and every owned item with a deletion fate; INDEX exact.
@@ -128,3 +128,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: round 2 split into `.f1-read-only-edits` and `.f2-remake-wait-bound`; AC2 unticked with their ids; findings 3-4 on `p4-01-module-map.m4-gathered`.
