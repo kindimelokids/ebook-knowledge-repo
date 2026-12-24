@@ -48,11 +48,11 @@ Observed 2026-12-24 at 0470503: the first two print lines 219 and 113/246; the t
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now printing nothing for the first two and at least 1 for the third; A2's rejection, its stated limit (`cacheControl`) and its trigger rest on the page's documented behaviour.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -73,7 +73,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: ADR card, and Prototype or investigation card for A2's trigger, whose question and settling number are written before any run) on 2026-12-24, 11 items fixed.
 
 ## Review
 
@@ -85,3 +85,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-16-adr-data-storage round 2 (depth 1).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Reproduction before: lines 219, 113/246, count 0; after: nothing, nothing, 2. E4 quotes the page's expiry/cacheControl paragraph and its "as long as possible" line; A2 now rejects Supabase Storage on that documented behaviour (breaks f08 AC10/AC11 unless the edge cache stays within the link's life), weighs (a) `cacheControl` ≤ 60 s (saves ~$20.50/month at 1,000 books, edge bound unsettled) and (b) streaming through a function (saves ~$10.50, but 300/800 s limits), keeps Blob as the author's choice; trigger and follow-up now test the open point (does 60 s `cacheControl` bound the edge, 20 of 20 fetches). AC2 sweep: E10 and E9 also stopped short (default cached presigned GETs; browsers keep old copies), fixed with quotes and a `library/`-reads-uncached constraint; a Consequences line contradicted Decision 3 (store URL never shown), fixed. ADR 260 lines; `adr/INDEX.md` row 260.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Reproduction greps: 'is not stated' 0, 'refuses an expired signed URL' 0, the page's sentence 2 (before: 1, 2, 0). AC2 sweep: E10, E9 and one Consequences line fixed; ten rows hold. 0006 now 260 lines.
