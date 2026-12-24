@@ -143,7 +143,18 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 4 Medium), reviewer-architecture, 2026-12-25, pinned af744b8
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:216-218 (vs :54-66, :93-126); 0006:98-99 | closeAccount moved into close's tx, but the replay still relies on closure.steps "cancelling the plan again"; no step does, and a recreated row never calls it: restore from before the confirm leaves the plan and mandate live, a renewal debit is tried (f01 AC21) |
+  | 2 | Medium | account-deletion.md:214-220 | replay order across one user's closures unset; an older cancelled can clear closing set by a newer confirmed (Q4/AC25, AC21) |
+  | 3 | Medium | account-deletion.md:48, :126; module-map.md:56 | step 8 erases only the closure's own row; earlier cancelled rows keep userId, stateAt and final-notice facts (AC30) |
+  | 4 | Medium | account-deletion.md:120-121, :161-174, :206; module-map.md:41, :46 | a provider event during step 6 can notify after notifications.eraseUser and before accounts.eraseUser: a notice row stays and an email goes out (f01 AC22a, f09 AC29, AC30) |
+  | 5 | Medium | module-map.md:31, :232-234 | rule 9's three jobs requirements are not on p4-06's card |
+  All quoted findings closed; interfaces match 0006/0007/0008 apart from finding 1; check_map2 clean; check_m4 fails at 3ac2352/cca0b31, passes here; 274/241 lines, INDEX exact; done = step 4's commit sound; rule 9 consistent with risk-001.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -153,3 +164,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): AC1, AC3-AC19 done, AC2 open (owner). Map: messaging `send(…, {key?, pool?}) → sent | refused | queued`, `handleReport`, `Sent(key, at)` on delivery only, `Dropped`, `messaging_pools`, `messaging.signin`, `messaging.events`, `priceOf` gone; `accounts.markPaid` (orders, billing on a plan's first payment), `poolOf`, `isErasing`; `ledger.grantSignUp`; `billing.mandates`; put `cacheMaxAge`; `sameShape` fixed counts only; rule 9 on transactions. Deletion: plan and mandates cancelled in close's tx, ADR 0006 records (confirmed/cancelled/done, per-user folder, latest state wins), step 4 re-check under the row lock, admin refused from step 4, OQ-D1 (pack) and OQ-D2 (swap, spec gap) for the owner. check_map2: 28 modules, 126 edges, none up or sideways, no cycle, 53/53 fates, 14 eraseUser called; check_m4 48 failures at cca0b31, 0 now. module-map.md 274, account-deletion.md 241, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 18/19 ACs; AC2 waits on the owner (OQ-D1). Map rule 9 (transactions); close in one tx with billing.closeAccount, billing.mandates queue; 0006 records (stateAt, latest committed wins); messaging send/notify/pools/signin/handleReport; poolOf, markPaid callers; sameShape fixed counts only; isErasing admin refusals; refund of second payment; dedup by event id; OQ-D2 swap spec gap. check_map2 clean, check_m4 48 failures at cca0b31, passes now.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL; findings 2-4 and ADR alignment filed as `p4-01-module-map.m5-gathered`; finding 5 on p4-06.

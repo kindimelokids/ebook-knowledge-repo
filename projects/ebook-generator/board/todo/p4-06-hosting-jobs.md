@@ -35,6 +35,7 @@ R1 and R2. A book takes minutes to write and render; serverless functions have t
 - [ ] AC2 — Rejected alternatives with reasons and triggers; costs at 100 and 1,000 books a month, measured or UNVERIFIED with Revisit-when.
 - [ ] AC3 — The core-first slice runs on it end to end (the path traced through it).
 - [ ] AC4 — The runner gives `messaging.signin` its own capacity, so a sign-in retry never waits behind `messaging.send`, and retries within the code's life (10 minutes) or link's (1 hour), deleting the entry when sent or expired (ADR 0008 Decision 4; p4-18…m1 review finding 2).
+- [ ] AC5 — From module-map rule 9 (`p4-01-module-map.m4-gathered` round-1 finding 5): the chosen job runner gives an enqueue inside a `db.tx` that takes effect only if it commits (or an outbox in the same tx), at most one entry per key ever, and a payload deletable while its key is kept; `billing.mandates` and the other queues in module-map.md's `jobs` row are named. Load architecture/module-map.md (rule 9, the jobs row).
 
 ## Files to load
 
