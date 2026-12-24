@@ -4,7 +4,7 @@ title: "Messages ADR: other-contact fallback vs AC14, threshold derivations"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m5-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T01:52:16+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-18-adr-messages.m6-gathered — Messages ADR: other-contact fallback vs AC14, threshold derivations
@@ -71,3 +73,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m5-gathered` round 1 (quo
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX row exact, OQ2 = 0007 OQ1. AC1: Decision 7 says a text-only re-send (email suppressed) departs from f09 AC14's "by email and in the app" and gates no debit until OQ7 answers; OQ7 asks it, worded as in HANDOFF; thresholds show their arithmetic again ((a) 3 x ₹1,110 / 3 x ₹2,000; (b2) 3 x ₹830; (c) ₹2,100 = 3 x ₹700, L4's cheap part, ₹3,000 = 3 x ₹1,000; (d) 3 x the owner's daily caps on the parts each balance reaches), +91 to India's balance marked the author's choice. Pre-flight: trimmed 305 -> 300.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. text-only re-send departs from f09 AC14; it does not allow a debit until the owner answers OQ7 (new sub-question matches HANDOFF); threshold derivations restored, (d) as a formula, +91 to India the author's choice.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
