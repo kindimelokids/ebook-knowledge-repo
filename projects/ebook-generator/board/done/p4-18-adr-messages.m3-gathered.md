@@ -4,7 +4,7 @@ title: "ADR 0008: gathered findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md]
 depends_on: [p4-18-adr-messages.m2-gathered]
 repo: knowledge-repo
@@ -87,3 +87,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Source: `p4-18-adr-message
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F4/OQ7 dropped renewal notice (four options, owner); balance per MSG91 balance in credits; handed-off texts count as spent; (c) alert rule; messaging.events author's choice; E30 balance APIs, MQ6; poolOf on every non-code text; Sent on delivery report only (author), Dropped after failures or 3 days; held notice debits only if delivered >=24 h before its date; code/notice length limits.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-18-adr-messages.m4-gathered` (0007 side on p4-17.m1).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
