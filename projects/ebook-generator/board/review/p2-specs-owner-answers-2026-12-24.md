@@ -4,7 +4,7 @@ title: "Specs: carry the owner's 2026-12-24 editor answers into the feature file
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/specs/features/feature-07-editor.md]
 depends_on: [p4-02-book-schema.m1-round-1-mediums]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:17:18+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p2-specs-owner-answers-2026-12-24 — Specs: carry the owner's 2026-12-24 editor answers into the feature files
@@ -68,3 +70,4 @@ The owner answered four editor questions on 2026-12-24 (HANDOFF §Decisions): ca
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-24 spec-writer: feature-05 AC6, AC10, D1 and feature-07 AC7, AC8 carry the owner's four answers; traceability rows cite owner 2026-12-24; specs/INDEX line counts updated (285, 295).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a spec-writer agent, for review. feature-05 285 lines (AC6, AC10, D1, traceability); feature-07 295 (AC7, AC8, traceability); specs/INDEX.md counts updated. The paragraph-count question is left open for the Phase 4 gate.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
