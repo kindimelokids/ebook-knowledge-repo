@@ -4,13 +4,13 @@ title: "Module map and account deletion: gathered Mediums and Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m3-deletion-hardening]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-24T20:39:17+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -85,3 +85,4 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map.m3-deletion-hardening`'s round-1 FAIL (its Mediums and Lows) and the ADR follow-ons.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: claimed.
