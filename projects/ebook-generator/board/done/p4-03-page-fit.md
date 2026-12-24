@@ -4,7 +4,7 @@ title: "Prototype: how many words fit a page, and how many renders hit the order
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/page-fit]
 depends_on: []
 repo: both
@@ -86,3 +86,4 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Code: ebook-app branch card/p4-03-page-fit (a3b1783). The orchestrator added prototypes/INDEX.md and project INDEX row 8. Open: the stop rule was written before results but not in an earlier commit (README says so).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-03-page-fit.m1-round-1-findings` (feeds p4-11).
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
