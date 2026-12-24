@@ -92,7 +92,17 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: remakes refused while a deletion waits, refusing downloads | library no longer refuses remakes; downloads and remakes stay open (f01 AC25, f08 AC22); a remake still counts in step 3 and ends within 30 min (f08 AC23); library→accounts edge removed; every isClosing refusal swept against AC25 (orders, billing, fixes, edits refuse exactly AC25's list); text edits and image swaps noted as spec-silent, owner question at the gate | yes: AC25 against account-deletion.md:52-53 | check_map2.py on both files: 28 modules, 123 edges, none up or sideways, no cycle, 49/49 fates, 14 eraseUser |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 2 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 1c58855
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:56-57; module-map.md:53, :87 | text edits and image swaps now allowed while a deletion waits, called spec-silent; owner's Q4 (ANSWERS-F01-F06.md:37; feature-01:205, :160, :132) makes the account read-only: nothing new |
+  | 2 | High | account-deletion.md:55-56, :65-69 | erasure waits for every remake, and each download during the wait can start another (f08 AC23), so the wait is unbounded; counting remakes in step 3 goes beyond f01 AC23/AC24 and is not marked author's choice |
+  | 3 | Medium | account-deletion.md:91, :65 | a remake can start after step 3 or during step 6; metering.record after metering.eraseUser leaves an id |
+  | 4 | Low | account-deletion.md:52-53 | "exactly what AC25 lists" but orders also refuses a preview (backed by Q4) |
+  Round-1 High closed for downloads; library→accounts edge gone; own script: 28 modules, 123 edges, none up or sideways, no cycle, 51/51 fates, 14 eraseUser; ≤300 lines, INDEX exact, links resolve.
+  ```
 
 ## Handoff log
 

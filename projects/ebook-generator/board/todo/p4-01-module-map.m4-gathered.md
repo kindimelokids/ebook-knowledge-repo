@@ -37,6 +37,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC4 — From ADR 0008 (m1): the `messaging.signin` queue with its deletion row; `messaging.priceOf` matches Decision 7's return type.
 - [ ] AC5 — The check script still passes; every document ≤300 lines; INDEX exact.
 - [ ] AC6 — Finding 3 of `p4-17-adr-sign-in.f1-sms-budget-lockout`'s round 1: account-deletion.md's `accounts_rate_limits` row erases every row keyed by the user's number (L2, L3 new-number, L5) and keeps only user-free totals.
+- [ ] AC7 — Round-2 findings 3-4 of `p4-01-module-map.m3-deletion-hardening` (quoted on its done card): no remake or metering write lands after its module's eraseUser; the refusal list cites Q4 as well as AC25.
 
 ## Files to load
 
