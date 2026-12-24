@@ -3,7 +3,7 @@ id: p4-17-adr-sign-in.f1-sms-budget-lockout.f1-final-text-cap
 title: Fix surviving finding — final-text-cap
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0007-sign-in.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-24T15:36:38+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -150,3 +150,4 @@ Fixes before round 2:
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix the High
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0007-sign-in.md` (300 lines; INDEX row exact). L6 and L7 each split into a code share and a notice share (L6 ₹400 + ₹100, L7 ₹300 + ₹200; total still ₹2,000); notices draw only on notice shares, so a backlog never touches codes and code shares refill at midnight IST; each day AC17 notices of live accounts go first, oldest first, then AC28 final texts newest first; unsent after 3 days, dropped. Walk, 564 US sign-up-deletes on day 1: before, the final-text backlog spent L6 at 00:00 on days 2-4 and unpaid users' codes were refused; after, the finals fill L6's ₹100 notice share and queue the rest (aged out by day 4), L6's ₹400 code share is untouched on every day, and real day-2 finals and AC17 notices go before the backlog. :110 (L6 row), :130 (owner action) and OQ3 corrected; sweep now covers carry-over (queue, balance-empty resend). Regression check rewritten to test behaviour and the shares' sum: fails at 5fd58ab (10 failures), passes now. Findings 2-5 left on m1.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
