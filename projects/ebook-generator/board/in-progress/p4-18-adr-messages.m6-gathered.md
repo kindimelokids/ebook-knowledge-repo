@@ -72,6 +72,15 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m5-gathered` round 1 (quo
   | 1 | High | 0008:85-87 (with F4 (b) :114, pending period :81-83) | the interim "a text-only Sent may not gate a debit" has no exit: a delivered text produces Sent, not Dropped, so neither F4 (a) nor (b) acts; email suppressed + phone: renewal pending on D forever (and AC24 retries), breaking the 10-day bound; unclear whether a phone-only user's first notice (text-only by design, :169, :222) is barred too |
   OQ7 sub-question matches HANDOFF; thresholds recomputed ((a) 3,330/6,000; (b) 832.5/1,500; (b2) 832.5/2,490; (c) 2,100/3,000 + pools; (d) formula); "(author's choice)" on +91; trims lose no fact; OQ2 = 0007 OQ1; 300 lines, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: a non-gating text `Sent` has no exit | Decision 7 lists every outcome of a renewal or retry notice, each acted on by T = max(D, `send` call + 3 days) ≤ D + 2: (1) gating `Sent` in time, debit on D; (2) gating `Sent` late, one replacement with D′ = call + 4 days, which ends as 1, 3 or 4; (3) non-gating `Sent` (a text to an account with an email, the email suppressed) enters F4 at T as a `Dropped` does, until OQ7 says it may gate; (4) `Dropped`, or no event by the 3-day clock's end, F4 at T. A phone-only account's text gates (f01 AC17 sends texts "instead" of email), so it is outside OQ7's question. F4 (b) re-sends only by a channel that can gate. Before: email suppressed, re-send by text, `Sent` arrives, so neither F4 (a) nor (b) acts and the renewal (and AC24's retries) stays pending forever. After: that `Sent` is case 3, so F4 acts by T: (a) pause, (b) a gating re-send at most every 3 days, (c) debit, (d) end. Bound: F4 by D + 2 (D′ ≤ D + 6 for a replacement), F2's result within 4 days, so about 10 days, except (b) by design. Lines trimmed elsewhere (findings intro, TRAI context, test-card follow-up, ADRs context) | yes: 2fc62cf 0008:85-87 (only `Dropped` entered F4) | the walk in Fix, for each outcome; check below |
+
+Regression check (FAIL on 2fc62cf's text, PASS now; run from the repo root):
+`f=projects/ebook-generator/adr/0008-email-and-sms.md; grep -q 'until then it enters F4 at T, as a `Dropped` does' $f && grep -q 'f01 AC17 gives texts in place of email' $f && grep -q 'no event by the 3-day clock' $f && echo PASS || echo FAIL`
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -83,3 +92,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m5-gathered` round 1 (quo
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed in `adr/0008-email-and-sms.md` (300 lines, INDEX exact, OQ2 = 0007 OQ1): Decision 7 lists the four notice outcomes (gating `Sent` in time or late, non-gating `Sent`, `Dropped` or no event), each acted on by T = max(D, call + 3 days); a non-gating text enters F4 as a `Dropped` does; a phone-only account's text gates (f01 AC17); F4 (b) re-sends by a gating channel. Regression check above: FAIL on a copy of 2fc62cf's file, PASS now.
