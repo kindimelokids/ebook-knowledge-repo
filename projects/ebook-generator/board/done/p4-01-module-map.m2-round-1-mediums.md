@@ -4,7 +4,7 @@ title: "Module map: m1's round-1 Mediums, and the ADR follow-ons"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p4-01-module-map.m1-round-1-mediums]
 repo: knowledge-repo
@@ -95,3 +95,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. map 298 lines; check script: 28 modules, 122 edges, none up or sideways, no cycle, 50 owned items with deletion fates, 14 eraseUser
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-01-module-map.m3-deletion-hardening`.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
