@@ -131,7 +131,18 @@ print('FAIL' if f else 'PASS',f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound`
+- Round 1: FAIL (0 Critical, 1 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-24, pinned 805558b
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | account-deletion.md:112-118; module-map.md:86, :64-65 | the PaymentConfirmed handler never checks whether the payment was already claimed or refunded; at-least-once redelivery after a crash, with a close or cancel between runs, delivers and refunds (or claims a refunded payment) |
+  | 2 | Medium | module-map.md:76; account-deletion.md:123 | ledger drops UserSignedUp while closing; a cancel leaves the user without sign-up credits (f01 AC3) |
+  | 3 | Medium | account-deletion.md:103-110 | a per-book/pack payment refunded after erasure: no statement that no receipt or refund notice is sent; notifications would write after eraseUser |
+  | 4 | Medium | account-deletion.md:79-81, :117-118 | the wait on billing.unclaimed is unbounded while refunds fail (provider outage) |
+  | 5 | Low | module-map.md:46; account-deletion.md:50 | finalNoticeFacts read without the row lock can show a payment as unclaimed that was claimed |
+  Reviewer's timeline and variant hold at 805558b, fail at 7d4af63; cancel during wait, after-close and after-erasure payments, second payment handled; option (a) marked, (b)/(c) rejected; AC3 check 7 failures at 7d4af63, passes here; structure clean; 146 and 262 lines, INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log

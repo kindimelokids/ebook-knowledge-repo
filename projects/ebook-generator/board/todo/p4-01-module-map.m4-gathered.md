@@ -46,6 +46,7 @@ Gathered per speed-up (b): run near the Phase 4 gate. Sources: `p4-01-module-map
 - [ ] AC13 — Round-2 finding 2 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound` (quoted on its done card): the plan and mandate are cancelled at confirmation itself (inside close's db.tx), so a cancel that wins before step 1 cannot leave them live (f01 AC21, AC27).
 - [ ] AC14 — messaging_pools keeps a dear (>₹5) and a cheap part per share (from p4-17…f1.f2); ADR 0008 follow-up carried on the next 0008 card.
 - [ ] AC15 — ADR 0006's pending closure record (`<closureId>.pending.json`) is in account-deletion.md: written in the confirmation tx's order, removed on cancel, and the replay recreates a waiting closure rather than erasing at once (from p4-16…m1 round 1).
+- [ ] AC16 — Round-1 findings 2-5 of `p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race` (quoted on its done card): a sign-up credit skipped while closing is added on cancel; no receipt or notice for a payment refunded after erasure; the unclaimed wait is bounded during refund failures (or stated); close reads finalNoticeFacts under the row lock.
 
 ## Files to load
 
