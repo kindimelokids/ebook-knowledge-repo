@@ -63,7 +63,22 @@ The module map's `notifications` port has no deciding card.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 2 High, 5 Medium, 2 Low), reviewer-architecture, 2026-12-24, pinned 32c6cbb
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | 0008:47, 129-130 (also 64, 66) | "one link with no variable part" is presented as a DLT rule, but E5 allows dynamic parameters after "?"; not labelled author's choice; F3 omits that f03 AC8's link to the book in My Library is lost for phone-only users in India |
+  | 2 | High | 0008:64, 191-193, 237 | contradicts ADR 0007 OQ1 on a "no" to DLT: 0007 sends codes via Firebase, 0008 offers Individual/Udyam/phone-outside-India and reopens A3/A4/A6; Firebase would cover codes only, notices (AC17, AC28) would still need DLT |
+  | 3 | Medium | 0008:49-51, 142, 191-193 | S1 and the "p4-17: confirm S1" follow-up treat 0007 as pending; 0007 Decision 3 already confirms it |
+  | 4 | Medium | 0008:55-56, 160 | 0007's "a sign-in message must not wait behind other mail" is not decided |
+  | 5 | Medium | 0008:40 vs 240 | SES access "at least 4 days before launch" vs revisit "past a week before launch" |
+  | 6 | Medium | 0008:215, 118 | E11 "INR 5000 + GST for all Operators" may mean per operator; letterhead and GST certificate left out |
+  | 7 | Medium | 0008:64, 231 | E26 drops Udyam's "as per applicability" qualifier on GSTIN |
+  | 8 | Low | 0008:64, 206 | E1's POI and LOA are listed under Government/SEBI entities on vilpower |
+  | 9 | Low | 0008:152-166 | Spec fit omits f07 AC37, f10, f11 messages and SMS for phone-only accounts |
+  20 evidence rows re-read; arithmetic recomputes; DLT eligibility stated as open; f01 AC28 provider-log gap stated as a risk; 0001 consistent.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
