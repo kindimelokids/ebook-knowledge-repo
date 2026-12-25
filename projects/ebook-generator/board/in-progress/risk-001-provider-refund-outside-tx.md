@@ -74,19 +74,20 @@ This card is claimable by anyone, at any time. It gates nothing.
   `risk-001`'s"), and `billing` owned no refund queue. A crash between the commit and the call left the payment
   `refund-owed` with nothing to issue it. The owner was alerted only on a refusal, so this case was silent. A
   refusal for low balance waited on the owner alone.
-- **After the fix**, `billing.refund` only decides, inside the caller's `db.tx`: `refund-owed`, an intent row with a
-  key, and an entry on `billing.refunds`. The entry runs only once that commit lands, and a 10-minute sweep re-enqueues
-  a lost one. It reads the payment and its refunds first, refunds with `X-Refund-Idempotency` and `receipt` set to the
-  key, and records `refunded` by compare-and-set:
+- **After the fix** (round 1's Highs included), `billing.refund` only decides, inside the caller's `db.tx`:
+  `refund-owed`, an intent row in state `owed`, and an entry on `billing.refunds`. The entry runs only once that
+  commit lands, and a 10-minute sweep, under its own job key, re-enqueues any row still owed. It reads the payment and
+  its refunds first, and refunds with `X-Refund-Idempotency` and `receipt` set to `rf-<paymentId>-<attempt>`. It
+  records `refund-pending`, then `refunded` only once the provider shows the refund `processed`:
   - a crash before the commit makes no refund, and a redelivery decides afresh, so a book is never both delivered and
     refunded (f03 AC17);
   - a crash after the call is found by the next read;
   - a timeout is retried with the same key, never a second refund.
 
-The design is in [provider-calls.md](../../architecture/provider-calls.md) (103 lines), with its alternatives
-rejected: a call inside the tx, a call right after the commit with no queue, a fixed retry window, and `receipt`
-alone. Razorpay pages were re-fetched 2026-12-25: create-normal.md, fetch-multiple-refund-payment.md, faqs.md,
-balances.md and errors.md.
+The design is in [provider-calls.md](../../architecture/provider-calls.md) (149 lines), with its alternatives
+rejected: a call inside the tx, a call right after the commit with no queue, one job key per refund, `refunded` on the
+first answer, a row-id key, and a fixed retry window. Razorpay pages were re-fetched 2026-12-25: create-normal.md,
+fetch-multiple-refund-payment.md, faqs.md, balances.md, errors.md, webhooks/refunds.md and refunds/how-to-integrate.md.
 
 **AC2, the class**: every call that moves money or changes state at the provider is in provider-calls.md's table.
 - **Mandate cancels** already had **the same shape**: decided in the tx, an entry keyed by the mandate, a re-read
@@ -129,9 +130,14 @@ supersede it. The old alternatives are dropped, not kept beside the new ones, so
 | check_m11 | PASS 0 |
 | check_map2 | clean: 126 edges, 0 bad, no cycle, 55/55 fates, 14 eraseUser |
 | readonly | PASS |
-| check_r1 | FAIL 34 on the text before this card; PASS 0 now |
+| check_r1 | FAIL 57 on the text before this card; FAIL 28 on the round-1 text (H1 8, H2 9, H3 7, and 4 re-anchored); PASS 0 now |
 
-Files: module-map 280, account-deletion 280, deletion-payments 203, provider-calls 103 lines; INDEX exact, with the new row 4.
+Files: module-map 280, account-deletion 280, deletion-payments 206, provider-calls 149 lines; INDEX exact, with the new row 4.
+
+**check_r1's own changes in round 2.** Four round-1 assertions now anchor on the reworded text, because the
+design changed: "enqueues one entry under that key" and "A sweep every 10 minutes" became "and enqueues an entry" and
+"the sweep enqueues it again every 10 minutes" (H1: no single key); "both set to the key" became "are both set to the
+current attempt's key" (H3); and "**The stop.**" became "**The stop**:" (the table was rewritten).
 
 ```python
 # risk-001: refunds decided in the tx, issued after commit by billing.refunds with a key; retry and stop set; class mapped
@@ -140,13 +146,14 @@ import re,sys,os
 def check_r1(argv):
     n=lambda t: re.sub(r'\s+',' ',t); f=[]
     d,dp,m,ix=(n(open(p).read()) for p in argv[1:5])
+    m=n(open(argv[3]).read())
     pc=n(open(argv[5]).read()) if os.path.exists(argv[5]) else ''
     if not pc: f.append('r1: provider-calls.md missing')
     bil=([l for l in open(argv[3]).read().splitlines() if l.startswith('| 4 | `billing` |')] or [''])[0]
     # AC1: decide in the tx, call after commit, key, read first, record by compare-and-set
-    for w in ['**never made inside a `db.tx`**','enqueues one entry under that key','A sweep every 10 minutes','Reads the provider first',
+    for w in ['**never made inside a `db.tx`**','and enqueues an entry','the sweep enqueues it again every 10 minutes','Reads the provider first',
               'Records the result in its own short `db.tx`, by compare-and-set','**A lost decision loses its call**',
-              '`X-Refund-Idempotency` header and `receipt`, both set to the key','create-normal.md','fetch-multiple-refund-payment.md',
+              '`X-Refund-Idempotency` header and `receipt` are both set to the current attempt\'s key','create-normal.md','fetch-multiple-refund-payment.md',
               '"`receipt` is treated as an idempotency key"','"delivered or refunded, never both"','read on 2026-12-25']:
         if w not in pc: f.append('r1 AC1: '+w[:50])
     if 'decides only, inside the caller\'s `db.tx`' not in bil or '`billing.refunds`, `billing.events`' not in bil: f.append('r1 AC1: map row does not own or describe billing.refunds')
@@ -157,10 +164,27 @@ def check_r1(argv):
         if w not in pc: f.append('r1 AC2: class row missing: '+w[:40])
     # AC4, AC5: retry and stop against ADR 0001 Decision 4
     for w in ['"is issued again once payments come in (E18), and the admin is alerted at once"','**Issued again once payments come in**',
-              'a daily retry backs it up (author\'s choice','Never abandoned for low balance','**The stop.**','more than 6 months old',
+              'a daily retry backs it up (author\'s choice','Never abandoned for low balance','**The stop**:','more than 6 months old',
               'refunds/errors.md','refunds/faqs.md','| No answer, a timeout, a 5xx']:
         if w not in pc: f.append('r1 AC4/5: '+w[:50])
     if '**It is issued again by `billing.refunds`**' not in dp: f.append('r1 AC5: the refund step does not name the queue')
+    # round-1 H1: a job key per trigger; refused/stopped states; every trigger enqueues; an outage ends in a retry or an alert
+    for w in ['**Job keys name the trigger, never the refund alone**','`<provider key>:cap:<capture event id>`','`<provider key>:day:<date>`',
+              '`<provider key>:sweep:<10-minute slot>`','Two states wait: `refused`','`stopped`','**However long the outage.**',
+              'A row that has stayed `owed` for 24 hours alerts the owner once']:
+        if w not in pc: f.append('r1 H1: '+w[:50])
+    # round-1 H2: refund-pending until processed; a failed refund back to owed, alerted; a retry is a new attempt
+    for w in ['**`refunded` only when the provider shows the refund `processed`**','`refund.failed`','webhooks/refunds.md',
+              '"Retry or reconcile; it will not resolve itself"','**A new attempt, with a new key, follows any refusal or failure.**',
+              '"Duplicate receipt found for this refund request"','| A refund, `failed`, or later `refund.failed` | `owed`, next attempt']:
+        if w not in pc: f.append('r1 H2: '+w[:50])
+    if '| `refund-pending` |' not in dp or '`refund-pending`, `refunded`, for the `done` record' not in m: f.append('r1 H2: refund-pending not a payment state')
+    if 'refund.processed` and `refund.failed`, settle a refund row by its receipt' not in bil: f.append('r1 H2: map ignores refund events')
+    # round-1 H3: keys unique across a restore; header scope, window and reuse after a 400 UNVERIFIED with fallbacks
+    for w in ['`rf-<paymentId>-<attempt>`','A row id is not used','**Header scope**','**How long a key is remembered:**',
+              '**Whether a key can be reused after a 400:**','not a row id, so a restore cannot bring back one already used']:
+        if w not in pc: f.append('r1 H3: '+w[:50])
+    if 'rf_<refund row id>' in pc: f.append('r1 H3: row-id key remains')
     if '## Alternatives rejected' not in pc: f.append('r1: no alternatives rejected')
     if not re.search(r'\| \d+ \| \[provider-calls\.md\]\(provider-calls\.md\) \|[^|]*\| \d+ \|',ix): f.append('r1: INDEX lacks provider-calls.md')
     return f
@@ -187,6 +211,14 @@ if __name__=='__main__':
   | 5 | Low | module-map.md:274-276; adr/0001 :64-66, :205 | ADR 0001 Decision 4 still says billing has no refund queue; the Gaps follow-up for the next 0001 card was dropped |
   First failure unreachable, second real; all checks pass; fates and AC30 hold; Razorpay pages re-fetched.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: retries re-enqueue under the refund's one job key, which `jobs` keeps once ever; no refused state; no p4-06 requirement; an outage or low balance never issued again, unalerted | job keys name the trigger (`<provider key>:decided`, `:cap:<event>`, `:day:<date>`, `:sweep:<slot>`); row states `owed`, `pending`, `processed`, `refused`, `stopped`; the row, not the queue, is the record; the sweep re-enqueues every 10 minutes after any runner limit; 24 hours `owed` alerts the owner; p4-06 AC text given to the coordinator | yes: paper walk at f2d7772, a second enqueue under `rf_<row>` is a duplicate key and does nothing | check_r1 H1 (8 failures on the round-1 text, 0 now) |
+| 2 | High: a pending refund recorded `refunded`, never moved back when it fails; a retry hits the duplicate receipt or replays the failure | payment `refund-pending` until `processed`; `refund.failed` (by receipt) or a daily read moves it back to `refund-owed`, next attempt, owner alerted; a new attempt always has a new key and receipt (webhooks/refunds.md, how-to-integrate.md, read 2026-12-25) | yes: at f2d7772 step 5 records `refunded` on any success answer, and no event or read revisits it | check_r1 H2 (9, 0 now) |
+| 3 | High: `rf_<row id>` reused after a restore; header scope and reuse after a 400 unverified | key `rf-<paymentId>-<attempt>`; the attempt is raised past any failed receipt the provider lists; header scope, key window and reuse after a 400 tagged `UNVERIFIED`, each with its fallback | yes: a restore resets the row sequence, so payment B's row can take A's id and key | check_r1 H3 (7, 0 now) |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -198,3 +230,4 @@ if __name__=='__main__':
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High, 1 Medium, 1 Low); back to in-progress for the fix round.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 Highs fixed: trigger job keys, row states and the outage alert (H1); `refund-pending` until processed, failed refunds back to owed (H2); keys from the payment id and attempt, three `UNVERIFIED` with fallbacks (H3); check_r1 28 on the round-1 text, 0 now; Medium and Low left for closure.

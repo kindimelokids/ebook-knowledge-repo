@@ -86,7 +86,8 @@ state the payment really reached, and refunds only a captured payment nobody was
 **Every state `billing` holds**, on one path per payment, each later than the one before it: `created` (pending: no
 result yet) → `failed` (failed, declined or timed out) → `authorized` → `captured` (per-book: `unclaimed`) →
 `delivered` (claimed, or a pack's credits or a plan's allowance added) → `refund-owed` (a refund decided, not yet
-accepted by the provider) → `refunded` (the provider's refund id recorded). `auto-refunded` ends a path after
+accepted by the provider) → `refund-pending` (accepted, its refund id recorded, not yet `processed`) → `refunded`
+(the provider shows the refund `processed`). `auto-refunded` ends a path after
 `authorized`: a payment Razorpay refunds itself, never captured: a same-order duplicate (ADR 0001 E18), or one
 authorized but "not captured within your configured capture timeout (3 days by default)", or "authorised after your
 capture timeout", refunded "Once the refund time window has passed"; "Only payments in the `authorized` state can be
@@ -113,7 +114,7 @@ decided it: `captured` (or any state after it) or `auto-refunded`.
 (https://razorpay.com/docs/api/refunds/fetch-multiple-refund-payment.md). A read maps, and is applied as an event
 would be, only forward: `created`, `failed`, `authorized`, `captured` to the same state; a refund listed (not
 `failed`) on a payment with `captured` false to `auto-refunded`, with `captured` true to `refunded` with that refund's
-`id`; a payment with no such refund keeps its state.
+`id` if it is `processed`, or `refund-pending` if it is `pending`; a payment with no such refund keeps its state.
 
 - **What survives.** In step 4, `beginErasure` reads `billing.outcomes(userId)`: each of the user's payment ids with
   its state then, whatever it is. The `done` record stores them beside the book ids (ids and states only, ADR 0006).
@@ -131,12 +132,14 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 | `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
 | `delivered` | Kept (f01 AC19: no delivered book refunded) |
 | `refund-owed` | Kept; the refund step below runs |
+| `refund-pending` | Kept; the refund step's read settles it (`processed`, or `failed` and issued again) |
 | `refunded` | Kept if the restored row holds its refund id; else `refund-owed`, as above, until the provider's id is read |
 
 - **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first (the two
   calls above): it issues a refund only on a payment the provider shows `captured` and not refunded, and records
-  `refunded` only with the provider's refund id. A payment the provider shows already refunded is recorded `refunded`
-  with that id, never refunded again. A refusal (ADR 0001 F5, low balance) leaves it `refund-owed` and alerts the
+  `refunded` only with the provider's refund id, and only once the provider shows it `processed` (`refund-pending`
+  until then; a refund that fails goes back to `refund-owed`, [provider-calls.md](provider-calls.md)). A payment the
+  provider shows already refunded is recorded with that id, never refunded again. A refusal (ADR 0001 F5, low balance) leaves it `refund-owed` and alerts the
   owner at once (ADR 0001 Decision 4); it shows on the admin's payments screen, whose retry runs this step (a kept
   payment record belongs to no user, so this is not refused once `isErasing`). **It is issued again by
   `billing.refunds`** once payments come in, as ADR 0001 Decision 4's "issued again once payments come in" asks,
