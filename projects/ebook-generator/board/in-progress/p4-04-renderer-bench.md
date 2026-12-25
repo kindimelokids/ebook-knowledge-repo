@@ -4,13 +4,13 @@ title: "Prototype: Chrome against the other PDF renderers on a 200-page illustra
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/prototypes/renderer-bench]
 depends_on: [p4-03-page-fit]
 repo: both
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-25T14:00:30+0530
+branch: card/p4-04-renderer-bench
 created: 2026-12-23
 ---
 
@@ -66,3 +66,4 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
