@@ -22,8 +22,9 @@ created: 2026-12-24
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
 5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+6. [The check, its mutations and its limits](#the-check-its-mutations-and-its-limits) — AC1, AC2, AC4, AC5
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -31,11 +32,11 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 2 of `p4-01-module-map.m10-gathered`'s round 2 is closed: the restored assertions (restoreOutcomes in the replay's one db.tx; restored queue entries run only after the replay; puts after the commit) match with a right boundary, so 'only after the replay begins, alongside it' and a db.tx 'of billing's own, committed after' fail; each has a mutation on the card that it catches.
-- [ ] AC2 — The whole suite passes on the result.
+- [x] AC1 — Finding 2 of `p4-01-module-map.m10-gathered`'s round 2 is closed: the restored assertions (restoreOutcomes in the replay's one db.tx; restored queue entries run only after the replay; puts after the commit) match with a right boundary, so 'only after the replay begins, alongside it' and a db.tx 'of billing's own, committed after' fail; each has a mutation on the card that it catches.
+- [x] AC2 — The whole suite passes on the result.
 - [ ] (owner) AC3 — Moved from `p4-01-module-map.m10-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
-- [ ] AC4 — Findings 1-3 of `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`'s round 1 (quoted on its done card) are closed: check_puts's inside-the-transaction test catches any write of an owed record (written, stored, saved, put), not only the word put; its after-commit test fails when a sentence contradicting the required one is added in the same span; the class section's counts and the m6 :21 pairing are corrected.
-- [ ] AC5 — The card states, in one paragraph, what these text checks can and cannot catch (a regression aid over the docs' wording, not proof of the design), so later cards do not keep hardening them against every rewording; any remaining gap of that kind is recorded there, not carded.
+- [x] AC4 — Findings 1-3 of `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`'s round 1 (quoted on its done card) are closed: check_puts's inside-the-transaction test catches any write of an owed record (written, stored, saved, put), not only the word put; its after-commit test fails when a sentence contradicting the required one is added in the same span; the class section's counts and the m6 :21 pairing are corrected.
+- [x] AC5 — The card states, in one paragraph, what these text checks can and cannot catch (a regression aid over the docs' wording, not proof of the design), so later cards do not keep hardening them against every rewording; any remaining gap of that kind is recorded there, not carded.
 
 ## Files to load
 
@@ -55,10 +56,73 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on 2026-12-25, 0 items fixed: no doc changed; the check reads account-deletion.md's own wording at :224-240.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
+
+## The check, its mutations and its limits
+
+**AC1, AC4.** `check_m11` below bounds the three restored conditions on the right. It reads the `done` path as two
+spans: the transaction, from "- `done`:" to "After that commit the replay", and the after-commit part, up to "**Step 7
+never runs**".
+- **`restoreOutcomes`:** must end "all in the one `db.tx`: each payment takes", inside the transaction span.
+- **Restored queue entries:** must read "only after the replay, and every step first checks its own row".
+- **Record puts:** the after-commit span must hold the required sentence exactly once.
+- **No other write:** neither the transaction span nor the rest of the after-commit span may hold any write of an
+  owed record (put, written, stored, saved, writes, owes or owed).
+
+**Mutations**, each made on a copy of account-deletion.md (2026-12-25; `m11_mutate.py` in the session scratchpad):
+
+| # | Mutation | check_m11 | check_m10 / check_puts |
+|---|---|---|---|
+| M1 | "all in the one `db.tx` of billing's own, committed after the replay's: each payment" | FAIL 1 | PASS / PASS |
+| M2 | "only after the replay begins, alongside it," | FAIL 1 | PASS / PASS |
+| M3 | "runs steps 6 and 8 itself, alongside the replay's `db.tx`, before it commits;" | FAIL 2 | PASS / FAIL 1 |
+| M4 | "every owed record written to `blob-store`" inside the transaction (also "every record written": FAIL 1) | FAIL 1 | PASS / PASS |
+| M5 | "any owed record is also saved before that commit;" beside the required sentence | FAIL 1 | PASS / PASS |
+| M6 | the reviewer's mutation from the f1 card | FAIL 2 | PASS / FAIL 2 |
+
+**AC2.** On the current text these all pass: check_map_all ALL PASS 0, check_m10 PASS 0, check_puts PASS 0 and check_m11 PASS 0. check_map2 is clean (126 edges, 0 bad, no cycle, 54/54 fates, 14 eraseUser calls) and readonly passes. No doc changed: 279, 280 and 203 lines, INDEX exact. The suite is now check_map_all (m9 done card), check_m10 (m10), check_puts (m10.f1) and check_m11 (here).
+
+**AC4, corrections to the f1 card's class section** (done cards are not edited):
+- **Counts.** 14 lines differ, not "sixteen", holding 15 changed strings and 4 widenings (an added "or": f1 :26, :28, :34 and m7 :33). Three conditions on 2 lines (m4 :47, m5 :42) were narrowed, all restored. The other changes, on 13 lines, follow new wording; that is 13 lines, not "thirteen" conditions.
+- **m6 :21 pairing.** "each payment id with `delivered` or `refunded`" became "each payment id with its state at step 4", and "payment outcomes" became "payment states". The card had these two crossed.
+
+**AC5, what these checks are.** These are text checks: a regression aid over the docs' wording, not proof of the design.
+- **What they catch:** a later edit that deletes or rewords a stated rule, or adds a nearby phrase that weakens it, in the spans each check reads.
+- **What they cannot catch:**
+  - a rule reworded into equivalent words, which fails them although nothing is wrong;
+  - a contradiction written outside their spans, such as a later section saying records are put inside the transaction;
+  - a synonym outside their word list;
+  - anything about whether the design itself is right. That stays the reviewer's reading of the docs against the spec and ADRs.
+
+Such gaps are recorded here and not carded. A later card should update a check only when it changes the wording the check reads.
+
+```python
+# m11: the three restored conditions, bounded on the right; any write of an owed record caught; contradictions caught
+import re,sys
+W=r"\b(put|puts|putting|written|writes?|writing|stored?|stores|storing|saved?|saves|saving|owes|owed)\b"
+REQ="then it puts any record a restored row owes and runs steps 6 and 8 itself;"
+def check_m11(argv):
+    dn=re.sub(r'\s+',' ',open(argv[1]).read()); f=[]
+    m=re.search(r"- `done`: (.*?) After that commit the replay (.*?) \*\*Step 7 never runs\*\*",dn)
+    tx,after=(m.group(1),m.group(2)) if m else ('','')
+    if not m: f.append('m11: done path not found')
+    # AC1: right boundaries (m5 :42 tx, m4 :47 runner, m5 :42 puts)
+    if not re.search(r"with `billing\.restoreOutcomes\(userId, the record's outcomes\)`, all in the one `db\.tx`: each payment takes",tx):
+        f.append("m11 AC1: restoreOutcomes not bounded inside the replay's one db.tx")
+    if not re.search(r"Restored queue entries run only after the replay, and every step first checks its own row",dn):
+        f.append('m11 AC1: restored entries not bounded to after the replay')
+    if after.count(REQ)!=1: f.append('m11 AC1: puts-after-commit sentence missing or altered')
+    # AC4: nothing owed is written inside the tx; no other write sentence in the after-commit span
+    if re.search(W,tx): f.append('m11 AC4: an owed record written inside the replay\'s db.tx: '+re.search(W,tx).group(0))
+    rest=after.replace(REQ,' ',1)
+    if re.search(W,rest): f.append('m11 AC4: another write sentence beside the required one: '+re.search(W,rest).group(0))
+    return f
+if __name__=='__main__':
+    r=check_m11(sys.argv); print('m11','FAIL' if r else 'PASS',len(r),r); sys.exit(1 if r else 0)
+```
 
 ## Review
 
@@ -70,3 +134,5 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map.m10-gathered`'s round-2 split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2, AC4, AC5 done: check_m11 (right boundaries, any owed-record write, contradictions) inline; M1-M6 each fail it; suite passes; f1 counts and m6 :21 corrected; limits paragraph; AC3 waits on the owner.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC3 waits on the owner. check_m11: anchored restoreOutcomes/queue/puts assertions, write-verb list, single required sentence; 6 mutations all caught; f1 counts and m6 :21 pairing corrected; limits paragraph.
