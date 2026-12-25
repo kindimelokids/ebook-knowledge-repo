@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m4-gathered` round 1 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 of `p4-05-payment-provider.m4-gathered`'s round 1 is closed: F6's totals either state a bound on the result-to-send lag (author's choice) and add it, or say plainly that the figures exclude it and by how much each notice can move them.
-- [ ] AC2 — The m3 F6 check still passes and still fails when (a)'s on-time worst case is deleted; ≤300 lines; INDEX exact.
+- [x] AC1 — Finding 1 of `p4-05-payment-provider.m4-gathered`'s round 1 is closed: F6's totals either state a bound on the result-to-send lag (author's choice) and add it, or say plainly that the figures exclude it and by how much each notice can move them.
+- [x] AC2 — The m3 F6 check still passes and still fails when (a)'s on-time worst case is deleted; ≤300 lines; INDEX exact.
 
 ## Files to load
 
@@ -52,7 +52,7 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m4-gathered` round 1 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; module-map, schema, cost-model and prototype items n/a: none produced, no prototype) on 2026-12-25, 0 items fixed (none).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,5 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m4-gathered` round 1 
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-05-payment-provider.m4-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` F6 now says plainly its totals leave out the lag L from a result (or the pause) to the next notice's send call: (a)'s figures grow by L1, L1 + L2, L1 + L2 + L3; (b)'s one retry fits in 3 days only while L1 < 32 h; L unbounded and unmeasured (`UNVERIFIED`). 300 lines, INDEX exact, no TBD; the m3 F6 check passes and fails when (a)'s on-time worst case is deleted.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F6 states the totals exclude the result-to-send lag L, how much each L moves (a) and (b) (L1 under 32 h), L UNVERIFIED.
