@@ -4,7 +4,7 @@ title: "Page fit: label the inferred part, re-run advice"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/page-fit/README.md, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: [p4-03-page-fit.m2-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:31:56+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-03-page-fit.m3-gathered — Page fit: label the inferred part, re-run advice
@@ -64,3 +66,4 @@ Gathered per speed-up (b); gates nothing, run before p4-12. Source: `p4-03-page-
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 p4-03-page-fit.m3-gathered: README labels Treatment as inferred from sample lengths and the re-run advice names ac1_summary.json and a scratch RESULTS; 300 lines, INDEX exact, prototypes/INDEX count unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Treatment stated as inferred from sample lengths; re-run advice names ac1_summary.json and a scratch RESULTS folder. README 300 lines.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
