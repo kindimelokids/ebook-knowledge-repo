@@ -144,7 +144,17 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-01-module-map.m6-gathered`
+- Round 1: FAIL (0 Critical, 1 High, 3 Medium), reviewer-architecture, 2026-12-25, pinned 0bad3c2
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | deletion-payments.md:72-76, :87 (with :19, :80-82; module-map.md:46) | the state order ends a payment at failed, but Razorpay late authorization moves a timed-out Failed payment to Authorized within 3 days and auto-capture then captures it (late-authorization.md, capture-settings.md); a payment.captured after failed is dropped as not forward, the replay keeps failed with no provider read, and the erased (or live) user is charged and never refunded (SPEC F1, f01 AC22a, f09 AC21/AC22) |
+  | 2 | Medium | deletion-payments.md:80-82, :92 vs :94-96; module-map.md:46 | the replay can write refunded from the done record alone, with no refund id or billing_refunds row, against the file's own rule |
+  | 3 | Medium | deletion-payments.md:96-99; module-map.md:46 vs 0001:62-64 | the 6-hourly-for-7-days stop diverges from ADR 0001's "issued again once payments come in", unrecorded and not pointed at risk-001 |
+  | 4 | Medium | deletion-payments.md:76, :86 | auto-refunded covers only same-order duplicates; Razorpay also auto-refunds an authorized payment not captured within 3 days; the provider read has no state to map it to |
+  Reproduction fixed (declined stays failed, no refund); every other state walks; captured-only rule re-fetched and holds; GET /v1/payments/:id returns no refund id. check_f1 30 failures at fb8c4f0, 0 here; check_map2, m5, m6, readonly pass; m4 passes on the joined files; 274/268/122, INDEX exact.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -154,3 +164,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Restore gives every billing state its own outcome (created, authorized, failed, captured, auto-refunded, delivered, refund-owed, refunded): each payment takes the later of its recorded and restored state; only captured-undelivered becomes refund-owed; refunds only on a provider-captured payment, `refunded` only with a refund id, retried every 6 hours for 7 days with the owner alerted; a pending payment is re-read at the provider and refunded by the normal path if captured (f01 AC22a). check_f1 30 failures at fb8c4f0, 0 now; check_map2 clean; m4, m5, m6, readonly pass. module-map.md 274, account-deletion.md 268, deletion-payments.md 122, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. every payment state gets a restore outcome (later of recorded and restored); only captured becomes refund-owed; refund only on provider-captured, recorded with the refund id; refusal retried 6-hourly for 7 days (author), owner alerted; check_f1 30 failures before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress; Mediums 2-4 to `p4-01-module-map.m7-gathered`.

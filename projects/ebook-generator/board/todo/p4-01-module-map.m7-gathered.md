@@ -35,6 +35,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m6-gathered` round 1 (quote
 - [ ] AC2 — check_map2 clean; every file ≤300 lines; INDEX exact.
 - [ ] AC3 — Round-2 findings 2-4 of `p4-01-module-map.m6-gathered` (quoted on its done card): the refund-read call is either verified against Razorpay's docs or listed in Gaps with a card, and the refund retry names its queue or defers to risk-001; the done record's payment outcomes and the replay's restoreOutcomes and dropQueued are listed in Gaps as additions to ADR 0006; the INDEX row for deletion-payments.md no longer says held payments.
 - [ ] AC4 — Moved from `p4-01-module-map.m6-gathered` AC6 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] AC5 — Round-1 findings 2-4 of `p4-01-module-map.m6-gathered.f1-restore-outcome-states` (quoted on its card): the replay never writes refunded without a refund id (re-read the provider, or keep refund-owed); the refund retry stop is set against ADR 0001 Decision 4's 'issued again once payments come in' and recorded as a divergence or deferred to risk-001; an authorized payment Razorpay auto-refunds for not being captured in time maps to a stated end state.
 
 ## Files to load
 
