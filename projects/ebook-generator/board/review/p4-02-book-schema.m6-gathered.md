@@ -62,7 +62,14 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m5-gathered` round 1 (quot
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 0 Low), reviewer-architecture, 2026-12-25, pinned 869ff51
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | none | - | - | no finding |
+  One-hunk change checked against the finding; INDEX exact; no fact lost.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -72,3 +79,4 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m5-gathered` round 1 (quot
 - 2026-12-25 architect: C19 bullet (book-schema.md:44) now says worksheet items are not the extras' item counts, fixed below; :47 already points back. Still 228 lines; INDEX counts unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. C19 bullet now points at the extras' item counts; 228 lines, INDEX unchanged.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS, no findings.

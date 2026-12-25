@@ -62,7 +62,14 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m4-gathered` round 1 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 0 Low), reviewer-architecture, 2026-12-25, pinned c65e3bf
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | none | - | - | no finding |
+  One-hunk change checked against the finding; INDEX exact; no fact lost.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -72,3 +79,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m4-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` F6 now says plainly its totals leave out the lag L from a result (or the pause) to the next notice's send call: (a)'s figures grow by L1, L1 + L2, L1 + L2 + L3; (b)'s one retry fits in 3 days only while L1 < 32 h; L unbounded and unmeasured (`UNVERIFIED`). 300 lines, INDEX exact, no TBD; the m3 F6 check passes and fails when (a)'s on-time worst case is deleted.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F6 states the totals exclude the result-to-send lag L, how much each L moves (a) and (b) (L1 under 32 h), L UNVERIFIED.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS, no findings.
