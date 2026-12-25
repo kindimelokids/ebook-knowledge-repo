@@ -4,7 +4,7 @@ title: "Payment ADR: margin on the 14 h email slack"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-05-payment-provider.m3-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T12:59:41+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-05-payment-provider.m4-gathered — Payment ADR: margin on the 14 h email slack
@@ -70,3 +72,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` stays 300 lines, INDEX exact, no TBD. F6: SES's 14 h counted from its accepting the message on our reading (`UNVERIFIED`; the API page does not say); a 2 h margin (author's choice) for the lags before acceptance (`notifications` to `messaging.send`, a refused or timed-out submission sent again, 0008 Decision 6); D = send call + 40 h; late path also for a `Transient` bounce sent again and for texts, how often `UNVERIFIED`. Recomputed: (a) about 3.2/6.3/9.5 d best, 5.7/11.3/17 d worst on time, 11/22/33 d if all late; (b) one retry at 40 h. 0008's about 10 days holds (T = D + 32 h, D′ ≤ D + 5.3 d). E35 adds `MaxDeliverySeconds` ≤ 50400 s and the soft-bounce stop notice, read 2026-12-25. m3 card's F6 check passes and fails when (a)'s on-time worst case is deleted.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. email bound counted from SES acceptance (UNVERIFIED); pre-acceptance lags named; 2 h margin (author's), debit at send + 40 h; late cases listed, UNVERIFIED; F6 recomputed; E35 adds the 50400 s cap and Transient bounce; 0008 F4's 10 days still holds.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
