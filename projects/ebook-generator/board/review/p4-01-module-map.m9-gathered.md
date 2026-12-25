@@ -37,7 +37,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m8-gathered` round 1 (quote
 - [x] AC1 — Findings 1, 2 and 4 of `p4-01-module-map.m8-gathered`'s round 1 are closed: the map row and the section lead-in say recheck closes only a decided or still-created payment and leaves an authorized one listed; 'a failed read is final' is scoped to one-time payments and tagged UNVERIFIED for renewal and retry debits (0001 F2, RQ7 (f)), or recurring debits keep being read; OQ-D3 offers resuming the paused plan on its still-live earlier mandate as an option, not only as a rejected alternative.
 - [x] AC2 — Finding 3: one consolidated regression check (check_map_all.py: every assertion from check_m4..m8 and check_f1 as they stand now) is embedded on this card and passes on the result; the card says which earlier inline copies it supersedes.
 - [x] AC3 — check_map2 clean; every file ≤300 lines; INDEX exact.
-- [ ] (owner) AC4 — Moved from `p4-01-module-map.m8-gathered` AC3 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-01-module-map.m10-gathered`, waits on the owner) AC4 — Moved from `p4-01-module-map.m8-gathered` AC3 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Files to load
 
@@ -412,7 +412,16 @@ print('ALL','FAIL' if bad else 'PASS',bad); sys.exit(1 if bad else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned 43a91d6
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | card :68-69 | the card names only the f1 and m7 widenings; check_m4, m5 and m6 also differ from their committed copies (3 assertions each), each following later wording, but the card does not list them, so a reader cannot tell an update from a weakening |
+  | 2 | Low | deletion-payments.md:165-168 | the still-created bullet keeps "11 days past Razorpay's polling" unscoped, though that source now covers one-time payments only |
+  | 3 | Low | deletion-payments.md:151-156 | the finality split does not say which side a mandate-registering payment (f09 AC10, AC25) falls on |
+  check_map_all extracted: ALL PASS on PIN; m9 15 on m9-before, m8 21 on m8-before, m7 32 on m7-before; functions match the scratchpad. check_map2 clean; readonly passes; INDEX exact; late-authorization page re-fetched; OQ-D3 matches HANDOFF. Card length 424 recorded with reason, no finding.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -422,3 +431,4 @@ print('ALL','FAIL' if bad else 'PASS',bad); sys.exit(1 if bad else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3 done (recheck closes only decided or created; one-time `failed` final, recurring `UNVERIFIED`; OQ-D3 offers three options; check_map_all.py inline, m9 part 15 to 0); AC4 waits on the owner.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner. recheck closes only decided or created; failed-final scoped to one-time, recurring UNVERIFIED (author, 14 days); OQ-D3 three options; check_map_all.py inline (card 420 lines, over the 300 target only for the check, as AC2 asks).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings and AC4 (owner) to `p4-01-module-map.m10-gathered`.
