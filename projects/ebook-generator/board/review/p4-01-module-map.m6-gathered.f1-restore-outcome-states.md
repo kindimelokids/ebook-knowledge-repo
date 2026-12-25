@@ -192,7 +192,16 @@ Fixes before round 2:
 |---|---|---|---|---|
 | 1 | High: failed was treated as final, so a Razorpay late authorization (Failed, then Authorized and captured within 3 days) was dropped live and never read on restore; the user was charged and never refunded | failed now precedes authorized and captured and stays open 6 days (author's bound; late-authorization.md and capture-settings.md quoted, 2026-12-25); a capture is taken over any state not past it; the restore reads an open failed or pending payment at the provider, and a capture for an erased user is refunded at once; finalNoticeFacts, orders' PaymentFailed and the handoff updated; OQ-D3 added | yes: the reviewer's timeline at 0bad3c2 | check_f1 (17 failures at 0bad3c2), 0 now |
 
-- Round 2: pending — fresh
+- Round 2: PASS (0 Critical, 0 High, 2 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned f9dfb4b
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | deletion-payments.md:35-39, :57-59; account-deletion.md:264-268 | the sweep missed f09 AC28: a plan's first payment that times out failed has its mandate cancelled; a late capture then starts a plan with no live mandate ("every plan has one"); OQ-D3 asks only about AC20's wording |
+  | 2 | Medium | deletion-payments.md:86-88, :98 | the 6-day open bound comes from one-time pages; ADR 0001 F2 says a recurring debit can take about 4 days or longer over holidays; reads start only when the replay runs, so a replay after day 6 reads nothing and a captured-and-refunded renewal stays created in the kept record |
+  | 3 | Low | deletion-payments.md:87 | the bound adds 3 days polling + 3 days capture timeout, but Razorpay counts the timeout from creation |
+  Original finding and round-1 High closed on both before pins (declined stays failed, reads stop at 6 days; late capture taken and refunded at once; restore records the provider's refund, never a second). Quotes re-fetched; refunded/refund-owed guarded; finalNoticeFacts conditional and honest. check_f1 17 at 0bad3c2, 0 here; check_map2, m4 (joined), m5, m6, readonly pass; 274/273/133, INDEX exact.
+  ```
 
 ## Handoff log
 
@@ -205,3 +214,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: `failed` is not final while Razorpay's late authorization can follow (pages re-read and quoted 2026-12-25); a capture is taken over any state not past it; the restore reads an open `failed` payment at the provider; facts, orders and the handoff updated; OQ-D3 added for the owner. check_f1 17 failures at 0bad3c2, 0 now; check_map2 clean; m4, m5, m6, readonly pass. module-map.md 274, account-deletion.md 273, deletion-payments.md 133, INDEX exact.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the original finding and round 1's High are closed; Mediums and the Low to `p4-01-module-map.m7-gathered`.
