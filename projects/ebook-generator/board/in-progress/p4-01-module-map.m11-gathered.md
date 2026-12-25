@@ -4,13 +4,13 @@ title: "Module map: anchored restore assertions, owner AC"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m10-gathered.f1-puts-after-commit-check]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-25T13:51:01+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -69,3 +69,4 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-01-module-map.m10-gathered`'s round-2 split.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
