@@ -87,17 +87,18 @@ Per book at −15%, 0 and +15% (renders; chapter rewrites, for seeds 1, 2, 3):
 **What `p4-11` should use**, until `p4-08` measures a real bias (all from the CSVs above, this machine):
 1. **Renders per book**, worst over −15% to +15%: workbook 3 / 4 / 5 at 24 / 60 / 120 pages (English and Hindi
    together), how-to 2 / 4 / 4, case book 1, picture book 1 / 2 / 2. Expected: 2 per words book (pooled means 1.59-1.96).
-2. **Writer output**, words written ÷ words in the book, **per type and size**: the highest mean of 3 seeds at any bias
-   from −15% to +15% is, at 24 / 60 / 120 pages, workbook English **2.11 / 1.41 / 1.44**, Hindi **1.13 / 1.26 / 1.65**,
-   how-to **2.32 / 1.70 / 2.14** (`ac2_bias_books.csv`); the table above pools the three types per size. Small books
-   run high because a rewrite is a whole chapter of 2 to 4. Case books add part rewrites only, measured: words in
-   rewrites ÷ words first written, at +15%, **5.4%, 5.6%, 5.8%** mean (9.4% max) at 24 / 60 / 120 pages; mean 1.1% or less
-   at 0. The parts over their box average 43 words at first write: the long ones, such as Treatment.
+2. **Writer output**, words written ÷ words in the book, **per type and size**: the highest 3-seed mean over biases
+   −15% to +15% is, at 24 / 60 / 120 pages, workbook English **2.11 / 1.41 / 1.44**, Hindi **1.13 / 1.26 / 1.65**, how-to
+   **2.32 / 1.70 / 2.14** (`ac2_bias_books.csv`); the table above pools the three types per size. Small books run high
+   because a rewrite is a whole chapter of 2 to 4. Case books add part rewrites only: words in rewrites ÷ words first
+   written, at +15%, **5.4%, 5.6%, 5.8%** mean (9.4% max) at 24 / 60 / 120 pages; mean 1.1% or less at 0. Parts over their
+   box average 43 words at first write; the parts CSV has no part-name column, so Treatment is inferred from sample
+   lengths (only its samples, max 45, mean 38.7, reach about 43 words at +15%).
 3. **Render time**: 1.32-2.60 s, mean 1.79 s, over the 477 renders of the 2026-12-25 m2 run (means 1.45, 1.69, 2.11 s at
    24, 60, 120 pages); round 1's were 1.40-2.28 s. Times vary from run to run.
-4. When `p4-08` measures a bias b, use the tested bias of the same sign and at least as large (for −12%, −15%);
-   beyond ±25%, run `fit_bias.py WORK RESULTS <b>`: its counts are comparable with these (the 9-bias run took 17 minutes,
-   `ac2_bias_summary.json`).
+4. When `p4-08` measures a bias b, use the tested bias of the same sign and at least as large (for −12%, −15%); beyond
+   ±25%, run `fit_bias.py WORK RESULTS <b>` (counts comparable; the 9-bias run took 17 minutes, `ac2_bias_summary.json`).
+   RESULTS must already hold `ac1_summary.json` and be a scratch folder: the run overwrites its four `ac2_bias_*` files.
 
 ## AC3: long case pages
 
@@ -175,8 +176,7 @@ rewrite; its seed is the same for every book (a biased writer: [its section](#a-
 - **Misses: none** of 45. 23 landed on the first render, 20 on the second, 2 on the third.
 - **First-render error** was −9 to +5 pages: the plan undercounts long workbooks (English 111 of 120 on all four runs,
   Hindi 112, 116, 118, 119), because the contents, the answer key and each chapter's partly filled last page grow
-  with the chapter count. One adjustment
-  overshot to 124 before landing on 121 (workbook, 120, seed 2).
+  with the chapter count. One adjustment overshot to 124 before landing on 121 (workbook, 120, seed 2).
 - **Time per render** 1.40–2.28 s (mean 1.76 s over 69 renders); it grows with length: 1.40–1.47 s at 24 pages,
   1.56–2.28 s at 120 (picture books, mostly fixed pages, are the quickest). Five empty-page renders took 1.39–1.45 s (`baseline_empty_page.csv`), so most of a render is
   Chrome starting. Building the HTML and counting the pages took under 0.01 s each.

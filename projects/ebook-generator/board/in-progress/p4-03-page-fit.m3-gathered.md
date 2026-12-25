@@ -31,8 +31,8 @@ Gathered per speed-up (b); gates nothing, run before p4-12. Source: `p4-03-page-
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-2 of `p4-03-page-fit.m2-gathered`'s round 1 are closed: README says the overflowing part is inferred from sample lengths (or the parts CSV gains a part-name column and it is measured); the one-bias re-run advice names ac1_summary.json as a prerequisite and says to point RESULTS at a scratch folder because the run overwrites the four ac2_bias_* files.
-- [ ] AC2 — README ≤300 lines with an exact INDEX; prototypes/INDEX exact.
+- [x] AC1 — Findings 1-2 of `p4-03-page-fit.m2-gathered`'s round 1 are closed: README says the overflowing part is inferred from sample lengths (or the parts CSV gains a part-name column and it is measured); the one-bias re-run advice names ac1_summary.json as a prerequisite and says to point RESULTS at a scratch folder because the run overwrites the four ac2_bias_* files.
+- [x] AC2 — README ≤300 lines with an exact INDEX; prototypes/INDEX exact.
 
 ## Files to load
 
@@ -47,7 +47,7 @@ Gathered per speed-up (b); gates nothing, run before p4-12. Source: `p4-03-page-
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 2 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -62,3 +62,5 @@ Gathered per speed-up (b); gates nothing, run before p4-12. Source: `p4-03-page-
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-03-page-fit.m2-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 p4-03-page-fit.m3-gathered: README labels Treatment as inferred from sample lengths and the re-run advice names ac1_summary.json and a scratch RESULTS; 300 lines, INDEX exact, prototypes/INDEX count unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Treatment stated as inferred from sample lengths; re-run advice names ac1_summary.json and a scratch RESULTS folder. README 300 lines.
