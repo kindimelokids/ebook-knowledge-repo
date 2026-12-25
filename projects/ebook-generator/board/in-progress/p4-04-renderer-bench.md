@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/prototypes/renderer-bench]
+modules: [projects/ebook-generator/prototypes/renderer-bench, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: [p4-03-page-fit]
 repo: both
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
@@ -31,9 +31,9 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 
 ## Acceptance criteria
 
-- [ ] AC1 — The same 200-page illustrated sample (from `p4-03`'s Course workbook theme, Hindi and Urdu chapters included) is rendered by each renderer installed: wall time, peak memory and output size, three runs each.
-- [ ] AC2 — Each output is checked for the things the themes need: Devanagari and Nastaliq shaping, right-to-left pages, page numbers, running heads, image placement, print sizes with bleed.
-- [ ] AC3 — The README ranks them with the measured numbers and states each one's licence and cost from its own pages (URL and date).
+- [x] AC1 — The same 200-page illustrated sample (from `p4-03`'s Course workbook theme, Hindi and Urdu chapters included) is rendered by each renderer installed: wall time, peak memory and output size, three runs each.
+- [x] AC2 — Each output is checked for the things the themes need: Devanagari and Nastaliq shaping, right-to-left pages, page numbers, running heads, image placement, print sizes with bleed.
+- [x] AC3 — The README ranks them with the measured numbers and states each one's licence and cost from its own pages (URL and date).
 
 ## Files to load
 
@@ -52,7 +52,7 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25 (Prototype or investigation; Cost model, for the cost section; ADR, module map and schema n/a), 3 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,5 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: bench run (app `card/p4-04-renderer-bench` at `ab859de`; question `d985b85`, ports `7c9a518`, both before the timed run). Chrome 159, Typst 0.15.1 (release binary, sha256 checked), react-pdf 4.9.2 on one 201-page workbook with Hindi and Urdu: rank 1 Typst (0.96 s, 823 MB), 2 Chrome (9.79 s, 955 MB, 1,773 MB summed), 3 react-pdf (9.72 s, 672 MB; Nastaliq fails). WeasyPrint not tested (Homebrew refuses this Intel Mac; owner: no other source), Prince not tested (paid). README 201 lines, raw numbers beside it.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app ab859de pushed. Typst 0.15.1 ranks first (0.96 s laptop, all 7 AC2 features); Chrome second (2 workarounds); react-pdf third (Nastaliq fails). WeasyPrint and Prince not tested (Intel Mac, paid). Two Mediums reported for cards.

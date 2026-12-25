@@ -1,0 +1,483 @@
+{
+ "chrome": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 201
+   }
+  ],
+  "fonts": [
+   "Arial-BoldMT",
+   "AvenirNext-Bold",
+   "AvenirNext-Heavy",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=265623",
+   "DCTDecode 1394x661 len=266407",
+   "DCTDecode 1394x661 len=266866",
+   "DCTDecode 1394x661 len=267263"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 125
+  },
+  "image_streams_distinct": 125,
+  "pages": 201,
+  "viewer_direction": "none"
+ },
+ "pr-chrome-print": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     612.95996,
+     859.91998
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     612.95996,
+     859.91998
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     612.95996,
+     859.91998
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     612.95996,
+     859.91998
+    ],
+    "page": 30
+   }
+  ],
+  "fonts": [
+   "Arial-BoldMT",
+   "AvenirNext-Bold",
+   "AvenirNext-Heavy",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=267263",
+   "DCTDecode 1394x661 len=267426",
+   "DCTDecode 1394x661 len=269093",
+   "DCTDecode 1394x661 len=269322"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 16
+  },
+  "image_streams_distinct": 16,
+  "pages": 30,
+  "viewer_direction": "none"
+ },
+ "pr-chrome-print-native": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     594.95996,
+     841.91998
+    ],
+    "page": 30
+   }
+  ],
+  "fonts": [
+   "Arial-BoldMT",
+   "AvenirNext-Bold",
+   "AvenirNext-Heavy",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=267263",
+   "DCTDecode 1394x661 len=267426",
+   "DCTDecode 1394x661 len=269093",
+   "DCTDecode 1394x661 len=269322"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 16
+  },
+  "image_streams_distinct": 16,
+  "pages": 30,
+  "viewer_direction": "none"
+ },
+ "pr-react": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.280029,
+     859.890015
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.280029,
+     859.890015
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.280029,
+     859.890015
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.280029,
+     859.890015
+    ],
+    "page": 28
+   }
+  ],
+  "fonts": [
+   "AvenirNext-Bold",
+   "AvenirNext-Heavy",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "KohinoorDevanagari-Bold",
+   "KohinoorDevanagari-Regular",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=267263",
+   "DCTDecode 1394x661 len=267426",
+   "DCTDecode 1394x661 len=269093",
+   "DCTDecode 1394x661 len=269322"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 16
+  },
+  "image_streams_distinct": 16,
+  "pages": 28,
+  "viewer_direction": "none"
+ },
+ "pr-typst": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.2756,
+     859.8898
+    ],
+    "TrimBox": [
+     9,
+     9,
+     604.2756,
+     850.8898
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.2756,
+     859.8898
+    ],
+    "TrimBox": [
+     9,
+     9,
+     604.2756,
+     850.8898
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.2756,
+     859.8898
+    ],
+    "TrimBox": [
+     9,
+     9,
+     604.2756,
+     850.8898
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     613.2756,
+     859.8898
+    ],
+    "TrimBox": [
+     9,
+     9,
+     604.2756,
+     850.8898
+    ],
+    "page": 30
+   }
+  ],
+  "fonts": [
+   "AvenirNext-Bold",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "KohinoorDevanagari-Bold-Identity-H",
+   "KohinoorDevanagari-Regular-Identity-H",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=267263",
+   "DCTDecode 1394x661 len=267426",
+   "DCTDecode 1394x661 len=269093",
+   "DCTDecode 1394x661 len=269322"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 16
+  },
+  "image_streams_distinct": 16,
+  "pages": 30,
+  "viewer_direction": "L2R"
+ },
+ "react-pdf": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.280029,
+     841.890015
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.280029,
+     841.890015
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.280029,
+     841.890015
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.280029,
+     841.890015
+    ],
+    "page": 194
+   }
+  ],
+  "fonts": [
+   "AvenirNext-Bold",
+   "AvenirNext-Heavy",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "KohinoorDevanagari-Bold",
+   "KohinoorDevanagari-Regular",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=265623",
+   "DCTDecode 1394x661 len=266407",
+   "DCTDecode 1394x661 len=266866",
+   "DCTDecode 1394x661 len=267263"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 125
+  },
+  "image_streams_distinct": 125,
+  "pages": 194,
+  "viewer_direction": "none"
+ },
+ "typst": {
+  "boxes": [
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.2756,
+     841.8898
+    ],
+    "page": 1
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.2756,
+     841.8898
+    ],
+    "page": 2
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.2756,
+     841.8898
+    ],
+    "page": 3
+   },
+   {
+    "MediaBox": [
+     0,
+     0,
+     595.2756,
+     841.8898
+    ],
+    "page": 201
+   }
+  ],
+  "fonts": [
+   "AvenirNext-Bold",
+   "AvenirNext-Italic",
+   "AvenirNext-Regular",
+   "Charter-Bold",
+   "Charter-Roman",
+   "DevanagariSangamMN",
+   "DevanagariSangamMN-Bold",
+   "KohinoorDevanagari-Bold-Identity-H",
+   "KohinoorDevanagari-Regular-Identity-H",
+   "NotoNastaliqUrdu",
+   "NotoNastaliqUrdu-Bold"
+  ],
+  "image_examples": [
+   "DCTDecode 1394x661 len=265623",
+   "DCTDecode 1394x661 len=266407",
+   "DCTDecode 1394x661 len=266866",
+   "DCTDecode 1394x661 len=267263"
+  ],
+  "image_streams_by_filter": {
+   "DCTDecode": 125
+  },
+  "image_streams_distinct": 125,
+  "pages": 201,
+  "viewer_direction": "L2R"
+ }
+}

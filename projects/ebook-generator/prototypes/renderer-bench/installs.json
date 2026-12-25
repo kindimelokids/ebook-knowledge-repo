@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-25",
+ "approved": "owner, in chat, 2026-12-25: WeasyPrint and Typst by Homebrew, react-pdf by npm in the app worktree; then, after Homebrew failed, Typst as the official prebuilt binary and WeasyPrint not installed",
+ "weasyprint": {"tried": "brew install weasyprint (formula 70.0)", "result": "failed",
+   "error": "Homebrew: macOS on Intel x86_64 is Tier 3, no bottles; building from source stopped: 'Your Command Line Tools are too outdated' (installed CLT 14.3.1; Homebrew asks for Xcode 16.4's)",
+   "left_behind": "nothing: no Cellar folder changed after 14:00; pkgconf 2.5.1 intact"},
+ "typst_brew": {"tried": "brew install typst (formula 0.15.1)", "result": "failed", "error": "same as WeasyPrint"},
+ "typst": {"result": "installed", "release": "v0.15.1 (published 2026-07-17)",
+   "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-apple-darwin.tar.xz",
+   "release_page": "https://github.com/typst/typst/releases/tag/v0.15.1",
+   "sha256": "7f9fdd9584866245de9a79e0add8f9236fae6f40a8a45e2c4771ccc14db4e0fa",
+   "sha256_check": "equal to the asset digest GitHub publishes for it (releases API field digest, sha256:7f9fdd95...e0fa)",
+   "where": "extracted into the session scratch folder and run from there; not on PATH",
+   "version_output": "typst 0.15.1 (9dfd3a08)"},
+ "react_pdf": {"result": "installed", "command": "npm install @react-pdf/renderer (in prototypes/renderer-bench/reactpdf, with a scratch npm cache: ~/.npm holds root-owned files)",
+   "versions": {"@react-pdf/renderer": "4.9.2", "react": "19.3.1", "fontkit": "3.1.1", "@react-pdf/textkit": "7.1.0", "@react-pdf/layout": "5.2.2"},
+   "registry": "https://registry.npmjs.org/"},
+ "chrome": {"result": "already installed", "version": "Google Chrome 159.0.8154.113"},
+ "prince": {"result": "not tested", "why": "commercial; its non-commercial licence puts notices in every PDF that may not be removed"}
+}
