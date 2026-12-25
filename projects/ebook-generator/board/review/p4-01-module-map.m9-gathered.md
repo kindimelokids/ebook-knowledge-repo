@@ -4,7 +4,7 @@ title: "Module map: recheck wording, recurring failed finality, consolidated che
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m8-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:24:04+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m9-gathered — Module map: recheck wording, recurring failed finality, consolidated check, OQ-D3 option
@@ -419,3 +421,4 @@ print('ALL','FAIL' if bad else 'PASS',bad); sys.exit(1 if bad else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3 done (recheck closes only decided or created; one-time `failed` final, recurring `UNVERIFIED`; OQ-D3 offers three options; check_map_all.py inline, m9 part 15 to 0); AC4 waits on the owner.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner. recheck closes only decided or created; failed-final scoped to one-time, recurring UNVERIFIED (author, 14 days); OQ-D3 three options; check_map_all.py inline (card 420 lines, over the 300 target only for the check, as AC2 asks).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
