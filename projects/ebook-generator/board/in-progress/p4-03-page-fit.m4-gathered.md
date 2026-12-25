@@ -31,7 +31,7 @@ Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` r
 
 ## Acceptance criteria
 
-- [ ] AC1 — README item 2 (around line 93) says again that the case-overhead figures are measured, and only the Treatment attribution is inferred; README ≤300 lines with an exact INDEX.
+- [x] AC1 — README item 2 (around line 93) says again that the case-overhead figures are measured, and only the Treatment attribution is inferred; README ≤300 lines with an exact INDEX.
 
 ## Files to load
 
@@ -46,7 +46,7 @@ Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` r
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 1 item fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -61,3 +61,5 @@ Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` r
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-03-page-fit.m3-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 p4-03-page-fit.m4-gathered: restored "measured:" on README item 2 (line 93); only the Treatment attribution reads as inferred; 300 lines, INDEX unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 'measured:' restored on README item 2; 300 lines.

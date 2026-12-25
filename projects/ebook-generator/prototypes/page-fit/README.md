@@ -90,7 +90,7 @@ Per book at −15%, 0 and +15% (renders; chapter rewrites, for seeds 1, 2, 3):
 2. **Writer output**, words written ÷ words in the book, **per type and size**: the highest 3-seed mean over biases
    −15% to +15% is, at 24 / 60 / 120 pages, workbook English **2.11 / 1.41 / 1.44**, Hindi **1.13 / 1.26 / 1.65**, how-to
    **2.32 / 1.70 / 2.14** (`ac2_bias_books.csv`); the table above pools the three types per size. Small books run high
-   because a rewrite is a whole chapter of 2 to 4. Case books add part rewrites only: words in rewrites ÷ words first
+   because a rewrite is a whole chapter of 2 to 4. Case books add part rewrites only, measured: words in rewrites ÷ words first
    written, at +15%, **5.4%, 5.6%, 5.8%** mean (9.4% max) at 24 / 60 / 120 pages; mean 1.1% or less at 0. Parts over their
    box average 43 words at first write; the parts CSV has no part-name column, so Treatment is inferred from sample
    lengths (only its samples, max 45, mean 38.7, reach about 43 words at +15%).
