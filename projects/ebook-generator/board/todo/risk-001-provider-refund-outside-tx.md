@@ -56,6 +56,7 @@ dismissed, and it keeps its original severity.
 - [ ] AC1 — The finding is reproduced, and either fixed or shown not to be real.
 - [ ] AC2 — If fixed, the class is addressed, not only this instance.
 - [ ] AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
+- [ ] AC4 — From `p4-01-module-map.m7-gathered`: billing's refund queue owns the retry schedule and stop for a refused refund (the map now leaves it refund-owed with the owner alerted at once), set against ADR 0001 Decision 4's 'issued again once payments come in'.
 
 This card is claimable by anyone, at any time. It gates nothing.
 
