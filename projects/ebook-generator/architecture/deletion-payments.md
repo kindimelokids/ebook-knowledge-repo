@@ -151,22 +151,28 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 At the window's end `billing` reads the payment once more; a decided state closes it as any read does. For a
 **one-time payment** a `failed` read is then final: Razorpay polls the bank only "for 3 days, from the payment
 creation day" (late-authorization.md, read again 2026-12-25; the page covers individual payments and names no
-recurring debit). For a **renewal or retry debit** that finality is `UNVERIFIED`: when a failed card debit is known is
-ADR 0001's open RQ7 (f), and F2 takes it as no later than the success path. It is treated as final at 14 days all the
-same (author's choice; revisit when RQ7 (f) is answered by the first live renewals), and a later event still counts,
-since a capture is always taken over `failed`. Beat: reading recurring debits with no end, a read that may never
-close, against a risk no source shows. One the provider still shows `created` or `authorized` is listed on the
-admin's payments screen with its provider id, and the owner alerted.
+recurring debit). A **payment that registers a mandate**, a plan's first payment (f09 AC10) or a paused plan's own
+payment (AC25), is made by the user at checkout and counts here as one-time, but the page (read again 2026-12-25)
+neither names nor excludes a mandate's registration, so its 3 days are `UNVERIFIED` (author's choice; beat: counting
+it with recurring debits, as unsourced and further from how it is paid). For a **renewal or retry debit** that
+finality is `UNVERIFIED`: when a failed card debit is known is ADR 0001's open RQ7 (f), and F2 takes it as no later
+than the success path. It is treated as final at 14 days all the same (author's choice; revisit when RQ7 (f) is
+answered by the first live renewals), and a later event still counts, since a capture is always taken over `failed`.
+Beat: reading recurring debits with no end, a read that may never close, against a risk no source shows. One the
+provider still shows `created` or `authorized` is listed on the admin's payments screen with its provider id, and
+the owner alerted.
 The owner's action there, **`billing.recheck(paymentId)`**, reads it at the provider (the two calls above) outside
 any `db.tx`, then applies the result in one, only forward (a kept payment record belongs to no user, so it is not
 refused once `isErasing`). It **closes only a payment that is decided or still `created`; an `authorized` one stays
 listed**:
 - **decided** (`failed`, `captured` or later, `auto-refunded`): recorded as any read is; a capture for an erased user
   is refunded by the normal path; the payment leaves the list.
-- **still `created`**: the provider shows it never authorized or captured (`captured` false, `amount_refunded` 0),
-  11 days past Razorpay's polling; it is recorded `failed`, closed by the owner, with the date read, and leaves the
-  list (author's choice). A later event still counts: a capture is always taken over `failed`. Beat: leaving it
-  listed for ever, an alert with nothing to act on.
+- **still `created`**: the provider shows it never authorized or captured (`captured` false, `amount_refunded` 0).
+  For a one-time payment that is 11 days past Razorpay's polling (for a mandate's registration `UNVERIFIED`, above);
+  for a renewal or retry debit no source bounds it (`UNVERIFIED`, RQ7 (f)) and it is closed the same way. It is
+  recorded `failed`, closed by the owner, with the date read, and leaves the list (author's choice). A later event
+  still counts: a capture is always taken over `failed`. Beat: leaving it listed for ever, an alert with nothing to
+  act on.
 - **still `authorized`**: money is held at the provider, which auto-refunds an authorized payment not captured in
   time (quoted above), so it is not closed by hand: it stays listed, read daily with no end, until a read shows it
   decided. Beat: closing it `failed` by hand, a state that would hide money the user has not got back.
