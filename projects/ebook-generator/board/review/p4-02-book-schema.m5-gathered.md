@@ -62,7 +62,14 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 24a96df
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | book-schema.md:44-45 | the two terms point one way only: :47 says "not the worksheet's own items above", but :44 does not say worksheet items are not the extras' item counts |
+  Findings 1-3 closed (C20 the author's reading with the wider trigger; D-Q4 reads "Read wider by the author: C19"); no owner answer invented; moved section identical bar one trailing blank line; the one link resolves; both INDEXes match; architecture/INDEX.md counts exact (274, 273, 133, 228, 1404, 83); JSON parses and the validation command reproduces its output.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -73,3 +80,4 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: the split added book-schema-notes.md and touched architecture/INDEX.md (rows 4 and 6), which p4-01.m7 also holds; modules widened after the fact, and the INDEX merge is checked by hand when m7 ships.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. extras' item counts vs worksheet items named; C20 the author's reading with a wider trigger; D-Q4 'Read wider by the author: C19'; Validation run moved unchanged to book-schema-notes.md (83); book-schema.md 228.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p4-02-book-schema.m6-gathered`.
