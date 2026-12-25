@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/architecture/book-schema.md]
+modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema-notes.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-02-book-schema.m4-gathered]
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
@@ -31,8 +31,8 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-3 of `p4-02-book-schema.m4-gathered`'s round 1 are closed: 'extras' item counts' vs worksheet items named distinctly; C20 labelled the author's reading with a trigger that also fires if Rewrite with AI may change the part count; the D-Q4 line says 'Read wider by the author: C19'.
-- [ ] AC2 — ≤300 lines; INDEX exact.
+- [x] AC1 — Findings 1-3 of `p4-02-book-schema.m4-gathered`'s round 1 are closed: 'extras' item counts' vs worksheet items named distinctly; C20 labelled the author's reading with a trigger that also fires if Rewrite with AI may change the part count; the D-Q4 line says 'Read wider by the author: C19'.
+- [x] AC2 — ≤300 lines; INDEX exact.
 
 ## Files to load
 
@@ -52,7 +52,7 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,6 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m4-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 architect: AC1 findings 1-3 closed in book-schema.md; AC2 Validation run moved unchanged to book-schema-notes.md (83 lines), book-schema.md 228 lines, architecture/INDEX.md counts exact; book-schema.json unchanged.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: the split added book-schema-notes.md and touched architecture/INDEX.md (rows 4 and 6), which p4-01.m7 also holds; modules widened after the fact, and the INDEX merge is checked by hand when m7 ships.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. extras' item counts vs worksheet items named; C20 the author's reading with a wider trigger; D-Q4 'Read wider by the author: C19'; Validation run moved unchanged to book-schema-notes.md (83); book-schema.md 228.
