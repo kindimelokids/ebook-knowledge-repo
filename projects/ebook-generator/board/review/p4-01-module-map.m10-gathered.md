@@ -160,3 +160,16 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 fixes: the two narrowed conditions restored in check_m10 (both mutations now fail), joined-input row added; Fixes before round 2 table.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| puts-after-commit-check | `p4-01-module-map.m10-gathered.f1-puts-after-commit-check` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
