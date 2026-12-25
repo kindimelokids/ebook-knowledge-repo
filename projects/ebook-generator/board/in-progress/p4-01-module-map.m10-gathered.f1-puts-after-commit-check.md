@@ -3,7 +3,7 @@ id: p4-01-module-map.m10-gathered.f1-puts-after-commit-check
 title: Fix surviving finding — puts-after-commit-check
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-01-module-map.m10-gathered
 depth: 1
 source: review of p4-01-module-map.m10-gathered round 2, 2026-12-25
 created: 2026-12-25
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-25T13:45:03+0530
+branch: 
 ---
 
 # p4-01-module-map.m10-gathered.f1-puts-after-commit-check — fix surviving finding: puts-after-commit-check
@@ -84,3 +84,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-01-module-map.m10-gathered round 2 (depth 1).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
