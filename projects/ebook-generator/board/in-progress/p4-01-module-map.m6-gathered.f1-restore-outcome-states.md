@@ -3,7 +3,7 @@ id: p4-01-module-map.m6-gathered.f1-restore-outcome-states
 title: Fix surviving finding — restore-outcome-states
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: []
 repo: knowledge-repo
@@ -165,3 +165,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. every payment state gets a restore outcome (later of recorded and restored); only captured becomes refund-owed; refund only on provider-captured, recorded with the refund id; refusal retried 6-hourly for 7 days (author), owner alerted; check_f1 30 failures before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress; Mediums 2-4 to `p4-01-module-map.m7-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
