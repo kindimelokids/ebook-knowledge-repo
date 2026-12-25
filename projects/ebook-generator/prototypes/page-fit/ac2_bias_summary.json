@@ -7,8 +7,8 @@
   "chrome": "Google Chrome 159.0.8154.113",
   "python": "3.10.6"
  },
- "started": "2026-12-25 01:56:54 +0530",
- "finished": "2026-12-25 02:14:33 +0530",
+ "started": "2026-12-25 12:57:28 +0530",
+ "finished": "2026-12-25 13:14:26 +0530",
  "biases": [
   -0.25,
   -0.15,
@@ -28,6 +28,8 @@
  ],
  "shrink": 0.85,
  "max_part_rewrites": 3,
- "case_dump_dom_s": 7.76,
- "story_chrome_s": 44.28
+ "word_draws": 5,
+ "pool_words": 20000,
+ "case_dump_dom_s": 16.62,
+ "story_chrome_s": 41.47
 }

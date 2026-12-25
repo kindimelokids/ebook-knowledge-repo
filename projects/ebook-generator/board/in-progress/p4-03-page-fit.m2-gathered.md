@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-03-page-fit.m1-round-1-findings` round 1 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-5 of `p4-03-page-fit.m1-round-1-findings`'s round 1 are closed: each case job draws its words from its own seeded stream so any subset of biases reproduces the committed counts (shown by re-running two biases alone), and the README states the spread the word draw causes; the words-written ratio is given per size (and type) for p4-11; the rewrite maximum in Answers matches the CSV (18); case 'parts' vs 'rewrites' are labelled correctly; the case overhead estimate uses the overflowing parts' lengths or says it is a lower bound.
-- [ ] AC2 — README ≤300 lines with an exact INDEX; prototypes/INDEX.md row exact; the machine stated; the app branch pushed (never forced).
+- [x] AC1 — Findings 1-5 of `p4-03-page-fit.m1-round-1-findings`'s round 1 are closed: each case job draws its words from its own seeded stream so any subset of biases reproduces the committed counts (shown by re-running two biases alone), and the README states the spread the word draw causes; the words-written ratio is given per size (and type) for p4-11; the rewrite maximum in Answers matches the CSV (18); case 'parts' vs 'rewrites' are labelled correctly; the case overhead estimate uses the overflowing parts' lengths or says it is a lower bound.
+- [x] AC2 — README ≤300 lines with an exact INDEX; prototypes/INDEX.md row exact; the machine stated; the app branch pushed (never forced).
 
 ## Files to load
 
@@ -52,7 +52,7 @@ Gathered per speed-up (b). Source: `p4-03-page-fit.m1-round-1-findings` round 1 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (Prototype or investigation card) on 2026-12-25, 4 items fixed (README's "two CSVs" now three, re-run branch now m2, stop-rule section says the word draws came after review, case table names parts per book as well as rewrites).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,5 @@ Gathered per speed-up (b). Source: `p4-03-page-fit.m1-round-1-findings` round 1 
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-03-page-fit.m1-round-1-findings`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): case jobs seeded per job (two-bias run identical to the 9-bias run); 5 word draws give the spread (up to 12 rewrites at 120 pages within ±15%); words-written per type and size; Answers max 18; rewrites labelled; case overhead measured (5.4-5.8% at +15%); README 300 lines; code ebook-app `card/p4-03-page-fit.m2-gathered` 905c607, pushed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app 905c607 pushed; per-job word seeds, subset runs identical; word-draw spread stated; words-written per size and type; Answers maxima fixed; labels fixed; case overhead measured (5.4-5.8% mean at +15%, 9.4% max).

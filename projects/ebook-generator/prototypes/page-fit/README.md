@@ -1,10 +1,9 @@
 # Prototype: page fit — words per page, and renders to hit the ordered page count
 
-> Cards `p4-03-page-fit` (research rows 4, 5 and 6, P4-g) and `p4-03-page-fit.m1-round-1-findings` (the biased writer,
-> the round-1 Lows). **Every number below was measured on this machine**: Intel Core i7-8850H 2.6 GHz, 12 threads,
-> 16 GB, macOS 15.7.9, Google Chrome 159.0.8154.113 headless, Python 3.10.6 (`machine.json`), on 2026-12-24, and the
-> biased writer on 2026-12-25 (same machine and versions, recorded again in `ac2_bias_summary.json`). Nothing is
-> projected to Vercel (`p4-07`) or to another renderer (`p4-04`).
+> Cards `p4-03-page-fit` (rows 4, 5, 6, P4-g), `.m1-round-1-findings` (biased writer, round-1 Lows), `.m2-gathered`.
+> **Every number below was measured on this machine**: Intel Core i7-8850H 2.6 GHz, 12 threads, 16 GB, macOS 15.7.9,
+> Google Chrome 159.0.8154.113 headless, Python 3.10.6 (`machine.json`), on 2026-12-24, and the biased writer on
+> 2026-12-25 (same machine and versions, in `ac2_bias_summary.json`). Nothing is projected to Vercel or another renderer.
 > This informs ADRs; it decides nothing. The code is thrown away after Phase 4.
 
 ## INDEX
@@ -24,7 +23,7 @@
 | Question | Answer, measured here | Detail |
 |---|---|---|
 | 1. Words per page (row 5) | Plain body text at the theme's own size: **492** (A4 workbook, 11 pt, its 118 mm main column), **590** (the same theme in Hindi), **443** (6×9 in how-to, 10.5 pt). As the themes lay a chapter out (headings, image places, callouts): **269**, **296** and **126**. A case page holds about **151–163** words in the sample's shape; a picture-book page **24** words in its 3 lines, an Urdu one **21** in its 2 | [AC1](#ac1-words-per-page-and-pages-per-extra) |
-| 2. Renders to hit N to N+2 (row 4) | **Yes**, for all 45 books of round 1 (6 kinds × 24, 60, 120 pages; writer noise on 3 seeds for the 3 text-length kinds): **23 in 1 render, 20 in 2, 2 in 3, no miss** of the 6 allowed. That writer's errors cancel across chapters (books −3% to +4% of plan at 60 and 120 pages). With a writer **biased one way on every chapter**, −25% to +25%, 243 more books: **no miss; at most 5 renders at ±15%, 6 at +25%**, and up to 15 chapter rewrites in a 20-chapter book. A render took **1.40–2.28 s** on 2026-12-24, of which **1.39–1.45 s** is Chrome starting on an empty page | [Bias](#a-writer-biased-one-way), [AC2](#ac2-the-fit-loop) |
+| 2. Renders to hit N to N+2 (row 4) | **Yes**, for all 45 books of round 1 (6 kinds × 24, 60, 120 pages; writer noise on 3 seeds for the 3 text-length kinds): **23 in 1 render, 20 in 2, 2 in 3, no miss** of the 6 allowed. That writer's errors cancel across chapters (books −3% to +4% of plan at 60 and 120 pages). With a writer **biased one way on every chapter**, −25% to +25%, 243 more books: **no miss; at most 5 renders at ±15%, 6 at +25%**, and up to 15 chapter rewrites in a 20-chapter book at ±15%, 18 at ±25%. A render took **1.40–2.28 s** on 2026-12-24, of which **1.39–1.45 s** is Chrome starting on an empty page | [Bias](#a-writer-biased-one-way), [AC2](#ac2-the-fit-loop) |
 | 3. A case longer than one page (row 6) | In the Phase 3 case page the **page count never changes** (1 page per case up to 908 words), so counting pages cannot find it: on screen the part is cut at its row, and in Chrome's PDF the overflow is drawn over the next part. The sample's longest case is **5%** from overflowing. On a D3 page whose rows grow, each long case **adds one page** (three push a 24-page book to 27); where the parts share the page, four long cases add three (24 to 27) | [AC3](#ac3-long-case-pages) |
 | 4. Where measured (AC4) | This machine only; see the header | — |
 
@@ -39,23 +38,22 @@ the same for every book. A real model may miss the same way on every chapter. Ho
 and which part of it is real is `UNVERIFIED` until `p4-08` reports.
 
 **Writer** (`fit_bias.py`). Every chapter written or rewritten gets round(target × (1 + b + u)) words, u uniform ±15%
-(round 1's noise), b one of −25, −15, −10, −5, 0, +5, +10, +15, +25%, from a generator seeded per book
-(crc32 of `book|N|bias|seed`, seeds 1-3). At b = ±15% every chapter misses the same way. The loop is round 1's,
-unchanged: aim at N+1, at most 6 renders, adjust by the AC1 words per page; it does not learn the bias. 243 words books
-(3 kinds × 3 sizes × 9 biases × 3 seeds), 477 renders; `ac2_bias_books.csv`, `ac2_bias_renders.csv`.
-A **rewrite** is one chapter written again, whole; the same chapter can be rewritten twice.
+(round 1's noise), b one of −25, −15, −10, −5, 0, +5, +10, +15, +25%, seeded per book (crc32 of `book|N|bias|seed`,
+seeds 1-3; any subset of biases gives the same counts). At ±15% every chapter misses one way. The loop is round 1's:
+aim at N+1, at most 6 renders, adjust by the AC1 words per page; it does not learn the bias. 243 words books, 477
+renders (`ac2_bias_books.csv`, `ac2_bias_renders.csv`). A **rewrite** is one chapter written again, whole (twice is possible).
 
-| Bias | Renders, mean (max) | Books in 1 / 2 / 3+ renders | Chapter rewrites per book, mean (max) | Words written ÷ words in the final book, mean (max) | Misses |
+| Bias | Renders, mean (max) | Books in 1 / 2 / 3+ renders | Chapter rewrites per book, mean (max) | Words written ÷ words in the final book, mean at 24 / 60 / 120 pages | Misses |
 |---|---|---|---|---|---|
-| −25% | 2.44 (4) | 2 / 13 / 12 | 5.9 (18) | 1.43 (1.80) | 0 |
-| −15% | 1.96 (4) | 5 / 19 / 3 | 4.2 (10) | 1.34 (3.16) | 0 |
-| −10% | 1.74 (3) | 9 / 16 / 2 | 3.6 (10) | 1.23 (1.62) | 0 |
-| −5% | 1.59 (3) | 12 / 14 / 1 | 2.9 (13) | 1.19 (1.63) | 0 |
-| 0 | 1.70 (4) | 11 / 14 / 2 | 2.9 (13) | 1.21 (2.23) | 0 |
-| +5% | 1.67 (3) | 13 / 10 / 4 | 2.3 (9) | 1.17 (1.56) | 0 |
-| +10% | 1.67 (3) | 11 / 14 / 2 | 2.6 (15) | 1.25 (2.26) | 0 |
-| +15% | 1.85 (5) | 12 / 11 / 4 | 3.6 (15) | 1.44 (2.40) | 0 |
-| +25% | 2.59 (6) | 6 / 8 / 13 | 7.3 (18) | 2.06 (5.59) | 0 |
+| −25% | 2.44 (4) | 2 / 13 / 12 | 5.9 (18) | 1.47 / 1.37 / 1.44 | 0 |
+| −15% | 1.96 (4) | 5 / 19 / 3 | 4.2 (10) | 1.41 / 1.32 / 1.31 | 0 |
+| −10% | 1.74 (3) | 9 / 16 / 2 | 3.6 (10) | 1.10 / 1.28 / 1.30 | 0 |
+| −5% | 1.59 (3) | 12 / 14 / 1 | 2.9 (13) | 1.13 / 1.19 / 1.24 | 0 |
+| 0 | 1.70 (4) | 11 / 14 / 2 | 2.9 (13) | 1.00 / 1.36 / 1.26 | 0 |
+| +5% | 1.67 (3) | 13 / 10 / 4 | 2.3 (9) | 1.00 / 1.24 / 1.27 | 0 |
+| +10% | 1.67 (3) | 11 / 14 / 2 | 2.6 (15) | 1.14 / 1.27 / 1.33 | 0 |
+| +15% | 1.85 (5) | 12 / 11 / 4 | 3.6 (15) | 1.44 / 1.29 / 1.60 | 0 |
+| +25% | 2.59 (6) | 6 / 8 / 13 | 7.3 (18) | 2.36 / 1.98 / 1.84 | 0 |
 
 Per book at −15%, 0 and +15% (renders; chapter rewrites, for seeds 1, 2, 3):
 
@@ -72,29 +70,33 @@ Per book at −15%, 0 and +15% (renders; chapter rewrites, for seeds 1, 2, 3):
 - **Case and picture books:** in this prototype their page count does not depend on the words (case and story pages
   are fixed boxes), so the loop ran once (`writer = any`): 1 render (case), 1-2 (picture), nothing added. The bias
   shows instead as text over its box (AC3 rule 2), rewritten 15% shorter, at most 3 times; targets are the sample's
-  own lengths (`ac2_bias_parts.csv`). Case parts rewritten per book, seeds 1-3 (80 cases, 560 parts, at 120 pages):
+  own lengths (`ac2_bias_parts.csv`). Each case book takes its words from its own place in a fixed pool, with 5 such
+  word draws over the same length errors. **Case-part rewrites per book** (a part can be rewritten twice), seeds 1-3
+  at word draw 0, then the range over all 15 runs (3 seeds × 5 draws):
 
 | Case book | −25% | −15% | 0 | +10% | +15% | +25% |
 |---|---|---|---|---|---|---|
-| 24 pages, 12 cases | 0,0,0 | 0,0,0 | 0,0,1 | 2,3,0 | 2,3,2 | 6,5,8 |
-| 60 pages, 36 cases | 0,0,0 | 0,0,0 | 1,1,2 | 4,8,3 | 11,9,9 | 21,19,26 |
-| 120 pages, 80 cases | 0,0,0 | 0,0,1 | 2,2,3 | 13,14,8 | 22,23,27 | 48,38,39 |
+| 24 pages, 12 cases, 84 parts | 0,0,0 (0) | 0,0,0 (0) | 1,1,0 (0-2) | 2,4,1 (0-4) | 0,3,3 (0-5) | 5,4,9 (4-9) |
+| 60 pages, 36 cases, 252 parts | 0,0,0 (0) | 0,0,0 (0) | 0,2,2 (0-3) | 7,8,4 (3-9) | 9,9,8 (7-12) | 25,23,15 (15-28) |
+| 120 pages, 80 cases, 560 parts | 0,0,0 (0) | 0,0,0 (0-2) | 2,4,0 (0-6) | 9,13,11 (7-20) | 22,26,24 (14-27) | 39,49,49 (29-55) |
 
-  Every part fit after its rewrites. Story pages: **0 rewrites** at every bias, English and Urdu: the sample's texts
-  (6-14 words) stay inside 24 (Urdu 21) words even at +40%.
+  The word draw alone, at one seed, moves a book by up to 4, 6 and 12 rewrites (24, 60, 120 pages, within ±15%) and
+  20 at +25% (120 pages: 29 to 49). Every part fit after its rewrites. Story pages: **0 rewrites** at every bias,
+  English and Urdu: the sample's texts (6-14 words) stay inside 24 (Urdu 21) words even at +40%.
 
-**What `p4-11` should use**, until `p4-08` measures a real bias (all from the two CSVs above, this machine):
+**What `p4-11` should use**, until `p4-08` measures a real bias (all from the CSVs above, this machine):
 1. **Renders per book**, worst over −15% to +15%: workbook 3 / 4 / 5 at 24 / 60 / 120 pages (English and Hindi
    together), how-to 2 / 4 / 4, case book 1, picture book 1 / 2 / 2. Expected: 2 per words book (pooled means 1.59-1.96).
-2. **Writer output**, as words written ÷ words in the book: plan on **1.44** (the highest pooled mean in ±15%, at +15%);
-   the worst single books are the small ones (3.16, English workbook, 24 pages, −15%: 6 rewrites of 3 chapters).
-   Case books add part rewrites only: at most 27 parts per 120-page book at +15%, about 540 words, 5% of its
-   about 11,100 (arithmetic from the sample's mean part, 19.9 words, and case, 139; `ac3_part_capacity.csv`,
-   `ac3_summary.json`).
-3. **Render time**: 1.28-3.88 s, mean 1.86 s, over the 477 renders of 2026-12-25 (means 1.51, 1.74, 2.20 s at 24, 60,
-   120 pages); round 1's were 1.40-2.28 s. Times vary from run to run.
+2. **Writer output**, words written ÷ words in the book, **per type and size**: the highest mean of 3 seeds at any bias
+   from −15% to +15% is, at 24 / 60 / 120 pages, workbook English **2.11 / 1.41 / 1.44**, Hindi **1.13 / 1.26 / 1.65**,
+   how-to **2.32 / 1.70 / 2.14** (`ac2_bias_books.csv`); the table above pools the three types per size. Small books
+   run high because a rewrite is a whole chapter of 2 to 4. Case books add part rewrites only, measured: words in
+   rewrites ÷ words first written, at +15%, **5.4%, 5.6%, 5.8%** mean (9.4% max) at 24 / 60 / 120 pages; mean 1.1% or less
+   at 0. The parts over their box average 43 words at first write: the long ones, such as Treatment.
+3. **Render time**: 1.32-2.60 s, mean 1.79 s, over the 477 renders of the 2026-12-25 m2 run (means 1.45, 1.69, 2.11 s at
+   24, 60, 120 pages); round 1's were 1.40-2.28 s. Times vary from run to run.
 4. When `p4-08` measures a bias b, use the tested bias of the same sign and at least as large (for −12%, −15%);
-   beyond ±25%, run `fit_bias.py WORK RESULTS <b>` (the 9-bias run took 17.7 minutes, about 2 a bias;
+   beyond ±25%, run `fit_bias.py WORK RESULTS <b>`: its counts are comparable with these (the 9-bias run took 17 minutes,
    `ac2_bias_summary.json`).
 
 ## AC3: long case pages
@@ -152,8 +154,8 @@ longest one (page 7) up in steps of 5%, Treatment overflows first, at **1.05× (
 aiming at N+1. The first plan comes from the AC1 numbers; each adjustment changes the body by the measured words per
 page for every page missing or extra, one chapter at a time from the last (cases and picture pages: whole pages).
 "Exact" writes exactly what is asked; "noisy" misses each chapter's target by a seeded uniform ±15%, again on every
-rewrite; its seed is the same for every book. `ac2_books.csv` (per book), `ac2_renders.csv` (per render). A writer
-biased one way: [its own section](#a-writer-biased-one-way).
+rewrite; its seed is the same for every book (a biased writer: [its section](#a-writer-biased-one-way)).
+`ac2_books.csv` (per book), `ac2_renders.csv` (per render).
 
 | Book | N | Renders needed (exact; noisy seeds 1–3) | First render, pages | Final pages | Chrome time per book, max |
 |---|---|---|---|---|---|
@@ -240,17 +242,15 @@ well above MakePDFBook's 154 (C1.5), and 55% of the plain text in its column.
   texts and back cover against the English ones, 138 to 134 (+3.0%) (`lang_word_counts.csv`). So the substituted
   parts are probably 3-5% short: the Hindi answer key (0.16 pages a chapter) by about 0.01 page a chapter, the Urdu
   extras and key (2.94 and 0.58 pages a book) by about 0.1 page a book; an estimate from these two ratios, not rendered.
-- The card's Files to load names `design/book-themes/INDEX.md`, which does not exist; `design/INDEX.md` and each
-  theme's own `INDEX.md` and style spec were read instead.
+- Round 1's card named `design/book-themes/INDEX.md`, which does not exist; each theme's INDEX and spec were read.
 
 ## Not tested, and this prototype's own choices
 
-**Not tested:** a real AI writer (the ±15% noise and the −25% to +25% bias are this prototype's assumptions,
-`UNVERIFIED` until `p4-08`); a loop that learns the writer's bias; biases beyond ±25%; real pictures (frames are empty at their real size); contents page numbers (rows
-only; filling them needs a second pass, not measured); running heads in flowing pages (they sit in the margin band);
-alternating mirrored margins (same text width); production fonts (all are macOS system fonts; Phase 4 picks); Hindi
-and Urdu read by a native reader; the print interior and EPUB; books over 120 pages; any renderer but Chrome; any
-machine but this one.
+**Not tested:** a real AI writer (the ±15% noise and −25% to +25% bias are this prototype's, `UNVERIFIED` until
+`p4-08`); a loop that learns the bias; biases beyond ±25%; real pictures (frames are empty at their real size);
+contents page numbers (rows only; a second pass, not measured); running heads in flowing pages (in the margin band);
+alternating mirrored margins; production fonts (macOS system fonts here); Hindi and Urdu read by a native reader; the
+print interior and EPUB; books over 120 pages; any renderer but Chrome; any machine but this one.
 
 **Choices made here, not by the spec:** aim at N+1; stop at 6 renders; chapters per book max(3, round(N/6)) for the
 workbook and max(3, round(N/8)) for how-to and case book; picture-book parts round(story pages/4); extras flow one
@@ -260,9 +260,8 @@ case part or story page, at most 3 of them, and the sample's own lengths as thei
 
 ## Re-run it
 
-The code is in `../ebook-app`, branch `card/p4-03-page-fit.m1-round-1-findings` (round 1's code, plus `fit_bias.py` and
-`measure_lang_words.py`), folder `prototypes/page-fit` (Python standard library and the installed Chrome; nothing to
-install). From a checkout of that branch:
+The code is in `../ebook-app`, branch `card/p4-03-page-fit.m2-gathered`, folder `prototypes/page-fit` (Python standard
+library and the installed Chrome; nothing to install). From a checkout of that branch:
 
 ```sh
 d="$(mktemp -d)" && cp -R prototypes/page-fit "$d" && cd "$d/page-fit"
@@ -271,9 +270,10 @@ KR=/path/to/knowledge-repo ./run_all.sh "$d/work" "$d/results"   # KR holds proj
 
 `run_all.sh` runs `baseline.py`, `measure_ac1.py`, `measure_ac3.py`, `fit.py`, `measure_lang_words.py` and
 `fit_bias.py`: 612 Chrome runs (116 of round 1; 477 renders, 1 layout dump and 18 story renders of the bias run). Word
-and page counts repeat exactly: on 2026-12-25 two full runs, each from a copy in a temporary folder with `KR` set as
-above, gave the same counts as each other in the three bias CSVs and as round 1's nine CSVs (seeds are fixed). The
-round-1 CSVs here are still round 1's own (their times are of 2026-12-24). Times differ from run to run.
+and page counts repeat exactly (seeds are fixed): on 2026-12-25 two full runs from temporary copies gave round 1's
+counts in its nine CSVs and the same bias counts as each other. After m2 gave each case book its own word stream, the
+9-bias run kept every count but the case parts', and `fit_bias.py … -0.15 0.15` alone gave the same rows as the 9-bias
+run. The round-1 CSVs are round 1's own (times of 2026-12-24). Times differ from run to run.
 
 ## Question and stop rule
 
@@ -282,8 +282,8 @@ language, and how many pages each extra takes; whether a write-render-count-adju
 of each type on N to N+2 pages, and in how many renders; what happens when a case's text is longer than its page.
 The stop rule is this prototype's, written in this file and in `fit.py` before any fit-loop result: at most 6 renders
 per book, aiming at N+1; a book outside N to N+2 after the sixth is a miss. Time box: one session. The stop rule is
-not in a commit earlier than the results. The biased writer's question is card m1's AC1, filed 2026-12-24 before any
-bias run; its bias list and part-rewrite rule were written in `fit_bias.py` before its first run, not committed earlier.
+not in a commit earlier than the results. The biased writer's question is m1's AC1, filed 2026-12-24 before any bias
+run; its bias list and part-rewrite rule were in `fit_bias.py` before its first run; m2 added the word draws after review.
 
 ## Files beside this one
 
@@ -295,6 +295,6 @@ bias run; its bias list and part-rewrite rule were written in `fit_bias.py` befo
 | `ac1_story_lines.csv` | 210 | lines per picture-book text, English and Urdu |
 | `ac1_calibration.csv` | 4 | sample pages against re-flowed pages |
 | `ac2_books.csv`, `ac2_renders.csv` | 45, 69 | the fit loop, per book and per render |
-| `ac2_bias_books.csv`, `ac2_bias_renders.csv`, `ac2_bias_parts.csv`, `ac2_bias_summary.json` | 252, 477, 243 | the biased writer: per book, per render, case parts and story pages; run date and machine |
+| `ac2_bias_books.csv`, `ac2_bias_renders.csv`, `ac2_bias_parts.csv`, `ac2_bias_summary.json` | 252, 477, 567 | the biased writer: per book, per render, case parts (5 word draws) and story pages; date, machine |
 | `lang_word_counts.csv` | 17 | Hindi and Urdu words against the same English text |
 | `ac3_part_capacity.csv`, `ac3_case_growth.csv`, `ac3_book_effect.csv`, `ac3_summary.json` | 21, 27, 10 | AC3 |
