@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 of `p4-05-payment-provider.m3-gathered`'s round 1 is closed: F6 states the email bound as 'within 14 h of SES accepting the message' (or UNVERIFIED), names the lags before acceptance (0008 Decision 6 retries, the call after a result) and either adds a stated margin to the slack (author's choice, F6 recomputed) or counts the late path for them; E35 cites the API page's 50400 s cap too.
-- [ ] AC2 — The card's F6 check still passes and still fails when (a)'s on-time worst case is deleted; ≤300 lines; INDEX exact; no TBD.
+- [x] AC1 — Finding 1 of `p4-05-payment-provider.m3-gathered`'s round 1 is closed: F6 states the email bound as 'within 14 h of SES accepting the message' (or UNVERIFIED), names the lags before acceptance (0008 Decision 6 retries, the call after a result) and either adds a stated margin to the slack (author's choice, F6 recomputed) or counts the late path for them; E35 cites the API page's 50400 s cap too.
+- [x] AC2 — The card's F6 check still passes and still fails when (a)'s on-time worst case is deleted; ≤300 lines; INDEX exact; no TBD.
 
 ## Files to load
 
@@ -53,7 +53,7 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; module-map, schema, cost-model and prototype items n/a: none produced, no prototype) on 2026-12-25, 1 item fixed (the lag between a result and the send call was not yet named; it only moves D, since D counts from the call).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -68,3 +68,5 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-05-payment-provider.m3-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` stays 300 lines, INDEX exact, no TBD. F6: SES's 14 h counted from its accepting the message on our reading (`UNVERIFIED`; the API page does not say); a 2 h margin (author's choice) for the lags before acceptance (`notifications` to `messaging.send`, a refused or timed-out submission sent again, 0008 Decision 6); D = send call + 40 h; late path also for a `Transient` bounce sent again and for texts, how often `UNVERIFIED`. Recomputed: (a) about 3.2/6.3/9.5 d best, 5.7/11.3/17 d worst on time, 11/22/33 d if all late; (b) one retry at 40 h. 0008's about 10 days holds (T = D + 32 h, D′ ≤ D + 5.3 d). E35 adds `MaxDeliverySeconds` ≤ 50400 s and the soft-bounce stop notice, read 2026-12-25. m3 card's F6 check passes and fails when (a)'s on-time worst case is deleted.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. email bound counted from SES acceptance (UNVERIFIED); pre-acceptance lags named; 2 h margin (author's), debit at send + 40 h; late cases listed, UNVERIFIED; F6 recomputed; E35 adds the 50400 s cap and Transient bounce; 0008 F4's 10 days still holds.
