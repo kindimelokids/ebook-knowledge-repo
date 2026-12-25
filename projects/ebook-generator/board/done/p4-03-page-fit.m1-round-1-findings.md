@@ -4,7 +4,7 @@ title: "Page fit: a biased writer, and the round-1 Lows"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/page-fit]
 depends_on: [p4-03-page-fit]
 repo: knowledge-repo
@@ -85,3 +85,4 @@ review_lines: 1
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app b9a2da1 pushed; fixed bias -25..+25% x 3 seeds, 243 books, 477 renders, no misses; renders worst 5 at +-15%, 6 at +-25%; words written 1.17-1.44x; Lows 2-5 corrected; README 300 lines, machine stated.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-03-page-fit.m2-gathered`; p4-11 told to use the per-size ratio.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
