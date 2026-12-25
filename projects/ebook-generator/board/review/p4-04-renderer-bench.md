@@ -4,7 +4,7 @@ title: "Prototype: Chrome against the other PDF renderers on a 200-page illustra
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/renderer-bench, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: [p4-03-page-fit]
 repo: both
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T14:00:30+0530
 branch: card/p4-04-renderer-bench
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-04-renderer-bench — Prototype: Chrome against the other PDF renderers on a 200-page illustrated book
@@ -69,3 +71,4 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: bench run (app `card/p4-04-renderer-bench` at `ab859de`; question `d985b85`, ports `7c9a518`, both before the timed run). Chrome 159, Typst 0.15.1 (release binary, sha256 checked), react-pdf 4.9.2 on one 201-page workbook with Hindi and Urdu: rank 1 Typst (0.96 s, 823 MB), 2 Chrome (9.79 s, 955 MB, 1,773 MB summed), 3 react-pdf (9.72 s, 672 MB; Nastaliq fails). WeasyPrint not tested (Homebrew refuses this Intel Mac; owner: no other source), Prince not tested (paid). README 201 lines, raw numbers beside it.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app ab859de pushed. Typst 0.15.1 ranks first (0.96 s laptop, all 7 AC2 features); Chrome second (2 workarounds); react-pdf third (Nastaliq fails). WeasyPrint and Prince not tested (Intel Mac, paid). Two Mediums reported for cards.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
