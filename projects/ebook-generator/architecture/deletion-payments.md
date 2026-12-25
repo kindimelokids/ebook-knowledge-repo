@@ -44,8 +44,9 @@ alone would drop both). **A capture is always taken**, whatever the recorded sta
   plan has one", f09's term Mandate; AC25's new mandate was to replace the paused plan's earlier one). Until the owner
   answers ([OQ-D3](account-deletion.md#open-questions)) a late capture of either is refunded in full at once and the
   user told as for a duplicate; a first payment starts no plan, and a paused plan stays paused (author's choice).
-  Beats: starting or resuming the plan to wait for a new mandate, a plan state the spec does not define; resuming a
-  paused plan under its earlier mandate, which AC25 replaces and whose debits had failed.
+  OQ-D3 offers the owner the two other outcomes: waiting for a new mandate (a plan state the spec does not define),
+  and resuming a paused plan on its earlier mandate while that is still live, as the spec does when an AC24 retry
+  succeeds. Not chosen meanwhile because AC25 meant the new mandate to replace it, and its own debits had failed.
 
 **Every refunded duplicate is told** (f09 AC22): the same-order one above, the other-order pack or plan month, and
 the other-order per-book one through the [handoff](#the-handoff-to-orders). A refund while closing is told to the
@@ -147,12 +148,19 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 
 ### A payment still open at the window's end
 
-At the window's end `billing` reads the payment once more; a decided state closes it as any read does (a `failed`
-read is then final: Razorpay polls the bank only "for 3 days, from the payment creation day", late-authorization.md,
-read again 2026-12-25). One the provider still shows `created` or `authorized` is listed on the admin's payments screen with its provider id, and the owner alerted.
+At the window's end `billing` reads the payment once more; a decided state closes it as any read does. For a
+**one-time payment** a `failed` read is then final: Razorpay polls the bank only "for 3 days, from the payment
+creation day" (late-authorization.md, read again 2026-12-25; the page covers individual payments and names no
+recurring debit). For a **renewal or retry debit** that finality is `UNVERIFIED`: when a failed card debit is known is
+ADR 0001's open RQ7 (f), and F2 takes it as no later than the success path. It is treated as final at 14 days all the
+same (author's choice; revisit when RQ7 (f) is answered by the first live renewals), and a later event still counts,
+since a capture is always taken over `failed`. Beat: reading recurring debits with no end, a read that may never
+close, against a risk no source shows. One the provider still shows `created` or `authorized` is listed on the
+admin's payments screen with its provider id, and the owner alerted.
 The owner's action there, **`billing.recheck(paymentId)`**, reads it at the provider (the two calls above) outside
 any `db.tx`, then applies the result in one, only forward (a kept payment record belongs to no user, so it is not
-refused once `isErasing`), and closes it:
+refused once `isErasing`). It **closes only a payment that is decided or still `created`; an `authorized` one stays
+listed**:
 - **decided** (`failed`, `captured` or later, `auto-refunded`): recorded as any read is; a capture for an erased user
   is refunded by the normal path; the payment leaves the list.
 - **still `created`**: the provider shows it never authorized or captured (`captured` false, `amount_refunded` 0),
