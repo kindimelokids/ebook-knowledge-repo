@@ -4,7 +4,7 @@ title: "Messages ADR: notice keys under F4 (b), (b)'s cost to a user, trims"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m6-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T02:04:01+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-18-adr-messages.m7-gathered — Messages ADR: notice keys under F4 (b), (b)'s cost to a user, trims
@@ -70,3 +72,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m6-gathered` round 2 (quo
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX exact, OQ2 = 0007 OQ1, m6 inline check PASS. AC1: a notice has one key and one keyed send, whose event `billing` reads; F4 (b)'s extra text goes unkeyed, so one outcome per notice; case 3 covers any keyed send by a channel that cannot stand for AC14's email; F4 (b) re-sends every 4 days and tells the owner a never-delivering email leaves the plan pending with no allowance and no "pay now" (AC25 is for paused plans), ended only by the user cancelling or the owner removing the address from SES's suppression list (E31 quote added), changing the address being a spec change; test card's "one text per language through MSG91 on the DLT route" and "variable parts only after the ?" restored. Pre-flight: trimmed 304 -> 300 (Decisions 3, 5, 6, template count), fixed three over-wide lines.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. one key and one keyed send per notice (extra F4 (b) text unkeyed); case 3 any non-gating channel; (b)'s cost to a user stated, ways out (cancel, owner removes SES suppression, E31); re-sends every 4 days; two trimmed phrases restored.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
