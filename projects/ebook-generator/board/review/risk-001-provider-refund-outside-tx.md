@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx
 title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -14,6 +14,8 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T14:02:22+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # risk-001-provider-refund-outside-tx — accepted limitation: provider-refund-outside-tx
@@ -182,3 +184,4 @@ if __name__=='__main__':
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2, AC4, AC5 done: the finding's second failure reproduced and fixed with `billing.refunds` (decide in the tx, keyed call after commit, read first, retry on payments in, stop at the provider's 6 months); class mapped in provider-calls.md; 3 suite anchors re-pointed; check_r1 34 to 0. AC3 is the coordinator's at closure.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Second failure real (no owner of the post-commit call); billing.refunds queue with intent row, key, sweep, read-before-refund, X-Refund-Idempotency + receipt; class table; retry on every capture + daily backup (author), stop at the provider's 6-month refusal. 3 check_map_all anchors re-anchored. check_r1 34 before, 0 now. AC3 at closure.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
