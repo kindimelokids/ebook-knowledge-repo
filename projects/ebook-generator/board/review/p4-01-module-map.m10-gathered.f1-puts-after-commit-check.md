@@ -142,7 +142,16 @@ if __name__=='__main__':
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-01-module-map.m10-gathered`
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned ce9c2f5
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | card :72-73, :119 (check_puts group 1) | the nothing-written-inside-the-tx check looks only for put/puts/owes; "every owed record written to blob-store" inside the db.tx passes the whole suite; the card states the limit |
+  | 2 | Low | card :119 (check_puts group 2) | the after-commit check only requires the sentence; a contradicting sentence added beside it passes |
+  | 3 | Low | card :78-79, :88, :96 | "Sixteen differ" / "the other thirteen" miscount (14 bullets, some with two literals); the m6 :21 pair is mapped the wrong way round; coverage holds |
+  Reviewer's mutation reproduced: check_puts FAIL 2 while m9 check_map_all and check_m10 PASS; own mutations (a), mB2, mD caught. Class diff independent: only m4 :47 and m5 :42 dropped conditions, all three now asserted. check_map2 clean; readonly passes; architecture/ unchanged.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -152,3 +161,4 @@ if __name__=='__main__':
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3 done: check_puts (both boundaries) inline, check_map_all.py updated; 16 differing strings re-diffed, 3 narrowed conditions, all restored; the reviewer's mutation fails (2).
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. check_puts inline (puts after the commit, none inside the replay's db.tx); 16 differing literals classified, 3 narrowed conditions all restored; reviewer's mutation now fails.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-3 to `p4-01-module-map.m11-gathered`.

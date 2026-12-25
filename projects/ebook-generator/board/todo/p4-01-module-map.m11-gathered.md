@@ -33,7 +33,9 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 
 - [ ] AC1 — Finding 2 of `p4-01-module-map.m10-gathered`'s round 2 is closed: the restored assertions (restoreOutcomes in the replay's one db.tx; restored queue entries run only after the replay; puts after the commit) match with a right boundary, so 'only after the replay begins, alongside it' and a db.tx 'of billing's own, committed after' fail; each has a mutation on the card that it catches.
 - [ ] AC2 — The whole suite passes on the result.
-- [ ] AC3 — Moved from `p4-01-module-map.m10-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (owner) AC3 — Moved from `p4-01-module-map.m10-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] AC4 — Findings 1-3 of `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`'s round 1 (quoted on its done card) are closed: check_puts's inside-the-transaction test catches any write of an owed record (written, stored, saved, put), not only the word put; its after-commit test fails when a sentence contradicting the required one is added in the same span; the class section's counts and the m6 :21 pairing are corrected.
+- [ ] AC5 — The card states, in one paragraph, what these text checks can and cannot catch (a regression aid over the docs' wording, not proof of the design), so later cards do not keep hardening them against every rewording; any remaining gap of that kind is recorded there, not carded.
 
 ## Files to load
 
