@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx
 title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -14,7 +14,7 @@ created: 2026-12-24
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T14:02:22+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -231,3 +231,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High, 1 Medium, 1 Low); back to in-progress for the fix round.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 Highs fixed: trigger job keys, row states and the outage alert (H1); `refund-pending` until processed, failed refunds back to owed (H2); keys from the payment id and attempt, three `UNVERIFIED` with fallbacks (H3); check_r1 28 on the round-1 text, 0 now; Medium and Low left for closure.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
