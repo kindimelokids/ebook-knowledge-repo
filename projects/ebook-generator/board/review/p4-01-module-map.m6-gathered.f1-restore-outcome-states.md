@@ -3,7 +3,7 @@ id: p4-01-module-map.m6-gathered.f1-restore-outcome-states
 title: Fix surviving finding — restore-outcome-states
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-25
 claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T02:03:13+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m6-gathered.f1-restore-outcome-states — fix surviving finding: restore-outcome-states
@@ -151,3 +153,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Restore gives every billing state its own outcome (created, authorized, failed, captured, auto-refunded, delivered, refund-owed, refunded): each payment takes the later of its recorded and restored state; only captured-undelivered becomes refund-owed; refunds only on a provider-captured payment, `refunded` only with a refund id, retried every 6 hours for 7 days with the owner alerted; a pending payment is re-read at the provider and refunded by the normal path if captured (f01 AC22a). check_f1 30 failures at fb8c4f0, 0 now; check_map2 clean; m4, m5, m6, readonly pass. module-map.md 274, account-deletion.md 268, deletion-payments.md 122, INDEX exact.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. every payment state gets a restore outcome (later of recorded and restored); only captured becomes refund-owed; refund only on provider-captured, recorded with the refund id; refusal retried 6-hourly for 7 days (author), owner alerted; check_f1 30 failures before, 0 now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
