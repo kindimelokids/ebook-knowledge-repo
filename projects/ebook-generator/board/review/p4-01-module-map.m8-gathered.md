@@ -4,7 +4,7 @@ title: "Module map: paused-plan late capture, stuck restored payments, owner AC"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m7-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:15:18+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m8-gathered — Module map: paused-plan late capture, stuck restored payments, owner AC
@@ -114,3 +116,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2 done (a late capture of a first or a paused plan's own payment refunded, OQ-D3 asks both; `billing.recheck` closes a payment open at its window's end); AC3 waits on the owner; check_m8 21 to 0.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC3 waits on the owner (OQ-D1). Late capture of a plan's first payment or a paused plan's own payment refunded in full (author; OQ-D3 asks both); window-end re-read closes decided payments; billing.recheck for the owner (created -> failed closed by owner; authorized stays listed, read daily). check_m8 21 before, 0 now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
