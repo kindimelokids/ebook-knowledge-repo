@@ -35,6 +35,7 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 - [ ] AC2 — Payment fees for an individual seller, refunds and failed books are in it; what stays UNVERIFIED is listed with what would settle it.
 - [ ] AC3 — Price per tier the owner could set at a stated margin, as options for the owner, not decisions.
 - [ ] AC4 — The loop sign up → order with sign-up credits → delete → sign up again (f01 AC29) yields a free book per L4 code; the cost model prices it, and F9 or the owner is asked whether sign-up credits need a guard (from p4-17…f1.f1).
+- [ ] AC5 — From `p4-03-page-fit.m1-round-1-findings` round-1 finding 2: the writer's words-written ratio is taken per book size (and type) from p4-03's README after `p4-03-page-fit.m2-gathered`, never the pooled 1.44; at +15% the 120-page figure is 1.60.
 
 ## Files to load
 

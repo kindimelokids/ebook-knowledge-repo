@@ -63,7 +63,18 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 2 Medium, 3 Low), reviewer-architecture, 2026-12-25, pinned 9fa9c92 (app b9a2da1)
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | README.md:97, :273-276; app fit_bias.py:66-68, :101 | case jobs share one word stream, so case-part counts depend on which biases are run; a +-0.15-only re-run changed 7 of 18 case rows; the README's one-bias re-run advice gives incomparable numbers, and the word-draw spread (4-13 at 60 pages) is wider than 3 seeds show |
+  | 2 | Medium | README.md:89 | "plan on 1.44" pools sizes; at +15% it is 1.44 / 1.29 / 1.60 at 24 / 60 / 120 pages; p4-11 would understate 120-page books by about 10% |
+  | 3 | Low | README.md:27 | "up to 15 chapter rewrites" in a -25..+25 sentence; the CSV maximum is 18 |
+  | 4 | Low | README.md:75-81, :91 | "case parts rewritten" counts rewrites, not parts |
+  | 5 | Low | README.md:91-93 | the 5% case overhead uses the mean part (19.9 words); overflowing parts are likely the long ones (Treatment 38.7), nearer 10%, inferred |
+  AC1 recomputed from the CSVs (243 + 9 books, 477 renders, no misses, every table matches); re-run of +-0.15 identical except case parts; AC2 language counts reproduce, Lows corrected; AC3 machine stated, 300 lines, INDEX exact, round-1 CSVs unchanged.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -73,3 +84,4 @@ review_lines: 1
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): biased writer run (-25%..+25%, 243 books, 477 renders, no miss; at most 5 renders at ±15%, 6 at +25%); p4-08 not run, so a range is given and p4-11's inputs named; Lows 2-5 corrected; README 300 lines; code ebook-app `card/p4-03-page-fit.m1-round-1-findings` b9a2da1, pushed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app b9a2da1 pushed; fixed bias -25..+25% x 3 seeds, 243 books, 477 renders, no misses; renders worst 5 at +-15%, 6 at +-25%; words written 1.17-1.44x; Lows 2-5 corrected; README 300 lines, machine stated.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-03-page-fit.m2-gathered`; p4-11 told to use the per-size ratio.
