@@ -219,7 +219,18 @@ Fixes before round 2:
 | 2 | High: a pending refund recorded `refunded`, never moved back when it fails; a retry hits the duplicate receipt or replays the failure | payment `refund-pending` until `processed`; `refund.failed` (by receipt) or a daily read moves it back to `refund-owed`, next attempt, owner alerted; a new attempt always has a new key and receipt (webhooks/refunds.md, how-to-integrate.md, read 2026-12-25) | yes: at f2d7772 step 5 records `refunded` on any success answer, and no event or read revisits it | check_r1 H2 (9, 0 now) |
 | 3 | High: `rf_<row id>` reused after a restore; header scope and reuse after a 400 unverified | key `rf-<paymentId>-<attempt>`; the attempt is raised past any failed receipt the provider lists; header scope, key window and reuse after a 400 tagged `UNVERIFIED`, each with its fallback | yes: a restore resets the row sequence, so payment B's row can take A's id and key | check_r1 H3 (7, 0 now) |
 
-- Round 2: pending — fresh
+- Round 2: FAIL (0 Critical, 1 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 8bbb7ae
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | provider-calls.md:115, :120, :61-64, :122-124 | new in the H2 fix: a failed refund always gets a new attempt with no bound; the 6-month stop fires only on the 400 text, but Razorpay documents the 6-month rule under the refund's failed status; a refund refused past 6 months then nudged fails, returns to owed, is resent by the sweep, about 144 failed refunds and alerts a day, never stopped |
+  | 2 | Medium | deletion-payments.md:22-23, :74 | refund-pending missing from the "except over one already past it" list; a capture event could move a refund-pending payment back to captured |
+  | 3 | Medium | deletion-payments.md:135; provider-calls.md:39, :65 | a replayed refund-pending with no pending row after a restore has no row or read to settle it |
+  | 4 | Medium | deletion-payments.md:146 | regression: link to #a-refused-refund-retry-and-stop points at a removed section |
+  | 5 | Low | provider-calls.md:21-22, :85-92, :122-123 | the scheduler for the refund sweeps is not stated as a requirement on p4-06 in the doc |
+  Round-1 Highs hold (H1 per-trigger keys and states; H2 refund-pending, refund.failed, new key per attempt; H3 key unique across restores). No other regression; checks pass; INDEX exact.
+  ```
 
 ## Handoff log
 
