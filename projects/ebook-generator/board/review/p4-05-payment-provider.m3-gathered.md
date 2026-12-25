@@ -4,7 +4,7 @@ title: "Payment ADR: eMandate PDN evidence, delivery-lag slack, F6 check"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-05-payment-provider.m2-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T12:53:49+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-05-payment-provider.m3-gathered — Payment ADR: eMandate PDN evidence, delivery-lag slack, F6 check
@@ -89,3 +91,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m2-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` stays 300 lines (two paragraphs rewrapped, no fact cut), INDEX exact, no TBD. E34 and the AC14 row quote E32's method-neutral PDN paragraph, which may cover eMandate (RQ7 (g) still asks). F6's slack widened to 14 h (author's choice), SES's default and longest email retry window (new E35, read 2026-12-25), so an email notice is on time or Dropped; a phone-only text's lag is unbounded and `UNVERIFIED`. F6 recomputed: (a) about 3.1/6.2/9.3 d best, 5.6/11.2/16.8 d worst on time, 11/22/33 d if all late; (b) one retry at 38 h, none if its notice is late. New Revisit trigger on text lag or SES's limit. F6 check strengthened (on this card). 0001 had no 0008 E-number links; its F6 now links 0008's F4 in `0008-findings-and-evidence.md`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. E32's method-neutral PDN quoted in E34 and the AC14 row; slack widened to 14 h = SES maximum delivery time (author's; E35), retry debit at 38 h; F6 recomputed; text lag UNVERIFIED; F6 check strengthened.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
