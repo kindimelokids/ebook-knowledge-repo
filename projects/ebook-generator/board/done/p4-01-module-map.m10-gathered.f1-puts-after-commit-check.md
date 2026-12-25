@@ -3,7 +3,7 @@ id: p4-01-module-map.m10-gathered.f1-puts-after-commit-check
 title: Fix surviving finding — puts-after-commit-check
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -162,3 +162,4 @@ if __name__=='__main__':
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. check_puts inline (puts after the commit, none inside the replay's db.tx); 16 differing literals classified, 3 narrowed conditions all restored; reviewer's mutation now fails.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-3 to `p4-01-module-map.m11-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
