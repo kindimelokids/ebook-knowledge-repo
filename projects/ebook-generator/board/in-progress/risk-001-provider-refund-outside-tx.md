@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx
 title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: []
 repo: knowledge-repo
@@ -11,9 +11,9 @@ severity: High
 parent: p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race
 source: review of p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race round 2, 2026-12-24 — accepted at the decomposition limit
 created: 2026-12-24
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fad310b9
+claimed_at: 2026-12-25T14:02:22+0530
+branch: 
 ---
 
 # risk-001-provider-refund-outside-tx — accepted limitation: provider-refund-outside-tx
@@ -74,3 +74,4 @@ This card is claimable by anyone, at any time. It gates nothing.
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed by split.sh --accept from p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race at depth 2.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
