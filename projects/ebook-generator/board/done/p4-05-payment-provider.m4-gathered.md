@@ -4,7 +4,7 @@ title: "Payment ADR: margin on the 14 h email slack"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-05-payment-provider.m3-gathered]
 repo: knowledge-repo
@@ -81,3 +81,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. email bound counted from SES acceptance (UNVERIFIED); pre-acceptance lags named; 2 h margin (author's), debit at send + 40 h; late cases listed, UNVERIFIED; F6 recomputed; E35 adds the 50400 s cap and Transient bounce; 0008 F4's 10 days still holds.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p4-05-payment-provider.m5-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
