@@ -139,7 +139,15 @@ Fixes before round 2:
 | 1 | High: two changelog rows dropped a condition the doc still states (restoreOutcomes inside the replay's one `db.tx`; restored queue entries run only after the replay), so either could regress unseen | both conditions are assertions in check_m10 and in the scratchpad check_map_all.py; the two rows and the "not a removed condition" sentence corrected; the suite is check_map_all plus check_m10 | yes: both mutations pass the m9 check_map_all | check_m10 fails each mutation (1 each), passes the doc |
 | 2 | Medium: m4 and m5 read the joined files, not in the changelog | row added: follows m6's split; account-deletion.md alone fails 2 m4 assertions | yes: check_m4 on account-deletion.md alone, FAIL 2 | the changelog row |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 1 Medium, 0 Low), reviewer-architecture, 2026-12-25, pinned edf1baf
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | card :70-71, :80 (row m5 :42); account-deletion.md:232 | row m5 :42 also narrowed "After that commit the replay puts" to "After that commit the replay"; the doc still says the puts come after the commit (:232); moving the puts inside the replay's db.tx passes check_map_all, check_m10 and the scratchpad suite; the card says two conditions were dropped, there are three |
+  | 2 | Medium | card :108-109 (check_m10) | the two restored assertions are substring matches with no right boundary ("only after the replay begins, alongside it" passes); as strong as the originals, not a regression |
+  Both round-1 mutations reproduced and now caught; "before the replay" caught; other 14 rows match; joined-inputs row correct; all checks pass; docs byte-identical to round 1.
+  ```
 
 ## Handoff log
 
