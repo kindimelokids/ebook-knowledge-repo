@@ -36,6 +36,13 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
+**Paused 2026-12-25 at the owner's weekly-limit rule (pause before 94%; weekly was 90%):** resume with
+`risk-001-provider-refund-outside-tx.f1-failed-refund-bound` (one High: a failed refund has no bound), then its
+`.m1-gathered`; review `p4-04-renderer-bench` (in `review/`, app `ab859de`: Typst first, Chrome second, react-pdf
+fails Nastaliq; file its two Mediums: Kohinoor Devanagari fallback, Avenir Heavy); `p4-01-module-map.m12-gathered`.
+Module map p4-01 is done through m11. Still needing the owner: `p4-07` Vercel account, `p4-08`/`p4-09` API keys with caps,
+`p4-10` sending the print question; gate questions OQ-D1, OQ-D3, 0006 OQ3. WeasyPrint untested (Intel Mac; test on Linux).
+
 **Resume here (2026-12-24, orchestrator session s-Prashants-MacBook-Pro-fad310b9):**
 - **Phase 3 gate passed 2026-12-24:** direction 2 "Friendly workshop" picked, themes approved (Decisions below).
   Direction 2's open follow-ups run now: `p3-06…m2`. `p3-05…m4` and `p3-07…m3` stay filed and do not run (owner's
