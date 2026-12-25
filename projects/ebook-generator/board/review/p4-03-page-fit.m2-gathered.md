@@ -62,7 +62,16 @@ Gathered per speed-up (b). Source: `p4-03-page-fit.m1-round-1-findings` round 1 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 3 Low), reviewer-architecture, 2026-12-25, pinned 4d9a4f1, app 905c607
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | README.md:95 | "such as Treatment" is inferred from sample lengths; ac2_bias_parts.csv has no part-name column |
+  | 2 | Low | README.md:98-99 | the one-bias re-run advice omits that RESULTS must hold ac1_summary.json and that the run overwrites the four ac2_bias_* files |
+  | 3 | Low | card handoff log, 4th entry | the write-up entry is dated 2026-12-24, after the 2026-12-25 claim |
+  Re-ran fit_bias.py at 905c607 for {-0.15,0.15} and {0.10,0.25}: rows identical; books and renders counts equal m1. Every figure recomputed and matches. README 300, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -72,3 +81,4 @@ Gathered per speed-up (b). Source: `p4-03-page-fit.m1-round-1-findings` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): case jobs seeded per job (two-bias run identical to the 9-bias run); 5 word draws give the spread (up to 12 rewrites at 120 pages within ±15%); words-written per type and size; Answers max 18; rewrites labelled; case overhead measured (5.4-5.8% at +15%); README 300 lines; code ebook-app `card/p4-03-page-fit.m2-gathered` 905c607, pushed.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app 905c607 pushed; per-job word seeds, subset runs identical; word-draw spread stated; words-written per size and type; Answers maxima fixed; labels fixed; case overhead measured (5.4-5.8% mean at +15%, 9.4% max).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; Lows 1-2 to `p4-03-page-fit.m3-gathered`; Low 3: the write-up entry above dated 2026-12-24 was written 2026-12-25 (after the claim).
