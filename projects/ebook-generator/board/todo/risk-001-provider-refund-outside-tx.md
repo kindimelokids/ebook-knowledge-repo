@@ -4,7 +4,7 @@ title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
 status: todo
-modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md]
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: []
 repo: knowledge-repo
 severity: High
@@ -57,6 +57,7 @@ dismissed, and it keeps its original severity.
 - [ ] AC2 — If fixed, the class is addressed, not only this instance.
 - [ ] AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
 - [ ] AC4 — From `p4-01-module-map.m7-gathered`: billing's refund queue owns the retry schedule and stop for a refused refund (the map now leaves it refund-owed with the owner alerted at once), set against ADR 0001 Decision 4's 'issued again once payments come in'.
+- [ ] AC5 — From `p4-01-module-map.m7-gathered` round-1 finding 5: load architecture/deletion-payments.md (its refund step) and ADR 0001 Decision 4 ('issued again once payments come in') before closing; the schedule the queue sets is consistent with both.
 
 This card is claimable by anyone, at any time. It gates nothing.
 

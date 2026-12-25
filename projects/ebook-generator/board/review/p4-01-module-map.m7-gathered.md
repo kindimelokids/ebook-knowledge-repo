@@ -37,7 +37,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m6-gathered` round 1 (quote
 - [x] AC1 — Findings 4 and 6 of `p4-01-module-map.m6-gathered`'s round 1 are closed: jobs' interface (or messaging's own index) supports dropping a contact's queued entries without reading the runner's storage, as a requirement on p4-06 if jobs changes; a mandate cancel entry states its retry limit and what happens when it is reached (the owner alerted with the provider ids kept), so f09 AC28's cancel is never silently lost.
 - [x] AC2 — check_map2 clean; every file ≤300 lines; INDEX exact.
 - [x] AC3 — Round-2 findings 2-4 of `p4-01-module-map.m6-gathered` (quoted on its done card): the refund-read call is either verified against Razorpay's docs or listed in Gaps with a card, and the refund retry names its queue or defers to risk-001; the done record's payment outcomes and the replay's restoreOutcomes and dropQueued are listed in Gaps as additions to ADR 0006; the INDEX row for deletion-payments.md no longer says held payments.
-- [ ] (owner) AC4 — Moved from `p4-01-module-map.m6-gathered` AC6 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-01-module-map.m8-gathered`, waits on the owner) AC4 — Moved from `p4-01-module-map.m6-gathered` AC6 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 - [x] AC5 — Round-1 findings 2-4 of `p4-01-module-map.m6-gathered.f1-restore-outcome-states` (quoted on its card): the replay never writes refunded without a refund id (re-read the provider, or keep refund-owed); the refund retry stop is set against ADR 0001 Decision 4's 'issued again once payments come in' and recorded as a divergence or deferred to risk-001; an authorized payment Razorpay auto-refunds for not being captured in time maps to a stated end state.
 - [x] AC6 — Round-2 findings of `p4-01-module-map.m6-gathered.f1-restore-outcome-states` (quoted on its card): a late capture of a plan's first payment whose mandate f09 AC28 cancelled has a stated outcome (refunded, or the plan waits for a new mandate), and OQ-D3 covers it; the open window covers recurring debits (ADR 0001 F2's about 4 days and holidays) and counts from the payment's creation, and a replay after the window still reads a payment left created or authorized once; the bound's reasoning matches Razorpay's 'within 3 days of creation'.
 
@@ -125,7 +125,18 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 3 Medium, 2 Low), reviewer-architecture, 2026-12-25, pinned 70466b9
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | deletion-payments.md:156-161 (module-map.md:46, :31) | the 14-day mandate retry and billing's at-the-limit step depend on a jobs retry policy p4-06 is not required to provide; an abandoning runner deletes the payload and the cancel is lost unseen |
+  | 2 | Medium | module-map.md:38; account-deletion.md:38, :229-231, :238-240 | messaging_queued stays consistent with its entries only if the runner's queue is in the same Postgres and restored with it; ADR 0006 and p4-06 allow an external queue; then rows leak for erased users or post-backup entries are never sent |
+  | 3 | Medium | deletion-payments.md:35-44; module-map.md:46; account-deletion.md:270-273 | the late-capture exception covers only a plan's first payment; a paused plan's own payment (f09 AC25) whose mandate AC28 cancelled falls to "Otherwise" and the plan runs with no live mandate; OQ-D3 does not ask |
+  | 4 | Low | deletion-payments.md:124 | a restored payment still created or authorized at window end is shown to the owner with no way to close it |
+  | 5 | Low | risk-001 card | risk-001 does not list deletion-payments.md or 0001 Decision 4's "issued again once payments come in" |
+  AC1, AC3, AC5, AC6 met on their wording; refund-id walk holds; first-payment refund labelled and in OQ-D3; window from creation; replay reads once. Razorpay pages re-fetched. check_m7 32 before, 0 here; check_map2, m4, m5, m6, f1, readonly pass; files ≤300, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -135,3 +146,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3, AC5, AC6 done (messaging_queued index, 14-day mandate limit, Razorpay reads verified, refund retry to risk-001, refunded only with an id, auto-refund mapped, plan late capture refunded, 14-day window from creation); AC4 waits on the owner; check_m7 32 to 0.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner (OQ-D1). messaging_queued index for dropQueued (jobs unchanged); mandate cancel retried 14 days (author, UNVERIFIED) then cancel-unconfirmed with owner alert; refund reads verified; refund retry handed to risk-001; ADR 0006 additions in Gaps; never refunded without a refund id; auto-refunded mapped; plan first-payment late capture refunded (author; OQ-D3); open window 14 days from creation. check_m7 32 before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-2 as ACs on p4-06, 5 on risk-001, 3-4 and AC4 (owner) to `p4-01-module-map.m8-gathered`; OQ-D3 widened in HANDOFF.
