@@ -5,4 +5,4 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [page-fit/README.md](page-fit/README.md) | You need words per page, extras' pages, or how many renders a book needs to land on its page count (`p4-03`) | 215 |
+| 1 | [page-fit/README.md](page-fit/README.md) | You need words per page, extras' pages, or how many renders and rewrites a book needs to land on its page count, with a writer biased −25% to +25% (`p4-03`, `p4-03…m1`) | 300 |

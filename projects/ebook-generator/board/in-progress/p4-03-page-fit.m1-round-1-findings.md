@@ -31,9 +31,9 @@ created: 2026-12-24
 
 ## Acceptance criteria
 
-- [ ] AC1 — The fit loop is re-run with a writer biased one way on every chapter (at least -15% and +15%), seeded per book; the README reports renders and rewrites per book for each bias and says which numbers `p4-11` should use. Where `p4-08` has measured a real model's length error, that error is used and cited.
-- [ ] AC2 — Round-1 Lows 2-5 are corrected in the README against the CSVs.
-- [ ] AC3 — Every number still says it was measured on this machine; prototypes/INDEX.md count exact.
+- [x] AC1 — The fit loop is re-run with a writer biased one way on every chapter (at least -15% and +15%), seeded per book; the README reports renders and rewrites per book for each bias and says which numbers `p4-11` should use. Where `p4-08` has measured a real model's length error, that error is used and cited.
+- [x] AC2 — Round-1 Lows 2-5 are corrected in the README against the CSVs.
+- [x] AC3 — Every number still says it was measured on this machine; prototypes/INDEX.md count exact.
 
 ## Files to load
 
@@ -53,7 +53,7 @@ created: 2026-12-24
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (Prototype or investigation card) on 2026-12-25, 6 items fixed (words-written count added for p4-11, sample-case control asserted, rewrite definition stated, Low-4 ratios moved into a committed CSV, chapter-rewrite wording, render times labelled as all 477 renders).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -68,3 +68,5 @@ created: 2026-12-24
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-03-page-fit`'s round-1 PASS (1 Medium, 4 Low).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): biased writer run (-25%..+25%, 243 books, 477 renders, no miss; at most 5 renders at ±15%, 6 at +25%); p4-08 not run, so a range is given and p4-11's inputs named; Lows 2-5 corrected; README 300 lines; code ebook-app `card/p4-03-page-fit.m1-round-1-findings` b9a2da1, pushed.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app b9a2da1 pushed; fixed bias -25..+25% x 3 seeds, 243 books, 477 renders, no misses; renders worst 5 at +-15%, 6 at +-25%; words written 1.17-1.44x; Lows 2-5 corrected; README 300 lines, machine stated.

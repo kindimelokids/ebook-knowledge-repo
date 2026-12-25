@@ -1,0 +1,18 @@
+sample,language,part,english_words,translation_words
+workbook chapter 1,hi,opener,43,49
+workbook chapter 1,hi,summary,27,31
+workbook chapter 1,hi,section 1,81,92
+workbook chapter 1,hi,section 2,89,91
+workbook chapter 1,hi,section 3,82,86
+workbook chapter 1,hi,tips,59,62
+workbook chapter 1,hi,worksheet,50,51
+workbook chapter 1,hi,mcq,139,138
+workbook chapter 1,hi,qna,46,42
+workbook chapter 1,hi,checklist,57,62
+picture story,ur,story page 1,14,12
+picture story,ur,story page 2,12,13
+picture story,ur,story page 3,13,12
+picture story,ur,story page 4,11,12
+picture back cover,ur,back cover,84,89
+total,hi,10 parts,673,704
+total,ur,5 parts,134,138
