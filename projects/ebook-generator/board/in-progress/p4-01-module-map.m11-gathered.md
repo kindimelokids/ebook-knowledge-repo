@@ -37,8 +37,8 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 - [x] AC1 — Finding 2 of `p4-01-module-map.m10-gathered`'s round 2 is closed: the restored assertions (restoreOutcomes in the replay's one db.tx; restored queue entries run only after the replay; puts after the commit) match with a right boundary, so 'only after the replay begins, alongside it' and a db.tx 'of billing's own, committed after' fail; each has a mutation on the card that it catches.
 - [x] AC2 — The whole suite passes on the result.
 - [ ] (owner) AC3 — Moved from `p4-01-module-map.m10-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
-- [x] AC4 — Findings 1-3 of `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`'s round 1 (quoted on its done card) are closed: check_puts's inside-the-transaction test catches any write of an owed record (written, stored, saved, put), not only the word put; its after-commit test fails when a sentence contradicting the required one is added in the same span; the class section's counts and the m6 :21 pairing are corrected.
-- [x] AC5 — The card states, in one paragraph, what these text checks can and cannot catch (a regression aid over the docs' wording, not proof of the design), so later cards do not keep hardening them against every rewording; any remaining gap of that kind is recorded there, not carded.
+- [x] AC4 — Findings 1-3 of `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`'s round 1 (quoted on its done card) are closed: check_puts's inside-the-transaction test catches any write of an owed record (written, stored, saved, put), not only the word put; its after-commit test fails when a sentence contradicting the required one is added in the same span **and uses a word of W** (one without, such as the round-1 reviewer's C2, passes: a known gap, under AC5); the class section's counts and the m6 :21 pairing are corrected.
+- [x] AC5 — The card states, in one paragraph, what these text checks can and cannot catch (a regression aid over the docs' wording, not proof of the design): they catch the deletion or rewording of an anchored literal and any word of W in their spans, and not a contradicting clause added beside an anchor with no word of W (the round-1 reviewer's O1, O2, C2), which is a reviewer's job; that gap, and any like it, is recorded there, not carded.
 
 ## Files to load
 
@@ -71,8 +71,9 @@ never runs**".
 - **`restoreOutcomes`:** must end "all in the one `db.tx`: each payment takes", inside the transaction span.
 - **Restored queue entries:** must read "only after the replay, and every step first checks its own row".
 - **Record puts:** the after-commit span must hold the required sentence exactly once.
-- **No other write:** neither the transaction span nor the rest of the after-commit span may hold any write of an
-  owed record (put, written, stored, saved, writes, owes or owed).
+- **No other write:** neither the transaction span nor the rest of the after-commit span may hold a word of W (put,
+  written, stored, saved, writes, owes, owed and their forms). A contradicting sentence with no word of W passes
+  (C2 below).
 
 **Mutations**, each made on a copy of account-deletion.md (2026-12-25; `m11_mutate.py` in the session scratchpad):
 
@@ -88,18 +89,27 @@ never runs**".
 **AC2.** On the current text these all pass: check_map_all ALL PASS 0, check_m10 PASS 0, check_puts PASS 0 and check_m11 PASS 0. check_map2 is clean (126 edges, 0 bad, no cycle, 54/54 fates, 14 eraseUser calls) and readonly passes. No doc changed: 279, 280 and 203 lines, INDEX exact. The suite is now check_map_all (m9 done card), check_m10 (m10), check_puts (m10.f1) and check_m11 (here).
 
 **AC4, corrections to the f1 card's class section** (done cards are not edited):
-- **Counts.** 14 lines differ, not "sixteen", holding 15 changed strings and 4 widenings (an added "or": f1 :26, :28, :34 and m7 :33). Three conditions on 2 lines (m4 :47, m5 :42) were narrowed, all restored. The other changes, on 13 lines, follow new wording; that is 13 lines, not "thirteen" conditions.
+- **Counts.** 14 lines differ, not "sixteen", holding 15 changed strings and 5 widened conditions on 4 lines (an added "or": f1 :26 has two, f1 :28, :34 and m7 :33 one each). Three conditions on 2 lines (m4 :47, m5 :42) were narrowed, all restored. The other changes, on 13 lines, follow new wording; that is 13 lines, not "thirteen" conditions.
 - **m6 :21 pairing.** "each payment id with `delivered` or `refunded`" became "each payment id with its state at step 4", and "payment outcomes" became "payment states". The card had these two crossed.
 
 **AC5, what these checks are.** These are text checks: a regression aid over the docs' wording, not proof of the design.
-- **What they catch:** a later edit that deletes or rewords a stated rule, or adds a nearby phrase that weakens it, in the spans each check reads.
+- **What they catch:**
+  - the deletion or rewording of an anchored literal: the three bounded sentences and the required after-commit sentence;
+  - any word of W in the transaction span or in the rest of the after-commit span.
 - **What they cannot catch:**
-  - a rule reworded into equivalent words, which fails them although nothing is wrong;
-  - a contradiction written outside their spans, such as a later section saying records are put inside the transaction;
-  - a synonym outside their word list;
-  - anything about whether the design itself is right. That stays the reviewer's reading of the docs against the spec and ADRs.
+  - **a contradicting clause added beside an anchor that uses no word of W.** The round-1 reviewer's examples (table below) pass all four checks:
+    - "`restoreOutcomes` itself commits later, in a `db.tx` of billing's own" (O1);
+    - "entries already due at the restore run alongside the replay" (O2);
+    - "none of this waits for that commit, it all happens inside the replay's `db.tx`" (C2).
+  - a contradiction outside their spans;
+  - a synonym outside W;
+  - whether the design itself is right.
 
-Such gaps are recorded here and not carded. A later card should update a check only when it changes the wording the check reads.
+  A rule reworded into equivalent words fails them although nothing is wrong. **Reading a changed sentence for
+  meaning is the reviewer's job, not a text check's.** Hardening the checks against each such clause would only chase
+  wording.
+
+These gaps are recorded here and not carded. A later card should update a check only when it changes the wording the check reads.
 
 ```python
 # m11: the three restored conditions, bounded on the right; any write of an owed record caught; contradictions caught
@@ -139,6 +149,14 @@ if __name__=='__main__':
   | 3 | Low | card :91 | "4 widenings" counts lines; f1 :26 has two, so 5 widened conditions on 4 lines |
   M1-M6 and the earlier reviewers' mutations caught; AC4 counts and the m6 :21 pairing confirmed; all checks pass; architecture/ unchanged; INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: the limits paragraph claimed a nearby weakening phrase inside the spans is caught; O1 and O2 pass all four checks | AC5 and the paragraph now say only what is caught (anchored literals, W words) and name the gap: a contradicting clause beside an anchor with no word of W, guarded by the reviewer; recorded, not carded; check_m11 unchanged | yes, on copies, 2026-12-25: O1 (after "…is refunded ([after a restore](…))", the reviewer's placement and mine) and O2 (the reviewer's, after "no `metering` row (AC30)"; mine, after "`dropQueued` marked),") each PASS 0 on check_m11, check_m10, check_puts and check_map_all (ALL PASS 0) | the reproduction, which now matches the paragraph's claim |
+| 2 | Medium: AC4 claimed the after-commit test fails on any contradicting sentence | AC4 and the check's description narrowed to sentences with a word of W; C2 named as a known pass | yes: C2 (after the required sentence) PASS 0 on all four | the same run |
+| 3 | Low: "4 widenings" counted lines | "5 widened conditions on 4 lines" (f1 :26 has two) | yes: f1 :26 holds two "or" alternatives | m6.f1 done-card copy :26 against check_map_all |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -150,3 +168,4 @@ if __name__=='__main__':
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High, 1 Medium, 1 Low); back to in-progress for the fix round.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 fixes: AC4, AC5 and the limits paragraph now claim only what is caught; O1, O2, C2 reproduced (PASS on all four) and recorded as a reviewer's gap; 5 widened conditions on 4 lines; check_m11 unchanged.
