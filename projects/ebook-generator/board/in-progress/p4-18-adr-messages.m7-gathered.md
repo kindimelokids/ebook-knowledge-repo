@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m6-gathered` round 2 (quo
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1-5 of `p4-18-adr-messages.m6-gathered`'s round 2 are closed: one renewal notice has one outcome (say which send billing keys and reads when F4 (b) adds a text; case 3 covers every non-gating channel); F4 (b) tells the owner what it means for a user whose email never gates (no allowance, no pay-now, the way out named, e.g. changing the email); re-sends are stated as every 4 days; the test card's 'one text per language through MSG91 on the DLT route' and 'variable parts only after the ?' are restored.
-- [ ] AC2 — OQ2 still equals ADR 0007's OQ1; ≤300 lines; INDEX exact; the m6 inline check still passes.
+- [x] AC1 — Findings 1-5 of `p4-18-adr-messages.m6-gathered`'s round 2 are closed: one renewal notice has one outcome (say which send billing keys and reads when F4 (b) adds a text; case 3 covers every non-gating channel); F4 (b) tells the owner what it means for a user whose email never gates (no allowance, no pay-now, the way out named, e.g. changing the email); re-sends are stated as every 4 days; the test card's 'one text per language through MSG91 on the DLT route' and 'variable parts only after the ?' are restored.
+- [x] AC2 — OQ2 still equals ADR 0007's OQ1; ≤300 lines; INDEX exact; the m6 inline check still passes.
 
 ## Files to load
 
@@ -53,7 +53,7 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m6-gathered` round 2 (quo
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 2 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -68,3 +68,5 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m6-gathered` round 2 (quo
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-18-adr-messages.m6-gathered`'s round-2 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0008-email-and-sms.md` 300 lines, INDEX exact, OQ2 = 0007 OQ1, m6 inline check PASS. AC1: a notice has one key and one keyed send, whose event `billing` reads; F4 (b)'s extra text goes unkeyed, so one outcome per notice; case 3 covers any keyed send by a channel that cannot stand for AC14's email; F4 (b) re-sends every 4 days and tells the owner a never-delivering email leaves the plan pending with no allowance and no "pay now" (AC25 is for paused plans), ended only by the user cancelling or the owner removing the address from SES's suppression list (E31 quote added), changing the address being a spec change; test card's "one text per language through MSG91 on the DLT route" and "variable parts only after the ?" restored. Pre-flight: trimmed 304 -> 300 (Decisions 3, 5, 6, template count), fixed three over-wide lines.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. one key and one keyed send per notice (extra F4 (b) text unkeyed); case 3 any non-gating channel; (b)'s cost to a user stated, ways out (cancel, owner removes SES suppression, E31); re-sends every 4 days; two trimmed phrases restored.
