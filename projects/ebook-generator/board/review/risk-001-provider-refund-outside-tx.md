@@ -175,7 +175,18 @@ if __name__=='__main__':
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 3 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned f2d7772
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | provider-calls.md:19-21, :73-74, :87; module-map.md:31; p4-06 :38-41 | every retry re-enqueues under the refund's key, but jobs keeps at most one entry per key ever; no refused state on the intent; no p4-06 requirement for billing.refunds; a low-balance refusal or a long outage leaves the refund never issued again and (outage) unalerted |
+  | 2 | High | provider-calls.md:44-45, :55; deletion-payments.md:89, :113-116 | a pending refund (or any success response) is recorded refunded, and nothing moves it back when Razorpay later marks it failed; a retry then hits a duplicate receipt or replays the failed refund; the user is unpaid, the record says refunded, no alert |
+  | 3 | High | provider-calls.md:31-32, :53-54 | rf_<row id> is reused after a restore from backup (the sequence resets); header scope and reuse after a 400 are unverified and not flagged; payment B can get 409 (stuck, unalerted) or A's refund recorded as B's |
+  | 4 | Medium | provider-calls.md:71-77 | no default row in the answer table: dispute, operation in progress, duplicate receipt, method not supported, amount over the remainder (dashboard partial refund), PayPal balance on USD |
+  | 5 | Low | module-map.md:274-276; adr/0001 :64-66, :205 | ADR 0001 Decision 4 still says billing has no refund queue; the Gaps follow-up for the next 0001 card was dropped |
+  First failure unreachable, second real; all checks pass; fates and AC30 hold; Razorpay pages re-fetched.
+  ```
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -185,3 +196,4 @@ if __name__=='__main__':
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2, AC4, AC5 done: the finding's second failure reproduced and fixed with `billing.refunds` (decide in the tx, keyed call after commit, read first, retry on payments in, stop at the provider's 6 months); class mapped in provider-calls.md; 3 suite anchors re-pointed; check_r1 34 to 0. AC3 is the coordinator's at closure.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Second failure real (no owner of the post-commit call); billing.refunds queue with intent row, key, sweep, read-before-refund, X-Refund-Idempotency + receipt; class table; retry on every capture + daily backup (author), stop at the provider's 6-month refusal. 3 check_map_all anchors re-anchored. check_r1 34 before, 0 now. AC3 at closure.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High, 1 Medium, 1 Low); back to in-progress for the fix round.
