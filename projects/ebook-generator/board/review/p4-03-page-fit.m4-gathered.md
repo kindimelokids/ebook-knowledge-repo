@@ -4,7 +4,7 @@ title: "Page fit: restore 'measured' on item 2"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/page-fit/README.md]
 depends_on: [p4-03-page-fit.m3-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:39:23+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-03-page-fit.m4-gathered — Page fit: restore 'measured' on item 2
@@ -63,3 +65,4 @@ Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` r
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 p4-03-page-fit.m4-gathered: restored "measured:" on README item 2 (line 93); only the Treatment attribution reads as inferred; 300 lines, INDEX unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 'measured:' restored on README item 2; 300 lines.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
