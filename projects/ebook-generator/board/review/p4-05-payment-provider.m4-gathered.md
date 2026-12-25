@@ -63,7 +63,14 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 045c23c
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | 0001:82 (F6) | the result-to-send lag "only moves D later", but F6's totals count from the pause with no allowance for it; a 6 h lag puts each on-time worst case 6/12/18 h past the stated figures |
+  14 h from SES acceptance UNVERIFIED; 2 h margin the author's; pre-acceptance lags named; "never late" gone; late cases listed UNVERIFIED; SES pages re-fetched and quoted exactly; F6 recomputed (3.2/6.3/9.5; 5.7/11.3/17; 11/22/33; (b) one retry at 40 h); 0008's 10 days holds; F6 check PASS, FAIL on deletion; 300 lines, INDEX exact, no TBD.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -73,3 +80,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m3-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` stays 300 lines, INDEX exact, no TBD. F6: SES's 14 h counted from its accepting the message on our reading (`UNVERIFIED`; the API page does not say); a 2 h margin (author's choice) for the lags before acceptance (`notifications` to `messaging.send`, a refused or timed-out submission sent again, 0008 Decision 6); D = send call + 40 h; late path also for a `Transient` bounce sent again and for texts, how often `UNVERIFIED`. Recomputed: (a) about 3.2/6.3/9.5 d best, 5.7/11.3/17 d worst on time, 11/22/33 d if all late; (b) one retry at 40 h. 0008's about 10 days holds (T = D + 32 h, D′ ≤ D + 5.3 d). E35 adds `MaxDeliverySeconds` ≤ 50400 s and the soft-bounce stop notice, read 2026-12-25. m3 card's F6 check passes and fails when (a)'s on-time worst case is deleted.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. email bound counted from SES acceptance (UNVERIFIED); pre-acceptance lags named; 2 h margin (author's), debit at send + 40 h; late cases listed, UNVERIFIED; F6 recomputed; E35 adds the 50400 s cap and Transient bounce; 0008 F4's 10 days still holds.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p4-05-payment-provider.m5-gathered`.
