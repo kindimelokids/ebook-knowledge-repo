@@ -10,6 +10,7 @@
 1. [A payment confirmed while closing](#a-payment-confirmed-while-closing) — when building `billing.handleProviderEvent`
 2. [The handoff to orders](#the-handoff-to-orders) — when building `orders`' `PaymentConfirmed` handler
 3. [Payments after a restore](#payments-after-a-restore) — when building `billing`'s restore path, or the runbook
+   - [A payment still open at the window's end](#a-payment-still-open-at-the-windows-end) — when building the admin's `recheck`
 4. [Mandates at the provider](#mandates-at-the-provider) — when building `billing.mandates`
 5. [Every refusal in its write's transaction](#every-refusal-in-its-writes-transaction) — when adding a refusal or a handler
 
@@ -37,11 +38,14 @@ alone would drop both). **A capture is always taken**, whatever the recorded sta
   refunds the later one and tells the user (f09 AC22; ADR 0001 makes one provider order per attempt); a pack's credits or a plan's
   allowance are added through `ledger` in that same `db.tx`; a per-book payment is recorded `unclaimed` and
   `PaymentConfirmed` published.
-- **A late capture of a plan's first payment** (Razorpay's late authorization, [below](#payments-after-a-restore)):
-  when that payment failed, f09 AC28 cancelled its mandate at once, and a plan may not run without one ("every plan
-  has one", f09's term Mandate). Until the owner answers ([OQ-D3](account-deletion.md#open-questions)) it is refunded in
-  full at once, the user told as for a duplicate, and the plan not started (author's choice). Beat: starting the
-  plan to wait for a new mandate, a plan state the spec does not define.
+- **A late capture of a payment whose mandate f09 AC28 cancelled**: a payment that registers a mandate, which is
+  a plan's first payment (AC10) or a paused plan's own payment (AC25); renewals and retries register none (AC28).
+  When that payment failed, AC28 cancelled its mandate at once, and a plan may not run without a live one ("every
+  plan has one", f09's term Mandate; AC25's new mandate was to replace the paused plan's earlier one). Until the owner
+  answers ([OQ-D3](account-deletion.md#open-questions)) a late capture of either is refunded in full at once and the
+  user told as for a duplicate; a first payment starts no plan, and a paused plan stays paused (author's choice).
+  Beats: starting or resuming the plan to wait for a new mandate, a plan state the spec does not define; resuming a
+  paused plan under its earlier mandate, which AC25 replaces and whose debits had failed.
 
 **Every refunded duplicate is told** (f09 AC22): the same-order one above, the other-order pack or plan month, and
 the other-order per-book one through the [handoff](#the-handoff-to-orders). A refund while closing is told to the
@@ -121,7 +125,7 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 
 | State after the replay | Restore outcome |
 |---|---|
-| `created`, `failed`, `authorized` (pending at step 4, f01 AC22a, or timed out) | Kept. `billing` reads the payment at the provider once the replay is done, **whatever its age** (an event the restore lost may have moved it), and daily while **open**, so an event the restore lost, a late authorization included, still counts; one still `created` or `authorized` at the window's end is shown to the owner with its provider id (author's choice); whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)). Never refunded while not captured |
+| `created`, `failed`, `authorized` (pending at step 4, f01 AC22a, or timed out) | Kept. `billing` reads the payment at the provider once the replay is done, **whatever its age** (an event the restore lost may have moved it), and daily while **open**, so an event the restore lost, a late authorization included, still counts; one still `created` or `authorized` at the window's end goes to the owner ([below](#a-payment-still-open-at-the-windows-end)); whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)). Never refunded while not captured |
 | `auto-refunded` | Kept. `billing` never refunds it: the provider did |
 | `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
 | `delivered` | Kept (f01 AC19: no delivered book refunded) |
@@ -140,6 +144,24 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
   call's order against its commit) and ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
   from the provider (its A6).
 - The `confirmed` and `cancelled` replays touch no payment: the account still lives, so the usual rules apply.
+
+### A payment still open at the window's end
+
+At the window's end `billing` reads the payment once more; a decided state closes it as any read does (a `failed`
+read is then final: Razorpay polls the bank only "for 3 days, from the payment creation day", late-authorization.md,
+read again 2026-12-25). One the provider still shows `created` or `authorized` is listed on the admin's payments screen with its provider id, and the owner alerted.
+The owner's action there, **`billing.recheck(paymentId)`**, reads it at the provider (the two calls above) outside
+any `db.tx`, then applies the result in one, only forward (a kept payment record belongs to no user, so it is not
+refused once `isErasing`), and closes it:
+- **decided** (`failed`, `captured` or later, `auto-refunded`): recorded as any read is; a capture for an erased user
+  is refunded by the normal path; the payment leaves the list.
+- **still `created`**: the provider shows it never authorized or captured (`captured` false, `amount_refunded` 0),
+  11 days past Razorpay's polling; it is recorded `failed`, closed by the owner, with the date read, and leaves the
+  list (author's choice). A later event still counts: a capture is always taken over `failed`. Beat: leaving it
+  listed for ever, an alert with nothing to act on.
+- **still `authorized`**: money is held at the provider, which auto-refunds an authorized payment not captured in
+  time (quoted above), so it is not closed by hand: it stays listed, read daily with no end, until a read shows it
+  decided. Beat: closing it `failed` by hand, a state that would hide money the user has not got back.
 
 ## Mandates at the provider
 

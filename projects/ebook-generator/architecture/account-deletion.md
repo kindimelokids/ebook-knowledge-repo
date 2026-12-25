@@ -267,10 +267,11 @@ restored row references, and **never an erasure record** (`closure/erasures/`, `
   (late authorization, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)). f09 AC20 tells the
   user a failed payment "did not go through" and charged nothing; AC21 accepts the first confirmed payment. Until the
   answer, a late capture is accepted if its purchase is unpaid and the account open, else refunded (author's
-  choice); what the user is told when it is accepted is the owner's. A plan's first payment is the exception: f09
-  AC28 cancelled its mandate when it failed, so a late capture of it is refunded in full at once and the plan not
-  started (author's choice, [deletion-payments.md](deletion-payments.md#a-payment-confirmed-while-closing)), until
-  the owner says whether the plan should instead wait for a new mandate.
+  choice); what the user is told when it is accepted is the owner's. And what does a late capture do to a plan's
+  first payment, or a paused plan's own payment (f09 AC25), once f09 AC28 cancelled its mandate? Until the answer,
+  either is refunded in full at once: the first starts no plan, the paused plan stays paused (author's choice,
+  [deletion-payments.md](deletion-payments.md#a-payment-confirmed-while-closing)); the owner may instead have the
+  plan wait for a new mandate.
 - **OQ-D2 — for the owner: a spec gap.** A paid image swap running at confirmation. feature-07 counts a swap as a
   paid AI action (:31) and sends "account deletion while a paid AI action runs" to feature-01 (:224), but f01 AC24
   names only an order, fix, rewrite or check, and AC19's screen lists only those. Until the answer, `edits.running`
