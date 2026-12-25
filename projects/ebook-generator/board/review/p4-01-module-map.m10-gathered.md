@@ -35,10 +35,10 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m9-gathered` round 1 (quote
 
 ## Acceptance criteria
 
-- [x] AC1 — Finding 1 of `p4-01-module-map.m9-gathered`'s round 1 is closed: this card lists every assertion in check_map_all.py that differs from the inline copy on the done card it came from (m4, m5, m6, f1, m7), each with the later wording or design it follows.
+- [ ] AC1 (broken by round-2 finding 1, fixed on `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`) — Finding 1 of `p4-01-module-map.m9-gathered`'s round 1 is closed: this card lists every assertion in check_map_all.py that differs from the inline copy on the done card it came from (m4, m5, m6, f1, m7), each with the later wording or design it follows.
 - [x] AC2 — Findings 2-3 are closed: the still-created reason is scoped like the finality split, and the split says on which side a payment that registers a mandate (f09 AC10, AC25) falls, tagged UNVERIFIED if the late-authorization page does not cover it.
 - [x] AC3 — check_map_all.py (from `p4-01-module-map.m9-gathered`, plus any new assertion) passes; check_map2 clean; every file ≤300 lines; INDEX exact.
-- [ ] (owner) AC4 — Moved from `p4-01-module-map.m9-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-01-module-map.m11-gathered`, waits on the owner) AC4 — Moved from `p4-01-module-map.m9-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Files to load
 
@@ -173,3 +173,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; finding 1 split to `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`; finding 2 and AC4 (owner) to `p4-01-module-map.m11-gathered`.
