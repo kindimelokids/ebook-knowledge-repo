@@ -4,7 +4,7 @@ title: "Module map: anchored restore assertions, owner AC"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m10-gathered.f1-puts-after-commit-check]
 repo: knowledge-repo
@@ -149,3 +149,4 @@ if __name__=='__main__':
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC3 waits on the owner. check_m11: anchored restoreOutcomes/queue/puts assertions, write-verb list, single required sentence; 6 mutations all caught; f1 counts and m6 :21 pairing corrected; limits paragraph.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High, 1 Medium, 1 Low); back to in-progress for the fix round.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
