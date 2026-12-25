@@ -37,6 +37,11 @@ alone would drop both). **A capture is always taken**, whatever the recorded sta
   refunds the later one and tells the user (f09 AC22; ADR 0001 makes one provider order per attempt); a pack's credits or a plan's
   allowance are added through `ledger` in that same `db.tx`; a per-book payment is recorded `unclaimed` and
   `PaymentConfirmed` published.
+- **A late capture of a plan's first payment** (Razorpay's late authorization, [below](#payments-after-a-restore)):
+  when that payment failed, f09 AC28 cancelled its mandate at once, and a plan may not run without one ("every plan
+  has one", f09's term Mandate). Until the owner answers ([OQ-D3](account-deletion.md#open-questions)) it is refunded in
+  full at once, the user told as for a duplicate, and the plan not started (author's choice). Beat: starting the
+  plan to wait for a new mandate, a plan state the spec does not define.
 
 **Every refunded duplicate is told** (f09 AC22): the same-order one above, the other-order pack or plan month, and
 the other-order per-book one through the [handoff](#the-handoff-to-orders). A refund while closing is told to the
@@ -77,38 +82,60 @@ state the payment really reached, and refunds only a captured payment nobody was
 result yet) → `failed` (failed, declined or timed out) → `authorized` → `captured` (per-book: `unclaimed`) →
 `delivered` (claimed, or a pack's credits or a plan's allowance added) → `refund-owed` (a refund decided, not yet
 accepted by the provider) → `refunded` (the provider's refund id recorded). `auto-refunded` ends a path after
-`authorized`: a same-order duplicate (ADR 0001 E18) or an authorized payment never captured, refunded by Razorpay.
+`authorized`: a payment Razorpay refunds itself, never captured: a same-order duplicate (ADR 0001 E18), or one
+authorized but "not captured within your configured capture timeout (3 days by default)", or "authorised after your
+capture timeout", refunded "Once the refund time window has passed"; "Only payments in the `authorized` state can be
+auto-refunded", "An auto-refunded payment was never captured", and "Auto-refunds create a refund entity, just like the
+refunds you initiate" (https://razorpay.com/docs/payments/refunds/auto-refunds.md, read 2026-12-25).
 **`failed` is not final** while late authorization can follow. Razorpay, read 2026-12-25: a payment with no bank
 response "even after 10 minutes" is "marked as `Failed` due to timeout"; "Razorpay polls the bank at various
 intervals for 3 days, from the payment creation day", and on success "the payment is marked as `Authorized`"
 (https://razorpay.com/docs/payments/payments/late-authorization.md); "All payments `authorized` within 3 days from the
 time of creation are auto-captured", and "Payments in the `authorized` state are auto-refunded after the timeout",
-whose default and maximum is 3 days (https://razorpay.com/docs/payments/payments/capture-settings.md). So a payment
-is **open** until it is 6 days old (3 days of polling, plus at most 3 of capture timeout: author's bound) or the provider
-has decided it: `captured` (or any state after it) or `auto-refunded`.
+whose default and maximum is 3 days (https://razorpay.com/docs/payments/payments/capture-settings.md). Both count
+**from the payment's creation**, so a one-time payment is captured, failed for good, or left authorized for an
+auto-refund within 3 days of being created; the auto-refund's own "refund time window" is not published. A recurring
+debit (a renewal or retry) can take about 4 days from being raised, longer over a weekend or bank holiday (ADR 0001
+F2). So a payment is **open** until **14 days after its creation** (author's bound: F2's 4 days, a long holiday, and
+the unpublished refund window, with room to spare; a daily read costs nothing that matters) or until the provider has
+decided it: `captured` (or any state after it) or `auto-refunded`.
+
+**Reading a payment at the provider** (verified 2026-12-25, this map's addition to ADR 0001's adapter):
+`GET /v1/payments/:id` returns `status` (`created`, `authorized`, `captured`, `refunded`, `failed`), `captured`
+(true or false), `amount_refunded` and `refund_status` (`null`, `partial`, `full`), and no refund id
+(https://razorpay.com/docs/api/payments/fetch-with-id.md); `GET /v1/payments/:id/refunds` lists its refunds, each with
+`id`, `payment_id`, `amount` and `status` (`pending`, `processed`, `failed`)
+(https://razorpay.com/docs/api/refunds/fetch-multiple-refund-payment.md). A read maps, and is applied as an event
+would be, only forward: `created`, `failed`, `authorized`, `captured` to the same state; a refund listed (not
+`failed`) on a payment with `captured` false to `auto-refunded`, with `captured` true to `refunded` with that refund's
+`id`; a payment with no such refund keeps its state.
 
 - **What survives.** In step 4, `beginErasure` reads `billing.outcomes(userId)`: each of the user's payment ids with
   its state then, whatever it is. The `done` record stores them beside the book ids (ids and states only, ADR 0006).
 - **The `done` replay**, in its one `db.tx`, calls `billing.restoreOutcomes(userId, outcomes)`. Each payment takes
   the **later** of its recorded and its restored state: both happened, on one path, so nothing that did not happen
-  is written, and nothing moves back. Then, by that state:
+  is written, and nothing moves back. One exception: **`refunded` is never written without a refund id**; the record
+  holds states only, so a record's `refunded` over a restored row with no refund id is written `refund-owed`, and the
+  refund step's provider read records `refunded` with the provider's id, never refunding twice. Beat: storing the
+  refund id in the record (a further addition to ADR 0006, and the amount and time would still be missing). Then:
 
 | State after the replay | Restore outcome |
 |---|---|
-| `created`, `failed`, `authorized` (pending at step 4, f01 AC22a, or timed out) | Kept. While **open**, `billing` reads the payment at the provider once the replay is done and daily until it is closed, so an event the restore lost, a late authorization included, still counts; whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)). Never refunded while not captured |
+| `created`, `failed`, `authorized` (pending at step 4, f01 AC22a, or timed out) | Kept. `billing` reads the payment at the provider once the replay is done, **whatever its age** (an event the restore lost may have moved it), and daily while **open**, so an event the restore lost, a late authorization included, still counts; one still `created` or `authorized` at the window's end is shown to the owner with its provider id (author's choice); whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)). Never refunded while not captured |
 | `auto-refunded` | Kept. `billing` never refunds it: the provider did |
 | `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
 | `delivered` | Kept (f01 AC19: no delivered book refunded) |
 | `refund-owed` | Kept; the refund step below runs |
-| `refunded` | Kept. Its refund id is already recorded |
+| `refunded` | Kept if the restored row holds its refund id; else `refund-owed`, as above, until the provider's id is read |
 
-- **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first: it issues a
-  refund only on a payment the provider shows `captured` and not refunded, and records `refunded` only with the
-  provider's refund id. A refusal (ADR 0001 F5, low balance) is retried every 6 hours for 7 days (author's bound),
-  with the owner alerted at the first refusal and when retries stop; the payment then stays `refund-owed` on the
-  admin's payments screen until the owner tops up and retries it there (a kept payment record belongs to no user,
-  so this is not an action refused once `isErasing`). Reading a payment at the provider is ADR 0001's adapter call,
-  `UNVERIFIED`. A payment the provider shows already refunded is recorded `refunded` with that id, never refunded again.
+- **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first (the two
+  calls above): it issues a refund only on a payment the provider shows `captured` and not refunded, and records
+  `refunded` only with the provider's refund id. A payment the provider shows already refunded is recorded `refunded`
+  with that id, never refunded again. A refusal (ADR 0001 F5, low balance) leaves it `refund-owed` and alerts the
+  owner at once (ADR 0001 Decision 4); it shows on the admin's payments screen, whose retry runs this step (a kept
+  payment record belongs to no user, so this is not refused once `isErasing`). **What issues it again, how often and
+  until when is `risk-001`'s**, with the `billing.refunds` queue it adds, set against ADR 0001 Decision 4's "issued
+  again once payments come in"; the map sets no schedule of its own.
 - **No path leaves a user paid and unrefunded, or refunded for nothing.** What remains is `risk-001`'s (the refund
   call's order against its commit) and ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
   from the provider (its A6).
@@ -125,6 +152,13 @@ entries run once the runbook starts the job runner, after step 6) as in the norm
 it. A UPI token's cancel returns `cancellation_initiated`, which Razorpay says not to treat as a final state: the
 entry stays, re-reading the token on `jobs`' retry, until it reads `cancelled` or a `token.cancelled` event names it;
 only then is it done. A provider event for a token whose mandate row is gone acts on no user and changes nothing.
+
+**A retry limit, and never a cancel lost unseen** (f09 AC28). An entry is retried on `jobs`' retry for at most 14 days
+(author's bound: how long a UPI cancel stays `cancellation_initiated` is not published, `UNVERIFIED`). At the limit
+it ends, and in that step `billing` writes the mandate's `billing_mandates` row as `cancel-unconfirmed` (again, if
+`billing.eraseUser` removed it), holding only the provider's customer and token ids, no user, and alerts the owner. The
+admin's payments screen lists it until a `token.cancelled` event names it or the owner's retry there, a new entry,
+reads it final; only then is the row removed.
 
 ## Every refusal in its write's transaction
 

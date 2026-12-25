@@ -35,9 +35,10 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | `metering_usage` | anonymised: user and book removed, cost and date kept | AC30; the owner's cost totals stay right (author's choice) |
 | `notifications_notices`, `notifications_sent` | erased (neither holds an address) | AC28: no address or number kept |
 | queues `messaging.send`, `messaging.signin` | an entry holds a contact until sent or dropped (a queued notice at most 3 days, ADR 0007), a sign-in entry until its code or link expires (10 minutes or 1 hour); then `jobs` deletes its payload and keeps only its key | AC26 (a refund notice still arrives), AC28 (nothing kept after); ADR 0008 Decision 4 |
+| `messaging_queued` | nothing to erase: a row per queued entry (its key, queue and `ref`, the user id, no contact), deleted when its entry is sent, dropped or expires, as the entry's payload is | AC28, AC30; what `dropQueued` reads after a restore |
 | `ledger_entries` | erased | AC19, AC23, AC26: credits given up and deleted; whether forfeiting is lawful: `UNVERIFIED`, for a lawyer (research Q41) |
 | `billing_payments`, `billing_refunds` | **kept**, with the link to orders and books and the user's contact removed | the payment records the law requires (SPEC F1; AC19, AC28, AC30). Which records, and how long: `UNVERIFIED`, for a lawyer (feature-01 §Out of scope; SPEC §Left to Phase 4) |
-| `billing_mandates` | cancelled at confirmation, in `close`'s `db.tx` (AC21), at the provider through `billing.mandates`, whose entries carry the provider's customer and token ids and so run after `billing.eraseUser` too ([mandates](deletion-payments.md#mandates-at-the-provider)); only the provider's mandate and payment ids kept, inside the kept payment record | AC22, AC22a: a debit taken or confirmed later is refunded at once |
+| `billing_mandates` | cancelled at confirmation, in `close`'s `db.tx` (AC21), at the provider through `billing.mandates`, whose entries carry the provider's customer and token ids and so run after `billing.eraseUser` too ([mandates](deletion-payments.md#mandates-at-the-provider)); only the provider's mandate and payment ids kept, inside the kept payment record, and a row whose cancel stayed unconfirmed at its retry limit kept with only the provider's customer and token ids, no user, until the owner sees it final | AC22, AC22a: a debit taken or confirmed later is refunded at once |
 | `billing_plans`, `billing_country` | erased | AC23 |
 | `images_assets`, `images_guides`, storage `images/` | erased | AC23 (uploads and generated images are the book's files) |
 | `validator_reports` | erased | AC30: no sensitive finding of the book left for the admin (R36) |
@@ -226,7 +227,8 @@ the same record later than it, replays it whole again. No partial replay can lea
   `db.tx`: each payment takes the later of its recorded and restored state, and only a captured, undelivered one is
   refunded ([after a restore](deletion-payments.md#payments-after-a-restore)). After that commit the replay calls
   `messaging.dropQueued(userId)`: every restored `messaging.send` or `messaging.signin` entry whose `ref` is the
-  user is dropped before the runner starts, the final text included, so none is sent again. It needs no contact,
+  user is dropped before the runner starts, by its row in `messaging`'s own index `messaging_queued` (beat: a
+  `jobs.dropByRef`, which would make `p4-06`'s runner search payloads it should only run), the final text included, so none is sent again. It needs no contact,
   which `accounts.profile` no longer has once step 6 ran; then it puts any record a restored row owes and runs steps 6 and 8 itself; a crash there
   replays the `done` path again, every function idempotent on a partly erased user. **Step 7
   never runs**: a closure with a `done` record is finished by the replay whatever its restored row, one restored as
@@ -234,8 +236,8 @@ the same record later than it, replays it whole again. No partial replay can lea
   touch; a preview or running work the restored database brings back is rows, which step 6 erases.
 
 Otherwise the restored row stands and resumes as it stood once the job runner starts. Restored queue entries run
-only after the replay, and every step but `messaging`'s (dropped above: they hold a contact, no row) first checks its
-own row, so an entry for an erased id does nothing and writes
+only after the replay, and every step first checks its own row (`messaging`'s its `messaging_queued` row, which
+`dropQueued` marked), so an entry for an erased id does nothing and writes
 no `metering` row (AC30). A user the restored database does not hold has nothing to cancel or erase. `library` lists
 `library/erasures/` and runs `deleteBook`'s erasure again for each book record; not being a user's request, it is not
 refused while `isClosing` is set (f08 AC24). The runbook then sweeps only blobs that no
@@ -265,7 +267,10 @@ restored row references, and **never an erasure record** (`closure/erasures/`, `
   (late authorization, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)). f09 AC20 tells the
   user a failed payment "did not go through" and charged nothing; AC21 accepts the first confirmed payment. Until the
   answer, a late capture is accepted if its purchase is unpaid and the account open, else refunded (author's
-  choice); what the user is told when it is accepted is the owner's.
+  choice); what the user is told when it is accepted is the owner's. A plan's first payment is the exception: f09
+  AC28 cancelled its mandate when it failed, so a late capture of it is refunded in full at once and the plan not
+  started (author's choice, [deletion-payments.md](deletion-payments.md#a-payment-confirmed-while-closing)), until
+  the owner says whether the plan should instead wait for a new mandate.
 - **OQ-D2 — for the owner: a spec gap.** A paid image swap running at confirmation. feature-07 counts a swap as a
   paid AI action (:31) and sends "account deletion while a paid AI action runs" to feature-01 (:224), but f01 AC24
   names only an order, fix, rewrite or check, and AC19's screen lists only those. Until the answer, `edits.running`
