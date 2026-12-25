@@ -33,6 +33,7 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 
 - [ ] AC1 — `architecture/phase-4-gate.md` lists each ADR, prototype and document with its verdict, what each prototype proved, and every risk R1-R6 as settled or still open with its owner.
 - [ ] AC2 — Questions only the owner, a lawyer or an accountant can answer are listed for the owner.
+- [ ] AC3 — (owner) Moved from `p4-01-module-map.m11-gathered` AC3: a pack payment pending at confirmation follows the owner's Phase 4 gate answer to OQ-D1 (HANDOFF gate list); the module map's provisional refund, labelled the author's choice, is changed to match the answer if it differs.
 
 ## Files to load
 

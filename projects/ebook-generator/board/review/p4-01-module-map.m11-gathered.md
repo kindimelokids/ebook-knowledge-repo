@@ -36,7 +36,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m10-gathered` round 2 findi
 
 - [x] AC1 — Finding 2 of `p4-01-module-map.m10-gathered`'s round 2 is closed: the restored assertions (restoreOutcomes in the replay's one db.tx; restored queue entries run only after the replay; puts after the commit) match with a right boundary, so 'only after the replay begins, alongside it' and a db.tx 'of billing's own, committed after' fail; each has a mutation on the card that it catches.
 - [x] AC2 — The whole suite passes on the result.
-- [ ] (owner) AC3 — Moved from `p4-01-module-map.m10-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-12-architecture-gate`, waits on the owner) AC3 — Moved from `p4-01-module-map.m10-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 - [x] AC4 — Findings 1-3 of `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`'s round 1 (quoted on its done card) are closed: check_puts's inside-the-transaction test catches any write of an owed record (written, stored, saved, put), not only the word put; its after-commit test fails when a sentence contradicting the required one is added in the same span **and uses a word of W** (one without, such as the round-1 reviewer's C2, passes: a known gap, under AC5); the class section's counts and the m6 :21 pairing are corrected.
 - [x] AC5 — The card states, in one paragraph, what these text checks can and cannot catch (a regression aid over the docs' wording, not proof of the design): they catch the deletion or rewording of an anchored literal and any word of W in their spans, and not a contradicting clause added beside an anchor with no word of W (the round-1 reviewer's O1, O2, C2), which is a reviewer's job; that gap, and any like it, is recorded there, not carded.
 
@@ -157,7 +157,15 @@ Fixes before round 2:
 | 2 | Medium: AC4 claimed the after-commit test fails on any contradicting sentence | AC4 and the check's description narrowed to sentences with a word of W; C2 named as a known pass | yes: C2 (after the required sentence) PASS 0 on all four | the same run |
 | 3 | Low: "4 widenings" counted lines | "5 widened conditions on 4 lines" (f1 :26 has two) | yes: f1 :26 holds two "or" alternatives | m6.f1 done-card copy :26 against check_map_all |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 8c3af13
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | card :115 (check_m11 header comment) | the comment still says "any write of an owed record caught; contradictions caught", round 1's overclaim, contradicting AC5 :99-105; it would travel with the check if merged |
+  | 2 | Low | card :40 (AC4), :37 (AC1) | AC4's "catches any write" and AC1's "of billing's own, committed after fails" read broader than the checks (a synonym outside W; the phrase after the anchor); AC5 records both |
+  Round-1 fixes hold: AC5 claims only what is caught; O1, O2 and C2 pass all four checks as stated; AC4 limited; "5 widened conditions on 4 lines". check_m11 byte-identical; suite passes; check_map2 clean; architecture/ unchanged.
+  ```
 
 ## Handoff log
 
@@ -170,3 +178,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 fixes: AC4, AC5 and the limits paragraph now claim only what is caught; O1, O2, C2 reproduced (PASS on all four) and recorded as a reviewer's gap; 5 widened conditions on 4 lines; check_m11 unchanged.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; findings to `p4-01-module-map.m12-gathered`; AC3 (owner) to the gate card.
