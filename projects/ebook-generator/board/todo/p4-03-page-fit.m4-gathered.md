@@ -1,0 +1,62 @@
+---
+id: p4-03-page-fit.m4-gathered
+title: "Page fit: restore 'measured' on item 2"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/prototypes/page-fit/README.md]
+depends_on: [p4-03-page-fit.m3-gathered]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-24
+---
+
+# p4-03-page-fit.m4-gathered — Page fit: restore 'measured' on item 2
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` round 1 (quoted on its done card).
+
+## Acceptance criteria
+
+- [ ] AC1 — README item 2 (around line 93) says again that the case-overhead figures are measured, and only the Treatment attribution is inferred; README ≤300 lines with an exact INDEX.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `projects/ebook-generator/board/done/p4-03-page-fit.m3-gathered.md` | the finding |
+| `projects/ebook-generator/prototypes/page-fit/README.md` | lines 88-100 |
+
+## Out of scope
+
+- New measurements.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-03-page-fit.m3-gathered`'s round-1 PASS.

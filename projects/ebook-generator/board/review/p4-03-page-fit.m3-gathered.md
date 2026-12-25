@@ -57,7 +57,14 @@ Gathered per speed-up (b); gates nothing, run before p4-12. Source: `p4-03-page-
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 43c0af2
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Low | README.md:93 | the rewrap dropped "measured:" from item 2; with "inferred" two lines below, a reader may take the 5.4/5.6/5.8% figures as inferred |
+  Treatment inference and figures check (43.0 words at +15%); re-run advice matches fit_bias.py at 905c607; no other fact lost; README 300, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -67,3 +74,4 @@ Gathered per speed-up (b); gates nothing, run before p4-12. Source: `p4-03-page-
 - 2026-12-25 p4-03-page-fit.m3-gathered: README labels Treatment as inferred from sample lengths and the re-run advice names ac1_summary.json and a scratch RESULTS; 300 lines, INDEX exact, prototypes/INDEX count unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Treatment stated as inferred from sample lengths; re-run advice names ac1_summary.json and a scratch RESULTS folder. README 300 lines.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; Low 1 to `p4-03-page-fit.m4-gathered`.

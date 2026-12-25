@@ -114,7 +114,15 @@ r=check_m10(sys.argv); print('m10','FAIL' if r else 'PASS',len(r),r); sys.exit(1
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 1 Medium, 0 Low), reviewer-architecture, 2026-12-25, pinned 6cb2afc
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | card :70, :77, :79 | two changelog rows drop a condition the doc still states: m5's restoreOutcomes call inside the replay's one db.tx (account-deletion.md:226) and m4's "restored queue entries run only after the replay" (:238-239); mutating either passes check_map_all, so earlier fixes can regress unseen while the card says nothing was weakened |
+  | 2 | Medium | m9 done card check_map_all.py :84-85, :403; card :68-70 | check_m4/m5 now read account-deletion.md and deletion-payments.md joined; not in the changelog (account-deletion.md alone fails 2 m4 assertions) |
+  AC2 and AC3 pass; 14 rows otherwise complete; cited lines carry the wording; late-authorization page re-fetched.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -124,3 +132,4 @@ r=check_m10(sys.argv); print('m10','FAIL' if r else 'PASS',len(r),r); sys.exit(1
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3 done (14 differing assertions listed; a mandate's registration payment counts as one-time, `UNVERIFIED`; the still-created reason scoped); AC4 waits on the owner.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner. 14-row changelog of check_map_all vs the done-card copies; mandate-registering payments on the one-time side (author, UNVERIFIED); still-created reason scoped. check_m10 7 on m9 pin, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High, 1 Medium); back to in-progress for the fix round.
