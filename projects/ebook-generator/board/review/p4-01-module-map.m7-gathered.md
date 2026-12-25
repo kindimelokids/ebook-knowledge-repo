@@ -4,7 +4,7 @@ title: "Module map: gathered findings (dropQueued interface, mandate retry limit
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m6-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:00:24+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m7-gathered — Module map: gathered findings (dropQueued interface, mandate retry limit)
@@ -132,3 +134,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3, AC5, AC6 done (messaging_queued index, 14-day mandate limit, Razorpay reads verified, refund retry to risk-001, refunded only with an id, auto-refund mapped, plan late capture refunded, 14-day window from creation); AC4 waits on the owner; check_m7 32 to 0.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner (OQ-D1). messaging_queued index for dropQueued (jobs unchanged); mandate cancel retried 14 days (author, UNVERIFIED) then cancel-unconfirmed with owner alert; refund reads verified; refund retry handed to risk-001; ADR 0006 additions in Gaps; never refunded without a refund id; auto-refunded mapped; plan first-payment late capture refunded (author; OQ-D3); open window 14 days from creation. check_m7 32 before, 0 now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
