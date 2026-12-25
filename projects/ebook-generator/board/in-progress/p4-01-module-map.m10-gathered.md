@@ -67,16 +67,18 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m9-gathered` round 1 (quote
 
 `check_map_all.py` is on `done/p4-01-module-map.m9-gathered.md`. Each row is an assertion that differs from the copy
 inline on its own done card, with the doc change it follows. Lines are the cards' copies; doc lines are today's.
-Each change is narrower string-matching on the new wording, not a removed condition. check_m8 has no difference.
+Each change follows new wording. **Two dropped a condition the doc still states, by mistake** (m4 :47's second row,
+m5 :42): both are restored in check_m10 below, and in the scratchpad's check_map_all.py. check_m8 has no difference.
 
 | Copy, line | Card's copy expects | check_map_all.py expects | Follows |
 |---|---|---|---|
 | m4 :16 | `{key?, pool?}` | `{key?, pool?` | m6 round-1 H2 added `ref?` to `messaging.send` (module-map.md:38) |
 | m4 :21 | `L2, L3 and L5` | `L2 per number`, `L3 per requester`, `L5 per number` | m5 named each limit as ADR 0007 does (module-map.md:39) |
 | m4 :47 | ``then `beginErasure` `` (closed) | ``then `beginErasure`` (open) | m5 gave `beginErasure` its arguments (account-deletion.md:225) |
-| m4 :47 | `job runner only after the replay` | `job runner is paused` | m5: writes stopped through the reconcile (account-deletion.md:206) |
+| m4 :47 | `job runner only after the replay` | `job runner is paused` (narrowed by mistake: dropped "restored queue entries run only after the replay", still at account-deletion.md:238-239; **restored in check_m10**) | m5: writes stopped through the reconcile (account-deletion.md:206) |
 | m5 :34 | `holdUnclaimed(userId)` | `restoreOutcomes(userId, outcomes)` | m6 round-1 H1 replaced the hold by outcomes; f1 kept the name (module-map.md:46, account-deletion.md:226) |
-| m5 :42 | `` `billing.holdUnclaimed(userId)`, all in the one `db.tx` ``; `After that commit the replay puts` | ``all in the one `db.tx` ``; `After that commit the replay` | the same H1; m6 put `dropQueued` before the record put (account-deletion.md:228) |
+| m5 :42 | `` `billing.holdUnclaimed(userId)`, all in the one `db.tx` ``; `After that commit the replay puts` | ``all in the one `db.tx` `` (narrowed by mistake: dropped that the call is inside the replay's one `db.tx`, still at account-deletion.md:226; **restored in check_m10** as ``` `billing.restoreOutcomes(userId, the record's outcomes)`, all in the one `db.tx` ```); `After that commit the replay` | m6 round-1 H1 replaced the hold by outcomes; m6 put `dropQueued` before the record put (account-deletion.md:228) |
+| m4, m5 (inputs) | read account-deletion.md alone | read account-deletion.md and deletion-payments.md joined (`rd(JOINED)`) | m6 split deletion-payments.md out of account-deletion.md; account-deletion.md alone fails 2 m4 assertions ("no receipt or notice", "already accepted by another payment"), both now in deletion-payments.md |
 | m5 :48 | `one sweep (10 minutes)` | `at most 10 minutes after the store answers again` | m6 restated the bound from when the store answers (account-deletion.md:255) |
 | m6 :13 | `...unrefunded**` (bold closed) | `...unrefunded` | f1 extended it to "or refunded for nothing" (deletion-payments.md:144) |
 | m6 :20 | `` `delivered` **only if the record lists it so** ``; `issues one only if none is shown` | `refunds only a captured payment nobody was given anything for`; `never refunded again` | f1's state-by-state restore (deletion-payments.md:83, :139) |
@@ -88,9 +90,12 @@ Each change is narrower string-matching on the new wording, not a removed condit
 
 ## Regression check
 
-Run `check_map_all.py` (m9 done card), then this, from `projects/ebook-generator/architecture/` with the same four
-arguments. Results, 2026-12-25: check_map_all ALL PASS 0, this PASS 0; on the m9 result this fails (7) and
-check_map_all passes. check_map2 (28 modules, 126 edges, 0 bad, no cycle, 54/54 fates, 14 eraseUser) and readonly
+**The suite is `check_map_all.py` (m9 done card) and `check_m10` below, together.** Run both from
+`projects/ebook-generator/architecture/` with the same four arguments. Results, 2026-12-25: check_map_all ALL PASS 0,
+check_m10 PASS 0; on the m9 result check_m10 fails (7) and check_map_all passes. **Mutations, each on a copy:** (1)
+`restoreOutcomes` moved out to "a later transaction", "all in the one `db.tx`" kept for the rest; (2) restored queue
+entries run "at once". The m9 check_map_all passes both (the reviewer's finding, reproduced); check_m10 fails each with
+1 (H1 lines), and so does the scratchpad check_map_all.py with the two restored assertions. check_map2 (28 modules, 126 edges, 0 bad, no cycle, 54/54 fates, 14 eraseUser) and readonly
 pass; files 279, 280, 203 lines, INDEX exact (book-schema rows 228, 1404, 83).
 
 ```python
@@ -98,6 +103,10 @@ pass; files 279, 280, 203 lines, INDEX exact (book-schema rows 228, 1404, 83).
 import re,sys
 def check_m10(argv):
     n=lambda t: re.sub(r'\s+',' ',t); dpn=n(open(argv[2]).read()); f=[]
+    dn=n(open(argv[1]).read())
+    # round-1 High: two conditions check_map_all narrowed by mistake (m4 :47, m5 :42), restored
+    if "`billing.restoreOutcomes(userId, the record's outcomes)`, all in the one `db.tx`" not in dn: f.append('m10 H1: restoreOutcomes not in the replay\'s one db.tx (m5 :42)')
+    if 'Restored queue entries run only after the replay' not in dn: f.append('m10 H1: restored queue entries may run before the replay ends (m4 :47)')
     k="### A payment still open at the window's end"
     sec=dpn.split(k)[1].split('## ')[0] if k in dpn else ''
     for w in ['A **payment that registers a mandate**, a plan\'s first payment (f09 AC10) or a paused plan\'s own payment (AC25)',
@@ -123,6 +132,13 @@ r=check_m10(sys.argv); print('m10','FAIL' if r else 'PASS',len(r),r); sys.exit(1
   | 2 | Medium | m9 done card check_map_all.py :84-85, :403; card :68-70 | check_m4/m5 now read account-deletion.md and deletion-payments.md joined; not in the changelog (account-deletion.md alone fails 2 m4 assertions) |
   AC2 and AC3 pass; 14 rows otherwise complete; cited lines carry the wording; late-authorization page re-fetched.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: two changelog rows dropped a condition the doc still states (restoreOutcomes inside the replay's one `db.tx`; restored queue entries run only after the replay), so either could regress unseen | both conditions are assertions in check_m10 and in the scratchpad check_map_all.py; the two rows and the "not a removed condition" sentence corrected; the suite is check_map_all plus check_m10 | yes: both mutations pass the m9 check_map_all | check_m10 fails each mutation (1 each), passes the doc |
+| 2 | Medium: m4 and m5 read the joined files, not in the changelog | row added: follows m6's split; account-deletion.md alone fails 2 m4 assertions | yes: check_m4 on account-deletion.md alone, FAIL 2 | the changelog row |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -134,3 +150,4 @@ r=check_m10(sys.argv); print('m10','FAIL' if r else 'PASS',len(r),r); sys.exit(1
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High, 1 Medium); back to in-progress for the fix round.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 fixes: the two narrowed conditions restored in check_m10 (both mutations now fail), joined-input row added; Fixes before round 2 table.
