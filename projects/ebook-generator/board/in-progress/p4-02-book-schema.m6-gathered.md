@@ -31,8 +31,8 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m5-gathered` round 1 (quot
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1 of `p4-02-book-schema.m5-gathered`'s round 1 is closed: the C19 bullet (book-schema.md:44) says worksheet items are not the extras' item counts and points at them, as :47 points back.
-- [ ] AC2 — ≤300 lines; INDEX exact; architecture/INDEX.md's count for book-schema.md exact.
+- [x] AC1 — Finding 1 of `p4-02-book-schema.m5-gathered`'s round 1 is closed: the C19 bullet (book-schema.md:44) says worksheet items are not the extras' item counts and points at them, as :47 points back.
+- [x] AC2 — ≤300 lines; INDEX exact; architecture/INDEX.md's count for book-schema.md exact.
 
 ## Files to load
 
@@ -52,7 +52,7 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m5-gathered` round 1 (quot
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-25, 0 items fixed.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -67,3 +67,5 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m5-gathered` round 1 (quot
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `p4-02-book-schema.m5-gathered`'s round-1 PASS.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 architect: C19 bullet (book-schema.md:44) now says worksheet items are not the extras' item counts, fixed below; :47 already points back. Still 228 lines; INDEX counts unchanged.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. C19 bullet now points at the extras' item counts; 228 lines, INDEX unchanged.

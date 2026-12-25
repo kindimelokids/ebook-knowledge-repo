@@ -41,7 +41,7 @@ Editable means feature-07 AC7, or the owner on 2026-12-24, lets the user change 
 Not editable: `Profile`, `CopyrightPage`, `DisclaimerPage`. **Fixed counts**, by what may change them:
 - Rewrite with AI, per the owner: sections, steps, cases, picture-book pages (D-Q2; F07 AC8); callouts, MCQ options,
   table rows (D-Q4).
-- No user edit, a rewrite undecided (C19): worksheet items (the entries inside the one worksheet) and their options,
+- No user edit, a rewrite undecided (C19): worksheet items (the entries inside the one worksheet; not the extras' item counts, fixed below) and their options,
   table columns, `blankRows`, a case part's tables.
 - Never, in any version: chapters (F07 AC8; AC16 rewrites one chapter in place), picture-book parts (F07 AC8; the
   author's reading, C20), extras' item counts (3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements; not the
