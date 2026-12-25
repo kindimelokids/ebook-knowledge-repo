@@ -57,30 +57,50 @@ after it finds an accepted order that `orders.running` holds in step 3 (AC24). E
 redelivery (after a crash before the ack, and a close or cancel since) finds the payment claimed or refunded and does
 nothing, whatever the flag now says: never delivered and refunded, never claimed after a refund. No payment confirmed
 after the close commits is ever `unclaimed`, so step 3's wait is fixed at the commit and ends once the handler has
-run: every confirmed payment ends delivered or refunded in the database, never neither (f09 AC5, AC21; f03); the
+run: every captured payment ends delivered or with its refund decided (`refund-owed`, then `refunded`) in the
+database, never neither (f09 AC5, AC21; f03); the
 provider call after it is `risk-001`'s. Beat: (b) `billing` accepting the order itself, which needs an upward call
 (rank 4 to 7); (c) `close` refusing while a payment is unclaimed, which turns a queue delay into a refused
 confirmation.
 
 ## Payments after a restore
 
-A restore can bring back a user's payment in a state the live database had left: `unclaimed` when it was claimed or
-refunded; claimed when its order failed and was refunded; refunded in the database while the provider refused it
-(ADR 0001 F5) or the refund was lost. **The outcome comes from a record that survives, never from the absence of a
-refund at the provider.**
+A restore can bring back a user's payment in a state the live database had left behind. **A restore writes only a
+state the payment really reached, and refunds only a captured payment nobody was given anything for**
+(Razorpay refunds only a payment in the `captured` state, https://razorpay.com/docs/api/refunds/create-normal.md).
+
+**Every state `billing` holds**, on one path per payment, each later than the one before it: `created` (pending: no
+result yet) → `authorized` → `captured` (per-book: `unclaimed`) → `delivered` (claimed, or a pack's credits or a
+plan's allowance added) → `refund-owed` (a refund decided, not yet accepted by the provider) → `refunded` (the
+provider's refund id recorded). Two end a path early: `failed` (failed or declined, from `created` or `authorized`)
+and `auto-refunded` (a same-order duplicate, never captured; Razorpay refunds it, ADR 0001 E18).
 
 - **What survives.** In step 4, `beginErasure` reads `billing.outcomes(userId)`: each of the user's payment ids with
-  `delivered` (a claimed per-book payment not refunded; a pack's credits or a plan's allowance added) or `refunded`
-  (a refund recorded, made at the provider or still owed). Step 3 left none `unclaimed`, so each has one. The `done`
-  record stores them beside the book ids: ids and states only, as ADR 0006 allows.
-- **The `done` replay**, in its one `db.tx`, calls `billing.restoreOutcomes(userId, outcomes)`. Each restored
-  payment of the user becomes `delivered` **only if the record lists it so**; every other one, a restored `unclaimed`
-  one included, becomes `refunded` and owes a refund: `billing`'s refund step reads the payment's refunds at the
-  provider and issues one only if none is shown (the adapter call is ADR 0001's, `UNVERIFIED`), retrying a refusal
-  (F5) with the owner alerted until it succeeds. A replayed `PaymentConfirmed` then finds nothing `unclaimed`.
-- **No path leaves a user paid and unrefunded** without a surviving record of delivery (f01 AC19 the other way: no
-  delivered book refunded). What remains is `risk-001`'s (the refund call's order and retry against its commit) and
-  ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt from the provider (its A6).
+  its state then, whatever it is. The `done` record stores them beside the book ids (ids and states only, ADR 0006).
+- **The `done` replay**, in its one `db.tx`, calls `billing.restoreOutcomes(userId, outcomes)`. Each payment takes
+  the **later** of its recorded and its restored state: both happened, on one path, so nothing that did not happen
+  is written, and nothing moves back. Then, by that state:
+
+| State after the replay | Restore outcome |
+|---|---|
+| `created`, `authorized` (pending at step 4, f01 AC22a) | Kept. `billing` reads the payment at the provider once the replay is done, so an event the restore lost still counts; whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)); if it fails, `failed`. Never refunded while not captured |
+| `failed` | Kept. Nothing refunded, nothing sent |
+| `auto-refunded` | Kept. `billing` never refunds it: the provider did |
+| `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
+| `delivered` | Kept (f01 AC19: no delivered book refunded) |
+| `refund-owed` | Kept; the refund step below runs |
+| `refunded` | Kept. Its refund id is already recorded |
+
+- **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first: it issues a
+  refund only on a payment the provider shows `captured` and not refunded, and records `refunded` only with the
+  provider's refund id. A refusal (ADR 0001 F5, low balance) is retried every 6 hours for 7 days (author's bound),
+  with the owner alerted at the first refusal and when retries stop; the payment then stays `refund-owed` on the
+  admin's payments screen until the owner tops up and retries it there (a kept payment record belongs to no user,
+  so this is not an action refused once `isErasing`). Reading a payment at the provider is ADR 0001's adapter call,
+  `UNVERIFIED`. A payment the provider shows already refunded is recorded `refunded` with that id, never refunded again.
+- **No path leaves a user paid and unrefunded, or refunded for nothing.** What remains is `risk-001`'s (the refund
+  call's order against its commit) and ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
+  from the provider (its A6).
 - The `confirmed` and `cancelled` replays touch no payment: the account still lives, so the usual rules apply.
 
 ## Mandates at the provider

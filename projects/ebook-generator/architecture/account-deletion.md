@@ -121,11 +121,11 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    locks the user's row; with `recheck` (always, but in a replay) step 3's conditions are checked again under that
    lock, and if any holds, nothing is committed and step 3 runs again (an admin fix committed just before, say).
    Then it reads the contact and language (`accounts.profile`), the text pool (`accounts.poolOf`) and the book ids
-   (`library.books`, with any `bookIds` passed), and each payment's outcome (`billing.outcomes`,
+   (`library.books`, with any `bookIds` passed), and each payment's state then (`billing.outcomes`,
    [after a restore](deletion-payments.md#payments-after-a-restore)), and moves the row from `waiting` to `erasing` (compare-and-set)
    with `stateAt` and `recordDue`, storing them: the `done` record is owed from this commit (ADR 0006). After it,
    `cancel` is refused, and so is every admin action and every notice for the user.
-5. Put the `done` record with the book ids and payment outcomes, and clear `recordDue`. No erase step starts until it is stored, so a
+5. Put the `done` record with the book ids and payment states, and clear `recordDue`. No erase step starts until it is stored, so a
    restore can never bring back a `waiting` row, open to a cancel, for an account already partly erased.
 6. `eraseUser` on `fixes`, `edits`, `orders`, `generation`, `library`, `validator`, `images`, `metering`, `ledger`,
    `billing`, `catalog`, `notifications`, `admin`, `accounts`. `library.eraseUser` first deletes the book rows in one
@@ -158,7 +158,7 @@ in a per-user folder, `closure/erasures/<userId>/<closureId>.<state>.json`, one 
 |---|---|---|
 | `confirmed` | `close` (C4) | user and closure ids, the state, `stateAt` |
 | `cancelled` | `cancel` (AC27) | the same |
-| `done` | step 4, which moves the row to `erasing`: erasure cannot be undone after it | the same, the book ids, and each payment id with `delivered` or `refunded` |
+| `done` | step 4, which moves the row to `erasing`: erasure cannot be undone after it | the same, the book ids, and each payment id with its state at step 4, whichever of billing's states it is |
 
 - **Owed in the database first** (ADR 0006's `recordDue` outbox, the author's choice there). The committing `db.tx`
   sets `recordDue` on the row. The writer puts the record right after the commit; a sweep every 10 minutes (the
@@ -223,8 +223,8 @@ the same record later than it, replays it whole again. No partial replay can lea
   the sign-up grant made, the account back in use (p4-16.m3 brings ADR 0006 to the same).
 - `done`: `confirmClosure`, then `beginErasure(closureId, stateAt, {bookIds: the record's, recheck: false})`, row and
   flag set to `erasing` (the record proves step 3 passed), with `billing.restoreOutcomes(userId, the record's outcomes)`, all in the one
-  `db.tx`: a payment is `delivered` only if the record says so, any other refunded, a restored `unclaimed` one
-  included ([after a restore](deletion-payments.md#payments-after-a-restore)). After that commit the replay calls
+  `db.tx`: each payment takes the later of its recorded and restored state, and only a captured, undelivered one is
+  refunded ([after a restore](deletion-payments.md#payments-after-a-restore)). After that commit the replay calls
   `messaging.dropQueued(userId)`: every restored `messaging.send` or `messaging.signin` entry whose `ref` is the
   user is dropped before the runner starts, the final text included, so none is sent again. It needs no contact,
   which `accounts.profile` no longer has once step 6 ran; then it puts any record a restored row owes and runs steps 6 and 8 itself; a crash there

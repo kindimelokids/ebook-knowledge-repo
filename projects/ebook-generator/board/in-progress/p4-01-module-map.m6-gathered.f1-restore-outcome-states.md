@@ -23,11 +23,13 @@ branch:
 1. [The finding, verbatim](#the-finding-verbatim) — the contract
 2. [Reproduction](#reproduction)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Files to load](#files-to-load)
-5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+4. [Fix and class](#fix-and-class)
+5. [Regression check](#regression-check)
+6. [Files to load](#files-to-load)
+7. [Out of scope](#out-of-scope)
+8. [Pre-flight](#pre-flight)
+9. [Review](#review)
+10. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -50,14 +52,75 @@ Observed 2026-12-25 (round-2 reviewer): the declined payment is neither delivere
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing: every payment state billing can hold (pending, failed or declined, authorized, captured, auto-refunded duplicate, refunded, delivered) gets a stated restore outcome; only a captured, undelivered payment is refunded; no false refund is written to the kept records; any retry has a bound and an owner alert.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
+
+## Fix and class
+
+**AC1, the reproduction after the fix.** One declined card attempt, then the account closed. Step 4 records the
+payment as `failed`. After a restore from before step 4, the restored state is `failed` (or `created`, if the backup
+predates the decline); the replay takes the later, `failed`, and keeps it: no refund issued, nothing written that did
+not happen, no retry. Before (fb8c4f0) it was marked `refunded` and a refund Razorpay refuses (not `captured`) was
+retried for ever. A same-order duplicate stays `auto-refunded`; a payment pending at step 4 stays `created` or
+`authorized`, `billing` reads it at the provider after the replay, and if it is captured the normal path refunds it
+(f01 AC22a). Only a `captured` (`unclaimed`) payment becomes `refund-owed`. Refunds issue only on a payment the provider
+shows captured, record `refunded` only with its refund id, and retry every 6 hours for 7 days with the owner alerted.
+
+**AC2, the class: every place that took a payment's outcome as two-valued.** deletion-payments.md §Payments after a
+restore (rewritten: a state table of all eight states); its handoff paragraph ("every confirmed payment ends delivered
+or refunded" now reads captured, with `refund-owed` named); account-deletion.md step 4 and 5, the `done` record row and
+the `done` replay bullet; module-map.md `billing.outcomes`, `restoreOutcomes` and `refund` (the captured-only rule and
+retry bound now on every refund, not only a restore's). Checked and left: the `orders` row ("from form to delivered or
+refunded" is an order, not a payment) and the redelivery sentence (it is about a captured `unclaimed` payment only).
+
+## Regression check
+
+From `projects/ebook-generator/architecture/`: `python3 -I check_f1.py account-deletion.md deletion-payments.md
+module-map.md`. Exits 1 at fb8c4f0 (30 failures), 0 now. `check_m6.py` (on the parent card) still passes, with three
+strings updated for the new wording.
+
+```python
+# usage (from architecture/): python3 -I check_f1.py account-deletion.md deletion-payments.md module-map.md
+# p4-01...m6.f1: a restore gives every payment state its own outcome; only a captured, undelivered payment is refunded
+import re,sys
+d=open(sys.argv[1]).read(); dp=open(sys.argv[2]).read(); m=open(sys.argv[3]).read(); f=[]
+n=lambda t: re.sub(r'\s+',' ',t)
+bil=[l for l in m.splitlines() if l.startswith('| 4 | `billing` |')][0]
+sec=dp.split('## Payments after a restore')[1].split('\n## ')[0] if '## Payments after a restore' in dp else ''
+pr=n(sec)
+states=['created','authorized','failed','captured','auto-refunded','delivered','refund-owed','refunded']
+# AC1: every state has a stated restore outcome, in a table row of its own
+rows=[l for l in sec.splitlines() if l.startswith('| `')]
+for st in states:
+    if not any(re.match(r'\| [^|]*`'+re.escape(st)+r'`',l) for l in rows): f.append('no restore outcome for '+st)
+    if '`'+st+'`' not in bil: f.append('map outcomes lacks '+st)
+for st in ['created','authorized','failed','auto-refunded','delivered','refunded']:
+    r=[l for l in rows if re.match(r'\| [^|]*`'+re.escape(st)+r'`',l)]
+    if r and 'Kept' not in r[0].split('|')[2]: f.append(st+' not kept as it is')
+cap=[l for l in rows if l.startswith('| `captured`')]
+if not cap or '`refund-owed`' not in cap[0] or 'the only case a restore refunds' not in cap[0]: f.append('captured undelivered not the only refunded state')
+if 'Never refunded while not captured' not in pr: f.append('pending payment may be refunded uncaptured')
+if 'whenever it is captured, the normal path refunds it at once' not in pr: f.append('pending at step 4 has no end (f01 AC22a)')
+if 'the **later** of its recorded and its restored state' not in pr or 'nothing that did not happen is written' not in pr: f.append('restore may write a state that did not happen')
+if 'records `refunded` only with the provider\'s refund id' not in pr: f.append('refunded written without a provider refund')
+if 'create-normal.md' not in pr: f.append('captured-only refund rule unsourced')
+# retry bound and owner alert
+if not re.search(r'retried every 6 hours for 7 days',pr) or 'owner alerted' not in pr: f.append('refund retry unbounded or unalerted')
+if 'until it succeeds' in pr: f.append('retry for ever remains')
+if 'retried every 6 hours for 7 days' not in bil: f.append('map refund retry unbounded')
+# AC2: no other place assumes a binary outcome
+for t,name in [(d,'account-deletion.md'),(dp,'deletion-payments.md'),(m,'module-map.md')]:
+    tn=n(t)
+    for pat in [r'each payment id with `delivered` or `refunded`',r'any other refunded',r'every other payment refunded',r'every other one, a restored `unclaimed` one included, becomes `refunded`',r'every confirmed payment ends delivered or refunded',r'so each has one']:
+        if re.search(pat,tn): f.append(f'{name}: binary outcome: {pat[:30]}')
+print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
+```
 
 ## Files to load
 
@@ -74,7 +137,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on 2026-12-25, 1 item fixed: `billing.refund` now states the captured-only rule and the retry bound in the map row, so one behaviour (how a refund is retried) is stated in the one module that owns it.
 
 ## Review
 
@@ -86,3 +149,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from p4-01-module-map.m6-gathered round 2 (depth 1).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): fixed. Restore gives every billing state its own outcome (created, authorized, failed, captured, auto-refunded, delivered, refund-owed, refunded): each payment takes the later of its recorded and restored state; only captured-undelivered becomes refund-owed; refunds only on a provider-captured payment, `refunded` only with a refund id, retried every 6 hours for 7 days with the owner alerted; a pending payment is re-read at the provider and refunded by the normal path if captured (f01 AC22a). check_f1 30 failures at fb8c4f0, 0 now; check_map2 clean; m4, m5, m6, readonly pass. module-map.md 274, account-deletion.md 268, deletion-payments.md 122, INDEX exact.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. every payment state gets a restore outcome (later of recorded and restored); only captured becomes refund-owed; refund only on provider-captured, recorded with the refund id; refusal retried 6-hourly for 7 days (author), owner alerted; check_f1 30 failures before, 0 now.
