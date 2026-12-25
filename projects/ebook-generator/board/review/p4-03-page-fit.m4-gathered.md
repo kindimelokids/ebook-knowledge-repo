@@ -56,7 +56,14 @@ Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` r
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 0 Medium, 0 Low), reviewer-architecture, 2026-12-25, pinned 3e4ec52
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | none | - | - | no finding |
+  One-line diff at README.md:93; Treatment still inferred; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -66,3 +73,4 @@ Gathered per speed-up (b); gates nothing. Source: `p4-03-page-fit.m3-gathered` r
 - 2026-12-25 p4-03-page-fit.m4-gathered: restored "measured:" on README item 2 (line 93); only the Treatment attribution reads as inferred; 300 lines, INDEX unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 'measured:' restored on README item 2; 300 lines.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS, no findings.
