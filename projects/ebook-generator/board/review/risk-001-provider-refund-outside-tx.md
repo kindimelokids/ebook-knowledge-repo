@@ -243,3 +243,16 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 Highs fixed: trigger job keys, row states and the outage alert (H1); `refund-pending` until processed, failed refunds back to owed (H2); keys from the payment id and attempt, three `UNVERIFIED` with fallbacks (H3); check_r1 28 on the round-1 text, 0 now; Medium and Low left for closure.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| failed-refund-bound | `risk-001-provider-refund-outside-tx.f1-failed-refund-bound` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
