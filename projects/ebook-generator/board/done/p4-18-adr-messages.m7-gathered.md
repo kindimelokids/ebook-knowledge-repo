@@ -4,7 +4,7 @@ title: "Messages ADR: notice keys under F4 (b), (b)'s cost to a user, trims"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-18-adr-messages.m6-gathered]
 repo: knowledge-repo
@@ -84,3 +84,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m6-gathered` round 2 (quo
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. one key and one keyed send per notice (extra F4 (b) text unkeyed); case 3 any non-gating channel; (b)'s cost to a user stated, ways out (cancel, owner removes SES suppression, E31); re-sends every 4 days; two trimmed phrases restored.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings filed as `p4-18-adr-messages.m8-gathered` (with a split of 0008 so trims stop losing facts).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
