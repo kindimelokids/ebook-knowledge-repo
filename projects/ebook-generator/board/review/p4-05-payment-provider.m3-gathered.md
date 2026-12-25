@@ -82,7 +82,14 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m2-gathered` round 1 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium), reviewer-architecture, 2026-12-25, pinned 935f184
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | 0001:82 (F6); :300 | "an email notice is on time or Dropped, never late" overstates E35: SES's 14 h runs from SES accepting the message, while D counts from the send call; a refused-and-retried submission (0008 Decision 6) or a call lag eats the zero margin, so a Delivery can land after D-24h and the retry slips about 5.4 days; which event SES emits at the limit is unsourced |
+  PDN quote re-fetched and exact; RQ7 (g) stays a question; SES 14 h default and maximum confirmed (console page and API_DeliveryOptions 50400 s); F6 recomputed (3.1/6.2/9.3; 5.6/11.2/16.8; 11/22/33; (b) one retry at 38 h); 0008 F4 and HANDOFF wording hold; F6 check PASS, fails on both deletions; no fact lost; 300 lines, INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -92,3 +99,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m2-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` stays 300 lines (two paragraphs rewrapped, no fact cut), INDEX exact, no TBD. E34 and the AC14 row quote E32's method-neutral PDN paragraph, which may cover eMandate (RQ7 (g) still asks). F6's slack widened to 14 h (author's choice), SES's default and longest email retry window (new E35, read 2026-12-25), so an email notice is on time or Dropped; a phone-only text's lag is unbounded and `UNVERIFIED`. F6 recomputed: (a) about 3.1/6.2/9.3 d best, 5.6/11.2/16.8 d worst on time, 11/22/33 d if all late; (b) one retry at 38 h, none if its notice is late. New Revisit trigger on text lag or SES's limit. F6 check strengthened (on this card). 0001 had no 0008 E-number links; its F6 now links 0008's F4 in `0008-findings-and-evidence.md`.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. E32's method-neutral PDN quoted in E34 and the AC14 row; slack widened to 14 h = SES maximum delivery time (author's; E35), retry debit at 38 h; F6 recomputed; text lag UNVERIFIED; F6 check strengthened.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; the Medium filed as `p4-05-payment-provider.m4-gathered`.
