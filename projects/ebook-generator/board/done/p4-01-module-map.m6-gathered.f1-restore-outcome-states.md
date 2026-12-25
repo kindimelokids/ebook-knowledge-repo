@@ -3,7 +3,7 @@ id: p4-01-module-map.m6-gathered.f1-restore-outcome-states
 title: Fix surviving finding — restore-outcome-states
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: []
 repo: knowledge-repo
@@ -215,3 +215,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: `failed` is not final while Razorpay's late authorization can follow (pages re-read and quoted 2026-12-25); a capture is taken over any state not past it; the restore reads an open `failed` payment at the provider; facts, orders and the handoff updated; OQ-D3 added for the owner. check_f1 17 failures at 0bad3c2, 0 now; check_map2 clean; m4, m5, m6, readonly pass. module-map.md 274, account-deletion.md 273, deletion-payments.md 133, INDEX exact.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 PASS; the original finding and round 1's High are closed; Mediums and the Low to `p4-01-module-map.m7-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 2)
