@@ -4,7 +4,7 @@ title: "Messages ADR: stop trimming facts (split evidence), restore Decision 6's
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0008-email-and-sms.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/0008-findings-and-evidence.md]
 depends_on: [p4-18-adr-messages.m7-gathered]
 repo: knowledge-repo
@@ -80,3 +80,4 @@ Gathered per speed-up (b). Source: `p4-18-adr-messages.m7-gathered` round 1 (quo
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. 0008 split: Findings and Evidence to 0008-findings-and-evidence.md (62); ADR 297; trimmed text restored from 2e98ab4/962ec84 with later meaning changes kept; Decision 6 author's choice back; phone-only gets one text; f01 silent on address change.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS, no findings. All 0008 cards done.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
