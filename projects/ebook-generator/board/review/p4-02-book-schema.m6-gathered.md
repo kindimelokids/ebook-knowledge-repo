@@ -4,7 +4,7 @@ title: "Book schema: two-way pointer between item counts and worksheet items"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.md]
 depends_on: [p4-02-book-schema.m5-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:15:41+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema.m6-gathered — Book schema: two-way pointer between item counts and worksheet items
@@ -69,3 +71,4 @@ Gathered per speed-up (b). Source: `p4-02-book-schema.m5-gathered` round 1 (quot
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 architect: C19 bullet (book-schema.md:44) now says worksheet items are not the extras' item counts, fixed below; :47 already points back. Still 228 lines; INDEX counts unchanged.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. C19 bullet now points at the extras' item counts; 228 lines, INDEX unchanged.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
