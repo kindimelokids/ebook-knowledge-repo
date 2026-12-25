@@ -4,7 +4,7 @@ title: "Payment ADR: eMandate PDN evidence, delivery-lag slack, F6 check"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-05-payment-provider.m2-gathered]
 repo: knowledge-repo
@@ -100,3 +100,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m2-gathered` round 1 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. E32's method-neutral PDN quoted in E34 and the AC14 row; slack widened to 14 h = SES maximum delivery time (author's; E35), retry debit at 38 h; F6 recomputed; text lag UNVERIFIED; F6 check strengthened.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; the Medium filed as `p4-05-payment-provider.m4-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
