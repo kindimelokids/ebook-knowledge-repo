@@ -81,10 +81,24 @@ the `done` replay bullet; module-map.md `billing.outcomes`, `restoreOutcomes` an
 retry bound now on every refund, not only a restore's). Checked and left: the `orders` row ("from form to delivered or
 refunded" is an order, not a payment) and the redelivery sentence (it is about a captured `unclaimed` payment only).
 
+**Round-1 High (late authorization), after the fix.** Timeline: a plan payment pending at confirmation times out
+`failed` at 10 minutes; on day 2 Razorpay authorizes and captures it; the live `payment.captured` arrives; later a
+restore. Before (0bad3c2): the live capture was "not forward" after `failed` and dropped; the replay kept `failed`
+with no provider read; the user was charged and never refunded. After: `failed` sits before `authorized` and
+`captured` on the payment's path and is not final while open (6 days, from the two Razorpay pages quoted with the
+date); the live capture is taken, the account is closing or erased, so it is refunded at once (f01 AC22a); after the
+restore the replay keeps the later state, and if that is still `failed` it reads the payment at the provider while
+open, finds it captured and refunds it through the normal path (or records the provider's refund, never a second
+one). Class: every rule that took a provider state as final: the state order, the restore table's `failed` row,
+`handleProviderEvent`'s forward rule (doc and map), `finalNoticeFacts` (an open `failed` counts as pending, doc and
+map), `orders`' `PaymentFailed` handling (map row and the safety table), the handoff to `orders`; `auto-refunded`,
+`refunded` and UPI's `cancellation_initiated` were checked and are handled. New owner question OQ-D3: f09 AC20 tells
+the user a failed payment charged nothing, yet it may be captured later.
+
 ## Regression check
 
 From `projects/ebook-generator/architecture/`: `python3 -I check_f1.py account-deletion.md deletion-payments.md
-module-map.md`. Exits 1 at fb8c4f0 (30 failures), 0 now. `check_m6.py` (on the parent card) still passes, with three
+module-map.md`. Exits 1 at fb8c4f0 (30 failures) and at 0bad3c2 (17: the round-1 High, late authorization), 0 now. `check_m6.py` (on the parent card) still passes, with three
 strings updated for the new wording.
 
 ```python
@@ -116,6 +130,23 @@ if 'create-normal.md' not in pr: f.append('captured-only refund rule unsourced')
 if not re.search(r'retried every 6 hours for 7 days',pr) or 'owner alerted' not in pr: f.append('refund retry unbounded or unalerted')
 if 'until it succeeds' in pr: f.append('retry for ever remains')
 if 'retried every 6 hours for 7 days' not in bil: f.append('map refund retry unbounded')
+# round-1 High: failed is not final (Razorpay late authorization); a later capture is taken and refunded for an erased user
+dpn=n(dp); dn=n(d)
+if '**`failed` is not final**' not in pr: f.append('LA: failed treated as final')
+for w in ['late-authorization.md','capture-settings.md','read 2026-12-25','"marked as `Failed` due to timeout"','polls the bank at various intervals for 3 days','auto-captured']:
+    if w not in pr: f.append('LA: Razorpay pages not quoted: '+w)
+if 'is **open** until it is 6 days old' not in pr: f.append('LA: no late-authorization window')
+fr=[l for l in rows if '`failed`' in l.split('|')[1]]
+if not fr or 'While **open**' not in fr[0] or 'reads the payment at the provider' not in fr[0] or 'late authorization' not in fr[0]: f.append('LA: restore keeps failed without reading the provider')
+if re.search(r'\| `failed` \| Kept\. Nothing refunded',sec): f.append('LA: failed row final')
+if re.search(r'end a path early: `failed`',pr) or 'from `created` or `authorized`)' in pr: f.append('LA: state order ends at failed')
+if '**A capture is always taken**' not in dpn or 'one after `failed`, Razorpay' not in dpn: f.append('LA: live capture after failed dropped')
+if 'a capture after `failed` does move it' not in bil: f.append('LA: map drops a capture after failed')
+if 'still open to late authorization' not in bil or 'still open to late authorization' not in dn: f.append('LA: notice facts treat failed as final')
+orow=[l for l in m.splitlines() if l.startswith('| `orders` (7) |')][0]
+if 'late capture after it' not in orow or 'late capture after it is still a `PaymentConfirmed`' not in dn: f.append('LA: orders treats PaymentFailed as final')
+if 'A late capture after `failed` comes this way too' not in dpn: f.append('LA: handoff ignores a late capture')
+if '**OQ-D3' not in d: f.append('LA: AC20 vs late capture not put to the owner')
 # AC2: no other place assumes a binary outcome
 for t,name in [(d,'account-deletion.md'),(dp,'deletion-payments.md'),(m,'module-map.md')]:
     tn=n(t)
@@ -155,6 +186,12 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
   | 4 | Medium | deletion-payments.md:76, :86 | auto-refunded covers only same-order duplicates; Razorpay also auto-refunds an authorized payment not captured within 3 days; the provider read has no state to map it to |
   Reproduction fixed (declined stays failed, no refund); every other state walks; captured-only rule re-fetched and holds; GET /v1/payments/:id returns no refund id. check_f1 30 failures at fb8c4f0, 0 here; check_map2, m5, m6, readonly pass; m4 passes on the joined files; 274/268/122, INDEX exact.
   ```
+Fixes before round 2:
+
+| # | Finding | Fix | Reproduced? | Verified by |
+|---|---|---|---|---|
+| 1 | High: failed was treated as final, so a Razorpay late authorization (Failed, then Authorized and captured within 3 days) was dropped live and never read on restore; the user was charged and never refunded | failed now precedes authorized and captured and stays open 6 days (author's bound; late-authorization.md and capture-settings.md quoted, 2026-12-25); a capture is taken over any state not past it; the restore reads an open failed or pending payment at the provider, and a capture for an erased user is refunded at once; finalNoticeFacts, orders' PaymentFailed and the handoff updated; OQ-D3 added | yes: the reviewer's timeline at 0bad3c2 | check_f1 (17 failures at 0bad3c2), 0 now |
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -166,3 +203,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High) -> in-progress; Mediums 2-4 to `p4-01-module-map.m7-gathered`.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: 1 High
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): round-1 High fixed: `failed` is not final while Razorpay's late authorization can follow (pages re-read and quoted 2026-12-25); a capture is taken over any state not past it; the restore reads an open `failed` payment at the provider; facts, orders and the handoff updated; OQ-D3 added for the owner. check_f1 17 failures at 0bad3c2, 0 now; check_map2 clean; m4, m5, m6, readonly pass. module-map.md 274, account-deletion.md 273, deletion-payments.md 133, INDEX exact.

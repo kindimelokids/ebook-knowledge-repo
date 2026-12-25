@@ -13,7 +13,7 @@
 4. [Payments while closing](#payments-while-closing) — points to [deletion-payments.md](deletion-payments.md), for `billing`'s provider events or `orders`' handler
 5. [What keeps the steps safe](#what-keeps-the-steps-safe) — when reviewing a race, a retry or a crash
 6. [After a database restore](#after-a-database-restore) — when writing the restore runbook
-7. [Open questions](#open-questions) — two for the owner at the Phase 4 gate, one of them a spec gap
+7. [Open questions](#open-questions) — three for the owner at the Phase 4 gate, two of them spec gaps
 
 F1 deletes "the account, books, files and credits", keeping "only the payment records the law requires"
 (SPEC F1, R14, R48); afterwards the admin finds "no user, book, file or credit balance of it" and nothing that
@@ -61,7 +61,7 @@ Each effect is idempotent, so a second run changes nothing a first one made:
 
 - **C1** `accounts.isClosing(userId)`: the user's row locked (again, for a replay).
 - **C2** Under that lock, `billing.finalNoticeFacts(userId)` (an announced renewal debit, a pending plan, pack or
-  per-book payment, an unclaimed one, the bank's refund time) **as of the confirmation**, which is when f01 AC22 and
+  per-book payment, a `failed` one still open to late authorization counted as pending, an unclaimed one, the bank's refund time) **as of the confirmation**, which is when f01 AC22 and
   AC22a judge them; a claim or refund of an unclaimed payment takes the same lock
   ([deletion-payments.md](deletion-payments.md#the-handoff-to-orders)), so the facts never show a state it has left. A row that already holds facts
   keeps them.
@@ -189,7 +189,7 @@ provider; and the rule that every refusal reads its flag in the write's own `db.
 | Hazard | What stops it |
 |---|---|
 | A step crashes and is retried | Every step is idempotent: `eraseUser` deletes what is there; steps 1 and 5 get `exists`, which counts as done; step 7's key stops a second send; step 8 deletes a row or finds none |
-| An event is delivered twice (at least once, `jobs`) | Every handler that writes for a user acts only on a state transition, under the row it moves: `billing` records a provider event once, by its event id, and only on a forward move of its payment; `orders` on `PaymentConfirmed` moves the payment out of `unclaimed` (above), on `PaymentFailed` ends a pending draft once; `orders`, `edits` and `fixes` on `generation.*` move their request to late or ended once, and refund or notify only on that move; `ledger` grants sign-up credits once per user; `billing` on `Sent(key, at)` takes one debit per notice key. A notice carries a key from its event, so `messaging` sends it once |
+| An event is delivered twice (at least once, `jobs`) | Every handler that writes for a user acts only on a state transition, under the row it moves: `billing` records a provider event once, by its event id, and only on a forward move of its payment; `orders` on `PaymentConfirmed` moves the payment out of `unclaimed` (above), on `PaymentFailed` ends a pending draft once, and a late capture after it is still a `PaymentConfirmed` ([late authorization](deletion-payments.md#payments-after-a-restore)); `orders`, `edits` and `fixes` on `generation.*` move their request to late or ended once, and refund or notify only on that move; `ledger` grants sign-up credits once per user; `billing` on `Sent(key, at)` takes one debit per notice key. A notice carries a key from its event, so `messaging` sends it once |
 | A refund notice from the last failing work (AC26) is lost | The work hands it to `messaging` with its contact before it counts as ended, so it is queued before step 4 |
 | A cancel wins before step 1 | The plan and mandates were cancelled in `close`'s commit, the provider's side by `billing.mandates`, which no closure state stops (AC21, AC27) |
 | Two closes at once | The first locks the user's row; the second sees a deletion waiting and is refused; the unique index backs it |
@@ -261,6 +261,11 @@ restored row references, and **never an erasure record** (`closure/erasures/`, `
   full, or deliver its credits (given up at erasure unless the user cancels, AC19, AC27)? The spec does not say: f01
   AC22a covers plan payments only. Until the answer, the map refunds it (author's provisional choice); delivering
   changes only `billing.handleProviderEvent`, and the screen's wording in `languages`.
+- **OQ-D3 — for the owner: a spec gap.** Razorpay may capture a payment up to 3 days after marking it failed
+  (late authorization, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)). f09 AC20 tells the
+  user a failed payment "did not go through" and charged nothing; AC21 accepts the first confirmed payment. Until the
+  answer, a late capture is accepted if its purchase is unpaid and the account open, else refunded (author's
+  choice); what the user is told when it is accepted is the owner's.
 - **OQ-D2 — for the owner: a spec gap.** A paid image swap running at confirmation. feature-07 counts a swap as a
   paid AI action (:31) and sends "account deletion while a paid AI action runs" to feature-01 (:224), but f01 AC24
   names only an order, fix, rewrite or check, and AC19's screen lists only those. Until the answer, `edits.running`

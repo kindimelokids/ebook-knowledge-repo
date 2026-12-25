@@ -16,8 +16,10 @@
 ## A payment confirmed while closing
 
 `billing.handleProviderEvent` acts on a provider event once, by its event id (`x-razorpay-event-id`, ADR 0001 E33),
-and only if it moves its payment's state forward (so `payment.captured` after `payment.authorized` still counts; a
-payment id alone would drop it). It decides a confirmed payment in the `db.tx` that records it, reading
+and only if it moves its payment's state forward ([the states](#payments-after-a-restore): so `payment.captured`
+after `payment.authorized` still counts, and so does one after `failed`, Razorpay's late authorization; a payment id
+alone would drop both). **A capture is always taken**, whatever the recorded state, except over one already past it
+(`delivered`, `refund-owed`, `refunded`), and then decided as below. It decides a confirmed payment in the `db.tx` that records it, reading
 `accounts.isClosing(userId)`, which locks the user's row, so a cancel commits wholly before or after.
 
 - **A second payment on the same provider order** is never captured: Razorpay auto-refunds it "Immediately", and
@@ -52,7 +54,9 @@ not closing and the order is not yet accepted, `billing.claim(paymentId)` and, o
 order (f09 AC21) and, for a paid order, calls `accounts.markPaid`; if closing or erased, or the order is already
 accepted by another payment on another provider order (f09 Q12, AC22: the later one refunded in full, the user
 told), `billing.refundUnclaimed(paymentId)`. Both are compare-and-sets from `unclaimed` under the payment's row lock,
-so **the first run that commits decides, once**: a close that commits before it gets a refund, one that commits
+so **the first run that commits decides, once**. A late capture after `failed` comes this way too: accepted if its
+purchase has no confirmed payment and the account is open (f09 AC21), else refunded (AC22; closing or erased:
+above); that AC20 told the user it "did not go through" is [OQ-D3](account-deletion.md#open-questions). Then: a close that commits before it gets a refund, one that commits
 after it finds an accepted order that `orders.running` holds in step 3 (AC24). Events come at least once, so a
 redelivery (after a crash before the ack, and a close or cancel since) finds the payment claimed or refunded and does
 nothing, whatever the flag now says: never delivered and refunded, never claimed after a refund. No payment confirmed
@@ -70,10 +74,18 @@ state the payment really reached, and refunds only a captured payment nobody was
 (Razorpay refunds only a payment in the `captured` state, https://razorpay.com/docs/api/refunds/create-normal.md).
 
 **Every state `billing` holds**, on one path per payment, each later than the one before it: `created` (pending: no
-result yet) → `authorized` → `captured` (per-book: `unclaimed`) → `delivered` (claimed, or a pack's credits or a
-plan's allowance added) → `refund-owed` (a refund decided, not yet accepted by the provider) → `refunded` (the
-provider's refund id recorded). Two end a path early: `failed` (failed or declined, from `created` or `authorized`)
-and `auto-refunded` (a same-order duplicate, never captured; Razorpay refunds it, ADR 0001 E18).
+result yet) → `failed` (failed, declined or timed out) → `authorized` → `captured` (per-book: `unclaimed`) →
+`delivered` (claimed, or a pack's credits or a plan's allowance added) → `refund-owed` (a refund decided, not yet
+accepted by the provider) → `refunded` (the provider's refund id recorded). `auto-refunded` ends a path after
+`authorized`: a same-order duplicate (ADR 0001 E18) or an authorized payment never captured, refunded by Razorpay.
+**`failed` is not final** while late authorization can follow. Razorpay, read 2026-12-25: a payment with no bank
+response "even after 10 minutes" is "marked as `Failed` due to timeout"; "Razorpay polls the bank at various
+intervals for 3 days, from the payment creation day", and on success "the payment is marked as `Authorized`"
+(https://razorpay.com/docs/payments/payments/late-authorization.md); "All payments `authorized` within 3 days from the
+time of creation are auto-captured", and "Payments in the `authorized` state are auto-refunded after the timeout",
+whose default and maximum is 3 days (https://razorpay.com/docs/payments/payments/capture-settings.md). So a payment
+is **open** until it is 6 days old (3 days of polling, plus at most 3 of capture timeout: author's bound) or the provider
+has decided it: `captured` (or any state after it) or `auto-refunded`.
 
 - **What survives.** In step 4, `beginErasure` reads `billing.outcomes(userId)`: each of the user's payment ids with
   its state then, whatever it is. The `done` record stores them beside the book ids (ids and states only, ADR 0006).
@@ -83,8 +95,7 @@ and `auto-refunded` (a same-order duplicate, never captured; Razorpay refunds it
 
 | State after the replay | Restore outcome |
 |---|---|
-| `created`, `authorized` (pending at step 4, f01 AC22a) | Kept. `billing` reads the payment at the provider once the replay is done, so an event the restore lost still counts; whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)); if it fails, `failed`. Never refunded while not captured |
-| `failed` | Kept. Nothing refunded, nothing sent |
+| `created`, `failed`, `authorized` (pending at step 4, f01 AC22a, or timed out) | Kept. While **open**, `billing` reads the payment at the provider once the replay is done and daily until it is closed, so an event the restore lost, a late authorization included, still counts; whenever it is captured, the normal path refunds it at once (the user is erased: [above](#a-payment-confirmed-while-closing)). Never refunded while not captured |
 | `auto-refunded` | Kept. `billing` never refunds it: the provider did |
 | `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
 | `delivered` | Kept (f01 AC19: no delivered book refunded) |
