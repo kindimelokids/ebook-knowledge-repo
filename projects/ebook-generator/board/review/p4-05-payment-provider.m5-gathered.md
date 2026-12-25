@@ -4,7 +4,7 @@ title: "Payment ADR: F6 totals allow for the result-to-send lag"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0001-payment-provider.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p4-05-payment-provider.m4-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:15:29+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-05-payment-provider.m5-gathered — Payment ADR: F6 totals allow for the result-to-send lag
@@ -69,3 +71,4 @@ Gathered per speed-up (b). Source: `p4-05-payment-provider.m4-gathered` round 1 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9 (architect): `adr/0001-payment-provider.md` F6 now says plainly its totals leave out the lag L from a result (or the pause) to the next notice's send call: (a)'s figures grow by L1, L1 + L2, L1 + L2 + L3; (b)'s one retry fits in 3 days only while L1 < 32 h; L unbounded and unmeasured (`UNVERIFIED`). 300 lines, INDEX exact, no TBD; the m3 F6 check passes and fails when (a)'s on-time worst case is deleted.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. F6 states the totals exclude the result-to-send lag L, how much each L moves (a) and (b) (L1 under 32 h), L UNVERIFIED.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
