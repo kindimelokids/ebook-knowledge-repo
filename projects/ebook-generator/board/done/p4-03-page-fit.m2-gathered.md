@@ -4,7 +4,7 @@ title: "Page fit: per-job word seeds, per-size words-written, label fixes"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/page-fit/README.md, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: [p4-03-page-fit.m1-round-1-findings]
 repo: knowledge-repo
@@ -82,3 +82,4 @@ Gathered per speed-up (b). Source: `p4-03-page-fit.m1-round-1-findings` round 1 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app 905c607 pushed; per-job word seeds, subset runs identical; word-draw spread stated; words-written per size and type; Answers maxima fixed; labels fixed; case overhead measured (5.4-5.8% mean at +15%, 9.4% max).
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; Lows 1-2 to `p4-03-page-fit.m3-gathered`; Low 3: the write-up entry above dated 2026-12-24 was written 2026-12-25 (after the claim).
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
