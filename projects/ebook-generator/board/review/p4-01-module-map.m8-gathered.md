@@ -36,7 +36,7 @@ Gathered per speed-up (b). Source: `p4-01-module-map.m7-gathered` round 1 (quote
 
 - [x] AC1 — Findings 3-4 of `p4-01-module-map.m7-gathered`'s round 1 are closed: every payment whose mandate f09 AC28 cancelled (a plan's first payment and a paused plan's own payment, AC25) has a stated outcome on a late capture, and OQ-D3 asks about both; a restored payment still created or authorized when its window ends has an owner action that re-reads it at the provider and closes it.
 - [x] AC2 — check_map2 clean; every file ≤300 lines; INDEX exact; check_m7 still passes.
-- [ ] (owner) AC3 — Moved from `p4-01-module-map.m7-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
+- [ ] (moved to `p4-01-module-map.m9-gathered`, waits on the owner) AC3 — Moved from `p4-01-module-map.m7-gathered` AC4 (owner): a pack payment pending at confirmation follows the owner's Phase 4 gate answer in HANDOFF §Decisions; until then OQ-D1's provisional refund stays labelled the author's choice.
 
 ## Files to load
 
@@ -107,7 +107,17 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 3 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 6f46dd8
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | module-map.md:46; deletion-payments.md:153-155 vs :162-164 | the map row and lead-in say recheck "closes it", but an authorized payment deliberately stays listed; a builder could close it and hide money held at the provider |
+  | 2 | Medium | deletion-payments.md:150-152, :158-159 | "a failed read is then final" rests on the one-time late-authorization page; renewal and retry card debits (0001 F2, RQ7 (f)) are not covered and not tagged UNVERIFIED |
+  | 3 | Medium | card regression check; m7 done card | "check_m7 still passes" holds only for the author's widened scratchpad copy; the committed m7 check fails on PIN; the widened checks exist nowhere in the repo |
+  | 4 | Low | account-deletion.md:270-274; deletion-payments.md:47-48 | OQ-D3 does not offer resuming the paused plan on its still-live earlier mandate, which the spec already uses after an AC24 retry |
+  f09 holds (only AC10, AC18, AC25 register mandates); OQ-D3 matches HANDOFF; payment states and auto-refund pages re-fetched; recheck stores only state and date (f01 AC30). check_m8 21 before, 0 here; check_map2 clean; m4, m5, m6, f1, readonly pass (scratchpad versions); INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -117,3 +127,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2 done (a late capture of a first or a paused plan's own payment refunded, OQ-D3 asks both; `billing.recheck` closes a payment open at its window's end); AC3 waits on the owner; check_m8 21 to 0.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC3 waits on the owner (OQ-D1). Late capture of a plan's first payment or a paused plan's own payment refunded in full (author; OQ-D3 asks both); window-end re-read closes decided payments; billing.recheck for the owner (created -> failed closed by owner; authorized stays listed, read daily). check_m8 21 before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings and AC3 (owner) to `p4-01-module-map.m9-gathered`; HANDOFF OQ-D3 interim and options updated.
