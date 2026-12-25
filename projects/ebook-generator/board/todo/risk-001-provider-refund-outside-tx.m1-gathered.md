@@ -1,0 +1,69 @@
+---
+id: risk-001-provider-refund-outside-tx.m1-gathered
+title: "Refunds: state lists, restored pending, links, default answer row"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
+depends_on: [risk-001-provider-refund-outside-tx.f1-failed-refund-bound]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-24
+---
+
+# risk-001-provider-refund-outside-tx.m1-gathered — Refunds: state lists, restored pending, links, default answer row
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 1 findings 4-5 and round 2 findings 2-5 (quoted on its done card). Run after `risk-001-provider-refund-outside-tx.f1-failed-refund-bound`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Round-1 finding 4: the answer table has a default row and outcomes for a dispute, an operation in progress, a duplicate receipt, a method not supported, an amount over the remainder (a dashboard partial refund) and a PayPal-balance refusal on USD. Round-1 finding 5: the map's Gaps lists ADR 0001 Decision 4's stale 'no refund queue' sentence for the next 0001 card.
+- [ ] AC2 — Round-2 findings 2-5: refund-pending is in every 'already past it' list (deletion-payments.md:22-23, :74); a replayed refund-pending with no pending row gets a row or a read that settles it; the link to the removed section is fixed; provider-calls.md states the refund sweeps' scheduler as a requirement on p4-06.
+- [ ] AC3 — The suite passes (check_map_all re-anchored, check_m10, check_puts, check_m11, check_r1, check_map2, readonly); every file ≤300 lines; INDEX exact.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `factory/standards/definition-of-done.md` | §the four Architecture gates |
+| `factory/agents/reviewer-architecture.md` | the checklist this card is graded against |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF |
+| `projects/ebook-generator/research/INDEX.md` | which claims may be cited |
+| `projects/ebook-generator/board/done/risk-001-provider-refund-outside-tx.md` | the findings |
+| `projects/ebook-generator/architecture/provider-calls.md` | the refund design |
+
+## Out of scope
+
+- Owner answers.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `risk-001-provider-refund-outside-tx`'s round-2 split.

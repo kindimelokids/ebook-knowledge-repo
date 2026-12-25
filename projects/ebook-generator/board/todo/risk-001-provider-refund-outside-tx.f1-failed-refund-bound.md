@@ -7,7 +7,7 @@ status: todo
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: risk-001-provider-refund-outside-tx
 depth: 1
 source: review of risk-001-provider-refund-outside-tx round 2, 2026-12-25
@@ -34,23 +34,27 @@ branch:
 Paste the reviewer's row and its concrete failure from `risk-001-provider-refund-outside-tx`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | provider-calls.md:115, :120, :61-64, :122-124 | **New in the H2 fix: a failed refund always gets a new attempt, with no bound.** The 6-month stop fires only on the 400 message from errors.md. The design cites create-normal.md at :56, and that page (re-fetched today) puts the 6-month rule under the refund's `failed` status: "`failed`: A refund can attain the failed state in the following scenarios: Normal refund is not possible for a payment which is more than 6 months old." fetch-multiple-refund-payment.md says the same. Row :115 sends any `failed` refund to `owed`, next attempt, with an owner alert and the sweep. Nothing caps failed attempts, so a failure that will not clear ("it will not resolve itself") never reaches `stopped`. AC4's stop does not hold on the path the provider documents. | A refund is refused for low balance. It waits in `refused` past 6 months, which :124 allows ("never ended"). Then a capture nudges it, and Razorpay returns or later sends a `failed` refund. The row goes back to `owed` with attempt n+1 and the owner is alerted. Within 10 minutes the sweep sends attempt n+1, which fails the same way, and so on forever: about 144 failed refunds at Razorpay and 144 owner alerts a day. The row never goes to `stopped`, and the admin screen never shows it as the owner's call. An admin refund of an old payment does the same. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+Paper walk at 8bbb7ae (pin-risk-001-provider-refund-outside-tx-r2), architecture/provider-calls.md:
+1. A refund is refused for low balance and waits in `refused` past the payment's 6-month mark (:124).
+2. A capture nudges it; Razorpay creates the refund and it turns `failed` (create-normal.md, `failed` status, 6-month scenario).
+3. Follow row :115 and the sweep (:120) for the next attempts.
 ```
 
-Observed 2026-12-25: <what happens>
+Observed 2026-12-25 (round-2 reviewer): each failed attempt returns the row to owed with a new attempt and an alert; the sweep resends within 10 minutes; the row never reaches stopped.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing: the row reaching `stopped` (shown on the admin screen as the owner's call, one alert) when a refund fails for a reason that will not clear, the 6-month case included whether it arrives as a 400 or as a failed refund, and a stated bound on consecutive failed attempts for any other failure.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
+- [ ] AC4 — Moved from `risk-001-provider-refund-outside-tx` AC3: `board/HANDOFF.md` no longer lists risk-001 under Known gaps (the bullet beginning '**Accepted limitation `risk-001-provider-refund-outside-tx` (High, 2026-12-24):**'), once this card passes.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,7 +63,9 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/architecture/provider-calls.md` | the defect |
+| `projects/ebook-generator/architecture/deletion-payments.md` | the refund step |
+| `projects/ebook-generator/adr/0001-payment-provider.md` | Decision 4, E6 |
 | `projects/ebook-generator/board/done/risk-001-provider-refund-outside-tx.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +74,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on <date>, <n> items fixed.
 
 ## Review
 

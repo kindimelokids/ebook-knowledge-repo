@@ -58,8 +58,8 @@ dismissed, and it keeps its original severity.
 
 - [x] AC1 — The finding is reproduced, and either fixed or shown not to be real.
 - [x] AC2 — If fixed, the class is addressed, not only this instance.
-- [ ] (at closure) AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
-- [x] AC4 — From `p4-01-module-map.m7-gathered`: billing's refund queue owns the retry schedule and stop for a refused refund (the map now leaves it refund-owed with the owner alerted at once), set against ADR 0001 Decision 4's 'issued again once payments come in'.
+- [ ] (moved to `risk-001-provider-refund-outside-tx.f1-failed-refund-bound`) AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
+- [ ] AC4 (broken by round-2 finding 1, fixed on `risk-001-provider-refund-outside-tx.f1-failed-refund-bound`) — From `p4-01-module-map.m7-gathered`: billing's refund queue owns the retry schedule and stop for a refused refund (the map now leaves it refund-owed with the owner alerted at once), set against ADR 0001 Decision 4's 'issued again once payments come in'.
 - [x] AC5 — From `p4-01-module-map.m7-gathered` round-1 finding 5: load architecture/deletion-payments.md (its refund step) and ADR 0001 Decision 4 ('issued again once payments come in') before closing; the schedule the queue sets is consistent with both.
 
 This card is claimable by anyone, at any time. It gates nothing.
@@ -256,3 +256,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; finding 1 split to `risk-001-provider-refund-outside-tx.f1-failed-refund-bound` (with AC3, the HANDOFF line); findings 2-5 and round-1 findings 4-5 to `risk-001-provider-refund-outside-tx.m1-gathered`; p4-06 AC8 added.
