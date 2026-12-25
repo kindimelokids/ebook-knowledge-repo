@@ -4,7 +4,7 @@ title: "Book schema: three Low wording findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema-notes.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-02-book-schema.m4-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:02:21+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-02-book-schema.m5-gathered — Book schema: three Low wording findings
@@ -70,3 +72,4 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 - 2026-12-25 architect: AC1 findings 1-3 closed in book-schema.md; AC2 Validation run moved unchanged to book-schema-notes.md (83 lines), book-schema.md 228 lines, architecture/INDEX.md counts exact; book-schema.json unchanged.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: the split added book-schema-notes.md and touched architecture/INDEX.md (rows 4 and 6), which p4-01.m7 also holds; modules widened after the fact, and the INDEX merge is checked by hand when m7 ships.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. extras' item counts vs worksheet items named; C20 the author's reading with a wider trigger; D-Q4 'Read wider by the author: C19'; Validation run moved unchanged to book-schema-notes.md (83); book-schema.md 228.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
