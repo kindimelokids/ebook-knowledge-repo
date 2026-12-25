@@ -4,7 +4,7 @@ title: "Module map: check changelog, finality scoping"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m9-gathered]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:30:18+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # p4-01-module-map.m10-gathered — Module map: check changelog, finality scoping
@@ -121,3 +123,4 @@ r=check_m10(sys.argv); print('m10','FAIL' if r else 'PASS',len(r),r); sys.exit(1
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1-AC3 done (14 differing assertions listed; a mandate's registration payment counts as one-time, `UNVERIFIED`; the still-created reason scoped); AC4 waits on the owner.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner. 14-row changelog of check_map_all vs the done-card copies; mandate-registering payments on the one-time side (author, UNVERIFIED); still-created reason scoped. check_m10 7 on m9 pin, 0 now.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
