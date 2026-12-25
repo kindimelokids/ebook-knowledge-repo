@@ -4,7 +4,7 @@ title: "Module map: anchored restore assertions, owner AC"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/account-deletion.md]
 depends_on: [p4-01-module-map.m10-gathered.f1-puts-after-commit-check]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fad310b9
 claimed_at: 2026-12-25T13:51:01+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -169,3 +169,4 @@ Fixes before round 2:
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High, 1 Medium, 1 Low); back to in-progress for the fix round.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round-1 fixes: AC4, AC5 and the limits paragraph now claim only what is caught; O1, O2, C2 reproduced (PASS on all four) and recorded as a reviewer's gap; 5 widened conditions on 4 lines; check_m11 unchanged.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 2). round-1 fixes made; round 2 next
