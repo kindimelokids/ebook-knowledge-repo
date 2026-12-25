@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx
 title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -257,3 +257,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; finding 1 split to `risk-001-provider-refund-outside-tx.f1-failed-refund-bound` (with AC3, the HANDOFF line); findings 2-5 and round-1 findings 4-5 to `risk-001-provider-refund-outside-tx.m1-gathered`; p4-06 AC8 added.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 1 fix card(s)
