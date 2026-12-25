@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx
 title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -197,3 +197,4 @@ if __name__=='__main__':
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Second failure real (no owner of the post-commit call); billing.refunds queue with intent row, key, sweep, read-before-refund, X-Refund-Idempotency + receipt; class table; retry on every capture + daily backup (author), stop at the provider's 6-month refusal. 3 check_map_all anchors re-anchored. check_r1 34 before, 0 now. AC3 at closure.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (3 High, 1 Medium, 1 Low); back to in-progress for the fix round.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to in-progress/. round 1 FAIL: fix round
