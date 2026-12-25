@@ -4,7 +4,7 @@ title: "Book schema: three Low wording findings"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/book-schema.md, projects/ebook-generator/architecture/book-schema-notes.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-02-book-schema.m4-gathered]
 repo: knowledge-repo
@@ -81,3 +81,4 @@ Gathered per speed-up (b); all Low, gates nothing. Source: `p4-02-book-schema.m4
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. extras' item counts vs worksheet items named; C20 the author's reading with a wider trigger; D-Q4 'Read wider by the author: C19'; Validation run moved unchanged to book-schema-notes.md (83); book-schema.md 228.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; the Low filed as `p4-02-book-schema.m6-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1)
