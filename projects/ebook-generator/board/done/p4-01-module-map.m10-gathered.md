@@ -4,7 +4,7 @@ title: "Module map: check changelog, finality scoping"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m9-gathered]
 repo: knowledge-repo
@@ -174,3 +174,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 2 FAIL; finding 1 split to `p4-01-module-map.m10-gathered.f1-puts-after-commit-check`; finding 2 and AC4 (owner) to `p4-01-module-map.m11-gathered`.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. round 2 split into 1 fix card(s)
