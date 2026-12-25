@@ -129,7 +129,16 @@ if __name__=='__main__':
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 1 Medium, 1 Low), reviewer-architecture, 2026-12-25, pinned 71961ad
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | card :95-100 (AC5), check_m11 :115-123 | the limits paragraph says a nearby weakening phrase inside the spans is caught; a clause added after the anchor without a W word passes all four checks (O1: restoreOutcomes "commits later, in a db.tx of billing's own"; O2: entries "run alongside the replay"); the gap is neither recorded nor carded |
+  | 2 | Medium | card :40 (AC4), :122-123 | the after-commit test fails on a contradicting sentence only if it uses a W word (C2 passes all four) |
+  | 3 | Low | card :91 | "4 widenings" counts lines; f1 :26 has two, so 5 widened conditions on 4 lines |
+  M1-M6 and the earlier reviewers' mutations caught; AC4 counts and the m6 :21 pairing confirmed; all checks pass; architecture/ unchanged; INDEX exact.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -139,3 +148,4 @@ if __name__=='__main__':
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2, AC4, AC5 done: check_m11 (right boundaries, any owed-record write, contradictions) inline; M1-M6 each fail it; suite passes; f1 counts and m6 :21 corrected; limits paragraph; AC3 waits on the owner.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC3 waits on the owner. check_m11: anchored restoreOutcomes/queue/puts assertions, write-verb list, single required sentence; 6 mutations all caught; f1 counts and m6 :21 pairing corrected; limits paragraph.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: round 1 FAIL (1 High, 1 Medium, 1 Low); back to in-progress for the fix round.
