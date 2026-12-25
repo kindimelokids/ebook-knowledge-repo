@@ -4,7 +4,7 @@ title: "Module map: gathered findings (dropQueued interface, mandate retry limit
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [p4-01-module-map.m6-gathered]
 repo: knowledge-repo
@@ -147,3 +147,4 @@ print('FAIL' if f else 'PASS',len(f),f); sys.exit(1 if f else 0)
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. AC4 waits on the owner (OQ-D1). messaging_queued index for dropQueued (jobs unchanged); mandate cancel retried 14 days (author, UNVERIFIED) then cancel-unconfirmed with owner alert; refund reads verified; refund retry handed to risk-001; ADR 0006 additions in Gaps; never refunded without a refund id; auto-refunded mapped; plan first-payment late capture refunded (author; OQ-D3); open window 14 days from creation. check_m7 32 before, 0 now.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: PASS; findings 1-2 as ACs on p4-06, 5 on risk-001, 3-4 and AC4 (owner) to `p4-01-module-map.m8-gathered`; OQ-D3 widened in HANDOFF.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to done/. PASS (round 1); AC4 moved to m8 (owner)
