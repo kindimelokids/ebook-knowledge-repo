@@ -73,7 +73,7 @@ nothing, whatever the flag now says: never delivered and refunded, never claimed
 after the close commits is ever `unclaimed`, so step 3's wait is fixed at the commit and ends once the handler has
 run: every captured payment ends delivered or with its refund decided (`refund-owed`, then `refunded`) in the
 database, never neither (f09 AC5, AC21; f03); the
-provider call after it is `risk-001`'s. Beat: (b) `billing` accepting the order itself, which needs an upward call
+provider call after it is made by `billing.refunds` ([provider-calls.md](provider-calls.md)). Beat: (b) `billing` accepting the order itself, which needs an upward call
 (rank 4 to 7); (c) `close` refusing while a payment is unclaimed, which turns a queue delay into a refused
 confirmation.
 
@@ -138,11 +138,11 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
   `refunded` only with the provider's refund id. A payment the provider shows already refunded is recorded `refunded`
   with that id, never refunded again. A refusal (ADR 0001 F5, low balance) leaves it `refund-owed` and alerts the
   owner at once (ADR 0001 Decision 4); it shows on the admin's payments screen, whose retry runs this step (a kept
-  payment record belongs to no user, so this is not refused once `isErasing`). **What issues it again, how often and
-  until when is `risk-001`'s**, with the `billing.refunds` queue it adds, set against ADR 0001 Decision 4's "issued
-  again once payments come in"; the map sets no schedule of its own.
-- **No path leaves a user paid and unrefunded, or refunded for nothing.** What remains is `risk-001`'s (the refund
-  call's order against its commit) and ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
+  payment record belongs to no user, so this is not refused once `isErasing`). **It is issued again by
+  `billing.refunds`** once payments come in, as ADR 0001 Decision 4's "issued again once payments come in" asks,
+  and stops only at the provider's 6-month limit ([retry and stop](provider-calls.md#a-refused-refund-retry-and-stop)).
+- **No path leaves a user paid and unrefunded, or refunded for nothing.** The refund call follows its commit
+  and is retried with its key ([provider-calls.md](provider-calls.md)); what remains is ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
   from the provider (its A6).
 - The `confirmed` and `cancelled` replays touch no payment: the account still lives, so the usual rules apply.
 

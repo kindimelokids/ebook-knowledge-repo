@@ -48,7 +48,7 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | `admin_actions` | anonymised: user and book removed, the action and date kept | AC30 (author's choice: the owner keeps a record of grants and refunds) |
 | `closure_requests` | every row of the user erased in step 8, once none owes a record: the closing one with its contact, language, pool and final-notice facts, and any earlier cancelled one | AC28, AC29: nothing but payment records remains |
 | storage `closure/`, `closure/erasures/`, `library/erasures/` | write-once records of ids, a state and a time; each expires by itself 8 days after it is written | ADR 0006: a restore cannot bring an erased user or book back; lawful for 8 days: `UNVERIFIED`, its LQ2 |
-| every other queue (`*.events`, `messaging.events` among them, `billing.renewals`, `billing.mandates`, `generation.attempts`, `library.remake`, `closure.steps`) | entries carry ids or keys, never content or addresses; a step for an erased id does nothing; `jobs` deletes each finished payload | AC24: running work has ended before erasure |
+| every other queue (`*.events`, `messaging.events` among them, `billing.renewals`, `billing.mandates`, `billing.refunds`, `generation.attempts`, `library.remake`, `closure.steps`) | entries carry ids or keys, never content or addresses; a step for an erased id does nothing; `jobs` deletes each finished payload | AC24: running work has ended before erasure |
 
 ## The steps
 
@@ -113,8 +113,8 @@ Each later step is its own `jobs.step`, in this order, and first stops if the ro
    by f07's rules, see [OQ-D2](#open-questions)), and a preview being stopped, until its `JobEnded`, at most one
    attempt step (author's choice); and `billing.unclaimed(userId)` empty: a payment confirmed before the close
    committed whose `PaymentConfirmed` `orders` has not yet handled, one handler run away. That wait ends when the
-   handler's `db.tx` commits the payment's move out of `unclaimed`; the provider's refund call comes after it
-   (`risk-001-provider-refund-outside-tx`), so a provider outage does not hold erasure back. Two outages do: the
+   handler's `db.tx` commits the payment's move out of `unclaimed`; the provider's refund call comes after it, on
+   `billing.refunds` ([provider-calls.md](provider-calls.md)), so a provider outage does not hold erasure back. Two outages do: the
    database's (no step runs) and the file store's, since step 5 holds every erase step until `done` is stored
    ([limitations](#after-a-database-restore)). Nothing else holds erasure back: not a remake, not a pending payment.
    With none of these at confirmation, erasure follows at once (AC23), the store answering.

@@ -4,7 +4,7 @@ title: Accepted limitation — provider-refund-outside-tx
 phase: 4
 agent: architect
 status: in-progress
-modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md]
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
 severity: High
@@ -22,9 +22,10 @@ branch:
 1. [What was accepted](#what-was-accepted)
 2. [Why it was accepted](#why-it-was-accepted)
 3. [Acceptance criteria](#acceptance-criteria)
-4. [Pre-flight](#pre-flight)
-5. [Review](#review)
-6. [Handoff log](#handoff-log)
+4. [Walk, fix and class](#walk-fix-and-class) — AC1, AC2, AC4, AC5, the check changes, check_r1
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
 
 ## What was accepted
 
@@ -53,17 +54,121 @@ dismissed, and it keeps its original severity.
 
 ## Acceptance criteria
 
-- [ ] AC1 — The finding is reproduced, and either fixed or shown not to be real.
-- [ ] AC2 — If fixed, the class is addressed, not only this instance.
-- [ ] AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
-- [ ] AC4 — From `p4-01-module-map.m7-gathered`: billing's refund queue owns the retry schedule and stop for a refused refund (the map now leaves it refund-owed with the owner alerted at once), set against ADR 0001 Decision 4's 'issued again once payments come in'.
-- [ ] AC5 — From `p4-01-module-map.m7-gathered` round-1 finding 5: load architecture/deletion-payments.md (its refund step) and ADR 0001 Decision 4 ('issued again once payments come in') before closing; the schedule the queue sets is consistent with both.
+- [x] AC1 — The finding is reproduced, and either fixed or shown not to be real.
+- [x] AC2 — If fixed, the class is addressed, not only this instance.
+- [ ] (at closure) AC3 — `board/HANDOFF.md` no longer lists it under Known gaps.
+- [x] AC4 — From `p4-01-module-map.m7-gathered`: billing's refund queue owns the retry schedule and stop for a refused refund (the map now leaves it refund-owed with the owner alerted at once), set against ADR 0001 Decision 4's 'issued again once payments come in'.
+- [x] AC5 — From `p4-01-module-map.m7-gathered` round-1 finding 5: load architecture/deletion-payments.md (its refund step) and ADR 0001 Decision 4 ('issued again once payments come in') before closing; the schedule the queue sets is consistent with both.
 
 This card is claimable by anyone, at any time. It gates nothing.
 
+## Walk, fix and class
+
+**AC1, the paper walk** against the text before this card (2026-12-25, copies in the session scratchpad).
+- **The first failure (a refund inside the tx, then the commit lost) was already unreachable.** account-deletion.md
+  step 3 and the handoff in deletion-payments.md put the provider call after the deciding commit, and map rule 9
+  forbids a call inside a `db.tx`.
+- **The second failure was real.** Nothing named who makes the call after the commit ("the provider call after it is
+  `risk-001`'s"), and `billing` owned no refund queue. A crash between the commit and the call left the payment
+  `refund-owed` with nothing to issue it. The owner was alerted only on a refusal, so this case was silent. A
+  refusal for low balance waited on the owner alone.
+- **After the fix**, `billing.refund` only decides, inside the caller's `db.tx`: `refund-owed`, an intent row with a
+  key, and an entry on `billing.refunds`. The entry runs only once that commit lands, and a 10-minute sweep re-enqueues
+  a lost one. It reads the payment and its refunds first, refunds with `X-Refund-Idempotency` and `receipt` set to the
+  key, and records `refunded` by compare-and-set:
+  - a crash before the commit makes no refund, and a redelivery decides afresh, so a book is never both delivered and
+    refunded (f03 AC17);
+  - a crash after the call is found by the next read;
+  - a timeout is retried with the same key, never a second refund.
+
+The design is in [provider-calls.md](../../architecture/provider-calls.md) (103 lines), with its alternatives
+rejected: a call inside the tx, a call right after the commit with no queue, a fixed retry window, and `receipt`
+alone. Razorpay pages were re-fetched 2026-12-25: create-normal.md, fetch-multiple-refund-payment.md, faqs.md,
+balances.md and errors.md.
+
+**AC2, the class**: every call that moves money or changes state at the provider is in provider-calls.md's table.
+- **Mandate cancels** already had **the same shape**: decided in the tx, an entry keyed by the mandate, a re-read
+  before each retry. Only their stop differs: 14 days for a mandate, the provider's 6 months for a refund.
+- **Renewal debits:** a retry goes to the same recorded order, so a second payment there is auto-refunded (E18).
+- **Checkout** moves no money until the user pays. **Capture** is never called.
+- **Reads** are safe to repeat. **Message, file and AI calls** are not money, and each is mapped elsewhere.
+
+**AC4, AC5.** I read deletion-payments.md's refund step and ADR 0001 Decision 4.
+- **Low balance:** the refund stays `owed`, and the owner is alerted at once. It is issued again on every capture we
+  record ("once payments come in", Decision 4; Razorpay's faqs.md: "once you receive further payments"). A daily
+  retry backs it up (author's choice). It is never abandoned for low balance.
+- **Transient errors** are retried with the same key.
+- **The stop** is the provider's: "Refund is not supported by the bank because the payment is more than 6 months old"
+  (errors.md). The payment then stays `refund-owed` on the admin's screen for the owner. ADR 0001 E6's page no
+  longer states the 6 months; errors.md does. That is noted in provider-calls.md, and ADR 0001 is not edited.
+
+**AC3, for the coordinator** (HANDOFF is not edited here): remove the Known-gaps line that begins
+"**Accepted limitation `risk-001-provider-refund-outside-tx` (High, 2026-12-24):**", ending
+"(likely with p4-06 and ADR 0001)." (HANDOFF.md:159 at a05a414).
+
+**Check changes.** The design rewords three sentences the suite anchors on ("is `risk-001`'s"). Each assertion is
+re-anchored on the new wording in the session's check_map_all.py. The m9 card's copy is unchanged; these three lines
+supersede it. The old alternatives are dropped, not kept beside the new ones, so the text cannot go back to deferring:
+
+| Part, line | Was | Now | Why |
+|---|---|---|---|
+| f1 :209 | "retried every 6 hours for 7 days" or "is `risk-001`'s" (restore section) | "**It is issued again by `billing.refunds`**" | the queue now issues it |
+| f1 :211 | the same, in the map's billing row | "a refusal for low balance retried by `billing.refunds`" | the row names the queue |
+| m7 :254 | "is `risk-001`'s"; "its retry is `risk-001`'s" | the two above; `billing.refunds` still required in Gaps | the same |
+
+**Results, 2026-12-25:**
+
+| Check | Result |
+|---|---|
+| check_map_all, re-anchored | ALL PASS 0 |
+| check_map_all, unchanged copy | fails these 3 lines |
+| check_m10 | PASS 0 |
+| check_puts | PASS 0 |
+| check_m11 | PASS 0 |
+| check_map2 | clean: 126 edges, 0 bad, no cycle, 55/55 fates, 14 eraseUser |
+| readonly | PASS |
+| check_r1 | FAIL 34 on the text before this card; PASS 0 now |
+
+Files: module-map 280, account-deletion 280, deletion-payments 203, provider-calls 103 lines; INDEX exact, with the new row 4.
+
+```python
+# risk-001: refunds decided in the tx, issued after commit by billing.refunds with a key; retry and stop set; class mapped
+# usage (from architecture/): python3 -I check_r1.py account-deletion.md deletion-payments.md module-map.md INDEX.md provider-calls.md
+import re,sys,os
+def check_r1(argv):
+    n=lambda t: re.sub(r'\s+',' ',t); f=[]
+    d,dp,m,ix=(n(open(p).read()) for p in argv[1:5])
+    pc=n(open(argv[5]).read()) if os.path.exists(argv[5]) else ''
+    if not pc: f.append('r1: provider-calls.md missing')
+    bil=([l for l in open(argv[3]).read().splitlines() if l.startswith('| 4 | `billing` |')] or [''])[0]
+    # AC1: decide in the tx, call after commit, key, read first, record by compare-and-set
+    for w in ['**never made inside a `db.tx`**','enqueues one entry under that key','A sweep every 10 minutes','Reads the provider first',
+              'Records the result in its own short `db.tx`, by compare-and-set','**A lost decision loses its call**',
+              '`X-Refund-Idempotency` header and `receipt`, both set to the key','create-normal.md','fetch-multiple-refund-payment.md',
+              '"`receipt` is treated as an idempotency key"','"delivered or refunded, never both"','read on 2026-12-25']:
+        if w not in pc: f.append('r1 AC1: '+w[:50])
+    if 'decides only, inside the caller\'s `db.tx`' not in bil or '`billing.refunds`, `billing.events`' not in bil: f.append('r1 AC1: map row does not own or describe billing.refunds')
+    if not re.search(r'`billing\.refunds`, `generation\.attempts`',d): f.append('r1 AC1: billing.refunds has no fate')
+    if "`risk-001`'s" in d+dp or '(`risk-001-provider-refund-outside-tx`)' in d: f.append('r1 AC1: docs still defer to risk-001')
+    # AC2: the class
+    for w in ['| Cancel a mandate at the provider |','**The same shape**','| A renewal or retry debit |','| Checkout (`billing.pay`) |','| Capture |','| A message, a file, an AI call |']:
+        if w not in pc: f.append('r1 AC2: class row missing: '+w[:40])
+    # AC4, AC5: retry and stop against ADR 0001 Decision 4
+    for w in ['"is issued again once payments come in (E18), and the admin is alerted at once"','**Issued again once payments come in**',
+              'a daily retry backs it up (author\'s choice','Never abandoned for low balance','**The stop.**','more than 6 months old',
+              'refunds/errors.md','refunds/faqs.md','| No answer, a timeout, a 5xx']:
+        if w not in pc: f.append('r1 AC4/5: '+w[:50])
+    if '**It is issued again by `billing.refunds`**' not in dp: f.append('r1 AC5: the refund step does not name the queue')
+    if '## Alternatives rejected' not in pc: f.append('r1: no alternatives rejected')
+    if not re.search(r'\| \d+ \| \[provider-calls\.md\]\(provider-calls\.md\) \|[^|]*\| \d+ \|',ix): f.append('r1: INDEX lacks provider-calls.md')
+    return f
+if __name__=='__main__':
+    r=check_r1(sys.argv); print('r1','FAIL' if r else 'PASS',len(r),r); sys.exit(1 if r else 0)
+```
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on 2026-12-25, 1 item fixed: the new queue `billing.refunds` lacked a deletion fate; account-deletion.md's queue row now lists it (map rule 8).
 
 ## Review
 
@@ -75,3 +180,5 @@ This card is claimable by anyone, at any time. It gates nothing.
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed by split.sh --accept from p4-01-module-map.m3-deletion-hardening.f2-remake-wait-bound.f1-payment-confirm-race at depth 2.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: claimed.
+- 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: AC1, AC2, AC4, AC5 done: the finding's second failure reproduced and fixed with `billing.refunds` (decide in the tx, keyed call after commit, read first, retry on payments in, stop at the provider's 6 months); class mapped in provider-calls.md; 3 suite anchors re-pointed; check_r1 34 to 0. AC3 is the coordinator's at closure.
+- 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. Second failure real (no owner of the post-commit call); billing.refunds queue with intent row, key, sweep, read-before-refund, X-Refund-Idempotency + receipt; class table; retry on every capture + daily backup (author), stop at the provider's 6-month refusal. 3 check_map_all anchors re-anchored. check_r1 34 before, 0 now. AC3 at closure.
