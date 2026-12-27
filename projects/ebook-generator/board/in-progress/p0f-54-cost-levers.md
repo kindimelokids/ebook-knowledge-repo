@@ -93,3 +93,11 @@ orchestrator's role.
 - 2026-12-27 s-Prashants-MacBook-Pro-fad310b9: AC6 added on the owner's yes: an effort line in each agent file, so the
   model and effort table holds in every session, not only one that read HANDOFF or memory.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-27 s-bench-deepseek: claimed from the main checkout (the session started in the bench folder). Wrote AC1
+  (`review-loop.md` §Reviewer constraints, scoped follow-up reviews), AC2 (`task-card.md` §Files to load note,
+  `claim-protocol.md` §Claiming a card "read tight"), AC3 (`review-loop.md` §Pre-flight: AC-to-evidence table,
+  re-run stated numbers), AC4 (`orchestrator.md` §Cost discipline) and AC6's effort lines (11 high, 5 medium, 2 low).
+  `any-tool.sh` and `board-scripts.sh` pass (0 failures). AC6's test run is NOT done yet: a janitor started from this
+  session ran at effort medium, because the session had loaded the bench copy of the agent files (no `effort:` lines);
+  `claude -p` from the main repo has no API credit. Next: rerun the test from a session whose folder is this repo,
+  then pre-flight (with the AC-to-evidence table) and release.
