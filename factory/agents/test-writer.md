@@ -3,6 +3,7 @@ name: test-writer
 description: Writes failing tests and probe cases for one card's behaviour before any implementation exists. Use for test-first cards that precede an implementer card. Produces fixtures, invariants, and an output contract — not just examples.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: sonnet
+effort: medium
 ---
 
 # Agent: Test Writer  (tier: mid)

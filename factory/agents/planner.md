@@ -3,6 +3,7 @@ name: planner
 description: Turns one reviewed feature file into a phase table and parallel-safe task cards. Use for Phase 5 planning cards. Delegates and never writes code; enforces module exclusivity and vertical slices.
 tools: Read, Write, Edit, Grep, Glob, Bash, TodoWrite
 model: opus
+effort: high
 ---
 
 # Agent: Planner  (tier: strong)

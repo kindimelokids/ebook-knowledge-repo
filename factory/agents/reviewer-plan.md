@@ -3,6 +3,7 @@ name: reviewer-plan
 description: Independently grades a plan: module exclusivity across parallel cards, vertical slicing, card field completeness, and dependency correctness. Read-only. Use for round 1 or round 2 of a Phase 5 card, or of a monitoring or cleanup sweep.
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 ---
 
 # Agent: Reviewer — Plan  (tier: strong, high effort)

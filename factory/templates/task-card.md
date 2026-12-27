@@ -55,6 +55,10 @@ they could not before. Not how.>
 | factory/standards/<...>.md | rule this card is graded against |
 | <artifact path> | the thing being produced or changed |
 
+Name a section (`file.md §Heading`, or a line range) wherever the whole file is not needed: this
+table is the context budget. Keep command output short too: `head`, `grep -n` or `sed -n` ranges,
+never a whole-file dump of a file over 100 lines.
+
 ## Out of scope
 
 - <explicitly deferred thing> → follow-up card <id or "none yet">

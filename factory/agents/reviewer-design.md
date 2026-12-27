@@ -3,6 +3,7 @@ name: reviewer-design
 description: Independently grades design output: coverage of required user actions, completeness of screen states, and token discipline. Read-only; may render sample artifacts to inspect them. Use for round 1 or round 2 of a Phase 3 card.
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 ---
 
 # Agent: Reviewer — Design  (tier: strong, high effort)

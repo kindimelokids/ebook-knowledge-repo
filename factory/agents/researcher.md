@@ -3,6 +3,7 @@ name: researcher
 description: Produces cited research for one domain — competitors, feasibility, costs, conventions, legal constraints. Use for any Phase 1 research card. Every claim carries a source URL and retrieval date or is tagged UNVERIFIED. Never verifies its own claims.
 tools: Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Bash
 model: sonnet
+effort: medium
 ---
 
 # Agent: Researcher  (tier: cheap/mid)

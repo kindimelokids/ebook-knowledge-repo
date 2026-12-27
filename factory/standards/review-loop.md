@@ -4,7 +4,7 @@
 1. [The loop](#the-loop) — the only sequence
 2. [Why failure splits instead of blocking](#why-failure-splits-instead-of-blocking) — read before changing anything here
 3. [Pre-flight](#pre-flight) — what the author does before asking for a review
-4. [Reviewer constraints](#reviewer-constraints) — independence rules
+4. [Reviewer constraints](#reviewer-constraints) — independence rules, scoped follow-up reviews
 5. [The verdict](#the-verdict) — required output shape
 6. [What the author may fix](#what-the-author-may-fix) — and the evidence required
 7. [The split](#the-split) — what happens when round 2 fails
@@ -72,7 +72,11 @@ Before releasing to `review/`, the author:
       other kind too ([which gate applies](definition-of-done.md#which-gate-applies));
 - [ ] fixes anything those checklists catch;
 - [ ] ticks the line under the card's Pre-flight heading, with every agent file whose checklist
-      was walked, the date, and how many items were fixed.
+      was walked, the date, and how many items were fixed;
+- [ ] writes, beside that line, a short AC-to-evidence table (`| AC | Evidence (file:line or command) | Met? |`),
+      one row per acceptance criterion, so the reviewer checks evidence instead of hunting for it;
+- [ ] re-runs every number the output states (a README figure, a count, a test total) and
+      corrects any that no longer match.
 
 This is not a self-review and does not substitute for one. It exists so a review
 round is never spent on something the author could have caught by reading the
@@ -93,6 +97,11 @@ A reviewer:
   have `Bash`, to run tests;
 - does not propose an implementation, only names the defect and its consequence;
 - grades round 1 or round 2 of a given card, never both.
+
+**A follow-up card's review is scoped.** On a `.mN` or `.fN` card the reviewer reads the card, the
+findings it answers, the diff, and the sections the diff touches, not the whole documents. The INDEX
+and 300-line checks still run on every touched file. A first-pass card keeps the full review; so does a
+follow-up whose diff changes a document's structure (sections added, removed or reordered).
 
 If a reviewer cannot evaluate the output because a required input is missing
 (no card, no acceptance criteria), the verdict is **BLOCKED**, not FAIL — that is

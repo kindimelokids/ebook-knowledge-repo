@@ -3,6 +3,7 @@ name: research-verifier
 description: Independently re-checks one cluster of research claims against their cited sources and returns CONFIRMED/PARTIAL/CONTRADICTED/UNSOURCED per claim. Use for the Phase 1 verification pass. Sees only the cluster and its URLs — never the researcher's notes.
 tools: Read, WebFetch
 model: opus
+effort: high
 ---
 
 # Agent: Research Verifier  (tier: strong)

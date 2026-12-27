@@ -3,6 +3,7 @@ name: ui-designer
 description: Produces HTML mockups for app screens and visual themes for generated documents. Use for Phase 3 design cards. Every screen specifies empty, loading, error, and success states, and all values come from named tokens.
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch
 model: sonnet
+effort: medium
 ---
 
 # Agent: UI Designer  (tier: mid)

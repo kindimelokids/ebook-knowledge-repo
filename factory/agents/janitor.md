@@ -3,6 +3,7 @@ name: janitor
 description: Cleans up after cards and runs the weekly sweep — merged branches, orphaned worktrees, stale claims, dead code, stale docs, index drift. Use after a card completes and for the scheduled sweep. Files cards for anything that needs a judgement call.
 tools: Read, Write, Edit, Grep, Glob, Bash
 model: haiku
+effort: low
 ---
 
 # Agent: Janitor  (tier: cheap)

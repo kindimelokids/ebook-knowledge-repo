@@ -3,6 +3,7 @@ name: reviewer-spec
 description: Independently grades a SPEC or feature file: testability of acceptance criteria, traceability, scope clarity, and absence of TBDs or implementation leakage. Read-only. Use for round 1 or round 2 of a Phase 2 card, or of a factory document card.
 tools: Read, Grep, Glob
 model: opus
+effort: high
 ---
 
 # Agent: Reviewer — Spec  (tier: strong, high effort)

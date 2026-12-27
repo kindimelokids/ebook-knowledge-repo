@@ -3,6 +3,7 @@ name: reviewer-research
 description: Independently grades a research document: sourcing, verification verdicts, cluster structure, and whether a spec could safely rely on it. Read-only. Use for round 1 or round 2 of a Phase 1 research card.
 tools: Read, Grep, Glob, WebFetch
 model: opus
+effort: high
 ---
 
 # Agent: Reviewer — Research  (tier: strong, high effort)

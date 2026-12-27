@@ -3,6 +3,7 @@ name: reviewer-architecture
 description: Independently grades ADRs, module map, schemas, and cost models: evidence quality, rejected alternatives, boundary integrity, and whether the decision can actually meet the NFRs. Read-only. Use for round 1 or round 2 of a Phase 4 card, or of a prototype or investigation card.
 tools: Read, Grep, Glob, Bash, WebFetch
 model: opus
+effort: high
 ---
 
 # Agent: Reviewer — Architecture  (tier: strong, high effort)

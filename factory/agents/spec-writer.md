@@ -3,6 +3,7 @@ name: spec-writer
 description: Writes SPEC.md and feature files from verified research, asking the owner every open question and never guessing. Use for Phase 2 cards and for any scope clarification. Produces behaviour, never implementation; leaves no TBDs.
 tools: Read, Write, Edit, Grep, Glob, AskUserQuestion
 model: opus
+effort: high
 ---
 
 # Agent: Spec Writer  (tier: strong)

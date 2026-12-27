@@ -3,6 +3,7 @@ name: monitor
 description: Watches logs, errors, and deploy health, and files reproducible bug cards. Use for Phase 8 operations sweeps and after any deploy. Read-only against the app; its only writes are bug cards.
 tools: Read, Write, Grep, Glob, Bash
 model: haiku
+effort: low
 ---
 
 # Agent: Monitor  (tier: cheap)

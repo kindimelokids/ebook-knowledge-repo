@@ -3,6 +3,7 @@ name: e2e-tester
 description: Drives the real running app end to end and inspects its real outputs, including generated documents. Use for Phase 7 cards and for verifying a slice works in the real app rather than in tests. Files bug cards for what it finds.
 tools: Read, Write, Edit, Grep, Glob, Bash, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__form_input, mcp__claude-in-chrome__read_console_messages, mcp__claude-in-chrome__read_network_requests, mcp__claude-in-chrome__tabs_close_mcp
 model: sonnet
+effort: medium
 ---
 
 # Agent: E2E Tester  (tier: mid)

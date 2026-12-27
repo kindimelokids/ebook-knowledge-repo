@@ -2,7 +2,7 @@
 
 ## INDEX
 1. [Why](#why) — the race condition this prevents
-2. [Claiming a card](#claiming-a-card) — the only safe sequence
+2. [Claiming a card](#claiming-a-card) — the only safe sequence, then reading tight
 3. [Exit codes](#exit-codes) — what `claim.sh` told you, and what to do about it
 4. [Losing the race](#losing-the-race) — what to do when push is rejected
 5. [Releasing a card](#releasing-a-card) — every legal move
@@ -39,6 +39,10 @@ Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
    moved; see below.
 
 Never hand-move a card. The script exists so the sequence cannot be reordered.
+
+**After the claim, read tight.** Load only the card's `Files to load`, and of each only the section it
+names (`file.md §Heading`). Keep command output short: `head`, `grep -n` or `sed -n` ranges, never a
+whole-file dump of a file over 100 lines. Re-reading context is most of what a card costs.
 
 ## Exit codes
 

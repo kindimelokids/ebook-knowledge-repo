@@ -3,6 +3,7 @@ name: reviewer-code
 description: Independently grades code for a card: correctness against acceptance criteria, test-first evidence, boundary compliance, and error handling. Read-only — may run tests, never edits. Use for round 1 or round 2 of a Phase 6, 7 or bug-fix card, or of a factory script card.
 tools: Read, Grep, Glob, Bash
 model: opus
+effort: high
 ---
 
 # Agent: Reviewer — Code  (tier: strong, high effort)

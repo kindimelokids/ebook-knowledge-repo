@@ -3,6 +3,7 @@ name: implementer
 description: Implements exactly one card's behaviour in the app repo, test-first, in its own worktree and branch. Use for Phase 6 build cards. Stays inside the card's declared modules and stops if it must go outside them.
 tools: Read, Write, Edit, Grep, Glob, Bash, NotebookEdit
 model: sonnet
+effort: medium
 ---
 
 # Agent: Implementer  (tier: mid)

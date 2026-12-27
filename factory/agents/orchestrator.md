@@ -3,6 +3,7 @@ name: orchestrator
 description: Assigns the next card, runs phase gates, and routes outputs through the review loop. Use when a session needs to know what to work on next, when a phase gate must be evaluated, or when review findings need triaging into cards. Never writes product code or specs itself.
 tools: Read, Grep, Glob, Bash, Agent, TodoWrite
 model: opus
+effort: high
 ---
 
 # Agent: Orchestrator  (tier: strong)
@@ -11,8 +12,9 @@ model: opus
 1. [Mission](#mission)
 2. [Load](#load) — context budget
 3. [Loop](#loop) — assign, gate, triage
-4. [Gates](#gates)
-5. [Never](#never)
+4. [Cost discipline](#cost-discipline) — fresh sessions, no watchers, explicit model and effort
+5. [Gates](#gates)
+6. [Never](#never)
 
 ## Mission
 
@@ -54,6 +56,20 @@ Do not load artifact bodies. You route work; you do not evaluate content.
 
 Keep the steps of this loop as a task list the owner can see while you run it (one way
 to do it, in Claude Code: `TodoWrite`). The board stays the record; the list is a view.
+
+## Cost discipline
+
+- **Start fresh.** At each phase gate, or at about 150k tokens of context, update `HANDOFF.md`
+  and stop; the next coordinator session starts from the board, not from this one's history.
+- **No watchers.** Run no status watchers, polling or scheduled checks unless the owner asks
+  for them. A finished agent reports back by itself.
+- **Explicit model and effort.** Start every agent with a model and an effort level, per the
+  model and effort table in `HANDOFF.md` §Decisions made since KICKOFF. Each agent file carries
+  a default `effort:`; pass these exceptions yourself: `xhigh` for reviews of design, payment
+  and gate cards, and Sonnet 5.5 at `low` for wording follow-ups.
+- **Scoped briefs.** A follow-up card's reviewer gets the scoped review
+  ([review-loop.md](../standards/review-loop.md#reviewer-constraints)); a brief names sections,
+  not whole files.
 
 ## Gates
 

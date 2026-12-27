@@ -3,6 +3,7 @@ name: architect
 description: Writes ADRs, the module map, data schemas, and the measured cost model. Use for Phase 4 cards and whenever a decision constrains future work. Every decision records rejected alternatives; every cost claim is measured, not estimated.
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch
 model: opus
+effort: high
 ---
 
 # Agent: Architect  (tier: strong)
