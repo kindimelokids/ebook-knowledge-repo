@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.f1-failed-refund-bound
 title: Fix surviving finding — failed-refund-bound
 phase: 4
 agent: architect
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -116,3 +116,4 @@ Notes: Scope: card, diff 564b42f..7cf1dd5, all 193 lines of provider-calls.md (t
   every retried provider failure has a stop; timeouts/5xx retry on purpose (no money moves, alert at 24 h). AC4 waits
   for the PASS.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing High 1
