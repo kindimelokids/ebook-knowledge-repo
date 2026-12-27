@@ -117,3 +117,10 @@ Notes: Scope: card, diff 564b42f..7cf1dd5, all 193 lines of provider-calls.md (t
   for the PASS.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fixing High 1
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL, fixed High 1 only. **Before:** a 400 not in the
+  answer table (e.g. "Refund is currently not supported for this payment method.") went to `refused` per :141 and was
+  retried on every capture and daily, uncounted, until the 6-month age check. **Change** (a6adbae, d0d78a1):
+  `provider-calls.md:125` a row "Any other 400" → the stop at once (an answer the table does not name too); §The stop
+  "Four ways in", `:144` the new way; `:141` only the low-balance refusal waits in `refused`; the class row cites the
+  400 list. **After:** walk the same answer: no row sends it to `refused`; it stops at the first answer, one alert,
+  admin screen. Findings 2-6 (4 Medium, 1 Low) gathered as AC4 on `risk-001…m1-gathered`.
