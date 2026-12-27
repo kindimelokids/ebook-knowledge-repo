@@ -39,16 +39,16 @@ orchestrator's role.
 
 ## Acceptance criteria
 
-- [ ] AC1 — **Scoped follow-up reviews** (`review-loop.md`): the reviewer of a follow-up card (`.mN`, `.fN`)
+- [x] AC1 — **Scoped follow-up reviews** (`review-loop.md`): the reviewer of a follow-up card (`.mN`, `.fN`)
   reads the card, its findings, the diff and the sections the diff touches, not whole documents. The
   INDEX and line-limit checks still run on each touched file. A first-pass card keeps the full review.
-- [ ] AC2 — **Tight briefs** (`task-card.md` template plus `claim-protocol.md` or `review-loop.md`): `Files to load`
+- [x] AC2 — **Tight briefs** (`task-card.md` template plus `claim-protocol.md` or `review-loop.md`): `Files to load`
   names sections (`file.md §Heading`) where a whole file is not needed. Agents keep command output short:
   `head`, `grep -n` or `sed -n` ranges, not whole-file dumps of files over 100 lines.
-- [ ] AC3 — **Stronger pre-flight** (`review-loop.md` §Pre-flight): before release, the author writes a short
+- [x] AC3 — **Stronger pre-flight** (`review-loop.md` §Pre-flight): before release, the author writes a short
   AC-to-evidence table (AC, file:line or command, met?) under the Pre-flight heading, beside the existing
   checklist line, and re-runs any number the README states.
-- [ ] AC4 — **Light coordination** (`factory/agents/orchestrator.md`): the coordinator starts a fresh session
+- [x] AC4 — **Light coordination** (`factory/agents/orchestrator.md`): the coordinator starts a fresh session
   at each phase gate or at about 150k tokens of context, after updating HANDOFF. It runs no status
   watchers or polling unless the owner asks. It passes an explicit model and effort level to every
   agent, per HANDOFF's model and effort table.
@@ -58,7 +58,7 @@ orchestrator's role.
   The orchestrator's role (AC4) names the exceptions the coordinator passes itself: `xhigh` for reviews of
   design, payment and gate cards, and Sonnet 5.5 at `low` for wording follow-ups. One test run shows that an
   agent started without an effort override runs at its file's level.
-- [ ] AC5 — Every changed document stays at or under 300 lines with an exact INDEX.
+- [x] AC5 — Every changed document stays at or under 300 lines with an exact INDEX.
   `factory/scripts/tests/any-tool.sh` and the board-script tests pass.
 
 ## Files to load
@@ -81,6 +81,15 @@ orchestrator's role.
 
 - [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
 
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `factory/standards/review-loop.md:101` scoped follow-up review; INDEX item 4 | yes |
+| AC2 | `factory/templates/task-card.md:58`; `factory/standards/claim-protocol.md:43` | yes |
+| AC3 | `factory/standards/review-loop.md:76-79` AC-to-evidence table, re-run numbers | yes |
+| AC4 | `factory/agents/orchestrator.md:60-74` §Cost discipline | yes |
+| AC5 | `wc -l`: review-loop 233, claim-protocol 219, task-card 124, orchestrator 87; `any-tool.sh` exit 0, `board-scripts.sh` 0 failure(s) | yes |
+| AC6 | `grep -h '^effort:' factory/agents/*.md \| sort \| uniq -c` → 11 high, 5 medium, 2 low; test run: explicit `effort: low` → ran low; file default → ran medium, from a session that started in another folder (old agent files) | lines yes, test open |
+
 ## Review
 
 - Reviewer agent: `reviewer-spec`
@@ -101,3 +110,8 @@ orchestrator's role.
   session ran at effort medium, because the session had loaded the bench copy of the agent files (no `effort:` lines);
   `claude -p` from the main repo has no API credit. Next: rerun the test from a session whose folder is this repo,
   then pre-flight (with the AC-to-evidence table) and release.
+- 2026-12-27 s-bench-deepseek: AC6 test, after moving this session's folder to this repo: janitor with no override still
+  ran `effort: medium` (Haiku); with an explicit `effort: low` it ran `low`. Inconclusive: the session may still hold the
+  agent files it loaded at start. Proposed a fresh Haiku session in this repo to run the test (`effort-default-test`).
+  If the file default is not honoured, AC4's rule (the coordinator passes an explicit effort to every agent) still holds.
+  Pre-flight table drafted above; the checklist line stays unticked until AC6's test is settled.
