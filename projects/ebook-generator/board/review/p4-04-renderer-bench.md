@@ -62,7 +62,21 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: PASS (reviewer-architecture, high, 2026-12-27)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/prototypes/renderer-bench/README.md:30, :106 | Typst's cost range "$0.0004 to $0.0010" starts from 0.96 laptop wall seconds billed as 2 busy vCPUs (1.92 CPU-s), but the measured run used 4.38 CPU-s (runs.csv), and README:25 itself says a 2-vCPU run takes "at least 2.2 s". | An ADR or cost model quoting the lower bound puts Typst's server cost about 2.3x too low; tagged `UNVERIFIED`; the ranking is unchanged (Typst cheapest either way). |
+| 2 | Medium | README.md:139, :28 | Typst set the weight-800 headings in Avenir Next Bold ("embedded no Heavy face"); the README does not say whether Typst or the port caused it; AC2 grading does not count it, yet the Answers row says "all seven features natively". Chrome has a similar ungraded gap: Devanagari Sangam MN where the tokens name Kohinoor (README:138). | If the ADR picks Typst and the cause is Typst's font matching, the theme's heavy headings cannot be reproduced; the ADR inherits a theme-fidelity gap the rank-1 summary omits. |
+| 3 | Low | README.md:70-72, :91 | The react-pdf port lays out a different book (194 pages vs 201, page breaks not traced, margins not mirrored, one `<Page>` per chapter); its time is compared on a different layout. | A reader comparing react-pdf's 9.72 s with Chrome's 9.79 s compares different outputs; the per-page note partly covers it. |
+| 4 | Low | README.md:29 | The Answers table says only Prince was not tested; WeasyPrint's open status appears only in §Not tested. | A reader of the Answers table alone may think the ranking covers WeasyPrint, which research row 7 names. |
+| 5 | Low | projects/ebook-generator/board/review/p4-04-renderer-bench.md:73 | A handoff-log entry dated 2026-12-24 describes 2026-12-25 work (app ab859de, 18:16 on 12-25) and sits after the 12-25 entries. | The board history shows the wrong order of events. |
+
+Notes: Prototype checklist and DoD Prototype gate; cost-model items for the cost section only. Verified: QUESTION.md (d985b85, 14:05) and the ports (7c9a518, 18:04) committed before the timed runs (18:07-18:09); later commits abafbe4, ab859de touch only pdftool, summarize.py, make_pages.sh and one run_all.sh line, no port. All medians, CPU sums, bytes over pictures, per-page times, the $0.3264/h rate (matches research C1.3, C1.6, C5.5) and the four per-1000-page costs recompute from runs.csv and summary.json. pdfinfo.json: page boxes (only Typst writes TrimBox), embedded fonts, 125 DCTDecode streams in each of three books. Evidence images: Nastaliq broken in react-pdf, readable in Chrome and Typst; running heads, folios, bleed as claimed. Prince prices and Chrome terms date match live pages today; Typst, react-pdf, WeasyPrint licence lines not fetched. Not repeated: the timed run (Typst binary not on the machine; a download is an install). No native Hindi/Urdu reader has checked shaping (README says so).
+````
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -72,3 +86,4 @@ Research row 7 (P4-b). Chrome is installed; the others must be installed first. 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: bench run (app `card/p4-04-renderer-bench` at `ab859de`; question `d985b85`, ports `7c9a518`, both before the timed run). Chrome 159, Typst 0.15.1 (release binary, sha256 checked), react-pdf 4.9.2 on one 201-page workbook with Hindi and Urdu: rank 1 Typst (0.96 s, 823 MB), 2 Chrome (9.79 s, 955 MB, 1,773 MB summed), 3 react-pdf (9.72 s, 672 MB; Nastaliq fails). WeasyPrint not tested (Homebrew refuses this Intel Mac; owner: no other source), Prince not tested (paid). README 201 lines, raw numbers beside it.
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app ab859de pushed. Typst 0.15.1 ranks first (0.96 s laptop, all 7 AC2 features); Chrome second (2 workarounds); react-pdf third (Nastaliq fails). WeasyPrint and Prince not tested (Intel Mac, paid). Two Mediums reported for cards.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 1 PASS recorded; findings 1-5 gathered on `p4-04-renderer-bench.m1-gathered`.
