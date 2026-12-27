@@ -49,7 +49,9 @@ Mediums and 3 Lows on the new `p4-04-renderer-bench.m1-gathered`.
 (`refunded-by-owner`) comes back as `owner-fix` after a restore and the sweep refunds it again (verdict on the card).
 Fix High 1 only, record before/change/after, release, round 2 with a fresh reviewer at xhigh. Its Mediums/Lows are on
 the new `risk-001…m2-gathered`. (2) `p0f-54-cost-levers`: AC6's test is open, as above.
-Then `p4-01-module-map.m12-gathered`. This session's context passed 150k, so the next coordinator starts fresh.
+**Run first after the reset (owner, 2026-12-27):** finish `p0f-54`, then `p0f-55-lean-review` (no follow-up cards for
+paper Mediums, review depth by risk, time-boxed Phase 4), before any other card. Then the m1 High fix.
+This session's context passed 150k, so the next coordinator starts fresh.
 
 **Paused 2026-12-25 (weekly 90%); the 2026-12-27 items above supersede its resume list.**
 Module map p4-01 is done through m11. Still needing the owner: `p4-07` Vercel account, `p4-08`/`p4-09` API keys with caps,
