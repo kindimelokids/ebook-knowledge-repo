@@ -49,11 +49,11 @@ Observed 2026-12-25 (round-2 reviewer): each failed attempt returns the row to o
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing: the row reaching `stopped` (shown on the admin screen as the owner's call, one alert) when a refund fails for a reason that will not clear, the 6-month case included whether it arrives as a 400 or as a failed refund, and a stated bound on consecutive failed attempts for any other failure.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 - [ ] AC4 — Moved from `risk-001-provider-refund-outside-tx` AC3: `board/HANDOFF.md` no longer lists risk-001 under Known gaps (the bullet beginning '**Accepted limitation `risk-001-provider-refund-outside-tx` (High, 2026-12-24):**'), once this card passes.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -74,7 +74,14 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on 2026-12-27, 1 item fixed (a dead link in `deletion-payments.md` to `#a-refused-refund-retry-and-stop`).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `architecture/provider-calls.md:54` age check before any attempt; `:119` `failed` row → stop on age or bound; `:126` §The stop and the failure bound (one alert, admin screen, owner's call); `:138` bound of 3 | yes |
+| AC2 | `architecture/provider-calls.md:173` the class row: refund, mandate cancel, debit, timeout/5xx; `deletion-payments.md:135`, `:146` aligned | yes |
+| AC3 | `architecture/provider-calls.md:150` regression walk, fails on 8bbb7ae, passes here | yes |
+| AC4 | HANDOFF Known gaps bullet removed only after a PASS | after PASS |
 
 ## Review
 
@@ -86,3 +93,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from risk-001-provider-refund-outside-tx round 2 (depth 1).
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-27 s-bench-deepseek: claimed and fixed. A refund stops (`stopped`, one alert, admin screen) at the 6-month
+  limit however it arrives (400, `failed` refund, or an age check before every attempt, which also ends a `refused`
+  row past the limit), and after 3 failed refunds counted from the provider's own list (author's bound). The class:
+  every retried provider failure has a stop; timeouts/5xx retry on purpose (no money moves, alert at 24 h). AC4 waits
+  for the PASS.
