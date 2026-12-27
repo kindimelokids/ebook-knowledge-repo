@@ -56,7 +56,7 @@ Observed 2026-12-25 (round-2 reviewer): each failed attempt returns the row to o
 - [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [x] AC3 — A regression check fails without the fix.
-- [ ] AC4 — Moved from `risk-001-provider-refund-outside-tx` AC3: `board/HANDOFF.md` no longer lists risk-001 under Known gaps (the bullet beginning '**Accepted limitation `risk-001-provider-refund-outside-tx` (High, 2026-12-24):**'), once this card passes.
+- [x] AC4 — Moved from `risk-001-provider-refund-outside-tx` AC3: `board/HANDOFF.md` no longer lists risk-001 under Known gaps (the bullet beginning '**Accepted limitation `risk-001-provider-refund-outside-tx` (High, 2026-12-24):**'), once this card passes.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -83,7 +83,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC1 | `architecture/provider-calls.md:54` age check before any attempt; `:119` `failed` row → stop on age or bound; `:126` §The stop and the failure bound (one alert, admin screen, owner's call); `:138` bound of 3 | yes |
 | AC2 | `architecture/provider-calls.md:173` the class row: refund, mandate cancel, debit, timeout/5xx; `deletion-payments.md:135`, `:146` aligned | yes |
 | AC3 | `architecture/provider-calls.md:150` regression walk, fails on 8bbb7ae, passes here | yes |
-| AC4 | HANDOFF Known gaps bullet removed only after a PASS | after PASS |
+| AC4 | HANDOFF Known gaps bullet removed after round 2 PASS | yes |
 
 ## Review
 
@@ -104,7 +104,19 @@ VERDICT: FAIL
 
 Notes: Scope: card, diff 564b42f..7cf1dd5, all 193 lines of provider-calls.md (the diff adds a ### section), deletion-payments.md INDEX and :115-160, ADR 0001 Decision 4/F5/E6/A6, feature-11 AC24; re-fetched create-normal.md, errors.md, normal.md. Baseline 8bbb7ae = 564b42f text for both files. Pre-flight line refs accurate. The original High is gone for `failed` refunds: 6-month stops via 400 (:124), failed refund (:119) or the pre-attempt age check (:54-56); other failures stop at 3 (at most 3 calls), step 3 re-checks the bound even if the event handler misses it; one alert; admin screen; a restore can only lower the floor, never reset the bound. No double alerts, no wrongful stop apart from #2. AC3 met (variants 3 and 4 fail on the old text; step 2 fails only if Razorpay answers with a failed refund rather than the 400). AC4 not graded. INDEX/300-line checks pass (193, 206, card 103); new anchors resolve. Not checked: creation vs capture for the 6 months (no source; normal.md no longer states the limit). Not raised: feature-11 AC24 credits as an owner option (outside the diff); F5 "on any failed refund" alert vs first-failure-only (no concrete failure found).
 ````
-- Round 2: pending — fresh
+- Round 2: PASS (fresh reviewer-architecture, xhigh, scoped, 2026-12-27)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | provider-calls.md:125, :145-146, :178 | The round-1 fix's default row ("Any other 400 … An answer this table does not name is treated the same way") stops at once on answers that do clear by themselves; its reason "only the low-balance 400 is one that payments can clear" ignores answers that clear with time or a config fix, e.g. create-normal.md's 400 "Request failed because another payment operation is in progress." (solution "Wait and retry"), the 4xx "The API {key/secret} provided is invalid.", the 400 "Refund has already been processed." The class row's "every 400 checked" repeats the gap. Overlaps `m1-gathered` AC1. | The owner regenerates Razorpay keys before the app's secret is updated: every refund step in that window gets the invalid-key 4xx, each row goes `stopped` with one alert, listed as the owner's call and re-issued by hand; refunds wait past N4's 24 hours though the next sweep after the key update would have sent them. A "Refund has already been processed." answer stops a row whose refund went through; the owner's "by hand" option can then pay it twice. |
+| 2 | Low | provider-calls.md:131, :178; deletion-payments.md:146 | Stale/wrong after the round-1 fix: :131 "Four ways in" lists three plus "Why 3"; :178 "stop at once on every 400 but low balance" then says fully refunded and not captured are read, and places the 6-month 400 in create-normal.md's list (it is from errors.md; create-normal.md has it only under `failed`); deletion-payments.md:146 names only the 6-month limit and 3 failed refunds. | A reader of deletion-payments.md:146 believes a refusal for the payment method is retried; a reader of :131 looks for a fourth way in. |
+| 3 | Low | provider-calls.md:155-163; card Pre-flight table | The in-file regression walk has no step for round-1 High 1; the card's pre-flight line refs are off by 1-5 lines after the fix. | A later edit narrows or drops the :125 row and the walk still passes; round-1 High 1 returns unnoticed. |
+
+Notes: Scope: card, round-1 verdict, fix record, full diff 564b42f..HEAD (a6adbae, d0d78a1), all 198 lines of provider-calls.md, deletion-payments.md INDEX and :118-152, ADR 0001 Decision 4/F5/E6/A6, SPEC N4, m1-gathered. (a) Original finding gone, walked against the file: the 6-month refusal stops as the 400 (:124), a failed refund (:119) or the pre-attempt age check (:54-56), which also ends a `refused` row past the limit; any other failure stops at 3 failed refunds (:139-141), re-checked in step 3; one alert, admin screen, not issued again; AC2 class row and AC3 walk present. (b) Round-1 High 1 fixed in the file: both quoted 400s hit :125 and stop at once; only low balance goes to `refused` (:121, :142). (c) No new Critical/High: finding 1 is a wrongful stop the owner can undo by issuing again, mostly filed on m1 AC1. Checked: re-fetched create-normal.md, errors.md, how-to-integrate.md; quotes match; INDEX/300-line pass (198, 206, card 127); anchors resolve. Not raised: errors.md "Most banks do not support refunds for payments older than six months" (age check may stop some refunds a bank would accept). Could not check: which answer a same-key retry gets while the first is in flight (409 or 400).
+````
 
 ## Handoff log
 
@@ -125,3 +137,4 @@ Notes: Scope: card, diff 564b42f..7cf1dd5, all 193 lines of provider-calls.md (t
   400 list. **After:** walk the same answer: no row sends it to `refused`; it stops at the first answer, one alert,
   admin screen. Findings 2-6 (4 Medium, 1 Low) gathered as AC4 on `risk-001…m1-gathered`.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). 
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 2 PASS. AC4 done (HANDOFF Known gaps bullet removed). Findings 1-3 gathered as AC5 on `risk-001…m1-gathered`.
