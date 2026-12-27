@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.f1-failed-refund-bound
 title: Fix surviving finding — failed-refund-bound
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: risk-001-provider-refund-outside-tx
 depth: 1
 source: review of risk-001-provider-refund-outside-tx round 2, 2026-12-25
 created: 2026-12-25
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-27T20:28:04+0530
+branch: 
 ---
 
 # risk-001-provider-refund-outside-tx.f1-failed-refund-bound — fix surviving finding: failed-refund-bound
@@ -85,3 +85,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: created by split.sh from risk-001-provider-refund-outside-tx round 2 (depth 1).
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
