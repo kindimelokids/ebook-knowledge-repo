@@ -21,9 +21,10 @@ created: 2026-12-24
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
-5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+5. [Fix record and suite](#fix-record-and-suite) — what changed, the suite, check_rm1
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -31,11 +32,11 @@ Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round-1 finding 4: the answer table has a default row and outcomes for a dispute, an operation in progress, a duplicate receipt, a method not supported, an amount over the remainder (a dashboard partial refund) and a PayPal-balance refusal on USD. Round-1 finding 5: the map's Gaps lists ADR 0001 Decision 4's stale 'no refund queue' sentence for the next 0001 card.
-- [ ] AC2 — Round-2 findings 2-5: refund-pending is in every 'already past it' list (deletion-payments.md:22-23, :74); a replayed refund-pending with no pending row gets a row or a read that settles it; the link to the removed section is fixed; provider-calls.md states the refund sweeps' scheduler as a requirement on p4-06.
-- [ ] AC4 — From `risk-001…f1` round 1 (verbatim on its card): finding 2, the `UNVERIFIED` creation-vs-capture fallback reasons backwards (a capture-dated limit is later, so our age check stops a refund Razorpay would accept); finding 3, provider-calls.md "the sweep and the daily retry take only `owed` rows" contradicts the daily retry of `refused` rows; finding 4, "marks it done" has no resulting row/payment state and "by hand" conflicts with `refunded` only on `processed`; finding 5, the 500 "Merchant id not found in authentication" will not clear, yet the class row says a 5xx clears; finding 6 (Low), stale :75 "the sweep keeps issuing" and :169 "provider-set 6 months". Note: f1's round-1 fix added a default row (any 400 not named stops at once), which answers part of AC1 (method not supported, default row); check the rest.
-- [ ] AC5 — From `risk-001…f1` round 2 (verbatim on its card): finding 1 (Medium), the default "any other 400 stops at once" row stops answers that clear with time or a config fix (operation in progress, invalid API key/secret 4xx, "Refund has already been processed." which can lead to a double refund by hand); finding 2 (Low), "Four ways in" lists three, :178 wording and the 6-month 400's source, deletion-payments.md:146 omits the stop on other 400s; finding 3 (Low), the in-file regression walk has no step for f1 round-1 High 1.
-- [ ] AC3 — The suite passes (check_map_all re-anchored, check_m10, check_puts, check_m11, check_r1, check_map2, readonly); every file ≤300 lines; INDEX exact.
+- [x] AC1 — Round-1 finding 4: the answer table has a default row and outcomes for a dispute, an operation in progress, a duplicate receipt, a method not supported, an amount over the remainder (a dashboard partial refund) and a PayPal-balance refusal on USD. Round-1 finding 5: the map's Gaps lists ADR 0001 Decision 4's stale 'no refund queue' sentence for the next 0001 card.
+- [x] AC2 — Round-2 findings 2-5: refund-pending is in every 'already past it' list (deletion-payments.md:22-23, :74); a replayed refund-pending with no pending row gets a row or a read that settles it; the link to the removed section is fixed; provider-calls.md states the refund sweeps' scheduler as a requirement on p4-06.
+- [x] AC4 — From `risk-001…f1` round 1 (verbatim on its card): finding 2, the `UNVERIFIED` creation-vs-capture fallback reasons backwards (a capture-dated limit is later, so our age check stops a refund Razorpay would accept); finding 3, provider-calls.md "the sweep and the daily retry take only `owed` rows" contradicts the daily retry of `refused` rows; finding 4, "marks it done" has no resulting row/payment state and "by hand" conflicts with `refunded` only on `processed`; finding 5, the 500 "Merchant id not found in authentication" will not clear, yet the class row says a 5xx clears; finding 6 (Low), stale :75 "the sweep keeps issuing" and :169 "provider-set 6 months". Note: f1's round-1 fix added a default row (any 400 not named stops at once), which answers part of AC1 (method not supported, default row); check the rest.
+- [x] AC5 — From `risk-001…f1` round 2 (verbatim on its card): finding 1 (Medium), the default "any other 400 stops at once" row stops answers that clear with time or a config fix (operation in progress, invalid API key/secret 4xx, "Refund has already been processed." which can lead to a double refund by hand); finding 2 (Low), "Four ways in" lists three, :178 wording and the 6-month 400's source, deletion-payments.md:146 omits the stop on other 400s; finding 3 (Low), the in-file regression walk has no step for f1 round-1 High 1.
+- [x] AC3 — The suite passes (check_map_all re-anchored, check_m10, check_puts, check_m11, check_r1, check_map2, readonly); every file ≤300 lines; INDEX exact.
 
 ## Files to load
 
@@ -53,9 +54,87 @@ Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 
 
 - Owner answers.
 
+## Fix record and suite
+
+Razorpay re-read 2026-12-27: create-normal.md (every error it lists now has a row), errors.md, paypal.md.
+
+| AC | Change |
+|---|---|
+| AC1 | provider-calls.md:126-145 answer table: a row per create-normal.md answer, a default (`owner-fix`, :145); dispute :140, operation in progress :134, duplicate receipt :135, method not supported :142, over the remainder :141 (and step 2's part refund :57), PayPal balance on USD :139 (text `UNVERIFIED`, fallback stated); module-map.md:276 Gaps names ADR 0001 Decision 4's stale "no refund queue" |
+| AC2 | deletion-payments.md:23 and :74 list `refund-pending`; :141 every restored `refund-owed`/`refund-pending` payment gets a row (job key provider-calls.md:101); link fixed by f1, checked by check_rm1; provider-calls.md:107 scheduler as a `p4-06` AC9 requirement |
+| AC4 | f2: age mark (created_at + 6 months + 14 days) provider-calls.md:60, :153-162; f3: :151; f4: :177-186, `closed-by-owner`/`refunded-by-owner` (:43-47, deletion-payments.md:91, :139, module-map.md:46 `resolveRefund`); f5: :144, :219; f6: :81, :215 |
+| AC5 | f1: rows :134-136, :144-145, alternative :240; f2: "Five ways in" :152-171, :219 (6-month 400 is errors.md's), deletion-payments.md:157-161; f3: walk steps 5-6 :196-202 |
+| AC3 | suite below |
+
+**Suite** (from `architecture/`, scripts as on the m9, m10, m10.f1, m11 and risk-001 done cards): check_map_all ALL PASS 0
+(re-anchoring not needed; it failed 3 on master only for stale INDEX counts, now fixed), check_m10 PASS 0, check_puts
+PASS 0, check_m11 PASS 0, check_r1 PASS 0, check_map2 (28 modules, 126 edges, 0 bad, no cycle, 55 fates, 14
+eraseUser), readonly PASS, check_rm1 PASS 0; files 246, 221, 282 lines; INDEX counts exact.
+check_r1 re-anchored, same conditions: `**The stop**:` → `**The stop**, at once`; `Two states wait` → `Three states
+wait`; the `failed` row split into its row head and `Otherwise \`owed\`, next attempt`; the outcomes list now ends
+`` `refunded-by-owner`, for the `done` record``. The first and third failed on master already (f1's rewording).
+**check_rm1** (new): FAIL 25 on master (840aa65), PASS 0 here.
+
+```python
+# risk-001…m1: every refund answer mapped with a default; restored refund rows; stale lines gone; links resolve
+# usage (from architecture/): python3 -I check_rm1.py deletion-payments.md module-map.md provider-calls.md
+import re,sys,glob
+def check_rm1(argv):
+    n=lambda t: re.sub(r'\s+',' ',t); f=[]
+    dp,m,pc=(n(open(p).read()) for p in argv[1:4])
+    rows=[l for l in open(argv[3]).read().splitlines() if l.startswith('| ')]
+    def row(w): r=[l for l in rows if w in l]; return r[0] if r else ''
+    # AC1 + AC5.1: a row per answer, a default, nothing that clears is stopped at once
+    for w,want in [('ongoing dispute investigation','**The stop**'),('another payment operation is in progress','Stays `owed`'),
+                   ('"Duplicate receipt found for this refund request."','Never the stop'),('"Refund has already been processed."','record the one found'),
+                   ('"Refund is currently not supported for this payment method."','**The stop**'),('greater than amount captured','**The stop**'),
+                   ('PayPal balance','`refused`'),('The API {key/secret} provided is invalid.','**`owner-fix`**'),
+                   ('Merchant id not found in authentication','**`owner-fix`**'),('Refunds cannot be created on your account for','**`owner-fix`**'),
+                   ('**Any answer not named above**','**`owner-fix`**')]:
+        if want not in row(w).split('|')[-2] if row(w) else True: f.append('AC1/5 row: '+w[:40])
+    if 'paypal.md' not in pc: f.append('AC1: PayPal unsourced')
+    if '**Any other 400**' in pc or 'stop at once on every 400 but low balance (' in pc: f.append('AC5.1: stop-at-once default remains')
+    if 'no refund queue' not in m or 'next 0001 card to' not in m: f.append('AC1: map Gaps lacks ADR 0001 D4 stale sentence')
+    # AC2
+    if '(`delivered`, `refund-owed`, `refund-pending`, `refunded`' not in dp: f.append('AC2: refund-pending not past a capture')
+    if '`refund-owed`, then `refund-pending`' not in dp: f.append('AC2: :74 list lacks refund-pending')
+    if 'has a refund row.**' not in dp or ':restored:<done record id>' not in pc: f.append('AC2: restored refund-pending has no row')
+    if '**A requirement on `p4-06`**' not in pc or 'the scheduler runs' not in pc: f.append('AC2: scheduler not a p4-06 requirement')
+    # AC4
+    if 'capture-dated count only makes the provider fail' in pc or '**age mark**' not in pc: f.append('AC4.2: age fallback backwards')
+    if 'the sweep and the daily retry take only `owed` rows' in pc: f.append('AC4.3: owed-only sentence remains')
+    if 'then marks it done' in pc or '`refunded-by-owner`' not in pc+dp or '| `refunded-by-owner` |' not in dp: f.append('AC4.4: by-hand state undefined')
+    if 'clears when the provider recovers' in pc and 'which does not clear by itself, is `owner-fix`' not in pc: f.append('AC4.5: 500 merchant id said to clear')
+    if 'that the sweep keeps issuing' in pc or "provider-set 6 months" in pc: f.append('AC4.6: stale lines remain')
+    # AC5.2-3
+    w=re.search(r'(\w+) ways in:(.*?)\*\*Why 3',pc); words={'Four':4,'Five':5,'Six':6}
+    if not w or words.get(w.group(1),0)!=w.group(2).count(' - **'): f.append('AC5.2: ways-in count wrong')
+    if 'at once on a dispute' not in dp: f.append('AC5.2: deletion-payments omits the stops at once')
+    walk=pc.split('**Regression check**')[1].split('**However long')[0] if '**Regression check**' in pc else ''
+    if '5. `risk-001…f1` round-1 High 1' not in walk or 'Refund is currently not supported' not in walk: f.append('AC5.3: no walk step for f1 H1')
+    # links resolve (all architecture/*.md)
+    slug=lambda h: re.sub(r'[^\w\- ]','',h.strip().lower()).replace(' ','-')
+    heads={p:{slug(h) for h in re.findall(r'^#+ (.*)$',open(p).read(),re.M)} for p in glob.glob('*.md')}
+    for p in heads:
+        for t,a in re.findall(r'\]\(([\w\-]*\.md|)#([^)]+)\)',open(p).read()):
+            if a not in heads.get(t or p,set()): f.append(f'link: {p} -> {t}#{a}')
+    return f
+if __name__=='__main__':
+    r=check_rm1(sys.argv); print('rm1','FAIL' if r else 'PASS',len(r),r); sys.exit(1 if r else 0)
+```
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on 2026-12-27, 2 items fixed
+  (the owner's close of a refund had no interface: `billing.resolveRefund` added, module-map.md:46; architecture/INDEX.md line counts were stale).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `architecture/provider-calls.md:126-145` (default :145), `:57`; `module-map.md:276`; check_rm1 rows | yes; PayPal answer text `UNVERIFIED`, whether USD payments refill it is the owner's open F5/PQ2 |
+| AC2 | `deletion-payments.md:23`, `:74`, `:137`, `:141-148`; `provider-calls.md:101`, `:107`; check_rm1 link check | yes |
+| AC4 | `provider-calls.md:60`, `:151`, `:153-162`, `:177-186`, `:144`, `:219`, `:81`, `:215` | yes |
+| AC5 | `provider-calls.md:134-136`, `:144-145`, `:152-171`, `:196-202`, `:240`; `deletion-payments.md:157-161` | yes |
+| AC3 | suite in [Fix record and suite](#fix-record-and-suite): all PASS; 246/221/282 lines | yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -72,3 +151,4 @@ Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: added AC4, the Mediums and Low of `risk-001…f1` round 1 (speed-up (b): one gathered card per module).
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: added AC5, `risk-001…f1` round 2's Medium and Lows.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: AC1-AC5 done: every create-normal.md answer mapped with an `owner-fix` default (alert at once, sweep, 7 days); dispute, over-remainder, unsupported method stop; restored refund rows; age mark; `refunded-by-owner`; check_r1 re-anchored (4), check_rm1 new (25 on master, 0 now); suite all PASS. For review.

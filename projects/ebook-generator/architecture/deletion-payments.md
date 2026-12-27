@@ -20,7 +20,7 @@
 and only if it moves its payment's state forward ([the states](#payments-after-a-restore): so `payment.captured`
 after `payment.authorized` still counts, and so does one after `failed`, Razorpay's late authorization; a payment id
 alone would drop both). **A capture is always taken**, whatever the recorded state, except over one already past it
-(`delivered`, `refund-owed`, `refunded`), and then decided as below. It decides a confirmed payment in the `db.tx` that records it, reading
+(`delivered`, `refund-owed`, `refund-pending`, `refunded`, `refunded-by-owner`), and then decided as below. It decides a confirmed payment in the `db.tx` that records it, reading
 `accounts.isClosing(userId)`, which locks the user's row, so a cancel commits wholly before or after.
 
 - **A second payment on the same provider order** is never captured: Razorpay auto-refunds it "Immediately", and
@@ -71,7 +71,8 @@ after it finds an accepted order that `orders.running` holds in step 3 (AC24). E
 redelivery (after a crash before the ack, and a close or cancel since) finds the payment claimed or refunded and does
 nothing, whatever the flag now says: never delivered and refunded, never claimed after a refund. No payment confirmed
 after the close commits is ever `unclaimed`, so step 3's wait is fixed at the commit and ends once the handler has
-run: every captured payment ends delivered or with its refund decided (`refund-owed`, then `refunded`) in the
+run: every captured payment ends delivered or with its refund decided (`refund-owed`, then `refund-pending` and `refunded`, or
+`refunded-by-owner`) in the
 database, never neither (f09 AC5, AC21; f03); the
 provider call after it is made by `billing.refunds` ([provider-calls.md](provider-calls.md)). Beat: (b) `billing` accepting the order itself, which needs an upward call
 (rank 4 to 7); (c) `close` refusing while a payment is unclaimed, which turns a queue delay into a refused
@@ -87,7 +88,8 @@ state the payment really reached, and refunds only a captured payment nobody was
 result yet) → `failed` (failed, declined or timed out) → `authorized` → `captured` (per-book: `unclaimed`) →
 `delivered` (claimed, or a pack's credits or a plan's allowance added) → `refund-owed` (a refund decided, not yet
 accepted by the provider) → `refund-pending` (accepted, its refund id recorded, not yet `processed`) → `refunded`
-(the provider shows the refund `processed`). `auto-refunded` ends a path after
+(the provider shows the refund `processed`), or `refunded-by-owner` (the owner refunded it outside Razorpay and
+closed it: [provider-calls.md](provider-calls.md#the-stop-and-the-failure-bound)). `auto-refunded` ends a path after
 `authorized`: a payment Razorpay refunds itself, never captured: a same-order duplicate (ADR 0001 E18), or one
 authorized but "not captured within your configured capture timeout (3 days by default)", or "authorised after your
 capture timeout", refunded "Once the refund time window has passed"; "Only payments in the `authorized` state can be
@@ -131,10 +133,19 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 | `auto-refunded` | Kept. `billing` never refunds it: the provider did |
 | `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
 | `delivered` | Kept (f01 AC19: no delivered book refunded) |
-| `refund-owed` | Kept; the refund step below runs |
-| `refund-pending` | Kept; the refund step's read settles it (`processed`, or `failed` and issued again unless [the stop](provider-calls.md#the-stop-and-the-failure-bound) applies) |
+| `refund-owed` | Kept; the refund step below runs, on the payment's `billing_refunds` row (see the note below the table) |
+| `refund-pending` | Kept; the refund step's read settles it at once and daily (`processed`; or `failed`, or no refund of ours listed, and issued again unless [the stop](provider-calls.md#the-stop-and-the-failure-bound) applies) |
 | `refunded` | Kept if the restored row holds its refund id; else `refund-owed`, as above, until the provider's id is read |
+| `refunded-by-owner` | Kept: the owner settled it; nothing is issued |
 
+- **Every `refund-owed` or `refund-pending` payment the replay leaves has a refund row.** The backup can predate
+  the row (the refund decided after it), and the sweep and the daily read find a payment only through its row. So
+  `restoreOutcomes`, in the replay's `db.tx`, inserts a `billing_refunds` row for any such payment that has none:
+  `owed` for `refund-owed`, `pending` with no refund id for `refund-pending`, attempt 1 and the payment's whole
+  amount (`refund` decides no other), and enqueues the refund step under `<provider key>:restored:<done record id>`
+  ([provider-calls.md](provider-calls.md#keys-attempts-and-job-keys)). The step's receipt read raises the attempt
+  past any failed refund and records a `pending` or `processed` one of ours; a `pending` row with nothing of ours
+  listed has had its refund fail or never land, and goes back to `owed` as a failed refund does (author's choice).
 - **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first (the two
   calls above): it issues a refund only on a payment the provider shows `captured` and not refunded, and records
   `refunded` only with the provider's refund id, and only once the provider shows it `processed` (`refund-pending`
@@ -142,8 +153,12 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
   provider shows already refunded is recorded with that id, never refunded again. A refusal (ADR 0001 F5, low balance) leaves it `refund-owed` and alerts the
   owner at once (ADR 0001 Decision 4); it shows on the admin's payments screen, whose retry runs this step (a kept
   payment record belongs to no user, so this is not refused once `isErasing`). **It is issued again by
-  `billing.refunds`** once payments come in, as ADR 0001 Decision 4's "issued again once payments come in" asks,
-  and stops at the provider's 6-month limit or after 3 failed refunds ([the stop](provider-calls.md#the-stop-and-the-failure-bound)).
+  `billing.refunds`** once payments come in, as ADR 0001 Decision 4's "issued again once payments come in" asks.
+  Every other answer is mapped in [provider-calls.md](provider-calls.md#what-each-provider-answer-does): a refusal
+  the owner can fix (the account or keys, or an answer not named) is retried for 7 days, alerted at once; it stops
+  at the provider's 6-month limit, after 3 failed refunds, at once on a dispute, an amount over what is left, a
+  method not refundable through the API or a fault in our request, or after a part refund made by hand
+  ([the stop](provider-calls.md#the-stop-and-the-failure-bound)).
 - **No path leaves a user paid and unrefunded, or refunded for nothing.** The refund call follows its commit
   and is retried with its key ([provider-calls.md](provider-calls.md)); what remains is ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
   from the provider (its A6).
