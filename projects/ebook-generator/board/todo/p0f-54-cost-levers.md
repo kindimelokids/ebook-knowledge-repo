@@ -5,7 +5,7 @@ phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
 status: todo
-modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/task-card.md, factory/agents/orchestrator.md]
+modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/task-card.md, factory/agents/orchestrator.md, .claude/agents]
 depends_on: []
 repo: knowledge-repo
 severity: Medium
@@ -49,6 +49,12 @@ orchestrator's role.
   at each phase gate or at about 150k tokens of context, after updating HANDOFF. It runs no status
   watchers or polling unless the owner asks. It passes an explicit model and effort level to every
   agent, per HANDOFF's model and effort table.
+- [ ] AC6 — **Effort in every agent file** (`.claude/agents/*.md` frontmatter, beside `model:`): `effort: high` for
+  the six reviewer-* agents, architect, planner, spec-writer, research-verifier and orchestrator; `effort: medium`
+  for implementer, researcher, test-writer, ui-designer and e2e-tester; `effort: low` for janitor and monitor.
+  The orchestrator's role (AC4) names the exceptions the coordinator passes itself: `xhigh` for reviews of
+  design, payment and gate cards, and Sonnet 5.5 at `low` for wording follow-ups. One test run shows that an
+  agent started without an effort override runs at its file's level.
 - [ ] AC5 — Every changed document stays at or under 300 lines with an exact INDEX.
   `factory/scripts/tests/any-tool.sh` and the board-script tests pass.
 
@@ -60,6 +66,7 @@ orchestrator's role.
 | `factory/standards/review-loop.md` | §Pre-flight, §The rounds |
 | `factory/templates/task-card.md` | Files to load |
 | `factory/agents/orchestrator.md` | coordination |
+| `.claude/agents/*.md` | frontmatter only |
 | `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF, the rows of 2026-12-27 |
 
 ## Out of scope
@@ -80,3 +87,5 @@ orchestrator's role.
 
 - 2026-12-27 s-Prashants-MacBook-Pro-fad310b9: filed from the owner's approval of the cost levers.
   Run it first after the 2026-12-29 reset, on Sonnet 5.5 at medium effort; review with Opus 5.5 at high.
+- 2026-12-27 s-Prashants-MacBook-Pro-fad310b9: AC6 added on the owner's yes: an effort line in each agent file, so the
+  model and effort table holds in every session, not only one that read HANDOFF or memory.
