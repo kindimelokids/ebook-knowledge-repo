@@ -122,12 +122,13 @@ customers are added to your Available Balance" after fees and tax
 | "The payment has been fully refunded already." | Read the refunds and record the one found, as in step 2 |
 | "The payment status should be captured for action to be taken." | Read the payment and apply it as [a read](deletion-payments.md#payments-after-a-restore) does; nothing more is issued |
 | "Refund is not supported by the bank because the payment is more than 6 months old" (https://razorpay.com/docs/payments/refunds/errors.md) | **The stop** (below) |
+| **Any other 400**, such as "Refunds cannot be created on your account for {payment method} payments." or "Refund is currently not supported for this payment method." (create-normal.md, 400s, read 2026-12-27 by `risk-001…f1` round 1) | **The stop**, at once: only the low-balance 400 is one that payments can clear, so no other refusal is retried. An answer this table does not name is treated the same way |
 
 ### The stop and the failure bound
 
 A refund failure that will not clear ends in **`stopped`**: the payment stays `refund-owed`, the owner is alerted
 **once**, and the row is listed on the admin's payments screen as the owner's call. Nothing issues it again: the sweep
-and the daily retry take only `owed` rows, and a capture nudges only `refused` ones. Three ways in:
+and the daily retry take only `owed` rows, and a capture nudges only `refused` ones. Four ways in:
 - **The 6-month limit, however it arrives.** The 400 above; a `failed` refund, or `refund.failed`, on a payment more
   than 6 calendar months old, which create-normal.md lists under `failed`: "Normal refund is not possible for a
   payment which is more than 6 months old" (https://razorpay.com/docs/api/refunds/create-normal.md, read
@@ -138,7 +139,11 @@ and the daily retry take only `owed` rows, and a capture nudges only `refused` o
 - **The failure bound: 3 failed refunds on one row** (author's bound). Counted from the provider's own list: the
   refunds whose `receipt` is one of this payment's attempt keys, status `failed`, above the attempt at which the owner
   last issued it again. A restore cannot reset the count, since the provider keeps the list. Refusals (400s) and
-  timeouts are not failed refunds and never count: a refusal waits in `refused`, a timeout resends the same key.
+  timeouts are not failed refunds and never count: the low-balance refusal waits in `refused`, a timeout resends
+  the same key.
+- **Any refusal other than low balance**: the stop at its first answer (the answer table's "Any other 400" row).
+  A refusal for the account's set-up or the payment method is not cleared by payments coming in, so retrying it
+  only delays the owner's call until a normal refund is no longer possible.
 - **Why 3:** "it will not resolve itself" (how-to-integrate.md), so a second failure on a fresh key is already
   evidence; the third leaves room for one failure that a bank-side fix clears. Each try costs nothing at Razorpay for
   a normal refund (ADR 0001 E6).
@@ -170,7 +175,7 @@ limit is the provider's; ADR 0001 E6's page no longer states it on 2026-12-25, b
 | A renewal or retry debit | `billing`, `billing.renewals` | One step creates the attempt's provider order and records it. A later step raises the debit only on the recorded order. A retried debit goes to the same order, so a second payment there is a duplicate on a paid order, which Razorpay auto-refunds "Immediately" (ADR 0001 E18). An order whose creation response was lost has no payment and moves no money |
 | Checkout (`billing.pay`) | `billing`, in the request | Creates and records a provider order before the user pays; no money moves until the user pays that recorded order |
 | Capture | none | `billing` never calls capture: auto-capture is the default (capture-settings.md, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)) |
-| Any other retried provider failure | the queue that owns it | **The class** (`risk-001…f1`): every call above that can fail without clearing has a stop. A refund: the age check and the failure bound. A mandate cancel: 14 days. A debit: f09's retry schedule, then the plan's own outcome. A timeout or 5xx retries without end on purpose, since it moves no money and clears when the provider recovers, and alerts once at 24 hours. Found no other unbounded path |
+| Any other retried provider failure | the queue that owns it | **The class** (`risk-001…f1`): every call above that can fail without clearing has a stop. A refund: the age check, the failure bound, and the stop at once on every 400 but low balance (each 400 that create-normal.md lists was checked: low balance waits, fully refunded and not captured are read, every other one stops). A mandate cancel: 14 days. A debit: f09's retry schedule, then the plan's own outcome. A timeout or 5xx retries without end on purpose, since it moves no money and clears when the provider recovers, and alerts once at 24 hours. Found no other unbounded path |
 | Reads: the refund step, the restore's reads, `recheck` | `billing` | Read-only, so any repeat is safe; each applies its result only forward |
 | A message, a file, an AI call | `messaging`, `blob-store`, `ai-text` | Not money: a message is keyed (ADR 0008), a file `put` never overwrites (`created \| exists`), an AI call's cost is recorded by `metering`. A lost record repeats at most a send or a cost, accepted where each is mapped |
 
