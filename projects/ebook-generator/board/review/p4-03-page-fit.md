@@ -4,7 +4,7 @@ title: "Prototype: how many words fit a page, and how many renders hit the order
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/page-fit]
 depends_on: []
 repo: both
@@ -12,6 +12,8 @@ claimed_by: s-bench-deepseek
 claimed_at: 2026-12-27T19:20:51+0530
 branch: card/p4-03-page-fit
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-03-page-fit — Prototype: how many words fit a page, and how many renders hit the ordered page count
@@ -71,3 +73,4 @@ Research rows 4, 5 and 6 (P4-g): a book must land on the page count the user pai
 - 2026-12-27 s-bench-deepseek: claimed.
 - 2026-12-27 s-bench-deepseek: did the prototype. Pre-registered `QUESTION.md` in commit 93bf93f before any result existed; measured in headless Chrome on this machine (macOS 15.7.9, Chrome 159.0.8154.113, Python 3.10.6): `measure_samples.py` + `pdftext.py` (Q1), `fit_prototype.py` (Q2), `measure_case_overflow.py` (Q3). Results, scripts, copied sample HTML fixtures and raw JSON/CSV are in `projects/ebook-generator/prototypes/page-fit/` with `README.md` (201 lines, INDEX-first) and `INDEX.md`; the same prototype source is on `card/p4-03-page-fit` in `ebook-app-wt/knowledge-repo/p4-03-page-fit/prototype/page-fit/`. Q1: body words/page course 177.5 (166–194), how-to 147.5 (133–168), case 164.3 (152–175), picture 19.1 (12–25), Hindi 189.5 (189–190), Urdu 19.5 (18–23); extras pages per sample tabulated (Urdu excerpt has none). Q2: all 12 books (4 types × 24/60/120) reached N..N+2 in ≤2 renders (bar ≤3), 9 first-render misses fixed in one adjustment, 0 overflow boxes. Q3: case caps 30/20/20/50/30/20/20 body words (sum 190; same for the non-medical heading set), baseline 183 fits, 1.5×/2×/3× clip in one page with unchanged PDF page count; writer rule recorded. Pre-flight fixed: template overflow in course/how-to/picture generators (content budgets and contents pagination), duplicate fit-loop code, stale contents placeholder; worked and repeated the whole run in a temp copy of the folder, matching counts.
 - 2026-12-27 s-bench-deepseek: decisions made without the owner (each also in README §Pre-registration, raw results and choices): (1) "ordered page count" means N to N+2, per SPEC N3 / feature-05 AC27; (2) Q1 words are PDF text-layer tokens on body pages named by the theme style specs, including headings/captions/running head/folio, joining wrap hyphens; (3) the Urdu 9-page excerpt has no extras pages, so its extras are reported absent and the picture-book theme's extras page counts shown; (4) the fit loop uses each theme's CSS with synthetic prose and simplified throwaway page assembly, measuring page arithmetic/template budgets, not visual design or prose quality; (5) all extras are ordered in every fit-loop book (as in the Phase 3 samples) and the case-book keeps its disclaimer page; (6) Q3 caps come from the medical and non-medical heading sets (identical caps), with a generated baseline mirroring the sample's longest case (183 words vs sample max 175). No ADR decision taken; renderer/fonts/production template remain for ADR cards. Not tested: Hindi/Urdu fit loop, Vercel or other renderer, real prose/images/fonts, D3 user-edit continuation, cover/back-cover overflow. Next: independent `reviewer-architecture` round 1 in `review/`.
+- 2026-12-27 s-bench-deepseek: released to review/ (round 1). 
