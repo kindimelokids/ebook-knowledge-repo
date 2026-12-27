@@ -1,0 +1,254 @@
+---
+id: 0001
+title: Take every payment through one Razorpay account; rupees by Razorpay, US dollars by PayPal linked to it
+status: proposed
+date: 2026-12-23
+deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
+modules: [payments]   # the module's name and interface are p4-01's module map
+supersedes:
+---
+
+# ADR-0001 — Take every payment through one Razorpay account; rupees by Razorpay, US dollars by PayPal linked to it
+
+## INDEX
+1. [Decision](#decision) — read this alone if you only need the outcome
+2. [Findings for the owner](#findings-for-the-owner) — gaps between the spec and the provider; none is changed silently
+3. [Open questions to send](#open-questions-to-send) — for Razorpay, PayPal, an accountant, a lawyer and the owner, ready to send
+4. [Alternatives rejected](#alternatives-rejected) — each with what would change our mind
+5. [Spec fit](#spec-fit) — feature-09 and feature-10, criterion by criterion
+6. [Consequences](#consequences) — what this costs us, and what later cards may no longer do
+7. [Context](#context) — the forces
+8. [Evidence](#evidence) — every fee and rule, with its source and date
+9. [Revisit when](#revisit-when) — the triggers that reopen this
+
+Who chose what: the business type (an individual) and the launch order (core first) are the owner's, 2026-12-23
+(`board/HANDOFF.md` §Decisions made since KICKOFF). **Every other choice here is the author's**, made by this
+card's session, and is the owner's only if accepted at the Phase 4 gate. `E<n>` points to a row of [Evidence](#evidence).
+
+## Decision
+
+1. **One provider account.** The owner signs up to Razorpay as an individual (E1, E14), and the app takes every
+   payment, refund and mandate through that one account's API and webhooks.
+2. **Rupees (billing country India): Razorpay.** Per-book payments and credit packs are one-time payments: the server
+   creates one Razorpay order per payment attempt, for the exact amount shown, and the user pays in Razorpay Standard
+   Checkout by UPI, card or net banking (E2, E4). EMI and pay-later are not offered. The monthly plan uses Razorpay
+   **Recurring Payments**, not Razorpay Subscriptions: the user registers a card or a UPI Autopay mandate with an
+   authorisation transaction whose amount is the first month's price, so registration and the first payment share
+   one extra authentication (E10, E21). The app, not Razorpay, schedules every renewal and retry: it sends its own
+   notice first, then raises the debit request about 26 hours before the renewal date, so the issuer's notice and
+   the debit follow (E22, E23).
+3. **US dollars (any other billing country): PayPal, linked to the same Razorpay account.** Per-book payments and
+   packs are Razorpay orders in USD at the admin's dollar price, paid through the PayPal option that Razorpay Standard
+   Checkout shows for a non-INR amount (E15, E16). A foreign card is accepted only as PayPal's own flow accepts it.
+   This is the route Razorpay names for an individual (E14). **No route for the US-dollar monthly plan exists under
+   this decision**: that is [Finding F1](#findings-for-the-owner), for the owner, not a silent change to the spec.
+4. **Refunds** are Razorpay normal refunds, issued through the API the moment a rule calls for one (E6). The owner
+   keeps a Razorpay reserve balance so that a refund never fails for a low balance (E18, E19).
+5. **Boundary.** Only the app's `payments` adapter imports a Razorpay or PayPal library. Every other module sees the
+   app's own types: a payment attempt, a confirmed or failed payment, a refund, a mandate, a saved method
+   (`last4`, issuer name). Moving US dollars to another provider later adds an adapter and touches no other module.
+
+## Findings for the owner
+
+Gaps between what feature-09 and feature-10 require and what this provider offers. Each needs the owner's answer;
+none is changed here.
+
+| # | Gap | Criteria hit | Options for the owner | Blocks |
+|---|---|---|---|---|
+| F1 | **No US-dollar plan.** An individual's foreign payments go through PayPal (E14); Razorpay documents PayPal for one-time checkout only and lists cards, UPI and e-mandate for its Subscriptions (E16, E17). Whether PayPal itself runs subscriptions for an Indian individual is unclear (E26, E27) | feature-09 AC9, AC10, AC14, AC24, AC25 for a USD user | (a) Register as a sole proprietorship (two of Udyam, GST, Shop & Establishment, IEC, postpaid mobile bill, E13) and apply for Razorpay international cards, whose products include Subscriptions (E14): a new ADR; (b) offer the plan only in rupees until then: a spec change; (c) test a second provider for the USD plan (alternatives A3, A4) | The USD plan only; the core launch has no plan |
+| F2 | **A renewal still pending on its renewal date.** A card debit lands about 24 hours after its request, but the payment can take 36 to 72 hours, or a working day, to be confirmed (E22, E24). Feature-09 adds the new month when the renewal is confirmed (AC13) and removes the old allowance at the month's end (AC23), and says nothing about the hours between | feature-09 AC13, AC23 | (a) keep the old month's allowance until the renewal is confirmed or fails; (b) start the new month, allowance included, the moment the debit is raised and take it back if the debit fails; (c) leave a gap with no allowance | The plan (INR) |
+| F3 | **Registering a mandate costs ₹1, refunded.** Cards and UPI register with an authorisation payment of at least ₹1, auto-refunded (E21). Feature-09 AC18 ("undo cancel") says no payment is taken then | feature-09 AC18 | (a) accept a ₹1 authorisation, refunded, and say so on the screen; (b) register for AC18 with an e-mandate only (₹0, net banking or debit card, E21) | The plan (INR) |
+| F4 | **A plan price above ₹15,000 breaks recurring.** UPI Autopay stops at ₹15,000 a debit, and a card debit above ₹15,000 needs the user's authentication each time (E9, E23) | feature-09 AC14, AC24; feature-11 (the admin sets the plan price) | (a) the admin screen refuses a rupee plan price above ₹15,000; (b) allow it, with card-only plans that ask the user each month | No launch: a plan near ₹15,000 is unlikely |
+| F5 | **A refund can fail.** Razorpay pays refunds from the account balance and a refund fails when it is short (E18). PayPal refunds need a PayPal balance (E15), and an Indian PayPal balance is moved to the bank daily (E28, `UNVERIFIED`) | feature-10 AC20, AC32; feature-09 AC22, AC29; N4 | (a) keep a Razorpay reserve balance (E19) sized to a day's refunds, and an admin alert on any failed refund; (b) the same for PayPal once PQ2 is answered | Core launch: N4 needs (a) |
+
+## Open questions to send
+
+Each can be pasted as it stands. The research row is the number in `research/INDEX.md` §What still needs a measurement.
+
+**The owner (before signing up).**
+- OQ1 — "Will you sign up to Razorpay as an unregistered individual (PAN, address proof, bank account), or as a
+  sole proprietorship with two of: Udyam certificate, GST certificate, Shop & Establishment certificate, Import
+  Export Code, postpaid mobile bill? The second makes foreign cards and a dollar plan possible (F1)." (row 31,
+  answered 2026-12-23 as "individual / sole prop"; this asks which of the two Razorpay types, E1, E13)
+- OQ2 — "How much will you keep in Razorpay's reserve balance for refunds (F5)?"
+
+**Razorpay** (rows 36, 38, 40).
+- RQ1 — "I am an unregistered individual in India selling AI-made ebooks on my website. Can my account use (a)
+  Recurring Payments with cards and UPI Autopay, and (b) PayPal in Standard Checkout, with orders created in USD
+  through the Orders API?"
+- RQ2 — "Do you charge a fee of your own on a payment made through PayPal in Standard Checkout, on top of PayPal's?"
+- RQ3 — "What is your fee for recurring UPI payments, and for a domestic Amex, Diners or corporate card?"
+- RQ4 — "How long does a normal refund take to reach the customer? One page says 5–7 working days, another 3–5
+  working days and then 5–7 at the bank (E6, E7). How long for a refund of a PayPal payment?"
+- RQ5 — "Which purpose code fits an ebook sold online, and do I need one when foreign buyers pay only through PayPal?"
+- RQ6 — "Which webhook tells me a customer cancelled a card or UPI mandate at their bank or UPI app, and which API
+  call cancels a token?"
+
+**PayPal** (row 33).
+- PQ1 — "What does an Indian account pay today to receive a USD commercial payment from abroad, and to convert it
+  to rupees? Your fee page is dated 28 March 2024 and lists 4.40% + 0.30 USD and a 3.0% spread (E25)."
+- PQ2 — "My balance is moved to my bank account every day. When I refund a buyer and my balance is zero, where does
+  the refund come from, can it fail, and how long does the buyer wait?"
+- PQ3 — "Can a buyer outside India pay by card without a PayPal account, and in which countries?"
+- PQ4 (only if the owner picks F1 (c)) — "Can an Indian individual's account take subscriptions, or charges started
+  by the seller, from buyers outside India?"
+
+**An accountant** (row 39, and `payments-india` §Open questions). This ADR gives no tax advice.
+- AQ1 — "Selling ebooks online as an individual, in India in rupees and abroad in dollars through PayPal: must I
+  register for GST, what rate applies, how are the foreign sales treated, and can I claim the GST on the gateway's fees?"
+- AQ2 — "Do sales to consumers in other countries make me register for tax there, for example for VAT on digital
+  services in the EU?" (an answer of yes is a trigger to reopen alternative A4)
+
+**A lawyer** (row 41). LQ1 — "Are prepaid credits, usable only for my own ebooks, a closed-system prepaid
+instrument, and may unused credits expire or be given up when an account is deleted?"
+
+Research rows 31–38, where each ended: 31 answered by the owner (OQ1 narrows it); 32 and 35 not needed now (Stripe
+rejected, A1); 33 answered from PayPal's page, dated 2024 (E25), still to confirm (PQ1); 34 needs one live foreign
+payment after sign-up (follow-up below); 36 and 38 are RQ3; 37 is not needed: EMI is not offered.
+
+## Alternatives rejected
+
+| # | Alternative | Why rejected | What would change our mind |
+|---|---|---|---|
+| A1 | Stripe for cards, in India and abroad | Invite only in India (E11); individuals for domestic payments only (E12); no UPI or net banking for Indian sellers (E3), so a second provider is needed for UPI anyway | A Stripe invitation **and** a registered sole proprietorship or company |
+| A2 | Razorpay international cards for foreign buyers | Razorpay lists foreign cards under registered businesses and tells individuals to use PayPal (E14). It would be the best route: 3% + GST + FX with no fixed fee (E8), one checkout, Subscriptions abroad included (E14) | The owner signs up as a sole proprietorship (OQ1) and the banks approve international cards: a new ADR, which also closes F1 |
+| A3 | PayPal integrated directly (its own checkout and subscriptions), not through Razorpay | A second integration, webhook and refund path for the same money; recurring billing for Indian merchants is unclear: PayPal's India page includes subscriptions without naming who may use them (E26), and Chargebee names only Razorpay and Stripe for recurring in India (E27) | PayPal answers PQ4 yes, in writing, and the owner wants the dollar plan before registering (F1 (c)) |
+| A4 | A merchant of record for foreign sales (Dodo Payments, Paddle) | Not in Phase 1 research, so no claim about it was checked by a second party. A second integration. Costs no less on small sales: Dodo lists 4% + 40¢, +1.5% for cards outside the US, +0.5% for subscriptions, $1 per refund and $30 per dispute (E29); Paddle lists 5% + 50¢ and custom pricing under $10 (E30). Its gain is real: it is the seller of record and handles foreign sales tax (E29, E30) | The accountant answers AQ2 yes; or the PayPal route fails PQ2 or RQ1; or the owner picks F1 (c) and PayPal cannot do it |
+| A5 | Razorpay Subscriptions for the rupee plan, instead of Recurring Payments | Razorpay schedules the debits and its own retries, once a day for three days (E9). The app could not put its own 24-hour notice before each retry (feature-09 AC14, AC24) or restart the month on the day a paused plan is paid (AC25), and month-end dates are not documented (AC11). Card debits start 36 hours before the debit date (E17) | Razorpay lets the merchant set each charge date and turn its retries off |
+| A6 | Instant refunds for every refund | ₹7.99 to ₹14.99 each (E7). The spec asks that a refund be issued at once and that the user be told the bank's time (R40), which a normal refund meets at no cost (E6) | The owner wants money back within minutes, or users complain about the wait |
+
+No other Indian gateway is weighed: none was researched in Phase 1, and the author would not choose an unread one.
+
+## Spec fit
+
+Every criterion of feature-09, and the refund criteria of feature-10, against Decision 2 (INR) and 3 (USD). "App" means
+the provider plays no part. A gap is a [finding](#findings-for-the-owner); a risk is a fact not yet read or tried.
+
+| Criteria | What the provider must do | INR (Razorpay) | USD (PayPal via Razorpay) |
+|---|---|---|---|
+| 09 AC1, AC8, AC12, AC15, AC16 | Nothing: prices on display, the ledger, the plan page | App | App |
+| 09 AC2, AC3 | Charge in rupees or in dollars by the billing country | Meets (E2) | Meets if an individual may create USD orders: risk, RQ1 (E16) |
+| 09 AC4 | Charge exactly the amount shown | Meets: the server sets the order's amount (E4) | Meets, same; the buyer's own conversion in PayPal is the buyer's (E16) |
+| 09 AC5, AC7 | Say when a one-time payment is confirmed | Meets: one successful payment per order, webhooks (E4) | Meets, same orders; risk RQ1 |
+| 09 AC6 | A receipt | App: the app sends its own | App |
+| 09 AC9 | One plan in the user's currency | Meets | **Gap F1** |
+| 09 AC10 | Register a mandate with authentication before the first payment | Meets: authorisation transaction carrying the first price (E10, E21) | **Gap F1** |
+| 09 AC11 | Renew on day D, or the month's last day | Meets: the app picks each debit date (E20); risk: UPI debits must not fall on the mandate cycle's last day (E23) | Gap F1 |
+| 09 AC13 | Confirm the renewal | Meets; **gap F2** for the hours it is pending | Gap F1 |
+| 09 AC14 | 24-hour notices; debit no earlier | Meets: the app's notice first; the issuer's notice, then the debit 24–25 hours after the request (E22, E23) | Gap F1 |
+| 09 AC17, AC26, AC28 | Cancel a mandate at once | Meets: a token can be cancelled (E23); the API call is risk RQ6 | Gap F1 |
+| 09 AC18 | Register again with no payment | Partly: ₹1, refunded (**gap F3**) | Gap F1 |
+| 09 AC19 | Charge each subscriber their own price | Meets: the app sets each debit's amount (E20) | Gap F1 |
+| 09 AC20 | Say a payment failed, with the reason | Meets: failed-payment webhooks; the reason field is a risk until read in the build's test card | Same; PayPal's reason, risk |
+| 09 AC21 | Pending payments; pay again meanwhile | Meets: each attempt is its own order (E4), so the app maps one purchase to many orders | Same |
+| 09 AC22, AC29 | Refund a later payment at once | Meets, from the balance (E18, F5); the fee is not returned (E6) | Risk: PayPal balance (F5, PQ2) |
+| 09 AC23 | Learn of a failed debit or a mandate withdrawn | Meets: failed debit; a UPI mandate can be cancelled from the UPI app (E23); the webhook is risk RQ6 | Gap F1 |
+| 09 AC24 | Retry once a day, up to 3, each after a notice | Meets: the app raises each retry (E20) | Gap F1 |
+| 09 AC25 | A new mandate on paying a paused plan | Meets: a new authorisation transaction, new token (E21) | Gap F1 |
+| 09 AC27 | Show only last four digits and issuer | Meets: the token holds `last4` and `issuer` (E31); one-time payments save no card (author's choice) | Nothing saved |
+| 10 AC20, AC32 | Issue a per-book refund at once, within 24 hours | Meets with a reserve balance (F5, E19) | Risk F5, PQ2 |
+| 10 AC22 | Tell the bank's time for a refund | Up to 12 working days (E6); RQ4 asks why another page says 5–7 | Unknown: RQ4, PQ2 |
+| 10 AC24, AC29, AC31 | Nothing beyond the refund above | App | App |
+
+## Consequences
+
+**Accepted costs** (published prices, not measured; arithmetic in E5 and E25)
+- Rupees: 2% + 18% GST on the fee, ₹0.47 of a ₹20 book; new accounts may get 0% for 90 days, GST still due (E5).
+- Dollars: PayPal keeps about **36% of a $1 book**, 13% of a $5 pack and 10% of a $10 one, because of its 0.30 USD
+  fixed fee (E25). Whether Razorpay adds a fee is RQ2. The admin's dollar prices (F11) and `p4-11` must allow for it.
+- A refund keeps the original fee (E6). The owner funds and tops up a reserve balance (F5).
+- Foreign money settles in rupees into a PayPal wallet, not with Razorpay's own settlements (E15).
+
+**Constraints this imposes**
+- No module but the `payments` adapter imports a provider library or sees a provider type (`factory/standards/design-principles.md`).
+- One provider order per payment attempt; the app's purchase, not the provider's order, is the unit of AC21 and AC22.
+- The app owns the plan's calendar, notices and retries; no card may turn on Razorpay Subscriptions or its retries.
+- No card may plan the US-dollar monthly plan until F1 is answered. The core launch (per book, packs) does not need it.
+- PayPal shows only in live mode (E15): no PayPal payment can be tried in Razorpay's test mode.
+
+**Follow-ups** (not yet carded; the coordinator files them)
+- `p4-01` module map: the `payments` module, its provider-neutral interface, and the boundary in Decision 5.
+- `p4-11` cost model: the fees above, per tier and per currency.
+- A test card once the owner has an account: one rupee payment, card and UPI mandates, a renewal, a retry, a refund,
+  a token cancel, in Razorpay test mode; then one live dollar payment and its refund (row 34, PQ2).
+- The owner sends OQ1–LQ1; the answers to OQ1, RQ1 and PQ2 can supersede this ADR.
+
+**Open risks** (risky assumptions with no prototype: this card may open no account)
+- An unregistered individual may use Recurring Payments and create USD orders paid by PayPal (RQ1).
+- A PayPal refund can be issued at once though the balance is moved to the bank daily (PQ2, E28).
+- PayPal's fees are still those of its page dated 28 March 2024, and Razorpay adds none (PQ1, RQ2).
+- Card and UPI debits land 24–25 hours after the request, as the FAQs say (E22, E23); the test card times them.
+
+## Context
+
+- **The seller is an individual** (owner, 2026-12-23). Razorpay accepts unregistered individuals (E1, E13) and tells
+  them to take foreign payments through PayPal (E14). Stripe serves individuals in India for domestic payments only,
+  and only by invitation (E11, E12).
+- **The spec needs:** rupees in India and dollars elsewhere, the exact price shown (R8, feature-09 AC1–AC4); one-time
+  per-book and pack payments; a monthly plan under RBI's e-mandate rules, with the app's own 24-hour notice before
+  every debit and retry (C7, AC14, AC24); refunds issued at once, within 24 hours (N4, R40); card numbers never
+  stored, last four digits only (AC27, E31).
+- **RBI:** a recurring payment needs a mandate registered with extra authentication, a notice 24 hours before each
+  debit, and authentication of each debit above ₹15,000 (E9). Razorpay says these apply to domestic cards only (E17);
+  feature-09 Q13 applies the app's notice to every plan anyway.
+- **Core first** (owner, 2026-12-23): the first launch is order, pay, download. The plan is not in it, so F1 does not
+  hold up the launch; F5 does.
+- **No earlier ADR exists**, so none is contradicted.
+- **Nothing was measured.** No account may be opened by this card (its Out of scope), so every fee below is a published
+  term, and every behaviour a vendor's statement. The prototype is the test card in Follow-ups.
+
+## Evidence
+
+Rows E1–E13 are Phase 1 claims (`research/payments-india.md`, sources read 2026-12-19 or 2026-12-20; verdicts in
+`research/verification-payments-india.md`). Rows from E14 were read by this card on 2026-12-23 and have **not** been
+checked by a second party; a row marked `UNVERIFIED` was not read on its own page. **No fee, limit or time below
+was measured**: each is a published term, `UNVERIFIED` as a measurement until the test card in Follow-ups or the
+first live payment reads it (see [Revisit when](#revisit-when)).
+
+| # | Claim | Source / measurement | Date |
+|---|---|---|---|
+| E1 | Razorpay accepts unregistered individuals; papers: PAN, address proof, bank account | `payments-india` C1.2, C3.1 (CONFIRMED): https://razorpay.com/docs/payments/business-types-kyc-documents.md | 2026-12-19 |
+| E2 | Razorpay domestic: 2% + GST, UPI included; no set-up or yearly fee | C2.1 (CONFIRMED): https://razorpay.com/pricing/ | 2026-12-19 |
+| E3 | Stripe offers no UPI or net banking to Indian sellers | C1.5 (CONFIRMED): https://support.stripe.com/questions/supported-payment-methods-currencies-and-businesses-for-stripe-accounts-in-india | 2026-12-19 |
+| E4 | Razorpay binds one successful payment to an order | C8.2 (CONFIRMED): https://razorpay.com/docs/payments/orders.md | 2026-12-19 |
+| E5 | 2% of ₹20 = ₹0.40; GST 18% of that = ₹0.072; total ₹0.47. Promotion: 0% for 90 days or ₹5 lakh, GST on the standard fee still due | Calc from C2.1, C2.7 (CONFIRMED); promotion C2.2 (CONFIRMED): https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | 2026-12-20 |
+| E6 | Normal refund: no charge, fee and GST kept; 3–5 working days, then 5–7 at the bank; not after 6 months | C6.1 (CONFIRMED): https://razorpay.com/docs/payments/refunds/normal.md | 2026-12-19 |
+| E7 | Instant refunds ₹7.99 / ₹11.99 / ₹14.99. Razorpay's refunds page now says normal refunds take 5–7 working days | C6.2 (CONFIRMED): https://razorpay.com/pricing/ · https://razorpay.com/docs/payments/refunds.md (read 2026-12-23) | 2026-12-23 |
+| E8 | Razorpay international cards: 3% + GST, plus FX charges with no stated rate | C2.3 (CONFIRMED): https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/ | 2026-12-20 |
+| E9 | RBI: mandate with AFA; 24-hour notice; AFA above ₹15,000. Razorpay Subscriptions retries T+1 to T+3; recurring UPI to ₹15,000 | C4.1–C4.3, C5.1 (CONFIRMED), C5.5 (PARTIAL; the ₹15,000 limit holds): https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13374 · https://razorpay.com/docs/payments/subscriptions/payment-retries.md | 2026-12-19 |
+| E10 | The first payment's AFA may be combined with registration | C4.3 (CONFIRMED): RBI page above | 2026-12-19 |
+| E11 | Stripe is invite only in India | C1.1 (CONFIRMED): https://docs.stripe.com/india-accept-international-payments.md | 2026-12-19 |
+| E12 | Stripe: individuals for domestic payments only | C3.7 (CONFIRMED): https://support.stripe.com/questions/how-can-i-open-a-stripe-account-in-india | 2026-12-19 |
+| E13 | Razorpay sole proprietorship: two of Udyam, GST, Shop & Establishment, IEC, postpaid mobile bill | C3.2 (CONFIRMED): https://razorpay.com/docs/payments/business-types-kyc-documents.md | 2026-12-19 |
+| E14 | "If you are an individual, such as a freelancer, you must integrate PayPal"; cards from foreign banks are listed for "an eligible registered business"; Subscriptions supports international payments | C1.3 (PARTIAL, safe form) and https://razorpay.com/docs/payments/international-payments.md | 2026-12-23 |
+| E15 | PayPal via Razorpay: paid into the PayPal wallet, settled in INR; "Ensure you have sufficient balance in your PayPal account before you initiate a refund"; Standard Checkout only; visible only in live mode | https://razorpay.com/docs/payments/payment-methods/wallets/paypal.md | 2026-12-23 |
+| E16 | PayPal "will be shown on your checkout only if the purchasing currency is other than Indian Rupee (INR)"; no mention of recurring; whether USD orders can be created is not stated | same page | 2026-12-23 |
+| E17 | Subscriptions methods: cards, UPI, e-mandate; ₹5 auto-refunded authorisation; card debit started 36 hours before the debit date; RBI rules "apply only to domestic cards" | https://razorpay.com/docs/payments/subscriptions/faqs.md | 2026-12-23 |
+| E18 | Refunds come from the balance; with too little, "The refund fails" | https://razorpay.com/docs/payments/dashboard/account-settings/balances.md · https://razorpay.com/docs/payments/refunds/faqs.md | 2026-12-23 |
+| E19 | "The amount you add as the reserve balance becomes the maximum negative limit for your account" | balances page above | 2026-12-23 |
+| E20 | Recurring Payments: "You decide when to charge each payment"; cards, UPI Autopay, e-mandate, Paper NACH | https://razorpay.com/docs/payments/recurring-payments.md | 2026-12-23 |
+| E21 | Authorisation amount: ₹1 for UPI and cards, ₹0 for e-mandate, minimum as stated; "auto-refunded … after the auto-capture window" unless capture is set to manual; `token.confirmed` webhook | https://razorpay.com/docs/payments/recurring-payments/overview/integrate.md | 2026-12-23 |
+| E22 | Card debit below ₹15,000: "the TAT is 24 hours after raising the debit request"; the bank sends the pre-debit notice at once | https://razorpay.com/docs/payments/recurring-payments/cards/faqs.md | 2026-12-23 |
+| E23 | UPI: notice 24 hours before; debit 25 hours after it; ₹15,000 maximum; do not schedule on the cycle's last day; customers can cancel a mandate in their UPI app; merchants cancel then delete it | https://razorpay.com/docs/payments/recurring-payments/upi/faqs.md | 2026-12-23 |
+| E24 | A card's subsequent payment "may take 1 working day for confirmation" | https://razorpay.com/docs/payments/recurring-payments/cards.md | 2026-12-23 |
+| E25 | PayPal India: 4.40% + 0.30 USD per USD payment from abroad; 3.0% conversion spread; fees not returned on refund; page "Last Updated: 28, March 2024". Calc, our reading that the spread applies when it settles in INR: $1 → 0.044 + 0.30 = 0.344, 3% of 0.656 = 0.020, kept 0.636 (36% lost); $5 → 0.52 + 0.134, kept 4.346 (13%); $10 → 0.74 + 0.278, kept 8.982 (10%). `UNVERIFIED` as today's price: PQ1 | https://pep.paypal.com/in/webapps/mpp/merchant-fees (www.paypal.com refused an automated read) | 2026-12-23 |
+| E26 | PayPal India: "Subscription payments are included with PayPal Checkout"; no eligibility stated | https://pep.paypal.com/in/business/accept-payments/checkout/recurring | 2026-12-23 |
+| E27 | Chargebee: "The gateways that are supported for recurring businesses in India are Razorpay and Stripe", put down to RBI | https://www.chargebee.com/docs/payments/2.0/kb/billing/how-to-set-up-paypal-as-an-indian-business | 2026-12-23 |
+| E28 | `UNVERIFIED`: PayPal moves an Indian account's balance to the bank every day. Seen in a search result quoting PayPal's help page; the page refused an automated read | https://paypal.com/in/cshelp/article/HELP394 | 2026-12-23 |
+| E29 | Dodo Payments: 4% + 40¢; +1.5% outside the US; +0.5% subscriptions; $1 per refund; $30 per dispute; handles VAT, GST and sales tax; "you don't need a Registered Company" | https://dodopayments.com/pricing · https://dodopayments.com/blogs/merchant-of-record-for-individuals | 2026-12-23 |
+| E30 | Paddle: 5% + 50¢; under $10, contact Paddle; files sales tax as merchant of record | https://www.paddle.com/pricing | 2026-12-23 |
+| E31 | Razorpay card token: `last4`, "Last 4 digits of the card"; `issuer`, "Name of the card-issuing bank". RBI: only issuers and networks store card numbers | https://razorpay.com/docs/api/payments/recurring-payments/cards/tokens.md · C4.4 (CONFIRMED) | 2026-12-23 |
+
+## Revisit when
+
+- The owner signs up as a sole proprietorship or a company (OQ1): write a new ADR moving foreign cards and the dollar
+  plan to Razorpay international cards (A2).
+- Razorpay answers RQ1 no for either part, or PayPal answers PQ2 that a refund can fail or wait on the balance:
+  reopen A3 and A4.
+- The accountant answers AQ2 yes: reopen A4.
+- Stripe sends an invitation while the seller is registered: reopen A1.
+- In any month, provider fees exceed 15% of dollar revenue, read from settled amounts: reopen A2 and A4.
+- The first live dollar payment settles (row 34), or PayPal's fee page shows a date after 28 March 2024: recompute E25.
+- A refund fails in production for a low balance: resize the reserve or reopen A6.
+- The test card's first payments, renewals and refunds show a fee, a debit time or a refund time other than E2,
+  E5, E6, E22 or E23: supersede this ADR if the decision no longer holds, else correct the numbers in a new one.

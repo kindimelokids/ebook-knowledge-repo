@@ -1,0 +1,104 @@
+# factory/ — INDEX
+
+> Product-agnostic machinery. Nothing in here may mention ebooks.
+> Anything product-specific belongs in `projects/<project>/`.
+
+| # | Directory | Read it when | Entry point |
+|---|---|---|---|
+| 1 | [standards/](standards/INDEX.md) | Always — these are the rules | `standards/INDEX.md` |
+| 2 | [agents/](agents/) | You are about to act as a role | `agents/<role>.md` |
+| 3 | [scripts/](scripts/) | Claiming, releasing, worktrees, cleanup | `scripts/claim.sh` |
+| 4 | [templates/](templates/INDEX.md) | You are creating an artifact | `templates/INDEX.md` |
+| 5 | [skills/](skills/) | You need the method, not just the rule | `skills/<name>/SKILL.md`, read as instructions in any tool |
+
+## Working in any tool
+
+The board, cards, standards and scripts need only a shell, git and file access. Five things
+are named after Claude Code's features; here is what each needs, in any tool.
+
+| The factory says | What it needs | One way to do it |
+|---|---|---|
+| act as `factory/agents/<role>.md` | Read the file and follow its body. Its front matter is Claude Code's: take the role's tier from its heading, and treat a role with no `Write` or `Edit` in `tools:` as read-only | Claude Code: a subagent of that name |
+| use the skill `<name>` | Read `factory/skills/<name>/SKILL.md` as instructions | Claude Code: the skill loader |
+| ask the owner | A question that waits for the answer, with 2–4 options: [spec-interview §The one rule](skills/spec-interview/SKILL.md#the-one-rule) | Claude Code: `AskUserQuestion` |
+| an independent reviewer or verifier | A fresh session or agent of any tool that sees only the output, its card or spec, and its reviewer file: [review-loop §Reviewer constraints](standards/review-loop.md#reviewer-constraints) | Claude Code: a subagent (the `Agent` tool) |
+| a model tier (strong, mid, cheap) | The model for that tier in your tool: [§Models by tier](#models-by-tier) | Claude Code: the role's `model:` |
+
+How to start a session with both repos in reach, per tool: `README.md` §First time setup.
+
+## Agents, by tier
+
+Each `agents/<role>.md` is a plain role prompt: any tool's session follows it by reading
+it (how: [§Working in any tool](#working-in-any-tool)). Its front matter is for Claude Code: leave it.
+Claude Code lists the roles as subagents from the `.claude/agents` link.
+
+| Tier | Agents |
+|---|---|
+| strong | orchestrator, research-verifier, spec-writer, architect, planner, reviewer-{research,spec,design,architecture,plan,code} |
+| mid | researcher, ui-designer, test-writer, implementer, e2e-tester |
+| cheap | monitor, janitor |
+
+Reviewers are read-only by their role: no `Write` or `Edit` in their tool lists, which only
+Claude Code enforces, and in any tool their own `Never` heading. `reviewer-code`,
+`reviewer-plan`, `reviewer-design` and `reviewer-architecture` have `Bash` for
+running tests and inspecting output, and each is told under its own `Never` heading not to
+write, install or commit anything with it in either repo.
+
+## Models by tier
+
+The one place a tier becomes a model. Read 2026-12-21; exact ids are confirmed at the
+Phase 4 gate (KICKOFF.md §4), and a tool not listed here uses its own strongest,
+everyday and cheapest models in the same way.
+
+| Tier | Claude Code (the role's `model:`) | Codex |
+|---|---|---|
+| strong | `opus` | `gpt-6.3-astra` |
+| mid | `sonnet` | `gpt-6.2-sol` |
+| cheap | `haiku` | `gpt-6-luna` |
+
+Sources: Claude Code's `model:` takes `sonnet`, `opus`, `haiku`, `fable`, a full id or `inherit`
+(https://code.claude.com/docs/en/sub-agents). Codex: `gpt-6.3-astra` "for demanding work",
+`gpt-6.2-sol` "for everyday coding", `gpt-6-luna` "our most efficient model"
+(https://learn.chatgpt.com/docs/models, which https://developers.openai.com/codex/models redirects
+to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone opens the page).
+
+## Skills
+
+| Skill | Use for |
+|---|---|
+| [research-with-verification](skills/research-with-verification/SKILL.md) | Phase 1 research + the independent verification pass |
+| [spec-interview](skills/spec-interview/SKILL.md) | Phase 2 specs; ask the owner, no guesses |
+| [write-adr](skills/write-adr/SKILL.md) | Any decision that is expensive to reverse |
+| [plan-feature](skills/plan-feature/SKILL.md) | Phase 5 planning; one feature per session |
+| [review](skills/review/SKILL.md) | Every review round |
+| [cleanup](skills/cleanup/SKILL.md) | End of every card, and the weekly sweep |
+
+## Scripts
+
+| Script | Does |
+|---|---|
+| `scripts/lib.sh` | shared helpers; sourced, never run |
+| `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit codes in `standards/claim-protocol.md#exit-codes` |
+| `scripts/release.sh` | moves a claimed card between columns (`done/` only from `review/`, with a recorded `VERDICT: PASS`, split, or accepted limitation); counts review rounds and refuses a third |
+| `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding, record it on the parent, print what to do before closing it; `--accept` at the depth limit. **Review failure never parks a card.** |
+| `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
+| `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
+| `scripts/tests/board-scripts.sh` | regression tests for claim, release, split, worktree, cleanup and `gate-records.sh`; run after changing any script |
+| `scripts/tests/session-identity.sh` | regression tests for who holds a claim; run after changing any script |
+| `scripts/tests/dry-run.sh` | two sessions, one board, start to finish, printing what each step says |
+| `scripts/tests/gate-records.sh` | finds a card that counts two or more kinds of gate in one paragraph ("Research ×3, Design ×1") and has a number wrong, or that calls a since-split gate "clean"; run after adding, splitting or removing a gate. It cannot see a count that stands alone, a renamed gate or a missing one |
+| `scripts/tests/any-tool.sh` | `CLAUDE.md` only imports `AGENTS.md`, in both repos, and no rule names a Claude-only tool except as Claude Code's way to do it; run after editing a router, agent, skill or standard |
+| `scripts/tests/sandbox.sh` | what the tests share; sourced, never run |
+
+Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,
+`FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,
+`FACTORY_CLAIM_ATTEMPTS`, `FACTORY_MAX_SPLIT_DEPTH`.
+
+## Reusing this factory for another product
+
+1. Copy `factory/` into the new knowledge repo, unchanged.
+2. Create `projects/<new-project>/` with the same subdirectories.
+3. Set `FACTORY_PROJECT=<new-project>` (and `FACTORY_APP_NAME` if the code repo
+   is named differently).
+4. Write that project's `board/HANDOFF.md` and its Phase 1 cards. Nothing in
+   `factory/` needs editing.

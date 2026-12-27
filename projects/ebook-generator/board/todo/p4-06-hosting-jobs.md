@@ -1,0 +1,68 @@
+---
+id: p4-06-hosting-jobs
+title: "ADR: where the app runs and how long jobs (writing, images, rendering) run"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md]
+depends_on: [p4-07-vercel-pdf]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-23
+---
+
+# p4-06-hosting-jobs — ADR: where the app runs and how long jobs (writing, images, rendering) run
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+R1 and R2. A book takes minutes to write and render; serverless functions have time and memory limits. This decides the hosting, the job runner and where rendering runs, from `p4-07`'s measurements.
+
+## Acceptance criteria
+
+- [ ] AC1 — One implementable decision: hosting for the web app, the background job runner, and the render service, with the measured limits from `p4-07` it rests on.
+- [ ] AC2 — Rejected alternatives with reasons and triggers; costs at 100 and 1,000 books a month, measured or UNVERIFIED with Revisit-when.
+- [ ] AC3 — The core-first slice runs on it end to end (the path traced through it).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `factory/standards/definition-of-done.md` | §the four Architecture gates |
+| `factory/agents/reviewer-architecture.md` | the checklist this card is graded against |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF: individual seller, core first, current usage limit |
+| `projects/ebook-generator/research/INDEX.md` | which claims may be cited, KICKOFF §9 risks, the open questions this card settles |
+| `projects/ebook-generator/research/pdf-rendering.md` | R1, R2 claims |
+
+## Out of scope
+
+- The renderer choice itself, beyond what `p4-04` measured.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture`
+- Round 1: pending
+- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.

@@ -1,0 +1,9 @@
+# adr/ — INDEX
+
+> Architecture decisions, one per file (`factory/templates/adr.md`, `factory/skills/write-adr/SKILL.md`). Numbers are
+> never reused. An accepted ADR is never edited: a new one supersedes it, and the old one stays with its pointer.
+> `proposed` becomes `accepted` at the Phase 4 gate, with the owner.
+
+| # | File | Read it when | Status | Lines |
+|---|---|---|---|---|
+| 0001 | [0001-payment-provider.md](0001-payment-provider.md) | You build or plan payments, the plan, refunds or prices in either currency, or you send the owner's questions to Razorpay, PayPal, an accountant or a lawyer | proposed 2026-12-23 | 254 |

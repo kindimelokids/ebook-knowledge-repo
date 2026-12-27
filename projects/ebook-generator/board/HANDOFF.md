@@ -1,0 +1,181 @@
+# HANDOFF — ebook-generator
+
+> Written for a session that knows nothing. Read this top-down, then the board.
+> Last updated: 2026-12-23 by session `s-Prashants-MacBook-Pro-fad310b9`
+
+## INDEX
+1. [State right now](#state-right-now) — one paragraph, read first
+2. [Next action](#next-action) — the single thing to do next
+3. [Board snapshot](#board-snapshot)
+4. [Done so far](#done-so-far)
+5. [Decisions made since KICKOFF](#decisions-made-since-kickoff)
+6. [Open risks / blocked](#open-risks--blocked)
+7. [Known gaps and deferred work](#known-gaps-and-deferred-work)
+8. [How to start a session](#how-to-start-a-session)
+
+## State right now
+
+**Phase 1 (research) is done: its gate passed on 2026-12-21 (`p1-08`, round 1 PASS).** 308 claims in six files were checked by 51
+agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
+Now 228 are `CONFIRMED`, 60 `PARTIAL`, 0 `CONTRADICTED`, 20 `UNSOURCED`, and no finding is open.
+**[research/INDEX.md](../research/INDEX.md) is the way in:** which claims a spec may cite (a `PARTIAL` one only
+in its safe form), the six KICKOFF §9 risks graded, and 43 open questions, each with the Phase 4 test or the
+person that would settle it. Phase 0 is closed except for `p0f-26` (waits for the owner) and `p0f-46`
+(nothing waits for it). No app code exists yet.
+
+**Phase 2 gate passed 2026-12-23: the owner signed off the spec.** [specs/SPEC.md](../specs/SPEC.md) and all twelve feature files
+are written and reviewed (`p2-01` to `p2-19`, with their fix cards). `p2-15` carried the feature cards' 177 answers
+(134 the owner's, 43 delegated) into `specs/ANSWERS-F01-F06.md` and `ANSWERS-F07-F12.md`, and wrote
+[specs/SIGN-OFF.md](../specs/SIGN-OFF.md). On 2026-12-23 the owner kept all 43 delegated answers and took the
+recommended option on all 11 conflicts (X1–X11); `p2-20` recorded that, made the edits in SPEC.md and the feature
+files, and moved the glossary to `specs/GLOSSARY.md` (round 2 PASS). On 2026-12-23 the owner chose the business type (individual), the launch order (core first) and five other
+questions: see §Decisions made since KICKOFF.
+
+The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of
+a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
+
+## Next action
+
+**Resume here (2026-12-23, usage limit hit; orchestrator session s-Prashants-MacBook-Pro-fad310b9):**
+- `p3-13` gate packet is in `review/`, round 2, pinned at `scratchpad/pin-p3-13-design-gate-packet-r2` (dfd71e8): run a fresh
+  reviewer-design; on PASS, ask the owner (AskUserQuestion) to pick direction 1/2/3 and approve the themes, record it here.
+- `p3-06…m1` in `review/`: round 1 FAIL, 1 High (B17 Empty "a book with no costs, total 0" no longer drawn) + 4 Lows
+  (B13 `.chip` lost, Part A dead CSS, B12 dates, B08 histories). Record the verdict, fix the High in `knowledge-repo-p3-d2`,
+  round 2; file the Lows as `p3-06…m2` (run only if direction 2 is picked).
+- `p4-01` module map written in `knowledge-repo-p4-01` (uncommitted): tick pre-flight (6 fixed), commit, release to
+  review. It asks for ADR cards not yet filed: render engine, text AI and models per tier, image AI, file storage,
+  database, sign-in, email/SMS. The orchestrator updates `architecture/INDEX.md` and the project INDEX on each release.
+- `p4-05` payment ADR running in `knowledge-repo-p4-05` (in progress).
+- Done today: p3-02/03/04/05/07 follow-ups, p3-06 fix cards, p0f-52 (filed p0f-53). Filed for the picked direction only:
+  `p3-05…m4`, `p3-07…m3`; `p3-13…m1` (packet Mediums) runs after the gate packet passes.
+0. **Phase 4 (architecture) started 2026-12-23 beside the Phase 3 gate** (owner's speed-up). Twelve cards `p4-01` to
+   `p4-12` in `todo/`. Runnable now with nothing from the owner: `p4-01` module map, `p4-02` book schema, `p4-03` page
+   fit (local Chrome), `p4-05` payment ADR (desk). Needing the owner: `p4-04` a yes to install free renderers;
+   `p4-07` a Vercel account; `p4-08` and `p4-09` API keys in `../ebook-app/.env.local` with spending caps; `p4-10` sending
+   a question to print services. `p4-11` cost model and `p4-12` gate follow.
+1. **Phase 3 (design):** 13 cards in `todo/`. `p3-01` lists screens, actions and states; three directions
+   (1 "Calm studio", 2 "Friendly workshop", 3 "Pro dashboard") each get a Part A card (`p3-02` to `p3-04`) and then a
+   Part B card (`p3-05` to `p3-07`); the four book themes (`p3-08` to `p3-11`) need nothing first; `p3-12` (Hindi, Urdu)
+   follows `p3-08` and `p3-11`; `p3-13` builds the comparison for the owner's pick, the Phase 3 gate. Samples render
+   with headless Chrome (installed); the production renderer is Phase 4's choice. The ~150
+   Medium/Low `p2-` cards (`p2-20….m1` to `.m12` among them; `.m5` needs an owner answer) wait for each feature's
+   Phase 5 planning card (SIGN-OFF.md §4).
+2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
+3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
+   `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
+   document gaps. No card waits for them.
+4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
+   changes files in this repo.
+
+If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
+checkout with that id can move it. If nobody works there any more and the claim is older than
+24 hours, [claim-protocol.md](../../../factory/standards/claim-protocol.md#stale-claims) says how
+to break it. A card leaves `review/` only with a verdict under its round line, or with
+`--ungraded -m "why"`.
+
+## Board snapshot
+
+| Column | Cards |
+|---|---|
+| todo | `p3-01` to `p3-13` (Phase 3) · ~150 Medium/Low `p2-….m<n>` cards (`p2-20….m1` to `.m12` included) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
+| in-progress | — |
+| review | — |
+| blocked | — |
+| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14`, `p2-16`, `p2-17` to `p2-19` (spec) · `p2-02` to `p2-13` and their fix cards (feature files) · `p2-15` · `p2-20` and the four cards it settled |
+
+## Done so far
+
+| Phase | Output | Where | Gate status |
+|---|---|---|---|
+| 0 | Router, 7 standards, 8 templates, 6 skills, 18 agents, 5 scripts | `CLAUDE.md`, `README.md`, `factory/` | built |
+| 0 | App-repo wiring: router, `permissions.additionalDirectories`, agents symlink | `../ebook-app` | built |
+| 0 | Board + 8 Phase 1 cards | `board/` | built |
+| 0 | Dry run, 2 parallel sessions | `board/dry-run-report.md` | **passed** 2026-12-19 |
+| 0 | 46 follow-up cards on the factory: scripts, standards, agents, records | `board/done/p0f-*` | all closed 2026-12-20, each by an independent review |
+| 0 | Independent review, 2 rounds | `board/factory-review.md` | failed round 2 → split onto `p0h-01` and `p0h-02`, now closed |
+| 1 | Six research files: competitors, book design, PDF rendering, image consistency, AI cost, payments | `research/INDEX.md` | reviewed, corrected and verified; `p1-18` to `p1-28` closed |
+| 1 | Verification pass: 308 claims, 51 verifiers, 23 findings | `research/verification-log.md` | closed 2026-12-21 by an independent review |
+| 1 | Research index: what to cite, risks graded, open questions | `research/INDEX.md` | **Phase 1 gate passed** 2026-12-21 (`p1-08`, round 1 PASS) |
+| 2 | SPEC.md, 12 feature files, 177 feature answers, the sign-off sheet | `specs/INDEX.md`, `specs/SIGN-OFF.md` | all reviewed; the owner's §1/§2 decisions made in `p2-20` (round 2 PASS); **Phase 2 gate passed** 2026-12-23 (owner sign-off, `specs/SIGN-OFF.md`) |
+
+## Decisions made since KICKOFF
+
+| Date | Decision | Why | Recorded in |
+|---|---|---|---|
+| 2026-12-19 | Agents and skills authored in `factory/`, surfaced via `.claude/` symlinks | Claude Code only discovers them under `.claude/`; KICKOFF §4 makes `factory/` canonical. Confirmed working — all 18 agents and 6 skills are discovered | `dry-run-report.md` test 23 |
+| 2026-12-19 | A local bare remote `~/projects/ebook/knowledge-repo.git` is `origin` | The claim protocol's safety *is* push rejection, which is untestable without a remote. **Since moved to GitHub**, under `kindimelokids`; the local one is no longer used | this row |
+| 2026-12-19 | `settings.json` uses `permissions.additionalDirectories` | KICKOFF §8's top-level spelling is not the actual schema | both `.claude/settings.json` |
+| 2026-12-19 | **One checkout per parallel session**, not two terminals in one | Push rejection cannot separate two processes sharing an index and HEAD | `claim-protocol.md` §One checkout per session |
+| 2026-12-19 | `done/` is reachable only from `review/`, with a recorded verdict | Found in the dry run: the review loop was otherwise a dead end | `claim-protocol.md` §Releasing a card |
+| 2026-12-19 | **A review outcome never parks a card.** Round-2 Critical/High splits onto its own card; at depth 2 it is accepted and recorded. `blocked/` is external dependencies only | Parking stopped the 90% of a card that had passed and made a review result look like an external dependency | `review-loop.md`, `split.sh`, `factory-review.md` §Policy change |
+| 2026-12-19 | **One passing review closes a card.** Round 2 happens only after a round-1 FAIL | Owner's answer; README and `p0f-11` disagreed | `review-loop.md#the-loop`, `p0f-11` AC3 |
+| 2026-12-19 | A card cannot enter `review/` without a completed **pre-flight** against the reviewer's own checklist | There are only two rounds; none should be spent on what the grading criteria would have caught | `review-loop.md#pre-flight`, `release.sh` |
+| 2026-12-20 | **Each checkout has its own directory of worktrees**, `ebook-app-wt/<checkout>/` | Inside a worktree, `../knowledge-repo` must lead to the checkout of the session that works there | `claim-protocol.md` §Worktree rule, `p0f-30` |
+| 2026-12-20 | One verdict counts per review round: the first after its `- Round N:` line | A review that quotes another card could close the card it failed | `review-loop.md#the-verdict`, `p0f-31` |
+| 2026-12-20 | A round is graded or ungraded, never guessed: no card leaves `review/` without a verdict under its round line or `--ungraded -m`. A verdict that comes after that is input for the next round, not a round | The scripts took a missing or misplaced verdict for "not graded", which allowed a third round | `review-loop.md#the-loop`, `p0f-33` and its two fix cards |
+| 2026-12-20 | A calculation is judged by its results, each no safer than the weakest number it rests on | An estimate from our own sample text could have reached the spec as a confirmed cost | the research skill §Claims without a page, `p0f-43`, `p0f-45` |
+| 2026-12-22 | **Delegated answers.** The owner told the feature sessions to take the recommended option for each open choice (repeated 2026-12-23). Each is recorded "owner-delegated 2026-12-22: recommended option" with the options weighed, never as the owner's own, and is reviewed at the sign-off | The owner: "Go ahead with your recommended approach", "run in auto pilot mode" | `specs/SIGN-OFF.md` §1 |
+| 2026-12-23 | **Sign-off decisions: accept all.** The owner kept every delegated answer as their own and took the recommended option on X1–X11 | The owner's answer to `AskUserQuestion` ("Accept all") | `specs/SIGN-OFF.md`, `p2-20` |
+| 2026-12-23 | **Spec signed off; Phase 2 gate passed.** | The owner's answer to `AskUserQuestion` ("Sign off") | `specs/SIGN-OFF.md` header |
+| 2026-12-21 | **The factory must work with any agentic tool**, not only Claude Code. This replaces KICKOFF §3 "Coding environment" | The owner: "i want the project to work with any agentic model setup" | `p0f-47` |
+| 2026-12-22 | **The disclaimer page follows the user's tick.** If the order-time topic check judges an unticked topic medical, legal or financial, the user must tick or confirm it is not, before paying. The AI judge also adds the page to an unticked book it finds sensitive, unless the user confirmed it is not. This narrows KICKOFF §3 "mandatory disclaimer pages" | The owner's answers in the spec interview | `specs/TRACEABILITY.md` R24, `specs/SPEC.md` C6; `p2-01` |
+| 2026-12-22 | **An upload marked "keep original" is not restyled**; it gets only the theme's frame and caption style. This narrows KICKOFF §3 Images ("uploads follow the style guide") | The owner's answer in the spec interview | `specs/TRACEABILITY.md` R19, `specs/SPEC.md` C4; `p2-14` |
+| 2026-12-22 | **`p2-19` is the last spec card before the feature files.** Medium and Low findings of its own review that concern one flow go onto that flow's feature card as a criterion, not onto another spec card | Spec review findings were getting smaller each round; the feature cards ask the owner anyway | `p2-19` |
+| 2026-12-22 | **`AGENTS.md` is the router** in both repos; each `CLAUDE.md` is the one line `@AGENTS.md`. A tool other than Claude Code reads `factory/INDEX.md` §Working in any tool | Codex reads `AGENTS.md` itself; Claude Code documents the import; nothing to keep in step by hand. `factory/scripts/tests/any-tool.sh` checks it | `p0f-47`, `board/any-tool-dry-run-report.md` |
+| 2026-12-22 | **Codex claims only with `.git` writable**, so with its sandbox off (`-s danger-full-access`): the owner's choice per session, not a default | Its `workspace-write` sandbox keeps `.git` read-only; `claim.sh` exits 1. Seen with codex-cli 0.179.0 | README §First time setup |
+| 2026-12-23 | **Business type: individual (sole proprietor).** Phase 4 picks the payment provider for it: Indian payments in full; foreign payments as research allows an individual (Razorpay with PayPal; Stripe serves individuals domestically only). GST goes to an accountant | The owner's answer to `AskUserQuestion` ("Individual / sole prop") | this row; `research/INDEX.md` R5, Q31 |
+| 2026-12-23 | **Launch order: core first.** Build and launch order, pay and download the PDF in English and Hindi first; then the remaining features, to the same standard. The signed-off scope is unchanged; only its order | The owner's answer ("Core first (Recommended)") | this row; Phase 5 plans slices in this order |
+| 2026-12-23 | **Build at the current usage limit** (2-3 parallel sessions in Phase 6, no extra plan or API billing) | The owner's answer ("Keep current limit") | this row |
+| 2026-12-23 | **A split code card's branch never merges with its known defect.** It waits; the fix card branches from it, and both merge together once the fix passes. Main never holds a known Critical/High | The owner's answer ("No, keep main clean (Recommended)"); closes Q1 | `p0f-26` (to state it in `definition-of-done.md` and `review-loop.md` before Phase 6) |
+| 2026-12-23 | **The editable back-cover description has a hard character cap with a live counter**, sized to fit the cover at the theme's type size | The owner's answer ("Character limit (Recommended)") | `p2-20….m5` (to state in feature-07 and feature-05) |
+| 2026-12-23 | **Native readers: Hindi before the core launch; Urdu before Urdu ships** | The owner's answer ("Hindi now, Urdu later") | this row |
+| 2026-12-23 | **Speed-ups, owner-approved:** (a) Phase 4 starts alongside the Phase 3 gate, since architecture does not depend on the visual direction; (b) Medium/Low findings still each become a card, but gather as criteria on one todo follow-up card per module and run near the end of a phase, not chained after every card; in Phase 3 only the picked direction's run; (c) the model fits the job: strong for code, reviews, money and security; a cheaper one for mechanical steps (regeneration, counting, cleanup) | The owner: "Yes, do that" to the proposed levers 2, 4 and 5 | this row |
+
+## Open risks / blocked
+
+| # | Risk or blocker | Affects | Who decides |
+|---|---|---|---|
+| B1 | ~~Session id changed on every command, so a claim holder could not release its own card~~ — **fixed** 2026-12-19: each checkout keeps one identity, and `FACTORY_SESSION` is optional | — | `p0h-01` |
+| B2 | ~~Research gate deadlocked Phase 1's first card~~ — **fixed and independently verified** 2026-12-19 | — | closed under `p0h-02` |
+| B3 | ~~The done gate demanded a PASS that split and accepted closures never have~~ — **fixed** 2026-12-19 | — | `p0f-19` |
+| Q1 | ~~May a code card that closes by splitting merge its branch with the known defect in it?~~ **Answered 2026-12-23: no** (see Decisions); `p0f-26` writes it into the standards | Phase 6 | `p0f-26` |
+| R1–R6 | The six KICKOFF §9 hypotheses (serverless limits, PDF rendering, ₹20/book, image consistency, payments, legal) | Phases 1 and 4 | resolved by research + prototypes |
+
+Graded in [research/INDEX.md](../research/INDEX.md#kickoff-9-risks-after-phase-1) (`p1-08`): R1 serverless
+limits, R2 PDF on Vercel and R5 payments are **narrowed**; R3 ₹20 per book, R4 image consistency and R6 legal
+are **still open**. None is settled. Nothing may be designed as if one were; Phase 4 prototypes settle R1 to R4,
+and R5 and R6 need the owner, an accountant or a lawyer.
+
+## Known gaps and deferred work
+
+- **Codex has run only the board steps, in a throwaway copy** with a local remote (`p0f-47` AC6): claim,
+  release, cleanup. It has not yet done a real card or pushed to GitHub. No Claude Code session has yet
+  listed the six skills from `ebook-app` (`p0f-49`).
+- **Verifiers and reviewers read most web pages as extracts.** "Not on the page" in a row means not
+  found after narrower questions. The pages that only a browser shows (Razorpay's prices, the end
+  of the AppSumo reply, `open.maricopa.edu`, which refuses automated requests) were opened in a
+  real browser on 2026-12-20 and bear out the claims, as far as their rows say.
+- **Nothing was measured on the real services.** No PDF was made on Vercel, no AI model was
+  called, no image was generated and no payment was made. Each research file lists the tests
+  that would settle its open questions.
+- **Not verified in Phase 0:** two real `claude` processes in separate checkouts; a race against
+  the GitHub remote; a Claude Code session started in `ebook-app`, to see the agents and skills
+  listed by name. See `dry-run-report.md` §Not verified here.
+- **The scripts were only run on this Mac:** bash 3.2, git 2.31.1. Not on Linux or a newer git.
+
+## How to start a session
+
+Any agentic tool can run the factory (`p0f-47`). Start it in this checkout, with `../ebook-app` in reach:
+
+```sh
+cd ~/projects/ebook/knowledge-repo
+claude --add-dir ../ebook-app     # Claude Code: reads CLAUDE.md, which imports AGENTS.md
+codex --add-dir ../ebook-app      # Codex: reads AGENTS.md itself; needs .git writable (README)
+```
+
+Any other tool: give it both directories, a shell and the network, and say "read AGENTS.md first,
+then resume the work". Each tool's way of doing it, with sources: `README.md` §First time setup.
+
+Then read this file, list `board/todo/`, and follow `AGENTS.md`. For a second
+parallel session, clone the remote beside `ebook-app` first — see
+`README.md` §Running two sessions at once.

@@ -1,0 +1,8 @@
+/* Hindi overrides of the course / workbook theme. Only the two font tokens change (script-specific, tokens.md).
+   Everything else is theme-base.css, copied unchanged. */
+:root {
+  --f-body: "Devanagari Sangam MN", "Kohinoor Devanagari", "Charter", serif;
+  --f-head: "Kohinoor Devanagari", "Devanagari Sangam MN", "Avenir Next", sans-serif;
+}
+/* Devanagari has no italic: a slanted face would be synthesised, so captions stay upright. */
+.cap { font-style: normal; }

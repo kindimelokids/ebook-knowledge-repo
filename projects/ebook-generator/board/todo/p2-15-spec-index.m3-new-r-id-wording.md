@@ -1,0 +1,63 @@
+---
+id: p2-15-spec-index.m3-new-r-id-wording
+title: "p2-15: "a new R-id" in ANSWERS against SIGN-OFF.md §3"
+phase: 2
+agent: spec-writer
+reviewer: reviewer-spec
+status: todo
+modules: []
+depends_on: [p2-15-spec-index]
+repo: knowledge-repo
+severity: Low
+source: p2-15-spec-index review round 1, 2026-12-23 (finding 6)
+created: 2026-12-23
+---
+
+# p2-15-spec-index.m3-new-r-id-wording — p2-15: "a new R-id" in ANSWERS against SIGN-OFF.md §3
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+SIGN-OFF.md §3 says answers that add a behaviour cite their ANSWERS id instead of a new R-id, while the ANSWERS rows for feature-05 D5 and feature-06 O1, O2, O6 and O10 say "a new R-id".
+
+## Acceptance criteria
+
+- [ ] AC1 — ANSWERS and SIGN-OFF.md §3 say the same about new R-ids.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `specs/ANSWERS-F01-F06.md` | named in the goal |
+| `specs/SIGN-OFF.md` | named in the goal |
+| `board/done/p2-15-spec-index.md` | round 1 finding 6 |
+
+## Out of scope
+
+- Every other finding of `p2-15`'s reviews. Behaviour in SPEC.md and feature-file criteria (that is `p2-20`).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+- Round 2: pending
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 1 (finding 6, Low).

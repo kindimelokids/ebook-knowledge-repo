@@ -1,0 +1,616 @@
+#!/usr/bin/env bash
+# factory/scripts/lib.sh — shared helpers. Source this; do not run it.
+# Portable to bash 3.2 (macOS default). No associative arrays, no mapfile.
+
+set -euo pipefail
+
+# --- paths -------------------------------------------------------------------
+# -P: a worktree reaches this repo through a link. Everything below is found relative
+# to where the repo really is, not to where the link stands.
+LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+KR_ROOT="$(cd "$LIB_DIR/../.." && pwd)"                      # knowledge-repo
+APP_NAME="${FACTORY_APP_NAME:-ebook-app}"
+APP_ROOT="${FACTORY_APP_ROOT:-$(cd "$KR_ROOT/.." && pwd)/$APP_NAME}"
+# One directory of worktrees per checkout, because each holds a link to its checkout.
+WT_ROOT="${FACTORY_WT_ROOT:-$(cd "$KR_ROOT/.." && pwd)/${APP_NAME}-wt/$(basename "$KR_ROOT")}"
+PROJECT="${FACTORY_PROJECT:-ebook-generator}"
+BOARD="$KR_ROOT/projects/$PROJECT/board"
+COLUMNS="todo in-progress review blocked done"
+MAX_ROUNDS=2                                                 # standards/review-loop.md
+
+# --- identity ----------------------------------------------------------------
+# Who holds a claim. FACTORY_SESSION if set, otherwise an identity minted once per
+# checkout and kept in its git dir: stable across commands, never committed, and
+# distinct between sessions because each parallel session has its own checkout.
+# There is no fallback. If neither works this dies, because an identity that
+# quietly changes leaves a card nobody can release.
+# Callers must assign the result (sid="$(session_id)"): set -e ignores a failure
+# inside an argument such as printf '%s' "$(session_id)".
+session_id() {
+  local sid
+  if [ -n "${FACTORY_SESSION:-}" ]; then
+    sid="$FACTORY_SESSION"
+    valid_session_id "$sid" || die "FACTORY_SESSION='$sid' is not usable as a session name.
+  Use letters, digits and . _ @ : - only, starting with a letter or digit:
+    export FACTORY_SESSION=<name>"
+  else
+    sid="$(checkout_session_id)" || exit 1
+  fi
+  printf '%s' "$sid"
+}
+
+# The name must survive a round trip through card frontmatter (see fm_get/fm_set).
+valid_session_id() {
+  case "$1" in ''|[!A-Za-z0-9]*|*[!A-Za-z0-9._@:-]*) return 1 ;; esac
+}
+
+# The identity file holds two lines: the id, and the checkout it was minted for.
+# The second line exists because copying a checkout copies its git dir too, and
+# two checkouts with one identity could release each other's cards.
+checkout_session_id() {
+  local gitdir file root tmp host rand sid="" minted_for=""
+  root="$(cd "$KR_ROOT" && pwd -P)" || die "cannot resolve the checkout path $KR_ROOT"
+  # Per git worktree, not shared between them.
+  gitdir="$(kr_git rev-parse --absolute-git-dir 2>/dev/null)" \
+    || die "cannot resolve a session identity: $KR_ROOT is not a git checkout.
+  Name this session yourself: export FACTORY_SESSION=<name>"
+  file="$gitdir/factory-session"
+
+  if [ ! -e "$file" ]; then
+    host="$(hostname -s 2>/dev/null | tr -cd 'A-Za-z0-9-')" || true
+    rand="$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')" || true
+    [ "${#rand}" -eq 8 ] || die "cannot generate a session identity.
+  Name this session yourself: export FACTORY_SESSION=<name>"
+    tmp="$(mktemp "$file.XXXXXX" 2>/dev/null)" \
+      && printf '%s\n%s\n' "s-${host:-host}-$rand" "$root" > "$tmp" \
+      || die "cannot store a session identity in $gitdir.
+  Make it writable, or name this session yourself: export FACTORY_SESSION=<name>"
+    # ln publishes the whole file or fails because another process got there
+    # first; either way the file read below is the one everybody uses.
+    ln "$tmp" "$file" 2>/dev/null || true
+    rm -f "$tmp"
+    [ -e "$file" ] || die "cannot store a session identity in $gitdir
+  (that filesystem may not support hard links).
+  Name this session yourself: export FACTORY_SESSION=<name>"
+  fi
+
+  { IFS= read -r sid && IFS= read -r minted_for; } 2>/dev/null < "$file" || true
+  if ! valid_session_id "$sid" || [ -z "$minted_for" ]; then
+    die "the session identity file is missing or damaged: $file
+  Delete it to get a new identity, or name this session yourself:
+    export FACTORY_SESSION=<name>
+  Cards already claimed from here keep the old name in claimed_by; see
+  factory/standards/claim-protocol.md#session-identity"
+  fi
+  # -ef asks whether both paths are one directory, so another letter case or a
+  # symlink is not mistaken for a copy.
+  [ "$minted_for" -ef "$root" ] || die "this checkout was copied or moved: its session identity '$sid'
+  was made for $minted_for, not $root.
+  Delete $file to get a new identity.
+  If it was moved and '$sid' still holds cards, release them with
+    FACTORY_SESSION='$sid' factory/scripts/release.sh <card-id> <column>"
+  printf '%s' "$sid"
+}
+today() { date +%Y-%m-%d; }
+now()   { date +%Y-%m-%dT%H:%M:%S%z; }
+
+# epoch_of <iso8601>  -> seconds since epoch, or nothing if unparseable.
+# Works on BSD date (macOS) and GNU date. Never use file mtime for this:
+# git checkout rewrites mtimes, so a claim made days ago looks fresh in a clone.
+epoch_of() {
+  local v="$1"
+  [ -n "$v" ] || return 1
+  date -j -f "%Y-%m-%dT%H:%M:%S%z" "$v" +%s 2>/dev/null && return 0
+  date -d "$v" +%s 2>/dev/null && return 0
+  return 1
+}
+
+# --- output ------------------------------------------------------------------
+say()  { printf '%s\n' "$*"; }
+ok()   { printf 'OK   %s\n' "$*"; }
+warn() { printf 'WARN %s\n' "$*" >&2; }
+die()  { printf 'FAIL %s\n' "$*" >&2; exit 1; }
+# exit 2 is reserved: "you lost the claim race, pick another card"
+lost() { printf 'LOST %s\n' "$*" >&2; exit 2; }
+# exit 3 is reserved: "nobody has this card, but its module is in use"
+held() { printf 'HELD %s\n' "$*" >&2; exit 3; }
+
+# shquote <text> -> the text as one single-quoted shell word, for printed commands
+shquote() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
+
+# env_int <name> <default> <minimum> -> the variable's value, checked.
+# [ "$x" -ge 4x ] is an error, not false, so an unchecked limit never limits.
+env_int() {
+  local v
+  if eval "[ -z \"\${$1+set}\" ]"; then printf '%s' "$2"; return 0; fi
+  eval "v=\"\$$1\""
+  case "$v" in
+    ''|*[!0-9]*|??????????*) die "$1='$v' is not usable: it must be a whole number, $3 or more (default $2)" ;;
+  esac
+  v=$((10#$v))
+  [ "$v" -ge "$3" ] || die "$1='$v' is not usable: it must be a whole number, $3 or more (default $2)"
+  printf '%s' "$v"
+}
+
+# --- board -------------------------------------------------------------------
+# card_path <id> -> prints "<column>:<path>" for the single column holding it
+card_path() {
+  local id="$1" col f
+  for col in $COLUMNS; do
+    f="$BOARD/$col/$id.md"
+    [ -f "$f" ] && { printf '%s:%s' "$col" "$f"; return 0; }
+  done
+  return 1
+}
+card_column() { card_path "$1" | cut -d: -f1; }
+card_file()   { card_path "$1" | cut -d: -f2-; }
+
+# --- frontmatter -------------------------------------------------------------
+# Operates only between the first '---' and the next '---'.
+# Reads a frontmatter value, stripping any trailing " # comment" and surrounding
+# whitespace. The shipped templates document fields with inline comments, so a
+# parser that keeps them turns every templated card into garbage.
+fm_get() {
+  local file="$1" key="$2"
+  awk -v k="$key" '
+    NR==1 && $0=="---" { inside=1; next }
+    inside && $0=="---" { exit }
+    inside {
+      if (index($0, k ":") == 1) {
+        sub("^" k ":[ \t]*", "")
+        sub("[ \t]+#.*$", "")        # drop an inline comment
+        sub("^#.*$", "")              # a value that is only a comment is empty
+        sub("[ \t]+$", "")           # drop trailing whitespace
+        print; exit
+      }
+    }' "$file"
+}
+fm_set() {
+  local file="$1" key="$2" val="$3" tmp
+  tmp="$(mktemp)"
+  awk -v k="$key" -v v="$val" '
+    NR==1 && $0=="---" { print; inside=1; next }
+    inside && $0=="---" { if (!done) { print k ": " v; done=1 } print; inside=0; next }
+    inside && index($0, k ":") == 1 { print k ": " v; done=1; next }
+    { print }' "$file" > "$tmp"
+  mv "$tmp" "$file"
+}
+# fm_list <card-file> <key> -> the items of a list, one per line. Reads "[a, b]", a
+# single name, and one "  - a" per line with comments and blank lines between. Returns 1
+# if anything under the key has another form, after printing the items it could read.
+fm_list() {
+  awk -v k="$2" -v q="'" '
+    function item(s) {
+      gsub(/^[ \t]+|[ \t]+$/, "", s)
+      if (s ~ /^".*"$/ || (substr(s, 1, 1) == q && substr(s, length(s)) == q)) s = substr(s, 2, length(s) - 2)
+      if (s == "" || s ~ /[][{}:,|>&*!"# \t]/ || index(s, q)) bad = 1; else print s
+    }
+    { sub(/\r$/, "") }
+    NR==1 && $0=="---" { inside=1; next }
+    !inside || $0=="---" { exit }
+    /^[ \t]*(#.*)?$/ { next }
+    $0 ~ ("^[\"" q "]?" k "[\"" q "]?[ \t]*:") && index($0, k ":") != 1 { bad = 1 }   # "key :"
+    on && /^[ \t]*-([ \t]|$)/ {
+      if (inline) bad = 1
+      sub(/^[ \t]*-[ \t]*/, ""); sub(/(^|[ \t]+)#.*$/, ""); item($0); next }
+    on && !/^[A-Za-z_"][^:]*:/ { bad = 1; next }          # goes on in a form not known here
+    { on = (index($0, k ":") == 1) }
+    on {
+      v = substr($0, length(k) + 2); sub(/(^|[ \t]+)#.*$/, "", v); gsub(/^[ \t]+|[ \t]+$/, "", v)
+      inline = (v != "")
+      if (v ~ /^\[.*\]$/) v = substr(v, 2, length(v) - 2); else if (v ~ /^\[/) { bad = 1; v = "" }
+      n = split(v, part, ",")
+      for (i = 1; i <= n; i++) if (part[i] !~ /^[ \t]*$/) item(part[i])
+    }
+    END { exit bad }' "$1"
+}
+# require_lists <card-file>: a list that cannot be read whole is refused, here and on
+# every card in flight, which may hold a module that this card needs.
+require_lists() {
+  local k
+  for k in depends_on modules; do
+    fm_list "$1" "$k" >/dev/null || die "card '$(basename "$1" .md)': the list in '$k' cannot be read whole.
+  Write it as $k: [a, b], closed on its line, or with one '  - a' per line."
+  done
+}
+require_lists_in_flight() { # <card-file>: nothing to compare if it needs no module
+  local f
+  [ -n "$(fm_list "$1" modules)" ] || return 0
+  for f in "$BOARD"/in-progress/*.md "$BOARD"/review/*.md; do
+    [ ! -e "$f" ] || [ "$f" = "$1" ] || require_lists "$f"
+  done
+}
+
+# A card that changes the app repo has a branch and a worktree there. A
+# knowledge-repo card, or one that names no repo, has neither.
+is_code_card() {
+  case "$(fm_get "$1" repo)" in ''|knowledge-repo) return 1 ;; esac
+}
+
+# module_holder <card-file> -> "<card-id> <module>" for the first card in flight
+# that declares one of this card's modules. review/ counts: a round-1 FAIL sends
+# the card straight back to in-progress/ without a new claim.
+module_holder() {
+  local mine theirs m t f col
+  mine="$(fm_list "$1" modules)"
+  for col in in-progress review; do
+    for f in "$BOARD/$col"/*.md; do
+      [ -e "$f" ] && [ "$f" != "$1" ] || continue
+      theirs="$(fm_list "$f" modules)"
+      for m in $mine; do
+        for t in $theirs; do
+          [ "$m" = "$t" ] && { printf '%s %s' "$(basename "$f" .md)" "$m"; return 0; }
+        done
+      done
+    done
+  done
+  return 1
+}
+
+# --- review record -----------------------------------------------------------
+# card_verdicts <card-file> -> one word per line, in order: PASS, FAIL or BLOCKED
+# for each review round, SPLIT or ACCEPTED for split.sh's markers.
+# A verdict counts only on a line of its own (it may be indented) inside a
+# "## Review" section, and only the first after that heading or after each
+# "- Round N:" line: whatever follows it in the same round is the reviewer's text,
+# which may quote another card. Headings and rounds inside a code fence are quotes.
+# In a section with "- Round N:" lines, what stands above the first one is evidence.
+# The second argument asks for something else instead:
+#   open      the line of a fence that is never closed
+#   end       the last line of the last Review section
+#   <number>  "<line> <verdict> <count>": the last "- Round <number>:" line, the verdict
+#             under it ("-" for none), and how many such lines there are
+card_verdicts() {
+  awk -v ask="${2:-}" '
+    function out(word) { if (ask == "") print word }
+    function settle() { if (above != "" && !rounds) out(above); above = "" }
+    # The fence on this line: its character, how many, and whether text follows.
+    function fence_at(line,   c, n) {
+      sub(/^[ \t]+/, "", line); c = substr(line, 1, 1)
+      if (c != "`" && c != "~") return 0
+      for (n = 1; substr(line, n + 1, 1) == c; n++) ;
+      F_char = c; F_rest = substr(line, n + 1)
+      return (n >= 3 && !(c == "`" && index(F_rest, "`"))) ? n : 0
+    }
+    { sub(/[ \t\r]+$/, ""); n = fence_at($0) }
+    n && !open { open = n; char = F_char; at = NR; next }
+    n && F_char == char && n >= open && F_rest == "" { open = 0; next }
+    !open && /^## / { if (review) end = NR - 1
+                      settle(); review = /^## Review/; waiting = review; rounds = round = 0 }
+    !open && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
+    !open && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
+    !open && review && /^[ \t]*- Round [0-9]+:/ {
+      waiting = rounds = 1; round = $0; sub(/^[ \t]*- Round /, "", round); round += 0
+      if (round == ask) { line = NR; verdict = "-"; count++ } }
+    review && waiting && /^[ \t]*VERDICT: (PASS|FAIL|BLOCKED)$/ {
+      if (rounds) out($2); else above = $2
+      if (rounds && round == ask) verdict = $2
+      waiting = 0 }
+    END { settle(); if (ask == "open" && open) print at
+          if (ask == "end") print (review ? NR : end + 0)
+          if (line) print line " " verdict " " count }' "$1"
+}
+# A fence that is never closed hides every round and marker below it.
+require_closed_fences() {
+  local at; at="$(card_verdicts "$1" open)"
+  [ -z "$at" ] || die "card '$(basename "$1" .md)' has a code fence that is never closed, so nothing after line $at is read.
+  Most often a pasted review has a fence inside it. Put a longer one around the whole
+  review (\`\`\`\`), then commit and push the card. See factory/standards/review-loop.md#the-verdict"
+}
+last_verdict()  { card_verdicts "$1" | tail -n 1; }
+# this_round <card-file> -> "<line> <verdict>" of the round the card is in. Only what
+# stands under its own line counts, so neither an old verdict nor one that cannot be
+# read is taken for this one. A number can have several lines: a round that was given
+# back comes again. release.sh notes on the card how many there were on entering review/
+# (review_lines). If one is gone, the last line left belongs to an older round; if there is
+# one more, a pasted review quotes it, and what follows is no verdict of this card. So the
+# answer is "0 ?". "0 <last verdict>" for a card from before rounds were counted.
+this_round() {
+  local n want at; n="$(fm_get "$1" review_round)"
+  case "$n" in
+    ''|0|*[!0-9]*) at="$(last_verdict "$1")"; printf '0 %s' "${at:--}"; return 0 ;;
+  esac
+  want="$(fm_get "$1" review_lines)"; case "$want" in *[!0-9]*) want="" ;; esac
+  at="$(card_verdicts "$1" "$n")"
+  [ -n "$at" ] && [ "${at##* }" -eq "${want:-${at##* }}" ] || at="0 ? 0"
+  printf '%s' "${at% *}"
+}
+require_round_line() {
+  local n want have; n="$(fm_get "$1" review_round)"
+  [ "$(this_round "$1")" = "0 ?" ] || return 0
+  want="$(fm_get "$1" review_lines)"; have="$(card_verdicts "$1" "$n")"; have="${have##* }"
+  [ "${have:-0}" -le "${want:-1}" ] || die "card '$(basename "$1" .md)' has $have lines '- Round $n:', and had $want when it entered review/.
+  So it is not clear which verdict is the one of this round. If the pasted review quotes such a
+  line, put the whole review in a code fence that is longer than any inside it (\`\`\`\`). If you
+  added a line for the round, delete the empty one. Then commit and push.
+  See factory/standards/review-loop.md#the-verdict"
+  die "a line '- Round $n:' is missing on card '$(basename "$1" .md)'. It was there when the card entered
+  review/, and the verdict of this round is read under the last one, so nothing is moved.
+  Write it back above the reviewer's block and below every older '- Round N:' line, outside every code fence, beginning exactly with
+- Round $n:
+  then commit and push. See factory/standards/review-loop.md#the-verdict"
+}
+# insert_after <file> <line> <text>
+insert_after() {
+  local tmp; tmp="$(mktemp)"
+  TEXT="$3" awk -v n="$2" '{ print } NR == n { print ENVIRON["TEXT"] }' "$1" > "$tmp" && cat "$tmp" > "$1"
+  rm -f "$tmp"
+}
+# open_round <card-file> <n>: the card enters round n. See that it has a line for it with
+# no verdict yet: the one from the template, or a new one at the end of the section.
+open_round() {
+  local at; at="$(card_verdicts "$1" "$2")"
+  case "$at" in *' - '*) return 0 ;; esac
+  at="$(card_verdicts "$1" end)"
+  if [ "$at" -eq 0 ]; then
+    at="$(grep -n '^## Handoff log' "$1" | tail -n 1 | cut -d: -f1 || true)"
+    [ -n "$at" ] && at=$((at-1)) || at="$(wc -l < "$1" | tr -d ' ')"
+    insert_after "$1" "$at" "## Review
+
+- Round $2: pending
+"
+  else
+    insert_after "$1" "$at" "- Round $2: pending
+"
+  fi
+}
+# card_closure <card-file> -> PASS, SPLIT or ACCEPTED if the last record closes the card
+card_closure() {
+  # A split or an accepted finding closes the card for good, whatever is written below it.
+  case "$(card_verdicts "$1" | grep -E '^(SPLIT|ACCEPTED)$' | tail -n 1; last_verdict "$1")" in
+    SPLIT*) printf SPLIT ;; ACCEPTED*) printf ACCEPTED ;; PASS) printf PASS ;; *) return 1 ;;
+  esac
+}
+
+# --- handoff log -------------------------------------------------------------
+handoff_append() {
+  local file="$1" line="$2" sid
+  sid="$(session_id)" || exit 1
+  grep -q '^## Handoff log' "$file" || printf '\n## Handoff log\n' >> "$file"
+  printf -- '- %s %s: %s\n' "$(today)" "$sid" "$line" >> "$file"
+}
+
+# --- git ---------------------------------------------------------------------
+kr_git() { git -C "$KR_ROOT" "$@"; }
+app_git() { git -C "$APP_ROOT" "$@"; }
+# card_worktree <id> -> the path of the worktree that has card/<id> checked out, in
+# whichever directory it stands; nothing if there is none. During a rebase, or with a
+# detached HEAD, no branch is checked out; then the directory named after the card, this
+# checkout's own before any other.
+card_worktree() {
+  app_git worktree list --porcelain 2>/dev/null | OWN="$WT_ROOT/$1" awk -v b="branch refs/heads/card/$1" -v dir="/$1" '
+    /^worktree / { p = substr($0, 10)
+                   if (substr(p, length(p) - length(dir) + 1) == dir && named != ENVIRON["OWN"]) named = p }
+    $0 == b { found = p }                       # read to the end: closing the pipe is an error
+    END { print (found != "" ? found : named) }'
+}
+kr_branch() { kr_git rev-parse --abbrev-ref HEAD; }
+kr_has_remote() { kr_git remote get-url origin >/dev/null 2>&1; }
+
+# Files that git left in conflict stop every move, also on the second try.
+require_no_conflict() {
+  local files dir; files="$(kr_git diff --name-only --diff-filter=U | sed 's/^/    /')"
+  [ -n "$files" ] || return 0
+  dir="$(kr_git rev-parse --absolute-git-dir)"
+  if [ -d "$dir/rebase-merge" ] || [ -d "$dir/rebase-apply" ]; then
+    die "commits of this checkout and of origin change the same files, and git could not combine them:
+$files
+  Settle these files and 'git add' them, then: git -C $(shquote "$KR_ROOT") rebase --continue"
+  fi
+  die "origin changed files that you are editing, and git could not combine the two:
+$files
+  Your version is safe: git stash list. Settle these files and 'git add' them, then run this again."
+}
+
+# Sync the board. No remote => local-only mode, loudly announced once.
+kr_sync() {
+  local up err staged=""
+  require_no_conflict
+  kr_has_remote || { warn "no origin remote: running in LOCAL-ONLY mode; claims are not race-safe"; return 0; }
+  kr_git fetch --quiet origin || die "cannot reach origin"
+  up="origin/$(kr_branch)"
+  kr_git rev-parse --verify --quiet "$up" >/dev/null || return 0
+  # Claiming or abandoning a card must work with edits in progress. Moving forward
+  # leaves them alone, staged or not. It is not possible when this checkout has
+  # commits of its own, or when origin changed a file that is being edited.
+  kr_git merge --ff-only --quiet "$up" >/dev/null 2>&1 && return 0
+  kr_git diff --cached --quiet || staged="$(kr_git write-tree 2>/dev/null || true)"
+  err="$(kr_git pull --rebase --autostash --quiet origin "$(kr_branch)" 2>&1)" \
+    || { [ -z "$staged" ] || [ "$(kr_git write-tree 2>/dev/null || true)" = "$staged" ] || staged_note "$staged"
+         require_no_conflict; die "could not bring in the commits of origin. git said:
+$err"; }
+  # git calls the pull a success even when it could not put the edits back.
+  require_no_conflict
+  [ -z "$staged" ] || staged_note "$staged"
+}
+staged_note() {
+  warn "edits that were staged came back unstaged. The staged version of a file:
+    git -C $(shquote "$KR_ROOT") show $1:<path>"
+}
+
+# Look at origin for a reporting tool. Never rebases, never fails the caller, and
+# says how far behind the local board is, so a report tells when it may be stale.
+# kr_sync_report apply also fast-forwards a clean board; a plain report never
+# moves HEAD, the index or a file.
+kr_sync_report() {
+  kr_has_remote || { warn "no origin remote: reporting on the local board only"; return 0; }
+  kr_git fetch --quiet origin 2>/dev/null || { warn "cannot reach origin: reporting on the local board only"; return 0; }
+  local up behind
+  up="origin/$(kr_branch)"
+  kr_git rev-parse --verify --quiet "$up" >/dev/null || return 0
+  if [ "${1:-}" = apply ] && [ -z "$(kr_git status --porcelain -- "projects/$PROJECT/board")" ]; then
+    kr_git merge --ff-only --quiet "$up" >/dev/null 2>&1 || true
+  fi
+  behind="$(kr_git rev-list --count "HEAD..$up" 2>/dev/null || echo 0)"
+  [ "$behind" -gt 0 ] && warn "local board is $behind commit(s) behind $up; report may be stale"
+  return 0
+}
+
+# Push. Returns 0 published, 1 origin moved (pull and try again), 2 anything else:
+# no access, a refusing hook, no network. KR_PUSH_ERR keeps what git said.
+KR_PUSH_ERR=""
+kr_push() {
+  kr_has_remote || return 0
+  KR_PUSH_ERR="$(LC_ALL=C git -C "$KR_ROOT" push --quiet -u origin "$(kr_branch)" 2>&1)" && return 0
+  case "$KR_PUSH_ERR" in
+    # The second line is two pushes landing at the same moment.
+    *'[rejected]'*) return 1 ;;
+    *'cannot lock ref'*|*'failed to update ref'*|*'incorrect old value'*) return 1 ;;
+  esac
+  return 2
+}
+
+# kr_publish <what>: push a move that nobody else can be racing for, trying once
+# more if origin moved meanwhile.
+kr_publish() {
+  local rc=0
+  kr_push || rc=$?
+  if [ "$rc" -eq 1 ]; then
+    ( kr_sync ) || die "$1 is committed in this checkout but not pushed. After settling the above:
+    git -C $(shquote "$KR_ROOT") push"
+    rc=0; kr_push || rc=$?
+  fi
+  [ "$rc" -eq 0 ] || die "could not push $1. git said:
+$KR_PUSH_ERR
+  It is committed in this checkout but nobody else can see it. Fix the cause, then:
+    git -C $(shquote "$KR_ROOT") push"
+}
+
+# kr_take_back <path>...: undo the move that kr_commit_paths just committed and that
+# could not be pushed. Only these paths are touched: other commits stay, and so does
+# whatever else is edited or staged. (A reset to the commit before would unstage it.)
+KR_MOVE_COMMIT=""
+kr_take_back() {
+  kr_git update-ref HEAD "$KR_MOVE_COMMIT^" "$KR_MOVE_COMMIT" 2>/dev/null \
+    || die "the move is committed in this checkout but not pushed, and another commit was made on top of it.
+  Nothing is lost. git said: $KR_PUSH_ERR
+  To keep both: git -C $(shquote "$KR_ROOT") push
+  To give the move up: git -C $(shquote "$KR_ROOT") rebase --quiet --autostash --onto $KR_MOVE_COMMIT^ $KR_MOVE_COMMIT
+  If origin has moved, somebody may have the card: look there before you choose."
+  MOVE_PATHS=("$@"); MOVE_BASE="$(kr_git rev-parse HEAD)"; trap kr_undo_move EXIT
+  kr_put_back || exit 1                      # the trap tries again, and reports
+  trap - EXIT
+}
+
+# kr_begin_move <path>...: call this before the first change. Until kr_commit_paths has
+# committed these paths, a script that ends for any reason puts them back to what HEAD
+# has: a move is either committed or it did not happen. Name files, never a directory:
+# whatever else is in it would be undone too. Callers have checked that the board was
+# clean, so nothing but the move itself is lost.
+MOVE_PATHS=(); MOVE_BASE=""
+kr_begin_move() {
+  # The board was clean when the script started. Somebody may have saved a file since.
+  [ -z "$(kr_git status --porcelain --untracked-files=all -- "$@")" ] \
+    || die "a card of this move was edited while the script was running. Commit or discard that, then try again"
+  MOVE_PATHS=("$@"); MOVE_BASE="$(kr_git rev-parse HEAD)"; trap kr_undo_move EXIT
+}
+kr_undo_move() {
+  local code=$?
+  trap - EXIT
+  if ! kr_git diff --quiet "$MOVE_BASE" HEAD -- "${MOVE_PATHS[@]}"; then
+    warn "the move is committed in this checkout, by this script or with another commit, but not pushed.
+  To keep it: git -C $(shquote "$KR_ROOT") push
+  To drop it, undo that commit first: git -C $(shquote "$KR_ROOT") log -2"
+  elif kr_put_back; then warn "nothing was moved: the board is as it was"
+  else warn "the move is half done, and git would not let it be undone. See:
+    git -C $(shquote "$KR_ROOT") status"; fi
+  [ "$code" -ne 0 ] || code=1
+  exit "$code"
+}
+# Give MOVE_PATHS the state they have in HEAD. Another git program may hold the index
+# for a moment, so try for a few seconds.
+kr_put_back() {
+  local p copy tries=0
+  # What the script wrote is in the index. Anything else on disk was saved by somebody
+  # meanwhile, so keep a copy before it is replaced.
+  for p in "${MOVE_PATHS[@]}"; do
+    [ -f "$p" ] || continue
+    [ "$(kr_git hash-object -- "$p")" != "$(kr_git ls-files -s -- "$p" | awk '{ print $2 }')" ] || continue
+    copy="$(kr_git rev-parse --absolute-git-dir)/factory-kept.$$.$(basename "$(dirname "$p")").$(basename "$p")"
+    [ ! -e "$copy" ] && cp "$p" "$copy" && warn "$(basename "$p") was not as this script staged it. A copy is
+    kept: $copy"
+  done
+  while :; do
+    kr_git reset --quiet HEAD -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
+    kr_git clean --quiet -fdx -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
+    for p in "${MOVE_PATHS[@]}"; do
+      [ -z "$(kr_git ls-tree HEAD -- "$p")" ] || kr_git checkout --quiet HEAD -- "$p" 2>/dev/null || true
+    done
+    [ -n "$(kr_git status --porcelain --untracked-files=all -- "${MOVE_PATHS[@]}")" ] || return 0
+    tries=$((tries+1)); [ "$tries" -lt 5 ] || return 1
+    sleep 1
+  done
+}
+
+# kr_commit_paths <message> <file>...: commit the board move, and nothing else.
+# The commit is built from HEAD plus these files, in an index of its own, so whatever
+# else is staged here stays staged and stays out. (`git commit --only -- <paths>`
+# cannot do this: a staged deletion matches no pathspec.)
+moved_once() { # an editor that saves a card where it was would put it in two columns
+  local p
+  for p in "$@"; do
+    [ ! -e "$p" ] || [ -n "$(kr_git ls-files -- "$p")" ] \
+      || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
+  done
+}
+kr_commit_paths() {
+  local msg="$1" idx err base tree head p tries=0; shift
+  idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
+  while :; do
+    base="$(kr_git rev-parse HEAD)"
+    err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
+           && moved_once "$@" && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
+           && GIT_INDEX_FILE="$idx" kr_git write-tree > "$idx.tree" \
+           && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg"; } 2>&1 )" \
+      || { rm -f "$idx" "$idx.lock" "$idx.tree"; die "git refused the commit. git said:
+$err"; }
+    tree="$(cat "$idx.tree")"; rm -f "$idx" "$idx.tree"
+    # If another commit landed since $base was read, this one was built without it and
+    # would take it back. Drop this one, if it is still the newest, and build it again.
+    # Its files tell it apart: a hook may have changed its subject.
+    head="$(kr_git rev-parse HEAD)"
+    [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break
+    if [ "$(kr_git rev-parse "$head^{tree}")" != "$tree" ]; then
+      head="$(kr_git rev-parse "$head^")"; break     # theirs stands on ours
+    fi
+    tries=$((tries+1))
+    kr_git update-ref HEAD "$head^" "$head"
+    [ "$tries" -lt 5 ] || die "other commits keep landing in this checkout. One checkout per session: see
+  factory/standards/claim-protocol.md#one-checkout-per-session"
+  done
+  KR_MOVE_COMMIT="$head"
+  trap - EXIT
+}
+
+require_clean_board() {
+  require_no_conflict                         # it says what to do; "discard" would be bad advice
+  # --untracked-files: a setting of the user may hide them, and they matter here.
+  if [ -n "$(kr_git status --porcelain --untracked-files=all -- "projects/$PROJECT/board")" ]; then
+    die "board has uncommitted changes; commit or discard them first"
+  fi
+}
+
+# The output a reviewer will grade must be committed, or the round is spent on
+# nothing. Looks at the repo the card says it changes: this one outside the board
+# (require_clean_board covers the board), the app repo, or both.
+require_committed_output() {
+  local id="$1" file="$2" repo left="" app
+  repo="$(fm_get "$file" repo)"
+  case "$repo" in
+    ''|knowledge-repo|both)
+      left="$(kr_git status --porcelain --untracked-files=all -- . ":(exclude)projects/$PROJECT/board")" ;;
+  esac
+  if is_code_card "$file"; then
+    [ -e "$APP_ROOT/.git" ] || die "card '$id' changes the app repo, and there is none at $APP_ROOT,
+  so its output cannot be checked. Clone it there, or set FACTORY_APP_ROOT."
+    app="$(card_worktree "$id")"; [ -d "$app" ] || app="$APP_ROOT"
+    if [ -e "$app/.git" ]; then
+      app="$(git -C "$app" status --porcelain --untracked-files=all)"
+      left="$left${left:+${app:+
+}}$app"
+    fi
+  fi
+  [ -z "$left" ] || die "card '$id' has output that is not committed, so a reviewer would not see it:
+$left
+  Commit it, or remove what does not belong to this card, then release again."
+}

@@ -1,0 +1,62 @@
+---
+id: p0f-53-index-counts-leftovers
+title: cleanup.sh line counts, the leftovers of p0f-52
+phase: 0
+agent: implementer
+status: todo
+modules: [factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh]
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: p0f-52 round-1 PASS (1 Medium, 4 Low), 2026-12-23
+created: 2026-12-23
+review_round: 0
+review_lines: 1
+---
+
+# p0f-53-index-counts-leftovers — cleanup.sh line counts, the leftovers of p0f-52
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`p0f-52` passed with one Medium and four Lows (quoted on its done card, Round 1). Rule 6 makes each a card. Nothing on the board trips them today.
+
+## Acceptance criteria
+
+- [ ] AC1 — A link with a title (`[a](a.md "title")`, `[a](<a b.md> "t")`) is the row's document, as before p0f-52; a test shows it.
+- [ ] AC2 — The text-file extensions are written once and used by both the link and the bare-name rule.
+- [ ] AC3 — The two weak 52 checks are either removed or made to fail on the pre-p0f-52 code.
+- [ ] AC4 — The earlier-cell rule is either kept and stated in the `line_counts` comment, or a `.md` link wins as before; a test shows which.
+- [ ] AC5 — The `line_counts` comment is wrapped; the whole suite passes.
+
+## Files to load
+
+| File | Why |
+|---|---|
+| `factory/scripts/cleanup.sh` §6 (`line_counts`) | the code |
+| `factory/scripts/tests/board-scripts.sh` (tests 52) | the tests |
+| `projects/ebook-generator/board/done/p0f-52-index-counts-for-html.md` | the findings |
+
+## Out of scope
+
+- Any other drift rule.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p0f-52-index-counts-for-html`'s round-1 PASS.
