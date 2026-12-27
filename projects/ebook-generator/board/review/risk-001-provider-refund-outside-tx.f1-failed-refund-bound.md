@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.f1-failed-refund-bound
 title: Fix surviving finding — failed-refund-bound
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-25
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-27T20:28:04+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # risk-001-provider-refund-outside-tx.f1-failed-refund-bound — fix surviving finding: failed-refund-bound
@@ -98,3 +100,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   row past the limit), and after 3 failed refunds counted from the provider's own list (author's bound). The class:
   every retried provider failure has a stop; timeouts/5xx retry on purpose (no money moves, alert at 24 h). AC4 waits
   for the PASS.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
