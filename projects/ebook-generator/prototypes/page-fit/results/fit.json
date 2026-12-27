@@ -1,0 +1,851 @@
+{
+  "machine": "macOS x86_64 (this machine)",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "books": [
+    {
+      "type": "course-workbook",
+      "ordered_N": 24,
+      "renders_needed": 2,
+      "final_pages": 24,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 21,
+          "seconds": 1.36,
+          "in_range": false,
+          "params": {
+            "chapters": 3,
+            "content_pages": [
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 6
+          },
+          "miss": "below N"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 24,
+          "seconds": 1.453,
+          "in_range": true,
+          "params": {
+            "chapters": 3,
+            "content_pages": [
+              3,
+              3,
+              3
+            ],
+            "content_page_total": 9
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 3,
+        "content_pages": [
+          3,
+          3,
+          3
+        ],
+        "content_page_total": 9
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "course-workbook",
+      "ordered_N": 60,
+      "renders_needed": 1,
+      "final_pages": 60,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 60,
+          "seconds": 1.608,
+          "in_range": true,
+          "params": {
+            "chapters": 10,
+            "content_pages": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 20
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 10,
+        "content_pages": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "content_page_total": 20
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "course-workbook",
+      "ordered_N": 120,
+      "renders_needed": 2,
+      "final_pages": 121,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 126,
+          "seconds": 1.945,
+          "in_range": false,
+          "params": {
+            "chapters": 22,
+            "content_pages": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 44
+          },
+          "miss": "above N+2"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 121,
+          "seconds": 1.991,
+          "in_range": true,
+          "params": {
+            "chapters": 22,
+            "content_pages": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 40
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 22,
+        "content_pages": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "content_page_total": 40
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "how-to-guide",
+      "ordered_N": 24,
+      "renders_needed": 1,
+      "final_pages": 25,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 25,
+          "seconds": 1.396,
+          "in_range": true,
+          "params": {
+            "chapters": 3,
+            "content_pages": [
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 6
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 3,
+        "content_pages": [
+          2,
+          2,
+          2
+        ],
+        "content_page_total": 6
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "how-to-guide",
+      "ordered_N": 60,
+      "renders_needed": 2,
+      "final_pages": 62,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 64,
+          "seconds": 1.646,
+          "in_range": false,
+          "params": {
+            "chapters": 9,
+            "content_pages": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 18
+          },
+          "miss": "above N+2"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 62,
+          "seconds": 1.677,
+          "in_range": true,
+          "params": {
+            "chapters": 9,
+            "content_pages": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 16
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 9,
+        "content_pages": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "content_page_total": 16
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "how-to-guide",
+      "ordered_N": 120,
+      "renders_needed": 2,
+      "final_pages": 122,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 130,
+          "seconds": 1.945,
+          "in_range": false,
+          "params": {
+            "chapters": 19,
+            "content_pages": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 38
+          },
+          "miss": "above N+2"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 122,
+          "seconds": 1.9,
+          "in_range": true,
+          "params": {
+            "chapters": 19,
+            "content_pages": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "content_page_total": 30
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 19,
+        "content_pages": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "content_page_total": 30
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "reference-case-book",
+      "ordered_N": 24,
+      "renders_needed": 2,
+      "final_pages": 24,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 19,
+          "seconds": 1.403,
+          "in_range": false,
+          "params": {
+            "chapters": 2,
+            "cases_total": 8,
+            "cases_per_chapter": [
+              4,
+              4
+            ]
+          },
+          "miss": "below N"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 24,
+          "seconds": 1.445,
+          "in_range": true,
+          "params": {
+            "chapters": 2,
+            "cases_total": 13,
+            "cases_per_chapter": [
+              7,
+              6
+            ]
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 2,
+        "cases_total": 13,
+        "cases_per_chapter": [
+          7,
+          6
+        ]
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "reference-case-book",
+      "ordered_N": 60,
+      "renders_needed": 2,
+      "final_pages": 60,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 58,
+          "seconds": 1.747,
+          "in_range": false,
+          "params": {
+            "chapters": 8,
+            "cases_total": 32,
+            "cases_per_chapter": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": "below N"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 60,
+          "seconds": 1.742,
+          "in_range": true,
+          "params": {
+            "chapters": 8,
+            "cases_total": 34,
+            "cases_per_chapter": [
+              5,
+              5,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 8,
+        "cases_total": 34,
+        "cases_per_chapter": [
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "reference-case-book",
+      "ordered_N": 120,
+      "renders_needed": 2,
+      "final_pages": 122,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 123,
+          "seconds": 2.236,
+          "in_range": false,
+          "params": {
+            "chapters": 18,
+            "cases_total": 72,
+            "cases_per_chapter": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": "above N+2"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 122,
+          "seconds": 2.237,
+          "in_range": true,
+          "params": {
+            "chapters": 18,
+            "cases_total": 71,
+            "cases_per_chapter": [
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "chapters": 18,
+        "cases_total": 71,
+        "cases_per_chapter": [
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "picture-book",
+      "ordered_N": 24,
+      "renders_needed": 2,
+      "final_pages": 24,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 21,
+          "seconds": 1.339,
+          "in_range": false,
+          "params": {
+            "parts": 3,
+            "story_pages_total": 12,
+            "story_pages_per_part": [
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": "below N"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 24,
+          "seconds": 1.304,
+          "in_range": true,
+          "params": {
+            "parts": 3,
+            "story_pages_total": 15,
+            "story_pages_per_part": [
+              5,
+              5,
+              5
+            ]
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "parts": 3,
+        "story_pages_total": 15,
+        "story_pages_per_part": [
+          5,
+          5,
+          5
+        ]
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "picture-book",
+      "ordered_N": 60,
+      "renders_needed": 2,
+      "final_pages": 60,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 59,
+          "seconds": 1.402,
+          "in_range": false,
+          "params": {
+            "parts": 12,
+            "story_pages_total": 48,
+            "story_pages_per_part": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": "below N"
+        },
+        {
+          "render": 2,
+          "pdf_pages": 60,
+          "seconds": 1.398,
+          "in_range": true,
+          "params": {
+            "parts": 12,
+            "story_pages_total": 49,
+            "story_pages_per_part": [
+              5,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "parts": 12,
+        "story_pages_total": 49,
+        "story_pages_per_part": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    },
+    {
+      "type": "picture-book",
+      "ordered_N": 120,
+      "renders_needed": 1,
+      "final_pages": 121,
+      "reached": true,
+      "renders": [
+        {
+          "render": 1,
+          "pdf_pages": 121,
+          "seconds": 1.534,
+          "in_range": true,
+          "params": {
+            "parts": 27,
+            "story_pages_total": 108,
+            "story_pages_per_part": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "miss": null
+        }
+      ],
+      "final_params": {
+        "parts": 27,
+        "story_pages_total": 108,
+        "story_pages_per_part": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "overflow": [],
+      "overflow_probe_ok": true
+    }
+  ]
+}

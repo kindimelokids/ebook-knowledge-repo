@@ -1,0 +1,1158 @@
+{
+  "machine": "macOS x86_64 (this machine)",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "samples": [
+    {
+      "name": "course-workbook",
+      "pdf_pages": 26,
+      "render_seconds": 1.42,
+      "body_pages": [
+        6,
+        7,
+        11,
+        12,
+        16,
+        17,
+        21,
+        22
+      ],
+      "body_words": [
+        177,
+        178,
+        170,
+        194,
+        187,
+        181,
+        167,
+        166
+      ],
+      "body_stats": {
+        "mean": 177.5,
+        "median": 177.5,
+        "min": 166,
+        "max": 194
+      },
+      "extras_pages": {
+        "tips": [
+          7,
+          12,
+          17,
+          22
+        ],
+        "worksheet": [
+          8,
+          13,
+          18,
+          23
+        ],
+        "mcqs": [
+          8,
+          13,
+          18,
+          23
+        ],
+        "qna": [
+          9,
+          14,
+          19,
+          24
+        ],
+        "checklist": [
+          9,
+          14,
+          19,
+          24
+        ]
+      },
+      "extras_page_counts": {
+        "tips": 4,
+        "worksheet": 4,
+        "mcqs": 4,
+        "qna": 4,
+        "checklist": 4
+      },
+      "all_pages": [
+        {
+          "page": 1,
+          "kind": "cover",
+          "extras": [],
+          "words": 13
+        },
+        {
+          "page": 2,
+          "kind": "title",
+          "extras": [],
+          "words": 13
+        },
+        {
+          "page": 3,
+          "kind": "copyright",
+          "extras": [],
+          "words": 9
+        },
+        {
+          "page": 4,
+          "kind": "contents",
+          "extras": [],
+          "words": 122
+        },
+        {
+          "page": 5,
+          "kind": "opener",
+          "extras": [],
+          "words": 50
+        },
+        {
+          "page": 6,
+          "kind": "body",
+          "extras": [],
+          "words": 177
+        },
+        {
+          "page": 7,
+          "kind": "body",
+          "extras": [
+            "tips"
+          ],
+          "words": 178
+        },
+        {
+          "page": 8,
+          "kind": "extras",
+          "extras": [
+            "worksheet",
+            "mcqs"
+          ],
+          "words": 196
+        },
+        {
+          "page": 9,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 108
+        },
+        {
+          "page": 10,
+          "kind": "opener",
+          "extras": [],
+          "words": 49
+        },
+        {
+          "page": 11,
+          "kind": "body",
+          "extras": [],
+          "words": 170
+        },
+        {
+          "page": 12,
+          "kind": "body",
+          "extras": [
+            "tips"
+          ],
+          "words": 194
+        },
+        {
+          "page": 13,
+          "kind": "extras",
+          "extras": [
+            "worksheet",
+            "mcqs"
+          ],
+          "words": 185
+        },
+        {
+          "page": 14,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 107
+        },
+        {
+          "page": 15,
+          "kind": "opener",
+          "extras": [],
+          "words": 50
+        },
+        {
+          "page": 16,
+          "kind": "body",
+          "extras": [],
+          "words": 187
+        },
+        {
+          "page": 17,
+          "kind": "body",
+          "extras": [
+            "tips"
+          ],
+          "words": 181
+        },
+        {
+          "page": 18,
+          "kind": "extras",
+          "extras": [
+            "worksheet",
+            "mcqs"
+          ],
+          "words": 205
+        },
+        {
+          "page": 19,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 108
+        },
+        {
+          "page": 20,
+          "kind": "opener",
+          "extras": [],
+          "words": 50
+        },
+        {
+          "page": 21,
+          "kind": "body",
+          "extras": [],
+          "words": 167
+        },
+        {
+          "page": 22,
+          "kind": "body",
+          "extras": [
+            "tips"
+          ],
+          "words": 166
+        },
+        {
+          "page": 23,
+          "kind": "extras",
+          "extras": [
+            "worksheet",
+            "mcqs"
+          ],
+          "words": 199
+        },
+        {
+          "page": 24,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 110
+        },
+        {
+          "page": 25,
+          "kind": "answer_key",
+          "extras": [],
+          "words": 338
+        },
+        {
+          "page": 26,
+          "kind": "back",
+          "extras": [],
+          "words": 92
+        }
+      ]
+    },
+    {
+      "name": "how-to-guide",
+      "pdf_pages": 25,
+      "render_seconds": 1.315,
+      "body_pages": [
+        5,
+        6,
+        11,
+        12,
+        17,
+        18
+      ],
+      "body_words": [
+        133,
+        134,
+        155,
+        168,
+        149,
+        146
+      ],
+      "body_stats": {
+        "mean": 147.5,
+        "median": 147.5,
+        "min": 133,
+        "max": 168
+      },
+      "extras_pages": {
+        "tips": [
+          7,
+          13,
+          19
+        ],
+        "worksheet": [
+          8,
+          14,
+          20
+        ],
+        "mcqs": [
+          9,
+          15,
+          21
+        ],
+        "qna": [
+          10,
+          16,
+          22
+        ],
+        "checklist": [
+          10,
+          16,
+          22
+        ]
+      },
+      "extras_page_counts": {
+        "tips": 3,
+        "worksheet": 3,
+        "mcqs": 3,
+        "qna": 3,
+        "checklist": 3
+      },
+      "all_pages": [
+        {
+          "page": 1,
+          "kind": "cover",
+          "extras": [],
+          "words": 16
+        },
+        {
+          "page": 2,
+          "kind": "title",
+          "extras": [],
+          "words": 16
+        },
+        {
+          "page": 3,
+          "kind": "copyright",
+          "extras": [],
+          "words": 42
+        },
+        {
+          "page": 4,
+          "kind": "contents",
+          "extras": [],
+          "words": 25
+        },
+        {
+          "page": 5,
+          "kind": "body",
+          "extras": [],
+          "words": 133
+        },
+        {
+          "page": 6,
+          "kind": "body",
+          "extras": [],
+          "words": 134
+        },
+        {
+          "page": 7,
+          "kind": "extras",
+          "extras": [
+            "tips"
+          ],
+          "words": 104
+        },
+        {
+          "page": 8,
+          "kind": "extras",
+          "extras": [
+            "worksheet"
+          ],
+          "words": 56
+        },
+        {
+          "page": 9,
+          "kind": "extras",
+          "extras": [
+            "mcqs"
+          ],
+          "words": 198
+        },
+        {
+          "page": 10,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 91
+        },
+        {
+          "page": 11,
+          "kind": "body",
+          "extras": [],
+          "words": 155
+        },
+        {
+          "page": 12,
+          "kind": "body",
+          "extras": [],
+          "words": 168
+        },
+        {
+          "page": 13,
+          "kind": "extras",
+          "extras": [
+            "tips"
+          ],
+          "words": 99
+        },
+        {
+          "page": 14,
+          "kind": "extras",
+          "extras": [
+            "worksheet"
+          ],
+          "words": 40
+        },
+        {
+          "page": 15,
+          "kind": "extras",
+          "extras": [
+            "mcqs"
+          ],
+          "words": 177
+        },
+        {
+          "page": 16,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 91
+        },
+        {
+          "page": 17,
+          "kind": "body",
+          "extras": [],
+          "words": 149
+        },
+        {
+          "page": 18,
+          "kind": "body",
+          "extras": [],
+          "words": 146
+        },
+        {
+          "page": 19,
+          "kind": "extras",
+          "extras": [
+            "tips"
+          ],
+          "words": 98
+        },
+        {
+          "page": 20,
+          "kind": "extras",
+          "extras": [
+            "worksheet"
+          ],
+          "words": 51
+        },
+        {
+          "page": 21,
+          "kind": "extras",
+          "extras": [
+            "mcqs"
+          ],
+          "words": 180
+        },
+        {
+          "page": 22,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 92
+        },
+        {
+          "page": 23,
+          "kind": "answer_key",
+          "extras": [],
+          "words": 271
+        },
+        {
+          "page": 24,
+          "kind": "answer_key",
+          "extras": [],
+          "words": 135
+        },
+        {
+          "page": 25,
+          "kind": "back",
+          "extras": [],
+          "words": 115
+        }
+      ]
+    },
+    {
+      "name": "reference-case-book",
+      "pdf_pages": 24,
+      "render_seconds": 1.406,
+      "body_pages": [
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20
+      ],
+      "body_words": [
+        172,
+        175,
+        155,
+        166,
+        169,
+        156,
+        160,
+        152,
+        166,
+        173,
+        163
+      ],
+      "body_stats": {
+        "mean": 164.3,
+        "median": 166,
+        "min": 152,
+        "max": 175
+      },
+      "extras_pages": {
+        "tips": [
+          10,
+          16,
+          21
+        ],
+        "worksheet": [
+          10,
+          16,
+          21
+        ],
+        "mcqs": [
+          11,
+          17,
+          22
+        ],
+        "qna": [
+          11,
+          17,
+          22
+        ],
+        "checklist": [
+          11,
+          17,
+          22
+        ]
+      },
+      "extras_page_counts": {
+        "tips": 3,
+        "worksheet": 3,
+        "mcqs": 3,
+        "qna": 3,
+        "checklist": 3
+      },
+      "all_pages": [
+        {
+          "page": 1,
+          "kind": "cover",
+          "extras": [],
+          "words": 21
+        },
+        {
+          "page": 2,
+          "kind": "title",
+          "extras": [],
+          "words": 15
+        },
+        {
+          "page": 3,
+          "kind": "copyright",
+          "extras": [],
+          "words": 19
+        },
+        {
+          "page": 4,
+          "kind": "disclaimer",
+          "extras": [],
+          "words": 171
+        },
+        {
+          "page": 5,
+          "kind": "contents",
+          "extras": [],
+          "words": 62
+        },
+        {
+          "page": 6,
+          "kind": "body",
+          "extras": [],
+          "words": 172
+        },
+        {
+          "page": 7,
+          "kind": "body",
+          "extras": [],
+          "words": 175
+        },
+        {
+          "page": 8,
+          "kind": "body",
+          "extras": [],
+          "words": 155
+        },
+        {
+          "page": 9,
+          "kind": "body",
+          "extras": [],
+          "words": 166
+        },
+        {
+          "page": 10,
+          "kind": "extras",
+          "extras": [
+            "tips",
+            "worksheet"
+          ],
+          "words": 113
+        },
+        {
+          "page": 11,
+          "kind": "extras",
+          "extras": [
+            "mcqs",
+            "qna",
+            "checklist"
+          ],
+          "words": 211
+        },
+        {
+          "page": 12,
+          "kind": "body",
+          "extras": [],
+          "words": 169
+        },
+        {
+          "page": 13,
+          "kind": "body",
+          "extras": [],
+          "words": 156
+        },
+        {
+          "page": 14,
+          "kind": "body",
+          "extras": [],
+          "words": 160
+        },
+        {
+          "page": 15,
+          "kind": "body",
+          "extras": [],
+          "words": 152
+        },
+        {
+          "page": 16,
+          "kind": "extras",
+          "extras": [
+            "tips",
+            "worksheet"
+          ],
+          "words": 110
+        },
+        {
+          "page": 17,
+          "kind": "extras",
+          "extras": [
+            "mcqs",
+            "qna",
+            "checklist"
+          ],
+          "words": 192
+        },
+        {
+          "page": 18,
+          "kind": "body",
+          "extras": [],
+          "words": 166
+        },
+        {
+          "page": 19,
+          "kind": "body",
+          "extras": [],
+          "words": 173
+        },
+        {
+          "page": 20,
+          "kind": "body",
+          "extras": [],
+          "words": 163
+        },
+        {
+          "page": 21,
+          "kind": "extras",
+          "extras": [
+            "tips",
+            "worksheet"
+          ],
+          "words": 111
+        },
+        {
+          "page": 22,
+          "kind": "extras",
+          "extras": [
+            "mcqs",
+            "qna",
+            "checklist"
+          ],
+          "words": 210
+        },
+        {
+          "page": 23,
+          "kind": "answer_key",
+          "extras": [],
+          "words": 203
+        },
+        {
+          "page": 24,
+          "kind": "back",
+          "extras": [],
+          "words": 129
+        }
+      ]
+    },
+    {
+      "name": "picture-book",
+      "pdf_pages": 25,
+      "render_seconds": 1.44,
+      "body_pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "body_words": [
+        25,
+        19,
+        19,
+        18,
+        24,
+        17,
+        20,
+        21,
+        24,
+        17,
+        12,
+        17,
+        21,
+        18,
+        16,
+        17
+      ],
+      "body_stats": {
+        "mean": 19.1,
+        "median": 18.5,
+        "min": 12,
+        "max": 25
+      },
+      "extras_pages": {
+        "tips": [
+          21
+        ],
+        "worksheet": [
+          21
+        ],
+        "mcqs": [
+          22
+        ],
+        "qna": [
+          23
+        ]
+      },
+      "extras_page_counts": {
+        "tips": 1,
+        "worksheet": 1,
+        "mcqs": 1,
+        "qna": 1
+      },
+      "all_pages": [
+        {
+          "page": 1,
+          "kind": "cover",
+          "extras": [],
+          "words": 9
+        },
+        {
+          "page": 2,
+          "kind": "title",
+          "extras": [],
+          "words": 14
+        },
+        {
+          "page": 3,
+          "kind": "copyright",
+          "extras": [],
+          "words": 29
+        },
+        {
+          "page": 4,
+          "kind": "contents",
+          "extras": [],
+          "words": 30
+        },
+        {
+          "page": 5,
+          "kind": "body",
+          "extras": [],
+          "words": 25
+        },
+        {
+          "page": 6,
+          "kind": "body",
+          "extras": [],
+          "words": 19
+        },
+        {
+          "page": 7,
+          "kind": "body",
+          "extras": [],
+          "words": 19
+        },
+        {
+          "page": 8,
+          "kind": "body",
+          "extras": [],
+          "words": 18
+        },
+        {
+          "page": 9,
+          "kind": "body",
+          "extras": [],
+          "words": 24
+        },
+        {
+          "page": 10,
+          "kind": "body",
+          "extras": [],
+          "words": 17
+        },
+        {
+          "page": 11,
+          "kind": "body",
+          "extras": [],
+          "words": 20
+        },
+        {
+          "page": 12,
+          "kind": "body",
+          "extras": [],
+          "words": 21
+        },
+        {
+          "page": 13,
+          "kind": "body",
+          "extras": [],
+          "words": 24
+        },
+        {
+          "page": 14,
+          "kind": "body",
+          "extras": [],
+          "words": 17
+        },
+        {
+          "page": 15,
+          "kind": "body",
+          "extras": [],
+          "words": 12
+        },
+        {
+          "page": 16,
+          "kind": "body",
+          "extras": [],
+          "words": 17
+        },
+        {
+          "page": 17,
+          "kind": "body",
+          "extras": [],
+          "words": 21
+        },
+        {
+          "page": 18,
+          "kind": "body",
+          "extras": [],
+          "words": 18
+        },
+        {
+          "page": 19,
+          "kind": "body",
+          "extras": [],
+          "words": 16
+        },
+        {
+          "page": 20,
+          "kind": "body",
+          "extras": [],
+          "words": 17
+        },
+        {
+          "page": 21,
+          "kind": "extras",
+          "extras": [
+            "tips",
+            "worksheet"
+          ],
+          "words": 95
+        },
+        {
+          "page": 22,
+          "kind": "extras",
+          "extras": [
+            "mcqs"
+          ],
+          "words": 113
+        },
+        {
+          "page": 23,
+          "kind": "extras",
+          "extras": [
+            "qna"
+          ],
+          "words": 50
+        },
+        {
+          "page": 24,
+          "kind": "answer_key",
+          "extras": [],
+          "words": 105
+        },
+        {
+          "page": 25,
+          "kind": "back",
+          "extras": [],
+          "words": 84
+        }
+      ]
+    },
+    {
+      "name": "hindi-course-workbook",
+      "pdf_pages": 9,
+      "render_seconds": 1.317,
+      "body_pages": [
+        6,
+        7
+      ],
+      "body_words": [
+        190,
+        189
+      ],
+      "body_stats": {
+        "mean": 189.5,
+        "median": 189.5,
+        "min": 189,
+        "max": 190
+      },
+      "extras_pages": {
+        "tips": [
+          7
+        ],
+        "worksheet": [
+          8
+        ],
+        "mcqs": [
+          8
+        ],
+        "qna": [
+          9
+        ],
+        "checklist": [
+          9
+        ]
+      },
+      "extras_page_counts": {
+        "tips": 1,
+        "worksheet": 1,
+        "mcqs": 1,
+        "qna": 1,
+        "checklist": 1
+      },
+      "all_pages": [
+        {
+          "page": 1,
+          "kind": "cover",
+          "extras": [],
+          "words": 14
+        },
+        {
+          "page": 2,
+          "kind": "title",
+          "extras": [],
+          "words": 14
+        },
+        {
+          "page": 3,
+          "kind": "copyright",
+          "extras": [],
+          "words": 9
+        },
+        {
+          "page": 4,
+          "kind": "contents",
+          "extras": [],
+          "words": 123
+        },
+        {
+          "page": 5,
+          "kind": "opener",
+          "extras": [],
+          "words": 56
+        },
+        {
+          "page": 6,
+          "kind": "body",
+          "extras": [],
+          "words": 190
+        },
+        {
+          "page": 7,
+          "kind": "body",
+          "extras": [
+            "tips"
+          ],
+          "words": 189
+        },
+        {
+          "page": 8,
+          "kind": "extras",
+          "extras": [
+            "worksheet",
+            "mcqs"
+          ],
+          "words": 196
+        },
+        {
+          "page": 9,
+          "kind": "extras",
+          "extras": [
+            "qna",
+            "checklist"
+          ],
+          "words": 110
+        }
+      ]
+    },
+    {
+      "name": "urdu-picture-book",
+      "pdf_pages": 9,
+      "render_seconds": 1.418,
+      "body_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "body_words": [
+        23,
+        19,
+        18,
+        18
+      ],
+      "body_stats": {
+        "mean": 19.5,
+        "median": 18.5,
+        "min": 18,
+        "max": 23
+      },
+      "extras_pages": {},
+      "extras_page_counts": {},
+      "all_pages": [
+        {
+          "page": 1,
+          "kind": "cover",
+          "extras": [],
+          "words": 7
+        },
+        {
+          "page": 2,
+          "kind": "title",
+          "extras": [],
+          "words": 13
+        },
+        {
+          "page": 3,
+          "kind": "copyright",
+          "extras": [],
+          "words": 30
+        },
+        {
+          "page": 4,
+          "kind": "contents",
+          "extras": [],
+          "words": 32
+        },
+        {
+          "page": 5,
+          "kind": "body",
+          "extras": [],
+          "words": 23
+        },
+        {
+          "page": 6,
+          "kind": "body",
+          "extras": [],
+          "words": 19
+        },
+        {
+          "page": 7,
+          "kind": "body",
+          "extras": [],
+          "words": 18
+        },
+        {
+          "page": 8,
+          "kind": "body",
+          "extras": [],
+          "words": 18
+        },
+        {
+          "page": 9,
+          "kind": "back",
+          "extras": [],
+          "words": 89
+        }
+      ]
+    }
+  ]
+}

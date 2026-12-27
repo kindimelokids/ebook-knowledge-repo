@@ -1,0 +1,128 @@
+{
+  "machine": "macOS x86_64 (this machine)",
+  "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "part_capacities": [
+    {
+      "part": "Complaints",
+      "max_words_no_overflow": 30,
+      "items_at_max_words": 4,
+      "first_overflow_words": 40,
+      "max_items_at_8_words": 4
+    },
+    {
+      "part": "Diagnosis",
+      "max_words_no_overflow": 20,
+      "items_at_max_words": 1,
+      "first_overflow_words": 30
+    },
+    {
+      "part": "Investigations",
+      "max_words_no_overflow": 20,
+      "items_at_max_words": 2,
+      "first_overflow_words": 30,
+      "max_items_at_8_words": 3
+    },
+    {
+      "part": "Treatment",
+      "max_words_no_overflow": 50,
+      "items_at_max_words": 5,
+      "first_overflow_words": 60,
+      "max_items_at_8_words": 5
+    },
+    {
+      "part": "Advice",
+      "max_words_no_overflow": 30,
+      "items_at_max_words": 4,
+      "first_overflow_words": 40,
+      "max_items_at_8_words": 4
+    },
+    {
+      "part": "Follow-up",
+      "max_words_no_overflow": 20,
+      "items_at_max_words": 1,
+      "first_overflow_words": 30
+    },
+    {
+      "part": "Complications",
+      "max_words_no_overflow": 20,
+      "items_at_max_words": 2,
+      "first_overflow_words": 30,
+      "max_items_at_8_words": 3
+    }
+  ],
+  "long_case": [
+    {
+      "scale_of_baseline": 1.0,
+      "words_on_case_page": 183,
+      "case_pages_in_pdf": 1,
+      "pdf_pages_for_n_cases": 4,
+      "overflow_in_dom": false,
+      "clipped_by": null
+    },
+    {
+      "scale_of_baseline": 1.5,
+      "words_on_case_page": 261,
+      "case_pages_in_pdf": 1,
+      "pdf_pages_for_n_cases": 4,
+      "overflow_in_dom": true,
+      "clipped_by": "part { overflow: hidden } and .page { overflow: hidden }"
+    },
+    {
+      "scale_of_baseline": 2.0,
+      "words_on_case_page": 278,
+      "case_pages_in_pdf": 1,
+      "pdf_pages_for_n_cases": 4,
+      "overflow_in_dom": true,
+      "clipped_by": "part { overflow: hidden } and .page { overflow: hidden }"
+    },
+    {
+      "scale_of_baseline": 3.0,
+      "words_on_case_page": 329,
+      "case_pages_in_pdf": 1,
+      "pdf_pages_for_n_cases": 4,
+      "overflow_in_dom": true,
+      "clipped_by": "part { overflow: hidden } and .page { overflow: hidden }"
+    }
+  ],
+  "part_capacities_non_medical": [
+    {
+      "part": "Situation",
+      "max_words_no_overflow": 30
+    },
+    {
+      "part": "What it is",
+      "max_words_no_overflow": 20
+    },
+    {
+      "part": "How to check",
+      "max_words_no_overflow": 20
+    },
+    {
+      "part": "What to do",
+      "max_words_no_overflow": 50
+    },
+    {
+      "part": "Advice",
+      "max_words_no_overflow": 30
+    },
+    {
+      "part": "When to review",
+      "max_words_no_overflow": 20
+    },
+    {
+      "part": "What can go wrong",
+      "max_words_no_overflow": 20
+    }
+  ],
+  "long_case_pdf": {
+    "cases": 4,
+    "pdf_pages": 4,
+    "render_seconds": 1.382
+  },
+  "five_long_cases_2x": {
+    "cases": 5,
+    "pdf_pages": 5
+  },
+  "total_part_word_cap_sum": 190,
+  "writer_rule": "Keep every case part within its measured word cap (and its item cap); a case over the cap is regenerated or shortened (feature-05 AC28, A4), never shrunk or clipped. A generated case longer than one page does not flow to a second page in this theme: part { overflow: hidden } clips it and the PDF page count stays unchanged."
+}

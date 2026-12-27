@@ -1,0 +1,179 @@
+
+:root {
+  /* page and margins (theme tokens, unchanged) */
+  --zero: 0in; --page: 8.5in; --bleed: 0.125in; --spine-w: 0.0587in; --wrap-w: 17.32in; --wrap-h: 8.75in;
+  --m-edge: 0.5in; --m-top: 0.6in; --m-bottom: 0.6in; --m-inner: 0.8in; --m-outer: 0.6in; --m-cover: 0.7in;
+  --sp-1: 0.08in; --sp-2: 0.16in; --sp-3: 0.24in; --sp-4: 0.4in; --sp-5: 0.6in; --sp-6: 0.9in;
+  --frame-h: 4.6in; --frame-radius: 0.3in; --frame-border: 0.07in; --tab-radius: 0.2in;
+  --radius-s: 0.12in; --radius-m: 0.2in; --rule-w: 0.02in; --dot-w: 0.03in;
+  /* fonts: Latin first (digits, English words), then Noto Nastaliq Urdu for the Arabic-script letters.
+     System fonts, no web fonts; the production font is Phase 4's (licensing, embedding). */
+  --font-display: "Arial Rounded MT Bold", "SF Pro Rounded", "Avenir Next", "Noto Nastaliq Urdu", sans-serif;
+  --font-story: "Chalkboard SE", "Comic Sans MS", "Avenir Next", "Noto Nastaliq Urdu", sans-serif;
+  --font-body: "Avenir Next", "Helvetica Neue", "Noto Nastaliq Urdu", sans-serif;
+  /* type scale (theme tokens, unchanged) */
+  --fs-cover-title: 54pt; --fs-title: 42pt; --fs-h2: 30pt; --fs-story: 24pt; --fs-tab: 18pt; --fs-lead: 20pt;
+  --fs-body: 16pt; --fs-small: 12pt; --fs-folio: 14pt; --fs-back-title: 30pt; --fs-back: 15pt;
+  --lh-story: 1.42; --lh-body: 1.38; --lh-tight: 1.12;
+  --track: 0.04em; --cover-art-h: 5.35in; --byline-top: 3.05in; --measure-copy: 4.4in; --vig-size: 2.6in; --toc-num-w: 0.5in;
+  --barcode-w: 2in; --barcode-h: 1.2in; --barcode-inset: 0.25in;
+  --fw-bold: 700; --fw-regular: 400;
+  /* script tokens for Urdu (new; the theme has none): Nastaliq stacks its letters in tall diagonals, so a line needs
+     more height than Latin, and the text block ends higher so the page number has a zone of its own. */
+  --lh-nq-story: 2.85; --lh-nq-head: 2.1; --lh-nq-body: 2.1; --lh-nq-back: 2.3; --lh-nq-small: 2.8;
+  --m-bottom-text: 0.9in; --m-folio: 0.55in; --m-head: 0.6in; --story-lines: 2;
+  /* colours (theme tokens, unchanged) */
+  --c-paper: #FFFFFF;
+  --c-ink: #000000;
+  --c-cover-bg: #BFE6F2;
+  --c-cover-title: #C4501A;
+  --c-spine: #F08A3C;
+  --c-accent: #F08A3C;
+  --c-accent-soft: #FFE9B8;
+  --c-frame: #F08A3C;
+  --c-rule: #E4D6BC;
+  --c-card: #FFF4DC;
+  --c-art-sky: #BFE6F2;
+  --c-art-sky-eve: #F8C79B;
+  --c-art-sky-night: #2F3E7A;
+  --c-art-cloud: #FFFFFF;
+  --c-art-sun: #FFD45E;
+  --c-art-moon: #FFF1C2;
+  --c-art-star: #FFE9A8;
+  --c-art-hill: #9AD283;
+  --c-art-hill-dark: #6DB06A;
+  --c-art-trunk: #8A5A3C;
+  --c-art-leaf: #4E9E5B;
+  --c-art-leaf-light: #7CC070;
+  --c-art-fox: #F08A3C;
+  --c-art-fox-dark: #C9622A;
+  --c-art-cream: #FFF1D6;
+  --c-art-bunny: #C9BCE0;
+  --c-art-bunny-dark: #A898C9;
+  --c-art-pink: #F4A3B5;
+  --c-art-owl: #9A6B4B;
+  --c-art-owl-light: #D9B38C;
+  --c-art-beak: #F2A93B;
+  --c-art-turtle: #7CC59B;
+  --c-art-shell: #3F9468;
+  --c-art-shell-light: #8AD1A8;
+  --c-art-kite: #E5483B;
+  --c-art-kite-dark: #B5322A;
+  --c-art-kite-yellow: #FFD45E;
+  --c-art-kite-blue: #4C8FD6;
+  --c-art-water: #6FB7E3;
+  --c-art-water-light: #A8D8F0;
+  --c-art-eye: #3A2A22;
+  --c-art-string: #7A6556;
+  --c-art-flower-a: #F4A3B5;
+  --c-art-flower-b: #FFFFFF;
+  --c-art-white: #FFFFFF;
+  --c-art-paper-line: #E4D6BC;
+  --c-kite-blue-g: #2A6FB5;
+}
+
+@page { size: var(--page) var(--page); margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--c-paper); color: var(--c-ink); font-family: var(--font-body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: var(--page); height: var(--page); overflow: hidden; background: var(--c-paper); }
+.page + .page { break-before: page; }
+/* mirrored: the binding is on the right, so an odd page (page 1 included; pages 1 and 2 are one leaf) is a left-hand page and has its inner margin on the right */
+.odd { padding: var(--m-top) var(--m-inner) var(--m-bottom-text) var(--m-outer); }
+.even { padding: var(--m-top) var(--m-outer) var(--m-bottom-text) var(--m-inner); }
+.runhead { position: absolute; top: var(--m-head); font: var(--fw-regular) var(--fs-small)/var(--lh-nq-body) var(--font-body); color: var(--c-ink); }
+.odd .runhead { left: var(--m-outer); text-align: left; }
+.even .runhead { right: var(--m-outer); text-align: right; }
+.folio { position: absolute; bottom: var(--m-folio); font: var(--fw-bold) var(--fs-folio)/1 var(--font-display); color: var(--c-ink); direction: ltr; }
+.odd .folio { left: var(--m-outer); }
+.even .folio { right: var(--m-outer); }
+svg { display: block; width: 100%; height: 100%; }
+.fill-sky { fill: var(--c-art-sky); } .stroke-sky { stroke: var(--c-art-sky); }
+.fill-sky-eve { fill: var(--c-art-sky-eve); } .stroke-sky-eve { stroke: var(--c-art-sky-eve); }
+.fill-sky-night { fill: var(--c-art-sky-night); } .stroke-sky-night { stroke: var(--c-art-sky-night); }
+.fill-cloud { fill: var(--c-art-cloud); } .stroke-cloud { stroke: var(--c-art-cloud); }
+.fill-sun { fill: var(--c-art-sun); } .stroke-sun { stroke: var(--c-art-sun); }
+.fill-moon { fill: var(--c-art-moon); } .stroke-moon { stroke: var(--c-art-moon); }
+.fill-star { fill: var(--c-art-star); } .stroke-star { stroke: var(--c-art-star); }
+.fill-hill { fill: var(--c-art-hill); } .stroke-hill { stroke: var(--c-art-hill); }
+.fill-hill-dark { fill: var(--c-art-hill-dark); } .stroke-hill-dark { stroke: var(--c-art-hill-dark); }
+.fill-trunk { fill: var(--c-art-trunk); } .stroke-trunk { stroke: var(--c-art-trunk); }
+.fill-leaf { fill: var(--c-art-leaf); } .stroke-leaf { stroke: var(--c-art-leaf); }
+.fill-leaf-light { fill: var(--c-art-leaf-light); } .stroke-leaf-light { stroke: var(--c-art-leaf-light); }
+.fill-fox { fill: var(--c-art-fox); } .stroke-fox { stroke: var(--c-art-fox); }
+.fill-fox-dark { fill: var(--c-art-fox-dark); } .stroke-fox-dark { stroke: var(--c-art-fox-dark); }
+.fill-cream { fill: var(--c-art-cream); } .stroke-cream { stroke: var(--c-art-cream); }
+.fill-bunny { fill: var(--c-art-bunny); } .stroke-bunny { stroke: var(--c-art-bunny); }
+.fill-bunny-dark { fill: var(--c-art-bunny-dark); } .stroke-bunny-dark { stroke: var(--c-art-bunny-dark); }
+.fill-pink { fill: var(--c-art-pink); } .stroke-pink { stroke: var(--c-art-pink); }
+.fill-owl { fill: var(--c-art-owl); } .stroke-owl { stroke: var(--c-art-owl); }
+.fill-owl-light { fill: var(--c-art-owl-light); } .stroke-owl-light { stroke: var(--c-art-owl-light); }
+.fill-beak { fill: var(--c-art-beak); } .stroke-beak { stroke: var(--c-art-beak); }
+.fill-turtle { fill: var(--c-art-turtle); } .stroke-turtle { stroke: var(--c-art-turtle); }
+.fill-shell { fill: var(--c-art-shell); } .stroke-shell { stroke: var(--c-art-shell); }
+.fill-shell-light { fill: var(--c-art-shell-light); } .stroke-shell-light { stroke: var(--c-art-shell-light); }
+.fill-kite { fill: var(--c-art-kite); } .stroke-kite { stroke: var(--c-art-kite); }
+.fill-kite-dark { fill: var(--c-art-kite-dark); } .stroke-kite-dark { stroke: var(--c-art-kite-dark); }
+.fill-kite-yellow { fill: var(--c-art-kite-yellow); } .stroke-kite-yellow { stroke: var(--c-art-kite-yellow); }
+.fill-kite-blue { fill: var(--c-art-kite-blue); } .stroke-kite-blue { stroke: var(--c-art-kite-blue); }
+.fill-water { fill: var(--c-art-water); } .stroke-water { stroke: var(--c-art-water); }
+.fill-water-light { fill: var(--c-art-water-light); } .stroke-water-light { stroke: var(--c-art-water-light); }
+.fill-eye { fill: var(--c-art-eye); } .stroke-eye { stroke: var(--c-art-eye); }
+.fill-string { fill: var(--c-art-string); } .stroke-string { stroke: var(--c-art-string); }
+.fill-flower-a { fill: var(--c-art-flower-a); } .stroke-flower-a { stroke: var(--c-art-flower-a); }
+.fill-flower-b { fill: var(--c-art-flower-b); } .stroke-flower-b { stroke: var(--c-art-flower-b); }
+.fill-white { fill: var(--c-art-white); } .stroke-white { stroke: var(--c-art-white); }
+.fill-paper-line { fill: var(--c-art-paper-line); } .stroke-paper-line { stroke: var(--c-art-paper-line); }
+.frame svg, .cover .art svg, .vig svg { transform: scaleX(-1); }
+
+/* story page */
+.frame { position: relative; margin-top: var(--sp-4); height: var(--frame-h); border: var(--frame-border) solid var(--c-frame); border-radius: var(--frame-radius); overflow: hidden; background: var(--c-art-sky); }
+.tab { position: absolute; top: var(--zero); right: var(--sp-3); padding: var(--zero) var(--sp-3); background: var(--c-accent-soft); color: var(--c-ink); font: var(--fw-bold) var(--fs-tab)/var(--lh-nq-head) var(--font-display); border-radius: var(--zero) var(--zero) var(--tab-radius) var(--tab-radius); }
+.odd .tab { right: auto; left: var(--sp-3); }
+.story { margin-top: var(--sp-1); text-wrap: balance; height: calc(var(--story-lines) * var(--fs-story) * var(--lh-nq-story)); font: var(--fw-regular) var(--fs-story)/var(--lh-nq-story) var(--font-story); color: var(--c-ink); }
+
+/* covers */
+.cover { background: var(--c-cover-bg); }
+.cover .bgx { position: absolute; background: var(--c-cover-bg); left: calc(var(--zero) - var(--bl)); right: calc(var(--zero) - var(--br)); top: calc(var(--zero) - var(--bt)); bottom: calc(var(--zero) - var(--bb)); }
+.cover .art { position: absolute; left: calc(var(--zero) - var(--bl)); right: calc(var(--zero) - var(--br)); bottom: calc(var(--zero) - var(--bb)); height: var(--cover-art-h); }
+.cover h1 { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); text-align: center; font: var(--fw-bold) var(--fs-cover-title)/var(--lh-nq-head) var(--font-display); color: var(--c-cover-title); }
+.cover .byline { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--byline-top); text-align: center; font: var(--fw-bold) var(--fs-lead)/1 var(--font-display); color: var(--c-ink); }
+.cover .byline span { display: inline-block; background: var(--c-paper); padding: var(--sp-1) var(--sp-3); border-radius: var(--radius-m); line-height: var(--lh-nq-head); }
+.page .cover { --bl: var(--zero); --br: var(--zero); --bt: var(--zero); --bb: var(--zero); }
+
+/* title, copyright, contents, blank */
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.title-page h1 { font: var(--fw-bold) var(--fs-title)/var(--lh-nq-head) var(--font-display); color: var(--c-cover-title); }
+.title-page .sub { margin-top: var(--sp-3); font: var(--fw-regular) var(--fs-lead)/var(--lh-nq-body) var(--font-story); color: var(--c-ink); }
+.title-page .by { margin-top: var(--sp-5); font: var(--fw-bold) var(--fs-lead)/var(--lh-nq-head) var(--font-display); color: var(--c-ink); }
+.title-page .vig { width: var(--vig-size); height: var(--vig-size); margin-bottom: var(--sp-4); }
+.copyright { display: flex; flex-direction: column; justify-content: flex-end; font: var(--fw-regular) var(--fs-small)/var(--lh-nq-small) var(--font-body); color: var(--c-ink); }
+.copyright p { margin-top: var(--sp-2); max-width: var(--measure-copy); }
+.copyright .holder { font-weight: var(--fw-bold); }
+h2 { font: var(--fw-bold) var(--fs-h2)/var(--lh-nq-head) var(--font-display); color: var(--c-cover-title); }
+.toc h2 { margin-top: var(--sp-4); margin-bottom: var(--sp-3); }
+.toc ol { list-style: none; }
+.toc li { display: flex; align-items: baseline; padding: var(--sp-1) var(--zero); font: var(--fw-regular) var(--fs-lead)/var(--lh-nq-body) var(--font-story); color: var(--c-ink); }
+.toc li .dots { flex: 1; border-bottom: var(--dot-w) dotted var(--c-ink); margin: var(--zero) var(--sp-2); transform: translateY(calc(-1 * var(--sp-2))); }
+.toc li .n { display: inline-block; width: var(--toc-num-w); font-family: var(--font-display); color: var(--c-ink); }
+.toc li .pg { font-family: var(--font-display); direction: ltr; }
+.toc .sep { height: var(--sp-3); }
+
+/* back cover. The author stays at the lower left: the barcode area is the printer's and keeps the lower right. */
+.back .card { position: absolute; left: var(--m-cover); right: var(--m-cover); top: var(--m-cover); background: var(--c-card); border-radius: var(--frame-radius); padding: var(--sp-4) var(--sp-5); }
+.back h2 { font-size: var(--fs-back-title); text-align: center; margin-bottom: var(--sp-2); }
+.back p { font: var(--fw-regular) var(--fs-back)/var(--lh-nq-back) var(--font-story); color: var(--c-ink); margin-bottom: var(--sp-2); }
+.back .author { position: absolute; left: var(--m-cover); bottom: var(--m-cover); font: var(--fw-bold) var(--fs-lead)/var(--lh-nq-head) var(--font-display); color: var(--c-ink); background: var(--c-paper); padding: var(--zero) var(--sp-3); border-radius: var(--radius-m); }
+
+/* wrap cover, left to right: front, spine, back (binding on the right) */
+.wrap { position: relative; width: var(--wrap-w); height: var(--wrap-h); overflow: hidden; background: var(--c-cover-bg); }
+.wrap .panel { position: absolute; top: var(--bleed); width: var(--page); height: var(--page); }
+.wrap .panel.frontp { left: var(--bleed); --bl: var(--bleed); --br: var(--zero); --bt: var(--bleed); --bb: var(--bleed); }
+.wrap .panel.backp { left: calc(var(--bleed) + var(--page) + var(--spine-w)); --bl: var(--zero); --br: calc(var(--wrap-w) - var(--bleed) - 2 * var(--page) - var(--spine-w)); --bt: var(--bleed); --bb: var(--bleed); }
+.wrap .spine { position: absolute; left: calc(var(--bleed) + var(--page)); width: var(--spine-w); top: var(--zero); bottom: var(--zero); background: var(--c-spine); }
+.guide { position: absolute; border: var(--rule-w) dashed var(--c-ink); }
+.guide.trim { left: var(--bleed); top: var(--bleed); width: calc(2 * var(--page) + var(--spine-w)); height: var(--page); border-color: var(--c-kite-blue-g); }
+.guide.barcode { background: var(--c-paper); border-style: solid; width: var(--barcode-w); height: var(--barcode-h); right: calc(var(--wrap-w) - var(--bleed) - 2 * var(--page) - var(--spine-w) + var(--barcode-inset)); top: calc(var(--bleed) + var(--page) - var(--barcode-h) - var(--barcode-inset)); font: var(--fw-bold) var(--fs-small)/1 var(--font-body); color: var(--c-ink); display: flex; align-items: center; justify-content: center; direction: ltr; }
+.guide.sp-l, .guide.sp-r { top: var(--zero); bottom: var(--zero); width: var(--zero); border-width: var(--zero) var(--rule-w) var(--zero) var(--zero); }
+.guide.sp-l { left: calc(var(--bleed) + var(--page)); }
+.guide.sp-r { left: calc(var(--bleed) + var(--page) + var(--spine-w)); }
+.guide-note { position: absolute; left: var(--bleed); bottom: var(--sp-1); font: var(--fw-regular) var(--fs-small)/1 var(--font-body); color: var(--c-ink); background: var(--c-paper); padding: var(--sp-1); direction: ltr; }
