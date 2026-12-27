@@ -4,7 +4,7 @@ title: "Refunds: state lists, restored pending, links, default answer row"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [risk-001-provider-refund-outside-tx.f1-failed-refund-bound]
 repo: knowledge-repo
@@ -170,3 +170,4 @@ Notes: ACs: AC1 met (all 25 create-normal.md answers have a row plus a default; 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: AC1-AC5 done: every create-normal.md answer mapped with an `owner-fix` default (alert at once, sweep, 7 days); dispute, over-remainder, unsupported method stop; restored refund rows; age mark; `refunded-by-owner`; check_r1 re-anchored (4), check_rm1 new (25 on master, 0 now); suite all PASS. For review.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL recorded (1 High). Findings 2-5 filed on `risk-001…m2-gathered`. Stopped at the owner's 97% weekly line before fixing: next session fixes High 1 only, then round 2 (fresh reviewer, xhigh).
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix High 1 next session
