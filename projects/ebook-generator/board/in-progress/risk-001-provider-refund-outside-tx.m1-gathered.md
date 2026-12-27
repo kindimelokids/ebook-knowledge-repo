@@ -4,13 +4,13 @@ title: "Refunds: state lists, restored pending, links, default answer row"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [risk-001-provider-refund-outside-tx.f1-failed-refund-bound]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-27T20:46:53+0530
+branch: 
 created: 2026-12-24
 ---
 
@@ -71,3 +71,4 @@ Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `risk-001-provider-refund-outside-tx`'s round-2 split.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: added AC4, the Mediums and Low of `risk-001…f1` round 1 (speed-up (b): one gathered card per module).
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: added AC5, `risk-001…f1` round 2's Medium and Lows.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
