@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.f1-failed-refund-bound
 title: Fix surviving finding — failed-refund-bound
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -138,3 +138,4 @@ Notes: Scope: card, round-1 verdict, fix record, full diff 564b42f..HEAD (a6adba
   admin screen. Findings 2-6 (4 Medium, 1 Low) gathered as AC4 on `risk-001…m1-gathered`.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 2 PASS. AC4 done (HANDOFF Known gaps bullet removed). Findings 1-3 gathered as AC5 on `risk-001…m1-gathered`.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to done/. 
