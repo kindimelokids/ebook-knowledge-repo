@@ -43,8 +43,13 @@ session in this repo: start janitor with no override, grep its transcript's `out
 result, tick the Pre-flight line, release to review (`reviewer-spec`, scoped). Then the resume list below.
 Done the same day: `risk-001…f1-failed-refund-bound` (round 1 FAIL, 1 High fixed; round 2 PASS; its Known gap
 removed; findings on `risk-001…m1-gathered` AC4-AC5); `p4-04-renderer-bench` round 1 PASS (Typst first), its 2
-Mediums and 3 Lows on the new `p4-04-renderer-bench.m1-gathered`. Next: `risk-001…m1-gathered`, then
-`p4-01-module-map.m12-gathered`.
+Mediums and 3 Lows on the new `p4-04-renderer-bench.m1-gathered`.
+**Stopped at weekly 96% (owner's line 97%), 2026-12-27.** Two cards in `in-progress/`, both claimed by this checkout:
+(1) `risk-001…m1-gathered`: written (8db9209), round 1 FAIL with 1 High: an `owner-fix` refund the owner closed
+(`refunded-by-owner`) comes back as `owner-fix` after a restore and the sweep refunds it again (verdict on the card).
+Fix High 1 only, record before/change/after, release, round 2 with a fresh reviewer at xhigh. Its Mediums/Lows are on
+the new `risk-001…m2-gathered`. (2) `p0f-54-cost-levers`: AC6's test is open, as above.
+Then `p4-01-module-map.m12-gathered`. This session's context passed 150k, so the next coordinator starts fresh.
 
 **Paused 2026-12-25 (weekly 90%); the 2026-12-27 items above supersede its resume list.**
 Module map p4-01 is done through m11. Still needing the owner: `p4-07` Vercel account, `p4-08`/`p4-09` API keys with caps,
