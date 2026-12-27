@@ -4,7 +4,7 @@ title: "Refunds: state lists, restored pending, links, default answer row"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [risk-001-provider-refund-outside-tx.f1-failed-refund-bound]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-27T20:46:53+0530
 branch: 
 created: 2026-12-24
+review_round: 1
+review_lines: 1
 ---
 
 # risk-001-provider-refund-outside-tx.m1-gathered — Refunds: state lists, restored pending, links, default answer row
@@ -152,3 +154,4 @@ if __name__=='__main__':
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: added AC5, `risk-001…f1` round 2's Medium and Lows.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: AC1-AC5 done: every create-normal.md answer mapped with an `owner-fix` default (alert at once, sweep, 7 days); dispute, over-remainder, unsupported method stop; restored refund rows; age mark; `refunded-by-owner`; check_r1 re-anchored (4), check_rm1 new (25 on master, 0 now); suite all PASS. For review.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
