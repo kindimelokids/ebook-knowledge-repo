@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-24 by session `s-Prashants-MacBook-Pro-fad310b9`
+> Last updated: 2026-12-27 by session `s-bench-deepseek`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -35,6 +35,12 @@ The main gap: **no cost for the text of a whole book is confirmed.** All of them
 a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 ## Next action
+
+**2026-12-27 (s-bench-deepseek, owner's new stop line: weekly 97%):** `p0f-54-cost-levers` is in `in-progress/`:
+AC1-AC5 written and ticked, effort lines in all 18 agent files; AC6's test is open (a session that started elsewhere
+ran janitor at medium; an explicit `effort: low` ran low). Run the proposed `effort-default-test` session (or any fresh
+session in this repo: start janitor with no override, grep its transcript's `output_config.effort`), record the
+result, tick the Pre-flight line, release to review (`reviewer-spec`, scoped). Then the resume list below.
 
 **Paused 2026-12-25 at the owner's weekly-limit rule (pause before 94%; weekly was 90%):** resume with
 `risk-001-provider-refund-outside-tx.f1-failed-refund-bound` (one High: a failed refund has no bound), then its
