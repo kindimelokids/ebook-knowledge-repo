@@ -4,7 +4,7 @@ title: Write the owner's cost levers into the factory standards
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/task-card.md, factory/agents/orchestrator.md, .claude/agents]
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,9 @@ source: owner decision 2026-12-27 (HANDOFF §Decisions made since KICKOFF, "Cost
 created: 2026-12-27
 review_round: 0
 review_lines: 1
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-27T20:19:16+0530
+branch: 
 ---
 
 # p0f-54-cost-levers — Write the owner's cost levers into the factory standards
@@ -89,3 +92,4 @@ orchestrator's role.
   Run it first after the 2026-12-29 reset, on Sonnet 5.5 at medium effort; review with Opus 5.5 at high.
 - 2026-12-27 s-Prashants-MacBook-Pro-fad310b9: AC6 added on the owner's yes: an effort line in each agent file, so the
   model and effort table holds in every session, not only one that read HANDOFF or memory.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: claimed.
