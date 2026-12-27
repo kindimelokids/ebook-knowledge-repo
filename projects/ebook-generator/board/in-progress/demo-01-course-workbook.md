@@ -47,13 +47,13 @@ builds on it without its own review.
   headless Chrome, which is already installed and ranked second in `p4-04`; Typst would need an install. Running heads,
   folios and the contents page are included. Using `p4-03`'s fit loop (at most 2 renders), the page count lands in N to
   N+2 (SPEC N3). A miss is reported, never hidden.
-- [ ] AC3 — **Page:** `npm run demo` (or one stated command) starts a local web page. It has a topic field, a page-count
+- [x] AC3 — **Page:** `npm run demo` (or one stated command) starts a local web page. It has a topic field, a page-count
   choice, a progress state while the book is written and rendered, an error state that shows what failed (missing
   key, API error, render error), and a download link when the PDF is ready.
 - [ ] AC4 — **Proof:** three demo books are made on this machine, one each at 24, 60 and 120 pages, on three topics.
   For each, the README records the time taken, the page count against N, the tokens and the cost. The PDFs are not
   committed. A few unit tests cover the word budget and page-count check.
-- [ ] AC5 — Lives under `ebook-app/demo/` on branch `card/demo-01-course-workbook` in its own worktree
+- [x] AC5 — Lives under `ebook-app/demo/` on branch `card/demo-01-course-workbook` in its own worktree
   (`factory/scripts/worktree.sh`). It is marked as a demo in its README, and it touches no other module.
 
 ## Files to load
@@ -90,3 +90,10 @@ builds on it without its own review.
   a spending cap in `ebook-app/.env.local` (as `ANTHROPIC_API_KEY`). Runs first after the weekly reset on 2026-12-29.
   `p0f-54` and `p0f-55` wait until after it.
 - 2026-12-27 s-Ashishs-MacBook-Air-bc642d6c: claimed.
+- 2026-12-27 s-Ashishs-MacBook-Air-bc642d6c: built on app branch `card/demo-01-course-workbook` (`d606103`, pushed): AC3 and AC5 done,
+  26 unit tests pass, checked in the browser with sample text. **Not met yet:** AC1, AC2 and AC4 wait for the owner's API key;
+  no real API call has been made. With sample text 30 of 30 books landed in N to N+2 (`demo/README.md`).
+  **This card's sources were wrong:** 177.5 words a page, `fit_prototype.py` and `templates/course.css` exist only on `bench/deepseek-p4-03`,
+  which failed its review. The demo uses the reviewed `p4-03…m2` loop, the Phase 3 `theme.css` and its own measured 400 words a page.
+  AC2 reading for the reviewer: at most 2 fit renders, plus 1 that prints the contents page numbers.
+  Next: key in `ebook-app/.env.local`, run the three proof books, fill the README table, pre-flight, release to review.

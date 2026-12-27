@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-27 by session `s-bench-deepseek`
+> Last updated: 2026-12-27 by session `s-Ashishs-MacBook-Air-bc642d6c`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -35,6 +35,10 @@ The main gap: **no cost for the text of a whole book is confirmed.** All of them
 a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 ## Next action
+
+**2026-12-27 (s-Ashishs-MacBook-Air-bc642d6c): `demo-01-course-workbook` is in `in-progress/`, built except for the real books.** It waits only
+for the owner's `ANTHROPIC_API_KEY` in `ebook-app/.env.local`; then run the three proof books and release to review (the card's log has
+the steps). Code: app branch `card/demo-01-course-workbook`. The two older cards in `in-progress/` belong to another checkout and were not touched.
 
 **2026-12-27 (s-bench-deepseek, owner's new stop line: weekly 97%):** `p0f-54-cost-levers` is in `in-progress/`:
 AC1-AC5 written and ticked, effort lines in all 18 agent files; AC6's test is open (a session that started elsewhere
