@@ -5,7 +5,7 @@ phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
 status: todo
-modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/card.md, factory/agents/orchestrator.md]
+modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/task-card.md, factory/agents/orchestrator.md]
 depends_on: []
 repo: knowledge-repo
 severity: Medium
@@ -39,7 +39,7 @@ orchestrator's role.
 - [ ] AC1 — **Scoped follow-up reviews** (`review-loop.md`): the reviewer of a follow-up card (`.mN`, `.fN`)
   reads the card, its findings, the diff and the sections the diff touches, not whole documents. The
   INDEX and line-limit checks still run on each touched file. A first-pass card keeps the full review.
-- [ ] AC2 — **Tight briefs** (`card.md` template plus `claim-protocol.md` or `review-loop.md`): `Files to load`
+- [ ] AC2 — **Tight briefs** (`task-card.md` template plus `claim-protocol.md` or `review-loop.md`): `Files to load`
   names sections (`file.md §Heading`) where a whole file is not needed. Agents keep command output short:
   `head`, `grep -n` or `sed -n` ranges, not whole-file dumps of files over 100 lines.
 - [ ] AC3 — **Stronger pre-flight** (`review-loop.md` §Pre-flight): before release, the author writes a short
@@ -58,7 +58,7 @@ orchestrator's role.
 |---|---|
 | `factory/agents/spec-writer.md` | role |
 | `factory/standards/review-loop.md` | §Pre-flight, §The rounds |
-| `factory/templates/card.md` | Files to load |
+| `factory/templates/task-card.md` | Files to load |
 | `factory/agents/orchestrator.md` | coordination |
 | `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF, the rows of 2026-12-27 |
 
