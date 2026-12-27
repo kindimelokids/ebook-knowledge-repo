@@ -4,7 +4,7 @@ title: "31 Dec demo: topic in, Course workbook PDF out, locally"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/demo]
 depends_on: []
 repo: both
@@ -13,6 +13,9 @@ source: owner decision 2026-12-27 (HANDOFF §Decisions, "Narrow Dec 31 demo")
 created: 2026-12-27
 review_round: 0
 review_lines: 1
+claimed_by: s-Ashishs-MacBook-Air-bc642d6c
+claimed_at: 2026-12-27T22:28:39+0530
+branch: card/demo-01-course-workbook
 ---
 
 # demo-01-course-workbook — 31 Dec demo: topic in, Course workbook PDF out, locally
@@ -86,3 +89,4 @@ builds on it without its own review.
   Course workbook, Sonnet 5.5, local on this Mac, staying on Pro. Waits for the owner to put an Anthropic API key with
   a spending cap in `ebook-app/.env.local` (as `ANTHROPIC_API_KEY`). Runs first after the weekly reset on 2026-12-29.
   `p0f-54` and `p0f-55` wait until after it.
+- 2026-12-27 s-Ashishs-MacBook-Air-bc642d6c: claimed.
