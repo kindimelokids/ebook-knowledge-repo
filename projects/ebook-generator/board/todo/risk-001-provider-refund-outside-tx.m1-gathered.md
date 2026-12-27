@@ -33,6 +33,7 @@ Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 
 
 - [ ] AC1 — Round-1 finding 4: the answer table has a default row and outcomes for a dispute, an operation in progress, a duplicate receipt, a method not supported, an amount over the remainder (a dashboard partial refund) and a PayPal-balance refusal on USD. Round-1 finding 5: the map's Gaps lists ADR 0001 Decision 4's stale 'no refund queue' sentence for the next 0001 card.
 - [ ] AC2 — Round-2 findings 2-5: refund-pending is in every 'already past it' list (deletion-payments.md:22-23, :74); a replayed refund-pending with no pending row gets a row or a read that settles it; the link to the removed section is fixed; provider-calls.md states the refund sweeps' scheduler as a requirement on p4-06.
+- [ ] AC4 — From `risk-001…f1` round 1 (verbatim on its card): finding 2, the `UNVERIFIED` creation-vs-capture fallback reasons backwards (a capture-dated limit is later, so our age check stops a refund Razorpay would accept); finding 3, provider-calls.md "the sweep and the daily retry take only `owed` rows" contradicts the daily retry of `refused` rows; finding 4, "marks it done" has no resulting row/payment state and "by hand" conflicts with `refunded` only on `processed`; finding 5, the 500 "Merchant id not found in authentication" will not clear, yet the class row says a 5xx clears; finding 6 (Low), stale :75 "the sweep keeps issuing" and :169 "provider-set 6 months". Note: f1's round-1 fix added a default row (any 400 not named stops at once), which answers part of AC1 (method not supported, default row); check the rest.
 - [ ] AC3 — The suite passes (check_map_all re-anchored, check_m10, check_puts, check_m11, check_r1, check_map2, readonly); every file ≤300 lines; INDEX exact.
 
 ## Files to load
@@ -67,3 +68,4 @@ Gathered per speed-up (b). Sources: `risk-001-provider-refund-outside-tx` round 
 ## Handoff log
 
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: filed from `risk-001-provider-refund-outside-tx`'s round-2 split.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: added AC4, the Mediums and Low of `risk-001…f1` round 1 (speed-up (b): one gathered card per module).
