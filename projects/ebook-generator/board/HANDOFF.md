@@ -41,11 +41,12 @@ AC1-AC5 written and ticked, effort lines in all 18 agent files; AC6's test is op
 ran janitor at medium; an explicit `effort: low` ran low). Run the proposed `effort-default-test` session (or any fresh
 session in this repo: start janitor with no override, grep its transcript's `output_config.effort`), record the
 result, tick the Pre-flight line, release to review (`reviewer-spec`, scoped). Then the resume list below.
+Done the same day: `risk-001…f1-failed-refund-bound` (round 1 FAIL, 1 High fixed; round 2 PASS; its Known gap
+removed; findings on `risk-001…m1-gathered` AC4-AC5); `p4-04-renderer-bench` round 1 PASS (Typst first), its 2
+Mediums and 3 Lows on the new `p4-04-renderer-bench.m1-gathered`. Next: `risk-001…m1-gathered`, then
+`p4-01-module-map.m12-gathered`.
 
-**Paused 2026-12-25 at the owner's weekly-limit rule (pause before 94%; weekly was 90%):** resume with
-`risk-001-provider-refund-outside-tx.f1-failed-refund-bound` (one High: a failed refund has no bound), then its
-`.m1-gathered`; review `p4-04-renderer-bench` (in `review/`, app `ab859de`: Typst first, Chrome second, react-pdf
-fails Nastaliq; file its two Mediums: Kohinoor Devanagari fallback, Avenir Heavy); `p4-01-module-map.m12-gathered`.
+**Paused 2026-12-25 (weekly 90%); the 2026-12-27 items above supersede its resume list.**
 Module map p4-01 is done through m11. Still needing the owner: `p4-07` Vercel account, `p4-08`/`p4-09` API keys with caps,
 `p4-10` sending the print question; gate questions OQ-D1, OQ-D3, 0006 OQ3. WeasyPrint untested (Intel Mac; test on Linux).
 
