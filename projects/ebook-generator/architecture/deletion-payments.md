@@ -132,7 +132,7 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 | `captured` (`unclaimed`) | `refund-owed`: captured and undelivered, the only case a restore refunds (the record has none: step 3 let erasure start with none `unclaimed`, so this comes from a backup the record does not cover) |
 | `delivered` | Kept (f01 AC19: no delivered book refunded) |
 | `refund-owed` | Kept; the refund step below runs |
-| `refund-pending` | Kept; the refund step's read settles it (`processed`, or `failed` and issued again) |
+| `refund-pending` | Kept; the refund step's read settles it (`processed`, or `failed` and issued again unless [the stop](provider-calls.md#the-stop-and-the-failure-bound) applies) |
 | `refunded` | Kept if the restored row holds its refund id; else `refund-owed`, as above, until the provider's id is read |
 
 - **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first (the two
@@ -143,7 +143,7 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
   owner at once (ADR 0001 Decision 4); it shows on the admin's payments screen, whose retry runs this step (a kept
   payment record belongs to no user, so this is not refused once `isErasing`). **It is issued again by
   `billing.refunds`** once payments come in, as ADR 0001 Decision 4's "issued again once payments come in" asks,
-  and stops only at the provider's 6-month limit ([retry and stop](provider-calls.md#a-refused-refund-retry-and-stop)).
+  and stops at the provider's 6-month limit or after 3 failed refunds ([the stop](provider-calls.md#the-stop-and-the-failure-bound)).
 - **No path leaves a user paid and unrefunded, or refunded for nothing.** The refund call follows its commit
   and is retried with its key ([provider-calls.md](provider-calls.md)); what remains is ADR 0006's lost day: a payment the restored database lacks entirely is rebuilt
   from the provider (its A6).

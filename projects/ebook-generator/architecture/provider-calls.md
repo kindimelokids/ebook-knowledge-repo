@@ -10,7 +10,7 @@
 1. [The rule](#the-rule) — before adding any call to a provider that moves money or changes state there
 2. [Refunds: the billing.refunds queue](#refunds-the-billingrefunds-queue) — when building `billing.refund` or anything that refunds
 3. [Keys, attempts and job keys](#keys-attempts-and-job-keys) — when building the queue, the sweep or a restore
-4. [What each provider answer does](#what-each-provider-answer-does) — retry, refusal, failure and the stop
+4. [What each provider answer does](#what-each-provider-answer-does) — retry, refusal, failure; [the stop and the failure bound](#the-stop-and-the-failure-bound)
 5. [Every other provider call](#every-other-provider-call) — the class: mandates, debits, checkout, reads, non-money calls
 6. [Alternatives rejected](#alternatives-rejected) — for the reviewer
 
@@ -39,8 +39,8 @@ the amount and attempt 1, and enqueues `billing.refunds`. No provider call is ma
 - `restoreOutcomes` (`refund-owed`, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)).
 
 **The row's states**: `owed` (to send) → `pending` (the provider accepted it, its refund id recorded) → `processed`.
-Two states wait: `refused` (low balance, until payments come in) and `stopped` (the provider's 6-month limit,
-handed to the owner). The **payment** follows its row: `refund-owed` while `owed` or `refused`, **`refund-pending`**
+Two states wait: `refused` (low balance, until payments come in) and `stopped` (a failure that will not clear:
+the provider's 6-month limit, or [the failure bound](#the-stop-and-the-failure-bound); handed to the owner). The **payment** follows its row: `refund-owed` while `owed` or `refused`, **`refund-pending`**
 while `pending`, and **`refunded` only when the provider shows the refund `processed`**: "Final success state. The
 money has left Razorpay" (https://razorpay.com/docs/payments/payment-gateway/s2s-integration/refunds/how-to-integrate.md).
 
@@ -51,15 +51,19 @@ money has left Razorpay" (https://razorpay.com/docs/payments/payment-gateway/s2s
 2. If a refund whose `receipt` is one of this payment's attempt keys is `pending` or `processed`, it records that
    refund, and the step stops. So does a full refund by any other refund, such as one the owner made in the
    provider's dashboard.
-3. Otherwise, on a payment the provider shows `captured`, it calls `POST /v1/payments/:id/refund`. The
+3. **The age check.** If the payment's `created_at` (step 1's read) is more than 6 calendar months ago, the row goes
+   to `stopped` and nothing is sent ([the stop](#the-stop-and-the-failure-bound)). So does a row that has reached
+   the failure bound.
+4. Otherwise, on a payment the provider shows `captured`, it calls `POST /v1/payments/:id/refund`. The
    `X-Refund-Idempotency` header and `receipt` are both set to the current attempt's key, with the same body on every
    try (https://razorpay.com/docs/api/refunds/create-normal.md): "the idempotency key ensures the refund is created
    only once, never duplicated"; "the request body must be the same as the first request for idempotency to work";
    "`receipt` is treated as an idempotency key".
-4. It records the answer by compare-and-set, as [below](#what-each-provider-answer-does).
+5. It records the answer by compare-and-set, as [below](#what-each-provider-answer-does).
 
-**A refund that later fails** is moved back to `owed` with the next attempt number, its payment back to
-`refund-owed`, and the owner is alerted. The trigger is the `refund.failed` event, "Triggered when we are not able
+**A refund that later fails** is moved back to `owed` with the next attempt number and its payment back to
+`refund-owed`, unless [the stop](#the-stop-and-the-failure-bound) applies; the owner is alerted at the row's first
+failure only. The trigger is the `refund.failed` event, "Triggered when we are not able
 to process a refund" (https://razorpay.com/docs/webhooks/refunds.md), which `billing.handleProviderEvent` matches by
 `receipt`, or a read. Razorpay on `failed`: "Retry or reconcile; it will not resolve itself" (how-to-integrate.md).
 Every `pending` row is read daily until it settles, in case the event is lost (author's choice). Some accounts skip
@@ -112,16 +116,50 @@ customers are added to your Available Balance" after fees and tax
 |---|---|
 | A refund, `pending` | `pending`, refund id recorded; payment `refund-pending`; settled by `refund.processed`, `refund.failed` or the daily read |
 | A refund, `processed` | `processed`; payment `refunded` |
-| A refund, `failed`, or later `refund.failed` | `owed`, next attempt; payment `refund-owed`; owner alerted; the sweep issues it |
+| A refund, `failed`, or later `refund.failed` | On a payment more than 6 months old, or at the failure bound: **the stop**. Otherwise `owed`, next attempt; payment `refund-owed`; owner alerted at the row's first failure only; the sweep issues it |
 | No answer, a timeout, a 5xx, or "Another request with the same idempotency key is still in progress" | Stays `owed`, same key; `jobs`' retry, then the sweep every 10 minutes |
 | "Your account does not have enough balance to carry out the refund operation." | `refused`, next attempt; owner alerted at the first refusal. **Issued again once payments come in**: each capture `billing.handleProviderEvent` records, any user's, enqueues the oldest `refused` rows, and a daily retry backs it up (author's choice: a balance can rise without a capture we see). Never abandoned for low balance |
 | "The payment has been fully refunded already." | Read the refunds and record the one found, as in step 2 |
 | "The payment status should be captured for action to be taken." | Read the payment and apply it as [a read](deletion-payments.md#payments-after-a-restore) does; nothing more is issued |
-| "Refund is not supported by the bank because the payment is more than 6 months old" (https://razorpay.com/docs/payments/refunds/errors.md) | **The stop**: `stopped`, payment stays `refund-owed`, owner alerted, listed on the admin's payments screen. The page's fix, Instant Refund, costs a fee (ADR 0001 A6), so it is the owner's call |
+| "Refund is not supported by the bank because the payment is more than 6 months old" (https://razorpay.com/docs/payments/refunds/errors.md) | **The stop** (below) |
+
+### The stop and the failure bound
+
+A refund failure that will not clear ends in **`stopped`**: the payment stays `refund-owed`, the owner is alerted
+**once**, and the row is listed on the admin's payments screen as the owner's call. Nothing issues it again: the sweep
+and the daily retry take only `owed` rows, and a capture nudges only `refused` ones. Three ways in:
+- **The 6-month limit, however it arrives.** The 400 above; a `failed` refund, or `refund.failed`, on a payment more
+  than 6 calendar months old, which create-normal.md lists under `failed`: "Normal refund is not possible for a
+  payment which is more than 6 months old" (https://razorpay.com/docs/api/refunds/create-normal.md, read
+  2026-12-25 by `risk-001` round 2); and the age check before any attempt (Issuing, step 3), which also catches a row
+  that waited in `refused` past the limit. The age is counted from the payment's `created_at` in step 1's read
+  (author's reading of "6 months old"; `UNVERIFIED` whether Razorpay counts from creation or capture. Fallback: a
+  capture-dated count only makes the provider fail the refund, and the `failed` path above stops it).
+- **The failure bound: 3 failed refunds on one row** (author's bound). Counted from the provider's own list: the
+  refunds whose `receipt` is one of this payment's attempt keys, status `failed`, above the attempt at which the owner
+  last issued it again. A restore cannot reset the count, since the provider keeps the list. Refusals (400s) and
+  timeouts are not failed refunds and never count: a refusal waits in `refused`, a timeout resends the same key.
+- **Why 3:** "it will not resolve itself" (how-to-integrate.md), so a second failure on a fresh key is already
+  evidence; the third leaves room for one failure that a bank-side fix clears. Each try costs nothing at Razorpay for
+  a normal refund (ADR 0001 E6).
+
+**The owner's call.** From the admin's payments screen the owner either refunds outside this step (Instant Refund,
+which costs a fee, ADR 0001 A6, or by hand), then marks it done, or issues it again: that moves the row to `owed`
+with the next attempt and records that attempt as the new floor for the bound. Either is logged with the owner's id.
+
+**Regression check** (AC3 of `risk-001…f1`; a paper walk, since no code exists): walk the finding's reproduction.
+1. A refund is refused for low balance; the row waits in `refused` past the payment's 6-month mark.
+2. A capture nudges it. **Expected:** Issuing step 3 sees `created_at` more than 6 months ago → `stopped`, one alert,
+   no call. Before this fix there was no step 3: the call was sent and failed.
+3. Variant: the refund was sent the day before the mark and fails after it. **Expected:** the `failed` row of the
+   answer table sees the age → `stopped`. Before: `owed`, next attempt, alert, sweep; repeated every 10 minutes.
+4. Variant: a young payment whose refunds fail for another reason. **Expected:** failures 1 and 2 → `owed` (one
+   alert, at the first); failure 3 → `stopped` (one alert). Before: unbounded.
+The check fails on the text at 8bbb7ae (no step 3, `failed` always → `owed`) and passes on this one.
 
 **However long the outage.** The runner may end an entry after its own retry limit. The row stays `owed`, and the
 sweep enqueues it again every 10 minutes. A row that has stayed `owed` for 24 hours alerts the owner once (author's
-bound, ADR 0001 Decision 4's alert). A low-balance refund waits in `refused` for payments, never ended. The 6-month
+bound, ADR 0001 Decision 4's alert). A low-balance refund waits in `refused` for payments until the 6-month limit, then stops (Issuing, step 3). The 6-month
 limit is the provider's; ADR 0001 E6's page no longer states it on 2026-12-25, but errors.md does.
 
 ## Every other provider call
@@ -132,6 +170,7 @@ limit is the provider's; ADR 0001 E6's page no longer states it on 2026-12-25, b
 | A renewal or retry debit | `billing`, `billing.renewals` | One step creates the attempt's provider order and records it. A later step raises the debit only on the recorded order. A retried debit goes to the same order, so a second payment there is a duplicate on a paid order, which Razorpay auto-refunds "Immediately" (ADR 0001 E18). An order whose creation response was lost has no payment and moves no money |
 | Checkout (`billing.pay`) | `billing`, in the request | Creates and records a provider order before the user pays; no money moves until the user pays that recorded order |
 | Capture | none | `billing` never calls capture: auto-capture is the default (capture-settings.md, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)) |
+| Any other retried provider failure | the queue that owns it | **The class** (`risk-001…f1`): every call above that can fail without clearing has a stop. A refund: the age check and the failure bound. A mandate cancel: 14 days. A debit: f09's retry schedule, then the plan's own outcome. A timeout or 5xx retries without end on purpose, since it moves no money and clears when the provider recovers, and alerts once at 24 hours. Found no other unbounded path |
 | Reads: the refund step, the restore's reads, `recheck` | `billing` | Read-only, so any repeat is safe; each applies its result only forward |
 | A message, a file, an AI call | `messaging`, `blob-store`, `ai-text` | Not money: a message is keyed (ADR 0008), a file `put` never overwrites (`created \| exists`), an AI call's cost is recorded by `metering`. A lost record repeats at most a send or a cost, accepted where each is mapped |
 
@@ -147,3 +186,8 @@ limit is the provider's; ADR 0001 E6's page no longer states it on 2026-12-25, b
   random key cannot be found again (round 1, H3).
 - **A fixed retry window**, such as m6.f1's 6 hours for 7 days. It stops before payments come in, against ADR 0001
   Decision 4.
+- **Stop a failed refund only on the 6-month 400** (the text at 8bbb7ae). The provider documents the same limit as
+  a `failed` refund, so the stop never fired on that path and the sweep resent it every 10 minutes (`risk-001`
+  round 2, High 1).
+- **A time bound on failures** (stop after N days of failing). It still sends a refund every 10 minutes until then;
+  a count of the provider's own failed refunds stops after 3 calls and survives a restore.
