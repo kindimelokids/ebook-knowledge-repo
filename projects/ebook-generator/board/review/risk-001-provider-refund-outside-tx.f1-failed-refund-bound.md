@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.f1-failed-refund-bound
 title: Fix surviving finding — failed-refund-bound
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/provider-calls.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-25
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-27T20:28:04+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -124,3 +124,4 @@ Notes: Scope: card, diff 564b42f..7cf1dd5, all 193 lines of provider-calls.md (t
   "Four ways in", `:144` the new way; `:141` only the low-balance refusal waits in `refused`; the class row cites the
   400 list. **After:** walk the same answer: no row sends it to `refused`; it stops at the first answer, one alert,
   admin screen. Findings 2-6 (4 Medium, 1 Low) gathered as AC4 on `risk-001…m1-gathered`.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). 
