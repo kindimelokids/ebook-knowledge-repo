@@ -4,7 +4,7 @@ title: "Prototype: Chrome against the other PDF renderers on a 200-page illustra
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/renderer-bench, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: [p4-03-page-fit]
 repo: both
@@ -87,3 +87,4 @@ Notes: Prototype checklist and DoD Prototype gate; cost-model items for the cost
 - 2026-12-24 s-Prashants-MacBook-Pro-fad310b9: written by a architect agent, for review. app ab859de pushed. Typst 0.15.1 ranks first (0.96 s laptop, all 7 AC2 features); Chrome second (2 workarounds); react-pdf third (Nastaliq fails). WeasyPrint and Prince not tested (Intel Mac, paid). Two Mediums reported for cards.
 - 2026-12-25 s-Prashants-MacBook-Pro-fad310b9: released to review/ (round 1). for review
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 1 PASS recorded; findings 1-5 gathered on `p4-04-renderer-bench.m1-gathered`.
+- 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to done/, claimed as 's-Prashants-MacBook-Pro-fad310b9'. 
