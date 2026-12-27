@@ -1,0 +1,82 @@
+---
+id: p0f-54-cost-levers
+title: Write the owner's cost levers into the factory standards
+phase: 0
+agent: spec-writer
+reviewer: reviewer-spec
+status: todo
+modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/card.md, factory/agents/orchestrator.md]
+depends_on: []
+repo: knowledge-repo
+severity: Medium
+source: owner decision 2026-12-27 (HANDOFF §Decisions made since KICKOFF, "Cost levers")
+created: 2026-12-27
+review_round: 0
+review_lines: 1
+---
+
+# p0f-54-cost-levers — Write the owner's cost levers into the factory standards
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+On 2026-12-27 the owner approved six cost levers. Measured that day: reviews were 34% of spend, the
+coordinator 28%, first-pass work 27% and follow-ups 12%. Most of it was re-reading context. Levers 1
+(batch follow-ups) and 5 (the model and effort table) are already recorded in HANDOFF. This card writes
+levers 3, 4 and 6 into the standards, so any session and any tool follows them, and lever 2 into the
+orchestrator's role.
+
+## Acceptance criteria
+
+- [ ] AC1 — **Scoped follow-up reviews** (`review-loop.md`): the reviewer of a follow-up card (`.mN`, `.fN`)
+  reads the card, its findings, the diff and the sections the diff touches, not whole documents. The
+  INDEX and line-limit checks still run on each touched file. A first-pass card keeps the full review.
+- [ ] AC2 — **Tight briefs** (`card.md` template plus `claim-protocol.md` or `review-loop.md`): `Files to load`
+  names sections (`file.md §Heading`) where a whole file is not needed. Agents keep command output short:
+  `head`, `grep -n` or `sed -n` ranges, not whole-file dumps of files over 100 lines.
+- [ ] AC3 — **Stronger pre-flight** (`review-loop.md` §Pre-flight): before release, the author writes a short
+  AC-to-evidence table (AC, file:line or command, met?) under the Pre-flight heading, beside the existing
+  checklist line, and re-runs any number the README states.
+- [ ] AC4 — **Light coordination** (`factory/agents/orchestrator.md`): the coordinator starts a fresh session
+  at each phase gate or at about 150k tokens of context, after updating HANDOFF. It runs no status
+  watchers or polling unless the owner asks. It passes an explicit model and effort level to every
+  agent, per HANDOFF's model and effort table.
+- [ ] AC5 — Every changed document stays at or under 300 lines with an exact INDEX.
+  `factory/scripts/tests/any-tool.sh` and the board-script tests pass.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/spec-writer.md` | role |
+| `factory/standards/review-loop.md` | §Pre-flight, §The rounds |
+| `factory/templates/card.md` | Files to load |
+| `factory/agents/orchestrator.md` | coordination |
+| `projects/ebook-generator/board/HANDOFF.md` | §Decisions made since KICKOFF, the rows of 2026-12-27 |
+
+## Out of scope
+
+- Changing review rounds, severities or the rule that every card gets a review.
+- Card-by-card model choices beyond pointing at HANDOFF's table.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-spec`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-27 s-Prashants-MacBook-Pro-fad310b9: filed from the owner's approval of the cost levers.
+  Run it first after the 2026-12-29 reset, on Sonnet 5.5 at medium effort; review with Opus 5.5 at high.
