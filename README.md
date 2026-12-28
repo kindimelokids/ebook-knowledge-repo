@@ -49,6 +49,8 @@ requires `--external` for it and refuses a reason that reads like a review outco
 factory/scripts/claim.sh    <card-id>                 # todo -> in-progress, pushed
 factory/scripts/release.sh  <card-id> <todo|in-progress|review|blocked|done> [-m "note"]
                             [--external] [--ungraded] [--force-stale] [--claimed-as <name>]
+factory/scripts/release.sh  --folded <known-issues-list> -m "folded into <list-name>" <card-id>...
+                            # todo -> done, for cards whose content is now in that list
 factory/scripts/split.sh    <card-id> <slug> [<slug> ...]  # round-2 FAIL -> fix cards
 factory/scripts/split.sh    --accept <card-id> <slug>      # at the depth limit
 factory/scripts/worktree.sh create|remove|list <card-id>   # app repo only

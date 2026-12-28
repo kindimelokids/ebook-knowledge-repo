@@ -16,8 +16,78 @@
 #                               see split.sh and standards/review-loop.md
 #   blocked     -> todo         the blocker is resolved; reason required; any session
 #   in-progress|review -> todo  abandoned cleanly; claim dropped
+# Folding (a different form: it takes a list, not a destination):
+#   release.sh --folded <known-issues-list> -m "folded into <list-name>" <card-id>...
+#   todo -> done   the cards' content now lives in the named known-issues-*.md, which
+#                  must exist and hold each id. Unclaimed document cards only. One
+#                  commit and one push for all the ids; any refusal moves none.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
+# --- folded: todo/ -> done/ for a card whose content is in a known-issues list ------
+# Refuses before it changes anything, so a bad id in a long list moves nothing.
+if [ "${1:-}" = "--folded" ]; then
+  FUSAGE="usage: release.sh --folded <known-issues-list> -m 'folded into <list-name>' <card-id>..."
+  shift
+  [ $# -ge 1 ] && [ -n "$1" ] || die "--folded needs the list: $FUSAGE"
+  LIST="$1"; shift; NOTE=""; IDS=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -m) [ $# -ge 2 ] || die "-m needs a note: -m \"why\""; NOTE="$2"; shift 2 ;;
+      -*) die "--folded takes only -m besides the ids: $FUSAGE" ;;
+      *) IDS+=("$1"); shift ;;
+    esac
+  done
+  [ "${#IDS[@]}" -gt 0 ] || die "--folded needs at least one card id: $FUSAGE"
+  [ -n "$NOTE" ] || die "--folded needs a note naming the list: -m 'folded into <list-name>'"
+  case "$LIST" in /*) lpath="$LIST" ;; *) lpath="$KR_ROOT/$LIST" ;; esac
+  lname="$(basename "$lpath")"
+  case "$lname" in known-issues-*.md) ;; *) die "'$LIST' is not a known-issues list: its name must be known-issues-<name>.md" ;; esac
+  [ -f "$lpath" ] || die "the known-issues list '$LIST' does not exist"
+  case "$NOTE" in *"$lname"*) ;; *) die "the note must name the list it went into ($lname): -m 'folded into $lname'" ;; esac
+  lpath="$(cd "$(dirname "$lpath")" && pwd -P)/$lname"
+  rel="${lpath#"$(cd "$KR_ROOT" && pwd -P)"/}"
+  [ "$rel" != "$lpath" ] || die "the list must be inside this checkout ($KR_ROOT)"
+
+  session_id >/dev/null
+  require_clean_board
+  kr_sync
+  SESSION="$(session_id)"
+  srcs=(); dsts=(); seen=" "
+  for ID in "${IDS[@]}"; do
+    case "$seen" in *" $ID "*) die "card '$ID' is named twice" ;; esac
+    seen="$seen$ID "
+    loc="$(card_path "$ID" || true)"
+    [ -n "$loc" ] || die "no card '$ID' on the board"
+    [ "${loc%%:*}" = todo ] || die "card '$ID' is in ${loc%%:*}/; only an unclaimed todo/ card can be folded"
+    f="${loc#*:}"
+    [ -z "$(fm_get "$f" claimed_by)" ] || die "card '$ID' is claimed by '$(fm_get "$f" claimed_by)'; a claimed card is not folded"
+    ! is_code_card "$f" || die "card '$ID' changes the app repo; code is never folded into a list"
+    esc="$(printf '%s' "$ID" | sed 's/[][\.*^$/+?(){}|]/\\&/g')"
+    grep -qE "(^|[^A-Za-z0-9._-])${esc}(\.?($|[^A-Za-z0-9._-]))" "$lpath" \
+      || die "'$lname' does not hold the id '$ID', so its content is not folded there"
+    srcs+=("$f"); dsts+=("$BOARD/done/$ID.md")
+  done
+
+  kr_begin_move "${srcs[@]}" "${dsts[@]}"
+  n=0
+  for ID in "${IDS[@]}"; do
+    src="${srcs[$n]}"; dst="${dsts[$n]}"; n=$((n+1))
+    kr_git mv "$src" "$dst"
+    fm_set "$dst" status done
+    tmp="$dst.tmp.$$"
+    awk -v m="## Review — outcome: FOLDED into $rel" -v l="$rel" '
+      /^## Handoff log/ && !done { print m; print ""; print "Folded, not reviewed: its content is in " l "."; print ""; done = 1 }
+      { print }
+      END { if (!done) { print ""; print m } }' "$dst" > "$tmp" && mv "$tmp" "$dst"
+    handoff_append "$dst" "released to done/ as folded into $rel. $NOTE"
+    kr_git add -- "$dst"
+  done
+  kr_commit_paths "release(${IDS[0]}$([ "${#IDS[@]}" -eq 1 ] || echo " +$(( ${#IDS[@]} - 1 )) more")): folded -> done ($SESSION)" "${srcs[@]}" "${dsts[@]}"
+  kr_publish "the fold of ${#IDS[@]} card(s)"
+  ok "folded ${#IDS[@]} card(s) into $rel; they are in done/"
+  exit 0
+fi
 
 [ $# -ge 2 ] || die "usage: release.sh <card-id> <todo|in-progress|review|blocked|done> [-m note] [--external] [--ungraded] [--force-stale] [--claimed-as name]"
 ID="$1"; DEST="$2"; shift 2
