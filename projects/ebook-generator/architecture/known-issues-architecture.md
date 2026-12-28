@@ -8,6 +8,7 @@
 ## INDEX
 1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — refund close: race, refused PATCH, two stale pointers
 2. [risk-001…f1-close-note-intent round 1, findings 1-2](#risk-001f1-close-note-intent-round-1-findings-1-2) — close's first read failure; p4-06 AC9 job list
+3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -42,3 +43,19 @@ Source: `board/done/risk-001-provider-refund-outside-tx.m1-gathered.f1-close-not
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | provider-calls.md:196, :201-203, :195; against :152, :141, :153; known-issues-architecture.md:28 | New in the fix. The close step "reads the payment (Issuing step 1)". The answer table maps a failure of that read: :152 sends "the same answer to step 1's read" (invalid key or secret, "Merchant id not found") to `owner-fix` with the next attempt, :141 says a timeout or unnamed 5xx "stays `owed`", and :153 sends any unnamed answer to `owner-fix`. The close paragraph's list of failures that leave `closing` (:201-203) names only the PATCH and the read-back, not the first read. So two parts of the text disagree, and only the invariant at :195 ("only ever moves on to `closed-by-owner`") settles it. The status line saying known-issue 3 is "settled" depends on this exact path: revoked keys refuse the GET before any PATCH is sent. | The owner's keys are revoked. Row R is `owner-fix` ("The API key provided is invalid") and payment P is `refund-owed`. The owner closes R, so R goes to `closing`, the screen says to pay outside, and the owner pays by bank transfer. The `:close:` entry's first read gets the same 4xx. A build that follows the table moves R to `owner-fix` with the next attempt (a compare-and-set from the state it read). The sweep then resends the refund every 10 minutes, and "Issue it again" and "Close" are offered again. The next day the keys are fixed, Razorpay accepts the refund, and the user is paid twice. |
 | 2 | Low | provider-calls.md:108, :115-118; board/in-progress/p4-06-hosting-jobs.md:42 | provider-calls.md now also lists the job key `:close:<close time>` and `closing` rows in the 10-minute sweep, and still calls these "its AC9 … as listed". p4-06 AC9 has neither. This widens m1 round 1 Low 4 (filed on `…m2-gathered`): AC9 already lacked `:restored:`, `owner-fix` in the sweep and the daily `pending` read. | Whoever builds p4-06 (now in progress) checks the runner against AC9 alone. Nothing in AC9 says the sweep must pick up `closing` rows, which are the only retry path for a close whose PATCH was refused or lost. |
+
+## p4-11-cost-model round 1, findings 2-7
+
+Source: `board/review/p4-11-cost-model.md` §Review, round 1 (2026-12-29, `reviewer-architecture`, high, FAIL on
+High 1). Module: none (`cost-model.md`, read by `metering`, `catalog`, admin F11). Line numbers are of the round-1
+text. The High 1 fix recomputed every figure, so each of these was addressed in the same commit; they are kept here
+as the record.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | cost-model.md:182-183 | "A Hindi course book at ₹21 loses money at peak" is false on the document's own figures: 21 − 0.0236×21 − 18.00 = +₹2.50; at ₹20 still +₹1.53; it loses only hosted (18.00 + 5.74 = ₹23.74). | The sentence motivates OQ3 (b)/(c); an owner could move off one price per tier for a local loss that does not exist. |
+| 3 | Low | cost-model.md:93-94, :203 | "Off-peak, which N2 does not allow" overstates: DeepSeek peak is 01:00–04:00 and 06:00–10:00 UTC weekdays only, ~35 of 168 h a week; no time-weighted figure. | A reader takes off-peak as a rare floor; it covers most hours (arrival pattern unmeasured). |
+| 4 | Low | cost-model.md:49, :104 | I8's "5/3 = ×1.67" treats ADR 0002's 3 runs as fit renders only; they are 2 fit + 1 contents, so worst case is 6 (×2); 200-page bench understates 300 pages (≈ ₹0.74 vs ₹0.42). | Hosted render line understated up to ~1.8× for Premium; small next to C. |
+| 5 | Low | cost-model.md:50, :56, :178, :195-196 | Slips: I9 ₹26.29 not ₹26.27; email ₹0.018 and US code ₹1.77 not restated from ₹92.31; Premium 60% $ is $2.93 by the stated formula; §9 budgets ₹6.28 and ₹3.00 at ₹0.66. | ₹0.01–0.02 or one-cent mismatches against the stated formulas; no conclusion changes. |
+| 6 | Low | cost-model.md:184 | The fixed fee alone (32% of $0.93) is set beside ADR 0001's 36%, which is PayPal's whole take. | A reader concludes the fee share fell. |
+| 7 | Low | cost-model.md:151 | The phone-route turn omits the book-ready and deletion final texts (L6 notices, ₹0.885, capped ₹325 a day). | Worst day understated by up to ~₹325 (1.3%). |

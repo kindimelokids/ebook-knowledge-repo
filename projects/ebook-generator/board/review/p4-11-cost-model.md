@@ -74,7 +74,30 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: 2026-12-29, a fresh `reviewer-architecture` (effort high), on `388a497` — FAIL (1 High); findings 2-7 in `architecture/known-issues-architecture.md` §3 (p0f-55)
+
+```
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding |
+|---|----------|-----------|---------|
+| 1 | High | architecture/cost-model.md:46, :61-65, :25 | AC5 not met as written, and the "upper bound" claim is unsupported. I5 uses page-fit item 2's multipliers, given only "until p4-08 measures a real bias"; item 4 says use the tested bias of the same sign and at least as large, and run fit_bias.py beyond ±25%. p4-08 measured case/how-to +34% to +76%, course +1% to +24%. At +25% how-to 60 pages is 2.46 (I5 1.70), Hindi workbook 60 is 2.39 (I5 1.26). B drops the ai-cost README caveat that the 73 kept-failing chapters are not costed. §3 says "upper bound", §2 says "measured", §1 gives ₹9.89 with no caveat, while §10 flags the bias. |
+| 2 | Medium | :182-183 | "Hindi course at ₹21 loses money at peak" is false (+₹2.50). |
+| 3 | Low | :93-94, :203 | "Off-peak, which N2 does not allow" overstates; peak is ~35 of 168 h. |
+| 4 | Low | :49, :104 | Renders ×1.67 should be ×2 (2 fit + 1 contents); 300 pages understated. |
+| 5 | Low | :50, :56, :178, :195-196 | ₹0.01-0.02 rounding and restatement slips. |
+| 6 | Low | :184 | 32% fixed fee set beside ADR 0001's 36% whole take. |
+| 7 | Low | :151 | Phone loop omits ready and final texts (L6, ≤ ₹325/day). |
+
+Notes: recomputed §3 B/C, §5, §6, §7, all 13 §8 rows, §9; I5 matches the README; ₹93.50 confirmed. Fix for #1: run fit_bias at the measured biases, or drop "upper bound" and mark I5/C UNVERIFIED.
+```
+
+Fix before round 2:
+
+| # | Fix |
+|---|---|
+| 1 | I5 now applies page-fit item 4 per book: measured b from ai-cost (words written / asked) → the tested bias of the same sign and at least as large, read from `ac2_bias_books.csv` (workbook, how-to) and `ac2_bias_parts.csv` (case); the 8 books beyond +25% or not run use +25% as a floor, tagged `UNVERIFIED`. "Upper bound" removed: §3 says C is a planning figure, not a ceiling, with three reasons (floor beyond +25%, the 73 kept-failing chapters not costed, overlap); §1, §2 I5 and §8 say so. Every downstream figure recomputed: Basic C mean ₹10.98 (was ₹9.89), Premium ₹58.11 (was ₹62.27); §5-§9 and OQ1/OQ3 follow. §10 lists the fit_bias runs at each measured b and the B1-B4 rerun as what settles it |
+| 2-7 | Addressed in the same recomputation (rule: only Highs must be fixed; these changed with the numbers): loss sentence recomputed (dearest type clears ₹5.19 locally at ₹23, loses ₹0.63 hosted); off-peak share 35 of 168 h and 0.60 × peak if even, arrival unmeasured; renders ×2 and ×1.5 for 300 pages; restated ₹ at ×1.0129 and exact constants 0.9273 / 0.2910; PayPal's whole take 38% vs ADR 0001's 36%; loop adds L6 texts ≤ ₹325 |
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -85,3 +108,4 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed; wrote `architecture/cost-model.md` (241 lines) and its INDEX row; three owner questions answered as owner-delegated; pre-flight done.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 1 FAIL (1 High); fixed (I5 at measured bias, C not a ceiling, all figures recomputed); findings 2-7 to known-issues-architecture.md.

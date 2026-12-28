@@ -22,76 +22,87 @@
 
 | Question | Answer |
 |---|---|
-| Basic (50 pages), text, at peak price | Measured **₹0.58–11.35**, mean ₹5.79. All chapters written: mean **₹7.45** (max ₹15.34). Planning bound with page fit and Hindi's word count: mean **₹9.89**, ₹0.58–18.00 ([§3](#text-per-book-per-tier-and-type)). Off-peak is half |
-| Premium (300 pages), text, at peak | Measured en ₹3.35–50.82, hi ₹6.01 and ₹62.00. All chapters: mean **₹40.85** (2 of 8 projected). Planning bound: mean **₹62.27**, ₹3.35–112.53 |
-| Standard | **Not priced**: its maximum length is not set (SPEC §Left to Phase 4). Text runs ₹0.14–0.21 a page in both measured tiers, so Standard at L pages ≈ L × that, `UNVERIFIED` |
-| Does N1 hold (≤ ₹10 to make a Basic book, text, images and rendering)? | **At peak, not for every type.** Text alone on the planning bound exceeds ₹10 for 5 of 8 types (both case books, both how-to, Hindi course). The mean (₹9.89) leaves ₹0.11 for images. Off-peak, the planning mean is ₹4.94, and every type leaves room for at least 2 of the cheapest images except Hindi course (₹9.00, none) |
-| Does the ₹20 Basic price hold? | **Locally, at the mean, yes**: ₹9.89 + ₹0.47 Razorpay fee leaves a 48% margin. **Hosted at 100 books a month, no**: the database's $25 a month alone is ₹23.4 a book ([§5](#per-book-per-tier)) |
-| Prices the owner could set | Basic ₹21 at 50% margin on the planning mean, local; ₹33 hosted at 1,000 a month; Premium ₹131 local, ₹143 hosted at 1,000. Every option is in [§8](#prices-the-owner-could-set) |
-| Sign-up credit loop (f01 AC29) | Each loop is a free book: ≈ ₹10.2 at peak (Basic mean + one India code). Phone sign-ups are capped by L4 at ≈ ₹24,000 a day. **Google and email-link sign-ups have no cap.** A guard is needed. Recommended until one exists: sign-up credits set to 0 (OQ1, delegated) |
+| Basic (50 pages), text, at peak price | Measured **₹0.58-11.35**, mean ₹5.79. All chapters written: mean **₹7.45** (max ₹15.34). Planning figure C, with page fit at the measured writer bias and Hindi's word count: mean **₹10.98**, ₹0.58-17.27 ([§3](#text-per-book-per-tier-and-type)). **C is `UNVERIFIED` and not a ceiling**: 4 of 8 Basic books overshoot beyond the tested +25%, and fixing the chapters kept failing is not costed. Off-peak is half |
+| Premium (300 pages), text, at peak | Measured en ₹3.35-50.82, hi ₹6.01 and ₹62.00. All chapters: mean **₹40.85** (2 of 8 projected). Planning figure C: mean **₹58.11**, ₹3.35-89.70, `UNVERIFIED` as for Basic |
+| Standard | **Not priced**: its maximum length is not set (SPEC §Left to Phase 4). Text runs ₹0.14-0.22 a page in both measured tiers (B and C), so Standard at L pages ≈ L × that, `UNVERIFIED` |
+| Does N1 hold (≤ ₹10 to make a Basic book, text, images and rendering)? | **At peak, no**: the planning mean (₹10.98) is over ₹10 on text alone, and so are 5 of 8 types (both case books, both how-to, Hindi course). Off-peak, the mean is ₹5.49, and every type leaves room for at least 1 of the cheapest images |
+| Does the ₹20 Basic price hold? | **Locally, at the mean, yes**: ₹10.98 + ₹0.47 Razorpay fee leaves a 43% margin. **Hosted at 100 books a month, no**: the database's $25 a month alone is ₹23.4 a book ([§5](#per-book-per-tier)) |
+| Prices the owner could set | Basic ₹23 at 50% margin on the planning mean, local, or ₹35 hosted at 1,000 a month. Premium ₹122 local, or ₹135 hosted at 1,000. Every option is in [§8](#prices-the-owner-could-set) |
+| Sign-up credit loop (f01 AC29) | Each loop is a free book: ≈ ₹11.28 at peak (Basic mean + one India code). Phone sign-ups are capped by L4 at ≈ ₹27,000 a day. **Google and email-link sign-ups have no cap.** A guard is needed. Recommended until one exists: sign-up credits set to 0 (OQ1, delegated) |
 
 ## Inputs
 
 ₹93.50 = $1: European Central Bank rate for 2026-12-28, from https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR
-(fetched 2026-12-28, I16). Every $ figure below is converted at this rate. ADR 0006 used ₹92.31 (18 Dec), and research R3
-used it too; their ₹ figures are restated here at ₹93.50 (×1.0129). No GST on the sale is included: GST goes to an
+(fetched 2026-12-28, I16). Every $ figure below is converted at this rate. ADRs 0005-0008 and research R3 used ₹92.31
+(18 Dec); their ₹ figures are restated here × 93.50 / 92.31 = × 1.0129. No GST on the sale is included: GST goes to an
 accountant (HANDOFF 2026-12-23, ADR 0001's accountant questions AQ). Razorpay's 18% GST on its own fee is included.
 
 | # | Input | Value | Status | Source row |
 |---|---|---|---|---|
 | I1 | Text ₹ per book, 14 books, peak, `deepseek-flash` thinking off | per book, [§3](#text-per-book-per-tier-and-type) column A | measured 2026-12-28 | `prototypes/ai-cost/README.md` §Cost per book, table rows 1-15 |
-| I2 | Units written / planned per book | ditto | measured | same table, "Units written / planned" |
+| I2 | Units written / planned per book, and words written / words asked for those units (the writer's bias b) | per book, §3 | measured | same table, "Units" and "Words" columns |
 | I3 | Premium Hindi case ≈ ₹73, how-to ≈ ₹39 | projected from the Basic twin | `UNVERIFIED` (not run) | same table, last two rows |
-| I4 | Off-peak = half of peak | DeepSeek price list | published, read 2026-12-28 | ai-cost README §The arithmetic; https://api-docs.deepseek.com/quick_start/pricing |
-| I5 | Words written ÷ words in the book, from the page-fit loop: highest 3-seed mean over biases −15% to +15% at 60 / 120 pages: workbook en 1.41 / 1.44, hi 1.26 / 1.65; how-to 1.70 / 2.14; case book 1.056 / 1.058 (part rewrites at +15%: 5.6%, 5.8%); picture book 1.00 (0 story rewrites) | per type and size, **never the pooled 1.44** (AC5) | measured, simulated writer | `prototypes/page-fit/README.md` §A writer biased one way, "What `p4-11` should use" items 1-2 (after `p4-03-page-fit.m2-gathered`) |
+| I4 | Off-peak = half of peak. Peak is 01:00-04:00 and 06:00-10:00 UTC, Monday to Friday: 35 of 168 hours a week | DeepSeek price list | published, read 2026-12-28 | ai-cost README §The arithmetic; https://api-docs.deepseek.com/quick_start/pricing |
+| I5 | Words written ÷ words in the book from the page-fit loop, per type and size, **never the pooled 1.44** (AC5), at **the tested bias of the same sign and at least as large as the measured b** (page-fit README item 4). Values at 60 / 120 pages from `ac2_bias_books.csv` (3-seed means): workbook en +25% 1.08 / 1.54; workbook hi +5% 1.13, +10% 1.11 (120); how-to +25% 2.46 / 2.02; case book (part rewrites ÷ first words, `ac2_bias_parts.csv`, 15-run means) +25% 1.126 / 1.117; picture book 1.00 at any bias (0 story rewrites) | §3 | measured on a simulated writer; **`UNVERIFIED` beyond +25%**, where +25% is used as a floor | `prototypes/page-fit/README.md` §A writer biased one way, "What `p4-11` should use" items 1, 2, 4 (after `p4-03-page-fit.m2-gathered`); the CSVs beside it |
 | I6 | Hindi books were asked for English words per page; laid-out pages hold 296 Hindi against 269 English words (+10%) | ×1.10 on Hindi text | `UNVERIFIED` (ADR 0004 B8) | `prototypes/page-fit/README.md` §Answers row 1; `adr/known-issues-adr.md` §4, round 1 #7 (+10%, not +20%) |
-| I7 | Render, hosted, 200-page bench book × 3 runs: Chrome $0.00266, Typst $0.00060 | ₹0.25 / ₹0.06 a book | `UNVERIFIED` (laptop seconds × published rate) | `adr/0002-hosting-and-jobs.md` §Cost at 100 and 1,000 books, rows 1-2; `prototypes/renderer-bench/README.md` |
-| I8 | Renders per book, worst over −15% to +15%: workbook up to 5, how-to 4, case 1, picture 2 | up to 5 / 3 = ×1.67 on I7 | measured, simulated writer | `prototypes/page-fit/README.md`, "What `p4-11` should use" item 1 |
-| I9 | Database and files, hosted: $28.12 a month at 100 books, $56.65 at 1,000 (12 months kept) | $0.281 / $0.0567 a book = **₹26.27 / ₹5.30** | `UNVERIFIED` (published prices × assumed sizes) | `adr/0006-data-and-storage.md` §Cost at the expected scale, totals rows |
-| I10 | Picture bytes at JPEG 95: photo 428-466 KB, flat art 133 KB (PNG 92), diagram 206 KB | for I9's 0.05 GB a book: a Basic book of 10 photos ≈ 4.6 MB of pictures | measured | `prototypes/print-files/README.md` §Answers rows 2-3 |
+| I7 | Render, hosted, 200-page bench book × 3 runs (2 fit renders + 1 contents render): Chrome $0.00266, Typst $0.00060 | ₹0.25 / ₹0.06 | `UNVERIFIED` (laptop seconds × published rate) | `adr/0002-hosting-and-jobs.md` §Cost at 100 and 1,000 books, rows 1-2 and :174-175; `prototypes/renderer-bench/README.md` |
+| I8 | Fit renders per book, worst over −15% to +25%: up to 5 (6 at +25%), plus the contents render | up to 6 / 3 = ×2 on I7; Premium (300 pages) × 300 / 200 | measured, simulated writer | `prototypes/page-fit/README.md` table and item 1; `adr/known-issues-adr.md` §ADR 0002 #7 |
+| I9 | Database and files, hosted: $28.12 a month at 100 books, $56.65 at 1,000 (12 months kept) | $0.2812 / $0.05665 a book = **₹26.29 / ₹5.30** | `UNVERIFIED` (published prices × assumed sizes) | `adr/0006-data-and-storage.md` §Cost at the expected scale, totals rows |
+| I10 | Picture bytes at JPEG 95: photo 428-466 KB, flat art 133 KB (PNG 92), diagram 206 KB | sizes behind I9's 0.05 GB a book: a Basic book of 10 photos ≈ 4.6 MB of pictures | measured | `prototypes/print-files/README.md` §Answers rows 2-3 |
 | I11 | Worker host | not priced | `UNVERIFIED` (M5) | `adr/0002-hosting-and-jobs.md` table row 4 |
 | I12 | Razorpay, rupees: 2% + 18% GST on the fee = **2.36%** of the price; normal refunds free, fee kept | ₹0.47 of ₹20 | published, CONFIRMED | `adr/0001-payment-provider.md` E2, E5, E6 |
-| I13 | PayPal, dollars: 4.40% + $0.30, 3.0% conversion spread; fee kept on refund | keeps 0.927 × P − $0.291 | published 28 Mar 2024, `UNVERIFIED` as today's (PQ1) | `adr/0001-payment-provider.md` E25 |
-| I14 | Images: ten cost ₹6.5-46.5 at list price (₹6.58-47.10 at I16) | ₹0.66-4.71 a picture | price CONFIRMED; count per tier and the model `UNVERIFIED` (`p4-09`) | `adr/0005-image-ai.md` Q3, E15; research/INDEX.md R3 |
-| I15 | Messaging: email ₹0.018 a book (receipt + ready); phone-only ₹0.59-1.18; a sign-up code ₹0.295 (India), ₹1.77 (US) | per book | published, `UNVERIFIED` abroad | `adr/0008-email-and-sms.md` §Cost lines (:192-195); `adr/0007-sign-in.md` §Limits |
+| I13 | PayPal, dollars: 4.40% + $0.30, 3.0% conversion spread; fee kept on refund | keeps 0.9273 × P − $0.2910 | published 28 Mar 2024, `UNVERIFIED` as today's (PQ1) | `adr/0001-payment-provider.md` E25 |
+| I14 | Images: ten cost ₹6.5-46.5 at list price (₹6.58-47.10 at I16) | ₹0.658-4.71 a picture | price CONFIRMED; count per tier and the model `UNVERIFIED` (`p4-09`) | `adr/0005-image-ai.md` Q3, E15; research/INDEX.md R3 |
+| I15 | Messaging, restated: email ₹0.018 a book (receipt + ready); a phone-only buyer ₹0.60-1.20; a sign-up code ₹0.299 (India), ₹1.79 (US); a notice ₹0.896 (India) | per book | published, `UNVERIFIED` abroad | `adr/0008-email-and-sms.md` §Cost lines (:192-195); `adr/0007-sign-in.md` §Limits |
 | I16 | ₹93.50 = $1 | — | ECB via Frankfurter, 2026-12-28 | URL above |
 
 ## Text per book, per tier and type
 
-**A**: measured, I1. **B**: all chapters written = A × planned ÷ written units (I2), the method ai-cost README uses
-for N1 (its ₹15.34, ₹12.98 and ₹12.97). **C**: planning bound = B × I5 for the type and size × 1.10 if Hindi (I6).
-Basic (50 pages) takes I5's 60-page figure. Premium (300 pages) takes the 120-page one, the largest measured, so
-Premium's C is `UNVERIFIED` beyond 120 pages. C counts every rewritten chapter at its full cost, judge calls included.
-This is an upper bound: the page-fit rewrites and `p4-08`'s length retries partly overlap.
+**A**: measured, I1. **B**: all chapters written = A × planned ÷ written units (I2), the method the ai-cost README uses
+for N1 (its ₹15.34, ₹12.98 and ₹12.97). **C**: planning figure = B × I5 at the book's measured bias b × 1.10 if Hindi
+(I6). Basic (50 pages) takes I5's 60-page figure. Premium (300 pages) takes the 120-page one, the largest measured.
 
-| Tier | Type, language | A ₹ peak | Units | B ₹ | × I5 | × I6 | **C ₹ peak** | C off-peak |
-|---|---|---|---|---|---|---|---|---|
-| Basic | course, en | 4.08 | 7 / 7 | 4.08 | 1.41 | — | **5.75** | 2.88 |
-| Basic | case, en | 7.67 | 4 / 8 | 15.34 | 1.056 | — | **16.20** | 8.10 |
-| Basic | how-to, en | 4.20 | 4 / 6 | 6.30 | 1.70 | — | **10.71** | 5.36 |
-| Basic | picture, en | 0.58 | 8 / 8 | 0.58 | 1.00 | — | **0.58** | 0.29 |
-| Basic | course, hi | 11.13 | 6 / 7 | 12.98 | 1.26 | 1.10 | **18.00** | 9.00 |
-| Basic | case, hi | 11.35 | 7 / 8 | 12.97 | 1.056 | 1.10 | **15.07** | 7.53 |
-| Basic | how-to, hi | 6.14 | 6 / 6 | 6.14 | 1.70 | 1.10 | **11.48** | 5.74 |
-| Basic | picture, hi | 1.17 | 8 / 8 | 1.17 | 1.00 | 1.10 | **1.29** | 0.64 |
-| **Basic** | **mean of 8** | 5.79 | | **7.45** | | | **9.89** | **4.94** |
-| Premium | course, en | 30.29 | 43 / 45 | 31.70 | 1.44 | — | **45.65** | 22.82 |
-| Premium | case, en | 50.82 | 32 / 50 | 79.41 | 1.058 | — | **84.01** | 42.01 |
-| Premium | how-to, en | 30.61 | 35 / 37 | 32.36 | 2.14 | — | **69.25** | 34.62 |
-| Premium | picture, en | 3.35 | 51 / 51 | 3.35 | 1.00 | — | **3.35** | 1.68 |
-| Premium | course, hi | 62.00 | 43 / 43 | 62.00 | 1.65 | 1.10 | **112.53** | 56.27 |
-| Premium | case, hi | ≈ 73 `UNVERIFIED` | not run | 73 | 1.058 | 1.10 | **84.96** `UNVERIFIED` | 42.48 |
-| Premium | how-to, hi | ≈ 39 `UNVERIFIED` | not run | 39 | 2.14 | 1.10 | **91.81** `UNVERIFIED` | 45.90 |
-| Premium | picture, hi | 6.01 | 51 / 51 | 6.01 | 1.00 | 1.10 | **6.61** | 3.31 |
-| **Premium** | **mean of 8** | | | **40.85** | | | **62.27** | **31.14** |
+**C is a planning figure, not a ceiling** (`UNVERIFIED`), for three reasons:
+1. Of the 16 books, 8 overshoot beyond the tested +25% or were not run. For those, I5 at +25% is a floor.
+2. B leaves out the cost of fixing the 73 chapters `p4-08` kept although they still failed the checks. Fixing them
+   "would cost more again" (ai-cost README §Cost per book, paragraph after the table).
+3. Page-fit rewrites and `p4-08`'s length retries partly overlap. This is the only reason C may be high.
 
-Worked, Basic how-to, Hindi: 6.14 × 6 ÷ 6 = 6.14; × 1.70 (I5, how-to, 60 pages) = 10.44; × 1.10 (I6) = **₹11.48**.
-A itself is tokens × price: e.g. course-workbook-basic-en (512 × 0.006 + 27,700 × 0.30 + 29,436 × 1.20) ÷ 10⁶ =
-$0.043636 × 93.50 = ₹4.08 (ai-cost README §The arithmetic). I5 has no Hindi how-to figure, so the English how-to figure
-is used for both. I5's case-book figure is part rewrites only.
+The direction of the error is therefore not known; reasons 1-2 point up. What settles it is in
+[§10](#unverified-and-what-settles-each).
 
-**Why peak.** Orders arrive at any hour, and N2 allows 30 minutes, so a book cannot wait for off-peak. Peak is the
-planning price, as in ADR 0004 §Each tier, measured. Off-peak is the floor.
+| Tier | Type, language | A ₹ peak | Units | B ₹ | b measured → I5 at | × I5 | × I6 | **C ₹ peak** | C off-peak |
+|---|---|---|---|---|---|---|---|---|---|
+| Basic | course, en | 4.08 | 7 / 7 | 4.08 | +24% → +25% | 1.08 | — | **4.41** | 2.20 |
+| Basic | case, en | 7.67 | 4 / 8 | 15.34 | +73% → +25% floor | 1.126 | — | **17.27** `UNVERIFIED` | 8.64 |
+| Basic | how-to, en | 4.20 | 4 / 6 | 6.30 | +75% → +25% floor | 2.46 | — | **15.50** `UNVERIFIED` | 7.75 |
+| Basic | picture, en | 0.58 | 8 / 8 | 0.58 | −29% → any | 1.00 | — | **0.58** | 0.29 |
+| Basic | course, hi | 11.13 | 6 / 7 | 12.98 | +1% → +5% | 1.13 | 1.10 | **16.14** | 8.07 |
+| Basic | case, hi | 11.35 | 7 / 8 | 12.97 | +47% → +25% floor | 1.126 | 1.10 | **16.06** `UNVERIFIED` | 8.03 |
+| Basic | how-to, hi | 6.14 | 6 / 6 | 6.14 | +34% → +25% floor | 2.46 | 1.10 | **16.61** `UNVERIFIED` | 8.31 |
+| Basic | picture, hi | 1.17 | 8 / 8 | 1.17 | −18% → any | 1.00 | 1.10 | **1.29** | 0.64 |
+| **Basic** | **mean of 8** | 5.79 | | **7.45** | | | | **10.98** | **5.49** |
+| Premium | course, en | 30.29 | 43 / 45 | 31.70 | +20% → +25% | 1.54 | — | **48.82** | 24.41 |
+| Premium | case, en | 50.82 | 32 / 50 | 79.41 | +76% → +25% floor | 1.117 | — | **88.70** `UNVERIFIED` | 44.35 |
+| Premium | how-to, en | 30.61 | 35 / 37 | 32.36 | +74% → +25% floor | 2.02 | — | **65.37** `UNVERIFIED` | 32.68 |
+| Premium | picture, en | 3.35 | 51 / 51 | 3.35 | −18% → any | 1.00 | — | **3.35** | 1.68 |
+| Premium | course, hi | 62.00 | 43 / 43 | 62.00 | +10% → +10% | 1.11 | 1.10 | **75.70** | 37.85 |
+| Premium | case, hi | ≈ 73 `UNVERIFIED` | not run | 73 | twin +47% → +25% floor | 1.117 | 1.10 | **89.70** `UNVERIFIED` | 44.85 |
+| Premium | how-to, hi | ≈ 39 `UNVERIFIED` | not run | 39 | twin +34% → +25% floor | 2.02 | 1.10 | **86.66** `UNVERIFIED` | 43.33 |
+| Premium | picture, hi | 6.01 | 51 / 51 | 6.01 | → any | 1.00 | 1.10 | **6.61** | 3.31 |
+| **Premium** | **mean of 8** | | | **40.85** | | | | **58.11** | **29.06** |
+
+Worked, Basic how-to, Hindi: b = 7,791 ÷ 5,796 − 1 = +34%. The tested bias of the same sign and at least as large is
++25%, the largest, so this is a floor. B = 6.14 × 6 ÷ 6 = 6.14; × 2.46 (how-to, 60 pages, +25%) = 15.10; × 1.10 (I6) =
+**₹16.61**. A itself is tokens × price, e.g. course-workbook-basic-en (512 × 0.006 + 27,700 × 0.30 + 29,436 × 1.20)
+÷ 10⁶ = $0.043636 × 93.50 = ₹4.08 (ai-cost README §The arithmetic). I5 has no Hindi how-to figure, so English
+how-to's is used. I5's case-book figure counts part rewrites only. I5 is not monotonic in b (how-to at 120 pages:
+2.14 at +15%, 2.02 at +25%), one more reason C is not a bound.
+
+**Why peak.** ADR 0004 plans on peak (§Each tier, measured), and so does this model. Peak covers 35 of 168 hours a
+week (I4). In IST that is 06:30-09:30 and 11:30-15:30 on weekdays, Indian daytime. If orders arrived evenly across the
+week, the average price would be 0.60 × peak. The real arrival pattern is unmeasured, so peak is the planning price and
+off-peak the floor.
 
 **Languages.** Only en and hi are measured. The other seven (SPEC's nine) are `UNVERIFIED`. Hindi used 3.11-3.30 output
 tokens per word against English's 1.46-2.05 (ai-cost README §Answers). An Indic or Arabic-script book is likely nearer
@@ -101,23 +112,23 @@ the Hindi rows, but no run shows it.
 
 | Line | Locally now | Hosted | Status |
 |---|---|---|---|
-| Rendering | ₹0 cash (this Mac) | Chrome ₹0.25 (I7) × up to 1.67 (I8) = **₹0.42**; Typst ₹0.06 × 1.67 = ₹0.09 | `UNVERIFIED`: M3 measures the engine on the host; the engine is `p4-13`'s choice |
-| Messaging | ₹0 (local log) | email **₹0.018**; a phone-only buyer ₹0.59-1.18 (I15) | published |
-| Images | ₹0 (placeholders) | n × ₹0.66-4.71 (I14); n per tier not set | `UNVERIFIED`: `p4-09`, and SPEC's image counts |
-| Database and files | ₹0 cash | **₹26.27** a book at 100 a month, **₹5.30** at 1,000 (I9) | `UNVERIFIED`: M5 and real sizes (I10 gives picture bytes) |
+| Rendering | ₹0 cash (this Mac) | Chrome ₹0.25 (I7) × 2 (I8) = **₹0.50** Basic (the 200-page bench, so high for 50 pages); × 1.5 for 300 pages = **₹0.75** Premium; Typst ₹0.12 / ₹0.18 | `UNVERIFIED`: M3 measures the engine on the host; the engine is `p4-13`'s choice |
+| Messaging | ₹0 (local log) | email **₹0.018**; a phone-only buyer ₹0.60-1.20 (I15) | published |
+| Images | ₹0 (placeholders) | n × ₹0.658-4.71 (I14); n per tier not set | `UNVERIFIED`: `p4-09`, and SPEC's image counts |
+| Database and files | ₹0 cash | **₹26.29** a book at 100 a month, **₹5.30** at 1,000 (I9) | `UNVERIFIED`: M5 and real sizes (I10 gives picture bytes) |
 | Worker host | ₹0 cash | not priced (I11) | `UNVERIFIED`: M5 |
 | Payment fee, ₹ | — | **2.36%** of the price (I12) | published |
-| Payment fee, $ | — | 4.40% + $0.30, then 3.0% spread (I13): **7.3% + $0.29** | `UNVERIFIED` today (PQ1) |
+| Payment fee, $ | — | 4.40% + $0.30, then 3.0% spread (I13): **7.27% + $0.291** | `UNVERIFIED` today (PQ1) |
 
 ## Per book, per tier
 
-Cost to make, at peak, on the planning bound C, images excluded (n = 0). Hosted adds rendering ₹0.42, email ₹0.018 and
-I9. The worker host is not priced, so every hosted total is a lower bound.
+Cost to make, at peak, on the planning figure C, images excluded (n = 0). Hosted adds rendering, email and I9: Basic
+₹0.50 + 0.018 + I9, Premium ₹0.75 + 0.018 + I9. The worker host is not priced, so every hosted total is a lower bound.
 
-| Tier | Locally now: mean (range) | Hosted, 1,000 a month: + ₹5.74 | Hosted, 100 a month: + ₹26.71 |
+| Tier | Locally now: mean (range) | Hosted, 1,000 a month | Hosted, 100 a month |
 |---|---|---|---|
-| Basic | **₹9.89** (₹0.58-18.00) | ₹15.62 (₹6.32-23.74) | ₹36.59 (₹27.29-44.71) |
-| Premium | **₹62.27** (₹3.35-112.53) | ₹68.01 | ₹88.98 |
+| Basic | **₹10.98** (₹0.58-17.27) | + ₹5.82 = ₹16.80 (₹6.40-23.09) | + ₹26.81 = ₹37.79 (₹27.39-44.08) |
+| Premium | **₹58.11** (₹3.35-89.70) | + ₹6.07 = ₹64.18 | + ₹27.06 = ₹85.17 |
 | Standard | not priced | — | — |
 
 Hosted at 100 books a month, the database fee (I9's $25 of $28.12) alone is ₹23.4 a book. That is above the ₹20 Basic
@@ -126,93 +137,100 @@ price, as ADR 0006 OQ1 already records.
 ## Refunds and failed books
 
 - **A refunded book** (normal refund, I12): the making cost is spent and the fee is not returned. Loss = C + 2.36% × P,
-  e.g. Basic at ₹20: ₹9.89 + ₹0.47 = **₹10.36**. Instant refunds (₹7.99-14.99) were rejected (ADR 0001 A6). A PayPal
-  refund keeps its fee (I13): loss = C + 7.3% × P + $0.29.
+  e.g. Basic at ₹20: ₹10.98 + ₹0.47 = **₹11.45**. Instant refunds (₹7.99-14.99) were rejected (ADR 0001 A6). A PayPal
+  refund keeps its fee (I13): loss = C + 7.27% × P + $0.291.
 - **A failed book**: an attempt that fails the validator is made again, up to 3 more times. When every attempt has
   failed, or at 24 hours, the order is refunded (SPEC F3 failure modes, :95-97). Worst case: 4 attempts × C + fee.
-  Basic at ₹20: 4 × 9.89 + 0.47 = **₹40.03**; Premium 4 × 62.27 = ₹249.08 + fee. A book delivered after k failed
+  Basic at ₹20: 4 × 10.98 + 0.47 = **₹44.40**; Premium 4 × 58.11 = ₹232.45 + fee. A book delivered after k failed
   attempts costs (k + 1) × C.
 - **Expected cost per delivered book** = C × (1 + attempts wasted per delivered book). How often an attempt fails is
   `UNVERIFIED`. `p4-08`'s per-chapter failure rates come from a looser rubric, with no whole-book validator and no
   release-bar model (ADR 0004). Each 10% of books needing one more attempt adds 10% to C. Settles: Phase 6/7 metering
   on the model that clears ADR 0004's bar.
-- **Credits returned** after a failure (SPEC F9 R44) cost what was spent on the failed attempts, as above. The credit is
-  not cash out.
+- **Credits returned** after a failure (SPEC F9, R44) cost what was spent on the failed attempts, as above. The credit
+  is not cash out.
 
 ## The sign-up credit loop
 
-f01 AC29 lets a deleted account's Google login, address or phone sign up again as new. The admin sets free sign-up
-credits (SPEC F1 step 3, F11). The loop is: sign up → order with the sign-up credits → delete → sign up again. **Each
-turn is a free book.** It costs C plus the sign-up message, and the attacker pays nothing. Priced at peak, if the
+f01 AC29 lets a deleted account's Google login, address or phone number sign up afresh as a new account. The admin sets
+free sign-up credits (SPEC F1 step 3, F11). The loop is: sign up → order with the sign-up credits → delete → sign up
+again. **Each turn is a free book.** It costs C plus the messages, and the attacker pays nothing. Priced at peak, if the
 sign-up credits buy one Basic book:
 
 | Route | Cost per turn | Cap per day | Worst day |
 |---|---|---|---|
-| Phone, India | ₹9.89 + ₹0.295 code = **₹10.18** | L4's cheap part: ₹700 ÷ ₹0.295 = 2,372 codes (ADR 0007 §Limits) | **₹24,147** |
-| Phone, US | ₹9.89 + ₹1.77 = ₹11.66 | 395 codes (same row) | ₹4,604 |
-| Google, or the email link | ₹9.89 + ₹0.009 email | **none**: L4 counts only codes to new numbers, and "Google and the email link still make an account" (ADR 0007 L4) | unbounded |
-| Premium credits instead | ₹62.27 + message | as above | ×6.3 |
+| Phone, India | ₹10.98 + ₹0.299 code = **₹11.28** | L4's cheap part: ₹700 at ₹0.295 = 2,372 codes (ADR 0007 §Limits) | ₹26,761 + the ready and final texts (₹0.896 each, L6's notice share, at most ₹325 a day) ≈ **₹27,086** |
+| Phone, US | ₹10.98 + ₹1.79 = ₹12.77 | 395 codes (same row) | ₹5,045 + up to ₹325 |
+| Google, or the email link | ₹10.98 + ₹0.009 email | **none**: L4 counts only codes to new numbers, and "Google and the email link still make an account" (ADR 0007 L4) | unbounded |
+| Premium credits instead | ₹58.11 + messages | as above | ×5.3 |
 
 So the sign-up credits need a guard. Per AC4, this is put to the owner as OQ1 below, recommended answer taken.
 
 ## Prices the owner could set
 
-Options, not decisions. Margin m = (P − fee − cost) ÷ P, so P = cost ÷ (1 − 0.0236 − m) in rupees. In dollars, PayPal
-keeps 0.927 × P − 0.291, so P = (cost$ + 0.291) ÷ (0.927 − m). Prices are before any GST on the sale, and are rounded
-to the rupee or the cent.
+These are options, not decisions. Margin m = (P − fee − cost) ÷ P, so in rupees P = cost ÷ (1 − 0.0236 − m). In
+dollars PayPal keeps 0.9273 × P − 0.2910, so P = (cost$ + 0.2910) ÷ (0.9273 − m). Prices are before any GST on the
+sale, rounded to the rupee or the cent. Because C is `UNVERIFIED` and not a ceiling ([§3](#text-per-book-per-tier-and-type)),
+each margin is a target, not a guarantee.
 
 | Tier, cost basis | Cost ₹ | 30% | 50% | 60% |
 |---|---|---|---|---|
 | Basic, all chapters B, mean, local | 7.45 | ₹11 | ₹16 | ₹20 |
-| **Basic, planning C, mean, local** | **9.89** | **₹15** | **₹21** | **₹26** |
-| Basic, C, mean, off-peak floor | 4.94 | ₹7 | ₹10 | ₹13 |
-| Basic, C, dearest type (Hindi course) | 18.00 | ₹27 | ₹38 | ₹48 |
-| Basic, C mean, hosted at 1,000 a month | 15.62 | ₹23 | ₹33 | ₹42 |
-| Basic, C mean, hosted at 100 a month | 36.59 | ₹54 | ₹77 | ₹97 |
+| **Basic, planning C, mean, local** | **10.98** | **₹16** | **₹23** | **₹29** |
+| Basic, C, mean, off-peak floor | 5.49 | ₹8 | ₹12 | ₹15 |
+| Basic, C, dearest type (English case) | 17.27 | ₹26 | ₹36 | ₹46 |
+| Basic, C mean, hosted at 1,000 a month | 16.80 | ₹25 | ₹35 | ₹45 |
+| Basic, C mean, hosted at 100 a month | 37.79 | ₹56 | ₹79 | ₹100 |
 | Premium, B, mean, local | 40.85 | ₹60 | ₹86 | ₹109 |
-| **Premium, C, mean, local** | **62.27** | **₹92** | **₹131** | **₹165** |
-| Premium, C, dearest type (Hindi course) | 112.53 | ₹166 | ₹236 | ₹299 |
-| Premium, C mean, hosted at 1,000 a month | 68.01 | ₹101 | ₹143 | ₹181 |
-| Premium, C mean, hosted at 100 a month | 88.98 | ₹132 | ₹187 | ₹236 |
-| **Basic, $, C mean** ($0.106) | — | $0.63 | $0.93 | $1.21 |
-| **Premium, $, C mean** ($0.666) | — | $1.53 | $2.24 | $2.92 |
+| **Premium, C, mean, local** | **58.11** | **₹86** | **₹122** | **₹154** |
+| Premium, C, dearest type (Hindi case) | 89.70 | ₹133 | ₹188 | ₹238 |
+| Premium, C mean, hosted at 1,000 a month | 64.18 | ₹95 | ₹135 | ₹171 |
+| Premium, C mean, hosted at 100 a month | 85.17 | ₹126 | ₹179 | ₹226 |
+| **Basic, $, C mean** ($0.117) | — | $0.65 | $0.96 | $1.25 |
+| **Premium, $, C mean** ($0.622) | — | $1.45 | $2.14 | $2.79 |
 
-Worked, Basic at 50% on C: 9.89 ÷ (1 − 0.0236 − 0.50) = 9.89 ÷ 0.4764 = ₹20.76 → **₹21**. The SPEC's "about ₹20"
-(C8) is a 48% margin on the local planning mean, and a loss hosted at 100 books a month (₹36.59 to make). One flat price per tier
-undercharges the dear types: a Hindi course book at ₹21 loses money at peak. **Option**: the owner prices per type or
-language, or prices on the dearest type. Packs and plans take the per-book cost above × the books they allow; their
-sizes are the owner's (SPEC F9). The $0.30 fixed fee is 32% of a $0.93 Basic book (ADR 0001: "36% of a $1 book").
+Worked, Basic at 50% on C: 10.98 ÷ (1 − 0.0236 − 0.50) = 10.98 ÷ 0.4764 = ₹23.05, so **₹23**. The SPEC's "about ₹20"
+(C8) is a 43% margin on the local planning mean, and a loss hosted at 100 books a month (₹37.79 to make).
+
+A flat price per tier earns less on the dear types. At ₹23, the dearest Basic type (₹17.27) still clears ₹5.19 locally
+but loses ₹0.63 hosted at 1,000 a month. **Option**: the owner prices per type or language, or prices on the dearest
+type. Packs and plans take the per-book cost above × the books they allow; their sizes are the owner's (SPEC F9).
+
+PayPal's whole take on a $0.96 Basic book is $0.36 (7.27% + $0.291), or 38%. ADR 0001 gives 36% on a $1 book for the
+same three parts.
 
 ## Basic's image count and text budget
 
 ADR 0004's release bar asks for text "within that tier's budget from `p4-11` (for Basic, N1 less images and
-rendering)", and ADR 0004 says `p4-11` fixes the image count. **Text budget** = ₹10 − n × ₹0.66 (cheapest, I14) −
-₹0.42 (hosted render, I7-I8):
+rendering)", and ADR 0004 says `p4-11` fixes the image count. **Text budget** = ₹10 − n × ₹0.658 (cheapest, I14) −
+₹0.50 (hosted render, I7-I8):
 
 | Basic images n | Text budget | Types within it on C, peak | On C, off-peak |
 |---|---|---|---|
-| 0 | ₹9.58 | 3: course en, both picture books | all 8 |
-| **5 (recommended for planning)** | **₹6.29** | 3: course en (5.75), both picture books | 5: course en, both how-to, both picture |
-| 10 | ₹2.99 | 2: both picture books | 3: course en, both picture books |
+| 0 | ₹9.50 | 3: course en, both picture books | all 8 |
+| **5 (recommended for planning)** | **₹6.21** | 3: course en (4.41), both picture books | 3: the same |
+| 10 | ₹2.92 | 2: both picture books | 3: course en, both picture books |
 
-**Recommended planning figure: 5 images in a Basic book, text budget ₹6.29** (*owner-delegated 2026-12-29: recommended
-option*, OQ2). 0 images makes N1 trivial and leaves the image feature (F6) empty in Basic. 10 images leaves under ₹3 for
-text, which only the English course book meets, and only off-peak. This figure feeds ADR 0004's bar. Feature 06 and `p4-09` set the
-product's real count. If they choose more, the text budget shrinks by ₹0.66 for each image. Either way, Basic at peak
-clears ₹6.29 only for three types today, so ADR 0004's B1-B4 (fewer retries, length control) must cut text cost by
-41-65% on the words books, or Basic plans on the cheapest images and off-peak, which N2 does not allow.
+**Recommended planning figure: 5 images in a Basic book, text budget ₹6.21** (*owner-delegated 2026-12-29: recommended
+option*, OQ2). 0 images makes N1 easy but leaves the image feature (F6) empty in Basic. 10 images leaves under ₹3 for
+text, which only the English course book and the picture books meet, and the course book only off-peak. This figure
+feeds ADR 0004's bar. Feature 06 and `p4-09` set the product's real count; each image above 5 takes ₹0.66 from the text
+budget. Either way, Basic at peak clears ₹6.21 for only three types today. So ADR 0004's B1-B4 (fewer retries, length
+control, which also lower b and so I5) must cut the other five types' text cost by 60-64%.
 
 ## UNVERIFIED, and what settles each
 
 | Item | Why `UNVERIFIED` | What settles it |
 |---|---|---|
+| Page-fit multipliers (I5) for the 8 books beyond +25% or not run, and beyond 120 pages | simulated writer; `p4-08`'s real overshoot was −29% to +76% (words written / asked) | `fit_bias.py WORK RESULTS <b>` at each measured b (+34%, +47%, +73%, +74%, +75%, +76%), locally, free (page-fit README item 4); or the B1-B4 rerun, which should bring b inside ±25% |
+| Fixing the 73 chapters kept failing (B) | not run | the B1-B4 rerun counts every planned chapter to a passing answer |
 | Premium Hindi case and how-to (I3) | not run (budget cap) | run them: ≈ $0.60 billed off-peak (₹73 + ₹39 projected at peak, ÷ 2, ÷ 93.50) when paid calls resume |
-| Page-fit multipliers (I5) beyond 120 pages, and for the real bias | simulated writer; `p4-08`'s real overshoot was +1% to +75% (words written / asked), partly outside I5's ±15% | `fit_bias.py WORK RESULTS <b>` at the measured b, locally, free (page-fit README item 4); or the B1-B4 rerun with a page-fit loop |
 | Hindi word-count correction (I6) | arithmetic | `layout` fixes Hindi's words per page; ADR 0004 B8 |
 | Other seven languages | not run | one Basic book ≈ $0.03 billed (Basic stage $0.2477 ÷ 8); the 4 types ≈ $0.12 a language |
 | Text on any model that clears ADR 0004's bar | `deepseek-flash` is not cleared; B1-B9 untested | ADR 0004 B1-B4 rerun ≈ $0.25 (deferred, no paid calls); B6 other providers (owner's keys) |
+| Order arrival by hour (peak share) | no orders yet | Phase 8 metering; then a time-weighted price |
 | Images (I14) | count and model not chosen | `p4-09`, feature 06 |
-| Rendering hosted (I7) | laptop seconds × published rate | ADR 0002 M3 |
+| Rendering hosted (I7, I8) | laptop seconds × published rate | ADR 0002 M3 |
 | Database, files, worker (I9, I11) | published prices × assumed sizes; worker not priced | ADR 0002 M5 (`p4-07`); ADR 0006's S and D measured in Phase 6 |
 | PayPal fees (I13) | page dated 28 Mar 2024 | first live dollar payment (ADR 0001 PQ1) |
 | Failure rate per book | no whole-book validator run on a cleared model | Phase 6/7 metering (F11 admin costs) |
@@ -225,17 +243,24 @@ Answered on the owner's autopilot instruction, each **owner-delegated 2026-12-29
 review at the `p4-12` gate.
 
 - **OQ1 (AC4; F9 and F1).** "Each sign-up credit grant can be had again by deleting the account and signing up anew
-  (f01 AC29). Phone sign-ups are capped by L4 at about ₹24,000 a day; Google and email are not capped. Do sign-up
-  credits need a guard?" Options: **(a) yes; keep free sign-up credits at 0 in admin until feature 09 specifies a
-  guard (recommended)**: no spec change, reversible in admin, no cost. (b) A guard that remembers a deleted identifier
-  (a keyed hash) and grants no second sign-up credit. It needs a legal reading against R14 and R48 (deletion keeps
-  only what the law requires). (c) Sign-up credits buy only the table of contents and chapter 1 (SPEC F2 step 4's
-  preview), never a whole book. Recommended (a), weighed against (b)'s legal question and (c)'s change to F9.
-  Follow-up for Phase 5: the guard goes into feature 09's plan.
+  (f01 AC29). Phone sign-ups are capped by L4 at about ₹27,000 a day; Google and email are not capped. Do sign-up
+  credits need a guard?" Options:
+  - **(a) Yes; keep free sign-up credits at 0 in admin until feature 09 specifies a guard (recommended).** No spec
+    change, reversible in admin, no cost.
+  - (b) A guard that remembers a deleted identifier (a keyed hash) and grants no second sign-up credit. It needs a
+    legal reading against R14 and R48 (deletion keeps only what the law requires).
+  - (c) Sign-up credits buy only the table of contents and chapter 1 (SPEC F2 step 4's preview), never a whole book.
+
+  Recommended (a), weighed against (b)'s legal question and (c)'s change to F9. Follow-up for Phase 5: the guard goes
+  into feature 09's plan.
 - **OQ2 (ADR 0004, SPEC "image counts per tier").** "How many images should a Basic book plan for?" Options: 0, **5
   (recommended)**, 10 ([§9](#basics-image-count-and-text-budget)). It is a planning figure for ADR 0004's text budget.
   Feature 06 and `p4-09` decide the product's count.
-- **OQ3 (AC3).** "One price per tier, or per type and language?" Options: **(a) per tier, set on the planning mean,
-  with the admin's per-book cost (F11) watched for the dear types (recommended)**; (b) per type and language; (c) per
-  tier on the dearest type. (a) keeps the SPEC's three tiers and "about ₹20" for Basic. (b) adds price lines the SPEC
-  does not have. (c) prices Basic at ₹38, against C8.
+- **OQ3 (AC3).** "One price per tier, or per type and language?" Options:
+  - **(a) Per tier, set on the planning mean, with the admin's per-book cost (F11) watched for the dear types
+    (recommended).**
+  - (b) Per type and language.
+  - (c) Per tier on the dearest type.
+
+  (a) keeps the SPEC's three tiers and "about ₹20" for Basic. (b) adds price lines the SPEC does not have. (c) prices
+  Basic at ₹36, against C8.
