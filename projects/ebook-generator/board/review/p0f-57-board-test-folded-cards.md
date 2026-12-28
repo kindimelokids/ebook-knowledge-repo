@@ -71,7 +71,20 @@ Other readers of closures: `split.sh:32` and `release.sh:196,204` name SPLIT/ACC
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: FAIL
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/board-scripts.sh:126 (fixture `fold-marked`), :517 (`57 AC3`) | The AC3 test does not test what its name says. `fold-marked` has no `- Round 1:` line. So `release.sh fold-marked done` is refused by `require_round_line` (release.sh:196), which runs before the done gate at release.sh:204 is reached. The test would pass whatever the done gate does with FOLDED. The card's pre-flight gives this test as the AC3 evidence. | I made a scratch copy at 9baa7cd and changed release.sh:204 to `[ "$closing" = SPLIT ] \|\| [ "$closing" = ACCEPTED ] \|\| [ "$closing" = FOLDED ] \|\| [ "$verdict" = PASS ]`, so the done gate now accepts a FOLDED marker alone, which AC3 forbids. `board-scripts.sh` still prints `ok 57 AC3 FOLDED alone does not take review/ to done/` and `0 failure(s)`. This is the natural next mistake, since FOLDED now sits next to SPLIT and ACCEPTED in `card_closure`, and nothing would catch it. |
+| 2 | Low | factory/scripts/tests/board-scripts.sh:513-516 | `closure_of` takes two placeholder arguments (`x x`) that it never uses. Only `$3` and `$4` are read. | The next reader has to work out what the `x x` arguments are for. They do nothing. |
+| 3 | Low | factory/scripts/tests/board-scripts.sh:515 | AC2 says "a `done/` card with no closing record ... test 27 still fails on it (shown on a scratch board)". The test instead calls `card_closure` on a `review/` card. The test-27 loop itself never runs on a scratch `done/` card. | If the loop at :508-512 were changed (for example, a different glob, or `continue` on an empty closure), 57 AC2 would stay green. The risk is small because the loop is not part of this diff. |
+| 4 | Low | factory/scripts/lib.sh:282 | `card_closure` now treats a hand-written `## Review — outcome: FOLDED into <anything>` heading as a closure. Test 27 does not check that the card is a non-code card, or that the list exists and holds its id. These are the checks `release.sh --folded` makes. This is the same weakness SPLIT and ACCEPTED already have. | A code card moved by hand into `done/` with that heading pasted in passes test 27. |
+
+Notes: All six tests at 9baa7cd exit 0 (board-scripts 0 failures; 57 AC1/AC2/AC2-fence/AC3 ok; no `27 AC2 ... still matches`). At 0766b38 (before fix): 156 failures (155 + 57 AC1); AC2 and AC3 already green there, expected for AC3 given finding 1. FOLDED inside a code fence is ignored. release.sh does not accept FOLDED at :196 or :204; split.sh:32 matches only SPLIT or ACCEPTED; no gate or cleanup script calls card_closure. Nothing in board/done/ changed; all 155 FOLDED headings are release.sh:84's exact form and resolve to FOLDED.
+````
 - Round 2: pending
 
 ## Handoff log
