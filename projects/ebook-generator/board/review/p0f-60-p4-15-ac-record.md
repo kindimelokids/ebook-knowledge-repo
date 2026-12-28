@@ -4,7 +4,7 @@ title: "Tick p4-15's met criteria and mark AC2's deferral, as its pre-flight tab
 phase: 0
 agent: janitor
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/done/p4-15-adr-image-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-29T05:08:41+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-60-p4-15-ac-record — tick p4-15's met criteria and mark AC2's deferral, as its pre-flight table says
@@ -75,3 +77,4 @@ say what the table says. A correction to a board record: Factory document gate, 
   (HANDOFF §Next action, "open record gaps"). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC1, AC3, AC4 and marked AC2 deferred in p4-15; gate-records.sh passes; to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). AC1/3/4 ticked, AC2 deferred, as pre-flight table says
