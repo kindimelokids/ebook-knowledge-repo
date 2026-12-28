@@ -66,7 +66,7 @@ lists that now hold their content. Hand-moving them is forbidden (AGENTS.md rule
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Factory script card) on 2026-12-29, 2 items fixed (the test fixture's list sat where `cleanup.sh` demands an INDEX, moved to `kitest/`; `README.md` and `factory/INDEX.md` described `release.sh` without the new form, now updated).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Factory script card) on 2026-12-29, again after the round-1 fix (0 more items), 2 items fixed (the test fixture's list sat where `cleanup.sh` demands an INDEX, moved to `kitest/`; `README.md` and `factory/INDEX.md` described `release.sh` without the new form, now updated).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
@@ -101,6 +101,25 @@ VERDICT: FAIL
 Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the lib.sh helpers it uses, and the edited documents. All five tests pass (board-scripts 553 ok / 0 failures, any-tool 13, session-identity 67, gate-records 1, dry-run 0 unexpected). Tests written to fail first: at c6ae6ba on a scratch copy board-scripts gives 11 failures, matching the card. Apart from the push retry: every check runs before kr_begin_move, so a bad id moves none; ids match exactly (x1 ≠ x10, a.b ≠ a); the claimed, not-in-todo, code-card, unknown and duplicate refusals exist; one commit, one push. Race scripts: scratchpad/race3.sh (full-size) and race.sh (small), throwaway sandboxes only. AC5 left to the coordinator, not graded. --folded not run against the real board.
 ````
 
+### Round 1 fix record (High 1: a fold must never publish a card someone claimed meanwhile)
+
+- Before: `kr_publish` rebased the fold commit over origin after a rejected push. Tests added first (`56 R1 ...`, a pre-push
+  hook on session A makes session B claim a card after A's sync; full-size 60-line cards `rb-*`, small cards `rs-*`, and an
+  unrelated push `ro-*`). On the unfixed `release.sh` the new tests gave 11 failures: `rb` leaves the checkout mid-rebase and
+  not clean, `rs` loses its naming of the claimed card and leaves the claim, and the redo case never completes (the two RACE
+  checks fail after, because A is left mid-rebase).
+- Change: `release.sh --folded` now pushes with `kr_push`. On a rejected push (`rc` 1) it calls `kr_take_back` (the fold commit
+  is undone, the cards are put back), loops, syncs, and runs every check again (column, claimed, code, list) on what origin
+  holds, then redoes the move. A card claimed meanwhile now fails the check and the whole fold refuses, nothing moved. After
+  `FACTORY_CLAIM_ATTEMPTS` (default 4) rejected pushes it exits 2 (`lost`), nothing moved. Any other push failure takes the
+  fold back and dies.
+- After: board-scripts 573 ok / 0 failures (20 new "56 R1" checks pass: a claim in between refuses with nothing moved on
+  origin or here, the claim stays on origin, no rebase and a clean checkout, for full-size and small cards; an unrelated push
+  in between redoes the fold, one commit level with origin). any-tool 13, session-identity 67, gate-records 1, dry-run 0
+  unexpected.
+- Findings 2-6 are gathered, unfixed, on `p0f-56-fold-release.m1-gathered`.
+
+
 ## Handoff log
 
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` AC4. Run it before Phase 5 planning, so
@@ -110,3 +129,4 @@ Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the li
 - 2026-12-29 s-Prashants-MacBook-Pro-69ed8f37: `release.sh --folded <list> -m 'folded into <list-name>' <id>...` built test-first; also touched `README.md`, `factory/INDEX.md` and `definition-of-done.md` (they describe the script / the closures; not in `modules`). AC5 (the 155-card run) left to the coordinator, to run after review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). fold move built test-first; AC5 (the 155-card run) is the coordinator after review
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL (High 1) fixed test-first: a rejected push now takes the fold back and re-checks every card on origin instead of rebasing over it. Findings 2-6 on `p0f-56-fold-release.m1-gathered`.
