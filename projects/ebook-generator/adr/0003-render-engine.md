@@ -32,7 +32,7 @@ ADR 0002's worker as a child process is ADR 0002's (E3). **Every other choice he
    host provides the binary; a Typst upgrade is its own card (Decision 8).
 2. **Typst stays inside `render`'s adapter.** `src/modules/render/adapters/typst/` holds everything Typst: the source it
    writes, the element library that draws each of the four types' element kinds, the CLI flags, the colour space per
-   format, picture conversion and post-steps. The port stays vendor-neutral: `render(content, format) → {bytes, pages,
+   format and picture conversion. The port stays vendor-neutral: `render(content, format) → {bytes, pages,
    overflows}`, where `overflows` lists `{partRef, neededPt, boxPt}` for text taller than its fixed box (Decision 5; an
    addition to the map's row). `layout.compose` gives an **engine-neutral** `RenderInput`: elements per page kind, token
    values resolved (each colour with an RGB **and** a CMYK value), page size and bleed, font files by path, pictures as
@@ -54,8 +54,12 @@ ADR 0002's worker as a child process is ADR 0002's (E3). **Every other choice he
    box; the adapter reads the marks with `typst eval 'query(<overflow>)…'`, the replacement 0.15.1 names for the
    deprecated `typst query` (E13), and returns them as `overflows`. `validator` treats a non-empty list as a failed free
    check, the case `p4-03` found page counts cannot see (E8).
-6. **Right to left.** An all-Urdu book's PDF gets `/ViewerPreferences /Direction /R2L` from a post-render step in the
-   adapter: Typst writes `/L2R` (E6). The tool is not chosen (`UNVERIFIED`).
+6. **Right to left, set by the template, with no post-step.** Typst writes `/ViewerPreferences /Direction` and `/Lang`
+   from the `text(lang)` in force at the document's start (E25). So the adapter's first rule in every document is a
+   root `set text(lang: <book language>)`, before any content; a page in another language (an English title page)
+   sets its own `text(lang:)` locally. A language set only per chapter, or a root rule after the first page, leaves
+   `/L2R` (E25, as `p4-04`'s mixed book, E6). The page's binding side is set explicitly from the book's direction,
+   never `binding: auto`, which follows each page's language and flips inside a mixed book (E25).
 7. **EPUB is not decided here.** Its adapter will take the same `RenderInput`; Typst's HTML export is experimental and
    behind a flag (E17), so nothing here assumes Typst makes the EPUB. The demo keeps Chrome until its render is rebuilt
    on this port; it is not product code.
@@ -69,7 +73,7 @@ ADR 0002's worker as a child process is ADR 0002's (E3). **Every other choice he
 | **Page fit** (N3: N to N+2; `p4-03`) | The fit loop needed at most 5 renders at ±15% writer bias and 6 at +25%, no miss in 252 books (E7, in Chrome). Typst and Chrome break the 200-page bench book onto the same 201 pages, every opener on the same page number (E4) | **Met, by carry-over**: renders per book and words per page are re-measured on the Typst templates once built (follow-up). `UNVERIFIED` for Typst's own templates until then |
 | **Overflow of a fixed box** (feature-05 D3, E23; `p4-03` AC3) | Marks listed exactly the parts cut at their row: 0, 1 and 4 of 7 in three fillings; clipped, never drawn into the next row (E13). Chrome draws the overflow over the next part, page count unchanged (E8) | **Met** |
 | **Hindi** (Devanagari shaping) | Shaped; Kohinoor Devanagari as the tokens say (Chrome picked another face) (E4, E6) | **Met** by the agent's eye; a native reader before the core launch (owner, E1) is `UNVERIFIED` |
-| **Urdu** (Nastaliq, right to left) | Nastaliq shaped, `lang: "ur"` sets the direction and starts the grid at the right (E4); `/Direction /R2L` needs Decision 6 (E6) | **Met** with Decision 6's post-step; native reader before Urdu ships, `UNVERIFIED` |
+| **Urdu** (Nastaliq, right to left) | Nastaliq shaped, `lang: "ur"` sets the direction and starts the grid at the right (E4); a root `set text(lang: "ur")` writes `/Direction /R2L`, also with an English title page first (E25) | **Met** by Decision 6's template rule; an explicit `binding: right` is untested; native reader before Urdu ships, `UNVERIFIED` |
 | **Print rules** (`p4-10` rows 2-16) | File D2 passes rows 7 (CMYK), 8 (no ICC), 9 (text ≤ 24 pt 100% black), 13 (no bookmarks or annotations) and every row Typst passed before: trim, bleed, fonts embedded, 300 ppi (305 for a photo into the bleed), no transparency, text ≥ 7 pt, all margins (E12) | **Met**, except two rules stated as advice: row 5 (fonts fully embedded, KDP "recommend": all subsets) and row 12 (PDF/X, KDP "preferred": Typst lists no PDF/X, E16). **Accepted** until a printer requires them ([Revisit when](#revisit-when)) |
 | **Row 9 is the theme's too** | D1 failed row 9 on one 17 pt heading in the accent colour; D2, the heading in ink, passed (E12) | The engine does either; which one is the owner's (`p2-09-feature-08-library.m1`) |
 | **Time per book** (N2: 30 min to 300 pages; ADR 0002: no step over 300 s) | 301 pages: **1.35 s** wall, 6.75 CPU s (E15). Worst loop, 6 renders: 6 × 1.35 = **8.1 s** here; 6 × 6.75 ÷ 2 = **20.3 s** if CPU-bound on 2 vCPUs | **Met** with a wide margin; the server figure is `UNVERIFIED` (no `p4-07` run) |
@@ -110,7 +114,7 @@ ADR 0002's worker as a child process is ADR 0002's (E3). **Every other choice he
 - `p4-04-renderer-bench.m1-gathered` AC2: E14 traces Typst's Bold-for-800 to the port's weight value.
 - Production fonts and their licences, which the theme tokens leave to Phase 4 (E24): not yet carded; for the gate packet.
 - The CMYK profile and whether RGB is accepted: `p4-10`'s question to printers, sent by the owner.
-- EPUB: its own ADR (not yet carded). `/Direction /R2L` post-step tool: with `render`'s build.
+- EPUB: its own ADR (not yet carded).
 - `p4-07` (deferred): run Typst on the chosen host (ADR 0002 M3).
 
 ## Context
@@ -122,7 +126,7 @@ on this Mac first, with no paid service (E1), in ADR 0002's worker as a child pr
 of three on time and features (E4); `p4-03` measured the fit loop in Chrome (E7, E8); `p4-10` graded Chrome's and
 Typst's PDFs against the print rules and found both failing three (E9, E10). This card measured what the decision
 would otherwise assume: that Typst can pass those rules, report an overflow, ignore host fonts, and render 300 pages
-in time (E12-E15).
+in time (E12-E15), and, after review, what sets the reading direction (E25).
 
 ## Evidence
 
@@ -133,7 +137,7 @@ in time (E12-E15).
 | E3 | Rendering in the worker, engine as a child process through `render`; host provides the binary; no step over 300 s | `adr/0002-hosting-and-jobs.md` Decision 4, 5; constraints 3, 6 (proposed) | 2026-12-29 |
 | E4 | 201-page bench: Typst 0.96 s, 4.38 CPU s, 822.6 MB; Chrome 9.79 s; react-pdf 9.72 s, 194 pages. Typst 7 of 7 features, Chrome 2 by workaround, react-pdf Nastaliq fails; same 201 pages in Chrome and Typst; JPEGs kept byte for byte; Typst bleed with TrimBox | `prototypes/renderer-bench/README.md` §AC1, §AC2, §AC3 (`p4-04`) | 2026-12-25 |
 | E5 | Re-run of E4: Typst 1.07 s, 4.71 CPU s, 824.4 MB; Chrome 10.17 s, tree 1,789.7 MB; react-pdf 10.70 s; same pages; $0.00106 per 1000 pages for Typst CPU-bound | `prototypes/render-engine/README.md` §Q4, `bench-rerun-summary.json` | 2026-12-29 |
-| E6 | Typst writes `/Direction /L2R`, Chrome nothing; Chrome: no `target-counter`, no `string-set`, CSS `bleed` ignored; Chrome on this Mac never picks Kohinoor Devanagari | `prototypes/renderer-bench/README.md` §AC2, §How each port differs | 2026-12-25 |
+| E6 | In `p4-04`'s mixed book (language set per chapter) Typst writes `/Direction /L2R`, Chrome nothing; Chrome: no `target-counter`, no `string-set`, CSS `bleed` ignored; Chrome on this Mac never picks Kohinoor Devanagari | `prototypes/renderer-bench/README.md` §AC2, §How each port differs | 2026-12-25 |
 | E7 | Fit loop: at most 5 renders at ±15%, 6 at +25%, 0 of 252 books outside N to N+2; Chrome render 1.32-2.60 s (477 renders), 1.39-1.45 s of it start-up | `prototypes/page-fit/README.md` §Answers, §A writer biased one way; recomputed here from `ac2_bias_books.csv`, `ac2_bias_renders.csv` | 2026-12-25, rechecked 2026-12-29 |
 | E8 | Chrome PDF: a case part over its row is drawn over the next part; page count stays 1 | `prototypes/page-fit/README.md` §AC3 | 2026-12-24 |
 | E9 | Chrome file A and Typst file B fail rows 7, 9, 13; B also row 8; `cmyk()` text is DeviceCMYK [0,0,0,1]; printers' question waits | `prototypes/print-files/README.md` §Q1, §The question for the print services | 2026-12-28 |
@@ -152,6 +156,7 @@ in time (E12-E15).
 | E22 | WeasyPrint failed to install on this Mac | `prototypes/renderer-bench/installs.json` | 2026-12-25 |
 | E23 | A case book's parts are fixed boxes; the long-case rule | `prototypes/page-fit/README.md` §AC3, feature-05 D3 | 2026-12-24 |
 | E24 | The themes use macOS system fonts; the production fonts and licence are Phase 4's | `design/book-themes/reference-case-book/tokens.md` §Fonts and licensing; `design/compare.md` item 6 | 2026-12-24 |
+| E25 | Root `set text(lang: "ur")` first: `/R2L`, `/Lang` ur, also with an English title page in `text(lang: "en")`; per-chapter language only, or a root rule after the title page: `/L2R`; `binding: auto` follows each page's language | `prototypes/render-engine/README.md` §Q5, `r2l.json`, `r2l-bleed-all-pages.json`; two runs | 2026-12-29 |
 
 ## Revisit when
 

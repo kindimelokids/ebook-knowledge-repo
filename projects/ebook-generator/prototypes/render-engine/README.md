@@ -12,10 +12,11 @@
 3. [Q2: overflow of a fixed box](#q2-overflow-of-a-fixed-box) — file E, three fillings
 4. [Q3: fonts from a folder, and the Heavy face](#q3-fonts-from-a-folder-and-the-heavy-face) — file F
 5. [Q4: time and memory](#q4-time-and-memory) — `p4-04` re-run, and a 301-page book
-6. [Not tested](#not-tested)
-7. [Re-run it](#re-run-it) — commands; what repeats exactly
-8. [Question and stop rule](#question-and-stop-rule) — committed before the code and the results
-9. [Files beside this one](#files-beside-this-one)
+6. [Q5: what sets the reading direction](#q5-what-sets-the-reading-direction) — five files; round 1, High 1
+7. [Not tested](#not-tested)
+8. [Re-run it](#re-run-it) — commands; what repeats exactly
+9. [Question and stop rule](#question-and-stop-rule) — committed before the code and the results
+10. [Files beside this one](#files-beside-this-one)
 
 ## Answers
 
@@ -24,6 +25,7 @@
 | Q1. Can a Typst print interior pass the rows both `p4-10` files failed? | **Yes.** D2 passes rows 7 (CMYK), 8 (no ICC), 9 (text ≤ 24 pt 100% black) and 13 (no bookmarks or annotations), and every row `p4-10`'s B passed. D1 failed row 9 on one run only: a 17 pt heading in the theme's accent colour, a theme choice |
 | Q2. Can the renderer tell that text overflowed a fixed box, without counting pages? | **Yes.** `typst query` listed exactly the parts cut at their row in all three fillings (0, 1 and 4 of 7); the text is clipped to its row, none drawn into the next |
 | Q3. Output independent of host fonts; whose is the Heavy-face gap? | **Yes, byte for byte:** compiling with only four font files on `--font-path` and system fonts ignored gives the same PDF as with system fonts. Weight 800 embeds AvenirNext-Bold and **900 embeds AvenirNext-Heavy**: the gap `p4-04` saw is the port's weight value |
+| Q5. What sets `/Direction /R2L`? | **The document-level language:** a root `set text(lang: "ur")` as the file's first rule gives `/R2L`, also with an English title page in `text(lang: "en")`; a language set only per chapter, or a root rule after the title page, gives `/L2R`. With `binding: auto` the binding side follows the language of each page's content, so it flips inside a mixed book |
 | Q4. Time and memory | `p4-04` re-run: Typst **1.07 s** median (4.71 CPU s), Chrome 10.17 s, react-pdf 10.70 s; same pages. A **301-page** book in Typst: **1.35 s** median wall, 6.75 CPU s, 1,224 MB max RSS |
 
 ## Q1: a Typst print interior against the print rules
@@ -102,10 +104,31 @@ sized by one untimed compile (301 pages) before the timed runs; 38 openers and 1
 |---|---|---|---|---|---|
 | 1 / 2 / 3 | 301 | 1.35 / 1.35 / 1.38 | 6.75 / 6.65 / 6.86 | 1,223.9 / 1,220.2 / 1,227.2 | 72.9 (all equal) |
 
+## Q5: what sets the reading direction
+
+Added for round 1, High 1 (`QUESTION-R2L.md`, app `dd0ca55`; code `d0402e3`). `g-r2l.typ`, A5, `binding: auto`, 3 mm
+bleed on top, bottom and outside; one compile per case; `r2l.json` from `r2l_read.py`.
+
+| Case | Root `set text(lang:)` | Content | `/Direction` | `/Lang` | Outside (bleed) edge per page |
+|---|---|---|---|---|---|
+| G1 | `ur`, first line | all Urdu | **/R2L** | ur | left, right |
+| G2 | none | English chapter, then Urdu chapter, `lang` set inside each | /L2R | en | right, right |
+| G3 | none | English title page, then Urdu chapters with `lang: "ur"` inside | /L2R | en | right, right, left |
+| G4 | `ur`, first line | English title page in `text(lang: "en")`, then Urdu | **/R2L** | ur | left, right, left |
+| G5 | `ur`, after the title page | English title page, then Urdu | /L2R | en | right, right, left |
+
+- **Rule:** `/Direction` and `/Lang` follow the `text(lang)` in force at the document's start: a root set rule before
+  any content. A later root rule (G5) or chapter-level rules (G2, G3, `p4-04`'s way) leave `/L2R`.
+- **Binding** with `binding: auto`: G1 and G4 alternate as a right-bound book throughout. In G2, G3 and G5 page 1 is
+  left-bound and the Urdu pages right-bound, so the outside edge repeats (right, right): one book, two binding sides.
+  The per-page column (`r2l-bleed-all-pages.json`) comes from `r2l_all_pages.py`, added after the first results (app
+  `c7cd593`); the pre-committed reader reads pages 1 and 2 only, which already show the flip. Run twice: identical.
+- An explicit `binding: right` was not tried; `p4-10`'s file B shows an explicit `binding: left` alternates correctly.
+
 ## Not tested
 
 A server, Vercel or a 2-vCPU limit (`p4-07` deferred); a colour-managed CMYK conversion or a printer's profile; a
-printed proof; a wrap cover file; EPUB in any engine; `/ViewerPreferences /Direction /R2L` set after render (`p4-04`);
+printed proof; a wrap cover file; EPUB in any engine; an explicit `binding: right` (Q5);
 the overflow query's time; a native reader of Hindi or Urdu; the licences of the theme fonts; Typst versions other
 than 0.15.1.
 
@@ -122,6 +145,7 @@ git -C ebook-app archive ab859de prototypes/renderer-bench | tar -x -C "$d"     
 KR=/path/to/knowledge-repo TYPST=/path/to/typst "$d/prototypes/renderer-bench/run_all.sh" "$d/qa" "$d/qa-results"
 mkdir "$d/b" && git -C ebook-app archive ab859de prototypes/renderer-bench | tar -x -C "$d/b"
 KR=/path/to/knowledge-repo TYPST=/path/to/typst "$P/q4_300.sh" "$d/b/prototypes/renderer-bench" "$d/q4b" "$d/q4b-results" 26 6 6
+TYPST=/path/to/typst "$P/run_r2l.sh" "$d/q5" "$d/q5-results"                       # Q5
 ```
 
 Run three times for Q1-Q3 (D1 once, D2 twice): grades, checks (apart from the file path), overflow marks, font
@@ -131,7 +155,7 @@ lists and the CMYK pictures repeated byte for byte. Times vary from run to run.
 
 `QUESTION.md`, app commit `1b981bf`, before any code; the code in `ead176a`, before any result. D1 failed row 9, so
 D2's one change was committed (`23e6413`, its rule form corrected in `3542516`) before D2 ran; the stop rule allowed
-three variants and two were used. No port or file changed after its timed or graded run. Trial compiles while
+three variants and two were used. Q5: `QUESTION-R2L.md` (`dd0ca55`) before its code (`d0402e3`), before its results; `c7cd593` added the every-page reader after them. No port or file changed after its timed or graded run. Trial compiles while
 writing the files checked syntax only, on blank pictures; no result comes from them.
 
 ## Files beside this one
@@ -145,5 +169,6 @@ writing the files checked syntax only, on blank pictures; no result comes from t
 | `F-fonts.json`, `F-cmp.txt` | embedded font names per compile; whether the two PDFs are identical |
 | `bench-rerun-runs.csv`, `bench-rerun-summary.json` | Q4(a): the nine runs and the medians |
 | `q4b_runs.csv` | Q4(b): the three 301-page runs |
+| `r2l.json`, `r2l-bleed-all-pages.json` | Q5: `/Direction`, `/Lang`, page boxes of pages 1-2; the outside edge of every page |
 | `typst-version.txt` | `typst 0.15.1 (9dfd3a08)` |
 | `pages/` | `D-p2-contents.png`, `D-p4-photo.png`, `D-p7-bleed-photo.png`, `E-base.png`, `E-treat15.png`, `E-all2.png`, `F-fontdir.png` |

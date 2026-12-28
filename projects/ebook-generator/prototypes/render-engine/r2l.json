@@ -1,0 +1,187 @@
+{
+ "G1.pdf": {
+  "Direction": "/R2L",
+  "Lang": "ur",
+  "pages": 2,
+  "page1": {
+   "trim": [
+    8.5,
+    8.5,
+    428.03,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "left",
+   "binding": "right"
+  },
+  "page2": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  }
+ },
+ "G2.pdf": {
+  "Direction": "/L2R",
+  "Lang": "en",
+  "pages": 2,
+  "page1": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  },
+  "page2": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  }
+ },
+ "G3.pdf": {
+  "Direction": "/L2R",
+  "Lang": "en",
+  "pages": 3,
+  "page1": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  },
+  "page2": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  }
+ },
+ "G4.pdf": {
+  "Direction": "/R2L",
+  "Lang": "ur",
+  "pages": 3,
+  "page1": {
+   "trim": [
+    8.5,
+    8.5,
+    428.03,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "left",
+   "binding": "right"
+  },
+  "page2": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  }
+ },
+ "G5.pdf": {
+  "Direction": "/L2R",
+  "Lang": "en",
+  "pages": 3,
+  "page1": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  },
+  "page2": {
+   "trim": [
+    0.0,
+    8.5,
+    419.53,
+    603.78
+   ],
+   "media": [
+    0.0,
+    0.0,
+    428.03,
+    612.28
+   ],
+   "bleed_outside": "right",
+   "binding": "left"
+  }
+ }
+}

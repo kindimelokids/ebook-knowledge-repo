@@ -59,13 +59,18 @@ The module map's `render` port has no deciding card. The benchmark, page-fit, Ve
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `adr/0003-render-engine.md` follows `factory/templates/adr.md` (frontmatter :1-9, INDEX :13, Decision :28, Consequences :91, Alternatives :80, Evidence :127, Revisit :156); every fact cites E1-E24 (:129-154), each with a prototype path or URL and a date; prototype `prototypes/render-engine/README.md`, app `card/p4-13-adr-render-engine` (`1b981bf` question, `ead176a` code, `23e6413`/`3542516` D2 before it ran) | yes |
-| AC2 | `adr/0003-render-engine.md:65-78`: page fit, overflow, Hindi, Urdu RTL, print rules (met; rows 5 and 12 advice, accepted), time (301 pages 1.35 s; 6 renders 8.1 s), memory, cost; what is `UNVERIFIED` named per row | yes |
-| AC3 | Module `render` and its adapter path, vendor types kept inside: `adr/0003-render-engine.md:30-41` (Decision 1-2); six rejected alternatives with triggers :80-89; Revisit when :156-164 | yes |
-| AC4 | `adr/INDEX.md` row 0003, 164 lines (`wc -l adr/0003-render-engine.md`) | yes |
+| AC1 | `adr/0003-render-engine.md` follows `factory/templates/adr.md` (frontmatter :1-9, INDEX :13, Decision :28, Consequences :95, Alternatives :84, Evidence :131, Revisit :161); every fact cites E1-E25 (:135-159), each with a prototype path or URL and a date; prototype `prototypes/render-engine/README.md`, app `card/p4-13-adr-render-engine` (`1b981bf` question, `ead176a` code, `23e6413`/`3542516` D2 before it ran) | yes |
+| AC2 | `adr/0003-render-engine.md:69-82` (Urdu row :76 on Q5's measurement, E25): page fit, overflow, Hindi, Urdu RTL, print rules (met; rows 5 and 12 advice, accepted), time (301 pages 1.35 s; 6 renders 8.1 s), memory, cost; what is `UNVERIFIED` named per row | yes |
+| AC3 | Module `render` and its adapter path, vendor types kept inside: `adr/0003-render-engine.md:30-41` (Decision 1-2); six rejected alternatives with triggers :84-93; Revisit when :161-169 | yes |
+| AC4 | `adr/INDEX.md` row 0003, 169 lines (`wc -l adr/0003-render-engine.md`) | yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
+
+**Round 1 fix record (High 1 only; findings 2-7 to `adr/known-issues-adr.md` §ADR 0003 round 1, unfixed):**
+- *Before:* Decision 6 had an all-Urdu PDF get `/Direction /R2L` from an unchosen post-render tool, because "Typst writes `/L2R`" (E6), inferred from `p4-04`'s mixed book with per-chapter language; the Urdu row was "Met with Decision 6's post-step"; a follow-up named the tool.
+- *Change:* measured Q5 (app `dd0ca55` question, `d0402e3` code, results after; `c7cd593` an every-page reader added after them, marked): five files G1-G5. A root `set text(lang: "ur")` before any content writes `/R2L` and `/Lang` ur, also with an English title page in `text(lang: "en")`; per-chapter language or a root rule after page 1 writes `/L2R`; `binding: auto` follows each page's language and flips in a mixed book. Two runs, identical.
+- *After:* Decision 6 is a template rule (root `text(lang)` first, local `lang` for other-language pages, binding set explicitly, never `auto`), no post-step; the Urdu row cites E25; the post-step follow-up and Decision 2's "post-steps" are gone; E6 now says it was the mixed book; E25 added; README §Q5.
 
 ## Review
 
@@ -97,3 +102,4 @@ Notes: ADR checklist only (module-map, schema, cost-model items n/a). Typst 0.15
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: ADR 0003 proposed (Typst for every PDF, pinned 0.15.1 binary as a child process inside `render`'s adapter; EPUB later). Prototype `prototypes/render-engine/` (app `card/p4-13-adr-render-engine`): Typst print interior D2 passes all print rules both p4-10 files failed; overflow marks; fonts from a folder byte-identical; p4-04 re-run; 301 pages 1.35 s. Also edited `adr/INDEX.md` (own row, as p4-14/p4-15 did) and `prototypes/INDEX.md` (row 7), both free once p4-06 closed. Follow-ups not carded: module-map row (`overflows`, engine-neutral templates), production fonts and licences, EPUB ADR.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0003 proposed: Typst 0.15.1 for every PDF, binary as child process inside render adapter; EPUB later. Prototype render-engine: print rules pass (D2), overflow marks, fonts from folder, 301 pages 1.35 s
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL; High 1 fixed on measurement (Q5: root `text(lang)` sets `/Direction`; Decision 6 now a template rule, no post-step); findings 2-7 verbatim to `adr/known-issues-adr.md`; INDEX counts 0003 169, known-issues 130, render-engine README 174.
