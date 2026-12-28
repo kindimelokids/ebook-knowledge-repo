@@ -93,7 +93,27 @@ orchestrator's role.
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending
+- Round 1: `reviewer-spec`, fresh agent, effort high, 2026-12-28
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/review-loop.md:76-79 | The new AC-to-evidence table and the "re-run every number" step are not enforced, and the text does not say who checks them. `release.sh:194` checks only the ticked `Checked against` line. No card skeleton has a place for the table: not `task-card.md:68`, `fix-card.md:89` or `bug-card.md:74`, nor the cards `split.sh:150,263` generates. | An author fills in a card that `split.sh` generated and ticks the Pre-flight line. `release.sh` accepts it without a table, so the reviewer hunts for evidence again and lever 6 quietly stops working. |
+| 2 | Medium | factory/standards/review-loop.md:101-104 | Files that cite this rule were not updated to match it. Every `reviewer-*.md` "What you load" table says to load the whole output (reviewer-spec: the SPEC/feature file, verification files, KICKOFF §3 §6, then "Nothing else"). `factory/skills/review/SKILL.md:27-33` says to load "the file(s) the card produced" and does not mention scoped follow-up reviews. | A reviewer of a `.mN` spec card follows its own agent file or the review skill and loads the whole feature file plus the research and KICKOFF. Lever 3 only works when a coordinator's brief happens to quote it. |
+| 3 | Medium | factory/standards/review-loop.md:101 | The scoped review applies only to "`.mN` or `.fN`" cards. `.f<n>` is defined (`review-loop.md:172`, `fix-card.md:23`); `.mN` is not defined anywhere in `factory/`. Real follow-up cards use other suffixes, such as `todo/p2-09-feature-08-library.l1-link-expiry-mid-download.md`. No id is defined for lever 1's batched follow-up cards (one per feature file). | The reviewer of the `.l1-` card, or of a batched follow-up card with a new id, finds it outside the rule and does a full review. |
+| 4 | Medium | factory/INDEX.md:21,32 | `effort:` exists only in front matter. `factory/INDEX.md` tells any other tool that front matter is Claude Code's and that the tier comes from the heading. Only the six reviewer headings say "high effort". The card's Goal says the levers hold for "any session and any tool". | A Codex session acting as janitor, implementer or architect gets no effort level from the factory, so AC6's per-agent levels hold only in Claude Code. |
+| 5 | Medium | projects/ebook-generator/board/review/p0f-54-cost-levers.md:82-91 | The document-card gate (`definition-of-done.md:123`) requires the card to name the search it used to check that citing files agree. The Pre-flight line and the table name none. | The mismatches in findings 1, 2 and 4 are what that search would have found. They reached review unnoticed. |
+| 6 | Low | factory/standards/review-loop.md:103-104 | It adds an exception that neither AC1 nor the 2026-12-27 lever 3 contains: a follow-up whose diff adds, removes or reorders sections gets the full review. Nothing in either source supports it. | A batched spec follow-up card that adds a section gets a full review. The owner approved "read only the diff, the findings and the touched sections". |
+| 7 | Low | factory/agents/orchestrator.md:68-69 | "pass these exceptions yourself" lists only xhigh reviews and Sonnet low for "wording follow-ups". The HANDOFF table also has Sonnet low for "small follow-ups" and Sonnet high for payment, refund, deletion and page-fit code. The pointer to the table softens this. | A coordinator who reads only this bullet's list starts an implementer on a refund card at the file default, medium. |
+
+Notes: I had no shell, so I did not run `git show a01694d`. I read the five touched files and the agent front matter as they are at HEAD (a852f71).
+I checked: effort lines 11 high / 5 medium / 2 low, which match AC6; line counts 233 / 219 / 124 / 87; every INDEX entry and anchor matches, including the new `#cost-discipline`; AC1-AC4 match the 2026-12-27 owner rows.
+I did not run `any-tool.sh` or `board-scripts.sh`. I took the AC6 Haiku test as reported, as the brief allowed.
+````
+
+Closure: Passed. Findings 1-7 (5 Medium, 2 Low) gathered on `p0f-54-cost-levers.m1-gathered`.
 
 ## Handoff log
 
@@ -119,3 +139,4 @@ orchestrator's role.
   current agent files) a janitor started with no effort override ran at `effort: low` on Haiku in all 6 of its requests:
   the file default is honoured. The earlier `medium` came from stale agent files. Pre-flight ticked; to review.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC6 met; AC6 test: no-override janitor ran low on Haiku. Next: reviewer-spec, scoped.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round 1 PASS (reviewer-spec, high); 5 Medium and 2 Low gathered on `p0f-54-cost-levers.m1-gathered`, to run with or right after `p0f-55` (same files). Done.
