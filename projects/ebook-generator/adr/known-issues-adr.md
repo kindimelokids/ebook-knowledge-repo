@@ -8,7 +8,7 @@
 ## INDEX
 1. [ADR 0005 round 1, findings 3-6](#adr-0005-round-1-findings-3-6) — `images`: frame size call path, placeholder timing, two decisions, the map's Ports pointer
 2. [ADR 0005 round 2, findings 1-2](#adr-0005-round-2-findings-1-2) — `images`, `validator`: no judge backstop on a non-Vercel worker; no read of a stored stand-in mark
-3. [ADR 0002 round 1, findings 3-9](#adr-0002-round-1-findings-3-9) — `jobs`, `generation`, `account-closure`: Mac sleep mid-job, `closure.steps` backlog vs the 10-minute bound, no worker restart, demo's 120-page miss, render runs counted, Q5/Q6 settings, sweep-key growth
+3. [ADR 0002 round 1, findings 3-9](#adr-0002-round-1-findings-3-9) — `jobs`, `generation`, `account-closure`: Mac sleep mid-job, `closure.steps` backlog vs the 10-minute bound, no worker restart, demo's 120-page miss, render runs counted, Q5/Q6 settings, sweep-key growth; round 2 finding 2: backoff days slightly overstated
 4. [ADR 0004 round 1, findings 2-11, and round 2, findings 2-6](#adr-0004-round-1-findings-2-11-and-round-2-findings-2-6) — `ai-text`: six decisions in one, strict-mode schema limits, image input, judge independence, B6/B8 figures, catalog check, prices, the bar's N7 sample, marks and languages, the bar's short form
 
 ## ADR 0005 round 1, findings 3-6
@@ -50,6 +50,13 @@ Source: `board/*/p4-06-hosting-jobs.md` §Review, round 1 (2026-12-29, `reviewer
 | 7 | Low | adr/0002-hosting-and-jobs.md:154-160 | The render cost per book counts 3 runs. E14 (cited in A7) says a fit loop takes up to 5-6. | The per-book render line is understated by up to 2×. The line is `UNVERIFIED` and tiny next to N1. |
 | 8 | Low | prototypes/job-runner/README.md:65-70 | Q5 ran two pg-boss instances in one process, while QUESTION.md says "two worker processes". The README says so. Q6 read back `retryLimit` 2,100 and `retryDelayMax` 600, not the ADR's `billing.mandates` values of 5,000 and 540. | The exact settings the ADR binds were never shown to be accepted. Small risk. |
 | 9 | Low | adr/0002-hosting-and-jobs.md:91, :95-96 | Sweep keys get a new `jobs_keys` row per row per 10-minute slot, and keys are never deleted. | A refund that stays `owed` or `owner-fix` for 7 days adds about 1,008 key rows. The table grows without bound, which is harmless at 1,000 books a month. |
+
+Round 2, finding 2 (same card, round 2, 2026-12-29, `reviewer-architecture`, high), on `adr/0002-hosting-and-jobs.md`
+at commit `6299a63`. Its High (finding 1) was split to `p4-06-hosting-jobs.f1-retention-sweep`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Low | adr/0002-hosting-and-jobs.md:85-87 | "The earlier, shorter backoff steps only add to this" has the sign wrong. The first four retry delays are 60-120, 120-240, 240-480 and 480-540 s (`failJobsBody` backoff in `plans.js`, then capped by `LEAST(retry_delay_max, …)`). So 1,000 retries take at least 538,740 s = 6.24 days, not ≥ 6.25, and 5,000 take at least 31.24 days. | A reader relying on "≥ 6.25 days" is off by about 0.01 day. Nothing depends on it: the 3-day and 14-day marks are enforced by the handlers, with a wide margin. |
 
 ## ADR 0004 round 1, findings 2-11, and round 2, findings 2-6
 
