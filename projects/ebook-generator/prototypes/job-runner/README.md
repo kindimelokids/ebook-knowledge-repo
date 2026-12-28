@@ -1,12 +1,12 @@
 # Prototype: job runner — pg-boss 12 on a local Postgres 17, on this Mac
 
 > Card `p4-06-hosting-jobs`. **Every number below was measured on this machine** on 2026-12-29 (local time; the
-> files' timestamps are UTC, 2026-12-28 18:40 to 18:50 for runs 1 and 2, 21:30 for run 3): Intel Core i7-8850H 2.6 GHz, 12 threads, 16 GB, macOS 15.7.9,
+> files' timestamps are UTC, 2026-12-28 18:40 to 18:50 for runs 1 and 2, 21:30 for run 3, 21:55 for run 4): Intel Core i7-8850H 2.6 GHz, 12 threads, 16 GB, macOS 15.7.9,
 > Node 24.14.0, Postgres 17.12 (the `embedded-postgres` npm package), pg-boss 12.43.0 (`machine.json`). Nothing ran
 > on Vercel or any server, and nothing needed a key or an account. It informs ADR 0002; it decides nothing.
 
 ## INDEX
-1. [Answers](#answers) — read first: eight questions, eight passes, and the restart bound
+1. [Answers](#answers) — read first: nine questions, nine passes, and the restart bound
 2. [What each question did](#what-each-question-did) — the trial, the numbers, what it does not show
 3. [Settings](#settings) — fixed before the run; the one changed between runs, and why
 4. [Not tested](#not-tested) — before relying on a number
@@ -26,6 +26,7 @@
 | Q6 | Backoff capped; long retention accepted | gaps 2, 4, 6, 4, 6, 6, 6, 4 s at cap 4 s (max 6 ≤ 8 allowed); 30 days' retention read back | gaps 4, 4, 6, 6, 6, 4, 6, 6 s | yes, both |
 | Q7 | `deadLetter` catches every last-try end: (a) handler throws, (b) `expireInSeconds` passed, (c) worker killed, heartbeat lapsed | run 3: one copy each in `jobs.giveup` with `sourceName`, `sourceId` and the data; last step ran once each; 0 original rows and 0 copies left; (c) 22.6 s from kill to all three done | — | yes |
 | Q8 | Default retry limit; ADR 0002's exact settings | run 3: no `retryLimit` set → 2; seven queues created with ADR 0002's settings read back as set | — | yes |
+| Q9 | No job ends without its last step, pg-boss's retention deletion included (card `.f1-retention-sweep`) | run 4: (a) `created` job deleted by retention → last step once (guard); (b) killed worker's `retry` job → last step once, 76.2 s after the kill; (c) web-built instance (`supervise: false`) → job kept; (d) 10-year retention read back, job kept; (e) control without guard → lost (0 rows, 0 copies, 0 last steps); (f) normal paths → 0 false losses | — | yes |
 
 **The restart bound.** A job whose worker dies is retried after its heartbeat lapses, at the next monitor pass, by the
 next poll. pg-boss runs the monitor inside its supervise pass, so passes are `max(monitorIntervalSeconds,
@@ -81,6 +82,16 @@ instance unless said otherwise.
   queues (`messaging.signin`, `messaging.send`, `billing.events`, `closure.steps`, `billing.mandates`,
   `billing.refunds`, `generation.attempts`) created with ADR 0002's retry limit, delay, backoff, cap, retention,
   expiry, heartbeat, `deleteAfterSeconds` and dead letter read back every value as set.
+- **Q9** (run 4, `q9.mjs`). One supervising instance with the round-2 probe's intervals (supervise 2 s, monitor 2 s,
+  maintenance 1 s). (e) first, with no guard: queue retention 3 s, one `created` job, 15 s. Then the guard: a table
+  `jobs_lost` and a `BEFORE DELETE` row trigger on `pgboss.job` for rows `created` or `retry`; a sweep every 1 s runs
+  the source queue's last step for each `jobs_lost` row whose id is gone from `pgboss.job`. (a) as (e). (b) retry
+  delay 60 s, heartbeat 10 s, retention 3 s; the worker (`q9-worker.mjs`, own process, `supervise: false`) is killed;
+  the monitor moves the job to `retry`, the sweep deletes it once `keep_until` (moved by the retry delay) passes.
+  (d) retention 315,360,000 s. (f) a job failing once then completing, then deleted by `deleteJob`; a job failing
+  into the dead letter. (c) last: the supervising instance stopped, an instance built as the web's (`supervise:
+  false`) sends a `created` job on a 3 s-retention queue and waits 15 s. Q9b's bound was amended from 40 to 100 s
+  before any code (`dd16799`): a retry moves `keep_until` with `start_after`.
 
 ## Settings
 
@@ -110,7 +121,7 @@ Run 1 to run 2 changed only `superviseIntervalSeconds` (app commit `4a95bb9`, wh
 
 ## Re-run it
 
-The code is in `../ebook-app`, branch `card/p4-06-hosting-jobs`, folder `prototypes/job-runner`. It downloads
+The code is in `../ebook-app`, branch `card/p4-06-hosting-jobs` (Q9: `card/p4-06-hosting-jobs.f1-retention-sweep`), folder `prototypes/job-runner`. It downloads
 Postgres 17 binaries through npm; nothing is installed system-wide. About 4 minutes.
 
 ```sh
@@ -119,15 +130,16 @@ npm ci --cache "$d/npm-cache"
 node run.mjs "$d/data" "$d/results"                    # run 1's settings
 rm -rf "$d/data" && JR_SUPERVISE=10 node run.mjs "$d/data" "$d/results2"   # run 2's
 rm -rf "$d/data" && JR_SUPERVISE=10 node q7.mjs "$d/data" "$d/q7.json"      # run 3: Q7, Q8, about 1 minute
+rm -rf "$d/data" && node q9.mjs "$d/data" "$d/q9.json"                       # run 4: Q9, about 3 minutes
 ```
 
 Pass or fail, the counts in Q1, Q2, Q3b and Q5 repeat; the times in Q3a, Q4 and Q6 vary with polling and timing.
 
 ## Question and stop rule
 
-`QUESTION.md`, app commit `b1faea0`, before any code or result: the six questions (Q7-Q8 in its addendum), their pass marks, and the rule (one
+`QUESTION.md`, app commit `b1faea0`, before any code or result: the six questions (Q7-Q8 and Q9 in its addenda), their pass marks, and the rule (one
 session; each question once at its trial counts; a failure recorded, not tuned away; a changed setting keeps the first
-run's result beside the second). Code committed in `6ab75bf` before the first run; results in `e3ae6ac`. Q7-Q8: question `cba0abe`, code `6fb6316`, results `13b459d`.
+run's result beside the second). Code committed in `6ab75bf` before the first run; results in `e3ae6ac`. Q7-Q8: question `cba0abe`, code `6fb6316`, results `13b459d`. Q9: question `3fe4321`, amended `dd16799`, code `83b889b`, results `5a717c8` (branch `card/p4-06-hosting-jobs.f1-retention-sweep`).
 
 ## Files beside this one
 
@@ -135,4 +147,5 @@ run's result beside the second). Code committed in `6ab75bf` before the first ru
 |---|---|
 | `run1.json`, `run2.json` | every number above, per question, with the settings and versions |
 | `run3-q7-q8.json` | Q7 and Q8 (run 3, supervise 10), with versions and settings |
+| `run4-q9.json` | Q9 (run 4), with versions, the supervising instance's intervals and every last step recorded |
 | `machine.json` | CPU, memory, macOS, every version, the date |

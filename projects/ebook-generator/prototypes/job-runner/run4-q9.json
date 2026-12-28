@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-28T21:55:19.937Z",
+ "pgboss": "12.43.0",
+ "supervising": {
+  "superviseIntervalSeconds": 2,
+  "monitorIntervalSeconds": 2,
+  "maintenanceIntervalSeconds": 1,
+  "schedule": false
+ },
+ "lostSweepEverySeconds": 1,
+ "postgres": "17.12",
+ "Q9e": {
+  "rowsLeft": 0,
+  "deadLetterCopies": 0,
+  "lastSteps": 0,
+  "pass": true
+ },
+ "Q9a": {
+  "rowsLeft": 0,
+  "lastSteps": 1,
+  "lastStepPath": "lost",
+  "jobsLostLeft": 0,
+  "pass": true
+ },
+ "Q9b": {
+  "sawRetryState": true,
+  "lastSteps": 1,
+  "lastStepPath": "lost",
+  "killToLastStepSeconds": 76.2,
+  "jobsLostLeft": 0,
+  "pass": true
+ },
+ "Q9d": {
+  "retentionReadBack": 315360000,
+  "state": "created",
+  "lastSteps": 0,
+  "pass": true
+ },
+ "Q9f": {
+  "onceTries": 2,
+  "neverTries": 2,
+  "lostPathLastSteps": 0,
+  "deadLetterLastSteps": 1,
+  "jobsLostLeft": 0,
+  "reinsertedSkipped": 0,
+  "rowsLeft": 0,
+  "pass": true
+ },
+ "Q9c": {
+  "state": "created",
+  "lastSteps": 0,
+  "jobsLostRows": 0,
+  "pass": true
+ },
+ "lastSteps": [
+  {
+   "path": "lost",
+   "queue": "q9a",
+   "k": "a"
+  },
+  {
+   "path": "lost",
+   "queue": "q9b",
+   "k": "b"
+  },
+  {
+   "path": "deadletter",
+   "queue": "q9f",
+   "k": "never"
+  }
+ ]
+}
