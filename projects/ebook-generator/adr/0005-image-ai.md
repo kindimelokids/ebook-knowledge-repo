@@ -48,10 +48,10 @@ recommended option, for the owner's bulk review at the `p4-12` gate; the options
    ADR then; it does not supersede this one, because the placeholder stays the local stand-in and the test fake.
 6. **Never in production, failing closed.** (a) An unset or empty `IMAGE_PROVIDER` stops start-up with the setting
    to add: a deploy that leaves it out never runs on placeholders. The placeholder runs only where someone wrote
-   `IMAGE_PROVIDER=placeholder` (this Mac's `ebook-app/.env.local`). (b) Even then, start-up stops when the host itself
-   reports a production deployment: `VERCEL_ENV=production`, set by Vercel at build and run time (E23). (c) Every
-   placeholder picture carries the stand-in mark (Decision 7) and its `PLACEHOLDER` band, so one that got through is
-   seen on its first picture.
+   `IMAGE_PROVIDER=placeholder` (this Mac's `ebook-app/.env.local`). (b) Even then, each process that wires the adapter
+   (web, and ADR 0002's worker) stops at start-up when its host reports production: `VERCEL_ENV=production`, set by
+   Vercel at build and run time (E23). (c) Every placeholder picture carries the stand-in mark (Decision 7) and its
+   `PLACEHOLDER` band, so one that got through is seen on its first picture.
 7. **A stand-in mark, read by the judge.** The judge's image checks run on `validator` → `ai-text`, on whatever
    vision-capable text model is set (DeepSeek's page shows vision for `deepseek-flash`, E19), not on the image AI, so a
    local run does reach them. The port's answer carries `standIn`, a vendor-neutral true/false: true for every picture
@@ -222,7 +222,7 @@ included (11 launches of 12 pictures or fewer); a 30-picture book's count is the
 - `p4-09` finds no affordable model that takes reference pictures (Q2): re-plan feature 06's AC2 and AC5 (risk G1).
 - A real picture's file is more than twice or less than half the placeholder's size for the same frame (Q10): change
   the placeholder's weight so file-size and render-time checks stay honest.
-- Hosting is not Vercel, or its system variables are not exposed (E23): Decision 6b needs that host's own production
-  marker; 6a still stops an unset `IMAGE_PROVIDER`.
+- Any process that wires the adapter, ADR 0002's worker included, runs on a host other than Vercel, or Vercel's system
+  variables are not exposed (E23): 6b needs that host's production marker; 6a still stops an unset `IMAGE_PROVIDER`.
 - A layout, print check or editor flow behaves differently with real pictures than with placeholders: that is a defect
   in this ADR's [placeholder spec](#what-a-placeholder-picture-is), fixed by a superseding ADR.

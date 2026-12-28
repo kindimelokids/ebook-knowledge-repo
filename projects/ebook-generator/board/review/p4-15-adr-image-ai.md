@@ -122,3 +122,4 @@ emptied text now point to the card (:109–:110, :163, E12).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL recorded; fixed High 1 (stand-in mark, Decision 7, the rule `validator` follows) and High 2 (guard fails closed, Decision 6); findings 3-6 to `adr/known-issues-adr.md`. ADR now 228 lines. Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 Highs 1-2 fixed: standIn mark for the judge (Decision 7), production guard fails closed (Decision 6); findings 3-6 in adr/known-issues-adr.md; ADR 228 lines
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: after the rebase onto ADR 0002 (worker runs `images`), Decision 6b and its revisit trigger name every process that wires the adapter, the worker included; no line numbers moved (228 lines).
