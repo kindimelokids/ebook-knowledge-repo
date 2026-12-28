@@ -3,7 +3,7 @@ id: p4-06-hosting-jobs.f1-retention-sweep
 title: "Fix surviving finding — retention-sweep: no job may end without its last step, pg-boss's retention deletion included"
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/job-runner/, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -160,3 +160,4 @@ Closure: Passed. Findings 1-6 to `adr/known-issues-adr.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: fixed. Design: 10-year retention on every queue, only the worker supervises (the web's pg-boss instance `supervise: false`), and a `jobs_lost` guard (a `BEFORE DELETE` trigger on `pgboss.job` for waiting rows, plus a 10-minute sweep running the last step). Prototype Q9 on app branch `card/p4-06-hosting-jobs.f1-retention-sweep` (`3fe4321`, `dd16799`, `83b889b`, `5a717c8`), all six cases pass. Round 2's finding 2 (Low) stays in `adr/known-issues-adr.md`, out of scope.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). retention fix: 10-year retention, worker-only supervision, jobs_lost guard; prototype Q9 six cases pass
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 PASS recorded; findings 1-6 (4 Medium, 2 Low) copied verbatim to `adr/known-issues-adr.md` §ADR 0002 fix card .f1-retention-sweep round 1. Finding 1 binds the Phase 6 `jobs` card: success-path deletes must be fenced to the active attempt. Closed as passed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 1 VERDICT: PASS
