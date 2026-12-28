@@ -4,7 +4,7 @@ title: "Tick p4-15's met criteria and mark AC2's deferral, as its pre-flight tab
 phase: 0
 agent: janitor
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/board/done/p4-15-adr-image-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -91,3 +91,4 @@ Closure: Passed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC1, AC3, AC4 and marked AC2 deferred in p4-15; gate-records.sh passes; to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). AC1/3/4 ticked, AC2 deferred, as pre-flight table says
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73 (coordinator): round 1 PASS recorded; closing.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to done/. Passed: round 1 VERDICT: PASS
