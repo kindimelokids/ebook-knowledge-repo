@@ -1,0 +1,816 @@
+{
+ "profile": {
+  "type": "how-to-guide",
+  "language": "en",
+  "pagesOrdered": 50,
+  "tier": "basic",
+  "readerLevel": "adult",
+  "topic": "How to start and run a home tiffin service",
+  "extrasOrdered": {
+   "tips": true,
+   "worksheet": false,
+   "mcqs": true,
+   "qna": true,
+   "checklist": false
+  }
+ },
+ "cover": {
+  "title": "Tiffin at Home: The Complete Guide to Starting and Running a Profitable Home Tiffin Service",
+  "subtitle": "A practical fifty page handbook for home cooks in India who want to build a steady, legal and profitable daily meals business from their own kitchen"
+ },
+ "backCover": [
+  "Every day, thousands of students, office workers and elderly couples in Indian cities look for home cooked meals they can trust. If you cook well and have a kitchen, you already have the core of a business. This short, practical guide shows you how to turn that skill into a reliable tiffin service without quitting your job, borrowing heavily or guessing your way through.",
+  "Written for the Indian kitchen and the Indian customer, the book covers menu planning that travels well, costing every dabba so you actually make money, the legal permissions you need, hygiene practices that build trust, pricing and subscription models, delivery routes and staff, and the daily systems that keep orders, complaints and cash under control. It ends with ways to grow from ten tiffins a day to a small brand.",
+  "Fifty pages, six chapters, no fluff. Each chapter gives you checklists, worked cost examples in rupees, sample customer messages and a weekly action plan you can start this Monday."
+ ],
+ "body": {
+  "chapters": [
+   {
+    "title": "Chapter 2: Legal Permissions, Registrations and Kitchen Setup",
+    "achieve": [
+     "By the end of this chapter you will know exactly which registrations a home tiffin service needs in India, how to apply for them without paying agents, and how to keep your paperwork current as you grow. You will also have a tested, low-cost kitchen layout and a core utensil list that lets you cook forty to sixty meals a day safely in an ordinary home kitchen, plus a simple way to separate cooking, packing and washing so that neither your family nor your customers suffer.",
+     "More importantly, you will understand the logic behind each rule. A licence is not a formality you clear once; it is the skeleton of your business. FSSAI registration decides what you may call yourself and what you may claim, GST decides when you must add tax to your bill, and the local body decides whether your neighbour can shut you down with a single complaint. Set these right in week one and you will spend the rest of the year cooking instead of arguing.",
+     "Finally, you will learn how to run a home kitchen that passes inspection and still feels like a home. Hygiene is a habit, not equipment. A labelled masala dabba, a separate chopping board for raw chicken, a two-burner stove with a pressure cooker, and a fixed cleaning schedule will do more for your reputation than an expensive modular kitchen."
+    ],
+    "needs": [
+     "Aadhaar card, PAN card and a passport-size photo for the proprietor",
+     "Proof of address for the kitchen premises: electricity bill, rent agreement or society NOC",
+     "Bank account in the business name and a UPI QR code",
+     "Basic business name and a one-line description of your menu",
+     "Rs 2,000 to Rs 8,000 set aside for registration fees, labels and basic signage",
+     "A smartphone with a camera for uploading documents and photographs",
+     "Measuring tape, a notebook and this chapter's checklist printed or saved",
+     "A calendar where you can block two half-days for licence work"
+    ],
+    "steps": [
+     {
+      "title": "Step 1: Choose the right FSSAI registration",
+      "text": [
+       "Every home food business in India operates under the Food Safety and Standards Act, 2006 and the FSSAI's licensing regulations. The tier depends on your annual turnover. A Basic Registration costs Rs 100 a year and suits turnover up to Rs 12 lakh; a State Licence costs Rs 2,000 to Rs 5,000 a year and applies above that, usually up to Rs 20 crore. Most home tiffin services start on Basic Registration and move to a State Licence the year they cross Rs 12 lakh.",
+       "Apply on the FoSCoS portal (foscos.fssai.gov.in) with your Aadhaar, photo, address proof and a simple kitchen layout sketch. Keep the kitchen in your own or rented residential premises and mention the exact number of meals you cook daily. Do not exaggerate capacity on the form; inspectors check it against your actual setup. Print the certificate and display it in the kitchen.",
+       "Renew before the expiry date, because a lapsed licence means your listings, payment gateways and delivery partners can suspend you overnight. Add or remove menu categories on the portal whenever you change what you cook, and keep a folder of invoices for the ingredients you buy, because FSSAI can ask for traceability records."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "FSSAI Basic Registration costs about Rs 100 a year; keep the certificate displayed in the kitchen."
+      }
+     },
+     {
+      "title": "Step 2: Decide whether GST applies to you",
+      "text": [
+       "GST registration is compulsory once your aggregate turnover crosses Rs 20 lakh in a financial year for services. Until then, you may not need it, but many corporate clients and cloud kitchens insist on a GST invoice before they buy from you, so register voluntarily if you plan to sell to offices.",
+       "Food supplied without service is generally exempt, but a tiffin service combines food with cooking, packing and delivery, so the service component is usually taxable at 5 percent. Keep the arithmetic simple: show food and service as one composite supply, charge the applicable rate, and file returns on time. A part-time accountant costing Rs 500 to Rs 1,000 a month is cheaper than a late fee.",
+       "Open a current account, keep business money separate from household money, and record every order in a simple register or app. This one habit will save you during GST scrutiny and also tell you your true profit per tiffin."
+      ],
+      "figure": null
+     },
+     {
+      "title": "Step 3: Clear local permissions",
+      "text": [
+       "The FSSAI licence does not replace local approvals. Most municipal corporations require a trade licence for a food business, and housing societies require a no-objection certificate if your kitchen is inside a flat. Visit your local ward office or check the municipal website for the trade licence form, fee and the list of documents.",
+       "If you rent, read the agreement for a clause on commercial cooking, and get the landlord's written consent. Fire safety is rarely enforced for small home kitchens, but a dry-powder extinguisher near the stove and a working exhaust fan are cheap insurance and inspectors notice them.",
+       "Keep photocopies of every licence in a single folder with expiry dates written on top. Put reminders in your phone thirty days before each renewal so that a busy week never turns into a shutdown."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A single folder with all licences and their expiry dates prevents last-minute panic."
+      }
+     },
+     {
+      "title": "Step 4: Design a low-cost kitchen layout",
+      "text": [
+       "You do not need a new kitchen. You need a flow. Divide your existing space into four zones: storage for dry goods, preparation and chopping, cooking, and packing and dispatch. The rule is that clean vegetables, raw meat and cooked food should never travel on the same path.",
+       "Place the stove or pressure cooker in the cooking zone near the window, with a shelf at elbow height for oil, salt and masalas. Keep the chopping board and knives in the preparation zone, with two boards if you cook non-vegetarian food: one green for vegetables, one red for raw meat. The packing zone should hold tiffin boxes, lids, a ladle, a food-grade container and a clean cloth.",
+       "Use wall space, not floor space. A three-tier steel rack, a hook rail for ladles and a cheap plastic drawer unit for lids cost less than Rs 3,000 together and add more usable area than a modular cabinet. Keep the dustbin outside the cooking zone and empty it twice a day."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Four-zone layout: store, prepare, cook, pack; keep raw and cooked paths separate."
+      }
+     },
+     {
+      "title": "Step 5: Build the core utensil list",
+      "text": [
+       "For a home tiffin service cooking forty to sixty meals a day you need bulk capacity without bulk cost. The essentials are a 12 to 15 litre pressure cooker, a large kadhai with a lid, two heavy-bottomed saucepans, a 15 litre stock pot for dal and rice, a steel tray, an idli or dhokla steamer if your menu needs it, and a set of four to six ladles and slotted spoons.",
+       "Add two glass or steel bowls for mise en place, a digital weighing scale, a kitchen thermometer, a set of three airtight masala containers, and food-grade stainless steel tiffin boxes. Avoid aluminium for acidic dishes and avoid non-stick pans that scratch; steel and cast iron last longer and are easier to sanitise.",
+       "Buy in phases. Start with the cooker, kadhai, stock pot, ladles and boxes, then add a second cooker when orders cross thirty a day. Wash utensils immediately after each batch, sun-dry them, and keep a separate cloth for drying boxes so that the packing zone stays dry."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Bulk basics: 15-litre cooker, large kadhai, stock pot and steel tiffin boxes cover most menus."
+      }
+     },
+     {
+      "title": "Step 6: Set hygiene routines and cleaning schedule",
+      "text": [
+       "Write a one-page cleaning schedule and stick it on the fridge: counters wiped before and after each shift, boards scrubbed with hot water and soap, bins emptied twice a day, and a deep clean of the stove and chimney every Sunday. Keep separate cloths for surfaces and vessels, and change them when they smell.",
+       "Store dry goods in labelled containers above floor level and use the first-in, first-out rule so old stock moves first. Refrigerate cooked food within two hours or cool it rapidly in shallow trays. Never leave cooked rice or dal at room temperature overnight, because that is where most home-business food-poisoning complaints begin.",
+       "Finally, personal hygiene is your licence in practice. Tie hair back, trim nails, wear a clean apron, and wash hands for twenty seconds before preparation and after handling raw meat. Customers forgive a plain menu; they do not forgive a stomach upset."
+      ],
+      "figure": null
+     }
+    ],
+    "mistakes": [
+     "Cooking forty tiffins before applying for FSSAI registration and then failing an inspection on basic storage",
+     "Quoting a turnover or capacity on the form that your kitchen cannot actually support",
+     "Mixing household and business money so GST and income records become unreconcilable",
+     "Using the same chopping board and cloth for raw meat and cooked food",
+     "Buying fancy non-stick cookware before buying a large cooker and a weighing scale",
+     "Ignoring society NOC or landlord consent until a neighbour complains",
+     "Letting licences expire because renewal reminders were never set"
+    ],
+    "check": [
+     "Your FSSAI certificate is printed, displayed in the kitchen and matches the exact business name and address.",
+     "You can state in one sentence whether GST applies to you now, whether it will after Rs 20 lakh, and what rate you charge.",
+     "Trade licence and landlord or society NOC are in the folder and every expiry date is noted in your phone.",
+     "The kitchen has four marked zones and two colour-coded chopping boards; a stranger could follow the flow without asking.",
+     "You can cook a test batch of twenty meals with the listed utensils without borrowing from the house.",
+     "A simple register shows orders, expenses and profit for the last week."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "One folder, one reminder",
+       "text": "Keep every licence, bill and NOC in a single folder and set phone alarms thirty days before each expiry. Renewal takes an hour; a lapsed licence can take a week."
+      },
+      {
+       "heading": "Buy steel once",
+       "text": "Food-grade stainless steel cookware costs a little more upfront but survives daily bulk cooking for years, while cheap non-stick pans scratch within months."
+      },
+      {
+       "heading": "Photograph your kitchen",
+       "text": "Take dated photos of each zone and the cleaning schedule; inspectors and corporate clients respond well when they can see the kitchen before visiting."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "What is the annual fee for FSSAI Basic Registration?",
+       "options": [
+        "Rs 100",
+        "Rs 1,000",
+        "Rs 2,000",
+        "Rs 5,000"
+       ],
+       "answer": 0,
+       "explanation": "Basic Registration costs Rs 100 a year and applies to turnover up to Rs 12 lakh."
+      },
+      {
+       "question": "GST registration is compulsory in services when aggregate turnover crosses:",
+       "options": [
+        "Rs 5 lakh",
+        "Rs 10 lakh",
+        "Rs 20 lakh",
+        "Rs 50 lakh"
+       ],
+       "answer": 2,
+       "explanation": "The threshold for services is Rs 20 lakh in a financial year."
+      },
+      {
+       "question": "Which board should be used only for raw meat?",
+       "options": [
+        "Green board",
+        "Red board",
+        "Blue board",
+        "White board"
+       ],
+       "answer": 1,
+       "explanation": "A red board is reserved for raw meat to prevent cross-contamination."
+      },
+      {
+       "question": "Which utensil is most essential for bulk tiffin cooking?",
+       "options": [
+        "A blender",
+        "A 15-litre pressure cooker",
+        "A sandwich maker",
+        "A microwave"
+       ],
+       "answer": 1,
+       "explanation": "A large pressure cooker lets you cook dal, rice and curries in bulk safely."
+      },
+      {
+       "question": "Besides FSSAI, what must a home kitchen in a flat usually obtain?",
+       "options": [
+        "A passport",
+        "A society NOC",
+        "A driving licence",
+        "A voter ID"
+       ],
+       "answer": 1,
+       "explanation": "Housing societies generally require a no-objection certificate for a home food business."
+      }
+     ],
+     "qna": [
+      {
+       "question": "Do I need a State FSSAI licence to start a home tiffin service?",
+       "modelAnswer": "No. Most home tiffin services begin with FSSAI Basic Registration, which costs Rs 100 a year and covers turnover up to Rs 12 lakh. Move to a State Licence once you expect to cross that limit or when a corporate client demands it. Apply on the FoSCoS portal and keep the certificate displayed."
+      },
+      {
+       "question": "How do I know if GST applies to my tiffin service?",
+       "modelAnswer": "GST becomes compulsory when your aggregate turnover crosses Rs 20 lakh in a financial year for services. Until then you may register voluntarily if you want to sell to offices and issue GST invoices. Keep business and household money separate from day one so the records are ready when the threshold approaches."
+      },
+      {
+       "question": "Can I run a tiffin service without a separate kitchen?",
+       "modelAnswer": "Yes. A zoned home kitchen works if you keep storage, preparation, cooking and packing in distinct areas and never mix raw and cooked paths. Use two colour-coded chopping boards, wash utensils immediately and follow a fixed cleaning schedule. Inspectors care about flow and hygiene, not expensive equipment."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Chapter 4: Finding Your First Customers and Selling Subscriptions",
+    "achieve": [
+     "You will learn how to map every hostel, office, coaching centre and housing society within a twenty-minute delivery radius of your kitchen, and how to rank them by the number of hungry people they hold.",
+     "You will build a short, honest sales pitch you can deliver in under sixty seconds at a gate, on a phone call or on WhatsApp, without sounding like a call centre.",
+     "You will design monthly tiffin plans with clear pricing, a simple advance-payment rule, and a refund policy that protects you from being taken for granted.",
+     "You will collect advance money, keep a basic record of every subscriber, and turn your first twenty customers into a referral engine that fills your kitchen without a single rupee spent on advertising."
+    ],
+    "needs": [
+     "A notebook or spreadsheet for leads, subscriber names, addresses, phone numbers and payment dates.",
+     "Fifty printed or handwritten flyers with your name, menu, price and phone number.",
+     "A smartphone with WhatsApp, a payment app such as UPI, and a clean photo of one plated meal.",
+     "A delivery bag, a two-wheeler or a reliable walking route you can cover in thirty to forty minutes.",
+     "A friend or family member who can help you knock on doors for the first two days.",
+     "A simple subscription register or receipt book to record advance payments."
+    ],
+    "steps": [
+     {
+      "title": "Map your delivery radius and rank your targets",
+      "text": [
+       "Draw a circle on a map that you can cover in twenty minutes from your kitchen door. Inside that circle, list every hostel, paying-guest house, office, factory, coaching institute and housing society. Write the rough headcount beside each one. A girls' hostel with a hundred residents is worth more than a boutique office with eight staff.",
+       "Now rank the list by two things: number of people and ease of entry. Hostels are usually the easiest to approach because a warden or manager decides for everyone. Offices need a manager's approval and often want lunch only. Societies want a trial before they trust you. Start with the top ten and visit them in person.",
+       "Walk the route at the right hour. Visit offices between ten and eleven in the morning, hostels between four and six in the evening, and societies on a Sunday morning when residents are home. Carry your flyer, a pen, and one small sample box of food only if you have a licence and hygiene practice to back it up."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A hand-drawn delivery map with ten ranked targets and headcount notes"
+      }
+     },
+     {
+      "title": "Write your pitch in three sentences",
+      "text": [
+       "Your pitch has three parts: what you make, who you make it for, and why you are better than the canteen. Keep it in the first person and keep it short. For example: I am [name] from [society]. I cook fresh home-style lunch and dinner within a two-kilometre radius, and I deliver on time every day. I have a monthly plan that costs less than one restaurant meal a day, and you can stop it with three days' notice.",
+       "Do not lead with price. Lead with the food and the reliability. Mention that you are a home kitchen, that you use fresh ingredients, and that you prepare meals in small batches. If the person is a warden or an office manager, add one line about the number of people you already serve nearby, because social proof closes the deal faster than adjectives.",
+       "Rehearse the pitch out loud twenty times before you leave the house. If you stumble over the price or the plan details, the customer will sense that you are unsure. Carry the same pitch on a printed card so that when you hand over the flyer, the caller can read the same words you just said."
+      ],
+      "figure": null
+     },
+     {
+      "title": "Approach hostels, offices and societies with the right ask",
+      "text": [
+       "At a hostel, ask for the warden or manager. Your ask is a single trial meal for the warden or a small group of residents, followed by a weekly or monthly arrangement. Offer a fixed menu on fixed days so the kitchen can plan. Explain who will collect the tiffins and by what time.",
+       "At an office, ask for the administration or HR person. Your ask is a trial week for a group of ten or more staff, with one consolidated bill and one delivery point. Make clear that you will deliver before the lunch break starts and collect the empties after.",
+       "At a housing society, ask the secretary for permission to put a notice on the society board and to run a trial for the residents. Ask for a society WhatsApp group post. A single society of forty flats can give you fifteen subscribers if the food is good and the price is transparent.",
+       "Everywhere you go, leave something behind: a flyer, a card, and a note of the person's name and number. Write the date and what you promised them. Follow up in exactly three days. Most people do not say no; they simply forget."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A one-page pitch card with plan price, delivery time and phone number"
+      }
+     },
+     {
+      "title": "Price monthly plans that protect your margin",
+      "text": [
+       "Price your plans around a daily rate that covers ingredients, gas, packaging and delivery. Multiply by twenty-six working days for a monthly plan. If your daily cost is forty rupees and you want a fair margin, a single lunch plan at seventy rupees a day becomes roughly eighteen hundred rupees a month. A lunch and dinner plan becomes about three thousand two hundred rupees.",
+       "Keep the menu simple: two plans only, single meal or two meals, with one fixed weekly menu. Offer a small early-bird discount for the first thirty subscribers, and a referral discount for customers who bring a friend. Never discount below your ingredient cost, because the first few cheap customers will set the price you are stuck with.",
+       "Write the rules in one line each: payment in advance, no delivery on Sundays or declared holidays, cancellation with three days' notice, and a refund only for unused days. Put the same rules in the WhatsApp message you send to every new subscriber."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple rate card showing single meal and two-meal monthly plans"
+      }
+     },
+     {
+      "title": "Collect advance payments cleanly",
+      "text": [
+       "Ask for full payment for the first month before you start. If a customer hesitates, offer a one-week trial at the same daily rate, paid in advance. That way you never cook on credit. Use UPI or bank transfer so the payment leaves a record.",
+       "Keep a receipt book or a spreadsheet with the date, name, plan, amount, and the first and last day of service. Send a WhatsApp confirmation with the same details. This one message eliminates ninety per cent of disputes later.",
+       "Reconcile your payments every Sunday evening. Match the money received against the register, and note any subscriber whose plan ends in the coming week. Send a renewal message three days before expiry. This is the single habit that keeps a tiffin business alive."
+      ],
+      "figure": null
+     },
+     {
+      "title": "Turn customers into referrals",
+      "text": [
+       "Ask for a referral at the right moment: after a customer has eaten your food for a week and told you it was good. Say plainly that you are looking for a few more subscribers in the same area and that a referral earns them a discount on their next month.",
+       "Make referring easy. Send them a short WhatsApp message they can forward, with your menu, price, and phone number. Give them a referral code or simply track who they sent. A discount of ten per cent for the referrer and a one-time trial price for the new customer is enough.",
+       "Ask warden and society secretaries for a small notice on their board every month. Ask happy subscribers for a short voice note or testimonial. These small actions cost nothing and bring more customers than any paid advertisement you could run from a home kitchen."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A referral message ready to be forwarded on WhatsApp"
+      }
+     }
+    ],
+    "mistakes": [
+     "Starting with paid advertising before you have personally visited ten nearby hostels and offices.",
+     "Cooking for new customers before collecting advance payment, which turns your business into a charity.",
+     "Quoting different prices to different customers in the same society, which spreads faster than any flyer.",
+     "Offering too many menu options in the first month and confusing both the kitchen and the subscriber.",
+     "Forgetting to record subscriber end dates, so that tiffins keep going out for free.",
+     "Handing out flyers without a name, phone number and plan price printed on them.",
+     "Pushing for a large order on the first visit instead of asking for a small trial.",
+     "Ignoring a rejection; the same office often says yes two months later."
+    ],
+    "check": [
+     "Count how many gates you visited in the first week; aim for at least fifteen.",
+     "Count the number of trial meals served and how many became paid subscribers within seven days.",
+     "Check that every active subscriber has an advance payment recorded and a confirmed end date.",
+     "Ask three subscribers how they heard about you; if none of them is a referral, your referral system is not working yet.",
+     "Verify that your first month's revenue covers ingredients, gas, packaging and delivery without a loss."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "The gate rule",
+       "text": "Never leave a gate without a name, a phone number and a follow-up date written down. A visit without a note is a wasted visit."
+      },
+      {
+       "heading": "One-page menu",
+       "text": "Print a menu that fits on one page and never changes mid-month. Predictability sells subscriptions better than variety."
+      },
+      {
+       "heading": "The Sundays-off line",
+       "text": "Announce your weekly off day in every pitch. Customers who know it in advance never feel cheated."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "What is the recommended first advance-payment rule for a new subscriber?",
+       "options": [
+        "No payment until the end of the month",
+        "Full payment for the first month before service starts",
+        "Half payment after the first delivery",
+        "Payment only after three trials"
+       ],
+       "answer": 1,
+       "explanation": "Advance payment protects your ingredient cost and prevents customers from dropping out after a free trial."
+      },
+      {
+       "question": "Which target is generally easiest to approach first?",
+       "options": [
+        "A large office with a strict purchase process",
+        "A hostel whose warden decides for all residents",
+        "A housing society with no secretary",
+        "A restaurant owner"
+       ],
+       "answer": 1,
+       "explanation": "Hostels have a single decision maker and a large group of potential subscribers."
+      },
+      {
+       "question": "How long should your opening pitch be?",
+       "options": [
+        "About ten minutes",
+        "Three sentences covering what, who and why",
+        "A detailed history of your cooking career",
+        "Only the price"
+       ],
+       "answer": 1,
+       "explanation": "A short pitch that answers what, who and why is easier to remember and more persuasive."
+      },
+      {
+       "question": "When is the best time to ask a happy subscriber for a referral?",
+       "options": [
+        "Before they have tasted the food",
+        "After about a week of good food and positive feedback",
+        "Only at the end of the year",
+        "Never, referrals are unreliable"
+       ],
+       "answer": 1,
+       "explanation": "Referrals are most likely when the customer has already experienced and praised your food."
+      },
+      {
+       "question": "Why should you send a WhatsApp confirmation after collecting payment?",
+       "options": [
+        "To advertise to other customers",
+        "To create a written record of plan, amount and service dates",
+        "To increase your message count",
+        "To replace your receipt book entirely"
+       ],
+       "answer": 1,
+       "explanation": "A written confirmation reduces disputes and helps you track renewals accurately."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How do I approach an office manager who has no time to talk?",
+       "modelAnswer": "Go before the lunch rush and keep the pitch under one minute. Leave a printed card with your plan price and phone number and ask for a ten-person trial week. Follow up in exactly three days with one short message. If the answer is no, note the date and try again after two months."
+      },
+      {
+       "question": "What should I do if a customer wants to pay weekly instead of monthly?",
+       "modelAnswer": "Offer a one-week trial at the same daily rate, paid in advance, and explain that the monthly plan is cheaper per day. Record the trial end date and ask for the monthly payment before the second week starts. If they still resist, let them go; a subscriber who will not pay advance will not pay later either."
+      },
+      {
+       "question": "How do I keep referrals coming without spending on ads?",
+       "modelAnswer": "Ask for a referral only after a week of successful service, and make forwarding easy with a ready WhatsApp message. Offer a small discount to both the referrer and the new customer. Also ask wardens and society secretaries for a monthly notice on their board, which keeps your name visible at zero cost."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Chapter 5: Daily Operations, Delivery Routes and Hygiene",
+    "achieve": [
+     "You will be able to run a tiffin kitchen on a fixed daily rhythm so that cooking, packing, loading and delivery stop depending on your mood or memory. By the end of this chapter you will have a written schedule, a leak proof packing method, a route plan with timings, a fair pay system for helpers, and a hygiene routine you can show any customer or inspector.",
+     "You will also learn how to measure the three things that decide repeat orders: food reaching hot and clean, delivery arriving within the promised window, and the kitchen staying spotless after the rush. When these three are steady, your customers stop shopping around and your business becomes predictable enough to grow."
+    ],
+    "needs": [
+     "A notebook or phone note for the daily schedule and route sheet",
+     "A kitchen timer or alarm for batch cooking",
+     "Leak proof tiffin boxes with tight lids and a separate container for gravy or dal",
+     "A carry bag or insulated crate per route, plus a cloth and spare lid",
+     "A cheap kitchen thermometer if you cook rice or gravy in bulk",
+     "A simple attendance and payment register for helpers",
+     "Cleaning supplies: food grade sanitiser, separate cloths for utensils and surfaces, dustbin with lid",
+     "A printed hygiene checklist stuck on the kitchen wall"
+    ],
+    "steps": [
+     {
+      "title": "Fix a cooking schedule that never slips",
+      "text": [
+       "Write your day backwards from the delivery time. If lunch leaves at 11:30, gravy must be ready by 10:45, rice by 11:00, rotis by 11:15 and packing starts at 11:05. Give each dish a fixed slot and cook in batches, not one order at a time.",
+       "Keep one day of the week for prep: chopping onions, grinding masala, soaking dal and cleaning the fridge. This single habit saves an hour every morning and prevents the panic that causes burnt food and late deliveries."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A wall chart with cooking slots written against delivery time."
+      }
+     },
+     {
+      "title": "Pack tiffins that never leak",
+      "text": [
+       "Use two-compartment boxes: dry sabzi and roti in one side, gravy or dal in a separate sealed container. Fill gravy only three quarters, let it cool for ten minutes before closing, and wipe the rim dry so the lid seals properly.",
+       "Place rotis flat, not folded tight, and keep rice slightly loose. Pack hot food into warm boxes, then close the bag immediately. Always carry one spare lid and a cloth on each route, because one leaked tiffin can cost you a customer."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Gravy container filled three quarters with a dry rim before the lid goes on."
+      }
+     },
+     {
+      "title": "Design delivery routes and timings",
+      "text": [
+       "Group customers by street or society, not by order time. A route with twelve tiffins across three lanes takes less time than eight tiffins scattered across the city. Fix one departure time per route and tell every customer that exact window.",
+       "Plan the route so the farthest customer is served first and the nearest last, because the nearest can wait a few minutes without the food going cold. Keep a route sheet with house number, flat number, gate instructions and phone number, and update it every Sunday."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A route sheet listing stops in order with flat numbers and phone numbers."
+      }
+     },
+     {
+      "title": "Hire and pay helpers fairly",
+      "text": [
+       "Start with one helper for chopping and packing during the morning rush, and one delivery person if you have more than fifteen tiffins. Pay a fixed monthly amount plus a small per delivery incentive, and pay on the same date every month.",
+       "Give written duties: arrival time, tasks, break time and what they must not do, such as tasting food with the same spoon. Keep an attendance register and settle payments by UPI with a note, so there is never an argument about dues."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Attendance register with arrival time, tasks done and daily payment note."
+      }
+     },
+     {
+      "title": "Run a hygiene routine that earns trust",
+      "text": [
+       "Follow the same order every day: wash hands, clean surfaces, cook, pack, clean again. Use separate cloths for utensils and counters, wash them daily, and keep the dustbin closed and emptied before packing starts.",
+       "Wear a clean apron and tie hair back. Never pack food while coughing, handling money or using a phone. Once a week, deep clean the fridge, the chimney and the storage jars, and write the date on the checklist so you can prove it."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A daily hygiene checklist ticked and dated on the kitchen wall."
+      }
+     }
+    ],
+    "mistakes": [
+     "Cooking everything at the last minute, which guarantees late deliveries and burnt gravy",
+     "Filling gravy containers to the brim, causing leaks that soak rotis and bags",
+     "Adding new customers to an existing route without redrawing the route order",
+     "Paying helpers in cash without a record, which creates disputes later",
+     "Tasting food with the serving spoon and putting it back in the vessel",
+     "Skipping the weekly deep clean because the day was busy"
+    ],
+    "check": [
+     "For one full week, note the actual delivery time against the promised window for every tiffin. If more than one in ten is late, your schedule or route needs changing.",
+     "Open three returned tiffins at random and check for leaks, soggy rotis or spilled gravy. Any leak means your packing method needs a fix.",
+     "Ask two regular customers whether the food arrives hot and the box is clean. Their answer, not your opinion, is the real test.",
+     "Confirm that your helper register matches the payments made, and that the hygiene checklist has a tick and date for every working day."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "One spare lid rule",
+       "text": "Keep a spare lid and a clean cloth in every delivery bag. Fixing a leak on the spot saves a complaint and often saves the customer."
+      },
+      {
+       "heading": "Batch the rotis",
+       "text": "Roll and cook rotis in one batch just before packing, then stack them in a warm cloth. This keeps them soft and cuts packing time in half."
+      },
+      {
+       "heading": "Sunday route audit",
+       "text": "Every Sunday, spend ten minutes updating the route sheet. One new customer in the wrong place can add fifteen minutes to every delivery that week."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "What is the best way to group customers for delivery routes?",
+       "options": [
+        "By the time they placed their order",
+        "By street or society",
+        "By the amount they pay",
+        "By the dish they prefer"
+       ],
+       "answer": 1,
+       "explanation": "Grouping by location shortens travel time and keeps every delivery within the promised window."
+      },
+      {
+       "question": "How full should a gravy container be before closing the lid?",
+       "options": [
+        "Completely full",
+        "Half full",
+        "Three quarters full with a dry rim",
+        "Filled to the top and pressed down"
+       ],
+       "answer": 2,
+       "explanation": "Leaving space for expansion and wiping the rim dry prevents leaks during transport."
+      },
+      {
+       "question": "When should slow-cooking prep work like chopping and grinding be done?",
+       "options": [
+        "Every morning before cooking",
+        "On one fixed prep day each week",
+        "Only when an order is late",
+        "By the delivery helper on the route"
+       ],
+       "answer": 1,
+       "explanation": "A weekly prep day saves time every morning and reduces last-minute mistakes."
+      },
+      {
+       "question": "What is the fairest way to pay a helper?",
+       "options": [
+        "Cash daily with no record",
+        "A fixed monthly amount plus a per delivery incentive, recorded",
+        "Only when the owner feels generous",
+        "A share of the day's profit"
+       ],
+       "answer": 1,
+       "explanation": "Fixed pay plus incentive with a written record prevents disputes and keeps helpers motivated."
+      },
+      {
+       "question": "Which habit most directly protects repeat orders?",
+       "options": [
+        "Cooking a new dish every day",
+        "Packing hot food in clean, leak proof boxes and delivering on time",
+        "Adding more customers to every route",
+        "Lowering prices every month"
+       ],
+       "answer": 1,
+       "explanation": "Hot, clean, on-time tiffins are what customers remember and reorder."
+      }
+     ],
+     "qna": [
+      {
+       "question": "My tiffins are always late by twenty minutes. What should I change first?",
+       "modelAnswer": "Start by writing your cooking schedule backwards from the delivery time and fix a slot for each dish. Then check whether the delay happens in the kitchen or on the route, because the fix is different for each. If packing is the bottleneck, pack in batches by route rather than by order."
+      },
+      {
+       "question": "How do I stop gravy from leaking during delivery?",
+       "modelAnswer": "Use a separate sealed container for gravy and fill it only three quarters. Let the gravy cool for ten minutes and wipe the rim completely dry before closing the lid. Carry a spare lid and cloth on every route so a leak can be fixed immediately."
+      },
+      {
+       "question": "What hygiene steps matter most for customer trust?",
+       "modelAnswer": "Wash hands before cooking and packing, use separate cloths for utensils and counters, and keep the dustbin closed and emptied before packing starts. Wear a clean apron, tie your hair back, and never taste with the serving spoon. A dated daily checklist on the wall shows customers and inspectors that the routine is real."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Chapter 6: Growing Smart and Keeping Customers Loyal",
+    "achieve": [
+     "You will learn how to handle complaints and refunds so that a bad day does not cost you a good customer.",
+     "You will set up a simple order and cash register that takes five minutes a day and shows you exactly where your money went.",
+     "You will add weekend and festival orders that bring extra income without burning you out.",
+     "You will understand when and how to scale to a second kitchen or a small team without losing quality or control."
+    ],
+    "needs": [
+     "A notebook or spreadsheet for your daily order and cash register",
+     "A phone with WhatsApp or a simple order app for customer communication",
+     "A written refund and complaint policy you can share with customers",
+     "A calendar marking weekends, festivals and exam seasons",
+     "At least one reliable helper or family member for weekend rush",
+     "A small emergency fund of two weeks of expenses before you scale"
+    ],
+    "steps": [
+     {
+      "title": "Handle complaints and refunds with one clear policy",
+      "text": [
+       "Write a short policy in your notebook: complaints about taste or portion are accepted within two hours of delivery; missing or spoiled items are replaced or refunded on the same day; late delivery gets a 10 percent discount on the next order. Share this policy once with every new customer so expectations are clear from the start.",
+       "When a complaint comes, listen fully, apologise sincerely, and offer a fix before defending yourself. Most customers want to be heard, not compensated. If a refund is fair, give it quickly and note the reason in your register. A fast, honest refund often turns a complaint into a loyal regular."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Sample complaint policy card you can share on WhatsApp"
+      }
+     },
+     {
+      "title": "Keep a simple order and cash register",
+      "text": [
+       "Use one notebook page per day with five columns: date, customer name, order details, amount collected, and amount pending. At the end of the day, total the collected column and match it against your cash box or UPI statement. This five-minute habit catches missing payments early.",
+       "At month end, total the pending column and follow up politely on WhatsApp. Also list your daily expenses in a separate section so you can see your real profit, not just your sales. If a customer pays in advance for weekly tiffins, record it clearly and mark each day delivered."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Daily register layout with five columns"
+      }
+     },
+     {
+      "title": "Add weekend and festival orders",
+      "text": [
+       "Weekends are when families want something special and are willing to pay more. Offer a Saturday or Sunday special menu one day in advance on WhatsApp with a photo and a fixed price. Keep it to one or two items so your kitchen stays manageable.",
+       "Festivals bring both demand and risk. Plan festival menus two weeks ahead, take orders with a 50 percent advance, and cap the number of orders so you do not overpromise. Sweets, farali dishes, and celebration thalis sell well. After the festival, note what sold and what did not so next year is easier."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Weekend special menu message that gets orders"
+      }
+     },
+     {
+      "title": "Scale to a small team first, then a second kitchen",
+      "text": [
+       "Before opening a second kitchen, prove your first one runs without you for two days. Train a helper on one task at a time: cutting vegetables, packing, or delivery. Pay fairly and write down the exact steps so quality stays the same when you are not watching.",
+       "Scale only when your current kitchen is consistently full and you have two weeks of expenses saved. Add a second kitchen near a new customer cluster, keep the same recipes and packing standards, and visit it daily for the first month. Grow one step at a time; two half-filled kitchens make less profit than one full one."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Simple checklist before opening a second kitchen"
+      }
+     },
+     {
+      "title": "Keep customers loyal with small, regular gestures",
+      "text": [
+       "Loyalty is built in small moments: a handwritten note in the tiffin, remembering a customer's no-onion preference, or a free sweet on their birthday. Keep a customer note page in your register for these details.",
+       "Send a monthly message asking for feedback and a small thank-you offer for referrals. A customer who feels remembered orders again and tells neighbours. Treat every regular as a partner in your growth."
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Customer note page for preferences and special dates"
+      }
+     }
+    ],
+    "mistakes": [
+     "Arguing with a customer about a complaint instead of fixing it quickly",
+     "Not recording pending payments, then losing track of who owes money",
+     "Taking too many festival orders and delivering late or poorly",
+     "Scaling to a second kitchen before the first one is full and profitable",
+     "Hiring helpers without written steps, so quality changes day to day",
+     "Using weekend specials every day, which removes their charm and raises your costs"
+    ],
+    "check": [
+     "At the end of each week, your register totals match your cash and UPI collections.",
+     "You have handled at least one complaint using your written policy and the customer ordered again.",
+     "Your weekend or festival orders are planned, prepaid, and capped.",
+     "You can explain to a helper exactly how to pack one tiffin without your supervision.",
+     "Your monthly profit is positive after all expenses, and you have two weeks of expenses saved before scaling."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Refund rule of thumb",
+       "text": "Refund fast when the fault is yours; offer a replacement or discount when the complaint is about taste. Speed matters more than the amount."
+      },
+      {
+       "heading": "Register discipline",
+       "text": "Fill the register before you sleep, even on busy days. A two-minute entry prevents a month of confusion."
+      },
+      {
+       "heading": "Festival cap",
+       "text": "Take festival orders only up to the number you can cook well. Extra orders that arrive late hurt more than they help."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "What should you do first when a customer complains?",
+       "options": [
+        "Defend your cooking",
+        "Listen fully and apologise",
+        "Ignore it if it is minor",
+        "Ask them to pay again"
+       ],
+       "answer": 1,
+       "explanation": "Listening and apologising builds trust before any solution is offered."
+      },
+      {
+       "question": "How often should you match your register total with cash and UPI collections?",
+       "options": [
+        "Once a year",
+        "Only when a customer asks",
+        "At the end of each day",
+        "Never, if you trust customers"
+       ],
+       "answer": 2,
+       "explanation": "Daily matching catches missing payments early and keeps records clean."
+      },
+      {
+       "question": "What is a smart rule for festival orders?",
+       "options": [
+        "Take unlimited orders",
+        "Take orders with a 50 percent advance and cap the number",
+        "Deliver only after the festival",
+        "Never take festival orders"
+       ],
+       "answer": 1,
+       "explanation": "Advance payment and a cap protect you from overpromising and losses."
+      },
+      {
+       "question": "When should you open a second kitchen?",
+       "options": [
+        "As soon as you get one new customer",
+        "When your first kitchen is consistently full and you have savings",
+        "Before training any helper",
+        "When a friend suggests it"
+       ],
+       "answer": 1,
+       "explanation": "Scaling works best from a full, profitable first kitchen with a safety fund."
+      },
+      {
+       "question": "Which is a good loyalty gesture?",
+       "options": [
+        "Raising prices every month",
+        "Remembering a customer's no-onion preference",
+        "Delivering late occasionally",
+        "Ignoring feedback"
+       ],
+       "answer": 1,
+       "explanation": "Small personal touches make customers feel valued and keep them ordering."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How should I handle a refund request for a spoiled tiffin?",
+       "modelAnswer": "Apologise sincerely and ask for a photo or details if needed. Since the fault is yours, refund or replace the item on the same day without arguing. Record the reason in your register and check your packing or storage process so it does not repeat."
+      },
+      {
+       "question": "What is the simplest way to track orders and cash?",
+       "modelAnswer": "Keep one notebook page per day with date, customer, order, amount collected, and amount pending. Total the collected amount each night and match it with your cash box and UPI statement. At month end, follow up on pending amounts and total your expenses to see real profit."
+      },
+      {
+       "question": "How do I know I am ready for a second kitchen?",
+       "modelAnswer": "Your first kitchen should be consistently full, profitable after all expenses, and able to run for two days with a trained helper. You should also have at least two weeks of expenses saved. Open the second kitchen near a new customer cluster and keep the same recipes and standards."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "_prototype_note": "p4-08: AI-written parts only; image places hold placeholder ids"
+}

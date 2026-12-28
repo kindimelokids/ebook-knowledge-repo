@@ -1,0 +1,1857 @@
+{
+ "profile": {
+  "type": "course-workbook",
+  "language": "en",
+  "pagesOrdered": 50,
+  "tier": "basic",
+  "readerLevel": "adult",
+  "topic": "Personal finance basics for first-time earners in India",
+  "extrasOrdered": {
+   "tips": true,
+   "worksheet": true,
+   "mcqs": true,
+   "qna": true,
+   "checklist": true
+  }
+ },
+ "cover": {
+  "title": "Your First Salary, Your First Plan",
+  "subtitle": "A 50-page practical workbook on personal finance basics for first-time earners in India"
+ },
+ "backCover": [
+  "You have just received your first salary, and suddenly everyone has advice: invest here, buy this, save that. This workbook cuts through the noise with a simple, India-specific plan you can actually follow. In seven short chapters and fifty pages, you will learn how to read your payslip, build a budget that survives real life, start an emergency fund, deal with debt sensibly, choose between savings accounts, fixed deposits, mutual funds and NPS, and protect yourself with the right insurance.",
+  "Every chapter combines plain explanations, worked examples using rupee amounts you recognise, and worksheets you fill in yourself. There is space to write your own numbers, checklists for documents, and small exercises at the end of each chapter so the learning sticks. No jargon, no sales pitches, no assumptions that you already know what a SIP or a Section 80C deduction is.",
+  "Whether you are in your first job in Bengaluru, a first paycheque in a small town, or freelance work that pays irregularly, this workbook helps you build habits that will serve you for decades. Start with Chapter 1 tonight and finish with a written one-page money plan for the year ahead."
+ ],
+ "body": {
+  "chapters": [
+   {
+    "title": "Your First Salary and Your Payslip",
+    "intro": "Learn to read your offer letter, your payslip and every deduction with confidence, so that the number credited to your bank account never surprises you.",
+    "sections": [
+     {
+      "heading": "From CTC to Take-Home: What the Big Number Really Means",
+      "paragraphs": [
+       "Your offer letter usually announces a single headline figure: the CTC, or Cost to Company. It feels like a promise, but it is not the money you will receive. CTC is the total annual cost your employer bears for employing you, and it includes several things that never arrive in your bank account, such as the employer's contribution to your Provident Fund, gratuity, insurance premiums and sometimes a joining bonus that is paid only once.",
+       "A useful way to think about it is a three-step journey. Step one is CTC, the total cost. Step two is gross salary, which is CTC minus employer-side costs and one-time payments. Step three is net salary, or take-home pay, which is gross salary minus your own deductions. Only the third number is what actually lands in your account each month.",
+       "For a fresher, the gap between CTC and take-home is often twenty to thirty per cent. If your CTC is six lakh rupees a year, your monthly take-home might be around thirty-eight to forty-two thousand rupees. That is not a trick or a loss; it is simply how salary structures work in India. Knowing this before your first payday prevents the shock of seeing a smaller number and helps you plan a realistic monthly budget."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "CTC is the cost to the company, not your income. Always ask for the monthly take-home figure in writing."
+       },
+       {
+        "kind": "tip",
+        "text": "Compare two offers on take-home pay and benefits, never on CTC alone. A lower CTC with a bigger PF and insurance cover can be worth more than a higher one."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple flow diagram showing CTC moving to gross salary and then to net take-home pay."
+      }
+     },
+     {
+      "heading": "The Anatomy of Your Payslip: Every Line Explained",
+      "paragraphs": [
+       "A payslip, also called a salary slip, is a monthly statement of what you earned and what was deducted. It usually has two halves: earnings on top and deductions below. On the earnings side you will typically see basic salary, house rent allowance (HRA), special allowance, conveyance or travel allowance, and sometimes a performance or variable pay component. On the deductions side you will see Provident Fund, professional tax, tax deducted at source (TDS) and possibly a canteen, transport or loan recovery.",
+       "Basic salary is the anchor of the whole structure. It is usually forty to fifty per cent of your gross salary, and many other components are calculated as a percentage of it: your PF contribution, your gratuity and often your HRA. A higher basic means a higher PF and gratuity, which is good for long-term savings, but it also means slightly lower cash in hand each month.",
+       "Allowances are the parts of your salary meant to cover specific costs. HRA is for rent, conveyance is for commuting, and special allowance is simply the balancing figure that makes the structure add up. Some allowances are taxable, some are partly exempt, and some are fully exempt up to a limit. Your payslip should show these clearly, and your HR or payroll team can explain any line you do not recognise.",
+       "Check three things every month: that your name, employee code and bank details are correct; that your earnings match your offer letter; and that the net pay matches the amount credited. Report any mismatch within the same month, because corrections become harder after the financial year closes."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Save every payslip as a PDF. You will need them for visa applications, loans, rent agreements and income tax filing."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "An annotated sample payslip highlighting earnings, deductions and net pay."
+      }
+     },
+     {
+      "heading": "Provident Fund: Your Mandatory Long-Term Savings",
+      "paragraphs": [
+       "The Employees' Provident Fund, or EPF, is a retirement savings scheme for salaried employees. If your organisation has twenty or more employees, EPF is generally mandatory. You contribute twelve per cent of your basic salary plus dearness allowance, and your employer contributes another twelve per cent. Of the employer's share, eight point thirty-three per cent goes to the Employees' Pension Scheme and the rest to your PF account.",
+       "The deduction on your payslip shows only your twelve per cent. The employer's share is an extra benefit that does not reduce your take-home pay, which is why PF is often described as forced saving with a bonus. Your money earns interest set by the government each year, and the interest is tax-free up to the limits allowed.",
+       "You will receive a Universal Account Number, or UAN, which stays with you across jobs. Register on the EPFO portal and check your passbook every few months to confirm that both your contribution and your employer's contribution have been deposited. Missing deposits are common in smaller companies, and catching them early is far easier than chasing them years later.",
+       "PF withdrawals are allowed for specific purposes such as medical emergencies, home purchase or education, and full withdrawal is generally possible after two months of unemployment. Treat PF as a retirement corpus first and an emergency fund only as a last resort."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "You contribute twelve per cent of basic; your employer adds another twelve per cent. The employer's share is free money for your future."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A pie chart showing how your PF contribution and your employer's contribution build your retirement corpus."
+      }
+     },
+     {
+      "heading": "Professional Tax: A Small Deduction That Varies by State",
+      "paragraphs": [
+       "Professional tax is a tax levied by state governments on income earned from a profession, trade or employment. It is not a central tax, so the rules differ from state to state. Some states charge nothing, some charge up to two thousand five hundred rupees a year, and the amount is usually deducted in monthly instalments or in a lump sum in a particular month.",
+       "Because it is a state tax, the deduction depends on where your employer is registered, not necessarily where you live. If you work in Bengaluru, for example, you may see a different figure from a colleague in Delhi. Professional tax is fully deductible from your taxable income, which softens its impact.",
+       "The amount is small, typically one to two hundred rupees a month, so it rarely affects your budget. But you should still confirm it appears on your payslip if your state levies it, and you should keep the receipts or payslips as proof of payment."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Professional tax is paid to the state, not the Centre. Check your state's rules so you know what to expect on your payslip."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A map of India showing states that levy professional tax and typical annual amounts."
+      }
+     },
+     {
+      "heading": "TDS: When Tax Is Deducted from Your Salary",
+      "paragraphs": [
+       "Tax Deducted at Source, or TDS, is the income tax your employer deducts from your salary and pays to the government on your behalf. Your employer estimates your annual taxable income, applies the applicable tax slab and deducts roughly one-twelfth of the estimated tax each month. At the end of the year, the total deducted is matched against your actual tax liability when you file your return.",
+       "As a first-time earner, you may not see TDS at all in the early months. Under the new tax regime, income up to twelve lakh rupees is effectively tax-free after the standard deduction and rebate for most salaried individuals, so many freshers have zero TDS. If your salary is higher, or if you have other income, TDS will appear.",
+       "You can influence your TDS by submitting investment declarations and proofs to your employer on time. If you do not declare, your employer may deduct more than necessary, and you will only get the excess back after filing your return. Keep your Form 16, which your employer issues after the financial year, and cross-check it with your Form 26AS on the income tax portal.",
+       "Never ignore a mismatch between Form 16 and Form 26AS. It is usually a payroll error and is far easier to fix with your HR team before the filing deadline than after a notice arrives."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "If your total income is below the taxable threshold, your TDS should be zero. Ask your payroll team if you see deductions that do not match your calculation."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A timeline showing monthly TDS deductions and year-end reconciliation through Form 16 and Form 26AS."
+      }
+     }
+    ],
+    "summary": [
+     "Your first payslip is a document you will read for the rest of your working life, so learning its language now pays off for decades. CTC is the employer's total cost, gross salary is what you earn before deductions, and net salary is what reaches your bank account. The main deductions are PF, professional tax and TDS, and each has a clear purpose and a set of rules you should understand.",
+     "Read your payslip every month, save it, and question anything that looks wrong. Over time, these small habits turn into financial confidence, and confidence is what makes the next step, building your first budget and emergency fund, much easier."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Ask for the take-home number",
+       "text": "Before accepting an offer, ask HR for the estimated monthly net pay in writing. Compare offers on that number, not on CTC."
+      },
+      {
+       "heading": "Check your UAN passbook",
+       "text": "Log in to the EPFO portal every quarter to confirm that both your contribution and your employer's share have been credited."
+      },
+      {
+       "heading": "File your declaration early",
+       "text": "Submit your investment declaration and proofs to your employer at the start of the financial year to avoid excess TDS."
+      }
+     ],
+     "worksheet": {
+      "title": "Decode Your First Payslip",
+      "instructions": "Use your offer letter and latest payslip to complete this short exercise. Write exact figures where asked and tick the option that applies to you.",
+      "items": [
+       {
+        "kind": "write",
+        "label": "Write your annual CTC, your monthly gross salary and your monthly net take-home pay."
+       },
+       {
+        "kind": "write",
+        "label": "List every deduction shown on your payslip and the amount for each."
+       },
+       {
+        "kind": "choose",
+        "label": "Which of these appears on your payslip as a deduction?",
+        "options": [
+         "Provident Fund",
+         "Employer's PF contribution",
+         "Gratuity",
+         "None of these"
+        ]
+       },
+       {
+        "kind": "choose",
+        "label": "Does your state levy professional tax on salaried employees?",
+        "options": [
+         "Yes",
+         "No",
+         "Not sure"
+        ]
+       },
+       {
+        "kind": "write",
+        "label": "Note one line on your payslip you do not understand and who you will ask to explain it."
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "What does CTC stand for?",
+       "options": [
+        "Cash Transfer Certificate",
+        "Cost to Company",
+        "Central Tax Contribution",
+        "Corporate Take-Home Credit"
+       ],
+       "answer": 1,
+       "explanation": "CTC is the total annual cost the employer bears for employing you, including benefits and employer contributions."
+      },
+      {
+       "question": "Which deduction is a state-level tax?",
+       "options": [
+        "TDS",
+        "Provident Fund",
+        "Professional tax",
+        "Gratuity"
+       ],
+       "answer": 2,
+       "explanation": "Professional tax is levied by state governments, so the rules and amounts vary from state to state."
+      },
+      {
+       "question": "How much does an employee typically contribute to EPF?",
+       "options": [
+        "Six per cent of basic salary",
+        "Twelve per cent of basic salary",
+        "Eight point thirty-three per cent of gross salary",
+        "Twenty per cent of net salary"
+       ],
+       "answer": 1,
+       "explanation": "The employee contributes twelve per cent of basic salary plus dearness allowance, and the employer contributes a matching twelve per cent."
+      },
+      {
+       "question": "Which form does your employer issue after the financial year showing your salary and TDS?",
+       "options": [
+        "Form 16",
+        "Form 26AS",
+        "Form 10E",
+        "Form 12BB"
+       ],
+       "answer": 0,
+       "explanation": "Form 16 is the certificate your employer issues summarising salary paid and tax deducted during the year."
+      },
+      {
+       "question": "What does gross salary minus deductions equal?",
+       "options": [
+        "CTC",
+        "Basic salary",
+        "Net salary",
+        "Professional tax"
+       ],
+       "answer": 2,
+       "explanation": "Net salary, or take-home pay, is what remains after all deductions are subtracted from gross salary."
+      }
+     ],
+     "qna": [
+      {
+       "question": "My CTC is seven lakh rupees but my take-home is only about forty-five thousand a month. Did my employer mislead me?",
+       "modelAnswer": "No. CTC includes the employer's PF contribution, gratuity, insurance premiums and any one-time bonus, none of which arrive in your monthly bank credit. Gross salary is lower than CTC, and net salary is lower still after your own PF, professional tax and TDS deductions. Ask HR for a full salary structure table showing every component so you can see exactly how the monthly figure is calculated."
+      },
+      {
+       "question": "I am earning four lakh rupees a year. Will TDS be deducted from my salary?",
+       "modelAnswer": "Most likely not. After the standard deduction, your taxable income falls well below the threshold where income tax applies, and the rebate usually brings your liability to zero. Check your payslip to confirm no TDS is shown, and if it is, ask your payroll team to review your declaration. You may still need to file a return if you have other income or want a refund."
+      },
+      {
+       "question": "Why does my friend in another city have a different professional tax deduction from mine?",
+       "modelAnswer": "Professional tax is a state tax, so each state sets its own rates and rules. Some states do not levy it at all, while others charge up to two thousand five hundred rupees a year. Your deduction depends on where your employer is registered, which is why colleagues in different states see different amounts."
+      }
+     ],
+     "checklist": [
+      "I can explain the difference between CTC, gross salary and net salary.",
+      "I can identify every deduction on my payslip and say what each one is for.",
+      "I know how much I contribute to PF and how to verify my UAN passbook.",
+      "I can tell whether TDS and professional tax apply to me and why."
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   },
+   {
+    "title": "Chapter 2: Budgeting for Real Indian Life",
+    "intro": "Learn to build a monthly budget that fits rent, family support, travel and festivals, using a 50-30-20 rule adapted to Indian incomes.",
+    "sections": [
+     {
+      "heading": "Why Your First Salary Needs a Real Budget",
+      "paragraphs": [
+       "Your first salary feels like freedom. It also arrives with a quiet queue of claims: rent to the landlord, money to parents, a festival gift, a friend's wedding, a phone recharge, and the auto fare you forgot to count. A budget is not a punishment. It is a plan that tells your money where to go before the month decides for you.",
+       "Most first-time earners in India do not fail because they spend too much on one big thing. They fail because many small, normal Indian expenses are invisible until they hit. Chai, cab rides, family transfers, festival shopping and medical bills are not luxuries. They are part of real life. Your budget must include them, not pretend they do not exist.",
+       "The 50-30-20 rule is a simple starting point: 50 percent of take-home pay for needs, 30 percent for wants, and 20 percent for savings and debt repayment. But in India, family support and festival spending are often compulsory, so we adapt the rule instead of copying it blindly. We build a budget that is honest about your life."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Budget from take-home pay, not CTC. In-hand salary is what actually funds your month."
+       },
+       {
+        "kind": "tip",
+        "text": "Track every rupee for the first month before you judge your spending. Data beats guilt."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple three-bucket budget showing Needs, Wants and Savings as shares of take-home pay."
+      }
+     },
+     {
+      "heading": "Start With Take-Home Pay and Fixed Needs",
+      "paragraphs": [
+       "Write down your monthly take-home pay after PF, professional tax, TDS and any other deductions. If your salary varies, use the lowest recent month as your base and treat the extra as a bonus. A budget built on your best month will break in an average month.",
+       "Needs are the non-negotiables: rent, electricity, water, gas, groceries, basic transport to work, insurance premiums, minimum debt payments, medicines and essential family support. In Indian cities, rent and family support can easily take a large share of a small salary. If needs cross 60 percent, do not panic. Adjust the wants bucket first and look for one structural fix, such as a cheaper room, a shared cab or a lower-cost phone plan.",
+       "Family support deserves its own line. Decide a fixed monthly amount you can sustain and send it on a fixed date. A fixed amount protects both you and your family from repeated negotiation and surprise requests. If you send money home, keep a small emergency buffer for medical needs so one hospital bill does not wipe out your savings."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Keep family support as a named budget line, not a vague 'miscellaneous' expense."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A sample budget table with rent, groceries, family support and transport listed as fixed needs."
+      }
+     },
+     {
+      "heading": "Wants, Festivals and the Indian Calendar",
+      "paragraphs": [
+       "Wants are the expenses that make life enjoyable: eating out, streaming subscriptions, clothes, gadgets, gifts and weekend trips. The 30 percent wants share is a ceiling, not a target. If your needs are high, your wants share must shrink.",
+       "Festivals are predictable. Diwali, Pongal, Eid, Durga Puja, Christmas, Onam and regional new years arrive every year. Add the festival months to your calendar and divide the annual festival spend by twelve. Put that amount into a separate festival fund each month. When the festival arrives, you spend from the fund, not from your rent money.",
+       "Weddings, birthdays and religious ceremonies are also predictable in aggregate, even if the exact dates are not. A small 'social fund' of 500 to 1,500 rupees a month, depending on your income, will cover most invitations without derailing your budget. If a big wedding is coming, plan it two or three months ahead and cut back on wants in those months."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Festival spending is annual, not monthly. Save for it monthly so it does not become debt."
+       },
+       {
+        "kind": "tip",
+        "text": "Use a separate bank account or UPI wallet for festival and social funds so you do not dip into them."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A twelve-month calendar with festival months marked so you can save a little every month."
+      }
+     },
+     {
+      "heading": "Irregular Expenses and the Emergency Fund",
+      "paragraphs": [
+       "Irregular expenses are the ones that break budgets: medical bills, vehicle repairs, laptop replacement, travel to a family emergency, security deposits, and annual insurance premiums. They are not surprises. They are certainties with unknown dates.",
+       "Build an emergency fund of at least three months of essential expenses, and aim for six months if your income is variable or you support family. Keep it in a separate savings account or liquid fund that you can access quickly. Do not invest your emergency fund in equity or lock it in a fixed deposit with a penalty.",
+       "For known annual expenses such as insurance premiums, vehicle insurance and professional fees, create a sinking fund. Divide the annual amount by twelve and set it aside every month. A sinking fund turns a scary lump sum into a small monthly habit."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Emergency fund first, investments second. An emergency fund is not an investment."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "An emergency fund jar labelled three to six months of essential expenses."
+      }
+     },
+     {
+      "heading": "Adapting 50-30-20 to Indian Incomes",
+      "paragraphs": [
+       "For a take-home salary of 30,000 rupees, 50 percent is 15,000 for needs, 9,000 for wants and 6,000 for savings. If rent and family support already take 18,000, your needs are at 60 percent. Then reduce wants to 20 percent and protect savings at 20 percent. The shares can move; the discipline cannot.",
+       "For a salary of 60,000 rupees, the same rule gives 30,000 for needs, 18,000 for wants and 12,000 for savings. With higher income, keep needs below 50 percent if possible and push the extra into savings, debt repayment and your emergency fund. Do not let lifestyle inflation eat every raise.",
+       "If you have high-interest debt such as a credit card or personal loan, treat the minimum payment as a need and any extra repayment as part of the savings bucket. Paying 36 percent interest is a guaranteed loss, and no investment reliably beats that."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "If needs exceed 60 percent, fix one structural cost instead of cutting small joys."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Three example salaries showing how the 50-30-20 shares change with income and family support."
+      }
+     },
+     {
+      "heading": "Make the Budget Stick Every Month",
+      "paragraphs": [
+       "A budget works only if you review it. Set a fifteen-minute money date on the first weekend of every month. Check what you spent, compare it with the plan, and adjust one line for next month. Do not rebuild the whole budget every time; change one thing and test it.",
+       "Automate the important transfers on salary day: emergency fund, festival fund, sinking fund and any investment. Pay yourself first, then live on what remains. Use UPI and cards consciously, and review your statement weekly so small leaks do not become big ones.",
+       "Finally, give yourself a small guilt-free spending allowance. A budget with zero joy will be abandoned by the second month. The goal is not to spend less on everything. The goal is to spend deliberately on what matters to you and your family."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Review monthly, adjust one line, and keep going. Consistency beats perfection."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A monthly money date checklist with salary day transfers and a weekly statement review."
+      }
+     }
+    ],
+    "summary": [
+     "A real Indian budget starts with take-home pay and includes rent, family support, travel, festivals and irregular expenses as named lines. The 50-30-20 rule is a starting point, not a law; when needs are high, protect savings and reduce wants. Festival and social spending should be saved monthly, and an emergency fund of three to six months of essential expenses comes before investing.",
+     "Review your budget every month, automate savings on salary day, and keep a small guilt-free allowance. A budget that fits your actual life is more likely to survive than a perfect plan that ignores festivals, family and emergencies."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Name every line",
+       "text": "Give family support, festivals and travel their own budget lines so they stop hiding in miscellaneous spending."
+      },
+      {
+       "heading": "Save for festivals monthly",
+       "text": "Divide your annual festival spend by twelve and transfer that amount to a separate fund on salary day."
+      },
+      {
+       "heading": "Fix one structural cost",
+       "text": "If needs cross 60 percent, change one big cost such as rent or commute instead of cutting many small pleasures."
+      }
+     ],
+     "worksheet": {
+      "title": "My Real Indian Monthly Budget",
+      "instructions": "Fill in your take-home pay and each expense line. Then compare your Needs, Wants and Savings shares with the adapted 50-30-20 targets and write one change for next month.",
+      "items": [
+       {
+        "kind": "write",
+        "label": "My monthly take-home pay after all deductions"
+       },
+       {
+        "kind": "write",
+        "label": "My fixed needs: rent, groceries, transport, family support, insurance, medicines"
+       },
+       {
+        "kind": "choose",
+        "label": "My current needs share of take-home pay is",
+        "options": [
+         "Below 50 percent",
+         "50 to 60 percent",
+         "Above 60 percent"
+        ]
+       },
+       {
+        "kind": "write",
+        "label": "My monthly festival and social fund amount"
+       },
+       {
+        "kind": "write",
+        "label": "One structural cost I will review this month"
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "Which amount should you use as the base for your monthly budget?",
+       "options": [
+        "Annual CTC divided by twelve",
+        "Take-home pay after deductions",
+        "Gross salary before PF",
+        "Expected bonus income"
+       ],
+       "answer": 1,
+       "explanation": "A budget must be funded by the money that actually reaches your bank account each month."
+      },
+      {
+       "question": "How should you handle festival spending in your budget?",
+       "options": [
+        "Ignore it until the festival arrives",
+        "Pay for it with a credit card every year",
+        "Save a monthly amount in a separate festival fund",
+        "Cut it entirely from the budget"
+       ],
+       "answer": 2,
+       "explanation": "Festivals are annual and predictable, so saving monthly prevents them from becoming debt."
+      },
+      {
+       "question": "What is the first priority before you start investing?",
+       "options": [
+        "Buying equity mutual funds",
+        "Building an emergency fund of three to six months of essential expenses",
+        "Taking a personal loan",
+        "Upgrading your phone"
+       ],
+       "answer": 1,
+       "explanation": "An emergency fund protects your budget from irregular shocks and should come before investments."
+      },
+      {
+       "question": "Your take-home pay is 30,000 rupees and rent plus family support is 18,000. What is the most sensible adjustment?",
+       "options": [
+        "Ignore the 50-30-20 rule completely",
+        "Reduce wants to 20 percent and protect savings at 20 percent",
+        "Stop family support immediately",
+        "Take a loan for wants"
+       ],
+       "answer": 1,
+       "explanation": "When needs exceed 50 percent, cut wants first while protecting the savings bucket."
+      },
+      {
+       "question": "What is a sinking fund used for?",
+       "options": [
+        "Speculating in stocks",
+        "Saving monthly for a known annual expense",
+        "Paying only credit card interest",
+        "Keeping cash at home"
+       ],
+       "answer": 1,
+       "explanation": "A sinking fund turns a known annual lump sum, such as insurance, into a small monthly saving."
+      }
+     ],
+     "qna": [
+      {
+       "question": "Why does the standard 50-30-20 rule need adaptation in India?",
+       "modelAnswer": "In many Indian households, family support and festival spending are expected and recurring costs, not optional wants. Rent in metro cities can also take a large share of a first salary. So the shares may need to shift while the core discipline of saving first and spending deliberately stays the same."
+      },
+      {
+       "question": "How do you budget for irregular expenses such as medical bills or vehicle repairs?",
+       "modelAnswer": "Build an emergency fund of three to six months of essential expenses in an accessible account. For known annual expenses, create a sinking fund by dividing the annual amount by twelve and saving it monthly. This keeps irregular costs from breaking your regular budget."
+      },
+      {
+       "question": "What should a first-time earner do on salary day?",
+       "modelAnswer": "Automate transfers to the emergency fund, festival fund, sinking fund and any investment before spending on wants. Then live on the remaining amount and review your spends weekly. Paying yourself first makes saving a habit rather than an afterthought."
+      }
+     ],
+     "checklist": [
+      "I can list my take-home pay and all fixed needs, including family support.",
+      "I can save a monthly amount for festivals and social events in a separate fund.",
+      "I can explain and adapt the 50-30-20 rule to my own income and needs.",
+      "I can review my budget monthly and adjust one line instead of abandoning it."
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   },
+   {
+    "title": "Chapter 3: Your Emergency Fund",
+    "intro": "An emergency fund is not a luxury; it is the quiet guarantee that one bad month will not turn into a bad year.",
+    "sections": [
+     {
+      "heading": "Why the First Salary Needs a Safety Net",
+      "paragraphs": [
+       "When your first salary lands in your bank account, the feeling is genuine and often fleeting. Rent, groceries, a phone bill, the new shoes you promised yourself, and suddenly the money that looked large on the fifteenth is thin by the twenty-fifth. The first salary is not a reward; it is the raw material of your financial life. Before you decide what to invest, before you decide what to buy, you need one thing in place: a small pool of money kept aside for the unexpected.",
+       "This work is not pessimistic. It is the opposite. An emergency fund is what lets you say no to a bad loan, no to a credit card habit, no to borrowing from a friend when your laptop screen cracks or your father needs a prescription urgently. It is what protects the rest of your plan, because every other goal, investments, savings, even your mental peace, gets disturbed the moment a surprise expense forces you to sit in a bank branch or open a loan app with a pounding heart.",
+       "Most first-time earners in India skip this step because it feels boring. Investing feels exciting, buying feels good, saving feels like nothing. But the emergency fund is the foundation. Without it, the first unexpected bill will be paid with something else, usually expensive debt or a premature withdrawal from a mutual fund that was meant for three years later. You do not need to fund it first, entirely, before starting other things, but you do need to begin immediately and make it a habit."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "An emergency fund is the foundation of your financial plan; almost every other goal becomes fragile without it."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple bar chart showing three buckets: emergency fund, everyday spending, and long-term goals."
+      }
+     },
+     {
+      "heading": "How Much Should You Keep Aside",
+      "paragraphs": [
+       "The standard advice used to be three months of expenses. For a first-time earner in India today, six months is a safer target. Why six? Because the Indian job market for early-career professionals can be volatile, because rent in a metro city often eats a third of your salary, and because family emergencies, medical costs, or a sudden relocation do not wait for you to save up. Six months of essential expenses gives you breathing room to look for a new job without panicking, to handle a medical event without borrowing, or to leave a toxic job before it breaks you.",
+       "The important word is essential. Your emergency fund does not need to cover movies, dining out, or subscriptions. It needs to cover rent, electricity and water, phone and internet, groceries, medicines, health insurance premiums, transport to work, and minimum loan EMIs if you have any. Add these up for one month, multiply by six, and that is your current target. A person spending thirty thousand a month on essentials needs around one lakh eighty thousand. A person living with parents and spending only fifteen thousand needs about ninety thousand. The number is personal and it should be, not a fixed figure copied from an article.",
+       "If six months feels impossible on your salary, start with one month. Do not let the perfect target stop you from getting started. The goal is to build up in stages: first one month, then three months, then six months. Each time you get a raise, consider raising the target once. Write the number down and update it every year or whenever your rent or family commitments change."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Write your target as a number on a sticky note on your desk. A visible target gets funded faster than a vague intention."
+       },
+       {
+        "kind": "key-point",
+        "text": "Count only essential monthly expenses, not your full lifestyle, when calculating the target."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple calculation card: Monthly essentials ₹30,000 × 6 = ₹1,80,000."
+      }
+     },
+     {
+      "heading": "Where to Park the Money",
+      "paragraphs": [
+       "The emergency fund needs three qualities: it must be safe, it must be reachable within a day or two, and it must beat or at least match inflation enough that it is not quietly losing value. This is why fixed deposits are popular but not always perfect, why equity mutual funds are wrong, and why three simple options keep appearing in every sensible plan for Indian earners.",
+       "The most common and healthy choice is a separate savings account, preferably not the one linked to your debit card or UPI for daily spending. Some banks offer higher interest if you keep small amounts in a sub-account or sweep, but the main point is that the money sits away from your daily habits. A second option is a liquid mutual fund, which invests in very short-term debt and can be redeemed quickly; the returns are usually a little better than savings accounts and the risk is low in the short term. A third and increasingly good option for many earners is a fixed deposit ladder, with small FDs maturing at intervals so that one is always available without breaking the whole pile. A recurring deposit can also work, but it locks money monthly and penalizes early interest, so it is better for building the fund than for using it.",
+       "Spread the fund across one or two places, not five. Multiple accounts create monitoring stress and the temptation to treat one, if not all, as spending money. Keep the emergency fund in a place that is not linked to UPI, and remember the debit card. Ideally keep it a little annoying to access. If it takes one swipe to vanish, it is not an emergency fund, it is a spending account with a good story."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Keep the emergency fund in a separate account with no debit card and no UPI linking."
+       },
+       {
+        "kind": "key-point",
+        "text": "Choose the option you can reach in one to two days, not the one with the highest return."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple comparison table: savings account, liquid fund, and FD ladder, with access time and return level."
+      }
+     },
+     {
+      "heading": "The Rules of Dipping Into It",
+      "paragraphs": [
+       "An emergency fund only clicks when you define what counts as an emergency and what does not. A medical bill is an emergency. A cracked phone is a grey area, but if it is essential to work, it counts. A discounted flight to Goa is not an emergency. A wedding gift contribution is not an emergency, it is a planned expense; odd as this sounds, it can feel urgent in the last week. A broken laptop, a sudden repair deposit, a family medical issue, a job loss, and a forced relocation count.",
+       "Before you withdraw, pause and ask one question: would I be able to handle this without this fund, and what would I pay in interest or penalties if I did? If the answer, money aside, is that you would loan, borrow, or sell an investment at a loss, then yes, use the fund and use it without guilt. Guilt is not a useful part of your plan. But track the withdrawal in a note or an app with the date and the reason. It keeps the fund honest and helps you see whether you are dipping too often.",
+       "There is also a practical rule about timing. If the expense is under a few thousand rupees and can wait a month, consider paying it from your regular monthly surplus instead. The emergency fund should be reserved for spending that cannot wait for the next salary. Think of it as a fire extinguisher, not a shelf for minor inconveniences."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "After any withdrawal, write the date and reason in a simple note so the fund stays accountable."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Simple decision flow: Is it urgent, essential, and unplanned? If yes, use the fund; if no, plan for it."
+      }
+     },
+     {
+      "heading": "Rebuilding After You Have Used It",
+      "paragraphs": [
+       "Using the fund is not failure; failing to rebuild is. The moment you dip into it, treat the lost amount as a new goal. There are three practical ways to rebuild, and you can use more than one at a time. First, redirect your next few months' monthly surplus, the money above essentials, into the fund until the original target is restored. Second, if you expect an annual bonus or a tax refund, decide in advance that a fixed portion of it goes back to the fund. Third, temporarily pause any optional spending or non-essential investments, though not your essential insurance premiums, until the fund is topped up again. The point is not to live like a monk; the point is to accept a temporary lower lifestyle to regain your safety.",
+       "Set a specific recovery deadline, for example, three months, and track it the same way you would track any other goal. People rarely rebuild what they do not measure. If the withdrawal was large, say more than two months of expenses, consider whether you should also adjust your target upward. Perhaps your essentials have grown since you first calculated them. Update the number accordingly.",
+       "There is an emotional side to this too. After a big withdrawal, it is easy to feel that the goal is hopeless and to stop contributing. That is exactly when you should continue. Even a small automatic transfer on your salary day will keep the habit alive."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "The first automatic transfer after using the fund matters more than the amount."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple tracker showing the emergency fund balance before and after a withdrawal, and the target line."
+      }
+     }
+    ],
+    "summary": [
+     "An emergency fund is the financial decision that keeps you calm in a chaotic month. It does not need to be huge at first; it needs to exist. Calculate six months of essential expenses, park it somewhere safe and slightly inconvenient to reach, and define clearly what qualifies as an emergency. Then the only job left is to rebuild when you use it, without guilt and without delay.",
+     "For a first-time earner in India, the order of priorities is clear: build enough safety before you chase returns. The fund is not a competitor to investing; it is what makes investing possible without panic selling. Start this month, keep the habit visible, and let the fund grow into the quiet certainty that your salary is truly yours to plan."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Separate the account",
+       "text": "Keep the emergency fund in an account not linked to UPI or your daily debit card, so access is a decision rather than a reflex."
+      },
+      {
+       "heading": "Start at one month",
+       "text": "If six months feels impossible, build one month first and raise the target in stages; starting beats perfection."
+      },
+      {
+       "heading": "Automate the rebuild",
+       "text": "Set up an automatic transfer from salary day so rebuilding after a withdrawal happens without willpower."
+      }
+     ],
+     "worksheet": {
+      "title": "Emergency Fund Worksheet",
+      "instructions": "Write your essential monthly expenses, calculate your target, and record your plan and progress in short, simple lines.",
+      "items": [
+       {
+        "kind": "write",
+        "label": "List your essential monthly expenses and total them."
+       },
+       {
+        "kind": "choose",
+        "label": "Where will you park your emergency fund?",
+        "options": [
+         "Separate savings account",
+         "Liquid mutual fund",
+         "FD ladder",
+         "A mix of two"
+        ]
+       },
+       {
+        "kind": "write",
+        "label": "How many months of expenses is your current target, and what is the rupee amount?"
+       },
+       {
+        "kind": "write",
+        "label": "Write a short definition of what you will use the fund for, and one expense you will not."
+       },
+       {
+        "kind": "write",
+        "label": "If you had to rebuild today, what is your monthly contribution to restore it, and by when?"
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "Why is an emergency fund important for a first-time earner?",
+       "options": [
+        "It earns the highest return of any investment",
+        "It avoids expensive debt and premature withdrawals in a surprise expense",
+        "It replaces the need for health insurance",
+        "It is required by the tax department"
+       ],
+       "answer": 1,
+       "explanation": "The fund protects other goals by paying for surprises without borrowing or breaking long-term investments."
+      },
+      {
+       "question": "Which of these is NOT an emergency expense?",
+       "options": [
+        "A medical bill for a parent",
+        "A laptop repair needed for work",
+        "A discounted holiday with friends",
+        "A sudden rent deposit for a forced relocation"
+       ],
+       "answer": 2,
+       "explanation": "A holiday is a planned or discretionary expense, not an urgent, unplanned essential."
+      },
+      {
+       "question": "A reasonable target for an emergency fund is:",
+       "options": [
+        "One week of expenses",
+        "Two years of expenses",
+        "Six months of essential expenses",
+        "One month of full salary"
+       ],
+       "answer": 2,
+       "explanation": "Six months of essential expenses gives enough breathing room for job loss or medical events."
+      },
+      {
+       "question": "When parking the emergency fund, what should you prioritise?",
+       "options": [
+        "The highest possible return",
+        "Quick access and safety, with reasonable convenience",
+        "A minimum lock-in period of five years",
+        "Investing it in equity shares"
+       ],
+       "answer": 1,
+       "explanation": "The fund needs to be safe and reachable in a day or two; return is secondary."
+      },
+      {
+       "question": "What is the best first step after using your emergency fund?",
+       "options": [
+        "Stop contributing until you feel better",
+        "Open a new fixed deposit",
+        "Make a plan and resume a small automatic transfer immediately",
+        "Adjust the target downwards permanently"
+       ],
+       "answer": 2,
+       "explanation": "Rebuilding starts with a plan and an immediate small contribution that keeps the habit alive."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How do I calculate my emergency fund target?",
+       "modelAnswer": "List your essential monthly expenses such as rent, groceries, utilities, medicines, transport, insurance premiums, and minimum loan EMIs. Add them up and multiply by six. The result is your target, which can be staged from one month to three, then six."
+      },
+      {
+       "question": "Can I keep my emergency fund in equity mutual funds?",
+       "modelAnswer": "No, equity funds can fall sharply in the short term, so you may be forced to withdraw at a loss exactly when you need the money. Use a separate savings account, a liquid fund, or an FD ladder instead."
+      },
+      {
+       "question": "Is it okay to use the fund for a phone repair?",
+       "modelAnswer": "It depends on whether the phone is essential to your work and income. If yes, treat it as an emergency; if the expense can wait for the next salary, pay from regular surplus to keep the fund intact."
+      }
+     ],
+     "checklist": [
+      "I can calculate my own emergency fund target in rupees",
+      "I can name the place where I will keep my emergency fund",
+      "I can define one expense that qualifies and one that does not",
+      "I can describe how I will rebuild the fund after a withdrawal"
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   },
+   {
+    "title": "Borrowing Without Getting Buried",
+    "intro": "Debt is a tool, not a verdict: learn to tell the ones that build you from the ones that bury you before you sign anything.",
+    "sections": [
+     {
+      "heading": "Good Debt, Bad Debt: The Only Test That Matters",
+      "paragraphs": [
+       "First-time earners usually hear two opposite stories about borrowing. One says all debt is dangerous. The other says debt is how you build wealth. Both are half right. What separates a loan that lifts you from a loan that drags you is not the amount, the bank, or the interest rate alone. It is what the borrowed money does next.",
+       "Ask two questions. First, does this money buy something that grows in value or increases your future earning power? Second, does the repayment fit comfortably inside your income even in a bad month? A loan that passes both is good debt. Educational loans, a loan against your provident fund for a genuine emergency, a small business loan for a proven skill, or a home loan on a property you can service are examples. A loan that fails either question is bad debt, no matter how respectable it is called.",
+       "A credit card balance for food delivery, an EMI for a phone that will be obsolete in eighteen months, a personal loan to fund a wedding you cannot yet afford, or a top-up loan used to gamble or to pay an earlier debt: these all fail the growth test. Often they also fail the affordability test. The moment you borrow to consume, you are paying today's happiness with tomorrow's income and interest.",
+       "There is one more layer that catches smart people. Good debt can turn bad through behaviour. A home loan is reasonable; a home loan taken at the maximum permitted stretch, with no emergency fund, becomes a trap the first time a medical bill arrives. So judge debt by the structure, not the label. A healthy borrower treats debt as a limited, planned part of life, never as a default way of paying for it.",
+       "One number to carry in your head: your total monthly EMIs, including credit card minimums, should ideally stay under forty per cent of your take-home pay, and under thirty per cent if you also want to save and invest. If it rises above that, stop borrowing and rework the plan."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "A loan is good only if it grows your assets or income and still fits your income in a bad month."
+       },
+       {
+        "kind": "tip",
+        "text": "Keep all EMIs together under forty per cent, and under thirty per cent if you want room to save."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple two-column table: good debt on the left, bad debt on the right, with growth and affordability ticked or crossed."
+      }
+     },
+     {
+      "heading": "Credit Cards: The Convenience and the Real Cost",
+      "paragraphs": [
+       "A credit card is not free money. It is a short-term loan at one of the highest rates in the Indian market, with a grace period attached. Understand the grace period and you control the card. Ignore it and the card controls you. When you pay the full statement amount before the due date, no interest is charged and you effectively get three to six weeks of free credit. That is the entire legit benefit, plus purchase protection and record keeping.",
+       "Miss the full payment and the interest machinery starts. Most cards charge roughly thirty-six to forty-eight per cent a year on the unpaid amount, calculated at roughly three to four per cent a month on the average daily balance. Add a late payment fee, and that late fee can itself attract interest. There is also usually no grace period on cash withdrawals: the day you withdraw cash, interest begins, plus a withdrawal fee. A minimum payment keeps the account alive but barely reduces the principal, because most of what you pay is interest.",
+       "Look at the cycle carefully. If your statement shows ten thousand rupees due and you pay only the minimum of five per cent, say five hundred rupees, you still pay interest on almost the whole amount from the date of each purchase. Next month the balance is still near ten thousand, and the cycle repeats. Three months of minimum payments can cost more than the original item was worth in interest and fees.",
+       "First-time earners get caught by three specific habits. The first is using the card as income when the salary runs out. The second is splitting a bill into no-cost EMI without checking whether the processing fee or the loss of a cash discount makes it expensive. The third is keeping two cards and moving balances between them, which feels like progress but adds fees and fees on fees.",
+       "Use the card as a payment tool, not a loan. Set an auto-debit for the full statement amount, keep the credit limit where it is rather than accepting every increase, and treat each swipe as a rupee already spent."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Set auto-debit for the full statement amount, not the minimum, so you never enter the interest cycle by accident."
+       },
+       {
+        "kind": "key-point",
+        "text": "Credit card interest typically runs from about thirty-six to forty-eight per cent a year, far above a personal loan."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A small chart showing how a minimum payment keeps a credit card balance almost flat while interest keeps accumulating."
+      }
+     },
+     {
+      "heading": "Personal Loans, EMIs and the Cost You Do Not See",
+      "paragraphs": [
+       "A personal loan is an unsecured loan, which means the lender takes more risk and charges more, typically fifteen to twenty-four per cent a year for salaried first-time borrowers. The monthly EMI includes both principal and interest, and early in the loan most of your EMI is interest. That is not a scam; it is how reducing-balance repayment works. The problem is when the EMI is chosen for you by what you can be approved for, not what you can comfortably repay.",
+       "Two loans can show the same EMI and cost very different amounts. Compare on annual percentage rate, which bundles interest plus processing fee plus insurance plus any other charges, and on total repayment across the full term. A twelve-month personal loan at eighteen per cent for a two-lakh-rupee phone-and-travel splurge costs roughly eighteen to twenty thousand rupees in interest and fees. Stretch it to thirty-six months and the same purchase costs far more, even if the monthly EMI looks gentler.",
+       "Watch the add-ons. Processing fees of one to three per cent, credit insurance, and late-payment penalties all add up. Some lenders quote a flat rate that sounds lower than the reducing rate but actually costs more. Always ask for the APR and the total amount repayable, and insist that both appear in the sanction letter.",
+       "Prepayment is another hidden trap. Many lenders charge two to four per cent of the outstanding amount if you try to close a personal loan early, which means the windfall you wanted to use to clear the debt is partly eaten. Check the foreclosure clause before you sign, because the cheapest loan is one you can exit without penalty.",
+       "The rule for EMIs is simple: never let a new EMI replace savings. If the EMI means you stop your emergency fund or your monthly investment, the loan is too large. Buy the smaller version, wait a few months, or save first and buy later."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Compare personal loans on APR and total repayment, not on the monthly EMI alone."
+       },
+       {
+        "kind": "tip",
+        "text": "Before signing, ask for the prepayment penalty in writing."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Side-by-side EMI tables for the same amount at twelve and thirty-six months, showing total interest paid."
+      }
+     },
+     {
+      "heading": "The Traps That Catch First Earners",
+      "paragraphs": [
+       "The first trap is the buy-now-pay-later and no-cost EMI offer at the checkout. It feels free because the interest is buried in the price or in a processing fee, and it locks your future salary into small deductions you forget about. Three such offers together can eat fifteen per cent of your income before you notice.",
+       "The second trap is the loan app. Instant approval in ten minutes, no paperwork, money in your account. Many of these charge fees or interest plus service charges that push the effective cost far above the advertised rate. Insist on a lender regulated by the Reserve Bank of India, check the sanction letter, and never share your Aadhaar OTP, net banking password or card CVV with an agent on the phone.",
+       "The third trap is borrowing to close another loan. A debt consolidation at a lower rate can help, but only if you stop the spending that caused the debt. Paying one lender with another without changing the habit just lengthens the chain and usually raises the total cost.",
+       "The fourth trap is the family or friend loan taken casually. It is the most expensive debt because it risks a relationship. If you borrow from family, write the amount, the repayment schedule and the date, and honour it like a bank loan. If family asks to borrow from you, say no to what you cannot afford to lose, and say yes only to what you can gift.",
+       "The fifth trap is the surprising one: borrowing without insurance. A health emergency or a job loss can turn a manageable EMI into a default. Keep a health cover and a term life cover in place, and maintain an emergency fund of three to six months of expenses so that a bad month never becomes a bad year."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Use only RBI-regulated lenders and never share OTPs or CVVs with a caller."
+       },
+       {
+        "kind": "key-point",
+        "text": "Borrowing without an emergency fund and health cover turns one bad month into a default."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A cartoon of a store checkout showing three small EMI deductions adding up to a large slice of a salary."
+      }
+     }
+    ],
+    "summary": [
+     "Debt is a tool. Good debt buys things that grow your assets or earning power and fits comfortably inside your income. Bad debt funds consumption, stretches your cash flow and quietly raises the cost of everything you already bought. Credit cards are cheap only if you pay the full statement every month; otherwise they charge among the highest rates in the market. Personal loans are cheaper than cards but still expensive, so compare APR, total repayment and prepayment clauses, not EMI alone.",
+     "The way to borrow safely is to keep total EMIs under forty per cent of take-home pay, never let a new EMI replace your savings, use only regulated lenders, and keep an emergency fund and health cover so that one bad month does not become a default. Treat every loan as a planned, written commitment and you keep control of your salary instead of handing it over to a lender."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "The 40% EMI rule",
+       "text": "Add every EMI and credit card minimum. If it crosses forty per cent of take-home pay, stop borrowing and consolidate your plan before taking anything new."
+      },
+      {
+       "heading": "Full payment, not minimum",
+       "text": "Set auto-debit for the full credit card statement amount so you never pay thirty-six to forty-eight per cent interest on a purchase you already made."
+      },
+      {
+       "heading": "APR and exit clause",
+       "text": "Ask every lender for the APR, total repayment and prepayment penalty in writing before you sign the sanction letter."
+      }
+     ],
+     "worksheet": {
+      "title": "Your Debt Health Check",
+      "instructions": "Answer honestly in writing; use the choose options where they apply. This worksheet shows what your borrowing really costs you right now.",
+      "items": [
+       {
+        "kind": "write",
+        "label": "List every current EMI or credit card balance and its monthly amount."
+       },
+       {
+        "kind": "write",
+        "label": "Calculate your total monthly EMI as a percentage of your take-home salary."
+       },
+       {
+        "kind": "choose",
+        "label": "Which is cheaper over a year if repaid on time: a personal loan or a credit card balance carried for months?",
+        "options": [
+         "Personal loan",
+         "Credit card balance",
+         "They are about the same",
+         "Depends on the lender's brand"
+        ]
+       },
+       {
+        "kind": "write",
+        "label": "Write down one purchase you are tempted to fund with a no-cost EMI or BNPL offer, and the real price if you paid cash today."
+       },
+       {
+        "kind": "choose",
+        "label": "Which of these is a sign of good debt?",
+        "options": [
+         "It funds a holiday you cannot afford",
+         "It buys an asset or raises your earning power and fits your income",
+         "It has the largest approved limit",
+         "It needs no emergency fund"
+        ]
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "Which of these is an example of good debt?",
+       "options": [
+        "A personal loan for a holiday",
+        "A credit card balance for food delivery",
+        "A home loan that fits comfortably within your income",
+        "A BNPL plan for a second phone"
+       ],
+       "answer": 2,
+       "explanation": "Good debt buys something that grows in value or raises earning power and still fits your income in a bad month."
+      },
+      {
+       "question": "What happens if you pay only the minimum amount due on a credit card?",
+       "options": [
+        "No interest is charged that month",
+        "Most of the payment goes to interest and the balance stays high",
+        "The card is cancelled",
+        "The grace period extends indefinitely"
+       ],
+       "answer": 1,
+       "explanation": "The monthly interest is charged on almost the entire balance from the date of purchase, so a minimum payment barely reduces principal."
+      },
+      {
+       "question": "Which figure is the best basis for comparing two personal loan offers?",
+       "options": [
+        "The monthly EMI alone",
+        "The annual percentage rate and total repayment",
+        "The lender's advertising",
+        "The processing time"
+       ],
+       "answer": 1,
+       "explanation": "APR bundles interest and fees, and total repayment shows the full cost over the term."
+      },
+      {
+       "question": "What is a common trap in no-cost EMI and buy-now-pay-later offers?",
+       "options": [
+        "The product is free",
+        "The cost is hidden in the price, a processing fee, or lost discounts",
+        "The bank pays you interest",
+        "The offer improves your credit score automatically"
+       ],
+       "answer": 1,
+       "explanation": "The interest or fee is usually buried in the product price or a processing fee, so the offer is rarely free."
+      },
+      {
+       "question": "What is the recommended safe ceiling for total monthly EMIs as a share of take-home pay?",
+       "options": [
+        "Around ten per cent",
+        "Around forty per cent, or thirty per cent if you also want to save",
+        "Around eighty per cent",
+        "There is no ceiling"
+       ],
+       "answer": 1,
+       "explanation": "Keeping total EMIs under forty per cent, and ideally under thirty per cent, leaves room for savings and emergencies."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How do I decide if a loan is good or bad?",
+       "modelAnswer": "Ask whether the borrowed money grows an asset or your earning power, and whether the repayment fits comfortably inside your income even in a bad month. A loan that passes both tests is good debt. If it only funds consumption or strains your cash flow, it is bad debt regardless of the lender's name or the interest rate."
+      },
+      {
+       "question": "Why is a credit card more expensive than a personal loan if I carry a balance?",
+       "modelAnswer": "Credit cards typically charge about thirty-six to forty-eight per cent a year on unpaid balances, calculated from the date of purchase, plus late fees that themselves attract interest. A personal loan usually costs fifteen to twenty-four per cent a year on a reducing balance. If you pay the full statement every month, the card is free credit; if you carry a balance, it is the costliest common debt."
+      },
+      {
+       "question": "What should I check before signing a personal loan sanction letter?",
+       "modelAnswer": "Check the APR, the total amount repayable over the full term, the processing fee and any insurance bundled in. Confirm the prepayment penalty in writing and ensure the EMI fits within forty per cent of your take-home pay. Also confirm the lender is regulated by the Reserve Bank of India before you share any documents."
+      }
+     ],
+     "checklist": [
+      "I can tell good debt from bad debt using the growth and affordability test.",
+      "I can calculate my total EMIs as a percentage of my take-home salary.",
+      "I can explain why paying the full credit card statement avoids interest.",
+      "I can ask any lender for the APR, total repayment and prepayment penalty in writing before signing."
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   },
+   {
+    "title": "Chapter 5: Saving and Investing Your Surplus",
+    "intro": "Once your expenses are covered, the money left over is your surplus, and where you park it decides what it becomes in five, fifteen or thirty years.",
+    "sections": [
+     {
+      "heading": "The Surplus Question: How Much, How Soon, How Safe",
+      "paragraphs": [
+       "Your first salary arrives and, after rent, food, travel and the EMI on your phone, something is left. That leftover is your surplus, and it is the raw material of every financial goal you will ever have. Before you choose a product, decide three things: how much you can set aside each month without borrowing later in the month, how soon you need the money back, and how much temporary fall in value you can tolerate without panicking.",
+       "Most first-time earners start with a surplus of ten to twenty per cent of take-home pay. If that feels impossible, start at five per cent and raise it every time your salary rises. The habit matters more than the amount in year one. Money you may need within a year should never be in anything that can fall in value. Money you will not touch for ten years should not sit idle in a savings account losing to inflation.",
+       "A simple rule of thumb: park three to six months of essential expenses in a safe, instantly accessible place first. Only after that emergency cushion exists should you think about goals that are years away."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Build the emergency fund before any long-term investment. It protects your investments from being sold in a panic."
+       },
+       {
+        "kind": "tip",
+        "text": "Automate the surplus on salary day. Money that leaves the account before you see it is money you do not miss."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple three-column sketch: money needed in under one year, one to five years, and over five years, with arrows to different products."
+      }
+     },
+     {
+      "heading": "Savings Account and Recurring Deposit: The Safe Base",
+      "paragraphs": [
+       "A savings account is where your salary lands and where your emergency fund should live. It pays interest, typically between 2.5 and 4 per cent a year depending on the bank, and your money is available instantly through UPI or a debit card. It is not an investment; after tax and inflation it barely preserves purchasing power. Its job is liquidity, not growth.",
+       "A recurring deposit lets you commit a fixed sum every month for a fixed term, usually six months to ten years, at an interest rate close to a fixed deposit. It is ideal for a goal you can name and date: a laptop in eighteen months, a course fee next year, a wedding contribution in three years. The discipline of a mandatory monthly deposit suits people who struggle to save voluntarily.",
+       "The catch is that breaking an RD early usually attracts a penalty and a lower rate. So choose the monthly amount and tenure honestly. If your income is irregular, keep the emergency fund in the savings account and use an RD only for the portion you are sure you can maintain."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Keep the emergency fund in a separate savings account or liquid fund so you do not spend it on ordinary months."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A savings account passbook beside a recurring deposit schedule showing twelve monthly entries building to a lump sum."
+      }
+     },
+     {
+      "heading": "Fixed Deposits: Locking Money for a Known Date",
+      "paragraphs": [
+       "A fixed deposit locks a lump sum with a bank or post office for a chosen term at a fixed interest rate. Senior citizens and long tenures often get slightly better rates, and the deposit is insured up to five lakh rupees per depositor per bank by the Deposit Insurance and Credit Guarantee Corporation. Interest is taxed at your slab rate, and banks deduct tax at source if interest crosses the threshold.",
+       "An FD is the right home for money with a date attached: a tax payment due in March, a down payment in two years, a school fee in three. It is also the right place for money you cannot afford to see fall even briefly. What it is not is a wealth-building tool over twenty years, because post-tax returns rarely beat inflation by much.",
+       "Watch two things: premature withdrawal penalties and the reinvestment risk when the term ends and rates have fallen. If you are unsure of the date, split the amount into two or three FDs of different tenures, a simple ladder, so at least part of the money matures when you need it."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "FD interest is taxable at your slab rate. Compare the post-tax return with inflation, not the headline rate."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A ladder of three fixed deposits maturing in one, two and three years, drawn as ascending steps."
+      }
+     },
+     {
+      "heading": "Mutual Funds and SIP: Investing for the Long Term",
+      "paragraphs": [
+       "A mutual fund pools money from many investors and buys a portfolio of shares, bonds or both, managed by a professional. In India, mutual funds are regulated by SEBI, and your holdings are in your name, not the fund house's, which reduces the risk of default by a manager. You can start with as little as five hundred rupees a month.",
+       "A systematic investment plan, or SIP, is simply an instruction to invest a fixed amount on a fixed date every month. It turns saving into a habit and averages your purchase price across market ups and downs. Over ten or more years, equity mutual funds have historically delivered higher returns than deposits, but with real volatility along the way. A market fall of twenty per cent in a bad year is normal, and if you would sell at that moment, an equity SIP is not for you.",
+       "Match the fund to the horizon. For goals five to ten years away, a balanced or hybrid fund is sensible. For goals beyond ten years, an equity index fund or a diversified equity fund works well. For money needed within three years, do not use equity at all. Check the expense ratio and the exit load before you invest, and prefer direct plans if you are comfortable investing without an adviser."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "An SIP does not remove risk. It removes the pressure of timing the market, so start early and stay invested."
+       },
+       {
+        "kind": "key-point",
+        "text": "Exit loads and expense ratios quietly eat returns. A difference of one per cent a year compounds into a large sum over twenty years."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A line graph of an equity index across fifteen years with SIP buy points marked through the dips."
+      }
+     },
+     {
+      "heading": "PPF, NPS and Index Funds: The Long-Game Tools",
+      "paragraphs": [
+       "The Public Provident Fund is a fifteen-year government-backed account with a notified interest rate, currently around 7 per cent, fully exempt from tax at investment, interest and maturity, the EEE treatment. You can invest up to one and a half lakh rupees a year. It is close to risk-free and excellent for a conservative long-term goal: retirement, a child's education, a home down payment decades away. The lock-in is real, though partial withdrawal is allowed after a few years for specific purposes.",
+       "The National Pension System is a voluntary retirement account regulated by PFRDA. You choose the allocation between government bonds, corporate bonds and equity, and you can claim a deduction under Section 80CCD(1B) on an extra fifty thousand rupees beyond the eighty thousand allowed under 80C. NPS is built for retirement, not for a goal in your thirties, because withdrawal is restricted until you reach sixty, with partial withdrawal allowed only for defined reasons.",
+       "An index fund buys every stock in an index such as the Nifty 50 in the same proportion. It is cheap, transparent and does not depend on a manager's skill. For a first-time earner with a fifteen-year horizon who wants equity exposure without complexity, a Nifty 50 or Nifty Next 50 index fund with a low expense ratio is a solid core holding.",
+       "Notice the pattern across all three: the longer the horizon, the more risk you can accept, and the more tax efficiency matters. PPF and NPS give you tax benefits and patience. Index funds give you growth and require patience. None of them is suitable for money you may need next year."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "NPS money is locked until sixty. Do not put your emergency fund or a three-year goal there."
+       },
+       {
+        "kind": "tip",
+        "text": "Use PPF for a conservative, tax-free core and an index fund for growth. Together they cover both safety and inflation."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A comparison table with rows for PPF, NPS and index funds and columns for horizon, risk and tax treatment."
+      }
+     },
+     {
+      "heading": "Matching Products to Goals and Time Horizons",
+      "paragraphs": [
+       "Let us line up products against goals. Under one year: savings account or a very short FD or liquid fund, for the emergency fund and the next twelve months of planned spending. One to three years: recurring deposit, FD ladder or a short-duration debt fund, for a laptop, a course, a wedding contribution or a tax bill. Three to seven years: hybrid or balanced funds and PPF contributions, for a car down payment or a house deposit. Seven to fifteen years: equity index funds, PPF and step-up SIPs, for a child's education or a first home. Fifteen years and beyond: equity index funds and NPS, for retirement.",
+       "Write your two most important goals on a page. Next to each, write the amount you will need and the year. Then follow the line above to the product. If a product does not fit both the goal and the year, do not force it. The point of this exercise is not to own every product the bank offers; it is to have one clear home for each rupee of your surplus.",
+       "Review the plan once a year, when your salary rises or when a goal changes. A step-up SIP, where you raise the monthly amount by ten per cent each year, is the simplest way to keep pace with your income without redoing the whole plan."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "The goal and the date decide the product. Never pick a product first and find a goal for it later."
+       },
+       {
+        "kind": "tip",
+        "text": "Raise your SIP by ten per cent every time your salary rises. Small steps compound."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple mapping chart: five time buckets along the horizontal axis with the matching products written above each."
+      }
+     }
+    ],
+    "summary": [
+     "Your surplus is the seed of every financial goal, and the right place for it depends on two questions: when do you need the money, and how much temporary fall in value can you handle. Savings accounts and short fixed deposits keep money safe and available for the emergency fund and goals within a year or two. Recurring deposits and FD ladders suit dated goals in one to five years.",
+     "For goals beyond five years, mutual fund SIPs, PPF, NPS and index funds come into play. SIPs and index funds deliver growth but demand patience through market falls. PPF offers a tax-free, low-risk core over fifteen years. NPS is built specifically for retirement and locks money until sixty. Match each product to a goal and a horizon, keep the emergency fund separate, and review once a year."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Pay yourself first",
+       "text": "Move a fixed percentage of your salary to savings or investments on the day it arrives, before you spend on anything else."
+      },
+      {
+       "heading": "Separate your emergency fund",
+       "text": "Keep it in a different account or a liquid fund with a debit card you do not carry, so ordinary spending never touches it."
+      },
+      {
+       "heading": "Step up with your salary",
+       "text": "Raise your SIP by ten per cent each year or each increment instead of starting a new investment every time."
+      }
+     ],
+     "worksheet": {
+      "title": "Goal and Horizon Sheet",
+      "instructions": "Fill this in for your own money. Write the amount and the target year for each goal, then choose the product family that fits that horizon.",
+      "items": [
+       {
+        "kind": "write",
+        "label": "My monthly surplus after essential expenses is rupees ..."
+       },
+       {
+        "kind": "write",
+        "label": "My emergency fund target is six months of expenses, which is rupees ... and I will keep it in ..."
+       },
+       {
+        "kind": "write",
+        "label": "Goal 1: what I want is ..., I need it in the year ..., and the amount is rupees ..."
+       },
+       {
+        "kind": "choose",
+        "label": "For Goal 1, the product family that fits its horizon is:",
+        "options": [
+         "Savings account or short FD under one year",
+         "Recurring deposit or FD ladder for one to three years",
+         "Hybrid fund or PPF for three to seven years",
+         "Equity index fund SIP or NPS for seven years and beyond"
+        ]
+       },
+       {
+        "kind": "choose",
+        "label": "My long-term core holding for retirement money will be:",
+        "options": [
+         "Index fund SIP",
+         "PPF",
+         "NPS",
+         "Fixed deposit"
+        ]
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "Where should you keep your emergency fund?",
+       "options": [
+        "An equity index fund",
+        "A savings account or liquid fund with instant access",
+        "An NPS account",
+        "A twelve-year fixed deposit"
+       ],
+       "answer": 1,
+       "explanation": "An emergency fund must be safe and instantly available, so equity or locked products are unsuitable."
+      },
+      {
+       "question": "Which product locks your money until you reach sixty?",
+       "options": [
+        "Public Provident Fund",
+        "Recurring deposit",
+        "National Pension System",
+        "Liquid fund"
+       ],
+       "answer": 2,
+       "explanation": "NPS restricts withdrawal until retirement age, with only limited exceptions for partial withdrawal."
+      },
+      {
+       "question": "What does a SIP do for an investor?",
+       "options": [
+        "Guarantees a fixed return",
+        "Removes all market risk",
+        "Averages purchase price across market ups and downs",
+        "Avoids income tax entirely"
+       ],
+       "answer": 2,
+       "explanation": "A SIP invests a fixed sum regularly, so more units are bought when prices are low and fewer when prices are high."
+      },
+      {
+       "question": "A goal three years away is best funded by which product family?",
+       "options": [
+        "Equity index funds",
+        "Recurring deposits or an FD ladder",
+        "Long-tenure FDs only",
+        "NPS"
+       ],
+       "answer": 1,
+       "explanation": "Short-to-medium horizons need stability, and RDs or FD ladders match a dated goal in one to three years."
+      },
+      {
+       "question": "Which statement about the Public Provident Fund is correct?",
+       "options": [
+        "It has a three-year lock-in",
+        "Its returns are fully taxable",
+        "Interest is exempt from tax and the term is fifteen years",
+        "You may invest up to ten lakh rupees a year"
+       ],
+       "answer": 2,
+       "explanation": "PPF enjoys exempt-exempt-exempt taxation and runs for fifteen years, with a one and a half lakh annual limit."
+      }
+     ],
+     "qna": [
+      {
+       "question": "I have two lakh rupees and a goal four years away. Where should I put it?",
+       "modelAnswer": "Four years is medium term, so you want stability with some growth. A fixed deposit ladder or a short-duration debt fund is the safer choice, split across maturities. If you can accept mild fluctuation, a hybrid or balanced fund for part of the amount is reasonable. Do not put it entirely in equity, because a market fall in year three would leave you no time to recover."
+      },
+      {
+       "question": "Should I choose NPS or an index fund SIP for retirement?",
+       "modelAnswer": "Both are sensible for a long horizon, and many people use both. NPS gives you an extra tax deduction and a conservative option through its government bond allocation, but it locks money until sixty. An index fund SIP is flexible and low cost, with no lock-in. If you value the tax benefit and can accept the lock-in, contribute to NPS; keep the rest in an index fund for flexibility."
+      },
+      {
+       "question": "How do I know my savings rate is enough?",
+       "modelAnswer": "Start by aiming for ten to twenty per cent of take-home pay, and raise it with each increment. More useful than a fixed percentage is a backwards check: for each goal, divide the amount by the months left and see whether your monthly contribution covers it. If not, either extend the date or raise the contribution."
+      }
+     ],
+     "checklist": [
+      "I can explain why the emergency fund has to be safe and instantly accessible.",
+      "I can match my goals to products by year and time horizon.",
+      "I can name the difference between an FD, a PPF and an index fund SIP.",
+      "I can identify which products lock my money and for how long."
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   },
+   {
+    "title": "Insurance and Protection",
+    "intro": "Insurance is not an investment and not a lottery ticket; it is a simple way to transfer a big, rare loss that would otherwise wipe out your savings.",
+    "sections": [
+     {
+      "heading": "Why a young earner needs protection, and why less than you think",
+      "paragraphs": [
+       "Insurance makes sense when three conditions are true: the loss is large, the loss is unlikely, and you cannot pay for it from your own pocket. Everything else you should pay for yourself. That is the lens to hold while you listen to any sales pitch.",
+       "For most people starting their first job, exactly two risks pass that test. The first is a very large medical bill, which can reach several lakhs in a single hospital admission and take years to repay. The second is the loss of your earning capacity, especially if someone depends on your income, or if you carry loans.",
+       "On the other hand, a bicycle scratch, a cracked phone screen, a cancelled trip, a festival expense, or a routine dental check-up do not pass the test. Those are small and predictable. Buy them out of your savings, not out of an insurance product.",
+       "One caution about your employer cover. Group mediclaim from your company is a real benefit, but it usually ends or becomes costly the day you leave, and it may not cover parents. Treat it as a bonus layer, not as your plan."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Insurance exists to protect against losses that are large and rare, not to grow your money."
+       },
+       {
+        "kind": "tip",
+        "text": "Before buying any policy, ask: who is worse off tomorrow if this loss happens and I have no cover? If the honest answer is nobody but me, and I have no loans or dependents, keep the money."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Two-column sketch: \"Cover this\" (hospital bill, earning loss with loans or dependents) versus \"Pay yourself\" (phone scratches, small trips, routine check-ups)."
+      }
+     },
+     {
+      "heading": "Term life insurance: cheap cover for a far-off risk",
+      "paragraphs": [
+       "A term plan pays a lump sum only if you die during the policy term. There is no maturity payout and no bonus, which is exactly why it is cheap: a healthy twenty-five-year-old can get roughly a one-crore cover for a few hundred rupees a month.",
+       "You genuinely need term cover when someone's life would fall off a cliff without your income: a spouse, a child, or a parent you support. You also need it when you have a home loan, education loan, or business loan, because the debt will not disappear with you. If you have no dependents and no loans, term insurance is optional, not compulsory.",
+       "How much cover? A quick working rule is ten to fifteen times your annual income, plus your outstanding loans, minus your existing savings and assets. Add a little if you plan to have children or support aged parents. Revisit the number after every major change: marriage, a child, a new loan, a big salary jump.",
+       "Choose the simplest version: pure term. Ignore riders you do not understand, ignore return-of-premium variants that cost three to five times more for the same cover, and do not buy an investment-linked plan hoping it will protect you and multiply money at the same time. Disclosure matters more than anything else, because a small lie about smoking or a health condition can let the insurer reject the family's claim later."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "A one-crore term plan at your age costs less than a monthly streaming subscription plus a couple of outside meals."
+       },
+       {
+        "kind": "tip",
+        "text": "Nominate your parent, spouse, or sibling and make the policy details easy for them to find. Cover they cannot locate is cover that will not be used."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "How term cover is priced: a small yearly premium transfers a large, unlikely payout to a nominated family member."
+      }
+     },
+     {
+      "heading": "Health insurance: the cover you will probably use",
+      "paragraphs": [
+       "Health insurance is the one policy most of us will actually claim on, because hospital admissions do not wait for retirement. Your first job is to check whether your employer already gives you a family floater and what it leaves out, then decide whether a personal policy is worth adding.",
+       "For a young person, an individual policy of five lakh is a sensible starting point. Since the sum insured is the same for the whole family, a floater is convenient when you get married; individual policies give older parents their own ceiling. Add a top-up later as your income grows, rather than jumping straight to a twenty-lakh plan.",
+       "Read five specific things before you sign. Waiting periods: usually thirty days for general illness, one to three years for pre-existing conditions, and two to four years for specified procedures. Room-rent limits and co-payment, which force you to pay a share. Sub-limits on cataract, knee, or maternity. Network hospitals near your home and office. And the claim process, including cashless admission so you do not have to fund a big bill from your own savings.",
+       "Two habits keep a health policy healthy. Do not hide anything in the health questionnaire, and renew on time every year, because continuity builds no-claim bonuses and, eventually, lifelong cover. Above all, do not let a long list of exclusions or a claim rejection push you towards despair; that is exactly the moment to move to your emergency fund and pay in instalments."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Check waiting periods and sub-limits before premium. A cheap policy that rejects your claim is more expensive than a slightly costlier one that pays."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "Illustration of a five-lakh family floater paying a fifty-thousand-rupee hospital bill while your emergency fund stays untouched."
+      }
+     },
+     {
+      "heading": "Reading an illustration, spotting a weak product",
+      "paragraphs": [
+       "An illustration is a sales sheet, not a promise. Look at the guaranteed column first, then at the assumed rate of return, and always ask what the premium would buy as a simple fixed deposit or index fund instead. If the agent cannot show the guaranteed numbers in writing, wait.",
+       "Signals of an unsuitable product include a large lump-sum first-year premium you cannot afford, a fifteen-to-twenty-year lock-in for a young earner who may change jobs and cities, a bonus rate shown in large bold type with the guarantee hidden in a footnote, insurance that returns your premium after twenty years for a return below inflation, and pressure words such as \"last day,\" \"only for you,\" and \"tax saving.\"",
+       "If an agent tries to add a policy to your salary account, sell you an expensive ULIP instead of a term plan, or push cover for parents when your own emergency fund has not been built, say no. You can politely say you will consult your family and call back; genuine advisors do not vanish."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Ask for the benefit illustration in writing and take ten minutes to compare two quotes before deciding. Sales pressure does not survive a night's sleep."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A side-by-side worksheet comparing two policies: what is guaranteed, what is assumed, and what you pay every year."
+      }
+     },
+     {
+      "heading": "The order of operations",
+      "paragraphs": [
+       "Do not let insurance distract you from the first three jobs: an emergency fund worth three to six months of expenses, a health policy or employer cover you understand, and term life cover only if someone depends on your income. Everything else comes later, once those are in place.",
+       "Review once a year at a fixed date, perhaps your birthday. Check whether your cover still matches your life, whether your premium is auto-debited, whether the nominee details are current, and whether your employer's cover has changed. Keep one folder, digital or physical, with the policy numbers, insurer names, and the phone numbers for claims, so that someone else could use it if needed.",
+       "Insurance is boring by design. Boring is a compliment here. A small, unglamorous policy quietly does its job on the worst day, and that is the whole point."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Protect first, then invest. Insurance is a shield, not a wealth-building tool."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple three-step ladder: emergency fund, then health cover, then term life, with everything else at the bottom."
+      }
+     }
+    ],
+    "summary": [
+     "You need to think about insurance only where the loss is big and rare: a hospital bill, or the loss of your income when dependents or loans exist. Everything else you can pay for yourself, and the money you save by doing so should top up your emergency fund and long-term investments.",
+     "Term life cover is cheap and simple, and its size should follow your income, loans, and dependents. Health cover is the one you will probably use, so check waiting periods, sub-limits, co-payment, and network hospitals before comparing premiums. Decline anything with long lock-ins, hidden guarantees, or pressure to sign today."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Sixty-day rule",
+       "text": "Whenever an agent says the offer expires today, apply the sixty-day rule: no decision on the day. Genuine offers survive a night and a visit to a comparison site."
+      },
+      {
+       "heading": "Five questions to ask",
+       "text": "Ask about sum insured, waiting periods, exclusions, cashless hospitals, and what happens if you skip a premium. If the answers are not in writing, do not buy."
+      },
+      {
+       "heading": "Policy folder",
+       "text": "Keep one folder with policy numbers, nominee names, premium dates, and claim helplines. Share its location with one trusted family member."
+      }
+     ],
+     "worksheet": {
+      "title": "Cover check for your first year",
+      "instructions": "Fill this worksheet using your employer's benefit document, your emergency fund balance, and any loan statements. If a line does not apply, write \"not applicable.\"",
+      "items": [
+       {
+        "kind": "write",
+        "label": "My monthly take-home income and my outstanding loans (home, education, personal, credit card):"
+       },
+       {
+        "kind": "choose",
+        "label": "Someone's life or standard of living would be seriously affected without my income. My current position is:",
+        "options": [
+         "Yes, I have dependents or loans",
+         "No, I have neither yet",
+         "Not sure, I need to check"
+        ]
+       },
+       {
+        "kind": "write",
+        "label": "My employer's health cover: sum insured, whether parents are covered, and whether it ends when I leave:"
+       },
+       {
+        "kind": "write",
+        "label": "Two health policies I am comparing: premium, sum insured, waiting periods, and three network hospitals near me:"
+       },
+       {
+        "kind": "choose",
+        "label": "Which risk am I protecting first this year?",
+        "options": [
+         "Hospital bill (health cover)",
+         "Loss of income (term life)",
+         "Both, starting with health",
+         "Neither, I will build my emergency fund first"
+        ]
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "Which of these risks best justifies buying insurance?",
+       "options": [
+        "A scratched phone screen",
+        "A cancelled weekend trip",
+        "A hospital admission costing two lakh rupees",
+        "A routine dental check-up"
+       ],
+       "answer": 2,
+       "explanation": "Insurance suits large, rare losses that would strain savings, and a big hospital bill is exactly that."
+      },
+      {
+       "question": "A young earner with a home loan and a dependent parent should most likely buy:",
+       "options": [
+        "A pure term plan with cover sized to income and loans",
+        "An endowment plan that returns the premium after fifteen years",
+        "A ULIP that combines cover with equity funds",
+        "A credit card insurance add-on only"
+       ],
+       "answer": 0,
+       "explanation": "Pure term cover gives the largest payout for the lowest premium, and the loan plus dependent justify the cover."
+      },
+      {
+       "question": "What usually happens to employer group mediclaim when you resign?",
+       "options": [
+        "It continues for life and the employer keeps paying",
+        "It continues but the employer stops paying the premium",
+        "It ends, or you must pay the full premium to continue it",
+        "It automatically becomes term life cover"
+       ],
+       "answer": 2,
+       "explanation": "Employer cover is tied to the job, so it ends or becomes self-paid after you leave."
+      },
+      {
+       "question": "Which detail should you check before buying a health policy?",
+       "options": [
+        "The insurer's office colour scheme",
+        "Waiting periods, sub-limits, and network hospitals",
+        "The agent's personal investment recommendations",
+        "The number of pages in the brochure"
+       ],
+       "answer": 1,
+       "explanation": "These clauses decide whether a claim is paid, so they matter more than the headline premium."
+      },
+      {
+       "question": "An agent asks you to sign a twenty-year ULIP today because the offer ends tonight. The sensible response is:",
+       "options": [
+        "Sign immediately before the offer expires",
+        "Ask for the guaranteed numbers in writing and compare quotes before deciding",
+        "Borrow money for the premium",
+        "Buy it only if the projection looks attractive"
+       ],
+       "answer": 1,
+       "explanation": "Guaranteed figures in writing and a comparison are the right response to urgency tactics."
+      }
+     ],
+     "qna": [
+      {
+       "question": "Is insurance the same as investment?",
+       "modelAnswer": "No. Insurance transfers a large, rare risk to an insurer, while investment aims to grow your money over time. Term and health cover give you protection and usually return nothing if you never claim, which is normal and desirable. Keep the two separate: protect first, then invest in simple long-term products."
+      },
+      {
+       "question": "How much term cover do I need in my first job?",
+       "modelAnswer": "A common rule is ten to fifteen times your annual income, plus outstanding loans, minus your savings and assets. If you support parents or plan to start a family, add a margin for that. Revisit the number after every marriage, child, loan, or salary jump."
+      },
+      {
+       "question": "How do I decline a policy without being rude?",
+       "modelAnswer": "Thank the agent, say you need to review your cover needs and compare two options, and ask for the benefit illustration in writing. Say you will call back if you decide to proceed. A genuine advisor respects this, and saying it once is enough."
+      }
+     ],
+     "checklist": [
+      "I can decide whether a risk is large and rare enough to insure.",
+      "I can explain how term life cover works and suggest a sensible cover size.",
+      "I can check waiting periods, sub-limits, and network hospitals before buying health cover.",
+      "I can spot a pressured or unsuitable insurance pitch and decline it politely."
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   },
+   {
+    "title": "Chapter 7: Tax, Records and Your One-Page Money Plan",
+    "intro": "Turn your first salary into a simple tax routine, a records habit, and one written plan you can actually follow for the next twelve months.",
+    "sections": [
+     {
+      "heading": "Old regime or new regime: choose with numbers, not rumours",
+      "paragraphs": [
+       "Every salaried earner in India now chooses between two income tax regimes. The old regime lets you claim deductions such as Section 80C investments, health insurance under 80D, home loan interest and HRA, but it applies higher slab rates. The new regime offers lower slab rates and a higher standard deduction, but removes most of those deductions. You do not have to guess which is better; you can compute both.",
+       "Start with your gross salary, subtract the standard deduction, subtract EPF and professional tax, and then apply the deductions you can genuinely claim. Compare the final tax under each regime. For most first-time earners with modest savings and no home loan, the new regime is often simpler and cheaper, but that is not a rule. If you already invest heavily in ELSS, pay health premiums for your parents, or claim HRA, the old regime can win.",
+       "One common confusion is the standard deduction. It is available under both regimes, but the amount differs. Another is that switching regimes is not a permanent life sentence. Salaried taxpayers can usually choose each year, subject to the rules on business income. Treat every year as a fresh decision and keep the calculation in one file so you can see what changed."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Compare regimes using your real deductions, not maximum limits you do not actually use."
+       },
+       {
+        "kind": "tip",
+        "text": "Run the comparison once a year before submitting investment declarations to your employer."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A side-by-side tax comparison sheet for old and new regimes"
+      }
+     },
+     {
+      "heading": "Filing is a habit, not an annual emergency",
+      "paragraphs": [
+       "If your total income is above the basic exemption limit, you must file an income tax return. Even below that limit, filing can help when you want a refund of TDS, need proof of income for a loan or visa, or are carrying forward losses. For a first-time earner, the practical target is simple: file every year, keep the acknowledgement, and know where your Form 16 and AIS are stored.",
+       "Your employer gives you Form 16, which summarises salary and TDS. Your bank and other institutions report interest and investments in your Annual Information Statement. Before filing, match the two. Mismatches are common: a forgotten fixed deposit, a savings account interest entry, or a side freelance payment. Fixing them before you file is easier than responding to a notice later.",
+       "Filing itself is straightforward on the income tax portal. Pre-fill the return, check the regime, enter deductions, verify the bank account, and e-verify within the deadline. Do not share your portal password or OTP with an agent. If someone files for you, review the numbers yourself, especially the regime chosen and the refund bank account."
+      ],
+      "callouts": [
+       {
+        "kind": "tip",
+        "text": "Download and rename Form 16 and the ITR acknowledgement with the financial year in the file name."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A checklist pinned beside a laptop showing the income tax portal"
+      }
+     },
+     {
+      "heading": "Records that fit in one folder and take ten minutes a month",
+      "paragraphs": [
+       "You do not need a filing cabinet. You need a predictable place for five categories: salary documents, tax documents, bank and card statements, investment proofs, and insurance policies. A single cloud folder with clear subfolders is enough. Keep originals of important documents at home and scanned copies in the cloud.",
+       "A ten-minute monthly routine keeps this alive. Download the salary slip, save the bank statement, check automatic investments, and drop any new proof into the folder. Once a year, review nominations on your bank accounts, mutual funds, EPF, and insurance. Nominations are not tax planning, but they prevent a lot of unnecessary family stress.",
+       "Never store passwords in the same folder as statements. Use a password manager or a locked note, and enable two-factor authentication on the tax portal and your primary email. Back up the folder to a second location once a quarter. The goal is not perfect recordkeeping; it is being able to answer any tax or bank question within a few minutes."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "If a document is hard to find during filing, your records system needs fixing, not more searching."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A simple five-folder digital archive structure"
+      }
+     },
+     {
+      "heading": "Build your one-page money plan for the next twelve months",
+      "paragraphs": [
+       "A plan that lives in your head will not survive a wedding, a phone upgrade, or a hospital bill. Write one page with five lines: what you earn, what you save, what you invest, what you owe, and what you are protecting. Use your take-home salary, not CTC. Then set one number for monthly savings, one number for monthly investing, and one date for the annual review.",
+       "Start with a three-to-six-month emergency fund in a separate savings account or liquid fund. Next, check whether you have high-interest debt such as a credit card balance or a personal loan; clearing that usually beats any investment return. Then set automatic monthly investments, even if the amount is small. An SIP of two thousand rupees started now is a better habit than a lump sum you keep postponing.",
+       "Protect the plan with basic insurance. If someone depends on your income, term insurance is essential; health insurance is essential even if nobody does. Keep premiums as a fixed monthly line item so a single premium does not derail your budget. Finally, write down your tax choice and the documents you will need next year. That one page becomes your operating manual."
+      ],
+      "callouts": [
+       {
+        "kind": "key-point",
+        "text": "Your plan is done when it fits on one page and names a review date."
+       },
+       {
+        "kind": "tip",
+        "text": "Keep the plan where you will see it, such as a printed sheet inside your wardrobe door."
+       }
+      ],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A one-page plan with five lines and a single review date"
+      }
+     },
+     {
+      "heading": "Review, adjust, repeat",
+      "paragraphs": [
+       "Once a year, pull out the one page and compare actual numbers with planned numbers. If your income rose, increase savings before lifestyle. If expenses rose, cut one subscription before cutting the emergency fund. If you changed jobs, update the new employer's payroll documents and check that your EPF and TDS details are correct.",
+       "Do not rebuild the plan every month. Monthly reviews turn into tinkering and tinkering kills returns. A quarterly check of the emergency fund and a single annual review of tax, insurance, and investments is enough for most first-time earners. The point is consistency, not perfection."
+      ],
+      "callouts": [],
+      "figure": {
+       "image": {
+        "asset": "placeholder",
+        "source": "generated"
+       },
+       "caption": "A calendar with one annual review date circled"
+      }
+     }
+    ],
+    "summary": [
+     "Tax is a choice between two regimes and a routine of documents, not an annual panic. Compare regimes with real numbers, file every year, and keep five folders of records where you can find them in minutes.",
+     "Your one-page money plan should fit five lines: earn, save, invest, owe, and protect. Write it, automate what you can, review it once a year, and let the habit do the heavy lifting."
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Save 10% first",
+       "text": "Automate a transfer to savings on salary day so you never decide whether to save."
+      },
+      {
+       "heading": "Name your review date",
+       "text": "Put one annual review date in your calendar and treat it like a bill you must pay."
+      },
+      {
+       "heading": "Keep proofs separate",
+       "text": "Save rent receipts, insurance premiums and investment proofs in a folder named with the financial year."
+      }
+     ],
+     "worksheet": {
+      "title": "My one-page money plan",
+      "instructions": "Fill this in using your actual take-home salary and current expenses. Keep the completed sheet where you will see it.",
+      "items": [
+       {
+        "kind": "write",
+        "label": "Monthly take-home salary in rupees"
+       },
+       {
+        "kind": "write",
+        "label": "Monthly savings target (include emergency fund until it reaches three to six months of expenses)"
+       },
+       {
+        "kind": "write",
+        "label": "Monthly investing amount and the product or SIP name"
+       },
+       {
+        "kind": "choose",
+        "label": "My tax regime choice for this year is based on",
+        "options": [
+         "Old regime because my deductions are higher",
+         "New regime because it is simpler and cheaper",
+         "Still comparing and will decide before filing"
+        ]
+       },
+       {
+        "kind": "write",
+        "label": "My annual review date and the one document I must find before filing"
+       }
+      ]
+     },
+     "mcqs": [
+      {
+       "question": "Which statement about the new tax regime is correct?",
+       "options": [
+        "It allows all deductions available under Section 80C",
+        "It offers lower slab rates but removes most deductions",
+        "It is only available to business owners",
+        "It can never be changed in future years"
+       ],
+       "answer": 1,
+       "explanation": "The new regime generally uses lower slab rates but disallows most deductions such as 80C."
+      },
+      {
+       "question": "What is the main purpose of keeping Form 16 and the ITR acknowledgement together?",
+       "options": [
+        "To increase your credit score",
+        "To prove salary and tax filing when needed for loans, visas or notices",
+        "To avoid paying professional tax",
+        "To replace your bank statements"
+       ],
+       "answer": 1,
+       "explanation": "These documents provide proof of income and of filing for official and personal record purposes."
+      },
+      {
+       "question": "Before filing your return, the most useful check is to compare Form 16 with:",
+       "options": [
+        "Your monthly grocery bill",
+        "Your Annual Information Statement and bank interest details",
+        "Your friend's tax return",
+        "Your mutual fund returns alone"
+       ],
+       "answer": 1,
+       "explanation": "Matching Form 16 against AIS and bank details catches missed income and mismatches early."
+      },
+      {
+       "question": "Where should a first-time earner usually keep the emergency fund?",
+       "options": [
+        "In a separate savings account or liquid fund",
+        "In a fixed deposit locked for ten years",
+        "In the same account used for daily spending",
+        "In cash at home"
+       ],
+       "answer": 0,
+       "explanation": "A separate accessible account protects the fund from everyday spending and keeps it liquid."
+      },
+      {
+       "question": "What makes a one-page money plan useful?",
+       "options": [
+        "It lists every expense in detail",
+        "It fits on one page with clear numbers and a review date",
+        "It is rewritten every month",
+        "It avoids insurance and debt"
+       ],
+       "answer": 1,
+       "explanation": "A short, specific plan with a fixed review rhythm is more likely to be followed."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How do I decide between the old and new tax regimes?",
+       "modelAnswer": "Compute your tax under both regimes using your real salary, standard deduction and the deductions you can actually claim. If your deductions such as 80C, 80D or HRA are large, the old regime may be better; otherwise the new regime often wins on simplicity and lower rates. Review the choice each year because your income and deductions change."
+      },
+      {
+       "question": "What records should a first-time earner keep every month?",
+       "modelAnswer": "Save the salary slip, bank statement, investment proofs and any insurance premium receipts in a cloud folder organised by financial year. Keep originals of important documents at home. A ten-minute monthly routine is enough to keep everything findable at filing time."
+      },
+      {
+       "question": "What should go into a one-page money plan?",
+       "modelAnswer": "List your take-home salary, monthly savings target, monthly investing amount, any debt you are clearing and the insurance you hold or need. Add your tax regime choice, the documents you will need before filing, and one annual review date. If it fits on one page, it is complete."
+      }
+     ],
+     "checklist": [
+      "I can compare the old and new tax regimes using my own numbers.",
+      "I can list the documents I need before filing and where I will keep them.",
+      "I can write a one-page money plan with savings, investing, debt and protection.",
+      "I can set and keep an annual review date for my plan."
+     ]
+    },
+    "openerImage": {
+     "asset": "placeholder",
+     "source": "generated"
+    }
+   }
+  ]
+ },
+ "_prototype_note": "p4-08: AI-written parts only; image places hold placeholder ids"
+}

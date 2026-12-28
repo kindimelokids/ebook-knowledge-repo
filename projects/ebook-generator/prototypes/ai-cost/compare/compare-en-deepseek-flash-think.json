@@ -1,0 +1,270 @@
+{
+ "title": "Making your first monthly budget",
+ "intro": "How to turn your first salary into a one-page monthly plan you can actually follow.",
+ "sections": [
+  {
+   "heading": "A budget is a plan, not a punishment",
+   "paragraphs": [
+    "A budget is simply a plan you make with your own money before the month starts, so that the month does not make decisions for you. Most first-time earners avoid it because it sounds like a punishment, a list of things you are not allowed to buy. In practice it is the opposite. A budget tells you what you can spend with a clear conscience, because the rent, the phone bill, the savings and the fun money are all already accounted for.",
+    "Think of it as doing three jobs. First, it makes sure your fixed obligations are covered before anything else. Second, it protects the goals you care about, like an emergency fund, a course, a bike or a trip home. Third, it removes the low-grade worry of not knowing whether your money will last till the end of the month. The plan is not the goal; the calm is the goal.",
+    "Two ideas make budgeting easier when you start. One, budgets are monthly because salaries are monthly. Two, budgets are meant to be revised. Your first budget will be wrong in places, and that is completely normal. The point of month one is not to be perfect; it is to get a real picture of your money and to build the habit of looking at it."
+   ],
+   "callouts": [
+    {
+     "kind": "tip",
+     "text": "Keep it to one page. A budget you can read in sixty seconds is a budget you will actually use."
+    }
+   ],
+   "figure": {
+    "image": {
+     "asset": "placeholder",
+     "source": "generated"
+    },
+    "caption": "A one-page budget sheet: income at the top, spending groups in the middle, savings at the bottom."
+   }
+  },
+  {
+   "heading": "Step one: list every rupee that comes in",
+   "paragraphs": [
+    "Start with income, because a budget can only be as honest as the money you actually receive. Use your take-home pay, the amount credited to your bank account after PF, professional tax, TDS and any other deductions, not your CTC. CTC includes employer contributions and benefits you cannot spend this month.",
+    "If your pay varies because of incentives, overtime, freelance work or shift allowance, do not use your best month. Use the lowest of the last three months as your base, and treat anything above it as extra money that you decide what to do with, rather than money you already assume.",
+    "Add other money that arrives reliably: interest from a savings account, a share of rent if you live with family, a stipend, a scholarship, money a parent sends occasionally. Be careful not to count money that arrives once, like a festival gift or a tax refund, as monthly income. Put those in a separate one-time list.",
+    "Where do you get these numbers? Your salary slip, your bank statement and the credits of the last three months. If you live on cash, look at your wallet and your UPI history instead. Accuracy here matters more than speed."
+   ],
+   "callouts": [
+    {
+     "kind": "key-point",
+     "text": "Budget on take-home pay, not CTC, and on your lowest normal month if your income moves up and down."
+    }
+   ],
+   "figure": {
+    "image": {
+     "asset": "placeholder",
+     "source": "generated"
+    },
+    "caption": "Where to find income numbers: salary slip, bank statement and last three months of credits."
+   }
+  },
+  {
+   "heading": "Step two: list what you actually spend",
+   "paragraphs": [
+    "Now find out where the money has been going. Open your bank statement and your UPI history for the last thirty days and write down every debit in a rough category. Do not judge yourself here; the only goal is accuracy. Most people are surprised by how much goes to food delivery, auto fares and small online orders.",
+    "Sort the list into fixed and variable. Fixed costs are the same every month: rent, EMI, phone and internet, gym, monthly insurance premiums. Variable costs move: groceries, eating out, travel, clothes, entertainment. Then mark each one as a need or a want. Some items sit in the middle, like a second streaming subscription; that is fine, mark them as a want.",
+    "Do not forget the costs that come once or twice a year but still come: insurance premiums, festival shopping, travel home, a laptop repair, an annual subscription. Add them up for the year and divide by twelve. That number is a real monthly cost, and if it is missing it is exactly what will break your budget in month three.",
+    "Include a small category for the unexpected. Something will need money you did not plan for, a doctor's visit, a friend's wedding gift, a lost charger. Pretending it will not happen is not discipline, it is wishful thinking."
+   ],
+   "callouts": [
+    {
+     "kind": "tip",
+     "text": "Check your UPI and card history on the same day each month so nothing has to be remembered from scratch."
+    }
+   ],
+   "figure": {
+    "image": {
+     "asset": "placeholder",
+     "source": "generated"
+    },
+    "caption": "A spending list split into fixed and variable, with needs and wants marked."
+   }
+  },
+  {
+   "heading": "Step three: set limits you can actually keep",
+   "paragraphs": [
+    "With income and spending in front of you, you can set limits. A common starting point is 50-30-20: about half of take-home pay for needs, thirty per cent for wants, twenty per cent for savings and debt repayment. Treat it as a starting point, not a law. If you live in a metro and pay rent, or you send money home, your needs share will be higher, and that is fine. What matters is that savings appears as a line item, not as whatever is left over.",
+    "One simple method is zero-based budgeting: list every rupee of income and assign it a job until nothing is unassigned. Savings and investments get an amount, the emergency fund gets an amount, the fun budget gets an amount. When the numbers add up to your income, you have a plan.",
+    "Add flexibility on purpose. Keep a buffer of about five to ten per cent of your monthly spending in a miscellaneous category. A budget with no slack breaks the first time a friend has a birthday. And set limits you can keep: if you spend Rs 3,000 on eating out and you cut it to Rs 500, you will fail by week two and stop trusting the whole plan. Cut gradually and review.",
+    "Decide the order of spending. Money leaves on salary day, so automate your savings transfer for the day after your salary arrives. What is left in the account is what you can spend. This single habit does more for first-time earners than any app."
+   ],
+   "callouts": [
+    {
+     "kind": "key-point",
+     "text": "Savings gets a line in the budget, and a standing instruction on salary day, before spending begins."
+    }
+   ],
+   "figure": {
+    "image": {
+     "asset": "placeholder",
+     "source": "generated"
+    },
+    "caption": "A bar chart of planned versus actual spending by category."
+   }
+  },
+  {
+   "heading": "Step four: track it for a full month",
+   "paragraphs": [
+    "A budget only works if you check it. Pick one method and stick to it for thirty days: a notes app with your categories, a spreadsheet on your laptop, the budgeting feature inside your bank app, or cash in envelopes for the categories where you overspend. None of these is better than another; the one you will open every week is the best one for you.",
+    "Record a spend when you make it, or at the end of the day, but never later than that. A quick screenshot or a two-word note is enough. Once a week, sit down for ten minutes and total each category against its limit. Watch the categories that move fastest: food delivery, transport, shopping and entertainment.",
+    "Expect the middle of the month to feel strange. Many people spend more in the first week after payday and then feel broke by day twenty. If that is you, split your variable money into weekly amounts, four or five weeks' worth, and live on the week's amount. It is a simple way to stop the salary-day splurge from deciding your whole month.",
+    "If you overspend in a category, do not abandon the budget. Move money from another category on purpose, and write down that you moved it. A budget that is adjusted honestly is still working."
+   ],
+   "callouts": [
+    {
+     "kind": "tip",
+     "text": "Do a ten-minute check every Sunday. Weekly attention beats daily guilt."
+    }
+   ],
+   "figure": {
+    "image": {
+     "asset": "placeholder",
+     "source": "generated"
+    },
+    "caption": "A ten-minute weekly check-in: category, limit, spent so far, remaining."
+   }
+  },
+  {
+   "heading": "Month end: compare, learn, adjust",
+   "paragraphs": [
+    "At the end of the month, put three columns side by side: what you planned, what you actually spent, and the difference. Look at the two largest gaps, one where you spent more than planned and one where you spent less. Ask a simple question about each: was this a one-off event, or is it a pattern?",
+    "Then adjust. If you always spend more on groceries than you planned, your grocery limit was wrong, not you. If a festival or a wedding pushed a category over, that cost belongs in your yearly list, divided by twelve, so next month it is funded in advance. Each month you revise, your numbers get closer to real life.",
+    "Use the momentum for two bigger things. Build an emergency fund equal to at least three to six months of essential spending, kept in a separate savings account or liquid fund. And set up sinking funds for the annual costs you identified, a small monthly amount for insurance, travel and repairs. When these are in place, most surprise expenses stop being surprises.",
+    "Finally, keep a record of your monthly totals. In six months you will have your own spending history, and that is worth more than any general advice, including this chapter."
+   ],
+   "callouts": [
+    {
+     "kind": "key-point",
+     "text": "The point of the review is to change next month's numbers, not to feel bad about this month's."
+    }
+   ],
+   "figure": {
+    "image": {
+     "asset": "placeholder",
+     "source": "generated"
+    },
+    "caption": "A month-end table with planned, actual and difference columns, and a note on what to change."
+   }
+  }
+ ],
+ "summary": [
+  "A monthly budget has four simple moves: list the money that actually arrives, list where money actually went, set limits that include savings and a little slack, and track the plan for a full month with a weekly ten-minute check. Do it on one page, use take-home pay rather than CTC, and keep a small buffer for the things you cannot predict.",
+  "Your first budget will be imperfect, and that is the point. The review at month end is where the learning happens: compare planned and actual, fix the limits that were unrealistic, and move annual costs into a monthly sinking fund. Repeat this for three or four months and your budget stops being a worksheet and becomes a habit that quietly protects your goals."
+ ],
+ "extras": {
+  "tips": [
+   {
+    "heading": "Pick a no-spend day",
+    "text": "Choose one day a week as a no-spend day for wants. It is easier to keep than a whole month of strict rules, and it resets your habits quickly."
+   },
+   {
+    "heading": "The 24-hour rule",
+    "text": "For any non-essential purchase above a set amount, say Rs 2,000, wait twenty-four hours before buying. Most impulse buys do not survive the wait."
+   },
+   {
+    "heading": "Tell one person",
+    "text": "Share your main limits with a friend, partner or parent. A budget that someone else knows about is much harder to quietly ignore."
+   }
+  ],
+  "worksheet": {
+   "title": "Build your first monthly budget",
+   "instructions": "Fill this in using your salary slip and the last thirty days of bank and UPI statements. Write amounts in rupees and keep the whole thing to one page.",
+   "items": [
+    {
+     "kind": "write",
+     "label": "Take-home pay credited to your bank account each month"
+    },
+    {
+     "kind": "write",
+     "label": "Fixed costs (rent, EMI, phone, insurance, money sent home)"
+    },
+    {
+     "kind": "write",
+     "label": "Variable costs (groceries, transport, eating out, shopping, entertainment)"
+    },
+    {
+     "kind": "choose",
+     "label": "Which tracking method will you use for the next thirty days?",
+     "options": [
+      "Budgeting app or bank app",
+      "Spreadsheet on laptop or phone",
+      "Notes app with categories",
+      "Cash envelopes"
+     ]
+    },
+    {
+     "kind": "write",
+     "label": "Amount you will transfer to savings on salary day, before any spending"
+    }
+   ]
+  },
+  "mcqs": [
+   {
+    "question": "You earn a CTC of Rs 8 lakh a year. Which number should your monthly budget be built on?",
+    "options": [
+     "Rs 66,666, the CTC divided by twelve",
+     "Your take-home pay after PF, professional tax and TDS",
+     "Your gross salary before any deductions",
+     "The best month's pay you have ever received"
+    ],
+    "answer": 1,
+    "explanation": "A budget deals with money that actually reaches your bank account, which is take-home pay."
+   },
+   {
+    "question": "Which of these is a fixed cost?",
+    "options": [
+     "Groceries",
+     "Monthly rent",
+     "Movie tickets",
+     "Auto fares"
+    ],
+    "answer": 1,
+    "explanation": "Fixed costs stay the same every month, and rent is the clearest example."
+   },
+   {
+    "question": "Your insurance premium of Rs 12,000 is paid once a year. How should it appear in your monthly budget?",
+    "options": [
+     "Ignore it, since it is not a monthly expense",
+     "Rs 12,000 in the month you pay it",
+     "Rs 1,000 a month set aside as a sinking fund",
+     "Rs 500 a month, half the amount"
+    ],
+    "answer": 2,
+    "explanation": "Annual costs divided by twelve become a real monthly cost and stop being a surprise."
+   },
+   {
+    "question": "You follow the 50-30-20 rule but your rent is high. What is the sensible response?",
+    "options": [
+     "Cut savings to zero so the rule fits",
+     "Adjust the percentages to your reality but keep savings as a line item",
+     "Borrow to make up the difference",
+     "Abandon budgeting until your salary rises"
+    ],
+    "answer": 1,
+    "explanation": "The percentages are a starting point, but savings must always appear as a planned amount."
+   },
+   {
+    "question": "You overspend on eating out in week two. What does this chapter suggest?",
+    "options": [
+     "Give up on the budget for this month",
+     "Stop eating out entirely from tomorrow",
+     "Move money from another category on purpose and note the change",
+     "Borrow from next month's salary"
+    ],
+    "answer": 2,
+    "explanation": "An honest adjustment keeps the budget alive, while an unplanned overspend is what breaks it."
+   }
+  ],
+  "qna": [
+   {
+    "question": "Why should a first-time earner make a budget before the month starts rather than after?",
+    "modelAnswer": "Because a budget is a decision made in advance about what each rupee will do. Made before the month, it covers rent, savings and fun money in a planned order. Made afterwards, it is only a record of what already happened and cannot protect your goals."
+   },
+   {
+    "question": "How do you budget when your income changes every month?",
+    "modelAnswer": "Use the lowest of your last three months as your base income and plan your fixed costs and savings on that figure. Anything above it in a good month goes first to your emergency fund or a specific goal, and only then to extra spending. This way a slow month does not push you into debt."
+   },
+   {
+    "question": "What should you do at the end of the month if you spent more than planned?",
+    "modelAnswer": "Compare planned and actual and look at your two biggest gaps. Ask whether each gap was a one-off event or a habit. If a festival or an annual premium caused it, add that cost to your yearly list divided by twelve. If it was a habit, set a realistic limit or move money to it deliberately next month."
+   }
+  ],
+  "checklist": [
+   "I can write down my take-home income for a month using my salary slip and bank statement",
+   "I can list my fixed and variable costs from the last thirty days of spending",
+   "I can set a limit for each category and keep savings as a line item",
+   "I can track my spending weekly and revise my budget at month end"
+  ]
+ },
+ "openerImage": {
+  "asset": "placeholder",
+  "source": "generated"
+ }
+}

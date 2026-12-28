@@ -1,0 +1,1598 @@
+{
+ "profile": {
+  "type": "reference-case-book",
+  "language": "en",
+  "pagesOrdered": 50,
+  "tier": "basic",
+  "readerLevel": "adult",
+  "topic": "Common problems in home kitchen gardens",
+  "extrasOrdered": {
+   "tips": true,
+   "worksheet": false,
+   "mcqs": true,
+   "qna": true,
+   "checklist": false
+  }
+ },
+ "cover": {
+  "title": "The Home Kitchen Garden Clinic",
+  "subtitle": "Fifty common problems, solved through real Indian case studies"
+ },
+ "backCover": [
+  "Every kitchen gardener in India knows the feeling: the tomato flowers fall off without a single fruit setting, the spinach wilts overnight, or the neem oil spray that worked last month now does nothing. Most gardening advice is written for farms or foreign climates, not for a balcony in Pune, a terrace in Chennai, or a small patch behind a house in Bihar.",
+  "This reference case book brings together fifty real problems collected from home gardeners across India, each written as a short case with the symptoms, the diagnosis, what was tried and what finally worked. Chapters cover soil and pots, watering, seeds and seedlings, pests, diseases, leaves and fruit, the kitchen garden itself, and the human side of gardening.",
+  "Use it as a quick reference: find the symptom you are seeing today, read the matching case, and follow the solution. Written in plain language for adult readers, it respects both traditional Indian gardening practice and simple modern science."
+ ],
+ "body": {
+  "chapters": [
+   {
+    "title": "Pests in the Home Garden",
+    "cases": [
+     {
+      "title": "The Curling Chilli Leaves",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "Rekha, a balcony gardener in Pune, notices her chilli plant's new leaves curling downward and looking crinkled. A sticky, shiny substance coats the older leaves, and a few tiny green insects cluster on the undersides."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "These are aphids, small sap-sucking insects that multiply rapidly in mild weather. They excrete honeydew, which attracts ants and sooty mould."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Turn leaves over and inspect the growing tips. Look for clusters of 1–3 mm pear-shaped insects, white cast skins, and sticky residue."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Spray a strong jet of water to dislodge them, especially on the undersides.",
+          "Apply neem oil spray (5 ml per litre with a few drops of soap) in the evening, repeating after 5 days.",
+          "Encourage ladybirds and lacewings by planting marigold or dill nearby."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Check new growth every 3–4 days. Early intervention keeps aphid numbers below damaging levels."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after 10 days; if curling persists, inspect for other causes like thrips or mite damage."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Neem oil can burn leaves if applied in strong sun or at high concentration. Test on a small area first."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "The Cottony White Patches on Hibiscus",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "Suresh in Chennai finds white, fluffy patches on his hibiscus stems and leaf joints. The plant is stunted, and ants are constantly moving over it."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Mealybugs are soft-bodied insects covered in white waxy powder. They hide in crevices and suck sap, weakening the plant."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Look for cotton-like clusters at nodes, under leaves, and on roots if the plant wilts. A magnifying glass helps spot the insects."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Prune heavily infested stems and dispose of them in a sealed bag.",
+          "Dab individual mealybugs with a cotton swab dipped in rubbing alcohol.",
+          "Spray neem oil or insecticidal soap thoroughly, including hidden areas, every 7 days for three weeks."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Mealybugs are persistent; consistency is key. Avoid over-fertilising with nitrogen, which makes plants more succulent and attractive."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Check again after two weeks; if new white patches appear, repeat the treatment."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Alcohol can damage sensitive leaves; use sparingly and keep away from open flames."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "The Caterpillar Feast on Cabbage",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "Meena in Delhi discovers large holes in her cabbage leaves and green caterpillars with faint yellow stripes. Some leaves are skeletonised."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "These are likely cabbage white butterfly larvae (Pieris brassicae). They feed voraciously and can defoliate young plants."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Inspect leaf undersides for clusters of yellow eggs and green caterpillars. Check for dark green frass (droppings) as a sign."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Hand-pick caterpillars and eggs early in the morning and drop them in soapy water.",
+          "Cover plants with fine insect netting to prevent butterflies from laying eggs.",
+          "Apply Bacillus thuringiensis (Bt) spray as per label if infestations are heavy."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Daily inspection during the growing season is crucial. Encourage birds by placing a perch nearby."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review every 3 days; if new damage appears, check for missed eggs or caterpillars."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Bt is safe for beneficials but kills all caterpillars, including butterfly larvae you may want to keep. Use selectively."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Whiteflies Clouding the Tomato",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "Arjun in Bengaluru notices a cloud of tiny white flies rising when he shakes his tomato plants. Leaves are yellowing and coated with a sticky film."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Whiteflies are sap-sucking insects that weaken plants and transmit viruses. They thrive in warm, humid conditions."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Check undersides of young leaves for tiny white moths and oval translucent eggs. Yellow sticky traps help monitor numbers."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Install yellow sticky traps near plants to catch adults.",
+          "Spray neem oil or insecticidal soap on leaf undersides every 5–7 days.",
+          "Remove heavily infested leaves and keep the area weed-free."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Whiteflies develop resistance quickly; rotate sprays and combine with physical barriers like row covers."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Monitor traps weekly; if catches increase, repeat sprays."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Overuse of broad-spectrum insecticides can kill natural enemies and worsen whitefly outbreaks."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Ants Farming Aphids on Okra",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "Lakshmi in Hyderabad sees ants crawling up and down her okra stems, seemingly tending to clusters of small green insects."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Ants farm aphids for their honeydew and protect them from predators, leading to larger aphid populations."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Look for ant trails leading to aphid clusters. Check for sticky leaves and sooty mould."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Apply a sticky barrier like petroleum jelly around the base of stems to stop ants.",
+          "Control aphids first with water sprays and neem oil.",
+          "Use ant baits or boric acid traps away from edible plants."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Breaking the ant-aphid association is key. Without ants, aphids are easily controlled by natural enemies."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Check ant activity daily; reapply barriers after rain."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Petroleum jelly can damage young stems if applied thickly; use sparingly and only on older stems."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Snails and Birds in the Terrace Garden",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "Priya in Mumbai finds large holes in her lettuce and spinach leaves, with slimy trails. Meanwhile, birds are pecking at her ripening strawberries."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Snails and slugs feed at night, while birds target ripe fruit. Both can quickly damage crops."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Check for slime trails and snails hiding under pots or debris during the day. For birds, look for pecked fruit and droppings."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Hand-pick snails after dark with a torch.",
+          "Set beer traps or copper tape around beds to deter snails.",
+          "Cover berries with netting or use scare tape to deter birds."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Combine physical barriers with habitat management: remove hiding places and keep the garden tidy."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Check traps every morning and renew baits weekly."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Beer traps can attract slugs from afar; place them away from valuable plants. Netting must be secured to avoid trapping birds."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Neem oil timing",
+       "text": "Spray neem oil in the evening to avoid leaf burn and harm to pollinators."
+      },
+      {
+       "heading": "Sticky barriers",
+       "text": "Use petroleum jelly bands on stems to stop ants and wingless pests from climbing."
+      },
+      {
+       "heading": "Daily scouting",
+       "text": "Walk your garden daily with a magnifying glass to catch pests early."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "What do ants farm on plants?",
+       "options": [
+        "Aphids",
+        "Caterpillars",
+        "Snails",
+        "Birds"
+       ],
+       "answer": 0,
+       "explanation": "Ants protect aphids for their honeydew."
+      },
+      {
+       "question": "Which pest creates cottony white patches?",
+       "options": [
+        "Whiteflies",
+        "Mealybugs",
+        "Aphids",
+        "Snails"
+       ],
+       "answer": 1,
+       "explanation": "Mealybugs are covered in white waxy powder."
+      },
+      {
+       "question": "What is a safe biological control for caterpillars?",
+       "options": [
+        "Neem oil",
+        "Bt spray",
+        "Beer traps",
+        "Sticky traps"
+       ],
+       "answer": 1,
+       "explanation": "Bacillus thuringiensis is specific to caterpillars."
+      },
+      {
+       "question": "What do whiteflies transmit?",
+       "options": [
+        "Fungi",
+        "Bacteria",
+        "Viruses",
+        "Nematodes"
+       ],
+       "answer": 2,
+       "explanation": "Whiteflies are known vectors of plant viruses."
+      },
+      {
+       "question": "When do snails typically feed?",
+       "options": [
+        "Midday",
+        "Morning",
+        "Night",
+        "Afternoon"
+       ],
+       "answer": 2,
+       "explanation": "Snails are nocturnal feeders."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How can I control aphids without chemicals?",
+       "modelAnswer": "Use a strong jet of water to dislodge them, especially on leaf undersides. Apply neem oil spray in the evening, and encourage natural predators like ladybirds. Repeat every few days until numbers drop."
+      },
+      {
+       "question": "Why are ants a problem in the garden?",
+       "modelAnswer": "Ants protect sap-sucking pests like aphids and mealybugs from predators, allowing their populations to explode. They also spread honeydew, which leads to sooty mould. Controlling ants is often key to controlling these pests."
+      },
+      {
+       "question": "How do I protect my strawberries from birds?",
+       "modelAnswer": "Cover plants with fine netting, securing edges to prevent birds from getting trapped. Alternatively, use scare tape or reflective objects. Harvest ripe fruit promptly to reduce attraction."
+      }
+     ]
+    }
+   },
+   {
+    "title": "Leaves, Flowers and Fruit",
+    "cases": [
+     {
+      "title": "Tomato leaves yellowing from the bottom up",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A balcony gardener in Pune has three tomato plants in grow bags. The lower leaves turn yellow, then brown, while the top stays green. She waters every morning."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Old leaves yellowing from the base upward is usually nitrogen movement to new growth, often from uneven feeding or a pot that dries unevenly."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Check whether yellowing climbs only after the plant is root-bound.",
+          "Lift the grow bag: is it light within a day of watering?",
+          "Look for pale lower leaves before any spots appear."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Feed with a balanced liquid fertiliser at half strength twice a week. Mulch the surface to slow drying. If roots fill the bag, repot or move to a larger one."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Keep old foliage removal gentle: strip only fully yellow leaves and leave the rest to supply the fruit."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after ten days of feeding; if yellowing continues upward, check for root damage."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Overfeeding can scorch roots and make the yellowing worse."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Chilli leaves with burnt, scorched margins",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A Delhi terrace chilli in a clay pot shows brown, brittle leaf edges on the side facing the afternoon sun. The plant wilts at two in the afternoon."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Sun scorch plus salt build-up and uneven watering causes marginal burn, common in summer on exposed terraces."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Check the timing of burn: only sun-facing leaves, or all leaves?",
+          "Smell the pot base for crusty fertiliser deposits.",
+          "Water runoff should be clear, not salty."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Move the pot to morning sun only. Flush the pot thoroughly with plain water once to leach salts. Water deeply, then let the top layer dry."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Shade cloth at 30 percent during peak summer protects fruit set too."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review in one week; new leaves should emerge without brown edges."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Flushing too often can starve the plant; do it once, then resume feeding."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Cucumber flowers dropping without setting fruit",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A rooftop grower sees many yellow cucumber flowers on healthy vines, and most fall within two days. It is a hot, dry week in Chennai."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Heat stress and poor pollination cause flower drop; cucumbers need both male and female flowers plus insect visits or hand pollination."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Count male versus female flowers; female flowers sit on a tiny cucumber.",
+          "Check daytime temperatures above 35C.",
+          "Observe whether bees or small insects visit at all."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Hand-pollinate in the early morning: pick a male flower, remove petals, dab pollen onto the female stigma. Mist vines lightly to cool them."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Plant a few flowering herbs nearby to attract pollinating insects."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after the next cool spell; if fruit sets, the issue was heat."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Hand pollination of an immature female flower does nothing; wait until it opens."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Blossom end rot on tomatoes",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A container tomato has sunken black bottoms on the first fruit cluster. The soil feels damp, but the grower waters lightly twice daily."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Blossom end rot is a calcium transport problem caused by irregular watering, not simply lack of calcium in the soil."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Cut one affected fruit: the black area is sunken and leathery at the blossom end.",
+          "Check for a shallow watering habit and dry surface crust.",
+          "Confirm the pot has drainage and is not in a hot wind."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Water deeply once a day, consistently, so the root zone wets fully. Add mulch to hold moisture. Avoid high-nitrogen feeds during fruiting."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Remove affected fruit so the plant directs energy to healthy sets."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review in two weeks; new fruit should be clean if watering is steady."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Adding calcium tablets or eggshells alone rarely fixes it if watering stays uneven."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Bitter gourd flowers with no fruit",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A grower in Kolkata trains bitter gourd on a trellis. It flowers heavily but fruit is rare; the leaves look healthy and lush."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Too much nitrogen encourages male flowers and vine growth at the expense of female flowers and fruit set."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Check for mostly male flowers and long green shoots.",
+          "Note any recent heavy feeding with nitrogen-rich fertiliser.",
+          "Look at timing of flowering against a dense canopy."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Switch to a low-nitrogen, higher-phosphorus and potassium feed. Prune side shoots to open the canopy. Hand-pollinate if insects are scarce."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "A light stress period, reducing water slightly for a few days, can prompt female flowers."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after three weeks for female flowers and fruit."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Pruning too hard removes flowering nodes; trim lightly."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Okra yellowing and dropping buds",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A Jaipur garden okra bed shows yellowing lower leaves and flower buds that drop before opening in a very dry spell."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Combined water stress and a sap-sucking pest such as whitefly or jassid weakens buds and causes leaf yellowing."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Inspect leaf undersides for tiny white flies or hoppers.",
+          "Check soil moisture at a hand's depth.",
+          "Look for sticky honeydew on leaves."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Water deeply every two days. Spray a neem-based solution on leaf undersides in the evening twice a week. Remove heavily infested lower leaves."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Maintain spacing and keep the plot free of weed hosts of whitefly."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review in ten days; recheck undersides before repeating sprays."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Neem in hot midday sun can burn leaves; spray only in the evening."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Water steady, not frequent",
+       "text": "Shallow daily watering causes blossom end rot and flower drop; deep watering that wets the root zone is safer."
+      },
+      {
+       "heading": "Hand pollination is quick",
+       "text": "In hot, still weather, dabbing pollen from male to female flowers in early morning rescues many cucurbit crops."
+      },
+      {
+       "heading": "Yellow leaves are a message",
+       "text": "Position of yellowing, lower or upper leaves, tells you whether it is nutrient movement, scorch or pests before you treat."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "Blossom end rot is mainly caused by which problem?",
+       "options": [
+        "Low soil calcium supply only",
+        "Irregular watering affecting calcium transport",
+        "Too much potassium",
+        "Too little sunlight"
+       ],
+       "answer": 1,
+       "explanation": "Calcium is delivered with water, so uneven watering disrupts transport to fruit."
+      },
+      {
+       "question": "Cucumber flower drop in hot weather is most reduced by which action?",
+       "options": [
+        "Adding more nitrogen",
+        "Hand pollination and light misting",
+        "Removing all male flowers",
+        "Watering lightly thrice daily"
+       ],
+       "answer": 1,
+       "explanation": "Heat stress and poor pollination are the main causes, so cooling and hand pollination help."
+      },
+      {
+       "question": "Mostly male flowers with lush growth in bitter gourd suggest too much of which nutrient?",
+       "options": [
+        "Potassium",
+        "Phosphorus",
+        "Nitrogen",
+        "Calcium"
+       ],
+       "answer": 2,
+       "explanation": "Excess nitrogen pushes vine growth and male flowers over fruit set."
+      },
+      {
+       "question": "Brown brittle leaf margins on a sun-exposed pot are best treated by which first step?",
+       "options": [
+        "Repotting immediately",
+        "Flushing the pot and reducing afternoon sun",
+        "Adding more fertiliser",
+        "Spraying insecticide"
+       ],
+       "answer": 1,
+       "explanation": "Salt build-up and sun scorch cause marginal burn and are eased by flushing and shading."
+      },
+      {
+       "question": "Okra flower buds dropping in a dry spell often point to which check?",
+       "options": [
+        "Leaf underside pests and soil moisture",
+        "Fruit size",
+        "Seed variety only",
+        "Pot colour"
+       ],
+       "answer": 0,
+       "explanation": "Sap-sucking pests and water stress combine to weaken buds."
+      }
+     ],
+     "qna": [
+      {
+       "question": "Why do tomato leaves yellow from the bottom first?",
+       "modelAnswer": "Lower leaves are the oldest and the plant moves mobile nutrients such as nitrogen to new growth when supply is stretched. Uneven watering in containers speeds this. A balanced feed and steady moisture usually reverse it before it climbs."
+      },
+      {
+       "question": "Can I spray neem on okra in the afternoon?",
+       "modelAnswer": "No, neem in strong midday sun can scorch leaves. Spray diluted neem in the evening when undersides are dry and pests are active. Recheck leaf undersides after a few days before repeating."
+      },
+      {
+       "question": "How long should I wait after fixing watering before judging blossom end rot?",
+       "modelAnswer": "Give the plant about two weeks of consistent deep watering before judging. Existing affected fruit will not recover, but new fruit should set cleanly. Remove blackened fruit so energy goes to healthy sets."
+      }
+     ]
+    }
+   },
+   {
+    "title": "The Garden as a System",
+    "cases": [
+     {
+      "title": "The Sunlight Audit",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A terrace gardener in Pune grows basil and cherry tomatoes in six pots. The basil thrives, but the tomatoes flower and drop blossoms; fruit never sets. The gardener assumes poor seed and changes varieties twice."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Tomatoes need six to eight hours of direct sun. The pots sit against a parapet that shades them from early afternoon, so they receive only four hours. Basil tolerates this; tomatoes do not."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Observe the bed through a full day at three fixed times: morning, midday, and late afternoon. Mark the sunlit area with chalk or string. Note the first and last hour of direct sun on a dry, clear day."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Move the tomato pots to the sunniest edge of the terrace. If the floor is fixed, reserve the shaded zone for leafy greens and herbs that tolerate part shade. Do not try to fix a light problem with fertilizer."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Record the sunlight window for each bed. Plan the next season around those hours rather than around plant wishes. A successful crop in the wrong light is luck, not a system."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Re-check at the next season change, when the sun's path shifts. Review after any nearby construction, tree growth, or new shade cloth."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Plants moved into stronger sun can scorch if not hardened over a week. Blossom drop may also come from heat or poor pollination, so confirm the light first before blaming other factors. If shade increases over years, the bed may need a different crop plan."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Spacing Is Not Just a Gap",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A balcony grower plants eight okra seedlings in a two-metre trough because the packet says thirty centimetres apart. The plants survive but stay thin, pods are small, and powdery mildew spreads quickly in the crowded row."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Spacing sets air movement, light strike, root room, and harvest access. Okra needs about forty-five to sixty centimetres in a container system. The packet spacing assumes open ground and does not account for pot walls."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Measure actual plant diameter at maturity, not seedling size. Check the trough depth and width against the root spread. Look for leaves touching after watering and for soil that dries unevenly."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Thin to four healthy plants, keeping the strongest at even intervals. Move the removed seedlings to separate pots if you cannot discard them. Increase airflow by orienting the trough away from a wall."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Treat spacing as a yield decision, not a cosmetic one. Fewer well-spaced plants usually out-produce a crowded row. Write the mature spacing on the pot label before sowing."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after thinning once the plants double in size. Check again when the first pods form, when crowding becomes obvious."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Thinning late can leave roots entangled and set the plants back. Over-spacing wastes limited light and soil. In windy balconies, very wide spacing may expose plants, so use a small windbreak."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Companion Planting: Neighbours, Not Miracles",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A gardener reads that marigolds repel pests and plants them around every cabbage. Aphids still arrive, and the marigolds compete for water. The gardener concludes companion planting is useless."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Companion planting works mainly through habitat, scent confusion, trap cropping, and physical barriers. It rarely kills pests outright. Marigolds may deter some nematodes and attract beneficial insects, but they are not a spray."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Assign each neighbour a clear job: trap crop, nurse plant, windbreak, or pollinator border. Check whether the companion shares the same water and nutrient needs. Watch for competition before praising or blaming the pairing."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Plant a small trap crop, such as nasturtium, away from the main crop and inspect it regularly.",
+          "Keep companions at a workable distance so they do not shade or crowd the crop.",
+          "Remove trap crops when pests build up, before they move to the main crop.",
+          "Record which pairings reduced damage and which merely looked decorative."
+         ]
+        },
+        {
+         "kind": "paragraph",
+         "text": "Avoid claims that a neighbour plant kills a pest outright; judge each pairing by observed damage and effort."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Use companions to improve the garden's system, not to replace basic pest checks. A good pairing makes scouting easier or slows a pest; it does not guarantee a clean crop."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review at mid-season and at harvest. Compare damage on paired and unpaired rows before keeping the design."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Companions can become weeds or host pests themselves. Strong-smelling plants may affect flavour or pollination if planted too close. Always keep the companion's water and pruning needs in the plan."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Rotation in a Small Plot",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A home gardener grows tomatoes, brinjal, and chilli in the same two beds for three years. Yields fall and soil-borne wilt appears. The gardener adds compost but the pattern continues."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Crop rotation breaks pest and disease cycles and balances nutrient use. In small gardens, rotation is about plant families and bed use, not large fields. Solanaceous crops should not follow each other."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "List what grew in each bed for the last two seasons. Group crops by family: solanaceous, cucurbit, brassica, legume, root, leafy. Note where wilt, nematodes, or heavy feeding occurred."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Redraw the beds as a simple three- or four-part cycle: heavy feeders, light feeders, legumes, and a rest or green-manure crop. Move tomatoes to a bed that held legumes or leafy greens. Keep a written map."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Rotation is a planning tool; it cannot cure an infected bed at once. Pair it with clean tools, removed crop debris, and resistant varieties where available."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review the rotation map before every sowing and again at season end. Correct the plan if a crop fails or a bed becomes waterlogged."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Small gardens may not have enough beds for a full rotation. In that case, rotate within the bed using short-season legumes and leafy crops, and accept that some disease pressure will remain."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Planning a Small Kitchen Garden",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A family wants daily herbs, salad greens, and a few tomatoes from a three-by-two-metre balcony. They buy seeds first, then discover the balcony has one sunny corner, strong wind, and no water point."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "A kitchen garden plan starts with constraints: sunlight hours, wind direction, water access, path space, and the kitchen's actual cooking needs. Crop choice follows these, not the other way round."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Draw the balcony to scale and mark sun, shade, wind, tap, and door swing. Measure reach from the path so harvesting does not damage plants. List the ten vegetables and herbs the household eats most."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Place tall crops and trellises on the windy or shaded edge only if they can be braced. Put daily herbs near the door and water source. Reserve the sunniest zone for fruiting crops. Use pots for flexible rotation and a windbreak of sturdy plants or netting."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Plan for succession: sow small quantities every two to three weeks rather than all at once. Keep a simple calendar of sowing, feeding, and expected harvest. A plan that matches cooking saves more food than a plan that merely looks full."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review the plan monthly in the first season. Adjust for actual sun, wind damage, and what the kitchen used. Repeat the review before each major sowing."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Overplanting leads to waste and pest build-up. Wind can dry pots faster than expected. If water access is poor, reduce pot count rather than struggle with daily hauling."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Map before you sow",
+       "text": "A simple bed map showing sun hours, wind, and last crop prevents most spacing and rotation mistakes."
+      },
+      {
+       "heading": "Judge companions by damage",
+       "text": "Keep a companion only if scouting shows less damage or more beneficial insects than the unpaired row."
+      },
+      {
+       "heading": "Plan for the kitchen",
+       "text": "Grow small quantities of what you eat often; succession sowing beats one large harvest."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "Tomato plants flower but do not set fruit in a shaded pot. What is the first check?",
+       "options": [
+        "Add more nitrogen",
+        "Measure direct sunlight hours",
+        "Spray for pests",
+        "Water less often"
+       ],
+       "answer": 1,
+       "explanation": "Tomatoes need six to eight hours of direct sun; confirm light before changing nutrition or pest control."
+      },
+      {
+       "question": "Why does packet spacing often fail in containers?",
+       "options": [
+        "Seeds are poor",
+        "Containers have walls and limited root room",
+        "Compost is too rich",
+        "Watering is irregular"
+       ],
+       "answer": 1,
+       "explanation": "Container walls and limited soil volume change airflow and root space, so mature spacing must be adjusted."
+      },
+      {
+       "question": "What is a sound use of companion planting?",
+       "options": [
+        "Replacing pest scouting",
+        "Guaranteeing pest-free crops",
+        "Slowing pests or improving habitat",
+        "Increasing spacing needs"
+       ],
+       "answer": 2,
+       "explanation": "Companions work mainly through habitat, scent confusion, trap cropping, and barriers, not outright pest killing."
+      },
+      {
+       "question": "Which sequence best breaks soil-borne disease in a small bed?",
+       "options": [
+        "Tomato, brinjal, chilli",
+        "Tomato, legume, leafy greens",
+        "Brinjal, tomato, potato",
+        "Chilli, capsicum, tomato"
+       ],
+       "answer": 1,
+       "explanation": "Avoid following solanaceous crops with each other; use legumes and leafy crops to interrupt the cycle."
+      },
+      {
+       "question": "What should guide crop choice in a small kitchen garden?",
+       "options": [
+        "Seed catalogues",
+        "Balcony aesthetics",
+        "Sunlight, wind, water, and household cooking needs",
+        "Neighbours' crops"
+       ],
+       "answer": 2,
+       "explanation": "Constraints and kitchen use should determine the plan, not seeds bought first."
+      }
+     ],
+     "qna": [
+      {
+       "question": "How can I tell if shade is the real problem?",
+       "modelAnswer": "Observe the bed at morning, midday, and late afternoon on a clear day and mark the sunlit area. Compare the crop's required direct sun hours with the measured window. If the shortfall is large, move the crop or change the planting plan rather than adding fertilizer."
+      },
+      {
+       "question": "Is crop rotation practical on a balcony?",
+       "modelAnswer": "Yes, but at a smaller scale. Rotate by plant family within the beds you have, using short-season legumes and leafy crops between heavy feeders. Keep a written map and pair rotation with clean tools and removed debris."
+      },
+      {
+       "question": "How do I start planning a small kitchen garden?",
+       "modelAnswer": "Draw the space to scale and mark sun, shade, wind, water access, and paths. List the vegetables and herbs the household eats most, then place daily herbs near the door and fruiting crops in the sunniest zone. Sow in small succession batches and review monthly."
+      }
+     ]
+    }
+   },
+   {
+    "title": "The Gardener and the Household",
+    "cases": [
+     {
+      "title": "The terrace that only gets weekend water",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A Pune schoolteacher waters her terrace pots on Saturday and Sunday only. By Wednesday the coriander is flat, the tomato leaves are rolled, and she has begun to think terrace gardening is a scam. Her neighbour, who waters daily, has basil in flower."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "This is a moisture scheduling failure, not a plant failure. Potting mix in a sunny terrace container can drop from field capacity to permanent wilting point in thirty-six hours. Weekly watering with a heavy drench also leaches nutrients fast and encourages root rot in the tray residue."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Push a finger two knuckles into the mix at 8 a.m. and again at 7 p.m. Note how many hours until it feels dry.",
+          "Weigh one representative pot dry and wet; the difference tells you how much water it truly holds.",
+          "Check whether the mix separates from the pot wall, which means it has been drying too hard and is now hydrophobic."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Shift to a drench on Friday night and Sunday night only, with a saucer or drip tray that holds two centimetres of water under each pot. Add a two-centimetre mulch of cocopeat or dry leaves. Group pots together so the small ones sit in the shade of big ones. Switch to a 50 percent sand-free, high-peat mix only if you can water daily; otherwise use a mix with more garden soil and compost so it holds moisture longer. Install a Rs 900 battery timer with a single dripper line if weekday watering is truly impossible."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Watering frequency is decided by mix volume and sun hours, not by the calendar or the weekday you are free. Buy the timer before you buy the fancy pots."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after two weeks of the new schedule. Measure again whether the Friday night drench still holds the pot to Sunday."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "If the mix is already hydrophobic, water will run straight through the pot wall and out the bottom without wetting the core; the fix is a deep soak over sixty minutes, not a bigger bucket. Expect two or three seedlings to fail while the schedule settles."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "The two-hundred-rupee garden that cost four thousand",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A Delhi couple began with one balcony. Twelve months later they have spent Rs 4,000 on seeds, soil, urea-free organic booster, fungicide, eight fabric pots and a grow light, and harvested perhaps Rs 250 of greens."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Cost per harvest is the honest measure. Most home gardens lose money because inputs are bought at retail in small packs, harvests are small, and failed batches are never counted. The garden is still worth keeping, but only after the ledger is opened."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "List every purchase for the last three months with price.",
+          "Estimate harvest value at local market price, honestly.",
+          "Count the pots that produced nothing at all."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Cut the number of crops to two: one leaf crop that regrows (methi, palak, lettuce) and one that gives many pickings (chilli, cherry tomato, curry leaf). Buy seed in large packets with a neighbour and split. Make compost from kitchen waste in a lidded drum, which removes the largest recurring cost. Replace fabric pots with reused paint buckets drilled at the base. Drop any product whose only evidence is the label. Recalculate after the next two harvests."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "A garden that cannot pay for its own soil is a hobby, and that is fine, as long as the household knows it is a hobby and agrees to the monthly cap."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review at the end of each season, ideally when you are about to buy again."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Cheap soil from roadside sellers often carries weed seed and salinity; the saving on soil can cost you a season. Also beware refilled seed packets sold as heirloom varieties."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "Mango blossoms died in the May heat",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "In Lucknow, a small terrace mango in a fifty-litre drum flowered in March and dropped every blossom by the third week of April. The owner watered twice daily and thought the tree was simply weak."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Blossom drop in extreme heat is a moisture-and-humidity stress response. A drum heats at the sides; midday root-zone temperatures can cross forty degrees Celsius. Dry hot wind also dries the flower panicle faster than the roots can supply it."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Check root-zone temperature at 2 p.m. with a soil probe or a cheap kitchen thermometer.",
+          "Look at the pot wall: does it stand in full sun all afternoon?",
+          "Inspect fallen blossoms for pests; if clean, it is stress, not disease."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Paint the drum's outer wall white. Wrap it with a double layer of jute sacking, wet each morning. Place a basin of water near the tree to lift local humidity and spray the canopy with plain water at 4 p.m. during the flower weeks. Move the pot so it gets afternoon shade. Mulch the surface with straw. Do not enhance with high-nitrogen feed during flowering; that pushes leaf flush and drops fruit set."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "In hot cities, shade and root cooling matter more than fertiliser during flowering. A mango in a pot is a long-term project, not a seasonal one."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review next flowering season, and note the week the heat peaked."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Wet sacking can breed mosquitoes; empty or treat standing water within three days. Do not overwater to compensate, or you will trade blossom drop for root rot."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "The family says the leafy greens are for the maid",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A Chennai mother grows spinach, mint and spring onion in a narrow strip behind the kitchen. Her husband treats it as the household help's project. Nobody eats the greens, and the mint dies because nobody bothers to water it when she travels."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Household resistance is rarely about the garden. It is about unclear ownership, no visible benefit, and a mess that others must look at. The garden has to become a shared object with a shared rule."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Ask who in the house has ever eaten a dish made from the garden.",
+          "Check whether the pots are visible and tidy from the main sitting area.",
+          "Find out who waters when the main gardener is away."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Make one dish from the garden on a fixed day of the week and name it. Mint chutney on Sunday, coriander in Tuesday's dal. Put the watering roster on the fridge in the same way as a gas-cylinder list. Give each person one pot to own outright. Keep the strip clean of buckets and tools. If resistance continues, reduce to three pots in the kitchen window rather than contesting the whole patch."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Food is the argument that works. Don't debate the garden; cook from it on a schedule the whole house can see."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review at the end of one month of shared dishes and assigned pots."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "A reluctant adult may overwater the assigned pot for the first two weeks; give them a plant that tolerates it, such as mint. Watch for the classic outcome where the gardener gives up completely after a single dismissive remark."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "title": "The curry leaf that keeps getting webbed",
+      "parts": [
+       [
+        {
+         "kind": "paragraph",
+         "text": "A Mumbai flat has four pots on a window ledge, twelve floors up. The curry leaf tree is webbed, the tomato leaves are pale and sticky, and small black flies sit on the kitchen drain nearby."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Urban pests arrive through two routes: strong flyers that climb the building (whitefly, aphid, leaf miner) and breeding sites inside the flat (fungus gnats from wet saucers, mosquitoes from drip trays). A window ledge garden is really a microclimate with no predators, so a small infestation becomes a total one."
+        }
+       ],
+       [
+        {
+         "kind": "list",
+         "items": [
+          "Turn the leaves over on a white sheet of paper and look for the pests that fall.",
+          "Check the drain and all saucers for standing water.",
+          "Look at the underside of the curry leaf for black sooty deposit, which means honeydew from sap-sucking insects."
+         ]
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Remove webs and sticky leaves by hand. Spray the undersides with a five percent neem oil solution in the evening, twice a week for two weeks. Empty saucers and fill drain traps with hot water weekly. Move the infested pot into temporary shade so the spray does not burn the leaf. Introduce a yellow sticky trap in each window. Do not use broad-spectrum insecticide indoors; it kills what little biological control arrives and is a health hazard in a kitchen."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "In flats, pest control is mostly drainage control and leaf inspection. Check the leaf undersides before you check the top."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Review after the second spray, and again in a fortnight for a second flush."
+        }
+       ],
+       [
+        {
+         "kind": "paragraph",
+         "text": "Neem oil mixed too strong or sprayed at noon can scorch leaves. Saucer water left in place will produce mosquitoes within a week and turn neighbours against the garden."
+        }
+       ]
+      ],
+      "photo": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ],
+    "extras": {
+     "tips": [
+      {
+       "heading": "Set a pot ceiling",
+       "text": "Fix a maximum number of pots before the season starts and refuse new plants until one is retired."
+      },
+      {
+       "heading": "Water at the coolest hour",
+       "text": "Evening watering reduces evaporation and lets the root zone cool overnight; a deep soak beats a light daily sprinkle."
+      },
+      {
+       "heading": "Name one shared dish",
+       "text": "Tie the garden to one cooking day each week so the household sees the garden on the table, not just on the terrace."
+      }
+     ],
+     "mcqs": [
+      {
+       "question": "A terrace pot's mix drops to wilting point in thirty-six hours. What is the most likely first fix?",
+       "options": [
+        "Re-pot into a bigger container only",
+        "Group pots, mulch, and use a timer or drip tray",
+        "Switch to a high-nutrient booster",
+        "Water three times as much on the same two days"
+       ],
+       "answer": 1,
+       "explanation": "Moisture retention and scheduling failures are solved by slower moisture loss and more frequent small supply, not by bigger drenches."
+      },
+      {
+       "question": "Blossom drop in a potted mango during May is most often caused by:",
+       "options": [
+        "Too little nitrogen",
+        "Root-zone heat and dry hot wind",
+        "Low soil pH",
+        "Over-flowering"
+       ],
+       "answer": 1,
+       "explanation": "Extreme heat and low humidity stress the flower panicle and roots faster than the tree can supply them."
+      },
+      {
+       "question": "The cheapest way to reduce recurring garden cost is to:",
+       "options": [
+        "Buy exotic soil mixes each season",
+        "Compost kitchen waste in a lidded drum",
+        "Buy larger seed packets every year",
+        "Add a grow light"
+       ],
+       "answer": 1,
+       "explanation": "Making compost removes the largest recurring input cost and reuses material already in the household."
+      },
+      {
+       "question": "Where should you look first for whitefly and aphid in a window-ledge garden?",
+       "options": [
+        "The top surface of the leaves",
+        "The drain trap",
+        "The undersides of leaves, with a white paper test",
+        "The pot wall"
+       ],
+       "answer": 2,
+       "explanation": "Sap-sucking pests shelter and feed on leaf undersides, where honeydew also causes sooty deposit."
+      },
+      {
+       "question": "A household that resists the garden typically responds best to:",
+       "options": [
+        "A longer argument about nutrition",
+        "One shared dish on a fixed weekly day and assigned pots",
+        "Buying more plants",
+        "Removing the garden entirely"
+       ],
+       "answer": 1,
+       "explanation": "Visible benefit and clear ownership convert resistance into participation better than persuasion."
+      }
+     ],
+     "qna": [
+      {
+       "question": "My family says kitchen gardening is a waste of water. How do I answer?",
+       "modelAnswer": "Compare the water used with the waste water already going down the kitchen sink each day, and show a measured weekly volume from one bucket. Also point to the harvest value in the same week, because the argument is about cost and benefit, not water alone. If they still object, reduce the garden to the pots that regrow from cuttings and need little water."
+      },
+      {
+       "question": "I am away for ten days. What should I do before leaving?",
+       "modelAnswer": "Water deeply the night before, mulch every surface, move pots into afternoon shade, and group them tightly together. Set up a saucer reservoir or a simple wick from a bucket for the smallest pots. Leave clear written instructions for one person, and accept that some leaf crops may be lost and replanted."
+      },
+      {
+       "question": "City pests return every month despite spraying. What is missing?",
+       "modelAnswer": "Spraying treats the symptom while the breeding site stays. Empty all saucers and drain traps weekly, remove fallen leaves, and inspect leaf undersides twice a week so the infestation is caught when it is small. Repeat neem sprays at the right interval rather than a single heavy dose."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "_prototype_note": "p4-08: AI-written parts only; image places hold placeholder ids"
+}

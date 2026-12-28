@@ -1,0 +1,479 @@
+{
+ "profile": {
+  "type": "picture-book",
+  "language": "en",
+  "pagesOrdered": 50,
+  "tier": "basic",
+  "readerLevel": "child",
+  "topic": "A little elephant who learns to share",
+  "extrasOrdered": {
+   "tips": true,
+   "worksheet": false,
+   "mcqs": true,
+   "qna": true,
+   "checklist": false
+  }
+ },
+ "cover": {
+  "title": "Ella Shares Her Peanuts",
+  "subtitle": "A little elephant learns that sharing makes every game sweeter"
+ },
+ "backCover": [
+  "Ella the little elephant loves her peanuts more than anything. She keeps them close, counts them every morning and never lets anyone near her big pile. But when her friends want to play, Ella finds that a full basket and an empty heart feel very lonely.",
+  "One warm afternoon, a small squirrel asks for just one peanut. Ella hesitates. Then she tries something new. What happens next surprises her and makes the whole forest sing. A gentle story about generosity, friendship and the joy of giving, perfect for young readers and read-aloud time."
+ ],
+ "body": {
+  "parts": [
+   {
+    "title": "Meet Ella",
+    "pages": [
+     {
+      "text": "This is Ella. She is a little elephant with big, flappy ears.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella lives near a green hill. The sun shines bright and warm.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella loves peanuts more than anything. She thinks about them all day long.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "One morning, Ella finds a big bag of peanuts. Her eyes go wide with joy.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella counts them out loud. One, two, three, four, five! She counts ten peanuts in all.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ten peanuts just for Ella! She smiles and smiles in the warm morning sunshine.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Ella's Big Pile",
+    "pages": [
+     {
+      "text": "Ella the little elephant had a giant pile of peanuts. It was the biggest pile in the whole jungle.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "She sat right on top of it. She did not want to move at all.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Monkey came near. Ella waved her trunk. Go away, Monkey! This is my pile.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Bird flew down. Ella stamped her big feet. Go away, Bird! These are my nuts.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Rabbit hopped close. Ella blew a loud puff. Go away, Rabbit! No one can touch my treasure.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella hugged her big pile tight. Mine, mine, mine! She did not want to share a single nut.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Ella Shares Her Peanuts: Part 3 - The Friends Ask to Play",
+    "pages": [
+     {
+      "text": "One sunny morning, Ella the little elephant sat under a big mango tree. She held her bag of peanuts close to her chest.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Down came Miko the monkey, swinging on a vine. \"Hello, Ella!\" he called with a big grin.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Out hopped Rani the rabbit, her ears bouncing like leaves. \"Will you play with us?\" she asked.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "From a tall branch, Sunny the squirrel peeked down. \"We are playing hide and seek!\" he chirped.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella looked at her peanuts, then at her friends. \"I want to play,\" she said softly.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "\"Come on, Ella!\" said Miko. \"It is more fun with three friends!\" Ella smiled and stood up.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Just One Peanut",
+    "pages": [
+     {
+      "text": "A little squirrel ran up to Ella. He had a tiny hungry tummy. \"May I have just one peanut?\" he asked.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella looked at her peanuts. They were all hers. She loved every single one.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Something big grew inside Ella. It felt hot and tight. She did not want to give one away.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella held her bag close. The squirrel waited. His little paws were shaking.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella took a deep breath. The big feeling did not go away. She held out one peanut.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "The squirrel smiled a huge smile. \"Thank you, Ella!\" he said. Ella's big feeling got a little smaller.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The Lonely Basket",
+    "pages": [
+     {
+      "text": "Ella sat under the big mango tree. She hugged her basket tight. It was full of peanuts.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Nearby, the monkeys swung and laughed. The rabbits hopped in a happy ring. The peacock danced with his bright tail.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella wanted to play too. But she did not move. She watched them from far away.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Nobody asked her to join. Nobody called her name. She felt very small under the tall tree.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "The peanuts did not taste good alone. Ella ate one, then put it back. Her basket felt heavy, not happy.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "She hugged the basket closer. A big tear rolled down her trunk. Sharing felt very far away.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Ella Tries Sharing",
+    "pages": [
+     {
+      "text": "Ella held her peanuts tight. Her friends looked at the peanuts. Ella took a deep breath.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella gave one peanut to the monkey. The monkey smiled a big smile.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella gave another peanut to the bird. The bird sang a happy song.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella gave one more peanut to the rabbit. The rabbit hopped with joy.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella felt warm and happy inside. Sharing felt good.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella smiled too. \"I like sharing,\" she said.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The Sweetest Game",
+    "pages": [
+     {
+      "text": "Ella put her peanuts on the grass. “Let us build a pile,” she said. “A big, round, happy pile!”",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Bunny rolled peanuts. Monkey stacked them up. Bird carried one on her head. Pile, pile, pile!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Then Ella said, “Now we share every bite.” They passed peanuts left and right. Munch, munch, munch!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Passing was a game. “Your turn!” “My turn!” Everyone laughed. The pile got smaller and the smiles got bigger.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella ate her last peanut and felt warm inside. Sharing was the sweetest game of all.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "A Happy Heart",
+    "pages": [
+     {
+      "text": "That evening, Ella sat by the river with her friends. Her basket was almost empty. But her heart felt very, very full.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "\"I shared my peanuts,\" she said. \"And I made so many friends!\" The monkeys laughed. The rabbit smiled. The birds sang.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella thought about her big pile of peanuts. It was lovely. But it was just peanuts.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Friendship was different. Friendship was warm and bright. It made her heart feel like sunshine.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "Ella smiled her biggest smile. A shared snack and good friends fill a heart more than any pile of peanuts. The end.",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   }
+  ],
+  "letsTalkAndPlay": {
+   "tips": [
+    {
+     "heading": "Read Together",
+     "text": "Read the story slowly and let your child turn the pages. Pause when Ella shares and ask, How did Ella feel?"
+    },
+    {
+     "heading": "Act It Out",
+     "text": "Pretend to be Ella and a friend. Take turns giving and receiving pretend peanuts with a smile."
+    },
+    {
+     "heading": "Share at Home",
+     "text": "Find one small thing your child can share today, like a toy or a snack. Clap and cheer when they do it."
+    }
+   ],
+   "mcqs": [
+    {
+     "question": "What does Ella find in the story?",
+     "options": [
+      "A bag of peanuts",
+      "A red ball",
+      "A blue hat",
+      "A green book"
+     ],
+     "answer": 0,
+     "explanation": "Ella is a little elephant who finds a bag of peanuts."
+    },
+    {
+     "question": "Why does Ella not want to share at first?",
+     "options": [
+      "She is sleepy",
+      "She wants to keep all the peanuts for herself",
+      "She does not like peanuts",
+      "She is lost"
+     ],
+     "answer": 1,
+     "explanation": "At first Ella wants all the peanuts just for herself."
+    },
+    {
+     "question": "What does Ella do when her friend looks sad?",
+     "options": [
+      "She runs away",
+      "She hides the peanuts",
+      "She gives her friend some peanuts",
+      "She sits down"
+     ],
+     "answer": 2,
+     "explanation": "Ella shares her peanuts and her friend smiles."
+    },
+    {
+     "question": "How does Ella feel after she shares?",
+     "options": [
+      "Angry",
+      "Sad",
+      "Sleepy",
+      "Happy"
+     ],
+     "answer": 3,
+     "explanation": "Sharing makes Ella feel happy inside."
+    },
+    {
+     "question": "What is the lesson of the story?",
+     "options": [
+      "Peanuts are tasty",
+      "Sharing makes friends happy",
+      "Elephants are big",
+      "Bags are heavy"
+     ],
+     "answer": 1,
+     "explanation": "When we share, we make others happy and feel good too."
+    }
+   ],
+   "qna": [
+    {
+     "question": "What did Ella learn about sharing?",
+     "modelAnswer": "Ella learned that sharing her peanuts made her friend happy. She found out that when you share, you feel happy too. Now Ella likes to share with her friends every day."
+    },
+    {
+     "question": "How do you think Ella's friend felt when she got peanuts?",
+     "modelAnswer": "Ella's friend felt very happy and surprised. Her face lit up with a big smile. She was glad that Ella was a kind friend."
+    },
+    {
+     "question": "What is something you can share with a friend?",
+     "modelAnswer": "I can share my toys with a friend. I can also share a snack or my crayons. Sharing makes playtime more fun for everyone."
+    }
+   ]
+  }
+ },
+ "_prototype_note": "p4-08: AI-written parts only; image places hold placeholder ids"
+}

@@ -1,0 +1,2446 @@
+{
+ "profile": {
+  "type": "picture-book",
+  "language": "hi",
+  "pagesOrdered": 300,
+  "tier": "premium",
+  "readerLevel": "child",
+  "topic": "A little elephant who learns to share",
+  "extrasOrdered": {
+   "tips": true,
+   "worksheet": false,
+   "mcqs": true,
+   "qna": true,
+   "checklist": false
+  }
+ },
+ "cover": {
+  "title": "छोटा हाथी और बाँटने की खुशी",
+  "subtitle": "एक प्यारी कहानी — बाँटना सीखने की"
+ },
+ "backCover": [
+  "जंगल में रहता है एक छोटा हाथी, जिसका नाम है गज्जू। गज्जू के पास एक मीठा आम है, एक लाल गुब्बारा है और एक बड़ी सी पतंग भी। पर गज्जू को कुछ भी बाँटना पसंद नहीं है।",
+  "एक दिन जंगल में बारिश आती है और सब दोस्त भीग जाते हैं। तब गज्जू को समझ आता है कि जब हम बाँटते हैं, तो खुशी दोगुनी हो जाती है।",
+  "आओ, गज्जू के साथ चलो और देखो कि बाँटना कितना अच्छा लगता है। यह किताब छोटे बच्चों को सिखाती है कि साथ रहना और बाँटना सबसे बड़ी खुशी है।"
+ ],
+ "body": {
+  "parts": [
+   {
+    "title": "जंगल का सुबह का समय",
+    "pages": [
+     {
+      "text": "जंगल में सुबह हो गई। सूरज धीरे-धीरे ऊपर आया। हवा ठंडी और मीठी थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पेड़ों पर चिड़ियाँ चहकने लगीं। तोता अपने घोंसले से झाँका। कहीं से कू-कू की आवाज़ आई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पास की पोखरी में मेंढक टर्राए। मछलियाँ पानी में छप-छप खेलने लगीं। सब गर्मी से पहले जग गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी अपनी माँ के साथ सो रहा था। तभी उसकी सूँड़ पर एक तितली बैठी। उसे गुदगुदी हुई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "हाथी ने आँखें खोलीं। उसने सूरज की पीली किरणें देखीं। उसने गहरी साँस लेकर कहा, सुबह हो गई!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "माँ ने कहा, चलो, आज एक नया दिन है। हाथी खुशी से उछला। वह अपने दोस्तों से मिलने चल पड़ा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी गज्जू",
+    "pages": [
+     {
+      "text": "जंगल में एक छोटा हाथी रहता था। उसका नाम था गज्जू। वह सबसे छोटा हाथी था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू के कान बड़े और नरम थे। उसकी सूँड़ छोटी और प्यारी थी। सब उसे प्यार करते थे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू सुबह जल्दी उठता था। वह नदी में नहाता था। फिर वह खेलने जाता था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू को केला बहुत पसंद था। वह मीठे आम भी खाता था। खाने में वह बहुत खुश रहता था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "जंगल के सब जानवर गज्जू के दोस्त थे। तोता, बंदर और खरगोश उसके साथ खेलते थे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू का मन बहुत नरम था। वह सबसे बातें करता था। सब उसकी बातें सुनते थे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू का घर",
+    "pages": [
+     {
+      "text": "जंगल के बीच में गज्जू का घर है। घर बड़ा और गोल है। उसकी छत पर हरी-हरी घास उगी है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "घर के पास एक छोटा तालाब है। गज्जू वहाँ खेलता है। वहाँ पानी साफ और ठंडा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "घर में गज्जू की मम्मी है। वह बहुत प्यारी है। वह गज्जू को गले लगाती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू के पापा सबसे बड़े हैं। वे मजबूत और शांत हैं। वे गज्जू को कहानी सुनाते हैं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू की दादी भी साथ रहती हैं। वे मीठी बातें करती हैं। वे गज्जू को लड्डू खिलाती हैं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू का एक छोटा भाई भी है। उसका नाम चिंटू है। दोनों मिलकर खूब खेलते हैं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी और बाँटने की खुशी — भाग 4: मीठा आम",
+    "pages": [
+     {
+      "text": "एक सुबह गज्जू जंगल में घूम रहा था। तभी उसे एक बड़ा पका हुआ आम दिखा। आम पीला और मीठा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने सूँड से आम को सूँघा। बहुत अच्छी खुशबू आई। उसका मन ललचाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम उठाया और एक पेड़ के नीचे बैठ गया। उसने सोचा, ‘यह आम सिर्फ मेरा है।’",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी छोटी गिलहरी आई। उसने कहा, ‘गज्जू, आम बहुत बड़ा है। क्या मुझे भी थोड़ा मिलेगा?’",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पहले तो मना करना चाहा। फिर उसने गिलहरी की भूखी आँखें देखीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम के दो टुकड़े किए। एक टुकड़ा गिलहरी को दिया। दोनों खुशी से आम खाने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "आम मेरा है",
+    "pages": [
+     {
+      "text": "जंगल में एक बड़ा आम का पेड़ था। उस पर एक पका हुआ आम लटका था। गज्जू ने उसे देखा और खुश हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने अपनी लंबी सूँड से आम तोड़ लिया। उसने सोचा, यह आम सिर्फ मेरा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटी गिलहरी आई। उसने कहा, गज्जू, मुझे भी आम का एक टुकड़ा दो ना।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम पीठ के पीछे छिपा लिया। उसने कहा, नहीं नहीं, यह आम मेरा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी चिड़िया उड़कर आई। उसने भी आम माँगा। गज्जू ने मुँह फेर लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू अकेला आम खाने लगा। पर आम अच्छा नहीं लगा। उसे लगा कुछ कमी है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "लाल गुब्बारा",
+    "pages": [
+     {
+      "text": "एक दिन गज्जू जंगल में घूम रहा था। अचानक एक चमकीला लाल गुब्बारा हवा में उड़ता हुआ आया। गज्जू ने उसे अपनी सूँड़ से पकड़ लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गुब्बारा बहुत सुंदर था। वह लाल था और चमकता था। गज्जू को बहुत अच्छा लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चिंकू बंदर ने देखा और बोला, वाह! कितना सुंदर गुब्बारा है। क्या मैं इसे छू सकता हूँ?",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने गुब्बारा अपने पास रखा। उसने सोचा, यह मेरा है। मैं किसी को नहीं दूँगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चिंकू उदास हो गया। उसकी आँखें नीची हो गईं। गज्जू ने यह देखा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू को याद आया कि बाँटने से खुशी बढ़ती है। उसने गुब्बारा चिंकू को दिया। दोनों खुशी से हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गुब्बारा मेरा है",
+    "pages": [
+     {
+      "text": "मेले में गज्जू ने एक लाल गुब्बारा देखा। वह चमकीला और गोल गोल था। गज्जू ने उसे तुरंत अपने हाथ में ले लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी छोटी चिड़िया ने कहा, गज्जू, क्या मैं भी गुब्बारा छू सकती हूँ? गज्जू ने गुब्बारा पीछे कर लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "नहीं नहीं, यह गुब्बारा मेरा है। चिड़िया का चेहरा उतर गया। वह चुपचाप एक कोने में बैठ गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मैं तुम्हें नहीं दूँगा, गज्जू ने कहा। उसने गुब्बारे को सीने से लगा लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चिड़िया ने कहा, अच्छा तो मैं अपनी लाल गेंद नहीं दूँगी। अब कोई किसी को कुछ नहीं देगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने देखा, चिड़िया उदास थी। गुब्बारा अकेले में चमक रहा था। पर गज्जू की खुशी अधूरी थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "बड़ी पतंग",
+    "pages": [
+     {
+      "text": "एक दिन गज्जू जंगल में घूम रहा था। हवा में एक बड़ी पतंग उड़ रही थी। वह लाल और पीली थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पतंग एक पेड़ में फँस गई। गज्जू ने अपनी लंबी सूँड से उसे निकाला। उसकी आँखें खुशी से चमक उठीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पतंग को हवा में उड़ाया। वह ऊँची उड़ी, ऊँची और ऊँची! गज्जू खुशी से नाचने लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी छोटा बंदर आया। उसने पतंग देखी और बोला, 'वाह! कितनी सुंदर पतंग है!' उसकी आँखों में इच्छा थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने सोचा, अगर मैं पतंग बाँट दूँ तो मुझे भी खुशी मिलेगी। उसने बंदर से कहा, 'तुम भी इसे उड़ाओ।'",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने पतंग उड़ाई और दोनों हँसने लगे। पतंग बाँटने से खुशी दोगुनी हो गई। गज्जू समझ गया, बाँटने में ही असली मज़ा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी और बाँटने की खुशी",
+    "pages": [
+     {
+      "text": "उस दिन गज्जू को एक लाल पतंग मिली। वह बहुत सुंदर थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पतंग को ऊँचा उड़ाया। सब बच्चे उसे देखने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मीना ने कहा, गज्जू, मुझे भी पतंग उड़ाने दो ना।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पतंग पीठ के पीछे छिपा ली। वह बोला, नहीं, पतंग मेरी है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मीना उदास हो गई। उसकी आँखों में पानी आ गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पतंग और ऊँची उड़ाई। पर उसका मन खुश नहीं था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "दोस्त आते हैं",
+    "pages": [
+     {
+      "text": "सुबह हुई। गज्जू के दोस्त आए। हाथी, बंदर, खरगोश और तोता।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सबने मिलकर कहा, गज्जू, आज हम साथ खेलेंगे। गज्जू खुश हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर गेंद लाया। खरगोश रस्सी लाया। तोता अपने पंख फैलाकर नाचा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने अपनी लंबी सूंड से गेंद उठाई। सब हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने केला बाँटा। सबने खाया। बाँटने में सबको मज़ा आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "दोस्त बोले, गज्जू तुम बहुत अच्छे हो। कल फिर आएँगे। गज्जू मुस्कुराया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "बंदर मुन्ना",
+    "pages": [
+     {
+      "text": "गज्जू एक आम के पेड़ के नीचे खड़ा था। उसके पास एक बड़ा मीठा आम था। तभी एक छोटा बंदर आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर का नाम मुन्ना था। मुन्ना ने आम देखा। उसके मुँह में पानी आ गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मुन्ना ने कहा, गज्जू भैया, क्या आप मुझे अपना आम देंगे? गज्जू ने आम को पकड़ कर रखा। उसने सोचा, यह मेरा आम है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मुन्ना की आँखें उदास हो गईं। वह धीरे से बोला, अरे नहीं, कोई बात नहीं। गज्जू ने मुन्ना को देखा। उसका मन भर आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम को दो हिस्सों में तोड़ा। उसने बड़ा हिस्सा मुन्ना को दिया। मुन्ना खुश हो गया और उछल पड़ा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "दोनों ने मिलकर आम खाया। गज्जू को बहुत अच्छा लगा। उसने सीखा कि बाँटने से खुशी बढ़ती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू मना करता है",
+    "pages": [
+     {
+      "text": "गज्जू के पास एक बड़ा मीठा आम था। मुन्ना खरगोश ने देखा और मुस्कुराया। उसने कहा, गज्जू, थोड़ा आम मुझे भी दो।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम पीछे छिपा लिया। उसने कहा, नहीं, यह मेरा है। मैं अकेला खाऊँगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मुन्ना उदास हो गया। उसके कान नीचे लटक गए। वह चुपचाप वहाँ से चला गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम खाया। पर उसे मज़ा नहीं आया। उसका मन भारी-भारी लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी उसे याद आया, मुन्ना ने कल अपनी गाजर बाँटी थी। गज्जू को अपनी बात पर शर्म आई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने सोचा, बाँटने से खुशी बढ़ती है। कल मैं मुन्ना को आम दूँगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "तोता टीना",
+    "pages": [
+     {
+      "text": "एक सुबह तोता टीना आया। उसने एक लाल गुब्बारा देखा। \"वाह! कितना सुंदर गुब्बारा है!\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "टीना ने गुब्बारे को पकड़ना चाहा। उसने अपनी चोंच खोली। पर गुब्बारा उसके हाथ में नहीं था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी ने कहा, \"यह गुब्बारा हम सबका है।\" टीना का चेहरा उतर गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी ने कहा, \"चलो, बारी-बारी से खेलें। पहले तुम खेलो।\" टीना खुश हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "टीना ने गुब्बारे को उड़ाया। सबने ताली बजाई। फिर बारी आई छोटे हाथी की।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "टीना बोला, \"बाँटने से खेल और मज़ेदार होता है!\" सब हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "फिर मना",
+    "pages": [
+     {
+      "text": "टीना ने फिर कहा, गज्जू, मुझे लाल गुब्बारा दो ना। गज्जू ने गुब्बारा पीछे छिपा लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "नहीं, यह मेरा है, बोला गज्जू। टीना का मुँह लटक गया। उसकी आँखें भर आईं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी हवा चली और गुब्बारा उड़ने लगा। गज्जू ने हाथ बढ़ाया, पर पकड़ न सका।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गुब्बारा ऊपर, बहुत ऊपर चला गया। गज्जू ने देखा, टीना रो रही थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "अब गज्जू को बहुत बुरा लगा। उसने सोचा, काश मैंने गुब्बारा दे दिया होता।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने टीना का हाथ पकड़ा और धीरे से बोला, माफ़ करना, टीना। अब हम साथ खेलेंगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "खरगोश रानू",
+    "pages": [
+     {
+      "text": "उस दिन बगीचे में खरगोश रानू आया। उसके हाथ में नरम-नरम कान थे। वह पतंग देखना चाहता था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी ने पतंग ऊँची उड़ाई। रानू ने गर्दन उठाई और देखता रहा। उसकी आँखें चमक उठीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "‘क्या मैं भी पतंग देख सकता हूँ?’ रानू ने धीरे से पूछा। हाथी ने मुस्कराकर कहा, ‘हाँ, क्यों नहीं!’",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "हाथी ने पतंग नीचे लाई। दोनों दोस्तों ने मिलकर धागा पकड़ा। अब पतंग और भी ऊँची उड़ी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "रानू ने कहा, ‘बाँटने से खुशी बढ़ती है।’ हाथी ने सिर हिलाया। दोनों हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "आसमान में पतंग नाच रही थी। नीचे दो दोस्त खुश थे। बाँटने की खुशी सबसे अच्छी थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "पतंग भी नहीं",
+    "pages": [
+     {
+      "text": "हवा में एक पतंग उड़ रही थी। वह लाल और पीली थी। रानू ने उसे देखा और खुश हो गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "रानू ने कहा, \"गज्जू, वह पतंग कितनी सुंदर है! क्या मैं उसे थोड़ा छू सकती हूँ?\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पतंग को पकड़कर कस लिया। उसने कहा, \"नहीं! यह मेरी पतंग है। तुम इसे नहीं छू सकतीं।\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "रानू का चेहरा उतर गया। उसने धीरे से कहा, \"मैं तो सिर्फ़ देखना चाहती थी।\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पतंग कसकर पकड़ी रखी। उसने रानू की तरफ़ देखा भी नहीं। रानू चुपचाप वहाँ से चली गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पतंग हवा में ऊपर उड़ गई। गज्जू खुश था, पर उसे थोड़ा अजीब लग रहा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "दोस्त उदास",
+    "pages": [
+     {
+      "text": "छोटा हाथी ने अपने खिलौने अपने पास रख लिए। उसने कहा, मैं किसी को नहीं दूँगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने गेंद माँगी। हाथी ने मना कर दिया। बंदर उदास होकर चला गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "खरगोश ने ढोल माँगा। हाथी ने मना कर दिया। खरगोश उदास होकर चला गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तोता ने पंखा माँगा। हाथी ने मना कर दिया। तोता भी उदास होकर चला गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "अब हाथी अकेला था। उसके पास सारे खिलौने थे, पर कोई दोस्त नहीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसका मन उदास हो गया। उसने सोचा, मुझे क्या हुआ? क्यों सब चले गए?",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू अकेला",
+    "pages": [
+     {
+      "text": "सब बच्चे खेलने चले गए। गज्जू जंगल में अकेला रह गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने चारों तरफ देखा। कोई भी नहीं था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने सोचा, काश कोई तो खेलने आता। उसे अकेले में अच्छा नहीं लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "एक तितली आई। गज्जू ने पूछा, क्या तुम मेरे साथ खेलोगी? तितली उड़ गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू की आँखें भर आईं। उसका मन उदास हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "वह पेड़ के नीचे बैठ गया। गज्जू ने सोचा, अब मैं क्या करूँ?",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "आम खाता है",
+    "pages": [
+     {
+      "text": "गज्जू ने छुपकर एक आम तोड़ा। उसने आम को सूँघा, बहुत मीठा लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने अकेले आम खाया। रस मुँह से टपकने लगा। पर उसे मज़ा नहीं आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने इधर-उधर देखा। कोई दोस्त पास नहीं था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने सोचा, अगर मुनिया भी होती, तो हँसती। चिंटू भी टुकड़ा माँगता।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने आम का आधा हिस्सा साफ़ पत्ते पर रख दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "यह सोचकर उसका मन खुश हो गया कि किसी के लिए बचा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गुब्बारा उड़ता है",
+    "pages": [
+     {
+      "text": "गज्जू के हाथ से गुब्बारा छूट गया। हवा ने उसे उठा लिया। गुब्बारा ऊपर उड़ने लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने देखा और दौड़ पड़ा। वह चिल्लाया, मेरा गुब्बारा रुको! उसका छोटा हाथ हवा में फैला।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गुब्बारा हिलता-डुलता ऊपर जा रहा था। गज्जू के कान फड़फड़ा रहे थे। धूल उसके पैरों के पीछे उड़ रही थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी गुब्बारा एक पेड़ की डाल से टकराया। वह वहीं अटक गया। गज्जू खुशी से उछला।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने ऊपर देखा। गुब्बारा पत्तों के बीच लटका था। उसने कहा, अरे, तुम तो पकड़े गए!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने दोस्तों को बुलाया। सब मिलकर गुब्बारा नीचे लाए। गज्जू ने कहा, अब मिलकर खेलेंगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी और बाँटने की खुशी — भाग 21: पतंग फँस जाती है",
+    "pages": [
+     {
+      "text": "एक सुबह गज्जू ने एक सुंदर पतंग बनाई। उसने उसे लाल और पीले रंग से सजाया। गज्जू बहुत खुश था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "वह पतंग को लेकर बाहर गया। हवा चली और पतंग ऊँची उड़ने लगी। गज्जू दौड़ता हुआ नीचे से पतंग को देख रहा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "अचानक हवा तेज़ हो गई। पतंग घूमी और पास के पेड़ में जा फँसी। गज्जू ने देखा, पतंग डाली पर अटकी हुई है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू बहुत परेशान हो गया। उसने डोरी खींची, पर पतंग नहीं निकली। उसकी आँखों में आँसू भर आए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पास में खड़े तोते ने कहा, रोओ मत गज्जू। हम मिलकर पतंग निकालेंगे। तोता बहुत समझदार था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने गहरी साँस ली। उसने तोते की बात मानी। दोनों दोस्त पतंग छुड़ाने का उपाय सोचने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "बारिश आती है",
+    "pages": [
+     {
+      "text": "एक दिन छोटा हाथी जंगल में खेल रहा था। अचानक आसमान काला हो गया। झट से बारिश शुरू हो गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी भागा और एक बड़े पेड़ के नीचे खड़ा हो गया। उसके कान भीग गए। उसका शरीर ठंडा हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी उसने देखा कि दो छोटी चिड़ियाँ पानी में भीग रही हैं। उनके पास छत नहीं थी। छोटा हाथी ने उन्हें अपने पास बुलाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने अपने बड़े कान ऊपर उठाए। कान छत की तरह हो गए। दोनों चिड़ियाँ उसके कानों के नीचे बैठ गईं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "थोड़ी देर में एक छोटा खरगोश भी आया। छोटे हाथी ने उसे भी जगह दी। अब सब मिलकर बारिश देखने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बारिश रुकी। धूप निकली। चिड़ियाँ और खरगोश खुश हो गए। छोटे हाथी ने कहा, बाँटने से सबको जगह मिल जाती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "सब भीगते हैं",
+    "pages": [
+     {
+      "text": "आसमान में काले बादल घिर आए। टप टप बारिश शुरू हो गई। छोटा हाथी खुशी से चिल्लाया, बारिश आई!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तोता पेड़ की टहनी पर बैठा था। उसके पंख भीग गए। उसने कहा, ओह, मेरे पंख गीले हो गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर पत्तों के नीचे छिपा। फिर भी उसकी पूँछ भीग गई। वह हँसने लगा, यह तो मज़ा है!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "हिरण घास में दौड़ा। उसके पैर कीचड़ में लथपथ हो गए। बारिश की बूँदें उसकी पीठ पर गिरीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने अपने बड़े कान झटके। पानी की बूँदें चारों ओर छलक गईं। सब जानवर हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब जानवर भीग गए, कोई नहीं बचा। फिर भी सब खुश थे। छोटा हाथी बोला, भीगना भी अच्छा है, अगर सब साथ हों।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू की छत",
+    "pages": [
+     {
+      "text": "बारिश तेज़ होने लगी। सब जानवर भागने लगे। गज्जू ने कहा, मेरी छत के नीचे आओ।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छत बड़ी और मज़बूत है। उसके नीचे सब जगह है। चूहा, खरगोश, गिलहरी, सब आ गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तोता बोला, मेरी पंख गीले हो गए। गज्जू ने कहा, यहाँ सूख जाओ।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटी चिड़िया भी आई। उसने कहा, जगह है क्या? गज्जू बोला, तुम्हारे लिए भी जगह है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब छत के नीचे बैठे। बारिश बाहर गिरती रही। अंदर सब हँसते रहे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू को बहुत अच्छा लगा। उसने सीखा, छत बाँटने से दिल बड़ा होता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू सोचता है",
+    "pages": [
+     {
+      "text": "गज्जू ने सूँड से एक पत्ता उठाया। उसने पत्ते को धीरे-धीरे सहलाया। उसके मन में एक छोटा सा विचार आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "क्या मुझे दोस्तों को बुलाना चाहिए? उसने सोचा। अगर मैं सबको बुलाऊँ, तो सब खुश होंगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पर फिर उसने सोचा, अगर मैं अकेला रहूँ तो क्या होगा? क्या मैं अकेला खेल पाऊँगा? शायद नहीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने अपनी सूँड ऊपर उठाई। उसने आसमान में बादलों को देखा। बादल भी तो साथ-साथ चलते हैं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने फिर सोचा, बाँटने में जो खुशी है, वह अकेले में नहीं है। दोस्तों के साथ हँसना अच्छा लगता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी गज्जू ने अपनी सूँड से ज़ोर से आवाज़ लगाई। बहुत जल्दी मेरे पास आओ, दोस्तों! सबको बुलाना ही ठीक है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "पहला कदम",
+    "pages": [
+     {
+      "text": "गज्जू ने सुबह जल्दी आँखें खोलीं। आज उसने एक अच्छा फैसला लिया था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "वह अपने छोटे दोस्तों के पास गया। उसने धीरे से कहा, आओ, आज मेरी छत पर चलो।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तोता, गिलहरी और चूहा सब खुश हो गए। सबने कहा, हाँ, हाँ, ज़रूर चलेंगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छत पर हरी घास और छोटे फूल थे। गज्जू ने सबको अपनी जगह दिखाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने अपना झूला भी दोस्तों के साथ बाँटा। सब बारी-बारी झूला झूले।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने देखा कि बाँटने से सब खुश हुए। उसका दिल भी खुशी से भर गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "सब आते हैं",
+    "pages": [
+     {
+      "text": "बारिश की बौछार तेज़ हो गई। छोटा हाथी छत के नीचे खड़ा था। उसने देखा, दूर से कोई भीगता आ रहा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पहले गिलहरी आई, पूँछ भीगी हुई। फिर तोता आया, पंख गीले। दोनों हाँफते हुए छत पर बैठ गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "थोड़ी देर में बंदर भी आया, सिर पर पत्ता रखे। चूहा भी छतरी नहीं लाया, वह सिर्फ दौड़कर आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने कहा, आओ, यहाँ सूखी जगह है। सबने मिलकर छत पर गोल घेरा बनाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बारिश छत पर टपटप बज रही थी। फिर भी सब हँस रहे थे। गीले दोस्तों की आवाज़ें मिलकर एक गाना बन गईं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने देखा, सब साथ हैं तो बारिश भी अच्छी लगती है। बाँटने से छत छोटी नहीं हुई, दिल बड़ा हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू आम बाँटता है",
+    "pages": [
+     {
+      "text": "गज्जू के हाथ में एक बड़ा पीला आम था। उसकी खुशबू बहुत अच्छी थी। गज्जू को वह सबसे प्यारा आम लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी चिड़िया आई। उसने कहा, मुझे भूख लगी है। गज्जू ने आम का एक टुकड़ा उसे दे दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "फिर बंदर आया। वह भी आम देखकर मुस्कुराया। गज्जू ने उसे भी आम दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "खरगोश और गिलहरी भी आए। गज्जू ने सबको बराबर आम बाँटा। अब आम छोटा रह गया था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने अपना टुकड़ा खाया। सब दोस्त मिलकर खुशी से खाने लगे। सबके चेहरे पर मुस्कान थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू बोला, बाँटने से आम मीठा लगता है। सब हँसे और बोले, गज्जू की जय!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "आम का स्वाद",
+    "pages": [
+     {
+      "text": "सब बच्चे पेड़ के नीचे बैठ गए। बड़ा आम सबके सामने रखा था। छोटा हाथी ने देखा, आम बहुत बड़ा है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चींटी ने कहा, मैं इतना बड़ा आम नहीं खा सकती। छोटे हाथी ने कहा, चिंता मत करो, हम सब मिलकर खाएँगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "हाथी ने आम को छोटे टुकड़ों में काटा। गिलहरी को एक टुकड़ा मिला, चूहे को एक टुकड़ा मिला। सबने खाया और मुस्कुराए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "आम मीठा था, रसीला था। हर बच्चे के हाथ में एक टुकड़ा था। कोई खाली हाथ नहीं बैठा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने भी अपना टुकड़ा खाया। उसे लगा, बाँटकर खाया आम सबसे ज़्यादा मीठा लगता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब हँसने लगे। छोटा हाथी बोला, कल फिर साथ में आम खाएँगे। बाँटने की खुशी सबके मन में थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गुब्बारा बाँटता है",
+    "pages": [
+     {
+      "text": "गज्जू के पास एक लाल गुब्बारा था। वह बहुत सुंदर था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चिड़िया ने कहा, मुझे भी खेलना है। गज्जू ने गुब्बारा उसे दे दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने कहा, मैं भी! गज्जू ने मुस्कुराकर गुब्बारा उसे दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब बारी-बारी गुब्बारा खेलने लगे। सब हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने देखा, बाँटने से खुशी बढ़ती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने कहा, चलो सब मिलकर खेलें। सबने गुब्बारा पकड़ा और नाचे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गुब्बारे का खेल",
+    "pages": [
+     {
+      "text": "सुबह तालाब के पास बड़ा मेला लगा। एक बूढ़े दादा जी ने सब बच्चों को रंग-बिरंगे गुब्बारे दिए। छोटे हाथी का गुब्बारा पीला था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "हाथी ने गुब्बारे को हवा में उछाला। तितली ने पकड़ा और भालू को दिया। भालू ने खरगोश को दिया। सब हँसने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गुब्बारा कभी ऊपर, कभी नीचे। किसी ने उसे नहीं छीना। सबने बारी-बारी से खेला। यही तो बाँटने का खेल है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने कहा, मैं अपना पीला गुब्बारा तुम्हें दूँगा। तुम अपना लाल मुझे दो। सबने ऐसा ही किया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "अब सबके हाथों में नए रंग के गुब्बारे थे। किसी को भी अकेले खेलने का मन नहीं था। साथ खेलने में ज़्यादा मज़ा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "शाम को मेला खत्म हुआ। छोटे हाथी ने सीखा कि बाँटने से खुशी दुगनी होती है। वह घर जाते हुए मुस्कुरा रहा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी और बाँटने की खुशी — भाग 32: पतंग निकालते हैं",
+    "pages": [
+     {
+      "text": "पेड़ की डाली पर एक लाल पतंग फँसी थी। छोटा हाथी ने ऊपर देखा। उसकी सूँड़ छोटी थी, पतंग बहुत ऊँची थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गिलहरी बोली, “मैं चढ़ सकती हूँ!” वह फुर्र से पेड़ पर चढ़ गई। पर पतंग की डोरी मोटी थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तब भालू आया। उसने अपनी लंबी बाँहें ऊपर कीं। उसने पतंग को छुआ, पर पकड़ न पाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने कहा, “सब मिलकर कोशिश करें!” गिलहरी ने डोरी खींची, भालू ने डाली झुकाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी ने अपनी सूँड़ से हल्का-सा धक्का दिया। पतंग फिसलकर नीचे गिर पड़ी! सब खुशी से उछल पड़े।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने कहा, “पतंग सबकी है!” सब मिलकर पतंग उड़ाने लगे। साथ मिलकर हर काम आसान होता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "पतंग उड़ती है",
+    "pages": [
+     {
+      "text": "हरी घास के मैदान में बच्चे खेल रहे थे। छोटा हाथी भी वहाँ आया। उसने देखा, आसमान में एक पतंग उड़ रही है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "पतंग लाल और पीली थी। उसकी लंबी पूँछ हवा में लहराती थी। छोटा हाथी ने ताली बजाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी पतंग की डोरी टूट गई। पतंग हवा में भटकने लगी। बच्चे उदास हो गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी जल्दी से भागा। उसने अपनी लंबी सूँड़ ऊपर उठाई। सूँड़ ने पतंग को पकड़ लिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने पतंग बच्चों को दी। बच्चे खुश हो गए। उन्होंने कहा, तुम बहुत अच्छे हो!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "फिर सबने मिलकर पतंग उड़ाई। छोटे हाथी को बाँटने की खुशी मिली। पतंग आसमान में ऊँची उड़ने लगी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "सबकी खुशी",
+    "pages": [
+     {
+      "text": "शाम को सारे दोस्त जंगल के मैदान में इकट्ठे हुए। छोटा हाथी आज बहुत खुश था। उसने सबको देखकर बड़ी मुस्कान दी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने ढोल बजाया और तोता गाना गाने लगा। हिरण ने चारों ओर नाच शुरू कर दी। सब मिलकर खुशी मनाने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने रसदार आम बाँटे। हर दोस्त ने मिलकर आम खाया। मीठा आम सबको बहुत अच्छा लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी बिल्ली बोली, ऐसे खुशी मनानी चाहिए। दूसरों को खुश करने से अपना मन भी खुश होता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब दोस्त हँसने लगे और तालियाँ बजाने लगे। छोटा हाथी ने धीरे से कहा, सबकी खुशी में ही मेरी खुशी है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उस दिन सबने मिलकर खूब नाचा और गाया। जंगल में सबकी खुशी की गूँज सुनाई दी। छोटा हाथी बहुत खुश और संतुष्ट था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "बारिश रुकती है",
+    "pages": [
+     {
+      "text": "छोटा हाथी ने आसमान की तरफ देखा। बादल धीरे-धीरे हल्के हो गए। बारिश की बूंदें छोटी और कम होने लगीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "फिर बारिश रुक गई। आस-पास की हवा ठंडी और ताज़ी लगी। हर पत्ते पर पानी की छोटी-छोटी बूंदें चमक रही थीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी बादलों के बीच से धूप निकली। सुनहरी रोशनी जंगल पर फैल गई। छोटे हाथी ने खुशी से अपनी सूंड ऊपर उठाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "धूप में पानी की बूंदें मोती जैसी चमकने लगीं। छोटा हाथी मुस्कुराया। उसने सोचा, बारिश के बाद धूप कितनी प्यारी लगती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "दोस्त भी बाहर आ गए। सबने मिलकर पानी की छोटी-छोटी पोखरियों में कूदकर खेला। छप-छप की आवाज़ सबको अच्छी लगी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने कहा, आओ, सब मिलकर धूप का आनंद लें। सबने हाथ मिलाए और हँसते रहे। बारिश रुकी, धूप निकली, और खुशी सबमें बँट गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "इंद्रधनुष",
+    "pages": [
+     {
+      "text": "बारिश रुक गई। आसमान साफ हो गया। छोटा हाथी ने ऊपर देखा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "आसमान में एक सुंदर इंद्रधनुष दिखा। उसमें सात रंग थे। छोटे हाथी की आँखें खुल गईं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "लाल, नारंगी, पीला, हरा, नीला, जामुनी और बैंगनी। सब मिलकर एक पुल जैसा लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने कहा, देखो, रंग बाँट रहे हैं। कोई रंग झगड़ा नहीं कर रहा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "माँ ने कहा, हाँ, जब सब मिलकर रहते हैं, तो मिलकर सुंदरता बनती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने सीखा, बाँटने से दुनिया रंगीन होती है। वह मुस्कराया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू की मुस्कान",
+    "pages": [
+     {
+      "text": "उस दिन गज्जू ने अपने केले सबसे छोटे हाथी को दिए। सब मिलकर खुश हो गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चिड़िया ने ऊँची उड़ान भरते हुए कहा, गज्जू तुम बहुत अच्छे हो। गज्जू की आँखें चमक उठीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी गज्जू की मुस्कान बहुत बड़ी हो गई। इतनी बड़ी कि दूर से भी दिखने लगी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "दादी ने कहा, बेटा, बाँटने से खुशी दुगनी हो जाती है। गज्जू ने सिर हिलाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "शाम को सब जानवर गज्जू की मुस्कान देखने आए। सब हँसने लगे और नाचने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने सोचा, बाँटने की खुशी सबसे प्यारी है। उसकी मुस्कान और बड़ी हो गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "मुन्ना का धन्यवाद",
+    "pages": [
+     {
+      "text": "हाथी के बच्चे मुन्ना ने गज्जू को देखा। गज्जू ने उसकी मदद की थी। मुन्ना का दिल भर आया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मुन्ना ने कहा, गज्जू भाई, धन्यवाद। तुमने मेरी बहुत मदद की। गज्जू मुस्कुराया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने कहा, कोई बात नहीं मुन्ना। दोस्त ही तो हैं हम। दोस्त एक-दूसरे की मदद करते हैं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मुन्ना ने गज्जू को फूल भेंट किए। गज्जू ने फूल सूँघे। दोनों खुश हो गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी बाकी दोस्त भी आ गए। सबने मुन्ना को गले लगाया। मुन्ना ने सबको धन्यवाद कहा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मुन्ना ने सीखा, धन्यवाद कहने से दिल खुश होता है। मदद करने से भी खुशी मिलती है। सब मिलकर खेले।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "टीना का धन्यवाद",
+    "pages": [
+     {
+      "text": "उस शाम टीना ने गज्जू को ढूँढा। वह गज्जू के पास जाकर खड़ी हो गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "टीना ने कहा, गज्जू, तुमने मुझे अपनी गेंद दी। इसलिए आज मैं खूब खेला।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू मुस्कुराया। उसने कहा, इसमें कोई बड़ी बात नहीं है। दोस्तों को बाँटना ही चाहिए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "टीना ने अपनी जेब से एक छोटा पत्ता निकाला। उस पर एक फूल बना था। यह मेरी तरफ से तुम्हारे लिए है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने पत्ता लिया और उसे अपने कान के पास रख लिया। उसका दिल खुशी से भर गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तभी सब दोस्त वहाँ आ गए। सबने मिलकर कहा, गज्जू और टीना, तुम दोनों सच्चे दोस्त हो।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "रानू का धन्यवाद",
+    "pages": [
+     {
+      "text": "शाम ढलने लगी। सब दोस्त खेलकर थक गए थे। रानू का छोटा-सा मन खुशी से भरा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "रानू ने गज्जू की ओर देखा। उसने धीरे से कहा, गज्जू, तुमने आज मुझे बाँटना सिखाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने मुस्कराकर कहा, मैंने नहीं रानू, तुमने खुद सीखा। बाँटने से दिल बड़ा होता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "रानू ने अपनी छोटी सूँड़ से गज्जू का हाथ छुआ। धन्यवाद, गज्जू! तुम्हारी बदौलत आज सबसे अच्छा दिन था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने कहा, अब तुम भी किसी को बाँटना सिखाओ। खुशी ऐसे ही बढ़ती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "रानू ने सिर हिलाया। उसने मन में सोचा, कल से मैं भी सबके साथ बाँटूँगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "बाँटने का मतलब",
+    "pages": [
+     {
+      "text": "बारिश के बाद गज्जू ने अपनी छोटी सी आँखें खोलीं। उसे अब समझ आ गया था कि बाँटने का मतलब क्या है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बाँटने का मतलब यह नहीं कि चीज़ें कम हो जाती हैं। बाँटने से दिल बड़ा होता है और खुशी बढ़ जाती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "जब गज्जू ने चीज़ें बाँटीं, तो उसके सारे दोस्त हँसे। उनकी हँसी देखकर गज्जू का भी मन खुश हो गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "अब गज्जू को लगता है कि उसके पास पहले से ज़्यादा है। क्योंकि खुशी बाँटने पर दोगुनी हो जाती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने अपने दोस्तों से कहा, आओ, सब मिलकर खुशी बाँटें। हर कोई हँसने लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उस दिन गज्जू ने सीखा कि सच्ची खुशी बाँटने में ही है। और यह सीख उसने हमेशा याद रखी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "नया खेल",
+    "pages": [
+     {
+      "text": "छोटा हाथी ने कहा, चलो एक नया खेल बनाते हैं। सब बच्चे खुश हो गए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सबने मिलकर पत्थरों का एक बड़ा घेरा बनाया। हाथी ने उसे अपनी सूँड़ से सजाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने पत्ते लाए और तितली ने फूल। हिरण ने अपनी छोटी सींगों से घेरे को सजाया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "इस खेल में सबको एक-एक बार घेरे के अंदर जाना था। सबने बारी-बारी से खेला और हँसे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उस दिन छोटे हाथी ने सीखा कि मिलकर खेलना सबसे अच्छा होता है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ],
+    "words": 113
+   },
+   {
+    "title": "गज्जू की बात",
+    "pages": [
+     {
+      "text": "गाँव के बीच में सब जानवर इकट्ठे हुए। छोटा हाथी गज्जू बीच में खड़ा था। उसकी आँखों में चमक थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने कहा, मैंने आज एक बात सीखी। जो चीज़ हम बाँटते हैं, वह और बड़ी हो जाती है। यह बात सच है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसने अपनी मूँगफली सबको दी। बंदर को भी। गिलहरी को भी। सबने मिलकर खाई। सब हँसे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू बोला, बाँटने से दिल छोटा नहीं होता। दिल बड़ा होता है। और खुशी दुगुनी हो जाती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब जानवरों ने ताली बजाई। गज्जू की बात सबको अच्छी लगी। उस दिन से सब बाँटने लगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "दोस्तों की सलाह",
+    "pages": [
+     {
+      "text": "गज्जू के दोस्त उसके पास आए। उन्होंने देखा, गज्जू के पास अब भी बहुत सारे खिलौने हैं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "चिड़िया ने कहा, \"गज्जू, बाँटने से दिल बड़ा होता है।\" बंदर ने कहा, \"और दोस्त भी बढ़ते हैं।\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "खरगोश बोला, \"जो तुम बाँटते हो, वह कभी कम नहीं होता। खुशी दोगुनी हो जाती है।\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने सोचा, \"सच में, कल जब मैंने गेंद बाँटी, तो सबके चेहरे खिल गए।\"",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "दोस्तों की सलाह ने गज्जू का मन बदल दिया। अब वह और बाँटने के लिए तैयार था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "भाग 45: शाम का समय",
+    "pages": [
+     {
+      "text": "धीरे-धीरे आसमान नारंगी हो गया। सूरज पहाड़ के पीछे छिपने लगा। छोटा हाथी ने कहा, शाम हो गई है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब दोस्त एक जगह इकट्ठे हुए। सब अपने-अपने घर जाने की तैयारी करने लगे। मैना ने पंख फैलाए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटे हाथी ने थैला उठाया। उसने सबको धन्यवाद दिया। आज उसने बहुत कुछ सीखा था।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने कहा, कल फिर मिलेंगे। सबने हँसते हुए हाथ हिलाया। रास्ता मीठी बातों से भर गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "छोटा हाथी घर की ओर चला। उसका दिल खुशी से भरा था। शाम की हवा ठंडी और प्यारी थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "अगले दिन की योजना",
+    "pages": [
+     {
+      "text": "सूरज ढलने लगा। सब दोस्त थक गए थे, पर खुश भी थे। छोटा हाथी ने कहा, कल हम फिर मिलेंगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने कहा, मैं कल लाल आम लाऊँगा। सब मिलकर खाएँगे। यह सुनकर सब हँसे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "तोता बोला, मैं कल नई कहानी सुनाऊँगा। कहानी में एक उदार हाथी होगा। छोटे हाथी की आँखें चमक उठीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "खरगोश ने कहा, मैं सबके लिए गाजर लाऊँगा। मगर अब हाथी कह रहा था, हम सब बाँटकर खाएँगे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सबने हाथ ऊपर उठाए और वादा किया, कल फिर मिलेंगे और खुशी बाँटेंगे। छोटा हाथी मुस्कुराते हुए घर गया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "गज्जू सोता है",
+    "pages": [
+     {
+      "text": "रात हो गई। आसमान में तारे चमकने लगे। गज्जू ने एक लंबी जम्हाई ली।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "आज गज्जू ने बहुत कुछ बाँटा। केला बाँटा, गुब्बारा बाँटा, और प्यार भी बाँटा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "उसका दिल खुशी से भरा था। जब हम बाँटते हैं, तो खुशी दुगनी हो जाती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "मम्मी ने उसे मीठी लोरी सुनाई। गज्जू ने आँखें बंद कर लीं। उसके सपनों में दोस्त हँस रहे थे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू मुस्कुराते हुए सो गया। उसकी नींद में बाँटने की मीठी खुशी थी। कल फिर खेलने का दिन होगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी और बाँटने की खुशी — भाग 48: सपना",
+    "pages": [
+     {
+      "text": "रात को गज्जू सो गया। नींद में उसने एक प्यारा सपना देखा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सपने में सब जानवर एक साथ बैठे थे। सब कुछ बाँट रहे थे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने केला बाँटा। गिलहरी ने मेवे बाँटे। हाथी ने फल बाँटे।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सब हँस रहे थे। गज्जू को भी बहुत अच्छा लगा। उसने भी अपना आम बाँटा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सुबह गज्जू की आँख खुली। वह मुस्कराया। उसने सोचा, बाँटना कितना अच्छा है!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "नई सुबह",
+    "pages": [
+     {
+      "text": "अगली सुबह गज्जू जल्दी उठ गया। सूरज अभी आधा ही निकला था। उसने खुशी से अपनी सूँड़ ऊपर उठाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने सपना देखा था। सपने में सारे दोस्त साथ खेल रहे थे। हर किसी के हाथ में एक छोटी मिठाई थी।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "वह जल्दी से नदी किनारे पहुँचा। वहाँ चिड़िया, गिलहरी और बंदर पहले से थे। गज्जू ने सबको नमस्ते कहा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने अपनी झोली खोली। उसमें चार मीठे आम थे। उसने एक-एक आम दोस्तों में बाँट दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सबने मिलकर आम खाया और हँसे। गज्जू को बहुत अच्छा लगा। बाँटने की खुशी उसके दिल में ठहर गई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "छोटा हाथी और बाँटने की खुशी",
+    "pages": [
+     {
+      "text": "गज्जू ने सबसे पहले चिड़िया को बुलाया। चिड़िया ने चोंच में एक फूल लाया। गज्जू ने कहा, तुम्हारा स्वागत है!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "फिर गज्जू ने बंदर को बुलाया। बंदर एक केला लेकर आया। गज्जू ने मुस्कुराते हुए कहा, आओ, सब साथ बैठें!",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गिलहरी भी आई, और मोर भी आया। सबने मिलकर गज्जू की मदद की। गज्जू ने सबको धन्यवाद दिया।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "अब सब मिलकर खाना खाएँगे। गज्जू ने कहा, जो भी लाओ, सब मिलकर बाँटेंगे। सबने हाँ कहा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "गज्जू ने देखा, सब दोस्त पास हैं। उसका दिल खुशी से भर गया। सबको बुलाना ही सबसे अच्छा लगा।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   },
+   {
+    "title": "बाँटने की खुशी",
+    "pages": [
+     {
+      "text": "छोटा हाथी ने सबको बाँटना सीख लिया। अब उसके पास हर चीज़ दोस्तों के साथ ज़्यादा मज़ेदार लगती है।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "सारे जानवर बाग में इकट्ठे हुए। उन्होंने मिलकर एक बड़ा पिकनिक लगाया। फल, केक और मिठाइयाँ सबने बराबर बाँटीं।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "बंदर ने केला बाँटा, तोता ने आम, और हाथी ने अपनी पसंदीदा मिठाई। सब हँसे और खुश हुए।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "हाथी ने कहा, बाँटने से चीज़ें कम नहीं होतीं। खुशी दुगनी हो जाती है। सबने ताली बजाई।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     },
+     {
+      "text": "और इस तरह छोटे हाथी ने सीखा कि बाँटने की खुशी सबसे बड़ी खुशी है। कहानी खत्म।",
+      "picture": {
+       "asset": "placeholder",
+       "source": "generated"
+      }
+     }
+    ]
+   }
+  ],
+  "letsTalkAndPlay": {
+   "tips": [
+    {
+     "heading": "कहानी फिर से पढ़ें",
+     "text": "बच्चे के साथ किताब फिर से पढ़ें और रुक-रुककर पूछें कि छोटा हाथी ने क्या किया। इससे बच्चा अपनी भाषा में सोचना सीखता है।"
+    },
+    {
+     "heading": "बाँटने का खेल",
+     "text": "घर पर खिलौने या फल बाँटने का खेल खेलें और बच्चे को बारी-बारी देने दें। हर बार पूछें कि बाँटने पर कैसा लगा।"
+    },
+    {
+     "heading": "तारीफ करें",
+     "text": "जब बच्चा कुछ बाँटे, तो उसकी तारीफ करें और बताएं कि दूसरे को कितनी खुशी हुई। इससे बाँटने की आदत बनती है।"
+    }
+   ],
+   "mcqs": [
+    {
+     "question": "छोटा हाथी ने अपनी मिठाई किसे दी?",
+     "options": [
+      "अकेले खा ली",
+      "अपने दोस्तों को बाँट दी",
+      "जमीन पर फेंक दी",
+      "छिपा कर रख ली"
+     ],
+     "answer": 1,
+     "explanation": "छोटा हाथी ने मिठाई अपने दोस्तों के साथ बाँटी, इससे सब खुश हुए।"
+    },
+    {
+     "question": "बाँटने से क्या होता है?",
+     "options": [
+      "दोस्त नाराज होते हैं",
+      "सब दुखी होते हैं",
+      "सबको खुशी मिलती है",
+      "कुछ नहीं होता"
+     ],
+     "answer": 2,
+     "explanation": "बाँटने से दोनों को खुशी मिलती है और दोस्ती बढ़ती है।"
+    },
+    {
+     "question": "छोटे हाथी का दोस्त कौन था?",
+     "options": [
+      "बंदर",
+      "कछुआ",
+      "चूहा",
+      "मछली"
+     ],
+     "answer": 0,
+     "explanation": "कहानी में बंदर छोटे हाथी का दोस्त था।"
+    },
+    {
+     "question": "जब दोस्तों ने मिठाई ली तो वे कैसे दिखे?",
+     "options": [
+      "रोते हुए",
+      "हँसते हुए",
+      "सोते हुए",
+      "डरते हुए"
+     ],
+     "answer": 1,
+     "explanation": "मिठाई पाकर दोस्त खुशी से हँसने लगे।"
+    },
+    {
+     "question": "हमें बाँटने की आदत क्यों सीखनी चाहिए?",
+     "options": [
+      "इससे हमें कुछ नहीं मिलता",
+      "इससे दोस्त बनते हैं और खुशी मिलती है",
+      "इससे हम अकेले रहते हैं",
+      "इससे खेल खत्म हो जाता है"
+     ],
+     "answer": 1,
+     "explanation": "बाँटने से दोस्त बनते हैं और सबको खुशी मिलती है।"
+    }
+   ],
+   "qna": [
+    {
+     "question": "छोटे हाथी ने शुरू में मिठाई क्यों नहीं बाँटी थी?",
+     "modelAnswer": "शुरू में छोटे हाथी को लगा कि मिठाई सिर्फ उसकी है। वह चाहता था कि सारी मिठाई वह अकेला खाए। इसलिए उसने किसी को नहीं दिया।"
+    },
+    {
+     "question": "दोस्तों को मिठाई देने पर छोटे हाथी को कैसा लगा?",
+     "modelAnswer": "दोस्तों के चेहरे पर हँसी देखकर छोटे हाथी को बहुत अच्छा लगा। उसे समझ आया कि बाँटने से खुशी दुगनी हो जाती है। वह खुद भी खुश हो गया।"
+    },
+    {
+     "question": "तुम अपनी चीज़ें कैसे बाँट सकते हो?",
+     "modelAnswer": "मैं अपने खिलौने, किताबें और खाना दोस्तों के साथ बाँट सकता हूँ। बारी-बारी से खेलने से सबको मज़ा आता है। जब मैं बाँटता हूँ, तो मुझे भी खुशी मिलती है।"
+    }
+   ]
+  }
+ },
+ "_prototype_note": "p4-08: AI-written parts only; image places hold placeholder ids"
+}

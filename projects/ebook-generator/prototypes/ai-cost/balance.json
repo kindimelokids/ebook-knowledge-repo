@@ -1,0 +1,142 @@
+[
+ {
+  "when": "before compare",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "1.76",
+     "granted_balance": "0.00",
+     "topped_up_balance": "1.76"
+    }
+   ]
+  },
+  "ledger_billed": 0
+ },
+ {
+  "when": "after compare",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "1.76",
+     "granted_balance": "0.00",
+     "topped_up_balance": "1.76"
+    }
+   ]
+  },
+  "ledger_billed": 0.1050142,
+  "ledger_peak": 0.21002840000000003
+ },
+ {
+  "when": "before basic",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "1.76",
+     "granted_balance": "0.00",
+     "topped_up_balance": "1.76"
+    }
+   ]
+  },
+  "ledger_billed": 0.1050142
+ },
+ {
+  "when": "after basic",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "1.65",
+     "granted_balance": "0.00",
+     "topped_up_balance": "1.65"
+    }
+   ]
+  },
+  "ledger_billed": 0.35270149999999995,
+  "ledger_peak": 0.7054042000000006
+ },
+ {
+  "when": "before premium-en",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "1.45",
+     "granted_balance": "0.00",
+     "topped_up_balance": "1.45"
+    }
+   ]
+  },
+  "ledger_billed": 0.35559609999999997
+ },
+ {
+  "when": "after premium-en",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "0.99",
+     "granted_balance": "0.00",
+     "topped_up_balance": "0.99"
+    }
+   ]
+  },
+  "ledger_billed": 0.971008700000001,
+  "ledger_peak": 1.9420288000000003
+ },
+ {
+  "when": "before premium-hi",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "0.99",
+     "granted_balance": "0.00",
+     "topped_up_balance": "0.99"
+    }
+   ]
+  },
+  "ledger_billed": 0.971008700000001
+ },
+ {
+  "when": "after premium-hi",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "0.68",
+     "granted_balance": "0.00",
+     "topped_up_balance": "0.68"
+    }
+   ]
+  },
+  "ledger_billed": 1.3346955000000005,
+  "ledger_peak": 2.6694059000000023
+ },
+ {
+  "when": "final check 2026-12-28T18:36:03+00:00",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "0.54",
+     "granted_balance": "0.00",
+     "topped_up_balance": "0.54"
+    }
+   ]
+  },
+  "ledger_billed": 1.3346955000000005,
+  "ledger_peak": 2.6694059000000023
+ }
+]
