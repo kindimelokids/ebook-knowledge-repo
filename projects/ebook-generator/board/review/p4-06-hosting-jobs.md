@@ -111,7 +111,21 @@ Notes: AC1-AC9 and the ADR checklist checked. One decision; alternatives A1-A9 e
 
 Numbers re-run for this round: Q7 and Q8 in one run (run 3); ADR 258 lines, README 138, known-issues-adr 51, all three updated in their INDEX rows; 1,000 × 540 s = 540,000 s = 6.25 days; 5,000 × 540 s = 2,700,000 s = 31.25 days.
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (reviewer-architecture, fresh, high, 2026-12-29)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | adr/0002-hosting-and-jobs.md:66, :78-79, :98 (also :91-92, :207, :212) | Round-1 High 2 is only partly fixed. The fix says "Every entry ends through one path: its last step, then deletion" and "pg-boss deletes nothing on its own". Both are false. pg-boss's retention sweep deletes any job in `created` or `retry` state once `keep_until` passes (12.43.0 `dist/plans.js:4392-4396`, `deletion()`: `state < 'active' AND keep_until < now()`). Fetch does not check `keep_until`, and this path writes no dead-letter copy. I confirmed that with a probe in a scratch copy: a queue with retention 3 s and `deadLetter` `jobs.giveup` had its job deleted by the sweep, and 0 copies appeared. The ADR's guard is "retention above the time between two tries", which holds only while a worker drains the queue. The fix also gave `generation.attempts` a retention of 1 day (round 1 set none, so pg-boss's 14 days applied) and weakened the round-1 rule ("above its whole retry span"). `messaging.signin` (2 h) and `messaging.send` (4 days) are also short. | Example 1: the Mac is closed over a weekend (the ADR's own case, ":207 jobs wait, and resume when it wakes"). A third book's `generation.attempts` entry is queued behind the 2 running ones, or is in `retry`. On wake, the worker's supervise pass runs the retention sweep, and it races the fetch. The entry is deleted with no `giveUp`, so `generation` never records the attempt failed and never publishes `JobEnded`. The paid order stays accepted forever: no book, no refund, no owner alert (N4). Example 2 (no race): the worker crashes (known issue 5: nothing restarts it) while the web's pg-boss instance keeps supervising (pg-boss default `supervise: true`; the ADR does not turn it off). That instance's monitor fails the active attempt into `retry`. One day later its sweep deletes the attempt with no last step. After 2 h it deletes `messaging.signin` entries, leaving their `messaging_queued` rows. After 4 days it deletes `messaging.send` entries, and no `Dropped(key)` is ever published. |
+| 2 | Low | adr/0002-hosting-and-jobs.md:85-87 | "The earlier, shorter backoff steps only add to this" has the sign wrong. The first four retry delays are 60-120, 120-240, 240-480 and 480-540 s (`failJobsBody` backoff in `plans.js`, then capped by `LEAST(retry_delay_max, …)`). So 1,000 retries take at least 538,740 s = 6.24 days, not ≥ 6.25, and 5,000 take at least 31.24 days. | A reader relying on "≥ 6.25 days" is off by about 0.01 day. Nothing depends on it: the 3-day and 14-day marks are enforced by the handlers, with a wide margin. |
+
+Round-1 fixes: High 1 (retry limits): fixed — every queue the map names has a limit, delay, cap, retention and expiry at ADR:89-99; the adapter refuses a queue without a limit (:81-82); limits leave consumers' end points to the handlers (ADR 0008's 3 days, AC7's 14 days, AC6's ≤ 542 s, AC9's 20 tries with the sweep). High 2 (expiry and heartbeat paths): fixed for those two paths — failJobsByTimeout and failJobsByHeartbeat go through failJobsBody, whose dlq_jobs copies every terminally failed job; dead-letter policy stays `standard`. Finding 1 is the path still open.
+
+Notes: Scope: commit 6299a63, README §Q7-Q8, run3-q7-q8.json, known-issues-adr.md, both INDEX rows (ADR 258 lines). Q7-Q8 git order holds (cba0abe, 6fb6316, 13b459d). Re-ran q7.mjs (supervise 10): Q8 all as set, default limit 2; Q7 1 copy, 1 last step, 0 rows left on each path, kill to last step 22.0 s (committed 22.6 s). Finding 1 verified by code and probe; the web process supervising is pg-boss's default, not stated in the ADR. Findings 3-9 not re-raised; finding 1 makes known issues 3 and 5 worse. Probe: scratchpad/jr.X2dh/job-runner/retention-probe.mjs.
+````
+
 
 ## Handoff log
 
