@@ -6,7 +6,7 @@ agent: architect
 reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/adr/0003-render-engine.md]
-depends_on: [p4-03-page-fit, p4-04-renderer-bench, p4-07-vercel-pdf, p4-10-print-files]
+depends_on: [p4-03-page-fit, p4-04-renderer-bench, p4-10-print-files]
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -67,3 +67,4 @@ The module map's `render` port has no deciding card. The benchmark, page-fit, Ve
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.

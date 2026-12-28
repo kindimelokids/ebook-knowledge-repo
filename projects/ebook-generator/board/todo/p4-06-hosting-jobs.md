@@ -6,7 +6,7 @@ agent: architect
 reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md]
-depends_on: [p4-07-vercel-pdf]
+depends_on: []
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -73,3 +73,4 @@ R1 and R2. A book takes minutes to write and render; serverless functions have t
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Decide the local setup now (job runner and rendering on this Mac); hosting is recorded as deferred, to be decided when `p4-07` runs.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.

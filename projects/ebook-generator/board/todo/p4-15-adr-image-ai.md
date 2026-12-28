@@ -6,7 +6,7 @@ agent: architect
 reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/adr/0005-image-ai.md]
-depends_on: [p4-09-image-consistency]
+depends_on: []
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -68,3 +68,4 @@ The module map's `images` port has no deciding card. `p4-09` measures consistenc
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Decide placeholder pictures for local use behind the `images` port; the provider choice waits for `p4-09`.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.
