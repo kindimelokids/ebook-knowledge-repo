@@ -4,7 +4,7 @@ title: "Renderer bench: Typst cost floor, heading and Devanagari font gaps, READ
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: done
 modules: [projects/ebook-generator/prototypes/renderer-bench]
 depends_on: []
 repo: knowledge-repo
@@ -61,6 +61,11 @@ before the renderer ADR quotes the bench's cost or fidelity, or near the Phase 4
 - Reviewer agent: `reviewer-architecture` (scoped follow-up review)
 - Round 1: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md.
+
 ## Handoff log
 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: filed from `p4-04-renderer-bench` round 1 (PASS) findings.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/ as folded into projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md. folded into known-issues-renderer-bench.md (owner D9, Phase 4 gate 2026-12-29)
