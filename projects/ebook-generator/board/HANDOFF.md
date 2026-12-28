@@ -38,7 +38,22 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-**2026-12-29 (s-Prashants-MacBook-Pro-fe54cef2): Phase 4 gate passed; next is Phase 5 planning. No Phase 5 card exists yet; a fresh coordinator seeds them.**
+**2026-12-29 (s-Prashants-MacBook-Pro-fe54cef2): Phase 5 planning cards seeded, in `todo/`; next: claim `p5-01-plan-f02-order`** (agent `planner`, Opus 5.5 `high`; reviewer `reviewer-plan`, Opus 5.5 `high`). One card per feature of the core-first slice, each with its feature file, SPEC sections, `module-map.md`, its ADRs, today's 18 known-issues lists with what step 3 loads (the planner re-runs the rule) and the gate's spec amendments as criteria:
+
+| Card | depends_on | Why | Gate amendment carried |
+|---|---|---|---|
+| `p5-01-plan-f02-order` | — | owner of the core flow; may reorder the rest (records why) | — |
+| `p5-02-plan-f03-generation` | p5-01 | `orders` owns F3's deadlines and refunds; a paid order starts generation | — |
+| `p5-03-plan-f04-validator` | p5-02 | validator runs inside generation's attempts (regenerations, disclaimer) | — |
+| `p5-04-plan-f05-book-types` | p5-02 | generation calls `render`; one plan cuts the `render` cards | G8 (feature-05) |
+| `p5-05-plan-f09-payments` (per book) | p5-01, p5-02 | f02's pay step and f03's refunds call `billing` | G6 |
+| `p5-06-plan-f08-library` (screen PDF) | p5-04 | the PDF it downloads is f05's `render`/`layout`; same G8 words | G12 (AC24, AC28), G8 (AC18) |
+| `p5-07-plan-f01-accounts` (email link, Google) | p5-01, p5-02 | f02/f03 may cut `accounts`, `messaging` cards | G9-G11 (deletion wording) |
+| `p5-08-plan-f12-languages` (English, Hindi) | p5-03, p5-04, p5-07 | adds to validator, layout and accounts cards | — |
+
+Record gaps seeded too: `p0f-59-p4-06-ac-record`, `p0f-60-p4-15-ac-record` (janitor, Sonnet `low`; reviewer-spec, Sonnet `low`).
+
+*Seeding brief, kept for reference:*
 - **One planning card per feature file** (`factory/skills/plan-feature/SKILL.md`: one feature = one planning session; agent `planner`, reviewer `reviewer-plan`). Plan the **core-first slice** only (owner 2026-12-23: order, pay, download the PDF, in English and Hindi; module list in `architecture/module-map.md` §Core-first slice), on this Mac with local stand-ins (owner 2026-12-28).
 - **Seed first: `feature-02-order`** (owner of the core flow: form, topic check, quote, pay, deadlines, refund; `orders`). Then, one session each, its core parts in dependency order: `feature-03-generation`, `feature-04-validator`, `feature-05-book-types`, `feature-09-payments` (per-book payment only), `feature-08-library` (screen-PDF download), `feature-01-accounts` (email link and Google), `feature-12-languages` (English and Hindi). The planner of f02 may reorder if a dependency demands it; record why.
 - **Each planning card's `Files to load`** lists its feature file, `specs/SPEC.md` sections it needs, `architecture/module-map.md`, the accepted ADRs for its modules, and **every** list `find projects/ebook-generator -name 'known-issues-*.md'` returns, INDEX first and sections by tag (`orchestrator.md` §Loop step 6, `review-loop.md` §Finding every list; not only its feature's: see `architecture/known-issues-architecture.md` §5 finding 3). The `jobs` planner reads `adr/known-issues-adr.md` §ADR 0002 fix card finding 1; the `layout` planner reads `known-issues-architecture.md` §6 (page fit beyond ±25% bias untested).
@@ -128,9 +143,9 @@ On 2026-12-29, after the Phase 4 gate (`ls board/<column>/` for the live state).
 
 | Column | Cards |
 |---|---|
-| todo (20) | Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26` (before Phase 6), `p0f-46`, `p0f-48`-`p0f-51`, `p0f-53`, `p0f-58`, `p0f-54…m1`, `p0f-55…m1`, `p0f-56…m1` · `demo-01…m1` · no Phase 5 card yet |
-| in-progress (1) | `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` |
-| review (1) | `p0f-57-board-test-folded-cards` |
+| todo (30) | Phase 5 planning: `p5-01` to `p5-08` · record gaps: `p0f-59`, `p0f-60` · Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26` (before Phase 6), `p0f-46`, `p0f-48`-`p0f-51`, `p0f-53`, `p0f-58`, `p0f-54…m1`, `p0f-55…m1`, `p0f-56…m1` · `demo-01…m1` |
+| in-progress (1) | `p0f-57-board-test-folded-cards` |
+| review (1) | `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` |
 | blocked | — |
 | done (408) | Phases 0-4 incl. `p4-12-architecture-gate` (the Phase 4 gate) and the 155 folded `p2-` cards |
 
