@@ -280,7 +280,21 @@ VERDICT: FAIL
 
 Notes: Scope: commit 4a554a4b (known-issues-rule.sh diff, the card's evidence, p0f-58) and the parent's round-2 verdict. Run in a scratch copy at bd9a91e8: known-issues-rule.sh 11 self-tests and real repo ok, exit 0; any-tool.sh 11 ok. board-scripts.sh not run. AC1 reproduced (modules() stubbed → modules() self-test, g, h FAIL; unstubbed all ok; g and h accept only their own check-4 message). AC1b/AC3 reproduced: M1-M8 match the card; parent's script under M1 still prints ok for g and h. Own mutations X4-X7 of tags()/modules() each turn a check-4 self-test red. p0f-58's reading of any-tool.sh:55-64 accurate. Not graded (parent scope): the line-68 and line-70 checks have no self-test.
 ````
-- Round 2: pending — fresh
+- Round 2: `reviewer-code`, fresh agent, effort high, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/known-issues-rule.sh:90 (`expect`, `only:` branch) | `only:` was added in this card's round-1 diff, not in `57bd829f`. If the ERE is malformed, `grep -v -E` exits 2, and `! … && ok=yes` turns that into a pass. A self-test with a broken pattern then prints `ok` whatever `defects()` printed. No current self-test is affected: each one goes red when its check is disabled, which a malformed pattern could not do. Checked: `printf 'anything\n' \| grep -q -v -E -- 'abc('` gives grep exit 2 and `ok=yes` under the same expression. | Someone later adds or edits a self-test, for example a pattern with an unbalanced `(` from an unescaped path segment. Every run prints `ok` for it; only a `grep: parentheses not balanced` line on stderr shows. The check it targets can then be disabled with the suite still green. That is round-1 High 1's shape again, by a different route. |
+| 2 | Low | factory/scripts/tests/known-issues-rule.sh:64 (board exclusion) | Present before this card, in the parent's scope; not one of the 11 checks. No self-test covers the `*/board/*) continue` exclusion. `mk` writes `board/done/c.md`, and that file name does not match `-iname '*known*issues*'`, so the exclusion never runs. Changing it to `*/board-NEVER/*)` leaves all 17 self-tests and the real repo `ok`, exit 0. | A board card whose file name contains `known-issues` would be reported as a list ("not named known-issues-*.md"), and the suite would go red with a false positive. The suite fails loudly, so this is not a silent miss. |
+| 3 | Low | factory/scripts/tests/known-issues-rule.sh:124-125 vs :137, :140, :143 | The comment says every `only:` pattern is "anchored at both ends". The c1, c2 and c3 patterns are not anchored at the start (`only:/factory/standards/review-loop\.md: …$`), because `$std` is an absolute path. No neighbouring message can match them: the only other `missing` message names a planning file. | No failure today. The comment overstates the guarantee to whoever copies the pattern next. |
+
+Notes: Scope 57bd829f (known-issues-rule.sh and the card). Round-1 High 1 fixed: disabling each of the 11 checks (:54, :56, :57, :66, :68, :69, :70, :72, :76, :77, :78) one at a time turns only its own self-test(s) red, suite exit 1; 301/299 boundary turns its tests red; card's disable.sh table reproduces. X1 and X2 on the new script each turn their own self-test red (a, c1). M1-M8 each turn 2-16 self-tests red. Suites: known-issues-rule 17 + real repo ok; any-tool 11 ok; board-scripts 577 ok, 0 FAIL. Not verified: planted defects against the real repo's list files.
+````
+
+Closure: Passed. Findings 1-3 to `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest.m1-gathered`.
 
 ## Handoff log
 
@@ -293,3 +307,4 @@ Notes: Scope: commit 4a554a4b (known-issues-rule.sh diff, the card's evidence, p
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL recorded; High 1 fixed test-first (disable-each-check table before: 7 of 11 checks uncaught; after: each check has its own red self-test). Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: one defect and one anchored message per self-test; every check of defects() has its own red self-test when disabled
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 PASS recorded; findings 1-3 (1 Medium, 2 Low) gathered on `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest.m1-gathered`. Closing as passed.
