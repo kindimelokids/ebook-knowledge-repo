@@ -4,7 +4,7 @@ title: "Prototype: will Indian print services take our PDFs, and how low can JPE
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/print-files]
 depends_on: [p4-03-page-fit]
 repo: both
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-28T23:49:24+0530
 branch: card/p4-10-print-files
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-10-print-files — Prototype: will Indian print services take our PDFs, and how low can JPEG quality go
@@ -81,3 +83,4 @@ Research rows 19-20 (P4-e). Prototype code goes in `../ebook-app` on branch `car
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Runs the PDF half now (our files against the print rules, JPEG quality); the question to print services is written but waits for the owner to send it.
 - 2026-12-28 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: PDF half done, ready for review. Results: `prototypes/print-files/README.md`; code: app `card/p4-10-print-files` (`619ba17` question first, `a25b29c` code). Both PDFs fail Pothi's CMYK, IngramSpark's 100% black text and KDP's no-bookmarks/annotations rules; Typst can write CMYK (file C). JPEG floor 95. The printer question waits for the owner to send; nothing sent.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). PDF half done: demo (Chrome) and Typst PDFs vs 16 quoted KDP/IngramSpark/Pothi rules, Typst CMYK test, JPEG floor 95 at print size; printer question written, unsent. Results prototypes/print-files/README.md; app card/p4-10-print-files a25b29c
