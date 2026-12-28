@@ -4,7 +4,7 @@ title: Lean review — no follow-up cards for paper Mediums, review depth by ris
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [AGENTS.md, factory/standards/review-loop.md, factory/standards/severity-rubric.md, factory/agents/orchestrator.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-54-cost-levers]
 repo: knowledge-repo
@@ -13,6 +13,9 @@ source: owner decision 2026-12-27 ("File the card", on the retrospective's chang
 created: 2026-12-27
 review_round: 0
 review_lines: 1
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-28T23:35:30+0530
+branch: 
 ---
 
 # p0f-55-lean-review — Lean review: no follow-up cards for paper Mediums, review depth by risk, time-boxed Phase 4
@@ -94,3 +97,4 @@ unchanged.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: filed on the owner's "File the card", after the retrospective (about
   3.5-6 weekly Pro allowances left at the current process, roughly 40-50% less with these changes; an estimate). Runs
   first after the weekly reset on 2026-12-29, after `p0f-54` (shared modules).
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: claimed.
