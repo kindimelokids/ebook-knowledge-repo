@@ -4,7 +4,7 @@ title: "Refunds: 6-month 400 row, owner-fix on a pending read, AC9 list, late-ca
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: done
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md]
 depends_on: [risk-001-provider-refund-outside-tx.m1-gathered]
 repo: knowledge-repo
@@ -61,6 +61,11 @@ Gathered per speed-up (b). Source: `risk-001…m1-gathered` round 1 findings 2-5
 - Reviewer agent: `reviewer-architecture` (scoped follow-up review)
 - Round 1: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/architecture/known-issues-architecture.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/architecture/known-issues-architecture.md.
+
 ## Handoff log
 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: filed from `risk-001…m1-gathered` round 1 findings 2-5.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/ as folded into projects/ebook-generator/architecture/known-issues-architecture.md. folded into known-issues-architecture.md (owner D9, Phase 4 gate 2026-12-29)
