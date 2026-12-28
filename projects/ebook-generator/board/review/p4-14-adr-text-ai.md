@@ -33,7 +33,7 @@ The module map's `ai-text` port has no deciding card. `p4-08` measures cost and 
 
 ## Acceptance criteria
 
-- [x] AC1 — `adr/0004-text-ai.md` follows `factory/templates/adr.md` and decides the text ai provider and the model for each tier, citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact.
+- [ ] AC1 — (carried by `p4-14-adr-text-ai.f1-one-release-bar`: the title and attribution line still name `p4-08`'s rubric as the bar) — `adr/0004-text-ai.md` follows `factory/templates/adr.md` and decides the text ai provider and the model for each tier, citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact.
 - [x] AC2 — Each tier's model is named with its measured cost per book and quality result from `p4-08`, against N1 and the owner's price points.
 - [x] AC3 — The decision names the port's module from the module map, keeps every vendor type inside that module's adapter, records at least two rejected alternatives with why, and states what would make the team revisit it.
 - [x] AC4 — `adr/INDEX.md` lists it with its exact line count.
@@ -129,3 +129,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL (High 1 partly fixed: title and :26 still name the old bar); split into `p4-14-adr-text-ai.f1-one-release-bar`. Mediums/Lows of both rounds appended to `adr/known-issues-adr.md` (p0f-55).

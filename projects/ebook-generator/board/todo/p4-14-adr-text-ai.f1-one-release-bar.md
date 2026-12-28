@@ -1,13 +1,13 @@
 ---
 id: p4-14-adr-text-ai.f1-one-release-bar
-title: Fix surviving finding — one-release-bar
+title: "ADR 0004 states one release bar: the title and the attribution line still name p4-08's rubric"
 phase: 4
 agent: architect
 status: todo
 modules: [projects/ebook-generator/adr/0004-text-ai.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p4-14-adr-text-ai
 depth: 1
 source: review of p4-14-adr-text-ai round 2, 2026-12-29
@@ -34,20 +34,22 @@ branch:
 Paste the reviewer's row and its concrete failure from `p4-14-adr-text-ai`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | projects/ebook-generator/adr/0004-text-ai.md:3, :11, :26 (against :94-95) | Round-1 High 1 is only partly fixed. The body now follows N6, F4 and N7: §The release bar :87-95, Decision 5 :47-49, Quality :66-71, the alternatives at :131 and :134, B9 :106 and Revisit :194. But the title (frontmatter :3 and H1 :11) still says no paying tier runs "until it clears the `p4-08` bar". The "Who chose what" line :26 still says "The release bar is `p4-08`'s rubric, committed before its run (E3)", which is the defect High 1 named, word for word. :94-95 now says that rubric "is **not** the bar". The fix's verification grep (:49, :68-71, …) never covered these lines. | The ADR gives two different release bars. A Phase 6 `catalog` card enforcing "may not open a paying tier whose routing row has not cleared the bar" (:150), or the B1 rerun card, takes the title or :26 and applies "each ≥ 3, mean ≥ 3.5". A model whose chapters score 3 for simplicity clears it, and a paying tier opens below N6. The owner's bulk review at `p4-12` reads :26, sees the bar as pre-committed rather than chosen by the author, and does not check it. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+cd projects/ebook-generator
+grep -n "p4-08\` bar\|p4-08 bar\|release bar is \`p4-08\`" adr/0004-text-ai.md adr/INDEX.md
 ```
 
-Observed 2026-12-29: <what happens>
+Observed 2026-12-29 (at `d975078`): lines 3, 11 and 26 of `adr/0004-text-ai.md` name `p4-08`'s rubric as the bar, while :94-95 says it is not.
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+      is gone — shown by that same reproduction now producing no line, and the title, H1 and attribution line naming
+      the bar of §The release bar (F4's checks, N6, N7), with the attribution saying who chose it.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
 - [ ] AC3 — A regression check fails without the fix.
@@ -59,7 +61,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/adr/0004-text-ai.md` | the defect |
+| `projects/ebook-generator/adr/INDEX.md` | its row and line count |
 | `projects/ebook-generator/board/done/p4-14-adr-text-ai.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,7 +71,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on <date>, <n> items fixed.
 
 ## Review
 
