@@ -279,6 +279,7 @@ card_verdicts() {
                       settle(); review = /^## Review/; waiting = review; rounds = round = 0 }
     !open && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
     !open && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
+    !open && /^## Review — outcome: FOLDED into [^ ]/ { out("FOLDED") }
     !open && review && /^[ \t]*- Round [0-9]+:/ {
       waiting = rounds = 1; round = $0; sub(/^[ \t]*- Round /, "", round); round += 0
       if (round == ask) { line = NR; verdict = "-"; count++ } }
@@ -354,11 +355,11 @@ open_round() {
 "
   fi
 }
-# card_closure <card-file> -> PASS, SPLIT or ACCEPTED if the last record closes the card
+# card_closure <card-file> -> PASS, SPLIT, ACCEPTED or FOLDED if the last record closes the card
 card_closure() {
-  # A split or an accepted finding closes the card for good, whatever is written below it.
-  case "$(card_verdicts "$1" | grep -E '^(SPLIT|ACCEPTED)$' | tail -n 1; last_verdict "$1")" in
-    SPLIT*) printf SPLIT ;; ACCEPTED*) printf ACCEPTED ;; PASS) printf PASS ;; *) return 1 ;;
+  # A split, an accepted finding or a fold closes the card for good, whatever is written below it.
+  case "$(card_verdicts "$1" | grep -E '^(SPLIT|ACCEPTED|FOLDED)$' | tail -n 1; last_verdict "$1")" in
+    SPLIT*) printf SPLIT ;; ACCEPTED*) printf ACCEPTED ;; FOLDED*) printf FOLDED ;; PASS) printf PASS ;; *) return 1 ;;
   esac
 }
 
