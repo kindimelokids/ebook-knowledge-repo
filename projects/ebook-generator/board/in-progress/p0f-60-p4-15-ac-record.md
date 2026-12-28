@@ -36,11 +36,11 @@ say what the table says. A correction to a board record: Factory document gate, 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `board/done/p4-15-adr-image-ai.md`, when AC1, AC3 and AC4 are read, then each is ticked `[x]`
+- [x] AC1 — Given `board/done/p4-15-adr-image-ai.md`, when AC1, AC3 and AC4 are read, then each is ticked `[x]`
   with a dated note `(ticked <date> by p0f-60; evidence: pre-flight table)`.
-- [ ] AC2 — Given AC2, then it stays unticked and names its carrier: deferred by the owner on 2026-12-28 to the
+- [x] AC2 — Given AC2, then it stays unticked and names its carrier: deferred by the owner on 2026-12-28 to the
   provider ADR after `p4-09` (as the card's §Acceptance criteria reading and HANDOFF §Decisions 2026-12-28 say).
-- [ ] AC3 — Given the correction, then the card's handoff log gets one appended line saying what changed and why;
+- [x] AC3 — Given the correction, then the card's handoff log gets one appended line saying what changed and why;
   nothing in its Review section is edited; `factory/scripts/tests/gate-records.sh` still passes; `git diff --stat`
   shows one file.
 
@@ -61,7 +61,7 @@ say what the table says. A correction to a board record: Factory document gate, 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-29, 4 items fixed.
 
 ## Review
 
@@ -74,3 +74,4 @@ say what the table says. A correction to a board record: Factory document gate, 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator from the `p4-12` gate check §9
   (HANDOFF §Next action, "open record gaps"). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC1, AC3, AC4 and marked AC2 deferred in p4-15; gate-records.sh passes; to review.

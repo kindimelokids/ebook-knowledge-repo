@@ -33,10 +33,10 @@ The module map's `images` port has no deciding card. `p4-09` measures consistenc
 
 ## Acceptance criteria
 
-- [ ] AC1 — `adr/0005-image-ai.md` follows `factory/templates/adr.md` and decides the image ai provider, citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact.
-- [ ] AC2 — It names the provider and model with `p4-09`'s measured consistency result and cost per image.
-- [ ] AC3 — The decision names the port's module from the module map, keeps every vendor type inside that module's adapter, records at least two rejected alternatives with why, and states what would make the team revisit it.
-- [ ] AC4 — `adr/INDEX.md` lists it with its exact line count.
+- [x] AC1 — `adr/0005-image-ai.md` follows `factory/templates/adr.md` and decides the image ai provider, citing measured evidence from the cards it depends on or a sourced claim (URL and date) for each fact. (ticked 2026-12-29 by p0f-60; evidence: pre-flight table)
+- [ ] AC2 — It names the provider and model with `p4-09`'s measured consistency result and cost per image. (stays unticked: deferred by the owner on 2026-12-28 to the provider ADR that follows `p4-09`; noted 2026-12-29 by p0f-60)
+- [x] AC3 — The decision names the port's module from the module map, keeps every vendor type inside that module's adapter, records at least two rejected alternatives with why, and states what would make the team revisit it. (ticked 2026-12-29 by p0f-60; evidence: pre-flight table)
+- [x] AC4 — `adr/INDEX.md` lists it with its exact line count. (ticked 2026-12-29 by p0f-60; evidence: pre-flight table)
 
 **Reading of AC1 and AC2 under the owner's 2026-12-28 decisions** (HANDOFF §Decisions; handoff log below): the image AI
 provider cannot be measured or chosen before `p4-09`, which the owner deferred until before launch. So AC1's "decides"
@@ -143,3 +143,4 @@ Closure: Passed. Findings 1-2 (Medium) to `adr/known-issues-adr.md`
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: after the rebase onto ADR 0002 (worker runs `images`), Decision 6b and its revisit trigger name every process that wires the adapter, the worker included; no line numbers moved (228 lines).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS recorded; findings 1-2 (Medium) copied verbatim to `adr/known-issues-adr.md`. Released to done.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Passed: round 2 VERDICT: PASS
+- 2026-12-29 p0f-60: ticked AC1, AC3, AC4 (pre-flight table says met) and marked AC2 as deferred to the provider ADR after `p4-09` (owner 2026-12-28), so the criteria match the table. Review section untouched.
