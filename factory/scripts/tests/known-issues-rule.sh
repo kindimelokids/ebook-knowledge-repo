@@ -45,8 +45,8 @@ tags() {
     sec && !done && $0 !~ /^\|/ && /Modules?:/ { has[sec] = 1; intag = 1; l = $0; sub(/.*Modules?:/, "", l); body[sec] = names(l, ""); next }
     END { for (k = 1; k <= sec; k++) if (has[k]) {
             m = missing(body[k], idx[k]); x = missing(idx[k], body[k])
-            if (m != "" || x != "") printf "%s: INDEX line %d and its section %s disagree:%s%s\n", rel, k, head[k],
-              (m != "" ? " the INDEX line lacks" m : ""), (x != "" ? "; the section'"'"'s Modules line lacks" x : "") } }' "$1"
+            if (m != "") printf "%s: INDEX line %d and its section %s disagree: the INDEX line lacks%s\n", rel, k, head[k], m
+            if (x != "") printf "%s: INDEX line %d and its section %s disagree: the section'"'"'s Modules line lacks%s\n", rel, k, head[k], x } }' "$1"
 }
 # Prints one line per defect in repo $1; prints nothing when it is sound.
 defects() {
@@ -80,13 +80,30 @@ defects() {
 }
 
 fail=0
-expect() { # <label> <defects> <want: none|some>
-  if { [ "$3" = none ] && [ -z "$2" ]; } || { [ "$3" = some ] && [ -n "$2" ]; }; then echo "ok   $1"
-  else fail=1; echo "FAIL $1"; [ -z "$2" ] || printf '%s\n' "$2" | sed 's/^/     /'; fi
+# expect <label> <defects> <want>: want is `none`, or `only:<ERE>`: at least one defect, and every
+# defect line matches the ERE, so a self-test passes only for the defect it plants (a stray file or
+# a second defect makes it fail instead of passing for the wrong reason).
+expect() {
+  local ok=no
+  case "$3" in
+    none) [ -z "$2" ] && ok=yes ;;
+    only:*) [ -n "$2" ] && ! printf '%s\n' "$2" | grep -q -v -E -- "${3#only:}" && ok=yes ;;
+    *) echo "FAIL $1: unknown want '$3'"; fail=1; return ;;
+  esac
+  if [ "$ok" = yes ]; then echo "ok   $1"
+  else fail=1; echo "FAIL $1 (want $3)"; [ -z "$2" ] || printf '%s\n' "$2" | sed 's/^/     /'; fi
 }
 
 # --- self-test on scratch copies -------------------------------------------------
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+# adr_list <dir> <INDEX text 1> <INDEX text 2>: writes the scratch module list. Its §a is tagged
+# `jobs` and `generation` over two lines (a table row naming `images` must not count); §b's tag
+# names no module; §c has no tag, only a table row saying `Modules:`, which is no tag.
+# Self-tests rewrite the whole file through here, never edit it in place.
+adr_list() {
+  printf '# Known issues\n\n## INDEX\n1. [a](#a) — %s\n2. [b](#b) — %s\n3. [c](#c) — c\n\n## a\n\nSource: x. Modules: `jobs`\n(also `generation`; `p4-07`).\n\n| 1 | Medium | Modules: `images` |\n\n## b\n\nSource: y. Module: none.\n\n## c\n\n| 1 | Low | Modules: `images` |\n' \
+    "$2" "$3" > "$1/projects/p/adr/known-issues-adr.md"
+}
 mk() { # <dir>: a sound minimal repo
   mkdir -p "$1/factory/standards" "$1/factory/skills/plan-feature" "$1/factory/agents" \
            "$1/projects/p/adr" "$1/projects/p/board/done"
@@ -96,28 +113,40 @@ mk() { # <dir>: a sound minimal repo
   mkdir -p "$1/projects/p/architecture"
   printf '## Allowed calls\n\n| Module | May call |\n|---|---|\n| `jobs`, `images` (0) | none |\n| `generation` (1) | `jobs` |\n' \
     > "$1/projects/p/architecture/module-map.md"
-  printf '# Known issues\n\n## INDEX\n1. [a](#a) — `jobs`, `generation`: a\n2. [b](#b) — b\n\n## a\n\nSource: x. Modules: `jobs`\n(also `generation`; `p4-07`).\n\n| 1 | Medium | Modules: `images` |\n\n## b\n\nSource: y. Module: none.\n' \
-    > "$1/projects/p/adr/known-issues-adr.md"
+  adr_list "$1" '`jobs`, `generation`: a' 'b'
   printf 'see known-issues-adr.md\n' > "$1/projects/p/board/done/c.md"
 }
 mk "$T/ok"
 expect "self-test: a sound repo passes"                              "$(defects "$T/ok")" none
+got="$(modules "$T/ok/projects/p/architecture/module-map.md" | tr '\n' ' ')"
+expect "self-test: modules() reads the module map's §Allowed calls" \
+  "$([ "$got" = 'generation images jobs ' ] || echo "modules() returned '$got', not 'generation images jobs '")" none
 mk "$T/a"; printf 'Load `specs/known-issues-spec.md`. Nothing else.\n' > "$T/a/factory/agents/planner.md"
-expect "self-test: a planning file naming a fixed list path fails"   "$(defects "$T/a")" some
+expect "self-test: a planning file naming a fixed list path fails"   "$(defects "$T/a")" \
+  'only:^factory/agents/planner\.md:1:.*\(a fixed list path; point to the rule instead\)$|^factory/agents/planner\.md: does not point to '
 mk "$T/b"; printf 'Lists: [the rule](../standards/review-loop.md#follow-up-cards).\n' > "$T/b/factory/agents/orchestrator.md"
-expect "self-test: a planning file not pointing to the rule fails"   "$(defects "$T/b")" some
+expect "self-test: a planning file not pointing to the rule fails"   "$(defects "$T/b")" \
+  'only:^factory/agents/orchestrator\.md: does not point to review-loop\.md#finding-every-list$'
 mk "$T/c"; printf '## Follow-up cards\n' > "$T/c/factory/standards/review-loop.md"
-expect "self-test: a review-loop.md without the rule fails"          "$(defects "$T/c")" some
+expect "self-test: a review-loop.md without the rule fails"          "$(defects "$T/c")" \
+  "only:/factory/standards/review-loop\.md: (no '### Finding every list' section|the rule's find command is missing)\$"
 mk "$T/d"; mkdir -p "$T/d/factory/notes"; printf '## INDEX\n' > "$T/d/factory/notes/known-issues-x.md"
-expect "self-test: a list outside projects/ fails"                   "$(defects "$T/d")" some
+expect "self-test: a list outside projects/ fails"                   "$(defects "$T/d")" \
+  "only:^factory/notes/known-issues-x\.md: a list the rule's find does not return"
 mk "$T/e"; printf '## INDEX\n' > "$T/e/projects/p/adr/known_issues_images.md"
-expect "self-test: a list the glob misses by name fails"             "$(defects "$T/e")" some
+expect "self-test: a list the glob misses by name fails"             "$(defects "$T/e")" \
+  "only:^projects/p/adr/known_issues_images\.md: a list the rule's find does not return"
 mk "$T/f"; printf '# Known issues\n' > "$T/f/projects/p/adr/known-issues-adr.md"
-expect "self-test: a list without an INDEX fails"                    "$(defects "$T/f")" some
-mk "$T/g"; sed -i.bak 's/^1\. \[a\](#a) — .*/1. [a](#a) — `jobs`: a/' "$T/g/projects/p/adr/known-issues-adr.md"
-expect "self-test: an INDEX line naming fewer modules than its section fails" "$(defects "$T/g")" some
-mk "$T/h"; sed -i.bak 's/^2\. \[b\](#b) — b/2. [b](#b) — `images`: b/' "$T/h/projects/p/adr/known-issues-adr.md"
-expect "self-test: an INDEX line naming more modules than its section fails"  "$(defects "$T/h")" some
+expect "self-test: a list without an INDEX fails"                    "$(defects "$T/f")" \
+  "only:^projects/p/adr/known-issues-adr\.md: no '## INDEX'"
+mk "$T/g"; adr_list "$T/g" '`jobs`: a' 'b'
+expect "self-test: an INDEX line naming fewer modules than its section fails" "$(defects "$T/g")" \
+  'only:^projects/p/adr/known-issues-adr\.md: INDEX line 1 and its section ## a disagree: the INDEX line lacks `generation`$'
+mk "$T/h"; adr_list "$T/h" '`jobs`, `generation`: a' '`images`: b'
+expect "self-test: an INDEX line naming more modules than its section fails"  "$(defects "$T/h")" \
+  "only:^projects/p/adr/known-issues-adr\.md: INDEX line 2 and its section ## b disagree: the section's Modules line lacks \`images\`\$"
+mk "$T/i"; adr_list "$T/i" '`generation`, `jobs`: a (order does not matter; `p4-07` is no module)' 'b'
+expect "self-test: the same modules in another order, with a non-module name, pass" "$(defects "$T/i")" none
 
 # --- the real repo -----------------------------------------------------------------
 expect "$ROOT: the rule, every list and the four planning files agree" "$(defects "$ROOT")" none

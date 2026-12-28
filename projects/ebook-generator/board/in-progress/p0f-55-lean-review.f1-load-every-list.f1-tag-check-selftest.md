@@ -57,17 +57,17 @@ each saw is `projects/p/adr/known-issues-adr.md.bak: a list the rule's find does
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction (check 4's `modules()` stubbed to return nothing), when it is run, then the
+- [x] AC1 — Given the reproduction (check 4's `modules()` stubbed to return nothing), when it is run, then the
       self-tests for check 4 print `FAIL`; unstubbed they print `ok`. Each check-4 self-test fails only for the defect
       it targets: no file other than the edited list is left in its scratch repo (no `.bak`), and it asserts check 4's
       own message (`INDEX line <n> and its section ... disagree`), not merely that some defect was printed.
-- [ ] AC1b — A mutation of `tags()` (e.g. its comparison made to print nothing, or the tag paragraph never read) and a
+- [x] AC1b — A mutation of `tags()` (e.g. its comparison made to print nothing, or the tag paragraph never read) and a
       mutation of `modules()` (e.g. `## Allowed calls` matched as another heading) each turn at least one check-4
       self-test red; the card records each mutation and the red output.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found (every `expect ... some` self-test in `factory/scripts/tests/*.sh` that
       edits its scratch copy in place, or that any defect at all would satisfy).
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -86,7 +86,103 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist, §Factory script card (and the general list), on
+      2026-12-29, 2 items fixed: the `modules()` self-test first passed on empty output (grep on nothing prints
+      nothing), now compares the exact string; mutation M5 (table rows counted) first survived, so the scratch list
+      gained a §c whose only `Modules:` is in a table row.
+
+**The fix** (`factory/scripts/tests/known-issues-rule.sh`, the card's one module):
+- `expect` takes `none` or `only:<ERE>`: at least one defect, and every defect line matches the ERE. Every self-test
+  that wants a defect now names the message of the check it targets, so a stray file (`.bak`) or a second defect turns
+  it red instead of green. The old `some` is gone.
+- The scratch list is written whole by `adr_list <dir> <INDEX 1> <INDEX 2>`; no self-test edits a file in place, so no
+  `.bak` exists. g asserts `INDEX line 1 and its section ## a disagree: the INDEX line lacks \`generation\``; h asserts
+  `INDEX line 2 ... the section's Modules line lacks \`images\``. check 4 now prints one line per direction.
+- New self-tests: `modules()` must return exactly `generation images jobs` from the scratch map; the same modules in
+  another order with a non-module name (`p4-07`) pass. The scratch list's §c has only a table row saying `Modules:`.
+
+| AC | Evidence |
+|---|---|
+| AC1 | Reproduction after the fix (check 4's `modules()` stubbed to return nothing): `FAIL self-test: modules() reads the module map's §Allowed calls`, `FAIL ... naming fewer modules ...`, `FAIL ... naming more modules ...`. Unstubbed: 11 self-tests and the real repo `ok`, exit 0. No `.bak` or other extra file is written; `only:` rejects any line but check 4's own message. |
+| AC1b | Mutation runs below (`mutate.sh`: one perl substitution of the script per mutation, then the check-4 self-test lines). Every mutation of `modules()` (M1, M2) and `tags()` (M3-M7) turns at least one check-4 self-test red. Before the fix, the old script under M1 printed `ok` for g and h. |
+| AC2 | `grep -n 'sed -i' factory/scripts/tests/*.sh`: `board-scripts.sh:65, :101, :639, :648, :660` edit in place but delete the `.bak` on the same line; `:972` is a rebase sequence editor inside git's own directory. No other self-test leaves a stray file. The wider shape, a self-test that any defect satisfies (`expect ... some`), is in `any-tool.sh:55, :58, :61, :64`; nothing fails today (its `bad` repo has a sound `AGENTS.md`), filed as `p0f-58-self-tests-any-defect` (Low). |
+| Suites | `known-issues-rule.sh`: 11 self-tests and the real repo ok, exit 0. `any-tool.sh`: all ok, exit 0. `board-scripts.sh`: 573 ok, 155 FAIL, exit 1; every FAIL is `27 AC2 <card> still matches` for a folded card (`p0f-57-board-test-folded-cards`, not landed in this checkout); no other failure. |
+| AC3 | M8 puts the old defect back (a `.bak` beside g's and h's lists): both self-tests go red (`FAIL ... naming fewer`, `FAIL ... naming more`), where the round-2 script printed `ok`. |
+
+The harness (kept here, not in the repo; run as `mutate.sh factory/scripts/tests/known-issues-rule.sh "$PWD"`):
+
+```bash
+#!/usr/bin/env bash
+# mutate.sh <script> <repo>: runs <script> once per mutation of check 4, printing the check-4 self-test lines
+S="$1"; R="$2"; D="$(mktemp -d)"; trap 'rm -rf "$D"' EXIT
+run() { # <name> <perl substitution>
+  perl -0pe "$2" "$S" > "$D/m.sh"
+  if cmp -s "$S" "$D/m.sh"; then echo "== $1: MUTATION DID NOT APPLY"; return; fi
+  echo "== $1"; bash "$D/m.sh" "$R" 2>&1 | grep -E '^(ok|FAIL) +self-test' | grep -E 'sound|modules|INDEX line|order' | cut -c1-110
+}
+run "M1 modules() returns nothing"            's/modules\(\) \{\n/modules() { return 0\n/'
+run "M2 modules(): heading renamed"           's/\^## Allowed calls/^## Allowed edges/'
+run "M3 tags(): comparison prints nothing"    's/if \(m != ""\) printf/if (0) printf/; s/if \(x != ""\) printf/if (0) printf/'
+run "M4 tags(): tag paragraph never read"     's{&& /Modules\?:/ \{}{&& /NEVER-MATCHES:/ \{}'
+run "M5 tags(): table rows counted"           's{\$0 !~ /\^\\\|/ && }{}'
+run "M6 tags(): continuation lines ignored"   's/else body\[sec\] = names\(\$0, body\[sec\]\)/else body[sec] = body[sec]/'
+run "M7 tags(): INDEX lines never read"       's/idx\[\$1 \+ 0\] = names\(\$0, ""\)/idx[$1 + 0] = ""/'
+run "M8 the old defect: a .bak left in g's and h's scratch repos" 's{(mk "\$T/([gh])"; adr_list [^\n]*)}{$1; touch "\$T/$2/projects/p/adr/known-issues-adr.md.bak"}g'
+```
+
+Mutation runs (2026-12-29, this checkout):
+
+```
+== M1 modules() returns nothing
+ok   self-test: a sound repo passes
+FAIL self-test: modules() reads the module map's §Allowed calls (want none)
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+ok   self-test: the same modules in another order, with a non-module name, pass
+== M2 modules(): heading renamed
+ok   self-test: a sound repo passes
+FAIL self-test: modules() reads the module map's §Allowed calls (want none)
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+ok   self-test: the same modules in another order, with a non-module name, pass
+== M3 tags(): comparison prints nothing
+ok   self-test: a sound repo passes
+ok   self-test: modules() reads the module map's §Allowed calls
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+ok   self-test: the same modules in another order, with a non-module name, pass
+== M4 tags(): tag paragraph never read
+ok   self-test: a sound repo passes
+ok   self-test: modules() reads the module map's §Allowed calls
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+ok   self-test: the same modules in another order, with a non-module name, pass
+== M5 tags(): table rows counted
+FAIL self-test: a sound repo passes (want none)
+ok   self-test: modules() reads the module map's §Allowed calls
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+FAIL self-test: the same modules in another order, with a non-module name, pass (want none)
+== M6 tags(): continuation lines ignored
+FAIL self-test: a sound repo passes (want none)
+ok   self-test: modules() reads the module map's §Allowed calls
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+FAIL self-test: the same modules in another order, with a non-module name, pass (want none)
+== M7 tags(): INDEX lines never read
+FAIL self-test: a sound repo passes (want none)
+ok   self-test: modules() reads the module map's §Allowed calls
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+FAIL self-test: the same modules in another order, with a non-module name, pass (want none)
+== M8 the old defect: a .bak left in g's and h's scratch repos
+ok   self-test: a sound repo passes
+ok   self-test: modules() reads the module map's §Allowed calls
+FAIL self-test: an INDEX line naming fewer modules than its section fails (want only:^projects/p/adr/known-iss
+FAIL self-test: an INDEX line naming more modules than its section fails (want only:^projects/p/adr/known-issu
+ok   self-test: the same modules in another order, with a non-module name, pass
+```
+
 
 ## Review
 
@@ -99,3 +195,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: created by split.sh from p0f-55-lean-review.f1-load-every-list round 2 (depth 2).
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: filled in (finding verbatim, reproduction run at `d5f1e88`, ACs, files). Agent `implementer`, reviewer `reviewer-code`: a script finding. Fix not started.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: failing first: the round-2 script under M1 passed g and h (Reproduction); the new self-tests went red under M1-M8 before the fix was final (M5 survived and the fixture was extended). Fixed; `p0f-58` filed from AC2. Ready for review.
