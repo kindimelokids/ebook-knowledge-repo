@@ -4,7 +4,7 @@ title: "The cost model: measured ₹ per book per tier, and the prices it allows
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/cost-model.md]
 depends_on: [p4-08-ai-cost, p4-06-hosting-jobs, p4-05-payment-provider]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-29T03:22:44+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -98,6 +98,8 @@ Fix before round 2:
 |---|---|
 | 1 | I5 now applies page-fit item 4 per book: measured b from ai-cost (words written / asked) → the tested bias of the same sign and at least as large, read from `ac2_bias_books.csv` (workbook, how-to) and `ac2_bias_parts.csv` (case); the 8 books beyond +25% or not run use +25% as a floor, tagged `UNVERIFIED`. "Upper bound" removed: §3 says C is a planning figure, not a ceiling, with three reasons (floor beyond +25%, the 73 kept-failing chapters not costed, overlap); §1, §2 I5 and §8 say so. Every downstream figure recomputed: Basic C mean ₹10.98 (was ₹9.89), Premium ₹58.11 (was ₹62.27); §5-§9 and OQ1/OQ3 follow. §10 lists the fit_bias runs at each measured b and the B1-B4 rerun as what settles it |
 | 2-7 | Addressed in the same recomputation (rule: only Highs must be fixed; these changed with the numbers): loss sentence recomputed (dearest type clears ₹5.19 locally at ₹23, loses ₹0.63 hosted); off-peak share 35 of 168 h and 0.60 × peak if even, arrival unmeasured; renders ×2 and ×1.5 for 300 pages; restated ₹ at ×1.0129 and exact constants 0.9273 / 0.2910; PayPal's whole take 38% vs ADR 0001's 36%; loop adds L6 texts ≤ ₹325 |
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
@@ -109,3 +111,4 @@ Fix before round 2:
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 1 FAIL (1 High); fixed (I5 at measured bias, C not a ceiling, all figures recomputed); findings 2-7 to known-issues-architecture.md.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 PASS; findings 1-3 to known-issues-architecture.md.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. round 1 FAIL: 1 High (fixed in d6040fb)
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). 
