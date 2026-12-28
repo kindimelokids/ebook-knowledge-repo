@@ -3,7 +3,7 @@ id: p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest
 title: Fix surviving finding — tag-check-selftest (check 4 of known-issues-rule.sh has no self-test that can fail)
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: []
 repo: knowledge-repo
@@ -308,3 +308,4 @@ Closure: Passed. Findings 1-3 to `p0f-55-lean-review.f1-load-every-list.f1-tag-c
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL recorded; High 1 fixed test-first (disable-each-check table before: 7 of 11 checks uncaught; after: each check has its own red self-test). Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: one defect and one anchored message per self-test; every check of defects() has its own red self-test when disabled
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 PASS recorded; findings 1-3 (1 Medium, 2 Low) gathered on `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest.m1-gathered`. Closing as passed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to done/. Passed: round 2 VERDICT: PASS
