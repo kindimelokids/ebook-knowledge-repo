@@ -4,7 +4,7 @@ title: Lean review — no follow-up cards for paper Mediums, review depth by ris
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: in-progress
 modules: [AGENTS.md, factory/standards/review-loop.md, factory/standards/severity-rubric.md, factory/agents/orchestrator.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-54-cost-levers]
 repo: knowledge-repo
@@ -140,3 +140,4 @@ Fix only Highs 1-2 (round 2 next). Findings 3-9 (4 Medium, 3 Low) on `p0f-55-lea
   review.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: coordinator ran the checks the writer could not: `any-tool.sh` exit 0, `board-scripts.sh` 0 failure(s), `bash -n split.sh` ok, 155 entries in the 13 known-issues lists. Committed f14a566. To review.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC3 met; AC4 folded (moving the cards is p0f-56); AC5 tests pass. Next: reviewer-spec.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix Highs 1-2 (High 2 after p0f-56)
