@@ -4,14 +4,14 @@ title: "31 Dec demo: topic in, Course workbook PDF out, locally"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/demo]
 depends_on: []
 repo: both
 severity: High
 source: owner decision 2026-12-27 (HANDOFF §Decisions, "Narrow Dec 31 demo")
 created: 2026-12-27
-review_round: 0
+review_round: 1
 review_lines: 1
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-28T22:29:27+0530
@@ -116,3 +116,4 @@ builds on it without its own review.
   (HANDOFF §Decisions). App `1fb3160`: `src/ai-config.js`, `src/ai.js`, `src/openai-client.js`, `src/schema-check.js`, 4 test files
   written first (failed: modules missing), then the code; 43 of 43 pass. Proof books with DeepSeek (`12a8379`): 24 met, 60 met at 62,
   **120 missed at 125** (first draft short, the growth correction overshoots). Owner: keep as is. Pre-flight done; to review.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). Pre-flight done; AC1, AC3-AC5 met, AC2 2 of 3 (120 at 125, owner kept as is). Next: reviewer-code round 1.
