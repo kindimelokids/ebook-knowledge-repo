@@ -1,13 +1,13 @@
 ---
 id: p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest
-title: Fix surviving finding — tag-check-selftest
+title: Fix surviving finding — tag-check-selftest (check 4 of known-issues-rule.sh has no self-test that can fail)
 phase: 0
-agent: spec-writer
+agent: implementer
 status: todo
-modules: [factory/skills/plan-feature/SKILL.md, factory/agents/planner.md, factory/agents/reviewer-plan.md, factory/agents/orchestrator.md, factory/standards/review-loop.md]
+modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p0f-55-lean-review.f1-load-every-list
 depth: 2
 source: review of p0f-55-lean-review.f1-load-every-list round 2, 2026-12-29
@@ -34,22 +34,39 @@ branch:
 Paste the reviewer's row and its concrete failure from `p0f-55-lean-review.f1-load-every-list`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/known-issues-rule.sh:117-120 (self-tests g, h), against :60-66 | New in the fix. Neither new self-test can fail. Both edit the scratch list with `sed -i.bak`, which leaves `projects/p/adr/known-issues-adr.md.bak` in the scratch repo. The find at :60 (`-iname '*known*issues*'`) picks that file up. It does not match `projects/*/*known-issues-*.md` at :65, because it ends in `.bak`, so :66 reports "a list the rule's find does not return". `expect … some` is therefore met in g and h whatever `tags()`/`modules()` do. Check 4, the one behaviour this fix adds, has no working self-test. The card's "Two new self-tests … both fail" is true only for this unrelated reason. The real-repo run on the pre-fix tree showed the check working once. The real repo now passes, so nothing protects the check from here on. This is "missing test for the behaviour the card added" (severity-rubric Code row, High). | Later, `module-map.md`'s `## Allowed calls` heading is renamed, or someone edits the awk in `tags()`. `modules()` now returns nothing, so every INDEX line and tag compare as empty and check 4 reports no defect. Self-tests g and h still print `ok` (the .bak defect), and the real repo prints `ok`. A new section is then added whose INDEX line leaves out a module its `Modules:` names. review-loop.md:269-270 tells planners "the INDEX is enough while it passes", so the planner for the missing module skips that section. That is round-1 High 1 again, with a green test. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+S=<scratch dir>
+# stub check 4's module list so it can never find a module
+awk '/^modules\(\) \{/{print "modules() { :; }"; print "modules_orig() {"; next} {print}' \
+  factory/scripts/tests/known-issues-rule.sh > "$S/kir-stub.sh"
+bash "$S/kir-stub.sh" . | grep 'self-test: an INDEX'
+# to see why they pass, make expect print the defects it saw on ok too
+sed 's/then echo "ok   \$1"/then echo "ok   $1"; printf "%s\\n" "$2" | sed "s|^|     |"/' "$S/kir-stub.sh" > "$S/kir-stub2.sh"
+bash "$S/kir-stub2.sh" . | grep -A1 'self-test: an INDEX'
 ```
 
-Observed 2026-12-29: <what happens>
+Observed 2026-12-29 (at `d5f1e88`): with `modules()` returning nothing, check 4 can find no disagreement, yet both
+self-tests print `ok   self-test: an INDEX line naming fewer|more modules than its section fails`. The only defect
+each saw is `projects/p/adr/known-issues-adr.md.bak: a list the rule's find does not return`, left by `sed -i.bak`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
+- [ ] AC1 — Given the reproduction (check 4's `modules()` stubbed to return nothing), when it is run, then the
+      self-tests for check 4 print `FAIL`; unstubbed they print `ok`. Each check-4 self-test fails only for the defect
+      it targets: no file other than the edited list is left in its scratch repo (no `.bak`), and it asserts check 4's
+      own message (`INDEX line <n> and its section ... disagree`), not merely that some defect was printed.
+- [ ] AC1b — A mutation of `tags()` (e.g. its comparison made to print nothing, or the tag paragraph never read) and a
+      mutation of `modules()` (e.g. `## Allowed calls` matched as another heading) each turn at least one check-4
+      self-test red; the card records each mutation and the red output.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
+      this shape occurs and what was found (every `expect ... some` self-test in `factory/scripts/tests/*.sh` that
+      edits its scratch copy in place, or that any defect at all would satisfy).
 - [ ] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -59,7 +76,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/scripts/tests/known-issues-rule.sh` | the defect: self-tests g, h, and check 4 (`modules()`, `tags()`) |
+| `factory/standards/review-loop.md` §Finding every list | what check 4 enforces |
 | `projects/ebook-generator/board/done/p0f-55-lean-review.f1-load-every-list.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,14 +86,15 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `reviewer-spec`
+- Reviewer agent: `reviewer-code` (a factory script's tests: `definition-of-done.md` §Which gate applies)
 - Round 1: pending — **not** a reviewer who graded either round of `p0f-55-lean-review.f1-load-every-list`
 - Round 2: pending — fresh
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: created by split.sh from p0f-55-lean-review.f1-load-every-list round 2 (depth 2).
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: filled in (finding verbatim, reproduction run at `d5f1e88`, ACs, files). Agent `implementer`, reviewer `reviewer-code`: a script finding. Fix not started.

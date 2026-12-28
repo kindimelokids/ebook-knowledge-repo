@@ -26,6 +26,7 @@ created: 2026-12-29
 7. [Handoff log](#handoff-log)
 8. [Round 2 findings](#round-2-findings-p0f-55-lean-review-2026-12-29-fresh-reviewer-spec-high)
 9. [Fix card f1 round 1 findings](#fix-card-f1-round-1-findings)
+10. [Fix card f1 round 2 findings](#fix-card-f1-round-2-findings)
 
 ## Goal
 
@@ -89,3 +90,11 @@ Source: review of p0f-55-lean-review.f1-load-every-list round 1 (2026-12-29, fre
 |---|----------|-----------|---------|------------------|
 | 2 | Medium | factory/standards/review-loop.md:270-272 vs :278-279; specs/features/known-issues-f01.md…f12.md INDEX lines 3 (and f08-f12 line 2) | Step 3 also loads "each section whose INDEX line names no feature or module at all" from "every other list". It does not say that a header naming a different feature rules out that list's untagged sections. Only the tagging note at :278-279 hints at that. Every feature list's §Low INDEX line names nothing, and so do the §Medium lines of f08-f12 (for example f09 "mandates, retries, renewal day…"). | Read literally, the f05 planner loads 45 Low entries from the other eleven feature lists plus 39 Medium entries from f08-f12. plan-feature step 3 then makes it account for all 84 (a criterion, a spec edit, or a dropped entry with a reason), wasting context on other features. A second planner skips them by header and records "skipped". reviewer-plan :54-57 cannot tell which planner followed the rule, so two plans of the same shape get different verdicts. |
 | 3 | Medium | board/review/p0f-55-lean-review.f1-load-every-list.md:81-85; factory/standards/definition-of-done.md:78-79, :92-97 | The card adds a new script, `factory/scripts/tests/known-issues-rule.sh`, which the table classes as "A factory script or its tests" (Factory — a script card). A card with a runnable part names that part's reviewer, and its pre-flight walks both checklists. The pre-flight walks only reviewer-spec's checklist and calls the script "enforcement, not a second kind". DoD :97 asks the reviewer to report a missing checklist. | No failure scenario identified. I read the script without running it and found no defect: the self-tests cover each defect class, and the real-repo pass looks right (17 lists, each with `## INDEX` and ≤300 lines, no fixed paths in the four files). But no reviewer with a shell has run it or graded it under the code checklist. |
+
+## Fix card f1 round 2 findings
+
+Source: review of p0f-55-lean-review.f1-load-every-list round 2 (2026-12-29, fresh `reviewer-spec`, high), copied unchanged.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | factory/standards/review-loop.md:268-276 (step 3 "each section with no tag whose INDEX line names no feature or module"); prototypes/print-files/known-issues-print-files.md:14; architecture/known-issues-architecture.md:51, :67 | New in the fix. Before it, a section whose INDEX line named nothing was loaded unambiguously. Now step 3 selects by tag, and the "no tag" clause does not cover a tag paragraph that names no `module-map.md` module. print-files §1 has `Module: \`prototypes/print-files\``. Architecture §3-§4 say `Module: none (…read by \`metering\`, \`catalog\`…)`, and the script counts those two names while a reader may take the "none" literally. reviewer-plan:58 flags a skip only when the tag *names* a scheduled module, so it accepts this skip. | A `render` planner (F5/F8) reads the body tags rather than the INDEX, as step 2's fallback and reviewer-plan:56-57 both show. print-files §1 has a tag, and it names no module, so neither branch of step 3 selects it. Print-files finding 2 is then never accounted for: Typst tags every picture ICCBased, so Typst books fail IngramSpark row 8 and Pothi row 7. A planner reading only the INDEX would load it (the line names nothing), so the result depends on which reading the planner uses. Hence Medium. |

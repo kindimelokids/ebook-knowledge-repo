@@ -58,7 +58,7 @@ Observed 2026-12-29: lists exist at `adr/known-issues-adr.md`, `prototypes/ai-co
       requiring each entry tagged with a module the plan schedules to be accounted for.
 - [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [x] AC3 — A regression check fails without the fix.
+- [ ] AC3 — A regression check fails without the fix. — check 4 (INDEX/tag agreement) has no self-test that can fail (round 2 finding 1): `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest`. Checks 1-3 do fail without the fix (pre-fix tree `dd06e8a`: exit 1).
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -195,3 +195,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 verdict pasted; split card filled in (implementer, reviewer-code); AC3 unticked for it; finding 2 (Medium) to `p0f-55-lean-review.m1-gathered` §Fix card f1 round 2 findings. Closing as split.
