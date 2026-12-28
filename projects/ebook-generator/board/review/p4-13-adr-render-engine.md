@@ -92,7 +92,22 @@ VERDICT: FAIL
 
 Notes: ADR checklist only (module-map, schema, cost-model items n/a). Typst 0.15.1 x86_64-apple-darwin sha256 matched. Re-ran in a temp copy: Q1 D1 and D2 grades and checks identical except path; Q2 overflow marks byte-identical (`typst eval 'query(<overflow>)…'` same; E-all2.png matches); Q3 F-cmp.txt, F-fonts.json, pics.json identical; Q4(b) 301 pages 1.44-1.49 s wall, ~7.2 CPU s, 1.22 GB. Q4(a) not re-run. Recomputed p4-03 maxima (5 at ±15%, 6 at +25%, 0/252 misses), Chrome 1.32-2.60 s and 1.39-1.45 s start-up, $0.00106/1000 pages, ₹0.03, 20.3 s. Git order correct. Typst lists no PDF/X. Not verified: Prince price page, live research URLs.
 ````
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (reviewer-architecture, fresh, high, 2026-12-29)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/adr/0003-render-engine.md:37-39 (Decision 2), with :57-62 (Decision 6) | Decision 6 now needs a book-level input: a root `set text(lang: <book language>)` and a binding side "from the book's direction". The `RenderInput` contract in Decision 2 still lists only "language and direction per run". It has no book language or book direction field. The fix added the dependency but did not change the contract. | The `layout` build card follows Decision 2's field list and emits a language for each run only. The `render` adapter then has to work out the book language itself. If it takes the first run, an Urdu book that opens with an English title page gets a root `en`. That is case G3/G5: `/Direction /L2R`, `/Lang en`. The binding side is set from the wrong direction too. Contained: Decision 6 says "book language" in words, so a careful builder would add the field. |
+| 2 | Low | adr/0003-render-engine.md:62 (Decision 6), E25 :159; prototypes/render-engine/README.md:28 and :121-123 | The ADR says `binding: auto` "follows each page's language" (README: "the language of each page's content"). Q5's own G4 contradicts this. Page 1 there is English content in `text(lang: "en")` but stays right-bound (outside edge left). So auto follows the language in force where the page starts, not the language of the content on it. | A reader could take the wording as a rule about content. No wrong build follows from it, because Decision 6 bans `auto` anyway. |
+
+Round-1 High 1 is fixed, checked against the file: Decision 6 (:57-62) is a template rule (root `set text(lang:)` before any content, local `lang` for other-language pages, explicit binding side); the post-render tool is gone; Decision 2 (:33-35) no longer mentions post-steps; the post-step follow-up (:117) removed; the Urdu row (:76) cites E25; E6 (:140) narrowed to the mixed book. No new Critical or High. Findings 2-7 in known-issues-adr.md §ADR 0003 round 1 as written, none made worse.
+
+Notes: ADR checklist only. Typst 0.15.1 sha256 matched. Re-ran run_r2l.sh: r2l.json and r2l-bleed-all-pages.json identical (G1/G4 /R2L ur; G2/G3/G5 /L2R en). Git order correct (dd0ca55, d0402e3, c7cd593 marked as later, results b82fa7a0). Extra temp probe: binding: right alternates as right-bound on G1, G3, G4; binding: left as left-bound; neither changes /Direction, so "explicit binding: right is untested" holds. Line counts match (169/130/174). Not verified: Hindi under root lang "hi".
+````
+
+Closure: Passed. Findings 1-2 to `adr/known-issues-adr.md`
 
 ## Handoff log
 
@@ -104,3 +119,4 @@ Notes: ADR checklist only (module-map, schema, cost-model items n/a). Typst 0.15
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL; High 1 fixed on measurement (Q5: root `text(lang)` sets `/Direction`; Decision 6 now a template rule, no post-step); findings 2-7 verbatim to `adr/known-issues-adr.md`; INDEX counts 0003 169, known-issues 130, render-engine README 174.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 High 1 fixed: Q5 measured, root text(lang) sets /Direction /R2L; Decision 6 now a template rule with explicit binding, no post-step; findings 2-7 to known-issues-adr
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS; findings 1-2 to `adr/known-issues-adr.md` §ADR 0003; HANDOFF §Next action line; closing to done. Prototype branch `card/p4-13-adr-render-engine` stays pushed, unmerged (throwaway code).
