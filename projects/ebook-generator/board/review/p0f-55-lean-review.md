@@ -4,14 +4,14 @@ title: Lean review — no follow-up cards for paper Mediums, review depth by ris
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [AGENTS.md, factory/standards/review-loop.md, factory/standards/severity-rubric.md, factory/agents/orchestrator.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-54-cost-levers]
 repo: knowledge-repo
 severity: Medium
 source: owner decision 2026-12-27 ("File the card", on the retrospective's changes 1-3)
 created: 2026-12-27
-review_round: 0
+review_round: 1
 review_lines: 1
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-28T23:35:30+0530
@@ -119,3 +119,4 @@ ticked: see their rows.
   three accepted Phase 4 cards are folded into `architecture/known-issues-architecture.md` after `risk-001…m1` leaves
   review.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: coordinator ran the checks the writer could not: `any-tool.sh` exit 0, `board-scripts.sh` 0 failure(s), `bash -n split.sh` ok, 155 entries in the 13 known-issues lists. Committed f14a566. To review.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC3 met; AC4 folded (moving the cards is p0f-56); AC5 tests pass. Next: reviewer-spec.
