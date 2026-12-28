@@ -114,6 +114,13 @@ def check_rm1(argv):
     if 'at once on a dispute' not in dp: f.append('AC5.2: deletion-payments omits the stops at once')
     walk=pc.split('**Regression check**')[1].split('**However long')[0] if '**Regression check**' in pc else ''
     if '5. `risk-001…f1` round-1 High 1' not in walk or 'Refund is currently not supported' not in walk: f.append('AC5.3: no walk step for f1 H1')
+    # m1 round-1 High 1: a payment the owner closed is never refunded again after a restore, erased user or not
+    rb=[l for l in open(argv[1]).read().splitlines() if l.startswith('| `refunded-by-owner` |')]
+    if not rb or 'goes to `closed-by-owner`' not in rb[0]: f.append('H1: replay leaves a closed payment row open')
+    if '**A payment the owner closed is never refunded.**' not in pc or 'rf_closed_by_owner' not in pc or 'api/payments/update.md' not in pc: f.append('H1: issuing ignores the close')
+    if 'finds no refund at Razorpay and stops it again' in pc or 'never a second refund' in pc: f.append('H1: false no-second-refund claim')
+    if 'has its open refund rows set `closed-by-owner`' not in m: f.append('H1: map restoreOutcomes lacks the close')
+    if '7. `risk-001…m1` round-1 High 1' not in walk: f.append('H1: no walk step')
     # links resolve (all architecture/*.md)
     slug=lambda h: re.sub(r'[^\w\- ]','',h.strip().lower()).replace(' ','-')
     heads={p:{slug(h) for h in re.findall(r'^#+ (.*)$',open(p).read(),re.M)} for p in glob.glob('*.md')}
@@ -159,6 +166,16 @@ VERDICT: FAIL
 
 Notes: ACs: AC1 met (all 25 create-normal.md answers have a row plus a default; Gaps entry on ADR 0001 Decision 4 present, 0001:64-66); AC2 met; AC4 met as worded (f2-f6) but the f4 fix adds finding 1; AC5 met; AC3 met. Read the card, `git diff 5092693 8db9209`, all of provider-calls.md and deletion-payments.md, module-map.md :46, :273-278, both done-card fences, ADR 0001 Decision 4 and F5, p4-06 AC9; quoted error texts re-fetched (create-normal.md, errors.md, paypal.md). Ran the suite on exports of 8db9209 and 5092693: 8db9209 check_map_all ALL PASS 0, m10/puts/m11/r1 PASS 0, check_map2 clean (55 fates, 14 eraseUser), readonly PASS, rm1 PASS 0; 5092693 rm1 FAIL 25. Files 246, 221, 282 (card 157); INDEXes exact; pre-flight refs accurate. check_r1's re-anchored version is prose on the card, and its third re-anchor no longer requires `owed`, next attempt in the `failed` row. Not checked: creation vs capture for the 6 months; the PayPal refusal text.
 ````
+**Round 1 fix (High 1 only; findings 2-5 are on `risk-001…m2-gathered`).**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | Yes, on the round-1 text (8db9209; architecture/ unchanged at a852f71): the finding's walk (02:00 backup P `refund-owed`/row `owner-fix`; 09:00 bank transfer and close; 11:00 `done` stores P `refunded-by-owner`; 14:00 UPI refunds enabled; 20:00 restore) reaches Issuing step 4, since steps 1-3 check only Razorpay's state and `restoreOutcomes` touches no row of a `refunded-by-owner` payment; provider-calls.md:182-186 claimed "never a second refund". The new check_rm1 block gives FAIL 5 (H1 lines) on that text | The close writes the owner's close note on the payment at Razorpay first (`PATCH /v1/payments/:id`, notes only, update.md read 2026-12-28; row `stopped` meanwhile; a refused note commits nothing more), provider-calls.md:187-196. Issuing step 2 refuses any payment `refunded-by-owner` in our database or carrying the note and lines the row up as `closed-by-owner`, :54-58, :67; the stop paragraph :156-157. The false claim replaced by "A restore cannot undo a close", :197-203, with the window left stated (a refused close, never retried, after paying outside). deletion-payments.md:139 (replay closes a `refunded-by-owner` payment's open rows), :149-152 (user not erased: the note), :154-155. module-map.md:46 `restoreOutcomes`, `resolveRefund`. Class row for the note :243; three alternatives :271-278; walk step 7 :220-226; INDEX counts 226/278 | check_rm1 PASS 0 (FAIL 5 on a852f71); the rest of the suite unchanged, below |
+
+Suite after the fix (from `architecture/`): check_map_all ALL PASS 0, check_m10 PASS 0, check_puts PASS 0, check_m11
+PASS 0, check_r1 PASS 0, check_map2 (28 modules, 126 edges, 0 bad, no cycle, 55 fates, 14 eraseUser), readonly
+PASS, check_rm1 PASS 0; files 282, 226, 278 lines; INDEX counts exact.
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -171,3 +188,4 @@ Notes: ACs: AC1 met (all 25 create-normal.md answers have a row plus a default; 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL recorded (1 High). Findings 2-5 filed on `risk-001…m2-gathered`. Stopped at the owner's 97% weekly line before fixing: next session fixes High 1 only, then round 2 (fresh reviewer, xhigh).
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix High 1 next session
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round-1 High 1 fixed: the owner's close is written on the payment at Razorpay (notes) before it commits; Issuing step 2 refuses a payment `refunded-by-owner` or noted and closes the row; the `done` replay closes a `refunded-by-owner` payment's open rows; false "never a second refund" replaced; check_rm1 gains the H1 block (FAIL 5 on a852f71, PASS 0 now); suite all PASS. For round 2 (fresh reviewer).

@@ -136,7 +136,7 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
 | `refund-owed` | Kept; the refund step below runs, on the payment's `billing_refunds` row (see the note below the table) |
 | `refund-pending` | Kept; the refund step's read settles it at once and daily (`processed`; or `failed`, or no refund of ours listed, and issued again unless [the stop](provider-calls.md#the-stop-and-the-failure-bound) applies) |
 | `refunded` | Kept if the restored row holds its refund id; else `refund-owed`, as above, until the provider's id is read |
-| `refunded-by-owner` | Kept: the owner settled it; nothing is issued |
+| `refunded-by-owner` | Kept: the owner settled it. In the same `db.tx` each of its refund rows not `processed` or `closed-by-owner` goes to `closed-by-owner`, since the restored database can hold one from before the close (`risk-001…m1` round 1, High 1); nothing is issued |
 
 - **Every `refund-owed` or `refund-pending` payment the replay leaves has a refund row.** The backup can predate
   the row (the refund decided after it), and the sweep and the daily read find a payment only through its row. So
@@ -146,8 +146,13 @@ would be, only forward: `created`, `failed`, `authorized`, `captured` to the sam
   ([provider-calls.md](provider-calls.md#keys-attempts-and-job-keys)). The step's receipt read raises the attempt
   past any failed refund and records a `pending` or `processed` one of ours; a `pending` row with nothing of ours
   listed has had its refund fail or never land, and goes back to `owed` as a failed refund does (author's choice).
+  No row of a payment the owner closed is issued again: the replay closes those of a `refunded-by-owner` payment
+  (the table above), and for a user not erased, whose close no record keeps, the refund step reads the owner's close
+  note at the provider and closes the row before any call
+  ([provider-calls.md](provider-calls.md#the-stop-and-the-failure-bound)).
 - **The refund step**, the one every refund in `billing` uses, reads the payment at the provider first (the two
-  calls above): it issues a refund only on a payment the provider shows `captured` and not refunded, and records
+  calls above): it issues a refund only on a payment the provider shows `captured` and not refunded, never on one
+  the owner closed (`refunded-by-owner`, or the owner's close note at the provider), and records
   `refunded` only with the provider's refund id, and only once the provider shows it `processed` (`refund-pending`
   until then; a refund that fails goes back to `refund-owed`, [provider-calls.md](provider-calls.md)). A payment the
   provider shows already refunded is recorded with that id, never refunded again. A refusal (ADR 0001 F5, low balance) leaves it `refund-owed` and alerts the

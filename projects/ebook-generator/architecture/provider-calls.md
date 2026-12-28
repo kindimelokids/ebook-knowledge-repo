@@ -43,16 +43,20 @@ refund `billing` decides is of the whole payment. Every refund path decides this
 Three states wait: `refused` (a balance too low, until payments come in), `owner-fix` (a fault in the owner's account or
 keys, retried until the owner fixes it, at most 7 days) and `stopped` (an answer that will not clear, or whose next
 step is the owner's: [the stop](#the-stop-and-the-failure-bound)). `closed-by-owner` ends a row the owner refunded
-outside Razorpay. The **payment** follows its row: `refund-owed` while `owed`, `refused`, `owner-fix` or `stopped`,
+outside Razorpay, a close first written on the payment at the provider, so no restore reopens it. The **payment** follows its row: `refund-owed` while `owed`, `refused`, `owner-fix` or `stopped`,
 **`refund-pending`** while `pending`, `refunded-by-owner` once `closed-by-owner`, and **`refunded` only when the
 provider shows the refund `processed`**: "Final success state. The
 money has left Razorpay" (https://razorpay.com/docs/payments/payment-gateway/s2s-integration/refunds/how-to-integrate.md).
 
 **Issuing**, after the commit; this is [the refund step](deletion-payments.md#payments-after-a-restore):
-1. It reads the payment and its refunds (`GET /v1/payments/:id`, `GET /v1/payments/:id/refunds`; each refund has
-   `id`, `receipt` and `status`: `pending`, `processed` or `failed`;
+1. It reads the payment, its `notes` included, and its refunds (`GET /v1/payments/:id`,
+   `GET /v1/payments/:id/refunds`; each refund has `id`, `receipt` and `status`: `pending`, `processed` or `failed`;
    https://razorpay.com/docs/api/refunds/fetch-multiple-refund-payment.md).
-2. If a refund whose `receipt` is one of this payment's attempt keys is `pending` or `processed`, it records that
+2. **A payment the owner closed is never refunded.** If the payment is `refunded-by-owner` in our database (a
+   restore's replay can keep it while bringing its row back from before the close), or step 1's read shows the
+   owner's close note (`rf_closed_by_owner`, [the owner's call](#the-stop-and-the-failure-bound)), the row goes to
+   `closed-by-owner`, the payment to `refunded-by-owner`, and the step stops with nothing sent.
+   If a refund whose `receipt` is one of this payment's attempt keys is `pending` or `processed`, it records that
    refund, and the step stops. So does a full refund by any other refund, such as one the owner made in the
    provider's dashboard. A **part** refund by any other (`refund_status` `partial`, no refund of ours) sends the
    row to `stopped` with nothing sent (author's choice: the owner has acted on this payment by hand, so the rest is
@@ -60,10 +64,10 @@ money has left Razorpay" (https://razorpay.com/docs/payments/payment-gateway/s2s
 3. **The age check.** If the payment's **age mark** (its `created_at` in step 1's read, plus 6 calendar months and
    14 days; [why](#the-stop-and-the-failure-bound)) has passed, the row goes to `stopped` and nothing is sent. So does
    a row that has reached the failure bound.
-4. Otherwise, on a payment the provider shows `captured`, it calls `POST /v1/payments/:id/refund`. The
-   `X-Refund-Idempotency` header and `receipt` are both set to the current attempt's key, with the same body on every
-   try (https://razorpay.com/docs/api/refunds/create-normal.md): "the idempotency key ensures the refund is created
-   only once, never duplicated"; "the request body must be the same as the first request for idempotency to work";
+4. Otherwise (not closed by the owner, step 2), on a payment the provider shows `captured`, it calls
+   `POST /v1/payments/:id/refund`. The `X-Refund-Idempotency` header and `receipt` are both set to the current
+   attempt's key, with the same body on every try (https://razorpay.com/docs/api/refunds/create-normal.md): "the
+   idempotency key ensures the refund is created only once, never duplicated"; "the request body must be the same as the first request for idempotency to work";
    "`receipt` is treated as an idempotency key".
 5. It records the answer by compare-and-set, as [below](#what-each-provider-answer-does).
 
@@ -149,7 +153,8 @@ create-normal.md's error list (read 2026-12-27) unless another code or page is n
 A refund that will not clear, or whose next step is the owner's, ends in **`stopped`**: the payment stays
 `refund-owed`, the owner is alerted **once**, and the row is listed on the admin's payments screen as the owner's
 call. Nothing issues it again: the sweep takes `owed` and `owner-fix` rows, a capture and the daily retry `refused` ones,
-the daily read `pending` ones, and none takes a `stopped` row. Five ways in:
+the daily read `pending` ones, and none takes a `stopped` row; a row of a payment the owner closed, even one a restore
+brings back in a state they take, is closed by Issuing step 2 before any call. Five ways in:
 - **The 6-month limit, however it arrives.** The 400 "Refund is not supported by the bank because the payment is more
   than 6 months old" (https://razorpay.com/docs/payments/refunds/errors.md; create-normal.md has the limit only
   under `failed`: "Normal refund is not possible for a payment which is more than 6 months old",
@@ -179,11 +184,23 @@ a normal refund (ADR 0001 E6).
   read comes first, so a refund the owner made at Razorpay meanwhile (an Instant Refund, which costs a fee, ADR 0001
   A6, or a full dashboard refund) is recorded with its refund id (step 2), and the payment ends `refunded` once it is
   `processed`; no second refund is sent.
-- **Close it as refunded outside Razorpay** (by bank transfer, say): the row goes to `closed-by-owner` with the
-  owner's id, the time and a note, and the payment to **`refunded-by-owner`**, a final state that holds no refund
-  id; `refunded` keeps its rule of holding the provider's. A close made in ADR 0006's lost day comes back with a
-  restore as the row it was; its next step finds no refund at Razorpay and stops it again with an alert, which the
-  owner closes again (accepted: the alert is about a payment already settled, never a second refund).
+- **Close it as refunded outside Razorpay** (by bank transfer, say; the screen asks for the close before paying
+  outside, as an `owner-fix` row is resent every 10 minutes until then). First the row goes to `stopped` in its own
+  `db.tx`, so nothing issues it meanwhile. Then, outside any `db.tx`, `billing` writes the owner's close note on the
+  payment at the provider and reads it back: `PATCH /v1/payments/:id`, "You can modify an existing payment to update
+  the `Notes` field only" (https://razorpay.com/docs/api/payments/update.md, read 2026-12-28), key
+  `rf_closed_by_owner`, the close time as value, sent with the payment's notes read just before (whether an update
+  merges or replaces them is `UNVERIFIED`). Only then does the row go to `closed-by-owner` with the owner's id, the time and a
+  note, and the payment to **`refunded-by-owner`**, a final state that holds no refund id; `refunded` keeps its rule
+  of holding the provider's. If the provider refuses the note (keys at fault, an outage), nothing more commits: the
+  row stays `stopped`, the screen says so, and the owner tries again.
+- **A restore cannot undo a close** (`risk-001…m1` round 1, High 1). A close in ADR 0006's lost day can come back as
+  the row it was (`owed`, `owner-fix`, `pending`), and a bank transfer leaves no refund at Razorpay to find. The
+  provider keeps the note, so the row's next step closes it (Issuing, step 2) before any call, for any user; for an
+  erased user the `done` record's `refunded-by-owner` also closes the rows in the replay
+  ([deletion-payments.md](deletion-payments.md#payments-after-a-restore)). Left (accepted, author's): an owner who
+  paid outside before a close the provider refused, never retried, then lost to a restore; that row is issued again
+  once its fault clears.
 
 **Regression check** (AC3 of `risk-001…f1`, steps 5-6 added by `risk-001…m1`; a paper walk, since no code exists).
 1. A refund is refused for low balance; the row waits in `refused` past the payment's age mark.
@@ -200,7 +217,13 @@ a normal refund (ADR 0001 E6).
 6. `risk-001…f1` round-2 Medium 1: "Request failed because another payment operation is in progress." and
    "Refund has already been processed.". **Expected:** the first stays `owed` and is resent; the second records the
    refund found. Before (d0d78a1): both `stopped` at once.
-Steps 1-4 fail on the text at 8bbb7ae (no step 3, `failed` always → `owed`), steps 5-6 on the texts named; all pass here.
+7. `risk-001…m1` round-1 High 1: 02:00 backup (payment P `refund-owed`, row `owner-fix`, "Refunds cannot be created
+   on your account for upi payments."); 09:00 the owner pays by bank transfer and closes it; 11:00 the user's erasure
+   stores P `refunded-by-owner` in the `done` record; 14:00 Razorpay enables UPI refunds; 20:00 restore from 02:00.
+   **Expected:** the replay keeps P and sets its row `closed-by-owner`; a row still `owner-fix` is closed by Issuing
+   step 2 (P `refunded-by-owner`, or the note). Not erased: P is back to `refund-owed`; step 2 reads the note and
+   closes both. No call either way. Before (8db9209): the sweep read no refund and sent one: refunded twice.
+Steps 1-4 fail on the text at 8bbb7ae (no step 3, `failed` always → `owed`), steps 5-7 on the texts named; all pass here.
 
 **However long the outage.** The runner may end an entry after its own retry limit. The row stays `owed`, and the
 sweep enqueues it again every 10 minutes. A row that has stayed `owed` for 24 hours alerts the owner once (author's
@@ -217,6 +240,7 @@ but errors.md does.
 | Checkout (`billing.pay`) | `billing`, in the request | Creates and records a provider order before the user pays; no money moves until the user pays that recorded order |
 | Capture | none | `billing` never calls capture: auto-capture is the default (capture-settings.md, [deletion-payments.md](deletion-payments.md#payments-after-a-restore)) |
 | Any other retried provider failure | the queue that owns it | **The class** (`risk-001…f1`, `…m1`): every call above that can fail without clearing has a stop. A refund: the age mark, the failure bound, the stop at once on an answer only the owner can settle, and 7 days `owner-fix` on one the owner can fix. Every answer in create-normal.md's error list (read 2026-12-27) has its own row; one not named is `owner-fix`; the 6-month 400 is errors.md's. A mandate cancel: 14 days. A debit: f09's retry schedule, then the plan's own outcome. A timeout or an unnamed 5xx retries without end on purpose, since it moves no money and clears when the provider recovers, and alerts once at 24 hours; the 500 "Merchant id not found in authentication", which does not clear by itself, is `owner-fix`. Found no other unbounded path |
+| The owner's close note | `billing`, in `resolveRefund` | Moves no money, but every refund step reads it ([the owner's call](#the-stop-and-the-failure-bound)): written outside any `db.tx`, after the row is `stopped`, and read back before the close commits; a repeat writes the same note; a refusal commits nothing more and the row stays `stopped`, listed |
 | Reads: the refund step, the restore's reads, `recheck` | `billing` | Read-only, so any repeat is safe; each applies its result only forward |
 | A message, a file, an AI call | `messaging`, `blob-store`, `ai-text` | Not money: a message is keyed (ADR 0008), a file `put` never overwrites (`created \| exists`), an AI call's cost is recorded by `metering`. A lost record repeats at most a send or a cost, accepted where each is mapped |
 
@@ -244,3 +268,11 @@ but errors.md does.
 - **`refunded` with no refund id for a refund the owner made by hand.** A restore turns a `refunded` with no id back
   into `refund-owed` ([deletion-payments.md](deletion-payments.md#payments-after-a-restore)); a state of its own
   keeps the rule and records who settled it.
+- **Trust the provider's refund state alone after a restore** (the text at 8db9209). A bank transfer leaves nothing
+  at Razorpay, so a restored `owner-fix` row is sent again once its fault clears: a second refund (`…m1` round 1,
+  High 1).
+- **An ADR 0006 record per close** (`billing/closed/<paymentId>.json`, replayed by the runbook). It would hold, but
+  it adds a `billing` → `blob-store` edge, a runbook step and a 10-minute owed window; the note rides on the read
+  every refund step already makes.
+- **Hold every restored refund row for the owner** after a restore. Safe, but every owed refund then waits on the
+  owner after each restore, whether or not anything was closed.
