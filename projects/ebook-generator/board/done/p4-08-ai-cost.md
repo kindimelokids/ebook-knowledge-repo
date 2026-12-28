@@ -4,7 +4,7 @@ title: "Prototype: what one real book costs to write, per tier, with the judge a
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/ai-cost]
 depends_on: [p4-02-book-schema]
 repo: both
@@ -113,3 +113,4 @@ Fixes before round 2 (Highs only; Mediums and Lows go to the gathered follow-up 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). 
 - 2026-12-29 s-p4-08: round 1 FAIL (2 High fixed: rates over every planned chapter, kept-failing chapters stated; answer to AC2 now **no** for both tiers), round 2 PASS. Mediums/Lows of both rounds on `p4-08-ai-cost.m1-gathered`. App branch `card/p4-08-ai-cost` (`564a1ce`) kept pushed, not merged: a throwaway prototype, as `p4-04`'s.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to done/. VERDICT: PASS (round 2)
