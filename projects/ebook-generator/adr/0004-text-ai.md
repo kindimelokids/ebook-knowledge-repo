@@ -45,7 +45,8 @@ the author's**, owner-delegated 2026-12-28: recommended option, for the owner's 
    returns either valid JSON matching the schema or a typed `invalid-answer` failure with the raw text kept for the
    caller's retry. Callers never learn which mode ran.
 5. **No paying tier on any model until it clears the release bar** below, measured for that tier. `deepseek-flash` as
-   prompted in `p4-08` does not clear it (67–71% against 90% and 98%, E6). A tier's production model is recorded then,
+   prompted in `p4-08` does not clear it: it misses even `p4-08`'s looser rubric (67–71% against 90% and 98%, E6), and
+   was never scored against N6's ≥ 4 for simplicity. A tier's production model is recorded then,
    in a new ADR that leaves this one standing as the local default.
 6. **The judge must be able to differ from the writer.** The routing table keeps `judge` a purpose of its own. Locally
    it is the same model (only one key exists); for a paying tier the judge is a different model from the writer
@@ -56,14 +57,18 @@ the author's**, owner-delegated 2026-12-28: recommended option, for the owner's 
 `p4-08`, 2026-12-28, `deepseek-flash` thinking off, writing and judging; ₹ at the **peak** price (E8) and ₹93.50 = $1
 (E9). Off-peak is half, but orders arrive at any hour and N2 gives 30 minutes, so peak is the planning price (author).
 
-| Tier (pages) | Books measured | Text ₹ per book, peak | Off-peak | Full pass, first call / after retry, of planned chapters | Against the price points |
+| Tier (pages) | Books measured | Text ₹ per book, peak | Off-peak | Full pass on `p4-08`'s rubric (not the bar), first call / after retry, of planned chapters | Against the price points |
 |---|---|---|---|---|---|
 | Basic (50) | 8: 4 types × en, hi | ₹0.58–11.35, mean ₹5.79 (en mean ₹4.13, hi ₹7.45) | ₹0.29–5.67 | **69% / 71%** (40 / 41 of 58) | ₹20 price: text fits for all 8. N1 ≤ ₹10 for text, images and rendering: over on text alone at peak for 2 of 8 (hi course ₹11.13, hi case ₹11.35); 3 of 8 if missing chapters were written (₹15.34, ₹12.98, ₹12.97) |
 | Standard (between 50 and 300) | none: its maximum length is not set (SPEC §Left to Phase 4, E10) | — | — | — | No price point set |
 | Premium (300) | 6: 4 en, hi course and picture book | en ₹3.35–50.82 (mean ₹28.77); hi course ₹62.00, picture book ₹6.01; hi case ≈ ₹73 and how-to ≈ ₹39 `UNVERIFIED` (projected, not run) | half | **67% / 69%** (186 / 191 of 277) | "Higher tiers cost more" (E11); no number yet |
 
-**Quality.** The bar's shortfall is format and length, not writing: of chapters that passed the code checks, the judge
-passed 98% (Basic) and 97% (Premium) at the first call, mean scores 4.14–4.59 of 5 (E6). 103 of 335 planned chapters
+**Quality.** Against `p4-08`'s own rubric (every criterion ≥ 3, mean ≥ 3.5, E3) the measured shortfall is format and
+length: of chapters that passed the code checks, that judge passed 98% (Basic) and 97% (Premium) at the first call,
+mean scores 4.14–4.59 of 5 (E6). **That rubric is looser than the product's validator** (N6: simplicity ≥ 4 per
+chapter; F4 also judges repetition and topic fit and finds sensitive content, N7; E16), and `p4-08` kept only each
+chapter's mean score, not its scores per criterion. So whether `deepseek-flash` meets N6, or F4's other checks, is
+**unknown**: the writing is not shown to be good enough, only not shown to fail. 103 of 335 planned chapters
 failed the code checks: 73 kept although still failing (71 for length), and 30 missing. Of the 22 missing Premium ones,
 only **6 never gave valid JSON**; 16 gave valid answers that failed the checks and were discarded by the prototype's
 retry rule (E6). Retries were 16–62% of each book's cost.
@@ -79,10 +84,15 @@ judging within 7 minutes (case Premium English 5.2, how-to 6.7, longest call 39 
 
 ## The release bar, and what must change to clear it
 
-**The bar** (E3): for one tier and one model, on at least that tier's `p4-08` book set (4 types × en, hi), counting every
-planned chapter: ≥ 90% pass the code checks **and** the judge at the first judge call, ≥ 98% after one retry; the judge
-a different model from the writer (Decision 6); text cost within that tier's budget from `p4-11` (for Basic, N1 less
-images and rendering). Each change below is what the measurements point to; none is tested. Costs at today's prices.
+**The bar** (the thresholds from E3, the checks from the SPEC, E16): for one tier and one model, on at least that tier's
+`p4-08` book set (4 types × en, hi), counting every planned chapter, a chapter **passes** only if it passes what the
+product's validator (F4) will apply at run time: the free checks (schema, counts, length, readability, answers) and the
+AI judge on every F4 criterion, **simplicity ≥ 4 out of 5 at the reader level (N6)**, accuracy, repetition and topic
+fit, each scored and kept per criterion. ≥ 90% must pass at the first judge call and ≥ 98% after one retry. Also:
+the judge's sensitive-content finding is right on a labelled sample with N7's cases (an unticked medical topic, an
+unflagged topic with a medical chapter), 100%; the judge is a different model from the writer (Decision 6); text
+cost within that tier's budget from `p4-11` (for Basic, N1 less images and rendering). `p4-08`'s rubric (≥ 3 each,
+mean ≥ 3.5) is **not** the bar: it was a first proxy, and no model is cleared on it. Each change below is what the measurements point to; none is tested. Costs at today's prices.
 
 | # | Change | Module | Why, from `p4-08` | What settles it, and its cost |
 |---|---|---|---|---|
@@ -93,6 +103,7 @@ images and rendering). Each change below is what the measurements point to; none
 | B5 | An independent judge: a second model family for `judge` | `ai-text` routing | KICKOFF needs it (E7); the same-model judge passed 97–98% | Needs a second provider's key (owner). Judging the 305 `p4-08` chapters again costs about their judge share, ≈ 6–36% of a book's cost on that model's prices `UNVERIFIED` |
 | B6 | Other models per tier (Claude, OpenAI, Gemini) on the same book set | `ai-text` settings | Only DeepSeek measured (E1) | Owner's keys. Price × `p4-08`'s measured tokens (1.78 M output, 1.11 M input for 14 books): Haiku 5.5 ≈ $1.0, Sonnet 5.5 ≈ $20 at list price `UNVERIFIED` (Claude counts ~30% more tokens per character, E14) |
 | B7 | Human blind scoring of chapters from the candidate models | — | Research row 21; the AI judge is no substitute | People's time, no API cost |
+| B9 | Score per F4 criterion, N6's threshold, and N7's labelled sample in every bar run | `validator` judge prompt, the run's records | `p4-08` recorded only mean scores against a ≥ 3 rubric (E3, E6) | Part of the B1 rerun: no extra calls, a longer judge answer (judge answers were 54,173 of 1,859,360 output tokens, 2.9%, `calls.csv`) |
 | B8 | Hindi word counts at Hindi's words per page | `writer` targets | `p4-08` asked Hindi books for English words per page; `p4-03` measured 590 against 492 (E15), so Hindi costs are likely ~20% low `UNVERIFIED` | Arithmetic once `layout` fixes Hindi's figures |
 
 Thinking stays off by default: on one chapter, thinking on scored 5.0 against 4.8 in English and, for `deepseek-v4-pro`,
@@ -117,10 +128,10 @@ resolved routing table.
 | Alternative | Why rejected | What would change our mind |
 |---|---|---|
 | Claude Sonnet 5.5 as the local default (the demo's other preset) | The owner has no Anthropic API budget (E1). List output price $10 against DeepSeek's $1.20 per million (E8, E14): ~8× for the same tokens, more since Claude counts more tokens per character | The owner adds a key with a cap; B6 shows it clears the bar where `deepseek-flash` does not |
-| `deepseek-v4-pro`, or thinking on, for Premium now | No measured quality gain (one chapter, 4.6–5.0 against 4.8) at 1.29×–6.37× the cost; the failures are format and length, which a larger model or thinking does not address by itself (pro, thinking off, still needed a code retry in Hindi) (E6) | A measured run where it clears the bar and `deepseek-flash` with B1–B4 does not |
+| `deepseek-v4-pro`, or thinking on, for Premium now | No measured quality gain on `p4-08`'s rubric (one chapter, 4.6–5.0 against 4.8; N6 not scored) at 1.29×–6.37× the cost; the failures are format and length, which a larger model or thinking does not address by itself (pro, thinking off, still needed a code retry in Hindi) (E6) | A measured run where it clears the bar and `deepseek-flash` with B1–B4 does not |
 | An open-weight model on this Mac (no account at all) | This Mac is an Intel i7-8850H with 16 GB (E13); speed and quality of a local model on it are unmeasured and N2 is 30 minutes. Installing and serving one is new work for a provisional choice | A measured local run that meets N2 and the bar; or the owner wants no outside text service at all |
 | Call a vendor SDK from `writer` and `validator` directly, no port | Puts vendor types in core modules (module map rule, E2) and makes a model change touch several modules, failing the boundary test | None: the port costs one module |
-| Decide DeepSeek as the production model for every tier now | It fails the committed bar (E6); its judge is not independent (E7); its terms for users' content are not researched (`UNVERIFIED`) | B1–B5 pass on DeepSeek, and its terms are checked |
+| Decide DeepSeek as the production model for every tier now | It fails even `p4-08`'s looser rubric (E6) and was never scored against N6 (E16); its judge is not independent (E7); its terms for users' content are not researched (`UNVERIFIED`) | B1–B5 pass on DeepSeek, and its terms are checked |
 | Decide nothing until other keys exist | Blocks the owner's "end to end on this Mac" (E1); the port and settings are needed whatever the model | — |
 
 ## Consequences
@@ -174,12 +185,13 @@ resolved routing table.
 | E12 | Ten cheapest images ₹6.5 (Recraft V4.1 Flash V2); C5 text figures are arithmetic, `UNVERIFIED` | `research/ai-cost.md` C5.4, C5.1–C5.3 (verified in `verification-ai-cost.md`) | 2026-12-21 |
 | E13 | Render cost per 1,000 pages $0.0004–0.0045, `UNVERIFIED` off this Mac; this Mac: Intel i7-8850H, 16 GB | `prototypes/renderer-bench/README.md` §Answers, `machine.json` | 2026-12-25 |
 | E14 | Claude Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 / $0.50 per million; current Claude models make ~30% more tokens for the same text | `research/ai-cost.md` C1.1, C3.2 | 2026-12-19 |
+| E16 | N6: each chapter ≥ 4 of 5 for simplicity at the reader level, by the AI judge (F4); N7: 100% of sensitive cases carry the disclaimer, checked in Phase 7 on an unticked medical topic and an unflagged topic with a medical chapter; F4: free checks then the AI judge on accuracy, simplicity, repetition, topic fit and sensitive content | `specs/SPEC.md` §Non-functional requirements N6, N7; §Core flows F4 | 2026-12-23 |
 | E15 | Words per page: 492 English, 590 Hindi in the same workbook column | `prototypes/page-fit/README.md` row 1 | 2026-12-26 |
 
 ## Revisit when
 
 - The owner adds another provider's key (B5, B6): measure it on the book set, then write the tier's production ADR.
-- A rerun with B1–B4 on `deepseek-flash` clears the bar, or still misses it: decide whether DeepSeek can carry Basic.
+- A rerun with B1–B4 and B9 on `deepseek-flash` clears the bar, or still misses it: decide whether DeepSeek can carry Basic.
 - DeepSeek changes the model behind `deepseek-flash` (the `usage` model id changes), its prices, or retires the name.
 - `p4-11` sets Basic's image count, making the text budget a number (today ≈ ₹3.5 `UNVERIFIED`).
 - Before any paying tier opens, at the latest at the Phase 7 launch check.

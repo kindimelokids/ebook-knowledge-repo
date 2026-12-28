@@ -70,7 +70,29 @@ The module map's `ai-text` port has no deciding card. `p4-08` measures cost and 
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (0 Critical, 1 High, 7 Medium, 3 Low), reviewer-architecture (effort high), 2026-12-29, pinned 5079313
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | adr/0004-text-ai.md:47-48, :65, :82-85, :139; SPEC N6, F4 | the release bar is p4-08's rubric (each ≥ 3, mean ≥ 3.5) while N6 needs simplicity ≥ 4 per chapter and F4 also checks repetition and sensitive content (N7); "shortfall is format and length, not writing" is unsupported: only mean scores were kept |
+  | 2 | Medium | :3, :11, :30-52 | six decisions in one ADR (as ADR 0005 #5) |
+  | 3 | Medium | :43-46, :89; book-schema.json | DeepSeek strict mode rejects allOf/if/not/minItems/maxItems/minLength used by the book schema; required-all changes book-model's schema; strict needs the /beta base URL |
+  | 4 | Medium | :37-39, :140-141 | the port has no image input, so "meets ADR 0005 Decision 7" is false |
+  | 5 | Medium | :50-52 vs :84, :93 | "independent" judge: different model vs different model family |
+  | 6 | Medium | :94, :132 | B6 $1–20 priced on 14 books, not the full set; Claude's +30% tokens left out; Sonnet ≈ $35–40 |
+  | 7 | Medium | :96, :144, :177 | B8 uses plain-column +20%; laid-out Hindi is 296 vs 269, +10% |
+  | 8 | Medium | :40-42, :113, :139 | catalog cannot check that a re-routed row cleared the bar |
+  | 9 | Low | :112, :138 | one price per row: metering records peak price for off-peak calls |
+  | 10 | Low | :122, :124 | two rejected alternatives have no trigger |
+  | 11 | Low | :62, :82 | Standard has no p4-08 book set for the bar |
+  Arithmetic, pass rates, ₹ ranges, wall times recomputed and correct; only corrected p4-08 figures quoted; DeepSeek pages fetched and matching.
+  ```
+Fixes before round 2 (High only; Mediums and Lows go to `adr/known-issues-adr.md` at closing):
+
+| # | Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|---|
+| 1 | High: release bar weaker than N6/F4/N7; quality conclusion unsupported | yes: SPEC N6 "4 or more out of 5 for simplicity"; app `d562c15` QUESTION.md rubric "every criterion ≥ 3 and mean ≥ 3.5"; `units.csv` has only `judge1_mean` | ADR: the bar is now F4's checks as the validator applies them, simplicity ≥ 4 (N6), accuracy, repetition, topic fit scored per criterion, plus N7's labelled sensitive sample at 100% (§The release bar); `p4-08`'s rubric stated as a proxy that clears no model; §Each tier's quality paragraph says N6 and F4's other checks are unknown for `deepseek-flash`; table column relabelled; Decision 5, two rejected-alternative rows and Revisit updated; new B9 (per-criterion scores in the rerun, no extra calls, judge answers 2.9% of output tokens) and E16 (SPEC N6, N7, F4) | `grep -n "N6\|unknown\|not the bar" adr/0004-text-ai.md`: :49, :68-71, :90, :106, :131, :134, :188 |
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
