@@ -4,7 +4,7 @@ title: A scripted way to fold a todo card into a known-issues list (release.sh r
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -14,6 +14,8 @@ created: 2026-12-28
 claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T00:07:06+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-56-fold-release — A scripted way to fold a todo card into a known-issues list
@@ -91,3 +93,4 @@ Re-run numbers: board-scripts 553 ok / 0 failures, any-tool 13, session-identity
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: `depends_on` on `p0f-55` removed: `p0f-55` round 1 High 2 needs this card's move to tick its AC4, so this runs first (no circular wait). It touches only `release.sh`, its tests and claim-protocol.md, none of which `p0f-55`'s fix edits.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-69ed8f37: `release.sh --folded <list> -m 'folded into <list-name>' <id>...` built test-first; also touched `README.md`, `factory/INDEX.md` and `definition-of-done.md` (they describe the script / the closures; not in `modules`). AC5 (the 155-card run) left to the coordinator, to run after review.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). fold move built test-first; AC5 (the 155-card run) is the coordinator after review
