@@ -156,7 +156,21 @@ VERDICT: FAIL
 Notes: Scope: the card, the parent's round-2 verdict, b9d1380's files on master, and the INDEX and header of all 17 known-issues-*.md (Glob, same 17 as find). Confirmed: the four planning files name no fixed path and link to an existing anchor; AC-to-evidence line numbers match; citing files agree. Not verified (no shell): git show b9d1380, running known-issues-rule.sh, the claimed exit 1 at dd06e8a. The 155 board-scripts failures are p0f-57, not graded.
 ````
 
-- Round 2: pending — fresh
+- Round 2: `reviewer-spec`, fresh agent, effort high, 2026-12-29
+
+````
+VERDICT: FAIL
+
+Round-1 High 1 is fixed: selection by tag works for every module named in the task (details in Notes). The fix adds one new High, in its own regression test.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/known-issues-rule.sh:117-120 (self-tests g, h), against :60-66 | New in the fix. Neither new self-test can fail. Both edit the scratch list with `sed -i.bak`, which leaves `projects/p/adr/known-issues-adr.md.bak` in the scratch repo. The find at :60 (`-iname '*known*issues*'`) picks that file up. It does not match `projects/*/*known-issues-*.md` at :65, because it ends in `.bak`, so :66 reports "a list the rule's find does not return". `expect … some` is therefore met in g and h whatever `tags()`/`modules()` do. Check 4, the one behaviour this fix adds, has no working self-test. The card's "Two new self-tests … both fail" is true only for this unrelated reason. The real-repo run on the pre-fix tree showed the check working once. The real repo now passes, so nothing protects the check from here on. This is "missing test for the behaviour the card added" (severity-rubric Code row, High). | Later, `module-map.md`'s `## Allowed calls` heading is renamed, or someone edits the awk in `tags()`. `modules()` now returns nothing, so every INDEX line and tag compare as empty and check 4 reports no defect. Self-tests g and h still print `ok` (the .bak defect), and the real repo prints `ok`. A new section is then added whose INDEX line leaves out a module its `Modules:` names. review-loop.md:269-270 tells planners "the INDEX is enough while it passes", so the planner for the missing module skips that section. That is round-1 High 1 again, with a green test. |
+| 2 | Medium | factory/standards/review-loop.md:268-276 (step 3 "each section with no tag whose INDEX line names no feature or module"); prototypes/print-files/known-issues-print-files.md:14; architecture/known-issues-architecture.md:51, :67 | New in the fix. Before it, a section whose INDEX line named nothing was loaded unambiguously. Now step 3 selects by tag, and the "no tag" clause does not cover a tag paragraph that names no `module-map.md` module. print-files §1 has `Module: \`prototypes/print-files\``. Architecture §3-§4 say `Module: none (…read by \`metering\`, \`catalog\`…)`, and the script counts those two names while a reader may take the "none" literally. reviewer-plan:58 flags a skip only when the tag *names* a scheduled module, so it accepts this skip. | A `render` planner (F5/F8) reads the body tags rather than the INDEX, as step 2's fallback and reviewer-plan:56-57 both show. print-files §1 has a tag, and it names no module, so neither branch of step 3 selects it. Print-files finding 2 is then never accounted for: Typst tags every picture ICCBased, so Typst books fail IngramSpark row 8 and Pothi row 7. A planner reading only the INDEX would load it (the line names nothing), so the result depends on which reading the planner uses. Hence Medium. |
+
+Notes: Scope: the card and 495aec1's files as they stand on master. All 17 known-issues lists read (INDEX lines and every Modules?: line) and module-map.md §Allowed calls and §Flows. Check 4 worked by hand on all 17: no disagreement now, so the real-repo ok is plausible. Coverage by tag confirmed: F12 gets ADR §1, §2, §4, §5, §6; jobs §3, §5; generation §1, §3, §5 and the ai-cost list; render §3, §6; F11 metering/catalog arch §3-§4. Round-1 findings 2-3 not made worse. Not verified (no shell): running the script, the .bak behaviour by execution (follows from :60-66 and :117-120), git contents of 495aec1, the 21 defect lines on dd06e8a. The 155 board-scripts failures are p0f-57.
+````
+
 
 ## Handoff log
 
