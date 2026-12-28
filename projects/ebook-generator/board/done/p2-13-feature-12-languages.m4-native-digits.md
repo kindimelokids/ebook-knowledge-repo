@@ -3,7 +3,7 @@ id: p2-13-feature-12-languages.m4-native-digits
 title: "Say whether AC9's 0-9 rule covers digits a user types and digits the AI writes"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-13-feature-12-languages]
 repo: knowledge-repo
@@ -61,6 +61,11 @@ Close round 1 finding 4 of `p2-13-feature-12-languages` in `specs/features/featu
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f12.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f12.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: filed from `p2-13-feature-12-languages` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f12.md. folded into known-issues-f12.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

@@ -1,21 +1,21 @@
 ---
-id: p2-13-feature-12-languages.m6-shaping-check
-title: "Make the validator catch wrongly joined letters, not only missing ones"
+id: p2-13-feature-12-languages.m9-native-speaker-wording
+title: "AC27: native speaker, as the owner chose, not "fluent reader""
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-13-feature-12-languages]
 repo: knowledge-repo
-severity: Medium
-source: review of p2-13-feature-12-languages round 1, 2026-12-22 (finding 6, Medium)
+severity: Low
+source: review of p2-13-feature-12-languages round 1, 2026-12-22 (finding 9, Low)
 claimed_by:
 claimed_at:
 branch:
 created: 2026-12-22
 ---
 
-# p2-13-feature-12-languages.m6-shaping-check — Make the validator catch wrongly joined letters, not only missing ones
+# p2-13-feature-12-languages.m9-native-speaker-wording — AC27: native speaker, as the owner chose, not "fluent reader"
 
 ## INDEX
 1. [Goal](#goal)
@@ -28,13 +28,13 @@ created: 2026-12-22
 
 ## Goal
 
-Close round 1 finding 6 of `p2-13-feature-12-languages` in `specs/features/feature-12-languages.md`. The reviewer's row, unedited:
+Close round 1 finding 9 of `p2-13-feature-12-languages` in `specs/features/feature-12-languages.md`. The reviewer's row, unedited:
 
-> | 6 | Medium | feature-12-languages.md:104-107 | AC18 requires correct conjuncts and Urdu joining, but the validator check and AC21 cover only characters that "cannot show" | Malayalam conjuncts drawn unjoined pass the validator and are delivered |
+> | 9 | Low | feature-12-languages.md:146-147 | AC27 says "one fluent reader per language"; the owner's option was "Native speaker per language" | A fluent non-native reader signs off Urdu screens |
 
 ## Acceptance criteria
 
-- [ ] AC1 — AC18's check, and AC21's failure path, cover letters drawn but wrongly joined (conjuncts, Urdu joining), or the file states how such pages are otherwise kept from delivery (for example a Phase 7 check per language).
+- [ ] AC1 — AC27 and the Open questions row 7 say "native speaker", matching the option the owner picked on 2026-12-22.
 - [ ] AC2 — `specs/features/feature-12-languages.md` stays ≤300 lines with its INDEX first; any choice goes to the owner (or, while delegation stands, takes the recommended option marked owner-delegated); SPEC.md is not edited (recorded for `p2-15` if it changes SPEC).
 
 ## Files to load
@@ -60,6 +60,11 @@ Close round 1 finding 6 of `p2-13-feature-12-languages` in `specs/features/featu
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f12.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f12.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: filed from `p2-13-feature-12-languages` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f12.md. folded into known-issues-f12.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

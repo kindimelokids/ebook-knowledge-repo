@@ -1,21 +1,21 @@
 ---
-id: p2-13-feature-12-languages.m11-inline-quotation
-title: "AC22a: does a quoted English sentence inside running text count as set apart"
+id: p2-13-feature-12-languages.m12-urdu-code-direction
+title: "AC17: direction of set-apart English or code blocks in Urdu books"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-13-feature-12-languages]
 repo: knowledge-repo
 severity: Medium
-source: review of p2-13-feature-12-languages round 2, 2026-12-22 (finding 2, Medium)
+source: review of p2-13-feature-12-languages round 2, 2026-12-22 (finding 3, Medium)
 claimed_by:
 claimed_at:
 branch:
 created: 2026-12-22
 ---
 
-# p2-13-feature-12-languages.m11-inline-quotation — AC22a: does a quoted English sentence inside running text count as set apart
+# p2-13-feature-12-languages.m12-urdu-code-direction — AC17: direction of set-apart English or code blocks in Urdu books
 
 ## INDEX
 1. [Goal](#goal)
@@ -28,13 +28,13 @@ created: 2026-12-22
 
 ## Goal
 
-Close round 2 finding 2 of `p2-13-feature-12-languages` in `specs/features/feature-12-languages.md`. The reviewer's row, unedited:
+Close round 2 finding 3 of `p2-13-feature-12-languages` in `specs/features/feature-12-languages.md`. The reviewer's row, unedited:
 
-> | 2 | Medium | feature-12-languages.md:129-134 | "Set apart ... as a quotation" does not say whether an English sentence in quotation marks inside the running text counts as set apart | Hindi lesson line `कहिए: "How are you?"`: running text fails AC22 and refunds after retries; set apart passes; both readings allowed |
+> | 3 | Medium | feature-12-languages.md:97-102, 129-134 | AC17 gives left-to-right order only to numbers and English terms inside an Urdu line, nothing for a set-apart English or code block on a mirrored page | `print("hi")` in a right-to-left block shows with punctuation moved, breaking AC22a's "exactly as written" |
 
 ## Acceptance criteria
 
-- [ ] AC1 — AC22a says whether an English sentence in quotation marks inside a running-text sentence counts as set apart, so the Hindi lesson example has one expected outcome.
+- [ ] AC1 — AC17 says how a set-apart English or code block reads and is aligned on a mirrored Urdu page, so a test can assert it shows exactly as written.
 - [ ] AC2 — `specs/features/feature-12-languages.md` stays ≤300 lines with its INDEX first; any choice goes to the owner (or, while delegation stands, takes the recommended option marked owner-delegated); SPEC.md is not edited (recorded for `p2-15` if it changes SPEC).
 
 ## Files to load
@@ -60,6 +60,11 @@ Close round 2 finding 2 of `p2-13-feature-12-languages` in `specs/features/featu
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f12.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f12.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: filed from `p2-13-feature-12-languages` round 2. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f12.md. folded into known-issues-f12.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

@@ -1,21 +1,21 @@
 ---
-id: p2-13-feature-12-languages.m9-native-speaker-wording
-title: "AC27: native speaker, as the owner chose, not "fluent reader""
+id: p2-13-feature-12-languages.m7-browser-language-list
+title: "Say which entry of the browser's ordered language list AC1 uses"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-13-feature-12-languages]
 repo: knowledge-repo
-severity: Low
-source: review of p2-13-feature-12-languages round 1, 2026-12-22 (finding 9, Low)
+severity: Medium
+source: review of p2-13-feature-12-languages round 1, 2026-12-22 (finding 7, Medium)
 claimed_by:
 claimed_at:
 branch:
 created: 2026-12-22
 ---
 
-# p2-13-feature-12-languages.m9-native-speaker-wording — AC27: native speaker, as the owner chose, not "fluent reader"
+# p2-13-feature-12-languages.m7-browser-language-list — Say which entry of the browser's ordered language list AC1 uses
 
 ## INDEX
 1. [Goal](#goal)
@@ -28,13 +28,13 @@ created: 2026-12-22
 
 ## Goal
 
-Close round 1 finding 9 of `p2-13-feature-12-languages` in `specs/features/feature-12-languages.md`. The reviewer's row, unedited:
+Close round 1 finding 7 of `p2-13-feature-12-languages` in `specs/features/feature-12-languages.md`. The reviewer's row, unedited:
 
-> | 9 | Low | feature-12-languages.md:146-147 | AC27 says "one fluent reader per language"; the owner's option was "Native speaker per language" | A fluent non-native reader signs off Urdu screens |
+> | 7 | Medium | feature-12-languages.md:37-40 | AC1 "the browser's preferred language" is singular; browsers send an ordered list | French first then Hindi: Hindi or English? |
 
 ## Acceptance criteria
 
-- [ ] AC1 — AC27 and the Open questions row 7 say "native speaker", matching the option the owner picked on 2026-12-22.
+- [ ] AC1 — AC1 says what happens when the browser lists several languages and the first is not one of the nine (the first of the nine in the list, or English).
 - [ ] AC2 — `specs/features/feature-12-languages.md` stays ≤300 lines with its INDEX first; any choice goes to the owner (or, while delegation stands, takes the recommended option marked owner-delegated); SPEC.md is not edited (recorded for `p2-15` if it changes SPEC).
 
 ## Files to load
@@ -60,6 +60,11 @@ Close round 1 finding 9 of `p2-13-feature-12-languages` in `specs/features/featu
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f12.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f12.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-80319b02: filed from `p2-13-feature-12-languages` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f12.md. folded into known-issues-f12.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
