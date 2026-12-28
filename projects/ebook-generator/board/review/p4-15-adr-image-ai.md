@@ -4,7 +4,7 @@ title: "ADR: the image AI provider"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0005-image-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T00:03:16+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -121,3 +121,4 @@ emptied text now point to the card (:109–:110, :163, E12).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0005 (202 lines, proposed): placeholder pictures behind the images port, chosen by IMAGE_PROVIDER, refused in production; provider deferred to p4-09 with Q1-Q10; AC2 deferred by the owner 2026-12-28
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL recorded; fixed High 1 (stand-in mark, Decision 7, the rule `validator` follows) and High 2 (guard fails closed, Decision 6); findings 3-6 to `adr/known-issues-adr.md`. ADR now 228 lines. Ready for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 Highs 1-2 fixed: standIn mark for the judge (Decision 7), production guard fails closed (Decision 6); findings 3-6 in adr/known-issues-adr.md; ADR 228 lines
