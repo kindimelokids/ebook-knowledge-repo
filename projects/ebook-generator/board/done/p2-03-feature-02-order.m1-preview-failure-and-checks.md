@@ -3,7 +3,7 @@ id: p2-03-feature-02-order.m1-preview-failure-and-checks
 title: "Feature 02: what a failed preview is, its retries, and its checks"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-03-feature-02-order]
 repo: knowledge-repo
@@ -58,6 +58,11 @@ AC21 ends a preview on any failure, but the file never says what a failed previe
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f02.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f02.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-81d7f14d: filed from `p2-03` round 1 (finding 3). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f02.md. folded into known-issues-f02.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
