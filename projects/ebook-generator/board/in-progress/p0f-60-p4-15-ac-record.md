@@ -4,15 +4,15 @@ title: "Tick p4-15's met criteria and mark AC2's deferral, as its pre-flight tab
 phase: 0
 agent: janitor
 reviewer: reviewer-spec
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/board/done/p4-15-adr-image-ai.md]
 depends_on: []
 repo: knowledge-repo
 severity: Low
 source: architecture/phase-4-gate.md §9 Gate check (p4-12-architecture-gate), 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-747442ec
+claimed_at: 2026-12-29T05:08:41+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -73,3 +73,4 @@ say what the table says. A correction to a board record: Factory document gate, 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator from the `p4-12` gate check §9
   (HANDOFF §Next action, "open record gaps"). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
