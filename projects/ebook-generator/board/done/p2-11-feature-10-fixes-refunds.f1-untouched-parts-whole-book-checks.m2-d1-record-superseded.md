@@ -3,7 +3,7 @@ id: p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks.m2-d1-re
 title: "The parent card's record of D1 for p2-15 still lists required sections as a whole-book check"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks]
 repo: knowledge-repo
@@ -57,6 +57,11 @@ created: 2026-12-22
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f10.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f10.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-0f3aead8: filed from `p2-11-feature-10-fixes-refunds.f1-untouched-parts-whole-book-checks` round 1. No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f10.md. folded into known-issues-f10.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
