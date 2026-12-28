@@ -4,7 +4,7 @@ title: "Refunds: state lists, restored pending, links, default answer row"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [risk-001-provider-refund-outside-tx.f1-failed-refund-bound]
 repo: knowledge-repo
@@ -225,3 +225,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: split: round 2 High 1 on `…m1-gathered.f1-close-note-intent` (todo, fresh loop); AC4 unticked beside it. Findings 2-5 in `architecture/known-issues-architecture.md`. Closed on the split.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 split into 1 fix card(s)
