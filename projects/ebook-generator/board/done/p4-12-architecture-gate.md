@@ -4,7 +4,7 @@ title: "The Phase 4 gate packet: decisions, prototypes passed, open risks"
 phase: 4
 agent: orchestrator
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/phase-4-gate.md]
 depends_on: [p4-01-module-map, p4-02-book-schema, p4-04-renderer-bench, p4-10-print-files, p4-11-cost-model]
 repo: knowledge-repo
@@ -116,3 +116,4 @@ Round-1 fixes (High only; findings 2-9 copied unchanged to `architecture/known-i
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round-1 High fixed; round 2 next
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS (1 Medium, 1 Low to `architecture/known-issues-architecture.md` §6). Card stays in `review/` with its PASS: AC3 is the owner's (packet §1 G9), so it cannot reach `done/` yet. Next: the owner's batch answers to packet §1 G1-G12 and §2 D1-D10, recorded in HANDOFF §Decisions; then tick AC3 (and change the map's provisional refund if G9 differs), `release.sh p4-12-architecture-gate done`, record the gate passed in HANDOFF, seed Phase 5.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: the owner answered the packet in chat: "Accept all" (every G1-G12 recommended or provisional option, every D1-D10 choice; G7 to be sent by the owner). Recorded as 14 rows in HANDOFF §Decisions 2026-12-29; ADRs 0001-0008 `accepted` (G1); AC3 ticked (G9 = refund in full, no map change); D9's three cards folded (`p4-01…m12`, `risk-001…m2` into `known-issues-architecture.md`, `p4-04…m1` into the new `prototypes/renderer-bench/known-issues-renderer-bench.md`). Gate passed. Next: Phase 5 seeding (HANDOFF §Next action).
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Gate passed: owner accepted all 2026-12-29
