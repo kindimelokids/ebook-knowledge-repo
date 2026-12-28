@@ -51,8 +51,13 @@ if [ "${1:-}" = "--folded" ]; then
 
   session_id >/dev/null
   require_clean_board
-  kr_sync
   SESSION="$(session_id)"
+  # Unclaimed todo/ cards are what claim.sh races for. So a rejected push is never rebased
+  # over: the fold is undone, origin is read again, and every check runs again on it.
+  ATTEMPTS="$(env_int FACTORY_CLAIM_ATTEMPTS 4 1)"; attempt=0
+  while :; do
+  attempt=$((attempt+1))
+  kr_sync
   srcs=(); dsts=(); seen=" "
   for ID in "${IDS[@]}"; do
     case "$seen" in *" $ID "*) die "card '$ID' is named twice" ;; esac
@@ -84,7 +89,15 @@ if [ "${1:-}" = "--folded" ]; then
     kr_git add -- "$dst"
   done
   kr_commit_paths "release(${IDS[0]}$([ "${#IDS[@]}" -eq 1 ] || echo " +$(( ${#IDS[@]} - 1 )) more")): folded -> done ($SESSION)" "${srcs[@]}" "${dsts[@]}"
-  kr_publish "the fold of ${#IDS[@]} card(s)"
+  pushed=0; kr_push || pushed=$?
+  [ "$pushed" -ne 0 ] || break
+  kr_take_back "${srcs[@]}" "${dsts[@]}"
+  [ "$pushed" -eq 1 ] || die "could not push the fold, and not because origin moved. Nothing was moved. git said:
+$KR_PUSH_ERR"
+  [ "$attempt" -lt "$ATTEMPTS" ] || lost "push rejected $attempt times while folding; the board is busy. Nothing was moved. Retry later. git said:
+$KR_PUSH_ERR"
+  warn "origin moved while folding (attempt $attempt/$ATTEMPTS); checking every card again"
+  done
   ok "folded ${#IDS[@]} card(s) into $rel; they are in done/"
   exit 0
 fi
