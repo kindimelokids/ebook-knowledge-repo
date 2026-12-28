@@ -3,7 +3,7 @@ id: p4-14-adr-text-ai.f1-one-release-bar
 title: "ADR 0004 states one release bar: the title and the attribution line still name p4-08's rubric"
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0004-text-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-14-adr-text-ai
 depth: 1
 source: review of p4-14-adr-text-ai round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-dedd060d
+claimed_at: 2026-12-29T03:09:11+0530
+branch: 
 ---
 
 # p4-14-adr-text-ai.f1-one-release-bar — fix surviving finding: one-release-bar
@@ -82,3 +82,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p4-14-adr-text-ai round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
