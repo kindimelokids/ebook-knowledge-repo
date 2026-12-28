@@ -182,3 +182,16 @@ Notes: Scope: the card and 495aec1's files as they stand on master. All 17 known
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL; High 1 fixed (tag-based selection, INDEX/tag check in known-issues-rule.sh, 9 INDEX lines corrected); Mediums 2-3 to m1-gathered. Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: sections selected by their own Modules tag, INDEX/tag agreement checked by known-issues-rule.sh, 9 INDEX lines corrected (adr list §6, added meanwhile by p4-13, also passes); Mediums 2-3 to m1-gathered
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| tag-check-selftest | `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
