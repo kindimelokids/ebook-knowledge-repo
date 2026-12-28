@@ -123,7 +123,7 @@ for c in to-split to-accept; do twice_failed | make_card review "$c" claimed_by=
 { printf '## Review\n\n'; round 1; printf '%s\n' "$broken"; round 2; printf 'VERDICT: PASS\n\n```sh\nx\n```\n'; } | pasted hidden-2 2
 # p0f-57: the closure that release.sh --folded writes, and a card with no closing record.
 printf '## Review\n\n- Round 1: pending\n' | make_card review fold-only claimed_by=me "claimed_at=$NOW" review_round=1 depth=0
-printf '## Review — outcome: FOLDED into some-list.md\n\nFolded, not reviewed: its content is in some-list.md.\n' | make_card review fold-marked claimed_by=me "claimed_at=$NOW" review_round=1 depth=0
+printf '## Review — outcome: FOLDED into some-list.md\n\n- Round 1: pending\n\nFolded, not reviewed: its content is in some-list.md.\n' | make_card review fold-marked claimed_by=me "claimed_at=$NOW" review_round=1 depth=0
 printf '## Review\n\n```\n## Review — outcome: FOLDED into x.md\n```\n' | make_card review fold-fenced claimed_by=me "claimed_at=$NOW" review_round=1 depth=0
 twice_failed | pasted there 2; make_card todo there.f1-slug </dev/null; twice_failed | pasted risky 2
 for c in c44-a c44-b c44-c c44-d c44-e c44-f c44-g; do make_card todo "$c" </dev/null; done
@@ -510,10 +510,10 @@ for f in "$board_done"/*/board/done/*.md; do
   closed="$(bash -c 'source "$1"; card_closure "$2"' _ "$FACTORY_DIR/scripts/lib.sh" "$f" 2>/dev/null)"
   [ -n "$closed" ] || check "27 AC2 $(basename "$f") still matches" false
 done
-closure_of() { bash -c 'source "$1"; card_closure "$2"' _ "$FACTORY_DIR/scripts/lib.sh" "$A/$BOARD_REL/$3/$4.md" 2>/dev/null; }
-check "57 AC1 a FOLDED outcome is a closure"            equal "$(closure_of x x review fold-marked)" "FOLDED"
-check "57 AC2 no closing record is still no closure"    equal "$(closure_of x x review fold-only)" ""
-check "57 AC2 a FOLDED line inside a fence is no closure" equal "$(closure_of x x review fold-fenced)" ""
+closure_of() { bash -c 'source "$1"; card_closure "$2"' _ "$FACTORY_DIR/scripts/lib.sh" "$A/$BOARD_REL/$1/$2.md" 2>/dev/null; }
+check "57 AC1 a FOLDED outcome is a closure"            equal "$(closure_of review fold-marked)" "FOLDED"
+check "57 AC2 no closing record is still no closure"    equal "$(closure_of review fold-only)" ""
+check "57 AC2 a FOLDED line inside a fence is no closure" equal "$(closure_of review fold-fenced)" ""
 check "57 AC3 FOLDED alone does not take review/ to done/" refused "$A" release fold-marked "done"
 check "27 AC2 the cards already in done/ were checked"  same "${closed:+yes}" yes
 

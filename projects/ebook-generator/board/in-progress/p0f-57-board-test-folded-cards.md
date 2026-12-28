@@ -64,7 +64,7 @@ master, whatever the change under test. Every later card that must run this suit
 |---|---|---|
 | AC1 | `lib.sh` card_verdicts emits FOLDED, card_closure returns it; test `57 AC1`; `board-scripts.sh` exits 0, no `27 AC2 ... still matches` fails (was 155) | yes |
 | AC2 | tests `57 AC2` (review-card with no closing record, and a FOLDED line inside a fence, give no closure) | yes |
-| AC3 | test `57 AC3`: `release.sh fold-marked done` refused; `release.sh:204` unchanged | yes |
+| AC3 | test `57 AC3` (fixture has a Round 1 line, so it reaches the done gate): `release.sh fold-marked done` refused; red under the release.sh:204 mutation, see handoff log | yes |
 
 Other readers of closures: `split.sh:32` and `release.sh:196,204` name SPLIT/ACCEPTED explicitly and correctly leave FOLDED out; no `cleanup.sh` or gate check reads it. Tests written first (commit before the fix): 156 failures red, 0 green.
 
@@ -94,3 +94,4 @@ Notes: All six tests at 9baa7cd exit 0 (board-scripts 0 failures; 57 AC1/AC2/AC2
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: test commit then fix commit; all five tests plus known-issues-rule green. To review.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). FOLDED outcome now a closure in card_closure; test 27 green
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 1 High 1 fixed. Before: `fold-marked` had no `- Round 1:` line, so `57 AC3` was refused by `require_round_line` (release.sh:196) and stayed green with release.sh:204 also accepting FOLDED. Change: the fixture has a `- Round 1: pending` line, so release.sh reaches the done gate; `closure_of` lost its unused `x x` arguments (finding 2). After, in a scratch copy with the mutation `[ "$closing" = FOLDED ] ||` added at release.sh:204: board-scripts.sh prints `FAIL 57 AC3 FOLDED alone does not take review/ to done/` (also `FAIL 56 AC4 the other session sees the fold`, under the mutation only; 2 failures, exit 1). Unmutated: 0 failures, exit 0; the other five tests exit 0. Findings 2-4 gathered on `p0f-57-board-test-folded-cards.m1-gathered`. To review.
