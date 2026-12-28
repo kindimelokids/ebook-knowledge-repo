@@ -4,7 +4,7 @@ title: "31 Dec demo: topic in, Course workbook PDF out, locally"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/demo]
 depends_on: []
 repo: both
@@ -138,3 +138,4 @@ Closure: Passed. Findings 1-7 (2 Medium, 5 Low) gathered on `demo-01-course-work
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round 1 PASS (reviewer-code, high); 2 Medium and 5 Low gathered on
   `demo-01-course-workbook.m1-gathered`. Merged into app `master` (`9260ef4`, pushed). Done. The owner runs the demo with
   `cd ebook-app/demo && npm run demo` (DeepSeek key in `ebook-app/.env.local`).
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to done/. Passed: round 1 VERDICT: PASS; merged 9260ef4
