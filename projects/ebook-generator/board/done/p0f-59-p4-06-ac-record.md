@@ -4,7 +4,7 @@ title: "Make p4-06's AC4, AC5 and AC7 record agree with its pre-flight table and
 phase: 0
 agent: janitor
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [projects/ebook-generator/board/done/p4-06-hosting-jobs.md]
 depends_on: []
 repo: knowledge-repo
@@ -96,3 +96,4 @@ Closure: Passed. Finding 1 is by design (this card's AC2 keeps the earlier text 
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC4, AC5, AC7 in p4-06 with dated notes; gate-records.sh passes; to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). AC4/5/7 record agrees with pre-flight and split
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73 (coordinator): round 1 PASS recorded; closing.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to done/. Passed: round 1 VERDICT: PASS
