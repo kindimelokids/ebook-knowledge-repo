@@ -67,7 +67,24 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending
+- Round 1: FAIL (fresh `reviewer-architecture`, Opus 5.5 xhigh, 2026-12-29, at `218d79d6`), 0 Critical, 1 High, 3 Medium, 5 Low:
+  ```
+  VERDICT: FAIL
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | High | phase-4-gate.md:93 (also :75) | "page fit lands every tested book in ≤ 3 renders" overstates `prototypes/page-fit/README.md:26`: with a writer biased one way (243 more books) at most 5 renders at ±15%, 6 at +25%; max 4 even at 0 bias (:52); `cost-model.md:49` I8 uses up to 5 (6). ≤ 3 holds only for round 1's 45 books | The owner passes "prototypes pass" on a stronger result than measured; a `layout` planner caps the fit loop at 3 renders |
+  | 2 | Medium | phase-4-gate.md:38 | G12 omits that Decision 3 leaves f08 AC24/AC28 "Not met as it stands" (ADR 0006:73), the passed-on expired link (OQ3 :142, f08 AC10-11), and streaming's $10.00-22.50/month; "accept" needs a spec change | Owner accepts the window from a one-line summary; the spec amendment is never filed |
+  | 3 | Medium | phase-4-gate.md:135-136, :139-147 | §7 says a Phase 5 planning card loads three lists; orchestrator.md:55-58 and review-loop.md §Finding every list say every list `find` returns, INDEX first; "Read by" narrows adr/ai-cost/print-files lists further | A Phase 5 seeder leaves `adr/known-issues-adr.md` and the prototype lists out of Files to load |
+  | 4 | Medium | phase-4-gate.md:34 (with :22) | G8's bold (a) has no source arguing for it; both cited places leave it to the owner | "accept = recommended" turns every small accent heading black on screen too, unweighed against (b) |
+  | 5 | Low | phase-4-gate.md:40, :58, :59 | HANDOFF lines moved by 2 after this card's own HANDOFF edit: D10 :234 → :236, D9 :64-87 → :66-89, :125 → :127; OQ-D2 is at :139 | Owner checking D10 reads another row |
+  | 6 | Low | phase-4-gate.md:174 | "25 parent-to-fix links" is 15 by the split tables (all in done/) | A recount gets 15 |
+  | 7 | Low | phase-4-gate.md:154 | `p0f-55-lean-review.f1-load-every-list` already done (a3757a9d); its fix card `.f1-tag-check-selftest` in todo/ is missing | Open-card list misses one card |
+  | 8 | Low | phase-4-gate.md:79 | p4-08 row drops Premium Hindi picture book ₹6.01 (ai-cost README:27) | Reads as Hindi measured at ₹62 only |
+  | 9 | Low | phase-4-gate.md:45-46 | The named grep also finds `p0f-55…f1-load-every-list`'s owner-delegated choices; not in D1-D10 though D10 (factory) is | "Accept all" leaves them unreviewed |
+
+  Notes: card, packet and INDEX row (187 lines). Gate not presented as passed; AC3 by design. Re-checked: 73 done (59/13/1), 15 split fix cards in done/, 5 open Phase 4 cards, p4-06/p4-15 record gaps real, known-issues counts 18/137/15/44/4/5; G3-G6, D6-D8, OQ-D1-3, ADR samples, prototype figures, R1-R6 labels right. gate-records.sh ok (434), known-issues-rule.sh ok; board-scripts.sh not run.
+  ```
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
