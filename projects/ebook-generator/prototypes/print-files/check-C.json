@@ -1,0 +1,55 @@
+{
+ "file": "C-cmyk.pdf",
+ "pdf_version": "%PDF-1.7",
+ "pages": 1,
+ "producer": "",
+ "creator": "Typst 0.15.1",
+ "output_intents": [],
+ "pdfx_version": null,
+ "outlines": false,
+ "annotations": 0,
+ "fonts": [
+  {
+   "base": "/EHXSXJ+Charter-Roman",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  }
+ ],
+ "colour_operators": {
+  "DeviceCMYK": 2
+ },
+ "shadings": {},
+ "images": [],
+ "transparency": {},
+ "text_runs": 1,
+ "smallest_text_pt": 11.0,
+ "text_sizes_pt": {
+  "11.0": 1
+ },
+ "text_le_24pt_fill": {
+  "DeviceCMYK [0.0, 0.0, 0.0, 1.0]": 1
+ },
+ "page_boxes": [
+  {
+   "page": 1,
+   "media": [
+    0.0,
+    0.0,
+    595.28,
+    841.89
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.983,
+    "right": 5.314,
+    "top": 1.02,
+    "bottom": 9.979
+   }
+  }
+ ]
+}

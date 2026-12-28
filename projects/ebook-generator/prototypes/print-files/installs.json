@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-28",
+ "typst": {"release": "v0.15.1", "url": "https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-apple-darwin.tar.xz",
+   "sha256": "7f9fdd9584866245de9a79e0add8f9236fae6f40a8a45e2c4771ccc14db4e0fa", "sha256_check": "equal to renderer-bench/installs.json",
+   "version_output": "typst 0.15.1 (9dfd3a08)", "where": "session scratch folder, not on PATH"},
+ "python": {"how": "uv run --no-project --python 3.12 --with ... (uv's own cache in the work folder; nothing installed system-wide)",
+   "packages": {"pillow": "13.0.0 (libjpeg-turbo 3.2.0, zlib-ng 1.3.1)", "numpy": "2.5.5", "pypdf": "7.4.2",
+     "ssimulacra2": "0.3.0, https://github.com/Pacidus/py-ssimulacra2 (BSD-3-Clause), a Python port of https://github.com/cloudinary/ssimulacra2", "scipy": "pulled in by ssimulacra2"},
+   "registry": "https://pypi.org/"},
+ "macos": {"version": "15.7.9", "tools": "sips, swiftc 5.8.1 (CoreGraphics renders), Google Chrome 159.0.8154.113", "machine": "Intel Core i7-8850H 2.6 GHz, 16 GB"},
+ "node": "24.14.0 (the demo; no npm install)",
+ "not_installed": "Ghostscript, poppler, qpdf, ImageMagick, veraPDF: none were needed or installed"
+}

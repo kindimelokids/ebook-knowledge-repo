@@ -1,0 +1,620 @@
+{
+ "file": "A-demo-chrome.pdf",
+ "pdf_version": "%PDF-1.4",
+ "pages": 24,
+ "producer": "Skia/PDF m159",
+ "creator": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+ "output_intents": [],
+ "pdfx_version": null,
+ "outlines": false,
+ "annotations": 22,
+ "fonts": [
+  {
+   "base": "/AAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/BAAAAA+AvenirNext-Regular",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/CAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/DAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/EAAAAA+AvenirNext-Regular",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/FAAAAA+AvenirNext-Regular",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/GAAAAA+AvenirNext-Bold",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/HAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/IAAAAA+AvenirNext-Regular",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/JAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/KAAAAA+Charter-Roman",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/LAAAAA+AvenirNext-Bold",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/MAAAAA+Charter-Roman",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/NAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/OAAAAA+AvenirNext-Heavy",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/PAAAAA+AvenirNext-Bold",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/QAAAAA+Charter-Bold",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  },
+  {
+   "base": "/RAAAAA+AvenirNext-Regular",
+   "subtype": "/Type0",
+   "embedded": true,
+   "file": "/FontFile2",
+   "subset": true
+  }
+ ],
+ "colour_operators": {
+  "DeviceRGB": 760
+ },
+ "shadings": {},
+ "images": [],
+ "transparency": {},
+ "text_runs": 25889,
+ "smallest_text_pt": 9.0,
+ "text_sizes_pt": {
+  "9.0": 690,
+  "10.0": 6281,
+  "10.99": 17250,
+  "12.49": 659,
+  "13.99": 464,
+  "16.99": 362,
+  "30.0": 131,
+  "43.99": 49,
+  "96.0": 3
+ },
+ "text_le_24pt_fill": {
+  "DeviceRGB [0.0, 0.0, 0.0]": 25298,
+  "DeviceRGB [1.0, 1.0, 1.0]": 408
+ },
+ "page_boxes": [
+  {
+   "page": 1,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.0,
+    "right": 0.0,
+    "top": 0.0,
+    "bottom": -0.0
+   }
+  },
+  {
+   "page": 2,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.587,
+    "right": 1.257,
+    "top": 2.987,
+    "bottom": 6.773
+   }
+  },
+  {
+   "page": 3,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 2.54,
+    "top": 10.153,
+    "bottom": 1.087
+   }
+  },
+  {
+   "page": 4,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 22,
+   "ink_to_trim_in": {
+    "left": 0.787,
+    "right": 0.58,
+    "top": 0.61,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 5,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.58,
+    "top": 0.613,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 6,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 7,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.613,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 8,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 9,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.583,
+    "top": 0.613,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 10,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 11,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.58,
+    "top": 0.613,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 12,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 13,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.583,
+    "top": 0.613,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 14,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 15,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.583,
+    "top": 0.613,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 16,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 17,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.58,
+    "top": 0.613,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 18,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 19,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.583,
+    "top": 0.613,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 20,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 21,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.613,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 22,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.587,
+    "top": 0.61,
+    "bottom": 0.43
+   }
+  },
+  {
+   "page": 23,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.79,
+    "right": 0.58,
+    "top": 0.613,
+    "bottom": 0.427
+   }
+  },
+  {
+   "page": 24,
+   "media": [
+    0.0,
+    0.0,
+    594.96,
+    841.92
+   ],
+   "trim": null,
+   "bleed": null,
+   "crop": null,
+   "annots": 0,
+   "ink_to_trim_in": {
+    "left": 0.0,
+    "right": 0.0,
+    "top": 0.0,
+    "bottom": -0.0
+   }
+  }
+ ]
+}

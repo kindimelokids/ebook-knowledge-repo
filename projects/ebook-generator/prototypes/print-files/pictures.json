@@ -1,0 +1,20 @@
+{
+ "photo-landscape": {
+  "source": "/Library/Desktop Pictures/Mojave Day.jpg",
+  "source_sha256": "0ed21a3bb8d6921754e04a892fc41f01a69a8d170c13bf7f3bcb33935a68fc6a",
+  "png_sha256": "5a00e982e5e5209bb39de4b1db64b46edd20cb72e9fd2823a83e45a65e489a07"
+ },
+ "photo-detail": {
+  "source": "/Library/Desktop Pictures/Flower 1.jpg",
+  "source_sha256": "71d5735ce370035322563ff9cb09445ed70098645a5e423935023c876e95bee2",
+  "png_sha256": "c2ba23bdd4d8e40fa21ca39913a9b627cf7ce6ffe253c1058ca7e6c4b2699734"
+ },
+ "flat-illustration": {
+  "source": "pictures.py",
+  "png_sha256": "ce44b201a25391d3c2fa5e80566e28228a795632bc4bea248fd9f549356c8f23"
+ },
+ "labelled-diagram": {
+  "source": "pictures.py",
+  "png_sha256": "3fcd27b260d041389e4c18eab74502dbeadc241d0fb71d5d83579fd285002e34"
+ }
+}
