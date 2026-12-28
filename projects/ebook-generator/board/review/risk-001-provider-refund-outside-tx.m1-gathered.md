@@ -211,3 +211,16 @@ Related to m2's finding 3, not raised again: step 2 now closes a noted payment e
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round-1 High 1 fixed: the owner's close is written on the payment at Razorpay (notes) before it commits; Issuing step 2 refuses a payment `refunded-by-owner` or noted and closes the row; the `done` replay closes a `refunded-by-owner` payment's open rows; false "never a second refund" replaced; check_rm1 gains the H1 block (FAIL 5 on a852f71, PASS 0 now); suite all PASS. For round 2 (fresh reviewer).
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). High 1 fixed (6b3af8f): owner close leaves a note at Razorpay; issuing step and restore replay honour it. Next: round 2, fresh reviewer, xhigh.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL recorded (new High 1 from the fix: a close whose note lands but never commits turns a later re-issue into a silent close). Splitting High 1 into its own card (`split.sh`); findings 2-5 go to `architecture/known-issues-architecture.md` (p0f-55 rule: paper Mediums/Lows).
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| close-note-intent | `risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
