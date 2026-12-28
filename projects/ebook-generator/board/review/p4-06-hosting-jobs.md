@@ -138,3 +138,16 @@ Notes: Scope: commit 6299a63, README §Q7-Q8, run3-q7-q8.json, known-issues-adr.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL recorded; Highs 1-2 fixed (retry limit on every queue; dead letter `jobs.giveup` runs the last step on every last-try path, prototype Q7-Q8 added and passed); findings 3-9 to `adr/known-issues-adr.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 Highs 1-2 fixed (retry limits on every queue; jobs.giveup dead letter on every last-try path, prototype Q7-Q8); findings 3-9 to known-issues-adr
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| retention-sweep | `p4-06-hosting-jobs.f1-retention-sweep` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
