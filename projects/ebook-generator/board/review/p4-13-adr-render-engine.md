@@ -4,7 +4,7 @@ title: "ADR: the render engine for PDF (EPUB later)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0003-render-engine.md]
 depends_on: [p4-03-page-fit, p4-04-renderer-bench, p4-10-print-files]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T03:19:01+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -103,3 +103,4 @@ Notes: ADR checklist only (module-map, schema, cost-model items n/a). Typst 0.15
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0003 proposed: Typst 0.15.1 for every PDF, binary as child process inside render adapter; EPUB later. Prototype render-engine: print rules pass (D2), overflow marks, fonts from folder, 301 pages 1.35 s
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL; High 1 fixed on measurement (Q5: root `text(lang)` sets `/Direction`; Decision 6 now a template rule, no post-step); findings 2-7 verbatim to `adr/known-issues-adr.md`; INDEX counts 0003 169, known-issues 130, render-engine README 174.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 High 1 fixed: Q5 measured, root text(lang) sets /Direction /R2L; Decision 6 now a template rule with explicit binding, no post-step; findings 2-7 to known-issues-adr
