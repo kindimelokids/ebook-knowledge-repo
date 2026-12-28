@@ -85,7 +85,18 @@ VERDICT: FAIL
 
 Notes: All six tests at 9baa7cd exit 0 (board-scripts 0 failures; 57 AC1/AC2/AC2-fence/AC3 ok; no `27 AC2 ... still matches`). At 0766b38 (before fix): 156 failures (155 + 57 AC1); AC2 and AC3 already green there, expected for AC3 given finding 1. FOLDED inside a code fence is ignored. release.sh does not accept FOLDED at :196 or :204; split.sh:32 matches only SPLIT or ACCEPTED; no gate or cleanup script calls card_closure. Nothing in board/done/ changed; all 155 FOLDED headings are release.sh:84's exact form and resolve to FOLDED.
 ````
-- Round 2: pending
+- Round 2: PASS
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+
+Notes: Reviewed f1a8e29 at 5e902a5: board-scripts.sh :126 and :513-517. Round 1 High 1 is fixed. `fold-marked` now has `- Round 1: pending`, so require_round_line (release.sh:196) lets it through and `57 AC3` reaches the done gate at release.sh:204. On a scratch clone with that gate also accepting `[ "$closing" = FOLDED ]`, board-scripts.sh printed `FAIL 57 AC3 FOLDED alone does not take review/ to done/` and `FAIL 56 AC4 the other session sees the fold`: 2 failures, exit 1. The 56 AC4 failure is expected: under the mutation `fold-marked` really moves to done/ and is pushed, and 56 AC4 (:1062) counts `^fold-` in done/ expecting exactly 4; `fold-marked` makes it 5 — a side effect of the fixture's name, not a second defect (reasoned from code; count not printed). The new Round line does not change the verdict (`pending` is not PASS) or 57 AC1 (still FOLDED). closure_of cleanup keeps behaviour. Unmutated real checkout: board-scripts.sh 0 failures (57 AC1, AC2, AC2-fence, AC3 ok; no `27 AC2 ... still matches`); any-tool, session-identity, gate-records, dry-run, known-issues-rule all exit 0. Round-1 Lows 3 and 4 unchanged, not made worse. Low 2 fixed.
+````
+
+Closure: Passed. No new findings; round-1 Lows 3-4 remain on `p0f-57-board-test-folded-cards.m1-gathered` (Low 2 fixed).
 
 ## Handoff log
 
@@ -96,3 +107,4 @@ Notes: All six tests at 9baa7cd exit 0 (board-scripts 0 failures; 57 AC1/AC2/AC2
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 1 High 1 fixed. Before: `fold-marked` had no `- Round 1:` line, so `57 AC3` was refused by `require_round_line` (release.sh:196) and stayed green with release.sh:204 also accepting FOLDED. Change: the fixture has a `- Round 1: pending` line, so release.sh reaches the done gate; `closure_of` lost its unused `x x` arguments (finding 2). After, in a scratch copy with the mutation `[ "$closing" = FOLDED ] ||` added at release.sh:204: board-scripts.sh prints `FAIL 57 AC3 FOLDED alone does not take review/ to done/` (also `FAIL 56 AC4 the other session sees the fold`, under the mutation only; 2 failures, exit 1). Unmutated: 0 failures, exit 0; the other five tests exit 0. Findings 2-4 gathered on `p0f-57-board-test-folded-cards.m1-gathered`. To review.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 2). round 1 High 1 fixed; Lows gathered
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 2 PASS recorded; closing to done/.
