@@ -4,7 +4,7 @@ title: "Make p4-06's AC4, AC5 and AC7 record agree with its pre-flight table and
 phase: 0
 agent: janitor
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/done/p4-06-hosting-jobs.md]
 depends_on: []
 repo: knowledge-repo
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-29T05:07:54+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-59-p4-06-ac-record — make p4-06's AC4, AC5 and AC7 record agree with its pre-flight table and split
@@ -80,3 +82,4 @@ three criteria. A correction to a board record: Factory document gate, reviewer 
   (HANDOFF §Next action, "open record gaps"). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC4, AC5, AC7 in p4-06 with dated notes; gate-records.sh passes; to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). AC4/5/7 record agrees with pre-flight and split
