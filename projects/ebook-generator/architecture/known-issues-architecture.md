@@ -7,6 +7,7 @@
 
 ## INDEX
 1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — refund close: race, refused PATCH, two stale pointers
+2. [risk-001…f1-close-note-intent round 1, findings 1-2](#risk-001f1-close-note-intent-round-1-findings-1-2) — close's first read failure; p4-06 AC9 job list
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -31,3 +32,13 @@ decided as `closing`, its note written by `billing.refunds` after the commit, pr
   the row `closing` and P `refund-owed`, listed and alerted once at 24 hours (no refund can go through it either).
 - **4 — settled.** The walk's heading now reads "steps 5-7 added by `risk-001…m1`, step 8 by …".
 - **5 — open**, untouched.
+
+## risk-001…f1-close-note-intent round 1, findings 1-2
+
+Source: `board/done/risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent.md` §Review, round 1 (2026-12-29,
+`reviewer-architecture`, high). Module: `billing` (`provider-calls.md`); finding 2 also `p4-06`'s runner.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | provider-calls.md:196, :201-203, :195; against :152, :141, :153; known-issues-architecture.md:28 | New in the fix. The close step "reads the payment (Issuing step 1)". The answer table maps a failure of that read: :152 sends "the same answer to step 1's read" (invalid key or secret, "Merchant id not found") to `owner-fix` with the next attempt, :141 says a timeout or unnamed 5xx "stays `owed`", and :153 sends any unnamed answer to `owner-fix`. The close paragraph's list of failures that leave `closing` (:201-203) names only the PATCH and the read-back, not the first read. So two parts of the text disagree, and only the invariant at :195 ("only ever moves on to `closed-by-owner`") settles it. The status line saying known-issue 3 is "settled" depends on this exact path: revoked keys refuse the GET before any PATCH is sent. | The owner's keys are revoked. Row R is `owner-fix` ("The API key provided is invalid") and payment P is `refund-owed`. The owner closes R, so R goes to `closing`, the screen says to pay outside, and the owner pays by bank transfer. The `:close:` entry's first read gets the same 4xx. A build that follows the table moves R to `owner-fix` with the next attempt (a compare-and-set from the state it read). The sweep then resends the refund every 10 minutes, and "Issue it again" and "Close" are offered again. The next day the keys are fixed, Razorpay accepts the refund, and the user is paid twice. |
+| 2 | Low | provider-calls.md:108, :115-118; board/in-progress/p4-06-hosting-jobs.md:42 | provider-calls.md now also lists the job key `:close:<close time>` and `closing` rows in the 10-minute sweep, and still calls these "its AC9 … as listed". p4-06 AC9 has neither. This widens m1 round 1 Low 4 (filed on `…m2-gathered`): AC9 already lacked `:restored:`, `owner-fix` in the sweep and the daily `pending` read. | Whoever builds p4-06 (now in progress) checks the runner against AC9 alone. Nothing in AC9 says the sweep must pick up `closing` rows, which are the only retry path for a close whose PATCH was refused or lost. |

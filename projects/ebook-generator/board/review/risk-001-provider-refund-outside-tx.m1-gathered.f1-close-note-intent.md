@@ -183,7 +183,20 @@ known-issues-architecture.md provider-calls-alternatives.md | cut -c1-600`.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `risk-001-provider-refund-outside-tx.m1-gathered`
+- Round 1: `reviewer-architecture`, fresh agent (graded neither round of the parent), effort high, 2026-12-29
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | provider-calls.md:196, :201-203, :195; against :152, :141, :153; known-issues-architecture.md:28 | New in the fix. The close step "reads the payment (Issuing step 1)". The answer table maps a failure of that read: :152 sends "the same answer to step 1's read" (invalid key or secret, "Merchant id not found") to `owner-fix` with the next attempt, :141 says a timeout or unnamed 5xx "stays `owed`", and :153 sends any unnamed answer to `owner-fix`. The close paragraph's list of failures that leave `closing` (:201-203) names only the PATCH and the read-back, not the first read. So two parts of the text disagree, and only the invariant at :195 ("only ever moves on to `closed-by-owner`") settles it. The status line saying known-issue 3 is "settled" depends on this exact path: revoked keys refuse the GET before any PATCH is sent. | The owner's keys are revoked. Row R is `owner-fix` ("The API key provided is invalid") and payment P is `refund-owed`. The owner closes R, so R goes to `closing`, the screen says to pay outside, and the owner pays by bank transfer. The `:close:` entry's first read gets the same 4xx. A build that follows the table moves R to `owner-fix` with the next attempt (a compare-and-set from the state it read). The sweep then resends the refund every 10 minutes, and "Issue it again" and "Close" are offered again. The next day the keys are fixed, Razorpay accepts the refund, and the user is paid twice. |
+| 2 | Low | provider-calls.md:108, :115-118; board/in-progress/p4-06-hosting-jobs.md:42 | provider-calls.md now also lists the job key `:close:<close time>` and `closing` rows in the 10-minute sweep, and still calls these "its AC9 … as listed". p4-06 AC9 has neither. This widens m1 round 1 Low 4 (filed on `…m2-gathered`): AC9 already lacked `:restored:`, `owner-fix` in the sweep and the daily `pending` read. | Whoever builds p4-06 (now in progress) checks the runner against AC9 alone. Nothing in AC9 says the sweep must pick up `closing` rows, which are the only retry path for a close whose PATCH was refused or lost. |
+
+Notes: Scoped follow-up review: the card, `git show 2ee21a6`, all of provider-calls.md, deletion-payments.md :100-175, module-map.md :46, the alternatives file (moved entries match 63a832f word for word, only re-wrapped), known-issues-architecture.md, INDEX.md, account-deletion.md :127-129, p4-06 AC9, the parent's round-2 verdict. AC1: walked the reproduction on the new text; no silent close remains; the restore variant closes the row and alerts the owner. AC2: the class paragraph (:263-269) matches; no other provider write found that a later step reads as a decision. AC3: suite on git-archive exports: at 63a832f all pass except cn1 FAIL 17; at 2ee21a6 all pass (cn1 PASS 0); the card's check_cn1 is byte-identical to the scratch copy; line counts 274/48/227/282/33 match the INDEX. Not raised (stated and accepted at :211-212): a close lost to a restore before its note is written. Known-issue 2 is not made worse. Not verified: Razorpay's notes PATCH/GET on a closed account or a USD payment.
+```
+
+Closure: Passed. Findings 1-2 to `architecture/known-issues-architecture.md` (paper card rule, p0f-55); finding 2 also sent to the `p4-06` author, which is in progress.
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -192,3 +205,4 @@ known-issues-architecture.md provider-calls-alternatives.md | cut -c1-600`.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: fixed: the owner's close is an intent row (`closing`, committed before the PATCH, finished by `billing.refunds`/the sweep); a note on a row not `closing` closes with an owner alert; class stated (no other instance); alternatives moved to provider-calls-alternatives.md (≤300); known-issues 2-5 status; check_cn1 FAIL 17 → PASS 0. For review.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). close is an intent row (`closing`) before the notes PATCH; note without a committed close impossible, restore-lost close alerts; class mapped; check_cn1 FAIL 17 -> PASS 0. For round 1 (fresh reviewer).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73 (coordinator, closing from this checkout): round 1 PASS; findings 1-2 to `architecture/known-issues-architecture.md`. Done.
