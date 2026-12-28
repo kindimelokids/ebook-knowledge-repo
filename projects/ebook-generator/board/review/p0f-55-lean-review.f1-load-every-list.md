@@ -3,7 +3,7 @@ id: p0f-55-lean-review.f1-load-every-list
 title: Fix surviving finding — load-every-list
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/skills/plan-feature/SKILL.md, factory/agents/planner.md, factory/agents/reviewer-plan.md, factory/agents/orchestrator.md, factory/standards/review-loop.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T03:54:32+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-55-lean-review.f1-load-every-list — fix surviving finding: load-every-list
@@ -111,3 +113,4 @@ recommended option (a new test file rather than a check inside `any-tool.sh`, so
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: filled in (finding verbatim, reproduction, AC1 made specific, files). Reviewer stays `reviewer-spec`: factory document card.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: rule stated once in review-loop.md §Finding every list; four planning files point to it; `known-issues-rule.sh` added (fails on pre-fix files); board-scripts test 27 fails on master for 155 folded cards → `p0f-57-board-test-folded-cards`. Ready for review.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). rule stated once in review-loop.md §Finding every list; four planning files point to it; known-issues-rule.sh fails pre-fix, passes now; board-scripts test 27 fails on master for 155 folded cards (p0f-57)
