@@ -4,7 +4,7 @@ title: "Refunds: state lists, restored pending, links, default answer row"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: [risk-001-provider-refund-outside-tx.f1-failed-refund-bound]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-27T20:46:53+0530
 branch: 
 created: 2026-12-24
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -189,3 +189,4 @@ PASS, check_rm1 PASS 0; files 282, 226, 278 lines; INDEX counts exact.
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: round 1 FAIL recorded (1 High). Findings 2-5 filed on `risk-001…m2-gathered`. Stopped at the owner's 97% weekly line before fixing: next session fixes High 1 only, then round 2 (fresh reviewer, xhigh).
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix High 1 next session
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round-1 High 1 fixed: the owner's close is written on the payment at Razorpay (notes) before it commits; Issuing step 2 refuses a payment `refunded-by-owner` or noted and closes the row; the `done` replay closes a `refunded-by-owner` payment's open rows; false "never a second refund" replaced; check_rm1 gains the H1 block (FAIL 5 on a852f71, PASS 0 now); suite all PASS. For round 2 (fresh reviewer).
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). High 1 fixed (6b3af8f): owner close leaves a note at Razorpay; issuing step and restore replay honour it. Next: round 2, fresh reviewer, xhigh.
