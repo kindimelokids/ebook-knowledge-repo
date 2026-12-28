@@ -4,7 +4,7 @@ title: A scripted way to fold a todo card into a known-issues list (release.sh r
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -109,3 +109,4 @@ Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the li
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-69ed8f37: `release.sh --folded <list> -m 'folded into <list-name>' <id>...` built test-first; also touched `README.md`, `factory/INDEX.md` and `definition-of-done.md` (they describe the script / the closures; not in `modules`). AC5 (the 155-card run) left to the coordinator, to run after review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). fold move built test-first; AC5 (the 155-card run) is the coordinator after review
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
