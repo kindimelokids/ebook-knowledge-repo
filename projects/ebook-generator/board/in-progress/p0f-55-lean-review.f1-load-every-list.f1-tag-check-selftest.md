@@ -3,7 +3,7 @@ id: p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest
 title: Fix surviving finding — tag-check-selftest (check 4 of known-issues-rule.sh has no self-test that can fail)
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-55-lean-review.f1-load-every-list
 depth: 2
 source: review of p0f-55-lean-review.f1-load-every-list round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f577650c
+claimed_at: 2026-12-29T04:29:25+0530
+branch: 
 ---
 
 # p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest — fix surviving finding: tag-check-selftest
@@ -98,3 +98,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: created by split.sh from p0f-55-lean-review.f1-load-every-list round 2 (depth 2).
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: filled in (finding verbatim, reproduction run at `d5f1e88`, ACs, files). Agent `implementer`, reviewer `reviewer-code`: a script finding. Fix not started.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
