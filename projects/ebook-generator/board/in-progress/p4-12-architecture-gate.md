@@ -4,7 +4,7 @@ title: "The Phase 4 gate packet: decisions, prototypes passed, open risks"
 phase: 4
 agent: orchestrator
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/phase-4-gate.md]
 depends_on: [p4-01-module-map, p4-02-book-schema, p4-04-renderer-bench, p4-10-print-files, p4-11-cost-model]
 repo: knowledge-repo
@@ -96,3 +96,4 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: wrote `architecture/phase-4-gate.md` (owner decisions G1-G12, delegated D1-D10, per-card decisions, R1-R6, deferred cards, measurements, known-issues counts, gate check) and its `architecture/INDEX.md` row. Gate checks: gate-records.sh ok (433 files); known-issues-rule.sh ok; board-scripts.sh 155 failures, all `27 AC2 p2-… still matches` from the fold (`p0f-57` fixes; not fixed here). Record gaps found, not fixed: `p4-06` AC4/5/7 and `p4-15` AC1-4 unticked though their pre-flight tables mark them met. D9's three accepted cards are not yet folded into known-issues lists. Next: independent `reviewer-architecture` round 1; then the owner's batch answers to packet §1-§2 (AC3 = G9), recorded in HANDOFF §Decisions; only then is the gate passed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). packet written; round 1 next (reviewer-architecture), then the owner batch review
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix High 1 only; Mediums/Lows to known-issues-architecture
