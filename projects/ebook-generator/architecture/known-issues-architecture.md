@@ -20,3 +20,14 @@ Source: `board/done/risk-001-provider-refund-outside-tx.m1-gathered.md` §Review
 | 3 | Medium | provider-calls.md:187-189, :195-196, :148 | New in the fix: closing a refund now needs the provider to accept the PATCH. Some `owner-fix` answers (an invalid key or secret, "Merchant id not found in authentication") also refuse that PATCH. A refused close leaves the row in `stopped`, which nothing resends, where before it sat in `owner-fix`, which is resent every 10 minutes. The text says "the owner tries again". It does not say the retry is lost, or what happens while the account is unusable. | The owner's keys are revoked. The owner chooses to pay by bank transfer and clicks Close, and the PATCH is refused. R has moved from `owner-fix` (a key fix would be picked up within 10 minutes) to `stopped` (never resent), and no close can commit while the fault lasts. The screen asks for the close before paying, so the user waits until the owner overrides it. If Razorpay closes the account for good, P stays `refund-owed` and listed forever. |
 | 4 | Low | provider-calls.md:205 | The heading still says "steps 5-6 added by `risk-001…m1`". Step 7 (:220-225) is also m1's. | A reader tracing step 7 to its card is sent to the wrong range. |
 | 5 | Low | module-map.md:273-275 | Gaps records the payment and refund reads as this map's additions to ADR 0001's adapter. It does not record the new `PATCH /v1/payments/:id` notes write, or the `notes` read that every refund step now depends on. | The next ADR 0001 card supersedes the adapter's call list without the notes write. |
+
+**Status after `risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent`** (2026-12-29; the close is now
+decided as `closing`, its note written by `billing.refunds` after the commit, provider-calls.md §The owner's call):
+- **2 — not settled.** The race is a refund entry whose read precedes the close's commit and whose POST lands after
+  it; `closing` stops every later entry but not one already past its read. Still open for Phase 5.
+- **3 — settled, but for one tail.** A refused PATCH now leaves the row `closing`, which the sweep reruns every 10
+  minutes, so a key fix completes the close with no owner retry; the close itself commits at once, and nothing is
+  sent from `closing`, so the owner may pay outside without waiting. Left: an account Razorpay closes for good keeps
+  the row `closing` and P `refund-owed`, listed and alerted once at 24 hours (no refund can go through it either).
+- **4 — settled.** The walk's heading now reads "steps 5-7 added by `risk-001…m1`, step 8 by …".
+- **5 — open**, untouched.

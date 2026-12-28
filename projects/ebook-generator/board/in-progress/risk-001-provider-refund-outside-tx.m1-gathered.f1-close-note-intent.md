@@ -4,7 +4,7 @@ title: Fix surviving finding — close-note-intent
 phase: 4
 agent: architect
 status: in-progress
-modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
+modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/provider-calls-alternatives.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
 severity: High
@@ -25,9 +25,10 @@ branch:
 3. [Acceptance criteria](#acceptance-criteria)
 4. [Files to load](#files-to-load)
 5. [Out of scope](#out-of-scope)
-6. [Pre-flight](#pre-flight)
-7. [Review](#review)
-8. [Handoff log](#handoff-log)
+6. [Fix record and check](#fix-record-and-check) — what changed, the class, the regression check
+7. [Pre-flight](#pre-flight)
+8. [Review](#review)
+9. [Handoff log](#handoff-log)
 
 ## The finding, verbatim
 
@@ -54,11 +55,11 @@ Observed 2026-12-29 (round 2, reading the text at 6b3af8f): step 5 happens: the 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now ending with the refund issued (or the owner alerted that a half-done close exists), never a silent close.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -75,9 +76,107 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - The parent card's other scope — it passed and is closed.
 
+## Fix record and check
+
+**Reproduced** on the text at 63a832f (architecture/ as reviewed at 6b3af8f): walking the card's five steps through
+provider-calls.md :187-196 and Issuing step 2 :55-58 ends at step 5 exactly as the finding says: the close's first
+`db.tx` writes only `stopped`, a failure after a landed PATCH commits nothing more, and step 2 reads any note as a
+completed close.
+
+**The fix (author's design).** The close is decided as an intent row: `resolveRefund`'s `db.tx` moves the row by
+compare-and-set to a new state **`closing`** ("the close note is still to write") and enqueues `billing.refunds`
+under `<provider key>:close:<close time>`; the PATCH runs only from that entry, after the commit, read first and read
+back, and `closed-by-owner` / `refunded-by-owner` are recorded by compare-and-set from `closing` once a read shows
+the note. A refused or lost PATCH leaves `closing`, which the sweep reruns every 10 minutes (24-hour alert); `closing`
+only moves on to `closed-by-owner`, nothing refunds it, and "Issue it again" is not offered on it. So **no note can
+exist without a committed close**; a note step 2 finds on a row not `closing` is a committed close lost in a restore,
+closed with an alert to the owner, never silently. The payment stays `refund-owed` while `closing`.
+
+| Where | Change |
+|---|---|
+| provider-calls.md:42-50 | `closing` state; payment `refund-owed` while `closing` |
+| provider-calls.md:56-61 | Issuing step 2: a `closing` row runs the close step; a note on any other row closes it **and alerts the owner once** |
+| provider-calls.md:108, :117, :159 | job key `:close:<close time>`; the sweep (and the `p4-06` scheduler requirement) takes `closing` rows |
+| provider-calls.md:191-212 | the close as an intent row; the accepted window restated (paid outside while `closing`, then a restore from before it) |
+| provider-calls.md:214, :236-241, :242 | walk step 8 (this finding; fails on 6b3af8f) and heading/tail; also settles known-issue 4 |
+| provider-calls.md:259, :263-269 | the class row for the note; **the class** paragraph (AC2) |
+| provider-calls-alternatives.md:42-48 | three alternatives rejected (the section moved there unchanged to stay ≤300 lines; INDEX row 5) |
+| deletion-payments.md:149-153, :156 | a restored `closing` row is finished by the sweep; the refund step never refunds one; a note-only close alerts |
+| module-map.md:46 | `resolveRefund`: `closing` in its `db.tx`, `billing.refunds` writes the note, then the close commits |
+| known-issues-architecture.md:24-33 | status: 2 not settled, 3 settled but for one tail, 4 settled, 5 open |
+
+**AC2, the class**: "a provider write that a later step reads as a decision, made before that decision commits".
+Checked in provider-calls.md, deletion-payments.md, account-deletion.md and module-map.md (provider-calls.md:263-269):
+the refund (`owed` first; a refund found is money moved, recorded as such), the mandate cancel (cancelled in the
+deciding `db.tx`, then the call), the `done` record (`recordDue` commits before the put, account-deletion.md:127-129)
+and the close note (now `closing`) keep it. Debit and checkout orders are created before their record, but nothing
+reads an unrecorded order and no money moves on it; a file `put` before its row, messages and AI calls are read by no
+step as a decision. Found no other instance.
+
+**Check** (`check_cn1.py`, added to the parent's suite as its last check; from `architecture/`). FAIL 17 on 63a832f
+(every line above), PASS 0 here. The whole suite on this text: check_map_all ALL PASS 0, check_m10 PASS 0 (m10.f1
+PASS 0), check_m11 PASS 0, check_r1 PASS 0 (its `## Alternatives rejected` heading stays, pointing to the moved
+section), check_map2 clean (no missing `eraseUser`, no missing edge), readonly PASS, check_rm1 PASS 0, check_cn1 PASS 0,
+lines-ok; on 63a832f identical except check_cn1 FAIL 17. Files 274, 48, 227, 282, 33 lines; INDEX counts exact.
+
+```python
+# risk-001…m1…f1-close-note-intent: the owner's close is decided as `closing` before its note is written at the
+# provider; a note never closes a row silently; the class of provider writes read as decisions is mapped
+# usage (from architecture/): python3 -I check_cn1.py deletion-payments.md module-map.md provider-calls.md known-issues-architecture.md [provider-calls-alternatives.md]
+import re,sys,os
+def check_cn1(argv):
+    n=lambda t: re.sub(r'\s+',' ',t); f=[]
+    dp,m,pc,ki=(n(open(p).read()) for p in argv[1:5])
+    al=n(open(argv[5]).read()) if len(argv)>5 and os.path.exists(argv[5]) else ''
+    sec=lambda t,a,b: t.split(a,1)[1].split(b,1)[0] if a in t and b in t.split(a,1)[1] else ''
+    close=sec(pc,'- **Close it as refunded outside Razorpay**','- **A restore cannot undo a close**')
+    step2=sec(pc,'2. **A payment the owner closed is never refunded.**','3. **The age check.**')
+    walk=sec(pc,'**Regression check**','**However long')
+    states=sec(pc,"**The row's states**",'**Issuing**')
+    row=([l for l in open(argv[3]).read().splitlines() if l.startswith('| The owner') and 'close note' in l] or [''])[0]
+    bil=([l for l in open(argv[2]).read().splitlines() if l.startswith('| 4 | `billing` |')] or [''])[0]
+    rr=n(bil.split('`resolveRefund(',1)[1].split('`finalNoticeFacts',1)[0]) if '`resolveRefund(' in bil else ''
+    # AC1: an intent state that says the note is still to write, decided before the PATCH, finished by the queue
+    if '`closing`' not in states or 'stopped` or `closing`' not in states: f.append('AC1: no `closing` state, or its payment not refund-owed')
+    if not close: f.append('AC1: close paragraph missing')
+    if 'First the row goes to `stopped`' in close or 'the row stays `stopped`' in close: f.append('AC1: close still writes only `stopped` before the PATCH')
+    if 'goes to **`closing`**' not in close or ':close:' not in close or '`billing.refunds`' not in close: f.append('AC1: close not decided as `closing` with an entry')
+    if 'only ever moves on to `closed-by-owner`' not in close: f.append('AC1: `closing` not one-way')
+    if 'compare-and-set from `closing`' not in close or 'leaves the row `closing`' not in close: f.append('AC1: PATCH failure not left to the sweep')
+    if '`owner-fix` and `closing` rows' not in pc: f.append('AC1: sweep does not take `closing` rows')
+    if 'closing` row the entry runs the close step' not in step2: f.append('AC1: step 2 refunds or closes a `closing` row')
+    if 'alerted once' not in step2 or 'lost in a restore' not in step2: f.append('AC1: a note with no committed close closes silently')
+    if '`closing`' not in row or 'nothing more commits and the row stays `stopped`' in pc: f.append('AC1: class row still says a refusal leaves `stopped`')
+    if '`closing`' not in rr: f.append('AC1: map resolveRefund lacks `closing`')
+    if 'a `closing` row' not in dp: f.append('AC1: restore text silent on a restored `closing` row')
+    if '8. `risk-001…m1` round-2 High 1' not in walk or 'Before (6b3af8f)' not in walk: f.append('AC1/AC3: no walk step 8')
+    if 'steps 5-8 on the texts named' not in walk or 'steps 5-7 added by `risk-001…m1`' not in walk: f.append('AC3: walk heading/tail stale')
+    # AC2: the class
+    if '**The class: a provider write that a later step reads as a decision**' not in pc: f.append('AC2: class not stated')
+    # alternatives and the known-issues status
+    for w in ['**Keep `stopped` and treat a note as a half-done close**','**Remove the note when the close fails.**']:
+        if w not in pc+al: f.append('alt: '+w[:40])
+    if 'Status after `risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent`' not in ki: f.append('known-issues: no status')
+    return f
+if __name__=='__main__':
+    r=check_cn1(sys.argv); print('cn1','FAIL' if r else 'PASS',len(r),r); sys.exit(1 if r else 0)
+```
+
+Suite line added after check_rm1: `python3 -I $R/check_cn1.py deletion-payments.md module-map.md provider-calls.md
+known-issues-architecture.md provider-calls-alternatives.md | cut -c1-600`.
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (module map) on 2026-12-29, 1 item fixed
+  (deletion-payments.md:156, the refund step's "never on one the owner closed", did not name a `closing` row).
+  One responsibility per module and one interface: unchanged (`billing`'s `resolveRefund` signature unchanged).
+  Boundary test: the close's behaviour touches `billing` only. No vendor SDK type in the interface. ADR modules: unchanged.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | walk step 8, provider-calls.md:236-241 (the card's reproduction: R `closing` committed before the PATCH, finished by the sweep; restore variant alerts); :191-205 close; :56-61 step 2 | yes |
+| AC2 | provider-calls.md:263-269 (the class, found no other); :259 class row | yes |
+| AC3 | `check_cn1.py` above: FAIL 17 on 63a832f, PASS 0 here; full suite PASS | yes |
 
 ## Review
 
@@ -89,3 +188,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: created by split.sh from risk-001-provider-refund-outside-tx.m1-gathered round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: fixed: the owner's close is an intent row (`closing`, committed before the PATCH, finished by `billing.refunds`/the sweep); a note on a row not `closing` closes with an owner alert; class stated (no other instance); alternatives moved to provider-calls-alternatives.md (≤300); known-issues 2-5 status; check_cn1 FAIL 17 → PASS 0. For review.
