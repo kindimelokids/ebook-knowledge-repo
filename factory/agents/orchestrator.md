@@ -53,10 +53,9 @@ Do not load artifact bodies. You route work; you do not evaluate content.
    `done/`, no module collision with anything in `in-progress/`.
 6. **Gate** — when a phase's cards are all done, evaluate its gate (below). On
    pass, record it in `HANDOFF.md` and seed the next phase's cards. Each Phase 5
-   planning card lists, in `Files to load`, its feature's
-   `specs/features/known-issues-fNN.md`, `specs/known-issues-spec.md` and
-   `architecture/known-issues-architecture.md` (each with any `-part2` file;
-   [review-loop.md](../standards/review-loop.md#follow-up-cards)).
+   planning card lists, in `Files to load`, `factory/standards/review-loop.md` §Finding every
+   list and the lists that rule finds when the card is seeded (the feature's in full, the rest
+   INDEX only); the planner runs the rule again ([review-loop.md](../standards/review-loop.md#finding-every-list)).
 7. Update `HANDOFF.md` before stopping, always.
 
 Keep the steps of this loop as a task list the owner can see while you run it (one way

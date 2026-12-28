@@ -26,16 +26,14 @@ One feature file = one planning session. Do not plan two features at once.
 
 1. Load **only**: the feature file, `specs/SPEC.md` (scope + NFRs),
    `architecture/module-map.md`, the relevant ADRs,
-   `factory/standards/task-sizing.md`, and the known-issues lists
-   ([review-loop.md](../../standards/review-loop.md#follow-up-cards)): the feature's
-   `specs/features/known-issues-fNN.md`, `specs/known-issues-spec.md`, and
-   `architecture/known-issues-architecture.md` for the modules the plan touches
-   (with any `-part2` file of each). Nothing else.
+   `factory/standards/task-sizing.md`, and the known-issues lists found by
+   [review-loop.md §Finding every list](../../standards/review-loop.md#finding-every-list): every
+   `known-issues-*.md` under the project, each one's INDEX, and in full what that rule selects
+   for the feature and the modules the plan touches. Nothing else.
 2. List the **behaviours** in the feature's acceptance criteria. One behaviour is
    one candidate card.
-3. **Account for every known-issues entry** of the feature (and every entry of the
-   spec and architecture lists that names this feature or a module the plan touches).
-   Each becomes exactly one of: an acceptance criterion of a named code card; a spec
+3. **Account for every known-issues entry** step 1 loaded (the rule's step 4 names every
+   list found and what was loaded of it). Each becomes exactly one of: an acceptance criterion of a named code card; a spec
    edit this planning card makes to the feature file, listed in the plan; or a dropped
    entry with a one-line reason in the plan. None is left unrecorded.
 4. For each behaviour, name the **modules** it touches, using the module map. If
@@ -93,6 +91,6 @@ produces a plan nobody can execute in parallel.
 
 - The phase table exists and has no prose plan anywhere near it.
 - The exclusivity check passes.
-- Every known-issues entry of the feature is accounted for (step 3).
+- Every known-issues list the rule finds is named in the plan, and every entry loaded is accounted for (step 3).
 - Every card in `todo/` has all required fields.
 - `reviewer-plan` returned PASS.

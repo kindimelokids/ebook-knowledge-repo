@@ -49,14 +49,14 @@ Observed 2026-12-29: lists exist at `adr/known-issues-adr.md`, `prototypes/ai-co
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now showing every planning file (plan-feature, planner,
       reviewer-plan, orchestrator step 6) loading every `known-issues-*.md` the rule can produce, found by a
       rule a planner can follow (e.g. a listed glob or an index of lists), and reviewer-plan's checklist
       requiring each entry tagged with a module the plan schedules to be accounted for.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -76,7 +76,28 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist, §Factory document card (one kind: a factory
+      document card; the new test script is that card's enforcement, not a second kind), on 2026-12-29, 3 items fixed:
+      the rule first skipped sections that name no module (the architecture and print-files lists tag none), now loaded;
+      plan-feature §Done when still said "of the feature"; the rule named no checker, now `known-issues-rule.sh` and
+      `reviewer-plan`.
+
+**The rule** is stated once, in `factory/standards/review-loop.md` §Follow-up cards → `### Finding every list`
+(find every `known-issues-*.md` under `projects/<project>/` outside `board/`; read each header and INDEX; load in full the
+feature's list, any list whose name or header names the feature or a scheduled module or says "every planning card",
+and of the rest each section whose INDEX line names the feature, a scheduled module, or nothing; record every list
+found as whole / §n / skipped). The four planning files now point to it and name no list path.
+
+| AC | Evidence |
+|---|---|
+| AC1 | Reproduction re-run: `grep -n 'known-issues'` on the four files now shows only `known-issues-*.md` and links to `review-loop.md#finding-every-list` (plan-feature :29-35, :94; planner :33, :40-41; reviewer-plan :41, :54-60; orchestrator :55-58); no fixed path, no "Nothing else" after one. The rule's find returns all 17 lists, including `adr/known-issues-adr.md` and both `prototypes/*/` lists. Worked case from the finding: a planner scheduling `jobs` reads `adr/known-issues-adr.md`'s INDEX, whose §5 line names `jobs`, so §5 (ADR 0002 .f1 finding 1) is loaded and must be accounted for; reviewer-plan's checklist now makes it run step 1 itself and flag any list missing or wrongly skipped, and requires every entry the rule selects to be accounted for. |
+| AC2 | `grep -rn 'known-issues' factory AGENTS.md README.md` outside the five files: no other file names list paths to load. `severity-rubric.md:15-16`, `definition-of-done.md:24-25, :61`, `skills/review/SKILL.md:65`, `AGENTS.md:37` say where a finding goes (agree with the rule, unchanged); `release.sh`, `split.sh`, `claim-protocol.md:96`, `INDEX.md:82`, `README.md:52` concern `--folded`, which takes any `known-issues-*.md` (same glob). Templates name none. Outside the factory, the same shape (a list reached only by a named pointer) is in `board/HANDOFF.md:41, :43` and `adr/INDEX.md:18`; these now are redundant, not load-bearing, since the rule finds the list itself; left as records. Phase 6 build cards get their lists from the planner, who now applies the rule (review-loop.md second bullet). |
+| AC3 | New `factory/scripts/tests/known-issues-rule.sh`: self-tests (7 ok), then the real repo: `ok`, exit 0. On the pre-fix files (`git archive` of claim commit `dd06e8a` into the scratchpad, with the new test copied in): **exit 1**, 13 defects: review-loop.md has no `### Finding every list` and no find command; each of the four files "does not point to review-loop.md#finding-every-list" and has fixed list paths (plan-feature :31-32, planner :33, reviewer-plan :41, orchestrator :57-58). Registered in `factory/INDEX.md`. |
+| Suites | `any-tool.sh`: all ok, exit 0. `board-scripts.sh`: 278 ok, 155 FAIL, exit 1; every FAIL is `27 AC2 <card> still matches` and the 155 are exactly the `done/` cards with `## Review — outcome: FOLDED` (folded by `644ec46` before this card; `card_closure` knows no FOLDED). Not caused by this card, which touches no script or board/done file; filed as `p0f-57-board-test-folded-cards` (todo). |
+
+Two files outside `modules` were touched, both new or append-only and held by no card in flight:
+`factory/scripts/tests/known-issues-rule.sh` (new) and one row in `factory/INDEX.md`. owner-delegated 2026-12-28:
+recommended option (a new test file rather than a check inside `any-tool.sh`, so no shared test is edited).
 
 ## Review
 
@@ -89,3 +110,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: created by split.sh from p0f-55-lean-review round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: filled in (finding verbatim, reproduction, AC1 made specific, files). Reviewer stays `reviewer-spec`: factory document card.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: rule stated once in review-loop.md §Finding every list; four planning files point to it; `known-issues-rule.sh` added (fails on pre-fix files); board-scripts test 27 fails on master for 155 folded cards → `p0f-57-board-test-folded-cards`. Ready for review.

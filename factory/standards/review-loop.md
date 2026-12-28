@@ -10,7 +10,7 @@
 7. [The split](#the-split) — what happens when round 2 fails
 8. [Depth guard](#depth-guard) — what happens when decomposition runs out
 9. [Disagreeing with a finding](#disagreeing-with-a-finding)
-10. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a card on code, a known-issues list on a document
+10. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a card on code, a known-issues list on a document; [Finding every list](#finding-every-list), the one rule a planner follows
 
 Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's
 decision of 2026-12-19. Rounds are still capped at two **per card**; what changed
@@ -240,10 +240,11 @@ decision of 2026-12-27, `p0f-55-lean-review`):
   directory of the document reviewed, where `<name>` is the feature (`f01` to `f12`), the module,
   or `spec`, `research`, `design` or `architecture` when it spans several. The list opens with an
   INDEX and stays at or under 300 lines; a full one continues in `known-issues-<name>-part2.md`.
-- **The list is read, not worked.** The Phase 5 planning card of that feature or module lists
-  it in `Files to load`, and so does each Phase 6 build card that touches it; the plan's reviewer
-  checks that it does. Planning turns an
-  entry that still applies into a criterion of a code card, and drops the rest with a line why.
+- **The list is read, not worked.** Every Phase 5 planning card finds its lists by
+  [Finding every list](#finding-every-list) below, never by a fixed path, and so does each Phase 6
+  build card's planner when it writes that card's `Files to load`; the plan's reviewer checks that
+  it did. Planning turns an entry that still applies into a criterion of a code card, and drops the
+  rest with a line why.
 - **Any other card** (code in `../ebook-app`, a factory script, test, standard or agent file, a
   board record) keeps the rule: one card per Medium/Low finding, or one per coherent cluster,
   each citing the review it came from (`Source: review of <card-id> round <n>`), so the trail
@@ -252,3 +253,30 @@ decision of 2026-12-27, `p0f-55-lean-review`):
 Why: on paper a chain of follow-up cards did not converge (`risk-001` went parent, `.f1`, `.m1`,
 `.m2`), and the retrospective of 2026-12-27 counted 163 of 181 cards in `todo/` as follow-ups. A finding on paper costs
 little to carry until the code that would show it is planned.
+
+### Finding every list
+
+The one rule for finding the known-issues lists (`p0f-55-lean-review.f1-load-every-list`). Every
+other factory file points here instead of naming list paths, so they cannot drift apart:
+
+1. **Find.** At the start of the planning session, take every file under `projects/<project>/`
+   named `known-issues-*.md`, `-part2` files included, in any directory:
+   `find projects/<project> -name 'known-issues-*.md' -not -path '*/board/*'`. The result is the
+   whole set, wherever review put a list (`specs/`, `specs/features/`, `adr/`, `architecture/`,
+   `prototypes/*/`, ...); a list seeded on the card is a copy and may be stale, so run it again.
+2. **Read each INDEX.** Of every list found, read the header and the INDEX only.
+3. **Load in full** what concerns the plan: the whole list of the feature planned
+   (`known-issues-fNN.md`); the whole of any list whose name or header names that feature or a
+   module the plan schedules, or says it is read at every planning card; and, of every other list,
+   each section whose INDEX line names that feature or such a module (`module-map.md` names), and
+   each section whose INDEX line names no feature or module at all, since it cannot be ruled out.
+4. **Record.** The plan's known-issues accounting names every list step 1 found, each as `whole`,
+   `§<n>, §<m>` (the sections loaded) or `skipped: names only features and modules this plan does
+   not touch`, and
+   then accounts for every entry it loaded (§[Follow-up cards](#follow-up-cards), second bullet).
+
+So that step 3 works, whoever adds a section to a list names in its INDEX line the feature or
+modules it is about, in backticks, unless the list's header names them for the whole file.
+Who checks: `factory/scripts/tests/known-issues-rule.sh` (this section and its find command exist,
+every list is one the find returns and has an INDEX, the four planning files point here and name
+no fixed list path); `reviewer-plan` checks step 4 on every plan.

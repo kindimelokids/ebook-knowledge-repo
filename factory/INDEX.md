@@ -88,6 +88,7 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 | `scripts/tests/dry-run.sh` | two sessions, one board, start to finish, printing what each step says |
 | `scripts/tests/gate-records.sh` | finds a card that counts two or more kinds of gate in one paragraph ("Research ×3, Design ×1") and has a number wrong, or that calls a since-split gate "clean"; run after adding, splitting or removing a gate. It cannot see a count that stands alone, a renamed gate or a missing one |
 | `scripts/tests/any-tool.sh` | `CLAUDE.md` only imports `AGENTS.md`, in both repos, and no rule names a Claude-only tool except as Claude Code's way to do it; run after editing a router, agent, skill or standard |
+| `scripts/tests/known-issues-rule.sh` | every `known-issues-*.md` is one that `review-loop.md` §Finding every list finds, with an INDEX, and plan-feature, planner, reviewer-plan and orchestrator point to that rule and name no fixed list path; run after adding a list or editing those files |
 | `scripts/tests/sandbox.sh` | what the tests share; sourced, never run |
 
 Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FACTORY_APP_ROOT`,

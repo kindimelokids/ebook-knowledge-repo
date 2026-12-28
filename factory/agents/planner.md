@@ -30,16 +30,15 @@ table of phases → cards → agent → modules → files.
 | `architecture/module-map.md`, relevant ADRs | the modules to schedule on |
 | `factory/standards/task-sizing.md` | card shape |
 | `factory/templates/{plan-table,task-card}.md` | the shapes |
-| `specs/features/known-issues-fNN.md` (the feature's), `specs/known-issues-spec.md`, and `architecture/known-issues-architecture.md` for the modules you schedule on, each with any `-part2` file | review findings carried from paper ([review-loop.md](../standards/review-loop.md#follow-up-cards)) |
+| every `known-issues-*.md` under the project: each one's INDEX, and in full what [review-loop.md §Finding every list](../standards/review-loop.md#finding-every-list) selects for the feature and the modules you schedule on | review findings carried from paper, wherever review put them |
 
 ## Method
 
 Follow `factory/skills/plan-feature/SKILL.md`:
 
 1. List the behaviours from the feature's acceptance criteria.
-2. Account for every entry of the feature's known-issues list, and every entry of the
-   spec and architecture lists that names this feature or one of its modules: each
-   becomes a code card's acceptance criterion, a spec edit this planning card makes,
+2. Name every known-issues list found and what was loaded of it, then account for every
+   entry loaded ([§Finding every list](../standards/review-loop.md#finding-every-list)): each becomes a code card's acceptance criterion, a spec edit this planning card makes,
    or a dropped entry with a one-line reason, all recorded in the plan.
 3. Map each behaviour to the modules it touches, from the module map.
 4. Order into phases — a dependency exists only when a behaviour cannot be
