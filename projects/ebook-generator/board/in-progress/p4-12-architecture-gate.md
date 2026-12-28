@@ -4,13 +4,13 @@ title: "The Phase 4 gate packet: decisions, prototypes passed, open risks"
 phase: 4
 agent: orchestrator
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/phase-4-gate.md]
 depends_on: [p4-01-module-map, p4-02-book-schema, p4-04-renderer-bench, p4-10-print-files, p4-11-cost-model]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fe54cef2
+claimed_at: 2026-12-29T04:18:04+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -68,3 +68,4 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). The gate packet lists every deferred item (hosting, image AI, live payments, SMS/email, print services) with what would switch it on; owner questions take the recommended option, marked delegated, for one batch review.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision: the Phase 4 gate passes with `p4-07` and `p4-09` deferred; they run before launch, not before Phase 5 (HANDOFF §Decisions). The packet passes with these two listed as deferred, each with its risk and what would switch it on; KICKOFF §7 "prototypes pass" applies to the prototypes that run locally.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: restored: commit ba64af6 had truncated this card to its last log line (a script bug: the file was opened for writing before it was read). Content from ba64af6^ plus the 2026-12-28 line, unchanged.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
