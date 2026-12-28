@@ -181,3 +181,16 @@ Notes: High 2 is fixed: no `p2-*` card is left in todo/, in-progress/, review/ o
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix Highs 1-2 (High 2 after p0f-56)
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round-1 High 2 fixed: the 155 cards left todo/ through `release.sh --folded` (p0f-56), 13 commits ending fae070f; AC4 ticked. High 1 was fixed in edbb568. Ready for round 2 with a fresh reviewer.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round-1 Highs fixed: High 1 edbb568, High 2 via p0f-56 fold
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| load-every-list | `p0f-55-lean-review.f1-load-every-list` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
