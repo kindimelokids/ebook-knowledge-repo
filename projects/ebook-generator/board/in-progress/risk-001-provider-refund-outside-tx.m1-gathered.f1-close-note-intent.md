@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent
 title: Fix surviving finding — close-note-intent
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: risk-001-provider-refund-outside-tx.m1-gathered
 depth: 1
 source: review of risk-001-provider-refund-outside-tx.m1-gathered round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-29T00:03:07+0530
+branch: 
 ---
 
 # risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent — fix surviving finding: close-note-intent
@@ -88,3 +88,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: created by split.sh from risk-001-provider-refund-outside-tx.m1-gathered round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
