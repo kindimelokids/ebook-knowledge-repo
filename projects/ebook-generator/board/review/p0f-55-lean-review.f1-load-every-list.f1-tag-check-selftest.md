@@ -3,7 +3,7 @@ id: p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest
 title: Fix surviving finding — tag-check-selftest (check 4 of known-issues-rule.sh has no self-test that can fail)
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T04:29:25+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -292,3 +292,4 @@ Notes: Scope: commit 4a554a4b (known-issues-rule.sh diff, the card's evidence, p
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). check-4 self-tests now fail only for their own defect (only:<ERE>, no .bak); mutations M1-M8 red; p0f-58 filed
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL recorded; High 1 fixed test-first (disable-each-check table before: 7 of 11 checks uncaught; after: each check has its own red self-test). Ready for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: one defect and one anchored message per self-test; every check of defects() has its own red self-test when disabled
