@@ -3,7 +3,7 @@ id: p2-07-feature-06-images.f1-model-across-versions.m4-retired-vs-outage
 title: "Feature 06: a retired model versus a temporary outage"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-07-feature-06-images.f1-model-across-versions]
 repo: knowledge-repo
@@ -58,6 +58,11 @@ The "Retired model" Terms row (a model its provider "no longer serves, so no ima
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f06.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f06.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-41ad84a8: filed from `p2-07-feature-06-images.f1-model-across-versions` round 2 (finding 1). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f06.md. folded into known-issues-f06.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
