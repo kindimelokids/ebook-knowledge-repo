@@ -70,3 +70,11 @@ Gathered per speed-up (b). Source: `p0f-55-lean-review` round 1, findings 3-9, v
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` round 1 findings 3-9.
+
+## Round 2 findings (p0f-55-lean-review, 2026-12-29, fresh reviewer-spec, high)
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | factory/skills/plan-feature/SKILL.md:38-40; factory/agents/planner.md:41-43; factory/agents/reviewer-plan.md:54-57 | The fix adds a new outcome, "a spec edit this planning card makes to the feature file". But nothing says who grades that edit. reviewer-plan checks only that the entry is "accounted for", and its load list and checklist have no spec criteria. Nothing marks a planning card that makes such edits as one that delivers two kinds of thing (definition-of-done §Which gate applies). | The f09 planner settles `m6-pending-without-end` by writing a timeout into feature-09 AC21 without asking the owner, which is what the entry's AC2 forbids. reviewer-plan sees the line "spec edit: AC21" in the accounting and passes the plan. An owner choice goes into a signed-off feature file and no reviewer-spec ever grades it. |
+| 3 | Low | projects/ebook-generator/board/review/p0f-55-lean-review.md:94-95 vs :61 | The Pre-flight note still says "AC4 is not ticked: see its row", but AC4 is now ticked [x]. | Whoever reads the card's records gets two answers on AC4 (the same kind of problem as round-1 finding 6). |
+| 4 | Low | p0f-55-lean-review.md:103; handoff log :167-168 | The AC5 row says the tests were to be "re-run on the High 1 fix before round 2". No log line records that re-run after edbb568 or after the 13 fold commits. I checked statically: each Claude-only name in the changed files sits on a line that says "Claude Code", and no front matter changed, so `any-tool.sh` should still pass. | No failure scenario identified. The AC5 evidence predates the fix it covers. |

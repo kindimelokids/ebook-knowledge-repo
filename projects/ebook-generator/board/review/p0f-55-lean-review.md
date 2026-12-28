@@ -43,7 +43,7 @@ unchanged.
 
 ## Acceptance criteria
 
-- [x] AC1 — **No follow-up cards for paper Mediums and Lows** (`review-loop.md` §The loop step 5 and §Follow-up cards;
+- [ ] AC1 — (unticked 2026-12-29: planners do not yet load every list the rule makes → `p0f-55-lean-review.f1-load-every-list`) **No follow-up cards for paper Mediums and Lows** (`review-loop.md` §The loop step 5 and §Follow-up cards;
   AGENTS.md rule 6). A Medium or Low on a document card (research, spec, design, ADR, architecture, plan) is added to one
   `known-issues.md` per module or feature (path stated, INDEX-first, ≤300 lines). It is not filed as a card. The list
   is read when code for that module is planned (Phase 5) or built (Phase 6). Code cards keep today's rule.
@@ -194,3 +194,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL, split into `p0f-55-lean-review.f1-load-every-list` (High 1, filled in); findings 2-4 appended to `p0f-55-lean-review.m1-gathered`; AC1 unticked for the fix card. Closing with the scope that passed (High 2 / AC4 fixed).
