@@ -3,7 +3,7 @@ id: p0f-55-lean-review.f1-load-every-list
 title: Fix surviving finding — load-every-list
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/skills/plan-feature/SKILL.md, factory/agents/planner.md, factory/agents/reviewer-plan.md, factory/agents/orchestrator.md, factory/standards/review-loop.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T03:54:32+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -167,3 +167,4 @@ Notes: Scope: the card, the parent's round-2 verdict, b9d1380's files on master,
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). rule stated once in review-loop.md §Finding every list; four planning files point to it; known-issues-rule.sh fails pre-fix, passes now; board-scripts test 27 fails on master for 155 folded cards (p0f-57)
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL; High 1 fixed (tag-based selection, INDEX/tag check in known-issues-rule.sh, 9 INDEX lines corrected); Mediums 2-3 to m1-gathered. Ready for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: sections selected by their own Modules tag, INDEX/tag agreement checked by known-issues-rule.sh, 9 INDEX lines corrected (adr list §6, added meanwhile by p4-13, also passes); Mediums 2-3 to m1-gathered
