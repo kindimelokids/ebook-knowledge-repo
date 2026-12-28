@@ -4,14 +4,14 @@ title: Write the owner's cost levers into the factory standards
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/task-card.md, factory/agents/orchestrator.md, .claude/agents]
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: owner decision 2026-12-27 (HANDOFF §Decisions made since KICKOFF, "Cost levers")
 created: 2026-12-27
-review_round: 0
+review_round: 1
 review_lines: 1
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-27T20:19:16+0530
@@ -118,3 +118,4 @@ orchestrator's role.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: AC6 test settled. From this session (started in this repo, so it loaded the
   current agent files) a janitor started with no effort override ran at `effort: low` on Haiku in all 6 of its requests:
   the file default is honoured. The earlier `medium` came from stale agent files. Pre-flight ticked; to review.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC6 met; AC6 test: no-override janitor ran low on Haiku. Next: reviewer-spec, scoped.
