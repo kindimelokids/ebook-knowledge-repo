@@ -74,7 +74,19 @@ three criteria. A correction to a board record: Factory document gate, reviewer 
 
 - Reviewer agent: `reviewer-spec`, Sonnet 5.5 at `low` (wording of a board record: review depth by risk, HANDOFF
   §Decisions 2026-12-28). Author: `janitor`, Sonnet 5.5 at `low`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS (`reviewer-spec`, fresh, Sonnet 5.5 low, 2026-12-29)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `board/done/p4-06-hosting-jobs.md:39,40,42` | Each ticked line still carries the old bold "Not met" text, followed by the dated `(corrected 2026-12-29 by p0f-59: met through the split; ...)` note. | A reader skimming may stop at "Not met". The note follows on the same line, and the card's AC2 asks for the earlier text to stay readable, so this is by design. |
+
+Notes: AC4, AC5, AC7 are [x]; pre-flight table (:72, :73, :75) says yes; the fix card p4-06-hosting-jobs.f1-retention-sweep is in done/ with round 1 PASS; its AC1, AC2, AC4 cover the parent's round-2 finding 1. AC6 and AC8 unchanged; Review section and table untouched; one log line appended (:156). Not run: git diff --stat, gate-records.sh.
+````
+
+Closure: Passed. Finding 1 is by design (this card's AC2 keeps the earlier text readable); no follow-up.
 
 ## Handoff log
 
@@ -83,3 +95,4 @@ three criteria. A correction to a board record: Factory document gate, reviewer 
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC4, AC5, AC7 in p4-06 with dated notes; gate-records.sh passes; to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). AC4/5/7 record agrees with pre-flight and split
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73 (coordinator): round 1 PASS recorded; closing.

@@ -69,7 +69,19 @@ say what the table says. A correction to a board record: Factory document gate, 
 
 - Reviewer agent: `reviewer-spec`, Sonnet 5.5 at `low` (wording of a board record: review depth by risk, HANDOFF
   §Decisions 2026-12-28). Author: `janitor`, Sonnet 5.5 at `low`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS (`reviewer-spec`, fresh, Sonnet 5.5 low, 2026-12-29)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| none | | | | |
+
+Notes: AC1, AC3, AC4 in board/done/p4-15-adr-image-ai.md (:36, :38, :39) ticked with the p0f-60 note; pre-flight table (:68, :70, :71) says yes; adr/INDEX.md row 0005 shows 228 lines. ADR 0005 holds the placeholder decision (:30) and "What p4-09 must settle" (:107) and records the owner's 2026-12-28 deferral (:24-25, :46, E2), matching HANDOFF. AC2 (:37) stays [ ] and names its carrier. Review section and table untouched; one log line appended (:146). Not run: git diff --stat, gate-records.sh.
+````
+
+Closure: Passed.
 
 ## Handoff log
 
@@ -78,3 +90,4 @@ say what the table says. A correction to a board record: Factory document gate, 
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC1, AC3, AC4 and marked AC2 deferred in p4-15; gate-records.sh passes; to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). AC1/3/4 ticked, AC2 deferred, as pre-flight table says
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73 (coordinator): round 1 PASS recorded; closing.
