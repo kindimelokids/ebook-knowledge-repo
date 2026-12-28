@@ -1,12 +1,12 @@
 # Prototype: job runner — pg-boss 12 on a local Postgres 17, on this Mac
 
 > Card `p4-06-hosting-jobs`. **Every number below was measured on this machine** on 2026-12-29 (local time; the
-> files' timestamps are UTC, 2026-12-28 18:40 to 18:50): Intel Core i7-8850H 2.6 GHz, 12 threads, 16 GB, macOS 15.7.9,
+> files' timestamps are UTC, 2026-12-28 18:40 to 18:50 for runs 1 and 2, 21:30 for run 3): Intel Core i7-8850H 2.6 GHz, 12 threads, 16 GB, macOS 15.7.9,
 > Node 24.14.0, Postgres 17.12 (the `embedded-postgres` npm package), pg-boss 12.43.0 (`machine.json`). Nothing ran
 > on Vercel or any server, and nothing needed a key or an account. It informs ADR 0002; it decides nothing.
 
 ## INDEX
-1. [Answers](#answers) — read first: six questions, six passes, and the restart bound
+1. [Answers](#answers) — read first: eight questions, eight passes, and the restart bound
 2. [What each question did](#what-each-question-did) — the trial, the numbers, what it does not show
 3. [Settings](#settings) — fixed before the run; the one changed between runs, and why
 4. [Not tested](#not-tested) — before relying on a number
@@ -24,6 +24,8 @@
 | Q4 | `messaging.signin` never waits behind `messaging.send` | 5 sign-in jobs, each started **0.94 s** after enqueue, with `send`'s 2 workers busy and 6 queued | 0.93 s | yes, both |
 | Q5 | Scheduler with two instances: once per occurrence | 12 jobs, 12 distinct 5-second slots in 62 s, at most 0.56 s late | 12 / 12, 0.52 s | yes, both |
 | Q6 | Backoff capped; long retention accepted | gaps 2, 4, 6, 4, 6, 6, 6, 4 s at cap 4 s (max 6 ≤ 8 allowed); 30 days' retention read back | gaps 4, 4, 6, 6, 6, 4, 6, 6 s | yes, both |
+| Q7 | `deadLetter` catches every last-try end: (a) handler throws, (b) `expireInSeconds` passed, (c) worker killed, heartbeat lapsed | run 3: one copy each in `jobs.giveup` with `sourceName`, `sourceId` and the data; last step ran once each; 0 original rows and 0 copies left; (c) 22.6 s from kill to all three done | — | yes |
+| Q8 | Default retry limit; ADR 0002's exact settings | run 3: no `retryLimit` set → 2; seven queues created with ADR 0002's settings read back as set | — | yes |
 
 **The restart bound.** A job whose worker dies is retried after its heartbeat lapses, at the next monitor pass, by the
 next poll. pg-boss runs the monitor inside its supervise pass, so passes are `max(monitorIntervalSeconds,
@@ -69,6 +71,16 @@ instance unless said otherwise.
   9 attempts, then `failed`; the largest gap 6 s, so cap plus one 2 s poll. A queue `billing.mandates` created with
   `retentionSeconds` 2,592,000 (30 days), `retryLimit` 2,100, `retryDelayMax` 600 reads back all three. pg-boss's own
   types (`dist/types.d.ts`, `retentionSeconds`): retention is "counted from when it may start and again at each retry".
+- **Q7** (run 3, `q7.mjs`, added after round 1 of the card's review). Queues `q7a`, `q7b`, `q7c` with `retryLimit` 0
+  and `deadLetter` `jobs.giveup`: `q7a`'s handler throws; `q7b` has `expireInSeconds` 2 and a handler that sleeps 30 s;
+  `q7c` has `heartbeatSeconds` 10 and its worker (`q7-worker.mjs`, own process) is killed with `SIGKILL` while the
+  job runs. A `jobs.giveup` worker (`includeMetadata`) runs the source queue's last step, deletes the original row
+  (`deleteJob(sourceName, sourceId)`), then the copy. pg-boss fails expiry and heartbeat jobs without calling the
+  handler, in the same statement that dead-letters a handler's failure (`dist/plans.js`, `failJobsBody`).
+- **Q8** (run 3). A queue created with no options reads back `retryLimit` 2 and `retentionSeconds` 1,209,600. Seven
+  queues (`messaging.signin`, `messaging.send`, `billing.events`, `closure.steps`, `billing.mandates`,
+  `billing.refunds`, `generation.attempts`) created with ADR 0002's retry limit, delay, backoff, cap, retention,
+  expiry, heartbeat, `deleteAfterSeconds` and dead letter read back every value as set.
 
 ## Settings
 
@@ -106,19 +118,21 @@ d="$(mktemp -d)" && cp -R prototypes/job-runner "$d" && cd "$d/job-runner"
 npm ci --cache "$d/npm-cache"
 node run.mjs "$d/data" "$d/results"                    # run 1's settings
 rm -rf "$d/data" && JR_SUPERVISE=10 node run.mjs "$d/data" "$d/results2"   # run 2's
+rm -rf "$d/data" && JR_SUPERVISE=10 node q7.mjs "$d/data" "$d/q7.json"      # run 3: Q7, Q8, about 1 minute
 ```
 
 Pass or fail, the counts in Q1, Q2, Q3b and Q5 repeat; the times in Q3a, Q4 and Q6 vary with polling and timing.
 
 ## Question and stop rule
 
-`QUESTION.md`, app commit `b1faea0`, before any code or result: the six questions, their pass marks, and the rule (one
+`QUESTION.md`, app commit `b1faea0`, before any code or result: the six questions (Q7-Q8 in its addendum), their pass marks, and the rule (one
 session; each question once at its trial counts; a failure recorded, not tuned away; a changed setting keeps the first
-run's result beside the second). Code committed in `6ab75bf` before the first run; results in `e3ae6ac`.
+run's result beside the second). Code committed in `6ab75bf` before the first run; results in `e3ae6ac`. Q7-Q8: question `cba0abe`, code `6fb6316`, results `13b459d`.
 
 ## Files beside this one
 
 | File | Holds |
 |---|---|
 | `run1.json`, `run2.json` | every number above, per question, with the settings and versions |
+| `run3-q7-q8.json` | Q7 and Q8 (run 3, supervise 10), with versions and settings |
 | `machine.json` | CPU, memory, macOS, every version, the date |

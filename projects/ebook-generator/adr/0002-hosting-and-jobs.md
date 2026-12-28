@@ -45,7 +45,8 @@ choices below made so that the move is cheap.
 3. **Enqueue joins the caller's transaction.** `jobs.enqueue` inside a `db.tx` writes its key row and its job with the
    tx's own connection: both commit or neither (P1: 20 of 20 committed trials enqueued, 20 of 20 rolled back left none).
    **One entry per key, ever**: a `jobs_keys` table owned by `jobs` holds every key; an enqueue whose key is there does
-   nothing (P2). The payload (pg-boss's job row) is deleted by `jobs` when the entry ends; the key row is never deleted.
+   nothing (P2). The payload (pg-boss's job row) is deleted by `jobs` when the entry ends, on every path, after its
+   last step ([Queues](#queues-capacity-and-the-scheduler), P7); the key row is never deleted.
 4. **A job survives a restart.** Every queue entry and every delayed enqueue (`runAt`) is a row, so stopping and
    starting Postgres loses nothing (P3b: 10 of 10). `jobs.step(name, fn)` records each finished step in `jobs_steps`
    (owned by `jobs`); a retried job skips them. A worker killed mid-job loses its heartbeat; settings `heartbeatSeconds`
@@ -62,25 +63,44 @@ choices below made so that the move is cheap.
 
 ## Queues, capacity and the scheduler
 
-**`jobs`' wrapper** (in the adapter, the same for every queue): on success, delete the job row, keep the key. On a
-failure that is the queue's last try, or that its handler declares final, run the queue's **last step** (`giveUp`,
-given at `defineQueue`) first; only once it succeeds is the entry ended and the payload deleted; if it throws, the entry
-stays and the owner sees it. pg-boss itself deletes nothing it should not: `deleteAfterSeconds` 0 (never), and every
-queue's `retentionSeconds` is set above its whole retry span (retention deletes a waiting job without a last step, and
-restarts at each retry, E4). This adds `giveUp` and a capacity option to `defineQueue` (a follow-up for the map).
+**Every entry ends through one path: its last step, then deletion.** pg-boss ends a job on its last try in three
+ways: its handler throws, it outlives `expireInSeconds`, or its heartbeat lapses (a killed or sleeping worker). The
+last two never call the handler (pg-boss 12.43.0 `dist/plans.js`, `failJobsByTimeout`, `failJobsByHeartbeat`). All
+three go through the same statement, which copies a terminally failed job to its queue's `deadLetter` (E16). So:
+- every queue but one sets `deadLetter: 'jobs.giveup'`, a queue owned by `jobs` (standard policy, so no copy is
+  ever refused). Its worker reads each copy's `sourceName`, `sourceId` and payload, runs the source queue's **last
+  step** (`giveUp`, given at `defineQueue`), and only once that succeeds deletes the original job row and the copy.
+  If `giveUp` throws, the copy is retried (its own row below) and the owner is alerted at its first failure. P7:
+  each of the three paths gave exactly one copy, its last step ran once, and no row of either was left; for the
+  killed worker, 22.6 s from the kill to the last step done;
+- a handler that declares its entry final (an expired code, the 14-day mandate mark, `messaging`'s 3 days) runs
+  `giveUp` itself and completes; on any success `jobs` deletes the job row and keeps the key;
+- pg-boss deletes nothing on its own: `deleteAfterSeconds` 0 (never), and each `retentionSeconds` is above the time
+  between two tries (retention restarts at each retry, E4), so no waiting entry is deleted without its last step.
+
+**Retry limits are always set.** pg-boss's default is 2 (P8: a queue created without one reads back 2; E2), which
+would end an event or a send within minutes. The adapter refuses a `defineQueue` without a limit. Every queue below
+also sets `heartbeatSeconds` 10, `deleteAfterSeconds` 0, and `deadLetter` `jobs.giveup` (except that queue itself). P8
+created seven of them (`messaging.signin`, `messaging.send`, `billing.events`, `closure.steps`, `billing.mandates`,
+`billing.refunds`, `generation.attempts`) with exactly these settings and read every value back as set. Where a limit has a time
+meaning: at the 540 s cap, 1,000 tries ≥ 1,000 × 540 s = 6.25 days and 5,000 ≥ 31.25 days (the earlier, shorter
+backoff steps only add to this).
+
+| Queue (owner) | Work | Retry: limit, delay, cap | Retention, expiry | Last step (`giveUp`) | Needs |
+|---|---|---|---|---|---|
+| `messaging.signin` | 2, its own | 240, every 15 s, no backoff | 2 h, 60 s | handler: the code (10 min) or link (1 h) expired: `messaging` drops the entry and its `messaging_queued` row | AC4; ADR 0008 Decision 4 |
+| `messaging.send` | 2 | 1,000, 60 s backoff, 540 s (≥ 6.25 days) | 4 days, 300 s | handler: 3 days from the first try with no delivery: `Dropped(key)`; the runner's limit comes later | ADR 0008 Decision 6, map `Dropped` (3 days) |
+| `billing.events`, `generation.events`, `messaging.events`, `accounts.events` | 2 each | 5,000, 60 s backoff, 540 s (≥ 31 days) | 30 days, 900 s | an owner alert naming the event's key and the ids it carried (events hold ids, never a contact) | map: events at least once; N4 |
+| `library.remake`, `billing.renewals` | 2 each | 5,000, 60 s backoff, 540 s | 30 days, 900 s | the owning module's alert to the owner | the owning feature |
+| `closure.steps` | 1 | 5,000, 60 s backoff, 540 s | 30 days, 900 s | an owner alert; the 10-minute sweep below re-enqueues a lagging closure anyway. A step backing off under its used key is tried again ≤ 540 s + one 2 s poll after its last try (P6: largest gap = cap + 2 s), so within 10 minutes of the store answering | AC6 |
+| `billing.mandates` | 1 | 5,000, 60 s backoff, 540 s | 30 days, 900 s | handler: 14 days from the first try: billing writes `cancel-unconfirmed` and alerts the owner | AC7 |
+| `billing.refunds` | 2 | 20, 60 s backoff, 540 s | 30 days, 900 s | none needed: the `billing_refunds` row stays `owed` and the sweep re-enqueues it under a new key (provider-calls.md) | AC9 |
+| `generation.attempts` | 2 (two books at once) | 2 (crash retries only; attempts are the caller's policy, map A4), no delay | 1 day, 3,600 s | `generation` records the attempt failed and publishes `JobEnded`, so the caller retries or refunds (N4) | AC3; N4 |
+| `jobs.giveup` | 1 | 5,000, 60 s backoff, 540 s | 30 days, 900 s | none: a copy whose last step never succeeds stays, listed for the owner | Decision 3 |
 
 **Capacity.** Each queue has its own pg-boss `work()` with its own concurrency; no queue shares workers with another
 (P4: with `messaging.send`'s 2 workers busy and 6 queued, 5 sign-in jobs each started **0.94 s** after enqueue).
-
-| Queue (owner) | Concurrency | Retry | Last step and end | AC |
-|---|---|---|---|---|
-| `messaging.signin` | 2, its own | every 15 s, fixed, limit 240 (1 hour) | the handler drops the entry once its code (10 min) or link (1 h) expires, deleting it and its `messaging_queued` row; deleted when sent; retention 2 h | AC4 |
-| `messaging.send` | 2 | backoff, cap 540 s | `messaging`'s own (ADR 0008: `Dropped` at 3 days); retention 4 days | — |
-| `closure.steps` | 1 | backoff, cap **540 s**, limit 5,000 | none ends it: a step backing off under its used key is tried again ≤ 540 s + one 2 s poll after its last try (P6: largest gap = cap + 2 s), so **within 10 minutes of the store answering**; the 10-minute sweep below also restarts rows; retention 30 days | AC6 |
-| `billing.mandates` | 1 | backoff, cap 540 s, limit 5,000 (≥ 31 days at the cap) | the handler declares final at **14 days** from the entry's first try; `giveUp` = billing writes `cancel-unconfirmed` and alerts the owner, then the payload goes; retention 30 days | AC7 |
-| `billing.refunds` | 2 | backoff, cap 540 s, limit 20 | none needed: the `billing_refunds` row stays `owed` and the sweep re-enqueues it under a new key (provider-calls.md) | AC9 |
-| `generation.attempts` | 2 (two books at once) | crash retry only, limit 2; attempts are the caller's policy (map A4) | `expireInSeconds` 3,600; the attempt's own `endAt` stops it | AC3 |
-| `<module>.events`, `library.remake`, `billing.renewals`, `accounts.events` | 2 each | backoff, cap 540 s | the owning module's; retention 30 days | — |
+`defineQueue` gains `giveUp`, a retry limit and a capacity option (a follow-up for the map).
 
 **Every timed duty** in the proposed designs and architecture docs, and how it runs. Schedules are pg-boss's (stored in Postgres,
 cron in UTC, one send per occurrence however many workers run, P5); each scheduled job enqueues through
@@ -124,7 +144,7 @@ with pictures is not measured (`UNVERIFIED`; `p4-08`, and `p4-09` when it runs).
 
 | # | Measure | Settles |
 |---|---|---|
-| M1 | Run the job-runner prototype (`prototypes/job-runner/`) from each candidate worker host against a Supabase project in Mumbai, through session mode (ADR 0006 E5: the transaction pooler drops `listen`/`notify`): P1-P6 pass, kill-to-resume time | whether the runner holds off this Mac |
+| M1 | Run the job-runner prototype (`prototypes/job-runner/`) from each candidate worker host against a Supabase project in Mumbai, through session mode (ADR 0006 E5: the transaction pooler drops `listen`/`notify`): P1-P8 pass, kill-to-resume time | whether the runner holds off this Mac |
 | M2 | P1 from a Vercel function through the transaction pooler: an enqueue inside the function's tx | whether web enqueues work on Vercel |
 | M3 | `p4-13`'s engine on the 200-page book, in a function at 2 GB and 4 GB and on the worker host: time, memory, cold start, file size; 20 cold calls | where rendering runs (R2) |
 | M4 | The longest single step of a 300-page illustrated book against 300 s (Hobby and Pro default, E7) | whether steps can run as functions |
@@ -165,15 +185,18 @@ a contents render, E6):
 
 | Alternative | Why rejected | What would change our mind |
 |---|---|---|
-| A1 Graphile Worker (Postgres, MIT) | A crashed worker's jobs "remain locked for up to 4 hours" without the paid Pro edition (E12): a sign-in code (10 min) or N2's 30 minutes would pass. Its `job_key` replaces or dedupes only while a job exists (E13), so it needs `jobs_keys` too | Its free edition recovers a crashed worker's jobs in minutes, or pg-boss fails a P1-P6 property in Phase 6 |
+| A1 Graphile Worker (Postgres, MIT) | A crashed worker's jobs "remain locked for up to 4 hours" without the paid Pro edition (E12): a sign-in code (10 min) or N2's 30 minutes would pass. Its `job_key` replaces or dedupes only while a job exists (E13), so it needs `jobs_keys` too | Its free edition recovers a crashed worker's jobs in minutes, or pg-boss fails a P1-P8 property in Phase 6 |
 | A2 BullMQ on Redis (Redis is on this Mac) | Entries outside Postgres: no enqueue inside a `db.tx` (AC5) without an outbox and a relay, and not backed up or restored with `messaging_queued` (AC8); a second store to host later | Volume beyond what one Postgres queue carries, measured; not at 1,000 books a month |
 | A3 Jobs inside the web process, in memory (the demo's way) | A restart loses every job: the demo keeps jobs in a `Map` and answers "The server may have been restarted" (E6); `next dev` reloads restart it often | Never, for paid work |
 | A4 Vercel Workflows or Queues now | Needs a Vercel account (owner: later); entries outside our Postgres (AC8) and no enqueue inside our tx (AC5); a Node run fails at 25,000 events (E10) | M1 fails on every host and Vercel offers an enqueue that commits with our tx |
-| A5 Our own queue table with `SKIP LOCKED` | Heartbeats, backoff caps, schedules sent once across instances and retention would be ours to write and test; pg-boss passed all six (P1-P6) | pg-boss's frequent releases break the adapter; the port makes the swap one module |
+| A5 Our own queue table with `SKIP LOCKED` | Heartbeats, backoff caps, schedules sent once across instances and retention would be ours to write and test; pg-boss passed all eight (P1-P8) | pg-boss's frequent releases break the adapter; the port makes the swap one module |
 | A6 A hosted job service (Inngest, Trigger.dev) | An account and a key before end to end runs locally (owner: later); entries outside our Postgres (AC8) | The owner wants no worker to run at all, and M1 rules out H2 |
 | A7 Render inside a web request | A fit loop takes up to 6 renders (E14), 6 × 9.79 s with Chrome on the bench book (E11); a restart mid-request loses the order's progress | Never for orders; a live page count in the editor (F7) is a later card's call |
 | A8 Rendering as its own local service (Gotenberg in Docker) | A second process and an HTTP hop for nothing locally; Docker's daemon was not running on this Mac (`docker info`, 2026-12-29) | M3 shows the engine cannot run on the worker host |
 | A9 Decide hosting now | No measurement exists (R1, R2 are `narrowed`, research/INDEX.md); the owner deferred `p4-07` | `p4-07`'s measurements exist (M1-M5) |
+| A10 The round-1 wrapper only: the handler runs `giveUp` on its last failure | pg-boss ends a job by expiry or lost heartbeat without calling the handler (E16), so a killed or sleeping worker's last try would leave the payload in `pgboss.job` and no last step (round 1, finding 2) | — (superseded by the dead letter, P7) |
+| A11 A `jobs` sweep every 10 minutes over each queue's `failed` jobs | Works on every path, but reads pg-boss's job states directly and adds up to 10 minutes before a last step; the dead letter copy is written in the same statement that fails the job (E16) and was picked up within 22.6 s of a kill (P7) | pg-boss drops or changes `deadLetter`; the adapter can switch without touching any module |
+| A12 No retry limit: handlers alone decide when an entry is final | A job that kills its worker every time (a poison payload) would retry forever, and the expiry and heartbeat paths end at the limit whatever the handler says; pg-boss's default limit, 2, applies when none is set (P8) | — |
 
 ## Consequences
 
@@ -186,10 +209,10 @@ a contents render, E6):
 **Constraints this imposes**
 - No long job in a web request; no render or provider call inside a `db.tx` (rule 9 stands).
 - A step never exceeds 300 s; CPU-heavy work runs in a child process (heartbeat).
-- A queue's `retentionSeconds` must exceed its retry span; `giveUp` runs before any payload of an unfinished entry goes.
+- Every queue sets its retry limit (the adapter refuses one without) and `deadLetter` `jobs.giveup`; its retention exceeds the time between two tries; `giveUp` runs before any payload of an unfinished entry goes, on every path.
 
 **Follow-ups**
-- Map: `defineQueue` gains `giveUp` and a capacity option; `jobs` owns `jobs_keys` and `jobs_steps` (next p4-01 card).
+- Map: `defineQueue` gains `giveUp`, a retry limit and a capacity option; `jobs` owns `jobs_keys`, `jobs_steps` and the queue `jobs.giveup` (next p4-01 card).
 - `p4-07`: M1-M5 and OQ-H1, before launch (deferred card).
 - ADR 0001's adapter: how a Razorpay test-mode webhook reaches this Mac (not yet carded).
 
@@ -209,8 +232,9 @@ a contents render, E6):
 | # | Claim | Source / measurement | Date |
 |---|---|---|---|
 | P1-P6 | Transactional enqueue; one key ever; resume after `SIGKILL` (54.6 s at supervise 60, 14.6 s at 10); survives a Postgres restart; sign-in capacity 0.94 s; schedule once per slot with two instances; backoff cap | `prototypes/job-runner/README.md`, `run1.json`, `run2.json`; code on app branch `card/p4-06-hosting-jobs` | 2026-12-29 |
+| P7-P8 | Dead letter on all three last-try paths (handler throws, expiry, killed worker): one copy each, last step once, 0 rows left; 22.6 s kill → last step. Default retry limit 2; the ADR's settings read back as set | `prototypes/job-runner/README.md` §Q7-Q8, `run3-q7-q8.json`; app branch `card/p4-06-hosting-jobs` (question `cba0abe`, code `6fb6316`, results `13b459d`) | 2026-12-29 |
 | E1 | `send()`'s `db` option; "If the transaction rolls back, the job rolls back with it" | https://pgboss.io/api/adapters | 2026-12-29 |
-| E2 | `expireInSeconds` default 15 min; `heartbeatSeconds`; `retentionSeconds` default 14 days; `deleteAfterSeconds` default 7 days | https://pgboss.io/api/jobs | 2026-12-29 |
+| E2 | `retryLimit` default 2; `expireInSeconds` default 15 min; `heartbeatSeconds`; `retentionSeconds` default 14 days; `deleteAfterSeconds` default 7 days | https://pgboss.io/api/jobs | 2026-12-29 |
 | E3 | pg-boss 12.43.0, modified 2026-12-17; Node ≥ 22.12, Postgres ≥ 13 | `npm view pg-boss`; https://pgboss.io/ | 2026-12-29 |
 | E4 | Retention "counted from when it may start and again at each retry"; the monitor runs in the supervise pass | pg-boss 12.43.0 `dist/types.d.ts`, `dist/boss.js` | 2026-12-29 |
 | E5 | Schedules checked every 30 s; two instances never send one occurrence twice | https://pgboss.io/api/scheduling | 2026-12-29 |
@@ -223,11 +247,12 @@ a contents render, E6):
 | E12 | Graphile Worker: a crashed worker's jobs "remain locked for up to 4 hours"; Pro adds heartbeats | https://worker.graphile.org/docs/pro/recovery | 2026-12-29 |
 | E13 | Graphile `job_key`: replace (default), `preserve_run_at`, `unsafe_dedupe` against an existing job | https://worker.graphile.org/docs/sql-add-job | 2026-12-29 |
 | E14 | Fit loop: at most 5 renders at ±15% writer bias, 6 at +25%; a render 1.40-2.28 s with Chrome | `prototypes/page-fit/README.md` §Answers | 2026-12-25 |
+| E16 | Expiry and heartbeat failures use the same statement as a handler's failure; a job failed for the last time is re-inserted `failed` and copied to its `deadLetter`; "When a job fails after all its retries, pg-boss copies its payload into the queue named here" | pg-boss 12.43.0 `dist/plans.js` (`failJobsByTimeout`, `failJobsByHeartbeat`, `failJobsBody`); https://pgboss.io/api/queues | 2026-12-29 |
 
 ## Revisit when
 
 - `p4-07` runs (before launch): a new ADR decides hosting from M1-M5; this one's local half stays.
 - On any host, kill-to-resume exceeds 60 s, or a sign-in job waits over 5 s behind other queues.
 - A book on this Mac waits more than N2's 30 minutes from acceptance to files.
-- pg-boss changes `send`'s `db` option, scheduling or heartbeats (a major release), or fails P1-P6 when re-run.
+- pg-boss changes `send`'s `db` option, scheduling or heartbeats (a major release), or fails P1-P8 when re-run.
 - Postgres load from polling shows on Micro compute (M5), or volume passes 1,000 books a month.

@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-28T21:30:49.116Z",
+ "settings": {
+  "monitorIntervalSeconds": 10,
+  "superviseIntervalSeconds": 10,
+  "heartbeatSeconds": 10,
+  "pollingIntervalSeconds": 2,
+  "cronMonitorIntervalSeconds": 1
+ },
+ "pgboss": "12.43.0",
+ "Q8": {
+  "defaultRetryLimit": 2,
+  "defaultRetentionSeconds": 1209600,
+  "readBack": {
+   "messaging.signin": "all as set",
+   "messaging.send": "all as set",
+   "billing.events": "all as set",
+   "closure.steps": "all as set",
+   "billing.mandates": "all as set",
+   "billing.refunds": "all as set",
+   "generation.attempts": "all as set"
+  },
+  "allMatch": true,
+  "pass": true
+ },
+ "Q7": {
+  "per": {
+   "q7a": {
+    "copies": 1,
+    "sourceIdMatches": true,
+    "dataKept": true,
+    "lastStepRuns": 1,
+    "originalRowsLeft": 0
+   },
+   "q7b": {
+    "copies": 1,
+    "sourceIdMatches": true,
+    "dataKept": true,
+    "lastStepRuns": 1,
+    "originalRowsLeft": 0
+   },
+   "q7c": {
+    "copies": 1,
+    "sourceIdMatches": true,
+    "dataKept": true,
+    "lastStepRuns": 1,
+    "originalRowsLeft": 0,
+    "killToGiveUpSeconds": 22.6
+   }
+  },
+  "giveupCopiesLeft": 0,
+  "pass": true
+ }
+}
