@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md]
+modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/job-runner/, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-f266b915
@@ -58,7 +58,23 @@ R1 and R2. A book takes minutes to write and render; serverless functions have t
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; the map, schema and cost-model items are n/a: the map is not edited, its changes are a follow-up) and `factory/standards/definition-of-done.md` §Architecture — an ADR card on 2026-12-29, 3 items fixed: A9's change-our-mind trigger was empty; the README's restart bound (run 1's `results.json` says 22 s, computed without the supervise pass; corrected to 72 s, measured 54.6 s, and run 2 added at supervise 10 s: bound 22 s, measured 14.6 s); the README's polling note named Q3 among the 0.5 s questions.
+
+Paths below are under `projects/ebook-generator/`. ADR = `adr/0002-hosting-and-jobs.md`; README = `prototypes/job-runner/README.md`.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | ADR:29-61 (Decision 1 web, worker, Postgres; 2 runner; 5 rendering in the worker; 7 hosting deferred). The limits it rests on are local measurements (P1-P6, E6, E11), not `p4-07`'s: hosting is deferred by the owner's 2026-12-28 decision, and ADR:121-147 lists what `p4-07` must measure (M1-M5) | yes for the local setup; the hosting half deferred by owner decision, as the 2026-12-28/29 handoff rows direct |
+| AC2 | ADR:164-176 (A1-A9, each with reason and trigger); ADR:149-162 (cost at 100 and 1,000: arithmetic, render rows from `prototypes/renderer-bench/summary.json`, host cost `UNVERIFIED` with M5); ADR:227-233 Revisit when | yes |
+| AC3 | ADR:102-119 (seven steps, process per step, restart effect; time from the demo's 23/66/91 s, E6) | yes, for text-only books up to 120 pages; 300 pages with pictures `UNVERIFIED` |
+| AC4 | ADR:72-77 (own `work()`, concurrency 2; retry every 15 s up to 1 h; dropped at code or link expiry; deleted when sent); README P4: 0.94 s wait with `send` saturated | yes |
+| AC5 | ADR:45-48 (enqueue in the tx; `jobs_keys`; payload deleted, key kept); ADR:65-70 wrapper; README Q1 (20/20, 0/20) and Q2; queues named ADR:75-83 | yes |
+| AC6 | ADR:79 (`closure.steps`: cap 540 s, so ≤ 542 s after the last try; P6 largest gap = cap + one poll); ADR:95 10-minute sweep | yes |
+| AC7 | ADR:80 (`billing.mandates`: final at 14 days, `giveUp` = cancel-unconfirmed + alert before the payload goes; limit 5,000 × 540 s ≥ 31 days); ADR:65-70 (no payload deleted without `giveUp`; retention above the retry span, E4) | yes |
+| AC8 | ADR:42-44 (pg-boss tables in the app's Postgres, backed up and restored with it, ADR 0006 Decision 4) | yes |
+| AC9 | ADR:45-48 and README Q1 (tx enqueue); ADR:91-93 (job keys `:decided`, `:cap:`, `:day:`, `:sweep:`, and also `:close:` and `:restored:`); ADR:81 (runner may end an entry; row stays `owed`); ADR:91-92 (10-minute sweep of `owed`, `owner-fix` and `closing` rows; daily retry of `refused` and read of `pending`); README Q5 | yes, and covers everything `architecture/provider-calls.md` (master `dbd6d28`) lists for the scheduler, not only AC9's text |
+
+Numbers re-run: the prototype ran twice from a clean folder (`run1.json`, `run2.json`); every README and ADR figure was checked against those files, `prototypes/renderer-bench/summary.json` and `ebook-app/demo/README.md`. Arithmetic in ADR §Cost recomputed (3 × 0.000888 = 0.00266; 3 × 0.000199 = 0.00060; 91,000 s = 25.3 h; 5,000 × 540 s = 31.25 days).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -75,3 +91,4 @@ R1 and R2. A book takes minutes to write and render; serverless functions have t
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Decide the local setup now (job runner and rendering on this Mac); hosting is recorded as deferred, to be decided when `p4-07` runs.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: wrote ADR 0002 (proposed) and the job-runner prototype (`prototypes/job-runner/`, code on app branch `card/p4-06-hosting-jobs`: question `b1faea0` before the code `6ab75bf` and results `e3ae6ac`). Local decision: web, a pg-boss worker and Postgres 17 as three processes on this Mac; hosting deferred to `p4-07` with M1-M5. On the coordinator's input (risk-001 close-note fix, master `2ee21a6`), pulled master and made the scheduler and job-key tables cover everything provider-calls.md lists, not only AC9's text: `:close:<close time>` and `:restored:<done record id>` keys, `owner-fix` and `closing` rows in the 10-minute sweep, the daily `pending` read, and deletion-payments.md's daily read of open payments. OQ-H1 (worker off Vercel at `p4-07`) taken as owner-delegated 2026-12-28: recommended option.

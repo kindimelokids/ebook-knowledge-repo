@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-28T18:40:47.756Z",
+ "node": "v24.14.0",
+ "settings": {
+  "monitorIntervalSeconds": 10,
+  "heartbeatSeconds": 10,
+  "pollingIntervalSeconds": 2,
+  "cronMonitorIntervalSeconds": 1
+ },
+ "postgres": "17.12",
+ "pgboss": "12.43.0",
+ "Q1": {
+  "committed": 20,
+  "rolledBack": 20,
+  "jobsAfterTrials": 20,
+  "workedAreExactlyCommitted": true,
+  "appRows": 20,
+  "pass": true
+ },
+ "Q2": {
+  "firstId": "dc6d022f-ce41-4ee0-83fb-06ac1937215a",
+  "firstCompleted": true,
+  "payloadRowsAfterDelete": 0,
+  "secondEnqueueSameKey": null,
+  "keyRowKept": 1,
+  "otherTriggerEnqueued": true,
+  "pass": true
+ },
+ "Q3a": {
+  "finalState": "completed",
+  "attempts": 2,
+  "attemptPids": [
+   38881,
+   39632
+  ],
+  "killedPid": 38881,
+  "newPid": 39632,
+  "stepRuns": {
+   "images": 2,
+   "render": 1,
+   "write": 1
+  },
+  "killToResumeSeconds": 54.6,
+  "killToCompleteSeconds": 62.6,
+  "boundSeconds": 22,
+  "pass": true
+ },
+ "Q3b": {
+  "queuedBeforeStop": 10,
+  "queuedAfterStart": 10,
+  "workedAfterStart": 10,
+  "pass": true
+ },
+ "Q4": {
+  "sendWorkers": 2,
+  "sendJobs": 8,
+  "sendJobSeconds": 15,
+  "sendMaxActive": 2,
+  "sendBacklogWhenSigninStarted": 6,
+  "signinWaitsSeconds": [
+   0.94,
+   0.94,
+   0.94,
+   0.94,
+   0.94
+  ],
+  "signinMaxWaitSeconds": 0.94,
+  "pass": true
+ },
+ "Q5": {
+  "windowSeconds": 62,
+  "instances": 2,
+  "jobs": 12,
+  "distinctSlots": 12,
+  "lateSecondsMax": 0.56,
+  "firstAfterSeconds": 3.82,
+  "pass": true
+ },
+ "Q6": {
+  "attempts": 9,
+  "gapsSeconds": [
+   2,
+   4,
+   6,
+   4,
+   6,
+   6,
+   6,
+   4
+  ],
+  "maxGapSeconds": 6,
+  "allowedMaxGapSeconds": 8,
+  "longQueueReadBack": {
+   "retentionSeconds": 2592000,
+   "retryLimit": 2100,
+   "retryDelayMax": 600
+  },
+  "retrySpanAtCapDays": 14.58,
+  "pass": true
+ }
+}

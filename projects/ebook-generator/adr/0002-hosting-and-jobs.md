@@ -1,0 +1,233 @@
+---
+id: 0002
+title: Run the app, a pg-boss worker and Postgres as three local processes on this Mac; defer hosting to p4-07
+status: proposed
+date: 2026-12-29
+deciders: s-Prashants-MacBook-Pro-f266b915 (author), amit (accepts or rejects at the Phase 4 gate)
+modules: [jobs, render, db]   # module-map.md rank 0 and 4; constrains every module that defines a queue
+supersedes:
+---
+
+# ADR-0002 — Run the app, a pg-boss worker and Postgres as three local processes on this Mac; defer hosting to p4-07
+
+## INDEX
+1. [Decision](#decision) — read this alone if you only need the outcome
+2. [Queues, capacity and the scheduler](#queues-capacity-and-the-scheduler) — when building `jobs` or any queue (AC4-AC9)
+3. [The core-first slice, traced](#the-core-first-slice-traced) — where each step runs, and what a restart does (AC3)
+4. [Hosting: deferred](#hosting-deferred) — what `p4-07` must measure, and what keeps the move cheap
+5. [Cost at 100 and 1,000 books a month](#cost-at-100-and-1000-books-a-month) — measured or `UNVERIFIED` (AC2)
+6. [Alternatives rejected](#alternatives-rejected) — each with what would change our mind
+7. [Consequences](#consequences) — what this costs us, and what later cards may no longer do
+8. [Context](#context) — the forces
+9. [Evidence](#evidence) — every measurement and source
+10. [Revisit when](#revisit-when)
+
+Who chose what: the owner chose **local first, outside services later**, and that the Phase 4 gate passes with `p4-07`
+deferred (2026-12-28, `board/HANDOFF.md` §Decisions). SPEC C1 locks Next.js on Vercel for production. **Every other
+choice is the author's**, pending the gate. `E<n>`: an [Evidence](#evidence) row; `P<n>`: a job-runner prototype question.
+
+## Decision
+
+One decision, in two halves: **where the app and its long jobs run**. Now: on this Mac. Hosting: deferred, with the
+choices below made so that the move is cheap.
+
+1. **Three local processes, one command.** (a) **web**: the Next.js app (`next dev` while building, `next start` for an
+   end-to-end run) on `localhost`; it serves pages and routes and **never runs a long job in a request**: it enqueues.
+   (b) **worker**: one Node process, its own entry file, that starts the job runner, registers every queue's handler,
+   runs the scheduler, and does every long job: writing (`writer` → `ai-text`), images (`images`), rendering
+   (`render`), and every queue in module-map.md's `jobs` row. (c) **Postgres 17**, local, one database for the app's
+   tables and the runner's. Files go to `blob-store`'s local-folder adapter in a git-ignored folder. Every outside
+   service is the local stand-in HANDOFF's 2026-12-28 row names (DeepSeek or any provider by setting; placeholder
+   pictures; Razorpay test mode or a fake; email and texts to a local log).
+2. **The job runner is pg-boss 12** (MIT), inside `jobs/adapters/pg-boss/`, behind the `jobs` port; no pg-boss type
+   leaves the adapter (module-map rule 3). Its tables live in the app's Postgres (schema `pgboss`), so every queue entry
+   is a row in the same database as `messaging_queued` and is backed up and restored with it (AC8; ADR 0006 Decision 4).
+3. **Enqueue joins the caller's transaction.** `jobs.enqueue` inside a `db.tx` writes its key row and its job with the
+   tx's own connection: both commit or neither (P1: 20 of 20 committed trials enqueued, 20 of 20 rolled back left none).
+   **One entry per key, ever**: a `jobs_keys` table owned by `jobs` holds every key; an enqueue whose key is there does
+   nothing (P2). The payload (pg-boss's job row) is deleted by `jobs` when the entry ends; the key row is never deleted.
+4. **A job survives a restart.** Every queue entry and every delayed enqueue (`runAt`) is a row, so stopping and
+   starting Postgres loses nothing (P3b: 10 of 10). `jobs.step(name, fn)` records each finished step in `jobs_steps`
+   (owned by `jobs`); a retried job skips them. A worker killed mid-job loses its heartbeat; settings `heartbeatSeconds`
+   10, `monitorIntervalSeconds` 10, `superviseIntervalSeconds` 10, polling 2 s bound the resume at 22 s (P3a: **14.6 s**
+   measured, finished steps run once, the unfinished one again). So **every step must be safe to repeat** (provider
+   keys, ADR 0001; never-overwritten blob keys, ADR 0006), and CPU-heavy work (a render) runs in a child process so the
+   heartbeat, sent from the worker's event loop, never stalls.
+5. **Rendering runs in the worker**, as a step of the job that needs it, calling the engine `p4-13` picks as a child
+   process through the `render` port. No render runs in the web process or inside a `db.tx` (module-map rule 9).
+6. **Postgres on this Mac comes from the `embedded-postgres` npm package** (real Postgres 17 binaries, no system install,
+   no daemon), started by the same command; any Postgres 17 reached by `DATABASE_URL` works in its place.
+7. **Hosting is deferred** (owner, 2026-12-28) to `p4-07`, which must take the measurements in
+   [Hosting: deferred](#hosting-deferred) before launch. Until a new ADR settles it, no card may depend on a host.
+
+## Queues, capacity and the scheduler
+
+**`jobs`' wrapper** (in the adapter, the same for every queue): on success, delete the job row, keep the key. On a
+failure that is the queue's last try, or that its handler declares final, run the queue's **last step** (`giveUp`,
+given at `defineQueue`) first; only once it succeeds is the entry ended and the payload deleted; if it throws, the entry
+stays and the owner sees it. pg-boss itself deletes nothing it should not: `deleteAfterSeconds` 0 (never), and every
+queue's `retentionSeconds` is set above its whole retry span (retention deletes a waiting job without a last step, and
+restarts at each retry, E4). This adds `giveUp` and a capacity option to `defineQueue` (a follow-up for the map).
+
+**Capacity.** Each queue has its own pg-boss `work()` with its own concurrency; no queue shares workers with another
+(P4: with `messaging.send`'s 2 workers busy and 6 queued, 5 sign-in jobs each started **0.94 s** after enqueue).
+
+| Queue (owner) | Concurrency | Retry | Last step and end | AC |
+|---|---|---|---|---|
+| `messaging.signin` | 2, its own | every 15 s, fixed, limit 240 (1 hour) | the handler drops the entry once its code (10 min) or link (1 h) expires, deleting it and its `messaging_queued` row; deleted when sent; retention 2 h | AC4 |
+| `messaging.send` | 2 | backoff, cap 540 s | `messaging`'s own (ADR 0008: `Dropped` at 3 days); retention 4 days | — |
+| `closure.steps` | 1 | backoff, cap **540 s**, limit 5,000 | none ends it: a step backing off under its used key is tried again ≤ 540 s + one 2 s poll after its last try (P6: largest gap = cap + 2 s), so **within 10 minutes of the store answering**; the 10-minute sweep below also restarts rows; retention 30 days | AC6 |
+| `billing.mandates` | 1 | backoff, cap 540 s, limit 5,000 (≥ 31 days at the cap) | the handler declares final at **14 days** from the entry's first try; `giveUp` = billing writes `cancel-unconfirmed` and alerts the owner, then the payload goes; retention 30 days | AC7 |
+| `billing.refunds` | 2 | backoff, cap 540 s, limit 20 | none needed: the `billing_refunds` row stays `owed` and the sweep re-enqueues it under a new key (provider-calls.md) | AC9 |
+| `generation.attempts` | 2 (two books at once) | crash retry only, limit 2; attempts are the caller's policy (map A4) | `expireInSeconds` 3,600; the attempt's own `endAt` stops it | AC3 |
+| `<module>.events`, `library.remake`, `billing.renewals`, `accounts.events` | 2 each | backoff, cap 540 s | the owning module's; retention 30 days | — |
+
+**Every timed duty** in the proposed designs and architecture docs, and how it runs. Schedules are pg-boss's (stored in Postgres,
+cron in UTC, one send per occurrence however many workers run, P5); each scheduled job enqueues through
+`jobs.enqueue` with a key naming its slot, so a repeat is a no-op. pg-boss checks schedules every 30 s (E5).
+
+| Duty | Source | How | Job keys |
+|---|---|---|---|
+| Refund sweep: `owed`, `owner-fix` and `closing` rows (the last to finish an owner's close); the 24-hour `owed` alert and the 7-day `owner-fix` stop are its checks | provider-calls.md §Keys, §The stop | schedule `*/10 * * * *` | `<provider key>:sweep:<10-minute slot>` |
+| Daily refund jobs: retry `refused` rows; read `pending` rows | provider-calls.md §Keys | schedule `0 0 * * *` (UTC date) | `<provider key>:day:<date>` |
+| Refund decided; payment-in nudge (oldest `refused` rows on any capture); owner's close note; restore step | provider-calls.md §Keys | enqueue in the deciding `db.tx`, in `handleProviderEvent`'s, in `resolveRefund`'s, in the restore replay's | `:decided`, `:cap:<capture event id>`, `:close:<close time>`, `:restored:<done record id>` |
+| Daily read of payments left open after a restore (`created`, `failed`, `authorized`, `refund-pending`) | deletion-payments.md §After a restore | the daily schedule above | `billing`'s, by payment id and date |
+| `closure.steps` sweep: rows whose steps lag their state | account-deletion.md C6 | schedule `*/10 * * * *` | `<closure id>:sweep:<slot>` |
+| Erasure-record sweep: every row with `recordDue` (`closure/erasures/`, `library/erasures/`) | ADR 0006 restore rule 2; account-deletion.md | schedule `*/10 * * * *` | per row and slot |
+| Late notice and end of an attempt; a renewal's notice and debit dates; a sign-in retry | map A4; f09; ADR 0008 | delayed enqueue (`runAt`), a row like any other | the caller's |
+
+The restore runbook's "job runner paused" (ADR 0006 rule 3) is: stop the worker process. A sweep that runs late after
+an outage catches up at its next slot; nothing depends on a missed slot running.
+
+## The core-first slice, traced
+
+Owner's slice: order, pay, download the PDF, in English and Hindi (map §Core-first slice). Each step, the process it
+runs in, and what a restart at that step does.
+
+| # | Step | Process | A restart here |
+|---|---|---|---|
+| 1 | Order form, topic check, quote (`orders`, `content-policy`, `catalog`) | web | nothing is lost: the web keeps no state |
+| 2 | Pay (`billing.pay`) against the fake or Razorpay test mode. The fake posts its event to the app's own route; Razorpay test mode's webhook cannot reach `localhost` without a tunnel (`UNVERIFIED`; ADR 0001's adapter, not this ADR) | web | the payment is the provider's; its event is redelivered or read by `recheck` |
+| 3 | `billing.handleProviderEvent`: one `db.tx` records the capture and enqueues `PaymentConfirmed` on `billing.events` | web | the event is in the tx or not at all (P1) |
+| 4 | `orders` handler: one `db.tx` claims, accepts, calls `generation.start` (enqueues `generation.attempts`; `runAt` rows for `lateAt` and `endAt`) | worker | redelivery does nothing (map: transition-only handlers); timers are rows (P3b) |
+| 5 | The attempt: steps per chapter (`writer` → `ai-text`), `images` (placeholders), fit renders (`render`, engine as child process), `validator`, then `library.addVersion` (own short `db.tx`; files to `blob-store`) | worker | resumes ≤ 22 s after a kill; finished steps skipped (P3a) |
+| 6 | `JobSucceeded` → `orders` → `notifications.notify` → `messaging.send` (local log) | worker | keyed sends, so a redelivery sends nothing twice (map) |
+| 7 | Download: `library.download` checks the database, then `blob-store.signedUrl` → the local adapter's route streams the file | web | the file is on disk; the link is checked again |
+
+**Time.** The demo (same Mac, DeepSeek, no pictures) made 24, 60 and 120-page books in **23, 66 and 91 s**, one Chrome
+run per fit render (E6); a restart adds at most 22 s (P3a). Within N2's 30 minutes for those sizes. A 300-page book
+with pictures is not measured (`UNVERIFIED`; `p4-08`, and `p4-09` when it runs).
+
+## Hosting: deferred
+
+**What `p4-07` must measure before launch** (the decision then follows; research rows 1-3, R1, R2):
+
+| # | Measure | Settles |
+|---|---|---|
+| M1 | Run the job-runner prototype (`prototypes/job-runner/`) from each candidate worker host against a Supabase project in Mumbai, through session mode (ADR 0006 E5: the transaction pooler drops `listen`/`notify`): P1-P6 pass, kill-to-resume time | whether the runner holds off this Mac |
+| M2 | P1 from a Vercel function through the transaction pooler: an enqueue inside the function's tx | whether web enqueues work on Vercel |
+| M3 | `p4-13`'s engine on the 200-page book, in a function at 2 GB and 4 GB and on the worker host: time, memory, cold start, file size; 20 cold calls | where rendering runs (R2) |
+| M4 | The longest single step of a 300-page illustrated book against 300 s (Hobby and Pro default, E7) | whether steps can run as functions |
+| M5 | Monthly cost of each shape at 100 and 1,000 books; Postgres load from polling every queue on Micro compute | the cost lines left `UNVERIFIED` below |
+
+Candidate shapes for the worker: **H1** a Vercel Daemon (beta; Hobby quotas stop it, E8, and Hobby is non-commercial,
+E9); **H2** a container host near Mumbai; **H3** no long-lived worker: functions fed by a schedule drain pg-boss, each
+step within the function limit (E7, E10). H2 runs part of the app off Vercel: **OQ-H1** (for the owner at `p4-07`):
+"Does SPEC C1 allow the worker, not the web app, on a second host?" Recommended: yes, C1 read as the web app.
+*owner-delegated 2026-12-28: recommended option*, weighed against no (H1 or H3 only, so a beta or a step limit decides).
+
+**Choices that keep the move cheap** (binding on Phase 5 and 6 cards):
+1. The queue lives in Postgres, so it moves with the database (ADR 0006); no second store to migrate.
+2. The worker is one process with one entry file, configured only by environment (`DATABASE_URL`, adapters, keys).
+3. **No step may run longer than 300 s** (E7), so H3 stays open; a step that might is split.
+4. No state crosses steps in memory or on local disk: step results are rows or `blob-store` files.
+5. The web process never runs a long job; it only enqueues.
+6. Engines are called only through `render`, as a child process; the host must provide the binary.
+7. The scheduler is pg-boss's, in the database: no OS cron, no Vercel cron for app duties.
+8. Times and schedule slots in UTC.
+
+## Cost at 100 and 1,000 books a month
+
+Local now: no cash cost beyond the owner's Mac (its power not measured, `UNVERIFIED`). Capacity: 1,000 books of 120
+pages at the demo's 91 s each = 91,000 s ≈ 25.3 h of worker time a month, under an hour a day (E6; pictures and longer
+books `UNVERIFIED`). Hosted, `UNVERIFIED` until M5; rendering priced from laptop seconds at research's Mumbai function
+rate, $0.3264 an hour at 4 GB and 2 vCPUs (E11), for the 200-page bench book, times 3 runs (the demo's 2 fit renders and
+a contents render, E6):
+
+| Line | Per book | 100 books | 1,000 books | Status |
+|---|---|---|---|---|
+| Render, Chrome: 9.79 s × 3 | 3 × $0.000888 = $0.00266 | $0.27 | $2.66 | `UNVERIFIED` (laptop seconds) |
+| Render, Typst: 4.38 CPU s ÷ 2 vCPU × 3 | 3 × $0.000199 = $0.00060 | $0.06 | $0.60 | `UNVERIFIED` (laptop seconds) |
+| Database and queue | in ADR 0006's $25 a month | — | — | ADR 0006's; queue rows' share `UNVERIFIED` |
+| Worker host (H1, H2 or H3) | — | not priced | not priced | `UNVERIFIED`: M5 |
+
+## Alternatives rejected
+
+| Alternative | Why rejected | What would change our mind |
+|---|---|---|
+| A1 Graphile Worker (Postgres, MIT) | A crashed worker's jobs "remain locked for up to 4 hours" without the paid Pro edition (E12): a sign-in code (10 min) or N2's 30 minutes would pass. Its `job_key` replaces or dedupes only while a job exists (E13), so it needs `jobs_keys` too | Its free edition recovers a crashed worker's jobs in minutes, or pg-boss fails a P1-P6 property in Phase 6 |
+| A2 BullMQ on Redis (Redis is on this Mac) | Entries outside Postgres: no enqueue inside a `db.tx` (AC5) without an outbox and a relay, and not backed up or restored with `messaging_queued` (AC8); a second store to host later | Volume beyond what one Postgres queue carries, measured; not at 1,000 books a month |
+| A3 Jobs inside the web process, in memory (the demo's way) | A restart loses every job: the demo keeps jobs in a `Map` and answers "The server may have been restarted" (E6); `next dev` reloads restart it often | Never, for paid work |
+| A4 Vercel Workflows or Queues now | Needs a Vercel account (owner: later); entries outside our Postgres (AC8) and no enqueue inside our tx (AC5); a Node run fails at 25,000 events (E10) | M1 fails on every host and Vercel offers an enqueue that commits with our tx |
+| A5 Our own queue table with `SKIP LOCKED` | Heartbeats, backoff caps, schedules sent once across instances and retention would be ours to write and test; pg-boss passed all six (P1-P6) | pg-boss's frequent releases break the adapter; the port makes the swap one module |
+| A6 A hosted job service (Inngest, Trigger.dev) | An account and a key before end to end runs locally (owner: later); entries outside our Postgres (AC8) | The owner wants no worker to run at all, and M1 rules out H2 |
+| A7 Render inside a web request | A fit loop takes up to 6 renders (E14), 6 × 9.79 s with Chrome on the bench book (E11); a restart mid-request loses the order's progress | Never for orders; a live page count in the editor (F7) is a later card's call |
+| A8 Rendering as its own local service (Gotenberg in Docker) | A second process and an HTTP hop for nothing locally; Docker's daemon was not running on this Mac (`docker info`, 2026-12-29) | M3 shows the engine cannot run on the worker host |
+| A9 Decide hosting now | No measurement exists (R1, R2 are `narrowed`, research/INDEX.md); the owner deferred `p4-07` | `p4-07`'s measurements exist (M1-M5) |
+
+## Consequences
+
+**Accepted costs**
+- Every step must be safe to repeat: a kill reruns the unfinished one (P3a).
+- One more dependency in the core (pg-boss), on a fast release cadence (12.43.0 on 2026-12-17, E3).
+- Postgres is polled by every queue's worker (every 2 s by default); its load is unmeasured (M5).
+- Nothing runs while this Mac sleeps; jobs wait, and resume when it wakes (P3b's property; a sleep itself not tested).
+
+**Constraints this imposes**
+- No long job in a web request; no render or provider call inside a `db.tx` (rule 9 stands).
+- A step never exceeds 300 s; CPU-heavy work runs in a child process (heartbeat).
+- A queue's `retentionSeconds` must exceed its retry span; `giveUp` runs before any payload of an unfinished entry goes.
+
+**Follow-ups**
+- Map: `defineQueue` gains `giveUp` and a capacity option; `jobs` owns `jobs_keys` and `jobs_steps` (next p4-01 card).
+- `p4-07`: M1-M5 and OQ-H1, before launch (deferred card).
+- ADR 0001's adapter: how a Razorpay test-mode webhook reaches this Mac (not yet carded).
+
+## Context
+
+- **R1, R2** (research/INDEX.md, `narrowed`): a function stops at 300 s, or 800 s on Pro (E7); work after the response
+  shares that limit (E10). Long jobs must be split or run outside a function.
+- **N2** 30 minutes to files; **N4** nothing left hanging within 24 hours: a lost job is a broken promise.
+- **Module map**: `jobs` must give an enqueue that commits with its `db.tx`, one entry per key ever, payloads deletable
+  with keys kept (rule 9, `jobs` row); provider-calls.md, account-deletion.md and ADR 0006 need 10-minute sweeps.
+- **Local first** (owner, 2026-12-28): end to end on this Mac before any account. No ADR is accepted yet; ADRs 0001,
+  0006, 0007 and 0008 are proposed, and none is contradicted: ADR 0006's case (b), a Postgres-backed queue whose worker
+  needs session mode, is the one taken here.
+
+## Evidence
+
+| # | Claim | Source / measurement | Date |
+|---|---|---|---|
+| P1-P6 | Transactional enqueue; one key ever; resume after `SIGKILL` (54.6 s at supervise 60, 14.6 s at 10); survives a Postgres restart; sign-in capacity 0.94 s; schedule once per slot with two instances; backoff cap | `prototypes/job-runner/README.md`, `run1.json`, `run2.json`; code on app branch `card/p4-06-hosting-jobs` | 2026-12-29 |
+| E1 | `send()`'s `db` option; "If the transaction rolls back, the job rolls back with it" | https://pgboss.io/api/adapters | 2026-12-29 |
+| E2 | `expireInSeconds` default 15 min; `heartbeatSeconds`; `retentionSeconds` default 14 days; `deleteAfterSeconds` default 7 days | https://pgboss.io/api/jobs | 2026-12-29 |
+| E3 | pg-boss 12.43.0, modified 2026-12-17; Node ≥ 22.12, Postgres ≥ 13 | `npm view pg-boss`; https://pgboss.io/ | 2026-12-29 |
+| E4 | Retention "counted from when it may start and again at each retry"; the monitor runs in the supervise pass | pg-boss 12.43.0 `dist/types.d.ts`, `dist/boss.js` | 2026-12-29 |
+| E5 | Schedules checked every 30 s; two instances never send one occurrence twice | https://pgboss.io/api/scheduling | 2026-12-29 |
+| E6 | Demo: 24/60/120 pages in 23/66/91 s on this Mac, DeepSeek, 2 or 3 Chrome runs a book; jobs in a `Map` | `ebook-app/demo/README.md` §Proof books, §How the page count is met (app `12a8379`); `demo/src/server.js` | 2026-12-28 |
+| E7 | Function limit 300 s default; 800 s max on Pro | `pdf-rendering` C1.1 (`CONFIRMED`) | 2026-12-20 |
+| E8 | Vercel Daemons: beta; Hobby quotas stop them | `pdf-rendering` C9.5 (`PARTIAL`, safe form) | 2026-12-20 |
+| E9 | Hobby is for "personal or non-commercial use" | `pdf-rendering` C1.7 (`CONFIRMED`) | 2026-12-20 |
+| E10 | Work after the response shares the limit; Workflows: steps keep the limit, a Node run fails at 25,000 events | `pdf-rendering` C9.1, C9.2 (`CONFIRMED`) | 2026-12-20 |
+| E11 | Render on this Mac, 200 pages: Chrome 9.79 s, Typst 0.96 s (4.38 CPU s), Chrome tree 1,773 MB; $0.3264/h rate | `prototypes/renderer-bench/README.md`, `summary.json` | 2026-12-25 |
+| E12 | Graphile Worker: a crashed worker's jobs "remain locked for up to 4 hours"; Pro adds heartbeats | https://worker.graphile.org/docs/pro/recovery | 2026-12-29 |
+| E13 | Graphile `job_key`: replace (default), `preserve_run_at`, `unsafe_dedupe` against an existing job | https://worker.graphile.org/docs/sql-add-job | 2026-12-29 |
+| E14 | Fit loop: at most 5 renders at ±15% writer bias, 6 at +25%; a render 1.40-2.28 s with Chrome | `prototypes/page-fit/README.md` §Answers | 2026-12-25 |
+
+## Revisit when
+
+- `p4-07` runs (before launch): a new ADR decides hosting from M1-M5; this one's local half stays.
+- On any host, kill-to-resume exceeds 60 s, or a sign-in job waits over 5 s behind other queues.
+- A book on this Mac waits more than N2's 30 minutes from acceptance to files.
+- pg-boss changes `send`'s `db` option, scheduling or heartbeats (a major release), or fails P1-P6 when re-run.
+- Postgres load from polling shows on Micro compute (M5), or volume passes 1,000 books a month.
