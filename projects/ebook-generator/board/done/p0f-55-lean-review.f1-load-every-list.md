@@ -3,7 +3,7 @@ id: p0f-55-lean-review.f1-load-every-list
 title: Fix surviving finding — load-every-list
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: [factory/skills/plan-feature/SKILL.md, factory/agents/planner.md, factory/agents/reviewer-plan.md, factory/agents/orchestrator.md, factory/standards/review-loop.md]
 depends_on: []
 repo: knowledge-repo
@@ -196,3 +196,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 verdict pasted; split card filled in (implementer, reviewer-code); AC3 unticked for it; finding 2 (Medium) to `p0f-55-lean-review.m1-gathered` §Fix card f1 round 2 findings. Closing as split.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to done/. round 2 split into 1 fix card(s)
