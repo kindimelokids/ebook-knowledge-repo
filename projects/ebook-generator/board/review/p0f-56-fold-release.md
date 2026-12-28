@@ -4,7 +4,7 @@ title: A scripted way to fold a todo card into a known-issues list (release.sh r
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -14,7 +14,7 @@ created: 2026-12-28
 claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T00:07:06+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -120,6 +120,8 @@ Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the li
 - Findings 2-6 are gathered, unfixed, on `p0f-56-fold-release.m1-gathered`.
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` AC4. Run it before Phase 5 planning, so
@@ -130,3 +132,4 @@ Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the li
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). fold move built test-first; AC5 (the 155-card run) is the coordinator after review
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL (High 1) fixed test-first: a rejected push now takes the fold back and re-checks every card on origin instead of rebasing over it. Findings 2-6 on `p0f-56-fold-release.m1-gathered`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: rejected fold push is taken back and re-checked on origin; findings 2-6 on .m1-gathered
