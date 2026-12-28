@@ -4,14 +4,14 @@ title: Lean review — no follow-up cards for paper Mediums, review depth by ris
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: in-progress
+status: review
 modules: [AGENTS.md, factory/standards/review-loop.md, factory/standards/severity-rubric.md, factory/agents/orchestrator.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-54-cost-levers]
 repo: knowledge-repo
 severity: Medium
 source: owner decision 2026-12-27 ("File the card", on the retrospective's changes 1-3)
 created: 2026-12-27
-review_round: 1
+review_round: 2
 review_lines: 1
 claimed_by: s-Prashants-MacBook-Pro-312bee73
 claimed_at: 2026-12-28T23:35:30+0530
@@ -148,6 +148,8 @@ Fix only Highs 1-2 (round 2 next). Findings 3-9 (4 Medium, 3 Low) on `p0f-55-lea
   review-loop.md:243-245 ("the plan's reviewer checks that it does") now has a carrier and was not edited.
   Finding 6 corrected: the AC5 row and box now match the 2026-12-29 log.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-27 s-Prashants-MacBook-Pro-312bee73: filed on the owner's "File the card", after the retrospective (about
@@ -163,3 +165,4 @@ Fix only Highs 1-2 (round 2 next). Findings 3-9 (4 Medium, 3 Low) on `p0f-55-lea
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC3 met; AC4 folded (moving the cards is p0f-56); AC5 tests pass. Next: reviewer-spec.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix Highs 1-2 (High 2 after p0f-56)
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round-1 High 2 fixed: the 155 cards left todo/ through `release.sh --folded` (p0f-56), 13 commits ending fae070f; AC4 ticked. High 1 was fixed in edbb568. Ready for round 2 with a fresh reviewer.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 2). round-1 Highs fixed: High 1 edbb568, High 2 via p0f-56 fold
