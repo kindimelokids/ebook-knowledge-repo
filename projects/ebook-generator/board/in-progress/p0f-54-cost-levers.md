@@ -52,7 +52,7 @@ orchestrator's role.
   at each phase gate or at about 150k tokens of context, after updating HANDOFF. It runs no status
   watchers or polling unless the owner asks. It passes an explicit model and effort level to every
   agent, per HANDOFF's model and effort table.
-- [ ] AC6 — **Effort in every agent file** (`.claude/agents/*.md` frontmatter, beside `model:`): `effort: high` for
+- [x] AC6 — **Effort in every agent file** (`.claude/agents/*.md` frontmatter, beside `model:`): `effort: high` for
   the six reviewer-* agents, architect, planner, spec-writer, research-verifier and orchestrator; `effort: medium`
   for implementer, researcher, test-writer, ui-designer and e2e-tester; `effort: low` for janitor and monitor.
   The orchestrator's role (AC4) names the exceptions the coordinator passes itself: `xhigh` for reviews of
@@ -79,7 +79,7 @@ orchestrator's role.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-28, 0 items fixed. Numbers re-run 2026-12-28: line counts and effort counts as below; `any-tool.sh` exit 0; `board-scripts.sh` 0 failure(s).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
@@ -88,7 +88,7 @@ orchestrator's role.
 | AC3 | `factory/standards/review-loop.md:76-79` AC-to-evidence table, re-run numbers | yes |
 | AC4 | `factory/agents/orchestrator.md:60-74` §Cost discipline | yes |
 | AC5 | `wc -l`: review-loop 233, claim-protocol 219, task-card 124, orchestrator 87; `any-tool.sh` exit 0, `board-scripts.sh` 0 failure(s) | yes |
-| AC6 | `grep -h '^effort:' factory/agents/*.md \| sort \| uniq -c` → 11 high, 5 medium, 2 low; test run: explicit `effort: low` → ran low; file default → ran medium, from a session that started in another folder (old agent files) | lines yes, test open |
+| AC6 | `grep -h '^effort:' factory/agents/*.md \| sort \| uniq -c` → 11 high, 5 medium, 2 low; test run 2026-12-28 from a session started in this repo: janitor with no override ran `"effort":"low"` on `claude-haiku-5-5` (6 of 6 requests in its transcript), its file's level | yes |
 
 ## Review
 
@@ -115,3 +115,6 @@ orchestrator's role.
   agent files it loaded at start. Proposed a fresh Haiku session in this repo to run the test (`effort-default-test`).
   If the file default is not honoured, AC4's rule (the coordinator passes an explicit effort to every agent) still holds.
   Pre-flight table drafted above; the checklist line stays unticked until AC6's test is settled.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: AC6 test settled. From this session (started in this repo, so it loaded the
+  current agent files) a janitor started with no effort override ran at `effort: low` on Haiku in all 6 of its requests:
+  the file default is honoured. The earlier `medium` came from stale agent files. Pre-flight ticked; to review.
