@@ -4,7 +4,7 @@ title: Write the owner's cost levers into the factory standards
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/review-loop.md, factory/standards/claim-protocol.md, factory/templates/task-card.md, factory/agents/orchestrator.md, .claude/agents]
 depends_on: []
 repo: knowledge-repo
@@ -140,3 +140,4 @@ Closure: Passed. Findings 1-7 (5 Medium, 2 Low) gathered on `p0f-54-cost-levers.
   the file default is honoured. The earlier `medium` came from stale agent files. Pre-flight ticked; to review.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC6 met; AC6 test: no-override janitor ran low on Haiku. Next: reviewer-spec, scoped.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round 1 PASS (reviewer-spec, high); 5 Medium and 2 Low gathered on `p0f-54-cost-levers.m1-gathered`, to run with or right after `p0f-55` (same files). Done.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to done/. Passed: round 1 VERDICT: PASS
