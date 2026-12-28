@@ -4,13 +4,13 @@ title: "The cost model: measured ₹ per book per tier, and the prices it allows
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/cost-model.md]
 depends_on: [p4-08-ai-cost, p4-06-hosting-jobs, p4-05-payment-provider]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-dedd060d
+claimed_at: 2026-12-29T03:22:44+0530
+branch: 
 created: 2026-12-23
 ---
 
@@ -69,3 +69,4 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Cost model is provisional: text from `p4-08`'s DeepSeek numbers, images unknown until `p4-09`. Mark every figure that rests on a deferred card.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: dropped `p4-09-image-consistency` from depends_on per the owner decision of 2026-12-28 (Phase 4 gate passes with p4-07 and p4-09 deferred). Image cost stays UNVERIFIED with a pointer to p4-09; hosting cost UNVERIFIED pending p4-07 (ADR 0002 M1-M5). Text cost: use `prototypes/ai-cost` and ADR 0004, after reading `prototypes/ai-cost/known-issues-ai-cost.md`.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
