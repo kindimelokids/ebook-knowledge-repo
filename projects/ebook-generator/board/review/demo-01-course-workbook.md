@@ -94,7 +94,25 @@ builds on it without its own review.
 ## Review
 
 - Reviewer agent: `reviewer-code` (one round planned; Opus `high`)
-- Round 1: pending
+- Round 1: `reviewer-code`, fresh agent, effort high, 2026-12-28
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | demo/src/book.js:17-32, demo/src/order.js:36-45 | When one parallel call fails, `inParallel` rejects at once, but the calls already in flight keep running. The `finally` block in `fillOrder` writes the record before those calls finish, so their tokens are never added. | A 60-page book runs 4 chapters at a time. Chapter 1's answer is rejected twice while chapters 2-4 are still streaming. The record is written straight away without the tokens of chapters 2-4, which are still billed. AC1's "every call's tokens are recorded" fails on this path, and the failed book's recorded cost is too low. `server.js:23` also sets `busy = false` while those calls are still spending. |
+| 2 | Medium | demo/test/ (no test) | Nothing tests `fillOrder`: tokens summed into the record, cost, provider and model, and the record kept when a book fails. Nothing tests the server's ready state or the PDF download (AC3's download link). | No failure found: I ran the flow by hand with sample text and it works. But a regression in the AC1 record or the AC3 download would pass `npm test`. |
+| 3 | Low | demo/README.md:99 | Out-of-date sentence: "How far Claude really misses is unknown until the proof books run." | The proof books have run (with DeepSeek), and line 84 of the same README gives the miss (first drafts at about 0.6 of target). A reader gets two contradicting statements. |
+| 4 | Low | demo/src/writer.js:47, demo/test/server.test.js:17 | `ClaudeWriter` and the test fixtures still say Claude, but the default provider is DeepSeek. | The next session reads the writer as Claude-only. Naming only. |
+| 5 | Low | demo/public/index.html:76-108, demo/src/server.js:40 | Reloading the page during a job loses the page's link to that job. | Reload during a 90 s, 120-page book: a new order gets 409 until the old one finishes, and the paid PDF can only be found in `demo/out/`, not from the page. |
+| 6 | Low | demo/src/ai-config.js:28 | `parseEnv` keeps an inline `# comment` as part of the value. | `DEEPSEEK_API_KEY=sk-... # demo` sends a wrong key and gets a 401 (the page does show the error). |
+| 7 | Low | demo/src/book.js:49, demo/src/writer.js:102 | Growing a chapter adds about words/200 sections, and the request is enlarged up to 1/0.6 when the first draft ran short. The added sections repeat the chapter's own topics. | In the 120-page proof book, chapter 4 has 11 sections: "4.1 Opening, middle, close", then "4.2 Opening with clarity" and "4.5 Closing with one ask". The overshoot this causes is already disclosed; the repeated content is not. |
+
+Notes: Tests: `cd demo && npm test` passes 43 of 43. Ran `npm run calibrate 2` twice. The clean run got 30 of 30. The first run overlapped my sample-text server check and stopped on an unhandled render error inside `makeBook` (`book.js:57`); my pipe cut off the first lines, so the cause is unconfirmed and it is not raised as a finding. The README's proof figures match `out/*.json`, and I re-did the cost arithmetic. I opened the 24- and 120-page proof PDFs: running heads, folios and contents page numbers are present and correct. Sample-text page flow: 202, 409, progress, ready, PDF download, 404 and 400 all behave. Diff is only under `demo/`, no new dependency, no TODO, `.only` or skip. The failing-first commit `33ba413` comes before the code, and the handoff log covers `1fb3160`. Not findings: the AC2 miss at 120 and the DeepSeek change are owner decisions and are disclosed. The move from 177.5 to 400 words a page is a documented deviation. Not verified: the Anthropic path against the live API (the `anthropic-version: 2026-10-21` header and `output_config`); one record shows a 400 "credit balance" reply. Also not verified: the theme against the Phase 3 `theme.css`, which was outside my inputs.
+```
+
+Closure: Passed. Findings 1-7 (2 Medium, 5 Low) gathered on `demo-01-course-workbook.m1-gathered`.
 
 ## Handoff log
 
@@ -117,3 +135,6 @@ builds on it without its own review.
   written first (failed: modules missing), then the code; 43 of 43 pass. Proof books with DeepSeek (`12a8379`): 24 met, 60 met at 62,
   **120 missed at 125** (first draft short, the growth correction overshoots). Owner: keep as is. Pre-flight done; to review.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). Pre-flight done; AC1, AC3-AC5 met, AC2 2 of 3 (120 at 125, owner kept as is). Next: reviewer-code round 1.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: round 1 PASS (reviewer-code, high); 2 Medium and 5 Low gathered on
+  `demo-01-course-workbook.m1-gathered`. Merged into app `master` (`9260ef4`, pushed). Done. The owner runs the demo with
+  `cd ebook-app/demo && npm run demo` (DeepSeek key in `ebook-app/.env.local`).

@@ -36,6 +36,13 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
+**2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `demo-01-course-workbook` is done** (round 1 PASS, merged to app `master`
+`9260ef4`). It runs on DeepSeek by default, any provider by setting (owner, 2026-12-28; §Decisions). Proof books: 24 met, 60 met
+at 62, 120 missed at 125, kept as is by the owner. Run it: `cd ebook-app/demo && npm run demo`, http://localhost:4310. Its
+2 Mediums and 5 Lows are on `demo-01-course-workbook.m1-gathered` (only if the demo is used past 31 Dec).
+**Next, in the owner's order:** finish `p0f-54` (AC6 effort test), then `p0f-55-lean-review`, then the `risk-001…m1` High fix
+(both claimed by this checkout).
+
 **2026-12-27 (s-Ashishs-MacBook-Air-bc642d6c): `demo-01-course-workbook` is in `in-progress/`, built except for the real books.** It waits only
 for the owner's `ANTHROPIC_API_KEY` in `ebook-app/.env.local`; then run the three proof books and release to review (the card's log has
 the steps). Code: app branch `card/demo-01-course-workbook`. The two older cards in `in-progress/` belong to another checkout and were not touched.
