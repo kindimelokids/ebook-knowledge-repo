@@ -4,7 +4,7 @@ title: "AI cost: N1 count, comparison wording, account check, words like for lik
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/ai-cost]
 depends_on: [p4-08-ai-cost]
 repo: knowledge-repo
@@ -108,3 +108,4 @@ No API call is needed except the one in AC3, a free balance read.
 - 2026-12-29 s-p4-08 (knowledge-repo-p4-01): all 8 ACs fixed in the README from the committed raw results; no paid call (one free balance read: settled at $0.43, account = ledger). Medium/Low findings of this card's review go to `prototypes/ai-cost/known-issues-ai-cost.md` (p0f-55 rule).
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
 - 2026-12-29 s-p4-08: round 1 PASS; 1 Medium, 3 Low in `prototypes/ai-cost/known-issues-ai-cost.md`. Knowledge repo only; no app branch.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to done/. VERDICT: PASS
