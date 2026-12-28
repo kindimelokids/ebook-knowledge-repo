@@ -84,8 +84,21 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-14-adr-text-ai`
-- Round 2: pending — fresh
+- Round 1: 2026-12-29, a fresh `reviewer-architecture` (effort high), on `d9cdf47` — PASS; its one Medium is in `adr/known-issues-adr.md` §4 (p0f-55)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding |
+|---|----------|-----------|---------|
+| 1 | Medium | adr/0004-text-ai.md:3, :11, :27-28 (against :93-96) | The bar's short form (title, H1, attribution) leaves out the judge-different-from-writer check (Decision 6, from KICKOFF, E7) and the text cost inside the tier's p4-11 budget; the attribution also files judge independence under the author's choices. |
+
+Reproduction grep: prints :3, :11, :26 at d975078; prints nothing (exit 1) now. AC1-AC3 hold.
+Thresholds checked against app d562c15 QUESTION.md:46-47; checks against SPEC N6 :236, N7 :237, F4 :102-107.
+Line counts right (0004: 199; INDEX row 199). No API call.
+```
+
+- Round 2: not needed
 
 ## Handoff log
 
@@ -93,3 +106,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed and fixed (title, H1, attribution line, E3); no other file states the old bar.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 1 PASS; Medium to known-issues-adr.md.

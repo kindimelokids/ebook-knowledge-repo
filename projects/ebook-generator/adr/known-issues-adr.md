@@ -82,3 +82,9 @@ Round 2 (line numbers at `d975078`):
 | 4 | Medium | adr/0004-text-ai.md:87-88 | The bar now claims N6, but measures it only on en and hi. N6 requires simplicity ≥ 4 "in all nine languages" (SPEC.md:236). | A tier opens on a model cleared in two languages. In the other seven, N6 failures show up only at run time as regenerations, failed attempts and refunds. The validator still catches them, which is why this is Medium. |
 | 5 | Low | adr/INDEX.md:11 | The Lines cell is "     197", with `wc -l` padding pasted in. The count itself is correct (197). | Cosmetic. Any tool or reader that compares the cell exactly against `wc -l \| tr -d ' '` sees a mismatch. |
 | 6 | Low | adr/0004-text-ai.md:106-107 | B9 is placed before B8 in the table. | A reader scanning B1 to B9 in order misreads the sequence. |
+
+Fix card `p4-14-adr-text-ai.f1-one-release-bar`, round 1 (2026-12-29, a fresh `reviewer-architecture`, high) at `d9cdf47`, PASS:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | adr/0004-text-ai.md:3, :11, :27-28 (against :93-96) | The bar's short form, "(the validator's F4 checks, N6, N7)" in the title and H1 and "F4 with N6 and N7 (E16)" in the attribution, leaves out two checks of §The release bar: a judge that is a different model from the writer (Decision 6, from KICKOFF's "independent LLM judge", E7) and text cost inside the tier's `p4-11` budget. The attribution also files judge independence under the author's own choices, while Decision 6 credits KICKOFF. | A Phase 6 `catalog` or gate card written from the title or INDEX row alone takes "F4 checks, N6, N7" as the whole bar and opens a tier with the writer judging itself, or over budget. Medium, not High: the title says "this ADR's release bar" and :152 sends readers to Decision 5 and that section. |
