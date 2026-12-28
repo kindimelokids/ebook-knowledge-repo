@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent
 title: Fix surviving finding — close-note-intent
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/provider-calls-alternatives.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -206,3 +206,4 @@ Closure: Passed. Findings 1-2 to `architecture/known-issues-architecture.md` (pa
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: fixed: the owner's close is an intent row (`closing`, committed before the PATCH, finished by `billing.refunds`/the sweep); a note on a row not `closing` closes with an owner alert; class stated (no other instance); alternatives moved to provider-calls-alternatives.md (≤300); known-issues 2-5 status; check_cn1 FAIL 17 → PASS 0. For review.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). close is an intent row (`closing`) before the notes PATCH; note without a committed close impossible, restore-lost close alerts; class mapped; check_cn1 FAIL 17 -> PASS 0. For round 1 (fresh reviewer).
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73 (coordinator, closing from this checkout): round 1 PASS; findings 1-2 to `architecture/known-issues-architecture.md`. Done.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. Passed: round 1 VERDICT: PASS
