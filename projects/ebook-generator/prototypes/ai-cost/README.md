@@ -221,5 +221,6 @@ The model's text will differ on a re-run; the token counts will differ with it. 
 | `units.csv` | Every chapter or part: words asked and written, calls, code failures, judge scores and pass, JSON and reader characters, issues |
 | `compare.csv`, `compare/` | The side comparison, and its 8 chapters |
 | `summary.json` | Per book, per tier, per stage sums; accepted tokens per word |
+| `known-issues-ai-cost.md` | Review findings on this file not yet fixed: read before quoting it |
 | `balance.json` | DeepSeek balance before and after each stage |
 | `books/` | The 14 books (AI-written parts) |

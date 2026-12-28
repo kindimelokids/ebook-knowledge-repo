@@ -78,7 +78,7 @@ No API call is needed except the one in AC3, a free balance read.
 | AC3 | `prototypes/ai-cost/balance.json` last entry (18:53:15 UTC, $0.43); `prototypes/ai-cost/README.md`:110-113: $1.33 spent = ledger $1.3347 to the cent; lag explained | Yes |
 | AC4 | `prototypes/ai-cost/README.md`:44-60 column "asked for those units", :39-42 definition, :83-85: 10 of 14 over, case/how-to +34% to +76% | Yes |
 | AC5 | `prototypes/ai-cost/README.md`:110 and :180 "two diagnostic calls"; :162 269 / 249 / 53; :87-90 thinking billed as output tagged `UNVERIFIED` (measured: reasoning inside `completion_tokens`) | Yes |
-| AC6 | `prototypes/ai-cost/README.md`:39-42, :160 (6 never valid, 16 valid-but-failing discarded), :196-198 keep rule as `run.py` does it | Yes |
+| AC6 (Medium 1 of this card's review: §Answers :31 not updated, recorded in `known-issues-ai-cost.md`) | `prototypes/ai-cost/README.md`:39-42, :160 (6 never valid, 16 valid-but-failing discarded), :196-198 keep rule as `run.py` does it | Yes |
 | AC7 | `prototypes/ai-cost/README.md`:161 "23 of 32"; :69-71 71 length, 2 schema only (chapter-06, part-42) | Yes |
 | AC8 | `wc -l` 225; INDEX headings unchanged; `prototypes/INDEX.md` line count updated | Yes |
 
@@ -88,7 +88,18 @@ No API call is needed except the one in AC3, a free balance read.
 ## Review
 
 - Reviewer agent: `reviewer-architecture` (scoped follow-up review)
-- Round 1: pending
+- Round 1: PASS (0 Critical, 0 High, 1 Medium, 3 Low), reviewer-architecture (effort high, scoped follow-up), 2026-12-29, pinned b8eb5ca
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | README.md:31 | AC6 partly met: §Answers still says "30 never valid JSON (missing)"; §Failures :160 says 6 never valid, 16 valid but failing checks |
+  | 2 | Low | README.md:71-73 | the two schema-only units are misnamed (chapter-06, part-42 fail length too); real ones: case Premium English chapter-18, how-to Premium English chapter-07 |
+  | 3 | Low | README.md:147-148 | "lower or equal in Hindi" holds only against flash thinking-off; v4-pro thinking raised Hindi 4.6 to 4.8 |
+  | 4 | Low | README.md:149 | Hindi v4-pro ratio is 4.01×, not 4.00× |
+  Every other changed number recomputed from app 564a1ce and matches; README 225 lines, INDEX exact.
+  ```
+  Findings recorded in `prototypes/ai-cost/known-issues-ai-cost.md` (p0f-55 rule: no new cards on a document card).
 
 ## Handoff log
 
@@ -96,3 +107,4 @@ No API call is needed except the one in AC3, a free balance read.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-p4-08 (knowledge-repo-p4-01): all 8 ACs fixed in the README from the committed raw results; no paid call (one free balance read: settled at $0.43, account = ledger). Medium/Low findings of this card's review go to `prototypes/ai-cost/known-issues-ai-cost.md` (p0f-55 rule).
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
+- 2026-12-29 s-p4-08: round 1 PASS; 1 Medium, 3 Low in `prototypes/ai-cost/known-issues-ai-cost.md`. Knowledge repo only; no app branch.
