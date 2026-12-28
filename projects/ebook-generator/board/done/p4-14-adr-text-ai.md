@@ -4,7 +4,7 @@ title: "ADR: the text AI provider and the model for each tier"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0004-text-ai.md]
 depends_on: [p4-08-ai-cost]
 repo: knowledge-repo
@@ -130,3 +130,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL (High 1 partly fixed: title and :26 still name the old bar); split into `p4-14-adr-text-ai.f1-one-release-bar`. Mediums/Lows of both rounds appended to `adr/known-issues-adr.md` (p0f-55).
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to done/. round 2 split into 1 fix card(s)
