@@ -56,7 +56,15 @@ master, whatever the change under test. Every later card that must run this suit
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `lib.sh` card_verdicts emits FOLDED, card_closure returns it; test `57 AC1`; `board-scripts.sh` exits 0, no `27 AC2 ... still matches` fails (was 155) | yes |
+| AC2 | tests `57 AC2` (review-card with no closing record, and a FOLDED line inside a fence, give no closure) | yes |
+| AC3 | test `57 AC3`: `release.sh fold-marked done` refused; `release.sh:204` unchanged | yes |
+
+Other readers of closures: `split.sh:32` and `release.sh:196,204` name SPLIT/ACCEPTED explicitly and correctly leave FOLDED out; no `cleanup.sh` or gate check reads it. Tests written first (commit before the fix): 156 failures red, 0 green.
 
 ## Review
 
@@ -68,3 +76,4 @@ master, whatever the change under test. Every later card that must run this suit
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: created from `p0f-55-lean-review.f1-load-every-list` (board-scripts.sh fails on master: 155 folded cards, test 27).
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: test commit then fix commit; all five tests plus known-issues-rule green. To review.
