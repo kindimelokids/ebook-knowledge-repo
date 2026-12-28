@@ -1,19 +1,19 @@
 ---
-id: p2-10-feature-09-payments.m6-pending-without-end
-title: "Feature 9: a payment that stays pending"
+id: p2-10-feature-09-payments.m1-retry-withdrawn-mandate
+title: "Feature 9: automatic retries after a mandate is withdrawn"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-10-feature-09-payments]
 repo: knowledge-repo
 severity: Medium
-source: p2-10-feature-09-payments review round 1, 2026-12-22 (finding 10)
+source: p2-10-feature-09-payments review round 1, 2026-12-22 (finding 5)
 created: 2026-12-22
 ---
 
-# p2-10-feature-09-payments.m6-pending-without-end — Feature 9: a payment that stays pending
+# p2-10-feature-09-payments.m1-retry-withdrawn-mandate — Feature 9: automatic retries after a mandate is withdrawn
 
 ## INDEX
 1. [Goal](#goal)
@@ -26,11 +26,11 @@ created: 2026-12-22
 
 ## Goal
 
-AC21 has no end for a pending payment that never resolves ("when it finally fails").
+AC24 retries a failed renewal up to 3 times even when it failed because the mandate was withdrawn at the bank (AC23, A4), when there is no mandate to debit under.
 
 ## Acceptance criteria
 
-- [ ] AC1 — AC21 says when, or on what event, a pending payment is treated as failed and the user told, traced to an owner answer or to the payment's own result.
+- [ ] AC1 — AC24 says whether retries happen after a withdrawn mandate, and what the user is told instead.
 - [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and
       recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
 
@@ -42,7 +42,7 @@ AC21 has no end for a pending payment that never resolves ("when it finally fail
 | `specs/features/feature-09-payments.md` | the criterion to change |
 | `specs/SPEC.md` (F9, and the flows it names) | what it must agree with |
 | `specs/TRACEABILITY.md` | the R-ids cited |
-| `board/done/p2-10-feature-09-payments.md` | round 1 finding 10, and the owner answers |
+| `board/done/p2-10-feature-09-payments.md` | round 1 finding 5, and the owner answers |
 
 ## Out of scope
 
@@ -61,6 +61,11 @@ AC21 has no end for a pending payment that never resolves ("when it finally fail
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f09.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f09.md.
+
 ## Handoff log
 
-- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: filed by `p2-10-feature-09-payments` (round 1, finding 10, Medium).
+- 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: filed by `p2-10-feature-09-payments` (round 1, finding 5, Medium).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f09.md. folded into known-issues-f09.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

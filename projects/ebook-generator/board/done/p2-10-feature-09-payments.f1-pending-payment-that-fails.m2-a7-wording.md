@@ -4,7 +4,7 @@ title: "Feature 9: assumption A7 names only AC20's first case"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-10-feature-09-payments.f1-pending-payment-that-fails]
 repo: knowledge-repo
@@ -61,6 +61,11 @@ Assumption A7 ("a failed or cancelled payment keeps the order or purchase for an
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f09.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f09.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: filed by `p2-10-feature-09-payments.f1-pending-payment-that-fails` (round 2, finding 2, Low).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f09.md. folded into known-issues-f09.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

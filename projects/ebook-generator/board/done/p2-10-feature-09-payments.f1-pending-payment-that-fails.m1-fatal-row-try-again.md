@@ -4,7 +4,7 @@ title: "Feature 9: the error (fatal) row offers "try again" to every failed paym
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-10-feature-09-payments.f1-pending-payment-that-fails]
 repo: knowledge-repo
@@ -61,6 +61,11 @@ The States table's "error (fatal)" row still says every failed payment may be tr
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f09.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f09.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-f2b0a3e7: filed by `p2-10-feature-09-payments.f1-pending-payment-that-fails` (round 2, finding 1, Medium).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f09.md. folded into known-issues-f09.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
