@@ -4,7 +4,7 @@ title: "Prototype: what one real book costs to write, per tier, with the judge a
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/ai-cost]
 depends_on: [p4-02-book-schema]
 repo: both
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-28T23:39:55+0530
 branch: card/p4-08-ai-cost
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -102,3 +102,4 @@ Fixes before round 2 (Highs only; Mediums and Lows go to the gathered follow-up 
 - 2026-12-28 s-p4-08: **ran.** 1,028 DeepSeek calls (18:16–18:35 UTC, all off-peak), $1.335 billed by the ledger ($2.67 at peak); the account's balance fell $1.22 by the final check. 14 books written: all 8 Basic, Premium English 4, Premium Hindi course and picture book (the other two not run: forecast past the cap and the balance; owner-delegated 2026-12-28: recommended option). Basic text ₹0.58–11.35 at peak, mean ₹5.79; Premium English ₹3.35–50.82, Hindi course ₹62.00. Results: `prototypes/ai-cost/README.md`; code and raw answers: app `card/p4-08-ai-cost` `a0ccca5`. Main finding for `p4-14`: 103 of 335 chapters (31%) did not pass the code checks (30 never valid JSON, nested arrays, mostly case `parts`; 73 kept failing length or schema), so by the committed rule flash-off as prompted is not good enough for either tier; retries 16–62% of cost.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. 
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). 
