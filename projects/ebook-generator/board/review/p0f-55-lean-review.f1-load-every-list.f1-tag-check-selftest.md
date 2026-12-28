@@ -189,7 +189,17 @@ ok   self-test: the same modules in another order, with a non-module name, pass
 ## Review
 
 - Reviewer agent: `reviewer-code` (a factory script's tests: `definition-of-done.md` §Which gate applies)
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-55-lean-review.f1-load-every-list`
+- Round 1: `reviewer-code`, fresh agent, effort high, 2026-12-29
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/known-issues-rule.sh:124-126 (self-test a), :130-132 (self-test c), against :56-57 and :77-78 | AC2 is not met. The shape the finding names (a self-test that a defect other than its own satisfies) is still in two self-tests this diff rewrote. The `only:` patterns for a and c each accept two messages joined by `\|`. Each planted file trips both checks, so either message alone is enough. Self-test a names the fixed-list-path check (:78), but its pattern also accepts `planner.md: does not point to ...` (:77). Self-test c accepts either the heading message (:56) or the find-command message (:57). Verified in a scratch copy. X1: line 78's grep made to match nothing. X2: line 56's check made to always pass. Under each, all 11 self-tests and the real repo print `ok`, exit 0. Under X1, self-test a sees only the `does not point to` line. Under X2, self-test c sees only the find-command line. The card says "every self-test that wants a defect now names the message of the check it targets, so ... a second defect turns it red". Its AC2 evidence finds the class only in `any-tool.sh` (p0f-58). Neither statement holds for a and c. | Someone edits line 78's pattern, for example while adjusting the name character class, and it stops matching. The whole suite stays green: self-test a passes on the `does not point to` line, and the real repo is sound. Later a planning file regains a fixed path like `specs/known-issues-spec.md`, which is exactly what self-test a plants. The script header (:9-10) calls that "how the old copies went stale". It goes unflagged, and the planner loads one list and skips the rest. That is the parent's original defect again, with a green test, the same failure the finding describes for check 4. The lighter case: the `### Finding every list` heading check (:56) can be removed, and self-test c still passes. |
+
+Notes: Scope: commit 4a554a4b (known-issues-rule.sh diff, the card's evidence, p0f-58) and the parent's round-2 verdict. Run in a scratch copy at bd9a91e8: known-issues-rule.sh 11 self-tests and real repo ok, exit 0; any-tool.sh 11 ok. board-scripts.sh not run. AC1 reproduced (modules() stubbed → modules() self-test, g, h FAIL; unstubbed all ok; g and h accept only their own check-4 message). AC1b/AC3 reproduced: M1-M8 match the card; parent's script under M1 still prints ok for g and h. Own mutations X4-X7 of tags()/modules() each turn a check-4 self-test red. p0f-58's reading of any-tool.sh:55-64 accurate. Not graded (parent scope): the line-68 and line-70 checks have no self-test.
+````
 - Round 2: pending — fresh
 
 ## Handoff log
