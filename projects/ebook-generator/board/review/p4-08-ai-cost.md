@@ -4,7 +4,7 @@ title: "Prototype: what one real book costs to write, per tier, with the judge a
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/prototypes/ai-cost]
 depends_on: [p4-02-book-schema]
 repo: both
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-28T23:39:55+0530
 branch: card/p4-08-ai-cost
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-08-ai-cost — Prototype: what one real book costs to write, per tier, with the judge and retries
@@ -78,3 +80,4 @@ Research rows 8-11 and 21 (P4-c, P4-f), and R3: no whole-book cost is confirmed.
 - 2026-12-28 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-28 s-p4-08 (this checkout, knowledge-repo-p4-01): **expected spend, before any call:** ≈ $2.2 at DeepSeek's peak price, ≈ $1.10 billed off-peak, plus ≈ $0.05 for a one-chapter side comparison (`deepseek-flash` thinking on, `deepseek-v4-pro` off and on). Hard cap $1.80 billed (owner's limit $2); calls only off-peak; Premium stages run only if the forecast stays under the cap. 16 books: 4 types × Basic 50 / Premium 300 pages × English / Hindi, all on `deepseek-flash` thinking off, judge the same model. Question, rubric and stop rule: app `card/p4-08-ai-cost` `d562c15` `prototypes/ai-cost/QUESTION.md`. Other text models deferred until the owner adds keys (owner, 2026-12-28).
 - 2026-12-28 s-p4-08: **ran.** 1,028 DeepSeek calls (18:16–18:35 UTC, all off-peak), $1.335 billed by the ledger ($2.67 at peak); the account's balance fell $1.22 by the final check. 14 books written: all 8 Basic, Premium English 4, Premium Hindi course and picture book (the other two not run: forecast past the cap and the balance; owner-delegated 2026-12-28: recommended option). Basic text ₹0.58–11.35 at peak, mean ₹5.79; Premium English ₹3.35–50.82, Hindi course ₹62.00. Results: `prototypes/ai-cost/README.md`; code and raw answers: app `card/p4-08-ai-cost` `a0ccca5`. Main finding for `p4-14`: 9% of chapters lost to invalid JSON (nested arrays, mostly case `parts`), retries 16–62% of cost.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
