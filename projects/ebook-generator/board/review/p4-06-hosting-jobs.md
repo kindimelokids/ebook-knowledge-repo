@@ -4,7 +4,7 @@ title: "ADR: where the app runs and how long jobs (writing, images, rendering) r
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/job-runner/, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T00:03:24+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-06-hosting-jobs — ADR: where the app runs and how long jobs (writing, images, rendering) run
@@ -92,3 +94,4 @@ Numbers re-run: the prototype ran twice from a clean folder (`run1.json`, `run2.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: wrote ADR 0002 (proposed) and the job-runner prototype (`prototypes/job-runner/`, code on app branch `card/p4-06-hosting-jobs`: question `b1faea0` before the code `6ab75bf` and results `e3ae6ac`). Local decision: web, a pg-boss worker and Postgres 17 as three processes on this Mac; hosting deferred to `p4-07` with M1-M5. On the coordinator's input (risk-001 close-note fix, master `2ee21a6`), pulled master and made the scheduler and job-key tables cover everything provider-calls.md lists, not only AC9's text: `:close:<close time>` and `:restored:<done record id>` keys, `owner-fix` and `closing` rows in the 10-minute sweep, the daily `pending` read, and deletion-payments.md's daily read of open payments. OQ-H1 (worker off Vercel at `p4-07`) taken as owner-delegated 2026-12-28: recommended option.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). ADR 0002 proposed: local web + pg-boss worker + Postgres 17 on this Mac; hosting deferred to p4-07 (M1-M5); job-runner prototype P1-P6 pass
