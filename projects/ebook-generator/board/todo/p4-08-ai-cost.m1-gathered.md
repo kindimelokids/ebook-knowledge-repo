@@ -1,0 +1,82 @@
+---
+id: p4-08-ai-cost.m1-gathered
+title: "AI cost: N1 count, comparison wording, account check, words like for like, call counts, thinking source"
+phase: 4
+agent: architect
+reviewer: reviewer-architecture
+status: todo
+modules: [projects/ebook-generator/prototypes/ai-cost]
+depends_on: [p4-08-ai-cost]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p4-08-ai-cost.m1-gathered — AI cost: N1 count, comparison wording, account check, words like for like, call counts, thinking source
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered, one card for the cluster. Source: review of `p4-08-ai-cost` round 1, findings 3–8, and round 2, findings 1–3 (verbatim on its
+card, §Review). Run before `p4-11` (cost model) or `p4-14` (text-AI ADR) quotes these figures, or near the Phase 4 gate.
+No API call is needed except the one in AC3, a free balance read.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 3 (Medium): README §Answers AC3 cell says **3** of 8 Basic books are over N1's ₹10 at peak
+      counting missing chapters (₹15.34, ₹12.98, ₹12.97), not 4.
+- [ ] AC2 — Finding 4 (Medium): the side comparison's wording matches its table: English thinking-on settings
+      scored 5.0 against 4.8; cost ratios are stated within one language (1.28–6.35×), never Hindi over English.
+- [ ] AC3 — Finding 5 (Medium): the DeepSeek balance is read again (no tokens; `ds.py` `Ledger.balance()`) and recorded
+      in `balance.json`; the README states the settled account spend beside the ledger's $1.3347 and says which is the
+      upper bound only if the numbers show it, explaining any gap.
+- [ ] AC4 — Finding 6 (Medium): "Words written / asked" compares written chapters with what was asked for those
+      chapters (like for like), and the over/under sentence is restated from it (round 1 found 10 of 14 over; case
+      +73% to +76%).
+- [ ] AC5 — Findings 7–8 (Low): the diagnostic is "2 calls"; the Premium check count excludes the debug check (269);
+      "thinking tokens are part of output" cites a DeepSeek page that says so, or is tagged `UNVERIFIED`.
+- [ ] AC6 — Round 2 finding 1 (Medium): the keep rule is stated as `run.py` does it (only the third answer is kept, if it
+      parses; earlier valid answers that failed the checks are discarded); "missing" and the §Failures row distinguish
+      JSON-syntax losses (at most 6 Premium) from chapters whose valid answers failed the checks (16 Premium), from `results/raw/`.
+- [ ] AC7 — Round 2 findings 2–3 (Low): §Failures says 23 of 32 for the case Premium English book; the `books/` caveat
+      says 71 outside the length window and 2 failing the schema only.
+- [ ] AC8 — Every changed file ≤300 lines with an exact INDEX; every changed number re-run from the committed raw
+      results (`summarize.py`, `codeok.py`).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/architect.md` | role |
+| `projects/ebook-generator/board/done/p4-08-ai-cost.md` | §Review, the findings |
+| `projects/ebook-generator/prototypes/ai-cost/README.md` | §Answers, §Cost per book, §The arithmetic, §Quality, §Failures |
+
+## Out of scope
+
+- New book runs, other providers, a better pipeline (those belong to `p4-14` and its prototypes).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-architecture` (scoped follow-up review)
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-29 s-p4-08: filed from `p4-08-ai-cost` round 1 (FAIL) findings 3–8 and round 2 (PASS) findings 1–3; round-1 Highs 1–2 fixed in the loop.

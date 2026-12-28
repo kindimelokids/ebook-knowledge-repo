@@ -91,7 +91,16 @@ Fixes before round 2 (Highs only; Mediums and Lows go to the gathered follow-up 
 |---|---|---|---|---|
 | 1 | High: good-enough verdict excludes missing and check-failed chapters | yes: `units.csv` judge rates over judged chapters only; raw `reference-case-book-premium-en/chapter-02-check-write-3.txt` fails, unit judged pass | README §Answers row 7, §Quality table and "What follows": rates over every planned chapter, a pass needs the code checks and the judge; answer now **no** for both tiers (Basic 69% / 71%, Premium 67% / 69%; bar 90% / 98%); the judge-only rate is given separately (98%, 97%) | app `564a1ce` `codeok.py` output: basic-en 17/17 of 29, basic-hi 23/24 of 29, premium-en 110/111 of 183, premium-hi 76/80 of 94 |
 | 2 | High: chapters kept after 3 failed checks, unstated | yes: `codeok.py` counts 73 kept failing (Basic 9, Premium 64; 10 Premium also fail the schema), plus 30 missing = 103 of 335 | README: new "Kept after 3 failed code checks" row in §Failures (103 of 335 = 31%), per-book counts after §Cost per book, "written" defined, `books/` caveat, "if complete" caveat, §How it was run states the keep rule; `units-codeok.csv` and `codeok.py` committed beside it; this card's handoff line corrected | `python3 codeok.py` in app `564a1ce` (assertion that raw and inferred outcomes agree passes for every Premium unit) |
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (0 Critical, 0 High, 1 Medium, 2 Low), reviewer-architecture (effort high, fresh agent), 2026-12-29, pinned app 564a1ce
+  ```
+  VERDICT: PASS
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | Medium | README.md:39-40, :148, :184-185, :31; card :102 | the keep rule is misstated: run.py:205 keeps only the third answer if it parses; 16 of 22 missing Premium chapters had valid JSON at attempt 1 or 2 that failed the checks and was discarded, so "30 never valid JSON" overstates JSON-syntax losses (rates and 103/335 unchanged) |
+  | 2 | Low | README.md:149 | "22 of 32" for the case Premium English book; codeok.py and :65 say 23 |
+  | 3 | Low | README.md:67 | "73 chapters outside the length window": 71 are; 2 fail on schema only |
+  Round-1 High 1 fixed (every planned chapter counted; Basic 69%/71%, Premium 67%/69%, answer no); High 2 fixed (73 kept failing, 103 of 335, keep rule, caveats). summarize.py and codeok.py reproduce every file byte for byte; 1,028 call costs recomputed, 0 mismatches.
+  ```
 
 ## Handoff log
 
@@ -103,3 +112,4 @@ Fixes before round 2 (Highs only; Mediums and Lows go to the gathered follow-up 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). 
+- 2026-12-29 s-p4-08: round 1 FAIL (2 High fixed: rates over every planned chapter, kept-failing chapters stated; answer to AC2 now **no** for both tiers), round 2 PASS. Mediums/Lows of both rounds on `p4-08-ai-cost.m1-gathered`. App branch `card/p4-08-ai-cost` (`564a1ce`) kept pushed, not merged: a throwaway prototype, as `p4-04`'s.
