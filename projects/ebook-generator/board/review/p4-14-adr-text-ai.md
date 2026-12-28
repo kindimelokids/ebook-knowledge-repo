@@ -116,3 +116,16 @@ Fixes before round 2 (High only; Mediums and Lows go to `adr/known-issues-adr.md
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| one-release-bar | `p4-14-adr-text-ai.f1-one-release-bar` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
