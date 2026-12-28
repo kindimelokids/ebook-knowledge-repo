@@ -112,63 +112,9 @@ at 62, 120 missed at 125, kept as is by the owner. Run it: `cd ebook-app/demo &&
 (image models). Then Phase 5 planning and Phase 6 build, core first, until a book can be ordered, written, edited and downloaded
 on this Mac with payments in test mode.
 
-**2026-12-27 (s-Ashishs-MacBook-Air-bc642d6c): `demo-01-course-workbook` is in `in-progress/`, built except for the real books.** It waits only
-for the owner's `ANTHROPIC_API_KEY` in `ebook-app/.env.local`; then run the three proof books and release to review (the card's log has
-the steps). Code: app branch `card/demo-01-course-workbook`. The two older cards in `in-progress/` belong to another checkout and were not touched.
+**Older entries (2026-12-24 to 2026-12-27: Phase 3 start, pauses, the demo's first steps) are superseded by the Phase 4 close above;** they are in git (`git log -p board/HANDOFF.md`) and the cards' handoff logs. Still open from them: `p0f-46`, `p0f-48`-`p0f-51` any time; `p0f-26` before Phase 6.
 
-**2026-12-27 (s-bench-deepseek, owner's new stop line: weekly 97%):** `p0f-54-cost-levers` is in `in-progress/`:
-AC1-AC5 written and ticked, effort lines in all 18 agent files; AC6's test is open (a session that started elsewhere
-ran janitor at medium; an explicit `effort: low` ran low). Run the proposed `effort-default-test` session (or any fresh
-session in this repo: start janitor with no override, grep its transcript's `output_config.effort`), record the
-result, tick the Pre-flight line, release to review (`reviewer-spec`, scoped). Then the resume list below.
-Done the same day: `risk-001…f1-failed-refund-bound` (round 1 FAIL, 1 High fixed; round 2 PASS; its Known gap
-removed; findings on `risk-001…m1-gathered` AC4-AC5); `p4-04-renderer-bench` round 1 PASS (Typst first), its 2
-Mediums and 3 Lows on the new `p4-04-renderer-bench.m1-gathered`.
-**Stopped at weekly 96% (owner's line 97%), 2026-12-27.** Two cards in `in-progress/`, both claimed by this checkout:
-(1) `risk-001…m1-gathered`: written (8db9209), round 1 FAIL with 1 High: an `owner-fix` refund the owner closed
-(`refunded-by-owner`) comes back as `owner-fix` after a restore and the sweep refunds it again (verdict on the card).
-Fix High 1 only, record before/change/after, release, round 2 with a fresh reviewer at xhigh. Its Mediums/Lows are on
-the new `risk-001…m2-gathered`. (2) `p0f-54-cost-levers`: AC6's test is open, as above.
-**Run first after the reset (owner, 2026-12-27): `demo-01-course-workbook`, due 31 Dec** (needs the owner's `ANTHROPIC_API_KEY` with a spending cap in `ebook-app/.env.local`). Then finish `p0f-54`, then `p0f-55-lean-review` (no follow-up cards for
-paper Mediums, review depth by risk, time-boxed Phase 4), before any other card. Then the m1 High fix.
-This session's context passed 150k, so the next coordinator starts fresh.
-
-**Paused 2026-12-25 (weekly 90%); the 2026-12-27 items above supersede its resume list.**
-Module map p4-01 is done through m11. Still needing the owner: `p4-07` Vercel account, `p4-08`/`p4-09` API keys with caps,
-`p4-10` sending the print question; gate questions OQ-D1, OQ-D3, 0006 OQ3. WeasyPrint untested (Intel Mac; test on Linux).
-
-**Resume here (2026-12-24, orchestrator session s-Prashants-MacBook-Pro-fad310b9):**
-- **Phase 3 gate passed 2026-12-24:** direction 2 "Friendly workshop" picked, themes approved (Decisions below).
-  Direction 2's open follow-ups run now: `p3-06…m2`. `p3-05…m4` and `p3-07…m3` stay filed and do not run (owner's
-  speed-up (b)). `p3-13…m1`, `.m2`, `p3-12…m4`, `p0f-53` are batched housekeeping.
-- Phase 4 (2026-12-24): done `p4-01`, `.m1`, `.m2`; `p4-02`, `.m1`; `p4-03`; `p4-05` (+`.f1`); `p4-16` and `p4-17`
-  (both closed by split); `p4-18`. In flight: `p4-01…m3` (map split, deletion hardening), `p4-16…f1` (expired-URL
-  cache, round-1 fixes), `p4-17…f1` (SMS budget lockout), `p4-18…m1`, `p2-specs-owner-answers-2026-12-24`, and
-  `p3-06…m4` (direction 2 ledger). Speed-up (b): new Mediums/Lows now gather on one todo m-card per module and run
-  near the gate, not chained.
-- **Phase 4 gate, owner's list so far:** accept ADRs 0001, 0006-0008; 0001 OQ2 (keep a refund reserve balance with Razorpay, and how much; with none, a refused refund is re-issued as payments arrive) and F6 (retry options, recomputed 2026-12-25); 0006 OQ1 (Supabase $25/month; a no means Neon) and OQ1b (Vercel Pro $20/month, needed either way; a no means a new files ADR) and OQ2 (data in
-  India); 0007/0008 DLT registration (one question) and 0008 OQ6, OQ3 (country list), OQ1 domain, OQ5 sender name; account deletion OQ-D2 (a paid image swap running when a deletion is confirmed: f07 sends it to f01, f01 does not name it; meanwhile erasure waits for it); account deletion OQ-D3 (f09 AC20 tells the user a failed payment did not go through, yet Razorpay may authorize and capture it up to 3 days later: what is the user told when that late payment is accepted? meanwhile it is accepted if its purchase is unpaid and the account open, else refunded, and a plan payment whose mandate f09 AC28 cancelled is refunded in full, the author's choice; and what a late capture does to a plan's first payment, or a paused plan's own payment (f09 AC25), once f09 AC28 cancelled its mandate: refund it, wait for a new mandate, or resume a paused plan on its still-live earlier mandate); 0008 OQ7 (what a renewal notice that never arrives does to the plan: pause, a new notice every 4 days (with no end while the email never delivers: no allowance meanwhile), debit on the in-app notice, or end; and whether a late notice may move the debit to D′ = its replacement's send + 4 days, and whether a re-send by text alone (email suppressed) may stand for f09 AC14's "by email and in the app"; also belongs in f09);
-  0007 OQ2 Google brand;
-  a pack payment pending when a deletion is confirmed (refund or deliver; `p4-01…m4`); 0006 OQ3: accept up to 60 s after a delete in which a stripped store URL still serves a book (f08 AC24, AC28), or stream every download ($10.00 to $22.50 a month more at 1,000 books, or none to $12.50 if Vercel's flat CDN rate covers it); lawyer questions LQ1-LQ2 (0006); and what p4-04/07/08/09/10 need (installs, Vercel account, API keys, printer).
-
-0. **Phase 4 (architecture) started 2026-12-23 beside the Phase 3 gate** (owner's speed-up). Twelve cards `p4-01` to
-   `p4-12` in `todo/`. Runnable now with nothing from the owner: `p4-01` module map, `p4-02` book schema, `p4-03` page
-   fit (local Chrome), `p4-05` payment ADR (desk). Needing the owner: `p4-04` a yes to install free renderers;
-   `p4-07` a Vercel account; `p4-08` and `p4-09` API keys in `../ebook-app/.env.local` with spending caps; `p4-10` sending
-   a question to print services. `p4-11` cost model and `p4-12` gate follow.
-1. **Phase 3 (design):** 13 cards in `todo/`. `p3-01` lists screens, actions and states; three directions
-   (1 "Calm studio", 2 "Friendly workshop", 3 "Pro dashboard") each get a Part A card (`p3-02` to `p3-04`) and then a
-   Part B card (`p3-05` to `p3-07`); the four book themes (`p3-08` to `p3-11`) need nothing first; `p3-12` (Hindi, Urdu)
-   follows `p3-08` and `p3-11`; `p3-13` builds the comparison for the owner's pick, the Phase 3 gate. Samples render
-   with headless Chrome (installed); the production renderer is Phase 4's choice. The ~150
-   Medium/Low `p2-` cards (`p2-20….m1` to `.m12` among them; `.m5` needs an owner answer) wait for each feature's
-   Phase 5 planning card (SIGN-OFF.md §4).
-2. Before Phase 6: `p0f-26`, the owner's decision (Q1 below).
-3. Any time: the `p0f-47` follow-ups. `p0f-48` and `p0f-51` harden `factory/scripts/tests/any-tool.sh`;
-   `p0f-49` needs a Claude Code session in `ebook-app` that lists the six skills; `p0f-50` fixes three small
-   document gaps. No card waits for them.
-4. Any time: `p0f-46`. Until then, paste every review in a fence, and add no git hook that
-   changes files in this repo.
+Until `p0f-46` lands, paste every review in a fence, and add no git hook that changes files in this repo.
 
 If a card is in `in-progress/` or `review/` when you arrive, look at its `claimed_by`: only the
 checkout with that id can move it. If nobody works there any more and the claim is older than
@@ -178,13 +124,15 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 ## Board snapshot
 
+On 2026-12-29, after the Phase 4 gate (`ls board/<column>/` for the live state).
+
 | Column | Cards |
 |---|---|
-| todo | `p3-01` to `p3-13` (Phase 3) · the 155 `p2-…` follow-up cards, folded into known-issues lists by `p0f-55` (they leave by `p0f-56`) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
-| in-progress | — |
-| review | — |
+| todo (20) | Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26` (before Phase 6), `p0f-46`, `p0f-48`-`p0f-51`, `p0f-53`, `p0f-58`, `p0f-54…m1`, `p0f-55…m1`, `p0f-56…m1` · `demo-01…m1` · no Phase 5 card yet |
+| in-progress (1) | `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` |
+| review (1) | `p0f-57-board-test-folded-cards` |
 | blocked | — |
-| done | `p0-00`, `p0h-02`, `p0f-33` (closed on a split) · `p0h-01`, `p0h-02….f1`, `p0f-33….f1`, `p0f-33….f2`, `p0f-01` to `p0f-45` without `p0f-26` and `p0f-33`, `p0f-47`, `p1-01` to `p1-32` (all PASS) · `p2-01-spec`, `p2-01-spec.f1-…`, `p2-14`, `p2-16`, `p2-17` to `p2-19` (spec) · `p2-02` to `p2-13` and their fix cards (feature files) · `p2-15` · `p2-20` and the four cards it settled |
+| done (408) | Phases 0-4 incl. `p4-12-architecture-gate` (the Phase 4 gate) and the 155 folded `p2-` cards |
 
 ## Done so far
 
