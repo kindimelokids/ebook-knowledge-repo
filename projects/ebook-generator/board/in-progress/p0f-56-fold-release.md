@@ -64,7 +64,17 @@ lists that now hold their content. Hand-moving them is forbidden (AGENTS.md rule
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (Factory script card) on 2026-12-29, 2 items fixed (the test fixture's list sat where `cleanup.sh` demands an INDEX, moved to `kitest/`; `README.md` and `factory/INDEX.md` described `release.sh` without the new form, now updated).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `release.sh --folded <list> -m 'folded into <list-name>' <id>...`; marker `## Review — outcome: FOLDED into <list>` + handoff line; `claim-protocol.md` §Releasing a card (todo -> done row), `definition-of-done.md` §The three closures (fourth closure); tests "56 AC1 ..." | Met |
+| AC2 | refuses claimed, review/, code card, unknown id, list not `known-issues-*.md`, missing list, id absent (also `x1` vs `x10`), note not naming the list; tests "56 AC2 ...", one bad id moves none | Met |
+| AC3 | one `kr_commit_paths` + one `kr_publish` for all ids; tests "56 AC3 three cards fold in one call / one commit / pushed" | Met |
+| AC4 | `factory/scripts/tests/board-scripts.sh` 553 ok, 0 failures; `any-tool.sh` 13 ok; all five scripts exit 0 | Met |
+| AC5 | Not run by this card's session: the coordinator runs it on the 155 `p2-` cards after review (instruction of 2026-12-29) | Pending, by design |
+
+Re-run numbers: board-scripts 553 ok / 0 failures, any-tool 13, session-identity 67, gate-records 1, dry-run 0 unexpected. Without the `release.sh` change the same tests give 11 failures (10 of them "56 ..."): failing-first shown on a scratch copy with `release.sh` at HEAD.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -80,3 +90,4 @@ lists that now hold their content. Hand-moving them is forbidden (AGENTS.md rule
   the planners see the known-issues lists and not 155 cards.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: `depends_on` on `p0f-55` removed: `p0f-55` round 1 High 2 needs this card's move to tick its AC4, so this runs first (no circular wait). It touches only `release.sh`, its tests and claim-protocol.md, none of which `p0f-55`'s fix edits.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-69ed8f37: `release.sh --folded <list> -m 'folded into <list-name>' <id>...` built test-first; also touched `README.md`, `factory/INDEX.md` and `definition-of-done.md` (they describe the script / the closures; not in `modules`). AC5 (the 155-card run) left to the coordinator, to run after review.
