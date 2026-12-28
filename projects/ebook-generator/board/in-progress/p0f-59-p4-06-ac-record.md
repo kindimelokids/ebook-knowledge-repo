@@ -38,14 +38,14 @@ three criteria. A correction to a board record: Factory document gate, reviewer 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `board/done/p4-06-hosting-jobs.md`, when AC4, AC5 and AC7 are read beside the pre-flight table,
+- [x] AC1 — Given `board/done/p4-06-hosting-jobs.md`, when AC4, AC5 and AC7 are read beside the pre-flight table,
   then each criterion line and its table row say the same thing: met through the split, naming
   `p4-06-hosting-jobs.f1-retention-sweep` and its round 1 PASS (`board/done/p4-06-hosting-jobs.f1-retention-sweep.md`),
   or not met here with that carrier.
-- [ ] AC2 — Given the correction, then the earlier text stays readable: a changed row or tick carries a dated note
+- [x] AC2 — Given the correction, then the earlier text stays readable: a changed row or tick carries a dated note
   `(corrected <date> by p0f-59)`, and the card's handoff log gets one appended line saying what changed and why;
   nothing in its Review section is edited.
-- [ ] AC3 — Given `factory/scripts/tests/gate-records.sh`, then it still passes after the change, and no other line
+- [x] AC3 — Given `factory/scripts/tests/gate-records.sh`, then it still passes after the change, and no other line
   of the card changes (`git diff --stat` shows one file).
 
 ## Files to load
@@ -66,7 +66,7 @@ three criteria. A correction to a board record: Factory document gate, reviewer 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist on 2026-12-29, 3 items fixed.
 
 ## Review
 
@@ -79,3 +79,4 @@ three criteria. A correction to a board record: Factory document gate, reviewer 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator from the `p4-12` gate check §9
   (HANDOFF §Next action, "open record gaps"). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: ticked AC4, AC5, AC7 in p4-06 with dated notes; gate-records.sh passes; to review.
