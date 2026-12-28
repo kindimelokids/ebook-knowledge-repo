@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | 0001 | [0001-payment-provider.md](0001-payment-provider.md) | You build or plan payments, the plan, refunds or prices in either currency, or you send the owner's questions to Razorpay, PayPal, an accountant or a lawyer | proposed 2026-12-23 | 300 |
 | 0002 | [0002-hosting-and-jobs.md](0002-hosting-and-jobs.md) | You build or plan the job runner, any queue, sweep or schedule, where a long job or a render runs, or the local setup; or you run `p4-07` (hosting) | proposed 2026-12-29 | 233 |
+| 0004 | [0004-text-ai.md](0004-text-ai.md) | You build or plan anything that calls a text model (writer, judge, topic check), run the app locally, switch the text provider or a tier's model, or set what must pass before a paying tier opens | proposed 2026-12-29 | 185 |
 | 0005 | [0005-image-ai.md](0005-image-ai.md) | You build or plan anything that makes, restyles or checks an image, run the app locally without an image AI key, or run `p4-09` and choose the image provider | proposed 2026-12-29 | 228 |
 | 0006 | [0006-data-and-storage.md](0006-data-and-storage.md) | You build or plan anything that stores data or files, downloads, backups or deletion, or you send the lawyer or owner questions on retention and residency | proposed 2026-12-24 | 300 |
 | 0007 | [0007-sign-in.md](0007-sign-in.md) | You build or plan sign-in, sessions, codes or links, or you send the owner the DLT, SMS-cap or Google brand questions | proposed 2026-12-24 | 300 |
