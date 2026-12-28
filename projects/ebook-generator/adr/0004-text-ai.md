@@ -1,6 +1,6 @@
 ---
 id: 0004
-title: Route every text-AI purpose and tier to DeepSeek deepseek-flash for local use, chosen by setting behind the ai-text port; no paying tier runs on a model until it clears the p4-08 bar
+title: Route every text-AI purpose and tier to DeepSeek deepseek-flash for local use, chosen by setting behind the ai-text port; no paying tier runs on a model until it clears this ADR's release bar (the validator's F4 checks, N6, N7)
 status: proposed
 date: 2026-12-29
 deciders: s-Prashants-MacBook-Pro-dedd060d (author), amit (accepts or rejects at the Phase 4 gate)
@@ -8,7 +8,7 @@ modules: [ai-text]   # also constrains app (reads the settings), metering (cost 
 supersedes:
 ---
 
-# ADR-0004 — Route every text-AI purpose and tier to DeepSeek `deepseek-flash` for local use, chosen by setting behind the `ai-text` port; no paying tier runs on a model until it clears the `p4-08` bar
+# ADR-0004 — Route every text-AI purpose and tier to DeepSeek `deepseek-flash` for local use, chosen by setting behind the `ai-text` port; no paying tier runs on a model until it clears this ADR's release bar (the validator's F4 checks, N6, N7)
 
 ## INDEX
 1. [Decision](#decision) — read this alone if you only need the outcome
@@ -23,8 +23,10 @@ supersedes:
 
 Who chose what: "local first", DeepSeek as the text AI for now with any provider by setting, and other models measured
 when keys exist are the owner's (2026-12-28, `board/HANDOFF.md` §Decisions, E1). The `ai-text` module and its port are
-the module map's (E2). The release bar is `p4-08`'s rubric, committed before its run (E3). **Every other choice here is
-the author's**, owner-delegated 2026-12-28: recommended option, for the owner's bulk review at the `p4-12` gate.
+the module map's (E2). The release bar is the author's: its thresholds (90% at the first judge
+call, 98% after one retry) are `p4-08`'s, committed before its run (E3); its checks are the product validator's, F4
+with N6 and N7 (E16), **not** `p4-08`'s rubric ([The release bar](#the-release-bar-and-what-must-change-to-clear-it)). **It and every other choice
+not attributed above are the author's**, owner-delegated 2026-12-28: recommended option, for the owner's bulk review at the `p4-12` gate.
 `E<n>`: [Evidence](#evidence). Figures follow `prototypes/ai-cost/known-issues-ai-cost.md` (corrected counts only).
 
 ## Decision
@@ -173,7 +175,7 @@ resolved routing table.
 |---|---|---|---|
 | E1 | Local first; DeepSeek for now, any provider by setting; other models when the owner adds keys; no Anthropic API budget | `board/HANDOFF.md` §Decisions, rows 2026-12-28 | 2026-12-28 |
 | E2 | `ai-text`: one responsibility, `complete(...) → {json, usage}`, routing table purpose × tier → model; boundary test row "the text model used by Basic"; vendor types stay in adapters | `architecture/module-map.md` rows `ai-text`, §Ports, §Boundary test | 2026-12-29 |
-| E3 | The rubric and bar (90% first call, 98% after one retry) committed before the run | app `card/p4-08-ai-cost` `d562c15` `prototypes/ai-cost/QUESTION.md` | 2026-12-28 |
+| E3 | `p4-08`'s thresholds (90% first call, 98% after one retry) and its rubric (each criterion ≥ 3, mean ≥ 3.5: a first proxy, not this ADR's bar), committed before the run | app `card/p4-08-ai-cost` `d562c15` `prototypes/ai-cost/QUESTION.md` | 2026-12-28 |
 | E4 | The demo's provider settings and adapters (OpenAI format, Anthropic format) | `ebook-app/demo/src/ai-config.js`, `openai-client.js`, app `master` `9260ef4` | 2026-12-28 |
 | E5 | DeepSeek JSON Output "to ensure the model outputs valid JSON strings" (vendor promise); strict mode (Beta) for tool calls: base URL `/beta`, `strict: true`, types object, string, number, integer, boolean, array, enum, anyOf; all properties required, `additionalProperties: false`; `minLength`/`maxLength` unsupported | https://api-docs.deepseek.com/guides/json_mode · https://api-docs.deepseek.com/guides/tool_calls | 2026-12-29 |
 | E6 | Every `p4-08` figure here: ₹ per book, pass rates, missing 6 / 16 split, 249 of 269 failed checks for length, retry share, comparison scores and ratios, wall times, tokens | `prototypes/ai-cost/README.md` (as corrected by `p4-08-ai-cost.m1-gathered`), `calls.csv`, `units-codeok.csv`, `known-issues-ai-cost.md` | 2026-12-28 |

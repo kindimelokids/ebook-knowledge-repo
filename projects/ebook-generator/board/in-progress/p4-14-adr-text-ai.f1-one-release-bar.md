@@ -47,12 +47,12 @@ Observed 2026-12-29 (at `d975078`): lines 3, 11 and 26 of `adr/0004-text-ai.md` 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
+- [x] AC1 — Given the input in the reproduction, when it is run, then the defect
       is gone — shown by that same reproduction now producing no line, and the title, H1 and attribution line naming
       the bar of §The release bar (F4's checks, N6, N7), with the attribution saying who chose it.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
+- [x] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [x] AC3 — A regression check fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -71,7 +71,13 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on 2026-12-29, 1 item fixed (the attribution's "every other choice" now reads "it and every other choice not attributed above"). No number changed; `adr/INDEX.md` line count re-run: 199.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | The reproduction grep now prints nothing (exit 1). `adr/0004-text-ai.md:3` and `:11` end "until it clears this ADR's release bar (the validator's F4 checks, N6, N7)"; `:26-28` say the bar is the author's, thresholds from `p4-08` (E3), checks from F4 with N6 and N7 (E16), not `p4-08`'s rubric, with a link to §The release bar | Yes |
+| AC2 | Class: every statement of the bar in the ADR, its INDEX row and the repo. In the ADR, E3 (:178) also called the rubric "the bar": now "a first proxy, not this ADR's bar". Decision 5 (:49), §The release bar, :142, :152, :196 already point to §The release bar. `grep -rn "p4-08\` bar\|p4-08 bar\|p4-08's bar\|bar is \`p4-08\`" --include=*.md projects/ebook-generator` finds only the review records quoting the finding | Yes |
+| AC3 | The reproduction grep is the regression check: on `d975078` (before) it prints lines 3, 11, 26; after, none | Yes |
 
 ## Review
 
@@ -83,3 +89,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p4-14-adr-text-ai round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed and fixed (title, H1, attribution line, E3); no other file states the old bar.
