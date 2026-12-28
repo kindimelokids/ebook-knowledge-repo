@@ -4,7 +4,7 @@ title: "31 Dec demo: topic in, Course workbook PDF out, locally"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/demo]
 depends_on: []
 repo: both
@@ -13,8 +13,8 @@ source: owner decision 2026-12-27 (HANDOFF §Decisions, "Narrow Dec 31 demo")
 created: 2026-12-27
 review_round: 0
 review_lines: 1
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-312bee73
+claimed_at: 2026-12-28T22:29:27+0530
 branch: card/demo-01-course-workbook
 ---
 
@@ -98,3 +98,4 @@ builds on it without its own review.
   AC2 reading for the reviewer: at most 2 fit renders, plus 1 that prints the contents page numbers.
   Next: key in `ebook-app/.env.local`, run the three proof books, fill the README table, pre-flight, release to review.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: STALE CLAIM BROKEN by s-Prashants-MacBook-Pro-312bee73 (was 's-Ashishs-MacBook-Air-bc642d6c'). Owner asked this checkout to take the card on 2026-12-28; claim from s-Ashishs-MacBook-Air-bc642d6c passed 24h. Its work is pushed on card/demo-01-course-workbook and continues here.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: claimed.
