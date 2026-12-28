@@ -3,7 +3,7 @@ id: p2-09-feature-08-library.f1-print-interior-covers.m3-p2-15-reads-d3
 title: "p2-15 must read D3, not the parent's Q1 row, for the print interior"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-09-feature-08-library.f1-print-interior-covers]
 repo: knowledge-repo
@@ -56,6 +56,11 @@ The parent card's closed "Owner answers for p2-15" Q1 row still says "N3's print
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f08.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f08.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: filed from `p2-09-feature-08-library.f1-print-interior-covers` round 1 (finding 3). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f08.md. folded into known-issues-f08.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

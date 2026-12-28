@@ -3,7 +3,7 @@ id: p2-09-feature-08-library.l1-link-expiry-mid-download
 title: "Feature 08: a download started before the 15-minute link expiry ends"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-09-feature-08-library]
 repo: knowledge-repo
@@ -57,6 +57,11 @@ AC9 says a link "downloads the file for 15 minutes", without saying whether a do
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f08.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f08.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-5d7be287: filed from `p2-09` round 1 (finding 8). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f08.md. folded into known-issues-f08.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
