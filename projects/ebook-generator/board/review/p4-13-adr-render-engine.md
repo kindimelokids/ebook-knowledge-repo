@@ -4,7 +4,7 @@ title: "ADR: the render engine for PDF (EPUB later)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0003-render-engine.md]
 depends_on: [p4-03-page-fit, p4-04-renderer-bench, p4-10-print-files]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T03:19:01+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-13-adr-render-engine — ADR: the render engine for PDF (EPUB later)
@@ -77,3 +79,4 @@ The module map's `render` port has no deciding card. The benchmark, page-fit, Ve
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: ADR 0003 proposed (Typst for every PDF, pinned 0.15.1 binary as a child process inside `render`'s adapter; EPUB later). Prototype `prototypes/render-engine/` (app `card/p4-13-adr-render-engine`): Typst print interior D2 passes all print rules both p4-10 files failed; overflow marks; fonts from a folder byte-identical; p4-04 re-run; 301 pages 1.35 s. Also edited `adr/INDEX.md` (own row, as p4-14/p4-15 did) and `prototypes/INDEX.md` (row 7), both free once p4-06 closed. Follow-ups not carded: module-map row (`overflows`, engine-neutral templates), production fonts and licences, EPUB ADR.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0003 proposed: Typst 0.15.1 for every PDF, binary as child process inside render adapter; EPUB later. Prototype render-engine: print rules pass (D2), overflow marks, fonts from folder, 301 pages 1.35 s
