@@ -4,7 +4,7 @@ title: A scripted way to fold a todo card into a known-issues list (release.sh r
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -149,3 +149,4 @@ Note: Reviewer rated finding 1 (untested retry-limit and refused-push branches) 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL (High 1) fixed test-first: a rejected push now takes the fold back and re-checks every card on origin instead of rebasing over it. Findings 2-6 on `p0f-56-fold-release.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: rejected fold push is taken back and re-checked on origin; findings 2-6 on .m1-gathered
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 PASS pasted; closure Passed; findings 1-2 on `p0f-56-fold-release.m1-gathered`. AC5 (the 155-card run) is the coordinator.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to done/. Passed: round 2 VERDICT: PASS
