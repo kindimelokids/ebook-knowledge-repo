@@ -1,7 +1,7 @@
 ---
 id: 0005
 title: Make every image locally with a placeholder adapter behind the images port, chosen by setting; the image AI provider waits for p4-09
-status: proposed
+status: accepted
 date: 2026-12-29
 deciders: s-Prashants-MacBook-Pro-fe54cef2 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [images]   # also constrains app (reads the settings, wires the adapter) and metering (a placeholder image's cost)

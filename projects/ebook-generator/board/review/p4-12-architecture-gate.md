@@ -35,7 +35,7 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 
 - [x] AC1 — `architecture/phase-4-gate.md` lists each ADR, prototype and document with its verdict, what each prototype proved, and every risk R1-R6 as settled or still open with its owner.
 - [x] AC2 — Questions only the owner, a lawyer or an accountant can answer are listed for the owner.
-- [ ] AC3 (waits on the owner: packet §1 G9) — (owner) Moved from `p4-01-module-map.m11-gathered` AC3: a pack payment pending at confirmation follows the owner's Phase 4 gate answer to OQ-D1 (HANDOFF gate list); the module map's provisional refund, labelled the author's choice, is changed to match the answer if it differs.
+- [x] AC3 (owner, 2026-12-29: "Accept all" = G9 refund in full, the map's provisional choice; no map change) — (owner) Moved from `p4-01-module-map.m11-gathered` AC3: a pack payment pending at confirmation follows the owner's Phase 4 gate answer to OQ-D1 (HANDOFF gate list); the module map's provisional refund, labelled the author's choice, is changed to match the answer if it differs.
 
 ## Files to load
 
@@ -59,7 +59,7 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 |---|---|---|
 | AC1 | `architecture/phase-4-gate.md` §3 (every ADR, prototype and document with its closure and what each prototype proved), §4 (R1-R6, settled or open, who settles), §5 (deferred `p4-07`, `p4-09`), §9 (closures re-counted: 73 cards, 59 PASS, 13 SPLIT, 1 ACCEPTED; 25 split links all `done/`) | yes |
 | AC2 | `architecture/phase-4-gate.md` §1 G1-G12 (owner, now), §2 D1-D10 (delegated, to accept), §8 (owner before launch, accountant, lawyer, providers) | yes |
-| AC3 | Owner answer pending: packet §1 G9 (OQ-D1; provisional refund in `architecture/account-deletion.md:261-265`) | no: owner |
+| AC3 | Owner answered 2026-12-29 "Accept all": G9 = refund in full, as `architecture/account-deletion.md:261-265` already provides; HANDOFF §Decisions 2026-12-29 row G9 | yes (owner) |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.

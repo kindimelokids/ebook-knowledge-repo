@@ -1,7 +1,7 @@
 ---
 id: 0004
 title: Route every text-AI purpose and tier to DeepSeek deepseek-flash for local use, chosen by setting behind the ai-text port; no paying tier runs on a model until it clears this ADR's release bar (the validator's F4 checks, N6, N7)
-status: proposed
+status: accepted
 date: 2026-12-29
 deciders: s-Prashants-MacBook-Pro-dedd060d (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [ai-text]   # also constrains app (reads the settings), metering (cost per call), writer and validator (what they send)

@@ -1,7 +1,7 @@
 ---
 id: 0003
 title: Make every PDF with Typst, a pinned binary run as a child process inside the render module's adapter; EPUB is decided later
-status: proposed
+status: accepted
 date: 2026-12-29
 deciders: s-Prashants-MacBook-Pro-fe54cef2 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [render]   # also constrains layout (an engine-neutral RenderInput with CMYK colour values) and validator (reads overflows)

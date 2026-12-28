@@ -1,7 +1,7 @@
 ---
 id: 0002
 title: Run the app, a pg-boss worker and Postgres as three local processes on this Mac; defer hosting to p4-07
-status: proposed
+status: accepted
 date: 2026-12-29
 deciders: s-Prashants-MacBook-Pro-f266b915 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [jobs, render, db]   # module-map.md rank 0 and 4; constrains every module that defines a queue

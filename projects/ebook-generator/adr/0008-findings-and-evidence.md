@@ -1,6 +1,6 @@
 # ADR-0008 — Findings for the owner and Evidence
 
-Part of [ADR 0008](0008-email-and-sms.md) (status: proposed, 2026-12-24), split from it so that each file stays under
+Part of [ADR 0008](0008-email-and-sms.md) (status: accepted 2026-12-29 at the Phase 4 gate; proposed 2026-12-24), split from it so that each file stays under
 300 lines. The decision, open questions and revisit triggers stay in the ADR; `OQ<n>`, `MQ<n>`, `DQ<n>`, `Decision <n>`
 and `A<n>` below are its own. Nothing here is decided apart from it.
 

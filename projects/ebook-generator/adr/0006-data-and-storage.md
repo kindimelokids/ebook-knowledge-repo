@@ -1,7 +1,7 @@
 ---
 id: 0006
 title: Keep the app's data in Supabase Postgres in Mumbai and its files in a private Vercel Blob store in Mumbai
-status: proposed
+status: accepted
 date: 2026-12-24
 deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [db, blob-store]   # rank-0 modules of architecture/module-map.md; constrains every module that owns a table or a prefix

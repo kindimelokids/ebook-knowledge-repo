@@ -1,7 +1,7 @@
 ---
 id: 0008
 title: Send every email through Amazon SES and every text message through MSG91, behind the messaging port
-status: proposed
+status: accepted
 date: 2026-12-24
 deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [messaging]   # rank 1 in architecture/module-map.md: send(contact, lang, kind, params, {key?, pool?}), keeps no contact once sent

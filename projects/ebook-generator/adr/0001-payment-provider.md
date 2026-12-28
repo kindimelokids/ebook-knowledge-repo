@@ -1,7 +1,7 @@
 ---
 id: 0001
 title: Take every payment through one Razorpay account; rupees by Razorpay, US dollars by PayPal linked to it
-status: proposed
+status: accepted
 date: 2026-12-23
 deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [billing]   # the module map's name; its interface is the map's

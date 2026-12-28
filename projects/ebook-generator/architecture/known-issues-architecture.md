@@ -12,6 +12,8 @@
 4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — `metering`, `catalog`: cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
 5. [p4-12-architecture-gate round 1, findings 2-9](#p4-12-architecture-gate-round-1-findings-2-9) — none (gate packet; read by the owner and Phase 5 seeding): G12 and G8 understated, the lists Phase 5 loads, stale HANDOFF lines, counts and card lists
 6. [p4-12-architecture-gate round 2, findings 1-2](#p4-12-architecture-gate-round-2-findings-1-2) — `layout` (gate packet): page fit beyond ±25% bias untested; a stale list count
+7. [p4-01-module-map.m11-gathered round 2, findings 1-2](#p4-01-module-mapm11-gathered-round-2-findings-1-2) — none (a check on a done card): check_m11's header comment and AC1/AC4 overclaim
+8. [risk-001…m1 round 1, findings 2-5](#risk-001m1-round-1-findings-2-5) — `billing`: errors.md's 6-month 400 row lost; `owner-fix` on a `pending` read; p4-06 AC9 list; the age mark's 14 days
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -102,3 +104,28 @@ Opus 5.5 xhigh, PASS) on `0a1b99da`. Module: none (`architecture/phase-4-gate.md
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | phase-4-gate.md:93-94 (with :126) | The fixed sentence gives `p4-08`'s real bias, −29% to +76%, next to the tested ±25%, but omits `prototypes/page-fit/README.md:66-67`: a writer biased beyond ±25% is not tested, and 6 renders at +25% is the stop rule's limit; §6 :126 says the beyond-+25% run settles only I5 and C, not whether the loop still never misses | The owner counts page fit as passed for the real model; six measured biases (+34% to +76%) fall where the loop was at its render cap at +25%. Medium: the numbers are on the page and the README states the limit |
 | 2 | Low | phase-4-gate.md:143 | `known-issues-architecture.md` listed with 15 entries; d1d7bfca added round 1's 8 rows, so it now has 23 | A recount gets 23 |
+
+## p4-01-module-map.m11-gathered round 2, findings 1-2
+
+Source: `board/done/p4-01-module-map.m11-gathered.md` §Review, round 2 (2026-12-25, `reviewer-architecture`, PASS, pinned
+`8c3af13`), carried by `p4-01-module-map.m12-gathered`, folded here by the owner's Phase 4 gate answer (D9, 2026-12-29).
+Module: none (check_m11 lives on that done card, not in `module-map.md`). **Read before merging check_m11 anywhere.**
+
+| # | Severity | Where | Finding |
+|---|---|---|---|
+| 1 | Medium | card :115 (check_m11 header comment) | the comment still says "any write of an owed record caught; contradictions caught", round 1's overclaim, contradicting AC5 :99-105; it would travel with the check if merged |
+| 2 | Low | card :40 (AC4), :37 (AC1) | AC4's "catches any write" and AC1's "of billing's own, committed after fails" read broader than the checks (a synonym outside W; the phrase after the anchor); AC5 records both |
+
+## risk-001…m1 round 1, findings 2-5
+
+Source: `board/done/risk-001-provider-refund-outside-tx.m1-gathered.md` §Review, round 1 (2026-12-27, `reviewer-architecture`,
+xhigh, FAIL on High 1, fixed there), carried by `risk-001-provider-refund-outside-tx.m2-gathered`, folded here by the
+owner's Phase 4 gate answer (D9, 2026-12-29). Module: `billing` (`provider-calls.md`, `deletion-payments.md`).
+**Read before planning `billing`'s refunds (f09/f10); finding 3 touches money.**
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | provider-calls.md:126-145, :161-162, :219 | Regression: the answer table lost errors.md's 400 "Refund is not supported by the bank because the payment is more than 6 months old" (5092693 mapped it to the stop); it falls to the default `owner-fix` row while :153 and :162 say "the stop at once". | Refunds sent between creation+6 months and +6 months+14 days get this 400 if Razorpay counts from creation; built from the table they go to `owner-fix`, alert "a fault in the owner's account or keys", resent every 10 minutes for up to 7 days (~1,000 refused calls) instead of stopping with errors.md's Instant Refund route. |
+| 3 | Medium | provider-calls.md:144, :46, :75, :177-183 | The `owner-fix` row also covers "the same answer to step 1's read": the daily read of a `pending` row moves it to `owner-fix` and its payment back to `refund-owed` while Razorpay holds an accepted refund; "Close it as refunded outside Razorpay" does no provider read first. | Owner regenerates API keys while a normal refund is `pending`; the daily read gets the invalid-key 4xx; the screen shows `refund-owed` with an account fault; the owner pays by bank transfer and closes it; the pending refund processes: the user is paid twice, and `refund.processed` arrives for a `closed-by-owner` row. |
+| 4 | Low | provider-calls.md:107-110; board/todo/p4-06-hosting-jobs.md:42 | The doc calls the runner requirements "its AC9 … as listed"; AC9 lacks the new `:restored:<done record id>` key, `owner-fix` rows in the sweep, and the daily read of `pending` rows. | A runner checked against p4-06 AC9 alone never sees the restore's entry or the daily pending read. |
+| 5 | Low | provider-calls.md:158-161 vs deletion-payments.md:177-178 | The age mark's premise "a payment is captured, if ever, within its 14-day open window" contradicts deletion-payments.md:177-178, which accepts a later capture of a renewal debit (RQ7 (f), `UNVERIFIED`); labelled the author's choice. | A renewal debit captured on day 16, Razorpay counting from capture: step 3 stops a refund Razorpay would accept, and "Issue it again" stops it again at step 3. |

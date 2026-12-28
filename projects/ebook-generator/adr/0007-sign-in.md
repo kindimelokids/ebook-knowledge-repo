@@ -1,7 +1,7 @@
 ---
 id: 0007
 title: Run sign-in inside the app with the Better Auth library in the accounts adapter; the app sends every code and link itself through messaging
-status: proposed
+status: accepted
 date: 2026-12-24
 deciders: s-Prashants-MacBook-Pro-fad310b9 (author), amit (accepts or rejects at the Phase 4 gate)
 modules: [accounts]   # also constrains messaging (sign-in kinds it must carry) and app (one route file)
