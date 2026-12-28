@@ -4,7 +4,7 @@ title: "ADR: the image AI provider"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0005-image-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T00:03:16+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-15-adr-image-ai — ADR: the image AI provider
@@ -88,3 +90,4 @@ Numbers re-run on 2026-12-29: frame pixels and ppi (`python3`, the ADR's §Arith
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: removed the deferred `p4-07`/`p4-09` from `depends_on`, per the owner's 2026-12-28 decision that the gate passes with them deferred (HANDOFF §Decisions); the deferred card is recorded as an open input, not a prerequisite.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: wrote `adr/0005-image-ai.md` (202 lines, proposed): placeholder pictures behind the `images` port, chosen by `IMAGE_PROVIDER`, refused in production; provider deferred to `p4-09` with Q1–Q10; author's choices owner-delegated 2026-12-28: recommended option. Found `p4-09`'s card text emptied by `ba64af6` (only its last log line left): to restore before it runs. Ready for review.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0005 (202 lines, proposed): placeholder pictures behind the images port, chosen by IMAGE_PROVIDER, refused in production; provider deferred to p4-09 with Q1-Q10; AC2 deferred by the owner 2026-12-28
