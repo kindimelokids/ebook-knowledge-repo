@@ -107,7 +107,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 |---|---|
 | AC1 | Reproduction after the fix (check 4's `modules()` stubbed to return nothing): `FAIL self-test: modules() reads the module map's §Allowed calls`, `FAIL ... naming fewer modules ...`, `FAIL ... naming more modules ...`. Unstubbed: 11 self-tests and the real repo `ok`, exit 0. No `.bak` or other extra file is written; `only:` rejects any line but check 4's own message. |
 | AC1b | Mutation runs below (`mutate.sh`: one perl substitution of the script per mutation, then the check-4 self-test lines). Every mutation of `modules()` (M1, M2) and `tags()` (M3-M7) turns at least one check-4 self-test red. Before the fix, the old script under M1 printed `ok` for g and h. |
-| AC2 | `grep -n 'sed -i' factory/scripts/tests/*.sh`: `board-scripts.sh:65, :101, :639, :648, :660` edit in place but delete the `.bak` on the same line; `:972` is a rebase sequence editor inside git's own directory. No other self-test leaves a stray file. The wider shape, a self-test that any defect satisfies (`expect ... some`), is in `any-tool.sh:55, :58, :61, :64`; nothing fails today (its `bad` repo has a sound `AGENTS.md`), filed as `p0f-58-self-tests-any-defect` (Low). |
+| AC2 | `grep -n 'sed -i' factory/scripts/tests/*.sh`: `board-scripts.sh:65, :101, :639, :648, :660` edit in place but delete the `.bak` on the same line; `:972` is a rebase sequence editor inside git's own directory. No other self-test leaves a stray file. The wider shape, a self-test that any defect satisfies (`expect ... some`), is in `any-tool.sh:55, :58, :61, :64`; nothing fails today (its `bad` repo has a sound `AGENTS.md`), filed as `p0f-58-self-tests-any-defect` (Low). Correction (round 1 finding 1): self-tests a and c of this script had it too; fixed below. |
 | Suites | `known-issues-rule.sh`: 11 self-tests and the real repo ok, exit 0. `any-tool.sh`: all ok, exit 0. `board-scripts.sh`: 573 ok, 155 FAIL, exit 1; every FAIL is `27 AC2 <card> still matches` for a folded card (`p0f-57-board-test-folded-cards`, not landed in this checkout); no other failure. |
 | AC3 | M8 puts the old defect back (a `.bak` beside g's and h's lists): both self-tests go red (`FAIL ... naming fewer`, `FAIL ... naming more`), where the round-2 script printed `ok`. |
 
@@ -186,6 +186,86 @@ ok   self-test: the same modules in another order, with a non-module name, pass
 ```
 
 
+### Round 1 High 1 fix — before, change, after
+
+- **Before** (`4a554a4b`): self-tests a and c each planted two defects and accepted either message (`\|`). The reviewer's
+  X1 (line 78's fixed-path grep matches nothing) and X2 (line 56's heading check always passes), run as given on a
+  scratch copy at `bd9a91e8`: all 11 self-tests and the real repo `ok`, exit 0, under each. Disabling each check of
+  `defects()` in turn (`disable.sh` below) on that script, 7 of 11 checks had no self-test that went red:
+
+| Check disabled | Self-tests that go red (before) |
+|---|---|
+| C1 review-loop.md missing (`missing`) | NONE — no self-test catches it |
+| C2 heading (X2) | NONE — no self-test catches it |
+| C3 find command | NONE — no self-test catches it |
+| C4 a list the find does not return | a list outside projects/ fails;a list the glob misses by name fails |
+| C5 not named known-issues-*.md | NONE — no self-test catches it |
+| C6 no ## INDEX | a list without an INDEX fails |
+| C7 over 300 lines | NONE — no self-test catches it |
+| C8 tags (check 4) not called | an INDEX line naming fewer modules than its section fails;an INDEX line naming more modules than its section fails |
+| C9 planning file missing | NONE — no self-test catches it |
+| C10 pointer to the rule | a planning file not pointing to the rule fails |
+| C11 fixed list path (X1) | NONE — no self-test catches it |
+
+- **Change** (`factory/scripts/tests/known-issues-rule.sh` only): every self-test plants exactly one defect, and its
+  `only:` pattern is one message, anchored at both ends, with no alternatives across checks.
+  - a now keeps the pointer and adds only the fixed path; it accepts only the fixed-path line naming
+    `specs/known-issues-spec.md`.
+  - c is split into c1 (heading missing, find command present), c2 (find command missing, heading present) and c3
+    (review-loop.md missing).
+  - New: b2 (a planning file missing), e2 (a list named `old-known-issues-adr.md`: the line-68 check), f2 (a list of
+    301 lines: the line-70 check) and f3 (exactly 300 lines passes, the boundary).
+  - d, e and f now match their whole message.
+- **After:** 17 self-tests and the real repo `ok`, exit 0. Every check, disabled alone, turns its own self-test(s) red
+  and no other; C11 is X1 and C2 is X2, applied to the new script:
+
+| Check disabled | Self-tests that go red (after) |
+|---|---|
+| C1 review-loop.md missing (`missing`) | a missing review-loop.md fails |
+| C2 heading (X2) | a review-loop.md without the rule's heading fails |
+| C3 find command | a review-loop.md without the find command fails |
+| C4 a list the find does not return | a list outside projects/ fails;a list the glob misses by name fails |
+| C5 not named known-issues-*.md | a list whose name does not start known-issues- fails |
+| C6 no ## INDEX | a list without an INDEX fails |
+| C7 over 300 lines | a list of 301 lines fails |
+| C8 tags (check 4) not called | an INDEX line naming fewer modules than its section fails;an INDEX line naming more modules than its section fails |
+| C9 planning file missing | a missing planning file fails |
+| C10 pointer to the rule | a planning file not pointing to the rule fails |
+| C11 fixed list path (X1) | a planning file naming a fixed list path fails |
+
+- [x] Pre-flight re-run against `reviewer-code.md` §Factory script card on 2026-12-29, 0 items fixed beyond the finding.
+
+  Suites after this fix: `known-issues-rule.sh` 17 self-tests and the real repo ok, exit 0; `any-tool.sh` exit 0;
+  `board-scripts.sh` 577 ok, 0 FAIL, exit 0 (p0f-57's change is on master; its card is in `review/`).
+
+  The check-4 mutations M1-M8 (harness above) still each turn 2-4 self-tests red. `grep` finds no `|` alternative in
+  any self-test's `only:` pattern.
+
+The disable harness (kept here, not in the repo; `disable.sh factory/scripts/tests/known-issues-rule.sh "$PWD"`):
+
+```bash
+#!/usr/bin/env bash
+# disable.sh <script> <repo>: disables each check of defects() in turn; prints the self-tests that go red
+S="$1"; R="$2"; D="$(mktemp -d)"; trap 'rm -rf "$D"' EXIT
+run() { # <name> <perl substitution>
+  perl -0pe "$2" "$S" > "$D/m.sh"
+  if cmp -s "$S" "$D/m.sh"; then printf '| %s | MUTATION DID NOT APPLY |\n' "$1"; return; fi
+  red="$(bash "$D/m.sh" "$R" 2>&1 | grep -E '^FAIL +self-test' | sed -E 's/^FAIL +self-test: //; s/ \(want .*//' | paste -sd ';' -)"
+  printf '| %s | %s |\n' "$1" "${red:-NONE — no self-test catches it}"
+}
+run 'C1 review-loop.md missing (`missing`)'        's/then echo "\$std: missing"/then :/'
+run 'C2 heading (X2)'                              's/grep -q .\^### Finding every list\$. "\$std" \|\|/true ||/'
+run 'C3 find command'                              's/grep -qF "find projects[^"]*" "\$std" \|\|/true ||/'
+run 'C4 a list the find does not return'           's/echo "\$rel: a list the rule/: "\$rel: a list the rule/'
+run 'C5 not named known-issues-*.md'               's/echo "\$rel: not named/: "\$rel: not named/'
+run 'C6 no ## INDEX'                               's/grep -q .\^## INDEX. "\$f" \|\|/true ||/'
+run 'C7 over 300 lines'                            's/\[ "\$\(wc -l < "\$f"\)" -le 300 \] \|\|/true ||/'
+run 'C8 tags (check 4) not called'                 's/\[ -f "\$map" \] && tags/false \&\& tags/'
+run 'C9 planning file missing'                     's/echo "\$rel: missing"; continue;/: ; continue;/'
+run 'C10 pointer to the rule'                      's/grep -qF "\$LINK" "\$f" \|\|/true ||/'
+run 'C11 fixed list path (X1)'                     "s/'known-issues-\\[A-Za-z0-9\\]\\[A-Za-z0-9-\\]\\*\\\\.md'/'NEVER-MATCHES'/"
+```
+
 ## Review
 
 - Reviewer agent: `reviewer-code` (a factory script's tests: `definition-of-done.md` §Which gate applies)
@@ -211,3 +291,4 @@ Notes: Scope: commit 4a554a4b (known-issues-rule.sh diff, the card's evidence, p
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: failing first: the round-2 script under M1 passed g and h (Reproduction); the new self-tests went red under M1-M8 before the fix was final (M5 survived and the fixture was extended). Fixed; `p0f-58` filed from AC2. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). check-4 self-tests now fail only for their own defect (only:<ERE>, no .bak); mutations M1-M8 red; p0f-58 filed
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL recorded; High 1 fixed test-first (disable-each-check table before: 7 of 11 checks uncaught; after: each check has its own red self-test). Ready for round 2.

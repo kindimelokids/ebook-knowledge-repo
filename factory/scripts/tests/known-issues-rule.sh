@@ -121,24 +121,43 @@ expect "self-test: a sound repo passes"                              "$(defects 
 got="$(modules "$T/ok/projects/p/architecture/module-map.md" | tr '\n' ' ')"
 expect "self-test: modules() reads the module map's §Allowed calls" \
   "$([ "$got" = 'generation images jobs ' ] || echo "modules() returned '$got', not 'generation images jobs '")" none
-mk "$T/a"; printf 'Load `specs/known-issues-spec.md`. Nothing else.\n' > "$T/a/factory/agents/planner.md"
+# Each self-test below plants exactly one defect and accepts only the message of the one check it
+# targets, anchored at both ends, so disabling that check alone turns it red.
+mk "$T/a"; printf 'Lists: [the rule](../standards/%s). Load `specs/known-issues-spec.md`.\n' "$LINK" > "$T/a/factory/agents/planner.md"
 expect "self-test: a planning file naming a fixed list path fails"   "$(defects "$T/a")" \
-  'only:^factory/agents/planner\.md:1:.*\(a fixed list path; point to the rule instead\)$|^factory/agents/planner\.md: does not point to '
+  'only:^factory/agents/planner\.md:1:.*`specs/known-issues-spec\.md`.* \(a fixed list path; point to the rule instead\)$'
 mk "$T/b"; printf 'Lists: [the rule](../standards/review-loop.md#follow-up-cards).\n' > "$T/b/factory/agents/orchestrator.md"
 expect "self-test: a planning file not pointing to the rule fails"   "$(defects "$T/b")" \
   'only:^factory/agents/orchestrator\.md: does not point to review-loop\.md#finding-every-list$'
-mk "$T/c"; printf '## Follow-up cards\n' > "$T/c/factory/standards/review-loop.md"
-expect "self-test: a review-loop.md without the rule fails"          "$(defects "$T/c")" \
-  "only:/factory/standards/review-loop\.md: (no '### Finding every list' section|the rule's find command is missing)\$"
+mk "$T/b2"; rm "$T/b2/factory/agents/planner.md"
+expect "self-test: a missing planning file fails"                    "$(defects "$T/b2")" \
+  'only:^factory/agents/planner\.md: missing$'
+mk "$T/c1"; printf "## Follow-up cards\n\n\`find projects/<project> -name 'known-issues-*.md' -not -path '*/board/*'\`\n" > "$T/c1/factory/standards/review-loop.md"
+expect "self-test: a review-loop.md without the rule's heading fails" "$(defects "$T/c1")" \
+  "only:/factory/standards/review-loop\.md: no '### Finding every list' section\$"
+mk "$T/c2"; printf '## Follow-up cards\n\n### Finding every list\n\nFind the lists.\n' > "$T/c2/factory/standards/review-loop.md"
+expect "self-test: a review-loop.md without the find command fails"  "$(defects "$T/c2")" \
+  "only:/factory/standards/review-loop\.md: the rule's find command is missing\$"
+mk "$T/c3"; rm "$T/c3/factory/standards/review-loop.md"
+expect "self-test: a missing review-loop.md fails"                   "$(defects "$T/c3")" \
+  'only:/factory/standards/review-loop\.md: missing$'
 mk "$T/d"; mkdir -p "$T/d/factory/notes"; printf '## INDEX\n' > "$T/d/factory/notes/known-issues-x.md"
 expect "self-test: a list outside projects/ fails"                   "$(defects "$T/d")" \
-  "only:^factory/notes/known-issues-x\.md: a list the rule's find does not return"
+  "only:^factory/notes/known-issues-x\.md: a list the rule's find does not return \(it must be projects/<project>/\*\*/known-issues-\*\.md\)\$"
 mk "$T/e"; printf '## INDEX\n' > "$T/e/projects/p/adr/known_issues_images.md"
 expect "self-test: a list the glob misses by name fails"             "$(defects "$T/e")" \
-  "only:^projects/p/adr/known_issues_images\.md: a list the rule's find does not return"
+  "only:^projects/p/adr/known_issues_images\.md: a list the rule's find does not return \(it must be projects/<project>/\*\*/known-issues-\*\.md\)\$"
+mk "$T/e2"; printf '## INDEX\n' > "$T/e2/projects/p/adr/old-known-issues-adr.md"
+expect "self-test: a list whose name does not start known-issues- fails" "$(defects "$T/e2")" \
+  'only:^projects/p/adr/old-known-issues-adr\.md: not named known-issues-\*\.md$'
 mk "$T/f"; printf '# Known issues\n' > "$T/f/projects/p/adr/known-issues-adr.md"
 expect "self-test: a list without an INDEX fails"                    "$(defects "$T/f")" \
-  "only:^projects/p/adr/known-issues-adr\.md: no '## INDEX'"
+  "only:^projects/p/adr/known-issues-adr\.md: no '## INDEX', so the rule's step 2 cannot read it\$"
+mk "$T/f2"; { printf '# Known issues\n\n## INDEX\n'; seq 1 298 | sed 's/^/- entry /'; } > "$T/f2/projects/p/adr/known-issues-big.md"
+expect "self-test: a list of 301 lines fails"                        "$(defects "$T/f2")" \
+  'only:^projects/p/adr/known-issues-big\.md: over 300 lines \(continue it in a -part2 file\)$'
+mk "$T/f3"; { printf '# Known issues\n\n## INDEX\n'; seq 1 297 | sed 's/^/- entry /'; } > "$T/f3/projects/p/adr/known-issues-big.md"
+expect "self-test: a list of exactly 300 lines passes"               "$(defects "$T/f3")" none
 mk "$T/g"; adr_list "$T/g" '`jobs`: a' 'b'
 expect "self-test: an INDEX line naming fewer modules than its section fails" "$(defects "$T/g")" \
   'only:^projects/p/adr/known-issues-adr\.md: INDEX line 1 and its section ## a disagree: the INDEX line lacks `generation`$'
