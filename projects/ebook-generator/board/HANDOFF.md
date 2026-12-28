@@ -143,9 +143,9 @@ On 2026-12-29, after the Phase 4 gate (`ls board/<column>/` for the live state).
 
 | Column | Cards |
 |---|---|
-| todo (30) | Phase 5 planning: `p5-01` to `p5-08` · record gaps: `p0f-59`, `p0f-60` · Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26` (before Phase 6), `p0f-46`, `p0f-48`-`p0f-51`, `p0f-53`, `p0f-58`, `p0f-54…m1`, `p0f-55…m1`, `p0f-56…m1` · `demo-01…m1` |
-| in-progress (1) | `p0f-57-board-test-folded-cards` |
-| review (1) | `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` |
+| todo (32) | Phase 5 planning: `p5-01` to `p5-08` · record gaps: `p0f-59`, `p0f-60` · Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26` (before Phase 6), `p0f-46`, `p0f-48`-`p0f-51`, `p0f-53`, `p0f-58`, `p0f-54…m1`, `p0f-55…m1`, `p0f-55…f1-tag-check-selftest.m1`, `p0f-56…m1`, `p0f-57…m1` · `demo-01…m1` |
+| in-progress | — |
+| review (1) | `p0f-57-board-test-folded-cards` |
 | blocked | — |
 | done (408) | Phases 0-4 incl. `p4-12-architecture-gate` (the Phase 4 gate) and the 155 folded `p2-` cards |
 
