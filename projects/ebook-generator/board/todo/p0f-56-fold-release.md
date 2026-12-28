@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
-depends_on: [p0f-55-lean-review]
+depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: p0f-55-lean-review AC4, 2026-12-28 (the fold the card asks for has no script path)
@@ -78,3 +78,4 @@ lists that now hold their content. Hand-moving them is forbidden (AGENTS.md rule
 
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` AC4. Run it before Phase 5 planning, so
   the planners see the known-issues lists and not 155 cards.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: `depends_on` on `p0f-55` removed: `p0f-55` round 1 High 2 needs this card's move to tick its AC4, so this runs first (no circular wait). It touches only `release.sh`, its tests and claim-protocol.md, none of which `p0f-55`'s fix edits.
