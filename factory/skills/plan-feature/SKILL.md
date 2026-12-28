@@ -25,19 +25,29 @@ One feature file = one planning session. Do not plan two features at once.
 ## The sequence
 
 1. Load **only**: the feature file, `specs/SPEC.md` (scope + NFRs),
-   `architecture/module-map.md`, the relevant ADRs, and
-   `factory/standards/task-sizing.md`. Nothing else.
+   `architecture/module-map.md`, the relevant ADRs,
+   `factory/standards/task-sizing.md`, and the known-issues lists
+   ([review-loop.md](../../standards/review-loop.md#follow-up-cards)): the feature's
+   `specs/features/known-issues-fNN.md`, `specs/known-issues-spec.md`, and
+   `architecture/known-issues-architecture.md` for the modules the plan touches
+   (with any `-part2` file of each). Nothing else.
 2. List the **behaviours** in the feature's acceptance criteria. One behaviour is
    one candidate card.
-3. For each behaviour, name the **modules** it touches, using the module map. If
+3. **Account for every known-issues entry** of the feature (and every entry of the
+   spec and architecture lists that names this feature or a module the plan touches).
+   Each becomes exactly one of: an acceptance criterion of a named code card; a spec
+   edit this planning card makes to the feature file, listed in the plan; or a dropped
+   entry with a one-line reason in the plan. None is left unrecorded.
+4. For each behaviour, name the **modules** it touches, using the module map. If
    a behaviour touches a module that does not exist yet, that module's creation
    belongs in the same card as the behaviour — never as its own layer card.
-4. Order behaviours into **phases**: a behaviour depends on another only if it
+5. Order behaviours into **phases**: a behaviour depends on another only if it
    cannot be tested without it.
-5. Build the **phase table** from `factory/templates/plan-table.md`.
-6. Build the **module exclusivity map** and run the collision check.
-7. Write one card per row from `factory/templates/task-card.md` into `board/todo/`.
-8. Send the plan to `reviewer-plan`.
+6. Build the **phase table** from `factory/templates/plan-table.md`, with the
+   known-issues accounting from step 3 beside it.
+7. Build the **module exclusivity map** and run the collision check.
+8. Write one card per row from `factory/templates/task-card.md` into `board/todo/`.
+9. Send the plan to `reviewer-plan`.
 
 ## Cutting cards
 
@@ -83,5 +93,6 @@ produces a plan nobody can execute in parallel.
 
 - The phase table exists and has no prose plan anywhere near it.
 - The exclusivity check passes.
+- Every known-issues entry of the feature is accounted for (step 3).
 - Every card in `todo/` has all required fields.
 - `reviewer-plan` returned PASS.

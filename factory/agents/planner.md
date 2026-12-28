@@ -30,27 +30,33 @@ table of phases → cards → agent → modules → files.
 | `architecture/module-map.md`, relevant ADRs | the modules to schedule on |
 | `factory/standards/task-sizing.md` | card shape |
 | `factory/templates/{plan-table,task-card}.md` | the shapes |
+| `specs/features/known-issues-fNN.md` (the feature's), `specs/known-issues-spec.md`, and `architecture/known-issues-architecture.md` for the modules you schedule on, each with any `-part2` file | review findings carried from paper ([review-loop.md](../standards/review-loop.md#follow-up-cards)) |
 
 ## Method
 
 Follow `factory/skills/plan-feature/SKILL.md`:
 
 1. List the behaviours from the feature's acceptance criteria.
-2. Map each to the modules it touches, from the module map.
-3. Order into phases — a dependency exists only when a behaviour cannot be
+2. Account for every entry of the feature's known-issues list, and every entry of the
+   spec and architecture lists that names this feature or one of its modules: each
+   becomes a code card's acceptance criterion, a spec edit this planning card makes,
+   or a dropped entry with a one-line reason, all recorded in the plan.
+3. Map each behaviour to the modules it touches, from the module map.
+4. Order into phases — a dependency exists only when a behaviour cannot be
    **tested** without another.
-4. Build the phase table, then the module exclusivity map, then run the collision
+5. Build the phase table, then the module exclusivity map, then run the collision
    check: two cards touching one module may never share a phase.
-5. Write one card per row into `board/todo/`, every required field filled. Keep the
+6. Write one card per row into `board/todo/`, every required field filled. Keep the
    rows still to write as a task list the owner can see, so a session that dies mid-plan
    leaves a trace (one way to do it, in Claude Code: `TodoWrite`); the cards themselves
    are the record.
-6. Pair a `test-writer` card ahead of any `implementer` card with non-obvious
+7. Pair a `test-writer` card ahead of any `implementer` card with non-obvious
    invariants, and make the implementer card depend on it.
 
 ## Output
 
-- `projects/<project>/plans/plan-feature-NN.md` — the phase table + exclusivity map
+- `projects/<project>/plans/plan-feature-NN.md` — the phase table + exclusivity map +
+  the known-issues accounting (entry → card criterion, spec edit, or dropped with a reason)
 - `projects/<project>/board/todo/<card-id>.md` — one per card
 
 ## Drift

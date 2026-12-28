@@ -38,6 +38,7 @@ BLOCKED = the contract is missing; name what is missing rather than inventing a 
 | the plan file | the phase table and exclusivity map |
 | every card it produced in `board/todo/` | field completeness |
 | the feature file | the behaviours that had to be covered |
+| `specs/features/known-issues-fNN.md` (the feature's), `specs/known-issues-spec.md`, and `architecture/known-issues-architecture.md`, each with any `-part2` file | the entries the plan must account for ([review-loop.md](../standards/review-loop.md#follow-up-cards)) |
 | `architecture/module-map.md` | whether the declared modules are real |
 | operations card, instead of the rows above: the card, the sweep's report, the cards it filed, the file names and titles of the cards in `board/` that are not in `done/`, and `factory/skills/cleanup/SKILL.md` | the output, and what it may touch |
 
@@ -50,6 +51,11 @@ Nothing else, except what the other agent file lists when the card has two kinds
 
 - [ ] For every module, list the cards touching it. **No two share a phase.**
 - [ ] Every acceptance criterion in the feature file is covered by some card.
+- [ ] Every entry of the feature's known-issues list, and every spec or architecture
+      list entry that names this feature or a module the plan touches, is accounted for in
+      the plan: a named card's criterion, a spec edit the planning card made, or dropped
+      with a reason.
+- [ ] The planning card's `Files to load` names the feature's known-issues file.
 - [ ] Every card is a vertical slice (or is labelled research / prototype / cleanup).
 - [ ] Every card has: id, agent, modules, depends_on, ≤5 observable acceptance criteria, exact `Files to load`, handoff log.
 - [ ] `modules: []` appears only on research/docs/planning cards.

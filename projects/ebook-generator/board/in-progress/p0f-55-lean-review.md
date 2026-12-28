@@ -62,7 +62,7 @@ unchanged.
   file. Each Phase 5 planning card lists its feature's file in `Files to load`. The folded cards leave `todo/` by
   `release.sh … done --ungraded -m "folded into known-issues (p0f-55)"` or the protocol's equivalent. No card is
   hand-moved.
-- [ ] AC5 — Every changed document stays at or under 300 lines with an exact INDEX. `factory/scripts/tests/any-tool.sh`
+- [x] AC5 — Every changed document stays at or under 300 lines with an exact INDEX. `factory/scripts/tests/any-tool.sh`
   and `board-scripts.sh` pass.
 
 ## Files to load
@@ -91,8 +91,8 @@ unchanged.
 
 AC3 note: the owner works in autopilot (coordinator brief, 2026-12-28), so the list was not sent as one AskUserQuestion.
 The three open choices are marked "owner-delegated 2026-12-28: recommended option" with the options weighed, for the
-owner's bulk review at the `p4-12` gate (HANDOFF §Decisions 2026-12-22 is the delegation rule). AC4 and AC5 are not
-ticked: see their rows.
+owner's bulk review at the `p4-12` gate (HANDOFF §Decisions 2026-12-22 is the delegation rule). AC4 is not ticked: see
+its row.
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
@@ -100,7 +100,7 @@ ticked: see their rows.
 | AC2 | `orchestrator.md:67-74` §Cost discipline; HANDOFF §Decisions, new row 2026-12-28 "Review depth by risk" (line 216); the 2026-12-27 row is unedited (line 211) | yes |
 | AC3 | HANDOFF §Next action, "Phase 4, time-boxed" (lines 47-69): 14 remaining cards in 7 rows, each before the gate / deferred / accept and record, with the three delegated choices weighed | yes, delegated (note above) |
 | AC4 | 155 cards folded: `grep -c '^### '` and `grep -c '^\`p2-'` over `specs/features/known-issues-f*.md` + `specs/known-issues-spec.md` = 155 each (f01 14, f02 8, f03 15, f04 10, f05 11, f06 15, f07 12, f08 7, f09 16, f10 9, f11 10, f12 10, spec 18); listed in `specs/INDEX.md`. No Phase 5 planning card exists (`board/**/p5-*`: none), so HANDOFF:44 says each must list them. **Not moved:** `release.sh:49-52` refuses `todo/` cards and `:53-57` allows `--ungraded` only from `review/`; no protocol equivalent exists. Filed `p0f-56-fold-release` | partly |
-| AC5 | Line counts (`grep -c '^'`): review-loop 254, AGENTS 59, orchestrator 92, severity-rubric 65, definition-of-done 277, review SKILL 102, HANDOFF 267, specs/INDEX 49, known-issues 85-180, p0f-56 80; review-loop INDEX matches its 10 headings. `any-tool.sh` and `board-scripts.sh` **not run** (no shell in the authoring session) | partly |
+| AC5 | Line counts (`grep -c '^'`): review-loop 254, AGENTS 59, orchestrator 92, severity-rubric 65, definition-of-done 277, review SKILL 102, HANDOFF 267, specs/INDEX 49, known-issues 85-180, p0f-56 80; review-loop INDEX matches its 10 headings; High 1 fix: plan-feature SKILL 98, planner 74, reviewer-plan 91, orchestrator 96, no heading added (INDEXes unchanged). Coordinator, 2026-12-29 (handoff log): `any-tool.sh` exit 0, `board-scripts.sh` 0 failures; re-run on the High 1 fix before round 2 | yes |
 
 ## Review
 
@@ -126,6 +126,27 @@ Notes: Scope: the card and every file the commit names as they stand now (HEAD p
 ````
 
 Fix only Highs 1-2 (round 2 next). Findings 3-9 (4 Medium, 3 Low) on `p0f-55-lean-review.m1-gathered`. High 2: `p0f-56` (the fold move) runs first, its `depends_on` on this card removed; then the 155 folded cards are moved with it and AC4 is ticked.
+
+**High 1 fix (2026-12-29, spec-writer agent)**
+- *Before:* none of the files Phase 5 runs on named the known-issues lists. plan-feature step 1 and
+  reviewer-plan's load list said "Nothing else", and no checklist item or seeding step mentioned them.
+- *Change:*
+  - `factory/skills/plan-feature/SKILL.md:27-33`: step 1 loads the feature's `known-issues-fNN.md`,
+    `known-issues-spec.md`, and `known-issues-architecture.md` for the modules touched.
+  - `SKILL.md:36-40`: new step 3. Each entry becomes a code card's criterion, a spec edit the planning
+    card makes, or a dropped entry with a reason, recorded in the plan.
+  - `SKILL.md:41-50`: steps renumbered 4-9, and step 6 keeps the accounting beside the phase table.
+  - `SKILL.md:96`: §Done when line.
+  - `factory/agents/planner.md:33`: §Load row. `:40-43`: new Method step 2. `:44-55`: steps renumbered 3-7.
+    `:58-59`: Output names the accounting.
+  - `factory/agents/reviewer-plan.md:41`: load-table row. `:54-57`: checklist item (every entry
+    accounted for). `:58`: checklist item (the planning card's `Files to load` names the list).
+  - `factory/agents/orchestrator.md:55-59`: step 6. Seeded Phase 5 planning cards list the three files.
+- *After:* a planner that follows planner.md and plan-feature opens `known-issues-f09.md` and must
+  account for each of its 16 entries. reviewer-plan loads the same lists and checks the accounting.
+  Line counts: SKILL 98, planner 74, reviewer-plan 91, orchestrator 96. No heading added.
+  review-loop.md:243-245 ("the plan's reviewer checks that it does") now has a carrier and was not edited.
+  Finding 6 corrected: the AC5 row and box now match the 2026-12-29 log.
 
 ## Handoff log
 
