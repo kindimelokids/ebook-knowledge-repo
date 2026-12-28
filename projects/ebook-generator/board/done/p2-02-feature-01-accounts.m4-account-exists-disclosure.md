@@ -3,7 +3,7 @@ id: p2-02-feature-01-accounts.m4-account-exists-disclosure
 title: "Feature 01: whether sign-up reveals that an address has an account"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-02-feature-01-accounts]
 repo: knowledge-repo
@@ -58,6 +58,11 @@ AC10 (an assumption) tells a person signing up with a password that the address 
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f01.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f01.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: filed from `p2-02-feature-01-accounts` round 1 (finding 7). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f01.md. folded into known-issues-f01.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

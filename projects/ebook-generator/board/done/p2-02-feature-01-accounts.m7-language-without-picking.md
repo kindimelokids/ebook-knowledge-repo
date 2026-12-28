@@ -1,21 +1,21 @@
 ---
-id: p2-02-feature-01-accounts.m10-late-mandate-debit
-title: "Feature 01: a renewal debit taken after a late mandate cancellation"
+id: p2-02-feature-01-accounts.m7-language-without-picking
+title: "Feature 01: account language when the picker is never used"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-02-feature-01-accounts]
 repo: knowledge-repo
-severity: Medium
-source: review of p2-02-feature-01-accounts round 2, 2026-12-23 (finding 1, Medium)
+severity: Low
+source: review of p2-02-feature-01-accounts round 1, 2026-12-23 (finding 10, Low)
 claimed_by:
 claimed_at:
 branch:
 created: 2026-12-23
 ---
 
-# p2-02-feature-01-accounts.m10-late-mandate-debit — Feature 01: a renewal debit taken after a late mandate cancellation
+# p2-02-feature-01-accounts.m7-language-without-picking — Feature 01: account language when the picker is never used
 
 ## INDEX
 1. [Goal](#goal)
@@ -28,11 +28,11 @@ created: 2026-12-23
 
 ## Goal
 
-AC22 covers only a debit whose 24-hour notice went out before the deletion was confirmed. AC21 says no later renewal debit is taken, but nothing says what happens to a debit the issuer takes anyway after acting late on the mandate cancellation, nor how the user is told after their address is gone (AC28).
+AC3 gives the account "the app language they picked (AC2)" but does not cover a visitor who never touches the picker.
 
 ## Acceptance criteria
 
-- [ ] AC1 — A criterion settles a renewal debit taken after the confirmation without an earlier notice: whether it is refunded in full at once and how the user is told, given that no address is kept (Q10); asked of the owner, or "owner-delegated" if delegated.
+- [ ] AC1 — AC3 states the account language for a visitor who never uses the picker (the language the screen was shown in, AC2, or an owner answer if a choice).
 - [ ] AC2 — Any owner answer is recorded on this card for `p2-15` to carry into SPEC.md (F1) and TRACEABILITY.md.
 
 ## Files to load
@@ -58,6 +58,11 @@ AC22 covers only a debit whose 24-hour notice went out before the deletion was c
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f01.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f01.md.
+
 ## Handoff log
 
-- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: filed from `p2-02-feature-01-accounts` round 2 (finding 1). No card waits for it.
+- 2026-12-23 s-Prashants-MacBook-Pro-44c3ef05: filed from `p2-02-feature-01-accounts` round 1 (finding 10). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f01.md. folded into known-issues-f01.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
