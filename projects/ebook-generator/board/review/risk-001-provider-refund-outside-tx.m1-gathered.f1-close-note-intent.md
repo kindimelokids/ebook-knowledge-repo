@@ -3,7 +3,7 @@ id: risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent
 title: Fix surviving finding — close-note-intent
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/provider-calls.md, projects/ebook-generator/architecture/provider-calls-alternatives.md, projects/ebook-generator/architecture/deletion-payments.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-29T00:03:07+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent — fix surviving finding: close-note-intent
@@ -189,3 +191,4 @@ known-issues-architecture.md provider-calls-alternatives.md | cut -c1-600`.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: created by split.sh from risk-001-provider-refund-outside-tx.m1-gathered round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: fixed: the owner's close is an intent row (`closing`, committed before the PATCH, finished by `billing.refunds`/the sweep); a note on a row not `closing` closes with an owner alert; class stated (no other instance); alternatives moved to provider-calls-alternatives.md (≤300); known-issues 2-5 status; check_cn1 FAIL 17 → PASS 0. For review.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). close is an intent row (`closing`) before the notes PATCH; note without a committed close impossible, restore-lost close alerts; class mapped; check_cn1 FAIL 17 -> PASS 0. For round 1 (fresh reviewer).
