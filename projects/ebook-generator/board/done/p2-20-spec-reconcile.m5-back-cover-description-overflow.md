@@ -4,7 +4,7 @@ title: "The editable back-cover description has no overflow rule"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-20-spec-reconcile]
 repo: knowledge-repo
@@ -58,7 +58,12 @@ X4 (owner 2026-12-23) makes the back cover's description editable (feature-07 AC
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/known-issues-spec.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/known-issues-spec.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-20-spec-reconcile` round 1 (finding 9, Medium).
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner answered (AskUserQuestion), recorded in HANDOFF §Decisions made since KICKOFF.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/known-issues-spec.md. folded into known-issues-spec.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

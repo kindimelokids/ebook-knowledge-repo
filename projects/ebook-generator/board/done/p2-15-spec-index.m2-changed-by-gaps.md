@@ -4,7 +4,7 @@ title: "p2-15: Changed-by entries that miss a flow or NFR"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -60,6 +60,11 @@ Some ANSWERS "Changes in SPEC.md" entries, and so SPEC.md's "Changed by" lines, 
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/known-issues-spec.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/known-issues-spec.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 1 (finding 5, Medium).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/known-issues-spec.md. folded into known-issues-spec.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

@@ -4,7 +4,7 @@ title: "p2-15: "a new R-id" in ANSWERS against SIGN-OFF.md §3"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-15-spec-index]
 repo: knowledge-repo
@@ -58,6 +58,11 @@ SIGN-OFF.md §3 says answers that add a behaviour cite their ANSWERS id instead 
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/known-issues-spec.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/known-issues-spec.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed from `p2-15-spec-index` round 1 (finding 6, Low).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/known-issues-spec.md. folded into known-issues-spec.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
