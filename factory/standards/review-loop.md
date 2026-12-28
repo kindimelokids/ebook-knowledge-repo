@@ -264,19 +264,25 @@ other factory file points here instead of naming list paths, so they cannot drif
    `find projects/<project> -name 'known-issues-*.md' -not -path '*/board/*'`. The result is the
    whole set, wherever review put a list (`specs/`, `specs/features/`, `adr/`, `architecture/`,
    `prototypes/*/`, ...); a list seeded on the card is a copy and may be stale, so run it again.
-2. **Read each INDEX.** Of every list found, read the header and the INDEX only.
+2. **Read each INDEX.** Run `factory/scripts/tests/known-issues-rule.sh`, then of every list found
+   read the header and the INDEX only. A section is about the modules its own `Module:` or
+   `Modules:` paragraph names (the section's tag; `module-map.md` names); its INDEX line repeats
+   them, and the script fails when the two differ, so the INDEX is enough while it passes. If it
+   fails, select by the tags instead: `grep -n -A2 -E 'Modules?:' <list>`.
 3. **Load in full** what concerns the plan: the whole list of the feature planned
    (`known-issues-fNN.md`); the whole of any list whose name or header names that feature or a
    module the plan schedules, or says it is read at every planning card; and, of every other list,
-   each section whose INDEX line names that feature or such a module (`module-map.md` names), and
-   each section whose INDEX line names no feature or module at all, since it cannot be ruled out.
+   each section whose tag (step 2) names that feature or such a module, and each section with no
+   tag whose INDEX line names no feature or module at all, since it cannot be ruled out.
 4. **Record.** The plan's known-issues accounting names every list step 1 found, each as `whole`,
    `§<n>, §<m>` (the sections loaded) or `skipped: names only features and modules this plan does
    not touch`, and
    then accounts for every entry it loaded (§[Follow-up cards](#follow-up-cards), second bullet).
 
-So that step 3 works, whoever adds a section to a list names in its INDEX line the feature or
-modules it is about, in backticks, unless the list's header names them for the whole file.
+So that step 3 works, whoever adds a section to a list gives it a `Module:` or `Modules:` paragraph
+naming every module it is about, in backticks, and repeats exactly those names on its INDEX line
+(unless the list's header names them for the whole file).
 Who checks: `factory/scripts/tests/known-issues-rule.sh` (this section and its find command exist,
-every list is one the find returns and has an INDEX, the four planning files point here and name
-no fixed list path); `reviewer-plan` checks step 4 on every plan.
+every list is one the find returns and has an INDEX, each section's INDEX line names the same
+modules as its tag, the four planning files point here and name no fixed list path);
+`reviewer-plan` checks step 4 on every plan, reading the tags of every list the plan skipped.

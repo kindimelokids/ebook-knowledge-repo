@@ -51,10 +51,12 @@ Nothing else, except what the other agent file lists when the card has two kinds
 
 - [ ] For every module, list the cards touching it. **No two share a phase.**
 - [ ] Every acceptance criterion in the feature file is covered by some card.
-- [ ] Run [§Finding every list](../standards/review-loop.md#finding-every-list) step 1 yourself. The plan
-      names every list it finds, each `whole`, the sections loaded, or `skipped` with the reason;
-      a list missing from the plan, or skipped although its name, header or an INDEX line names
-      the feature or a module the plan schedules, is a finding.
+- [ ] Run [§Finding every list](../standards/review-loop.md#finding-every-list) steps 1-2 yourself,
+      `known-issues-rule.sh` included. The plan names every list it finds, each `whole`, the
+      sections loaded, or `skipped` with the reason. Read the section tags of every list or
+      section it skipped (`grep -n -A2 -E 'Modules?:' <list>`), not only the INDEX: a list
+      missing from the plan, or a section skipped although its name, header or tag names the
+      feature or a module the plan schedules, is a finding.
 - [ ] Every entry the rule selects (the feature's list, and each entry tagged with the feature
       or a module the plan schedules, in any list) is accounted for in the plan: a named
       card's criterion, a spec edit the planning card made, or dropped with a reason.

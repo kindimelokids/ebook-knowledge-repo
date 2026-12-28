@@ -24,6 +24,8 @@ created: 2026-12-29
 5. [Pre-flight](#pre-flight)
 6. [Review](#review)
 7. [Handoff log](#handoff-log)
+8. [Round 2 findings](#round-2-findings-p0f-55-lean-review-2026-12-29-fresh-reviewer-spec-high)
+9. [Fix card f1 round 1 findings](#fix-card-f1-round-1-findings)
 
 ## Goal
 
@@ -78,3 +80,12 @@ Gathered per speed-up (b). Source: `p0f-55-lean-review` round 1, findings 3-9, v
 | 2 | Medium | factory/skills/plan-feature/SKILL.md:38-40; factory/agents/planner.md:41-43; factory/agents/reviewer-plan.md:54-57 | The fix adds a new outcome, "a spec edit this planning card makes to the feature file". But nothing says who grades that edit. reviewer-plan checks only that the entry is "accounted for", and its load list and checklist have no spec criteria. Nothing marks a planning card that makes such edits as one that delivers two kinds of thing (definition-of-done §Which gate applies). | The f09 planner settles `m6-pending-without-end` by writing a timeout into feature-09 AC21 without asking the owner, which is what the entry's AC2 forbids. reviewer-plan sees the line "spec edit: AC21" in the accounting and passes the plan. An owner choice goes into a signed-off feature file and no reviewer-spec ever grades it. |
 | 3 | Low | projects/ebook-generator/board/review/p0f-55-lean-review.md:94-95 vs :61 | The Pre-flight note still says "AC4 is not ticked: see its row", but AC4 is now ticked [x]. | Whoever reads the card's records gets two answers on AC4 (the same kind of problem as round-1 finding 6). |
 | 4 | Low | p0f-55-lean-review.md:103; handoff log :167-168 | The AC5 row says the tests were to be "re-run on the High 1 fix before round 2". No log line records that re-run after edbb568 or after the 13 fold commits. I checked statically: each Claude-only name in the changed files sits on a line that says "Claude Code", and no front matter changed, so `any-tool.sh` should still pass. | No failure scenario identified. The AC5 evidence predates the fix it covers. |
+
+## Fix card f1 round 1 findings
+
+Source: review of p0f-55-lean-review.f1-load-every-list round 1 (2026-12-29, fresh `reviewer-spec`, high), copied unchanged.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | factory/standards/review-loop.md:270-272 vs :278-279; specs/features/known-issues-f01.md…f12.md INDEX lines 3 (and f08-f12 line 2) | Step 3 also loads "each section whose INDEX line names no feature or module at all" from "every other list". It does not say that a header naming a different feature rules out that list's untagged sections. Only the tagging note at :278-279 hints at that. Every feature list's §Low INDEX line names nothing, and so do the §Medium lines of f08-f12 (for example f09 "mandates, retries, renewal day…"). | Read literally, the f05 planner loads 45 Low entries from the other eleven feature lists plus 39 Medium entries from f08-f12. plan-feature step 3 then makes it account for all 84 (a criterion, a spec edit, or a dropped entry with a reason), wasting context on other features. A second planner skips them by header and records "skipped". reviewer-plan :54-57 cannot tell which planner followed the rule, so two plans of the same shape get different verdicts. |
+| 3 | Medium | board/review/p0f-55-lean-review.f1-load-every-list.md:81-85; factory/standards/definition-of-done.md:78-79, :92-97 | The card adds a new script, `factory/scripts/tests/known-issues-rule.sh`, which the table classes as "A factory script or its tests" (Factory — a script card). A card with a runnable part names that part's reviewer, and its pre-flight walks both checklists. The pre-flight walks only reviewer-spec's checklist and calls the script "enforcement, not a second kind". DoD :97 asks the reviewer to report a missing checklist. | No failure scenario identified. I read the script without running it and found no defect: the self-tests cover each defect class, and the real-repo pass looks right (17 lists, each with `## INDEX` and ≤300 lines, no fixed paths in the four files). But no reviewer with a shell has run it or graded it under the code checklist. |

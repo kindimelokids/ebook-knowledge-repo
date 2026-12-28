@@ -6,10 +6,10 @@
 > copied unchanged from the verdict.
 
 ## INDEX
-1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — refund close: race, refused PATCH, two stale pointers
-2. [risk-001…f1-close-note-intent round 1, findings 1-2](#risk-001f1-close-note-intent-round-1-findings-1-2) — close's first read failure; p4-06 AC9 job list
-3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
-4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
+1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — `billing`: refund close: race, refused PATCH, two stale pointers
+2. [risk-001…f1-close-note-intent round 1, findings 1-2](#risk-001f1-close-note-intent-round-1-findings-1-2) — `billing`: close's first read failure; p4-06 AC9 job list
+3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — `metering`, `catalog`: cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
+4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — `metering`, `catalog`: cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
 
 ## risk-001…m1 round 2, findings 2-5
 

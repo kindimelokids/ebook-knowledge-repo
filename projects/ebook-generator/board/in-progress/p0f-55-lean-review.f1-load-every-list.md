@@ -101,6 +101,44 @@ Two files outside `modules` were touched, both new or append-only and held by no
 `factory/scripts/tests/known-issues-rule.sh` (new) and one row in `factory/INDEX.md`. owner-delegated 2026-12-28:
 recommended option (a new test file rather than a check inside `any-tool.sh`, so no shared test is edited).
 
+### Round 1 High 1 fix — before, change, after
+
+- **Before** (round 1, `b9d1380`): step 3 of review-loop.md §Finding every list selected a section by its INDEX
+  line only, and nothing checked that line against the section. `known-issues-rule.sh`, extended first (test-first),
+  failed on the round-1 tree with 9 disagreements: `adr/known-issues-adr.md` INDEX 1 lacks `generation` `validator`,
+  2 lacks `edits`, 3 lacks `render`, 4 lacks `writer` `validator` `catalog` `metering` `book-model`, 5 lacks
+  `generation` (exactly the reviewer's five); `architecture/known-issues-architecture.md` INDEX 1-2 lack `billing`,
+  3-4 lack `metering` `catalog`. (Archive of HEAD before this fix, new script copied in: exit 1, 9 tag defects.)
+- **Change** (owner-delegated 2026-12-28: recommended option — the section's own tag decides, the INDEX mirrors it,
+  a script enforces the mirror):
+  - review-loop.md §Finding every list: a section is about the modules its own `Module:`/`Modules:` paragraph
+    names (its tag). Step 2 runs `known-issues-rule.sh`. While it passes the INDEX equals the tags, so reading the
+    INDEX is enough; if it fails, select by the tags (`grep -n -A2 -E 'Modules?:' <list>`). Step 3 selects by tag.
+    The author duty now names the tag paragraph and the INDEX line, and "Who checks" names the tag check.
+  - `known-issues-rule.sh`: new check 4. For each list, the module names (from that project's
+    `module-map.md` §Allowed calls) on each INDEX line must equal those in its section's tag paragraph (first
+    non-table line with `Module(s):` up to the next blank line). Two new self-tests: an INDEX line naming fewer, and
+    one naming more, modules than its section both fail. The fixed-path pattern now needs `.md`, so the script's
+    own name in reviewer-plan is not taken for a list.
+  - The INDEX lines of the 9 flagged sections now name their tags' modules (`adr/known-issues-adr.md` §1-§5,
+    `architecture/known-issues-architecture.md` §1-§4); no entry text changed.
+  - **reviewer-plan reads the body tags: yes.** Its checklist now has it run steps 1-2, `known-issues-rule.sh`
+    included, and read the tag paragraphs of every list or section the plan skipped, not only the INDEX.
+- **After:** `known-issues-rule.sh`: 9 self-tests ok, real repo ok, exit 0. Pre-fix tree `dd06e8a` with the
+  new script: exit 1, 21 defect lines (12 from round 1 plus the 9 tag ones). The F12 case from the verdict: ADR §4's
+  INDEX line and tag both name `validator`, so the F12 planner selects §4 and reviewer-plan would flag a skip.
+- Suites after the fix: `any-tool.sh` all ok, exit 0. `board-scripts.sh` also flagged index drift
+  (`review-loop.md has 288 lines, not ~254`); `factory/standards/INDEX.md` now says ~288. Re-run after that: 573 ok, 155 FAIL,
+  exit 1, every FAIL a `27 AC2` folded card of `p0f-57-board-test-folded-cards` (in progress elsewhere). Correction: the
+  Suites row above says "278 ok"; that count was read while the suite was still running (2026-12-29).
+- Findings 2-3 (Medium) are copied unchanged into `board/todo/p0f-55-lean-review.m1-gathered.md` §Fix card f1 round 1
+  findings, and not fixed here.
+- Files outside `modules` touched by this fix: the two lists' INDEX lines (in scope per the coordinator's round-1
+  instruction) and the m1-gathered card. Of the cards in flight, only `p4-13-adr-render-engine` is near: it holds
+  `adr/0003-render-engine.md` only.
+- [x] Pre-flight re-run against `factory/agents/reviewer-spec.md` §Factory document card on 2026-12-29, 1 item fixed:
+      the fixed-path pattern flagged the script's own name.
+
 ## Review
 
 - Reviewer agent: `reviewer-spec`
@@ -128,3 +166,4 @@ Notes: Scope: the card, the parent's round-2 verdict, b9d1380's files on master,
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: rule stated once in review-loop.md §Finding every list; four planning files point to it; `known-issues-rule.sh` added (fails on pre-fix files); board-scripts test 27 fails on master for 155 folded cards → `p0f-57-board-test-folded-cards`. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). rule stated once in review-loop.md §Finding every list; four planning files point to it; known-issues-rule.sh fails pre-fix, passes now; board-scripts test 27 fails on master for 155 folded cards (p0f-57)
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL; High 1 fixed (tag-based selection, INDEX/tag check in known-issues-rule.sh, 9 INDEX lines corrected); Mediums 2-3 to m1-gathered. Ready for round 2.
