@@ -37,7 +37,7 @@ recommended option, for the owner's bulk review at the `p4-12` gate; the options
    placeholder: the style guide and its model id, storage under `images/` (ADR 0006), the asset row, metering, the
    remake and fallback rules (f06 AC21, AC22), swaps, deletion. Layout, page fit, the print checks and the editor
    receive a placeholder exactly as they will receive a real image: same file type, same pixel size, same frame.
-3. **Chosen by setting, like the demo's text AI.** `IMAGE_PROVIDER` picks the adapter, `placeholder` when unset
+3. **Chosen by setting, like the demo's text AI.** `IMAGE_PROVIDER` picks the adapter; it has no default
    ([Choosing the adapter by setting](#choosing-the-adapter-by-setting)). Switching in a real provider is a new adapter
    folder plus settings; no caller, table or screen changes.
 4. **The port carries reference pictures from day one.** A `make` request carries the style guide's reference image and
@@ -45,9 +45,21 @@ recommended option, for the owner's bulk review at the `p4-12` gate; the options
    around references, so a provider without them is a problem for its adapter and `p4-09`, not for the callers.
 5. **The provider and model per tier are not chosen here.** They wait for `p4-09` (deferred by the owner until before
    launch, E2), with the questions in [What p4-09 must settle](#what-p4-09-must-settle). They are recorded in a new
-   ADR then; it does not supersede this one, because the placeholder stays the local default and the test fake.
-6. **Never in production.** The app refuses to start when `IMAGE_PROVIDER` is `placeholder` and `APP_ENV` is
-   `production`, so no paying user gets a placeholder book.
+   ADR then; it does not supersede this one, because the placeholder stays the local stand-in and the test fake.
+6. **Never in production, failing closed.** (a) An unset or empty `IMAGE_PROVIDER` stops start-up with the setting
+   to add: a deploy that leaves it out never runs on placeholders. The placeholder runs only where someone wrote
+   `IMAGE_PROVIDER=placeholder` (this Mac's `ebook-app/.env.local`). (b) Even then, start-up stops when the host itself
+   reports a production deployment: `VERCEL_ENV=production`, set by Vercel at build and run time (E23). (c) Every
+   placeholder picture carries the stand-in mark (Decision 7) and its `PLACEHOLDER` band, so one that got through is
+   seen on its first picture.
+7. **A stand-in mark, read by the judge.** The judge's image checks run on `validator` → `ai-text`, on whatever
+   vision-capable text model is set (DeepSeek's page shows vision for `deepseek-flash`, E19), not on the image AI, so a
+   local run does reach them. The port's answer carries `standIn`, a vendor-neutral true/false: true for every picture
+   the placeholder draws or restyles, false from every real adapter. `images` stores it with the asset and returns it
+   with the picture; callers pass it to `validator` with the picture. **Rule for `validator`:** a picture marked
+   `standIn` is not sent to the model; each of its image checks (f06 AC5, AC6, AC20, AC23) is recorded
+   `skipped: stand-in` in the report, neither passed nor failed, and starts no remake (AC21); the version is judged on
+   its other checks. `validator` reads the mark, never a provider or adapter name.
 
 ## What a placeholder picture is
 
@@ -68,10 +80,12 @@ recommended option, for the owner's bulk review at the `p4-12` gate; the options
 | Upload check | `checkUpload`'s refused-content check passes every upload and logs `checked-by: placeholder`; the fake used by tests can be told to refuse one | f06 AC13's refusal path stays testable; see risk G3 |
 | Speed and failure | It answers in about a second (`p4-04`'s method took 1.03 s a picture on this Mac, E22), or after `IMAGE_PLACEHOLDER_DELAY_MS`; tests can make the fake fail on a chosen attempt | A real picture may take up to 2 minutes (E7): the delay lets a local run reach f06 AC32's 5-minute notice; failures exercise AC21, AC22, AC33 |
 | Model id | `placeholder-1`, recorded in the book's style guide like any model; every tier routes to it while the placeholder is the adapter | f06 AC2, AC3 keep one model per book. With another adapter set, `placeholder-1` counts as a retired model, so f06 AC36 remakes a test book's pictures on its next swap or fix |
+| Stand-in mark | `standIn: true` on every answer, stored with the asset | The judge skips and records its image checks (Decision 7) instead of failing every picture |
 | Cost | Metering records each picture as one image at `IMAGE_PRICE_PER_IMAGE` (USD, default 0), marked as a placeholder price | The admin's cost per book works; no real image cost is claimed |
 
-The marker text inside a picture would fail f06 AC6 (no lettering) if a real judge looked at it. It never does: a
-placeholder exists only where no image AI is set, and `production` refuses it (Decision 6).
+The marker text and labels would fail f06 AC6 (no lettering) and AC23 (fits its place) if the judge's model saw them;
+the stand-in mark keeps them from it (Decision 7). So locally no image check runs on a generated or restyled picture:
+they are first exercised with a real provider, before launch ([Consequences](#consequences)).
 
 ## Choosing the adapter by setting
 
@@ -80,7 +94,7 @@ wins), read once by `app`, which wires the adapter (module map, the `app` row). 
 
 | Setting | Meaning | Default |
 |---|---|---|
-| `IMAGE_PROVIDER` | `placeholder`, or the name of an adapter folder in `images/adapters/` | `placeholder` |
+| `IMAGE_PROVIDER` | `placeholder`, or the name of an adapter folder in `images/adapters/`; `placeholder` is refused under `VERCEL_ENV=production` | none: unset or empty stops start-up (Decision 6) |
 | `<NAME>_API_KEY`, or `IMAGE_API_KEY` | the provider's key, e.g. `GOOGLE_API_KEY` | none; not read for `placeholder` |
 | `IMAGE_MODEL` | the model for every tier, until `images`' routing table names one per tier | the adapter's own; `placeholder-1` |
 | `IMAGE_PRICE_PER_IMAGE` | USD per picture, for metering | the adapter's list price, with its source URL; 0 for `placeholder` |
@@ -92,8 +106,8 @@ the setting to add, as the demo does.
 
 ## What p4-09 must settle
 
-Deferred by the owner until before launch (E2). Its card's text was emptied by commit `ba64af6`; its acceptance
-criteria are in `ba64af6^` and research checks P4-d, rows 13 to 18 (E12). Each question below names what it blocks.
+Deferred by the owner until before launch (E2). Its acceptance criteria are on `board/todo/p4-09-image-consistency.md`
+(restored by `1ee502c`) and in research checks P4-d, rows 13 to 18 (E12). Each question below names what it blocks.
 
 | # | Question | Blocks | Starting facts |
 |---|---|---|---|
@@ -118,6 +132,10 @@ criteria are in `ba64af6^` and research checks P4-d, rows 13 to 18 (E12). Each q
 | **The Phase 3 placeholder art, or a fixed set of bundled pictures** | The theme art is SVG, vector: no pixel size, so no 300 ppi check, no realistic file size, no crop (E4). A fixed set cannot match every frame's aspect, show a book's preset, a remake or a reference | Drawing proves too slow for a local run: `p4-04`'s method took 129.4 s for 126 pictures (E22), about 30 s for a 30-picture book |
 | **An open-weights model on this Mac** (e.g. FLUX 3 Image Klein, E21) | Gigabytes of weights and a model we would not ship on a hosted app, so its consistency and cost tell `p4-09` nothing about the hosted one; laptop speed and licence terms are `UNVERIFIED` | `p4-09` picks an open-weights model to host ourselves, or the owner wants realistic pictures before giving any key |
 | **Check uploads with DeepSeek's vision input now** (the price page shows vision for `deepseek-flash`, E19) | The table was read flattened, so the claim is `UNVERIFIED`; it would put a second vendor behind one port before its provider is chosen, and a new call from `images` to `ai-text` the module map does not allow (E3) | `p4-09`'s provider has no content check (Q8) and DeepSeek's vision is confirmed |
+| **Placeholders drawn to pass the judge**: no band or labels, shapes only | The judge would still fail them on AC23 (a gradient does not fit "a fox under a tree"), or pass or fail at random, so local orders end on noise; and with no visible marker a placeholder book can be mistaken for a real one | A placeholder that a vision model judges as fitting its prompt becomes cheap to draw locally |
+| **One switch that turns the judge's image checks off** (a `validator` setting) | A second setting to forget at launch, failing open as any remembered-only variable does; it would also skip real pictures in a mixed run. The mark travels with each picture, so only stand-ins are skipped | Never while the mark exists |
+| **`validator` asks `images` whether an asset is a stand-in** | `validator` may not call `images` (module map §Allowed calls, E3); the picture's caller already holds the mark | The map allows that call for another reason |
+| **Production told by `APP_ENV`, or by `NODE_ENV=production`** | `APP_ENV` is set by nobody unless remembered, so a deploy without it fails open. `NODE_ENV` is `production` for every `next start`, a local one too (`UNVERIFIED`), so it would refuse local runs and still prove nothing about the host | The host changes: its own production marker joins (b) |
 
 ## Consequences
 
@@ -125,22 +143,27 @@ criteria are in `ba64af6^` and research checks P4-d, rows 13 to 18 (E12). Each q
 - Placeholder books look unfinished, so N8 (looks) cannot be scored and no preset style can be judged until real
   pictures exist; the Phase 3 sample art stays the only view of the styles.
 - Image cost is 0, or a figure someone typed, on every local book: `p4-11`'s image line rests on E15, not on metering.
+- Locally the judge's image checks (f06 AC5, AC6, AC20, AC23) never judge a generated or restyled picture; they are
+  first exercised with the real provider, before launch. Their reports show them `skipped: stand-in`.
 - A second adapter is written once `p4-09` picks a provider; this ADR saves no work on it, only on everything around it.
 
 **Constraints this imposes**
 - No module outside `images` names a provider, model or vendor type; the adapter folder is never exported (module map
-  §Ports). The port returns bytes, pixel size and usage only.
+  §Ports). The port returns bytes, pixel size, usage and the `standIn` mark only.
 - Callers always pass the place's pixel size and the reference pictures; none may assume a picture arrives at a size
   other than the one asked for. The port does not let a caller skip references to save cost.
-- Nothing may branch on `placeholder` outside `images` and `app`, except that tests may choose the fake.
+- Nothing may branch on `placeholder` outside `images` and `app`, except that tests may choose the fake. `validator`
+  and the callers read only the vendor-neutral `standIn` mark (Decision 7).
 
 **Follow-ups**
 - Module map: `make` needs the place's pixel size; the `images` row has `make(guide, prompt, costRef)`. Character
   references are already the module's data (`architecture/book-schema.md` line 152). To the next module-map revision;
   not yet carded.
 - After `p4-09`: a new ADR naming the provider, the model per tier, its measured consistency and cost per picture
-  (this card's original AC2). Not yet carded; `p4-09` must be re-filed first (its text was emptied, `ba64af6`).
-- The validator's image checks (f06 AC5, AC6, AC20, AC23) need a vision model: `validator`'s and `p4-14`'s, not this one.
+  (this card's original AC2). Not yet carded; it follows `p4-09`.
+- Module map: `validator.judge` takes each picture with its `standIn` mark, and its report has a `skipped` state for
+  an image check; `generation` and `edits` pass the mark from `images`. To the next module-map revision; not yet carded.
+- `ebook-app/.env.example` carries `IMAGE_PROVIDER=placeholder` for a local run (Decision 6a). With the first app card.
 
 **Risks for the `p4-12` gate packet**
 - G1 (owner, E2): if the chosen model takes no reference pictures, feature 06's AC2 and AC5 may need rework.
@@ -174,7 +197,7 @@ criteria are in `ba64af6^` and research checks P4-d, rows 13 to 18 (E12). Each q
 | E9 | 300 DPI for KDP; a square 2K picture (2048 px) prints 17.3 cm (`image-consistency` C7.1, CONFIRMED) | https://kdp.amazon.com/en_US/help/topic/G202145060 | 2026-12-19 |
 | E10 | Providers return JPEG, WebP or PNG (C7.2, CONFIRMED); a 200-photo book weighed 94.5 MB (C7.5, `UNVERIFIED`) | https://developers.openai.com/api/docs/guides/image-generation.md · https://www.recraft.ai/docs/api-reference/endpoints.md; own test | 2026-12-19 |
 | E11 | sharp tints a picture with one colour (C5.4, CONFIRMED) | https://sharp.pixelplumbing.com/api-colour/ | 2026-12-19 |
-| E12 | P4-d rows 13–18; nobody read measures drift over a book (R4 still open) | `research/INDEX.md` rows R4, P4-d; `p4-09` card text at `git show ba64af6^:projects/ebook-generator/board/todo/p4-09-image-consistency.md` | 2026-12-21 |
+| E12 | P4-d rows 13–18; nobody read measures drift over a book (R4 still open) | `research/INDEX.md` rows R4, P4-d; `board/todo/p4-09-image-consistency.md` §Acceptance criteria | 2026-12-21 |
 | E13 | OpenAI: the model "may occasionally struggle to maintain visual consistency" (C3.6, CONFIRMED); send one reference with each new scene (C3.1, C3.2) | https://developers.openai.com/api/docs/guides/image-generation.md · https://developers.openai.com/cookbook/examples/multimodal/image-gen-models-prompting-guide.md · https://aistudio.google.com/docs/image-generation.md | 2026-12-19 |
 | E14 | Reference inputs: C1.1, C1.2, C1.4 CONFIRMED; C1.3, C1.6 PARTIAL, cited in their safe form | `research/image-consistency.md` §C1 (URLs there) | 2026-12-19 |
 | E15 | Ten images cost ₹6.5 to ₹46.5 at list price, more for the dearest model | `research/INDEX.md` row R3 | 2026-12-21 |
@@ -185,6 +208,7 @@ criteria are in `ba64af6^` and research checks P4-d, rows 13 to 18 (E12). Each q
 | E20 | Workbook: 492 words a page of plain text, 269 as the theme lays a chapter out | `prototypes/page-fit/README.md` line 25 | 2026-12-28 |
 | E21 | FLUX 3 Image Klein exists, $0.014 at 2K; BFL publishes a LoRA guide for it (C3.4, C6.4 CONFIRMED) | https://bfl.ai/pricing · https://docs.bfl.ai/llms.txt | 2026-12-19 |
 | E22 | `p4-04`'s `images.py` re-run for 126 pictures (25 openers, 100 sections, 1 cover): 129.44 s wall, 126 files, 45,556,536 bytes, 265,626 to 735,380 each; Intel i7-8850H, macOS 15.7.9, installed Chrome | In a scratch folder: `git -C ebook-app show origin/card/p4-04-renderer-bench:prototypes/renderer-bench/images.py > images.py && /usr/bin/time -p python3 -I images.py out 25 100` | 2026-12-29 |
+| E23 | Vercel's system variables: `VERCEL_ENV`, "The environment that the app is deployed and running on", `production`, `preview` or `development`, at build and run time; exposed when "Enable access to System Environment Variables" is ticked | https://vercel.com/docs/environment-variables/system-environment-variables | 2026-12-29 |
 
 **Arithmetic.** Pixels at 300 ppi = inches × 300; mm ÷ 25.4 = inches. Workbook opener 175 mm = 6.890 in → 2067 px;
 picture-book page 7.1 in → 2130 px; case photo 6.67 × 2.0 in → 2001 × 600 px, aspect 3.335. A picture 2048 px wide in
@@ -198,5 +222,7 @@ included (11 launches of 12 pictures or fewer); a 30-picture book's count is the
 - `p4-09` finds no affordable model that takes reference pictures (Q2): re-plan feature 06's AC2 and AC5 (risk G1).
 - A real picture's file is more than twice or less than half the placeholder's size for the same frame (Q10): change
   the placeholder's weight so file-size and render-time checks stay honest.
+- Hosting is not Vercel, or its system variables are not exposed (E23): Decision 6b needs that host's own production
+  marker; 6a still stops an unset `IMAGE_PROVIDER`.
 - A layout, print check or editor flow behaves differently with real pictures than with placeholders: that is a defect
   in this ADR's [placeholder spec](#what-a-placeholder-picture-is), fixed by a superseding ADR.

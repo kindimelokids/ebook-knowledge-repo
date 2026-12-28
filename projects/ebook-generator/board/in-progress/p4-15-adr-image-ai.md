@@ -61,18 +61,19 @@ change to the criteria: a record of how the owner's decisions apply to them, for
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; the module-map items n/a: no map change) on 2026-12-29, 5 items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card; the module-map items n/a: no map change) on 2026-12-29, 5 items fixed; walked again after the round-1 fix on 2026-12-29, 1 item fixed (a stale pointer to `p4-09`'s emptied card, restored by `1ee502c`).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `adr/0005-image-ai.md` follows `factory/templates/adr.md` (Decision :30, Consequences :122, Alternatives rejected :111, Context :151, Evidence :162, Revisit when :194); decides placeholder pictures behind `images` (:32–:50, spec :52–:74, settings :76–:91); every fact E1–E22 has a URL or committed path and date (:162–:192) | yes, as read above |
-| AC2 | Provider and model deferred to `p4-09` by the owner (E2, :167); questions it must settle Q1–Q10 (:93–:109); provider ADR as a follow-up (:141–:142) | deferred (owner 2026-12-28) |
-| AC3 | Module `images` named (:32–:35, :79); vendor types inside its adapter only (:131–:132); six rejected alternatives, each with a trigger (:113–:120); Revisit when (:194–:202) | yes |
-| AC4 | `adr/INDEX.md` line 10, 202 lines; `wc -l projects/ebook-generator/adr/0005-image-ai.md` → 202 | yes |
+| AC1 | `adr/0005-image-ai.md` follows `factory/templates/adr.md` (Decision :30, Consequences :140, Alternatives rejected :125, Context :174, Evidence :185, Revisit when :218); decides placeholder pictures behind `images` (:32–:63, spec :64–:88, settings :90–:105); every fact E1–E23 has a URL or committed path and date (:185–:216) | yes, as read above |
+| AC2 | Provider and model deferred to `p4-09` by the owner (E2, :190); questions it must settle Q1–Q10 (:107–:123); provider ADR as a follow-up (:162–:163) | deferred (owner 2026-12-28) |
+| AC3 | Module `images` named (:32–:35, :93); vendor types inside its adapter only (:151–:152, :155–:156); ten rejected alternatives, each with a trigger (:127–:138); Revisit when (:218–:228) | yes |
+| AC4 | `adr/INDEX.md` line 10, 228 lines; `wc -l projects/ebook-generator/adr/0005-image-ai.md` → 228 | yes |
 
 Numbers re-run on 2026-12-29: frame pixels and ppi (`python3`, the ADR's §Arithmetic: 2067, 2130, 2001 × 600, 297.3,
 288.5 ppi, aspects 1.667, 2.107, 1.543, 3.335); `p4-04`'s `images.py` re-run (E22: 126 files, 45,556,536 bytes,
-265,626–735,380, 129.44 s); `summary.json` 45,556,553 ÷ 126 = 361,560; DeepSeek price page read (E19).
+265,626–735,380, 129.44 s); `summary.json` 45,556,553 ÷ 126 = 361,560; DeepSeek price page read (E19). Round-1 fix
+added no number; Vercel's system variables page read (E23).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -97,6 +98,17 @@ VERDICT: FAIL
 Notes: All four ACs checked; deferring AC2 and the provider choice is the owner's 2026-12-28 decision, not a finding. Template followed; six rejected alternatives, each with a trigger; vendor types stay in the `images` adapter. Arithmetic checks out (2067×1240, 1394×661, 2130×1380, 2001×600, 297.3 and 288.5 ppi); `adr/INDEX.md` count 202 correct. Re-ran `p4-04`'s `images.py` in a scratch copy: 126 files, 45,556,478 bytes, 265,623 to 735,380 bytes each, 134.96 s, confirming E5 and E22 within noise. Frames in `tokens.md` match E4; verification verdicts for C1.x, C4.7, C5.4, C7.1, C7.2 match; DeepSeek page matches E19; no accepted ADR contradicted. Not verified: DeepSeek vision input over the API (page only); Chrome JPEG output across versions for the "Repeatable" row.
 ````
 
+**Round 1 fix (2026-12-29, s-Prashants-MacBook-Pro-fe54cef2): Highs 1 and 2 only.** Findings 3-6 copied verbatim
+to `adr/known-issues-adr.md` (listed in `adr/INDEX.md`), not fixed.
+
+| # | Before | Change | After |
+|---|---|---|---|
+| High 1 | :73-74 said the judge "never" sees a placeholder because no image AI is set; :135 forbade any branch on `placeholder` outside `images` and `app`, so `validator` had no way to tell a stand-in, and a local order on DeepSeek or Sonnet would fail every picture (AC6, AC23) and end unfulfilled | New Decision 7: the port's answer carries a vendor-neutral `standIn` mark (true from the placeholder, false from every real adapter), stored with the asset and passed by callers to `validator`; the rule for `validator`: a marked picture is not sent to the model, each image check (f06 AC5, AC6, AC20, AC23) is recorded `skipped: stand-in`, neither pass nor fail, starting no remake. Spec row "Stand-in mark"; the paragraph under the spec rewritten; constraint, accepted cost and module-map follow-up added; three rejected alternatives (placeholders drawn to pass, one off switch, `validator` asking `images`) | `adr/0005-image-ai.md` :55–:63, :83, :86–:88, :146–:147, :155–:156, :164–:165, :135–:137 |
+| High 2 | :49-50 with :83: unset `IMAGE_PROVIDER` meant `placeholder`; refused only if `APP_ENV=production`, which no one sets, so a deploy missing both ran on placeholders | Decision 6 fails closed: (a) `IMAGE_PROVIDER` has no default, unset or empty stops start-up, placeholder only where written explicitly (local `.env.local`); (b) still refused when the host reports `VERCEL_ENV=production` (E23, Vercel's own variable); (c) the mark and band show any that got through. Settings row, Decision 3, a revisit trigger for another host, a follow-up for `.env.example`, and a rejected alternative (`APP_ENV` / `NODE_ENV`) | `adr/0005-image-ai.md` :40, :49–:54, :97, :138, :166, :211, :225–:226 |
+
+Also changed, not a finding: `p4-09`'s card was restored by `1ee502c` after round 1, so the three pointers to its
+emptied text now point to the card (:109–:110, :163, E12).
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -108,3 +120,4 @@ Notes: All four ACs checked; deferring AC2 and the provider choice is the owner'
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: wrote `adr/0005-image-ai.md` (202 lines, proposed): placeholder pictures behind the `images` port, chosen by `IMAGE_PROVIDER`, refused in production; provider deferred to `p4-09` with Q1–Q10; author's choices owner-delegated 2026-12-28: recommended option. Found `p4-09`'s card text emptied by `ba64af6` (only its last log line left): to restore before it runs. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0005 (202 lines, proposed): placeholder pictures behind the images port, chosen by IMAGE_PROVIDER, refused in production; provider deferred to p4-09 with Q1-Q10; AC2 deferred by the owner 2026-12-28
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix Highs 1-2
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL recorded; fixed High 1 (stand-in mark, Decision 7, the rule `validator` follows) and High 2 (guard fails closed, Decision 6); findings 3-6 to `adr/known-issues-adr.md`. ADR now 228 lines. Ready for round 2.
