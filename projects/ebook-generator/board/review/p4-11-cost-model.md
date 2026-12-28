@@ -98,7 +98,20 @@ Fix before round 2:
 |---|---|
 | 1 | I5 now applies page-fit item 4 per book: measured b from ai-cost (words written / asked) → the tested bias of the same sign and at least as large, read from `ac2_bias_books.csv` (workbook, how-to) and `ac2_bias_parts.csv` (case); the 8 books beyond +25% or not run use +25% as a floor, tagged `UNVERIFIED`. "Upper bound" removed: §3 says C is a planning figure, not a ceiling, with three reasons (floor beyond +25%, the 73 kept-failing chapters not costed, overlap); §1, §2 I5 and §8 say so. Every downstream figure recomputed: Basic C mean ₹10.98 (was ₹9.89), Premium ₹58.11 (was ₹62.27); §5-§9 and OQ1/OQ3 follow. §10 lists the fit_bias runs at each measured b and the B1-B4 rerun as what settles it |
 | 2-7 | Addressed in the same recomputation (rule: only Highs must be fixed; these changed with the numbers): loss sentence recomputed (dearest type clears ₹5.19 locally at ₹23, loses ₹0.63 hosted); off-peak share 35 of 168 h and 0.60 × peak if even, arrival unmeasured; renders ×2 and ×1.5 for 300 pages; restated ₹ at ×1.0129 and exact constants 0.9273 / 0.2910; PayPal's whole take 38% vs ADR 0001's 36%; loop adds L6 texts ≤ ₹325 |
-- Round 2: pending
+- Round 2: 2026-12-29, a fresh `reviewer-architecture` (effort high, did not grade round 1), on `d6040fb` — PASS; findings 1-3 in `architecture/known-issues-architecture.md` §4 (p0f-55)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding |
+|---|----------|-----------|---------|
+| 1 | Medium | architecture/cost-model.md:46, :66, :71, "+25% floor" cells :77-91, :96 | "I5 at +25% is a floor" for b of +34% to +76% is as unsupported as "upper bound": I5 is not monotonic in b (how-to 120: 2.145 at +15%, 2.021 at +25%; workbook-en 60: 1.267 at 0%, 1.076 at +25%). The direction for 8 of 16 books is unknown until the fit_bias runs. |
+| 2 | Low | cost-model.md:49, :115, :206 | I8 uses ×2 (5 fit + 1 contents); at +25% page-fit allows 6 + 1 = 7, ×2.33: Basic render ₹0.58, n=5 budget ₹6.13; no §9 count changes. |
+| 3 | Low | board/review/p4-11-cost-model.md:65-66 | Pre-flight AC4 and AC5 evidence rows still describe the round-1 document (₹24,147; item 2). |
+
+Notes: round-1 High 1 fixed; every measured b, I5 value, §3-§9 figure and §1 answer recomputed and matching within ₹0.01-1. No prototype run, no paid calls.
+```
+
 
 ## Handoff log
 
