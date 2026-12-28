@@ -4,7 +4,7 @@ title: "ADR: the render engine for PDF (EPUB later)"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0003-render-engine.md]
 depends_on: [p4-03-page-fit, p4-04-renderer-bench, p4-10-print-files]
 repo: knowledge-repo
@@ -120,3 +120,4 @@ Closure: Passed. Findings 1-2 to `adr/known-issues-adr.md`
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL; High 1 fixed on measurement (Q5: root `text(lang)` sets `/Direction`; Decision 6 now a template rule, no post-step); findings 2-7 verbatim to `adr/known-issues-adr.md`; INDEX counts 0003 169, known-issues 130, render-engine README 174.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 High 1 fixed: Q5 measured, root text(lang) sets /Direction /R2L; Decision 6 now a template rule with explicit binding, no post-step; findings 2-7 to known-issues-adr
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS; findings 1-2 to `adr/known-issues-adr.md` §ADR 0003; HANDOFF §Next action line; closing to done. Prototype branch `card/p4-13-adr-render-engine` stays pushed, unmerged (throwaway code).
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Passed: round 2 VERDICT: PASS
