@@ -1,0 +1,64 @@
+{
+ "image_files": 126,
+ "image_bytes": 45556546,
+ "vercel_rate_usd_per_h": 0.3264,
+ "renderers": {
+  "chrome": {
+   "runs": 3,
+   "pages": 201,
+   "bytes": 48675441,
+   "wall_s_median": 10.17,
+   "wall_s_all": [
+    10.42,
+    10.13,
+    10.17
+   ],
+   "cpu_s_median": 14.45,
+   "max_rss_mb_median": 955.1,
+   "peak_footprint_mb_median": 865.5,
+   "tree_rss_peak_mb_median": 1789.7,
+   "bytes_over_images": 3118895,
+   "usd_per_1000_pages_laptop_wall": 0.00459,
+   "usd_per_1000_pages_2vcpu_bound": 0.00459,
+   "server_seconds_assumed": 10.17
+  },
+  "typst": {
+   "runs": 3,
+   "pages": 201,
+   "bytes": 48257913,
+   "wall_s_median": 1.07,
+   "wall_s_all": [
+    1.08,
+    1.04,
+    1.07
+   ],
+   "cpu_s_median": 4.71,
+   "max_rss_mb_median": 824.4,
+   "peak_footprint_mb_median": 814.2,
+   "tree_rss_peak_mb_median": 801.9,
+   "bytes_over_images": 2701367,
+   "usd_per_1000_pages_laptop_wall": 0.00048,
+   "usd_per_1000_pages_2vcpu_bound": 0.00106,
+   "server_seconds_assumed": 2.355
+  },
+  "react-pdf": {
+   "runs": 3,
+   "pages": 194,
+   "bytes": 46538693,
+   "wall_s_median": 10.7,
+   "wall_s_all": [
+    10.77,
+    10.7,
+    10.65
+   ],
+   "cpu_s_median": 14.3,
+   "max_rss_mb_median": 672.4,
+   "peak_footprint_mb_median": 633.7,
+   "tree_rss_peak_mb_median": 662.2,
+   "bytes_over_images": 982147,
+   "usd_per_1000_pages_laptop_wall": 0.005,
+   "usd_per_1000_pages_2vcpu_bound": 0.005,
+   "server_seconds_assumed": 10.7
+  }
+ }
+}

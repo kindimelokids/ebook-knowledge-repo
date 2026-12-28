@@ -1,0 +1,154 @@
+{
+ "A (demo, Chrome)": {
+  "page count >= 24 (KDP)": [
+   "FAIL",
+   6
+  ],
+  "trim size A4 (all three)": [
+   "pass",
+   "595.28 x 841.89 pt (A4 595.28 x 841.89); off by +0.00, +0.00 pt"
+  ],
+  "bleed where art reaches the edge (KDP, IngramSpark)": [
+   "pass",
+   "pages with ink at the trim edge: [3]; TrimBox: yes; page 1 media [0.0, 0.0, 604.28, 859.89]"
+  ],
+  "fonts embedded (all three)": [
+   "pass",
+   "4 fonts, all embedded: True"
+  ],
+  "fonts fully embedded, not subsets (KDP recommends)": [
+   "advice not met",
+   "4 of 4 are subsets"
+  ],
+  "images >= 300 ppi (KDP; IngramSpark recommends)": [
+   "pass",
+   "ppi: [300.0, 300.0]"
+  ],
+  "colour: greyscale or CMYK (Pothi)": [
+   "FAIL",
+   "colour spaces: ['ICCBased(N=1)', 'ICCBased(N=3)']"
+  ],
+  "no ICC profiles (IngramSpark)": [
+   "FAIL",
+   "ICCBased used: True"
+  ],
+  "text <= 24 pt in 100% black only (IngramSpark)": [
+   "FAIL as written",
+   "fills of text <= 24 pt (runs): {'ICCBased(N=1) [0.0]': 103, 'ICCBased(N=3) [0.0431, 0.3608, 0.3882]': 1}"
+  ],
+  "transparency flattened (KDP; Pothi: images flattened)": [
+   "pass",
+   "none found"
+  ],
+  "text >= 7 pt (KDP)": [
+   "pass",
+   "smallest 9.0 pt"
+  ],
+  "PDF/X, X-1a preferred (KDP)": [
+   "advice not met",
+   "GTS_PDFXVersion: None; OutputIntents: []"
+  ],
+  "no bookmarks, comments, annotations (KDP)": [
+   "FAIL",
+   "bookmarks: True; annotations: 0"
+  ],
+  "KDP margins: inside by page count; outside, top, bottom 0.25 in (0.375 with bleed)": [
+   "pass",
+   "needs inside >= 0.375, others >= 0.375; measured {'inside': 0.763, 'outside': 0.678, 'top': 0.852, 'bottom': 0.569}"
+  ],
+  "IngramSpark margins >= 0.5 in every side (recommended)": [
+   "pass",
+   {
+    "inside": 0.763,
+    "outside": 0.678,
+    "top": 0.852,
+    "bottom": 0.569
+   }
+  ],
+  "Pothi margins >= 0.6 in, or 0.5 in plus 0.25 in gutter": [
+   "pass",
+   {
+    "inside": 0.763,
+    "outside": 0.678,
+    "top": 0.852,
+    "bottom": 0.569
+   }
+  ]
+ },
+ "B (Typst print interior)": {
+  "page count >= 24 (KDP)": [
+   "n/a (a sample)",
+   7
+  ],
+  "trim size A4 (all three)": [
+   "pass",
+   "595.28 x 841.89 pt (A4 595.28 x 841.89); off by +0.00, +0.00 pt"
+  ],
+  "bleed where art reaches the edge (KDP, IngramSpark)": [
+   "pass",
+   "pages with ink at the trim edge: [3, 7]; TrimBox: yes; page 1 media [0.0, 0.0, 604.28, 859.89]"
+  ],
+  "fonts embedded (all three)": [
+   "pass",
+   "4 fonts, all embedded: True"
+  ],
+  "fonts fully embedded, not subsets (KDP recommends)": [
+   "advice not met",
+   "4 of 4 are subsets"
+  ],
+  "images >= 300 ppi (KDP; IngramSpark recommends)": [
+   "pass",
+   "ppi: [300.0, 300.0, 305.0]"
+  ],
+  "colour: greyscale or CMYK (Pothi)": [
+   "pass",
+   "colour spaces: ['DeviceCMYK']"
+  ],
+  "no ICC profiles (IngramSpark)": [
+   "pass",
+   "ICCBased used: False"
+  ],
+  "text <= 24 pt in 100% black only (IngramSpark)": [
+   "pass",
+   "fills of text <= 24 pt (runs): {'DeviceCMYK [0.0, 0.0, 0.0, 1.0]': 506}"
+  ],
+  "transparency flattened (KDP; Pothi: images flattened)": [
+   "pass",
+   "none found"
+  ],
+  "text >= 7 pt (KDP)": [
+   "pass",
+   "smallest 9.0 pt"
+  ],
+  "PDF/X, X-1a preferred (KDP)": [
+   "advice not met",
+   "GTS_PDFXVersion: None; OutputIntents: []"
+  ],
+  "no bookmarks, comments, annotations (KDP)": [
+   "pass",
+   "bookmarks: False; annotations: 0"
+  ],
+  "KDP margins: inside by page count; outside, top, bottom 0.25 in (0.375 with bleed)": [
+   "pass",
+   "needs inside >= 0.375, others >= 0.375; measured {'inside': 0.763, 'outside': 0.678, 'top': 0.852, 'bottom': 0.569}"
+  ],
+  "IngramSpark margins >= 0.5 in every side (recommended)": [
+   "pass",
+   {
+    "inside": 0.763,
+    "outside": 0.678,
+    "top": 0.852,
+    "bottom": 0.569
+   }
+  ],
+  "Pothi margins >= 0.6 in, or 0.5 in plus 0.25 in gutter": [
+   "pass",
+   {
+    "inside": 0.763,
+    "outside": 0.678,
+    "top": 0.852,
+    "bottom": 0.569
+   }
+  ]
+ }
+}
