@@ -4,7 +4,7 @@ title: "ADR: where the app runs and how long jobs (writing, images, rendering) r
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/job-runner/, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -152,3 +152,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 FAIL (1 High, 1 Low). High 1 split to `p4-06-hosting-jobs.f1-retention-sweep` (filled in; start from app branch `card/p4-06-hosting-jobs` commit `78216dc`, which holds the reviewer's retention probe as the reproduction); Low 2 to `adr/known-issues-adr.md` §ADR 0002. AC4, AC5, AC7 unticked with the fix card's id; the rest ticked. Closed as split.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Split: round 2 outcome SPLIT -> p4-06-hosting-jobs.f1-retention-sweep
