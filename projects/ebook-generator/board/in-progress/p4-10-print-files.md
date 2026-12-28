@@ -4,13 +4,13 @@ title: "Prototype: will Indian print services take our PDFs, and how low can JPE
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/prototypes/print-files]
 depends_on: [p4-03-page-fit]
 repo: both
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-747442ec
+claimed_at: 2026-12-28T23:49:24+0530
+branch: card/p4-10-print-files
 created: 2026-12-23
 ---
 
@@ -67,3 +67,4 @@ Research rows 19-20 (P4-e). Prototype code goes in `../ebook-app` on branch `car
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Runs the PDF half now (our files against the print rules, JPEG quality); the question to print services is written but waits for the owner to send it.
+- 2026-12-28 s-Prashants-MacBook-Pro-747442ec: claimed.
