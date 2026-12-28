@@ -4,7 +4,7 @@ title: "ADR: the image AI provider"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0005-image-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -107,3 +107,4 @@ Notes: All four ACs checked; deferring AC2 and the provider choice is the owner'
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: wrote `adr/0005-image-ai.md` (202 lines, proposed): placeholder pictures behind the `images` port, chosen by `IMAGE_PROVIDER`, refused in production; provider deferred to `p4-09` with Q1–Q10; author's choices owner-delegated 2026-12-28: recommended option. Found `p4-09`'s card text emptied by `ba64af6` (only its last log line left): to restore before it runs. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ADR 0005 (202 lines, proposed): placeholder pictures behind the images port, chosen by IMAGE_PROVIDER, refused in production; provider deferred to p4-09 with Q1-Q10; AC2 deferred by the owner 2026-12-28
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix Highs 1-2
