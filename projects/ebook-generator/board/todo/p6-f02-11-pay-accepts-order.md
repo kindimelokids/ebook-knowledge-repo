@@ -1,0 +1,92 @@
+---
+id: p6-f02-11-pay-accepts-order
+title: "Pay the per-book price on the pay screen: the order is accepted, or kept as entered if payment fails"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+depends_on: [p6-f02-07-per-book-payment, p6-f02-10-sensitive-tick-or-confirm]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-11-pay-accepts-order — Pay on the pay screen: the order is accepted, or kept if payment fails
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+From the summary the user chooses the per-book price, pays on the pay screen against the local fake provider, and the
+order is accepted once the payment is confirmed, with no further step asked; a failed or cancelled payment leaves the
+order as entered, to try again. It wires what `app` owns: the fake provider's event route, the worker entry (ADR 0002:
+its own process, every queue's handler) and `orders`' subscription to `billing.PaymentConfirmed` / `PaymentFailed`.
+
+## Why these dependencies
+
+`p6-f02-07-per-book-payment` (`billing.pay`, `claim`, the events, `jobs`), `p6-f02-10-sensitive-tick-or-confirm`
+(no order reaches pay unchecked; the same modules). Through `p6-f02-07` it follows `p6-f02-04`'s tests.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f02-04`'s orders-level tests, when this card ends, then each passes, unchanged.
+- [ ] AC2 — Given a priced, checked order, when the user chooses the per-book price and completes the fake checkout
+  (B05), then on `PaymentConfirmed` `orders`, in one `db.tx`, calls `billing.claim` and only if it returns true
+  accepts the order; the user lands on the accepted order with no further step asked (f02 AC26, acceptance part; map
+  `orders` subscriptions).
+- [ ] AC3 — Given the admin changed the price after the user saw it, when the user pays without changing the order,
+  then the amount charged is the held quote's (f02 AC16).
+- [ ] AC4 — Given a payment that fails or is cancelled, when the user returns to the order, then nothing is charged, no
+  order is accepted, every field is as entered and they may try again (f02 AC28; A08 `#s-recov`, F2.25); and given a
+  confirmation delivered twice, then the order is accepted once.
+- [ ] AC5 — Given the worker process exits with an error while the local run command runs, when it does, then a new
+  worker starts and a pending confirmation is still handled once (`adr/known-issues-adr.md` §ADR 0002 round 1,
+  finding 5).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 11 | where this card sits; a second payment |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC16, AC26, AC28), §States and edge cases | the behaviour |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `billing`, `app`), §Allowed calls (`orders` row, subscriptions), §Rules every module keeps (9) | the handler's one `db.tx` |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (item 1(b), the worker), §The core-first slice, traced (steps 2-4) | where each step runs |
+| `projects/ebook-generator/design/app/direction-2/b05-pay.html` | the pay screen |
+| `projects/ebook-generator/design/app/direction-2/a08-order-summary-and-price.html` (`#s-recov`) | payment failed |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9 (finding 5) | AC5 |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+
+## Out of scope
+
+- The receipt (f02 AC26), Razorpay test mode, refunding a second payment (`billing.refundUnclaimed`) → `p5-05`'s plan
+  (plan Risk 11). Starting the book's making → `p6-f02-14`. `accounts.markPaid` → feature 01's plan (it matters only to
+  text-message pools, not in the core).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (payment code). Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.

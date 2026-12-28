@@ -1,0 +1,93 @@
+---
+id: p6-f02-15-failed-order-refund
+title: "A failed order is refunded at once, and its page shows the full record beside what was refunded"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+depends_on: [p6-f02-13-deadline-tests, p6-f02-14-deadlines-and-delay-notice, p5-05-plan-f09-payments]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-15-failed-order-refund — A failed order is refunded at once; its page shows the record beside the refund
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+When every attempt has failed, or 24 hours have passed, the per-book payment is refunded at once with no action from
+the user, who is told, with how long their bank may take. The failed order's page shows the full order record beside
+what was refunded (owner 2026-12-24, f02 AC29 with f03 AC17). `orders` decides; `billing.refund` records the intent
+and makes the provider call after the commit (provider-calls.md).
+
+## Why these dependencies
+
+`p6-f02-13-deadline-tests` (the failing tests), `p6-f02-14-deadlines-and-delay-notice` (the order's job and its
+events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (plan Risk 4): this card needs
+`billing.refund`, which feature 09's plan cuts. The coordinator replaces it with that card's id. If it is not in
+`done/` when you claim this card, release it: never build `billing.refund` here.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f02-13`'s tests for this card, when it ends, then each passes, unchanged.
+- [ ] AC2 — Given its own job's `JobEnded` with every attempt failed, or ended at 24 hours, when it arrives, then in one
+  `db.tx` `orders` marks the order failed and calls `billing.refund(paymentId)` once; no provider call runs in that
+  `db.tx` (provider-calls.md §The rule); a redelivered `JobEnded` does nothing (SPEC F3; N4).
+- [ ] AC3 — Given the refund decided, when the transaction commits, then the user is told by email (the local log) and
+  in the app that the book could not be made, that the refund is issued, and how long their bank may take as the
+  provider publishes it (SPEC F3 failure modes).
+- [ ] AC4 — Given a failed order, when its owner opens it, then the page (A10 `#s-fatal`) shows the full record of
+  `p6-f02-12` beside what was refunded: amount, currency, state (owed, pending, refunded) from `billing`, and when
+  (owner 2026-12-24).
+- [ ] AC5 — Given English or Hindi and a 360 px window, when the failed order's page and the notice show, then their
+  words come from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 4 | the interim gate |
+| `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N4) | the behaviour |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC29) | the record shown beside the refund |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `billing`), §Allowed calls (`orders` row), §Rules every module keeps (9) | `refund` decides only, inside the caller's tx |
+| `projects/ebook-generator/architecture/provider-calls.md` §The rule, §Refunds: the billing.refunds queue | how the refund leaves the tx |
+| `projects/ebook-generator/architecture/cost-model.md` §Refunds and failed books | the case |
+| `projects/ebook-generator/design/app/direction-2/a10-order-progress.html` (`#s-fatal`) | the failed order's page |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them. The
+refund machinery's findings (`architecture/known-issues-architecture.md` §1, §2, §8) are `p5-05`'s cards'.
+
+## Out of scope
+
+- `billing.refund`, its queue, the sweep and the owner's close → feature 09's plan (`p5-05`).
+- Credits returned for a credit-paid order → later (credits).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund code). Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed. `depends_on` holds the interim gate `p5-05-plan-f09-payments` until the coordinator substitutes the real card id (plan Risk 4).

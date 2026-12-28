@@ -1,0 +1,85 @@
+---
+id: p6-f02-08-form-complete-and-pages
+title: "Be told of a missing field or an out-of-range page count; find the draft as entered"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-06-catalog-quote]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-08-form-complete-and-pages — Be told of a missing field or an out-of-range page count; find the draft
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+An order cannot go on to its price until it is complete and its page count is a whole number inside the tier's range,
+taken from `catalog`; the user is told exactly which field or what range. The draft carries the type's default reader
+level and every extra chosen, and is found as entered when the user comes back.
+
+## Why these dependencies
+
+`p6-f02-05-topic-refusal-on-form` (`orders.draft`, and the same modules), `p6-f02-06-catalog-quote` (each tier's page
+limits and which tiers are for sale).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given an empty topic, or no type, language, tier or page count, when the user asks for the price, then it is
+  refused with the missing field named, the topic check is not run and nothing is charged (f02 AC3).
+- [ ] AC2 — Given tier T from `catalog` and N with 24 ≤ N ≤ T's maximum, when entered, then N is accepted; given N
+  below 24 or above it, or a change to a tier whose maximum is below N, then N is refused with the range shown ("Basic:
+  24 to 50 pages") and no price is offered (f02 AC4, AC5; A07 `#s-recov`).
+- [ ] AC3 — Given a page count that is not a whole number ("30.5", "abc"), when entered, then it is refused as not a
+  whole number with the range shown (f02 AC5a).
+- [ ] AC4 — Given the user chose no reader level, when the draft is recorded, then it carries the type's default (child
+  for a picture book, expert for a reference / case book, adult for a course / workbook and a how-to / guide), with
+  every extra chosen (f02 AC8, AC6).
+- [ ] AC5 — Given a stored draft, when the user leaves and opens the order again, then every field is as entered; and the
+  tiers offered are those `catalog` sells (Standard not, while not for sale; plan Risk 2).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 2 | where this card sits; Standard |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC3-AC5a, AC6, AC8), §Data in / data out | the behaviour |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `catalog`), §Boundary test (rows "Basic's image count or maximum pages", "The order form's fields") | which module owns what |
+| `projects/ebook-generator/design/app/direction-2/a07-order-form.html` (`#s-shape`, `#s-recov`) | the screen |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+
+## Out of scope
+
+- The price → `p6-f02-09`; the preview path of AC3 and AC5 → the later previews plan.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.

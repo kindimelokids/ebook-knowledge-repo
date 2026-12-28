@@ -1,0 +1,166 @@
+# Plan — feature-02-order (core-first slice)
+
+## INDEX
+1. [Phase table](#phase-table) — the plan: which card, when, on which modules
+2. [Module exclusivity map](#module-exclusivity-map) — the collision check, against the cards already in `todo/` too
+3. [Feature criteria covered](#feature-criteria-covered) — every AC of the feature file: a card, or later with its carrier
+4. [Known-issues accounting](#known-issues-accounting) — every list found, and every entry loaded
+5. [Cards produced](#cards-produced)
+6. [Risks and open questions](#risks-and-open-questions) — owner-delegated choices, cross-plan dependencies, edits for the coordinator
+
+Source spec: `specs/features/feature-02-order.md` (AC5a and AC10a added by this card, from known-issues-f02 m6 and m3)
+Planned: 2026-12-29 by s-Prashants-MacBook-Pro-f266b915 (card `p5-01-plan-f02-order`)
+Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-12-28): sign-in by a local test user,
+text AI by setting (DeepSeek default) with a fake in tests, the fake payment provider, email to a local log.
+Module keys: `ebook-app/src/modules/<name>` for a module-map module, `ebook-app/src/app` for `app` (route files,
+the worker entry and subscriptions), `ebook-app/package.json` for a card that adds a dependency, and
+`ebook-app/tests/<suite>` for a test-first suite. Below, `m/<name>` abbreviates `ebook-app/src/modules/<name>`.
+
+## Phase table
+
+Cards in one phase are parallel-safe. A later phase starts when every card of the earlier phases is in `done/`.
+All cards are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026-12-27 and 2026-12-28.
+
+| Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
+|---|---|---|---|---|---|---|---|
+| 1 | p6-f02-01-order-form | A signed-in user opens the order form; a visitor is sent to sign in | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | package.json, src/app, m/ui-kit, m/languages, m/accounts, m/orders | — | f02 AC1, AC2, AC6, AC7; map rows; ADR 0002 §Decision 1, ADR 0007 §Decision 5; A07, A01, tokens |
+| 2 | p6-f02-02-topic-check | The topic check judges a topic refused, sensitive (kind) or clear, and fails closed | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | package.json, m/db, m/metering, m/ai-text, m/content-policy | 01 | f02 AC10, AC10a, AC11, AC13; ADR 0004 §Decision, §Settings; ADR 0006 §Decision; adr KI §ADR 0004 |
+| 2 | p6-f02-03-quote-tests | Failing tests: a quote by tier and page range, and how long it holds | test-writer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | tests/f02-quote | 01 | f02 AC14-AC17; map `catalog`, rule 5; cost-model §Prices |
+| 2 | p6-f02-04-pay-tests | Failing tests: a per-book payment confirmed once accepts its order once | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-pay | 01 | f02 AC16, AC26, AC28; map `billing`, `orders`, `jobs`; ADR 0001, 0002; adr KI §ADR 0002 ×2 |
+| 3 | p6-f02-05-topic-refusal-on-form | A refused topic is refused on the form with its reason and the public list | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 01, 02 | f02 AC10, AC10a; A07 `#s-recov` |
+| 3 | p6-f02-06-catalog-quote | Quote a per-book price from the admin's prices for a tier and page range | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/catalog | 02, 03 | f02 AC14-AC16; map `catalog`; cost-model §Prices; arch KI §3, §4; adr KI §ADR 0004 |
+| 4 | p6-f02-07-per-book-payment | Take a per-book payment on the local fake provider and confirm it exactly once | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | package.json, m/jobs, m/billing | 02, 04, 06 | ADR 0001 §Decision; ADR 0002 §Decision, §Queues; job-runner README; adr KI §ADR 0002 ×2; arch KI §1, §2, §8 |
+| 4 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 05, 06 | f02 AC3-AC5a, AC6, AC8; A07 `#s-shape`, `#s-recov` |
+| 5 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 03, 08 | f02 AC14-AC17; A08 `#s-summary` |
+| 6 | p6-f02-10-sensitive-tick-or-confirm | A topic judged sensitive needs the tick or a confirmation before pay | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 09 | f02 AC11-AC13; SPEC N7, C6; A08 `#s-summary` |
+| 7 | p6-f02-11-pay-accepts-order | Pay on the pay screen: the order is accepted, or kept as entered if payment fails | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders | 07, 10 | f02 AC16, AC26, AC28; map `orders` subscriptions; B05, A08 `#s-recov`; adr KI §ADR 0002 r1 |
+| 8 | p6-f02-12-order-record | See an accepted order's full record | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 11 | f02 AC29; A10 record (F2.29) |
+| 8 | p6-f02-13-deadline-tests | Failing tests: an order's deadlines, its delay notice and its refund | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-deadlines | 11 | SPEC F3; map `orders`, `generation`, `billing`; provider-calls §The rule; cost-model §Refunds |
+| 9 | p6-f02-14-deadlines-and-delay-notice | An accepted order starts its making with its deadlines; a late one sends the delay notice | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/languages, m/orders | 12, 13, **p5-02** (interim, Risk 4) | SPEC F3; map `orders`, `generation`, `library`; ADR 0002 §The core-first slice |
+| 10 | p6-f02-15-failed-order-refund | A failed order is refunded at once; its page shows the record beside the refund | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders | 13, 14, **p5-05** (interim, Risk 4) | SPEC F3; provider-calls §The rule, §Refunds; A10 `#s-fatal`; cost-model §Refunds |
+
+Test-first pairs: 03 → 06 and 09 (quote hold); 04 → 07 and 11 (payment exactly once); 13 → 14 and 15 (deadlines and
+refund). Every other implementer card writes its own failing tests first. Ids are written short (`01` =
+`p6-f02-01-order-form`); `p5-02` = `p5-02-plan-f03-generation`, `p5-05` = `p5-05-plan-f09-payments`.
+
+## Module exclusivity map
+
+| Module key | Cards that touch it | Phases | Collision? |
+|---|---|---|---|
+| ebook-app/package.json | 01, 02, 07 | 1, 2, 4 | No — different phases |
+| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 15 | 1, 3, 4, 5, 6, 7, 8, 10 | No — one per phase |
+| m/orders | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
+| m/languages | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
+| m/ui-kit | 01 | 1 | No — single card |
+| m/accounts | 01 | 1 | No — single card |
+| m/db | 02 | 2 | No — single card |
+| m/metering | 02 | 2 | No — single card |
+| m/ai-text | 02 | 2 | No — single card |
+| m/content-policy | 02 | 2 | No — single card |
+| ebook-app/tests/f02-quote | 03 | 2 | No — single card |
+| ebook-app/tests/f02-pay | 04 | 2 | No — single card |
+| m/catalog | 06 | 3 | No — single card |
+| m/jobs | 07 | 4 | No — single card |
+| m/billing | 07 | 4 | No — single card |
+| ebook-app/tests/f02-deadlines | 13 | 8 | No — single card |
+
+Against `board/todo/` (2026-12-29): the only other app-repo keys are `ebook-app/demo` (demo-01…m1),
+`projects/ebook-generator/prototypes/vercel-pdf` (p4-07) and `…/prototypes/image-consistency` (p4-09); none is above.
+Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refund` but edit none of them.
+
+## Feature criteria covered
+
+| AC | Card | Notes |
+|---|---|---|
+| AC1 | 01 | uploads and the preset image style are not on the form here (AC9; Risk 7) |
+| AC2 | 01 | |
+| AC3 | 08 | the price path; the preview path is later with AC18 |
+| AC4, AC5, AC5a | 08 | AC5a added by this card (known-issues-f02 m6) |
+| AC6 | 01 (offered), 08 (recorded) | uploaded images later: feature 06's plan |
+| AC7 | 01 | |
+| AC8 | 08 | |
+| AC9 | later | uploads: feature-06 (`images`, F6 in the map's later column) |
+| AC10, AC10a | 02 (judge), 05 (form) | the preview path later; AC10a added by this card (m3) |
+| AC11, AC13 | 02 (kind), 10 (gate) | |
+| AC12 | 10 (tick recorded) | the disclaimer page in the book: feature-04 and feature-05 (p5-03, p5-04) |
+| AC14 | 06, 09 | money in ₹; the price in credits later (F9 credits, `ledger`); $ by billing country: p5-05 |
+| AC15 | 06, 09 | |
+| AC16 | 06, 09 (held), 11 (charged) | |
+| AC17 | 09 | |
+| AC18-AC24 | later | free previews: a later feature-02 planning card (`orders` previews and `generation` preview jobs, map §Core-first `orders` row) |
+| AC25, AC27 | later | paying with credits, packs, the plan: after feature 09's `ledger` cards (map: `ledger` not in the core) |
+| AC26 | 11 (accepted), 14 (making starts) | the receipt: p5-05 (feature-09) |
+| AC28 | 11 | |
+| AC29 | 12; 15 (failed order) | "previewed" and "credits" fields later with AC18 and AC25; the admin's view: feature 11 (Risk 6) |
+| card AC1: deadlines, delay notice, refund | 14, 15 | SPEC F3 failure modes, owned by `orders` (map); owner 2026-12-24 for the record beside the refund |
+
+## Known-issues accounting
+
+`find projects/ebook-generator -name 'known-issues-*.md' -not -path '*/board/*'` re-run 2026-12-29: 18 lists, as seeded;
+`factory/scripts/tests/known-issues-rule.sh` passes. Modules scheduled: `orders`, `catalog`, `content-policy`, `ai-text`,
+`metering`, `db`, `jobs`, `billing`, `accounts`, `languages`, `ui-kit`, `app`.
+
+| List | Loaded (step 4) |
+|---|---|
+| specs/features/known-issues-f02.md | whole |
+| specs/known-issues-spec.md | whole (header: read at every Phase 5 planning card) |
+| adr/known-issues-adr.md | §3, §4, §5 (`jobs`; `ai-text`, `metering`, `catalog`; `jobs`); §1, §2, §6 skipped: names only features and modules this plan does not touch |
+| architecture/known-issues-architecture.md | §1, §2, §8 (`billing`); §3, §4 (`catalog`, `metering`); §5, §7 (tagged `none`, loaded so nothing is ruled out); §6 skipped: names only features and modules this plan does not touch (`layout`) |
+| prototypes/ai-cost/known-issues-ai-cost.md | skipped: names only features and modules this plan does not touch (header: `generation`) |
+| prototypes/print-files/…, prototypes/renderer-bench/… | skipped: names only features and modules this plan does not touch (`prototypes/print-files`; `render`) |
+| specs/features/known-issues-f01, f03-f12 | skipped: names only features and modules this plan does not touch (each names its own feature; no `Module:` tag). Read for context: f05 m1 and f09 m7 mention f02 (Risk 8) |
+
+| Entry | Becomes |
+|---|---|
+| f02 m3 topic check unavailable | spec edit: AC10a (owner-delegated 2026-12-28: recommended option; D3 in the feature file); carded by 02, 05 |
+| f02 m6 page count not a whole number | spec edit: AC5a; carded by 08 |
+| f02 m1, m4, m7, m8 | dropped: about free previews, outside the core-first slice; they stay in the list for the later previews plan |
+| f02 m2 part credits, part money | dropped: credits are outside the core (map: `ledger` not in the core); stays for the credits plan |
+| f02 m5 template order | dropped: no behaviour; the Phase 2 sign-off kept the file's layout, and Assumptions is where A1-A7 live |
+| spec p2-15.m1 | dropped: its f02 part (b) is previews (later); (a), (c)-(e) are SIGN-OFF.md and features 04, 05, 10, 12 |
+| spec p2-15.m2 | dropped: ANSWERS and SPEC "Changed by" bookkeeping, outside this card's modules; listed for the coordinator (Risk 9) |
+| spec p2-20.m9 | dropped: SPEC F2 step 2's numbers and F5's answer key are in SPEC.md, outside this card's modules; the form records each extra on or off, so no card changes; listed for the coordinator (Risk 9) |
+| spec p2-20.m12 | dropped: the admin's free orders are feature 11, not carded here; N4 and f10 AC32 are outside this card's modules |
+| spec p2-20.m1, m2, m3, m4, m5, m6, m7, m8, m10, m11; owner-answers.m1; p2-15.m3, m5, m6 | dropped: each touches SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY, a done card, or features 03-12, not feature 02's core; their own planning cards or the coordinator take them |
+| adr §3 finding 3 (Mac sleep mid-job) | dropped: its harm is §5 finding 1's case, a criterion of 07; a sleep itself is a hosting matter (`p4-07`) |
+| adr §3 finding 5 (no worker restart) | criterion: 11 AC5 |
+| adr §3 finding 8 (Q5/Q6 settings unshown) | criterion: 07 AC5 |
+| adr §3 findings 4, 6, 7, 9; round 2 finding 2 | dropped: `account-closure` (not core), demo and render-cost wording, key growth harmless at this scale (the finding says so), a backoff sum nothing depends on |
+| adr §4 round 1 finding 3 (strict-mode schema) | criterion: 02 AC5 |
+| adr §4 round 1 finding 8 (catalog cannot check the bar) | dropped: no tier takes real money in the local slice; the record is the launch gate's, before a paying tier (ADR 0004 Decision 5; Risk 3) |
+| adr §4 round 1 findings 2, 4, 5, 6, 7, 9, 10, 11; round 2 findings 2-6; fix-card finding 1 | dropped: ADR structure and wording, the release bar's evidence and cost, image input and the judge (feature 04), cost per book (feature 11) and the writer's metering (p5-02); none is code this plan cuts |
+| adr §5 finding 1 (fenced success deletes) | criterion: 07 AC3 (card AC7: 07 is this plan's first `jobs` card) |
+| adr §5 findings 2, 4, 6 | criterion: 07 AC4 |
+| adr §5 findings 3, 5 | dropped: contacts in `messaging` queues (p5-02/p5-07's `messaging` cards); an ADR table's blank line |
+| arch §1 findings 2-5; §2 findings 1-2; §8 findings 2-5 | dropped: the refund machinery, the owner's close and the sweep are `billing.refund`'s, planned by p5-05, which must read them; 15 only calls `billing.refund` |
+| arch §3 findings 2-7; §4 findings 1-3 | dropped: cost-model wording, addressed in its round-1 fix or `UNVERIFIED`; the seed takes G5's planning prices (owner 2026-12-29) |
+| arch §5 findings 2-9 | dropped: gate-packet wording the owner answered; finding 3 is honoured here (every list found); G8/G12 amendments are p5-04's and p5-06's |
+| arch §7 findings 1-2 | dropped: a check on a done card; nothing here merges it |
+
+## Cards produced
+
+- `board/todo/p6-f02-01-order-form.md` · `p6-f02-02-topic-check.md` · `p6-f02-03-quote-tests.md` · `p6-f02-04-pay-tests.md`
+- `board/todo/p6-f02-05-topic-refusal-on-form.md` · `p6-f02-06-catalog-quote.md` · `p6-f02-07-per-book-payment.md`
+- `board/todo/p6-f02-08-form-complete-and-pages.md` · `p6-f02-09-price-shown-and-held.md` · `p6-f02-10-sensitive-tick-or-confirm.md`
+- `board/todo/p6-f02-11-pay-accepts-order.md` · `p6-f02-12-order-record.md` · `p6-f02-13-deadline-tests.md`
+- `board/todo/p6-f02-14-deadlines-and-delay-notice.md` · `p6-f02-15-failed-order-refund.md`
+
+## Risks and open questions
+
+Each choice below is owner-delegated 2026-12-28: recommended option (the owner's standing instruction; reviewed in the
+owner's next bulk review), with the options weighed.
+
+| # | Risk or choice | Affects card | Mitigation / who decides |
+|---|---|---|---|
+| 1 | **Sign-in before feature 01 is planned.** (a) 01 creates `accounts` with `session(req)` only, on a local stand-in (a fixed local test user, local mode only; start-up refuses it otherwise) — **recommended**: every order card is testable now, and p5-07 replaces the stand-in with email link and Google behind the same `session`; (b) move p5-07 first — delays the whole core by a plan, and f01 needs f02's and f03's notices anyway; (c) no gate until f01 — leaves AC2 untested | 01; p5-07 | owner-delegated 2026-12-28: recommended option (a). p5-07's cards on `accounts` depend on 01 |
+| 2 | **Standard has no maximum pages or price** (SPEC §Left to Phase 4; cost-model §Answers). (a) catalog says Standard is not for sale until the admin sets both, and the form offers what catalog sells — **recommended**: invents no number; (b) seed a guessed maximum and price — a number nobody chose; (c) show Standard with no price — a dead end on the form | 06, 08 | owner-delegated 2026-12-28: recommended option (a); the owner sets Standard in the admin view (feature 11) |
+| 3 | **Prices are planning prices** (G5: Basic ₹23 / $0.96, Premium ₹122 / $2.14; G4: final once `p4-07` is measured), and ADR 0004's bar must be cleared before any tier takes real money | 06 | seed data only, never code (06 AC2); the launch gate checks the bar (adr KI §4 r1 finding 8) |
+| 4 | **Cards 14 and 15 need cards no plan has cut yet**: 14 needs `generation.start`, `JobLate`/`JobSucceeded`/`JobEnded`, `notifications.notify` and `library.createBook` (p5-02's plan, or p5-06's for `library`); 15 needs `billing.refund` (p5-05's). (a) cut them now, gated on the planning cards p5-02 and p5-05, and the coordinator swaps in the real card ids when those plans land — **recommended**: the plan holds the deadlines and the refund (card AC1), and a planning card in `depends_on` keeps them unclaimable until then; (b) leave them to p5-02 — splits `orders`' deadlines across plans; (c) create those modules here — takes over f03's and f09's core | 14, 15; p5-02, p5-05 | owner-delegated 2026-12-28: recommended option (a). **Coordinator:** when p5-02 and p5-05 are done, replace `p5-02-plan-f03-generation` in 14 and `p5-05-plan-f09-payments` in 15 with the ids of the cards that create those interfaces. Each card says: if they are missing, release it, never build them |
+| 5 | **No reorder of p5-02 to p5-08 is needed**: their order already plans f03 (generation, notifications) and f09 (refund) before 14 and 15 can start. For p5-02: delay and refund notices are cut here (14, 15), not again; the ready notice and the progress page are p5-02's, after 14; 07 already carries adr KI §5 finding 1 (p5-02 AC6) | p5-02..p5-08 | none to change |
+| 6 | **Feature 11 (admin) has no Phase 5 planning card**, though the core needs the admin's prices (f02 AC15-AC17, SPEC §Scope), the not-ended list, cost per book, refunds and the disclaimer wording (map §Core-first `admin` row). 06 gives catalog's setters with no screen; the admin's view of an order (AC29) waits | 06, 12 | **Coordinator:** seed a `p5-…-plan-f11-admin` (core part) |
+| 7 | **SPEC F2 step 1 names "an image style from the presets"; feature-02 has no criterion for it** (drawn on A07 as F2.08; presets are core `images`) | 01 | **Coordinator:** a spec card adds the criterion, or p5-02 / feature 06's plan takes it; not carded here |
+| 8 | known-issues-f05 m1 may change f02 AC6/AC7's "after each chapter" for picture books; f09 m7 points f09 AC4 at f02's price hold (Q6). The form records extras on or off, so no card changes | 01, 08 | p5-04 and p5-05 read them |
+| 9 | **Edits outside this card's modules, for the coordinator**: `specs/INDEX.md` row 02's line count (250 → 262 after AC5a, AC10a, D3); SPEC F2 step 2's extras numbers and F5's answer key (spec p2-20.m9); ANSWERS f02 D1's N7 (spec p2-15.m2); SIGN-OFF's list of delegated answers gets f02 D3 | — | coordinator |
+| 10 | **Currency**: locally every quote is in ₹ (09); the user's billing country and the $ quote are `billing.currencyFor`, feature 09's (f02 Out of scope) | 09 | p5-05 cuts it, then edits `orders` after 15 |
+| 11 | A second payment confirmed for an order already accepted is refunded through `billing.refundUnclaimed` (map `orders` row): not built here, as it is a refund | 11 | p5-05's refund cards; 11 records it unclaimed |
+| 12 | 07 creates `jobs` from the prototype (ADR 0002, `prototypes/job-runner/`) and `billing` in one card; if it will not finish in a day, the implementer splits by the drift protocol (jobs-and-events, then pay) rather than pushing on | 07 | implementer |

@@ -48,6 +48,9 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
 - **AC5 (error)** — Given a page count below 24, or above the chosen tier's maximum, when the user enters it, or
   changes the tier to one whose maximum is below it, then the count is refused with the tier's allowed range shown
   (for example "Basic: 24 to 50 pages"), and no price, preview or payment is offered until it is in range.
+- **AC5a (error)** — Given a page count that is not a whole number (for example "30.5" or "abc"), when the user enters
+  it, then it is refused as not a whole number with the tier's allowed range shown, and no price, preview or payment
+  is offered until it is a whole number in range.
 
 ### Optional extras
 
@@ -69,6 +72,9 @@ Numbered, observable, independently checkable. Error paths are marked **(error)*
 - **AC10 (error)** — Given a topic on the refused list (illegal activity, sexual content, hate, harassment), when
   the topic check runs before the price, a preview or a payment, then the order is refused with the reason and a
   link to the public refused-topics list; nothing is generated, previewed or charged.
+- **AC10a (error)** — Given the topic check cannot run (the text AI errors, times out or gives no valid answer), when
+  the user asks for the price, a preview or to pay, then the request is refused with a message that the check could
+  not run and that they may try again; the form keeps its fields; nothing is generated, previewed or charged (D3).
 - **AC11 (error)** — Given the sensitive box is not ticked and the topic check judges the topic medical, legal or
   financial, when the user tries to pay or spend credits, then payment is not offered until the user either ticks
   the box or confirms that the book is not medical, legal or financial; the choice is recorded with the order.
@@ -145,6 +151,7 @@ and first chapter free, so that I pay only for a book I know I want, at a price 
 | empty | The order form with no topic; type, language, tier and pages to choose; extras off | AC1 |
 | incomplete / out of range | The missing field or allowed page range named; no price, preview or pay | AC3, AC5 |
 | refused topic or upload | The reason; link to the refused-topics list for a topic | AC9, AC10 |
+| topic check unavailable | The check could not run; try again; the form kept | AC10a |
 | sensitive, unticked | A choice to tick the box or confirm the book is not sensitive, before paying | AC11 |
 | priced | The price in credits and per book, in rupees or US dollars | AC14 to AC17 |
 | preview loading | Progress; "taking longer" after 5 minutes | AC18, AC20 |
@@ -199,7 +206,9 @@ Points with one real answer, stated here rather than asked:
 
 **Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
 
-Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were delegated by the owner; none is open.
+Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were delegated by the owner; D3 was taken at
+Phase 5 planning (`p5-01-plan-f02-order`) under the owner's standing delegation, for the owner's next bulk review;
+none is open.
 
 | # | Question | Blocks | Asked of the owner on | Answer |
 |---|---|---|---|---|
@@ -214,6 +223,7 @@ Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were de
 | Q9 | Does the preview's chapter 1 include its images? | AC18, AC22 | 2026-12-23 | Yes, at the tier's quality, and the paid book keeps them |
 | D1 | Does the sensitive tick, or AC11's confirmation, after a preview drop the preview? (round 1, finding 1) | AC24 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: neither drops it |
 | D2 | When does a preview count toward the 3? (round 1, finding 2) | AC18, AC19, AC21 | owner 2026-12-23 (delegated 2026-12-22, kept) | owner-delegated 2026-12-22: recommended option: from when it is asked for; a failed one is given back |
+| D3 | What happens when the topic check cannot run? (known-issues-f02 m3) | AC10a | delegated 2026-12-28 (HANDOFF §Decisions) | owner-delegated 2026-12-28: recommended option: refuse with "try again", form kept, nothing charged. Weighed: letting the order through to check later breaks R16's "before any charge"; an admin review queue adds an owner task per failure that SPEC does not have |
 
 ## Traceability
 
@@ -224,11 +234,13 @@ Q1-Q9 were asked of the owner with `AskUserQuestion` and answered; D1-D2 were de
 | AC3 | SPEC F2 step 1; R2; assumption A1 |
 | AC4 | SPEC F2 step 1; R6, R11 |
 | AC5 | SPEC F2 failure modes (page count outside the tier's range); R6, R11 |
+| AC5a | SPEC F2 step 1 (pages, 24 to 300); R11; Data in ("whole number"); known-issues-f02 m6 |
 | AC6 | SPEC F2 step 2; R2, R24, R25, R33, R46; KICKOFF §6 Form inputs |
 | AC7 | R46; SPEC Glossary ("not in picture books"); owner 2026-12-22 (Q4) |
 | AC8 | R25 |
 | AC9 | SPEC F6 failure modes; R16 |
 | AC10 | SPEC F2 failure modes; R16; SPEC Users and roles (public refused-topics list); assumption A2 |
+| AC10a | R16 (refused before any charge); N7; owner-delegated 2026-12-28 (D3); known-issues-f02 m3 |
 | AC11 | SPEC F2 step 2; R24; N7; C6; assumption A3 |
 | AC12 | R24; C6; N7; KICKOFF §3 Sensitive topics as narrowed (HANDOFF decision 2026-12-22) |
 | AC13 | R24 |

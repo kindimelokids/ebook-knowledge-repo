@@ -1,0 +1,86 @@
+---
+id: p6-f02-05-topic-refusal-on-form
+title: "See a refused topic refused on the form, with the reason and the public list"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+depends_on: [p6-f02-01-order-form, p6-f02-02-topic-check]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-05-topic-refusal-on-form — See a refused topic refused on the form, with the reason and the public list
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+When the user asks to go on from the form, the topic check runs first: a refused topic is stopped with its reason and
+a link to the public refused-topics list, a check that cannot run is reported with "try again", and a clear or
+sensitive topic goes on with its result kept on the order's draft (`orders.draft`, the first `orders_` table).
+Anyone, signed in or not, can read the refused-topics list.
+
+## Why these dependencies
+
+`p6-f02-01-order-form` (the form, and the same modules), `p6-f02-02-topic-check` (`checkTopic` and `db`).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a topic `checkTopic` refuses, when the user asks to go on to the price, then the form shows the reason
+  and a link to the refused-topics list (A07 `#s-recov`), the order does not go on, and nothing is generated or
+  charged (f02 AC10).
+- [ ] AC2 — Given `checkTopic` answers `unavailable`, when the user asks to go on, then they are told the check could
+  not run and may try again, every field stays as entered, and the order does not go on (f02 AC10a).
+- [ ] AC3 — Given a visitor or a user, when they open the refused-topics page, then it lists every category
+  `content-policy` holds, in the app language, without signing in (SPEC §Users and roles).
+- [ ] AC4 — Given a clear or a sensitive topic, when the user goes on, then the order's draft is stored by
+  `orders.draft` with the form and the check's result (clear, or the kind), for `p6-f02-09` and `p6-f02-10`.
+- [ ] AC5 — Given English or Hindi and a 360 px window, when these messages show, then their words come from
+  `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table | where this card sits |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC10, AC10a), §States and edge cases | the behaviour |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `content-policy`, `app`), §Allowed calls (`orders` row), §Rules every module keeps (2, 8) | boundaries; a new table's deletion row |
+| `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `orders` rows) | rule 8 for `orders_orders` |
+| `projects/ebook-generator/design/app/direction-2/a07-order-form.html` (`#s-recov`) | the refusal on the form |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+
+## Out of scope
+
+- Missing fields and page ranges → `p6-f02-08`; the sensitive tick → `p6-f02-10`; the topic check before a preview →
+  the later previews plan.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.

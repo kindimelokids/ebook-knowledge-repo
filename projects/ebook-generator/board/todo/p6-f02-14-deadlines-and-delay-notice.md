@@ -1,0 +1,89 @@
+---
+id: p6-f02-14-deadlines-and-delay-notice
+title: "An accepted order starts its making with its deadlines, and a late one tells the user it is delayed"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p5-02-plan-f03-generation]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-14-deadlines-and-delay-notice — An accepted order starts with its deadlines; a late one sends the delay notice
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+When an order is accepted, its book's making starts with no step asked of the user, under `orders`' policy: 4
+attempts, late at 30 minutes, ended at 24 hours (SPEC F3). If the book is not made by 30 minutes, the user is told,
+by email (the local log) and in the app, that it is delayed and will arrive or be refunded within 24 hours. A made
+book marks the order delivered.
+
+## Why these dependencies
+
+`p6-f02-12-order-record` (the same modules), `p6-f02-13-deadline-tests` (the failing tests).
+**`p5-02-plan-f03-generation` is an interim gate** (plan Risk 4): this card needs `generation.start` and its events,
+`notifications.notify` and `library.createBook`, which feature 03's plan cuts. The coordinator replaces it with those
+cards' ids. If any of them is not in `done/` when you claim this card, release it: never build those modules here.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f02-13`'s tests for this card, when it ends, then each passes, unchanged.
+- [ ] AC2 — Given `p6-f02-11`'s handler accepting an order, when it accepts, then in that same `db.tx` `orders` calls
+  `library.createBook` and `generation.start(jobSpec, {maxAttempts: 4, lateAt: +30 min, endAt: +24 h})`, the three
+  values held in `orders` only (f02 AC26, "the making starts"; map §Boundary test).
+- [ ] AC3 — Given its own job's `JobLate`, when it arrives, then `orders` sends one delay notice through
+  `notifications.notify(userId, kind, params, {key})`, by email to the local log and in the app, saying the book
+  will arrive or be refunded within 24 hours (SPEC F3); a redelivered `JobLate` sends nothing.
+- [ ] AC4 — Given its own job's `JobSucceeded`, when it arrives, then the order is marked delivered, once, and no delay
+  notice follows it.
+- [ ] AC5 — Given a `JobLate`, `JobSucceeded` or `JobEnded` of a job `orders` does not own (`edits`, `fixes`), when it
+  arrives, then `orders` does nothing; the notice's words, English and Hindi, come from `languages`.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks rows 4, 5 | the interim gate; who cuts the ready notice |
+| `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N2, N4) | the behaviour |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC26) | the making starts with no step |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `generation`, `notifications`, `library`), §Allowed calls (`orders` row), §Boundary test, §Rules every module keeps (9) | interfaces and the one `db.tx` |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §The core-first slice, traced (steps 4-6) | timers are rows; keyed sends |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `languages` (2026-12-29): no section is tagged with them.
+
+## Out of scope
+
+- The ready notice, the progress page, the attempts themselves → feature 03's plan (`p5-02`).
+- The refund of a failed order → `p6-f02-15`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed. `depends_on` holds the interim gate `p5-02-plan-f03-generation` until the coordinator substitutes the real card ids (plan Risk 4).

@@ -1,0 +1,89 @@
+---
+id: p6-f02-06-catalog-quote
+title: "Quote a per-book price from the admin's prices for a tier and page range"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/catalog]
+depends_on: [p6-f02-02-topic-check, p6-f02-03-quote-tests]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-06-catalog-quote — Quote a per-book price from the admin's prices for a tier and page range
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`catalog` holds the tiers (maximum pages), the per-book prices per tier and page range in ₹ and $, and gives a quote
+that never changes once given. Prices are data the admin sets, seeded for local use with the owner's planning prices
+(G5), never written into code. A surface split (`task-sizing.md` §Splitting, 3): verified by `p6-f02-03`'s catalog
+tests; the summary shows it in `p6-f02-09`. The admin's screen is feature 11's (plan Risk 6); this card gives the
+setters it will call.
+
+## Why these dependencies
+
+`p6-f02-02-topic-check` (`db` and its migration runner), `p6-f02-03-quote-tests` (the failing tests this card makes
+pass).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f02-03`'s catalog tests, when this card ends, then each passes, unchanged.
+- [ ] AC2 — Given the seed data file, when the local seed runs, then catalog holds Basic, 24 to 50 pages, at ₹23 and
+  $0.96, and Premium, 24 to 300 pages, at ₹122 and $2.14 (owner G5; one price per tier, G6), and a test finds no price
+  or page limit in `catalog`'s code.
+- [ ] AC3 — Given Standard has no maximum pages or price (SPEC §Left to Phase 4), when `tier` or `quote` is asked for
+  it, then catalog answers that it is not for sale, until the admin setters give both (owner-delegated 2026-12-28:
+  recommended option, plan Risk 2).
+- [ ] AC4 — Given an admin setter call that changes a price or a page range, when it runs, then it adds a dated row and
+  overwrites none, quotes already given keep their price, and the next quote uses the new one (f02 AC15, AC16).
+- [ ] AC5 — Given `quote(userId, orderSpec, currency)`, when it runs, then it stores in `catalog_quotes` the user, tier,
+  page range, price `{minor, currency}` and time, and returns a quote that reads back unchanged by its id; extras and
+  book language do not change the price (map rule 5; f02 AC15).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks rows 2, 3, 6 | Standard, planning prices, no admin screen yet |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC14-AC16), §Open questions (Q5) | the behaviour |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `catalog`), §Rules every module keeps (2, 5, 8) | boundaries |
+| `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `catalog_` rows) | rule 8 |
+| `projects/ebook-generator/architecture/cost-model.md` §Prices the owner could set | G5's figures |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1 (finding 8) | loaded by the rule (`catalog`); dropped in the plan (no tier takes real money locally) |
+| `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-11-cost-model round 1 and round 2 | loaded by the rule (`catalog`); nothing in them is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+## Out of scope
+
+- Packs, the plan, sign-up credits, the price in credits → feature 09's plan (`p5-05`) and later.
+- The admin's price screen → feature 11 (plan Risk 6). Which currency a user gets → `p5-05`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
