@@ -11,7 +11,7 @@
 3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — `metering`, `catalog`: cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
 4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — `metering`, `catalog`: cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
 5. [p4-12-architecture-gate round 1, findings 2-9](#p4-12-architecture-gate-round-1-findings-2-9) — none (gate packet; read by the owner and Phase 5 seeding): G12 and G8 understated, the lists Phase 5 loads, stale HANDOFF lines, counts and card lists
-6. [p4-12-architecture-gate round 2, findings 1-2](#p4-12-architecture-gate-round-2-findings-1-2) — none (gate packet): page fit beyond ±25% bias untested; a stale list count
+6. [p4-12-architecture-gate round 2, findings 1-2](#p4-12-architecture-gate-round-2-findings-1-2) — `layout` (gate packet): page fit beyond ±25% bias untested; a stale list count
 
 ## risk-001…m1 round 2, findings 2-5
 
