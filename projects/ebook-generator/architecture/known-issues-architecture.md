@@ -11,6 +11,7 @@
 3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — `metering`, `catalog`: cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
 4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — `metering`, `catalog`: cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
 5. [p4-12-architecture-gate round 1, findings 2-9](#p4-12-architecture-gate-round-1-findings-2-9) — none (gate packet; read by the owner and Phase 5 seeding): G12 and G8 understated, the lists Phase 5 loads, stale HANDOFF lines, counts and card lists
+6. [p4-12-architecture-gate round 2, findings 1-2](#p4-12-architecture-gate-round-2-findings-1-2) — none (gate packet): page fit beyond ±25% bias untested; a stale list count
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -90,3 +91,14 @@ the gate and by whoever seeds Phase 5). **Read before answering G8 or G12, or se
 | 7 | Low | phase-4-gate.md:154 | `p0f-55-lean-review.f1-load-every-list` already done (a3757a9d); its fix card `.f1-tag-check-selftest` in todo/ is missing | Open-card list misses one card |
 | 8 | Low | phase-4-gate.md:79 | p4-08 row drops Premium Hindi picture book ₹6.01 (ai-cost README:27) | Reads as Hindi measured at ₹62 only |
 | 9 | Low | phase-4-gate.md:45-46 | The named grep also finds `p0f-55…f1-load-every-list`'s owner-delegated choices; not in D1-D10 though D10 (factory) is | "Accept all" leaves them unreviewed |
+
+## p4-12-architecture-gate round 2, findings 1-2
+
+Source: `board/review/p4-12-architecture-gate.md` §Review, round 2 (2026-12-29, a fresh `reviewer-architecture`,
+Opus 5.5 xhigh, PASS) on `0a1b99da`. Module: none (`architecture/phase-4-gate.md`; finding 1 matters to `layout`'s fit loop).
+**Read before planning `layout`'s fit loop or answering G3.**
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | phase-4-gate.md:93-94 (with :126) | The fixed sentence gives `p4-08`'s real bias, −29% to +76%, next to the tested ±25%, but omits `prototypes/page-fit/README.md:66-67`: a writer biased beyond ±25% is not tested, and 6 renders at +25% is the stop rule's limit; §6 :126 says the beyond-+25% run settles only I5 and C, not whether the loop still never misses | The owner counts page fit as passed for the real model; six measured biases (+34% to +76%) fall where the loop was at its render cap at +25%. Medium: the numbers are on the page and the README states the limit |
+| 2 | Low | phase-4-gate.md:143 | `known-issues-architecture.md` listed with 15 entries; d1d7bfca added round 1's 8 rows, so it now has 23 | A recount gets 23 |

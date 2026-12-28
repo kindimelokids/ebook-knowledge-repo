@@ -91,7 +91,17 @@ Round-1 fixes (High only; findings 2-9 copied unchanged to `architecture/known-i
 |---|---|---|---|
 | 1 | `sed -n 26p prototypes/page-fit/README.md` → "243 more books: no miss; at most 5 renders at ±15%, 6 at +25%"; table :46-56 max 4 at 0 bias; packet :75 and :93 said ≤ 3 for every book | `phase-4-gate.md:75` and :93 now state ≤ 3 for round 1's 45 books, up to 5 at ±15% and 6 at +25% for the 243 biased books (max 4 at 0), citing README :26, :46-56 and `p4-08`'s real bias (cost-model :225) | `grep -n renders architecture/phase-4-gate.md` → no "every tested book in ≤ 3" left; packet still 187 lines |
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (fresh `reviewer-architecture`, Opus 5.5 xhigh, 2026-12-29, at `0a1b99da`), 0 Critical, 0 High, 1 Medium, 1 Low:
+  ```
+  VERDICT: PASS
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Medium | phase-4-gate.md:93-94 (with :126) | The fixed sentence gives `p4-08`'s real bias, −29% to +76%, next to the tested ±25%, but omits `prototypes/page-fit/README.md:66-67`: a writer biased beyond ±25% is not tested, and 6 renders at +25% is the stop rule's limit; §6 :126 says the beyond-+25% run settles only I5 and C, not whether the loop still never misses | The owner counts page fit as passed for the real model; six measured biases (+34% to +76%) fall where the loop was at its render cap at +25%. Medium: the numbers are on the page and the README states the limit |
+  | 2 | Low | phase-4-gate.md:143 | `known-issues-architecture.md` listed with 15 entries; d1d7bfca added round 1's 8 rows, so it now has 23 | A recount gets 23 |
+
+  Notes: High 1 fixed in the file (:75, :93-94 match README :26, :46-56; recomputed from ac2_bias_books.csv: max renders 4/4/4/5/6, 0 misses, 27 books per bias; ac2_books.csv 45 books). No new Critical/High; packet 187 lines, INDEX row right. Re-checked 73 done (59/13/1), G1, G3-G5, D6-D8, G9-G11, R1-R6 labels, §5 and §8 citations, p4-06/p4-15 gaps. gate-records.sh ok (434), known-issues-rule.sh ok. Round-1 findings 2-9: none High; they stay in known-issues-architecture.md §5. Gate not presented as passed; AC3 waits on the owner (G9).
+  ```
 
 ## Handoff log
 
@@ -104,3 +114,4 @@ Round-1 fixes (High only; findings 2-9 copied unchanged to `architecture/known-i
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). packet written; round 1 next (reviewer-architecture), then the owner batch review
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fix High 1 only; Mediums/Lows to known-issues-architecture
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round-1 High fixed; round 2 next
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS (1 Medium, 1 Low to `architecture/known-issues-architecture.md` §6). Card stays in `review/` with its PASS: AC3 is the owner's (packet §1 G9), so it cannot reach `done/` yet. Next: the owner's batch answers to packet §1 G1-G12 and §2 D1-D10, recorded in HANDOFF §Decisions; then tick AC3 (and change the map's provisional refund if G9 differs), `release.sh p4-12-architecture-gate done`, record the gate passed in HANDOFF, seed Phase 5.
