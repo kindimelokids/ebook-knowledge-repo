@@ -3,7 +3,7 @@ id: p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewrit
 title: "Feature 04: AC19 leaves out the one-chapter fix's limit"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten]
 repo: knowledge-repo
@@ -60,6 +60,11 @@ One Low finding from `p2-05-feature-04-validator.f1-preview-free-checks.f1-previ
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f04.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f04.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-7e030123: filed from `p2-05-feature-04-validator.f1-preview-free-checks.f1-previewed-vs-not-rewritten` round 1.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f04.md. folded into known-issues-f04.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
