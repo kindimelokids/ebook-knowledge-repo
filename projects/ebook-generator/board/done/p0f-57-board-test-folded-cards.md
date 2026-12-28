@@ -3,7 +3,7 @@ id: p0f-57-board-test-folded-cards
 title: Make board-scripts test 27 accept cards folded into a known-issues list
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/tests/board-scripts.sh, factory/scripts/lib.sh]
 depends_on: []
 repo: knowledge-repo
@@ -108,3 +108,4 @@ Closure: Passed. No new findings; round-1 Lows 3-4 remain on `p0f-57-board-test-
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 1 High 1 fixed. Before: `fold-marked` had no `- Round 1:` line, so `57 AC3` was refused by `require_round_line` (release.sh:196) and stayed green with release.sh:204 also accepting FOLDED. Change: the fixture has a `- Round 1: pending` line, so release.sh reaches the done gate; `closure_of` lost its unused `x x` arguments (finding 2). After, in a scratch copy with the mutation `[ "$closing" = FOLDED ] ||` added at release.sh:204: board-scripts.sh prints `FAIL 57 AC3 FOLDED alone does not take review/ to done/` (also `FAIL 56 AC4 the other session sees the fold`, under the mutation only; 2 failures, exit 1). Unmutated: 0 failures, exit 0; the other five tests exit 0. Findings 2-4 gathered on `p0f-57-board-test-folded-cards.m1-gathered`. To review.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 2). round 1 High 1 fixed; Lows gathered
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 2 PASS recorded; closing to done/.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. Passed: round 2 VERDICT: PASS
