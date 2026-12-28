@@ -4,7 +4,7 @@ title: "ADR: where the app runs and how long jobs (writing, images, rendering) r
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/job-runner/, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T00:03:24+0530
 branch: 
 created: 2026-12-23
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -123,3 +123,4 @@ Numbers re-run for this round: Q7 and Q8 in one run (run 3); ADR 258 lines, READ
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). ADR 0002 proposed: local web + pg-boss worker + Postgres 17 on this Mac; hosting deferred to p4-07 (M1-M5); job-runner prototype P1-P6 pass
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL recorded; Highs 1-2 fixed (retry limit on every queue; dead letter `jobs.giveup` runs the last step on every last-try path, prototype Q7-Q8 added and passed); findings 3-9 to `adr/known-issues-adr.md`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 Highs 1-2 fixed (retry limits on every queue; jobs.giveup dead letter on every last-try path, prototype Q7-Q8); findings 3-9 to known-issues-adr
