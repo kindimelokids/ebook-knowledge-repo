@@ -3,7 +3,7 @@ id: p0f-57-board-test-folded-cards
 title: Make board-scripts test 27 accept cards folded into a known-issues list
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/tests/board-scripts.sh, factory/scripts/lib.sh]
 depends_on: []
 repo: knowledge-repo
@@ -11,6 +11,8 @@ claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-29T04:03:21+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-57-board-test-folded-cards — make board-scripts test 27 accept folded cards
@@ -77,3 +79,4 @@ Other readers of closures: `split.sh:32` and `release.sh:196,204` name SPLIT/ACC
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: created from `p0f-55-lean-review.f1-load-every-list` (board-scripts.sh fails on master: 155 folded cards, test 27).
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: test commit then fix commit; all five tests plus known-issues-rule green. To review.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). FOLDED outcome now a closure in card_closure; test 27 green
