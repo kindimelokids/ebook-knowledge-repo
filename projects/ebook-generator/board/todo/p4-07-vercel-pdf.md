@@ -66,3 +66,4 @@ Research rows 1-3 (P4-a). Prototype code goes in `../ebook-app` on branch `card/
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). **Deferred:** runs only once the owner creates the Vercel account. Nothing local waits for it.

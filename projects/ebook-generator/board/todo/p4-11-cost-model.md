@@ -67,3 +67,4 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Cost model is provisional: text from `p4-08`'s DeepSeek numbers, images unknown until `p4-09`. Mark every figure that rests on a deferred card.

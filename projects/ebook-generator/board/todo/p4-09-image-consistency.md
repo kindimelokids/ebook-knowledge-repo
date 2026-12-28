@@ -66,3 +66,4 @@ R4 and research rows 12-18 (P4-d). Prototype code goes in `../ebook-app` on bran
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). **Deferred:** no image AI key yet (DeepSeek has no image generation). Until then the `images` port uses placeholder pictures; this runs when the owner gives a key.

@@ -66,3 +66,4 @@ Research rows 19-20 (P4-e). Prototype code goes in `../ebook-app` on branch `car
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Runs the PDF half now (our files against the print rules, JPEG quality); the question to print services is written but waits for the owner to send it.

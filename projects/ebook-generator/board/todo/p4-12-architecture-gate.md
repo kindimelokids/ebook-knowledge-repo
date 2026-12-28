@@ -65,3 +65,4 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). The gate packet lists every deferred item (hosting, image AI, live payments, SMS/email, print services) with what would switch it on; owner questions take the recommended option, marked delegated, for one batch review.
