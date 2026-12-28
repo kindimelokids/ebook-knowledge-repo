@@ -118,3 +118,4 @@ ticked: see their rows.
   push, and release to review. The 155 cards stay in `todo/` until `p0f-56-fold-release` adds a scripted move. The
   three accepted Phase 4 cards are folded into `architecture/known-issues-architecture.md` after `risk-001…m1` leaves
   review.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: coordinator ran the checks the writer could not: `any-tool.sh` exit 0, `board-scripts.sh` 0 failure(s), `bash -n split.sh` ok, 155 entries in the 13 known-issues lists. Committed f14a566. To review.
