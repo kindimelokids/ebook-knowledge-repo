@@ -1,0 +1,22 @@
+# Known issues — architecture
+
+> Medium and Low review findings on architecture documents, kept here instead of as cards
+> (`factory/standards/review-loop.md` §Follow-up cards, rule of `p0f-55`). Read when the code for
+> the named module is planned (Phase 5) or built (Phase 6). Each entry keeps its source and is
+> copied unchanged from the verdict.
+
+## INDEX
+1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — refund close: race, refused PATCH, two stale pointers
+
+## risk-001…m1 round 2, findings 2-5
+
+Source: `board/done/risk-001-provider-refund-outside-tx.m1-gathered.md` §Review, round 2 (2026-12-28,
+`reviewer-architecture`, xhigh). Module: `billing` (`provider-calls.md`, `module-map.md`). Its High 1 is
+`risk-001-provider-refund-outside-tx.m1-gathered.f1-close-note-intent`; whoever fixes that may settle 2 and 3 too.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | provider-calls.md:188-189, :55-59 | The sentence "First the row goes to `stopped` in its own `db.tx`, so nothing issues it meanwhile" is false for an entry already past its step-2 read. The close reads the payment before and after the PATCH, and that read shows `refund_status`/`amount_refunded`, but the close does not check it. Step 2 now also lets the note win over a refund of ours that is `pending` or `processed`. The window existed before the fix in another form; the fix now says it is closed. | An owner-fix fault clears seconds before the owner's close. A 10-minute sweep entry did its read before the `stopped` commit, and at step 4 its refund is accepted. Its compare-and-set from `owner-fix` then fails because R is now `stopped`. The close commits `refunded-by-owner`, and the owner pays by bank transfer as the screen asks. The user is refunded twice, and the Razorpay refund is recorded nowhere. |
+| 3 | Medium | provider-calls.md:187-189, :195-196, :148 | New in the fix: closing a refund now needs the provider to accept the PATCH. Some `owner-fix` answers (an invalid key or secret, "Merchant id not found in authentication") also refuse that PATCH. A refused close leaves the row in `stopped`, which nothing resends, where before it sat in `owner-fix`, which is resent every 10 minutes. The text says "the owner tries again". It does not say the retry is lost, or what happens while the account is unusable. | The owner's keys are revoked. The owner chooses to pay by bank transfer and clicks Close, and the PATCH is refused. R has moved from `owner-fix` (a key fix would be picked up within 10 minutes) to `stopped` (never resent), and no close can commit while the fault lasts. The screen asks for the close before paying, so the user waits until the owner overrides it. If Razorpay closes the account for good, P stays `refund-owed` and listed forever. |
+| 4 | Low | provider-calls.md:205 | The heading still says "steps 5-6 added by `risk-001…m1`". Step 7 (:220-225) is also m1's. | A reader tracing step 7 to its card is sent to the wrong range. |
+| 5 | Low | module-map.md:273-275 | Gaps records the payment and refund reads as this map's additions to ADR 0001's adapter. It does not record the new `PATCH /v1/payments/:id` notes write, or the `notes` read that every refund step now depends on. | The next ADR 0001 card supersedes the adapter's call list without the notes write. |

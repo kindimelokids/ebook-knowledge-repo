@@ -12,3 +12,4 @@
 | 5 | [book-schema.md](book-schema.md) | You read or write a book's content: its fields, limits, versions, languages, and how to validate (the validation run is in the notes file) | 228 |
 | 6 | [book-schema.json](book-schema.json) | You validate a book (JSON Schema 2020-12; six sample books in `examples`) | 1404 |
 | 7 | [book-schema-notes.md](book-schema-notes.md) | You repeat the check of the six samples, the broken books and the legal edge cases against `book-schema.json` | 83 |
+| 8 | [known-issues-architecture.md](known-issues-architecture.md) | You plan or build a module named in it: Medium/Low review findings on these documents, kept instead of cards | 22 |
