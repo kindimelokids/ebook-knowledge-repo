@@ -4,7 +4,7 @@ title: "ADR: the text AI provider and the model for each tier"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0004-text-ai.md]
 depends_on: [p4-08-ai-cost]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-29T00:30:06+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-14-adr-text-ai — ADR: the text AI provider and the model for each tier
@@ -77,3 +79,4 @@ The module map's `ai-text` port has no deciding card. `p4-08` measures cost and 
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Decide DeepSeek for local use, provisional; the provider stays a setting (as the demo, `ebook-app/demo/src/ai-config.js`). The per-tier choice is revisited when other keys exist.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: wrote `adr/0004-text-ai.md` (proposed): local routing to `deepseek-flash`, provider by setting, schema through the port, release bar for paying tiers with B1–B8 and their costs; no paid calls (DeepSeek balance $0.43).
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
