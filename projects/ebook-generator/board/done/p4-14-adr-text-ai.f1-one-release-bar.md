@@ -3,7 +3,7 @@ id: p4-14-adr-text-ai.f1-one-release-bar
 title: "ADR 0004 states one release bar: the title and the attribution line still name p4-08's rubric"
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0004-text-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -107,3 +107,4 @@ Line counts right (0004: 199; INDEX row 199). No API call.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed and fixed (title, H1, attribution line, E3); no other file states the old bar.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 1 PASS; Medium to known-issues-adr.md.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to done/. VERDICT: PASS
