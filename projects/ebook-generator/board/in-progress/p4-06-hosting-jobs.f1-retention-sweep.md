@@ -3,7 +3,7 @@ id: p4-06-hosting-jobs.f1-retention-sweep
 title: "Fix surviving finding — retention-sweep: no job may end without its last step, pg-boss's retention deletion included"
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0002-hosting-and-jobs.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/job-runner/, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-06-hosting-jobs
 depth: 1
 source: review of p4-06-hosting-jobs round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-29T03:22:26+0530
+branch: 
 ---
 
 # p4-06-hosting-jobs.f1-retention-sweep — fix surviving finding: retention-sweep
@@ -121,3 +121,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: created by split.sh from p4-06-hosting-jobs round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filled in (finding verbatim, reproduction re-run, ACs, files). The parent's prototype is on app branch `card/p4-06-hosting-jobs` (pushed, never merged): start this card's branch from commit `78216dc`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
