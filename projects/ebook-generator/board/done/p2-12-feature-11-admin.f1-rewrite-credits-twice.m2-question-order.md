@@ -1,19 +1,19 @@
 ---
-id: p2-12-feature-11-admin.f1-rewrite-credits-twice.m1-user-told-no-return
-title: "Feature 11: what the user is told when a fix ends with nothing to pay back"
+id: p2-12-feature-11-admin.f1-rewrite-credits-twice.m2-question-order
+title: "Feature 11: Open questions rows out of order"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-12-feature-11-admin.f1-rewrite-credits-twice]
 repo: knowledge-repo
-severity: Medium
-source: p2-12-feature-11-admin.f1-rewrite-credits-twice review round 1, 2026-12-22 (finding 2)
+severity: Low
+source: p2-12-feature-11-admin.f1-rewrite-credits-twice review round 1, 2026-12-22 (finding 3)
 created: 2026-12-22
 ---
 
-# p2-12-feature-11-admin.f1-rewrite-credits-twice.m1-user-told-no-return — Feature 11: what the user is told when a fix ends with nothing to pay back
+# p2-12-feature-11-admin.f1-rewrite-credits-twice.m2-question-order — Feature 11: Open questions rows out of order
 
 ## INDEX
 1. [Goal](#goal)
@@ -26,11 +26,11 @@ created: 2026-12-22
 
 ## Goal
 
-AC33 of `feature-11-admin.md` lets a fix end unfixed with nothing returned because the thing was already paid back, but only AC25 (an admin-triggered fix of a refunded book) says what the user is told. After `.f1`'s round-1 fix (AC34) the case may be reachable only through AC25; confirm, or state the message.
+The Open questions table of `feature-11-admin.md` lists rows 13, 15, 16, 14: a reader scanning by number may think Q14 is absent.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Every way a fix can end unfixed with nothing returned is listed, and for each the file states what the user is told, consistent with feature-10's failure notice.
+- [ ] AC1 — The Open questions rows are in number order.
 - [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and
       recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
 
@@ -42,7 +42,7 @@ AC33 of `feature-11-admin.md` lets a fix end unfixed with nothing returned becau
 | `specs/features/feature-11-admin.md` | the criterion to change |
 | `specs/SPEC.md` (F11, and F9/F10 where named) | what it must agree with |
 | `specs/TRACEABILITY.md` | the R-ids cited |
-| `board/done/p2-12-feature-11-admin.f1-rewrite-credits-twice.md` | its round 1 finding 2 |
+| `board/done/p2-12-feature-11-admin.f1-rewrite-credits-twice.md` | its round 1 finding 3 |
 
 ## Out of scope
 
@@ -61,6 +61,11 @@ AC33 of `feature-11-admin.md` lets a fix end unfixed with nothing returned becau
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f11.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f11.md.
+
 ## Handoff log
 
-- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin.f1-rewrite-credits-twice` (round 1, finding 2, Medium).
+- 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin.f1-rewrite-credits-twice` (round 1, finding 3, Low).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f11.md. folded into known-issues-f11.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

@@ -4,7 +4,7 @@ title: "Feature 11: the credits refund of an old payment and RBI's original-meth
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-12-feature-11-admin]
 repo: knowledge-repo
@@ -61,6 +61,11 @@ AC24's trace cites `payments-india` C6.4, which requires refunds to the original
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f11.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f11.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-6c0b6972: filed by `p2-12-feature-11-admin` (round 1, finding 9, Medium).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f11.md. folded into known-issues-f11.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
