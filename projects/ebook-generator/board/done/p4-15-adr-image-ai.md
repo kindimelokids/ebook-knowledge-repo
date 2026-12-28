@@ -4,7 +4,7 @@ title: "ADR: the image AI provider"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0005-image-ai.md]
 depends_on: []
 repo: knowledge-repo
@@ -142,3 +142,4 @@ Closure: Passed. Findings 1-2 (Medium) to `adr/known-issues-adr.md`
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 Highs 1-2 fixed: standIn mark for the judge (Decision 7), production guard fails closed (Decision 6); findings 3-6 in adr/known-issues-adr.md; ADR 228 lines
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: after the rebase onto ADR 0002 (worker runs `images`), Decision 6b and its revisit trigger name every process that wires the adapter, the worker included; no line numbers moved (228 lines).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS recorded; findings 1-2 (Medium) copied verbatim to `adr/known-issues-adr.md`. Released to done.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Passed: round 2 VERDICT: PASS
