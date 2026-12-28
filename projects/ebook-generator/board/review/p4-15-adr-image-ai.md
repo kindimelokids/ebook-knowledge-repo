@@ -109,7 +109,25 @@ to `adr/known-issues-adr.md` (listed in `adr/INDEX.md`), not fixed.
 Also changed, not a finding: `p4-09`'s card was restored by `1ee502c` after round 1, so the three pointers to its
 emptied text now point to the card (:109–:110, :163, E12).
 
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: PASS (fresh `reviewer-architecture`, high, 2026-12-29), 0 Critical, 0 High, 2 Medium:
+
+````
+VERDICT: PASS
+
+Round 2 found both round-1 Highs fixed, and the fix adds no new Critical or High. It does add two new Mediums. They belong in `adr/known-issues-adr.md`, not in this loop.
+
+- High 1: fixed. Decision 7 (:55-62) says the image checks run through `validator` → `ai-text`, not the image AI. The port's answer now carries a vendor-neutral `standIn` mark (:57-58, :83, :152). `validator` skips a marked picture's checks for f06 AC5, AC6, AC20 and AC23, records them as skipped, and starts no AC21 remake (:59-62). The module map allows every call the fix relies on (module-map.md:82, :85, :87). Rejected alternatives at :135-137 correct. Skip recorded as an accepted cost (:146-147); map change a follow-up (:164-165).
+- High 2: fixed. An unset or empty `IMAGE_PROVIDER` now stops start-up (:49-51, :97). 6b relies on `VERCEL_ENV=production`; the cited Vercel page (E23, :211) matches word for word, including "Both build and runtime" and the "Enable access to System Environment Variables" checkbox. Non-Vercel hosts and the checkbox off are a revisit trigger (:225-226). `APP_ENV`/`NODE_ENV` rejected with reason and trigger (:138).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `adr/0005-image-ai.md:51-54` with :57-62, :166, :225-226; `adr/0002-hosting-and-jobs.md:37-39, :133-137` | Decision 7 takes away a backstop that 6c relied on, and the ADR does not record that. In ADR 0002, the worker is the process that runs `images` (0002:37-39). The recommended worker host is H2, a container host that is not Vercel (0002:133-137, owner-delegated). On H2, `VERCEL_ENV` is never set, so 6b never fires. That leaves 6a, which stops only an unset variable. The ADR's own follow-up puts `IMAGE_PROVIDER=placeholder` in `.env.example` (:166). In round 1, the judge's real vision model would have failed any placeholder that reached production, on AC6 and AC23. Now `validator` skips every image check on a marked picture, the R16 refused-content check included, and its rule has no production refusal of its own. So 6c's "seen on its first picture" (:53-54) now means seen by the paying user. The revisit trigger (:225-226) records the host gap. It does not record that the judge no longer catches a placeholder that gets through. | Production runs the worker on H2 with an env file copied from `.env.example`, and nobody changes `IMAGE_PROVIDER`. Every picture is a stamped placeholder with `standIn: true`. The judge skips all their image checks, the order passes, and the user receives a `PLACEHOLDER` book: the outcome Decision 6 exists to prevent. Medium rather than High: the revisit trigger at :225-226 makes `p4-07`, due before launch, add that host's production marker. That is cheap, and it closes the gap first. |
+| 2 | Medium | `adr/0005-image-ai.md:58-59, :164-165`; `architecture/module-map.md:47` | The mark only comes back in the answer to `make` or `restyle`. The `images` interface (`styleGuide`, `make`, `checkUpload`, `restyle`, `presets`, `deleteForBook`, `eraseUser`) has no function that reads the stored mark of an existing asset. The map follow-up says `generation` and `edits` "pass the mark from `images`" but names no such function. | f06 AC26, the paid "check with AI", judges the pictures of a version saved earlier, long after `make` answered (feature-06-images.md:118-119). In the Phase 6 build of `edits.check`, the coder has no allowed way to get each picture's mark. Either `images` gains a function nobody planned, or every local paid check reports every placeholder as failing AC6 and AC23. `edits` is outside the core slice (module-map.md:142), so the next map revision catches this. |
+
+Notes: Scope: the card, fix commits 240a1e3, e99e281, 2fc724f, Decisions 6 and 7 and their rejected alternatives, known-issues-adr.md, adr/INDEX.md, checked against f06 AC5, AC6, AC20, AC21, AC23, AC26, the module map's images and validator rows and allowed calls, ADR 0002 Decision 1 and §Hosting, and the Vercel page read today. Counts correct (228 and 22). Round-1 findings 3-6 copied word for word and not made worse. Prototype not re-run (no new number). Not verified: `next start` sets `NODE_ENV=production` (tagged UNVERIFIED, supports a rejected alternative only).
+````
+
+Closure: Passed. Findings 1-2 (Medium) to `adr/known-issues-adr.md`
 
 ## Handoff log
 
@@ -123,3 +141,4 @@ emptied text now point to the card (:109–:110, :163, E12).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 FAIL recorded; fixed High 1 (stand-in mark, Decision 7, the rule `validator` follows) and High 2 (guard fails closed, Decision 6); findings 3-6 to `adr/known-issues-adr.md`. ADR now 228 lines. Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 Highs 1-2 fixed: standIn mark for the judge (Decision 7), production guard fails closed (Decision 6); findings 3-6 in adr/known-issues-adr.md; ADR 228 lines
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: after the rebase onto ADR 0002 (worker runs `images`), Decision 6b and its revisit trigger name every process that wires the adapter, the worker included; no line numbers moved (228 lines).
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS recorded; findings 1-2 (Medium) copied verbatim to `adr/known-issues-adr.md`. Released to done.
