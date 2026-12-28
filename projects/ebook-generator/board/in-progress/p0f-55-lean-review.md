@@ -58,7 +58,7 @@ unchanged.
   marked *before the gate* or *accept and record as a known issue*. It goes to the owner as one AskUserQuestion,
   so Phase 4 closes on recorded decisions, not on emptying the follow-up queue. Nothing is accepted without the
   owner's answer.
-- [ ] AC4 — The 155 open `p2-….mN` spec cards are folded, unchanged in content, into one `known-issues.md` per feature
+- [x] AC4 — The 155 open `p2-….mN` spec cards are folded, unchanged in content, into one `known-issues.md` per feature
   file. Each Phase 5 planning card lists its feature's file in `Files to load`. The folded cards leave `todo/` by
   `release.sh … done --ungraded -m "folded into known-issues (p0f-55)"` or the protocol's equivalent. No card is
   hand-moved.
@@ -99,7 +99,7 @@ its row.
 | AC1 | `review-loop.md:34-36` (step 5), `:176-178` (split), `:207` (depth guard), `:232-254` (§Follow-up cards: path, INDEX, ≤300, read at Phase 5/6, code keeps the rule); `AGENTS.md:35-40` rule 6; `split.sh:62-63` printed step; agreeing text in `severity-rubric.md:15-16`, `definition-of-done.md:24-25`, `orchestrator.md:45-47`, `skills/review/SKILL.md:65` | yes |
 | AC2 | `orchestrator.md:67-74` §Cost discipline; HANDOFF §Decisions, new row 2026-12-28 "Review depth by risk" (line 216); the 2026-12-27 row is unedited (line 211) | yes |
 | AC3 | HANDOFF §Next action, "Phase 4, time-boxed" (lines 47-69): 14 remaining cards in 7 rows, each before the gate / deferred / accept and record, with the three delegated choices weighed | yes, delegated (note above) |
-| AC4 | 155 cards folded: `grep -c '^### '` and `grep -c '^\`p2-'` over `specs/features/known-issues-f*.md` + `specs/known-issues-spec.md` = 155 each (f01 14, f02 8, f03 15, f04 10, f05 11, f06 15, f07 12, f08 7, f09 16, f10 9, f11 10, f12 10, spec 18); listed in `specs/INDEX.md`. No Phase 5 planning card exists (`board/**/p5-*`: none), so HANDOFF:44 says each must list them. **Not moved:** `release.sh:49-52` refuses `todo/` cards and `:53-57` allows `--ungraded` only from `review/`; no protocol equivalent exists. Filed `p0f-56-fold-release` | partly |
+| AC4 | 155 cards folded: `grep -c '^### '` and `grep -c '^\`p2-'` over `specs/features/known-issues-f*.md` + `specs/known-issues-spec.md` = 155 each (f01 14, f02 8, f03 15, f04 10, f05 11, f06 15, f07 12, f08 7, f09 16, f10 9, f11 10, f12 10, spec 18); listed in `specs/INDEX.md`. No Phase 5 planning card exists (`board/**/p5-*`: none), so HANDOFF:44 says each must list them. **Not moved:** `release.sh:49-52` refuses `todo/` cards and `:53-57` allows `--ungraded` only from `review/`; no protocol equivalent exists. Filed `p0f-56-fold-release` **Moved (2026-12-29):** `release.sh --folded` (p0f-56, done) ran once per list, 13 commits ending fae070f; every card matched exactly one list by exact id; `board/todo/p2-*` now 0. | met |
 | AC5 | Line counts (`grep -c '^'`): review-loop 254, AGENTS 59, orchestrator 92, severity-rubric 65, definition-of-done 277, review SKILL 102, HANDOFF 267, specs/INDEX 49, known-issues 85-180, p0f-56 80; review-loop INDEX matches its 10 headings; High 1 fix: plan-feature SKILL 98, planner 74, reviewer-plan 91, orchestrator 96, no heading added (INDEXes unchanged). Coordinator, 2026-12-29 (handoff log): `any-tool.sh` exit 0, `board-scripts.sh` 0 failures; re-run on the High 1 fix before round 2 | yes |
 
 ## Review
@@ -162,3 +162,4 @@ Fix only Highs 1-2 (round 2 next). Findings 3-9 (4 Medium, 3 Low) on `p0f-55-lea
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: coordinator ran the checks the writer could not: `any-tool.sh` exit 0, `board-scripts.sh` 0 failure(s), `bash -n split.sh` ok, 155 entries in the 13 known-issues lists. Committed f14a566. To review.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to review/ (round 1). AC1-AC3 met; AC4 folded (moving the cards is p0f-56); AC5 tests pass. Next: reviewer-spec.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to in-progress/. round 1 FAIL: fix Highs 1-2 (High 2 after p0f-56)
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round-1 High 2 fixed: the 155 cards left todo/ through `release.sh --folded` (p0f-56), 13 commits ending fae070f; AC4 ticked. High 1 was fixed in edbb568. Ready for round 2 with a fresh reviewer.
