@@ -72,7 +72,7 @@ Closure: PASS = `VERDICT: PASS`; SPLIT = round 2 split, its fix cards done (§9)
 |---|---|---|---|
 | `p4-01-module-map` (+ m1-m11 and fixes) | Every feature's modules, one responsibility and interface each, ports, allowed calls, core-first slice; deletion and payment flows | `architecture/module-map.md`, `account-deletion.md`, `deletion-payments.md`, `provider-calls.md` (+ `-alternatives`) | PASS; m3, m6, m10 SPLIT, fixes PASS; m3.f2.f1 ACCEPTED LIMITATION → `risk-001` |
 | `p4-02-book-schema` (+ m1-m6) | One JSON Schema 1.1 for every book, its parts, versions and languages; owner answers Q1-Q3 (2026-12-24) | `architecture/book-schema.json`, `book-schema.md`, `book-schema-notes.md` | PASS (all) |
-| `p4-03-page-fit` (+ m1-m4) | Words per page (492 A4 workbook, 590 Hindi, 443 6×9); 45 of 45 books hit N to N+2 in ≤ 3 renders; a long case page is invisible to page counts | `prototypes/page-fit/README.md` | PASS (all) |
+| `p4-03-page-fit` (+ m1-m4) | Words per page (492 A4 workbook, 590 Hindi, 443 6×9); no miss of N to N+2: round 1's 45 books in ≤ 3 renders, 243 books with a writer biased one way in up to 5 renders at ±15%, 6 at +25% (max 4 at 0 bias); a long case page is invisible to page counts | `prototypes/page-fit/README.md` | PASS (all) |
 | `p4-04-renderer-bench` | Typst 0.96 s vs Chrome 9.79 s, react-pdf 9.72 s on 200 pages; react-pdf fails Nastaliq; rank Typst, Chrome, react-pdf | `prototypes/renderer-bench/README.md` | PASS |
 | `p4-05-payment-provider` (+ m1-m5, f1) | Razorpay, one account, as an individual; PayPal for foreign payments | `adr/0001-payment-provider.md` (proposed) | SPLIT → `.f1-card-retry-status-time` PASS |
 | `p4-06-hosting-jobs` (+ f1) | Local now: web, pg-boss worker, Postgres 17 as three processes; every queue's retry limit; dead letter runs the last step; 10-year retention guard; hosting deferred | `adr/0002-hosting-and-jobs.md` (proposed); `prototypes/job-runner/README.md` (Q1-Q9 pass) | SPLIT → `.f1-retention-sweep` PASS |
@@ -90,8 +90,8 @@ Closure: PASS = `VERDICT: PASS`; SPLIT = round 2 split, its fix cards done (§9)
 **What the prototypes proved, locally** (KICKOFF §7 "prototypes pass", as the owner scoped it on 2026-12-28): the
 job runner survives kills and restarts and loses no job (`prototypes/job-runner/README.md` §Answers); Typst renders
 a 301-page book in 1.35 s and writes a print file passing CMYK, no-ICC, K-only and no-bookmark rules
-(`prototypes/render-engine/README.md` §Answers); page fit lands every tested book in ≤ 3 renders
-(`prototypes/page-fit/README.md` §Answers); a real book's text cost is measured (`prototypes/ai-cost/README.md`).
+(`prototypes/render-engine/README.md` §Answers); page fit misses no tested book's N to N+2, in ≤ 3 renders for round 1's 45 books but up to 5 at ±15% and 6 at +25% writer bias
+(243 books; `prototypes/page-fit/README.md:26`, :46-56; `p4-08` measured a real bias of −29% to +76%, `architecture/cost-model.md:225`); a real book's text cost is measured (`prototypes/ai-cost/README.md`).
 Not proved: anything on Vercel or a host (`p4-07`), any image model (`p4-09`), WeasyPrint (not installable on this Mac).
 
 ## 4. Risks R1-R6 after Phase 4

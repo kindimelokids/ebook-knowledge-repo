@@ -10,6 +10,7 @@
 2. [risk-001…f1-close-note-intent round 1, findings 1-2](#risk-001f1-close-note-intent-round-1-findings-1-2) — `billing`: close's first read failure; p4-06 AC9 job list
 3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — `metering`, `catalog`: cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
 4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — `metering`, `catalog`: cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
+5. [p4-12-architecture-gate round 1, findings 2-9](#p4-12-architecture-gate-round-1-findings-2-9) — none (gate packet; read by the owner and Phase 5 seeding): G12 and G8 understated, the lists Phase 5 loads, stale HANDOFF lines, counts and card lists
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -72,3 +73,20 @@ or §9's budget.
 | 1 | Medium | cost-model.md:46, :66, :71 (and the "→ +25% floor" cells :77-91, :96) | "I5 at +25% is a floor" for b of +34% to +76%, so "reasons 1-2 point up", is as unsupported as the "upper bound" it replaced: the document itself (:99-100) and the CSVs show I5 is not monotonic in b (how-to 120 pages 2.145 at +15%, 2.021 at +25%; workbook-en 60 pages 1.267 at 0%, 1.076 at +25%). Nothing tested shows the value at +76% is at least the value at +25%. | The owner or the p4-12 gate reads §3 as C most likely understating cost and prices on that; the direction for 8 of 16 books is unknown until §10's fit_bias runs. Contained: C is `UNVERIFIED` everywhere and §8 calls each margin "a target". |
 | 2 | Low | cost-model.md:49, :115, :206 | I8 says "up to 5 (6 at +25%), plus the contents render" but uses 6 / 3 = ×2 (5 fit + 1). With 9 books costed at +25%, page-fit allows 6 fit + 1 = 7, ×2.33. | Basic hosted render ₹0.58 not ₹0.50; §9's n = 5 budget ₹6.13 not ₹6.21; no §9 count changes; the line is `UNVERIFIED` (M3). |
 | 3 | Low | board/review/p4-11-cost-model.md:65-66 | Two pre-flight evidence rows still describe the round-1 document: AC4 "≈ ₹24,147 a day" (now ≈ ₹27,086), AC5 "item 2" (now item 4 via the CSVs). | Someone at the p4-12 gate checks AC5 against the card and finds it does not match cost-model.md §2 I5. |
+
+## p4-12-architecture-gate round 1, findings 2-9
+
+Source: `board/in-progress/p4-12-architecture-gate.md` §Review, round 1 (2026-12-29, a fresh `reviewer-architecture`,
+Opus 5.5 xhigh, FAIL on High 1 only) on `218d79d6`. Module: none (`architecture/phase-4-gate.md`, read by the owner at
+the gate and by whoever seeds Phase 5). **Read before answering G8 or G12, or seeding Phase 5's `Files to load`.**
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | phase-4-gate.md:38 | G12 omits that Decision 3 leaves f08 AC24/AC28 "Not met as it stands" (ADR 0006:73), the passed-on expired link (OQ3 :142, f08 AC10-11), and streaming's $10.00-22.50/month; "accept" needs a spec change | Owner accepts the window from a one-line summary; the spec amendment is never filed |
+| 3 | Medium | phase-4-gate.md:135-136, :139-147 | §7 says a Phase 5 planning card loads three lists; orchestrator.md:55-58 and review-loop.md §Finding every list say every list `find` returns, INDEX first; "Read by" narrows adr/ai-cost/print-files lists further | A Phase 5 seeder leaves `adr/known-issues-adr.md` and the prototype lists out of Files to load |
+| 4 | Medium | phase-4-gate.md:34 (with :22) | G8's bold (a) has no source arguing for it; both cited places leave it to the owner | "accept = recommended" turns every small accent heading black on screen too, unweighed against (b) |
+| 5 | Low | phase-4-gate.md:40, :58, :59 | HANDOFF lines moved by 2 after this card's own HANDOFF edit: D10 :234 → :236, D9 :64-87 → :66-89, :125 → :127; OQ-D2 is at :139 | Owner checking D10 reads another row |
+| 6 | Low | phase-4-gate.md:174 | "25 parent-to-fix links" is 15 by the split tables (all in done/) | A recount gets 15 |
+| 7 | Low | phase-4-gate.md:154 | `p0f-55-lean-review.f1-load-every-list` already done (a3757a9d); its fix card `.f1-tag-check-selftest` in todo/ is missing | Open-card list misses one card |
+| 8 | Low | phase-4-gate.md:79 | p4-08 row drops Premium Hindi picture book ₹6.01 (ai-cost README:27) | Reads as Hindi measured at ₹62 only |
+| 9 | Low | phase-4-gate.md:45-46 | The named grep also finds `p0f-55…f1-load-every-list`'s owner-delegated choices; not in D1-D10 though D10 (factory) is | "Accept all" leaves them unreviewed |

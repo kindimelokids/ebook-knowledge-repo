@@ -85,6 +85,12 @@ KICKOFF §7: the Phase 4 gate is review plus prototypes pass.
 
   Notes: card, packet and INDEX row (187 lines). Gate not presented as passed; AC3 by design. Re-checked: 73 done (59/13/1), 15 split fix cards in done/, 5 open Phase 4 cards, p4-06/p4-15 record gaps real, known-issues counts 18/137/15/44/4/5; G3-G6, D6-D8, OQ-D1-3, ADR samples, prototype figures, R1-R6 labels right. gate-records.sh ok (434), known-issues-rule.sh ok; board-scripts.sh not run.
   ```
+Round-1 fixes (High only; findings 2-9 copied unchanged to `architecture/known-issues-architecture.md` §5):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | `sed -n 26p prototypes/page-fit/README.md` → "243 more books: no miss; at most 5 renders at ±15%, 6 at +25%"; table :46-56 max 4 at 0 bias; packet :75 and :93 said ≤ 3 for every book | `phase-4-gate.md:75` and :93 now state ≤ 3 for round 1's 45 books, up to 5 at ±15% and 6 at +25% for the 243 biased books (max 4 at 0), citing README :26, :46-56 and `p4-08`'s real bias (cost-model :225) | `grep -n renders architecture/phase-4-gate.md` → no "every tested book in ≤ 3" left; packet still 187 lines |
+
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
