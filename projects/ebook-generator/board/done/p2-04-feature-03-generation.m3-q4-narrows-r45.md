@@ -4,7 +4,7 @@ title: "Feature 03: Q4 narrows R45; previewed contents that fail the validator"
 phase: 2
 agent: spec-writer
 reviewer: reviewer-spec
-status: todo
+status: done
 modules: []
 depends_on: [p2-04-feature-03-generation]
 repo: knowledge-repo
@@ -61,6 +61,11 @@ The Q4 answer (a previewed chapter 1 that fails the validator is regenerated) na
 - Round 1: pending
 - Round 2: pending
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f03.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f03.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-4a0dce5d: filed by `p2-04-feature-03-generation` (round 1, finding 4, Medium).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f03.md. folded into known-issues-f03.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
