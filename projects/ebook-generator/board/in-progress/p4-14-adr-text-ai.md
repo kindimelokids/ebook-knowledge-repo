@@ -4,7 +4,7 @@ title: "ADR: the text AI provider and the model for each tier"
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0004-text-ai.md]
 depends_on: [p4-08-ai-cost]
 repo: knowledge-repo
@@ -102,3 +102,4 @@ Fixes before round 2 (High only; Mediums and Lows go to `adr/known-issues-adr.md
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: wrote `adr/0004-text-ai.md` (proposed): local routing to `deepseek-flash`, provider by setting, schema through the port, release bar for paying tiers with B1–B8 and their costs; no paid calls (DeepSeek balance $0.43).
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. 
