@@ -120,7 +120,22 @@ Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the li
 - Findings 2-6 are gathered, unfixed, on `p0f-56-fold-release.m1-gathered`.
 
 
-- Round 2: pending
+- Round 2: 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/release.sh:95-98 (factory/scripts/tests/board-scripts.sh, "56 R1" block) | Two branches the fix added have no test: the retry limit (`lost`, exit 2 after FACTORY_CLAIM_ATTEMPTS rejected pushes) and a push refused for a reason other than origin moving (take back, then `die`). Both work today: I checked them by hand in a sandbox (scenarios 1, 1b and 2 below). | Deleting line 97 makes a fold on a busy board retry forever, and board-scripts stays green. Deleting line 95 makes a refusing hook or a permission error retry 4 times and then report "LOST ... the board is busy", and no test notices. |
+| 2 | Low | factory/scripts/release.sh:19-23; factory/standards/claim-protocol.md:96 | The fold can now exit 2 and reads FACTORY_CLAIM_ATTEMPTS. Neither the script header nor the protocol row says so. Both still say "one commit and one push". README.md:66 describes the setting as claim retries only. | The coordinator running AC5 on 155 cards gets exit 2. The protocol's exit-2 guidance (claim-protocol.md:69-74, AGENTS.md rule 2) is about losing a claimed card ("pick another card"), not about retrying the fold later. |
+
+Notes: Checked a3ecbf9, ac035bc, 86fe75a, 7663ae6, and lib.sh kr_sync, kr_push, kr_take_back, kr_put_back, kr_commit_paths. The fold no longer calls kr_publish. A rejected push runs kr_take_back, then syncs and re-runs every check on what origin holds (column, claimed, code card, list grep, duplicate id), as claim.sh does. The fold commit is never rebased. Tests at HEAD: board-scripts 573 ok / 0 failures (20 "56 R1" pass), any-tool 13, session-identity 67, gate-records 1, dry-run 0 unexpected. Failing-first: release.sh at a3ecbf9 gives the 11 failures the card states. Round-1 race3.sh and race.sh re-run: both print "FAIL card 'f-2' is in in-progress/", exit 1; origin has only the claim; A level with origin, clean, no rebase. Sandbox scenarios: retry limit exit 2 nothing moved (also ATTEMPTS=1); refusing hook exit 1 nothing moved; concurrent fold of same card refused; card edited on origin redone carrying the edit, one commit; id removed from list on origin refused; own unpushed commit plus a claim refused, fold not published. After each: clean checkout, no rebase dirs, no stray files. Shared gap with claim.sh, not made worse: kr_commit_paths clears the EXIT trap before the push, so Ctrl-C during the push leaves an unpushed fold commit. AC5 not graded; --folded never run on the real board.
+````
+
+Closure: Passed. Findings 1-2 appended to `p0f-56-fold-release.m1-gathered`.
+
+Note: Reviewer rated finding 1 (untested retry-limit and refused-push branches) Medium rather than the rubric's High for a missing test, because the fix's main behaviour is tested and both branches were checked by hand in a sandbox; coordinator accepts the reviewer's grade.
 
 ## Handoff log
 
@@ -133,3 +148,4 @@ Notes: Reviewed c6ae6ba, 759ba5e, 83697e5, 0c17587, the card, release.sh, the li
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 FAIL (High 1) fixed test-first: a rejected push now takes the fold back and re-checks every card on origin instead of rebasing over it. Findings 2-6 on `p0f-56-fold-release.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 High 1 fixed: rejected fold push is taken back and re-checked on origin; findings 2-6 on .m1-gathered
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 PASS pasted; closure Passed; findings 1-2 on `p0f-56-fold-release.m1-gathered`. AC5 (the 155-card run) is the coordinator.

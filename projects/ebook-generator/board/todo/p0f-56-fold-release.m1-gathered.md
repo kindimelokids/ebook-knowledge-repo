@@ -39,6 +39,15 @@ that run accepts; otherwise any time after `p0f-56-fold-release` is done.
 | 5 | Low | factory/scripts/tests/board-scripts.sh (56 block) | Three refusals have no test: a duplicate id, a list outside the checkout, and the `claimed_by` check at release.sh:64. The test "56 AC2 a claimed card" is actually refused by the column check, because `claim.sh` had already moved fold-claimed to `in-progress/`. | Deleting release.sh:58 (the duplicate check) or release.sh:64 (the claimed check) leaves board-scripts green. |
 | 6 | Low | factory/scripts/release.sh:78-82 | The temp file `$dst.tmp.$$` is written into `done/` but is not in `MOVE_PATHS`, so `kr_undo_move` does not remove it. | A Ctrl-C between the `awk` and the `mv` during a 155-card run leaves an untracked file on the board. `require_clean_board` then refuses every board script until someone deletes it by hand. |
 
+## Round 2 findings
+
+Verbatim from `p0f-56-fold-release` round 2 (PASS). Not fixed.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/release.sh:95-98 (factory/scripts/tests/board-scripts.sh, "56 R1" block) | Two branches the fix added have no test: the retry limit (`lost`, exit 2 after FACTORY_CLAIM_ATTEMPTS rejected pushes) and a push refused for a reason other than origin moving (take back, then `die`). Both work today: I checked them by hand in a sandbox (scenarios 1, 1b and 2 below). | Deleting line 97 makes a fold on a busy board retry forever, and board-scripts stays green. Deleting line 95 makes a refusing hook or a permission error retry 4 times and then report "LOST ... the board is busy", and no test notices. |
+| 2 | Low | factory/scripts/release.sh:19-23; factory/standards/claim-protocol.md:96 | The fold can now exit 2 and reads FACTORY_CLAIM_ATTEMPTS. Neither the script header nor the protocol row says so. Both still say "one commit and one push". README.md:66 describes the setting as claim retries only. | The coordinator running AC5 on 155 cards gets exit 2. The protocol's exit-2 guidance (claim-protocol.md:69-74, AGENTS.md rule 2) is about losing a claimed card ("pick another card"), not about retrying the fold later. |
+
 ## Acceptance criteria
 
 - [ ] AC1 — Finding 2 (Medium): either `README.md`, `factory/INDEX.md` and `definition-of-done.md` are declared in the
@@ -52,6 +61,8 @@ that run accepts; otherwise any time after `p0f-56-fold-release` is done.
 - [ ] AC5 — Finding 6 (Low): the temporary file is written outside `done/`, or is in `MOVE_PATHS`; an interrupt leaves
   the board clean.
 - [ ] AC6 — `board-scripts.sh` and `any-tool.sh` pass.
+- [ ] AC7 — Round 2 finding 1 (Medium): tests cover the retry limit (exit 2, nothing moved) and a push refused for another reason (exit 1, nothing moved); each fails when its branch is deleted.
+- [ ] AC8 — Round 2 finding 2 (Low): the `release.sh` header and the `claim-protocol.md` fold row state the exit 2 and FACTORY_CLAIM_ATTEMPTS; README.md says the setting covers the fold too.
 
 ## Files to load
 
@@ -82,3 +93,4 @@ that run accepts; otherwise any time after `p0f-56-fold-release` is done.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: filed from `p0f-56-fold-release` round 1 findings 2-6.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 findings 1-2 appended under "Round 2 findings"; AC7 and AC8 carry them.
