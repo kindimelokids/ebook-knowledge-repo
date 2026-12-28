@@ -4,7 +4,7 @@ title: "Prototype: will Indian print services take our PDFs, and how low can JPE
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/prototypes/print-files]
 depends_on: [p4-03-page-fit]
 repo: both
@@ -102,3 +102,4 @@ Closure: Passed. Findings 1-5 to `prototypes/print-files/known-issues-print-file
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: PDF half done, ready for review. Results: `prototypes/print-files/README.md`; code: app `card/p4-10-print-files` (`619ba17` question first, `a25b29c` code). Both PDFs fail Pothi's CMYK, IngramSpark's 100% black text and KDP's no-bookmarks/annotations rules; Typst can write CMYK (file C). JPEG floor 95. The printer question waits for the owner to send; nothing sent.
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). PDF half done: demo (Chrome) and Typst PDFs vs 16 quoted KDP/IngramSpark/Pothi rules, Typst CMYK test, JPEG floor 95 at print size; printer question written, unsent. Results prototypes/print-files/README.md; app card/p4-10-print-files a25b29c
 - 2026-12-29 s-Prashants-MacBook-Pro-747442ec: round 1 PASS (fresh `reviewer-architecture`, high) pasted; its 3 Mediums and 2 Lows copied unchanged to `prototypes/print-files/known-issues-print-files.md`, not fixed. Prototype branch stays pushed and unmerged.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: released to done/. Passed: round 1 VERDICT: PASS
