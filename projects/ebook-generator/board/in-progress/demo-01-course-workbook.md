@@ -38,7 +38,7 @@ builds on it without its own review.
 
 ## Acceptance criteria
 
-- [ ] AC1 — **Text:** from a topic and a page count N (24, 60 or 120), the app asks Claude Sonnet 5.5 for an outline,
+- [x] AC1 — **Text:** from a topic and a page count N (24, 60 or 120), the app asks Claude Sonnet 5.5 for an outline,
   then the chapters, through the Anthropic API. It reads the key from `ebook-app/.env.local`, which is git-ignored,
   and never logs or commits the key. Words are budgeted from `p4-03`'s measured 177.5 body words per page for the
   Course workbook (`prototypes/page-fit/README.md` §Q1). Every call's tokens are recorded, and the README states the
@@ -50,7 +50,7 @@ builds on it without its own review.
 - [x] AC3 — **Page:** `npm run demo` (or one stated command) starts a local web page. It has a topic field, a page-count
   choice, a progress state while the book is written and rendered, an error state that shows what failed (missing
   key, API error, render error), and a download link when the PDF is ready.
-- [ ] AC4 — **Proof:** three demo books are made on this machine, one each at 24, 60 and 120 pages, on three topics.
+- [x] AC4 — **Proof:** three demo books are made on this machine, one each at 24, 60 and 120 pages, on three topics.
   For each, the README records the time taken, the page count against N, the tokens and the cost. The PDFs are not
   committed. A few unit tests cover the word budget and page-count check.
 - [x] AC5 — Lives under `ebook-app/demo/` on branch `card/demo-01-course-workbook` in its own worktree
@@ -73,7 +73,20 @@ builds on it without its own review.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-28, 0 items fixed.
+  Full suite: 43 of 43 pass (`cd demo && npm test`). `npm run calibrate 2` re-run: 30 of 30, as the README states.
+  Diff `master..card/demo-01-course-workbook` touches only `demo/`; no dependency added; no TODO, `.only` or skip.
+  Tests before code: `33ba413` (failing tests) precedes `787d1f5`; the provider change (`1fb3160`) had its 4 new test
+  files fail first (module not found, then 1 fail), see the handoff log. Tests are named after behaviour, not after AC
+  numbers (author's style from round 0); the table below maps them.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | Owner changed the model 2026-12-28 (HANDOFF §Decisions; README "Where this differs"): DeepSeek `deepseek-flash` by default, Sonnet 5.5 with `AI_PROVIDER=anthropic`. Outline then chapters: `src/writer.js`. Key from `.env.local`: `src/ai-config.js:36`; never in an error: `src/openai-client.js:76`, `test/openai-client.test.js:54`, `test/claude.test.js:38`; `.env*.local` git-ignored (`ebook-app/.gitignore:12`). Tokens per call: `src/openai-client.js:44`, `src/claude.js:31`, kept in `out/<id>.json` (`src/order.js:42-43`). Cost of each book: `demo/README.md:72-81`. Words: 400 a page measured here, not 177.5 (handoff log 2026-12-27) | Yes, with the owner's model change |
+| AC2 | Headless Chrome `src/pdf.js:23`; theme `demo/theme/course.css`; at most 2 fit renders plus 1 contents render (`src/book.js`). Proof: 24 met, 60 met (62), **120 missed (125)**, reported in the record, on the page, CLI exit 2, and `demo/README.md:81` | **2 of 3 in range**; the miss is reported. Owner kept it as is, 2026-12-28 |
+| AC3 | `npm run demo`, http://localhost:4310; states in `public/index.html`; `test/server.test.js` | Yes (round 0) |
+| AC4 | Three books on this Mac, 2026-12-28: `demo/README.md:72-81` (time, pages vs N, tokens, cost); PDFs in git-ignored `demo/out/`; budget and page-check tests `test/budget.test.js:7-18` | Yes |
+| AC5 | Everything under `ebook-app/demo/`, branch `card/demo-01-course-workbook`, worktree `ebook-app-wt/demo-01-course-workbook`; README line 3 marks it a demo | Yes |
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -99,3 +112,7 @@ builds on it without its own review.
   Next: key in `ebook-app/.env.local`, run the three proof books, fill the README table, pre-flight, release to review.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: STALE CLAIM BROKEN by s-Prashants-MacBook-Pro-312bee73 (was 's-Ashishs-MacBook-Air-bc642d6c'). Owner asked this checkout to take the card on 2026-12-28; claim from s-Ashishs-MacBook-Air-bc642d6c passed 24h. Its work is pushed on card/demo-01-course-workbook and continues here.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner has no Anthropic API budget; chose DeepSeek for now, any provider by setting
+  (HANDOFF §Decisions). App `1fb3160`: `src/ai-config.js`, `src/ai.js`, `src/openai-client.js`, `src/schema-check.js`, 4 test files
+  written first (failed: modules missing), then the code; 43 of 43 pass. Proof books with DeepSeek (`12a8379`): 24 met, 60 met at 62,
+  **120 missed at 125** (first draft short, the growth correction overshoots). Owner: keep as is. Pre-flight done; to review.
