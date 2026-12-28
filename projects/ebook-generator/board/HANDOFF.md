@@ -36,6 +36,8 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
+**2026-12-29 (s-p4-08, checkout knowledge-repo-p4-01): `p4-08-ai-cost` is done** (round 1 FAIL, 2 High fixed; round 2 PASS). 14 real books on DeepSeek `deepseek-flash` (thinking off), $1.33 billed of the $2 limit. Text cost at peak price (off-peak half): **Basic ₹0.58–11.35, mean ₹5.79; Premium English ₹3.35–50.82, Hindi course ₹62.00** (Hindi case and how-to not run: cap; projected ≈ ₹73 and ≈ ₹39, `UNVERIFIED`). Basic fits the ₹20 price; over N1's ₹10 at peak for 2 of 8 on text alone. By the committed rubric flash as prompted is **not** good enough for either tier: 31% of chapters fail the format/length checks (judge alone passes 97–98%). For `p4-11`/`p4-14`: `prototypes/ai-cost/README.md`. Follow-up `p4-08-ai-cost.m1-gathered` (Mediums/Lows). Deferred: other providers (owner's keys), human blind scoring.
+
 **2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `p0f-55-lean-review` is written, in `in-progress/` for review.** A paper
 Medium or Low now goes into a known-issues list, not a card (`review-loop.md` §Follow-up cards); review depth follows risk
 (§Decisions). The 155 open `p2-…` follow-up cards are folded, unchanged, into `specs/features/known-issues-f01.md` to
