@@ -141,6 +141,11 @@ printf '# Notes\n\nfold-1 fold-2 fold-nl\n' > "$SPECS/notes-t.md"
 for c in fold-1 fold-2 fold-3 fold-nl fold-x1 fold-x10; do make_card todo "$c" </dev/null; done
 make_card todo fold-code repo=ebook-app </dev/null
 make_card todo fold-claimed </dev/null
+# p0f-56 round 1, High 1: a claim that lands between the fold's sync and its push.
+for c in rb-1 rb-2 rb-3 rs-1 rs-2 rs-3 ro-1 ro-2 ro-3; do
+  case "$c" in rb-*) i=0; while [ $i -lt 60 ]; do echo "Line $i of a real card body."; i=$((i+1)); done ;; *) echo "short" ;; esac | make_card todo "$c"
+done
+printf -- '- rb-1 rb-2 rb-3 rs-1 rs-2 rs-3 ro-1 ro-2 ro-3\n' >> "$SPECS/known-issues-t.md"
 make_card review fold-review claimed_by=me "claimed_at=$NOW" </dev/null
 build_sandbox
 
@@ -1047,6 +1052,39 @@ check "56 AC1 a folded card cannot be claimed"            exits 2 "$B" claim fol
 check "56 AC1 an absolute list path works"                 run "$A" release --folded "$A/$KI" -m "folded into known-issues-t.md" fold-x10
 check "56 AC4 the other session sees the fold"          equal "$(git -C "$B" pull -q --rebase && ls "$B/$BOARD_REL/done" | grep -c "^fold-")" 4
 
+
+# p0f-56 round 1, High 1: the fold's push can be rejected because a session claimed one of its cards.
+# The fold must then be undone and every check run again on what origin holds, never rebased over it.
+cat > "$A/.git/hooks/pre-push" <<HOOK
+#!/bin/sh
+[ -s "$TMP/hookcmd" ] || exit 0
+cmd="\$(cat "$TMP/hookcmd")"; : > "$TMP/hookcmd"
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE
+eval "\$cmd" >/dev/null 2>&1
+exit 0
+HOOK
+chmod +x "$A/.git/hooks/pre-push"
+git -C "$A" pull -q --rebase
+claim_between() { printf '"%s/factory/scripts/claim.sh" %s\n' "$B" "$1" > "$TMP/hookcmd"; }
+for kind in rb rs; do
+  claim_between "$kind-2"
+  check "56 R1 $kind: a claim between sync and push refuses the fold" refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" "$kind-1" "$kind-2" "$kind-3"
+  check "56 R1 $kind: ... naming the claimed card"         says "$kind-2"
+  check "56 R1 $kind: ... leaves no rebase behind"         test ! -d "$A/.git/rebase-merge" -a ! -d "$A/.git/rebase-apply"
+  check "56 R1 $kind: ... and a clean checkout"            equal "$(git -C "$A" status --porcelain)" ""
+  git -C "$A" fetch -q
+  check "56 R1 $kind: ... the claim is on origin"          test -n "$(git -C "$A" ls-tree -r --name-only origin/master | grep "in-progress/$kind-2.md")"
+  check "56 R1 $kind: ... the other cards are not folded on origin" equal "$(git -C "$A" ls-tree -r --name-only origin/master | grep -c "done/$kind-")" 0
+  check "56 R1 $kind: ... and not folded here"             equal "$(git -C "$A" ls-tree -r --name-only HEAD | grep -c "done/$kind-")" 0
+  check "56 R1 $kind: ... nor in the same two columns"     equal "$(git -C "$A" ls-tree -r --name-only origin/master | grep -c "/$kind-2.md")" 1
+done
+git -C "$A" pull -q --rebase
+printf 'cd "%s" && git pull -q --rebase && echo x > kitest/other.txt && git add kitest/other.txt && git commit -qm other && git push -q\n' "$B" > "$TMP/hookcmd"
+check "56 R1 an unrelated push in between: the fold is redone" run "$A" release --folded "$KI" -m "folded into known-issues-t.md" ro-1 ro-2 ro-3
+check "56 R1 ... all three are on origin in done/"       equal "$(git -C "$A" fetch -q; git -C "$A" ls-tree -r --name-only origin/master | grep -c "done/ro-")" 3
+check "56 R1 ... and none left in todo/"                 equal "$(git -C "$A" ls-tree -r --name-only origin/master | grep -c "todo/ro-")" 0
+check "56 R1 ... and the checkout is level with origin"  equal "$(git -C "$A" rev-parse HEAD)" "$(git -C "$A" rev-parse origin/master)"
+rm -f "$A/.git/hooks/pre-push"
 
 # --- the race itself still has one winner ---------------------------------------
 git -C "$B" pull -q --rebase
