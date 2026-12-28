@@ -1,21 +1,21 @@
 ---
-id: p2-06-feature-05-book-types.m11-d3-date
-title: "Feature 05: D3's delegation date"
+id: p2-06-feature-05-book-types.m10-card-line-count
+title: "Feature 05: card records 274 lines, file has 281"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-06-feature-05-book-types]
 repo: knowledge-repo
 severity: Low
-source: review of p2-06-feature-05-book-types round 2, 2026-12-23 (finding 4, Low)
+source: review of p2-06-feature-05-book-types round 2, 2026-12-23 (finding 3, Low)
 claimed_by:
 claimed_at:
 branch:
 created: 2026-12-23
 ---
 
-# p2-06-feature-05-book-types.m11-d3-date — Feature 05: D3's delegation date
+# p2-06-feature-05-book-types.m10-card-line-count — Feature 05: card records 274 lines, file has 281
 
 ## INDEX
 1. [Goal](#goal)
@@ -28,11 +28,11 @@ created: 2026-12-23
 
 ## Goal
 
-D3 was re-chosen in the round-1 fix on 2026-12-23 but carries "owner-delegated 2026-12-22".
+The card's What changed table gives the file as 274 lines; after the round-1 fixes it is 281.
 
 ## Acceptance criteria
 
-- [ ] AC1 — D3's label carries the date it was chosen, and the trace rows match. Any choice with more than one real answer goes to the owner (spec-interview), or is recorded as "owner-delegated" if delegated.
+- [ ] AC1 — The card's record matches the file's line count. Any choice with more than one real answer goes to the owner (spec-interview), or is recorded as "owner-delegated" if delegated.
 - [ ] AC2 — Any owner answer, and any change another feature file or SPEC.md needs, is recorded on this card for `p2-15`.
 
 ## Files to load
@@ -58,6 +58,11 @@ D3 was re-chosen in the round-1 fix on 2026-12-23 but carries "owner-delegated 2
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f05.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f05.md.
+
 ## Handoff log
 
-- 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: filed from `p2-06-feature-05-book-types` round 2 (finding 4). No card waits for it.
+- 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: filed from `p2-06-feature-05-book-types` round 2 (finding 3). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f05.md. folded into known-issues-f05.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

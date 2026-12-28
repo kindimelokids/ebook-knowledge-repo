@@ -3,7 +3,7 @@ id: p2-06-feature-05-book-types.m1-picture-extras-per-book
 title: "Feature 05: picture-book extras per book vs feature-04 AC8"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-06-feature-05-book-types]
 repo: knowledge-repo
@@ -59,7 +59,12 @@ AC17 and AC19 put a picture book's extras once per book, but feature-04 AC8 chec
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f05.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f05.md.
+
 ## Handoff log
 
 - 2026-12-23 s-Prashants-MacBook-Pro-68a4addf: filed from `p2-06-feature-05-book-types` round 1 (finding 3). No card waits for it.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner settled X8 (SIGN-OFF.md, 2026-12-23): extras once at the end of a picture book. `p2-20` brought feature-04 AC8 and SPEC F2 in line. Still open here: feature-02 AC6 and AC7 offer picture books extras "after each chapter" (p2-20 round 1 finding 4).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f05.md. folded into known-issues-f05.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
