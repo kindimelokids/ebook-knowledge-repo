@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.m1-given-when-then
 title: "Feature 07: every criterion in Given / when / then"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-08-feature-07-editor]
 repo: knowledge-repo
@@ -57,6 +57,11 @@ About twelve criteria of `specs/features/feature-07-editor.md` (AC3, AC7, AC8, A
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f07.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f07.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: filed from `p2-08` round 1 (finding 2). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f07.md. folded into known-issues-f07.md (p0f-55 AC4, rule from p0f-55; script p0f-56)

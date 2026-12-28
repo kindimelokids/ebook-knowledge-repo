@@ -3,7 +3,7 @@ id: p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not
 title: "Feature 07: Q13 names p2-05 where D4 came from p2-05-…f1"
 phase: 2
 agent: spec-writer
-status: todo
+status: done
 modules: []
 depends_on: [p2-08-feature-07-editor.f1-rewrite-validates-user-text.f1-template-check-not-rewritten]
 repo: knowledge-repo
@@ -56,6 +56,11 @@ Q13's prose and row say it was settled "in `p2-05`" and name only D1 in the pros
 - Round 1: pending
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
+## Review — outcome: FOLDED into projects/ebook-generator/specs/features/known-issues-f07.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/specs/features/known-issues-f07.md.
+
 ## Handoff log
 
 - 2026-12-22 s-Prashants-MacBook-Pro-2e1539d7: filed from the depth-2 card's round 1 (finding 2). No card waits for it.
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/ as folded into projects/ebook-generator/specs/features/known-issues-f07.md. folded into known-issues-f07.md (p0f-55 AC4, rule from p0f-55; script p0f-56)
