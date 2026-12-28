@@ -4,7 +4,7 @@ title: "The cost model: measured ₹ per book per tier, and the prices it allows
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/cost-model.md]
 depends_on: [p4-08-ai-cost, p4-06-hosting-jobs, p4-05-payment-provider]
 repo: knowledge-repo
@@ -125,3 +125,4 @@ Notes: round-1 High 1 fixed; every measured b, I5 value, §3-§9 figure and §1 
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: round 2 PASS; findings 1-3 to known-issues-architecture.md.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. round 1 FAIL: 1 High (fixed in d6040fb)
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). 
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to done/. VERDICT: PASS
