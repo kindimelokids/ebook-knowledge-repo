@@ -68,7 +68,7 @@ change to the criteria: a record of how the owner's decisions apply to them, for
 | AC1 | `adr/0005-image-ai.md` follows `factory/templates/adr.md` (Decision :30, Consequences :140, Alternatives rejected :125, Context :174, Evidence :185, Revisit when :218); decides placeholder pictures behind `images` (:32–:63, spec :64–:88, settings :90–:105); every fact E1–E23 has a URL or committed path and date (:185–:216) | yes, as read above |
 | AC2 | Provider and model deferred to `p4-09` by the owner (E2, :190); questions it must settle Q1–Q10 (:107–:123); provider ADR as a follow-up (:162–:163) | deferred (owner 2026-12-28) |
 | AC3 | Module `images` named (:32–:35, :93); vendor types inside its adapter only (:151–:152, :155–:156); ten rejected alternatives, each with a trigger (:127–:138); Revisit when (:218–:228) | yes |
-| AC4 | `adr/INDEX.md` line 10, 228 lines; `wc -l projects/ebook-generator/adr/0005-image-ai.md` → 228 | yes |
+| AC4 | `adr/INDEX.md` line 11, 228 lines; `wc -l projects/ebook-generator/adr/0005-image-ai.md` → 228 | yes |
 
 Numbers re-run on 2026-12-29: frame pixels and ppi (`python3`, the ADR's §Arithmetic: 2067, 2130, 2001 × 600, 297.3,
 288.5 ppi, aspects 1.667, 2.107, 1.543, 3.335); `p4-04`'s `images.py` re-run (E22: 126 files, 45,556,536 bytes,
