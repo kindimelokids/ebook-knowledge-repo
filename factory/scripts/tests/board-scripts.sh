@@ -134,6 +134,14 @@ twice_failed | pasted stays 2
 for c in idx-keep idx-move add-fails lands; do make_card todo "$c" </dev/null; done
 for c in detached no-app many old-link; do make_card todo "$c" repo=ebook-app </dev/null; done
 for c in no-verdict overlap locked stale-as; do make_card todo "$c" </dev/null; done
+# p0f-56: folding a todo card into a known-issues list.
+SPECS="$SEED/kitest"; mkdir -p "$SPECS"
+printf '# Known issues\n\n- fold-1 and fold-2: a thing.\n- (fold-3.) another.\n- fold-code, fold-claimed, fold-review, fold-x10\n' > "$SPECS/known-issues-t.md"
+printf '# Notes\n\nfold-1 fold-2 fold-nl\n' > "$SPECS/notes-t.md"
+for c in fold-1 fold-2 fold-3 fold-nl fold-x1 fold-x10; do make_card todo "$c" </dev/null; done
+make_card todo fold-code repo=ebook-app </dev/null
+make_card todo fold-claimed </dev/null
+make_card review fold-review claimed_by=me "claimed_at=$NOW" </dev/null
 build_sandbox
 
 # --- p0f-02: only code cards get a branch --------------------------------------
@@ -998,6 +1006,47 @@ FACTORY_WT_ROOT="$TMP/oldlink" \
 check "38 AC5 an old shared link is not followed"       refused "$A" worktree create old-link
 check "38 AC5 ... and the message says what it is"      says "knowledge-repo checkout"
 check "38 AC5 ... and nothing was made in this repo"    equal "$(git -C "$A" status --porcelain)" ""
+
+not_in()   { [ ! -f "$A/$BOARD_REL/$1/$2.md" ]; }
+not_grep() { ! grep -qF -- "$1" "$2"; }
+# --- p0f-56: a todo card folded into a known-issues list -------------------------
+KI=kitest/known-issues-t.md
+run "$A" claim fold-claimed || abort "claim fold-claimed"
+git -C "$A" pull -q --rebase
+check "56 AC2 a card that is not in the list is refused"   refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-nl
+check "56 AC2 ... and the card is named"                   says "fold-nl"
+check "56 AC2 a longer id is not the card's id"            refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-x1
+check "56 AC2 a file not named known-issues-*.md"          refused "$A" release --folded kitest/notes-t.md -m "folded into notes-t.md" fold-1
+check "56 AC2 a list that does not exist"                  refused "$A" release --folded kitest/known-issues-none.md -m "folded into known-issues-none.md" fold-1
+check "56 AC2 a claimed card"                              refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-claimed
+check "56 AC2 a card in review/"                           refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-review
+check "56 AC2 a code card"                                 refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-code
+check "56 AC2 an unknown card"                             refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-ghost
+check "56 AC1 no note is refused"                          refused "$A" release --folded "$KI" fold-1
+check "56 AC1 a note that names no list is refused"        refused "$A" release --folded "$KI" -m "done" fold-1
+check "56 AC1 --folded needs its value"                    refused "$A" release --folded
+check "56 AC1 no card ids is refused"                      refused "$A" release --folded "$KI" -m "folded into known-issues-t.md"
+check "56 AC2 one bad id in many moves none"               refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-1 fold-nl
+check "56 AC2 ... the good one stays in todo/"             in_col "$A" todo fold-1
+check "56 AC2 --folded takes no other destination"         refused "$A" release fold-1 done --folded "$KI" -m "folded into known-issues-t.md"
+check "56 AC2 a refusal leaves the checkout clean"         equal "$(git -C "$A" status --porcelain)" ""
+before="$(git -C "$A" rev-list --count HEAD)"
+check "56 AC3 three cards fold in one call"                run "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-1 fold-2 fold-3
+check "56 AC3 ... one commit"                              equal "$(( $(git -C "$A" rev-list --count HEAD) - before ))" 1
+check "56 AC3 ... pushed"                                  equal "$(git -C "$A" rev-parse HEAD)" "$(git -C "$REMOTE" rev-parse master)"
+check "56 AC1 ... the card is in done/"                    in_col "$A" done fold-2
+check "56 AC1 ... and no longer in todo/"                  not_in todo fold-2
+check "56 AC1 ... status says done"                        equal "$(field "$A" done fold-3 status)" "done"
+check "56 AC1 ... the closure marker names the list"       grep -qF "## Review — outcome: FOLDED into $KI" "$A/$BOARD_REL/done/fold-1.md"
+check "56 AC1 ... the handoff log records the fold"        grep -qE "^- .*folded into $KI" "$A/$BOARD_REL/done/fold-1.md"
+check "56 AC1 ... and the claim stays empty"               equal "$(field "$A" done fold-1 claimed_by)" ""
+check "56 AC1 ... a fold does not name the other cards"    not_grep "fold-2" "$A/$BOARD_REL/done/fold-1.md"
+check "56 AC1 a folded card cannot be folded again"        refused "$A" release --folded "$KI" -m "folded into known-issues-t.md" fold-1
+git -C "$B" pull -q --rebase
+check "56 AC1 a folded card cannot be claimed"            exits 2 "$B" claim fold-1
+check "56 AC1 an absolute list path works"                 run "$A" release --folded "$A/$KI" -m "folded into known-issues-t.md" fold-x10
+check "56 AC4 the other session sees the fold"          equal "$(git -C "$B" pull -q --rebase && ls "$B/$BOARD_REL/done" | grep -c "^fold-")" 4
+
 
 # --- the race itself still has one winner ---------------------------------------
 git -C "$B" pull -q --rebase
