@@ -9,7 +9,7 @@
 1. [ADR 0005 round 1, findings 3-6](#adr-0005-round-1-findings-3-6) — `images`: frame size call path, placeholder timing, two decisions, the map's Ports pointer
 2. [ADR 0005 round 2, findings 1-2](#adr-0005-round-2-findings-1-2) — `images`, `validator`: no judge backstop on a non-Vercel worker; no read of a stored stand-in mark
 3. [ADR 0002 round 1, findings 3-9](#adr-0002-round-1-findings-3-9) — `jobs`, `generation`, `account-closure`: Mac sleep mid-job, `closure.steps` backlog vs the 10-minute bound, no worker restart, demo's 120-page miss, render runs counted, Q5/Q6 settings, sweep-key growth
-4. [ADR 0004 round 1, findings 2-11, and round 2, findings 2-6](#adr-0004-round-1-findings-2-11-and-round-2-findings-2-6) — `ai-text`: six decisions in one, strict-mode schema limits, image input, judge independence, B6/B8 figures, catalog check, prices, the bar's N7 sample, marks and languages
+4. [ADR 0004 round 1, findings 2-11, and round 2, findings 2-6](#adr-0004-round-1-findings-2-11-and-round-2-findings-2-6) — `ai-text`: six decisions in one, strict-mode schema limits, image input, judge independence, B6/B8 figures, catalog check, prices, the bar's N7 sample, marks and languages, the bar's short form
 
 ## ADR 0005 round 1, findings 3-6
 
