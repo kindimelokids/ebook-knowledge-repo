@@ -43,7 +43,8 @@ Do not load artifact bodies. You route work; you do not evaluate content.
    reviewer before assigning new work: a fresh session or agent of any tool (one way to do
    it, in Claude Code: a subagent, through the `Agent` tool).
 4. **Triage findings** — Critical/High go back to the author's session;
-   Medium/Low become new cards in `todo/`. A round-2 FAIL **splits**: each
+   Medium/Low become new cards in `todo/` on code, and entries in the known-issues list on a
+   document ([review-loop.md](../standards/review-loop.md#follow-up-cards)). A round-2 FAIL **splits**: each
    surviving Critical/High becomes its own card via `split.sh`, and the parent
    closes with the scope that passed. At decomposition depth 2 the finding is
    accepted and recorded instead. Never start a round 3, and **never park a card
@@ -65,8 +66,12 @@ to do it, in Claude Code: `TodoWrite`). The board stays the record; the list is 
   for them. A finished agent reports back by itself.
 - **Explicit model and effort.** Start every agent with a model and an effort level, per the
   model and effort table in `HANDOFF.md` §Decisions made since KICKOFF. Each agent file carries
-  a default `effort:`; pass these exceptions yourself: `xhigh` for reviews of design, payment
-  and gate cards, and Sonnet 5.5 at `low` for wording follow-ups.
+  a default `effort:`; pass these exceptions yourself, **review depth by risk** (owner, 2026-12-27,
+  `p0f-55`):
+  - Opus 5.5 at `xhigh` only for reviews of payment, refund and deletion **code**, and of
+    phase-gate cards;
+  - Opus 5.5 at `high` for reviews of a paper design or ADR, payment and deletion ones included;
+  - Sonnet 5.5 at `low` for wording and spec follow-ups, and their reviews.
 - **Scoped briefs.** A follow-up card's reviewer gets the scoped review
   ([review-loop.md](../standards/review-loop.md#reviewer-constraints)); a brief names sections,
   not whole files.

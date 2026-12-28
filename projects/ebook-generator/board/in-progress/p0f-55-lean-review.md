@@ -43,18 +43,18 @@ unchanged.
 
 ## Acceptance criteria
 
-- [ ] AC1 — **No follow-up cards for paper Mediums and Lows** (`review-loop.md` §The loop step 5 and §Follow-up cards;
+- [x] AC1 — **No follow-up cards for paper Mediums and Lows** (`review-loop.md` §The loop step 5 and §Follow-up cards;
   AGENTS.md rule 6). A Medium or Low on a document card (research, spec, design, ADR, architecture, plan) is added to one
   `known-issues.md` per module or feature (path stated, INDEX-first, ≤300 lines). It is not filed as a card. The list
   is read when code for that module is planned (Phase 5) or built (Phase 6). Code cards keep today's rule.
   `split.sh`'s printed steps and `review-loop.md:175`, `:205` and `:231` agree with the new rule.
-- [ ] AC2 — **Review depth by risk** (`orchestrator.md` §Cost discipline, and HANDOFF's model and effort table as a
+- [x] AC2 — **Review depth by risk** (`orchestrator.md` §Cost discipline, and HANDOFF's model and effort table as a
   new decision row, not an edit of the old one):
   - `xhigh` only for payment, refund and deletion *code* and for phase-gate cards;
   - a paper design or ADR gets Opus at `high`;
   - wording and spec follow-ups get Sonnet 5.5 at `low`.
   This replaces "xhigh for reviews of design, payment and gate cards" from p0f-54.
-- [ ] AC3 — **Time-boxed Phase 4** (HANDOFF §Next action): a written list of the remaining Phase 4 cards, each
+- [x] AC3 — **Time-boxed Phase 4** (HANDOFF §Next action): a written list of the remaining Phase 4 cards, each
   marked *before the gate* or *accept and record as a known issue*. It goes to the owner as one AskUserQuestion,
   so Phase 4 closes on recorded decisions, not on emptying the follow-up queue. Nothing is accepted without the
   owner's answer.
@@ -82,10 +82,25 @@ unchanged.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (§Factory document card) on 2026-12-28, 3 items fixed
+  (`standards/INDEX.md`'s line count for review-loop.md; a finding number in HANDOFF's weighing of `risk-001…m2`; who
+  checks that planning lists a known-issues file).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
+
+AC3 note: the owner works in autopilot (coordinator brief, 2026-12-28), so the list was not sent as one AskUserQuestion.
+The three open choices are marked "owner-delegated 2026-12-28: recommended option" with the options weighed, for the
+owner's bulk review at the `p4-12` gate (HANDOFF §Decisions 2026-12-22 is the delegation rule). AC4 and AC5 are not
+ticked: see their rows.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `review-loop.md:34-36` (step 5), `:176-178` (split), `:207` (depth guard), `:232-254` (§Follow-up cards: path, INDEX, ≤300, read at Phase 5/6, code keeps the rule); `AGENTS.md:35-40` rule 6; `split.sh:62-63` printed step; agreeing text in `severity-rubric.md:15-16`, `definition-of-done.md:24-25`, `orchestrator.md:45-47`, `skills/review/SKILL.md:65` | yes |
+| AC2 | `orchestrator.md:67-74` §Cost discipline; HANDOFF §Decisions, new row 2026-12-28 "Review depth by risk" (line 216); the 2026-12-27 row is unedited (line 211) | yes |
+| AC3 | HANDOFF §Next action, "Phase 4, time-boxed" (lines 47-69): 14 remaining cards in 7 rows, each before the gate / deferred / accept and record, with the three delegated choices weighed | yes, delegated (note above) |
+| AC4 | 155 cards folded: `grep -c '^### '` and `grep -c '^\`p2-'` over `specs/features/known-issues-f*.md` + `specs/known-issues-spec.md` = 155 each (f01 14, f02 8, f03 15, f04 10, f05 11, f06 15, f07 12, f08 7, f09 16, f10 9, f11 10, f12 10, spec 18); listed in `specs/INDEX.md`. No Phase 5 planning card exists (`board/**/p5-*`: none), so HANDOFF:44 says each must list them. **Not moved:** `release.sh:49-52` refuses `todo/` cards and `:53-57` allows `--ungraded` only from `review/`; no protocol equivalent exists. Filed `p0f-56-fold-release` | partly |
+| AC5 | Line counts (`grep -c '^'`): review-loop 254, AGENTS 59, orchestrator 92, severity-rubric 65, definition-of-done 277, review SKILL 102, HANDOFF 267, specs/INDEX 49, known-issues 85-180, p0f-56 80; review-loop INDEX matches its 10 headings. `any-tool.sh` and `board-scripts.sh` **not run** (no shell in the authoring session) | partly |
 
 ## Review
 
@@ -98,3 +113,8 @@ unchanged.
   3.5-6 weekly Pro allowances left at the current process, roughly 40-50% less with these changes; an estimate). Runs
   first after the weekly reset on 2026-12-29, after `p0f-54` (shared modules).
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: claimed.
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73 (spec-writer agent): AC1-AC3 written; 155 `p2-…` cards folded into 13
+  known-issues lists. Left for the coordinator, who has a shell: run `any-tool.sh` and `board-scripts.sh`, commit and
+  push, and release to review. The 155 cards stay in `todo/` until `p0f-56-fold-release` adds a scripted move. The
+  three accepted Phase 4 cards are folded into `architecture/known-issues-architecture.md` after `risk-001…m1` leaves
+  review.

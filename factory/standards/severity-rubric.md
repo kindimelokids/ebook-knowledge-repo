@@ -12,8 +12,8 @@
 |---|---|---|
 | **Critical** | The output is wrong or unusable as-is. Shipping it causes data loss, money loss, legal exposure, or makes downstream work build on a false premise. | Fix in this round. If it survives round 2, it becomes its own fix card — it never parks the parent. |
 | **High** | A real defect that will cost significant rework or break a stated requirement, but is contained and recoverable. | Fix in this round. If it survives round 2, it becomes its own fix card. |
-| **Medium** | Works, but violates a standard, duplicates existing work, or will confuse the next session. | New card in `todo/`. **Never** fixed inside the review loop. |
-| **Low** | Style, wording, naming, optional polish. | New card in `todo/`, or dropped. |
+| **Medium** | Works, but violates a standard, duplicates existing work, or will confuse the next session. | New card in `todo/` on code; on a document, an entry in its known-issues list ([review-loop.md](review-loop.md#follow-up-cards)). **Never** fixed inside the review loop. |
+| **Low** | Style, wording, naming, optional polish. | As Medium (a card on code, the known-issues list on a document), or dropped. |
 
 A severity is a statement about the defect, never about whether work may continue.
 Nothing in this rubric parks a card: a surviving Critical or High splits into a

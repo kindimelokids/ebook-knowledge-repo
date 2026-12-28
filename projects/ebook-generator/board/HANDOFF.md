@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-27 by session `s-Ashishs-MacBook-Air-bc642d6c`
+> Last updated: 2026-12-28 by session `s-Prashants-MacBook-Pro-312bee73`
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -35,6 +35,38 @@ The main gap: **no cost for the text of a whole book is confirmed.** All of them
 a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
 ## Next action
+
+**2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `p0f-55-lean-review` is written, in `in-progress/` for review.** A paper
+Medium or Low now goes into a known-issues list, not a card (`review-loop.md` §Follow-up cards); review depth follows risk
+(§Decisions). The 155 open `p2-…` follow-up cards are folded, unchanged, into `specs/features/known-issues-f01.md` to
+`-f12.md` and `specs/known-issues-spec.md` (in `specs/INDEX.md`). **They are still in `todo/`:** `release.sh` releases no
+`todo/` card and has no equivalent, so the new `p0f-56-fold-release` adds the move and runs it. Never move them by hand or
+work one as a card. **No Phase 5 planning card exists yet: each must list its feature's `known-issues-fNN.md` and
+`specs/known-issues-spec.md` in `Files to load`.**
+
+**Phase 4, time-boxed (`p0f-55` AC3).** Phase 4 closes on this list, not on an empty follow-up queue. The owner's two
+2026-12-28 decisions (§Decisions) settle all but three. Those three are owner-delegated 2026-12-28 (recommended option),
+for the owner's bulk review at the `p4-12` gate:
+
+| Remaining card | Before the gate, or accept and record as a known issue | Settled by |
+|---|---|---|
+| `p4-06`, `p4-08`, `p4-10` (PDF half), `p4-13`, `p4-14`, `p4-15`, `p4-11` | before the gate, local first | owner 2026-12-28 |
+| `p4-12` | the gate, with every deferred and accepted item on its packet | owner 2026-12-28 |
+| `p4-07` (Vercel), `p4-09` (image AI) | deferred until before launch, each with its risk on the gate packet | owner 2026-12-28 |
+| `risk-001…m1-gathered` (in review) | before the gate: a High is fixed or split, never accepted at a gate | the review loop |
+| `p4-01-module-map.m12-gathered` | accept and record | owner-delegated 2026-12-28: recommended option |
+| `p4-04-renderer-bench.m1-gathered` | accept and record; `p4-11` and `p4-13` read its finding 1 | owner-delegated 2026-12-28: recommended option |
+| `risk-001-provider-refund-outside-tx.m2-gathered` | accept and record; f09/f10 planning reads it | owner-delegated 2026-12-28: recommended option |
+
+Weighed. `p4-01…m12` (a check's header comment and two AC sentences overclaim): a card before the gate costs a round
+and fixes wording only; accepting costs nothing, as the module map is read again at Phase 5. `p4-04…m1` (Typst's cost
+floor from the wrong measure; heading and Devanagari font gaps; README): a fix before the gate would protect `p4-11`'s
+cost model, but `p4-11` and `p4-13` can read finding 1 themselves for less. `risk-001…m2` (refund doc: a 6-month 400 row;
+an `owner-fix` on a `pending` read; AC9's list; the age mark): finding 3 touches money, but another paper round would
+lengthen the chain that did not converge (parent, `.f1`, `.m1`, `.m2`). The refund code is planned against it and
+reviewed at `xhigh`. Each accepted card's findings go, word for word, to
+`architecture/known-issues-architecture.md` once `risk-001…m1` leaves review (`architecture/` is under review now), and
+the card leaves `todo/` by `p0f-56`'s move.
 
 **2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `demo-01-course-workbook` is done** (round 1 PASS, merged to app `master`
 `9260ef4`). It runs on DeepSeek by default, any provider by setting (owner, 2026-12-28; §Decisions). Proof books: 24 met, 60 met
@@ -117,7 +149,7 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 | Column | Cards |
 |---|---|
-| todo | `p3-01` to `p3-13` (Phase 3) · ~150 Medium/Low `p2-….m<n>` cards (`p2-20….m1` to `.m12` included) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
+| todo | `p3-01` to `p3-13` (Phase 3) · the 155 `p2-…` follow-up cards, folded into known-issues lists by `p0f-55` (they leave by `p0f-56`) · `p0f-26` (waits for the owner) · `p0f-46` (optional) · `p0f-48` to `p0f-51` (the any-tool follow-ups) |
 | in-progress | — |
 | review | — |
 | blocked | — |
@@ -181,6 +213,8 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 | 2026-12-28 | **Demo text AI: DeepSeek, any provider by setting.** The demo runs on DeepSeek (`deepseek-flash`) by default and on any provider set in `ebook-app/.env.local` (`AI_PROVIDER`, key, model, URL, price); Sonnet 5.5 stays one setting away. Demo only: the product's text AI is still `p4-14`'s call, and the demo's costs are DeepSeek's, not Claude's | The owner: no Anthropic API budget; "For now, i want to use deepseek, but it should be flexible enough for me to change it to any provider" | `demo-01-course-workbook` (app `1fb3160`) |
 | 2026-12-28 | **Local first, outside services later.** The product is built to run end to end on this Mac before any account or paid service: every outside service runs behind its module on a local stand-in, and the real one is switched in later without changing the rest. Hosting: local (Vercel later, `p4-07` deferred). Database and files: local. Text AI: DeepSeek, any provider by setting (as the demo). **Images: placeholder pictures** behind the `images` port until the owner gives an image AI key (the owner asked for DeepSeek, but DeepSeek's API has no image generation: https://api-docs.deepseek.com/quick_start/pricing lists text models only). Payments: Razorpay test mode or a fake. SMS and email: written to a local log. Print services: PDFs checked against the print rules; the question to printers waits. Owner questions at the Phase 4 gate take the recommended option, marked delegated, reviewed in one batch | The owner: "make the application ready with minimal input from [my] side … vercel account, api keys etc can come later, and i am fine with end product first running end to end in local"; images: "use deepseek for testing, later i'll provide more suitable one" | `p4-06` to `p4-15`, `p4-12` gate |
 | 2026-12-28 | **Phase 4 gate passes with `p4-07` and `p4-09` deferred.** KICKOFF §7's "review plus prototypes pass" is met at the gate by every prototype that runs locally; `p4-07` (Vercel) and `p4-09` (image AI) are recorded on the gate packet as deferred, each with its risk, and run before launch, not before Phase 5. Known risk recorded for `p4-09`: if the chosen image model cannot take reference pictures, part of the image feature (feature 06) may need rework | The owner, asked whether these two are needed before Phase 5: "Yes, record it" (to: the gate passes with them deferred until before launch) | `p4-07`, `p4-09`, `p4-12` |
+| 2026-12-28 | **Review depth by risk** (a new row: it refines the 2026-12-27 model and effort row and replaces that row's "Opus 5.5 at xhigh for reviews of design, payment and gate cards"). Opus 5.5 at `xhigh` only for reviews of payment, refund and deletion **code**, and of phase-gate cards. Opus 5.5 at `high` for reviews of a paper design or ADR, payment and deletion ones included. Sonnet 5.5 at `low` for wording and spec follow-ups, and their reviews. The rest of the 2026-12-27 row stands | The rule is the owner's: they filed `p0f-55` on 2026-12-27 ("File the card"), approving the retrospective's changes 1-3. This row's wording is owner-delegated 2026-12-28 (recommended option), for the owner's bulk review at the Phase 4 gate | `orchestrator.md` §Cost discipline; `p0f-55` AC2 |
+| 2026-12-28 | **Lean review: no follow-up cards for paper Mediums and Lows; Phase 4 time-boxed.** A Medium or Low on a document card (research, spec, design, ADR, architecture, plan) goes into the `known-issues-<name>.md` of its feature or module, beside the document reviewed. It is read at Phase 5 planning and Phase 6 build. Any other card keeps one card per finding. The two-round cap and the split are unchanged. The 155 open `p2-…` cards are folded into `specs/features/known-issues-fNN.md` and `specs/known-issues-spec.md`. Phase 4 closes on the list in §Next action, three items owner-delegated | The owner: "File the card" (2026-12-27), on the retrospective's changes 1-3. The retrospective counted 55% of commits as bookkeeping and 163 of 181 todo cards as follow-ups, and found a paper chain that did not converge | `review-loop.md` §Follow-up cards, AGENTS.md rule 6; `p0f-55` AC1, AC3, AC4 |
 | 2026-12-23 | **Speed-ups, owner-approved:** (a) Phase 4 starts alongside the Phase 3 gate, since architecture does not depend on the visual direction; (b) Medium/Low findings still each become a card, but gather as criteria on one todo follow-up card per module and run near the end of a phase, not chained after every card; in Phase 3 only the picked direction's run; (c) the model fits the job: strong for code, reviews, money and security; a cheaper one for mechanical steps (regeneration, counting, cleanup) | The owner: "Yes, do that" to the proposed levers 2, 4 and 5 | this row |
 
 ## Open risks / blocked

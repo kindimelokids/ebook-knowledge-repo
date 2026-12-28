@@ -1,0 +1,80 @@
+---
+id: p0f-56-fold-release
+title: A scripted way to fold a todo card into a known-issues list (release.sh refuses todo/ cards)
+phase: 0
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
+depends_on: [p0f-55-lean-review]
+repo: knowledge-repo
+severity: Medium
+source: p0f-55-lean-review AC4, 2026-12-28 (the fold the card asks for has no script path)
+created: 2026-12-28
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-56-fold-release — A scripted way to fold a todo card into a known-issues list
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+`p0f-55-lean-review` AC4 folds the 155 open `p2-…` follow-up cards into `specs/features/known-issues-fNN.md` and
+`specs/known-issues-spec.md`, and asks that each card leave `todo/` by
+`release.sh <id> done --ungraded -m "folded into known-issues (p0f-55)"` "or the protocol's equivalent". Neither exists:
+`release.sh` releases only cards in `in-progress/`, `review/` or `blocked/` (`release.sh:49-52`), and `--ungraded` is
+only for a card leaving `review/` (`release.sh:53-57`). The protocol's only way from `todo/` to `done/` is claim,
+review and a PASS, which a folded card never gets. Until this card is done the 155 cards stay in `todo/`, beside the
+lists that now hold their content. Hand-moving them is forbidden (AGENTS.md rule 2).
+
+## Acceptance criteria
+
+- [ ] AC1 — One scripted, committed and pushed move takes an unclaimed `todo/` card to `done/` as folded, only with a
+  note naming the list it went into, and writes a closure marker the done gate and `definition-of-done.md`
+  §The three closures accept (a fourth closure, stated there and in `claim-protocol.md` §Releasing a card).
+- [ ] AC2 — It refuses a claimed card, a card outside `todo/`, a code card (`is_code_card`), and a note that names no
+  existing `known-issues-*.md` that holds the card's id.
+- [ ] AC3 — Many ids in one call make one commit and one push (155 cards are waiting), or the card says why not.
+- [ ] AC4 — `factory/scripts/tests/board-scripts.sh` covers each refusal and the happy path; it and `any-tool.sh` pass.
+- [ ] AC5 — Run it on the 155 cards `p0f-55` folded; `board/todo/` then holds no `p2-…` follow-up card.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/scripts/release.sh` | lines 40-60, the source checks |
+| `factory/standards/claim-protocol.md` | §Releasing a card |
+| `factory/standards/definition-of-done.md` | §The three closures |
+| `factory/standards/review-loop.md` | §Follow-up cards (the rule that makes folding normal) |
+
+## Out of scope
+
+- Folding any card other than a document card's Medium/Low follow-up.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-28 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` AC4. Run it before Phase 5 planning, so
+  the planners see the known-issues lists and not 155 cards.

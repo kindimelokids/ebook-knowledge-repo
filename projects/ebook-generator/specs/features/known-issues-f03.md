@@ -1,0 +1,159 @@
+# Known issues — feature 03, generation
+
+> Folded by `p0f-55-lean-review` on 2026-12-28 from the 15 open `p2-04-feature-03-generation.…` follow-up cards
+> (`.f1-retry-after-ended-order.m*` included), under `factory/standards/review-loop.md` §Follow-up cards. One entry per
+> card: its id, severity, source, title, Goal and acceptance criteria, copied word for word (a wrapped line joined).
+> "This card" in a criterion means the entry.
+
+## INDEX
+1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 03
+2. [Medium](#medium) — 9 entries; each can change a criterion of `feature-03-generation.md`
+3. [Low](#low) — 6 entries; terms, traces, Given / when / then form
+
+## How to use this list
+
+- Read it when you plan (Phase 5) or build (Phase 6) feature 03, beside
+  [feature-03-generation.md](feature-03-generation.md). Its Phase 5 planning card lists this file in `Files to load`.
+- An entry that still applies becomes a criterion of a code card, citing its card id; one that no longer applies is
+  dropped with a line why, on the planning card. No card is filed per entry.
+- `p2-15`, which the criteria name, is done: an owner answer goes into [ANSWERS-F01-F06.md](../ANSWERS-F01-F06.md),
+  as `p2-15`'s did. The cards themselves are in `board/done/` once released.
+
+## Medium
+
+### f1.m1-data-out-delayed-notice
+`p2-04-feature-03-generation.f1-retry-after-ended-order.m1-data-out-delayed-notice` · Medium · p2-04-feature-03-generation.f1-retry-after-ended-order review round 1, 2026-12-23 (finding 1)
+**Feature 03: Data out's delayed-notice sentence matches refunded orders**
+
+Data out still says a notice goes out "at 30 minutes when not yet delivered"; an order refunded before minute 30 is also not yet delivered, so the sentence contradicts AC12.
+
+- [ ] AC1 — Data out describes the 30-minute notice only for a running order, in agreement with AC12.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### f1.m2-ac2-final-transition-freshness
+`p2-04-feature-03-generation.f1-retry-after-ended-order.m2-ac2-final-transition-freshness` · Medium · p2-04-feature-03-generation.f1-retry-after-ended-order review round 1, 2026-12-23 (finding 2)
+**Feature 03: AC2's 10-second rule and the last change (ready, or ended)**
+
+AC2 now covers "a running order's progress page"; the change to "ready" (delivery) and the change to "ended" (AC16/AC17) happen as the order stops running, so whether they must show within 10 seconds without a reload is unclear.
+
+- [ ] AC1 — A criterion states the freshness of the page's change to ready and to ended; any choice is the owner's (or owner-delegated).
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m1-success-on-any-attempt
+`p2-04-feature-03-generation.m1-success-on-any-attempt` · Medium · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 2)
+**Feature 03: success state for a book delivered on a retry before 30 minutes**
+
+AC6 asserts the success state (three files, N to N+2 pages, progress page ready) only when the first attempt passes, and AC13 only for a delayed order; a book delivered on attempt 2–4 before the 30-minute mark is held to no criterion.
+
+- [ ] AC1 — A criterion holds every delivered book, on any attempt and at any time before 24 hours, to F3's success state; traced.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m2-progress-on-new-attempt
+`p2-04-feature-03-generation.m2-progress-on-new-attempt` · Medium · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 3)
+**Feature 03: what the progress page shows when a new attempt starts**
+
+Nothing says whether stages and counts reset when "attempt k of 4" appears, or whether a previewed order's contents and chapter 1 still show done (AC5); AC2 covers only a count going up.
+
+- [ ] AC1 — A criterion states the progress page's stages and counts at the start of attempt 2–4, including for a previewed order; any choice is the owner's.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m3-q4-narrows-r45
+`p2-04-feature-03-generation.m3-q4-narrows-r45` · Medium · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 4)
+**Feature 03: Q4 narrows R45; previewed contents that fail the validator**
+
+The Q4 answer (a previewed chapter 1 that fails the validator is regenerated) narrows R45 / SPEC F2 step 4 ("the paid book keeps them as previewed"), but the file cites R45 for AC10 without saying it narrows it; previewed contents that fail the validator have no expected outcome.
+
+- [ ] AC1 — The feature file says Q4 narrows R45 and records it for `p2-15`; a criterion gives the outcome when the validator fails the previewed contents page; any choice is the owner's.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m4-preview-after-failed-order
+`p2-04-feature-03-generation.m4-preview-after-failed-order` · Medium · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 5)
+**Feature 03: does a free preview survive a failed order**
+
+AC16's "a free preview included, is changed or removed" is traced only to Q2, which is about what the user keeps from the failed run; whether the preview survives a failed order, and whether it can be reused without counting against R45's 3 a month, is a product choice nobody made.
+
+- [ ] AC1 — The preview's fate after a failed order, and its effect on R45's monthly limit, is an owner answer (or owner-delegated) and traced in AC16.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m5-a2-returned-credit-kind
+`p2-04-feature-03-generation.m5-a2-returned-credit-kind` · Medium · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 6)
+**Feature 03: what kind returned allowance credits come back as**
+
+A2 treats "credits return as the kind they were spent as" as single-answer from R44, but R44's "like pack credits" could mean they come back as pack credits; with the plan paused (R37) the two readings differ in what the user sees and spends.
+
+- [ ] AC1 — AC14 states what kind returned allowance credits come back as, as an owner answer (or owner-delegated), not an author assumption; consistent with feature-09 and feature-11's handling of credit kinds.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m6-ac2-c96-trace
+`p2-04-feature-03-generation.m6-ac2-c96-trace` · Medium · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 7)
+**Feature 03: drop C9.6 from AC2's trace**
+
+AC2 cites `pdf-rendering` C9.6 (idle HTTP connections closed), which does not support "within 10 seconds" and points toward streaming, an implementation choice; Q7 already traces AC2.
+
+- [ ] AC1 — AC2's trace rests on Q7 alone, or C9.6 is cited only in a way that implies no implementation.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m9-delayed-notice-inside-the-minute
+`p2-04-feature-03-generation.m9-delayed-notice-inside-the-minute` · Medium · p2-04-feature-03-generation review round 2, 2026-12-23 (finding 2)
+**Feature 03: an order that ends inside AC12's 1-minute window**
+
+AC12 decides at the 30-minute mark whether a delayed notice is due, and allows 1 minute to send it, but does not say what happens if the order ends by AC14/AC15 inside that minute; the exclusion covers only orders that ended before the mark.
+
+- [ ] AC1 — AC12 states the outcome for an order that ends by AC14/AC15 within the minute after the 30-minute mark: no delayed notice after a 'could not be made' notice, and the page shows one state; traced.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+## Low
+
+### f1.m3-ac17-frozen-stages
+`p2-04-feature-03-generation.f1-retry-after-ended-order.m3-ac17-frozen-stages` · Low · p2-04-feature-03-generation.f1-retry-after-ended-order review round 1, 2026-12-23 (finding 3)
+**Feature 03: does an ended order's page keep its stage list**
+
+AC17 says the page shows "only that the order ended (AC16)"; AC16 adds "what was returned"; neither says whether the frozen stage list stays on the page.
+
+- [ ] AC1 — AC16/AC17 state what an ended order's progress page shows, with one reading; any choice is the owner's (or owner-delegated).
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### f1.m4-running-in-glossary
+`p2-04-feature-03-generation.f1-retry-after-ended-order.m4-running-in-glossary` · Low · p2-04-feature-03-generation.f1-retry-after-ended-order review round 1, 2026-12-23 (finding 4)
+**Feature 03: 'running' for orders and attempts in SPEC's Glossary**
+
+"Running" (of an order) is defined only in feature-03, not in SPEC.md's Glossary; AC17 also uses it for an attempt, a sense not defined; F1 and F10 use "still running" too.
+
+- [ ] AC1 — The term is defined once for orders and attempts, or AC17 avoids the undefined sense; a Glossary entry is recorded for `p2-15` (this card does not edit SPEC.md).
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m7-ac1-ac3-trace-and-observable
+`p2-04-feature-03-generation.m7-ac1-ac3-trace-and-observable` · Low · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 8)
+**Feature 03: AC1's m = 0 rule untraced; AC3's 'did not slow' unobservable**
+
+AC1's "a book with m = 0 shows no images stage" is untraced and not an assumption; AC3's "did not stop or slow because the user left" has no measurable threshold.
+
+- [ ] AC1 — AC1's m = 0 rule is traced or listed as an assumption; AC3's claim is stated so a tester can measure it (or removed).
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m8-ended-order-path
+`p2-04-feature-03-generation.m8-ended-order-path` · Low · p2-04-feature-03-generation review round 1, 2026-12-23 (finding 9)
+**Feature 03: how the user reaches an ended order's progress page**
+
+After a final failure the library holds nothing from the order (AC16), so AC3's "being made" entry is gone, yet the progress page "shows that the order ended" with no criterion saying how the user reaches it; no notice must link to it.
+
+- [ ] AC1 — A criterion gives the user a path in the app (or in the notice) to an ended order's outcome; any choice is the owner's.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m10-no-delayed-notice-after-delivery
+`p2-04-feature-03-generation.m10-no-delayed-notice-after-delivery` · Low · p2-04-feature-03-generation review round 2, 2026-12-23 (finding 3)
+**Feature 03: no delayed notice for a book delivered before 30 minutes**
+
+AC12 forbids a delayed notice only for an order refunded before minute 30; no criterion forbids one for a book delivered before minute 30.
+
+- [ ] AC1 — A criterion says a book delivered before the 30-minute mark gets no delayed notice; traced (N4).
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+### m11-ac12-ac16-when-clause
+`p2-04-feature-03-generation.m11-ac12-ac16-when-clause` · Low · p2-04-feature-03-generation review round 2, 2026-12-23 (finding 4)
+**Feature 03: AC12 and AC16 lack a 'when' clause**
+
+AC12 and AC16 have no 'when' clause, but the parent card's AC2 says every criterion is Given / when / then.
+
+- [ ] AC1 — AC12 and AC16 are in Given / when / then form, with no change of meaning.
+- [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.

@@ -10,7 +10,7 @@
 7. [The split](#the-split) — what happens when round 2 fails
 8. [Depth guard](#depth-guard) — what happens when decomposition runs out
 9. [Disagreeing with a finding](#disagreeing-with-a-finding)
-10. [Follow-up cards](#follow-up-cards)
+10. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a card on code, a known-issues list on a document
 
 Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's
 decision of 2026-12-19. Rounds are still capped at two **per card**; what changed
@@ -31,8 +31,9 @@ is where a failure goes.
    checks each claimed fix **against the file**, not against the record of it.
    - No Critical or High → **PASS**. The card goes to `done/`.
    - Any Critical or High remains → the card **splits**. It does not block.
-5. Medium and Low findings from either round become new cards in `todo/`, never
-   fixed inside the loop.
+5. Medium and Low findings from either round are never fixed inside the loop. On a code
+   card they become new cards in `todo/`; on a document card they go into a known-issues
+   list and no card is filed ([Follow-up cards](#follow-up-cards)).
 
 There is no round 3 on a card. A third attempt happens on a *new, narrower card*
 with its own fresh pair of rounds.
@@ -172,8 +173,9 @@ It:
 2. creates one fix card per surviving finding, `<card-id>.f<n>-<slug>`, in `todo/`, in the
    shape of `factory/templates/fix-card.md`, stamped with the parent id and the depth;
 3. writes the split outcome onto the parent and lists the children;
-4. prints what is left for you, in order: fill in the new cards, file the Medium and Low
-   findings, then release the parent to `done/`.
+4. prints what is left for you, in order: fill in the new cards, record the Medium and Low
+   findings (cards on code, the known-issues list on a document: [Follow-up cards](#follow-up-cards)),
+   then release the parent to `done/`.
 
 The script copies the reviewer from the parent. Name the one for what the finding is about
 ([which gate applies](definition-of-done.md#which-gate-applies)), in both places of the new
@@ -202,7 +204,8 @@ the parent, and prints the steps that are yours, in order:
    what it costs to live with. Anyone may claim it later;
 2. add it to `board/HANDOFF.md` under Known gaps, so every future session reads it. That
    is also how the owner hears of it, as information and not as a gate. **Nothing waits.**
-3. file the Medium and Low findings, then release the parent to `done/`.
+3. record the Medium and Low findings ([Follow-up cards](#follow-up-cards)), then release the
+   parent to `done/`.
 
 An accepted limitation is a deliberate, recorded decision to proceed with a known
 defect. It is not the finding being dismissed: it keeps its severity, it keeps its
@@ -228,6 +231,24 @@ own card, never by a standoff that parks the work.
 
 ## Follow-up cards
 
-One card per Medium/Low finding, or one per coherent cluster. Each cites the
-review it came from (`Source: review of <card-id> round <n>`), so the trail from
-finding to fix survives.
+Where a Medium or Low finding goes depends on the kind of card it was found on (owner's
+decision of 2026-12-27, `p0f-55-lean-review`):
+
+- **A document card** (research, spec, design, ADR, architecture, plan) files **no card**. The
+  finding goes, word for word with its severity and `Source: review of <card-id> round <n>`, into
+  the known-issues list of the feature or module it is about: `known-issues-<name>.md` in the
+  directory of the document reviewed, where `<name>` is the feature (`f01` to `f12`), the module,
+  or `spec`, `research`, `design` or `architecture` when it spans several. The list opens with an
+  INDEX and stays at or under 300 lines; a full one continues in `known-issues-<name>-part2.md`.
+- **The list is read, not worked.** The Phase 5 planning card of that feature or module lists
+  it in `Files to load`, and so does each Phase 6 build card that touches it; the plan's reviewer
+  checks that it does. Planning turns an
+  entry that still applies into a criterion of a code card, and drops the rest with a line why.
+- **Any other card** (code in `../ebook-app`, a factory script, test, standard or agent file, a
+  board record) keeps the rule: one card per Medium/Low finding, or one per coherent cluster,
+  each citing the review it came from (`Source: review of <card-id> round <n>`), so the trail
+  from finding to fix survives.
+
+Why: on paper a chain of follow-up cards did not converge (`risk-001` went parent, `.f1`, `.m1`,
+`.m2`), and the retrospective of 2026-12-27 counted 163 of 181 cards in `todo/` as follow-ups. A finding on paper costs
+little to carry until the code that would show it is planned.

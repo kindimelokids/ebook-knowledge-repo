@@ -11,6 +11,7 @@
 | 4 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 89 |
 | 5 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) | You need an owner answer of feature files 01 to 06, and what it changes in SPEC.md | 154 |
 | 6 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |
+| 7 | [known-issues-spec.md](known-issues-spec.md) | You plan any feature in Phase 5: open Mediums/Lows on SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY | 180 |
 
 `features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria:
 
@@ -28,3 +29,21 @@
 | 10 | [features/feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | You build or test flow F10 | 255 |
 | 11 | [features/feature-11-admin.md](features/feature-11-admin.md) | You build or test flow F11 | 269 |
 | 12 | [features/feature-12-languages.md](features/feature-12-languages.md) | You build or test flow F12 | 257 |
+
+`features/` also holds one known-issues list per feature: the open Medium and Low findings on its feature file, folded
+from their cards by `p0f-55-lean-review` (`factory/standards/review-loop.md` §Follow-up cards):
+
+| # | File | Read it when | Lines |
+|---|---|---|---|
+| 01 | [features/known-issues-f01.md](features/known-issues-f01.md) | You plan (Phase 5) or build (Phase 6) flow F1 | 149 |
+| 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 95 |
+| 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 159 |
+| 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 153 |
+| 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 122 |
+| 06 | [features/known-issues-f06.md](features/known-issues-f06.md) | You plan or build flow F6 | 161 |
+| 07 | [features/known-issues-f07.md](features/known-issues-f07.md) | You plan or build flow F7 | 122 |
+| 08 | [features/known-issues-f08.md](features/known-issues-f08.md) | You plan or build flow F8 | 85 |
+| 09 | [features/known-issues-f09.md](features/known-issues-f09.md) | You plan or build flow F9 | 168 |
+| 10 | [features/known-issues-f10.md](features/known-issues-f10.md) | You plan or build flow F10 | 104 |
+| 11 | [features/known-issues-f11.md](features/known-issues-f11.md) | You plan or build flow F11 | 114 |
+| 12 | [features/known-issues-f12.md](features/known-issues-f12.md) | You plan or build flow F12 | 134 |

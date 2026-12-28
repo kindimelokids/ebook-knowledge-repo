@@ -21,7 +21,8 @@ done depends on why; every case is in the table of
 - [ ] The output is **committed and pushed** — in both repos, if both changed.
 - [ ] The review loop ended in one of [the three closures](#the-three-closures), and
       the card carries that closure's marker.
-- [ ] Medium/Low findings filed as **new cards in `todo/`**.
+- [ ] Medium/Low findings recorded: **new cards in `todo/`** on code, the **known-issues list** on a
+      document ([review-loop.md](review-loop.md#follow-up-cards)).
 - [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and
       pushed, its worktree has nothing uncommitted, and temp files are gone.
 - [ ] The card's **handoff log** records what was done and what the next session needs.
