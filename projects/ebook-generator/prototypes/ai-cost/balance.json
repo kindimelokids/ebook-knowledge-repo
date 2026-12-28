@@ -138,5 +138,20 @@
   },
   "ledger_billed": 1.3346955000000005,
   "ledger_peak": 2.6694059000000023
+ },
+ {
+  "when": "settled check 2026-12-28T18:53:15+00:00 (p4-08-ai-cost.m1-gathered; no tokens)",
+  "balance": {
+   "is_available": true,
+   "balance_infos": [
+    {
+     "currency": "USD",
+     "total_balance": "0.43",
+     "granted_balance": "0.00",
+     "topped_up_balance": "0.43"
+    }
+   ]
+  },
+  "ledger_billed": 1.3346955
  }
 ]

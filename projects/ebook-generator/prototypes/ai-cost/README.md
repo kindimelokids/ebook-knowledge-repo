@@ -25,7 +25,7 @@ is what this run was billed, is exactly half.
 |---|---|
 | What does one Basic (50-page) book's text cost? (8) | **₹0.58 to ₹11.35** at peak, mean **₹5.79** over 8 books; off-peak ₹0.29 to ₹5.67. English ₹0.58–7.67, Hindi ₹1.17–11.35. Picture books are cheapest, case books dearest |
 | What does one Premium (300-page) book's text cost? (8) | Measured: English **₹3.35 to ₹50.82**, Hindi **₹6.01** (picture book) and **₹62.00** (course). Not run, `UNVERIFIED` projection from the Basic twin: Hindi case ≈ ₹73, Hindi how-to ≈ ₹39 |
-| Does Basic fit ≈ ₹20? (R3, AC3) | **Against the ₹20 sale price: yes**, for all 8 Basic books, on text: the dearest is ₹11.35 at peak (₹15.34 if the English case book had all its chapters). **Against SPEC N1's ≤ ₹10 to make (text, images and rendering): no at peak** for 2 of 8 books on text alone (Hindi course ₹11.13, Hindi case ₹11.35), 4 of 8 counting missing chapters; **yes off-peak** (all ≤ ₹7.67 even counting them). Images are not in these figures |
+| Does Basic fit ≈ ₹20? (R3, AC3) | **Against the ₹20 sale price: yes**, for all 8 Basic books, on text: the dearest is ₹11.35 at peak (₹15.34 if the English case book had all its chapters). **Against SPEC N1's ≤ ₹10 to make (text, images and rendering): no at peak** for 2 of 8 books on text alone (Hindi course ₹11.13, Hindi case ₹11.35), 3 of 8 counting missing chapters (₹15.34, ₹12.98, ₹12.97); **yes off-peak** (all ≤ ₹7.67 even counting them). Images are not in these figures |
 | Thinking tokens per chapter? (9) | One 1,800-word course chapter: `deepseek-flash` thinking on used **4,107** (English) and **9,661** (Hindi) reasoning tokens; `deepseek-v4-pro` thinking on **6,343** and **10,022**. Both books ran with thinking off: 0 |
 | JSON share? (10) | By characters of accepted answers: **9% to 31%** of the output is JSON, not reader text. Case books are highest (24–31%), how-to lowest (9–15%). Output tokens per reader word, accepted answers: English **1.46–2.05**, Hindi **3.11–3.30** |
 | Judge failures and retry cost? (11) | First judge call failed **2 of 50** Basic and **6 of 255** Premium chapters judged; after one rewrite, **0** failed. But **103 of 335 planned chapters (31%) never passed the code checks** after 3 calls: 30 never valid JSON (missing) and 73 kept although their last answer still failed (length, or for 10 the schema) — see [Failures](#failures-and-retries). Retries of every kind are **16% to 62%** of each book's cost, mostly **format** failures, not the judge ([Failures](#failures-and-retries)) |
@@ -36,22 +36,24 @@ is what this run was billed, is exactly half.
 Tokens are summed over every call for that book: outline, writes, code retries, judge, rewrites, re-judges. Judge share
 = first judge calls' cost / book cost. Retry share = code retries + rewrites + re-judges. JSON share = 1 − reader
 characters / answer characters, over the accepted units. ₹ at ₹93.50 = $1. From `summary.json`, `units.csv`, `calls.csv`.
-**"Written" means came back as valid JSON**: it includes chapters kept after their last answer still failed the code
-checks (next paragraph after the table); "missing" ones never came back valid.
+**"Written" means the third answer came back as valid JSON**: it includes chapters kept although that answer still
+failed the code checks (paragraph after the table). "Missing" = the third answer did not parse; an earlier valid
+answer that failed the checks is not kept ([Failures](#failures-and-retries)). Words are compared like for like:
+words in the written units against the words asked for those same units.
 
-| Book | Units written / planned | Words written / asked | Input (cache hit / miss) | Output | Judge share | Retry share | JSON share | ₹ peak | ₹ billed |
+| Book | Units written / planned | Words written / asked for those units | Input (cache hit / miss) | Output | Judge share | Retry share | JSON share | ₹ peak | ₹ billed |
 |---|---|---|---|---|---|---|---|---|---|
 | course-workbook-basic-en | 7 / 7 | 15,365 / 12,376 | 512 / 27,700 | 29,436 | 20% | 16% | 11% | 4.08 | 2.04 |
-| reference-case-book-basic-en | 4 / 8 | 5,905 / 7,130 | 2,816 / 20,749 | 63,161 | 6% | 62% | 28% | 7.67 | 3.83 |
-| how-to-guide-basic-en | 4 / 6 | 6,744 / 5,796 | 1,024 / 14,854 | 33,720 | 8% | 56% | 9% | 4.20 | 2.10 |
+| reference-case-book-basic-en | 4 / 8 | 5,905 / 3,410 | 2,816 / 20,749 | 63,161 | 6% | 62% | 28% | 7.67 | 3.83 |
+| how-to-guide-basic-en | 4 / 6 | 6,744 / 3,864 | 1,024 / 14,854 | 33,720 | 8% | 56% | 9% | 4.20 | 2.10 |
 | picture-book-basic-en | 8 / 8 | 782 / 1,104 | 0 / 6,384 | 3,606 | 32% | 18% | 16% | 0.58 | 0.29 |
-| course-workbook-basic-hi | 6 / 7 | 10,742 / 12,376 | 1,920 / 47,265 | 87,344 | 11% | 45% | 22% | 11.13 | 5.56 |
-| reference-case-book-basic-hi | 7 / 8 | 9,105 / 7,130 | 2,941 / 39,176 | 91,350 | 11% | 54% | 31% | 11.35 | 5.67 |
+| course-workbook-basic-hi | 6 / 7 | 10,742 / 10,608 | 1,920 / 47,265 | 87,344 | 11% | 45% | 22% | 11.13 | 5.56 |
+| reference-case-book-basic-hi | 7 / 8 | 9,105 / 6,200 | 2,941 / 39,176 | 91,350 | 11% | 54% | 31% | 11.35 | 5.67 |
 | how-to-guide-basic-hi | 6 / 6 | 7,791 / 5,796 | 1,024 / 30,363 | 47,095 | 14% | 34% | 15% | 6.14 | 3.07 |
 | picture-book-basic-hi | 8 / 8 | 910 / 1,104 | 0 / 9,298 | 8,103 | 24% | 28% | 16% | 1.17 | 0.58 |
-| course-workbook-premium-en | 43 / 45 | 91,027 / 79,605 | 5,632 / 169,970 | 227,463 | 16% | 28% | 14% | 30.29 | 15.15 |
-| reference-case-book-premium-en | 32 / 50 | 51,275 / 45,880 | 15,488 / 140,511 | 417,764 | 6% | 59% | 24% | 50.82 | 25.41 |
-| how-to-guide-premium-en | 35 / 37 | 61,399 / 37,296 | 8,192 / 120,723 | 242,626 | 10% | 56% | 10% | 30.61 | 15.31 |
+| course-workbook-premium-en | 43 / 45 | 91,027 / 76,067 | 5,632 / 169,970 | 227,463 | 16% | 28% | 14% | 30.29 | 15.15 |
+| reference-case-book-premium-en | 32 / 50 | 51,275 / 29,140 | 15,488 / 140,511 | 417,764 | 6% | 59% | 24% | 50.82 | 25.41 |
+| how-to-guide-premium-en | 35 / 37 | 61,399 / 35,280 | 8,192 / 120,723 | 242,626 | 10% | 56% | 10% | 30.61 | 15.31 |
 | picture-book-premium-en | 51 / 51 | 5,838 / 7,104 | 0 / 39,594 | 19,995 | 36% | 22% | 14% | 3.35 | 1.68 |
 | course-workbook-premium-hi | 43 / 43 | 87,313 / 79,636 | 8,704 / 339,006 | 467,809 | 16% | 34% | 15% | 62.00 | 31.00 |
 | reference-case-book-premium-hi | not run | | | | | | | ≈ 73 `UNVERIFIED` | |
@@ -64,7 +66,9 @@ Premium, 6 books, mean ₹30.52 peak (₹15.26 billed), English mean ₹28.77.
 **Kept although they failed the code checks** (`units-codeok.csv`, from `codeok.py`): course Premium English 3,
 case Basic English 2, Basic Hindi 2, Premium English 23 (of its 32 written), how-to Basic English 2, Basic Hindi 1,
 Premium English 22 (of 35), picture book Basic English 2, Premium English 2, Premium Hindi 14; the rest 0. So `books/`
-holds 73 chapters that are outside the length window, 10 of them (Premium) also failing `book-schema.json`.
+holds 73 chapters that failed the code checks: 71 outside the length window (8 Premium ones also failing
+`book-schema.json`; Basic kept no raw answers to check) and 2 inside it but failing the schema only (case Premium English chapter-06, picture book
+Premium Hindi part-42).
 
 **Books with missing chapters**, scaled as if every planned unit were written (₹ peak ÷ share written; their failed
 attempts are already in the cost, so this overstates a little): case Basic English ₹15.34, how-to Basic English ₹6.30,
@@ -76,7 +80,8 @@ code checks as finished; fixing those would cost more again.
 how-to 6.14 × 6.435 = ₹39.5. The same rule on the six Premium books that ran was off by −13% to +25% (course Hindi
 forecast ₹71.6, measured ₹62.00; course English ₹26.3 vs ₹30.29; picture book Hindi ₹7.5 vs ₹6.01).
 
-**Words written ran over** the request in 8 of 14 books (how-to Premium English +65%) and under in picture books
+**Words written ran over** the request in 10 of 14 books, like for like: case and how-to books by +34% to +76%
+(case Premium English +76%, how-to Basic English +75%), course books by +1% to +24%; picture books ran under
 (−18% to −29%). Page fit is `p4-03`'s problem; here it means the cost per *asked* word is higher than per page planned.
 
 ## The arithmetic
@@ -84,7 +89,10 @@ forecast ₹71.6, measured ₹62.00; course English ₹26.3 vs ₹30.29; picture
 **Price**, https://api-docs.deepseek.com/quick_start/pricing, read 2026-12-28, USD per million tokens, peak:
 `deepseek-flash` (DeepSeek-V4.1-Flash-1214) cache-hit input $0.006, cache-miss input $0.30, output $1.20;
 `deepseek-v4-pro` $0.044, $1.32, $3.96. "Off-peak rates are half of the peak rates"; peak is 01:00–04:00 and
-06:00–10:00 UTC, Monday to Friday. Thinking tokens are part of output (`completion_tokens`).
+06:00–10:00 UTC, Monday to Friday. Thinking tokens were priced as output: measured, each reply's `usage` reports
+`reasoning_tokens` inside `completion_tokens_details` and within `completion_tokens` (`calls.csv`). That DeepSeek
+*bills* them as output is `UNVERIFIED`: neither the price page nor https://api-docs.deepseek.com/guides/thinking_mode
+(read 2026-12-29) says so. The 14 books used no thinking, so only the side comparison depends on it.
 
 **Rate**: ₹93.50 = $1, European Central Bank data for 2026-12-28 from
 https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR (fetched 2026-12-28). `ai-cost` C7.1 used ₹92.31
@@ -99,9 +107,10 @@ price for `peak_usd` and half for `billed_usd` (every call ran off-peak). **Per 
 (61.4 + 58,736.7 + 436,578.0) / 10⁶ = $0.4954 × 93.50 = ₹46.32 ÷ 8 = **₹5.79 a book**.
 
 **Spend**: ledger total **$1.3347 billed** ($2.6694 at peak) for 1,028 calls: side comparison $0.1050, Basic $0.2477,
-Premium English $0.6154, Premium Hindi $0.3637, one diagnostic call $0.0029. The DeepSeek balance fell from $1.76 to
-$0.54 by the final check (`balance.json`): $1.22, below the ledger (the balance was still catching up during the run),
-so the ledger is the upper bound. Under the card's $2 limit and the $1.80 cap.
+Premium English $0.6154, Premium Hindi $0.3637, two diagnostic calls $0.0029. **The account agrees once settled:** the
+DeepSeek balance went from $1.76 before the first call to $0.43 at 18:53 UTC (`balance.json`, read with no tokens):
+$1.33 spent, the ledger's $1.3347 to the cent. Checks during the run read lower ($1.22 at 18:36) because the balance
+lags the calls (it fell $0.20 between the check after Basic and the one before Premium English, while $0.003 was spent). Under the card's $2 limit and the $1.80 cap.
 
 ## Quality: rubric and model per tier (AC2)
 
@@ -135,7 +144,10 @@ English and Hindi, judged by `deepseek-flash` (`compare.csv`, chapters in `compa
 
 **What follows, for `p4-14`:** by the committed rule this pipeline with `deepseek-flash` thinking off does not meet the
 bar in either tier, because of format and length; on the judge's scores alone, chapters that passed the checks were
-nearly all good. Among DeepSeek's settings, one chapter per setting cannot separate 4.8 from 5.0.
+nearly all good. Among DeepSeek's settings, the thinking-on settings scored 5.0 in English against 4.8 for thinking
+off, and lower or equal in Hindi; one chapter per setting cannot separate 4.8 from 5.0. Within one language they cost
+1.29× to 6.37× the thinking-off `deepseek-flash` chapter (English 1.29×, 1.50×, 5.39×; Hindi 2.23×, 4.00×, 6.37×,
+from `summary.json` `peak_usd`).
 Common judge complaints were English terms left in Hindi text (checklists starting "I can"), small arithmetic slips,
 and length. **The books themselves** are committed in `books/` (14 files, the AI-written parts; image places hold
 placeholder ids) for anyone to read; 73 of their chapters failed the code checks (above), so they are evidence of
@@ -145,9 +157,9 @@ what the model writes, not schema-valid books. Still open: blind scoring by peop
 
 | Kind | Count | Cause, from the raw answers (app branch `results/raw/`) |
 |---|---|---|
-| Chapter never valid after 3 calls (missing) | 30 of 335 units: Basic 8 of 58, Premium 22 of 277; 18 of them in the English Premium case book | Not valid JSON: 94 raw answers in the Premium stages fail to parse (64 of them in the English case book), almost all a missing `]` or `,` in nested arrays. The case book's `parts` (7 arrays of blocks) and long how-to chapters are where it happens. `json_object` mode did not prevent it |
-| Kept after 3 failed code checks | 73 of 335 units: Basic 9, Premium 64 (54 length only, 8 length and schema, 2 schema only); 22 of 32 written in the case Premium English book, 22 of 35 in how-to Premium English, 14 in picture book Premium Hindi | The pipeline keeps the last answer when it is valid JSON, even if it failed the checks (`run.py` `write_unit`), and judges it. **With the missing ones, 103 of 335 (31%) did not pass the pipeline's own checks** |
-| Code check failed (Premium stages, 270 checks) | 250 for length, 53 for schema or extras (some both) | Length outside 70–150% of the request, mostly too long (case chapters 1.5–2× the words asked); schema: extra keys in a case or step, a part that is not an array of blocks |
+| Missing: the third answer did not parse | 30 of 335 units: Basic 8 of 58, Premium 22 of 277; 18 of them in the English Premium case book. Of the 22 Premium: **6 never gave valid JSON** in any of 3 answers; **16 gave valid JSON at answer 1 or 2 that failed the code checks**, discarded when answer 3 did not parse (`results/raw/`, check files). Basic kept no raw answers: not split | Not valid JSON: 94 raw answers in the Premium stages fail to parse (64 of them in the English case book), almost all a missing `]` or `,` in nested arrays. The case book's `parts` (7 arrays of blocks) and long how-to chapters are where it happens. `json_object` mode did not prevent it. A JSON-only fix would recover at most the 6; the 16 would come back as chapters still failing length or schema |
+| Kept after 3 failed code checks | 73 of 335 units: Basic 9, Premium 64 (54 length only, 8 length and schema, 2 schema only); 23 of 32 written in the case Premium English book, 22 of 35 in how-to Premium English, 14 in picture book Premium Hindi | The pipeline keeps the last answer when it is valid JSON, even if it failed the checks (`run.py` `write_unit`), and judges it. **With the missing ones, 103 of 335 (31%) did not pass the pipeline's own checks** |
+| Code check failed (Premium stages, 269 checks) | 249 for length, 53 for schema or extras (some both) | Length outside 70–150% of the request, mostly too long (case chapters 1.5–2× the words asked); schema: extra keys in a case or step, a part that is not an array of blocks |
 | First judge call failed | 8 of 305 judged | Arithmetic slip, a contradictory claim, English in Hindi, one unreadable judge answer |
 | Failed again after the rewrite | 0 | — |
 
@@ -165,7 +177,7 @@ case and how-to books lose most. A pipeline that does not fail on format would c
   batch or prompt-caching savings, Standard tier, the other seven languages, people's scoring.
 - **Departures from `QUESTION.md`:** the side comparison cost $0.105 billed, not ≈ $0.05 (v4-pro with thinking);
   raw answers and check results were saved only from the Premium stages on (added after Basic; the only behaviour
-  change: an answer that is JSON but not an object now counts as not JSON); one diagnostic call ($0.0029) wrote a case
+  change: an answer that is JSON but not an object now counts as not JSON); two diagnostic calls ($0.0029) wrote a case
   chapter to read its check result; stage C's forecast was changed to a per-type Basic twin so part of a stage could be
   forecast. The full plan was expected at ≈ $1.10 billed; less than the full plan cost $1.33, because retries were
   far above the guess.
@@ -181,8 +193,9 @@ words per page as laid out (`p4-03`): course 269, how-to 126, case 155 (one case
 **Pipeline per book**: an outline call; one writing call per chapter (picture book: per 6-page part, plus one call
 for its "Let's talk and play" extras); code fills image places with placeholder ids and validates each chapter
 against `architecture/book-schema.json` (the type's body in `$defs`), word count 70–150%, Hindi ≥ 80% Devanagari;
-up to 2 retries (after a third failed check the last valid-JSON answer is kept anyway, and counted in the cost and
-the book; never valid JSON = missing); then a judge call; a failed chapter is rewritten once with the judge's issues and judged again.
+up to 2 retries (after 3 failed calls the third answer is kept if it is valid JSON, though it failed the checks, and
+counted in the cost and the book; if the third answer does not parse the unit is missing, even when an earlier answer
+parsed); then a judge call; a failed chapter is rewritten once with the judge's issues and judged again.
 12 calls at a time. `deepseek-flash`, thinking off, JSON mode, `max_tokens` 32,000; non-streaming, `usage` read from
 each reply. Calls only off-peak; no call once the billed total reached $1.80.
 
