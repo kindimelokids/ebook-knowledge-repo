@@ -9,6 +9,7 @@
 1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — refund close: race, refused PATCH, two stale pointers
 2. [risk-001…f1-close-note-intent round 1, findings 1-2](#risk-001f1-close-note-intent-round-1-findings-1-2) — close's first read failure; p4-06 AC9 job list
 3. [p4-11-cost-model round 1, findings 2-7](#p4-11-cost-model-round-1-findings-2-7) — cost model: a false loss sentence, off-peak share, render count, rounding, PayPal share, loop texts (all addressed in the round-1 fix)
+4. [p4-11-cost-model round 2, findings 1-3](#p4-11-cost-model-round-2-findings-1-3) — cost model: "+25% floor" unsupported (I5 not monotonic), render ×2.33 at +25%, stale pre-flight rows
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -59,3 +60,15 @@ as the record.
 | 5 | Low | cost-model.md:50, :56, :178, :195-196 | Slips: I9 ₹26.29 not ₹26.27; email ₹0.018 and US code ₹1.77 not restated from ₹92.31; Premium 60% $ is $2.93 by the stated formula; §9 budgets ₹6.28 and ₹3.00 at ₹0.66. | ₹0.01–0.02 or one-cent mismatches against the stated formulas; no conclusion changes. |
 | 6 | Low | cost-model.md:184 | The fixed fee alone (32% of $0.93) is set beside ADR 0001's 36%, which is PayPal's whole take. | A reader concludes the fee share fell. |
 | 7 | Low | cost-model.md:151 | The phone-route turn omits the book-ready and deletion final texts (L6 notices, ₹0.885, capped ₹325 a day). | Worst day understated by up to ~₹325 (1.3%). |
+
+## p4-11-cost-model round 2, findings 1-3
+
+Source: `board/done/p4-11-cost-model.md` §Review, round 2 (2026-12-29, a fresh `reviewer-architecture`, high, PASS) on
+`d6040fb`. Module: none (`cost-model.md`, read by `metering`, `catalog`, admin F11). Read before quoting §3's C column
+or §9's budget.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | cost-model.md:46, :66, :71 (and the "→ +25% floor" cells :77-91, :96) | "I5 at +25% is a floor" for b of +34% to +76%, so "reasons 1-2 point up", is as unsupported as the "upper bound" it replaced: the document itself (:99-100) and the CSVs show I5 is not monotonic in b (how-to 120 pages 2.145 at +15%, 2.021 at +25%; workbook-en 60 pages 1.267 at 0%, 1.076 at +25%). Nothing tested shows the value at +76% is at least the value at +25%. | The owner or the p4-12 gate reads §3 as C most likely understating cost and prices on that; the direction for 8 of 16 books is unknown until §10's fit_bias runs. Contained: C is `UNVERIFIED` everywhere and §8 calls each margin "a target". |
+| 2 | Low | cost-model.md:49, :115, :206 | I8 says "up to 5 (6 at +25%), plus the contents render" but uses 6 / 3 = ×2 (5 fit + 1). With 9 books costed at +25%, page-fit allows 6 fit + 1 = 7, ×2.33. | Basic hosted render ₹0.58 not ₹0.50; §9's n = 5 budget ₹6.13 not ₹6.21; no §9 count changes; the line is `UNVERIFIED` (M3). |
+| 3 | Low | board/review/p4-11-cost-model.md:65-66 | Two pre-flight evidence rows still describe the round-1 document: AC4 "≈ ₹24,147 a day" (now ≈ ₹27,086), AC5 "item 2" (now item 4 via the CSVs). | Someone at the p4-12 gate checks AC5 against the card and finds it does not match cost-model.md §2 I5. |
