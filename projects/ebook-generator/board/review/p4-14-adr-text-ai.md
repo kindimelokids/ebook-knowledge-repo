@@ -93,7 +93,19 @@ Fixes before round 2 (High only; Mediums and Lows go to `adr/known-issues-adr.md
 | # | Finding | Reproduced? | Change | Verified by |
 |---|---|---|---|---|
 | 1 | High: release bar weaker than N6/F4/N7; quality conclusion unsupported | yes: SPEC N6 "4 or more out of 5 for simplicity"; app `d562c15` QUESTION.md rubric "every criterion ≥ 3 and mean ≥ 3.5"; `units.csv` has only `judge1_mean` | ADR: the bar is now F4's checks as the validator applies them, simplicity ≥ 4 (N6), accuracy, repetition, topic fit scored per criterion, plus N7's labelled sensitive sample at 100% (§The release bar); `p4-08`'s rubric stated as a proxy that clears no model; §Each tier's quality paragraph says N6 and F4's other checks are unknown for `deepseek-flash`; table column relabelled; Decision 5, two rejected-alternative rows and Revisit updated; new B9 (per-criterion scores in the rerun, no extra calls, judge answers 2.9% of output tokens) and E16 (SPEC N6, N7, F4) | `grep -n "N6\|unknown\|not the bar" adr/0004-text-ai.md`: :49, :68-71, :90, :106, :131, :134, :188 |
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: FAIL (0 Critical, 1 High, 3 Medium, 2 Low), reviewer-architecture (effort high, fresh agent), 2026-12-29, pinned d975078
+  ```
+  VERDICT: FAIL
+  | # | Severity | Where | Finding |
+  |---|---|---|---|
+  | 1 | High | adr/0004-text-ai.md:3, :11, :26 (against :94-95) | round-1 High 1 partly fixed: the title (frontmatter and H1) still says "until it clears the p4-08 bar" and :26 still says "The release bar is p4-08's rubric, committed before its run (E3)", while :94-95 says that rubric is not the bar; two bars |
+  | 2 | Medium | :91-93, :106 | B9 claims "no extra calls", but N7's labelled sample needs medical topics the p4-08 set lacks |
+  | 3 | Medium | :89-91, :188 | pass mark given only for simplicity; feature-04 :100-101 and Q1 :208 set 4 or more on each of the four; E16 cites only SPEC |
+  | 4 | Medium | :87-88 | the bar measures N6 in en and hi only; N6 holds in all nine languages |
+  | 5 | Low | adr/INDEX.md:11 | the Lines cell carries wc -l padding ("     197") |
+  | 6 | Low | :106-107 | B9 listed before B8 |
+  §The release bar body follows N6, N7, F4; the unsupported "not writing" claim is withdrawn; arithmetic (2.91% judge output, 14-book sums) recomputed and correct.
+  ```
 
 ## Handoff log
 
