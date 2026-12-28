@@ -4,7 +4,7 @@ title: "Plan feature 02 (order a book) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/plans/feature-02-order.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T05:07:45+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p5-01-plan-f02-order — Plan feature 02 (order a book) for the core-first slice
@@ -145,3 +147,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
   (3) seed a planning card for feature 11's core (plan Risk 6); (4) the spec gap of the preset image style (Risk 7);
   (5) outside this card's modules: `specs/INDEX.md` row 02 line count 250 → 262, SPEC F2 step 2 numbers (spec
   p2-20.m9), ANSWERS f02 D1 (p2-15.m2), SIGN-OFF's delegated list gains f02 D3 (Risk 9). Next: `reviewer-plan`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan feature-02 core slice written: plans/feature-02-order.md, 15 cards p6-f02-01..15 in todo, AC5a and AC10a added; pre-flight done
