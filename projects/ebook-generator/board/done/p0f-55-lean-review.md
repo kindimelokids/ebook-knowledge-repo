@@ -4,7 +4,7 @@ title: Lean review — no follow-up cards for paper Mediums, review depth by ris
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [AGENTS.md, factory/standards/review-loop.md, factory/standards/severity-rubric.md, factory/agents/orchestrator.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-54-cost-levers]
 repo: knowledge-repo
@@ -195,3 +195,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: round 2 FAIL, split into `p0f-55-lean-review.f1-load-every-list` (High 1, filled in); findings 2-4 appended to `p0f-55-lean-review.m1-gathered`; AC1 unticked for the fix card. Closing with the scope that passed (High 2 / AC4 fixed).
+- 2026-12-29 s-Prashants-MacBook-Pro-312bee73: released to done/. round 2 split into 1 fix card(s)
