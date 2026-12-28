@@ -4,13 +4,13 @@ title: "Prototype: what one real book costs to write, per tier, with the judge a
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/prototypes/ai-cost]
 depends_on: [p4-02-book-schema]
 repo: both
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-dedd060d
+claimed_at: 2026-12-28T23:39:55+0530
+branch: card/p4-08-ai-cost
 created: 2026-12-23
 ---
 
@@ -68,3 +68,4 @@ Research rows 8-11 and 21 (P4-c, P4-f), and R3: no whole-book cost is confirmed.
 
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: filed by the Phase 4 plan (`board/HANDOFF.md` §Next action), started beside the Phase 3 gate by the owner's speed-up decision of 2026-12-23.
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision "local first, outside services later" (HANDOFF §Decisions). Runs now with DeepSeek only (`DEEPSEEK_API_KEY` is in `ebook-app/.env.local`); other text models are measured when the owner adds their keys. State the expected spend first.
+- 2026-12-28 s-Prashants-MacBook-Pro-dedd060d: claimed.
