@@ -4,7 +4,7 @@ title: "The cost model: measured ₹ per book per tier, and the prices it allows
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/cost-model.md]
 depends_on: [p4-08-ai-cost, p4-06-hosting-jobs, p4-05-payment-provider]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-29T03:22:44+0530
 branch: 
 created: 2026-12-23
+review_round: 1
+review_lines: 1
 ---
 
 # p4-11-cost-model — The cost model: measured ₹ per book per tier, and the prices it allows
@@ -82,3 +84,4 @@ KICKOFF §7: Phase 4 gives a measured ₹ per book per tier, from which prices a
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: dropped `p4-09-image-consistency` from depends_on per the owner decision of 2026-12-28 (Phase 4 gate passes with p4-07 and p4-09 deferred). Image cost stays UNVERIFIED with a pointer to p4-09; hosting cost UNVERIFIED pending p4-07 (ADR 0002 M1-M5). Text cost: use `prototypes/ai-cost` and ADR 0004, after reading `prototypes/ai-cost/known-issues-ai-cost.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed; wrote `architecture/cost-model.md` (241 lines) and its INDEX row; three owner questions answered as owner-delegated; pre-flight done.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). 
