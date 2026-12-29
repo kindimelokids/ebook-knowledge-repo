@@ -33,7 +33,7 @@ created: 2026-12-29
 
 ## Why these dependencies
 
-`p6-f03-01` (the content types). `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; `p6-f02-14` and `-15`, which edit `languages` after it, follow it through `p6-f03-12` (plan Risk 1).
+`p6-f03-01` (the content types). `p6-f02-08-form-complete-and-pages` is the last card before this one on `languages`; the f02 payment chain (`p6-f02-09` on, milestone C) now follows milestone A through `p6-f02-17`, so it edits `languages` after this card (`plans/milestones.md` §A; re-plan of 2026-12-30).
 
 ## Acceptance criteria
 
