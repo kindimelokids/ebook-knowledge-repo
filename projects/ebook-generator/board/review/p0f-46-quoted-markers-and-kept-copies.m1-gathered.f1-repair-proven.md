@@ -103,7 +103,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`
+- Round 1: 2026-12-29, fresh `reviewer-code` agent (Opus 5.5, high) — **not** a reviewer who graded either round of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High (regression: this card changed the hold file's format) | lib.sh:720-733 (`kr_hold_check`, the `while IFS= read -r -d '' rec` loop and the `rm -f "$f"` after it) | The loop runs only on a record that ends in NUL. A hold file with no NUL is read as "nothing held", and then it is deleted. That covers a hold written by the code before this card (line-based: `<blob><TAB><path>\n`), which is the upgrade path. It also covers a file cut short before its last NUL. This breaks invariant (b). Nothing checks the old format. | The pre-card lib.sh (`88f51441^`) holds: L adds `held.txt`, a hook puts `-C HEAD` on top of ours, and the user edits `held.txt`. The claim exits 1 with "not repaired", and `.git/factory-no-push` holds `0000…0<TAB>held.txt`. Then lib.sh is updated to `dd486cbe` (a pull brings it in; the refused commit survives a rebase). The next `claim.sh u2` exits 0 and prints "claimed u2", and the hold file is gone. Origin's tip lacks `held.txt`: the take-back is published. A probe of `kr_hold_check` gave the same result for a file whose last NUL is missing and for a file holding only the header ("LIFTED / file deleted"). |
+| 2 | Medium | board-scripts.sh "46f1" r46-5..7; lib.sh:690, 725 (`path="${rec#*"$tab"}"`) | AC3 requires exact handling of a tab and a newline in a path, but no check uses either. Mutant m-tabhold (`#` changed to `##` at :725) and mutant m-tabrep (the same change at :690) both pass the whole suite: 816 ok, and the one failure is the environmental "27 AC2" described in Notes. The code is correct today. The checks AC3 lists (`b\s.md`, `q"t.txt`) are present. | Under m-tabhold, L modifies `mt<TAB>b.txt` and the user edits it again: held, "not repaired". The next `claim.sh w2` exits 0, and origin's tip has `mt<TAB>b.txt` = `base`, so L's change is taken back. On the shipped tree the same next claim exits 1. |
+| 3 | Low | lib.sh:692 (`--literal-pathspecs`) | No check covers `--literal-pathspecs`. Mutant m-lit drops it and passes the whole suite. Without it the code fails safe: a false hold, nothing published. | Under m-lit, L modifies `z?.txt` next to `z1.txt`. The claim reports "z?.txt: what is staged is not what landed", holds the checkout, and leaves `z?.txt` only staged. The shipped tree repairs the same case ("restored", status clean). |
+
+Notes: Reviewed dd486cbe (fix 88f51441, tests b99754a7). All 8 tests/*.sh pass (board-scripts 817 ok; chain, merge-card, session-identity 0; dry-run 0 unexpected; gate-records 613; any-tool, known-issues-rule exit 0). Failing first confirmed (11 "46f1" FAILs on pre-fix). Reviewer's 5 mutants caught (m-cas 4, m-del 6, m-mode 3, m-staged 2, m-delchk 2); m-tabhold, m-tabrep, m-lit survive (findings 2, 3). Probes on shipped tree exact for newline, tab, trailing newline, leading -, #, space, :, x^{tree}, globs; deleted-then-recreated held; 500 paths correct (93 s repair, 21 s hold check, under load); CRLF record and header-last still hold. S12-S15, S17, S19, S21 and 46/46m checks pass. Not checked: Linux, other git, real two-process race.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
