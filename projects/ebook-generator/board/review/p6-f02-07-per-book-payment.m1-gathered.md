@@ -4,7 +4,7 @@ title: "Per-book payment: the dead letter of jobs' own queues, a held event in a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/src/modules/db, ebook-app/test/billing.test.ts, ebook-app/test/db.test.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M1
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T23:04:36+0530
 branch: card/p6-f02-07-per-book-payment.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-07-per-book-payment.m1-gathered — Findings gathered from round 1
@@ -95,3 +97,4 @@ Mutants (12, each run through its own test file only, not the full suite): M1 jo
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2 (implementer, ready for review): branch above at `25ae40a`, pushed, not merged. Test files touched, all named in `modules:`: `test/jobs.test.ts`, `test/billing.test.ts`, `test/db.test.ts`. Choices and gaps: (1) interface additions to sync into `architecture/module-map.md` (not done here): `db.inTx()`, `db.connect(url, {poolMax?})`, `createJobs({..., alertOwner?(alert)})` and type `LastStepAlert {key, queue, owner, entryId, reason}`; `app` must pass `alertOwner` (messaging, one email per `key`) and a smaller `poolMax` for the web process, no card wires either yet; ADR 0002 §Queues may name the alert hook. (2) `billing.handleProviderEvent` now throws inside a caller's `db.tx` (module-map said "never throws"). (3) AC3 and AC4 needed tests only: the code was right. (4) Alerts carry ids and a reason, never an entry's payload; the account-deletion row says "contact included": left for the planner. (5) Mutants ran through the own test file of each change, not the full suite.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). ready for review: ebook-app branch card/p6-f02-07-per-book-payment.m1-gathered at 25ae40a, pushed, not merged
