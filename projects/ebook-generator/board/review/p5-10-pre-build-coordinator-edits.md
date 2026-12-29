@@ -4,7 +4,7 @@ title: "Apply every Phase 5 plan's coordinator edits before the first build card
 phase: 5
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/cost-model.md, projects/ebook-generator/specs/SIGN-OFF.md, projects/ebook-generator/specs/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/INDEX.md, projects/ebook-generator/plans, projects/ebook-generator/board/todo, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/module-map-gaps.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation, p5-03-plan-f04-validator, p5-04-plan-f05-book-types, p5-05-plan-f09-payments, p5-06-plan-f08-library, p5-07-plan-f01-accounts, p5-08-plan-f12-languages, p5-09-plan-f11-admin]
 repo: knowledge-repo
@@ -12,8 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T10:03:25+0530
 branch: 
 created: 2026-12-29
-review_round: 0
-review_lines: 0
+review_round: 1
+review_lines: 1
 ---
 
 # p5-10-pre-build-coordinator-edits — Apply every Phase 5 plan's coordinator edits before the first build card
@@ -209,8 +209,11 @@ INDEX (directory INDEX files keep their tables). Known-issues lists read for the
 
 Reviewer: `reviewer-architecture`, Opus 5.5 at `high` (paper). Author: `architect`, Opus 5.5 at `high`.
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-29 — seeded by the coordinator (s-…747442ec) after all nine Phase 5 plans passed review.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: done, in checkout `knowledge-repo-p4-06`. Map rows filled from the nine plans' interface sections; the map split (gaps to `module-map-gaps.md`, notices/routes/settings/shapes to `module-map-surface.md`), account-deletion and cost-model rows, SIGN-OFF §6 (50 lines) and the X11 note, index counts, 10 cards' criteria as the plans asked, `p6-f02-01` gated on this card. Owner-delegated 2026-12-29 (recommended option): the split; A15 (`judge`'s `marks`, `{sealed}`, `accounts.links` settings); `p6-f03-16` → `p6-f04-05`; the X11 reading. Pre-flight above. Not reviewed by its author. Next: `reviewer-architecture`, Opus 5.5 `high`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). coordinator edits applied: map rows + split (surface, gaps), deletion, cost §10, SIGN-OFF §6, 10 cards' criteria, p6-f02-01 gated; pre-flight done
