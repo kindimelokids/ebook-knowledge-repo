@@ -4,7 +4,7 @@ title: "Record the generation interface choices and the worker entry path in the
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md]
 depends_on: []
 milestone: M1
@@ -13,6 +13,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
 claimed_at: 2026-12-30T01:17:47+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-generation-interface-decisions — Generation interface choices and the worker entry, in the documents
@@ -94,3 +96,4 @@ Coordinator decisions, 2026-12-30, owner-delegated (recommended option):
   `modules:` (their line counts, AC6). The timer queue's name, `generation.timers`, is this card's choice (D5 names no
   queue). Not edited: `plans/milestones.md` (this card is not in its M1 list; `p6-f02-11`'s new dependency is done
   before it matters) and ADR 0011 (proposed) Decision 2. Next: `reviewer-plan`, Opus 5.5 at `medium`.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
