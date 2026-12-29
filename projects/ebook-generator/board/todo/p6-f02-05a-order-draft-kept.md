@@ -60,15 +60,19 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   sale, `p6-f05-11`) answers before it and spends no `ai-text` call (known-issues-f05 §p5-04 round 2, finding 5;
   map row `orders`); here, with neither built yet, a test shows the check is reached only after the form is stored.
 - [ ] AC3 — Given an open order, when `draft(form, {userId, orderId})` runs again, then the same row is updated, and the
-  check runs again only when the topic or the language changed or the kept outcome is `unavailable`; otherwise the kept
-  outcome is reused and `checkTopic` is not called (shown by a counting fake). An `orderId` that is another user's, or
+  check runs again only when the topic or the language changed, the kept outcome is `unavailable`, or no outcome is
+  kept (a draft an earlier refusal stopped before the check: a missing field, 08; a type off sale, `p6-f05-11`; a test
+  stores such a draft and shows the next `draft` with the same topic runs the check); otherwise the kept outcome is reused and `checkTopic` is not called (shown by a counting fake). An `orderId` that is another user's, or
   that no open order has, changes nothing and answers `{refused: 'not-found'}`.
 - [ ] AC4 — Given the web process starting (`src/instrumentation.ts` `register`, after the stand-in refusal it already
   makes), then its database is, by ADR 0002 Decisions 1 and 6: `DATABASE_URL` when set, in any mode; else, under
   `APP_MODE=local`, an `embedded-postgres` it starts (the package and calls `test/helpers/pg.ts` uses, imported only on
   this path, as it is a devDependency) with its data in `LOCAL_PG_DIR` (default `.tmp/postgres`, git-ignored by the
-  existing `.tmp/` line, kept between runs) on `LOCAL_PG_PORT` (default 54329), reused when it already answers there,
-  and `process.env.DATABASE_URL` set to it; in any other mode, a refusal naming `DATABASE_URL`. Then it calls
+  existing `.tmp/` line, kept between runs) on `LOCAL_PG_PORT` (default 54329), and `process.env.DATABASE_URL` set to
+  it. A server already answering on that port is reused only when its `data_directory` is this checkout's resolved
+  `LOCAL_PG_DIR`; otherwise start-up refuses, naming `LOCAL_PG_PORT`, and never uses another checkout's Postgres (a
+  test starts a server on another folder at the port and sees the refusal; plan Risk 15). An empty `DATABASE_URL`
+  counts as unset; in any other mode, a refusal naming `DATABASE_URL`. Then it calls
   `db.connect`, then `setup()` of exactly `metering`, `catalog`, `content-policy`, `orders`, in that order (not
   `billing`'s, even once `p6-f02-07` merges: that is `p6-f02-11`'s), then `db.close()`: the pool is released, the
   Postgres stays. No route relies on `register`'s module state (whether Next shares it with route code is UNVERIFIED):
@@ -77,13 +81,18 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   `next dev` and `next build` + `next start` is `p6-f02-05` AC3. `next.config.ts` may change only to list
   `embedded-postgres` in `serverExternalPackages`, if Next will not load it otherwise.
 - [ ] AC5 — Given `npm test`, then every suite stays green, `test/server-helper.test.ts` unchanged: `startApp` passes the
-  app a fresh temporary `LOCAL_PG_DIR` and a free `LOCAL_PG_PORT`, so the Postgres is the app's child, inside its process
+  app a fresh temporary `LOCAL_PG_DIR` and a free `LOCAL_PG_PORT`, and sets `DATABASE_URL` to an empty string in the
+  child's environment, so a `DATABASE_URL` in the developer's shell or `.env.local` is never reached (that Next's env
+  loading leaves a set variable alone is UNVERIFIED: a test with `DATABASE_URL` pointing at a second throwaway Postgres
+  shows the app wrote nothing there); `stop()` removes that temporary folder, and an exit hook in the test process
+  removes any a caller never stopped (the leak probe's); so the Postgres is the app's child, inside its process
   group, ended by `stop()` and covered by the leak probe's group check, and the test process holds no Postgres that could
   keep its loop alive; `test/instrumentation.test.ts` is amended only for the database. **Risk named:** if
   `embedded-postgres` starts its child outside the server's process group, `leak-probe.ts` (which never calls `stop()`)
   leaves it running and `server-helper.test.ts` fails or times out. Run that test first, before AC1-AC3; if it fails,
-  never weaken it: by the drift protocol, finish AC1-AC3 here, write down what the probe showed, and hand AC4-AC5 to a
-  new card the coordinator cuts (plan Risk 15), which `p6-f02-05` and `p6-f04-01…m2` then also depend on.
+  never weaken it: finish AC1-AC3, then stop and report to the coordinator with what the probe showed, before releasing
+  to review. The coordinator cuts AC4-AC5 into a new card and adds it to the `depends_on` of `p6-f02-05` and
+  `p6-f04-01…m2` before this card closes (plan Risk 15).
 
 ## Files to load
 
@@ -103,6 +112,7 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 | `ebook-app/tests/f02-quote/support.ts` (`newOrders`) | builds `createOrders({now, catalog, accounts})` without `await` (AC1) |
 | `ebook-app/tests/f02-pay/support.ts` (`makeOrders`, `clearTopicCheck`) and `ebook-app/tests/f02-pay/VERIFY.md` §Invariants (5) | how the pay suite builds `orders`; the open-transaction count (AC2) |
 | `ebook-app/test/helpers/server.ts`, `ebook-app/test/helpers/pg.ts`, `ebook-app/test/helpers/leak-probe.ts`, `ebook-app/test/server-helper.test.ts` | AC4-AC5 |
+| `ebook-app/src/instrumentation.ts`, `ebook-app/test/instrumentation.test.ts`, `ebook-app/test/startup-refusal.test.ts`, `ebook-app/src/modules/db/index.ts` (`connect`, `close`) | AC4: the stand-in refusal stays first; the pool `register` opens and closes |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
 
 ## Out of scope
@@ -126,5 +136,6 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 
 ## Handoff log
 
-- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed. If it will not finish in one session, split start-up (AC4-AC5) from `draft` (AC1-AC3) by the drift protocol.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed. If it will not finish in one session, stop after AC1-AC3 and report to the coordinator (AC5's split path; reworded at `p6-f02-recut-05`'s closure).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC4 follows ADR 0002 D1, D6 (local `embedded-postgres`, refusal only outside local; coordinator decision, owner-delegated 2026-12-29: recommended option), names exactly four `setup()` calls, closes `register`'s pool and proves a second `db` instance reaches the database; AC1 `createOrders` synchronous, `eraseUser` folded in; AC2 the topic check last (f05 §p5-04 r2 f5); AC5 the leak-probe risk and the split path; `ebook-app/next.config.ts` added to `modules:`; both `support.ts` files and the test helpers added to Files to load.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` closure, coordinator-sanctioned, owner-delegated 2026-12-29: recommended options): round 2 findings 1-4, 9, 10 fixed here. AC4: a Postgres on the port is reused only if its `data_directory` is this checkout's `LOCAL_PG_DIR`, else refusal naming `LOCAL_PG_PORT`, with a test (f1); an empty `DATABASE_URL` counts as unset. AC5: `startApp` clears `DATABASE_URL` in the child, with a test (f2); `stop()` and an exit hook remove the temporary folder (f10); the split path is now stop-and-report to the coordinator, who cuts the card and wires `depends_on` before this card closes (f4). AC3: the check also runs when no outcome is kept (f3). Files to load: `src/instrumentation.ts`, the two start-up tests, `db/index.ts` (f9).

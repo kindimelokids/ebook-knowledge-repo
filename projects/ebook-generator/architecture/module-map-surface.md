@@ -73,7 +73,7 @@ refuses a stand-in (f01 plan Risks 2, 3, 7). The setting's exact name is the car
 | Setting | Read by | Without it | Source |
 |---|---|---|---|
 | `DATABASE_URL` | the start-up of each process (`src/instrumentation.ts` `register`; the worker entry), then `app`'s composition | under `APP_MODE=local`: an `embedded-postgres` the start-up starts and sets it to (ADR 0002 D1, D6); any other mode: start-up refuses, naming it | `p6-f02-05a` AC4; worker `p6-f02-11` AC5; f02 plan Risk 15 |
-| `LOCAL_PG_DIR`, `LOCAL_PG_PORT` | the same start-up, local mode only | `.tmp/postgres` (git-ignored, kept between runs) and port 54329; `startApp` passes a temporary folder and a free port | `p6-f02-05a` AC4, AC5; f02 plan Risk 15 |
+| `LOCAL_PG_DIR`, `LOCAL_PG_PORT` | the same start-up, local mode only | `.tmp/postgres` (git-ignored, kept between runs) and port 54329; a server on the port is reused only if its `data_directory` is this `LOCAL_PG_DIR`, else start-up refuses naming `LOCAL_PG_PORT`; `startApp` passes a temporary folder (removed by `stop()` or at exit) and a free port, and an empty `DATABASE_URL` | `p6-f02-05a` AC4, AC5; f02 plan Risk 15 |
 | `OWNER_ALERT_EMAIL` | `billing` (the owner alert) | — (a local stand-in address) | f09 plan Risk 8 |
 | the owner address | `accounts.isAdmin`, at each check | nobody is admin; start-up refuses outside local | f01 plan Risk 4; `p6-f01-03` AC3 |
 | `BLOB_LOCAL_SIGNING_KEY` | `blob-store`'s local adapter | a random key per process, never a refusal | f08 plan Risk 4 |

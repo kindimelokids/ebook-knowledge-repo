@@ -9,6 +9,7 @@
 2. [Medium](#medium) — 5 entries; each can change a criterion of `feature-02-order.md`; Modules: `orders`, `images`
 3. [Low](#low) — 4 entries; template order, an error path, a month boundary, a message
 4. [p5-01-plan-f02-order round 1, findings 4-7](#p5-01-plan-f02-order-round-1-findings-4-7) — `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, `accounts`, `ui-kit`, `languages`, `app`: interim planning-card gates on cards 14 and 15, tests written ahead of their interfaces, card 14's review depth, two large cards; round 2 Low 1: card 01's stored language
+5. [p6-f02-recut-05 round 2, findings 5-7](#p6-f02-recut-05-round-2-findings-5-7) — `app`, `orders`, `jobs`, `db`, `render`, `blob-store`: the `next build` route proof sits in 05, which holds no start-up file; 11's web `jobs` and the worker's Postgres; f03's worker adapters have no carrier
 
 ## How to use this list
 
@@ -130,3 +131,17 @@ Round 2, finding 1 (same card, round 2, 2026-12-29, a fresh `reviewer-plan`, Opu
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 1 | Low | `board/todo/p6-f02-01-order-form.md:39` (Goal: "Nothing is stored yet") vs `:57-61` (AC4) | The round-1 fix added AC4, which says the local user's account language is "the language the page was shown in" (f01 m7). The Goal still says the card stores nothing, and the local user is a fixed stand-in. The card does not say whether that language is kept on the stand-in user or worked out again on every request. | Whoever builds card 01 has to guess. If they store the language on the stand-in user, the code goes against the Goal and `reviewer-code` can flag it. If they work it out per request, AC4's "account language" test ends up checking a value that never lasts beyond one request. Either way the work is redone, but no other session is affected. |
+
+## p6-f02-recut-05 round 2, findings 5-7
+
+Source: `board/*/p6-f02-recut-05.md` §Review, round 2 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high, PASS), on
+`plans/feature-02-order.md` and the re-cut cards at `3077e34e`. Copied word for word; not fixed by that card (findings
+1-4, 8-10 were fixed at its closure). Notes left on `p6-f02-05` (finding 5) and `p6-f02-11` (findings 6, 7).
+Modules: `app`, `orders`, `jobs`, `db`, `render`, `blob-store`
+(`module-map.md`; finding 5 `app`, `orders`; 6 `app`, `jobs`, `db`; 7 `app`, `render`, `blob-store`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Medium | board/todo/p6-f02-05-topic-refusal-on-form.md:54-61 (AC3 `next build` + `next start` proof); `modules:` :8 | The route proof that remains from round 1 finding 4 sits in a card that holds neither `src/instrumentation.ts` nor `next.config.ts`. 05a's own tests run only `next dev` (through `startApp`) and in-process, so the build and start path is first exercised in 05. | If `next build` needs `embedded-postgres` in `serverExternalPackages`, or `register` misbehaves under build or start, 05's implementer must stop and release (implementer.md §Scope discipline). The work is re-cut one card late. The environment-variable path itself holds: see Notes. |
+| 6 | Medium | board/todo/p6-f02-11-pay-accepts-order.md:55-58 (AC5); plans/feature-02-order.md:239 (Risk 15, start-up options) | (a) 11 AC5 has `register` "start a `web` `jobs` instance for the event route's enqueue". That is the dependence on module state shared between instrumentation and routes that Risk 15 avoided for `db`, and 05a's `register` closes its pool. (b) The worker reaches "the `embedded-postgres` the web process started". ADR 0002 D1(c) lists Postgres as its own process, but Risk 15 does not weigh starting Postgres outside the web process. | The event route's enqueue may find no started `jobs` instance. Separately, when the web dev server restarts, the worker loses its database, and a worker that starts before the web process has no database. 11 holds both files, so this is found and fixable inside 11, at the cost of rework there. |
+| 7 | Medium | plans/feature-02-order.md:200 (f03 §p5-02 round 1, "finding 4 (worker wiring) is 11's and f03-16's") | The reason for dropping this entry names carriers that do not carry it. The finding is about wiring `render`'s Typst adapter and `blob-store`'s local-folder adapter into the worker. `p6-f03-16` never mentions the worker, and 11 AC5 names only `billing`, `jobs`, the `setup()` calls and the guard. | A reader trusts the accounting and believes 11 wires those adapters. 11's implementer, following AC5, does not. The gap stays unowned until f03's end-to-end test fails. |
