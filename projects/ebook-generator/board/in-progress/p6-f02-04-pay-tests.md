@@ -4,12 +4,12 @@ title: "Write failing tests for a per-book payment confirmed once accepting its 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered, p6-f02-map-sync]
 repo: ebook-app
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T15:05:37+0530
 branch: card/p6-f02-04-pay-tests
 created: 2026-12-29
 review_round: 1
@@ -223,3 +223,4 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 2): see `architecture/known-issues-architecture.md` §p6-f02-map-sync row 12 and §round 1 finding 11: run the suite with the project's `node --test` command, which since `p6-f02-01-order-form.m1-gathered` AC20 carries `--import ./test/helpers/tsx-register.ts`, not the bare `node --test` this card documents. Items 9a, 9b and 9j in this card's table are marked ruled (round 2 finding 4). No criterion changed.
 - 2026-12-29 coordinator: coordinator note (p6-f02-01-order-form.m1-gathered round 1, finding 5; decision recorded in HANDOFF §Decisions): this card's branch is NOT merged to master when the card closes. `npm test` now globs `tests/**`, so a merged failing suite turns master red. The implementer card that makes it pass (p6-f02-06 and the cards after it) starts its branch from this branch and merges both together. Rule to be written into the standards by `p0f-63-test-first-branches-merge-with-implementer`.
 - 2026-12-29 coordinator correction (m1 round 2 finding 6): the implementer card of this card's branch is p6-f02-07, not "p6-f02-06 and the cards after it" in the note above (kept as written): f02-07's `depends_on` names f02-04 and f02-06's does not. An f02-06 author must not branch from the pay tests.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
