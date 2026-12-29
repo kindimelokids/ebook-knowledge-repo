@@ -4,7 +4,7 @@ title: "One Postgres per test run: each test file gets its own database on one s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: []
 milestone: M1
@@ -182,3 +182,4 @@ Notes: Diff 5fb0163..0bc87b9, only the two declared files; tests first (4ddb201)
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). 
 
 Closure: Passed. Lows 1-3 of round 2 to `p6-f02-shared-test-postgres.m1-gathered` (M2); Medium 5 of round 1 to `architecture/known-issues-architecture-part2.md`; Mediums 2-4 fixed in the loop by the coordinator's decision of 2026-12-30; merged at 23477fe in ebook-app master.
+- 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to done/. Passed: round 2 VERDICT: PASS
