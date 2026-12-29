@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule
 title: Put the open-chain skip rule on the claim path
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-26-merge-policy-for-split-code-cards
 depth: 1
 source: review of p0f-26-merge-policy-for-split-code-cards round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T10:29:22+0530
+branch: 
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule — fix surviving finding: claim-path-reads-skip-rule
@@ -100,3 +100,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p0f-26-merge-policy-for-split-code-cards round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
