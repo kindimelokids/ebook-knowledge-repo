@@ -4,13 +4,13 @@ title: "Write a Course book's outline and chapters as valid book content, in Eng
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text]
 depends_on: [p6-f02-02-topic-check, p6-f02-02-topic-check.m1-gathered, p6-f02-02-topic-check.m2-gathered]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fe54cef2
+claimed_at: 2026-12-29T16:15:12+0530
+branch: card/p6-f03-01-write-course-book
 created: 2026-12-29
 ---
 
@@ -82,3 +82,4 @@ Known-issues lists by the rule for `book-model`, `writer`, `ai-text` (re-run 202
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC2 gains `book-model`'s `Profile` type with `caseHeadingSet` (`plans/feature-05-book-types.md` Risk 9; known-issues-f03 §4 finding 7); the map's `book-model` row lists it. No other criterion changed.
 - 2026-12-29 coordinator edit: depends also on `p6-f02-02-topic-check.m1-gathered`. Its AC1 (Medium 2: the ai-text schema check skips `$ref`/`oneOf`/`pattern`, which book-schema.json uses) "must land before any writing card relies on the ai-text schema check"; both cards also hold `ai-text`.
 - 2026-12-29 coordinator edit: depends also on `p6-f02-02-topic-check.m2-gathered`, for the same reason as m1. Its AC1-AC3 (a pattern or `$ref` cycle that crashes after the paid call, an untested `$defs` walk) "must land before any writing card"; AC4 puts the app's copy of `book-schema.json` in `book-model`, a module this card builds on.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
