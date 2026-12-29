@@ -88,8 +88,21 @@ Observed 2026-12-30: no A criterion refuses a Hindi book language, so A would re
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high`. Author: `planner`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p5-replan-milestones-a-f`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-plan`, Opus 5.5 high; graded neither round of the parent)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p5-reorder-milestones-b-to-e.md (log line of 2026-12-30, ACs AC1-AC5); plans/milestones.md §A "What A leaves out" ("English book PDFs only \| `f03-05a-render-hindi` (D)"), §D Demo ("order a Hindi course book locally") | Who lifts the English-only refusal exists only as a handoff-log request on the reorder card. None of its AC1-AC5 carries it, and its AC3 says no card's criteria change. The milestones row still names `f03-05a` as the lift, but that card holds only `render` and cannot lift an `orders` refusal. The only D card on `orders` is `f12-05`. `milestones.md` is held by `.f1`, as `.f2` §Out of scope says. | If the reorder card passes on its five criteria and skips the request, D's `f03-05a` renders Hindi while `f02-16` AC2 still refuses `hi` at the form, so D's demo fails at step 1. Anyone reading `milestones.md` sees `f03-05a` as the lift. Record it in `known-issues-plans.md`. |
+| 2 | Low | board/todo/p6-f02-16-form-refuses-what-a-cannot-make.md:3 (title), heading, Goal; AC3 ("a crafted request with a sensitive topic or another type") | The title, heading and Goal still name only sensitive topics and other types. AC3's crafted-request example leaves out language, although "any of these refusals" covers it. | An implementer reading the title or AC3's example may skip the crafted `hi` request test in `orders`. AC2's own `hi` test still catches the form path. |
+
+Notes: f02-16 AC2 refuses non-English with a test; f02-17 AC1 refuses Make my book on a refused draft; the lift exists only as a log-line request. No modules or depends_on changes, no collision, no cycle. A still ends in a validated downloadable English PDF.
+````
+
+Closure: Passed. Medium 1 and Low 2 to `plans/known-issues-plans.md` §12.
+
 
 ## Handoff log
 
