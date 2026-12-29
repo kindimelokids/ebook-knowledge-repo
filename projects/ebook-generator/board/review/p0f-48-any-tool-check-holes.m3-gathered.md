@@ -88,7 +88,20 @@ AC-to-evidence (commits as pushed; checks are self-test cases in `factory/script
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: **PASS**, 2026-12-29, independent `reviewer-code` agent (Opus 5.5, high)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/tests/any-tool.sh:32 (`SEP`), header :12-19 | `SEP` lets emphasis marks (`*`, `_`, backtick) sit on one word, but not quotes or other markup on "Agent" alone. This is the same class as m2.f1 finding 2. The header says the tool is matched "after ... quotes" and "Nothing is exempt", and its "Not matched" list leaves these forms out. All earlier versions miss them too, and no such line is in either repo today. | In an agents file with no "Claude Code" on the line, each of these prints ok at `ff8fe2d2`: `Use the "Agent" tool here.`, `Use the 'Agent' tool here.`, `Use the “Agent” tool here.` (curly quotes), `Use the <b>Agent</b> tool here.`, `Use the [Agent](x) tool here.`, `Use the ~~Agent~~ tool here.` and `Use the (Agent) tool here.`. |
+| 2 | Low | factory/scripts/tests/any-tool.sh:32 (`SEP`) | Separators other than ASCII whitespace, NBSP and hyphen are not matched. Thin space (U+2009) and narrow NBSP (U+202F) are matched only in a UTF-8 locale; this shell's default is C. No such line exists in either repo today. | Each of these prints ok: `Agent&nbsp;tool`, `Agent` + zero-width space (U+200B) + `tool`, with or without a following space, an en dash (`Agent–tool`), an em dash (`Agent — tool`) and a non-breaking hyphen (U+2011). Under `LC_ALL=C`, U+2009 and U+202F print ok as well; under en_US.UTF-8 they give FAIL. |
+
+Notes: Commits 119f1b3e (tests first) and ff8fe2d2 (fix) change only any-tool.sh; later commits only the card. All 4 ACs met. 119f1b3e gives exactly 19 FAIL; ff8fe2d2 0 FAIL in C, en_US.UTF-8 and C.UTF-8. 65 probe lines: all earlier must-flag forms still flagged. Agent/tool across lines out of scope. Deliberate passes sound; "non-**Agent** tool" flagged (loud, harmless). 7-line awkward file: every report line byte-exact with correct line number. Real repos 0 FAIL (46 and 2 files, independently counted). Mutations 24 of 26 caught; survivors not defects. Clean run of all 8 tests/*.sh under /bin/bash 3.2.57: all exit 0, 984 ok, no FAIL. Worktree and scratch removed.
+````
+
+Closure: Passed; findings 1-2 to `p0f-48-any-tool-check-holes.m4-gathered`.
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
