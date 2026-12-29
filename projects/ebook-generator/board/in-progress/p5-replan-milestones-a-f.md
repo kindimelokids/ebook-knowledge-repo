@@ -4,7 +4,7 @@ title: "Re-plan the board to milestones A-F and a side track, with the shortest 
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules:
   - projects/ebook-generator/plans/milestones.md
   - projects/ebook-generator/plans/INDEX.md
@@ -160,9 +160,9 @@ modules:
 depends_on: []
 milestone: A
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T01:34:59+0530
+branch: 
 created: 2026-12-30
 ---
 
@@ -244,3 +244,4 @@ is claimable.
 ## Handoff log
 
 - 2026-12-30 coordinator: seeded on the owner's decision of 2026-12-30 ("Yes, re-plan to milestones A–F").
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
