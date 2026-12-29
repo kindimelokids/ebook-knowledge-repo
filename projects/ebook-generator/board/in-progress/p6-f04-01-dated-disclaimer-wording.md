@@ -73,13 +73,13 @@ Known-issues lists by the rule for `content-policy` (re-run 2026-12-29): none na
 
 ## AC evidence
 
-Branch `card/p6-f04-01-dated-disclaimer-wording`, commit 5d58029; `test/content-policy-disclaimer.test.ts`; full suite 82/82, `tsc` clean, `build` ok.
+Branch `card/p6-f04-01-dated-disclaimer-wording`, round-1 fixes at e58bc1f (failing tests first, in their own commit before it); `test/content-policy-disclaimer.test.ts`; full suite 85/85, `tsc` clean, `build` ok.
 
 | AC | Evidence |
 |---|---|
 | AC1 | `migrations/002-disclaimers.sql`; tests "AC1: the migration creates..." and "AC1, AC5: every kind and language..." (six rows, 1970-01-01, status `draft`) |
 | AC2 | "AC2: a later wording is returned from its date..."; "AC2: an at that is not an ISO date-time is refused" |
-| AC3 | "AC3: setDisclaimer refuses empty or line-broken text..." (returns `{error:'invalid-text', rule, field}`); append-only trigger, "no code path, not even raw SQL, updates or deletes"; "records when it was added, by the injected clock" |
+| AC3 | "D2: setDisclaimer refuses an effectiveFrom earlier than now" (round 1 High 1; equal to now allowed); "map rule 4: now is a number" (High 2); "an impossible date is refused" (Medium 5); "AC3: setDisclaimer refuses empty or line-broken text..." (returns `{error:'invalid-text', rule, field}`); append-only trigger, "no code path, not even raw SQL, updates or deletes"; "records when it was added, by the injected clock" |
 | AC4 | "AC4: a language with no wording gives no-wording" |
 | AC5 | all tests on `db` (test Postgres), fake AI, injected `now`; Hindi Devanagari returned unchanged |
 
@@ -113,3 +113,10 @@ Notes: Diff 14e521c..5d58029 touches only content-policy (index.ts, migrations/0
 - 2026-12-29 implementer (Sonnet 5.5): built test-first in `content-policy` only. The six wordings are DRAFTS written by the implementer, not taken from the spec (it has none): marked `status = 'draft'` and UNVERIFIED in the migration. Owner must approve all six; a native Hindi reader must check the Hindi ones (SPEC Left to Phase 4). No legal claim beyond "not advice, see a qualified professional". `createContentPolicy` gained an optional `now` clock; the topic check is untouched. First test run failed on a missing `pg` (worktree had no node_modules) rather than on the missing feature; it passed after `npm ci`. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). implemented, awaiting reviewer-code
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL, fixing Highs
+- 2026-12-29 implementer (Sonnet 5.5), round 1 fixes (failing tests committed alone first, then the fix; this is the failing-first evidence for Medium 7's ACs):
+  - High 1 fixed: `setDisclaimer` refuses an `effectiveFrom` earlier than `now()` with `{error: 'invalid-input', field: 'effectiveFrom'}` (no new error code, **for the map**); equal to `now()` is allowed.
+  - High 2 fixed: `createContentPolicy({ai, now})`, `now: () => number` (epoch ms), now **required** (map rule 4 forbids a silent wall clock). All callers updated, `test/content-policy.test.ts` included. The map row's `createContentPolicy({ai})` must read `{ai, now}`: map-sync, not this card.
+  - Medium 5 fixed with High 1 (same parsing): impossible dates (30 February) are refused by `setDisclaimer` and make `disclaimer` throw, as any malformed `at` does.
+  - Going to `p6-f04-01-dated-disclaimer-wording.m1-gathered`: Mediums 3, 4, 6, 7 (7 is answered here, so the m1 card may drop it), and Lows 8, 9.
+  - For Medium 3: the approval path for the drafts is "add the approved wording as a new row effective from now". With High 1 fixed that is safe for past orders. The m1 card builds a guard against draft wording shipping (the `status` column is read by nothing today and the trigger forbids changing it).
+  - Round 1's note that the map row's `setup()` says it seeds only `policy_refused_topics` is a map-side gap for map-sync.
