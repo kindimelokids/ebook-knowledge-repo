@@ -1,14 +1,3 @@
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-29, 3 items fixed before round 1 (the "To keep both" advice; the INDEX line count of `claim-protocol.md`; a commit subject of a test used twice); again after round 1 on 2026-12-29: the table.
-
-| Checklist item | Evidence |
-|---|---|
-| Run every script in `factory/scripts/tests/` | final tree, under /bin/bash 3.2: see the handoff log line "round 1 fix" for the counts |
-| Each changed behaviour has a check that fails without the fix | failing checks first in `2b2063b8` (repair: 31 FAIL in the section run on the pre-repair lib.sh, the rest cascading from a hold left by the first); mutant `kr_repair` -> `return 1`: 30 FAIL; mutant without the disk check: the edited-since cases FAIL; round 0 mutants as in the table below |
-| Refusals change nothing and name the way out | repaired: names the restoring commit and that the next script pushes; held: names the file, why it was not repaired, the hold file, and "delete it to push anyway" |
-| Documented flags, exit codes and settings match the script | `claim-protocol.md` paragraph on the repair, the hold and the pull; `cleanup.sh` reports no drift |
-| Round 1 High 1 (AC3 neither repaired nor refused without the commit in HEAD) | repaired as above; "Decided" text rewritten |
-| Round 1 Mediums 2 to 7 and Lows 6 to 8 | not fixed here (`review-loop.md` §Follow-up cards): `p0f-46-quoted-markers-and-kept-copies.m2-gathered` in todo/, findings 2 to 8 verbatim; finding 5 (the two documents) recorded as accepted on this card, coordinator-sanctioned, and m2 declares them |
-
 ---
 id: p0f-46-quoted-markers-and-kept-copies.m1-gathered
 title: "p0f-46 leftovers: a check for the symlink half of finding 8, and where the SPLIT marker gate starts"
@@ -72,7 +61,16 @@ Source: review of `p0f-46-quoted-markers-and-kept-copies` round 1, findings 3 an
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-29, 3 items fixed: the follow-up advice of `kr_undo_move` and `kr_take_back` ("To keep both") said a bare `git push` as well; the INDEX line count of `claim-protocol.md` drifted (`cleanup.sh` flagged it); a test of the card's own round used a commit subject that the second use of the helper could meet twice.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-29, 3 items fixed before round 1 (the "To keep both" advice; the INDEX line count of `claim-protocol.md`; a commit subject of a test used twice); again after round 1 on 2026-12-29: the table.
+
+| Checklist item | Evidence |
+|---|---|
+| Run every script in `factory/scripts/tests/` | final tree, under /bin/bash 3.2: see the handoff log line "round 1 fix" for the counts |
+| Each changed behaviour has a check that fails without the fix | failing checks first in `3ff4bac8` (repair: 31 FAIL in the section run on the pre-repair lib.sh, the rest cascading from a hold left by the first); mutant `kr_repair` -> `return 1`: 30 FAIL; mutant without the disk check: the edited-since cases FAIL; round 0 mutants as in the table below |
+| Refusals change nothing and name the way out | repaired: names the restoring commit and that the next script pushes; held: names the file, why it was not repaired, the hold file, and "delete it to push anyway" |
+| Documented flags, exit codes and settings match the script | `claim-protocol.md` paragraph on the repair, the hold and the pull; `cleanup.sh` reports no drift |
+| Round 1 High 1 (AC3 neither repaired nor refused without the commit in HEAD) | repaired as above; "Decided" text rewritten |
+| Round 1 Mediums 2 to 7 and Lows 6 to 8 | not fixed here (`review-loop.md` §Follow-up cards): `p0f-46-quoted-markers-and-kept-copies.m2-gathered` in todo/, findings 2 to 8 verbatim; finding 5 (the two documents) recorded as accepted on this card, coordinator-sanctioned, and m2 declares them |
 
 ## Review
 
@@ -121,5 +119,5 @@ Notes: Release 135e57d8, throwaway worktree removed. All 8 tests/*.sh under /bin
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: done. Failing checks `4f4afb57` (full suite on the old lib.sh: 47 real FAIL, 37 of them in the section run alone), fix `5c66ffe2` (ids before the final rebase). Declared files only, plus the two documents above (`claim-protocol.md`, `factory/standards/INDEX.md` line count), which describe the script; no app code. Scenarios S12-S15, S17, S19, S21 and the token case of the reviewer are in the suite; S16 (a real auto gc) is not (the gc timing is simulated by S14/S15, and the new code reads no window). Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts 719 ok, 0 failures; chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Mutants: `pwd -P` removed (AC1 checks fail), `-c core.logAllRefUpdates=always` removed (AC6 checks fail). Not covered: a plain `git push` by hand (the hold file does not stop it; documented). Released to review/.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
-- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/ (round 1). Round 1 FAIL (verdict pasted above), one High. **Coordinator decision (owner-delegated): repair when safe, otherwise hold; AC3's "Decided" text updated.** Failing checks `2b2063b8`, fix after it (ids before the final rebase). Mediums 2 to 7 and Lows 6 to 8 go to `p0f-46-quoted-markers-and-kept-copies.m2-gathered` (todo/, depends on this card; declares lib.sh, board-scripts.sh, claim-protocol.md, standards/INDEX.md). Finding 5 (edits to `claim-protocol.md` and `standards/INDEX.md`, outside this card's modules) is accepted on this card: coordinator-sanctioned, they only document the script.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/ (round 1). Round 1 FAIL (verdict pasted above), one High. **Coordinator decision (owner-delegated): repair when safe, otherwise hold; AC3's "Decided" text updated.** Failing checks `3ff4bac8`, fix after it (ids before the final rebase). Mediums 2 to 7 and Lows 6 to 8 go to `p0f-46-quoted-markers-and-kept-copies.m2-gathered` (todo/, depends on this card; declares lib.sh, board-scripts.sh, claim-protocol.md, standards/INDEX.md). Finding 5 (edits to `claim-protocol.md` and `standards/INDEX.md`, outside this card's modules) is accepted on this card: coordinator-sanctioned, they only document the script.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 fix done. Every `factory/scripts/tests/*.sh` (all 8) on the final tree under /bin/bash 3.2: board-scripts 752 ok, 0 failures; chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0 (sandbox.sh is a helper, not run). `cleanup.sh` shows no drift. Released to review/ for round 2.
