@@ -4,14 +4,14 @@ title: "Download a saved book's PDF from the library, in local mode"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/test/library-download-local.test.ts, ebook-app/test/library.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-30T03:28:21+0530
+branch: card/p6-f08-12-download-the-pdf-locally
 created: 2026-12-30
 ---
 
@@ -91,3 +91,4 @@ generation.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
   decision 2026-12-30: the book is saved in the library and its PDF downloaded). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
