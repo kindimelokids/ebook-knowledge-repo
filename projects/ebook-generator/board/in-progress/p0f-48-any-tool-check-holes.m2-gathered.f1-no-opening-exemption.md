@@ -62,11 +62,11 @@ Observed 2026-12-29 (round-2 reviewer, release commit `4fef0580`): prints "ok no
 
 ## Acceptance criteria
 
-- [ ] AC1 — The reproduction now prints a FAIL line naming the wrapped line, and so do the reviewer's two wrapped
+- [x] AC1 — The reproduction now prints a FAIL line naming the wrapped line, and so do the reviewer's two wrapped
       probes ("1. For each card in review, spawn one fresh reviewer with the" / "   Agent tool, and wait ..." and
       "Spawn one reviewer per card with the" / "Agent tool and wait ..."). The probes are self-tests that must be
       flagged; they pass on the current script, so they fail first.
-- [ ] AC2 — The class: a capitalised "Agent tool(s)" is flagged at every position, with no exemption. Self-tests that
+- [x] AC2 — The class: a capitalised "Agent tool(s)" is flagged at every position, with no exemption. Self-tests that
       must be flagged: "e.g. Agent tool", "i.e. Agent tool" (as in "Spawn one, e.g. Agent tool, per card."), and the
       four opening probes of the parent's AC3 ("Agent tools differ by product; read AGENTS.md first.",
       "## Agent tools", "| Agent tool | Notes |", "Read it. Agent tools differ."). The opening exemption
@@ -74,10 +74,10 @@ Observed 2026-12-29 (round-2 reviewer, release commit `4fef0580`): prints "ok no
       blanking that stops at `|` and a backtick; the m1 cases (`The Agent tool-use loop`, `A non-Agent tool`, lowercase
       "the agent tool" still pass). The header lists what is matched and that nothing is exempt. Both real repos
       are run; any line that now fails is reworded, and each edit is listed in the handoff log.
-- [ ] AC3 — A regression check fails without the fix: the AC1 and AC2 cases fail on the current script (first run
+- [x] AC3 — A regression check fails without the fix: the AC1 and AC2 cases fail on the current script (first run
       shown). A check that the defect report prints the original line, not an altered copy (parent Low 3), e.g.
       "Read it. Agent tools differ. Use the Agent tool." reports that text.
-- [ ] AC4 — Every file in `factory/scripts/tests/` passes under `/bin/bash` 3.2.
+- [x] AC4 — Every file in `factory/scripts/tests/` passes under `/bin/bash` 3.2.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -99,7 +99,19 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 1 item fixed
+  (the script's header still described the exemption; it now says nothing is exempt). Walked: factory script card (every
+  script in `factory/scripts/tests/` run under `/bin/bash` 3.2.57, the changed behaviour has checks that failed first, no
+  flags or exit codes changed). The card changes only `factory/scripts/tests/any-tool.sh`.
+
+AC-to-evidence (commits as pushed; checks are self-test cases in `factory/scripts/tests/any-tool.sh`; tests first `f6ef07a3`: 9 FAIL, fix `e036b664`: 0 FAIL):
+
+| AC | Evidence |
+|---|---|
+| AC1 | The reproduction (wrapped "Spawn one reviewer per card with the" / "Agent tool and wait for its verdict.") now prints `FAIL no Claude-only name outside a Claude Code line` naming `y.md:2`. Self-tests "an Agent tool wrapped onto an indented list line" and "... onto a line start" failed in `f6ef07a3`, pass in `e036b664`. |
+| AC2 | Must-flag cases "Agent tools differ by product; read AGENTS.md first.", "## Agent tools", "\| Agent tool \| Notes \|", "Read it. Agent tools differ.", "  Agent tools differ by product.", "Spawn one, e.g. Agent tool, per card.", "Use the tool, i.e. Agent tool." failed in `f6ef07a3`, pass in `e036b664`. `OPEN` and `agent_tool_uses` are removed; `NAMES_S` is `(^\|[^[:alnum:]-])Agent tools?...`; the backticked `agent` in `NAMES_I` and the URL stop at `\|` and a backtick stay; the m1 pass cases (`Agent tool-use`, `non-Agent tool`, lowercase) still pass. Header rewritten. Real repos: any-tool.sh 0 FAIL on this checkout (46 files read) and `../ebook-app` (2); `5ff572d8`'s rule also gave 0 FAIL on both, so no line needed rewording. |
+| AC3 | The 9 cases above failed first (`f6ef07a3`). "the report prints the original line, numbered" ("Fine.\nRead it. Agent tools differ. Use the Agent tool." reports `y.md:2:` with the text) passes in both runs: it is the guard for parent Low 3, not a first-failing case. |
+| AC4 | All 8 `factory/scripts/tests/*.sh` exit 0 under `/bin/bash` (3.2.57) at `e036b664`. |
 
 ## Review
 
@@ -111,3 +123,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p0f-48-any-tool-check-holes.m2-gathered round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: tests first `f6ef07a3` (9 FAIL), fix `e036b664` (opening exemption and `agent_tool_uses` removed; a capitalised Agent tool is flagged at every position; header updated; backticked `agent` and the `|`/backtick URL stop kept). No real line failed, so no line was reworded (none to list). All 8 factory test scripts pass under bash 3.2.57. Next: independent review (fresh reviewer-code).
