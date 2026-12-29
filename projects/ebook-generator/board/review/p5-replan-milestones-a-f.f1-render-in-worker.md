@@ -59,7 +59,7 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the coordinator's decision (2026-12-30, owner-delegated), then `board/todo/p6-f03-17c-render-in-worker.md`
+- [ ] AC1 (→ `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`) — Given the coordinator's decision (2026-12-30, owner-delegated), then `board/todo/p6-f03-17c-render-in-worker.md`
   exists, milestone A, every field filled: it wires the real Typst `render` into `src/worker/index.ts` (the named slot
   17a leaves) and calls `p6-f03-05` AC5's start-up check, so a missing Typst or font is named at worker start-up;
   `depends_on` `p6-f03-05` and `p6-f03-17a`; `p6-f03-17` depends on it.
