@@ -76,7 +76,7 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
   image style from the presets.
   2. Optionally: reader level (R25), MCQs with answers, QnA (open questions with model answers, R33), a "how much
   did you learn" checklist (R46), tips and worksheets, in fixed numbers after each chapter (once at the end of a
-  picture book), uploaded images, each attached to a chapter or the cover with the user's tick that they may use it, and a "this book is medical, legal
+  picture book): 3 tips, 1 worksheet, 5 MCQs, 3 QnA questions and 4 checklist statements (feature-05 D4), uploaded images, each attached to a chapter or the cover with the user's tick that they may use it, and a "this book is medical, legal
   or financial" tick. If the box is not ticked and the topic check judges the topic medical, legal or financial, the user must tick it or confirm that the book is
   not, before paying; the choice is recorded with the order (R24). 3. Sees the price before
   ordering: in credits, and as a fixed price per book (R7). 4. May first get the table of contents and chapter 1
@@ -118,7 +118,7 @@ Everywhere below, a phone-only account gets by SMS what other accounts get by em
 - **Steps:** the content is laid out in its type's fixed section template and layout; the AI supplies content
   only (R3, C3). A book has a front cover, a title page, a copyright page, the disclaimer page when there is one
   (it counts toward the N to N+2 pages, N3), a contents page, the chapters in its type's order with the extras
-  ordered (F2), one answer key, images where the template puts them, and a back cover with the title, a short
+  ordered (F2), one answer key when the book has MCQs or QnA (feature-05 AC1, AC20), images where the template puts them, and a back cover with the title, a short
   description and the author. Each type has one page size and one theme. The print-ready files add a wrap cover,
   with spine text from 80 interior pages. The four templates are defined in the feature file.
 - **Success:** every page matches its type's template (N5), and the page count is N to N+2 (N3).

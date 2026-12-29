@@ -62,7 +62,7 @@
 | Q7 | "3 free previews a month" is the calendar month, India time | owner | F2 step 4, R45 |
 | Q8 | The preview's chapter 1 includes its extras, and the paid book keeps them | owner 2026-12-23 | F2 step 4, R45 |
 | Q9 | The preview's chapter 1 includes its images at the tier's quality, and the paid book keeps them | owner 2026-12-23 | F2 step 4, R45, N1, N2 |
-| D1 | Ticking the sensitive box, or confirming the book is not sensitive, after a preview keeps the preview | owner 2026-12-23 (delegated, kept) | F2 step 4, R24 |
+| D1 | Ticking the sensitive box, or confirming the book is not sensitive, after a preview keeps the preview | owner 2026-12-23 (delegated, kept) | F2 step 4, R24, N7 |
 | D2 | A preview counts toward the 3 from when it is asked for; one that fails is given back | owner 2026-12-23 (delegated, kept) | F2 step 4, R45 |
 
 ## Feature 03 — generation

@@ -1,0 +1,121 @@
+---
+id: p5-09-plan-f11-admin
+title: "Plan feature 11 (admin), core part only, for the core-first slice"
+phase: 5
+agent: planner
+reviewer: reviewer-plan
+status: todo
+modules: [projects/ebook-generator/specs/features/feature-11-admin.md, projects/ebook-generator/plans/feature-11-admin.md]
+depends_on: [p5-01-plan-f02-order, p5-05-plan-f09-payments]
+repo: knowledge-repo
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p5-09-plan-f11-admin — Plan feature 11 (admin), core part only, for the core-first slice
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+Feature 11's core part is what the core-first slice needs from the admin: the owner sets the catalog's per-book prices and the maximum pages per tier (Standard has neither until the owner sets them), refunds a book, and sees the order the core produced (`admin`, carried by `catalog`, `orders`, `billing` and `accounts`; module map F11 row and §Core-first slice `admin` row: prices, not-ended orders, cost per book, refunds, disclaimer wording). After this card the board holds the build cards for those parts.
+
+Why a card now: `plans/feature-02-order.md` Risk 6 found that feature 11 has no Phase 5 planning card, though f02 AC15-AC17 and SPEC §Scope need the admin's prices, and card p6-f02-06 gives `catalog`'s setters with no screen; the admin's view of an order (f02 AC29) waits for this plan. Plan Risk 2 makes Standard "not for sale until the admin sets both" its maximum pages and price. Plan Risk 3: the prices are planning prices, set as seed data and then by the admin.
+
+The slice is the owner's core first (HANDOFF §Decisions 2026-12-23: order, pay, download the PDF, in English and
+Hindi), built on this Mac with every outside service behind its port on a local stand-in (2026-12-28). One feature, one planning
+session: this card plans `feature-11-admin` only and writes no code.
+
+## Why these dependencies
+
+`depends_on: [p5-01-plan-f02-order, p5-05-plan-f09-payments]`: the admin's price screen calls `catalog`'s setters and quote that p5-01's cards (p6-f02-06) create, and the order view reads `orders`' record (p6-f02-12); the admin's refund calls `billing.refund` and the payment record that p5-05 plans. This plan cuts the `admin` cards against both hand-offs and `depends_on` any of their cards that touch `catalog`, `orders` or `billing`. It does not depend on p5-02 directly: the not-ended list and cost per book are read from `orders` and `metering`, which p5-01 and p5-05 already reach.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `projects/ebook-generator/specs/features/feature-11-admin.md`, when the plan is written, then `projects/ebook-generator/plans/feature-11-admin.md` exists from `factory/templates/plan-table.md`, opens with an INDEX, stays at or under 300 lines, and holds a phase table (no prose plan) for the core-first part only: the admin's guard (`accounts.isAdmin`, f11 AC1-AC3), the per-book prices and each tier's maximum pages through `catalog`'s setters (AC5-AC7), the refund of a book (AC23-AC25, calling `billing.refund` outside the transaction, `architecture/provider-calls.md`, `risk-001`), and the admin's view of an order that the core needs (AC14, f02 AC29).
+- [ ] AC2 — Given the feature file's acceptance criteria, then each is either covered by a named card of this plan or listed in the plan as later (outside the core-first slice, owner 2026-12-23) with the feature or slice that will carry it (packs, the plan, sign-up credits and grants, users, fixes and credit returns, disclaimer wording, sensitive findings); none is silently dropped (DoD §Plan, read under the core-first decision).
+- [ ] AC3 — Given the module exclusivity map, then no two concurrently-claimable cards share a module, counting the cards already in `board/todo/` from earlier plans: a card that shares a module with one of them `depends_on` it, by id. A module that does not exist yet is created by the first behaviour card that needs it, never by a layer card.
+- [ ] AC4 — Given §Finding every list, then the plan's known-issues accounting names every list the re-run `find` returns, each as `whole`, `§<n>, §<m>` or `skipped: ...` (step 4), and every entry loaded becomes exactly one of: a criterion of a named card, a spec edit made by this card to the feature file, or a drop with a one-line reason.
+- [ ] AC5 — Given the cards written to `board/todo/`, then each has every task-card field, one behaviour as a vertical slice, at most 5 Given/when/then criteria, `modules` from `module-map.md`, an exact `Files to load` (sections, not whole files where a section will do, with that card's known-issues lists found by the rule), its `depends_on`, a test-writer card before it where the invariants are not obvious, and its reviewer with a model and effort by the review-depth rule (Opus 5.5 `xhigh` for refund and payment code; app code at Sonnet 5.5 `medium`, `high` for payments, refunds, deletion and page fit; the refund and payment code cards at `xhigh`). Each plans against the local stand-ins, not a live service.
+- [ ] AC6 — Given the owner's G6 and Risk 2 of the f02 plan (Standard has no maximum pages or price), then the plan's price card lets the admin set a tier's maximum pages and price together, and `catalog` sells no tier that has neither, so the form offers only what the admin has set.
+- [ ] AC7 — Given the card's commits, then none touches `../ebook-app` and none edits a file outside this card's `modules`, the new cards in `board/todo/` and `plans/INDEX.md` (one row for this plan). A spec edit the plan needs outside `modules` is listed in the plan's Risks and the handoff log for the coordinator, not made.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/planner.md` | role |
+| `factory/skills/plan-feature/SKILL.md` | the sequence, cutting cards, module exclusivity, Done when |
+| `factory/templates/plan-table.md` | the plan's shape; prose plans are rejected |
+| `factory/templates/task-card.md` | every card this plan writes |
+| `factory/standards/task-sizing.md` | what one card holds |
+| `factory/standards/review-loop.md` §Finding every list | the rule; **re-run it**: the lists named below are today's `find`, a copy that may be stale |
+| `factory/standards/definition-of-done.md` §Plan | the gate this card closes on |
+| `factory/agents/reviewer-plan.md` | the pre-flight checklist |
+| `projects/ebook-generator/board/HANDOFF.md` §Decisions made since KICKOFF | rows: 2026-12-23 core first, individual seller, current usage limit; 2026-12-24 phone matters; 2026-12-28 local first, review depth by risk, lean review; 2026-12-29 G1-G12, D1-D10. Never re-ask them |
+| `projects/ebook-generator/plans/feature-02-order.md` | Risks 2, 3, 6 and 9, the cards p6-f02-06 (catalog quote) and p6-f02-12 (order record) the admin reads; AC29's "admin's view" |
+| `projects/ebook-generator/plans/feature-09-payments.md` | the refund and payment record cards (exists once p5-05 is done) |
+| `projects/ebook-generator/architecture/module-map.md` | §Modules (`admin`, `catalog`, `orders`, `billing`, `accounts`), §Allowed calls, §Flows to modules, §Core-first slice, §Rules every module keeps |
+| `projects/ebook-generator/specs/features/feature-11-admin.md` | the feature planned, whole |
+| `projects/ebook-generator/specs/SPEC.md` | §Scope, §F11, §F2 step 3 (the price), §F3 failure modes (refund), §Non-functional requirements, §Constraints and decisions |
+| `projects/ebook-generator/specs/features/feature-02-order.md` | AC15-AC17 (price and maximum pages), AC29 (the admin's view of an order) |
+| `projects/ebook-generator/adr/0001-payment-provider.md` | refunds, test mode, the individual seller |
+| `projects/ebook-generator/architecture/provider-calls.md` | the refund outside the transaction; the admin's `resolveRefund` and `recheck` |
+| `projects/ebook-generator/architecture/cost-model.md` | §Prices the owner could set, §Owner questions |
+| `projects/ebook-generator/design/app/direction-2/INDEX.md` | the admin screens, to cite in build cards |
+
+**Known-issues lists.** Today's `find projects/ebook-generator -name 'known-issues-*.md' -not -path '*/board/*'` returns the 18 lists
+below; the selection is today's reading of §Finding every list step 3 for the modules named in the Goal (`admin`, `catalog`, `orders`, `billing`, `accounts`). Re-run the
+find and `factory/scripts/tests/known-issues-rule.sh` first; if a list was added or a section's tag changed, the rule
+wins over this table. Every list: read its header and INDEX (step 2).
+
+| List | Load (step 3) |
+|---|---|
+| `projects/ebook-generator/adr/known-issues-adr.md` | §4 (`catalog`); the rest by tag (`admin`, `orders`, `accounts` if tagged) |
+| `projects/ebook-generator/architecture/known-issues-architecture.md` | §1, §2, §8 (`billing`: the refund), §3, §4 (`catalog`), §5 (untagged, read at Phase 5 seeding) |
+| `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/prototypes/print-files/known-issues-print-files.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` | the sections tagged `accounts` (the admin role, `isAdmin`); the rest INDEX only |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` | §Medium (`orders`, `images`: m9 is the preset style, not this plan's), §p5-01-plan-f02-order round 1 findings 4-7 (`orders`, `billing`, `accounts`: the order view and refund) |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f06.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f07.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f08.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` | the sections tagged `billing`, `catalog` or `accounts` (refunds, price held); the rest INDEX only |
+| `projects/ebook-generator/specs/features/known-issues-f10.md` | the sections tagged `admin`, `billing` or `fixes` (a fix's refund; the admin's refund), else INDEX only |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` | whole (the feature planned) |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` | INDEX only; step 3 skips it today: names only features and modules this plan does not touch |
+| `projects/ebook-generator/specs/known-issues-spec.md` | whole (its header: read at every Phase 5 planning card) |
+
+## Out of scope
+
+- Writing or scaffolding any code in `../ebook-app` (the manager pattern; drift protocol in the skill).
+- Planning any other feature, or editing another feature's file.
+- The parts of `feature-11-admin` outside the core-first slice: packs, the monthly plan, sign-up credits and grants, the users list, credit returns, fixes, the sensitive findings and the 27 disclaimer wordings (module map §Core-first slice, `admin` row beyond prices, refunds and the order view). They are listed in the plan as later, not cut into cards now.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper: review depth by risk, HANDOFF §Decisions
+  2026-12-28; `orchestrator.md` §Cost discipline). Author: `planner`, Opus 5.5 at `high`. The refund and payment **code** cards it cuts are reviewed at Opus 5.5 `xhigh`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-p4-03: seeded by the spec-writer coordinator edit for `plans/feature-02-order.md` Risk 6 (owner-delegated 2026-12-28: recommended option: core part only, depends on p5-01 and p5-05). Not claimed.

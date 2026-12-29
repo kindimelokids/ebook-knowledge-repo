@@ -18,7 +18,7 @@
 | # | File | Read it when | Lines |
 |---|---|---|---|
 | 01 | [features/feature-01-accounts.md](features/feature-01-accounts.md) | You build or test flow F1 | 253 |
-| 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 250 |
+| 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 262 |
 | 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 200 |
 | 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 258 |
 | 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 285 |

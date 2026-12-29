@@ -38,6 +38,8 @@ SIGN-OFF.md §3 is p2-20's edit list, but some edits the feature cards' notes fo
 Some ANSWERS "Changes in SPEC.md" entries, and so SPEC.md's "Changed by" lines, miss items they change: N4 lacks feature-11 #13 (SIGN-OFF.md §3 edits N4 for it); N5 lacks feature-04 D4's X11 link; F10 lacks feature-10 O2 (it narrows R50, worded in F10's failure modes); feature-04 D4 leaves out F5 (its success line requires every page to match the template); feature-02 D1 drops the N7 its card listed.
 
 - [ ] AC1 — Each entry named in the goal names the missing item, and SPEC.md's "Changed by" lines are rebuilt from the ANSWERS columns.
+
+*Part resolved 2026-12-29 (plan `plans/feature-02-order.md` Risk 9):* feature-02 D1's N7 is now in ANSWERS-F01-F06.md's "Changes in SPEC.md" column ("F2 step 4, R24, N7"). The other items above stay open.
 - [ ] AC2 — Every ANSWERS row's "Changes" column is checked against the SPEC.md items its card names.
 
 *Note (p0f-55):* `p2-20.m8` below says p2-20 removed the "Changed by" lines; read the two together.
@@ -177,4 +179,6 @@ feature-08's "For p2-15" note (lines 216–223) still says SPEC says three files
 
 SPEC F5 says "one answer key" with no condition (feature-05 AC1 has one only with MCQs or QnA). F2 step 2 says the extras come "in fixed numbers" without the numbers (feature-05 D4: 3 tips, 1 worksheet, 5 MCQs, 3 QnA, 4 checklist statements).
 
-- [ ] AC1 — F5 conditions the answer key, and F2 step 2 gives D4's numbers; SPEC.md stays within 300 lines.
+- [x] AC1 — F5 conditions the answer key, and F2 step 2 gives D4's numbers; SPEC.md stays within 300 lines.
+
+*Resolved 2026-12-29 (p5-09 seeding coordinator edit, plan `plans/feature-02-order.md` Risk 9; owner-delegated 2026-12-28: recommended option):* SPEC F2 step 2 now gives the numbers and F5 conditions the answer key on MCQs or QnA; SPEC.md is 276 lines.

@@ -6,7 +6,7 @@
 
 ## INDEX
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 02
-2. [Medium](#medium) — 4 entries; each can change a criterion of `feature-02-order.md`
+2. [Medium](#medium) — 5 entries; each can change a criterion of `feature-02-order.md`; Modules: `orders`, `images`
 3. [Low](#low) — 4 entries; template order, an error path, a month boundary, a message
 4. [p5-01-plan-f02-order round 1, findings 4-7](#p5-01-plan-f02-order-round-1-findings-4-7) — `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, `accounts`, `ui-kit`, `languages`, `app`: interim planning-card gates on cards 14 and 15, tests written ahead of their interfaces, card 14's review depth, two large cards; round 2 Low 1: card 01's stored language
 
@@ -56,6 +56,17 @@ AC24 covers an order changed after its preview is shown, not one changed while t
 
 - [ ] AC1 — The owner chooses (spec-interview, or "owner-delegated" if the owner has delegated) whether such a preview is still shown, whether it counts toward the 3, and whether the paid book may keep it; the feature file gets a criterion for it, traced to that answer.
 - [ ] AC2 — Any answer is recorded on this card for `p2-15` to carry into SPEC.md.
+
+### m9-preset-image-style-no-criterion
+`p5-09-seeding.m9-preset-image-style-no-criterion` · Medium · plan `plans/feature-02-order.md` Risk 7, 2026-12-29 (owner-delegated 2026-12-28: recommended option: a spec criterion, not a card)
+**Feature 02: SPEC F2 step 1's "an image style from the presets" has no criterion**
+
+Modules: `orders`, `images` (`module-map.md`; the presets are `images`'s, row 4).
+
+SPEC F2 step 1 has the user pick "an image style from the presets" (drawn on mockup A07 as F2.08), but `feature-02-order.md` has no acceptance criterion for it: no criterion says the form offers the presets, what the default is, or that the pick is recorded with the order. The plan (`plans/feature-02-order.md`, card p6-f02-01) does not carry it.
+
+- [ ] AC1 — `feature-02-order.md` gets a criterion for the style pick (what the form offers from `images`'s presets, the default, and that the choice is stored with the order), traced to SPEC F2 step 1; or the plan of feature 06 (images) or p5-02 takes it and the entry is dropped there with a line why.
+- [ ] AC2 — Any owner answer is recorded in ANSWERS-F01-F06.md.
 
 ## Low
 

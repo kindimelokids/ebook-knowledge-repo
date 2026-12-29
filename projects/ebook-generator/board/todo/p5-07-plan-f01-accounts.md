@@ -20,6 +20,7 @@ created: 2026-12-29
 1. [Goal](#goal)
 2. [Why these dependencies](#why-these-dependencies)
 3. [Acceptance criteria](#acceptance-criteria)
+   - [Carried from p5-01](#carried-from-p5-01)
 4. [Files to load](#files-to-load)
 5. [Out of scope](#out-of-scope)
 6. [Pre-flight](#pre-flight)
@@ -48,6 +49,10 @@ session: this card plans `feature-01-accounts` only and writes no code.
 - [ ] AC5 — Given the cards written to `board/todo/`, then each has every task-card field, one behaviour as a vertical slice, at most 5 Given/when/then criteria, `modules` from `module-map.md`, an exact `Files to load` (sections, not whole files where a section will do, with that card's known-issues lists found by the rule), its `depends_on`, a test-writer card before it where the invariants are not obvious, and its reviewer with a model and effort by the review-depth rule (Opus 5.5 `xhigh` for payment, refund and deletion code; app code at Sonnet 5.5 `medium`, `high` for payments, refunds, deletion and page fit). Each plans against the local stand-ins, not a live service.
 - [ ] AC6 — Given the owner's G9, G10 and G11 (HANDOFF §Decisions 2026-12-29; `architecture/account-deletion.md:261-280`), then this card checks feature 01's deletion criteria (AC19-AC28, AC22a) against each: G9 a pack payment pending at confirmation and confirmed later is refunded in full; G10 a late capture is accepted if its purchase is unpaid and the account open, else refunded, and a plan's first or paused payment captured late is refunded at once; G11 a paid image swap running at confirmation counts as running and the deletion waits. Where the feature file is silent or disagrees (the deletion screen and final message wording included) it is amended; where it agrees, the plan cites the line. Deletion stays out of this plan's cards.
 - [ ] AC7 — Given the card's commits, then none touches `../ebook-app` and none edits a file outside this card's `modules`, the new cards in `board/todo/` and `plans/INDEX.md` (one row for this plan; the first plan creates it and sets row 9 of `projects/ebook-generator/INDEX.md`). A spec edit the plan needs outside `modules` is listed in the plan's Risks and the handoff log for the coordinator, not made.
+
+### Carried from p5-01
+
+- [ ] AC8 — Given plan `plans/feature-02-order.md` Risk 14 (owner-delegated 2026-12-28: recommended option; Risk 9), then this card words in `feature-01-accounts.md` AC3 that a new account's language is the language the sign-up page was shown in (known-issues-f01 m7 (a)): not always English, and no extra question at first sign-in; with its trace to the answer.
 
 ## Files to load
 

@@ -26,7 +26,7 @@ the owner's own answer until the owner keeps it here. **Owner 2026-12-23: all 43
 | Feature file | Delegated answers | Count |
 |---|---|---|
 | 01 accounts | D1 void a waiting password sign-up · D2 tell of a refunded debit in advance · D3 sign-up credits when usable | 3 |
-| 02 order | D1 the sensitive tick keeps the preview · D2 a preview counts from its request | 2 |
+| 02 order | D1 the sensitive tick keeps the preview · D2 a preview counts from its request · D3 the topic check cannot run: refuse with "try again" (owner-delegated 2026-12-28: recommended option) | 3 |
 | 03 generation | Q9 an attempt running when the order ends is stopped | 1 |
 | 04 validator | D1, D4 parts not rewritten give warnings · D2 order-date disclaimer wording · D3 previewed parts not judged again · D5 "never regenerated" is for the order's version only | 5 |
 | 05 book types | D1 back cover · D2 cases by category · D3 an overflow grows its place · D4 extras per chapter 3/1/5/3/4 · D5 page sizes · D6 case headings from the topic check · D7 captions · D8 copyright page · D9 every case in the contents | 9 |
@@ -37,6 +37,8 @@ the owner's own answer until the owner keeps it here. **Owner 2026-12-23: all 43
 | 10 fixes and refunds | D1 protected parts are not judged | 1 |
 | 11 admin | 12 prices above zero · 13 a refunded book's fixes · 14 order-date disclaimer wording · 15 an admin credit return closes the window · 16 no pay-back while a run may pay it | 5 |
 | 12 languages | 11 English set apart is allowed · 12 every disclaimer approved in nine languages before launch | 2 |
+
+*Added 2026-12-29 (p5-09 seeding, plan `plans/feature-02-order.md` Risk 9):* feature 02 D3 was delegated on 2026-12-28, after the 2026-12-23 sign-off, so it is not among the 43 the owner kept; it waits for the owner's next bulk review.
 
 ## 2. Conflicts and gaps to settle
 

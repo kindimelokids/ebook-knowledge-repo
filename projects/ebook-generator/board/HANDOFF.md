@@ -50,6 +50,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 | `p5-06-plan-f08-library` (screen PDF) | p5-04 | the PDF it downloads is f05's `render`/`layout`; same G8 words | G12 (AC24, AC28), G8 (AC18) |
 | `p5-07-plan-f01-accounts` (email link, Google) | p5-01, p5-02 | f02/f03 may cut `accounts`, `messaging` cards | G9-G11 (deletion wording) |
 | `p5-08-plan-f12-languages` (English, Hindi) | p5-03, p5-04, p5-07 | adds to validator, layout and accounts cards | — |
+| `p5-09-plan-f11-admin` (core part: prices, max pages, refunds, order view) | p5-01, p5-05 | seeded 2026-12-29 from p5-01's Risk 6: the admin sets the prices `catalog` quotes and refunds through `billing` | — |
 
 Record gaps seeded too: `p0f-59-p4-06-ac-record`, `p0f-60-p4-15-ac-record` (janitor, Sonnet `low`; reviewer-spec, Sonnet `low`).
 
