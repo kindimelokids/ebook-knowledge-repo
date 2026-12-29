@@ -27,8 +27,8 @@ created: 2026-12-29
 
 ## Goal
 
-Gathered from `p6-f02-01-order-form` round 1 (FAIL, 2026-12-29): its Mediums 4-8 and Lows 9-10, each row verbatim as the
-reviewer wrote it (the verdict is on that card's `## Review`). Highs 1-3 were fixed on that card in round 2's place.
+Gathered from `p6-f02-01-order-form` round 1 (FAIL, 2026-12-29): its Mediums 4-8 and Lows 9-10, and round 2's Medium 2 (AC8), each row verbatim as the
+reviewer wrote it (the verdict is on that card's `## Review`). Round 1's Highs 1-3 were fixed on that card; round 2's High 1 split into `p6-f02-01-order-form.f1-no-word-outside-t`.
 Findings 8 and 9 name a gap in documents outside the app repo: the card says what to hand to the coordinator and
 changes no document.
 
@@ -72,6 +72,14 @@ changes no document.
   not in a tests-first commit. `instrumentation.test.ts`, which did fail first, already covered the refusal." Concrete
   failure: "Nothing breaks now. The evidence that this particular test failed first is missing." Done when: the card shows
   `test/startup-refusal.test.ts` failing with the refusal removed (the run is the evidence), and keeps it.
+- [ ] AC8 — Round 2 finding 2 (Medium), `test/helpers/literals.ts` (`PLAIN_ATTRS`: `value`): "The allow-list exempts `value`
+  on every element, but a browser shows it as text on `<input type="submit|button|reset">` and as pre-filled text on a
+  text input. The other allowed names are not shown to the reader, or tsc limits them to codes (`kind`, `tone`, `icon`);
+  `goto` and `marker` only reach `data-*`. No failure in the current files, which use `<button>`." Concrete failure: "A
+  later screen that writes `<input type="submit" value="Send" />` puts English on the Hindi page, and the helper returns
+  no finding (checked in memory)." Done when: `<input type="submit" value="Send" />` is found by the check. The split
+  fix card `p6-f02-01-order-form.f1-no-word-outside-t` carries the same case in its AC1, so this closes there: confirm it
+  and tick, or fix it here.
 
 ## Files to load
 
@@ -103,3 +111,4 @@ changes no document.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-01-order-form` round 1, Mediums 4-8 and Lows 9-10. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC8 (round 2 Medium 2) added when `p6-f02-01-order-form` split. Not claimed.
