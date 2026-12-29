@@ -4,15 +4,15 @@ title: "The module map and ADR 0010 give one modules: form for test files and te
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 milestone: M1
 repo: knowledge-repo
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-30T00:42:18+0530
+branch: 
 ---
 
 # p6-f02-map-test-file-rows — one `modules:` form for test files
@@ -73,3 +73,4 @@ different test files run in parallel. The map must say the same, or a new card w
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC2): seeded. The map's "list
   `ebook-app/test` whole" rule (carrier of known-issues-architecture tooling finding 1) conflicts with the per-file test
   modules the card put on the board; this card settles it in the map. In M1's hardening pass.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
