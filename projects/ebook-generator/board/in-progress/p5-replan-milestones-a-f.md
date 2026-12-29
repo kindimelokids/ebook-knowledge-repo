@@ -246,7 +246,6 @@ is claimable.
 
 - 2026-12-30 coordinator: seeded on the owner's decision of 2026-12-30 ("Yes, re-plan to milestones A–F").
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
-- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC5. Commits: seed of A's four cards and B's
   re-order card (c8bc777b); milestone on every todo card and A's edges (8bfaf435); in-flight milestone lines (5e6112e6);
   `plans/milestones.md`, `plans/INDEX.md`, `known-issues-plans.md` §9-§10 (26373b56); `p5-milestone-reorder` folded
