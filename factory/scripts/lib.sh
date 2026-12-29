@@ -655,40 +655,48 @@ kr_own_commit() {
 #     that <base> had of it, which is what the commit leaves in HEAD; KR_HOLD_WHY says what stopped the
 #     repair. kr_hold_check lets the next script go on once HEAD has none of those states, whichever
 #     way the user got there (restored the file, rebased, dropped the commit).
+# Paths are read from git with -z and kept NUL-terminated, so a name with a quote, a backslash, a
+# tab or a newline is never quoted or split. A record is "<base blob> <mode that landed> <blob that
+# landed><TAB><path>", ending in NUL.
 KR_HOLD_FILE=""; KR_REPAIRED=""; KR_HOLD_WHY=""
 kr_hold_file() { printf '%s/factory-no-push' "$(kr_git rev-parse --absolute-git-dir)"; }
 kr_refuse_taken() {
-  local moved="" p lines
+  local moved="" p list meta path ob nm nb st n=0 tab; tab="$(printf '\t')"
   for p in "${MOVE_PATHS[@]}"; do moved="$moved${p#"$KR_ROOT"/}
 "; done
-  lines="$(kr_git -c core.quotePath=false diff-tree -r --no-renames --raw "$3" "$2" \
-    | sed -n 's/^:[0-7]* [0-7]* \([0-9a-f]*\) [0-9a-f]* [A-Z]	\(.*\)$/\1	\2/p' \
-    | while IFS="$(printf '\t')" read -r blob path; do
-        printf '%s' "$moved" | grep -qxF -- "$path" || printf '%s\t%s\n' "$blob" "$path"; done)"
-  [ -n "$lines" ] || return 0
-  kr_repair "$1" "$2" "$4" "$lines" && return 0
+  list="$(kr_git rev-parse --absolute-git-dir)/factory-landed.$$"; : > "$list"
+  while IFS= read -r -d '' meta && IFS= read -r -d '' path; do
+    printf '%s' "$moved" | grep -qxF -- "$path" && continue
+    IFS=' ' read -r _ nm ob nb st <<< "$meta"
+    printf '%s %s %s%s%s\0' "$ob" "$nm" "$nb" "$tab" "$path" >> "$list"; n=$((n+1))
+  done < <(kr_git diff-tree -r -z --no-renames --raw "$3" "$2")
+  [ "$n" -gt 0 ] || { rm -f "$list"; return 0; }
+  if kr_repair "$1" "$2" "$4" "$list"; then rm -f "$list"; return 0; fi
   { printf '# Nothing may push this checkout until the files below are back in HEAD.\n'
     printf '# Commit %s was built without %s and takes back what that changed.\n' "$1" "$2"
-    printf '# Delete this file to push anyway.\n%s\n' "$lines"; } > "$(kr_hold_file)"
+    printf '# Delete this file to push anyway. Records end in NUL (tr "\\0" "\\n" to read).\0'
+    cat "$list"; } > "$(kr_hold_file)"
+  rm -f "$list"
   KR_HOLD_FILE="$(kr_hold_file)"
 }
-# kr_repair <commit> <landed> <token> <lines>: see kr_refuse_taken. Fails, changing nothing, if any
+# kr_repair <commit> <landed> <token> <list>: see kr_refuse_taken. Fails, changing nothing, if any
 # path differs from what landed in the index or on disk, or HEAD moved meanwhile.
 kr_repair() {
-  local head tmp blob path want have bad="" tree new=""
+  local head tmp rec info path ob nm nb have bad="" tree new="" tab; tab="$(printf '\t')"
   head="$(kr_git rev-parse HEAD)"
   tmp="$(kr_git rev-parse --absolute-git-dir)/factory-repair.$$"
   rm -f "$tmp"; GIT_INDEX_FILE="$tmp" kr_git read-tree "$head" || { rm -f "$tmp"; return 1; }
-  while IFS="$(printf '\t')" read -r blob path; do
-    want="$(kr_git ls-tree "$2" -- "$path" | sed -n 's/^\([0-7]*\) [a-z]* \([0-9a-f]*\)	.*/\1 \2/p')"
-    have="$(kr_git ls-files -s -- "$path" | awk '{ print $1, $2, $3 }')"
-    if [ -n "$want" ]; then
-      [ "$have" = "$want 0" ] || { bad="$bad
+  while IFS= read -r -d '' rec; do
+    info="${rec%%"$tab"*}"; path="${rec#*"$tab"}"
+    IFS=' ' read -r ob nm nb <<< "$info"
+    have="$(kr_git --literal-pathspecs ls-files -s -z -- "$path" | tr '\0' '\n' | awk 'NR == 1 { print $1, $2, $3 }')"
+    if [ "$nm" != 000000 ]; then
+      [ "$have" = "$nm $nb 0" ] || { bad="$bad
     $path: what is staged is not what landed"; continue; }
-      [ -f "$KR_ROOT/$path" ] && [ "$(kr_git hash-object -- "$path")" = "${want#* }" ] \
+      [ -f "$KR_ROOT/$path" ] && [ "$(kr_git hash-object -- "$path")" = "$nb" ] \
         || { bad="$bad
     $path: the file on disk is not what landed (edited since?)"; continue; }
-      GIT_INDEX_FILE="$tmp" kr_git update-index --add --cacheinfo "${want% *},${want#* },$path" || bad="$bad
+      GIT_INDEX_FILE="$tmp" kr_git update-index --add --cacheinfo "$nm" "$nb" "$path" || bad="$bad
     $path: could not be put back"
     else
       { [ -z "$have" ] && [ ! -e "$KR_ROOT/$path" ]; } || { bad="$bad
@@ -696,7 +704,7 @@ kr_repair() {
       GIT_INDEX_FILE="$tmp" kr_git update-index --force-remove -- "$path" || bad="$bad
     $path: could not be put back"
     fi
-  done <<< "$4"
+  done < "$4"
   if [ -z "$bad" ]; then
     tree="$(GIT_INDEX_FILE="$tmp" kr_git write-tree 2>/dev/null)" \
       && new="$(kr_git commit-tree "$tree" -p "$head" -m "restore what landed before $1" -m "$3")" \
@@ -710,12 +718,13 @@ kr_repair() {
 }
 # kr_hold_check: die while a refused commit still takes a landed file back in HEAD; else clear it.
 kr_hold_check() {
-  local f blob path cur still="" zeros=0000000000000000000000000000000000000000
+  local f rec info path ob cur still="" zeros=0000000000000000000000000000000000000000 tab; tab="$(printf '\t')"
   f="$(kr_hold_file)"; [ -f "$f" ] || return 0
-  while IFS="$(printf '\t')" read -r blob path; do
-    case "$blob" in ''|'#'*) continue ;; esac
+  while IFS= read -r -d '' rec; do
+    case "$rec" in ''|'#'*) continue ;; esac
+    info="${rec%%"$tab"*}"; path="${rec#*"$tab"}"; ob="${info%% *}"
     cur="$(kr_git rev-parse --verify --quiet "HEAD:$path" 2>/dev/null || true)"; [ -n "$cur" ] || cur="$zeros"
-    [ "$cur" != "$blob" ] || still="$still
+    [ "$cur" != "$ob" ] || still="$still
     $path"
   done < "$f"
   [ -n "$still" ] || { rm -f "$f"; return 0; }
