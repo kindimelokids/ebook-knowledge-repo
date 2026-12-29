@@ -4,7 +4,7 @@ title: "Compose a Course book's content into its screen layout, in English and H
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f02-08-form-complete-and-pages]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-30T01:46:39+0530
 branch: card/p6-f03-04-compose-course-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-04-compose-course-book — Compose a Course book into its screen layout
@@ -98,3 +100,4 @@ Known-issues lists by the rule for `layout`, `languages` (re-run 2026-12-29): th
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: A` (A's path, first card). `depends_on`: cut `p6-f02-12-order-record`, an edge that only ordered this card on `languages` behind the f02 payment chain (`p6-f02-09` to `-12`, now C); added `p6-f02-08-form-complete-and-pages` (in review), the last card before this one on `languages`. The C chain now follows A (`p6-f02-09` depends on `p6-f02-17`), so no other open card shares `languages` with it. `modules:` adds `ebook-app/test/layout.test.ts` (the new test file) and `ebook-app/test/languages.test.ts` (the fixed words it adds; map §Files no module owns (a), (b)). No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer): built **whole, English and Hindi**, against the coordinator's English-only-for-A instruction's own exception: the Hindi part could not be separated without making the code worse. `languages` requires every key in both catalogues (`hi.ts` is typed `Record<keyof typeof en, string>`, and `languages.test.ts` asserts equal key sets), so English-only fixed words would break `tsc` or need placeholder Hindi; the layout code is language-generic, and Hindi differs only in data (21 catalogue words, taken verbatim from the approved Hindi sample `design/book-themes/indian-languages/hindi-course-workbook/sample-screen.html`, and one font-stack row from the Indian-language tokens). No `p6-f03-04a` card filed. Notes for the reviewer and the next cards: (1) `compose(content, format, pictures?)` takes an optional third argument, the picture bytes by asset id, because ADR 0003 D2 wants pictures as bytes and neither `layout` nor `render` may call `blob-store`; without it, each place is an empty frame of its size (the map row's rule) — coordinator: add the argument to the map's `layout` row. (2) Fonts are this Mac's system font files by absolute path (tokens.md says the theme's fonts are macOS system fonts); a Linux host has none of them, and the production fonts stay f12 plan Risk 13's pre-launch item; `p6-f03-05` gets the files, not one folder, so its `--font-path` comes from their directories. (3) The CMYK values are the plain device conversion, black K only, pending the printers' profile (ADR 0003 D4, E9 `UNVERIFIED`). (4) A non-null `disclaimerPage` throws, naming `p6-f04-02`, rather than dropping the page. (5) `languages.test.ts`'s "Hindi entries hold Devanagari" test now skips an entry with no letter of its own (`book.copyright`, `© {year} {author}`, as both samples print it), with a new test that pins that to exactly this key and requires it equal in English. (6) Not composed: the style spec's side-column instruction notes per extra (not in feature-05); a follow-up if the owner wants them.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). AC1-AC5 built whole (en and hi); 551/551, tsc, build, pre-review all pass; branch pushed
