@@ -49,7 +49,8 @@ font samples. The test runs on every font change, so the production fonts (plan 
   × ° ± among them); where a theme lacked one, its font folder gains a font file under the SIL Open Font License 1.1,
   its licence file beside it, named after the theme's own faces; an offered language with no sample file fails.
 - [ ] AC2 — Given a Course book (the course theme) in Hindi and in English whose texts hold क्ष, त्र, ज्ञ, श्र, द्ध,
-  क्‍ (U+200D at a word's end), क्‌ष (U+200C), ♥️ (U+2665 U+FE0F), a word with U+00AD inside it, and ₹ % × ° ±, when it is
+  क्‍ (U+200D at a word's end), क्‌ष (U+200C), ©️ (U+00A9 U+FE0F: a variation selector after a character every theme draws; U+2665 is in no theme face, so
+  no symbol outside the samples is asked for, round 1 finding 4), a word with U+00AD inside it, and ₹ % × ° ±, when it is
   composed and rendered through `render.render(…, 'screen')` with the pinned real Typst (`p6-f03-05` AC5), then no page
   draws glyph id 0 (`.notdef`) of any embedded font, each of the five conjuncts is drawn as fewer glyphs than its code
   points with no lone virama glyph, and the text read from the PDF in order holds the sample's visible characters.
@@ -77,7 +78,7 @@ font samples. The test runs on every font change, so the production fonts (plan 
 | `projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md` §Acceptance criteria (AC2, AC5) | the render, the pinned binary |
 | `projects/ebook-generator/board/todo/p6-f04-11-characters-show.md` §Acceptance criteria | the check whose rule AC3 proves |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `layout`, `render`, `languages`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m6 is AC2 |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m6 is AC2; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, finding 6 (`layout`): open, for the Urdu launch |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 2, findings 3-6; §…f2-never-shown-not-pictographic round 2, findings 1-5 | by the rule (tagged `layout`; `languages`, read for findings 1, 3 and 5); §8 findings 1 and 3 are AC4 and AC2-AC3 |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §4 | by the rule (tagged `layout`); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §6 | by the rule (tagged `layout`); round 2 finding 1 is why `RenderInput` carries the language |

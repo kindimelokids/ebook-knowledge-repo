@@ -30,8 +30,8 @@ created: 2026-12-29
 
 A user who types the topic in English and orders a Hindi book gets a Hindi book (feature-12 AC13): every prompt of
 `writer` names the book language, never the topic's. A Hindi book writes each technical term in Devanagari with its
-English form after it in brackets (AC15), and puts English shown as its subject in quotation marks or a table, which
-`p6-f12-02`'s check counts as set apart (AC22a). Digits the AI writes in a script's own form become 0-9 before any
+English form after it in brackets (AC15), and puts code, formulas, titles and English shown as its subject inside “ ”
+or a table, which `p6-f12-02`'s check counts as set apart (AC22a). Digits the AI writes in a script's own form become 0-9 before any
 check sees them (AC9, as `p5-08` edited it), so no part is regenerated for them. The rules are
 `plans/feature-12-languages.md` §Languages interface row "writer rules", for all four types.
 
@@ -47,8 +47,9 @@ four types' prompts exist, and every suite AC5 names is upstream.
   the fake receives names the book language (code and English name) as the language to write in, and none asks for
   the topic's language.
 - [ ] AC2 — Given a Hindi profile, then each part prompt states that a technical term is written in Devanagari with
-  its English form after it in brackets in English letters, and that English shown as the subject (a quotation, an
-  example, code) goes in quotation marks or a table; given an English profile, neither line is in any prompt.
+  its English form after it in brackets in English letters, and that code, commands, formulas, titles and English shown
+  as the subject go inside “ ” (U+201C, U+201D), never straight quotes, or in a table; given an English profile,
+  neither line is in any prompt (plan Risk 21).
 - [ ] AC3 — Given the fake answering a part with "अध्याय ३", "२०२६" and "٣" (Arabic-Indic) in its Texts, when the
   answer passes the schema check, then the content holds "अध्याय 3", "2026" and "3"; an answer holding only 0-9 comes
   back unchanged byte for byte, and `profile` is never changed (known-issues-f12 m4, plan Risk 3).
@@ -65,13 +66,13 @@ four types' prompts exist, and every suite AC5 names is upstream.
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (rows writer rules, `language`), §Risks (rows 2, 3, 15) | the rules and the options weighed |
+| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (rows writer rules, `language`), §Risks (rows 2, 3, 15, 21) | the rules and the options weighed |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC9, AC13, AC15, AC22a) | the behaviour |
 | `projects/ebook-generator/adr/0004-text-ai.md` §Decision | prompts, the schema check, the routing |
 | `projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md` §Acceptance criteria | `outline`, `writePart`, the fake |
 | `projects/ebook-generator/board/todo/p6-f05-05-write-picture-book.md` §Acceptance criteria | the last type's prompts |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `writer`), §Allowed calls (row `writer`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m4 is AC3 |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m4 is AC3; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, finding 3 (`writer`): open, accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §4 | by the rule (tagged `writer`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §7 | by the rule (tagged `writer`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §4 | by the rule (tagged `writer`); accounted in the plan |

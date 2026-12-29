@@ -67,7 +67,7 @@ language; `messaging` was last changed by `p6-f01-04`, in its closure, and the s
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | the local log, the notice |
 | `projects/ebook-generator/board/todo/p6-f12-06-change-app-language.md` §Acceptance criteria (AC1) | switching a test user's language |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `ui-kit`, `messaging`, `languages`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 8, 13 (`messaging`, `app`, `ui-kit`): accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §5 | by the rule (tagged `messaging`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §4, §5, §7 | by the rule (tagged `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `ui-kit`, `app`); accounted in the plan |

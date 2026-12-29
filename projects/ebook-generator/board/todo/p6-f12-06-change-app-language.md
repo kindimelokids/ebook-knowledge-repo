@@ -75,7 +75,7 @@ their books and their books' languages do not change (feature-12 AC4, AC6). The 
 | `projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md` §Acceptance criteria | the route and switcher this card extends |
 | `projects/ebook-generator/design/app/direction-2/a05-account-settings.html` (`#s-success`, `#s-phone`) | the screen |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `accounts`, `notifications`, `languages`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); accounted in the plan; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 7, 13 (`accounts`, `app`): 7 open, for the deletion slice |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); §6 finding 1 is AC4's visitor rule |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `accounts`, `ui-kit`, `languages`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §4-§8 | by the rule (tagged `app`, `languages`); accounted in the plan |

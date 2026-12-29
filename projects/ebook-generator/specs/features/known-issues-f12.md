@@ -8,6 +8,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 12
 2. [Medium](#medium) — 8 entries; digits, showable characters, shaping, set-apart English, Urdu direction
 3. [Low](#low) — 2 entries; a wording, a trace
+4. [p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13](#p5-08-plan-f12-languages-round-1-findings-3-6-9-12-13) — `validator`, `writer`, `languages`, `layout`, `accounts`, `app`, `ui-kit`, `messaging`, `notifications`: Devanagari in English books, Urdu isolates, `setAppLanguage` while closing, keys built from a kind, user text judged, an unchecked deadline, the switcher's answer
 
 ## How to use this list
 
@@ -132,3 +133,31 @@ Close round 2 finding 4 of `p2-13-feature-12-languages` in `specs/features/featu
 
 - [ ] AC1 — AC22a's traceability row cites only what F2 and R16 say (refused topics are refused before any charge), or marks the rest as the author's reasoning.
 - [ ] AC2 — `specs/features/feature-12-languages.md` stays ≤300 lines with its INDEX first; any choice goes to the owner (or, while delegation stands, takes the recommended option marked owner-delegated); SPEC.md is not edited (recorded for `p2-15` if it changes SPEC).
+
+## p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13
+
+Source: `board/*/p5-08-plan-f12-languages.md` §Review, round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high, FAIL on
+Highs 1-2), on `631f7882` and the cards `p6-f12-01` to `-09`. Copied word for word (`review-loop.md` §Follow-up cards).
+Findings 1, 2, 4, 5, 10, 11 and 14 were fixed by that card in round 2 and are not filed.
+Modules: `validator`, `writer`, `languages`, `layout`, `accounts`, `app`, `ui-kit`, `messaging`, `notifications`
+(`module-map.md`; finding 3 `writer`, `validator`, `languages`: cards 02, 03; 6 `layout`: 04; 7 `accounts`, `app`: 06;
+8 `languages`, `messaging`, `notifications`: 08; 9 `validator`: 02; 12 none, the coordinator's HANDOFF; 13 `app`, `ui-kit`,
+`languages`: 05, 06).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | plans/feature-12-languages.md:57 (writer rule (b) "for `en` neither line is added"), :182 (Risk 1); p6-f12-03:49 (AC2); p6-f12-02:52 (AC3) | AC22 now fails a Devanagari sentence in an English book. But the English writer is never told to set such text apart (card 03 AC2 forbids adding the line), and AC22a's set-apart rule covers only Indian-language books that show English. The plan also leaves open whether an English book's `RenderInput` draws Devanagari at all (p6-f04-11 AC1 hedges it). My cmap read found that Charter and Avenir Next map no U+0915. So "single words and terms pass" (Risk 1, 02 AC3) is shown only for `language`, not for `characters`. | An English "Bhagavad Gita for beginners" book: a shloka in its own paragraph, or `ॐ नमः शिवाय`, fails `language` (node). Put in quotes, it can still fail `characters` if the English theme fonts lack Devanagari, so the book is regenerated until the Devanagari is gone or it is refunded. |
+| 6 | Medium | plans/feature-12-languages.md:58, :185 (Risk 4); p6-f12-04:59 (AC4) | `compose` drops the isolates U+2066-U+2069 and U+202A-U+202E for every language, Urdu included once it launches. For Urdu, isolates are the recommended way to embed left-to-right runs (AC8, AC17). Card 04's out of scope tells the Urdu launch only to add a sample, not to revisit this rule. | A user's Urdu title with isolates around "(C++)" shows right on screens, which keep it code point for code point (card 07 AC1). In the PDF its brackets and punctuation are reordered. |
+| 7 | Medium | plans/feature-12-languages.md:55; p6-f12-06:45, :52 (AC1, AC3) | `setAppLanguage(userId, lang) → {lang} \| {error: 'not-offered'}` has no refusal while the account is closing. architecture/account-deletion.md:94 lists `setAppLanguage` as refused while waiting (owner Q4), and module-map.md:39 says such writes lock the user's row. | The deletion plan will have to change a return shape and a `POST /api/lang` answer that 06 and its tests have already fixed, or a closing account's language changes against Q4. |
+| 8 | Medium | board/todo/p6-f12-08-every-word-in-english-and-hindi.md:46 (AC1) | AC1 requires every catalogue key to be named by a literal `t(` call under `src`. `messaging` takes its email words from `kind` (`send(contact, lang, kind, params)`, module-map :37), and texts come through `languages.sms(kind, …)`. Keys built from a kind are not literals. | If emails or state labels are looked up by a key built from the kind, the test fails for every one of them. 08 can then pass only by editing `messaging` or `notifications`, which it does not declare, or by weakening its own AC. |
+| 9 | Medium | p6-f12-02:36 (Goal "text the user typed … never judged"); plan :182 (Risk 1 (b)) | The check judges every Text of `content.body`, and the schema records nothing about who wrote a Text. So "user text is never judged" holds only for `profile` and `cover`. | Once F7 exists: a user's English sentence, saved with AC24's warning, makes every later AI rewrite of another chapter fail `language` on a part that is not regenerated (AC21). The attempt fails and the credits go back, every time. Feature 07's planner reads the claim and does not plan for this. |
+| 12 | Low | plans/feature-12-languages.md:198 (Risk 17 deadlines) | "Before p6-f04-11 is claimed" is not checked by `claim.sh` or by any test. It depends on HANDOFF being read. | Little harm if missed: f04-11 is 38 deep, only `p6-f02-01` can be claimed today, and the unedited hedges are harmless. |
+| 13 | Low | plans/feature-12-languages.md:53; p6-f05-…:AC2 | `POST /api/lang` answers `204`, yet 05 AC2 says the page is "re-shown". A plain form post that gets a 204 stays where it is. The interface does not say whether the client reloads (JSON) or the server redirects (303). | Without client code the switcher appears to do nothing. |
+
+**Status after round 2** (2026-12-29, `p5-08-plan-f12-languages`): finding 8 is carried by `p6-f12-08` AC1 (a key may be
+`<prefix>.<kind>` for a kind in a list kept in `languages`); finding 9's claim is corrected in `p6-f12-02`'s Goal and plan
+Risk 1 (body Texts are judged whoever wrote them), and what F7 does about a user's saved sentence is feature 07's plan's;
+finding 13 is carried by plan §Languages interface row `POST /api/lang` (a plain form post answered `303` to `back`) and
+`p6-f12-05` AC2. Findings 3, 6, 7 and 12 are open: 3 for the first English book that shows Devanagari as its subject
+(feature 12's later slice, with `p6-f04-11`'s English-theme fonts), 6 for the Urdu launch's plan, 7 for feature 01's
+deletion slice (`setAppLanguage` refused while closing, account-deletion.md:94), 12 for the coordinator.

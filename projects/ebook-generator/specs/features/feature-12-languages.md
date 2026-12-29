@@ -140,9 +140,11 @@ script, so that I can order, read, sell and print books my readers understand, w
   running text written in a script other than the book's (English in one of the eight Indian languages; in any of
   the nine, another script, such as Devanagari in an English book or Tamil in a Hindi book) outside brackets and
   outside set-apart text (AC22a), when the free checks run (F4), then the version fails them and follows AC21's path
-  from regeneration on. A word or term in another script inside a sentence of the book's own does not count
-  (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risk 1; known-issues-f04
-  §f2 round 2 finding 2).
+  from regeneration on. A word or term in another script inside a sentence of the book's own does not count, and
+  neither do formulas, code, names, acronyms, units, headings, list items, table cells, answer options and captions:
+  running text is the book's paragraphs and other prose, and a sentence is one that ends with its full stop or mark
+  (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risks 1, 21; known-issues-f04
+  §f2 round 2 finding 2; known-issues-f12 round 1 findings 1-2).
 - **AC22a** — Given a generated or AI-rewritten version in one of the eight Indian languages whose content shows
   English as its subject (program code and commands, an English sentence quoted or taught, as in a "spoken
   English" or "Python for beginners" book), when that English is set apart from the running text as an example,
@@ -270,7 +272,7 @@ the sessions to go ahead with their recommended options, and are owner-delegated
 | AC19 | N5; F12 success ("every page passes N5"); `book-design` C7.2 |
 | AC20 | N3; R18; feature-08 Q1 (the interior's pages) |
 | AC21 | F12 failure modes; F4; R49; F3 (R32, R40); F7 (R38); F10 (R39); feature-04 AC15, D4 (parts not rewritten or fixed) |
-| AC22 | owner 2026-12-22 (whole English sentences fail); F4; R49; other scripts: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 1 |
+| AC22 | owner 2026-12-22 (whole English sentences fail); F4; R49; other scripts: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 1; prose only, what does not count: owner-delegated 2026-12-29, Risk 21 |
 | AC22a | owner-delegated 2026-12-22: recommended option (English as subject matter, set apart); F2 and R16 (refused topics are refused before any charge); that a topic not refused before payment is not refused after it is the author's reasoning (known-issues-f12 m13); set apart: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 2 |
 | AC23 | owner 2026-12-22 (cannot be saved; narrows R28); F12 success; F7; feature-04 AC4, AC15; which characters: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 8 |
 | AC24 | R28; owner 2026-12-22 (English words). Assumption: the English-sentence check, a free check, runs on every version (SPEC glossary), so on a user's edit it is a warning |

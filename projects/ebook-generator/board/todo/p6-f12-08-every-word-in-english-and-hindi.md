@@ -45,7 +45,9 @@ one on `package.json`. The six wordings are `p6-f04-01`'s seed (AC1), in its clo
 
 - [ ] AC1 — Given the `languages` catalogue and `ebook-app/src`, when the test runs, then every key has an entry in each
   offered language (English and Hindi in the core), none empty, all with the same `{param}` names; every key named by a
-  literal in a `t(` call under `ebook-app/src` exists, and every catalogue key is named by one; a Hindi entry equal to
+  literal in a `t(` call under `ebook-app/src` exists, and every catalogue key is named by one or is
+  `<prefix>.<kind>` for a kind in a list of email, notice, text and state kinds
+  kept in `languages` (08 adds it there if no earlier card did; round 1 finding 8); a Hindi entry equal to
   its English one is allowed only for keys on the catalogue's own "same in every language" list (the product's name,
   "PDF", and the switcher's language names, each written in its own script).
 - [ ] AC2 — Given this card's fixture (a Hindi user and an English user, each with a delivered book, a receipt and a
@@ -75,7 +77,7 @@ one on `package.json`. The six wordings are `p6-f04-01`'s seed (AC1), in its clo
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | notices, the local log |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision (1, 2) | email parts, every word from `languages` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `languages`, `notifications`, `messaging`, `content-policy`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m9 (native speaker) is the sheet's reader |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m9 (native speaker) is the sheet's reader; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 8, 13 (`languages`, `app`): 8 is AC1 |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §4-§7 | by the rule (tagged `app`, `tests`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `languages`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §4-§8 | by the rule (tagged `app`, `languages`); §4 finding 9 is AC5's "no adapter" |

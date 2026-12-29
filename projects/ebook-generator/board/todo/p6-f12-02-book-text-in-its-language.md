@@ -31,9 +31,11 @@ created: 2026-12-29
 A generated book is never delivered with a whole sentence of its running text in another script than its own: an
 English sentence in a Hindi book, a Devanagari one in an English book, a Tamil one in a Hindi book (feature-12 AC22,
 as `p5-08` edited it). `validator.freeChecks` gains the check `language`, by the rule of `plans/feature-12-languages.md`
-§Languages interface, and a failing part is regenerated as any free-check failure is. English set apart in quotation
-marks, brackets or a table passes (AC22a); a word or term in another script inside a sentence of the book's own passes;
-text the user typed and the disclaimer page are never judged. Nothing is refused by character class.
+§Languages interface, and a failing part is regenerated as any free-check failure is. Only prose elements are judged, and
+formulas, code, names, acronyms, units and lists pass; English set apart in quotation marks, brackets or a table passes
+(AC22a); a word or term in another script inside a sentence of the book's own passes. The profile, the cover and the
+disclaimer page are never judged; body Texts are, whoever wrote them (known-issues-f12 round 1 finding 9, for feature
+07's plan). Nothing is refused by character class.
 
 ## Why these dependencies
 
@@ -49,9 +51,10 @@ it every suite AC5 names, is upstream and can be re-run here.
   `detail.sentences` naming that sentence, its `path`, `index` and `script: 'Latn'`; the same chapter with the sentence
   in “ ” or ( ), or with `कहिए: "How are you?"`, or with the sentence in a table cell, passes (feature-12 AC22a,
   known-issues-f12 m11).
-- [ ] AC3 — Given an English book with a 3-word Devanagari sentence in its running text, then it fails with
-  `script: 'Deva'`; given one Hindi word in English text, or an English author's name of 4 words on the cover, then it
-  passes (plan Risk 1; known-issues-f04 §8 finding 2).
+- [ ] AC3 — Given an English book with `राम घर जाता है।` in a paragraph, then it fails with `script: 'Deva'`; given one
+  Hindi word in English text, or an English author's name of 4 words on the cover, then it passes; given `ai-text`'s
+  fake writing a Hindi maths chapter whose paragraphs hold `y = mx + c`, `10 kg, 5 km, 3 cm`, `DNA RNA ATP` and code in
+  “ ”, then it passes on the first answer with no regeneration (plan Risks 1, 21; known-issues-f04 §8 finding 2).
 - [ ] AC4 — Given `ai-text`'s fake made to write one Hindi chapter with a whole English sentence on its first answer
   only, when an order runs through `generation` (f03-11, f03-12, unchanged), then that part is regenerated and the book
   delivered with `language` `passed` in its validation record (`p6-f04-07`); made to write it on every answer, the
@@ -67,14 +70,14 @@ it every suite AC5 names, is upstream and can be re-run here.
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (row `language`), §Risks (rows 1, 2, 15, 16) | the rule, the options weighed, its cost |
+| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (row `language`), §Risks (rows 1, 2, 15, 16, 21) | the rule, the options weighed, its cost |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, `ValidationRecord`, failed attempt) | the call, the record, the attempt's failures |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC15, AC22, AC22a, AC24) | the behaviour |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `BookContent`, `Profile`, `Language` | `profile.language.script` |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `validator`), §Allowed calls (row `validator`) | interfaces |
 | `projects/ebook-generator/board/todo/p6-f12-01-language-check-tests.md` §Acceptance criteria | G1 |
 | `projects/ebook-generator/board/todo/p6-f04-13-validator-e2e.md` §Acceptance criteria | the e2e suite AC5 keeps passing |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m11 is AC2 |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m11 is AC2; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, findings 3, 9 (`validator`): 9 is the Goal's corrected claim |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); §8 finding 2 is AC3, §6 finding 2 is AC5 |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |

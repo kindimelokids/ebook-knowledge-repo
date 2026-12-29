@@ -134,6 +134,104 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 `factory/scripts/tests/any-tool.sh` exit 0; `factory/scripts/tests/known-issues-rule.sh` exit 0.
 
+**Round 2** (2026-12-29), fixing round 1's Highs 1-2 and the cheap Mediums the coordinator named:
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High (letter runs fail formulas, acronyms, units, names) | yes: the round-1 rule in node (`rule-r1.mjs`) fails `y = mx + c`, `DNA RNA ATP`, `10 kg, 5 km, 3 cm` with Latin, `α + β + γ = 180°` with Greek | plan row `language` steps (0), (3), (4): prose elements only; counting words exclude single letters, digits or symbols, units after a number, acronyms, capitalised non-first words; N = 3; Risk 21 weighs (a) structural, (b) flag-then-judge (≈ ₹0.12 a flagged part), (c) as was; spec AC22; 01 AC1-AC4, 02 AC3 | node run below: every finding-1 example passes in hi and en, bare and with `.` |
+| 2 High (span order unspecified; quoted code) | yes: `"name = input("Enter your name: ")"` fails with Latin | step (1): one left-to-right scan with a stack and a straight-quote open/close rule; 03 AC2 asks code, formulas and titles inside “ ” | node: both code-line forms pass, also inside a Hindi sentence |
+| 4 Medium (♥️ in no course-theme face) | taken from the reviewer's cmap read | 04 AC2 uses ©️ (U+00A9 U+FE0F) instead | © is in both font samples (plan row font samples) |
+| 5 Medium (inch mark, no space after `.`/`।`) | yes: both pass under round 1 | step (1) straight-quote rule; step (2) splits with or without a space | node: `वह 5" …`, `…step.यह है।`, `यह है।This …` fail with Latn |
+| 10 Medium (false invariant) | yes: `“यह” is a very good book.` fails | 01 AC3 rewritten to invariants true by construction; the case is an expected failure in 01 AC4 | node: fails with Latn, as 01 AC4 says |
+| 11 Medium (f04-11 AC5 pointed at a later card) | yes: 04 follows f04-11 through f05-07 | Risk 5 and the accounting row: the coordinator narrows f04-11 AC5 to its own code | `walk.py`: 0 violations |
+| 14 Low (`index`) | yes | `index` and `length` in code points of the original Text; masking keeps offsets | 01 AC2 asserts the slice; node prints index and text |
+| 8, 9, 13 (filed, then fixed) | yes | 08 AC1 kind keys; 02 Goal and Risk 1 claim; `POST /api/lang` answers `303` to `back`, 05 AC2 | known-issues-f12 round 1 status line |
+| 3, 6, 7, 12 | filed | known-issues-f12 §p5-08-plan-f12-languages round 1, module-tagged, INDEX line 4; named in cards 02-08's known-issues-f12 row | `known-issues-rule.sh` exit 0 |
+
+Checks after round 2: `excl.py` over 126 open cards, 0 pairs with a `p6-` card, 6 factory/planning pairs (Risk 18);
+`walk.py … p6-f12-` 0 violations; `any-tool.sh` and `known-issues-rule.sh` exit 0; `find` re-run: 18 lists. The node
+run of the final rule (`node rule.mjs 3`, scratchpad `p508/`; N = 2 gives 73/76, N = 4 gives 74/76):
+
+```
+ok [Deva] "y = mx + c" -> pass
+ok [Latn] "y = mx + c" -> pass
+ok [Deva] "x + y + z = 10" -> pass
+ok [Latn] "x + y + z = 10" -> pass
+ok [Deva] "(a + b)² = a² + 2ab + b²" -> pass
+ok [Latn] "(a + b)² = a² + 2ab + b²" -> pass
+ok [Deva] "Hyper Text Markup Language" -> pass
+ok [Latn] "Hyper Text Markup Language" -> pass
+ok [Deva] "pip install numpy pandas" -> pass
+ok [Latn] "pip install numpy pandas" -> pass
+ok [Deva] "HTML, CSS, JavaScript" -> pass
+ok [Latn] "HTML, CSS, JavaScript" -> pass
+ok [Deva] "10 kg, 5 km, 3 cm" -> pass
+ok [Latn] "10 kg, 5 km, 3 cm" -> pass
+ok [Deva] "DNA RNA ATP" -> pass
+ok [Latn] "DNA RNA ATP" -> pass
+ok [Deva] "Clean Code by Robert Martin" -> pass
+ok [Latn] "Clean Code by Robert Martin" -> pass
+ok [Latn] "α + β + γ = 180°" -> pass
+ok [Deva] "α + β + γ = 180°" -> pass
+ok [Deva] "y = mx + c." -> pass
+ok [Deva] "10 kg, 5 km, 3 cm." -> pass
+ok [Deva] "DNA RNA ATP." -> pass
+ok [Deva] "Clean Code by Robert Martin." -> pass
+ok [Deva] "HTML, CSS, JavaScript." -> pass
+ok [Deva] "Hyper Text Markup Language." -> pass
+ok [Latn] "x + y + z = 10." -> pass
+ok [Latn] "(a + b)² = a² + 2ab + b²." -> pass
+ok [Latn] "α + β + γ = 180°." -> pass
+ok [Deva] "x + y + z = 10." -> pass
+ok [Deva] "(a + b)² = a² + 2ab + b²." -> pass
+ok [Deva] "α + β + γ = 180°." -> pass
+ok [Latn] "y = mx + c." -> pass
+ok [Latn] "10 kg, 5 km, 3 cm." -> pass
+ok [Latn] "DNA RNA ATP." -> pass
+ok [Latn] "Clean Code by Robert Martin." -> pass
+ok [Latn] "HTML, CSS, JavaScript." -> pass
+ok [Latn] "Hyper Text Markup Language." -> pass
+ok [Latn] "\"name = input(\"Enter your name: \")\"" -> pass
+ok [Latn] "“name = input(\"Enter your name: \")”" -> pass
+ok [Deva] "\"name = input(\"Enter your name: \")\"" -> pass
+ok [Deva] "“name = input(\"Enter your name: \")”" -> pass
+ok [Deva] "यह कोड लिखें: “name = input(\"Enter your name: \")” और चलाएँ।" -> pass
+ok [Deva] "यह कोड लिखें: \"name = input(\"Enter your name: \")\" और चलाएँ।" -> pass
+ok [Deva] "चलाएँ: “pip install numpy pandas.”" -> pass
+ok [Deva] "print(\"Hello, world!\")" -> pass
+ok [Deva] "यह एक अध्याय है। This is a very important step. आगे बढ़ें।" -> Latn
+ok [Deva] "वह 5\" स्क्रीन है। This phone is very cheap. \"अच्छा\"" -> Latn
+ok [Deva] "This is a very important step.यह है।" -> Latn
+ok [Deva] "यह है।This is a very important step." -> Latn
+ok [Deva] "Python is easy to learn." -> Latn
+ok [Deva] "“यह” is a very good book." -> Latn
+ok [Deva] "Mix the flour and the water well!" -> Latn
+ok [Deva] "कहिए: \"How are you?\"" -> pass
+ok [Deva] "“This is a very important step.”" -> pass
+ok [Deva] "(This is a very important step.)" -> pass
+ok [Deva] "«This is a very important step.»" -> pass
+ok [Deva] "‘This is a very important step.’" -> pass
+ok [Deva] "कंप्यूटर (Computer) एक मशीन है।" -> pass
+ok [Deva] "हम Python में कोड लिखते हैं।" -> pass
+ok [Deva] "It is." -> pass
+ok [Latn] "The word नमस्ते means hello." -> pass
+ok [Latn] "राम घर जाता है।" -> Deva
+ok [Deva] "இது ஒரு நல்ல புத்தகம்." -> Taml
+ok [Latn] "ॐ नमः शिवाय" -> pass
+ok [Deva] "He said \"this is wrong. यह गलत है।" -> Latn
+ok [Deva] "pip install numpy pandas." -> Latn
+ok [Deva] "Introduction to Algorithms by Cormen." -> Latn
+ok [Deva] "Read “Introduction to Algorithms” by Cormen." -> pass
+ok [Deva] "पानी 100°C पर उबलता है। इसे H₂O कहते हैं।" -> pass
+ok [Deva] "अपने कंप्यूटर पर टर्मिनल (Terminal) खोलें और “python --version” लिखें।" -> pass
+ok [Latn] "In yoga, the pose called Tadasana (ताड़ासन) means mountain pose." -> pass
+ok [Latn] "Say “नमस्ते, आप कैसे हैं?” to greet someone politely." -> pass
+ok [Latn] "Use 2 cups of atta and 1 tsp of salt." -> pass
+ok [Deva] "Don’t do this, it is very bad." -> Latn
+ok [Deva] "" -> pass
+N=3: 76/76 as expected
+```
+
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper: review depth by risk, HANDOFF §Decisions
@@ -176,5 +274,9 @@ Notes: Loaded the card, plan, 9 cards, f12 spec, module-map, theme tokens, ADR 0
   `p6-f04-11` AC1 and AC5; `p6-f04-13` AC4 (Risk 16, U+1F600); `specs/INDEX.md` row 12 (257 → 281 lines); SIGN-OFF's
   delegated list (Risks 1-10); HANDOFF items: production fonts (Risk 13), the Hindi native speaker's Phase 7 step
   (Risk 14), the AC28 cost measurement (Risk 15). Released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL (Highs 1-2) fixed in round 2: the `language` rule redesigned
+  (plan Risk 21, owner-delegated 2026-12-29: recommended option (a)); Mediums 4, 5, 10, 11 and Low 14 fixed with it;
+  findings 3, 6-9, 12, 13 filed to known-issues-f12 (by the coordinator's direction), 8, 9, 13 also fixed. Coordinator:
+  narrow `p6-f04-11` AC5 (Risk 5); `specs/INDEX.md` row 12 is now 283 lines. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix Highs 1-2

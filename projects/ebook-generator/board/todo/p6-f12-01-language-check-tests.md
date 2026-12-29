@@ -29,9 +29,10 @@ created: 2026-12-29
 ## Goal
 
 A failing suite, group G1, that pins the `language` free check before it is built: a generated or AI-rewritten part
-whose running text holds a whole sentence in another script than the book's fails (feature-12 AC22, as edited by
-`p5-08`), and English set apart in quotation marks, brackets or a table passes (AC22a). The invariants are not obvious
-(what a sentence and a word are, which spans are removed, which fields are never judged), so they are written first.
+whose prose holds a whole sentence in another script than the book's fails (feature-12 AC22, as edited by
+`p5-08`), while formulas, code, names, acronyms, units and lists pass, and English set apart in quotation marks,
+brackets or a table passes (AC22a). The invariants are not obvious (which elements are judged, how spans are masked,
+what a sentence and a counting word are), so they are written first.
 Only `p6-f12-02-book-text-in-its-language` must pass G1, and G1 needs only 02's code and earlier cards'.
 
 ## Why these dependencies
@@ -42,25 +43,32 @@ Only `p6-f12-02-book-text-in-its-language` must pass G1, and G1 needs only 02's 
 ## Acceptance criteria
 
 - [ ] AC1 — Given content built with `book-model`'s types and `validator.freeChecks(content, pageCounts, overflows, ctx)`
-  as `plans/feature-04-validator.md` §Validator interface gives it, when the suite runs, then it has one named test per
-  case of `plans/feature-12-languages.md` §Languages interface row `language`: a Hindi paragraph holding "This is a very
-  important step." fails naming that sentence with `script: 'Latn'`; the same sentence inside “ ”, " ", ‘ ’, « », ( ) or
-  [ ] passes; `कहिए: "How are you?"` passes (known-issues-f12 m11); a table cell holding it passes; a Hindi sentence
-  with one English term or a bracketed term passes (feature-12 AC15); a Devanagari sentence of 3 or more words in an
-  English book fails with `script: 'Deva'`, and one Hindi word in English text passes (plan Risk 1); a Tamil sentence
-  in a Hindi book fails with `script: 'Taml'`.
-- [ ] AC2 — Given the fields the check never judges, then tests show that `cover.title`, `cover.subtitle`,
-  `cover.author`, `copyrightPage`, `disclaimerPage` and `profile.topic` holding an English sentence in a Hindi book
-  pass, and that a back-cover paragraph and an image caption holding one fail; each failure is
-  `{partRef, check: 'language', detail: {sentences: [{path, index, script, text}]}}` with `index` in code points, and
-  every call has exactly one `results` row `{check: 'language'}`.
-- [ ] AC3 — Given the invariants, then they are asserted, not only shown by example: a Text in which every sentence has
-  a word in the book's script never fails; removing a closed bracket or quotation span never turns a passing Text into
-  a failing one; adding or removing digits, symbols or punctuation never changes the outcome; a span with no closing
-  mark removes nothing; a 2-word English sentence in a Hindi book passes.
+  as `plans/feature-04-validator.md` §Validator interface gives it, when the suite runs, then each Text below, as a
+  section paragraph, has its own named test, in a Hindi (`Deva`) and an English (`Latn`) book. **Pass in both**: `y = mx + c`,
+  `x + y + z = 10`, `(a + b)² = a² + 2ab + b²`, `Hyper Text Markup Language`, `pip install numpy pandas`,
+  `HTML, CSS, JavaScript`, `10 kg, 5 km, 3 cm`, `DNA RNA ATP`, `Clean Code by Robert Martin`, `α + β + γ = 180°`, each also
+  ended with `.` except the command; the code line `"name = input("Enter your name: ")"` and `“name = input("Enter your name: ")”`.
+  **Pass in Hindi**: `कहिए: "How are you?"`; "This is a very important step." inside “ ”, ( ), « » or ‘ ’; `कंप्यूटर
+  (Computer) एक मशीन है।`; `हम Python में कोड लिखते हैं।`; `It is.`. **Fail in Hindi with `Latn`**: `यह एक अध्याय है। This
+  is a very important step. आगे बढ़ें।`; `वह 5" स्क्रीन है। This phone is very cheap. "अच्छा"`; `This is a very important
+  step.यह है।`; `यह है।This is a very important step.`. **English book**: `राम घर जाता है।` fails with `Deva`, `The word
+  नमस्ते means hello.` passes; **Hindi book**: `இது ஒரு நல்ல புத்தகம்.` fails with `Taml` (plan Risks 1, 21).
+- [ ] AC2 — Given the elements of plan §Languages interface row `language` step (0), then an English sentence in a
+  Hindi book fails in each judged element (a back-cover paragraph, a callout, an MCQ explanation, a picture page) and
+  passes in each element never judged (`cover.title`, `cover.author`, `profile.topic`, `disclaimerPage`, a section
+  heading, a list item, a checklist item, a table cell, an MCQ option, a figure caption); each failure is
+  `{partRef, check: 'language', detail: {sentences: [{path, index, length, script, text}]}}` where `text` equals the
+  original Text's code points `index` to `index + length` (round 1 finding 14), and every call has exactly one
+  `results` row `{check: 'language'}`.
+- [ ] AC3 — Given the invariants, then property tests assert them over generated Texts: a sentence with a letter of the
+  book's script outside every masked span never fails; a Text with no `.` `?` `!` `।` `॥` `…` never fails; a Text holding
+  no `”` wrapped in “ ” never fails; a sentence with fewer than 3 counting words never fails; an element never judged
+  never fails, whatever it holds; every reported `text` ends with a terminator and starts at `index`.
 - [ ] AC4 — Given the fixtures, then they include the empty Text, a 300-page Premium Hindi Course book's content (the
-  largest), malformed input (an unclosed quotation mark, a sentence ending in `।` with no space), and a realistic Hindi
-  chapter in the shape `p6-f03-01`'s fake writes.
+  largest), malformed input with its expected result (`He said "this is wrong. यह गलत है।`, an unclosed quote, fails
+  with `Latn`: an unclosed mark masks nothing; `“यह” is a very good book.` fails with `Latn`: masked letters do not count),
+  and a realistic Hindi maths chapter (formulas, units, acronyms, quoted code) in the shape `p6-f03-01`'s fake writes,
+  which passes.
 - [ ] AC5 — Given `p6-f04-11`'s code and no `language` check, when the suite runs, then every test fails with a message
   naming the missing `language` check or result, never an import error; the exact command and the expected failures
   are in the handoff log; no file outside `ebook-app/tests/f12-language` changes.
@@ -72,7 +80,7 @@ Only `p6-f12-02-book-text-in-its-language` must pass G1, and G1 needs only 02's 
 | `factory/agents/test-writer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — a test-first card | the gate |
 | `factory/standards/design-principles.md` §Tests first | rules the tests are reviewed against |
-| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (row `language`), §Risks (rows 1, 2, 16) | the rule the tests pin |
+| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (row `language`), §Risks (rows 1, 2, 16, 21) | the rule the tests pin |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, `characters`) | the call, `ctx`, `results` |
 | `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC15, AC22, AC22a) | the behaviour |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `BookContent`, `Cover`, `BackCover`, `Language` | the content the fixtures build |
