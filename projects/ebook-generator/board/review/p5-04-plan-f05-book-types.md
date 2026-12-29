@@ -4,7 +4,7 @@ title: "Plan feature 05 (lay out the book by its type) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T07:30:46+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p5-04-plan-f05-book-types — Plan feature 05 (lay out the book by its type) for the core-first slice
@@ -148,3 +150,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
   `tests`) name no module this plan schedules on.
   Not reviewed by its author. Next: `reviewer-plan`, Opus 5.5 `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). feature 05 core slice planned: 10 cards p6-f05-01..10, ordered after p5-03/p5-09; coordinator edits in plan Risk 9
