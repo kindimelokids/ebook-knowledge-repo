@@ -89,30 +89,61 @@ Observed 2026-12-29 (reviewer): dropping `p6-f04-11` → `p6-f11-09` removes `p6
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 2 items fixed (two Files to load rows
-  cited sections by names the plans do not use; corrected to §Risks and open questions and §3 No overlapping tasks).
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29 (after round 1), 2 items fixed (the
+  round-1 Highs: `p6-f12-09` and `p6-f08-03` were missing; the first walk's text search matched only full ids, so it missed
+  short ids such as `p6-f03-15`). Earlier pass, same date: 2 Files to load section names corrected.
 
-**The walk (AC1).** Over the front matter of every open card (todo, in-progress, review), each edge dropped in turn; a
-card is listed when its `depends_on` closure changes. Then each such card's text above its handoff log was searched for
-the ids it loses, and every plan for the edge targets.
+**The walk (AC1, AC3), re-run by script after round 1** over the front matter of `board/{todo,in-progress,review,blocked}`:
+each edge dropped in turn; for every card whose `depends_on` closure changes, its body above the handoff log is searched
+for each lost id, full (`p6-f03-15-library-being-made`) or short (`p6-f03-15`, `f03-15`). Counts are as of this run (the
+board moves; round 1's Low 5).
 
-| Edge dropped | Closures that change | Texts that rely on a lost card |
-|---|---|---|
-| `f04-11` → `f11-09` | 19 cards lose up to 32 (f04-11, -12, -13; f05-04, -06 to -11; f08-03 to -08; f12-01, -02, -04) | `f05-11` (AC5's `p6-f11-02` group; line 42 via `f11-03` on `catalog`), `f04-12` (loads `done/` f03-13, f03-14), `f04-13` (loads `done/` f03-16); plans feature-05 map rows m/languages, m/catalog, m/orders + src/app and Risks row 3, feature-04 map rows m/languages, src/app and Risks row 10, `phase-5-gate.md` §1 item 28 and §3 (f05-11 AC5's nine groups) |
-| `f08-01` → `f11-01` | `f08-01` loses 50 | `f08-01` (its Why: the closure holds f03-02, f03-15, f01-07; loads `done/` f03-02); feature-08 plan |
-| `f12-02` → `f04-13` | `f12-02` loses 2, `f12-09` loses 1 | `f12-02` (its Why); feature-12 map row m/validator |
-| `f12-05` → `f08-10` | `f12-05`, `-06`, `-07` lose 82, `f12-08` loses 9 | `f12-05` (loads `done/` f01-06), `f12-06` ("all in its closure": f01-02, f01-07, f03-09), `f12-07` (f03-09's tests); feature-12 map row src/app… and Risks row 12 |
+```
+== drop f04-11-characters-show -> f11-09-admin-billing-country
+  f04-11-characters-show: loses 32; text names: f09-10-pending-and-extra-payment-failed, f11-09-admin-billing-country
+  f04-12-passed-and-disclaimer-shown: loses 32; text names: f02-14-deadlines-and-delay-notice, f03-13-progress-page, f03-14-ready-notice, f11-01-admin-gate, f11-07-overdue-orders, f11-09-admin-billing-country
+  f04-13-validator-e2e: loses 32; text names: f03-16-every-order-ends-e2e
+  f05-04-lay-out-case-book: loses 32; text names: f09-10-pending-and-extra-payment-failed, f11-09-admin-billing-country
+  f05-06-lay-out-how-to-book: loses 32; text names: —
+  f05-07-lay-out-picture-book: loses 32; text names: —
+  f05-08-type-attempt-tests: loses 32; text names: —
+  f05-09-attempt-makes-every-type: loses 32; text names: —
+  f05-10-every-type-e2e: loses 22; text names: —
+  f05-11-case-and-picture-off-sale: loses 32; text names: f09-01-refund-tests, f09-06-public-prices, f09-08-billing-country, f11-02-admin-refund-tests, f11-03-tier-prices-and-limits, f11-09-admin-billing-country
+  f08-03-version-rules-tests: loses 32; text names: f03-15-library-being-made
+  f08-04-download-a-version: loses 8; text names: —
+  f08-05-book-page: loses 8; text names: —
+  f08-06-my-library-list: loses 8; text names: —
+  f08-07-remake-a-missing-file: loses 8; text names: —
+  f08-08-rules-across-versions: loses 8; text names: —
+  f12-01-language-check-tests: loses 32; text names: —
+  f12-02-book-text-in-its-language: loses 32; text names: —
+  f12-04-theme-fonts-draw-every-character: loses 32; text names: —
+== drop f08-01-download-link-tests -> f11-01-admin-gate
+  f08-01-download-link-tests: loses 49; text names: f01-07-refusals-and-sign-out, f03-02-first-version-in-library, f03-15-library-being-made, f11-01-admin-gate
+== drop f12-02-book-text-in-its-language -> f04-13-validator-e2e
+  f12-02-book-text-in-its-language: loses 2; text names: f04-12-passed-and-disclaimer-shown, f04-13-validator-e2e
+  f12-09-hindi-end-to-end: loses 1; text names: f04-13-validator-e2e
+== drop f12-05-public-pages-in-my-language -> f08-10-admin-files-not-made
+  f12-05-public-pages-in-my-language: loses 81; text names: f01-06-sign-in-screens, f02-05-topic-refusal-on-form, f08-10-admin-files-not-made, f09-06-public-prices
+  f12-06-change-app-language: loses 81; text names: f01-02-google-sign-in, f01-07-refusals-and-sign-out, f03-09-notify-by-email-and-in-app
+  f12-07-titles-in-their-own-script: loses 81; text names: f01-04-email-link-sign-in, f03-09-notify-by-email-and-in-app
+  f12-08-every-word-in-english-and-hindi: loses 9; text names: —
+CARDS HIT: f04-11-characters-show f04-12-passed-and-disclaimer-shown f04-13-validator-e2e f05-04-lay-out-case-book f05-11-case-and-picture-off-sale f08-01-download-link-tests f08-03-version-rules-tests f12-02-book-text-in-its-language f12-05-public-pages-in-my-language f12-06-change-app-language f12-07-titles-in-their-own-script f12-09-hindi-end-to-end
+```
+
+Every card hit is named in `p5-milestone-reorder`'s `modules:` and Files to load, except `p6-f05-04` (its Why only;
+round 1 Medium 3, filed verbatim in `plans/known-issues-plans.md` on the coordinator's instruction: no Medium-only card is
+added). Plans: feature-04, -05, -08, -11, -12 maps and Risks rows, `phase-5-gate.md`, `milestones.md` are named;
+feature-01 and feature-09 maps end at `f09-10` and are unchanged by the four edges.
 
 | AC | Evidence |
 |---|---|
-| AC1 | The walk above, run with a script over `board/{todo,in-progress,review}/*.md` front matter on 2026-12-29. |
-| AC2 | `p5-milestone-reorder` `modules:` gains `plans/feature-05-book-types.md`, `plans/phase-5-gate.md` (it records f05-11 AC5's closure, which edge 1 can change) and the cards `p6-f05-11`, `p6-f11-02`, `p6-f11-03`, `p6-f04-12`, `p6-f12-06`, `p6-f12-07`; 24 exact files, no folder. Files to load: one row each, with why; the walk is cited from this card. |
-| AC3 | Every card and plan in the walk's third column is now in its `modules:` (the four edge cards, f04-13, f11-01, f11-09, f08-09, f08-10, f04-12, f05-11, f11-02, f11-03, f12-06, f12-07; plans feature-04, -05, -08, -11, -12, phase-5-gate, milestones, known-issues-plans). feature-01 and feature-09 maps end their chains at f09-10 and are unchanged by the four edges. |
-| AC4 | `plans/milestones.md` §Test files per card: the f02-05 row names `helpers/server.ts`; the `helpers/server.ts` collision row lists f02-05, f02-05a.m1 and f02-11 with what holds each pair apart. |
-| AC5 | No criterion changed: the reorder card's diff touches `modules:`, Files to load and its log only; dated log note added. |
-
-Not verified: which replacement edges the reorder will choose; a choice that reaches a card outside this list is still a
-re-cut under its AC2.
+| AC1 | The walk above. |
+| AC2 | `p5-milestone-reorder` `modules:` (26 exact files) names `plans/feature-05-book-types.md`, `plans/phase-5-gate.md`, and the cards `p6-f05-11`, `p6-f11-02`, `p6-f11-03`, `p6-f04-12`, `p6-f12-06`, `p6-f12-07`, `p6-f12-09`, `p6-f08-03`, each with a Files to load row saying why. Six older entries still have no load row (round 1 Medium 4, filed). |
+| AC3 | The walk's "text names" column against `modules:`: every hit is named but `p6-f05-04` (Medium 3, filed). |
+| AC4 | `plans/milestones.md` §Test files per card: the f02-05 row names `helpers/server.ts`; the collision row lists f02-05, f02-05a.m1, f02-11 and what holds each pair apart (round 1 notes: correct). |
+| AC5 | No criterion changed: the reorder card's diffs touch `modules:`, Files to load and its log only; dated log notes added. |
 
 ## Review
 
@@ -133,6 +164,9 @@ VERDICT: FAIL
 Notes: Walk re-run by script over front matter in board/{todo,in-progress,review,blocked}, dropping each edge in turn, then text search of each changed card's body for lost ids. Edge 1 changes 19 cards, edge 2 f08-01, edge 3 f12-02 and f12-09, edge 4 f12-05 to f12-08, matching the card's list; the text search adds f12-09, f08-03 and f05-04 (rows 1-3). Plan rows named are covered. All 24 modules: entries are exact paths; p5-a22-remodule-screens.md does not exist yet (AC5 creates it), acceptable. Only p0f-55.m2 and this card hold any of the 24 files and both are in reorder's depends_on; none of the named card files can be claimed now. milestones.md collision rows :215 and :244 correct. Not verified: which replacement edges the reorder will choose.
 ````
 
+- Fix High 1: reproduced (edge 3 takes `p6-f04-13` out of `p6-f12-09`'s closure; its AC5 runs `tests/f04-e2e`). Changed: `p6-f12-09` added to the reorder card's `modules:` and Files to load. Verified: the walk above.
+- Fix High 2: reproduced (edge 1 takes `p6-f03-15` out of `p6-f08-03`'s closure; its Why relies on it). Changed: `p6-f08-03` added the same way. Verified: the walk above.
+- Mediums 3-4, Low 5: verbatim in `plans/known-issues-plans.md` §p5-speedup-milestones.f1-reorder-files-complete round 1; `known-issues-rule.sh` passes.
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -143,3 +177,4 @@ Notes: Walk re-run by script over front matter in board/{todo,in-progress,review
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: done AC1-AC5 (walk recorded in Pre-flight). Next: review.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-AC5 done; pre-flight filled
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing Highs 1-2
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 Highs fixed, walk re-run with short-id search. Next: round 2.

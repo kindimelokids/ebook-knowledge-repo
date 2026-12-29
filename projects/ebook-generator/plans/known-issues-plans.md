@@ -10,6 +10,7 @@
 3. [p5-11-planning-gate round 2, findings 1-5](#p5-11-planning-gate-round-2-findings-1-5) — `orders`, `generation`, `library`, `validator`: p5-10's own delegated choices left out of §1, an AGENTS.md pair claim.sh cannot hold, a stale item number, AC5's list one group short, item 31's continuing duties
 4. [p5-speedup-milestones round 1, findings 3 and 5-8](#p5-speedup-milestones-round-1-findings-3-and-5-8) — `app`: `tests/PENDING` named by no card; the milestones file's list accounting, path size, step snapshot, split folder
 5. [p5-speedup-milestones round 2, findings 2, 3 and 5](#p5-speedup-milestones-round-2-findings-2-3-and-5) — `app`: `p4-a22`'s Files to load miss the route folders; the re-module card does not wait for `p0f-65`; Mediums fixed inside the loop
+6. [p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5](#p5-speedup-milestones-f1-reorder-files-complete-round-1-findings-3-5) — no module: f05-04's Why after the reorder; six reorder files with no load row; walk counts
 
 ## How to use this list
 
@@ -79,3 +80,17 @@ is about the review loop itself.
 | 2 | Medium | board/todo/p4-a22-app-route-split.md:41-43 (AC1, AC2) vs Files to load | AC1 needs "every route folder that exists or that a todo card creates, and which feature's cards hold it". AC2 needs the whole todo chain recomputed. Files to load names no feature plan, no screen card and nothing from `ebook-app/src/app`. | Under rule 3 the architect cannot list the route folders that M3/M4 cards will create, such as admin and library. The ADR's table is then incomplete, and the AC5 re-moduling card assigns route folders from it. |
 | 3 | Medium | board/todo/p5-milestone-reorder.md:50 (AC5) | The seeded `p5-a22-remodule-screens` depends only on `p4-a22-app-route-split`. p4-a22 AC3 itself says a folder entry is safe beside the file entries inside it only once `p0f-65` is done. AC5 does not make the re-module card depend on `p0f-65`. | If the owner accepts ADR 0011 before p0f-65 lands, a re-moduled todo card holding `ebook-app/src/app/library` can be claimed beside an in-flight screen card that still holds `ebook-app/src/app`. That is the folder/file case. It is unlikely, because p0f-65 is already in progress. |
 | 5 | Medium | board/todo/p5-milestone-reorder.md:50 (new AC5), :47 (AC4 "step tables are recomputed"); board/todo/p4-a22-app-route-split.md (new) | The round 1 fixes go beyond the two Highs. Medium 4 was fixed in the loop (a new card, a new AC5 and a HANDOFF decision row), and Low 7 was turned into a reorder AC. Rule 6 and the rubric say Mediums and Lows are never fixed inside the review loop. This was a coordinator decision, recorded. | This scope first appears in the last round, so rows 2-3 found in it cannot be fixed in this loop. |
+
+## p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5
+
+Source: review of p5-speedup-milestones.f1-reorder-files-complete round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5
+`medium`, FAIL), verbatim on `board/*/p5-speedup-milestones.f1-reorder-files-complete.md` §Review. Copied word for word
+(`review-loop.md` §Follow-up cards) on 2026-12-29; that card fixed Highs 1-2 only. For `p5-milestone-reorder` to read
+before it edits: finding 3's card (`p6-f05-04`) and finding 4's six files are not in its Files to load.
+Modules: none (the board's planning cards and their `Why these dependencies` text).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | board/todo/p6-f05-04-lay-out-case-book.md:41-44 (§Why these dependencies) | f05-04's Why says every other open card on `languages` reaches `p6-f05-11` "through `p6-f04-12`, `p6-f04-11`, `p6-f11-09` and `p6-f09-10`". Edge 1 breaks that path: f05-11 loses f09-10 and f11-09. f05-04 is not named. | After the reorder, the collision reasoning in f05-04's Why is false. Nothing outside f05-04 is corrupted, but the reorder card's AC3 ("no other file the reorder must edit is missing") is not met. |
+| 4 | Medium | board/todo/p5-milestone-reorder.md Files to load table; review card Pre-flight AC2 evidence ("Files to load: one row each, with why") | Six of the 24 `modules:` entries have no Files to load row: `p6-f04-13` (in the walk's text column: it loads `done/` f03-16, which leaves its closure), `p6-f11-01`, `p6-f11-09`, `p6-f08-09`, `p6-f08-10` and `plans/known-issues-plans.md`. | A reorder session that follows rule 3 never opens f04-13, so its stale Why survives the reorder. The AC2 evidence claim is false. |
+| 5 | Low | review card Pre-flight walk table | The closure-loss counts are off. Over open cards (todo, in-progress, review) the walk gives f08-01 losing 63, not 50, and f12-05/06/07 losing 95, not 82 (62 and 94 over todo only). | Cosmetic. The lists of affected cards match, so no decision changes. |
