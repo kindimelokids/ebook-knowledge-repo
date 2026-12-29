@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies
 title: Quoted markers, hooks and kept copies in the board scripts
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 repo: knowledge-repo
@@ -99,3 +99,4 @@ Notes: Release commit 694d4c9 in a throwaway worktree, every tests/*.sh under /b
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: tests first (`b6ef4224`, 22 checks failing), then the fix (`830aa955`), both rebased on origin 388edc63. Every `factory/scripts/tests/*.sh` run under /bin/bash (bash 3.2): board-scripts.sh 0 failures, chain.sh 0, session-identity.sh 0, any-tool.sh ok (re-run after the rebase), dry-run.sh 0 unexpected, gate-records.sh and known-issues-rule.sh no FAIL line. Files: `lib.sh`, `split.sh`, `release.sh` (one `kr_own` line), `worktree.sh`, `cleanup.sh`, `tests/board-scripts.sh`, `claim-protocol.md`; nothing else. The chain helpers in `lib.sh` were not touched. Released to review/.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
