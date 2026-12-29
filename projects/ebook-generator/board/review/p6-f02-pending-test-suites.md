@@ -4,7 +4,7 @@ title: "npm test skips the suites listed in tests/PENDING, so a test-first suite
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/tests/PENDING, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 repo: ebook-app
@@ -12,6 +12,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T15:36:30+0530
 branch: card/p6-f02-pending-test-suites
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-pending-test-suites — `npm test` skips the pending suites
@@ -99,3 +101,4 @@ Failing first: with the new tests and no script change, `node --import ./test/he
     2. `git pull --rebase` in the board checkout; `chain.sh --may-merge p6-f02-03-quote-tests` must exit 0 (it did at 2026-12-29); `chain.sh --tip p6-f02-03-quote-tests` should print `origin/card/p6-f02-03-quote-tests.f1-suite-matches-map`. Merge that tip into master `--no-ff --no-commit`, add the line `tests/f02-quote  p6-f02-06-catalog-quote p6-f02-09-price-shown-and-held` to `tests/PENDING`, commit, run `npm test` on master (green; output shows `tests/PENDING: skipping tests/f02-quote/`), then run ADR 0010's command on the quote suite (expect 31 failing, 0 passing, all naming the missing catalog), push master. Record both in HANDOFF (split-code-cards rule 5).
     3. Remove the HANDOFF Known-gaps line about chain `p6-f02-03-quote-tests`; run `cleanup.sh --card <id> --apply` for the cards of the chain (`p6-f02-03-quote-tests`, `p6-f02-03-quote-tests.f1-suite-matches-map`) and this card; re-run without `--apply` until `findings: 0`.
     4. Tick AC4 and AC3 (quote line only) on this card, release to `done`.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). AC1, AC2, AC5 built; AC3 deferred, AC4 open (closure plan in the handoff log)
