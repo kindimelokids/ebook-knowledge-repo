@@ -4,7 +4,7 @@ title: "The start-up database test's temporary-folder check compares only the fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test/start-up-database-app.test.ts]
 depends_on: []
 milestone: M1
@@ -83,3 +83,4 @@ Notes: Scope 7533b8d (test-first) then 1ee8db2 (fix); only the declared file cha
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): built; only `test/start-up-database-app.test.ts` changed. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). fixed; temp-folder check scoped to the run's own TMPDIR folder
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: round 1 PASS; merged at b527063; closed.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. Passed: round 1 VERDICT: PASS
