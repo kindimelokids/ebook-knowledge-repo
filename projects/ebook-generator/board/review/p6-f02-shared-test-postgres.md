@@ -4,7 +4,7 @@ title: "One Postgres per test run: each test file gets its own database on one s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts, ebook-app/package.json]
 depends_on: []
 milestone: M1
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T23:04:18+0530
 branch: card/p6-f02-shared-test-postgres
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-shared-test-postgres — one Postgres cluster per `npm test`, one database per test file
@@ -112,3 +114,4 @@ delivery without lowering quality; coordinator decision, owner-delegated, recomm
   spawns joins the same run. Added export `testPgRunDir()`. `tests/f02-pay/support.ts` and `tests/f02-quote/support.ts` have
   their own `startTestPg` copies (pending suites, outside `modules:`); they still start a cluster each when their cards land.
   Needs reviewer-code (implementation kind). Not merged.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). 
