@@ -62,6 +62,22 @@ expect "self-test: a repo with no CLAUDE.md fails"                "$(routers "$T
 expect "self-test: a Claude name on a Claude Code line passes"    "$(names $(files_of "$T/ok"))" none
 printf 'Ask with `AskUserQuestion`.\n' >> "$T/ok/factory/agents/x.md"
 expect "self-test: a Claude name with no Claude Code fails"       "$(names $(files_of "$T/ok"))" some
+# p0f-48 AC1: a checkout whose path holds a space is read, not skipped
+mkdir -p "$T/sp ace"; cp -R "$T/ok" "$T/sp ace/ok"
+expect "self-test: a Claude name in a checkout with a space in its path fails" "$(names $(files_of "$T/sp ace/ok"))" some
+head -4 "$T/ok/factory/agents/x.md" > "$T/x.md" && mv "$T/x.md" "$T/ok/factory/agents/x.md"
+# p0f-48 AC2: unticked and differently cased spellings are found; a column heading is not
+for line in 'Dispatch a Subagent with the Agent tool.' 'Dispatch a subagent.' 'Use the Agent tool here.' 'Ask with askuserquestion.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names $(files_of "$T/ok"))" some
+done
+printf '| Agent | Role |\n|---|---|\nAn agentic tool reads it.\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: an Agent column heading passes"                "$(names $(files_of "$T/ok"))" none
+rm "$T/ok/factory/agents/y.md"
+# p0f-48 AC3: the check counts the files it read, and fails when it read none
+expect "self-test: a repo with files reports a count of 3"         "$([ "$(count_files "$T/sp ace/ok")" = 3 ] || echo "count was $(count_files "$T/sp ace/ok")")" none
+mkdir -p "$T/empty"
+expect "self-test: a repo with no files read fails"                "$(names_in "$T/empty")" some
 
 # --- the real repos ---------------------------------------------------------------
 if [ $# -eq 0 ]; then
