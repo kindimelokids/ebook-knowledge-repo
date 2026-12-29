@@ -59,7 +59,7 @@ All checks are self-test cases in `factory/scripts/tests/any-tool.sh`. They fail
 | AC | Check (label in the script) | Result |
 |---|---|---|
 | AC1 | "a Claude name in a checkout with a space in its path fails" | failed before, passes now |
-| AC2 | "... and so does: Dispatch a Subagent with the Agent tool." / "Use the Agent tool here." / "Ask with askuserquestion." fail the check; "an Agent column heading passes" | first, third and fourth failed before (`8569360`; "Dispatch a subagent." passed); all pass now (corrected by `p0f-48-any-tool-check-holes.m1-gathered`) |
+| AC2 | "... and so does: Dispatch a Subagent with the Agent tool." / "Use the Agent tool here." / "Ask with askuserquestion." fail the check; "an Agent column heading passes" | first, third and fourth failed before (`8569360`; "Dispatch a subagent." passed); all pass now (corrected 2026-12-29 by `p0f-48-any-tool-check-holes.m1-gathered`; it said "first and third failed before") |
 | AC3 | "a repo with files reports a count of 3"; "a repo with no files read fails"; the real-repo label ends "(46 files read)" | failed before (no `count_files`, `names_in`), pass now |
 | AC4 | every `factory/scripts/tests/*.sh` run under `/bin/bash` (3.2.57): any-tool, board-scripts, chain, dry-run, gate-records, known-issues-rule, sandbox, session-identity | all exit 0, no FAIL line |
 
@@ -97,3 +97,4 @@ Closure: Passed. Findings 1-4 to `p0f-48-any-tool-check-holes.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: `names`/`files_of` replaced by `files_of`, `count_files`, `names_in` (reads paths line by line, so spaces are kept; case-insensitive; `the Agent tool` with or without backticks; fails on zero files; the real-repo label says how many were read). Tests first in `8569360`, fix in `2050239`. All 8 scripts in `factory/scripts/tests/` pass under bash 3.2.57. Next: independent review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). done: tests first 8569360, fix 2050239; all factory tests pass; next: independent review
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: record correction after closure (`p0f-48-any-tool-check-holes.m2-gathered` AC2, from `m1-gathered`'s AC3): the Evidence AC2 cell said "first and third failed before"; on `8569360` the first, third and fourth failed ("Ask with askuserquestion." too) and only "Dispatch a subagent." passed. The cell now says so, dated, with the old wording quoted.

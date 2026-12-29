@@ -73,10 +73,23 @@ AC-to-evidence (commits after the final rebase; checks are self-test cases in `f
 | AC | Evidence |
 |---|---|
 | AC1 | No script change. `git show 8569360` and `git show 2050239` both resolve (tests-first "failing checks ... (space path, spellings, file count)" and the fix); `db308f23`/`47fb688b` appear on the closed card only inside the finding quoting them; its Handoff log and Evidence name `8569360` / `2050239`. Holds. |
-| AC2 | Self-test cases "Use Agent tool to dispatch.", "Spawn a sub-agent.", "Use the Agent tools here.", "Spawn Sub-Agents." fail the check; "Call `Agent` tool now." too. Failed first in `63397d99` (4 of the 5 FAIL; the backticked one already passed), pass in `5ff572d8`. Fix: `NAMES_I='askuserquestion|todowrite|sub-?agent'`, `NAMES_S` for `Agent tool(s)`. |
+| AC2 | Self-test cases "Use Agent tool to dispatch.", "Spawn a sub-agent.", "Use the Agent tools here.", "Spawn Sub-Agents." fail the check; "Call `Agent` tool now." too. Failed first in `63397d99` (4 of the 5 FAIL; the backticked one already passed), pass in `b3a5b1b0` (corrected 2026-12-29: this said `5ff572d8`). Fix, in `b3a5b1b0`: `NAMES_I='askuserquestion|todowrite|sub-?agent'`, `NAMES_S` for `Agent tool(s)`. |
 | AC3 | Only a record. Re-ran `8569360`'s script: FAIL on the space path, "the Agent tool" (1st), "Use the Agent tool here." (3rd), "askuserquestion" (4th), and the two count cases; "Dispatch a subagent." passed. The closed card's Evidence row still said "first and third"; corrected there to "first, third and fourth" (`board/done/p0f-48-any-tool-check-holes.md`). |
-| AC4 | Self-test cases "Whatever the agent tool is, read AGENTS.md first.", "The Agent tool-use loop is not meant.", "A non-Agent tool reads it." must pass: the first two FAILED in `63397d99`, all pass in `5ff572d8` (`NAMES_S` is case-sensitive and a hyphen on either side makes it another word). A bare "Agent tool" on a Claude Code line passes. |
-| AC5 | All 8 `factory/scripts/tests/*.sh` exit 0 under `/bin/bash` (3.2.57) at `5ff572d8`; any-tool.sh: 0 FAIL on this checkout (46 files) and `../ebook-app` (2 files). AC2 and AC4 cases failed first in `63397d99`. Extra: URL-only name passes, name beside a URL fails (failed first in `b3a5b1b0`, pass in `5ff572d8`). |
+| AC4 | Self-test cases "Whatever the agent tool is, read AGENTS.md first.", "The Agent tool-use loop is not meant.", "A non-Agent tool reads it." must pass: the first two FAILED in `63397d99`, all pass in `b3a5b1b0` (corrected 2026-12-29: this said `5ff572d8`; `NAMES_S` is case-sensitive and a hyphen on either side makes it another word). A bare "Agent tool" on a Claude Code line passes. |
+| AC5 | All 8 `factory/scripts/tests/*.sh` exit 0 under `/bin/bash` (3.2.57) at `5ff572d8`; any-tool.sh: 0 FAIL on this checkout (46 files) and `../ebook-app` (2 files). AC2 and AC4 cases failed first in `63397d99`. Extra: URL-only name passes, name beside a URL fails (failed first in `b3a5b1b0`, pass in `5ff572d8`, which adds only the URL blanking). |
+
+Correction 2026-12-29 (`p0f-48-any-tool-check-holes.m2-gathered` AC1). Before, the AC2 and AC4 rows named
+`5ff572d8` as the commit where their cases pass, and the handoff log below said "fix `5ff572d8`" and "tests first
+`63397d99` ... and `b3a5b1b0` (URL case)". The commits did this (checked by running each commit's script under
+bash 3.2.57):
+
+| Commit | What it changes | Self-test result |
+|---|---|---|
+| `63397d99` | tests first for AC2 and AC4 | 6 FAIL (AC2 x4, AC4 x2) |
+| `b3a5b1b0` | the AC2/AC4 fix (`NAMES_I`, `NAMES_S`, the two-grep line, the header text) and the URL test | 1 FAIL (name only inside a URL) |
+| `5ff572d8` | URL blanking only (`sed`) | 0 FAIL |
+
+So reverting `5ff572d8` undoes only the URL blanking; the AC2/AC4 fix is `b3a5b1b0`.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -110,3 +123,4 @@ Closure: Passed. Findings 1-5 to `p0f-48-any-tool-check-holes.m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: done: tests first `63397d99` (6 FAIL: AC2 x4, AC4 x2) and `b3a5b1b0` (URL case); fix `5ff572d8`. AC1 verified, no change; AC3 Evidence row corrected on the closed parent card. All 8 factory test scripts pass under bash 3.2.57. Next: independent review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). tests first 63397d99, b3a5b1b0; fix 5ff572d8; all factory tests pass; next: independent review
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: correction (m2 AC1): the entry above "done: tests first `63397d99` ... and `b3a5b1b0` (URL case); fix `5ff572d8`" is wrong on two points. `b3a5b1b0` holds the AC2/AC4 fix plus the URL test (1 FAIL there), and `5ff572d8` only adds URL blanking. The Pre-flight AC2/AC4 rows now say so, with the old text kept in the Correction note.
