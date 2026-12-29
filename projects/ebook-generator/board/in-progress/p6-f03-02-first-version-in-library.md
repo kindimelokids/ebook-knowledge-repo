@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store]
+modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/test/library.test.ts, ebook-app/test/blob-store.test.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
 repo: ebook-app
@@ -83,6 +83,8 @@ Evidence, app branch `card/p6-f03-02-first-version-in-library`, tests `test/libr
 | AC4 | `numbered the highest plus one` (3 saves at once: 2, 3, 4); `a profile other than version 1's is refused` (key order ignored); `only the profile and the number are enforced`; `other disclaimer revision refused`; `version(id) of an id nothing has` | numbering, rule `profile`, `version(id)` |
 | AC5 | the ten `blob-store` tests | `created`/`exists`, never overwrites (also two at once), `get` bytes, `null`, `remove`, names cannot leave the folder, cache age under 60 refused, `.tmp/blobs` is git-ignored, `library` imports no `fs` |
 
+Round 1 fix (High 1): `test/library.test.ts` 'two runs of one origin that both put a file and meet at the book's lock' holds the book row from a second connection, starts both saves, waits until both have put a file and both are queued (`pg_locks`, not granted), then releases; it asserts equal answers, 1 version, 1 file on disk. Mutant M1 (delete `if (earlier) return earlier;` in the locked step) now FAILS that test (1 of 24 fails: the unique index refuses the second insert); the original passes 24 of 24. Medium 3 (the two test files) is now in `modules:`; Medium 2 and Lows 6-7 are in `p6-f03-02-first-version-in-library.m1-gathered`; Medium 4 is in `architecture/known-issues-architecture-part2.md`; Medium 5 is `p6-f03-12` AC6.
+
 Mutants (each a one-line change, run against its test file): seal reads versions before the lock; locked step skips the seal check; no check before the put; no in-tx refusal; file not removed when not kept; profile not compared; cache age 120; addVersion's locked step without `for update`; blob put overwrites; dropUnmade ignores versions: all KILLED. Number as `count + 1` instead of `max + 1`: SURVIVED, an equivalent mutant (numbers have no gap, so count equals max).
 
 ## Review
@@ -128,3 +130,4 @@ Notes: txid_current() double read sound (pooling, Supavisor transaction mode, sa
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; awaiting reviewer-code at xhigh
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to in-progress/. round 1 FAIL (High 1); fixing
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (round 1 FAIL, High 1; coordinator decisions, owner-delegated): `ebook-app/test/library.test.ts` and `ebook-app/test/blob-store.test.ts` added to `modules:` (Medium 3). Medium 2 and Lows 6-7 gathered in `p6-f03-02-first-version-in-library.m1-gathered`. Medium 4 (map and `account-deletion.md` sync) recorded in `architecture/known-issues-architecture-part2.md`. Medium 5 (`library.setup()` at start-up) needs no change here: `p6-f03-12` AC6 now has web and worker start-up call `library.setup()`.

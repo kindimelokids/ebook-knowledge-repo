@@ -13,6 +13,7 @@
 5. [p6-f02-07-per-book-payment round 1, findings 9 and 11](#p6-f02-07-per-book-payment-round-1-findings-9-and-11) — `billing`, `jobs`: the table `billing_event_ids` is in neither the map's `billing` Owns cell nor `account-deletion.md`; `jobs.lost` has no `jobs:lost:<slot>` key and no row in ADR 0002's queue table
 6. [p4-a22-app-route-split round 1, findings 4-11](#p4-a22-app-route-split-round-1-findings-4-11) — `app`, `languages`, `orders`, `ui-kit`: `orders` not split has no Alternatives row; the map's `app` row still says "worker entry"; per-route known lists; who owns a shared key; code shared across routes; a module added after the claim; no AC table; B14 under `admin/orders`
 7. [p4-a22-app-route-split round 2, findings 2-6](#p4-a22-app-route-split-round-2-findings-2-6) — `app`, `generation`, `validator`, `library`: the runtime `_wiring` files load under (no tsx hook in the worker); `setup()` calls in the worker entry; `register` order; every worker test loads every `_wiring` file; `f11-02 → f05-11` called outside the ADR but added by it
+8. [p6-f03-02-first-version-in-library round 1, finding 4](#p6-f03-02-first-version-in-library-round-1-finding-4) — `library`: the map's `library` row and `account-deletion.md` do not name `originRef`'s shape, `checkRecord`, the table `library_seals` or the columns `origin_job` and `origin_attempt`
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -124,3 +125,16 @@ Modules: `app`, `generation`, `validator`, `library`.
 | 4 | Medium | `adr/0011-app-route-split.md:42-45` | `register` calls run in file-name order. The `tests/f02-pay` worker harness shows that subscribers of one event run in the order they were registered ("registered before orders'"). The ADR does not say whether `register` calls must work in any order. No failure scenario identified for a specific pair. | If two modules ever subscribe to one event, renaming a `_wiring` file silently changes which handler runs first. |
 | 5 | Medium | `adr/0011-app-route-split.md:42-45`; card `p6-f03-worker-adapters` AC1 | Every test that starts the worker entry loads every `_wiring` file, because the folder read is fixed to `src/app/_wiring`. f03-12 AC5 makes start-up stop when the `images` setting is unset. Not specific to the folder read: the rejected option has the same property. | If f03-12 lands after f03-worker-adapters, f03-12's full test run fails `test/worker-adapters.test.ts`, a file f03-12 does not hold. |
 | 6 | Low | `adr/0011-app-route-split.md:135-136` vs `:151` | `f11-02 → f05-11` is called one of three M4 → M3 edges left "outside this ADR", but the ADR's own Add 12 list adds it as a direct edge. The ordering already existed transitively. | A reader of the Consequences thinks the ADR adds no M4 → M3 edge, though `p5-milestone-reorder` AC1 forbids one. |
+
+## p6-f03-02-first-version-in-library round 1, finding 4
+
+Source: `board/*/p6-f03-02-first-version-in-library.md` §Review, round 1 (2026-12-29, a fresh `reviewer-code`, Opus 5.5 high, FAIL on
+High 1, fixed on the card). Copied word for word. Recorded 2026-12-29, for whoever syncs the map and `account-deletion.md`.
+The map is not edited by this entry. The card's choices: `originRef` is `{jobId, attempt}`; the check record is `checkRecord` in the last
+options object `{originRef, createdAt, checkRecord}`; tables `library_seals` and columns `origin_job`, `origin_attempt` on `library_versions`.
+
+Modules: `library`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | `src/modules/library/library.ts:17` vs module-map row `library` (your questions 2 and 3) | The public interface differs from the map, and rule 7 says such a change is a map change. The map does not give `originRef`'s shape, now `{jobId, attempt}`, though that does match plan §Generation interface ("job and attempt"). `checkRecord` is passed in the last options object, but the map's `addVersion` has no slot for it even though the map says the check record is stored. The new table `library_seals` and the columns `origin_job` and `origin_attempt` are missing from the map and from `account-deletion.md` (rule 8). | The design is sound. An author coding from the map would leave out `checkRecord`, and `tsc` would catch that cheaply. A future `library.eraseUser` (feature 08) written from `account-deletion.md`'s row would delete `library_books` while `library_seals` still references it. The foreign key would refuse, and the erasure step would fail. The coordinator should sync the map row and the account-deletion row. |
