@@ -61,7 +61,21 @@ in this card's modules: `p6-f02-01-order-form.m1-gathered` holds it. Finding 11 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 1 item fixed (a type error in `test/schema-check.test.ts` that `tsc` found: `object` is not a `JsonSchema`).
+
+Branch `card/p6-f02-02-topic-check.m1-gathered`, head `9442dbc`, on master `c750d6a`; commits `7dfde10` (failing tests), `719656c` (AC1), `9442dbc` (AC2-AC9). Not a chain card (`chain.sh` says so). Full suite 133 pass, 0 fail, 0 skipped; `tsc --noEmit` clean; `npm run build` ok. No paid call; no key read.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `src/modules/ai-text/schema-check.ts` `schemaProblem` + `unsupportedKeyword`; `test/schema-check.test.ts`: one test per keyword group, `book-schema.json` has no unsupported keyword, its 6 `examples` are valid, and a sample broken in 5 places is refused; `complete` refuses an unsupported keyword before any call (`index.ts`, test "refuses ... before the paid call"). No dependency added | Met |
+| AC2 | `content-policy/index.ts` `asData`; `test/content-policy.test.ts` "a topic that holds the closing marker ..." (finding 6's example, fake adapter: one `<topic>`, one `</topic>`, block parses back to the whole topic, nothing after the close) and "... line break, a quote or marker-like text ...". Whether DeepSeek follows injected text stays UNVERIFIED: no paid call | Met |
+| AC3 | `adapters/openai.ts` returns `{raw:'', problem}`; `index.ts` throws `invalid-answer` after `record`; `test/ai-text.test.ts` "a paid json-mode / strict-mode answer with no content or no tool call is metered" (empty message, `content: null`, content instead of tool call, `tool_calls: []`: 1 row each, 4 paise) | Met |
+| AC4 | `test/ai-text-metering.test.ts` (real embedded Postgres): `createAiText` with no `record` writes one `metering_usage` row, also for an answer that fails the schema. Mutant `options.record ?? (async () => {})`: both tests fail; restored | Met |
+| AC5 | `ai-text/settings.ts` `parseRate`; `test/ai-text.test.ts` "AI_USD_INR that is not a number ...": `abc`, `0`, `-5`, `Infinity` fail naming `AI_USD_INR`, "rupees per dollar", "above zero" | Met |
+| AC6 | No code change: module-map.md line 85 says an `import type` from a lower-rank module is allowed where the row does not list it, and names "`CostRef` from `metering`, in `content-policy`". The map allows it | Met (recorded) |
+| AC7 | Whole paise kept: `metering_usage.cost_minor` is `integer` (`metering/migrations`), and `metering` is not this card's module. Bound and reason are in the comment on `costMinor` (`ai-text/index.ts`): under 1 paisa per call, always high, 40 calls at most Rs 0.40 | Met (recorded) |
+| AC8 | `content-policy/index.ts` `costRef: CostRef` with no default; `test/content-policy.test.ts` last test, `@ts-expect-error` (red under `tsc` before, clean now); every test caller now passes a ref | Met |
+| AC9 | `test/db.test.ts` `after` removes each `mig-*` folder `dirWith` made and a second `after` asserts none is left; run: 88 `mig-*` folders in `$TMPDIR` before and 88 after (earlier runs' leftovers, none new) | Met |
 
 ## Review
 
@@ -72,3 +86,11 @@ in this card's modules: `p6-f02-01-order-form.m1-gathered` holds it. Finding 11 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-02-topic-check` round 1 PASS, findings 1-3 and 6-11. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: built test-first on `card/p6-f02-02-topic-check.m1-gathered` (`7dfde10` red, `719656c`, `9442dbc`). Failing first: ai-text 3, content-policy 2, db 1 after-hook, schema-check import error, `tsc` on the `@ts-expect-error`. The AC4 test passed against current code by nature (it guards a mutant): killed the mutant, 2 of 2 fail. Paid calls: none. Keys: none read.
+  - AC1 notes: `$ref` is local (`#`, `#/...`) only; other keywords the book schema does not use (`patternProperties`, `prefixItems`, `unevaluated*`, tuple `items`, other `format`s) are refused by name by `unsupportedKeyword`, and `complete` throws a plain `Error` naming it before the paid call. `format` is enforced for `date-time` only (JSON Schema's default is annotation; the card asked to enforce). Strict mode still drops `$ref`, `if`, `not` and `pattern` from what it sends (`strictSchema`, STRICT_KEYS): the model is not told them, the full check after the answer is what enforces them. Left as is: whether DeepSeek strict mode takes `$ref`/`$defs` is UNVERIFIED and not this card's.
+  - AC2 notes: the topic is `JSON.stringify`ed with `<`, `>`, U+2028 and U+2029 as `\uXXXX`, so it is one line with no marker in it, any case. The prompt's first line now says so. The book writers (p5-02, p5-03) put user text in prompts the same way: that is theirs to do, not changed here.
+  - AC3: `AdapterAnswer` gained optional `problem` (`ai-text/types.ts`); `raw` stays `''`, as before.
+  - AC5: `AI_PRICE_*` still use the token-price parser, whose message ("or more than zero") is also muddled and which accepts 0; not in the finding, left alone.
+  - Environment: a worktree needs its own `node_modules`. A symlink to the main checkout's makes `next dev` ignore `instrumentation.ts`, so 8 browser/app tests fail (`startup-refusal` starts in production mode). I used `cp -Rc`; with it 133 of 133 pass.
+  - Test reads `../knowledge-repo/projects/ebook-generator/architecture/book-schema.json` (the router's neighbour; in a worktree that is its own checkout's link). If a host lacks the neighbour the test fails naming the path, it does not skip.
+  - Map: `createContentPolicy({ai})` in module-map.md row 3 still lacks `now` (the code requires it). That is for `p6-f02-map-sync`, not changed here.
