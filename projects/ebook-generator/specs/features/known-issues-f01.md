@@ -11,6 +11,7 @@
 4. [p5-07-plan-f01-accounts round 1, findings 4-6](#p5-07-plan-f01-accounts-round-1-findings-4-6) — `accounts`, `jobs`, `app`: no f01 card defines or registers the `accounts.events` queue `UserSignedUp` is published on; Lows: the plan's f03 row leaves out §6; AC21 and AC26 cited without lines
 5. [p5-07-plan-f01-accounts round 2, findings 3-6](#p5-07-plan-f01-accounts-round-2-findings-3-6) — `accounts`, `app`, `orders`, `account-closure`: nothing deletes the one-time record at 24 h; known-issues-f09 §4 (tagged `orders`) unaccounted; Lows: a stale stand-in line in the accounting; `accounts_links` addresses and erasure by user id
 6. [p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3](#p5-07-plan-f01-accountsf1-resend-not-counted-yet-round-2-findings-1-3) — `accounts`, `tests`: how card 01's tests see "no session" with the stand-in on; Lows: the bot-check double reset per test; card 05's load row narrows card 01 to AC4
+7. [p5-07-plan-f01-accounts.f2-link-reason-after-24h round 1, findings 1-6](#p5-07-plan-f01-accountsf2-link-reason-after-24h-round-1-findings-1-6) — `accounts`, `jobs`, `app`, `account-closure`: no card defines `accounts.links` before card 06 registers it; the queue and tombstones missing from the map and account-deletion; the handler export and table shape unfixed; Lows: queue settings mislabelled, `runAt`'s clock, `expired`/`used` not paired
 
 ## How to use this list
 
@@ -183,8 +184,8 @@ Modules: `accounts`, `app`, `orders`, `account-closure` (`module-map.md`).
 | 5 | Low | `plans/feature-01-accounts.md:148` | The f02 §4 round 2 finding 1 row still says card 02 makes "the stand-in off by default". After the H3 fix, card 02 does not switch it off (02 AC5, Risk 3). | A reader of the accounting gets the stand-in's state wrong for cards 02-05. |
 | 6 | Low | `architecture/account-deletion.md:30` (not this card's module) | The one-time record in `accounts_links` now holds an address, and possibly no user id. The deletion row says only "erased", which suggests `eraseUser(userId)`. The plan gives the coordinator no note for the deletion plan. | If the deletion code erases by user id, an erased user's address can stay in `accounts_links` for up to 24 h after erasure. |
 
-**Status at the split** (2026-12-29): finding 3 goes to `.f2-link-reason-after-24h` if its pick decides what removes the
-fields at 24 h (that card's AC1); findings 4, 5 and 6 are open, for the fix cards' authors, the coordinator (6: the
+**Status at the split** (2026-12-29): finding 3 done by `.f2-link-reason-after-24h` (plan Risk 17: an `accounts.links`
+job blanks the fields at 24 h, card 06 registers it; PASS 2026-12-29); findings 4, 5 and 6 are open, for the fix cards' authors, the coordinator (6: the
 deletion plan, `architecture/account-deletion.md`) and the builders of `p6-f01-06`.
 
 ## p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3
@@ -202,3 +203,23 @@ Modules: `accounts`, `tests` (`module-map.md`).
 
 **Status** (2026-12-29): open, for the builders of `p6-f01-01` (findings 1-2) and `p6-f01-05` (finding 3); both cards
 name this section in their Files to load.
+
+## p5-07-plan-f01-accounts.f2-link-reason-after-24h round 1, findings 1-6
+
+Source: `board/*/p5-07-plan-f01-accounts.f2-link-reason-after-24h.md` §Review, round 1 (2026-12-29, a fresh
+`reviewer-plan`, Opus 5.5 high, PASS), on `21281a12`: plan Risk 17 and the cards `p6-f01-01`, `-04`, `-06`. Copied
+word for word (`review-loop.md` §Follow-up cards).
+Modules: `accounts`, `jobs`, `app`, `account-closure` (`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `board/todo/p6-f01-04-email-link-sign-in.md:60-61` (AC3); `p6-f01-06-sign-in-screens.md:63` (AC4); `plans/feature-01-accounts.md:203` (Risk 17, "card 04 enqueues and exports the handler, card 06 registers it") | Every link issue now enqueues `accounts.links` inside its `db.tx`, starting at card 04. No card says who **defines** the queue (`defineQueue`, with Risk 17's settings) before card 06 registers it in the worker entry. The pre-flight walk says the tests "pass at card 04" without covering this. It is the same class as known-issues-f01 §"round 1, findings 4-6" finding 4 (`accounts.events` defined by no card). Here it bites on the happy path, not on a send failure. | Suppose `jobs.enqueue` refuses a queue that was never created (pg-boss 12 needs `createQueue` before `send`; the adapter is not built yet, so this is UNVERIFIED). Then every `POST /api/auth/link` at cards 04 and 05 rolls back, and card 01's AC1 group fails at card 04, against 04 AC5. The implementer can fix it inside `accounts` (defining the queue there, or in test setup), but has to guess, because the card gives no rule. That costs a round of rework. |
+| 2 | Medium | `architecture/module-map.md:39` (`accounts` owns only "queue `accounts.events`"), `:231` (rule 8); `architecture/account-deletion.md:30`, `:37`; `plans/feature-01-accounts.md:203` (coordinator note names only ADR 0002) | `accounts.links` is a new queue owned by `accounts`, with no row in the map's owned items and none in account-deletion's table, which rule 8 requires for a new queue. Account-deletion `:30` still says `accounts_links` is "erased", but a tombstone has no user id or address: `eraseUser(userId)` cannot find it and does not need to. Risk 17's note for the coordinator mentions only ADR 0002's missing row. | Card 04's `reviewer-code` checks map rule 8, finds a queue (and kept rows) the architecture documents do not list, and raises it. The implementer cannot fix it from `ebook-app`. The deletion plan reads "erased" and could try to find tombstones by user id. |
+| 3 | Medium | `board/todo/p6-f01-01-sign-in-tests.md:59-62`; `plans/feature-01-accounts.md:59-68` (§Accounts interface) | The new test-first check calls "`accounts.links`' handler" and reads the row "with `db.query`". The plan's interface names neither the handler's export nor the `accounts_links` table and column names. Card 01 is written before card 04 builds either, whereas the plan elsewhere fixes every shape the suite uses (Google's path constants). | The test-writer makes up an export name and column names. Card 04 must then match them "unchanged", or argue for an edit to 01's tests, which Risk 8 forbids. No behaviour breaks, but the shape is decided by whoever writes first, not by the plan. |
+| 4 | Low | `plans/feature-01-accounts.md:203` | Risk 17 gives `accounts.links` "1 worker … expiry 300 s" and labels these "ADR 0002's settings for the event queues". ADR 0002 `:107` gives the event queues 2 workers and 900 s expiry. | Card 06's implementer or reviewer finds two different values for the same setting. The explicit numbers will probably win, but someone has to decide. |
+| 5 | Low | `board/todo/p6-f01-04-email-link-sign-in.md:60`, `:72-73` (AC5, "the record's 24 hours measured by the clock `accounts` is given") | `runAt` is "24 hours on". The cards do not say whether that is measured on `accounts`' injected clock or on the database clock, which is the one pg-boss's `start_after` compares against. | If a set clock is in the past and a worker is running during the accounts suite (from card 06 on), the job fires as soon as it is enqueued and blanks an in-hour record. The `{resendOf}` test then gets `resend-unknown`. This is unlikely, because card 01 calls `accounts.handle` with no worker running. |
+| 6 | Low | `board/todo/p6-f01-01-sign-in-tests.md:59-60` | "never opened before or opened once in its hour, is refused `expired` or `used`" does not say "respectively". ADR 0007 Decision 4 does not say whether `used` or `expired` wins for a used link past its hour. | A test that accepts either reason for either case still passes if the two reasons are swapped. "Never `invalid`" is still enforced. |
+
+**Status** (2026-12-29): open. Findings 1, 3, 5 and 6 for the builders of `p6-f01-01`, `-04` and `-06`, which name this
+section in their Files to load; finding 2 (the map's owned items, rule 8, and `account-deletion.md`'s row) and
+finding 4 for the coordinator.

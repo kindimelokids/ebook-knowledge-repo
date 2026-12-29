@@ -87,7 +87,7 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `messaging`, `accounts`, `languages`), §Allowed calls | interfaces |
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | the `messaging` and local log this card extends |
 | `projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md` §Acceptance criteria and its handoff log | the suite and its command |
-| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); m4 and m8 are AC1, every other entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); m4 and m8 are AC1, every other entry is accounted in the plan; §7 (`.f2-link-reason-after-24h` round 1) findings 1, 3 and 5: who defines `accounts.links`, its handler and table shape, which clock `runAt` uses |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 (and its round 2 finding 1) | by the rule (tagged `accounts`, `languages`); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6 | by the rule (tagged `messaging`); finding 3 is AC4 |
@@ -112,3 +112,4 @@ Known-issues lists by the rule for `accounts`, `messaging`, `languages` (re-run 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: Files to load row for `known-issues-f01.md` names §7 (`.f2-link-reason-after-24h` round 1, findings 1-6), a loading edit delegated by the coordinator.
