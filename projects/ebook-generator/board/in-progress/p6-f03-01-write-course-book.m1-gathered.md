@@ -61,7 +61,10 @@ Gathered from `p6-f03-01-write-course-book` round 2 (PASS, 2026-12-29, `reviewer
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 1 item fixed (a test name that did not say what it showed).
+- `pre-review.sh` output: PASS (a) every changed file is under a declared module; PASS (b) no relative new URL with import.meta.url under src/; PASS (c) a test-only commit precedes the first commit that touches src/; PASS (d) no .only(, .skip(, TODO or FIXME added; PASS (e) the working tree is clean; OK all checks passed.
+- Full `npm test` 288 pass, 0 fail (one earlier run showed 1 failure I did not identify, since the output was filtered; the rerun was green); `tsc --noEmit` clean; `npm run build` ok; `git status` clean.
+- Mutants (a) to (d) each fail at least one new test: (a) back-cover check removed fails the English back cover test; (b) title group dropped fails the title-only test and the `Read the किताबें` test; (c) chapter titles group dropped fails the chapter-titles-only and the 3-of-5 tests; (d) threshold 0.3 fails the three AC1 cases.
 
 ## Review
 
@@ -73,3 +76,4 @@ Gathered from `p6-f03-01-write-course-book` round 2 (PASS, 2026-12-29, `reviewer
 - 2026-12-29: written from `p6-f03-01-write-course-book` round 2 PASS, findings 1-2. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: AC1 chose to leave text inside “ ” out of the count (not to drop the comment's claim); the heading `मेनू में “Format Cells and Number Formatting” चुनें` is accepted, as an outline title and as a section heading. Devanagari share is now letters (`\p{L}` and `\p{Script=Devanagari}`) over all letters, 0.5 threshold. AC2 tests added for the four mutants. Built in the worktree; released to review.
