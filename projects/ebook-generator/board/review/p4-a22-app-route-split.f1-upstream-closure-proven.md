@@ -3,7 +3,7 @@ id: p4-a22-app-route-split.f1-upstream-closure-proven
 title: "ADR 0011 Follow-up: an edge list after which no open card loses an upstream card, proven by a full upstream diff"
 phase: 4
 agent: architect
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/app-route-split/measure.py, projects/ebook-generator/prototypes/app-route-split/run-output.txt, projects/ebook-generator/prototypes/app-route-split/README.md, projects/ebook-generator/prototypes/app-route-split/diff_up.py, projects/ebook-generator/prototypes/app-route-split/diff-output.txt, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T22:49:08+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p4-a22-app-route-split.f1-upstream-closure-proven — fix surviving finding: upstream-closure-proven
@@ -112,3 +114,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   upstream through the dropped edge; for `p5-milestone-reorder`); chain on `depends_on` 52 → 47 (rounds 1 and 2 said 37
   and 48 from a re-serialising model). Decision 6 re-argued: the `ui-kit` split measures 45, kept whole for 2 cards. The
   143 whitelisted losses rest on text checks (E6 `UNVERIFIED` beyond them); a reviewer reads the rows.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-29c28627'. exact edge list (drop 3, add 1), whitelist of 143 losses, diff_up.py passes (round 2 list fails); chain 52 -> 47
