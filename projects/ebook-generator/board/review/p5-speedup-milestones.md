@@ -4,7 +4,7 @@ title: "Split test-folder claims per file; order the board by milestones M1-M4"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/todo, projects/ebook-generator/plans, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T21:41:38+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -132,3 +132,4 @@ Notes: Scope: card, plans/milestones.md, HANDOFF/INDEX diffs, the 4 seeded cards
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-AC5 done; pre-flight filled
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL fixed (Highs 1-2, Medium 4 by coordinator decision; the rest filed). Next: round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). fixes done; ready for the next grading
