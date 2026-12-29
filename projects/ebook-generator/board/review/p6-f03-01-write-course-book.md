@@ -4,7 +4,7 @@ title: "Write a Course book's outline and chapters as valid book content, in Eng
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text]
 depends_on: [p6-f02-02-topic-check, p6-f02-02-topic-check.m1-gathered, p6-f02-02-topic-check.m2-gathered]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T16:15:12+0530
 branch: card/p6-f03-01-write-course-book
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book — Write a Course book's outline and chapters as valid content
@@ -102,3 +104,4 @@ Branch `card/p6-f03-01-write-course-book`, head `7de23cc`, on master `884b48b`; 
 - 2026-12-29 coordinator edit: depends also on `p6-f02-02-topic-check.m2-gathered`, for the same reason as m1. Its AC1-AC3 (a pattern or `$ref` cycle that crashes after the paid call, an untested `$defs` walk) "must land before any writing card"; AC4 puts the app's copy of `book-schema.json` in `book-model`, a module this card builds on.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: built test-first on `card/p6-f03-01-write-course-book` (`61617ef` red, `69a6ca1`, `7de23cc`). Done: AC1-AC5; `book-model` (types, `validate`, `sectionsOf`, `pageRange`), `writer` (`outline`, `writePart`, its prompts), and in `ai-text` the `schemaProblem` export and `strictSchema` reading `$ref` and `const`. Next: review (`reviewer-code`), then merge. Open for the coordinator: the `book-model` to `ai-text` import (Pre-flight, last list), and `m3-gathered` touches `schema-check.ts` too. Paid calls: none. Keys: none read.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). 
