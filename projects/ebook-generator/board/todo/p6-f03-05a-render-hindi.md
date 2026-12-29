@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/render, ebook-app/test/render-hindi.test.ts]
-depends_on: [p6-f03-05-render-screen-pdf, p6-f05-07-lay-out-picture-book]
+depends_on: [p6-f03-05-render-screen-pdf, p6-f03-05b-match-the-approved-course-layout, p6-f05-07-lay-out-picture-book]
 milestone: D
 repo: ebook-app
 claimed_by:
@@ -36,7 +36,8 @@ face the Indian-language tokens name, embedded.
 ## Why these dependencies
 
 `p6-f03-05-render-screen-pdf` creates `render`, its Typst adapter and the book-level language input this card uses
-(same module). `p6-f05-07-lay-out-picture-book` is milestone B's last card on `render` (after `p6-f05-02`, `-04`,
+(same module). `p6-f03-05b-match-the-approved-course-layout` (A) reworks the same element library to the approved Course
+arrangement, so the Hindi book is built on it (coordinator decision 2026-12-30). `p6-f05-07-lay-out-picture-book` is milestone B's last card on `render` (after `p6-f05-02`, `-04`,
 `-06`), so this D card follows B there.
 
 ## Acceptance criteria
@@ -79,3 +80,4 @@ face the Indian-language tokens name, embedded.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 7): seeded for
   milestone D, by the coordinator's decision (owner-delegated: recommended option) on the owner's "English only to
   start". Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: `depends_on` adds `p6-f03-05b-match-the-approved-course-layout` (coordinator decision 2026-12-30, from `p6-f03-05` round 1 finding 3). No criterion changed.
