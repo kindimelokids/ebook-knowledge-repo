@@ -4,14 +4,14 @@ title: "Judge a book's chapters with the AI judge: each passes only with 4 or mo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text]
 depends_on: [p6-f03-06-free-checks-decide]
 milestone: M2
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-29T22:51:55+0530
+branch: card/p6-f03-07-ai-judge
 created: 2026-12-29
 ---
 
@@ -82,3 +82,4 @@ Known-issues lists by the rule for `validator`, `ai-text` (re-run 2026-12-29): t
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: Files to load gains `plans/feature-04-validator.md` §Validator interface (f04 plan Risk 8). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
