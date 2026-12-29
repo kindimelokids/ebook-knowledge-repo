@@ -32,37 +32,37 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round 1 finding 1 (Medium), word for word, with the coordinator's decision of 2026-12-29 (owner-delegated, recommended option). Done when, at app start-up (`src/instrumentation.ts` `register`), `draftsInForce(now)` is called; in local and dev mode it prints one loud warning naming each draft in force, and when the production flag is set it refuses to start, naming them. The existing convention is `APP_MODE` (`refuseUnlessLocal` in `accounts/adapters/stand-in.ts` refuses any mode but `local`); the implementer checks what "production" means there and uses the same env, without adding a new variable if it can be avoided. Local work is never blocked, and launch cannot ship drafts. Tests: warning in local, refusal in production, silence once every wording in force is approved.
+- [x] AC1 — Round 1 finding 1 (Medium), word for word, with the coordinator's decision of 2026-12-29 (owner-delegated, recommended option). Done when, at app start-up (`src/instrumentation.ts` `register`), `draftsInForce(now)` is called; in local and dev mode it prints one loud warning naming each draft in force, and when the production flag is set it refuses to start, naming them. The existing convention is `APP_MODE` (`refuseUnlessLocal` in `accounts/adapters/stand-in.ts` refuses any mode but `local`); the implementer checks what "production" means there and uses the same env, without adding a new variable if it can be avoided. Local work is never blocked, and launch cannot ship drafts. Tests: warning in local, refusal in production, silence once every wording in force is approved.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | src/modules/content-policy/index.ts:128-138 (`draftsInForce`); card AC1 row | AC1's guard is built but nothing uses it. `draftsInForce` has no caller in `src/`. The card says start-up or B20 "must call it", but no card in `todo/` names `draftsInForce`, and no HANDOFF line does either. `status` is now read, but only when someone asks. | Finding 3's failure is unchanged. If launch goes ahead with the HANDOFF owner item missed, every medical, legal or financial book ships the draft wording, and no code check fails. |
 
-- [ ] AC2 — Round 1 finding 3 (Low), word for word. Done when `disclaimer` and `setDisclaimer` accept `23:59:60` UTC (as `schema-check.ts` does), or the test name stops claiming "every" and the card records the limit.
+- [x] AC2 — Round 1 finding 3 (Low), word for word. Done when `disclaimer` and `setDisclaimer` accept `23:59:60` UTC (as `schema-check.ts` does), or the test name stops claiming "every" and the card records the limit.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 3 | Low | src/modules/content-policy/index.ts:75; test/content-policy-disclaimer.test.ts:112 (AC4 test name) | AC4 asks that every RFC 3339 date-time the schema allows is accepted, and the test name claims "every RFC 3339 date-time is accepted". Leap seconds are not: `instant` refuses `second > 59`, but the project's own checker (`ai-text/schema-check.ts:197-206`) accepts `23:59:60` UTC. | `disclaimer('medical','en','2016-12-31T23:59:60Z')` (and the lowercase form) returns `{error:'invalid-input', field:'at'}` for a schema-valid `orderedAt`. `orders` writes `toISOString()`, so real data never holds this value. |
 
-- [ ] AC3 — Round 1 finding 4 (Low), word for word. Done when the card records that the check-to-commit window of round-2 finding 2 is accepted (very unlikely) and that the B20 await-then-refuse case is carried to the B20 admin screen card (name it), or a fix closes it.
+- [x] AC3 — Round 1 finding 4 (Low), word for word. Done when the card records that the check-to-commit window of round-2 finding 2 is accepted (very unlikely) and that the B20 await-then-refuse case is carried to the B20 admin screen card (name it), or a fix closes it.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 4 | Low | card AC table, AC8 row ("yes") | Round-2 finding 2's failure was the window between the check and the commit, plus the B20 caller that awaits before calling and then gets `invalid-input`. That finding itself says "Reading the clock once would not close it." The card marks AC8 met because `now()` is now read once. The window is unchanged, and the card does not record it as accepted. | A later reader takes AC8 as resolved. The B20 await-then-refuse case is carried nowhere. |
 
-- [ ] AC4 — Round 1 finding 5 (Low), word for word. Done when a test calls `draftsInForce(T)` at the exact instant an approved wording takes effect and sees it agree with `disclaimer(kind, lang, T)`; the `<` mutant then fails.
+- [x] AC4 — Round 1 finding 5 (Low), word for word. Done when a test calls `draftsInForce(T)` at the exact instant an approved wording takes effect and sees it agree with `disclaimer(kind, lang, T)`; the `<` mutant then fails.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 5 | Low | src/modules/content-policy/index.ts:133 (`effective_from <= $1`) | No test covers `draftsInForce` at the exact instant a wording takes effect: the mutant `<` survives all 20 content-policy tests. | Under that mutant, `draftsInForce(T)` at an approval instant T still lists the draft, while `disclaimer(kind, lang, T)` returns the approved wording. The two disagree and no test fails. The current code is correct. |
 
-- [ ] AC5 — Round 1 finding 6 (Low), word for word. Done when the parent card's pre-flight figure reads "5 of 15 failing", or this card records the correction.
+- [x] AC5 — Round 1 finding 6 (Low), word for word. Done when the parent card's pre-flight figure reads "5 of 15 failing", or this card records the correction.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 6 | Low | card Pre-flight ("151 tests, 7 failing before the code") | The number is wrong. At 1ec084f (only the test file changed) the disclaimer file fails 5 of 15 tests (the AC1, AC2, AC3, AC4 and AC8 (m1) tests), and no other file changed. AC7 passes on the old code, which is right for a regression guard. | A stated figure does not match a re-run (pre-flight's "re-run every number"). |
 
-- [ ] AC6 — Coordinator edit 2026-12-29 (from `p6-f02-map-sync-2` round 1 finding 3). The worker process needs the same guard, but no worker entry exists in the app yet. Done when the start-up check is one exported `content-policy` function (for example `guardDraftsAtStart({mode, now})`) that `register` calls, with tests, so the card that creates the worker entry calls the same function; the card records which card that is (grep the board for the worker entry) and adds a dated note to that card's handoff log.
+- [x] AC6 — Coordinator edit 2026-12-29 (from `p6-f02-map-sync-2` round 1 finding 3). The worker process needs the same guard, but no worker entry exists in the app yet. Done when the start-up check is one exported `content-policy` function (for example `guardDraftsAtStart({mode, now})`) that `register` calls, with tests, so the card that creates the worker entry calls the same function; the card records which card that is (grep the board for the worker entry) and adds a dated note to that card's handoff log.
 
 ## Files to load
 
@@ -81,6 +81,44 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 
 ## Pre-flight
 
+- [x] Checked against `factory/agents/reviewer-code.md` (implementation checklist), 2026-12-29; nothing to fix.
+
+- Modules touched: `content-policy/index.ts`, `src/instrumentation.ts`, `test/content-policy-disclaimer.test.ts`, `test/instrumentation.test.ts`. `test/startup-refusal.test.ts` untouched (see AC1 note). Branch based on origin/master fb73e47; `npm ci` run.
+- Tests first: commit 05fba59 holds the tests only; on that code `tsc` fails (no `guardDraftsAtStart` export) and the new tests cannot run. Then 7f9c606 (code). Full `npm test` 292/292, `tsc` 0, `build` ok, `git status` clean.
+- "Production" means what `refuseUnlessLocal` means: any `APP_MODE` but `local` (an unset or empty one too). No new variable. Because `register` refuses the sign-in stand-in first in every non-local mode, the refusal path of the guard is reached only through `guardDraftsAtStart` itself (the worker entry, which has no stand-in call, and tests); `register` is tested for the local warning.
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `guardDraftsAtStart` in `content-policy/index.ts`, called by `register` after the four `setup()` calls and before `db.close()`. Tests: local warns once naming each draft and does not throw (`content-policy-disclaimer.test.ts` "AC1, AC6 (m2)" x3; `instrumentation.test.ts` "AC1, AC6 (m2)" runs `register` on a real local Postgres); refusal in `production`, `staging`, `''`, unset, naming each, no warning; silent in local and production once every wording in force is approved. | yes |
+| AC2 | `instant` accepts `:60` only at 23:59 UTC in any offset (as `book-model/schema-check.ts` `isDateTime` does) and reads it as one second after 23:59:59. Test "AC2 (m2)": five forms for `disclaimer`, two for `setDisclaimer` (stored `effective_from` checked), four refused (23:58:60, 12:00:60, :61, 23:59:60+05:30). | yes |
+| AC3 | Recorded below: the check-to-commit window is accepted; the B20 await-then-refuse case has no card to carry it to (see Note 1). | yes, with Note 1 |
+| AC4 | Test "AC4 (m2)": an approved wording added at 1990-01-01T00:00:00Z; at that exact instant `draftsInForce` no longer lists legal/en and agrees with `disclaimer` for all six pairs; one second earlier it is a draft. Mutant `<` fails 1 test. | yes |
+| AC5 | Correction recorded below: the parent's "151 tests, 7 failing before the code" should read "5 of 15 tests of the disclaimer file failing" (the reviewer's own re-run at 1ec084f; the parent is in `done/` and is not edited). | yes |
+| AC6 | `guardDraftsAtStart({mode, now, warn?})` is the one exported function; `register` calls it with `{mode: process.env.APP_MODE, now: Date.now}`. The card that creates the worker entry is `p6-f02-11-pay-accepts-order` (its AC5 already names the call); dated note added to its handoff log. | yes |
+
+Notes recorded for AC3 and AC5:
+
+1. AC3. Round-2 finding 2 of the parent: the window between `setDisclaimer`'s check of `effectiveFrom` against `now()` and the insert commit (a few milliseconds) is ACCEPTED as very unlikely; the clock is read once, which is all this card claims. The B20 caller that awaits before calling `setDisclaimer` and then gets `invalid-input` for an `effectiveFrom` it chose as "now" must pick a time a little ahead of the call. No card builds the B20 admin screen yet: `grep -il B20 board/todo` finds only design-gate cards, and `p6-f11-*` has no disclaimer wording screen. It is reported to the coordinator to be named on the card that creates it; this card cannot name one that does not exist.
+2. AC5. The figure is "5 of 15 failing" (parent `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 finding 6, measured by the reviewer at 1ec084f). I did not re-run 1ec084f.
+
+Mutants (content-policy suite, 20 tests; `register` mutants on `instrumentation.test.ts`):
+
+| Mutant | Result |
+|---|---|
+| `effective_from <= $1` to `<` in the drafts query | killed (1) |
+| `mode !== 'local'` to `mode === 'production'` | killed (1) |
+| guard never fires (`drafts.length === 99`) | killed (1) |
+| warn replaced by a throw | killed (2) |
+| warning and refusal omit kind, language and wording ref | killed (2) |
+| leap second not moved one second on | killed (1) |
+| leap second accepted in any minute | killed (1) |
+| `second > 60` to `> 61` | survives: equivalent, `:61` is then an invalid `Date` and is refused anyway |
+| `register` passes `'production'` as the mode | killed (2) |
+| `register` does not call the guard | killed (1) |
+| `register` passes `'local'` as the mode always | survives: the stand-in refusal runs first in every non-local mode, so no `register` test can see it |
+
+No paid call, no `.env.local` read, no SIGKILL of a Postgres, no `ipcrm`.
+
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
@@ -94,3 +132,4 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): 05a's start-up AC is now AC4: under `APP_MODE=local` with no `DATABASE_URL` it starts `embedded-postgres` (ADR 0002 D1, D6), so AC1's "local work is never blocked" holds: `register` reaches `draftsInForce` in local mode without any setting, and only a mode other than local without `DATABASE_URL` is refused, before this card's check. `register` closes its pool after the four `setup()` calls: put the check before that `db.close()`. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer, Sonnet 5.5): built test-first on fb73e47; branch pushed unmerged; no B20 admin card exists to carry the await-then-refuse case (Pre-flight Note 1); `p6-f02-11` is the card that creates the worker entry and calls `guardDraftsAtStart`.
