@@ -76,7 +76,25 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 |---|----------|-----------|---------|------------------|
 | 8 | Low | lib.sh:679; board-scripts.sh 46m AC3 | The card says the hold file "is removed by itself once none is left", but no check covers that. Mutant m8 (drop the `rm -f`) passes the whole suite. | If the removal broke, a stale file would hold the checkout again the next time the user deliberately deletes that file, and no check would fail. |
 
-- [ ] AC8 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
+- [ ] AC8 — Round 2 finding 3 (Medium) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, verbatim below. Done when a landed symlink (mode 120000: to a file, to a directory, re-pointed, and a file-to-symlink type change) is compared by `readlink` / `hash-object --no-filters` of the link itself (not followed), repaired, and a refusal never gives a false reason; one check for each.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | lib.sh:688 | The disk check uses `[ -f ]` and `git hash-object -- <path>`. Both follow a symlink, so a landed symlink (mode 120000) never matches what landed. It is not repaired, and the refusal gives a false reason. A symlink to a directory fails `-f` outright. This breaks (c)/(d) for symlinks. It fails safe: the checkout is held and nothing is published. The repo tracks two symlinks (`.claude/agents`, `.claude/skills`). | L adds `lnk2 -> mod.txt`: refused with "lnk2: the file on disk is not what landed (edited since?)". Status is `A  lnk2`, the hold is written, and the next claim is refused. Re-pointing `lnk` gives the same, and so does a file-to-symlink type change (`T  mod.txt`) and a new link to a directory. |
+
+- [ ] AC9 — Round 2 finding 4 (Medium) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, verbatim below. Done when the note after a repair says the claim (or release, or split) of this card is kept and will be pushed by the next script, and that a retry of the same card is not needed; and a **re-run of the same claim after a repair** says the card is already yours (in this checkout, committed, not pushed) instead of "somebody else has it" (exit 2); a check runs `claim c1` twice and reads the second answer.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | lib.sh:728-731 (`kr_taken_note`); claim.sh:30 | After a repair, the refused move stays in HEAD, and the next script publishes it. The note says only "the next claim, release or split ... pushes it all". It never says that the claim of this card is kept. A retry then calls the card lost, which AGENTS.md says means: pick another card. | `claim.sh c1` exits 1 (FAIL, "restored"). Re-running `claim.sh c1` exits 2 with "card 'c1' is in in-progress/, not todo/ — somebody else has it". The session picks another card, and `claim.sh c2` exits 0 and pushes claim(c1) too. c1 is then claimed on origin by a session that was told somebody else has it, and nobody works on it until it goes stale. |
+
+- [ ] AC10 — Round 2 finding 5 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, verbatim below. Done when `kr_repair` checks that HEAD still takes each path back (`HEAD:<path>` is `<base>`'s blob) and that HEAD still holds the refused commit before it writes the landed version, and commits nothing otherwise; a check for each of the two hook sequences.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Low | lib.sh:677-709 | `kr_repair` never checks that HEAD still takes a path back (`HEAD:<path>` equal to `<base>`'s blob) before it writes the landed version. | A hook drops ours (`reset --hard HEAD^`): an empty "restore what landed before <sha>" commit is made on L, reported as "restored", and published by the next script. A hook runs `reset --soft HEAD~2`, so the user takes L back out of history: the repair commits L's file again as a factory commit on the base, and the next script publishes it. Both need a hook that rewrites history inside the window. |
+
+- [ ] AC11 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
 
 ## Files to load
 
@@ -105,3 +123,4 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from round 1 of `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (findings 2 to 8, verbatim), by that card's author on the coordinator's instruction.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended at the closure of `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (round 2 FAIL, split into `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`): ACs 8-10 (round 2 findings 3, 4, 5, verbatim; finding 4 also covers the retry message after a repair). The old AC8 is now AC11. Findings 1 and 2 are on the split card.
