@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains
 title: Read a split code card's chain from a script, and make claim.sh respect an open chain
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/chain.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/tests/chain.sh]
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T10:31:36+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-61-claim-respects-open-chains — Read a split code card's chain from a script, and make claim.sh respect an open chain
@@ -125,3 +127,4 @@ there are only two — see `standards/review-loop.md#pre-flight`.
   script, not prose.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: done: `chain.sh`, the chain helpers in `lib.sh`, the guard in `claim.sh` (exit 3 `HELD`), the two `split.sh` texts, `factory/INDEX.md`, `tests/chain.sh`. Deviations: (1) `claim-protocol.md` §Exit codes still says 3 means only "a card in flight holds one of its modules"; it is outside this card's modules, so left for a docs card. (2) New setting `FACTORY_APP_MAIN` (listed in `factory/INDEX.md`). (3) A chain whose cards are all closed holds no modules; only its dependents wait, until `origin/card/<root>` is in main or gone. next: review.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). AC1-AC9 done; chain.sh + claim guard + split.sh text; tests pass
