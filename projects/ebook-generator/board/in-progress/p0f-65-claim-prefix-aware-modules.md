@@ -81,6 +81,8 @@ Mutants, each run against the `65` block (all killed): (1) plain string prefix, 
 
 Run under `/bin/bash` 3.2, once on the final tree: `board-scripts.sh`, `chain.sh`, `any-tool.sh`, `dry-run.sh`, `gate-records.sh`, `known-issues-rule.sh`, `merge-card.sh`, `session-identity.sh` all exit 0, 0 failures.
 
+Round 1 fixes: High 1 recorded as an exception (`claim.sh` added to `modules:`, no other card declares it); Low 5 fixed (1564553c). Mediums 2-4 are cards `.m1-gathered` and `.m2-gathered`. Round 2 run: all eight `factory/scripts/tests/*.sh` exit 0, 0 failures, /bin/bash 3.2, no script changed since round 1.
+
 Notes: `board-scripts.sh` uses plain `release X todo` to free its test cards; the `65` block's `drop` helper undoes a claim that wrongly succeeded so one failure does not cascade. HANDOFF §Milestone order still tells new cards to name exact files, and `milestones.md` §Claim-time check still says "exact strings": both are other cards' files, left for the planner to update now this has landed.
 
 ## Review
