@@ -85,7 +85,23 @@ Coordinator decisions, 2026-12-30, owner-delegated (recommended option):
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `medium`. Author: `planner`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-30 (fresh `reviewer-plan`, Opus 5.5 medium)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Critical | `board/todo/p6-f03-09-notify-by-email-and-in-app.md:8, :42` (AC3); `board/todo/p6-f08-07-remake-a-missing-file.md:8, :44` (AC5); `board/todo/p6-f01-06-sign-in-screens.md:8, :35, :65` (AC4); against `architecture/module-map.md:63` (row `app`: "a card lists `ebook-app/src/worker`") | D1 moves the worker entry out of `src/app` into `src/worker/index.ts`, but only four of the cards that edit it were given `ebook-app/src/worker`. Three more register a queue in the worker entry and hold only `ebook-app/src/app`: f03-09 (`messaging.send`), f08-07 (`library.remake`, whose text still says "the worker entry in `src/app`") and f01-06 (`messaging.signin`). | Once `p6-f02-11` and `p6-f02-12` merge, `p6-f03-09` (holds `src/app`, not `src/worker`) and `p6-f03-worker-adapters` (holds `src/worker`, not `src/app`) can both be claimed. `claim.sh` keeps them apart only by `modules:`, so two sessions edit `src/worker/index.ts` at once and one of them loses its wiring when they merge. f08-07 and f01-06 can collide with `p6-f03-worker-adapters` the same way. |
+| 2 | High | `plans/feature-03-generation.md:17-18`; same key line in `plans/feature-01-accounts.md:21`, `feature-02-order.md:16`, `feature-04-validator.md:18`, `feature-08-library.md:18`, `feature-09-payments.md:17`, `feature-11-admin.md:18`, `feature-12-languages.md:19` | The plans' module key still reads "`src/app` = route files, the worker entry and subscriptions". This card edited the f03 plan and left that line as it was. It now contradicts D1 and map row `app`. | A planner who cuts or re-cuts a card that wires the worker from any of these plans follows the key and declares only `ebook-app/src/app`. That brings back finding 1's collision on every new card. |
+| 3 | Medium | `board/review/p5-generation-interface-decisions.md` §Acceptance criteria | The card has 6 acceptance criteria, and the checklist allows at most 5 per card. No failure scenario identified. | n/a. AC6 is a hygiene check that could be folded into AC1-AC3. |
+| 4 | Low | `board/review/p5-generation-interface-decisions.md` §Files to load, rows 5-6 | Two rows are not exact file names: `board/*/p6-f03-08-…` is a glob, and "the five cards in `modules:`" names no file. | A resuming session has to resolve the glob and the card list itself. It costs only time. |
+| 5 | Low | `board/todo/p6-f03-12-attempts-to-the-callers-policy.md:41` (AC2) | AC2 still cites "delayed entries, ADR 0002 §Queues" for the timers, but ADR 0002 lists no timer queue (the card's own known-issues-adr entry 7). AC5 is correct. | An implementer reading AC2 alone looks in ADR 0002 for timer settings and finds none. AC5 resolves it. |
+| 6 | Low | `specs/features/known-issues-f03.md:184` (§4 Low 9); `:270` (Medium 1, "AC5 defines only `generation.attempts` and `generation.events`") | D2 now settles Low 9's open question (Date vs ISO vs epoch), and D5 changes what Medium 1 describes. Neither entry notes this. | Someone planning f03 later reopens a question that is already decided. |
+| 7 | Low | `board/todo/p6-f02-14-deadlines-and-delay-notice.md:51` (AC2), `:113` (log) | The log line says "AC2's `lateAt` and `endAt` are `Date` objects", but AC2's text was not changed (`lateAt: +30 min, endAt: +24 h`). The type comes only through plan §Generation interface. | A reader of AC2 alone does not see D2. `p6-f02-13` AC2 states it explicitly, so a mismatch would be caught by that suite. |
+
+Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in-progress/review cards and known-issues lists grepped. D2-D5 consistent in map row generation, plan §Generation interface, known-issues-adr entry 7 and f03-12 AC5; no two-queue wording left; ISO hits unrelated. Accepted ADRs unedited. Dependencies fine, no cycle. Line counts ≤300, INDEX exact.
+````
 
 ## Handoff log
 
