@@ -61,7 +61,19 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed. Kind: implementation (it also wrote its own test). Branch diff `HEAD~1..HEAD` is `tsconfig.json` (+1) and `test/tsconfig-include.test.ts` (+15) only.
+  - Full suite: PASS. `npm test` gave 166 pass, 0 fail on the card's tree.
+  - Test per AC: PASS. The guard test asserts AC1 by `tsc --listFilesOnly` listing both suites' `support.ts`. AC2 and AC3 are command results recorded in the handoff log.
+  - Failing-first: PASS. The guard test failed with the include change stashed and passed with it. The tests/ type error gave exit 0 before and exit 2 after.
+  - Regression test for a bug: N/A, no bug was fixed. The guard test covers the gap itself.
+  - Only declared modules: PASS. `ebook-app/tsconfig.json` and `ebook-app/test`, the latter by the coordinator's edit, new file only.
+  - Public interfaces and vendor types: N/A, no module code changed.
+  - Error paths: PASS. The test asserts tsc's exit status and surfaces its stderr on failure.
+  - No dead code, TODO, `.only` or skip: PASS (grep of the new test found none).
+  - No new dependency: PASS. It uses node:test, node:child_process and the existing tsc.
+  - Dead code removed: N/A, nothing removed.
+  - Chain card: N/A. `chain.sh p6-f02-tsconfig-tests` exits 3, not in a chain.
+  - Not verified: test order independence of the guard test under `--test-concurrency=1` is covered by the green full run only.
 
 ## Review
 
