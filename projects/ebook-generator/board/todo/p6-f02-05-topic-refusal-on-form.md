@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
-depends_on: [p6-f02-migrations-path-bundles, p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-05a-order-draft-kept, p6-f02-05b-refused-topics-read]
+depends_on: [p6-f02-migrations-path-bundles, p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-05a-order-draft-kept.f1-language-cas-proven, p6-f02-05b-refused-topics-read]
 repo: ebook-app
 claimed_by: 
 claimed_at: 

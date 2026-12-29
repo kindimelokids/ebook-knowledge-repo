@@ -61,7 +61,7 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   check is `draft`'s **last** step: a refusal decided without a model call (a missing field, `p6-f02-08`; a type off
   sale, `p6-f05-11`) answers before it and spends no `ai-text` call (known-issues-f05 §p5-04 round 2, finding 5;
   map row `orders`); here, with neither built yet, a test shows the check is reached only after the form is stored.
-- [x] AC3 — Given an open order, when `draft(form, {userId, orderId})` runs again, then the same row is updated, and the
+- [ ] AC3 (language half of the outcome write's compare-and-set unproven, and the write not limited to an open order: p6-f02-05a-order-draft-kept.f1-language-cas-proven) — Given an open order, when `draft(form, {userId, orderId})` runs again, then the same row is updated, and the
   check runs again only when the topic or the language changed, the kept outcome is `unavailable`, or no outcome is
   kept (a draft an earlier refusal stopped before the check: a missing field, 08; a type off sale, `p6-f05-11`; a test
   stores such a draft and shows the next `draft` with the same topic runs the check); otherwise the kept outcome is reused and `checkTopic` is not called (shown by a counting fake). An `orderId` that is another user's, or

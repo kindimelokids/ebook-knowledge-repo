@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/content-policy, ebook-app/src/instrumentation.ts, ebook-app/test]
-depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered, p6-f02-05a-order-draft-kept]
+depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered, p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
 created: 2026-12-29
 ---

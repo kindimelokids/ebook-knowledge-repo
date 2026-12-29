@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/instrumentation.ts, ebook-app/src/modules/orders, ebook-app/test]
-depends_on: [p6-f02-05a-order-draft-kept]
+depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
 created: 2026-12-29
 ---

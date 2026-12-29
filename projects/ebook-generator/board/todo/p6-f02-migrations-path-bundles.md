@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/metering, ebook-app/src/modules/catalog, ebook-app/src/modules/content-policy]
-depends_on: [p6-f02-05a-order-draft-kept]
+depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
 claimed_by:
 claimed_at:
