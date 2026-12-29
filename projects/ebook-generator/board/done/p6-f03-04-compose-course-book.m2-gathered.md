@@ -4,7 +4,7 @@ title: "Course layout: each element in theme.css's style, and the answer key's \
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
@@ -105,3 +105,4 @@ Trial merge onto origin/master c61c7b8: already up to date. Then one at a time: 
   number even when an earlier chapter has no answers; no catalogue change, so no new fixed words and `languages` untouched.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; tests, tsc, build green
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `3db250b` on the app's master.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. Passed: round 1 VERDICT: PASS
