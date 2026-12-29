@@ -4,7 +4,7 @@ title: "The tests/PENDING runner: earlier path parts, symlinked directories, and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts, ebook-app/tests/PENDING]
 depends_on: [p6-f02-pending-test-suites]
 repo: ebook-app
@@ -89,3 +89,4 @@ Closure: Passed. Findings 1-4 to `p6-f02-pending-test-suites.m2-gathered`; merge
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-4 done on branch card/p6-f02-pending-test-suites.m1-gathered (7808e52), pushed, not merged
 - 2026-12-29 implementer: AC5 and the `modules:` addition are a coordinator edit, done after release on the same branch (new head pushed); full `npm test` 172/172 green. Card left in review.
 - 2026-12-29 implementer (correction, review finding 1): the entry above that says "the guard (`!!st && st.isDirectory()`) ... each fails a test" is wrong for the guard: removing `!!st && st.isDirectory()` fails no test (28/28 pass), because the try/catch and `every` cover it. The guard is redundant and untested; `p6-f02-pending-test-suites.m2-gathered` carries it. Closed: passed round 1, merged at 26c5311.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
