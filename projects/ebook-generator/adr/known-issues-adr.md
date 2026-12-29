@@ -12,6 +12,7 @@
 4. [ADR 0004 round 1, findings 2-11, and round 2, findings 2-6](#adr-0004-round-1-findings-2-11-and-round-2-findings-2-6) — `ai-text`, `writer`, `validator`, `catalog`, `metering`, `book-model`: six decisions in one, strict-mode schema limits, image input, judge independence, B6/B8 figures, catalog check, prices, the bar's N7 sample, marks and languages, the bar's short form
 5. [ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6](#adr-0002-fix-card-f1-retention-sweep-round-1-findings-1-6) — `jobs`, `messaging`, `generation`: success-path deletes must be fenced to the active attempt (read before planning the Phase 6 `jobs` card); paths the guard misses (TRUNCATE, partitions, redrive, fail on waiting); contacts kept while the worker is down; the reinsert skip unmeasured; E17 row; migration order
 6. [ADR 0003 round 1, findings 2-7](#adr-0003-round-1-findings-2-7) — `render`, `layout`, `validator`: WeasyPrint weighed only by install failure (it lists PDF/X), two map contracts changed uncarded, eight decisions in one, worst-case compiles undercounted, a macOS-only sha256, the wrap cover untested; round 2 findings 1-2: `RenderInput` lacks the book language and direction Decision 6 needs, `binding: auto` wording
+7. [ADR 0002 §Queues, the generation timer queue](#adr-0002-queues-the-generation-timer-queue) — `generation`, `jobs`: `generation.timers` (map row `generation`) has no settings in §Queues
 
 ## ADR 0005 round 1, findings 3-6
 
@@ -136,3 +137,13 @@ Round 2 (source: `board/*/p4-13-adr-render-engine.md` §Review, round 2, 2026-12
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | projects/ebook-generator/adr/0003-render-engine.md:37-39 (Decision 2), with :57-62 (Decision 6) | Decision 6 now needs a book-level input: a root `set text(lang: <book language>)` and a binding side "from the book's direction". The `RenderInput` contract in Decision 2 still lists only "language and direction per run". It has no book language or book direction field. The fix added the dependency but did not change the contract. | The `layout` build card follows Decision 2's field list and emits a language for each run only. The `render` adapter then has to work out the book language itself. If it takes the first run, an Urdu book that opens with an English title page gets a root `en`. That is case G3/G5: `/Direction /L2R`, `/Lang en`. The binding side is set from the wrong direction too. Contained: Decision 6 says "book language" in words, so a careful builder would add the field. |
 | 2 | Low | adr/0003-render-engine.md:62 (Decision 6), E25 :159; prototypes/render-engine/README.md:28 and :121-123 | The ADR says `binding: auto` "follows each page's language" (README: "the language of each page's content"). Q5's own G4 contradicts this. Page 1 there is English content in `text(lang: "en")` but stays right-bound (outside edge left). So auto follows the language in force where the page starts, not the language of the content on it. | A reader could take the wording as a rule about content. No wrong build follows from it, because Decision 6 bans `auto` anyway. |
+
+## ADR 0002 §Queues, the generation timer queue
+
+Source: `board/*/p6-f03-08-attempt-policy-tests.md` §Review, round 1 (2026-12-30, `reviewer-code`, high), finding 8
+(Medium), and the coordinator's decision D5 of 2026-12-30 (owner-delegated), recorded by
+`p5-generation-interface-decisions`. Modules: `generation`, `jobs` (`module-map.md`). ADR 0002 is accepted and is not edited.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `adr/0002-hosting-and-jobs.md` §Queues; `architecture/module-map.md` row `generation` | `generation` now owns a third queue, `generation.timers`, for its `lateAt` and `endAt` delayed entries, which attempts never occupy (D5). ADR 0002 §Queues gives settings for `generation.attempts` and `generation.events` only: no `retryLimit`, expiry or concurrency for the timer queue. | `jobs.defineQueue` refuses a queue without `retryLimit`, so `p6-f03-12`'s implementer must choose the timer queue's settings with no ADR behind them; a later ADR that supersedes 0002 should list them. |

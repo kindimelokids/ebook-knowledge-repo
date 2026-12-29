@@ -44,7 +44,7 @@ plans' cards build.
 - [ ] AC1 — Given the criteria of `p6-f02-14` and `p6-f02-15`, when the suite runs, then each has a test named after it,
   and each fails with a message naming the missing behaviour, not an import error.
 - [ ] AC2 — Given the invariants, then the suite states and asserts them: the policy passed to `generation.start` is 4
-  attempts (1 and 3 more, R32), late at acceptance + 30 minutes, ended at acceptance + 24 hours, held in `orders` only;
+  attempts (1 and 3 more, R32), late at acceptance + 30 minutes, ended at acceptance + 24 hours, `lateAt` and `endAt` as `Date` objects (plan §Generation interface), held in `orders` only;
   a redelivered `JobLate`, `JobSucceeded` or `JobEnded` does nothing; one delay notice per order at most (keyed); a
   failed order's refund is decided once, inside `orders`' `db.tx`, with no provider call in it (provider-calls.md §The rule).
 - [ ] AC3 — Given fixtures with an injected clock (made at 10 minutes: no notice; made at 31 minutes: one notice, then
@@ -94,3 +94,4 @@ Known-issues lists by the rule: the suite's module is `orders`; no section is ta
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risk 2): loads feature 03's §Generation interface.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3 adds a `JobSucceeded` after 24 hours: delivered (plan Risk 3).
 - 2026-12-29 p5-10-pre-build-coordinator-edits: Files to load gains `plans/feature-09-payments.md` §Billing interface (f09 plan Risk 10; known-issues-f02 §4 finding 5). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions`, coordinator decision D2 of 2026-12-30, owner-delegated; `p6-f03-08` round 1 finding 8): AC2's policy times are `Date` objects, not ISO strings or epoch milliseconds, as `generation.start` takes them. No other criterion changed.

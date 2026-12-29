@@ -38,8 +38,8 @@ the worker process. Coordinator decision 2026-12-29, owner-delegated: recommende
   local-folder adapter, as the module map's rows for those modules say. A job the worker runs can render a PDF and store
   it. A test starts the worker entry and runs one render-and-store job against the fakes or the local adapters, with no
   paid call.
-- [ ] AC2. When `p6-f02-11` has merged, the implementer sets `modules:` to the real worker entry path it created. If that
-  path is not `ebook-app/src/worker`, record the change as a coordinator-sanctioned edit in the log.
+- [ ] AC2. The worker entry is `ebook-app/src/worker/index.ts` (map row `app`), which `p6-f02-11` creates; this card's
+  wiring is there, and `modules:` holds `ebook-app/src/worker`.
 
 ## Files to load
 
@@ -65,3 +65,4 @@ the worker process. Coordinator decision 2026-12-29, owner-delegated: recommende
 
 - 2026-12-29 coordinator: seeded from `p6-f02-recut-05` round 2 finding 7. Added to `p6-f03-16-*`'s `depends_on`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/worker-adapters.test.ts`. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions`, coordinator decision D1 of 2026-12-30, owner-delegated; `p6-f03-08` round 1 finding 4): AC2 no longer waits to learn the path: the worker entry is `src/worker/index.ts`, already this card's `modules:` entry.

@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-deadlines.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/src/worker, ebook-app/test/orders-deadlines.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p6-f03-12-attempts-to-the-callers-policy]
 milestone: M2
 repo: ebook-app
@@ -33,7 +33,7 @@ When an order is accepted, its book's making starts with no step asked of the us
 attempts, late at 30 minutes, ended at 24 hours (SPEC F3). If the book is not made by 30 minutes, the user is told,
 by email (the local log) and in the app, that it is delayed and will arrive or be refunded within 24 hours. A made
 book marks the order delivered. It wires `orders`' subscriptions to `generation`'s events in the worker entry
-(`src/app`: the map's "the higher one subscribes (`app` wires it)"). Because AC2 runs inside the `PaymentConfirmed`
+(`src/worker/index.ts`: the map's "the higher one subscribes (`app` wires it)"). Because AC2 runs inside the `PaymentConfirmed`
 handler's transaction (`billing.claim` and the acceptance), this is payment-path code, reviewed as such.
 
 ## Why these dependencies
@@ -59,7 +59,7 @@ gives the job's image count. Never build those modules here.
 - [ ] AC4 — Given its own job's `JobSucceeded`, when it arrives, then the order is marked delivered, once, and no delay
   notice follows it.
 - [ ] AC5 — Given a `JobLate`, `JobSucceeded` or `JobEnded` of a job `orders` does not own (`edits`, `fixes`), when it
-  arrives, then `orders` does nothing; the subscriptions are registered in the worker entry (`src/app`), and the
+  arrives, then `orders` does nothing; the subscriptions are registered in the worker entry (`src/worker/index.ts`), and the
   notice's words, English and Hindi, come from `languages`.
 
 ## Files to load
@@ -110,3 +110,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1): the module map changed what this card builds or calls; see `architecture/known-issues-architecture.md` §p6-f02-map-sync row 14: `app` keeps the wiring, as `generation.on(eventName, orders.on<Event>)` in the worker entry; `orders` exports one handler per event. No criterion changed.
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/orders-deadlines.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions`, coordinator decision D1 of 2026-12-30, owner-delegated; `p6-f03-08` round 1 finding 4): AC5 and the Goal name the worker entry as `src/worker/index.ts`, not `src/app`; `ebook-app/src/worker` added to `modules:`. AC2's `lateAt` and `endAt` are `Date` objects (D2, plan §Generation interface). No other criterion changed.
