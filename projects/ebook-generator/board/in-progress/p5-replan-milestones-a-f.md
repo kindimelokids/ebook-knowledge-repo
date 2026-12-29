@@ -4,7 +4,7 @@ title: "Re-plan the board to milestones A-F and a side track, with the shortest 
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules:
   - projects/ebook-generator/plans/milestones.md
   - projects/ebook-generator/plans/INDEX.md
@@ -278,3 +278,4 @@ Notes: Re-ran a full collision, depth and cycle script before and after. A's cha
   (coordinator instruction). Not done: the map syncs (recorded in `known-issues-plans.md` §9; this card may not edit
   the map); the B-E re-order (`p5-reorder-milestones-b-to-e`). Next: `reviewer-plan`, Opus 5.5 at `high`.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). milestones A-F planned; A's path 5 cards; reviewer-plan Opus 5.5 high
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing H1-H6, M7-M9, M10, L11-L12 with the coordinator's decisions
