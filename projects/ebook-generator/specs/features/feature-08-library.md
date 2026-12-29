@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — points with one real answer, stated by the writer, not the owner
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — answered by the owner on 2026-12-22; five choices delegated (D1–D5)
+7. [Open questions](#open-questions) — answered by the owner on 2026-12-22; five choices delegated (D1–D5), two more added at planning (D6, D7)
 8. [Traceability](#traceability)
 
 "Owner Qn" below is the answer to question n in [Open questions](#open-questions), given on 2026-12-22.
@@ -40,12 +40,14 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
 - **AC3** — Given an order still being generated (F3), when the user opens My Library, then the order is listed
   as being made, with a link to its progress page, and no file is offered for it.
 - **AC4** — Given an order that failed and was refunded (F3), when the user opens My Library, then the order is
-  listed marked "refunded", and no file is offered for it.
+  listed marked "refunded", and no file is offered for it: the entry is the order, with a link to its page, and
+  My Library holds no book, version or file from it (feature-03 AC16; A7).
 - **AC5** — Given a free preview (contents page and chapter 1, F2) that the user has not ordered, when they open
   My Library, then the preview is listed and its screen PDF downloads; no print files or EPUB are offered for
   it. Given the user then orders that book, then it is listed as that order, and the paid book keeps the
   previewed contents and chapter 1 (R45).
-- **AC6** — Given a book that could not be fixed and was refunded (F10), when the user opens My Library, then
+- **AC6** — Given a book that could not be fixed and was refunded (F10), or a delivered book whose order the admin
+  refunded (feature-11 AC23, AC25; D7), when the user opens My Library, then
   the book and every version are still listed, marked "refunded", and every version still downloads its files.
 - **AC7** — Given a delivered version, when the user chooses it and one of its formats, then that format's file
   of that version downloads: the screen PDF, the print interior PDF, the print wrap cover PDF, or the EPUB.
@@ -56,11 +58,15 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
 ### Who may download
 
 - **AC9** — Given a signed-in user, when they start a download of one of their own versions, then the link the
-  app gives them downloads the file for 15 minutes from when it was given.
+  app gives them downloads the file for 15 minutes from when it was given. The 15 minutes bound the opening of
+  the link: a download it started before they end is not cut off when they end (D6).
 - **AC10** — Error path: given a download link given more than 15 minutes ago, when anyone opens it, then no
   file is served and the page says the link has expired and the file can be downloaded again from My Library.
 - **AC11** — Error path: given user B signed in, when B asks for a file of user A's book by any means other
   than a link A was given in the last 15 minutes, then B is refused, and B's My Library never lists A's books.
+  One window is accepted (owner G12, 2026-12-29: ADR 0006 Decision 3, OQ3): if the holder of the storage address a
+  link opens (live 60 seconds) deliberately edits it, a cached copy of the file may be served for up to 60 seconds
+  more, so an expired link passed on may work within a minute of the owner's own download of the same file.
 - **AC12** — Error path: given a visitor who is not signed in, when they open My Library or ask for a file
   other than through a link given in the last 15 minutes, then no book or file is shown and they are asked
   to sign in.
@@ -87,8 +93,8 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
   same place, as the same page of the screen PDF.
 - **AC18** — Given a version, when its print interior PDF is checked, then it meets the file rules of both
   Amazon KDP and IngramSpark: every font embedded, every image at least 300 ppi at its printed size, no text
-  under 7 pt, transparency flattened, no spot colours, no ICC profiles, all text of 24 pt or below in 100%
-  black; at least 24 pages (KDP's minimum); margins at least 0.5 in on every side, and on the inner side at least KDP's minimum for the page
+  under 7 pt, transparency flattened, no spot colours, no ICC profiles, every text style of 24 pt or below in
+  100% black ink, on screen and in print (owner G8, 2026-12-29: option (a); feature-05 D12); at least 24 pages (KDP's minimum); margins at least 0.5 in on every side, and on the inner side at least KDP's minimum for the page
   count (0.625 in from 301 pages, which a 300-page order can reach at N+2); and where art reaches the page
   edge, 0.125 in of bleed on the three outer edges.
 - **AC19** — Given a version and a chosen printer, KDP or IngramSpark, when the user downloads the print wrap
@@ -121,7 +127,9 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
 - **AC24** — Given a delivered book with no fix, rewrite with AI or check with AI running, when the user asks
   to delete it, then they are told it cannot be undone, that no credits or money come back and that any open
   7-day fix window ends; and when they confirm, the book and all its versions and files leave My Library, and
-  no link to its files works, even one given less than 15 minutes before.
+  no link to its files works, even one given less than 15 minutes before, apart from G12's window: a storage
+  address edited by its holder may serve a cached copy for up to 60 seconds after the deletion (owner G12,
+  2026-12-29; ADR 0006 Decision 3, OQ3).
 - **AC25** — Given a book with several versions, when the user looks for a way to delete one version, then
   there is none: a book is deleted whole or not at all.
 - **AC26** — Error path: given a book on which a fix, a rewrite with AI or a check with AI is running, when the
@@ -131,7 +139,7 @@ screen PDF, print files and an EPUB, so that I can read, print, sell and publish
   deletion is refused until the order is delivered or refunded (F3), and the user is told why.
 - **AC28** — Given a user whose account deletion has finished (F1), then no My Library is left, no file of any
   of their versions can be downloaded by anyone, the admin included, and no link given before works (R14,
-  R48).
+  R48), apart from G12's window of up to 60 seconds after the deletion, as in AC24.
 
 ## States and edge cases
 
@@ -162,6 +170,7 @@ Points with one real answer, stated by the writer of this file, not decided by t
 |---|---|---|
 | A2 | A remade file needs no AI call and costs nothing, since it comes from the stored content | C2, C3; KICKOFF §3 Editable by users (re-render with no AI cost) |
 | A3 | A version saved with warnings (R28) downloads like any other | R28 (the user may save anyway); SPEC F8 ("every version … each downloadable any time") |
+| A7 | AC4's entry is the failed order, not a book: feature-03 AC16 leaves no book, version or file of it, and AC4 still lists the order (added by `p5-06-plan-f08-library`) | feature-03 AC16; owner 2026-12-22 (Q5) |
 
 A1, A4, A5 and A6 of earlier drafts had more than one real answer; they are now the delegated choices D2 to
 D5 in [Open questions](#open-questions) (`p2-09-feature-08-library.f1-print-interior-covers`, AC2).
@@ -213,8 +222,11 @@ sign-off):
 | D3 | What the print interior holds where the screen PDF has its front and back covers, as the covers are printed on the wrap cover (Q1) (AC15) | The same page count as the screen PDF: a title page (title, subtitle, author, no cover art) in the front cover's place and a blank page in the back cover's; covers only on the wrap cover | Covers repeated inside the interior (every printed copy shows each cover twice); covers left out (the interior has N-2 to N pages: under KDP's 24-page minimum, `book-design` C6.1, at N = 24, and N3 and feature-04's page count would change). Recommended: keeps N3, R11's floor and KDP's minimum, and prints like an ordinary book |
 | D4 | What a later download request does after AC23's "not available yet" (AC23) | It starts the remake again (AC22) | The file stays unavailable until the admin acts (the user waits on a person); a retry only after a set wait (one more timer rule) |
 | D5 | What each version shows in My Library (AC1) | When it was made and what made it: the order, an edit, a rewrite with AI or a fix | Date and time only (versions harder to tell apart); names the user gives (one more editable field and its checks) |
+| D6 | Whether the 15 minutes bound a download's start or its end (AC9, AC10; known-issues-f08 l1). Owner-delegated 2026-12-28: recommended option, added by `p5-06-plan-f08-library` | The start: the link must be opened within 15 minutes; a download it started then is not cut off | The end (a large file started at minute 14 fails on a slow line); a longer link (against Q12) |
+| D7 | What My Library shows for a delivered book whose order the admin refunded (AC6; feature-11 AC25). Owner-delegated 2026-12-28: recommended option, added by `p5-06-plan-f08-library` | As AC6: listed, marked "refunded", every version downloadable | Unmarked (the user was told the money is coming back; known-issues-f11 §4 finding 4); hidden (against feature-11 AC25, the book stays) |
 
-**For `p2-15` to carry into SPEC.md and TRACEABILITY.md:** Scope ("Three files per book"), R9, F3 step 4
+**Done by `p2-20` (dated note, 2026-12-29, known-issues-spec p2-20.m8):** the "three files" to "four files" edits below
+were made by `p2-20-spec-reconcile`; the note is kept as the record. **For `p2-15` to carry into SPEC.md and TRACEABILITY.md:** Scope ("Three files per book"), R9, F3 step 4
 ("All three files are made"), F7 Success ("with its three files"), F8 and the glossary's "Version" say three
 files; Q1 makes them four (screen PDF, print interior PDF, print wrap cover PDF, EPUB). N3's "print-ready PDF"
 is the print interior, with D3's title page and blank page in the covers' places (AC15). F5 names only a front
@@ -229,28 +241,28 @@ and Q11 for one book. The Users and roles row of a User gains "delete a book".
 | AC1 | SPEC F8 Steps; KICKOFF §3 Book storage ("versioned", "My Library"); R9; owner-delegated 2026-12-22 (D5) |
 | AC2 | SPEC F8 Steps ("every version … stays"); C2; F7, F10 |
 | AC3 | owner 2026-12-22 (Q5); F3 |
-| AC4 | owner 2026-12-22 (Q5); F3; R32 |
+| AC4 | owner 2026-12-22 (Q5); F3; R32; feature-03 AC16 (A7) |
 | AC5 | owner 2026-12-22 (Q5); R15, R45 |
-| AC6 | owner 2026-12-22 (Q3); R12, F10 |
+| AC6 | owner 2026-12-22 (Q3); R12, F10; feature-11 AC25, owner-delegated 2026-12-28 (D7) |
 | AC7 | SPEC F8 Success; R9; owner 2026-12-22 (Q1) |
 | AC8 | KICKOFF §3 Book storage ("downloadable any time"); R37 ("books untouched"); owner-delegated 2026-12-22 (D2) |
-| AC9 | owner 2026-12-22 (Q9, Q12); KICKOFF §3 Book storage ("via signed links") |
+| AC9 | owner 2026-12-22 (Q9, Q12); KICKOFF §3 Book storage ("via signed links"); owner-delegated 2026-12-28 (D6) |
 | AC10 | owner 2026-12-22 (Q9, Q12) |
-| AC11 | SPEC Users and roles (a user cannot see another user's books); owner 2026-12-22 (Q9) |
+| AC11 | SPEC Users and roles (a user cannot see another user's books); owner 2026-12-22 (Q9); owner G12 2026-12-29 (ADR 0006 Decision 3, OQ3) |
 | AC12 | SPEC Users and roles (a visitor generates nothing); R1; owner 2026-12-22 (Q9) |
 | AC13 | owner 2026-12-22 (Q16); R23, F11 |
 | AC14 | C2; R9; KICKOFF §3 Layout principle |
 | AC15 | N3, R18, R11; owner 2026-12-22 (Q1); `book-design` C6.1, C6.7; owner-delegated 2026-12-22 (D3) |
 | AC16 | R20; `book-design` C7.1; N5; `book-design` C7.2 (PARTIAL, used in its safe form: "must" for size, line height and background, a stricter check for font colour) |
 | AC17 | R20; `book-design` C7.1; N3 |
-| AC18 | owner 2026-12-22 (Q2); R9, R11; `book-design` C6.1, C6.2, C6.4, C6.5 (IngramSpark's 0.5 in is a recommended minimum, applied here as a rule) |
+| AC18 | owner 2026-12-22 (Q2); R9, R11; `book-design` C6.1, C6.2, C6.4, C6.5 (IngramSpark's 0.5 in is a recommended minimum, applied here as a rule); owner G8 2026-12-29 (feature-05 D12) |
 | AC19 | owner 2026-12-22 (Q1, Q14, Q15); owner-delegated 2026-12-22 (D1); `book-design` C6.4, C6.5, C6.7 |
 | AC20 | owner 2026-12-22 (Q14) |
 | AC21 | R21; owner 2026-12-22 (Q7) |
 | AC22 | SPEC F8 Failure modes; C2; owner 2026-12-22 (Q6); A2 |
 | AC23 | owner 2026-12-22 (Q6, Q13); owner-delegated 2026-12-22 (D4) |
-| AC24 | owner 2026-12-22 (Q4, Q11); R48 |
+| AC24 | owner 2026-12-22 (Q4, Q11); R48; owner G12 2026-12-29 (ADR 0006 Decision 3, OQ3) |
 | AC25 | owner 2026-12-22 (Q4) |
 | AC26 | owner 2026-12-22 (Q8); R38, R39 |
 | AC27 | owner 2026-12-22 (Q10); R32 |
-| AC28 | SPEC F8 Failure modes; R14, R48 |
+| AC28 | SPEC F8 Failure modes; R14, R48; owner G12 2026-12-29 |

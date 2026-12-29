@@ -1,0 +1,88 @@
+---
+id: p6-f08-06-my-library-list
+title: "See My Library: every book with its versions, refunded orders marked, the terms, and an empty state"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f08-05-book-page]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f08-06-my-library-list — My Library: every book with its versions, refunded entries, the terms, the empty state
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`/library` (A11) lists every book of the signed-in user with each version's number, time and origin, linking to its book page; keeps `p6-f03-15`'s being-made entry; lists a failed order, refunded, as the order with no file (feature-08 AC4, A7); marks an admin-refunded book "refunded" (D7); shows the empty state; and links to `/terms`, which says the user owns the books (AC21, R21). `library.list` gains versions (plan §Library interface row 7).
+
+## Why these dependencies
+
+`p6-f08-05` is the card before this one on `src/app`, `library`, `orders`, `languages`, `ui-kit` and adds `orders.listFor`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f08-04`'s and `p6-f08-05`'s tests, the tests `p6-f03-15` and `p6-f01-06` wrote, and `tests/f03-e2e` (`p6-f03-16`), then each passes unchanged (plan Risk 6: f03-16 AC4 reads "no book, version or file" after the coordinator's edit); the commands and results are in this card's handoff log.
+- [ ] AC2 — Given a signed-in user with books, when they open My Library, then `library.list(userId)` as row 7 shows every book with every version (number, time, origin in words), each linking to `/library/books/<bookId>`, and a book being made as `p6-f03-15` shows it (feature-08 AC1, AC3; A11 `#s-success`, `#s-progress`); later versions in tests are made as `p6-f08-05` AC2.
+- [ ] AC3 — Given `orders.listFor` with a `failed` order, then it is listed by its topic, marked "refunded", linking to its order's page, with no file and no book; a book whose order is `refunded-by-admin` is marked "refunded" with its versions (AC4, A7, AC6, D7).
+- [ ] AC4 — Given a user with no book and no order, then the empty state with a way to start a book (A11 `#s-empty`; no balance, plan Risk 19); user B never sees A's books or orders; a visitor opening `/library` gets `302 /sign-in?returnTo=/library` (AC11, AC12).
+- [ ] AC5 — Given the terms link, then `/terms` says the user owns the books and may sell, print and publish them anywhere (R21; AC21); its words and My Library's come from `languages` in English and Hindi, and the phone view has no sideways scroll at 360 px (A11 `#s-phone`).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-08-library.md` §Library interface (rows 4, 6, 7), §Risks rows 6, 8, 9, 19 | the calls; the AC4 reading; terms; balance later |
+| `projects/ebook-generator/specs/features/feature-08-library.md` §Acceptance criteria (AC1-AC4, AC6, AC11, AC12, AC21), §Assumptions (A7), §Open questions (D5, D7) | the behaviour |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC16) | no book from a failed order |
+| `projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md` §Acceptance criteria | the screen this card extends |
+| `projects/ebook-generator/specs/SPEC.md` §Core flows (F8, the R21 sentence) | what the terms say |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `orders`) | interfaces |
+| `projects/ebook-generator/design/app/direction-2/a11-my-library.html` (`#s-empty`, `#s-progress`, `#s-success`, `#s-phone`) | A11 |
+| `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
+| `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13; §p5-03-plan-f04-validator round 2, findings 3-6 | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` §p5-07-plan-f01-accounts round 2, findings 3-6; §p5-07-plan-f01-accounts round 1, findings 4-6; §p5-07-plan-f01-accounts.f2-link-reason-after-24h round 1, findings 1-6 | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10; §p5-04-plan-f05-book-types round 2, findings 2-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10; §p5-05-plan-f09-payments round 2, findings 11-15 | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule (§4 tagged `orders`, `languages`); §4 finding 4 is AC3 |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion |
+
+Known-issues lists by the rule for `library`, `orders`, `app`, `languages`, `ui-kit` (re-run 2026-12-29): the 9 above; no other list or section names them. `specs/known-issues-spec.md` is read at planning cards, not build cards; `architecture/known-issues-architecture.md` §5 and §7 are tagged none.
+
+## Out of scope
+
+- The credit balance on the screen → feature 09's credits slice. Free previews (AC5) → the later previews plan.
+- A book refunded as unfixable → feature 10's plan, shown the same way. Full terms of service → the owner and a lawyer (plan Risk 9).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
