@@ -4,7 +4,7 @@ title: "Write failing tests for a quote's price by tier and page range, and how 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T13:27:52+0530
 branch: card/p6-f02-03-quote-tests
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-03-quote-tests — Write failing tests for a quote's price, and how long it holds
@@ -100,3 +102,4 @@ holds only while the order is open and unchanged; extras and language never chan
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: tests written, ebook-app e727163 on `card/p6-f02-03-quote-tests` (pushed, not merged). Command: `cd ebook-app && node --test tests/f02-quote/*.test.ts` (`npm test` globs `test/` only). Expected now: 23 tests, 0 pass, 23 fail, each "catalog ... is not implemented yet: src/modules/catalog/index.ts does not exist (p6-f02-06 makes this pass)". After p6-f02-06 the `price-held` tests then fail on "orders does not export priceHold" until p6-f02-09. Assumed interfaces (createCatalog({now}), seedLocal, quoteById, priceHold) are in `tests/f02-quote/VERIFY.md`; the card's db is not yet in the app, so the implementer may adapt the factory shape with a note. The seed data file location is not fixed; the source scan allows no price in any .ts/.tsx/.js file. Released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
