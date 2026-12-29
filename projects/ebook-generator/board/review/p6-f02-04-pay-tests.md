@@ -4,7 +4,7 @@ title: "Write failing tests for a per-book payment confirmed once accepting its 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered, p6-f02-map-sync]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T15:05:37+0530
 branch: card/p6-f02-04-pay-tests
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -143,6 +143,8 @@ VERDICT: FAIL
 Notes: Scope ebook-app 21470bb from 75e3e5a; only tests/f02-pay/* (10 files); not a chain card. Documented command: 59 tests, 0 pass, 59 fail (billing 31, jobs 15, orders .tsx 10, static 3), same on main 14e521c. Main npm test 74/74. Scratch-verified #1, #10, #12. Not verified: pg-boss behaviour (not installed); SIGKILL path never reached, #7 rests on ADR 0002 P9b and known-issues-adr round 2 finding 2. The db contract the suite expects matches main exactly. Sonnet 5.5 co-author line noted, not a defect. Worktrees and Postgres stopped.
 ````
 
+- Round 2: pending
+
 ## Interfaces for map-sync to rule on
 
 Coordinator edit 2026-12-29 (p6-f02-04 round 1). The interfaces the first draft assumed (finding 9, the table that was
@@ -247,3 +249,4 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
   decision 2026-12-29): it merges with its implementer `p6-f02-07`, and with `p6-f02-11` if `p0f-63` AC6 applies. The
   `tsconfig.json` exclusion of `tests/` from `tsc --noEmit` (round 1 finding 18) is still not this card's module. Released
   to `review/` for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). adapted to map-sync and ADR 0010; app 2ab29a2; 68 of 68 fail naming the missing module
