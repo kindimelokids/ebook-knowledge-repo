@@ -4,13 +4,13 @@ title: "Apply every Phase 5 plan's coordinator edits before the first build card
 phase: 5
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/architecture/cost-model.md, projects/ebook-generator/specs/SIGN-OFF.md, projects/ebook-generator/specs/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/INDEX.md, projects/ebook-generator/plans, projects/ebook-generator/board/todo]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation, p5-03-plan-f04-validator, p5-04-plan-f05-book-types, p5-05-plan-f09-payments, p5-06-plan-f08-library, p5-07-plan-f01-accounts, p5-08-plan-f12-languages, p5-09-plan-f11-admin]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T10:03:25+0530
+branch: 
 created: 2026-12-29
 review_round: 0
 review_lines: 0
@@ -75,3 +75,4 @@ Reviewer: `reviewer-architecture`, Opus 5.5 at `high` (paper). Author: `architec
 ## Handoff log
 
 - 2026-12-29 — seeded by the coordinator (s-…747442ec) after all nine Phase 5 plans passed review.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
