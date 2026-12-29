@@ -284,3 +284,9 @@ then resume the work". Each tool's way of doing it, with sources: `README.md` §
 Then read this file, list `board/todo/`, and follow `AGENTS.md`. For a second
 parallel session, clone the remote beside `ebook-app` first — see
 `README.md` §Running two sessions at once.
+
+**Speed rules in force (2026-12-30), for every session:**
+- Claims are prefix-aware (`p0f-65`). A card names exact test files, never `ebook-app/test` whole. The rule is in `module-map.md` §Files no module owns.
+- Run `pre-review.sh` before every release (`implementer.md` step 6).
+- Merge with `FACTORY_MERGE_INSTALL='npm ci --offline'`.
+- Use one board checkout per agent (`knowledge-repo-p4-NN`).
