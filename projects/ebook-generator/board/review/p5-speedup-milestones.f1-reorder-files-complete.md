@@ -4,7 +4,7 @@ title: "p5-milestone-reorder names every file its ACs edit (feature-05 plan, f05
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/todo/p5-milestone-reorder.md, projects/ebook-generator/plans/milestones.md]
 depends_on: []
 milestone: M2
@@ -17,7 +17,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T22:14:00+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -178,3 +178,4 @@ Notes: Walk re-run by script over front matter in board/{todo,in-progress,review
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-AC5 done; pre-flight filled
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 Highs fixed, walk re-run with short-id search. Next: round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). fixes done; ready for the next grading
