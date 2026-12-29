@@ -4,7 +4,7 @@ title: "Order form follow-ups: no hung suite on a regressed refusal, undeclared 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/package.json, ebook-app/test, ebook-app/src/modules/accounts, ebook-app/src/modules/languages, ebook-app/src/app]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
@@ -251,3 +251,4 @@ Closure: Passed. Findings 1-2 to `.m2-gathered`; 3-6 coordinator edits (below); 
 - For `p6-f02-01-order-form.m2-gathered`, to be seeded at closure (round 1 Lows, none fixed here): (6) `test/helpers/tsx-hooks.ts:3` imports `typescript` eagerly, 0.45 s in every process that has the hook (about 7 s per `npm test`, again for every child): load it on the first `.tsx`; (8) `test/package-scripts.test.ts` leaves an empty `tests/` directory when it had none: remove it if empty; (9) three commits put tests and fix together (`ff1a66a`, `75aa508`, `9c4b1f3`) and `TEXTS` changed in the implementation commit: the failing-first record is weaker than the log said (the reviewer confirmed the tests fail on the base); and (7) the `process.execArgv` rule and the hand-run command go into the ADR of `p6-f02-tooling-adr-and-map-rows` (done there, not here); plus the Medium 3 map note (done above, as a note, not a map edit).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 PASS closed. Merged `--no-ff` into ebook-app master at `c750d6a` (full suite 109/109, `tsc` clean, `build` ok, `git status` clean), pushed; remote branch deleted. Findings 1-2 and round 1 Lows 6-9 are in `p6-f02-01-order-form.m2-gathered`. Coordinator edits: finding 3 (`ebook-app/test` added to 13 screen cards' `modules:`, each with a handoff-log line), finding 4 (AC on `p6-f02-05-topic-refusal-on-form`), finding 5 (AC6 on `p0f-63-test-first-branches-merge-with-implementer`), finding 6 (dated correction on `p6-f02-04-pay-tests`).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 2 VERDICT: PASS
