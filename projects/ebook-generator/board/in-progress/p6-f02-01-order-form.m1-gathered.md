@@ -4,13 +4,13 @@ title: "Order form follow-ups: no hung suite on a regressed refusal, undeclared 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/test, ebook-app/src/modules/accounts, ebook-app/src/modules/languages]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T13:53:21+0530
+branch: card/p6-f02-01-order-form.m1-gathered
 created: 2026-12-29
 ---
 
@@ -167,3 +167,4 @@ changes no document.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC9-AC13 added from `p6-f02-01-order-form.f1-no-word-outside-t` round 1 (findings 2-6), each with a note on whether the rendered-output check closes it. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC14-AC18 added from `p6-f02-01-order-form.f1-no-word-outside-t` round 2 PASS (findings 1-5; AC14 is the English 404 at `/`, the most visible). Not claimed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-03 round 1): AC19 and AC20 added.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
