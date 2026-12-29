@@ -147,3 +147,5 @@ Notes: Trial merge already up to date (894c19f). npm test 572, 571 pass, 0 fail,
   Hindi book and expect a price; while A's language refusal stands they will be refused `not-offered-yet` (whoever lifts it, asked
   of `p5-reorder-milestones-b-to-e`).
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). round 1: AC1-AC5 built; 572/572, tsc, build, pre-review pass; branch pushed
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `c61c7b8` on the app's master (suite 572: 571 pass, 1 skip, 0 fail).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: closed. Medium 1 merged into `p6-f02-17-local-order-makes-the-book` AC2; Low 2 seeded as `p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered` (side).
