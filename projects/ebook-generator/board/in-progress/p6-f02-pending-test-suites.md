@@ -4,14 +4,14 @@ title: "npm test skips the suites listed in tests/PENDING, so a test-first suite
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/tests/PENDING, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 repo: ebook-app
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T15:36:30+0530
+branch: card/p6-f02-pending-test-suites
 ---
 
 # p6-f02-pending-test-suites — `npm test` skips the pending suites
@@ -72,3 +72,4 @@ make it pass; the last of them removes its line). The suite still runs by hand w
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: seeded on the coordinator's decision. `modules:` names `ebook-app/test/package-scripts.test.ts` and also `ebook-app/test`: `claim.sh` matches module strings exactly, so the file alone would let this card and `p6-f02-01-order-form.m2-gathered` (which holds `ebook-app/test`) be claimed together; naming `ebook-app/test` serialises it after m2. `package.json` is also held by `p6-f02-07-per-book-payment`, so the two serialise. Not claimed.
 - 2026-12-29 coordinator edit: dropped `ebook-app/test` from `modules:` so this card can run while `p6-f02-02-topic-check.m1-gathered` (in review, holds `ebook-app/test`, does not touch `package-scripts.test.ts`) closes. The coordinator will not start `p6-f02-01-order-form.m2-gathered` until this card is done, since `claim.sh` would not see that overlap.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
