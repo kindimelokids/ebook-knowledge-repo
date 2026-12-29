@@ -4,7 +4,7 @@ title: "Judge an order's topic: refused with a reason, sensitive with its kind, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/metering, ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
@@ -130,3 +130,4 @@ Closure: Passed. Findings 1-3, 6-11 to `p6-f02-02-topic-check.m1-gathered`; 4-5 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: built test-first in `ebook-app` worktree on `card/p6-f02-02-topic-check`, head `bd28ff2` (tests `f5fede5`). Full suite 74 pass, `tsc` clean, `build` ok, `AGENTS.md` untouched. Decisions for the reviewer: (1) added `pg` and, as a dev dependency, `embedded-postgres@17.12.0-beta.19` (ADR 0002 Decision 6, ADR 0006 Decision 1) with `@types/pg`; tests start a real Postgres 17. (2) `db` keeps a ledger table `db_migrations` although the map says `db` owns no table; the map needs a one-line change. (3) New setting `AI_SCHEMA_MODE` (`json` default, or `strict`) and `AI_USD_INR` (default 93.5) are not in ADR 0004 §Settings; ADR needs a line. (4) `checkTopic` returns `{unavailable: true}` as a third shape and takes an optional third argument `costRef`; the map row says `{refused, reason?, kind?}` and needs both. (5) `metering.record` takes an optional `at` and a null `costMinor` for an unknown price; cost is rounded up to whole paise. (6) Nothing on screen, so `rendered-words` needs no new state. Not merged; released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built test-first; app head bd28ff2
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 PASS. Findings 1-3, 6-11 seeded as `p6-f02-02-topic-check.m1-gathered`; 4-5 as `p6-f02-map-sync` (which also takes `p6-f02-03`'s and `p6-f02-04`'s map needs; `p6-f02-06` and `p6-f02-09` now depend on it). Merged into ebook-app main with `--no-ff`, suite 74/74, tsc and build ok.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
