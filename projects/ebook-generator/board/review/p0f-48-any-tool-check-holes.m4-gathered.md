@@ -90,7 +90,21 @@ AC-to-evidence (commits as pushed; checks are self-test cases in `factory/script
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: **PASS**, 2026-12-29, independent `reviewer-code` agent (Opus 5.5, medium)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | factory/scripts/tests/any-tool.sh:93-96, header :16-26 | Some spellings still get through. Under the coordinator's ruling these are accepted limitations, and none of them is a common spelling. The header's catch-all ("any other variant not listed above") covers them. But the one tag limitation it names is "upper-case HTML tags outside the list", while lowercase and mixed-case tags outside the list are missed too. | Each prints ok in an agents file: `Use the <q>Agent</q> tool here.`, `<ins>Agent</ins> tool`, `<Em>Agent</Em> tool`, `[Agent][1] tool` (reference link), `[Agent](x "title") tool`, `\*Agent\* tool`, `Agent<!-- -->tool`, `Agent&#8209;tool`, `Agent&#8239;tool`, `Agent&#32;tool`, `Ａgent tool` (fullwidth). |
+| 2 | Low | factory/scripts/tests/any-tool.sh:20-21, :36-40, :96-97 | The header says without condition that the script "runs in a UTF-8 locale" and that a file that is not valid UTF-8 "is reported, not skipped". Both are true only where `locale charmap` finds one of the four listed locales and `sed` exits non-zero on an illegal byte. Without a UTF-8 locale, :37 notes the byte patterns still work, but does not say that non-UTF-8 files then go unreported. UNVERIFIED: no GNU sed here to test. GNU sed is not known to reject invalid UTF-8, so on Linux the check would likely fail. | Likely: under GNU sed (a Linux session), the self-test `... even when it holds no name` (:217-218) fails, and a Latin-1 rule file passes unreported. Seen here: on macOS with the locale loop (:38-40) removed, that self-test FAILs, so the behaviour depends on the platform. |
+| 3 | Low | factory/scripts/tests/any-tool.sh:96 | New over-matching on neutral prose, as the rule allows ("loud over-matching beats a silent miss"). The m3 version passed these lines. | `Spawn it (Agent) - tools differ by product.` and `The {Agent} {tool}.` are now FAIL. No such line is in either repo. |
+
+Notes: The commits touch only any-tool.sh. Test-first commit 7411d288 gives exactly 26 FAIL, f60e888c gives 0, and 7cfca485's case fails when the locale loop is removed. Mutations: 14 of 15 caught. Survivor: dropping `continue` after the UTF-8 report, which is harmless. Real repos: 0 FAIL in knowledge-repo (46 files) and ebook-app (2 files), under the default locale and LC_ALL=C. All 48 files are valid UTF-8 (iconv), and the 9 real "agent…tool" lines are judged correctly. A 32-line probe file: report lines are byte-exact (NBSP and U+2060 kept) with correct line numbers. All 8 factory/scripts/tests/*.sh exit 0 under /bin/bash 3.2.57 on the final tree (167cb270). Worktree and scratch removed. Not verified: GNU/Linux behaviour (finding 2).
+````
+
+Closure: Passed; findings 1-3 recorded in the script header as accepted limitations (coordinator ruling: last card of the chain).
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
@@ -100,3 +114,4 @@ AC-to-evidence (commits as pushed; checks are self-test cases in `factory/script
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: tests first `7411d288` (26 FAIL), fix `f60e888c`, extra check `7cfca485`. Each line is normalised before matching (quotes, brackets, tags, link targets, entities, every Unicode space/dash/zero-width/curly quote become one space), the script forces a UTF-8 locale and reports a file that is not valid UTF-8, the report prints the original line. Both real repos 0 FAIL, nothing reworded. All 8 factory test scripts pass under bash 3.2.57. Accepted limitations are listed in the script header. Next: independent review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: closing: round 1 PASS; findings 1-3 (Low) recorded in the `any-tool.sh` header as accepted limitations, comment-only (coordinator ruling, owner-delegated: last card of the chain, no follow-up card).

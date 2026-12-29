@@ -17,14 +17,26 @@
 #      space or dash (&nbsp; &#160; &ndash; ...), an inline tag (<b>, </em>, <br> ...), a link's target
 #      ("[Agent](x) tool"), every Unicode space, dash, zero-width character and curly quote, and the
 #      characters " ' ~ ( ) [ ] { } all become a space, so quotes, brackets, tags, links and
-#      strikethrough around one word do not hide it either; the script runs in a UTF-8 locale, and a
-#      file that is not valid UTF-8 is reported, not skipped. Nothing is exempt: a line-based check
+#      strikethrough around one word do not hide it either. Nothing is exempt: a line-based check
 #      cannot tell an opening from a hard-wrapped mid-sentence use, so neutral prose that trips it is
 #      reworded (loud over-matching beats a silent miss). ACCEPTED LIMITATIONS, not defects: the
 #      everyday lowercase "the agent tool", "Agent tool-use", "tool_use", "non-Agent tool", a name
-#      split across two lines, a name split inside a word ("Ag<ZWSP>ent"), upper-case HTML tags
-#      outside the list in the code, and any other variant not listed above; a new variant is recorded
-#      here, not filed as a card. A URL is blanked first, up to a space, ")", ",", ">", "|" or a
+#      split across two lines, a name split inside a word ("Ag<ZWSP>ent"), any HTML tag outside the
+#      list in the code (lowercase or mixed case: <q>, <ins>, <Em>), a reference link ("[Agent][1]"),
+#      a link with a title ("[Agent](x "title")"), a backslash-escaped emphasis mark ("\*Agent\*"), an
+#      HTML comment between the words, a numeric entity outside the list (&#8209; &#8239; &#32;),
+#      a fullwidth letter ("Ａgent"), and any other variant not listed here; a new variant is
+#      recorded here, not filed as a card (coordinator ruling 2026-12-29, owner-delegated: this
+#      was the last card of the p0f-48 chain). ACCEPTED OVER-MATCHING, also not defects: normalising
+#      turns quotes and brackets into spaces, so neutral prose such as "Spawn it (Agent) - tools
+#      differ." or "The {Agent} {tool}." is flagged; reword it. UTF-8: the script asks for a UTF-8
+#      locale (the first of en_US.UTF-8, C.UTF-8, en_US.utf8, C.utf8 that `locale charmap` reports),
+#      and the byte patterns for Unicode spaces, dashes and quotes work without one. A file that is
+#      not valid UTF-8 is reported, not skipped, only where BSD sed (macOS, checked here) exits
+#      non-zero on an illegal byte in that locale; with no UTF-8 locale such a file goes unreported.
+#      GNU sed (Linux) is UNVERIFIED: it is not known to reject invalid UTF-8, so there the self-test
+#      "... even when it holds no name" would likely FAIL and a Latin-1 rule file would pass
+#      unreported. A URL is blanked first, up to a space, ")", ",", ">", "|" or a
 #      backtick, so a name written right after one is still found, but the report prints each line as
 #      written. It fails when it read no file; its label says how many it read.
 # It first proves on scratch copies that it catches both, then checks the real repos.
