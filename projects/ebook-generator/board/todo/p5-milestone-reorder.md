@@ -5,8 +5,8 @@ phase: 5
 agent: planner
 reviewer: reviewer-plan
 status: todo
-modules: [projects/ebook-generator/board/todo, projects/ebook-generator/plans]
-depends_on: [p5-speedup-milestones]
+modules: [projects/ebook-generator/board/todo/p6-f04-11-characters-show.md, projects/ebook-generator/board/todo/p6-f08-01-download-link-tests.md, projects/ebook-generator/board/todo/p6-f12-02-book-text-in-its-language.md, projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md, projects/ebook-generator/board/todo/p6-f11-01-admin-gate.md, projects/ebook-generator/board/todo/p6-f11-09-admin-billing-country.md, projects/ebook-generator/board/todo/p6-f04-13-validator-e2e.md, projects/ebook-generator/board/todo/p6-f08-09-admin-downloads.md, projects/ebook-generator/board/todo/p6-f08-10-admin-files-not-made.md, projects/ebook-generator/board/todo/p5-a22-remodule-screens.md, projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/plans/known-issues-plans.md]
+depends_on: [p5-speedup-milestones, p0f-55-lean-review.m2-gathered]
 milestone: M2
 repo: knowledge-repo
 created: 2026-12-29
@@ -40,12 +40,17 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 - [ ] AC2 — The four edges are gone or replaced: `p6-f04-11` → `p6-f11-09`, `p6-f08-01` → `p6-f11-01`, `p6-f12-02` →
   `p6-f04-13`, `p6-f12-05` → `p6-f08-10`; each replacement keeps a card behind the last earlier card on every shared
   module it touches, and its "Why these dependencies" says so. Where an edge is a real test need, not serialisation, the
-  card says why and moves the dependent card's milestone instead.
+  card says why and moves the dependent card's milestone instead. Only the cards in `modules:` are edited; one more
+  needed is a re-cut (claim-protocol §Module exclusivity).
 - [ ] AC3 — The collision check still holds: for every module, two cards that can be claimable at once never share it
-  (each affected plan's §Module exclusivity map updated).
-- [ ] AC4 — `plans/milestones.md` §Dependency conflicts is emptied or lists only the edges AC2 kept, and the affected
-  feature plans' phase tables match the new `depends_on`.
-- [ ] AC5 — No card's acceptance criteria change; each edited card gets a dated log note.
+  (each affected plan's §Module exclusivity map updated). No card's acceptance criteria change; each edited card gets a
+  dated log note.
+- [ ] AC4 — `plans/milestones.md` §Dependency conflicts is emptied or lists only the edges AC2 kept; its step tables are
+  recomputed; the affected feature plans' phase tables match the new `depends_on`.
+- [ ] AC5 — Seeds `board/todo/p5-a22-remodule-screens.md`, a planner card that `depends_on`
+  `p4-a22-app-route-split` and re-modules every todo screen card (now holding `ebook-app/src/app`) to the route folders
+  and glue files ADR 0011 names, once the owner has accepted it; its first criterion is "ADR 0011 is `accepted`, or the
+  card is released untouched".
 
 ## Files to load
 
@@ -54,6 +59,7 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 | `factory/agents/planner.md` | role |
 | `factory/skills/plan-feature/SKILL.md` | the collision check |
 | `projects/ebook-generator/plans/milestones.md` | milestones, conflicts, the check |
+| `projects/ebook-generator/board/todo/p4-a22-app-route-split.md` | what AC5's card waits for |
 | `projects/ebook-generator/plans/feature-11-admin.md` §Phase table, §Module exclusivity map | the admin chain |
 | `projects/ebook-generator/plans/feature-08-library.md` §Phase table, §Module exclusivity map | f08-01, f08-09, f08-10 |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Phase table, §Module exclusivity map | f04-11, f04-13 |
@@ -62,7 +68,7 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 
 ## Out of scope
 
-- Splitting `src/app` into per-route modules (map choice A22 lists it whole) → none yet; `milestones.md` §Next speed lever.
+- Deciding the `src/app` split → `p4-a22-app-route-split`; re-moduling the screen cards → the card AC5 seeds.
 - Any card's acceptance criteria.
 
 ## Pre-flight
@@ -78,3 +84,4 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC3): seeded in M2's hardening pass; it
   must be done before M2 closes, so M3's later steps are re-ordered before they are reached.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (`p5-speedup-milestones` round 1 High 2, Medium 4): `modules:` narrowed from the `plans` and `board/todo` folders to the exact files (the four edges' cards, the M4 chain ends they may re-point, AC5's new card, the plans, `known-issues-plans.md` for this card's own Mediums); `depends_on` gains `p0f-55-lean-review.m2-gathered`, which holds `known-issues-plans.md` (it is claimable now, so M1 is not held). AC5 added (A22 split, coordinator decision); old AC5 folded into AC3.

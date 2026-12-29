@@ -8,6 +8,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first
 2. [p5-11-planning-gate round 1, findings 6-11](#p5-11-planning-gate-round-1-findings-6-11) — `library`, `accounts`, `admin`: an owner answer carried by no card, review depth of deletion code, uncommitted check scripts, stale ids, rows cited by number, relative paths
 3. [p5-11-planning-gate round 2, findings 1-5](#p5-11-planning-gate-round-2-findings-1-5) — `orders`, `generation`, `library`, `validator`: p5-10's own delegated choices left out of §1, an AGENTS.md pair claim.sh cannot hold, a stale item number, AC5's list one group short, item 31's continuing duties
+4. [p5-speedup-milestones round 1, findings 3 and 5-8](#p5-speedup-milestones-round-1-findings-3-and-5-8) — `app`: `tests/PENDING` named by no card; the milestones file's list accounting, path size, step snapshot, split folder
 
 ## How to use this list
 
@@ -46,3 +47,19 @@ the packet's item 31.
 | 3 | Low | board/todo/p6-f05-11-case-and-picture-off-sale.md:114 | The coordinator's log line points to "Owner bulk review item 22 (`plans/phase-5-gate.md` §1)". The packet renumbered that item to 28; item 22 is now the printer question (G7). | The f05-11 implementer, or a coordinator applying the owner's change to item 28, follows the log to item 22 and reads the printer question. |
 | 4 | Low | board/todo/p6-f05-11-case-and-picture-off-sale.md:64 | AC5 now reads "every earlier group in this card's `depends_on` closure" and then lists nine groups. The closure holds a tenth: `p6-f01-01`'s `tests/f01-signin`. No behaviour is at risk: sign-in tests order no book, and the code gate's full-suite rule runs that group anyway. | f05-11's reviewer cannot tell whether the list is meant to be complete, and may spend a round asking why the f01-signin group is missing. |
 | 5 | Low | plans/phase-5-gate.md:118-119; AGENTS.md:12; factory/standards/claim-protocol.md:26 | Item 31 says only that an open chain "was guarded by hand until `claim.sh` refused its cards". The HANDOFF row it asks the owner to accept also binds whoever closes a chain card: list the chain in Known gaps, re-point dependents to the open card, and claim that card next. `p0f-61` replaced none of that. The hand skip rule also still stands in AGENTS.md and claim-protocol.md; `p0f-26.m1` AC9 owns removing it. | The owner reads item 31 as history and accepts it, not knowing that the closer's duties that continue are part of what he accepted. |
+
+## p5-speedup-milestones round 1, findings 3 and 5-8
+
+Source: review of p5-speedup-milestones round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 `high`, FAIL), verbatim on
+`board/*/p5-speedup-milestones.md` §Review. Copied word for word (`review-loop.md` §Follow-up cards) on 2026-12-29; not
+fixed by that card, which fixed Highs 1-2 and, on the coordinator's decision, Medium 4 (`p4-a22-app-route-split`).
+Modules: `app` (finding 5: `tests/PENDING`, which the `test` script reads; also in HANDOFF §Known gaps). Findings 3 and
+6-8 are about `milestones.md` itself.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | plans/milestones.md:288-291 | The known-issues accounting names one list. §Finding every list step 4 asks for every list step 1 finds: 20 under the project, each recorded as `whole`, the sections loaded, or `skipped` with a reason. No failure scenario identified: I grepped every list for the topics the plan schedules (test helpers, `startTestPg`, claim matching, milestones) and found no entry left unaccounted. | A later planner cannot tell skipped lists from unread ones. |
+| 5 | Medium | ebook-app/tests/PENDING; board/todo/p6-f02-09, -11, -14 and the test-writer cards (`modules:`) | `tests/PENDING` is edited by every implementer that un-pends a suite ("the last implementer card ... removes its line") and by every test-writer that adds one. No card names it. This existed before this card, and it sits outside AC1's `ebook-app/test` wording, but M1 demo step 6 and M4's demo depend on it. | f02-09 (removes `tests/f02-quote`) and f03-08 (adds `tests/f03-generation`) can be in flight together, and both edit one undeclared file. |
+| 6 | Low | plans/milestones.md:29 vs :66-68 | M2's "Critical path 15" in the overview table counts every non-hardening card. §M2 says the path is 7 cards after M1. | A reader reporting by phase gets two sizes for one path. |
+| 7 | Low | plans/milestones.md:45-54, 72-82 | Step numbers are a snapshot of graph depth. They have already moved: `f02-migrations-path-bundles` closed after release, so every M1 path step shifted by one (f02-05 is now step 1). | Someone reading the table picks by stale step numbers. |
+| 8 | Low | plans/milestones.md:248-250 | "the gap ... cannot bite it" (in-review `f02-07`, holding `ebook-app/test`) is true only while it is not split. split.sh:44 copies the parent's `modules:`, so a fix card would hold the folder beside cards that name single files. | Speculative: only if f02-07 fails round 2. |
