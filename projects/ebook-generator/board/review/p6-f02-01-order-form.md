@@ -4,7 +4,7 @@ title: "Open the order form when signed in; be sent to sign in otherwise"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/accounts, ebook-app/src/modules/orders]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T11:57:02+0530
 branch: card/p6-f02-01-order-form
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-01-order-form — Open the order form when signed in; be sent to sign in otherwise
@@ -128,3 +130,4 @@ older `demo/` suite (`cd demo && npm test`) is separate and gives 43 of 43. Muta
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer): done: the app scaffold (`package.json`, `tsconfig.json`, `src/instrumentation.ts`, `src/app/` with `/new` and `/sign-in`), modules `ui-kit`, `languages`, `accounts` (`session`, start-up refusal), `orders` (form screen and model), 42 tests green, branch `card/p6-f02-01-order-form` pushed (not merged), released to review. Next: `reviewer-code` (Opus 5.5 high). The sign-in page shows A01's notice with no Sign in / Make an account buttons (feature 01's screens do not exist; a dead link was worse). Rail has four steps (no free preview in the core, map A6). Credits pill and the nav items My Library, Notices, Account are left out (no module behind them yet). Hindi wording is the author's and needs the native reader (owner 2026-12-23; known-issues-f12 m9).
 - 2026-12-29 discoveries for the coordinator, no edit made: (1) no ADR names TypeScript, React, a test runner or a headless browser; used only Next.js, React and TypeScript (KICKOFF §3, the map's `index.ts`) and Node's own `node:test`, with Chrome headless over its DevTools socket and no package; an ADR should record them before a second card adds any. (2) Files outside the declared modules that creating a Next.js app needs: `tsconfig.json`, `src/instrumentation.ts` (the start-up hook), `.gitignore` lines, `package-lock.json`; the card names `package.json` and `src/app` only. (3) `LANGS`, `OFFERED`, `Lang` and `pickLang` are shaped from f12 plan §Languages interface (the map row names `LANGS` only); the `orders` row lists no screens, but the card has `orders` hold the form screen and `OrderFormScreen` is its one export; `accounts` also exports `refuseStandInUnlessLocal` for start-up. (4) The stand-in needs a way to be a visitor: the cookie `local_visitor=1` (the map says "with none, the stand-in user"); `p6-f01-06` should keep or replace it. (5) `next dev` rewrites `ebook-app/AGENTS.md` (an agent-rules block), so it was reverted before every commit; the owner may want `experimental` agent files turned off or the block accepted. (6) Setting `APP_MODE=local` is set by `npm run dev` and `npm start`; any other value, or none, refuses to start.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built; 42 tests pass; branch pushed, not merged
