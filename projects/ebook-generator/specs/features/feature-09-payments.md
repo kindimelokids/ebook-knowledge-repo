@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — all answered by the owner on 2026-12-22
+7. [Open questions](#open-questions) — Q1-Q16 answered by the owner on 2026-12-22; D1 owner-delegated, added 2026-12-29
 8. [Traceability](#traceability)
 
 ## User story
@@ -55,7 +55,7 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   renewal, is in that country's currency.
 - **AC4** — Given a pay screen showing an amount, when the user pays and the payment is confirmed, then the
   amount and currency charged are those the pay screen showed, even if the admin changed the price after it was
-  shown. How long a shown price holds before the pay screen refreshes it is feature-02's (F2 step 3).
+  shown. How long a shown price holds before the pay screen refreshes it is feature-02's (its AC16, AC17).
 
 ### Paying per book
 
@@ -148,9 +148,9 @@ nothing here depends on which. Terms this file adds to SPEC's glossary:
   is accepted and nothing is added. While it is pending the user may pay again for the same purchase, with the
   same or another method (delegated Q12). When the first payment for the purchase is confirmed, the order is
   accepted (or the credits or allowance added), and the user is told by email and in the app, with the receipt;
-  any payment for it confirmed later is refunded (AC22). When a pending payment finally fails, AC20 applies,
-  by whether another payment for the purchase is already confirmed, and the user is told by email and in the
-  app.
+  any payment for it confirmed later is refunded (AC22). When a pending payment fails by the provider's own answer
+  (the app sets no timer of its own, D1), AC20 applies, by whether another payment for the purchase is already
+  confirmed, and the user is told by email and in the app.
 - **AC22** — Error path: Given one purchase (one order, one pack bought from one pay screen, or one plan month)
   for which a payment is already confirmed, when another payment for that same purchase is confirmed, then the
   later one is refunded in full at once, with no action from the user, and the user is told by email and in
@@ -193,7 +193,7 @@ Each is the one real answer to a point SPEC.md leaves open; this file states it,
 | A4 | A debit opted out of after the issuer's notice, or one whose mandate the user withdrew at their bank, is a failed renewal (AC23) | R37 and C7: the debit is not made, so the renewal failed |
 | A5 | A paused or ending plan keeps its terms (AC19) | Owner Q7 keeps them "until they cancel"; a pause is not a cancellation, and an undone cancel never ended the plan |
 | A6 | Cancelling a paused plan ends it at once with no refund (AC26) | Owner Q2 runs a plan to the end of its paid month; a paused plan has no paid month running |
-| A7 | A failed or cancelled payment keeps the order or purchase for another try (AC20) | SPEC F9: "the user may try again" |
+| A7 | A failed or cancelled payment for a purchase with no confirmed payment keeps it for another try (AC20's first case) | SPEC F9: "the user may try again" |
 | A8 | A receipt names what was bought, the amount, currency and date, in the app's language (AC6) | SPEC F9 "with a receipt"; R5 (screens and emails in the user's language) |
 | A9 | A duplicate's refund tells the bank's time as F3's refund does (AC22) | R40 is the app's one rule for telling the user about a refund |
 | A10 | A pending payment that finally fails is told like one that is confirmed (AC21) | Owner Q8 tells the user by email and in the app; nothing else would tell them it ended |
@@ -210,7 +210,7 @@ Each is the one real answer to a point SPEC.md leaves open; this file states it,
 | partial / in progress | "Pending" on the purchase; nothing accepted or added | AC21 |
 | error (recoverable) | A payment that failed or was cancelled, with "try again"; a paused plan, with "pay now" | AC20, AC23–AC26 |
 | extra payment ended | A payment that did not go through for a purchase already paid: "took nothing, already paid", no "try again" | AC20, AC21 |
-| error (fatal) | None: every failed payment may be tried again, and a paused plan resumes when paid | AC20, AC26 |
+| error (fatal) | None: a failed payment for an unpaid purchase may be tried again (AC20), and a paused plan resumes when paid | AC20, AC26 |
 | success | A receipt; the order accepted, or the credits or allowance in the balance | AC5–AC7, AC13, AC25 |
 | plan ending | The end date, the allowance usable until then, "undo cancel" | AC17, AC18 |
 
@@ -227,6 +227,8 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 ## Out of scope
 
 - Prices, pack sizes and the plan's allowance as numbers; changing a user's billing country → F11, Phase 4
+- Free sign-up credits (F1, F11): 0 until a guard against the delete-and-sign-up loop exists (owner G6, 2026-12-29,
+  `architecture/cost-model.md` §The sign-up credit loop); the guard → this feature's later credits slice
 - The payment provider, and how foreign payments are taken → Phase 4 (SPEC §Left to Phase 4)
 - How long a shown price holds; what the per-book price depends on → feature-02
 - Refunds of a failed order or fix → feature-03, feature-10; admin refunds and grants → feature-11
@@ -240,7 +242,7 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 
 All asked of the owner on 2026-12-22 by this card's session; all answered.
 
-Q1–Q11: the owner's own answers. Q12–Q16: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`, Q16 in `.f2.f1`), after the owner delegated open choices
+Q1–Q11: the owner's own answers. D1: added 2026-12-29 by `p5-05-plan-f09-payments`. Q12–Q16: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`, Q16 in `.f2.f1`), after the owner delegated open choices
 on 2026-12-22; each records the recommended option, for the owner to review at the Phase 2 sign-off.
 
 | # | Question | Blocks | Answer |
@@ -261,6 +263,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | Q14 | A payment fails, is declined or is cancelled after another payment for the same purchase was confirmed: what is the user told? | AC20, AC21 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). That this extra payment failed and took nothing, and that the purchase is already paid; no offer to pay again |
 | Q15 | A plan ends up with more than one mandate (a plan month paid twice, or a paused plan paid with a new method): which does it keep? | AC25, AC28 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). Only the mandate registered with the payment that applied; every other is cancelled at once, including one whose payment ends unconfirmed or is refunded, so no failed or abandoned attempt leaves a live mandate |
 | Q16 | A plan payment still pending when the user cancels the plan (or deletes the account) is confirmed afterwards: what happens? | AC25, AC28, AC29 | owner 2026-12-23 (delegated 2026-12-22: recommended option, kept). It is refunded in full at once and its mandate cancelled; the plan is not revived or extended |
+| D1 | A pending payment with no answer: when does it end? (`known-issues-f09.md` m6) | AC21 | owner-delegated 2026-12-28: recommended option, weighed in `plans/feature-09-payments.md` Risk 3. By the provider's own answer (failed, captured); the app sets no timer, and a capture after a failure still applies (owner G10) |
 
 ## Traceability
 
@@ -286,7 +289,7 @@ on 2026-12-22; each records the recommended option, for the owner to review at t
 | AC18 | owner Q10, Q7; C7; delegated Q13; `payments-india` C4.1 |
 | AC19 | owner Q7; R7; assumption A5 |
 | AC20 | SPEC F9 Failure modes; delegated Q14; assumption A7 |
-| AC21 | owner Q8; delegated Q12, Q14; assumption A10 |
+| AC21 | owner Q8; delegated Q12, Q14; assumption A10; D1 |
 | AC22 | owner Q8; delegated Q12; R40; assumptions A9, A11 |
 | AC23 | R37; R22; C7; `payments-india` C4.2; assumption A4 |
 | AC24 | owner Q11; C7; delegated Q13; assumption A13 |

@@ -1,0 +1,97 @@
+---
+id: p6-f09-03-refund-decided-and-issued
+title: "A refund decided inside the caller's transaction is sent after the commit, once, and recorded refunded when processed"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/billing]
+depends_on: [p6-f09-01-refund-tests, p6-f02-14-deadlines-and-delay-notice]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f09-03-refund-decided-and-issued — A refund decided inside the caller's transaction is sent after the commit, once, and recorded refunded when processed
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`billing.refund(paymentId)` decides a whole-payment refund inside its caller's `db.tx` and makes no provider call; the
+`billing.refunds` entry then reads the fake provider, sends the refund once under its provider key, and records the
+answer, so a failed order's money goes back (SPEC F3, N4). A surface split (`task-sizing.md` §Splitting, 3): verified by
+`p6-f09-01`'s tests; `p6-f02-15` calls it for a failed order. The sweep and the stop are `p6-f09-04`, the owner's call
+`p6-f09-05`.
+
+## Why these dependencies
+
+`p6-f09-01-refund-tests` (the failing tests). `p6-f02-14-deadlines-and-delay-notice`: this card edits `src/app` (the
+worker registers `billing.refunds`), which `p6-f02-14` edits; through it this card follows `p6-f02-07` (`billing`).
+`p6-f02-15` depends on this card once the coordinator swaps its interim gate (plan Risk 1).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f09-01`'s tests for this card, when it ends, then each passes, unchanged.
+- [ ] AC2 — Given a `captured`, `unclaimed` or `delivered` payment, when `refund(paymentId)` runs in a caller's `db.tx`,
+  then it moves the payment to `refund-owed` by compare-and-set, inserts a row `owed`, attempt 1, of the whole amount,
+  enqueues `rf-<paymentId>-1:decided` and returns `decided`; a second call returns `already`; no provider call runs; a
+  rollback leaves nothing (provider-calls.md §Refunds, Deciding; map rule 9).
+- [ ] AC3 — Given the entry after the commit, when it runs, then it reads the payment and its refunds, records a refund
+  of ours (`receipt` one of its attempt keys) found `pending` or `processed`, and otherwise, on a payment the provider
+  shows `captured`, sends the refund with header and `receipt` the current attempt's key, the attempt raised past every
+  `failed` receipt; `pending` → row `pending`, payment `refund-pending`; `processed` → `processed`, `refunded` (§Issuing
+  steps 1, 2 for refunds found, 4, 5; §Keys).
+- [ ] AC4 — Given `refund.processed` or `refund.failed` from the fake provider's event route, when `handleProviderEvent`
+  gets it, then the row is settled by `receipt` once per event id; `failed` → `owed`, next attempt, owner alerted at the
+  row's first failure only; low balance → `refused`, next attempt, alerted at the first refusal; a timeout, unnamed 5xx
+  or 409 in progress → `owed`, same key; the other non-stop rows of §What each provider answer does as written there.
+- [ ] AC5 — Given `billing.payment(paymentId)`, then it returns the §Billing interface shape `p6-f02-15` AC4 shows; the
+  worker registers `billing.refunds` and its settings read back from pg-boss equal ADR 0002's row (adr KI §ADR 0002
+  round 1, finding 8); two entries for one row at once send one refund (finding 3).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks rows 1, 6, 8 | where this card sits; the shapes; owner alerts |
+| `projects/ebook-generator/architecture/provider-calls.md` §The rule, §Refunds: the billing.refunds queue, §Keys, attempts and job keys, §What each provider answer does | the behaviour |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `billing`), §Rules every module keeps (2, 3, 4, 5, 8, 9) | boundaries |
+| `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `billing_refunds` row) | rule 8 |
+| `projects/ebook-generator/adr/0001-payment-provider.md` §Decision (4, 5) | refunds; the adapter boundary |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Queues, capacity and the scheduler (the `billing.refunds` row) | queue settings |
+| `projects/ebook-generator/architecture/known-issues-architecture.md` §risk-001…m1 round 2, findings 2-5; §risk-001…f1-close-note-intent round 1; §risk-001…m1 round 1, findings 2-5 | loaded by the rule (`billing`); 04, 05 carry them |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9 | findings 3, 8 (AC5) |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | loaded by the rule (tagged `billing`, `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9 | loaded by the rule (tagged `app`); accounted in the plan |
+
+## Out of scope
+
+- The sweep, the daily jobs, the stop and the failure bound → `p6-f09-04`. The owner's call → `p6-f09-05`.
+- The failed order's decision and its notice → `p6-f02-15`. Razorpay itself → the switch-in card (plan Risk 2).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund code). Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed. The card `p6-f02-15` waits for (plan Risk 1).
