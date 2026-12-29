@@ -3,15 +3,15 @@ id: p0f-62-chain-guard-script-gaps
 title: Close the chain guard's script gaps: unmerged chains hold their modules, one chain card at a time, a merged answer
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/claim.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/INDEX.md]
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-26-merge-policy-for-split-code-cards.m1-gathered round 1, 2026-12-29 (findings 1, 2) and that card's script changes 1-3
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T12:16:41+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -96,3 +96,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
   Ordered before `p0f-46-quoted-markers-and-kept-copies` and `p0f-61-claim-respects-open-chains.m1-gathered`
   (both hold `lib.sh`; those two now depend on this card). `factory/INDEX.md` is in the modules
   for AC3's row; `p0f-50` and `p0f-54…m1` (todo) also hold it, and `claim.sh` serializes them.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
