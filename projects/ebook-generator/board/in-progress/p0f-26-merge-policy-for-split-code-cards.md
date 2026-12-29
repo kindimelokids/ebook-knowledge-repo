@@ -3,16 +3,16 @@ id: p0f-26-merge-policy-for-split-code-cards
 title: Decide whether a code card that closes by splitting merges its branch
 phase: 0
 agent: spec-writer
-status: todo
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
 severity: Medium
 source: found while working p0f-19-universal-gate-vs-split, 2026-12-19
 created: 2026-12-19
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T10:04:50+0530
+branch: 
 ---
 
 # p0f-26-merge-policy-for-split-code-cards — Decide whether a code card that closes by splitting merges its branch
@@ -70,3 +70,4 @@ yet, so nothing is wrong today. Settle it before Phase 6.
 
 - 2026-12-19 s-Prashants-MacBook-Pro-312bee73: filed while working p0f-19.
 - 2026-12-23 s-Prashants-MacBook-Pro-fad310b9: the owner answered (AskUserQuestion), recorded in HANDOFF §Decisions made since KICKOFF.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
