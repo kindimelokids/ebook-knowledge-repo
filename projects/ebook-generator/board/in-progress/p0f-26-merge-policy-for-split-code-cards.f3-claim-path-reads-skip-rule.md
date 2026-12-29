@@ -95,6 +95,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
       definition-of-done "Factory — a document card" gate) on 2026-12-29, 1 item fixed (the stale
       `claim-protocol.md` line count in `standards/INDEX.md`, ~205 → ~220).
 
+Round 1 fix (High 1 only):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| R1 High 1: the skip rule has no exception for the chain's own open cards | Yes: `split.sh` lines 43-44 copy the parent's modules to every fix and `risk-` card, so on HEAD 6b666348 the rule told sessions to skip `c1.f1-x` too | One wording, matching `p0f-61` AC6, in all three places: "unless the card is one of the chain's own open cards named on that line; claim those first" — `claim-protocol.md` §Claiming a card first line; AGENTS.md "Taking work" row; `split-code-cards.md` §The held scope, the HANDOFF line format (step 1) and the every-session paragraph | `grep -c "claim those first"` finds it in claim-protocol (1), AGENTS.md (1), split-code-cards (2); `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0 |
+
+Mediums 2-3 and Lows 4-5 → `p0f-26-merge-policy-for-split-code-cards.m1-gathered` AC8-AC11 (Medium 3 named for the coordinator there).
+
+First pass:
+
 | Finding | Reproduced? | Change | Verified by |
 |---|---|---|---|
 | Round 2 High 3: the skip rule is off the claim path | Yes: `grep -n chain AGENTS.md factory/standards/claim-protocol.md` found nothing on HEAD 65fe5942; INDEX row 8 named only chain sessions; the HANDOFF line said "Off main", not "do not claim" | `claim-protocol.md` §Claiming a card opens with the skip rule (one line, before `claim.sh`); AGENTS.md "Taking work" row carries it (one sentence); HANDOFF line format says "do not claim …" and lists open cards and modules; INDEX row 8 includes claiming; the term is "open split-code chain", told apart from the plans' "open chain on `<module>`"; the "Later" paragraph names `p0f-61-claim-respects-open-chains` and says the hand rule retires when it lands | the same grep now finds the line in both files; `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0; `grep -rn "open chain" factory AGENTS.md` finds only "split-code chain", the plans' sense explained, and `split-code-cards.md`:124 (the script's description) |
@@ -108,7 +118,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC5 | Yes | `split-code-cards.md` §The held scope, "Later"; the claim-protocol line says "by hand until `p0f-61-…`" |
 | AC6 | Yes | the regression check is the reproduction: step 2's grep now finds the rule on the claim path |
 
-Line counts: `claim-protocol.md` 222, `split-code-cards.md` 128, AGENTS.md 59; INDEX counts updated
+Line counts: `claim-protocol.md` 222, `split-code-cards.md` 130, AGENTS.md 59; INDEX counts updated
 (~220, ~130).
 
 ## Review
@@ -139,3 +149,4 @@ Notes: HEAD 6b66634. Read the card, claim-protocol.md, split-code-cards.md, stan
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed and fixed; released to review for a fresh `reviewer-spec` (not either p0f-26 reviewer).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL, High 1 fixed (open chain cards exempt, same words as p0f-61 AC6); other findings gathered. Released for round 2 (fresh reviewer).

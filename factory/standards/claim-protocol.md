@@ -23,7 +23,7 @@ that moves a card file is the lock acquisition.
 
 ## Claiming a card
 
-**First, skip a card that touches an open split-code chain** (one that holds a module of it, or depends on a closed card of it), as listed in `board/HANDOFF.md` Known gaps: [split-code-cards.md](split-code-cards.md#the-held-scope). By hand until `p0f-61-claim-respects-open-chains` makes `claim.sh` refuse it.
+**First, skip a card that touches an open split-code chain** (one that holds a module of it, or depends on a closed card of it), as listed in `board/HANDOFF.md` Known gaps, unless the card is one of the chain's own open cards named on that line; claim those first: [split-code-cards.md](split-code-cards.md#the-held-scope). By hand until `p0f-61-claim-respects-open-chains` makes `claim.sh` refuse it.
 
 Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 

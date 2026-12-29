@@ -108,14 +108,16 @@ card under [Closing](#closing-a-chain-card) rule 1, before its release:
 
 1. **Lists the chain in `board/HANDOFF.md` under Known gaps**, one line, updated at each close:
    `Open split-code chain <root>: open cards <ids>, modules <list>. Off main until it merges: do
-   not claim a card on these modules, or one that depends on a closed card of this chain.`
+   not claim a card on these modules, or one that depends on a closed card of this chain, unless
+   the card is one of the chain's own open cards named on that line; claim those first.`
 2. **Re-points the dependents.** Every card not in `done/` whose `depends_on` names a closed chain
    card gets the chain's open card in its place, in one board commit. A planner depends on a chain's
    open card, never on a closed one.
 3. **Claims the chain's open card next** if it goes on working, so its modules stay held.
 
 And every session, before claiming a card (it reads HANDOFF first): if the card holds a module of an
-open split-code chain, or depends on a closed card of one, it picks another card. This is the
+open split-code chain, or depends on a closed card of one, it picks another card, unless the card
+is one of the chain's own open cards named on that line; claim those first. This is the
 [claim protocol](claim-protocol.md#claiming-a-card)'s first line and the AGENTS.md "Taking work" row.
 An "open split-code chain" is this standard's chain; a Phase 5 plan's "open chain on `<module>`" is
 an ordinary sequence of dependencies and is not one.
