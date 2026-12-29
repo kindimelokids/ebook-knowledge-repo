@@ -4,7 +4,7 @@ title: "Re-order the shared-module chains so no M3 card waits on an M4 admin car
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: done
 modules: [projects/ebook-generator/board/todo/p6-f04-11-characters-show.md, projects/ebook-generator/board/todo/p6-f08-01-download-link-tests.md, projects/ebook-generator/board/todo/p6-f12-02-book-text-in-its-language.md, projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md, projects/ebook-generator/board/todo/p6-f11-01-admin-gate.md, projects/ebook-generator/board/todo/p6-f11-09-admin-billing-country.md, projects/ebook-generator/board/todo/p6-f04-13-validator-e2e.md, projects/ebook-generator/board/todo/p6-f08-09-admin-downloads.md, projects/ebook-generator/board/todo/p6-f08-10-admin-files-not-made.md, projects/ebook-generator/board/todo/p5-a22-remodule-screens.md, projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md, projects/ebook-generator/board/todo/p6-f11-02-admin-refund-tests.md, projects/ebook-generator/board/todo/p6-f11-03-tier-prices-and-limits.md, projects/ebook-generator/board/todo/p6-f04-12-passed-and-disclaimer-shown.md, projects/ebook-generator/board/todo/p6-f12-06-change-app-language.md, projects/ebook-generator/board/todo/p6-f12-07-titles-in-their-own-script.md, projects/ebook-generator/plans/feature-05-book-types.md, projects/ebook-generator/plans/phase-5-gate.md, projects/ebook-generator/board/todo/p6-f12-09-hindi-end-to-end.md, projects/ebook-generator/board/todo/p6-f08-03-version-rules-tests.md]
 depends_on: [p5-speedup-milestones, p0f-55-lean-review.m2-gathered, p5-speedup-milestones.f1-reorder-files-complete]
 milestone: M2
@@ -94,6 +94,10 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 - Reviewer agent: `reviewer-plan`
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
+## Review — outcome: FOLDED into projects/ebook-generator/plans/known-issues-plans.md
+
+Folded, not reviewed: its content is in projects/ebook-generator/plans/known-issues-plans.md.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC3): seeded in M2's hardening pass; it
@@ -107,3 +111,4 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
   (`p6-f04-12` → `p6-f11-09`); AC5's card now re-modules `languages` only and re-derives and checks the edge list with
   `diff_up.py` first; Files to load's stale `board/todo/p4-a22-app-route-split.md` (now in `done/`) replaced by the ADR's
   Follow-ups and the README's §Edge list. `p6-f04-12` is already in `modules:`.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/ as folded into projects/ebook-generator/plans/known-issues-plans.md. folded into known-issues-plans.md: superseded by milestones A-F (owner, 2026-12-30); carried by p5-reorder-milestones-b-to-e
