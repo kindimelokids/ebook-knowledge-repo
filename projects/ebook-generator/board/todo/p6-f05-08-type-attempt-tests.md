@@ -76,6 +76,7 @@ suite needs no code from any card after `p6-f05-09`.
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-12-architecture-gate round 2, findings 1-2 | AC3 |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4; round 2, findings 1-3 | m and K, accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `generation`; finding 5 is this card); not fixed by the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 2, findings 2-5 | by the rule (tagged `generation`, the module it tests); not fixed by the plan |
 
 Known-issues lists by the rule: the suite is no module; the lists for `generation`, the module it tests, are the two
 above, and `p6-f05-09` loads the rest.

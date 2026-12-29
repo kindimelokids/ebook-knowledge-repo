@@ -82,6 +82,7 @@ policy path (`p6-f03-11`, `-12`).
 | `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (header: the generation module); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `generation`); not fixed by the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 2, findings 2-5 | by the rule (tagged `generation`); not fixed by the plan |
 
 Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issues-adr.md` §1, §3, §5,
 `known-issues-ai-cost.md`, `known-issues-f02.md` §4, and `known-issues-f03.md` (accounted in the plan).
