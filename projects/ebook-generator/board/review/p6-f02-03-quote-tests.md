@@ -47,14 +47,14 @@ holds only while the order is open and unchanged; extras and language never chan
 - [ ] AC2 — Given fixtures of two orders differing only in extras or only in book language, page counts at each range's
   lower and upper bound and one past, a tier change, and both currencies, when the suite runs, then they assert one
   price per tier and page range, the same for the first two, and a new one across a range or tier (f02 AC15).
-- [ ] AC3 — Given the invariants, then the suite states and asserts them: a stored quote never changes after an admin
+- [ ] AC3 (broken by High 2, 3; fixed by `p6-f02-03-quote-tests.f1-suite-matches-map`) — Given the invariants, then the suite states and asserts them: a stored quote never changes after an admin
   price change; a price is `{minor, currency}` with whole minor units (map rule 5); a quote is stored with its user;
   Standard has no quote while catalog has no maximum pages or price for it (plan Risk 2); the seed holds G5's prices
   (Basic ₹23 / $0.96, Premium ₹122 / $2.14) and no app source file contains them.
-- [ ] AC4 — Given an order priced and unchanged, when the admin changes the price and the user goes on to pay, then the
+- [ ] AC4 (broken by High 1; fixed by `p6-f02-03-quote-tests.f1-suite-matches-map`) — Given an order priced and unchanged, when the admin changes the price and the user goes on to pay, then the
   held quote is the one seen; given the order changed, or the form left and reopened, then a new quote at the current
   price is shown first (f02 AC16, AC17; integration tests for `p6-f02-09`, with an injected clock).
-- [ ] AC5 — Given the finished suite, then the exact command to run it and the expected failures are in this card's
+- [ ] AC5 (broken by High 2, 3; fixed by `p6-f02-03-quote-tests.f1-suite-matches-map`) — Given the finished suite, then the exact command to run it and the expected failures are in this card's
   handoff log.
 
 ## Files to load
