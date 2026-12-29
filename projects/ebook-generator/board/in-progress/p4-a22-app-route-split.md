@@ -4,7 +4,7 @@ title: "Declare src/app per route folder, so screen cards of different features 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 milestone: M3
@@ -116,3 +116,4 @@ Notes: measure.py reproduces run-output.txt byte for byte (53/55/54/37/37) under
   evidence (architect.md §Output). Wrote ADR 0011 (proposed), the prototype (`measure.py`: 53 → 37), `adr/INDEX.md` row,
   module-map §Files no module owns and A22's amendment, both marked "takes effect when ADR 0011 is accepted".
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-29c28627'. ADR 0011 proposed; chain 53 -> 37 measured; awaiting reviewer-architecture
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-29c28627'. round 1 FAIL: Highs 1-3 to fix
