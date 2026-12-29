@@ -4,7 +4,7 @@ title: "The outcome write's language compare-and-set proven by a test, and the w
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/orders, ebook-app/test]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ parent: p6-f02-05a-order-draft-kept
 depth: 1
 source: review of p6-f02-05a-order-draft-kept round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T20:11:40+0530
+branch: card/p6-f02-05a-order-draft-kept.f1-language-cas-proven
 ---
 
 # p6-f02-05a-order-draft-kept.f1-language-cas-proven — the language half of the outcome write proven, and the write limited to an open order
@@ -93,3 +93,4 @@ refusal leaves `{form.language:'hi', checked_language:'en', topic_check:{refused
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: created by split.sh from p6-f02-05a-order-draft-kept round 2 (depth 1); filled in by the implementer (coordinator decision 2026-12-29: finding 1 and Low 2 here, finding 2 not to `.m1-gathered`).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
