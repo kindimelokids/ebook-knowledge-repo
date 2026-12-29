@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven
 title: "Prove the repair: checks for modified, deleted, chmod, renamed and raced paths, and exact handling of quoted paths"
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-46-quoted-markers-and-kept-copies.m1-gathered
 depth: 1
 source: review of p0f-46-quoted-markers-and-kept-copies.m1-gathered round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T19:23:18+0530
+branch: 
 ---
 
 # p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven — fix surviving finding: repair-proven
@@ -99,3 +99,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: created by split.sh from p0f-46-quoted-markers-and-kept-copies.m1-gathered round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
