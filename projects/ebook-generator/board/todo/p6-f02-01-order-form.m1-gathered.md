@@ -129,6 +129,9 @@ changes no document.
 - [ ] AC17 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 4 (Low), test/helpers/rendered.ts:28 (`innerText`): "Text a screen reader reads, or a no-JS visitor sees, but `innerText` leaves out, is missed." Concrete failure: "`aria-describedby="topic-err"` pointing at `<span id="topic-err" hidden>Required field</span>` passed; a screen reader reads "Required field" on the Hindi page. `<noscript>Please turn on JavaScript to order a book</noscript>` in `layout.tsx` passed, and it is in the served HTML. Text in a `.sr` (visually hidden) element is caught." Done when the check also reads `aria-describedby`/`aria-labelledby` targets and `<noscript>` text from the served HTML.
 - [ ] AC18 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 5 (Low), src/app/layout.tsx:9 (not read by any check): "A wrong page language tag is not a Latin word, so nothing checks it." Concrete failure: "`<html lang="en" dir="ltr">` hard-coded passed the suite. The Hindi page then declares English, so a screen reader reads the Hindi text with an English voice." Done when a test asserts `<html lang>` and `dir` equal the page's language for each offered language.
 
+- [ ] AC19 — `npm test` runs every test under `test/` and `tests/**` (p6-f02-03 round 1 Medium 6; `tests/f02-quote` is run by nothing else).
+- [ ] AC20 — `node --test` can load a module whose `index.ts` re-exports a `.tsx` screen (`src/modules/orders/index.ts`), with the loader choice recorded with the tooling-ADR AC (p6-f02-03 round 1 High 3).
+
 ## Files to load
 
 | Path | Why |
@@ -163,3 +166,4 @@ changes no document.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC9-AC13 added from `p6-f02-01-order-form.f1-no-word-outside-t` round 1 (findings 2-6), each with a note on whether the rendered-output check closes it. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC14-AC18 added from `p6-f02-01-order-form.f1-no-word-outside-t` round 2 PASS (findings 1-5; AC14 is the English 404 at `/`, the most visible). Not claimed.
+- 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-03 round 1): AC19 and AC20 added.
