@@ -132,7 +132,7 @@ q46() { { printf '## Review\n\n'; round 1; printf 'VERDICT: FAIL\n\nIt quotes ho
 q46 '## Review — round 2 outcome: SPLIT' q46-split
 q46 '## Review — round 2 outcome: ACCEPTED LIMITATION' q46-acc
 q46 '## Review — round 2 outcome: SPLIT' q46-done
-for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-k; do make_card todo "$c" </dev/null; done
+for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
 make_card todo park <<'EOF'
 ## Review
@@ -1064,6 +1064,25 @@ git -C "$A" fetch -q
 check "46 AC1 ... and no way to give up that commit is printed" not_grep "To give the move up" "$TMP/out-46f"
 check "46 AC1 ... and origin never loses it"             equal "$(git -C "$A" log origin/master --diff-filter=D --name-only --format= | grep -c userwork-46b)" 0
 check "46 AC1 ... and no commit of the script undoes it" equal "$(git -C "$A" log --diff-filter=D --name-only --format= | grep -c userwork-46b)" 0
+reset_to_origin "$A"
+
+# A user's commit on top of the script's own, made by a hook or a moment later, must stay in HEAD:
+# it may quote the script's message (a note of it, --fixup, -C) and it has the script's paths.
+post_commit() { printf '#!/bin/sh\n[ -e %s ] && exit 0\nunset GIT_INDEX_FILE\n%s\n' "$1" "$2" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"; }
+on_top() { # on_top <card> <file> <git commit options...>: the commit that follows ours
+  local c="$1" f="$2"; shift 2
+  reset_to_origin "$A"; rm -f "$A/$f"
+  post_commit "$f" "echo x > $f; git add $f; git commit -q $*"
+  check "46 AC1 a commit on top, $*: claim works"     run "$A" claim "$c"
+  check "46 AC1 ... the user's file is in HEAD"        equal "$(git -C "$A" show HEAD:$f 2>/dev/null)" x
+  check "46 AC1 ... and on origin"                     equal "$(git -C "$A" show origin/master:$f 2>/dev/null)" x
+  check "46 AC1 ... with the claim"                    in_col "$A" in-progress "$c"
+  check "46 AC1 ... and nothing only staged"           equal "$(git -C "$A" status --porcelain)" ""
+  rm "$A/.git/hooks/post-commit"
+}
+on_top c46-h notes-46.txt -m '"notes for: $(git log -1 --format=%s)"' -- notes-46.txt
+on_top c46-i fix-46.txt --fixup=HEAD
+on_top c46-j copy-46.txt -C HEAD
 reset_to_origin "$A"
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
