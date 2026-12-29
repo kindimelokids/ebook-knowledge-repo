@@ -4,7 +4,7 @@ title: "Plan feature 09 (pay), per-book payment only, for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-09-payments.md, projects/ebook-generator/plans/feature-09-payments.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -203,3 +203,4 @@ Closure: Passed. Findings 11-15 to `specs/features/known-issues-f09.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL (High 1). Fixed High 1: the owner alert goes `billing` → `messaging.send`, address from `billing`'s config `OWNER_ALERT_EMAIL`, words in `languages` added by `p6-f09-03` (which now declares `languages`); map edits in plan Risk 10. Mediums 2-8 and Lows 9-10 filed in `known-issues-f09.md`; Lows 9-10 fixed. Next: `reviewer-plan` round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 fix: High 1 owner alert route (billing -> messaging, OWNER_ALERT_EMAIL, words by p6-f09-03)
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 PASS (fresh `reviewer-plan`, Opus 5.5 high). Verdict pasted; findings 11-15 filed in `specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 2 (Modules: `billing`, `languages`, `app`; INDEX line 5), not fixed. On the coordinator's word, `p6-f09-03` to `-10` now load that list's two p5-05 sections (finding 14's loading); 01, 02, 11 schedule only `tests/` paths, no tagged module, and keep their rows. `known-issues-rule.sh` exit 0.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 2 VERDICT: PASS
