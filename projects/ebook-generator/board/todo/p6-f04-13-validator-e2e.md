@@ -53,6 +53,7 @@ Walk the app on this Mac, on the text-AI fake and placeholder pictures (no paid 
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N3, N5, N6, N7) | the targets |
 | `projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md` §Acceptance criteria | how an order is driven on this Mac |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` INDEX only | the feature's list; every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2, findings 1-5 | finding 2: AC4's Tamil letter fails only while no theme font maps Tamil |
 
 Known-issues lists by the rule: the suite edits no module; the feature's list above.
 
@@ -73,3 +74,4 @@ Known-issues lists by the rule: the suite edits no module; the feature's list ab
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains known-issues-f04 §p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2 (tagged `validator`, `languages`): a loading edit the coordinator delegated; no criterion changed. Not claimed.
