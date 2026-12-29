@@ -78,7 +78,21 @@ Two changes fix this:
 
 ## Pre-flight
 
-- [ ] Walked `factory/agents/reviewer-plan.md`'s checklist, with an AC-to-evidence table.
+- [x] Walked `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 4 items fixed (step tables instead of card
+  lists, "the plan is a table"; `p5-milestone-reorder` Files to load named four files, not a glob; shared-Postgres card
+  bound to ADR 0010 Decision 8; the reorder timing, "before M2 closes", made consistent in three files).
+
+| AC | Evidence |
+|---|---|
+| AC1 | Commit `6b001b11`: 23 todo cards, `ebook-app/test` → exact paths, dated log note each. `plans/milestones.md` §Test files per card (rule + table + collision check). Check: `grep -lE "^modules:.*ebook-app/test(\]\|,)" board/todo/*.md` → none. Shared helpers named only by changers (+S on screen cards per the coordinator's KNOWN note; `server.ts` by `f02-05a.m1`, `f02-11`; `course-book.ts` by `f03-01.m1`). Pairs on one file share the string. |
+| AC2 | `lib.sh:259` (`module_holder`) and `lib.sh:1045` (chain guard) compare exact strings; prefix overlaps found live (`factory/agents` vs four files; `plans` vs `plans/known-issues-plans.md`). Recorded in §Claim-time check; seeded `p0f-65-claim-prefix-aware-modules` (High) and `p6-f02-map-test-file-rows` (map says `ebook-app/test` whole; carrier of known-issues-architecture tooling finding 1). In-flight `p6-f02-07` (folder) checked: its files are named only by `f02-07.m1`, which depends on it. |
+| AC3 | `plans/milestones.md` (292 lines, INDEX): M1-M5, each a step table in dependency order, a demo, a hardening pass of every `.mN-gathered` card not on the path; plans/INDEX.md row 1. |
+| AC4 | Commit `ebc1c373`: `milestone:` on all 137 todo cards (`grep -L "^milestone:" board/todo/*.md` → none). HANDOFF §Next action "Milestone order" pointer. No AC changed (`git diff` of the batch touches only front-matter `modules:`/`milestone:` and log lines). |
+| AC5 | Seeded `p6-f02-shared-test-postgres` (M1 hardening): AC1-AC2 one cluster, one database per caller, isolation proved by a test; AC3 no leftovers; AC5 ADR 0010 Decision 8. |
+
+Extra, found while ordering: four `depends_on` serialisation edges put 22 M3 cards behind M4 admin cards (§Dependency
+conflicts); seeded `p5-milestone-reorder` (M2 hardening) rather than editing `depends_on` (outside this card's remit).
+Not verified: the new test-file names are a proposal; an implementer needing another name releases per claim-protocol.
 
 ## Review
 
@@ -89,3 +103,4 @@ Two changes fix this:
 
 - 2026-12-29 coordinator: seeded on the owner's request for faster delivery with milestones.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC5 in `6b001b11`, `ebc1c373`, `44efe357`, `7ddb4a69`. In flight and not edited: `p6-f02-07-per-book-payment`, `p6-f02-migrations-path-bundles` (review). Seeded `p0f-65`, `p6-f02-map-test-file-rows`, `p6-f02-shared-test-postgres`, `p5-milestone-reorder`. Next: review.
