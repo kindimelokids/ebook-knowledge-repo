@@ -61,7 +61,18 @@ review_lines: 1
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `test/start-up-database-app.test.ts` `assertRefusedAndClean` (the `readdirSync(own)` check) | The test never confirms that the app's folder was actually made inside `own`. It only works because `startApp` (`test/helpers/server.ts:28`) calls `tmpdir()` at the moment it runs. | I checked it with a mutant. I made `startApp` keep its folder after a refused start, and also made it read `tmpdir()` once when the file loads, before the test sets `TMPDIR`. Both AC4 tests then **pass** even though the folder is left behind: two empty `ebook-app-pg-*` folders stayed in the shared temp folder (I deleted them). So a later refactor of the helper would quietly make AC4 check nothing. Today it is not a failure: the helper does read `TMPDIR` each time it runs. Follow-up card. |
+| 2 | Low | `test/start-up-database-app.test.ts:86` (`p6-f02-05a AC1`) | The card's AC asks for a test where other folders "appear and disappear", proven by a real `startApp` in a second process. The test only creates a folder with `mkdirSync`, and never removes one or runs a second `startApp` while the check runs. | Nothing fails because of it: with the check limited to the run's own folder, a folder disappearing is just as irrelevant as one appearing. My concurrency run below also covers the real case with live start-ups. Follow-up card. |
+
+Notes: Scope 7533b8d (test-first) then 1ee8db2 (fix); only the declared file changed, no new dependency. AC4 guarantee: the app's folder is created at <own>/ebook-app-pg-*, and child processes report os.tmpdir() = <own>. The author's mutant (settle() not removing the folder) fails both AC4 tests, so it is killed. Concurrency: the fixed file ran 10 times while a full npm test ran back to back in a second worktree; 10/10 runs passed 5/5, and both concurrent suites passed (389 tests, 388 pass, 1 skip). Trial merge onto 5fb0163: npm test 389 (388 pass, 0 fail, 1 skip), tsc 0, build 0; merge aborted. The "LOCAL_PG_PORT with another folder's data" failures are this same test on master, without the fix. Nothing in test/ or tests/ lists the machine-wide temp folder any more.
+````
 
 ## Handoff log
 

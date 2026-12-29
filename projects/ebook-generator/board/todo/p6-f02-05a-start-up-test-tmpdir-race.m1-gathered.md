@@ -1,0 +1,59 @@
+---
+id: p6-f02-05a-start-up-test-tmpdir-race.m1-gathered
+title: "The start-up test's temporary-folder check proves the app's folder is inside the run's own folder, and a second start-up runs beside it"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/test/start-up-database-app.test.ts, ebook-app/test/helpers/server.ts]
+depends_on: [p6-f02-05a-start-up-test-tmpdir-race]
+milestone: M1
+repo: ebook-app
+created: 2026-12-30
+---
+
+# p6-f02-05a-start-up-test-tmpdir-race.m1-gathered — findings gathered from round 1
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered: findings 1 (Medium) and 2 (Low) of `p6-f02-05a-start-up-test-tmpdir-race` round 1 (PASS), verbatim from that card's §Review. Models: implementer Sonnet 5.5 at `medium`, reviewer `reviewer-code` Opus 5.5 at `medium`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Medium 1: `test/start-up-database-app.test.ts` `assertRefusedAndClean` (the `readdirSync(own)` check). The test never confirms that the app's folder was actually made inside `own`. It only works because `startApp` (`test/helpers/server.ts:28`) calls `tmpdir()` at the moment it runs. Concrete failure: "I checked it with a mutant. I made `startApp` keep its folder after a refused start, and also made it read `tmpdir()` once when the file loads, before the test sets `TMPDIR`. Both AC4 tests then **pass** even though the folder is left behind: two empty `ebook-app-pg-*` folders stayed in the shared temp folder (I deleted them). So a later refactor of the helper would quietly make AC4 check nothing. Today it is not a failure: the helper does read `TMPDIR` each time it runs."
+- [ ] AC2 — Low 2: `test/start-up-database-app.test.ts:86` (`p6-f02-05a AC1`). The card's AC asks for a test where other folders "appear and disappear", proven by a real `startApp` in a second process. The test only creates a folder with `mkdirSync`, and never removes one or runs a second `startApp` while the check runs. Concrete failure: "Nothing fails because of it: with the check limited to the run's own folder, a folder disappearing is just as irrelevant as one appearing. My concurrency run below also covers the real case with live start-ups."
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `board/*/p6-f02-05a-start-up-test-tmpdir-race.md` §Review | the verdict these rows come from |
+| `ebook-app/test/start-up-database-app.test.ts`, `ebook-app/test/helpers/server.ts` | the files to change |
+
+## Out of scope
+
+- Any file but the two in `modules:`.
+- Any real SIGKILL of a Postgres, and `ipcrm`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-30: written from `p6-f02-05a-start-up-test-tmpdir-race` round 1, findings 1 and 2. Not claimed.
