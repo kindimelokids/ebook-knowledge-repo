@@ -4,7 +4,7 @@ title: "Re-cut p6-f02-05 onward: who builds the orders base and the refused-topi
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T17:57:19+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -121,3 +121,4 @@ the safe order on `ebook-app/test`; 07 goes on; (round 1) local `embedded-postgr
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). planning done; reviewer-plan next
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL; fixing Highs 1-2, Mediums 3-8, Lows 9-10 (coordinator)
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner): round 1 fixes done (Highs 1-2, Mediums 3-8, Lows 9-10; table in Pre-flight). Cards edited again: 05a, 05, 11, `p6-f04-01…m2`, `p6-f05-11` (AC2, dated note). Outside `modules:` at the coordinator's word: `architecture/INDEX.md`, `plans/INDEX.md` line counts. To review, round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes done; reviewer-plan round 2
