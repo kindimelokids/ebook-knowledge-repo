@@ -56,7 +56,7 @@ Later cards and the test suites assume the base exists: `p6-f02-07`, which is in
 
 ## Pre-flight
 
-- [x] Walked `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, with an AC-to-evidence table; 2 items fixed
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, with an AC-to-evidence table; 2 items fixed
   (05a had 9 criteria and 05 had 6: cut to 5 each). `known-issues-rule.sh` and `gate-records.sh` pass.
 
 | AC | Evidence |
