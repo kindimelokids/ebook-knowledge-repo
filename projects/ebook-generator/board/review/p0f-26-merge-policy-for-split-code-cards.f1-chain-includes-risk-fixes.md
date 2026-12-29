@@ -109,7 +109,25 @@ the hand skip-rule lines (`.m1-gathered` AC9).
 ## Review
 
 - Reviewer agent: `reviewer-spec`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-26-merge-policy-for-split-code-cards`
+- Round 1: PASS — fresh `reviewer-spec`, Opus 5.5 high, 2026-12-29. Verdict word for word:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/split-code-cards.md:38 vs :84-88; factory/scripts/chain.sh:109 | Line 38 says to run `chain.sh` "from the knowledge-repo checkout", and that sentence introduces the table that includes `--check-base`. But `--check-base` sets `CHAIN_REPO="$PWD"`, so it has to be run from the app worktree, as §The base check says. | A reviewer follows the table and runs `chain.sh --check-base c1.f2-b` from the knowledge-repo root. No `origin/card/*` refs exist there, so every closed card prints `missing origin/card/<id>` and the script exits 2. That is a false High on a correct branch. It fails closed, and §The base check gives the right location. |
+| 2 | Medium | factory/standards/split-code-cards.md:71-77 | The three-line snippet does not stop when `--tip` fails. The "stop" instruction is prose after the block. | A session pastes the block and `--tip` exits 1 (for example, a closed card has no branch on origin). `$tip` is empty, so `git branch … ""` fails. `worktree.sh create <child>` still runs and, as :68-69 says, branches from the app checkout's current branch (main). That is the wrong base this section exists to prevent. The base check at review catches it, so the cost is a wasted round. |
+| 3 | Medium | factory/standards/split-code-cards.md:46-48, :77; factory/scripts/lib.sh:728-733 | When a fetch fails, `--tip` and `--check-base` warn on stderr and go on with the refs already in the clone, then exit 0. The standard does not mention this warning. :77 tells the session to stop only on a non-zero exit, so an exit 0 with the warning reads as safe. | Session B is on another machine. Its app clone holds an earlier push of `origin/card/c1.f1-a`, made before the final fix commit, and the fetch fails. `--tip c1.f2-b` prints `origin/card/c1.f1-a` at the old commit and exits 0. f2-b branches without a's fix. If the reviewer's `--check-base` runs on the same offline clone, it passes too. That needs several coincidences, so Medium. |
+| 4 | Medium | factory/standards/split-code-cards.md:91-93; factory/scripts/chain.sh:118-119; factory/scripts/lib.sh:721-724 | §The base check says only what exit 2 and exit 0 mean. `--check-base` also exits 1: outside a git checkout, or when main cannot be found ("Set FACTORY_APP_MAIN"). The general note at :46 says "not answerable" and does not say whether the reviewer may still PASS. | A reviewer gets exit 1 with "cannot tell which branch is main". Nothing in the base check says the check is still owed, so the reviewer can PASS without the base check ever having run. |
+| 5 | Low | factory/standards/split-code-cards.md:29-33; factory/scripts/lib.sh:620-623, :640 | By the prose, a card is a member if its `parent:` "leads back" to the root, and only the `.m<n>` card itself is excluded. The script also leaves out that card's own fix cards: `c1.m1-x` is the root of its own chain, and `chain.sh c1.m1-x.f1-y` prints `root c1.m1-x`. | Someone reading the prose would count `c1.m1-x.f1-y` as a card of chain `c1`, for example when writing the HANDOFF chain line. Low, because :37 says never to work it out by hand. |
+| 6 | Low | factory/standards/review-loop.md:216 | This card edited the paragraph, but it still says "`split.sh`'s "It gates nothing" is wrong for it". `split.sh` no longer writes that text (p0f-61; factory/scripts/tests/chain.sh:279-282). | A reader looks for "It gates nothing" in a new `risk-` card and does not find it. |
+| 7 | Low | factory/agents/implementer.md:38-40 vs factory/standards/split-code-cards.md:84-85 | The standard requires "the author before asking for review" to run the base check. `implementer.md` only points the author at `--tip`. | An implementer releases a chain card without running `--check-base`. The reviewer catches it, at the cost of a round. |
+
+Notes: Read all three changed files, chain.sh and the lib.sh chain helpers; grepped factory/, AGENTS.md, README and HANDOFF: no other prefix-based chain description or hand loop left. AC1-AC5 met; the standard matches chain.sh's options, output strings, exit codes and membership rules apart from rows 1, 3 and 5. Line counts: split-code-cards 126, review-loop 296, implementer 74, each with INDEX. Out of scope, not graded: stale "claim.sh cannot see a chain yet" at split-code-cards.md:97 and :121-126 (owned by .m1-gathered/.f2). Not verified (no shell): any-tool.sh, known-issues-rule.sh, chain.sh runs, git show 2158658f; AC5 checked by tracing chain_load, chain_root_of and chain_members on the reproduction board plus tests/chain.sh:22-27, :139-147.
+````
+
+Closure: Passed. Findings 1-7 to `.m1-gathered`.
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -119,3 +137,4 @@ the hand skip-rule lines (`.m1-gathered` AC9).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: done; chain membership, tip and base now come from `chain.sh`. Released to review (fresh `reviewer-spec`). Next: `.f2`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 PASS recorded; findings 1-7 to `.m1-gathered` (AC15-AC21). Closing.
