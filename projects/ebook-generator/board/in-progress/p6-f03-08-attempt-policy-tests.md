@@ -4,14 +4,14 @@ title: "Write failing tests for an order job's attempts, deadlines, events and s
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f03-generation]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M2
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-747442ec
+claimed_at: 2026-12-29T23:42:33+0530
+branch: card/p6-f03-08-attempt-policy-tests
 created: 2026-12-29
 ---
 
@@ -85,3 +85,4 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read, tested by overlapping the seal and the save) and Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) must be settled by this card's author and reviewer.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC3: the render fake returns non-PDF or text-free bytes (`plans/feature-04-validator.md` Risk 12, coordinator note). No other criterion changed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 finding 8): Files to load points the map's §Choices at `module-map-choices.md`, where A1-A21 moved. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-747442ec: claimed.
