@@ -4,13 +4,13 @@ title: "Give the disclaimer wording in force when a book was ordered, per kind a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T13:52:55+0530
+branch: card/p6-f04-01-dated-disclaimer-wording
 created: 2026-12-29
 ---
 
@@ -77,3 +77,4 @@ Known-issues lists by the rule for `content-policy` (re-run 2026-12-29): none na
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
