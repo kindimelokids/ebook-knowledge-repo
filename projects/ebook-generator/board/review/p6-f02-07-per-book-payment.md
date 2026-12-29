@@ -162,3 +162,8 @@ Round 1 fixes (Highs only; the Mediums and Lows are `p6-f02-07-per-book-payment.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 2 ready: High 1 fixed 04bb97c, High 2 recorded exception; branch pushed, not merged
 
 - 2026-12-29 coordinator: `modules:` narrowed from `ebook-app/test` to the three test files the round 1 exception allows, so prefix-aware claims (p0f-65) do not hold every test-file card behind this one. Branch diff touches only these three (round 1 and plan reviewers checked).
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 PASS; merged `card/p6-f02-07-per-book-payment` into ebook-app master at e83ce0c (`merge-card.sh` exit 0, full suite green in its own worktree). `tests/f02-pay` stays in `tests/PENDING` for `p6-f02-11` (14 tests, all `createOrders`/`onPaymentConfirmed`). Next: `p6-f02-07-per-book-payment.m1-gathered` (todo).
+
+## Closure
+
+Passed round 2; round 1 Mediums/Lows in `.m1-gathered` and known-issues-architecture-part2; merged at e83ce0c
