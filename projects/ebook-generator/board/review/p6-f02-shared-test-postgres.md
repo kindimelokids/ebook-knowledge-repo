@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts, ebook-app/package.json]
+modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: []
 milestone: M1
 repo: ebook-app
@@ -115,3 +115,4 @@ delivery without lowering quality; coordinator decision, owner-delegated, recomm
   their own `startTestPg` copies (pending suites, outside `modules:`); they still start a cluster each when their cards land.
   Needs reviewer-code (implementation kind). Not merged.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). 
+- 2026-12-29 coordinator: `ebook-app/package.json` dropped from `modules:`. The branch never changed it, and the claim was holding `p6-f03-03-placeholder-pictures`.
