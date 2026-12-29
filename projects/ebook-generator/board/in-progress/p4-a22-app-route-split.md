@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md]
+modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md]
 depends_on: []
 milestone: M3
 repo: knowledge-repo
@@ -35,18 +35,18 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
 
 ## Acceptance criteria
 
-- [ ] AC1 — `adr/0011-app-route-split.md` (status `proposed`, INDEX first, ≤300 lines) decides the `modules:` entry for a
+- [x] AC1 — `adr/0011-app-route-split.md` (status `proposed`, INDEX first, ≤300 lines) decides the `modules:` entry for a
   screen card: one route folder (`ebook-app/src/app/<route>`) per route it adds or edits, and a file entry for each shared
   glue file it edits (`layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, the A22 helpers). It names every
   route folder that exists or that a todo card creates, and which feature's cards hold it.
-- [ ] AC2 — The ADR decides the same question for `languages` (the string catalogue) and `ui-kit`: split them (for example
+- [x] AC2 — The ADR decides the same question for `languages` (the string catalogue) and `ui-kit`: split them (for example
   one string file per feature) or keep them whole, with the reason. It recomputes the longest todo chain under its choice
   (the method of `plans/milestones.md` §Dependency conflicts) and states the before (53) and after.
-- [ ] AC3 — It states that a folder entry is safe beside file entries inside it only once `p0f-65-claim-prefix-aware-modules`
+- [x] AC3 — It states that a folder entry is safe beside file entries inside it only once `p0f-65-claim-prefix-aware-modules`
   is done, and that until the ADR is accepted every card keeps `ebook-app/src/app` whole.
-- [ ] AC4 — `module-map.md` §Files no module owns and `module-map-choices.md` A22 say the same as the ADR, marked "takes
+- [x] AC4 — `module-map.md` §Files no module owns and `module-map-choices.md` A22 say the same as the ADR, marked "takes
   effect when ADR 0011 is accepted"; `adr/INDEX.md` gets the row.
-- [ ] AC5 — The ADR lists, as its Follow-ups, the planner step that re-modules the todo screen cards once it is accepted
+- [x] AC5 — The ADR lists, as its Follow-ups, the planner step that re-modules the todo screen cards once it is accepted
   (`p5-milestone-reorder` AC5 seeds it).
 
 ## Files to load
@@ -59,6 +59,9 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
 | `projects/ebook-generator/adr/0010-test-tooling.md` §Decision item 9 | the same per-file pattern for tests |
 | `projects/ebook-generator/plans/milestones.md` §Next speed lever, §Dependency conflicts | the chain and the check |
 | `factory/standards/claim-protocol.md` §Module exclusivity | how `modules:` is enforced |
+| `plans/feature-*.md` phase tables and §Module exclusivity maps | AC1, AC2: the routes and the chain (coordinator note 2026-12-29) |
+| the todo cards' `modules:` and `depends_on` front matter, by script, not whole cards | AC2: the chain (coordinator note 2026-12-29) |
+| a listing of `ebook-app/src/app` on `origin/master` | AC1: the route folders that exist (coordinator note 2026-12-29) |
 
 ## Out of scope
 
@@ -67,7 +70,9 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card, and module-map card for the map part) on
+  2026-12-29, 3 items fixed: the chain-link count in §Consequences re-counted from `run-output.txt` `-w`; three dropped
+  edges that name a call restored (KEEP); `p6-f12-05`'s three page edges added (ADD); tie-breaking made deterministic (a copy run gave another 37-card path). Re-run from a copy under three hash seeds: identical output.
 
 ## Review
 
@@ -80,3 +85,11 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
   coordinator's decision (owner-delegated, recommended option; HANDOFF §Decisions). Milestone M3: it must be accepted
   before M3's screen cards are re-moduled.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627 (architect): coordinator note (2026-12-29, owner-delegated) applied: Files to
+  load gains the plans' phase tables and exclusivity maps, the todo cards' front matter by script, and the `src/app` listing
+  on `origin/master`; ADR 0011 Decision 7 says re-moduling from a folder to route sub-folders is safe only after `p0f-65` is
+  done. To map cards to routes the author also read each `src/app` card's Goal and grepped their bodies for screen ids, URL
+  paths and "Why these dependencies" (only the eight dropped edges' lines were read). `modules:` gains
+  `prototypes/app-route-split` and `prototypes/INDEX.md`, new paths no in-flight card held: the measurement is the ADR's
+  evidence (architect.md §Output). Wrote ADR 0011 (proposed), the prototype (`measure.py`: 53 → 37), `adr/INDEX.md` row,
+  module-map §Files no module owns and A22's amendment, both marked "takes effect when ADR 0011 is accepted".
