@@ -22,9 +22,10 @@ created: 2026-12-22
 2. [Acceptance criteria](#acceptance-criteria)
 3. [Files to load](#files-to-load)
 4. [Out of scope](#out-of-scope)
-5. [Pre-flight](#pre-flight)
-6. [Review](#review)
-7. [Handoff log](#handoff-log)
+5. [Evidence](#evidence) — which check proves which criterion
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -49,9 +50,21 @@ created: 2026-12-22
 
 - Anything else in `p0f-47`'s review; each finding has its own card.
 
+## Evidence
+
+All checks are self-test cases in `factory/scripts/tests/any-tool.sh`. They failed in `db308f23` (tests first) and pass in `47fb688b`.
+
+| AC | Check (label in the script) | Result |
+|---|---|---|
+| AC1 | "a Claude name in a checkout with a space in its path fails" | failed before, passes now |
+| AC2 | "... and so does: Dispatch a Subagent with the Agent tool." / "Use the Agent tool here." / "Ask with askuserquestion." fail the check; "an Agent column heading passes" | first and third failed before; all pass now |
+| AC3 | "a repo with files reports a count of 3"; "a repo with no files read fails"; the real-repo label ends "(46 files read)" | failed before (no `count_files`, `names_in`), pass now |
+| AC4 | every `factory/scripts/tests/*.sh` run under `/bin/bash` (3.2.57): any-tool, board-scripts, chain, dry-run, gate-records, known-issues-rule, sandbox, session-identity | all exit 0, no FAIL line |
+
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-29, 1 item fixed
+      (a `-i` match on `agent tool` is anchored to `the`/backtick so "agentic tool" and column headings do not trip it).
 
 ## Review
 
@@ -64,3 +77,4 @@ created: 2026-12-22
 - 2026-12-22 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-47` round 1. No card waits for it.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/tests/any-tool.sh`, because AC1-AC3 change any-tool.sh. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: `names`/`files_of` replaced by `files_of`, `count_files`, `names_in` (reads paths line by line, so spaces are kept; case-insensitive; `the Agent tool` with or without backticks; fails on zero files; the real-repo label says how many were read). Tests first in `db308f23`, fix in `47fb688b`. All 8 scripts in `factory/scripts/tests/` pass under bash 3.2.57. Next: independent review.
