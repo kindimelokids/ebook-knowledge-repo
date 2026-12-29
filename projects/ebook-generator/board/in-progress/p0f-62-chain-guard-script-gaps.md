@@ -80,7 +80,15 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script) on 2026-12-29, 0 items fixed.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `lib.sh` `chain_claim_refusal` (module overlap with a closed, unmerged chain -> `chain_unmerged` -> held) and `chain_merge_advice`; tests `AC6 a closed chain that has not merged holds its modules` ... `pick a card off the chain's modules`, `AC6 ... and to merge it first` (dependency refusal); `mod-cm2`/`mod-cm3` still claimable | yes |
+| AC2 | `lib.sh` `chain_claim_refusal` first block; tests `AC2b` (disjoint modules `ot.f1-a` in-progress; both `[]` with `oe.f1-a` in review; card outside the chain claimed) | yes |
+| AC3 | `chain.sh` `merged)` branch, header, `factory/INDEX.md` row; tests `AC3m` (0 merged, gone, pruned; 2 not merged; 1 failed fetch, no origin, no main; 3 no chain) | yes |
+| AC4 | failing commit 0a03ac41 (32 failures), fix commit follows; `for t in factory/scripts/tests/*.sh; do /bin/bash $t; done` all 0 failures; no bash 4 syntax | yes |
+
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -97,3 +105,6 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
   (both hold `lib.sh`; those two now depend on this card). `factory/INDEX.md` is in the modules
   for AC3's row; `p0f-50` and `p0f-54…m1` (todo) also hold it, and `claim.sh` serializes them.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: test-first: 0a03ac41 holds the new checks, 32 failed on it (AC1 10, AC2 9, AC3 13); fix commit after it, tests/chain.sh 0 failures. Whole suite under /bin/bash: board-scripts, chain, dry-run, gate-records, known-issues-rule, session-identity, any-tool all pass.
+  Deviations: (1) the old check `AC6 a closed chain frees its modules` (mod-cm1) asserted the behaviour AC1 removes; it now asserts the hold, and mod-cm2 (merged) / mod-cm3 (branch gone) assert the release. (2) `chain_unmerged`'s fetch now uses `--prune` (so the claim guard and `--merged` agree). (3) when a card both shares modules with an in-flight sibling and is of its chain, `module_holder`'s older refusal fires first; both exit 3 and name the card. (4) `claim-protocol.md` and `split-code-cards.md` still describe the hand rules: out of scope, `p0f-26...m2-gathered`.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1).
