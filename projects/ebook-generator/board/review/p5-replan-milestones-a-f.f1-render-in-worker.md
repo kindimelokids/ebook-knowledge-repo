@@ -146,3 +146,16 @@ Notes: H1 is verified: 17c builds and exposes render (startWorker returns {ai, j
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): round 1 fixes done (table under §Review); 17c's chain place
   unchanged (after `f03-05`, `f03-17a`; before `f03-17`); A's chain 5. Next: `reviewer-plan` round 2, Opus 5.5 at `high`.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 fixes done; reviewer-plan Opus 5.5 high, round 2
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| hash-seam | `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
