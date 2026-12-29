@@ -41,7 +41,9 @@ pages of `p6-f05-02`, in English or Hindi. The part headings and fixed words go 
 ## Acceptance criteria
 
 - [ ] AC1 — Given valid how-to content in English and in Hindi, when it is composed and rendered, then its pages come in
-  feature-05 AC1's order; each chapter starts on a new page with its title, then what you will achieve, what you need,
+  feature-05 AC1's order, the disclaimer page when the content holds one, in the theme's heading and body styles (AC8;
+  the theme drew none);
+  each chapter starts on a new page with its title, then what you will achieve, what you need,
   the numbered steps, common mistakes and how to check it worked, each under its heading, then its extras in AC18's
   order (AC14); the answer key groups answers under each chapter's title (AC20); the page is 6×9 in (AC24), no page is
   blank (AC2).
@@ -66,6 +68,7 @@ pages of `p6-f05-02`, in English or Hindi. The part headings and fixed words go 
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/board/done/p6-f04-02-disclaimer-page-drawn.md` §Acceptance criteria | the Course disclaimer page this type's matches (AC1) |
 | `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Type interface, §Risks rows 1, 10 | shapes; G8's reading |
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §A. Parts and page order, every type, §D. How-to / guide, §F. Extras and the answer key, §G. Image places, §H. Page size and print files | the how-to template |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3, 5, 6) | `RenderInput`, fonts, language |

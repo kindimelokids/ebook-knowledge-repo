@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
-depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book, p6-f03-12-attempts-to-the-callers-policy]
+depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book, p6-f04-07-version-validation-record]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -37,7 +37,8 @@ policy path (`p6-f03-11`, `-12`).
 ## Why these dependencies
 
 `p6-f05-08` (its failing tests). `p6-f05-07` (the last type card: every type's outline, template and `imagePlaces`).
-`p6-f03-12` is the last card on `generation`: every other card on it leads to it.
+`p6-f04-07-version-validation-record` is the last open card on `generation` (`p5-03`'s; it follows `p6-f04-05` and
+`p6-f03-12`): every other card on it leads to it, so the disclaimer page is already added in an attempt here.
 
 ## Acceptance criteria
 
@@ -87,7 +88,7 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 ## Out of scope
 
 - The checks, the save and the regeneration of a failing part → `p6-f03-11`; policy, queues, events → `p6-f03-12`.
-- The disclaimer page in an attempt → `p5-03`'s cards (plan Risk 8). Real pictures → `p4-09`. Uploads → feature 06.
+- The disclaimer page in an attempt → `p6-f04-05` (done before this card; plan Risk 8). Real pictures → `p4-09`. Uploads → feature 06.
 
 ## Pre-flight
 

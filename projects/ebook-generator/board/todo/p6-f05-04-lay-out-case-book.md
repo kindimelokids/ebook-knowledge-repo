@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
-depends_on: [p6-f05-01-write-case-book, p6-f05-02-disclaimer-and-front-pages, p6-f09-10-pending-and-extra-payment-failed]
+depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f04-12-passed-and-disclaimer-shown]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -38,13 +38,14 @@ fixed words go into `languages` in English and Hindi.
 ## Why these dependencies
 
 `p6-f05-01` (`sectionsOf('reference-case-book')`, valid case content). `p6-f05-02` is the card before this one on
-`layout` and `render`. `p6-f09-10-pending-and-extra-payment-failed` is the last open card on `languages`: every other
-open card on it leads to it (plan Risk 3).
+`layout` and `render`. `p6-f04-12-passed-and-disclaimer-shown` is the last open card on `languages`: every other open
+card on it leads to it, through `p6-f04-11`, `p6-f11-09` and `p6-f09-10` (plan Risk 3).
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given valid case content in English and in Hindi, when it is composed and rendered, then its pages come in
-  feature-05 AC1's order; the contents lists every chapter and every case under it with its page (D9); each chapter's
+  feature-05 AC1's order, the disclaimer page in the case theme when the content holds one (AC8;
+  the theme's §Disclaimer page); the contents lists every chapter and every case under it with its page (D9); each chapter's
   title sits in a bar at the top of its first case page with no opener page, its extras after its last case (D2,
   AC18's order); each case fills exactly one page: its title, one photo and the seven parts in order; the answer key
   groups each chapter's answers under its title (AC20); the page is A4 (AC24) and no page is blank (AC2).
@@ -72,6 +73,7 @@ open card on it leads to it (plan Risk 3).
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/board/done/p6-f04-02-disclaimer-page-drawn.md` §Acceptance criteria | the Course disclaimer page this type's matches (AC1) |
 | `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Type interface, §Risks rows 1, 3, 6, 10 | shapes; G8's reading; empty frames |
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §A. Parts and page order, every type, §C. Reference / case book, §F. Extras and the answer key, §G. Image places, §H. Page size and print files | the case template |
 | `projects/ebook-generator/architecture/book-schema.md` §Parts of a book: stored or composed | composed parts and fixed words |

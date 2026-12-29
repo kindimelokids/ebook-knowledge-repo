@@ -42,7 +42,8 @@ part, then the answer key, and the front pages of `p6-f05-02`, in English or Hin
 ## Acceptance criteria
 
 - [ ] AC1 — Given valid picture-book content in English and in Hindi, with extras and without, when it is composed and
-  rendered, then its pages come in feature-05 AC1's order; each part's title is on its first page and every content
+  rendered, then its pages come in feature-05 AC1's order, the disclaimer page when the content holds one,
+  in the theme's heading and body styles (AC8; the theme drew none); each part's title is on its first page and every content
   page holds one large picture and its sentences (AC15); no page carries the checklist and no extras sit between parts
   (AC16); with extras, "Let's talk and play" comes once after the last part, then the answer key grouped under it
   (AC17, AC20 as amended); without, neither; the contents lists it (AC7); the page is 8.5×8.5 in (AC24), none blank (AC2).
@@ -68,6 +69,7 @@ part, then the answer key, and the front pages of `p6-f05-02`, in English or Hin
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/board/done/p6-f04-02-disclaimer-page-drawn.md` §Acceptance criteria | the Course disclaimer page this type's matches (AC1) |
 | `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Type interface, §Risks rows 1, 6, 10 | shapes; G8's reading; empty frames |
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §Terms used here (Content page), §A. Parts and page order, every type, §E. Children's picture book, §F. Extras and the answer key, §G. Image places, §H. Page size and print files | the picture template |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3, 5, 6) | `RenderInput`, fonts, overflow marks, language |
