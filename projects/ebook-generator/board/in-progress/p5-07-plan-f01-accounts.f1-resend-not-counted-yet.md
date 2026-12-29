@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f1-resend-not-counted-yet
 title: Fix surviving finding — resend-not-counted-yet
 phase: 5
 agent: planner
-status: review
+status: in-progress
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-05-limits-on-link-requests.md]
 depends_on: []
@@ -140,3 +140,4 @@ Notes: Scope 72a59e24 at HEAD 9c4682a. "counted by L2" and "same limits" gone; c
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: the counted resend moved to 01's AC4 group (card 05); 04 names no limit; the unused bot-check port pinned in the plan. Ready for review (`reviewer-plan`, Opus 5.5 high, fresh: not a reviewer of the parent).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). fix: counted resend in card 05 group; card 04 names no limit; unused port pinned
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix High 1
