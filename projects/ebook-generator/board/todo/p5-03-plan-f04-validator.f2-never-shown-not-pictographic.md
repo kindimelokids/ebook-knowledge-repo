@@ -88,3 +88,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p5-03-plan-f04-validator round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: filled in; reproduction run (node: © ® ™ ↔ ✔ ▶ ♥ ☎ `Extended_Pictographic` true, `Emoji_Presentation` false; U+1F600 both true). Claimable once `.f1-suite-walk-upstream-only` is in done/ (`depends_on`; both edit card 11 and the plan). Not claimed.
