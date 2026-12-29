@@ -4,14 +4,14 @@ title: "Keep a book being made, then its first version with its screen PDF, in t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-29T21:59:25+0530
+branch: card/p6-f03-02-first-version-in-library
 created: 2026-12-29
 ---
 
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC2 back to the map's own-transaction `addVersion`; AC3 adds `seal`, no second file on a repeat (plan Risk 3 (g)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read in `seal` and `addVersion`'s locked step) must be settled by this card's author and reviewer.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
