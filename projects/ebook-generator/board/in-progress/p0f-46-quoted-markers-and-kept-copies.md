@@ -32,12 +32,12 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 
 ## Acceptance criteria
 
-- [ ] AC1 — Findings 1 and 2, both made worse by `p0f-44`: a quoted SPLIT or ACCEPTED heading closes no card and stops no split, while a card that was really split stays split. No commit of the user is undone when a hook changes files.
-- [ ] AC2 — Findings 3 and 5: an edit made during a move is kept whether or not it was staged. If the copy cannot be made, the file is not replaced, and the message says so.
-- [ ] AC3 — Finding 4: after two commits on top of ours, the printed command gives up the move and keeps both commits.
-- [ ] AC4 — Findings 6 to 8: a conflict from a merge gets its own message. `worktree.sh remove` refuses a worktree with a merge autostash. A `FACTORY_WT_ROOT` through a symlink gives the same results as the real path.
-- [ ] AC5 — Finding 9: no copy is made of what the script wrote itself; `cleanup.sh` lists the kept copies, and `claim-protocol.md` says what they are.
-- [ ] AC6 — Each behaviour has a check that fails without its fix. If a fix makes the move code in `lib.sh` longer again, look first for a simpler way to move a card, such as a temporary worktree.
+- [x] AC1 — Findings 1 and 2, both made worse by `p0f-44`: a quoted SPLIT or ACCEPTED heading closes no card and stops no split, while a card that was really split stays split. No commit of the user is undone when a hook changes files.
+- [x] AC2 — Findings 3 and 5: an edit made during a move is kept whether or not it was staged. If the copy cannot be made, the file is not replaced, and the message says so.
+- [x] AC3 — Finding 4: after two commits on top of ours, the printed command gives up the move and keeps both commits.
+- [x] AC4 — Findings 6 to 8: a conflict from a merge gets its own message. `worktree.sh remove` refuses a worktree with a merge autostash. A `FACTORY_WT_ROOT` through a symlink gives the same results as the real path.
+- [x] AC5 — Finding 9: no copy is made of what the script wrote itself; `cleanup.sh` lists the kept copies, and `claim-protocol.md` says what they are.
+- [x] AC6 — Each behaviour has a check that fails without its fix. If a fix makes the move code in `lib.sh` longer again, look first for a simpler way to move a card, such as a temporary worktree.
 
 ## Files to load
 
@@ -55,9 +55,22 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-29, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion** (tests: `factory/scripts/tests/board-scripts.sh`, section "p0f-46"; failing first in `558de11e`, fix in `9c7d8601`)
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `card_verdicts` reads a SPLIT or ACCEPTED heading only below `## Handoff log`, where `split.sh` writes it (`handoff_log_heading` makes sure the heading exists first). `kr_commit_paths` finds its own commit by its paths (`kr_move_commit`), not by its whole tree, so a hook that changes files no longer makes the script take a user's commit for its own | "46 AC1": quoted SPLIT closes no card and stops no split, quoted ACCEPTED likewise, a real split stays split with a FAIL below it, a pre-commit hook that stages a file while a user commit lands first |
+| AC2 | `kr_own` notes every state the script writes (`fm_set`, `handoff_append`, `insert_after`, new cards, the marker blocks, the paths at `kr_begin_move` and `kr_commit_paths`). `kr_put_back` keeps a copy of any disk or staged content outside that set, and does not replace a path whose copy failed (`kr_keep`) | "46 AC2": an edit staged by a pre-push hook is kept; with a `cp` that fails the file stays and the message says "could not be copied" |
+| AC3 | `kr_move_commit` walks down from HEAD to the lowest commit of the newest run that holds the move, so `KR_MOVE_COMMIT` is ours with any number of commits on top | "46 AC3": two commits from a post-commit hook; the printed command works; card back, both commits kept |
+| AC4 | `require_no_conflict` has its own message for `MERGE_HEAD`; `worktree.sh remove` refuses `MERGE_AUTOSTASH`; `WT_ROOT` is resolved with `pwd -P` as far as it exists | "46 AC4": conflict from `git merge` (claim and release, no mention of a stash); remove refused, edit comes back after `merge --abort`; `FACTORY_WT_ROOT` through a link: live, not stray, uncommitted file found |
+| AC5 | Copies only for what the script did not write; `cleanup.sh` has a "kept copies of edits" section (lists, never deletes); `claim-protocol.md` §Kept copies | "46 AC5": add fails, undone, no `factory-kept.*`; cleanup lists a copy and `--apply` keeps it; the document names `factory-kept` |
+| AC6 | Each check above was run on the unfixed scripts first: 22 of the new checks failed (`558de11e`), 0 after the fix. A temporary worktree for the move was considered and not taken: it would rewrite `claim.sh`, which no module of this card names. The move code grew by about 60 lines | read the commits |
+
+Beyond the card: a card whose Handoff log heading is missing gets one before the marker, so the marker is read; a SPLIT or ACCEPTED marker written by an older `split.sh` below no log heading would no longer count (none exists on the board).
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending
@@ -69,3 +82,4 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/lib.sh`, `factory/scripts/split.sh`, `factory/scripts/release.sh`, `factory/scripts/worktree.sh`, `factory/scripts/cleanup.sh`, `factory/scripts/tests/board-scripts.sh`, `factory/standards/claim-protocol.md`, because its ACs change lib.sh and its callers split.sh, release.sh, worktree.sh, cleanup.sh, extend board-scripts.sh (AC6) and edit claim-protocol.md (AC5); `depends_on` gains `p0f-61-claim-respects-open-chains` (they share a module). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: tests first (`558de11e`, 22 checks failing), then the fix (`9c7d8601`), both rebased on origin 24134298. Every `factory/scripts/tests/*.sh` run under /bin/bash (bash 3.2): board-scripts.sh 0 failures, chain.sh 0, session-identity.sh 0, any-tool.sh ok (re-run after the rebase), dry-run.sh 0 unexpected, gate-records.sh and known-issues-rule.sh no FAIL line. Files: `lib.sh`, `split.sh`, `release.sh` (one `kr_own` line), `worktree.sh`, `cleanup.sh`, `tests/board-scripts.sh`, `claim-protocol.md`; nothing else. The chain helpers in `lib.sh` were not touched. Released to review/.
