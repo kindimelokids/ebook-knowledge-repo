@@ -4,13 +4,13 @@ title: "Plan feature 11 (admin), core part only, for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-11-admin.md, projects/ebook-generator/plans/feature-11-admin.md]
 depends_on: [p5-01-plan-f02-order, p5-05-plan-f09-payments]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T07:31:03+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -119,3 +119,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-p4-03: seeded by the spec-writer coordinator edit for `plans/feature-02-order.md` Risk 6 (owner-delegated 2026-12-28: recommended option: core part only, depends on p5-01 and p5-05). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
