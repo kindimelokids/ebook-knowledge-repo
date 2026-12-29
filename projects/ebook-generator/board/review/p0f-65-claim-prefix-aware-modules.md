@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 reviewer: reviewer-code
 status: review
-modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
+modules: [factory/scripts/lib.sh, factory/scripts/claim.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 milestone: M1
 repo: knowledge-repo
@@ -74,7 +74,7 @@ holds `ebook-app/test` while todo cards now name single test files.
 |---|---|
 | AC1 | `module_overlap` (lib.sh): trailing `/` stripped, then equal, or one plus `/` starts the other plus `/`. `module_holder` uses it and now returns `<card> <mine> <theirs>`; `claim.sh` names both (`... as 'theirs'`). Tests `65 AC1`: file under held folder, folder over held file, trailing `/` on either side, `a/b` vs `a/bc` and `a/b/c.ts` vs `a/b/d.ts` both claim. A direct table of 14 pairs on `module_overlap` also matched (scratch, not committed). |
 | AC2 | `chain_claim_refusal` loops the chain's modules against the card's with `module_overlap`; the message names the card's entry and the chain's. Tests `65 AC2`: file under chain folder, folder over chain file, trailing `/` on the chain's entry and on the card's, sibling file and `a/bc`-style name claim. |
-| AC3 | Tests committed first (e4c9618c) and run on the old code: 24 `65` checks FAIL, 0 other, `board-scripts.sh` "24 failure(s)". On the final tree: 0 failures. |
+| AC3 | Tests committed first (1564553c) and run on the old code: 24 `65` checks FAIL, 0 other, `board-scripts.sh` "24 failure(s)". On the final tree: 0 failures. |
 | AC4 | `claim-protocol.md` §Module exclusivity: a folder entry holds every path under it, whole path segments, trailing `/` changes nothing, a card names the narrowest paths; step 4 of Claiming points to it. 269 lines. |
 
 Mutants, each run against the `65` block (all killed): (1) plain string prefix, no `/` boundary: killed by `a name that only starts the same is free`; (2) file-under-folder direction only: 9 checks fail; (3) no trailing `/` strip: 5 fail; (4) chain guard back to exact match: 11 fail; (5) `module_holder` back to exact match: 13 fail.
@@ -86,7 +86,23 @@ Notes: `board-scripts.sh` uses plain `release X todo` to free its test cards; th
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-29
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/claim.sh:44-45 (ec89df37); card `modules:` line 8 | The diff edits `factory/scripts/claim.sh`, which is not in the card's `modules:` [lib.sh, tests/board-scripts.sh, claim-protocol.md]. claim-protocol.md §Module exclusivity says a session that finds it needs an undeclared module stops and releases the card so the planner can re-cut it. The handoff log does not record the deviation. AC1 ("claim.sh ... naming both entries") needs this edit, so the card was cut too narrow; the rule still applies. Graded High, not Critical: no card in todo/ or in flight declares claim.sh today, and no other commit touched it during the claim. | While this card is in review/, and in round 2 if it edits claim.sh again, `module_holder` does not count claim.sh as held. A card declaring `factory/scripts/claim.sh` could be claimed alongside it, and two sessions would edit claim.sh at once. Seven done cards (p0f-06/12/13/14/17/61/62) declared exactly that module. |
+| 2 | Medium | factory/scripts/tests/board-scripts.sh (`65` block) | Three of my mutants survive all 30 `65` checks. (a) `module_holder` prints the holder's entry and this card's entry in swapped order. (b) Only one trailing `/` is stripped (`${a%/}`), not all. (c) The `case` patterns are unquoted, so they act as globs. Checks such as "... naming the file" / "... and the folder" grep substrings that appear in the message whichever way the entries are assigned. | Under (a), claiming pm-c-file prints "needs module 'pfx/dir', which card 'pm-h-dir' is working on as 'pfx/dir/c.ts'". That is wrong: the card being claimed declared the file and the held card declared the folder. All 30 checks still pass. Under (b), `y/two//` against a held `y/two/f.ts` is free. Under (c), an entry `y/tw?` (fm_list accepts `?`) would hold `y/two/...`. |
+| 3 | Medium | factory/scripts/lib.sh:251-260 (`module_overlap`) | Only trailing `/` is normalised. `./` prefixes, `//` inside a path and `/./` are not, so one path spelled two ways is two modules. No failure scenario on today's board: none of the 173 distinct module entries in todo/, in-progress/ and review/ uses these spellings. | Scratch board, run end to end through claim.sh: with `y/two` held, `./y/two/f.ts` and `y//two/f.ts` both claim (exit 0), and two sessions could edit `y/two/f.ts`. |
+| 4 | Medium | card Pre-flight; projects/ebook-generator/plans/milestones.md:17, :256; board/HANDOFF.md:52 | The card also delivers a standard (claim-protocol.md), so it is a two-kind card. Under DoD §Which gate applies its pre-flight must name the document checklist as well; it names only the factory-script one. It also does not name the search for files that cite the changed rule. Files that cite it now disagree with it. These files are outside the card's modules, so this is a follow-up card, not a fix here. | milestones.md AC2 / §Claim-time check still says `claim.sh` "compares exact strings" and points at a `case " <mods> "` match that no longer exists. A planner reading it would reason from the wrong rule. HANDOFF.md:52 still says "until it lands". |
+| 5 | Low | card Pre-flight AC3 row; Handoff log | The pre-flight and handoff log cite the test commit `e4c9618c`. That object does not exist; the failing-first commit is `1564553c`. | A reviewer or auditor following the reference gets "Not a valid object name". |
+
+Notes: Reviewed ec89df37 + 1564553c under /bin/bash 3.2.57. 30-pair table on module_overlap symmetric and correct (segment boundaries, trailing / and //, a/b vs a/bc.ts, siblings, parent both ways, grandparent, test vs tests, empty, spaces, *?[] literal). End-to-end scratch board through claim.sh: multi-module sides, folder over file, file under folder, grandparent, near misses free, block-list form held, chain guard correct; messages name both entries. Final tree: all eight test scripts exit 0. Live board: old and new rule hold the same 77 todo cards; only prefix-only pair p0f-54.m1 (factory/agents) vs p0f-66 (factory/agents/implementer.md), correctly held.
+````
+
+Exception (High 1), coordinator decision 2026-12-29, owner-delegated: the `claim.sh` edit stands. AC1 needs it (the message must name both entries), so the card was cut too narrow. `factory/scripts/claim.sh` is now in `modules:`. No card in `in-progress/`, `review/` or `todo/` declares it. Mediums 2 and 3 go to `p0f-65-claim-prefix-aware-modules.m1-gathered`, Medium 4 to `.m2-gathered`.
 
 ## Handoff log
 
@@ -94,5 +110,6 @@ Notes: `board-scripts.sh` uses plain `release X todo` to free its test cards; th
   can edit one file today. Until it lands, a new card that touches `ebook-app/test` names exact files, never the folder
   (HANDOFF §Milestone order).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
-- 2026-12-29 implementer: tests first (e4c9618c, 24 fail); implemented module_overlap in lib.sh, claim.sh message, claim-protocol.md; full factory suite green; released to review.
+- 2026-12-29 implementer: tests first (1564553c, 24 fail); implemented module_overlap in lib.sh, claim.sh message, claim-protocol.md; full factory suite green; released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). prefix-aware module holds; AC-to-evidence in Pre-flight
+- 2026-12-29 implementer (round-1 fix): the diff edited `factory/scripts/claim.sh`, which the card did not declare. Recorded exception, coordinator decision (owner-delegated): `claim.sh` added to `modules:`; no other card in flight or in todo/ declares it. Low 5 fixed: the failing-first commit is 1564553c, not e4c9618c. Mediums 2-4 seeded as `.m1-gathered` and `.m2-gathered`.
