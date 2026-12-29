@@ -4,7 +4,7 @@ title: "Compose a Course book's content into its screen layout, in English and H
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f02-08-form-complete-and-pages]
 milestone: A
@@ -143,3 +143,4 @@ Notes: H1 and H2 are closed (all 8 round 1 survivors are killed; the opener is n
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). round 1 fixed: H1, H2, M3, M4, M7; 559/559, tsc, build, pre-review pass; 15 mutants killed
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer, closing): round 2 PASS. Findings 2, 3 seeded into `p6-f03-04-compose-course-book.m2-gathered` (milestone A, off the critical path); findings 1, 4, 5 appended to `.m1-gathered` as AC4-AC6, which now depends on `.m2-gathered` (both hold `layout`).
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer, closing): merged `894c19f`; released to done.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to done/. Passed: round 2 VERDICT: PASS
