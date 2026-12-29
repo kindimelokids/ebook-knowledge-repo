@@ -3,7 +3,7 @@ id: p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth
 title: "Grade card p6-f05-11 as payment code, and keep the payment-confirmed path free of the for-sale check"
 phase: 5
 agent: planner
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md, projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p5-04-plan-f05-book-types
 depth: 1
 source: review of p5-04-plan-f05-book-types round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T08:22:47+0530
+branch: 
 ---
 
 # p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth — fix surviving finding: off-sale-card-payment-depth
@@ -91,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: created by split.sh from p5-04-plan-f05-book-types round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
