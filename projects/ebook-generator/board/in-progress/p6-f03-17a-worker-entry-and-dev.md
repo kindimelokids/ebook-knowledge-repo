@@ -4,7 +4,7 @@ title: "npm run dev starts the web process and a worker that reaches the same da
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 milestone: A
@@ -165,3 +165,4 @@ Notes: Diff 40a7efe..ed2be94, 7 files, all declared, tests first. Trial merge on
   - Pre-existing, not this card's: `next dev` and `next build` warn about Node modules in `instrumentation.ts` for the
     edge runtime (the file's own comment records it).
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete; 543/543, tsc, build green; render slot for p6-f03-17c
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL on H1; fixing H1 and M2-M4 (coordinator decision)
