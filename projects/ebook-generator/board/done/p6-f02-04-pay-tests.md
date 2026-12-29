@@ -4,7 +4,7 @@ title: "Write failing tests for a per-book payment confirmed once accepting its 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered, p6-f02-map-sync]
 repo: ebook-app
@@ -288,3 +288,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3 (coordinator): closed by split (round 2 FAIL, Highs 1-2) into `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`, which also carries Mediums 3-6; Lows 7-10 are in `p6-f02-04-pay-tests.m1-gathered`. AC1 and AC3 unticked with the fix card beside them. Branch `card/p6-f02-04-pay-tests` is pushed, not merged (split-code rule 1); the chain merges after `p6-f02-pending-test-suites` lands (the `tests/PENDING` decision).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. round 2 split into 1 fix card(s)
