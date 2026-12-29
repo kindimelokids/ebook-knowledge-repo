@@ -108,7 +108,20 @@ OK pre-review p6-f02-08-form-complete-and-pages: all checks passed
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1:
+VERDICT: FAIL
+
+````
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `src/modules/orders/problem-words.ts:5-7`; `test/helpers/conditionals.ts` (`props.error` row); `test/helpers/explore.ts` | No test renders the page-count message for the no-range case. That case is a count typed with no tier chosen, or a reopened order whose tier is off sale; it shows `form.error.pages.min` ("At least 24 pages." / "कम से कम 24 पन्ने।"). `explore` cannot clear a radio, so it never reaches this state. `KNOWN` does not list `form.error.pages.min`, and `order-form-app.test.ts` always picks a tier before typing pages. | Mutant: delete the `p.range === null \|\| p.tier === null ? … :` branch. Typing "5" in pages before choosing a tier then replaces the whole form with "Something went wrong", and the user's answers are lost (checked by hand in en and hi). The mutant passes `order-form-app`, `rendered-words`, `orders-form` and `orders-form-complete`. A second mutant puts a Latin word in the Hindi min message ('कम से कम {min} pages।'); it also passes the whole suite, `languages.test.ts` included. The real code is correct today (probe: "कम से कम 24 पन्ने।"). |
+| 2 | Medium | `src/modules/ui-kit/components.tsx:557`, `index.ts:4`; `src/modules/orders/order-form.tsx` | `FieldError` is exported and tested "for a group that is no Field (tiles, a radio row)", but nothing in `src/` uses it. Type and tier problems appear only in the step-3 notice, not next to their tiles. Re-cut decision (1) is only partly followed. | A user who leaves the type unset sees "Choose what kind of book you want." on step 3, but nothing by the type tiles on step 2. AC1 still holds because the notice names the field, and design `#s-recov` shows field messages only for topic and pages. The unused `FieldError` export is dead code. |
+| 3 | Medium | `knowledge-repo architecture/module-map.md` (rows `languages`, `ui-kit`, dependency row `orders`); `known-issues-architecture-part2.md` §p6-f02-08 | The map-sync note covers only the `orders` shapes. Three new public interfaces are recorded nowhere: `languages.digitsToAscii` (which `orders` now imports), `ui-kit` `Field.error`/`errorFor` and `FieldError`. | No failure scenario identified. The next card that reads the map will not know these exist. |
+| 4 | Low | `src/modules/orders/form-model.ts:207-210` (`withPagesIn09`), `readPages` | Every page count that is a whole number is stored as `String(Number(text))`. 309 or more digits are kept as "Infinity". 17 or more digits lose precision: "12345678901234567890" is kept as "12345678901234567000". | Probe: 400 nines on a Hindi page are stored as "Infinity", and `/new?order=<id>` shows "Infinity" in the pages box. That is a Latin word, and not the count as entered. The input is unrealistic. |
+| 5 | Low | `src/app/new/page.tsx:20` | A signed-out user is sent to `redirect('/sign-in?next=/new')`, which drops `?order=<id>`. | A user who follows the address of their kept order while signed out lands on an empty form after signing in. Today only the local stand-in exists; it matters once feature 01 adds real sign-in. |
+
+Notes: Diff 5fb0163..0ef9bd2 (23 files), all in modules. Tests first: at c9fe9e9, 18 tests fail. Trial merge onto e34f84d was clean: npm test 495 (493 pass, 1 fail = AC4 tmpdir race, 1 skip), tsc clean, build 0. All five ACs met: incomplete refusal before checkTopic (mutant killed by four AC1 tests); ranges worded per language; "३०" read as 30; only Basic and Premium offered. IDOR: draftOf filters on user_id and state='open'; another user's order gives an empty form and is not leaked. Deriving the reader level is faithful to the spec. Re-cut (2)-(5) are followed; (1) is partial. Crafted language through the real action: 'fr', 'EN' and '<b>x</b>' are refused with the field named and no Latin on the Hindi page; `7` still gives "try again". Mutants: 11 killed, 2 survived (finding 1).
+````
 
 ## Handoff log
 
