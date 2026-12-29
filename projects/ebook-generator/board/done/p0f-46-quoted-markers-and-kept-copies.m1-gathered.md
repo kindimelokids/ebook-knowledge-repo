@@ -4,7 +4,7 @@ title: "p0f-46 leftovers: a check for the symlink half of finding 8, and where t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 severity: High
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-46-quoted-markers-and-kept-copies, p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit]
@@ -152,3 +152,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL (verdict pasted above). Split by split.sh into `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven` (findings 1 and 2, coordinator decision, owner-delegated). Findings 3-5 appended to `p0f-46-quoted-markers-and-kept-copies.m2-gathered`. AC3 unticked: the repair is correct on the cases the reviewer tried, but its checks cover only an added file, and a quoted path is repaired falsely.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. round 2 split into 1 fix card(s)
