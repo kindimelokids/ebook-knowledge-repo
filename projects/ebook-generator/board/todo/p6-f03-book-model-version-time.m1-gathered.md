@@ -1,0 +1,80 @@
+---
+id: p6-f03-book-model-version-time.m1-gathered
+title: "versionTime leftovers, round 1: the year range, the fraction test, the sub-millisecond part"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+severity: Medium
+modules: [ebook-app/src/modules/book-model, ebook-app/test]
+depends_on: [p6-f03-book-model-version-time]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-book-model-version-time.m1-gathered — versionTime leftovers
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: round 1 of `p6-f03-book-model-version-time` (PASS, merged at 7e3901b). Findings 1 to 3 (Medium and Low), each row word for word, are follow-up cards by `review-loop.md` §Follow-up cards.
+
+Effort: implementer Sonnet at `medium`; reviewer `reviewer-code`, Opus at `medium`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Round 1 finding 1 (Medium), verbatim below. Done when `versionTime` throws `RangeError` for any finite `ms` whose local year (at +05:30) is outside 0000-9999, each of the three inputs in the failure column throws, and a mutant that removes the check fails a test.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `src/modules/book-model/version-time.ts:13-19` | A finite `ms` whose local year falls outside 0000-9999 does not throw. It returns a string that is not RFC 3339, which goes against AC1 ("returns that instant as an RFC 3339 date-time"). The guard on line 14 catches only the last ~5.5 h before 8.64e15, and no test covers it: a mutant that removes it survives. | `versionTime(1e15)` returns `33658-09-27T07:16:40+05:30`. `versionTime(Date.parse('9999-12-31T18:30:00Z'))` returns `10000-01-01T00:00:00+05:30`. `versionTime(-62198755200000)` returns `00-1-01-01T05:30:00+05:30`. All three fail `validate`'s `createdAt` date-time check, and `Date.parse` gives NaN. A caller that passes microseconds by mistake (for example `Date.now()*1000`) gets no error at the stamp. Only later does `freeChecks`/`validate` (fail-closed) report "createdAt is not a date-time". No correct clock reaches this range, so Medium. |
+
+- [ ] AC2 — Round 1 finding 2 (Medium), verbatim below. Done when a test pins a fraction under 100 ms (for example `.005` gives `.005`) and the `padStart(3)` to `padStart(2)` mutant fails it.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | `test/book-model.test.ts` (test "AC1: versionTime keeps a fraction of a second, so the instant is never another") | The test checks only one fraction, `.250`. A mutant that changes `padStart(3, '0')` to `padStart(2, '0')` passes the whole suite. | With that mutant, `versionTime(Date.parse('2026-12-31T19:00:00.005Z'))` writes `...00:30:00.05+05:30`, which is 50 ms, a different instant. The test's name promises the instant is never another, and it does not check that for fractions under 100 ms. |
+
+- [ ] AC3 — Round 1 finding 3 (Low), verbatim below. Done when the behaviour for a sub-millisecond `ms` (floor, as `Date` does, or a throw) is stated in the docstring and pinned by a test, and a `Math.round(ms)` mutant fails it.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Low | `src/modules/book-model/version-time.ts:9-10,15` | A sub-millisecond fraction of `ms` is dropped without notice (`Date` truncates it, which here means floor). The docstring says "with a fraction only when `ms` has one, so the answer is always the same instant". No test pins either behaviour: a `Math.round(ms)` mutant survives. | `versionTime(0.5)` returns `1970-01-01T05:30:00+05:30`, and `Date.parse` of that is 0, not 0.5. `versionTime(1767205800000.7)` reads back as `...000`. Every `now` in `src` is `() => number` from a Date.now-style clock and gives whole ms. Flooring also never moves an instant across a year boundary, so the copyright year cannot go wrong. Low. |
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `src/modules/book-model/version-time.ts` | the function |
+| `test/book-model.test.ts` | the versionTime tests |
+| `projects/ebook-generator/board/done/p6-f03-book-model-version-time.md` §Review | the verdict these rows come from |
+
+## Out of scope
+
+- Callers of `versionTime` (`p6-f03-10`, `p6-f03-11`).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+- Round 2: pending (must be a **fresh** reviewer)
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filed from round 1 of `p6-f03-book-model-version-time` (findings 1 to 3, verbatim), on the coordinator's instruction. Not claimed.
