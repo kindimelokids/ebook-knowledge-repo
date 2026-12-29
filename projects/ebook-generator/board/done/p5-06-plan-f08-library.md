@@ -4,7 +4,7 @@ title: "Plan feature 08 (library and downloads), screen-PDF download, for the co
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-08-library.md, projects/ebook-generator/plans/feature-08-library.md]
 depends_on: [p5-04-plan-f05-book-types]
 repo: knowledge-repo
@@ -170,3 +170,4 @@ Closure: Passed. Findings 1-14 to `specs/features/known-issues-f08.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: **coordinator item (finding 4)**: edit `p6-f03-16` AC4 (My Library lists the failed order as "refunded", not absent) and `p6-f03-15` AC3 ("the book is gone from My Library") on their cards before either is claimed, or 06 cannot pass AC1 and AC3 together.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: **coordinator item (finding 5)**: module-map edits of plan Risk 16 (`library`: `download(requester, …)`, `open`, `unavailableFiles`, Owns `library_links`; `orders.listFor`; `images.read`; `notify {inAppOnly}`) and the account-deletion.md row for `library_links`, before `p6-f08-04` is claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: **coordinator item (finding 7)**: for the owner bulk review, the link-open cost risk: opens per 15-minute link are unbounded, each a fresh origin read; 500 opens of a 140 MB book ≈ 70 GB × $0.317 ≈ ₹2,050 against a ₹122 price (with finding 6: sizes measured on placeholder pictures understate it).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 1 VERDICT: PASS
