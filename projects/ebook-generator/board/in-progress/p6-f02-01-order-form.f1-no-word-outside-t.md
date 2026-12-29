@@ -4,7 +4,7 @@ title: "Fix surviving finding: a word written outside languages.t must fail the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ parent: p6-f02-01-order-form
 depth: 1
 source: review of p6-f02-01-order-form round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T12:39:00+0530
+branch: card/p6-f02-01-order-form.f1-no-word-outside-t
 ---
 
 # p6-f02-01-order-form.f1-no-word-outside-t — fix surviving finding: no-word-outside-t
@@ -99,3 +99,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p6-f02-01-order-form round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
