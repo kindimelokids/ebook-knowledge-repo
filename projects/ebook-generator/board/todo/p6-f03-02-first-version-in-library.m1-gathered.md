@@ -28,7 +28,7 @@ created: 2026-12-29
 
 ## Goal
 
-Gathered. Source: `p6-f03-02-first-version-in-library` round 1 (FAIL on High 1, fixed on that card), findings 2, 6 and 7, verbatim below.
+Gathered. Source: `p6-f03-02-first-version-in-library` round 1 (FAIL on High 1, fixed on that card), findings 2, 6 and 7, and round 2 (PASS) finding 1, verbatim below.
 Medium 3 (test files in `modules:`), Medium 4 (map sync) and Medium 5 (`library.setup()`) are handled elsewhere (that card's handoff log).
 
 ## Acceptance criteria
@@ -48,6 +48,11 @@ Medium 3 (test files in `modules:`), Medium 4 (map sync) and Medium 5 (`library.
 | 7 | Low | `library.ts:104-105` | Version 1's profile is not compared with the profile stored on the book by `createBook`. AC4 asks only for later versions to match version 1. | In my scratch test (R6), a version 1 with another `topic` was kept, so `library_books.profile` and the versions disagree. Nothing reads `library_books.profile` yet. |
 
   The card either compares version 1's profile with the book's and refuses naming the rule `profile`, or records on this card why `library_books.profile` is not read.
+- [ ] AC4 — Round 2 finding 1 (Low), verbatim:
+
+| 1 | Low | `src/modules/library/library.ts:115-120` (test: `test/library.test.ts`) | No test checks that a file is removed when the locked step throws after the put. My mutant M4 sets `kept = true` before the two inserts instead of after them, and all 24 library tests still pass. The real code is correct. | Under M4, an insert that fails inside the locked step (for example, the database connection drops mid-transaction) rolls back the version, but the file it put stays in `library/` with no record pointing to it. The suite would not catch that regression. No user data is lost: the only cost is a stray file, the same kind as round 1's Low 6. |
+
+  The card adds a test that a file put by a save whose locked step throws after the put (an insert that fails) is removed, failing under mutant M4 (`kept = true` set before the two inserts).
 
 ## Files to load
 
@@ -77,3 +82,4 @@ Medium 3 (test files in `modules:`), Medium 4 (map sync) and Medium 5 (`library.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: filed from `p6-f03-02-first-version-in-library` round 1 findings 2, 6, 7 (coordinator decision, owner-delegated).
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: AC4 added from `p6-f03-02-first-version-in-library` round 2 (PASS) Low 1 (coordinator instruction).

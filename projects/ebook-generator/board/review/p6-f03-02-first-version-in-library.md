@@ -108,7 +108,17 @@ VERDICT: FAIL
 Notes: txid_current() double read sound (pooling, Supavisor transaction mode, savepoint; 12 parallel saves no false refusals). Lock ordering sound (20 rounds of 3 saves + 2 seals, 20 rounds of dropUnmade vs save: no deadlock, gapless numbers, disk equals rows). Mutants killed: no in-tx refusal, no early repeat check, no early seal or book check, seal not inserted, temp file not unlinked, profile not compared; survived M1 (row 1), M6 and M30 (row 2), job-only key. Trial merge onto fb73e47: npm test 320 (319 pass, 1 skipped), tsc clean, next build 0. Tests failing first (4a953e8). library uses master's migrations path form; blob-store reads no file of its own; scratch page importing both builds. Cleanup done.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `src/modules/library/library.ts:115-120` (test: `test/library.test.ts`) | No test checks that a file is removed when the locked step throws after the put. My mutant M4 sets `kept = true` before the two inserts instead of after them, and all 24 library tests still pass. The real code is correct. | Under M4, an insert that fails inside the locked step (for example, the database connection drops mid-transaction) rolls back the version, but the file it put stays in `library/` with no record pointing to it. The suite would not catch that regression. No user data is lost: the only cost is a stray file, the same kind as round 1's Low 6. |
+
+Notes: Round 2 scope only (fix commit ac2065c). The fix test holds the book row from a probe connection, waits until pg_locks shows 2 ungranted requests, asserts both saves put a file, commits in finally. Fix test alone 14 runs and library file 6 runs, all 24/24; bounded wait (~10 s) so it cannot hang. Mutants: M1 killed by the fix test only; also killed: no for update, no seal check in locked step, cleanup remove deleted, earlier answering sealed, wrong origin, no early repeat check, max+2; survived M4 (row 1). Trial merge onto 1ab38d1 clean: npm test 370 (369 pass, 1 skipped env), tsc 0, next build 0; aborted, cleaned up.
+````
 
 ## Handoff log
 
