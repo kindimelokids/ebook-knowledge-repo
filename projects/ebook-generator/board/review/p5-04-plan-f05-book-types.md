@@ -4,7 +4,7 @@ title: "Plan feature 05 (lay out the book by its type) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T07:30:46+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -172,6 +172,8 @@ VERDICT: FAIL
 Notes: Read card, plan, 10 cards, feature-05 and diff 21addbf..518bc7b, module map core-first slice, book-schema.json Profile, f02-06/-14, f03-01/-04/-05/-10, f04-02/-07/-12, f11-03 cards, HANDOFF §Decisions, gate packet G7/G8, every known-issues list. Exclusivity over 109 open cards (parent/child shared): 0 pairs with a p6-f05 card, no cycle, no missing dep; 10 factory/planning pairs pre-existing. 18 lists; known-issues-rule.sh exits 0; step 3 literal; ai-cost correctly loaded whole. D10 building all four types is not scope creep (core-first row accepted at Phase 4 gate; Risk 3 keeps Course core path first). D12 consistent with G8 (a); p6-f03-04 AC4 wording recorded in Risk 1. Writer/layout/render extensions don't contradict f03-01/-04/-05; Profile.caseHeadingSet exists in schema 1.1; ≤5 ACs each; no test group needs a later card's code apart from #5. Did not check whether cards 04, 06, 07 fit in one day.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -199,3 +201,4 @@ Notes: Read card, plan, 10 cards, feature-05 and diff 21addbf..518bc7b, module m
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). feature 05 core slice planned: 10 cards p6-f05-01..10, ordered after p5-03/p5-09; coordinator edits in plan Risk 9
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). round 1 fix: High 1 (D10 enforced by p6-f05-11); Mediums/Lows filed
