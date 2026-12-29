@@ -5,16 +5,21 @@
 #      Code only: a router Codex never sees;
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
-#      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The match
-#      ignores case, finds "the Agent tool" with or without backticks, and fails when it read
-#      no file; its label says how many it read.
+#      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
+#      AskUserQuestion, TodoWrite and sub-agent / subagent match in any case; the Agent tool
+#      matches as "Agent tool(s)", capitalised, with or without "the" or backticks, so everyday
+#      "the agent tool" and "Agent tool-use" do not. It fails when it read no file; its label
+#      says how many it read.
 # It first proves on scratch copies that it catches both, then checks the real repos.
 # Usage: any-tool.sh [<repo-dir>...]   default: this checkout and the app repo beside it
 # exit 0 = all agree
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-NAMES='askuserquestion|todowrite|subagent|(the |`)agent`? tool([^[:alnum:]]|$)'
+# Spelling-insensitive names, and the `Agent` tool: capitalised only, so "the agent tool" in
+# everyday prose is not it, and a hyphen on either side makes it part of another word.
+NAMES_I='askuserquestion|todowrite|sub-?agent'
+NAMES_S='(^|[^[:alnum:]-])`?Agent`? tools?([^[:alnum:]_-]|$)'
 
 # Prints one line per defect in repo $1; prints nothing when it is sound.
 routers() {
@@ -39,7 +44,7 @@ names_in() {
   while IFS= read -r f; do
     n=$((n + 1))
     case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
-    grep -n -i -E "$NAMES" "$f" | grep -v -E "$keep" | sed "s|^|$f:|"
+    { grep -n -i -E "$NAMES_I" "$f"; grep -n -E "$NAMES_S" "$f"; } | sort -u | grep -v -E "$keep" | sed "s|^|$f:|"
   done < <(files_of "$r")
   [ "$n" -gt 0 ] || echo "$r: read no rule files, so nothing was checked"
 }
@@ -90,6 +95,11 @@ for line in 'Whatever the agent tool is, read AGENTS.md first.' 'The Agent tool-
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
   expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
 done
+# a link whose path holds the name is not a use of the tool; the same line with a real use is
+printf 'Docs: (https://code.claude.com/docs/en/sub-agents, https://x.y/skills).\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: a name only inside a URL passes"                "$(names_in "$T/ok")" none
+printf 'Spawn a sub-agent (https://code.claude.com/docs/en/sub-agents).\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: a name beside a URL still fails"                "$(names_in "$T/ok")" some
 printf 'Use Agent tool to dispatch, in Claude Code.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: a bare Agent tool on a Claude Code line passes" "$(names_in "$T/ok")" none
 rm "$T/ok/factory/agents/y.md"
