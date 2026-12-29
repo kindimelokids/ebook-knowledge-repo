@@ -72,7 +72,7 @@ four types' prompts exist, and every suite AC5 names is upstream.
 | `projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md` §Acceptance criteria | `outline`, `writePart`, the fake |
 | `projects/ebook-generator/board/todo/p6-f05-05-write-picture-book.md` §Acceptance criteria | the last type's prompts |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `writer`), §Allowed calls (row `writer`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m4 is AC3; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, finding 3 (`writer`): open, accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m4 is AC3; its §p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13 included, finding 3 (`writer`): open, accounted in the plan; its §p5-08-plan-f12-languages round 2, findings 1-7 (tagged `writer`) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/adr/known-issues-adr.md` §4 | by the rule (tagged `writer`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §7 | by the rule (tagged `writer`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §4 | by the rule (tagged `writer`); accounted in the plan |
@@ -96,3 +96,4 @@ Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: coordinator-delegated loading edit after `p5-08-plan-f12-languages` round 2 (PASS): Files to load now names known-issues-f12 §p5-08-plan-f12-languages round 2, findings 1-7 in its whole-list row.

@@ -9,6 +9,7 @@
 2. [Medium](#medium) — 8 entries; digits, showable characters, shaping, set-apart English, Urdu direction
 3. [Low](#low) — 2 entries; a wording, a trace
 4. [p5-08-plan-f12-languages round 1, findings 3, 6-9, 12-13](#p5-08-plan-f12-languages-round-1-findings-3-6-9-12-13) — `validator`, `writer`, `languages`, `layout`, `accounts`, `app`, `ui-kit`, `messaging`, `notifications`: Devanagari in English books, Urdu isolates, `setAppLanguage` while closing, keys built from a kind, user text judged, an unchecked deadline, the switcher's answer
+5. [p5-08-plan-f12-languages round 2, findings 1-7](#p5-08-plan-f12-languages-round-2-findings-1-7) — `validator`, `writer`, `tests`: straight single quotes not masked, an invariant still false, Risks 13 and 21 not sent to SIGN-OFF, one-letter Devanagari words, a full stop inside a span, quoted formulas and titles, Risk 15 overclaims
 
 ## How to use this list
 
@@ -161,3 +162,22 @@ finding 13 is carried by plan §Languages interface row `POST /api/lang` (a plai
 `p6-f12-05` AC2. Findings 3, 6, 7 and 12 are open: 3 for the first English book that shows Devanagari as its subject
 (feature 12's later slice, with `p6-f04-11`'s English-theme fonts), 6 for the Urdu launch's plan, 7 for feature 01's
 deletion slice (`setAppLanguage` refused while closing, account-deletion.md:94), 12 for the coordinator.
+
+## p5-08-plan-f12-languages round 2, findings 1-7
+
+Source: `board/*/p5-08-plan-f12-languages.md` §Review, round 2 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high, PASS), on
+`bc637dcb` and the cards `p6-f12-01` to `-09`. Copied word for word (`review-loop.md` §Follow-up cards); not fixed by that
+card. Finding 3 is a coordinator item in that card's handoff log.
+Modules: `validator`, `writer`, `tests` (`module-map.md`; `tests` is the f12 test card 01; finding 1 `validator`, `tests`:
+cards 01, 02; 2 `tests`, `validator`: 01, 02; 3 none, the coordinator's SIGN-OFF list; 4 `validator`: 02; 5 `validator`,
+`tests`: 01, 02; 6 `writer`: 03; 7 `validator`, `writer`: 02, 03).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | plans/feature-12-languages.md:56 (step 1); specs/features/feature-12-languages.md:152 (AC22a) | The straight single quote `'` is not one of the masked pairs, but AC22a says that anything in quotation marks is set apart. Only ‘ ’ and the straight `"` are masked. | In a Hindi spoken-English book, `अब दोहराएँ। 'I am going to school.' 'She is a teacher.'` fails `language` twice with `Latn` (node). This needs the writer to ignore 03 AC2's “ ” rule, but then it means regeneration and possibly a refund. Card 01 has no such fixture, so nothing exposes it before Phase 7. |
+| 2 | Medium | board/todo/p6-f12-01-language-check-tests.md:63 (AC3) | One rewritten invariant is still false: "a Text holding no `”` wrapped in “ ” never fails". It does not hold when the Text contains a `“`: the inner `“` takes the closing `”`, and the outer `“` never closes. So round 1 finding 10's fix ("true by construction") is incomplete. | `“This is a very good book. “x”` fails with `Latn` in a Hindi book (node). A property test whose alphabet includes the marks fails against a correct card 02, and 01 or 02 loses a review round on it. |
+| 3 | Medium | plans/feature-12-languages.md:200 (Risk 17, "SIGN-OFF's delegated list gets Risks 1-10") | Risk 17 does not send Risk 21 (or Risk 13) to SIGN-OFF's delegated list, although both are owner-delegated. Risk 21 narrows owner answer 3 (specs/ANSWERS-F07-F12.md:141, "a whole English sentence fails the free checks"). | The owner's bulk review never sees that these now pass in a Hindi book: whole English sentences in list items, checklists, MCQ options, headings and captions; sentences with fewer than 3 counting words (`I am fine.`, `Thank you.`, `It is.`); a paragraph with no closing mark (all pass in node). |
+| 4 | Low | plans/feature-12-languages.md:56 (step 3, "2 or more letters") | Only `\p{L}` counts as a letter, so Devanagari words of one consonant plus a vowel sign (है, मैं, जा, दो, हूँ, हैं) never count. | In an English book, `मैं घर जा रहा हूँ।`, `आप कैसे हैं?` and `मुझे पानी दो।` pass (node), although AC22 says Devanagari sentences in an English book fail. An AI drifting into Hindi in an English book is unlikely, and the miss softens known-issues-f12 finding 3. |
+| 5 | Low | plans/feature-12-languages.md:56 (steps 1-2) | A full stop or danda inside a masked span does not end a sentence, so a Hindi sentence ending in a quote joins the next sentence. | `उसने कहा “ठीक है।” This is a very important step.` passes in a Hindi book. So does `This is a very important step (यह महत्वपूर्ण है।)` (node). |
+| 6 | Low | plans/feature-12-languages.md:57 (writer rule b); p6-f12-03:49 (AC2) | Since the H1 fix, bare formulas and titles pass. The instruction to put "formulas, titles" inside “ ” now only changes how books look, and the model may read "titles" as chapter or section titles. | Every formula in a Hindi maths book is printed inside quotation marks, and chapter titles may come back quoted. No validator rule is broken. |
+| 7 | Low | plans/feature-12-languages.md:198 (Risk 15) | Risk 15 says formulas, units, acronyms and quoted code "never cause" a regeneration. Risk 21 itself records `pip install numpy pandas.` failing. | `import numpy as np.` and `SyntaxError: invalid syntax.` written as their own sentences also fail (node), so the cost argument claims more than the rule does. |
