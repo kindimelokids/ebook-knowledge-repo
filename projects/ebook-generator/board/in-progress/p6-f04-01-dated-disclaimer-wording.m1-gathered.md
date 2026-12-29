@@ -4,13 +4,13 @@ title: "Disclaimer wording follow-ups: a guard against draft wording shipping, t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/content-policy, ebook-app/test]
 depends_on: [p6-f04-01-dated-disclaimer-wording, p6-f02-02-topic-check.m1-gathered]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-29T16:15:26+0530
+branch: card/p6-f04-01-dated-disclaimer-wording.m1-gathered
 created: 2026-12-29
 ---
 
@@ -62,3 +62,4 @@ Gathered per speed-up (b). Source: `p6-f04-01-dated-disclaimer-wording` round 1 
 ## Handoff log
 
 - 2026-12-29 implementer: seeded at the closure of `p6-f04-01-dated-disclaimer-wording`. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
