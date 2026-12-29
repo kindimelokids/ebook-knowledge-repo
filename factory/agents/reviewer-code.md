@@ -83,6 +83,7 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] Error paths: nothing swallowed, nothing logged-and-continued past data loss; user-entered state survives downstream failure.
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
 - [ ] No new dependency without an ADR.
+- [ ] A card of a split-code chain: run `chain.sh --may-merge <id>`; on exit 2 its PASS must not merge it (`split-code-cards.md` §Closing a chain card).
 - [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
 
 ### End-to-end card (the real app, after the code exists)

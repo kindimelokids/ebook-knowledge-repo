@@ -184,7 +184,7 @@ card: the Pre-flight line and `Reviewer agent:`.
 The parent closes with the scope that passed; the surviving findings are no longer in it.
 On a code card the parent's branch is **not merged**. Every fix card starts from the chain's tip,
 the branch `chain.sh --tip <card-id>` prints, and the chain merges as one when its last
-card passes; the reviewer runs the base check. All of it: [split-code-cards.md](split-code-cards.md).
+card passes (`chain.sh --may-merge` exits 0); the reviewer runs the base check. All of it: [split-code-cards.md](split-code-cards.md).
 
 Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
 round of the parent. The author fills in the finding verbatim, its reproduction,

@@ -42,6 +42,7 @@ commits, which is the one that closed most recently. Never work either out by ha
 | Which cards, closed or open? | `chain.sh <card-id>` | `root <id>`, `closed <id>`, `open <id> <column>` lines |
 | Where does a new card start? | `chain.sh --tip <card-id>` | `origin/card/<id>` |
 | Does this branch hold the chain? | `chain.sh --check-base <card-id>` | [The base check](#the-base-check) |
+| Is any other chain card open? | `chain.sh --may-merge <card-id>` | [Closing](#closing-a-chain-card) |
 
 Exit codes: 0 answered; 1 not answerable (no such card, no branch on origin for a closed card,
 closed branches that diverge: stop and file a card naming them); 2 the answer is no; 3 the card is
@@ -49,13 +50,19 @@ in no split-code chain. The script's header is the reference.
 
 ## Closing a chain card
 
-1. **A chain card that closes while the chain still has an open card never merges.** That covers
-   the root, a fix card that splits again, the accepted card at the depth guard, and a fix card that
-   passes while a sibling is not in `done/`. Push `card/<id>` to origin and leave it unmerged.
-   Leave the gate's merge item unticked, with the id of the chain's open card beside it.
+Whether any other chain card is open is never judged by hand, nor from the HANDOFF line: ask
+`factory/scripts/chain.sh --may-merge <id>`, from the knowledge-repo checkout. Exit 0: no other
+chain card is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
+
+1. **A chain card that closes while `--may-merge` exits 2 never merges.** That covers the root, a
+   fix card that splits again, the accepted card at the depth guard, and a fix card that passes
+   while another chain card is open. Push `card/<id>` to origin and leave it unmerged. Leave the
+   gate's merge item unticked, with the open cards `--may-merge` printed beside it.
 2. **Do [the held scope](#the-held-scope) steps** before `release.sh <id> done`.
-3. **The chain card that passes last merges the chain.** Its branch holds the tip and its own work,
-   so [Closing order step 2](definition-of-done.md#closing-order) merges it alone. Then delete every
+3. **The chain card that passes last merges the chain**, and it is last only when `--may-merge`
+   exits 0. Who checks: its code reviewer, before the PASS, and its author again right before
+   [Closing order step 2](definition-of-done.md#closing-order), which then merges its branch alone
+   (it holds the tip and its own work). Then delete every
    chain branch on origin (`git push origin --delete card/<id>`), run `cleanup.sh --card <id> --apply`
    for every earlier chain card, and remove the chain's line from HANDOFF Known gaps.
 
@@ -103,13 +110,15 @@ conflict with the chain when it merges.
 card under [Closing](#closing-a-chain-card) rule 1, before its release:
 
 1. **Lists the chain in `board/HANDOFF.md` under Known gaps**, one line, updated at each close:
-   `Open split-code chain <root>: open cards <ids>, modules <list>. Off main until it merges: do
+   `Open split-code chain <root>: open cards <every open card that chain.sh <root> lists>,
+   modules <list>. Off main until it merges: do
    not claim a card on these modules, or one that depends on a closed card of this chain, unless
    the card is one of the chain's own open cards named on that line; claim those first.`
 2. **Re-points the dependents.** Every card not in `done/` whose `depends_on` names a closed chain
-   card gets the chain's open card in its place, in one board commit. A planner depends on a chain's
-   open card, never on a closed one.
-3. **Claims the chain's open card next** if it goes on working, so its modules stay held.
+   card gets one of the chain's open cards (from `chain.sh <root>`) in its place, in one board
+   commit. A planner depends on a chain's open card, never on a closed one.
+3. **Claims an open card of the chain next** (from `chain.sh <root>`) if it goes on working, so its
+   modules stay held.
 
 And every session, before claiming a card (it reads HANDOFF first): if the card holds a module of an
 open split-code chain, or depends on a closed card of one, it picks another card, unless the card
