@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts]
+modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/helpers/stub-typst.mjs]
 depends_on: [p6-f03-05-render-screen-pdf, p6-f03-17a-worker-entry-and-dev]
 milestone: A
 repo: ebook-app
@@ -29,27 +29,36 @@ created: 2026-12-30
 
 ## Goal
 
-So that the owner's `npm run dev` makes a real PDF, the worker built by `p6-f03-17a` gets `p6-f03-05`'s real Typst
-`render` in the slot 17a leaves for it, and runs `render`'s start-up check first: a missing Typst 0.15.1 binary or a
-missing course-theme font stops the worker with a message naming it, before any job is taken. Coordinator decision
+So that the owner's `npm run dev` makes a real PDF, the worker built by `p6-f03-17a` builds `p6-f03-05`'s Typst
+`render` adapter in the slot 17a leaves for it and exposes it on the started worker, and runs `render`'s start-up check
+first: a missing Typst 0.15.1 binary or a missing course-theme font stops the worker with a message naming it, before
+any job is taken. Handing that `render` to `generation` is `p6-f03-17` AC4's (`generation` does not exist yet here). Coordinator decision
 (2026-12-30, owner-delegated: recommended option), from `p5-replan-milestones-a-f` round 2, finding 1.
 
 ## Why these dependencies
 
 `p6-f03-05-render-screen-pdf` creates `render`, its Typst adapter and its start-up check (AC5).
 `p6-f03-17a-worker-entry-and-dev` creates `src/worker/index.ts` with a named, unwired slot for `render` (same
-module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card, so its worker runs on the real render.
+module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (also on `test/worker-entry.test.ts`) and hands the exposed
+`render` to `generation`; this card needs no `p6-f03-10`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the worker starts in any mode, then it builds `render` with the Typst adapter from its settings (the
-  binary's path and the theme font folder, `p6-f03-05` AC5) in 17a's slot, and `generation` receives that `render`;
-  no fake render is reachable outside the test runner.
+- [ ] AC1 — Given the worker starts in any mode, then it builds `render` with `p6-f03-05`'s Typst adapter from its
+  settings (the binary's path and the theme font folder, `p6-f03-05` AC5) in 17a's slot and exposes it on the started
+  worker, as 17a exposes its AI; no fake render is reachable outside the test process: a spawned worker gets the same
+  Typst adapter, pointed by those same settings at a stub binary.
 - [ ] AC2 — Given start-up, when the Typst binary is missing, of another version or hash, or a course-theme font file
   is missing, then the worker stops before taking a job, with `render`'s message naming what is missing (the path, the
-  version wanted, each font file); a test shows each case with a temporary settings folder.
-- [ ] AC3 — Given Typst and the fonts present (the test reports itself skipped, with the reason, on a host without
-  them), then the started worker renders a small Course book through the real adapter to a PDF with a page count.
+  version wanted, each font file); a test spawns a worker with no Typst and sees it stop at start-up naming it, and a
+  test shows each other case with a temporary settings folder.
+- [ ] AC3 — Given `test/helpers/stub-typst.mjs`, a tiny script that answers the version check as `typst 0.15.1` and
+  writes a small PDF, then the spawns in `test/worker-entry.test.ts` (ready, second start, waits for Postgres, clean
+  stop) point the Typst path and font folder settings at it and a temporary font folder and stay green on a host with
+  no Typst; and a test renders a small Course book through the started worker's exposed `render` to a PDF with a page
+  count (the stub's; with the real Typst and fonts present, the real one, else that run reports itself skipped with the
+  reason). The stub passes `render`'s sha256 check only by the test seam `p6-f03-05`'s own tests use, never by a
+  setting a running app reads.
 
 ## Files to load
 
@@ -83,3 +92,4 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card, 
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`): seeded for
   milestone A by the coordinator's decision. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC1 exposes `render` on the started worker instead of handing it to `generation` (that is `p6-f03-17` AC4); spawned tests use a stub Typst under `test/helpers/` through the owner's own settings; `modules:` adds `test/worker-entry.test.ts` and the stub; AC2 adds a no-Typst spawn test (round 1, findings 1-3).

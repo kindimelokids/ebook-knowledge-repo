@@ -16,6 +16,8 @@
 9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`, `app`, `render`: the map rows A's new cards change, for the next card that holds the map
 10. [p5-milestone-reorder, folded](#p5-milestone-reorder-folded) — no module: the M3-before-M4 re-order card, superseded by milestones A-F; carried by `p5-reorder-milestones-b-to-e`
 11. [p5-replan-milestones-a-f round 2, findings 4-5](#p5-replan-milestones-a-f-round-2-findings-4-5) — no module: a stale `f03-04a` in milestones, the demo's test file
+12. [p5-replan-milestones-a-f.f2-english-only-in-a round 1, findings 1-2](#p5-replan-milestones-a-ff2-english-only-in-a-round-1-findings-1-2) — `orders`: who lifts A's English-only refusal; f02-16's title and AC3 example
+13. [p5-replan-milestones-a-f.f1-render-in-worker round 1, finding 4](#p5-replan-milestones-a-ff1-render-in-worker-round-1-finding-4) — no module: a fix card edited a card outside its `modules:`
 
 ## How to use this list
 
@@ -163,3 +165,23 @@ holds `plans/milestones.md`.
 |---|----------|-----------|---------|------------------|
 | 4 | Medium | plans/milestones.md:114, :211 | They say `f03-04`'s Hindi part will be cut to `f03-04a` by its implementer. f03-04's log (review/…:102-103) says it was built whole, English and Hindi, and released to review before the round 1 fix commit. | D's planner and the reorder card look for an `f03-04a` that will never exist, and D's scope is misstated. |
 | 5 | Low | plans/milestones.md:104-105 (demo step 4) | It says "`f03-17`'s [tests] show a failed attempt's page naming the stage". f03-17 builds no page; the page is `f02-17` AC3's. | The demo reader looks in the wrong test file. |
+
+## p5-replan-milestones-a-f.f2-english-only-in-a round 1, findings 1-2
+
+Source: `board/done/p5-replan-milestones-a-f.f2-english-only-in-a.md` §Review, round 1 (2026-12-30, fresh
+`reviewer-plan`, Opus 5.5 high, PASS), word for word. Modules: `orders`. For `p5-reorder-milestones-b-to-e` and the next
+card that holds `plans/milestones.md` or `p6-f02-16`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p5-reorder-milestones-b-to-e.md (log line of 2026-12-30, ACs AC1-AC5); plans/milestones.md §A "What A leaves out" ("English book PDFs only \| `f03-05a-render-hindi` (D)"), §D Demo ("order a Hindi course book locally") | Who lifts the English-only refusal exists only as a handoff-log request on the reorder card. None of its AC1-AC5 carries it, and its AC3 says no card's criteria change. The milestones row still names `f03-05a` as the lift, but that card holds only `render` and cannot lift an `orders` refusal. The only D card on `orders` is `f12-05`. `milestones.md` is held by `.f1`, as `.f2` §Out of scope says. | If the reorder card passes on its five criteria and skips the request, D's `f03-05a` renders Hindi while `f02-16` AC2 still refuses `hi` at the form, so D's demo fails at step 1. Anyone reading `milestones.md` sees `f03-05a` as the lift. Record it in `known-issues-plans.md`. |
+| 2 | Low | board/todo/p6-f02-16-form-refuses-what-a-cannot-make.md:3 (title), heading, Goal; AC3 ("a crafted request with a sensitive topic or another type") | The title, heading and Goal still name only sensitive topics and other types. AC3's crafted-request example leaves out language, although "any of these refusals" covers it. | An implementer reading the title or AC3's example may skip the crafted `hi` request test in `orders`. AC2's own `hi` test still catches the form path. |
+
+## p5-replan-milestones-a-f.f1-render-in-worker round 1, finding 4
+
+Source: `board/*/p5-replan-milestones-a-f.f1-render-in-worker.md` §Review, round 1 (2026-12-30, fresh `reviewer-plan`,
+Opus 5.5 high, FAIL), word for word. Modules: none (a planning card's edits).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | commit 020f67a0, board/todo/p5-replan-milestones-a-f.f2-english-only-in-a.md (frontmatter `milestone: A`) | The f1 commit edited the `.f2` card, which is not in f1's `modules:` (`known-issues-plans.md` §3 f2: every edited file must be in `modules:`). | Harmless this time, because `.f2` was unclaimed and only its frontmatter changed. A second session claiming `.f2` at that moment would have collided. |

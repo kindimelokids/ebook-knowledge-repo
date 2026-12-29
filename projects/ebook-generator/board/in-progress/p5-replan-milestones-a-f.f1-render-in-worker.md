@@ -108,6 +108,17 @@ VERDICT: FAIL
 Notes: Checks 2-5 hold (17a leaves render as a named slot; f03-17 depends on 17c; 17c AC2 names a missing Typst or font; the three C log lines are fixed). No 17c collision and no cycle; 17c is ordered after 17a and before f03-17 on src/worker; its modules are disjoint from f03-05's. Size: three criteria, a day or less. milestones.md 282 = plans/INDEX 282; HANDOFF 300; known-issues-rule.sh passes.
 ````
 
+Round 1 fixes (the coordinator's decisions of 2026-12-30, owner-delegated: recommended option):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 `generation` not there at 17c's step | yes: no `src/modules/generation` on master; `f03-10` not upstream | 17c exposes `render` on the started worker (AC1); `f03-17` AC4 hands it to `generation` (log line) | read back; collision script |
+| 2 spawned worker tests go red | yes: no `typst` on this Mac; 17a's spawns pass no Typst settings | 17c AC3: `test/helpers/stub-typst.mjs` through the owner's own settings; `modules:` += `test/worker-entry.test.ts`, the stub; AC2 adds a no-Typst spawn test; `f03-05` log line on its stand-in seam | collision script: 17c after 17a, before `f03-17` |
+| 3 how AC3 reaches `render` | yes | AC3 renders through the exposed `render` | read back |
+| 4 edit outside `modules:` | yes | recorded in `known-issues-plans.md` §13 | `known-issues-rule.sh` |
+
+Also recorded: `.f2` round 1 Medium 1 and Low 2 in `known-issues-plans.md` §12 (this card holds the file).
+
 - Round 2: pending — fresh
 
 ## Handoff log
@@ -121,3 +132,5 @@ Notes: Checks 2-5 hold (17a leaves render as a named slot; f03-17 depends on 17c
   5.5 at `high`, fresh (graded neither round of the parent).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). f03-17c seeded; A chain 5; reviewer-plan Opus 5.5 high, fresh
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing H1, H2, M3; L4 recorded
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): round 1 fixes done (table under §Review); 17c's chain place
+  unchanged (after `f03-05`, `f03-17a`; before `f03-17`); A's chain 5. Next: `reviewer-plan` round 2, Opus 5.5 at `high`.

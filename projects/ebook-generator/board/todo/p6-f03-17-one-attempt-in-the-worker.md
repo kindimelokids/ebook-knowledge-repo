@@ -65,7 +65,8 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
   (`known-issues-f03.md` §9, finding 3); a second run of the same attempt records one outcome and keeps at most one
   version (`known-issues-adr.md` §ADR 0002 round 1, finding 3). `generation.setup()` defines `generation.attempts`
   with ADR 0002's settings (2 crash retries that resume the same attempt, expiry 3,600 s, `giveUp` as AC3), and joins
-  `p6-f03-17a`'s `setup()` list in the order `test/start-up-database.test.ts` checks.
+  `p6-f03-17a`'s `setup()` list in the order `test/start-up-database.test.ts` checks; the worker hands the `render` that
+  `p6-f03-17c` exposes on it to `generation`, so the attempt renders with the real Typst adapter outside tests.
 - [ ] AC5 — Given a judge report naming a sensitive kind (`medical`, `legal`, `financial`) for any chapter, then the
   attempt fails as AC3 with the reason that books on those topics are not offered yet, and nothing is saved: A makes
   no disclaimer page (`p6-f04-05`, C, replaces this refusal; `known-issues-f04.md` §10).
@@ -118,3 +119,4 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
   `p6-f03-17a` (this card depends on it); rewriting a failing part moved to `p6-f03-17b`; AC4 is
   `known-issues-f03.md` §9 finding 3; AC5 refuses a judged sensitive kind. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): `depends_on` adds `p6-f03-17c-render-in-worker`, so the worker this card runs in has the real `render`. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC4 adds handing the worker's exposed `render` (`p6-f03-17c`) to `generation`; 17c no longer does it, as `generation` is not there at its step.
