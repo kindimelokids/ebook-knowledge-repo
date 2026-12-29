@@ -108,6 +108,11 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
   PASS (e) the working tree is clean
   OK pre-review p6-f03-17a-worker-entry-and-dev: all checks passed
   ```
+- Round 2 pre-flight, 2026-12-30: branch rebased onto origin/master `c61c7b8`, now at `0b0f9be`; round-1 tests first at
+  `a70f9ff` (H1 two `loadEnvFiles` modes and a spawned worker under `NODE_ENV=test`; M2, M3 and M4 failed or were missing;
+  the M3 tests passed on the old code, being coverage, and fail on a mutant dropping `57P03` or the database wait). Full `npm test`
+  588 of 588; `tsc --noEmit` clean; `npm run build` succeeds, one at a time. `pre-review.sh`: (a)-(e) PASS, "OK pre-review
+  p6-f03-17a-worker-entry-and-dev: all checks passed". Trees clean and pushed.
 
 ## Review
 
@@ -166,3 +171,17 @@ Notes: Diff 40a7efe..ed2be94, 7 files, all declared, tests first. Trial merge on
     edge runtime (the file's own comment records it).
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete; 543/543, tsc, build green; render slot for p6-f03-17c
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL on H1; fixing H1 and M2-M4 (coordinator decision)
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915 (implementer, round 1 fixes): coordinator decision 2026-12-30: fix H1 and
+  Mediums 2-4 in this loop (a recorded exception to rule 6); Lows 5-7 seeded as `p6-f03-17a-worker-entry-and-dev.m1-gathered`
+  (depends on `p6-f03-17c-render-in-worker`, which shares `src/worker`).
+  - H1: `loadEnvFiles(dir)` now calls `@next/env`'s `loadEnvConfig(dir, true)` (installed with `next`; not added to
+    `package.json`, by the coordinator's decision), so under `NODE_ENV=test` `.env.local` is never read. The test helper that
+    spawns the worker sets `NODE_ENV=test` and passes only PATH, HOME, TMPDIR and what the test names, so no `.env.local`
+    and no shell key reach a worker a test starts.
+  - M2: `runBoth` listens for `'error'` on both children; one that cannot start is reported ("The web process did not start:
+    … ENOENT"), counts as exit 1, and the other is stopped.
+  - M3/M4: the waiting `databaseUrl` asks the `postgres` database for the data folder first, so another checkout's server is
+    refused at once (no `setup()` runs there); it then waits while the server is starting (57P03) or `ebook` does not exist yet
+    (a query, no longer the 3D000 error). Tests: a stand-in server answering 57P03; a real cluster whose `ebook` was dropped
+    and made again; the shared test cluster as another checkout's.
+  - `plans/milestones.md` §A setup now names `IMAGE_PROVIDER=placeholder` (no in-flight card held `plans/`).
