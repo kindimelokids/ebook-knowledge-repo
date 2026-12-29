@@ -114,7 +114,22 @@ and three map edits. It changes no code.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus at `high`
-- Round 1: pending
+- Round 1 (reviewer-architecture, Opus 5.5 high, 2026-12-29):
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | adr/0010-test-tooling.md:57-58 (Decision 9); architecture/module-map.md:116 (§Files no module owns) | The two documents give different `modules:` entries for a card that edits `test/helpers/`. ADR 0010 says such a card "names the file … in `modules:`", which means a file path such as `ebook-app/test/helpers/server.ts`. The map says to list `ebook-app/test`, and the in-review card `p6-f02-01-order-form.m1-gathered` uses that form. The map sentence also puts the `test` script of `package.json` under the same `(ebook-app/test)` example, so it can be read as listing the script as `ebook-app/test` instead of `ebook-app/package.json`. | `claim.sh` (`module_holder`, lib.sh:250-265) only stops a card when two entries are the same string. Card A follows ADR 0010 and lists `ebook-app/test/helpers/tsx-hooks.ts` (for example the `registerHooks` follow-up). Card B follows the map and lists `ebook-app/test`. Both are claimed and both edit the same file, which the new section exists to prevent. The same happens with a `test`-script edit listed as `ebook-app/test` next to another card that holds `ebook-app/package.json`. |
+| 2 | Medium | architecture/module-map.md:64 (`app` row); architecture/module-map-choices.md:55-57 (A22) | The row and A22 define route glue as a file that "draws on `languages` and `ui-kit`". That does not match the code. `src/app/page-context.ts`, which the row names as glue, imports `accounts.session` and `next/headers` (ebook-app `6e01f17` and master `2e769b0`). The word "glue" is also used in two senses. The row uses it for three helpers. §Files no module owns (map line 117) uses it for `layout.tsx`, `not-found.tsx`, `error.tsx` and `global-error.tsx`, which are Next.js route files. | Say a reviewer of the card that replaces the sign-in stand-in (`p6-f01-06`) applies A22 as written. `page-context.ts` calls `accounts`, so it does not meet the definition, and the reviewer flags it or asks for it to move. Or an implementer adding a glue helper that reads the session concludes that A22 forbids it. Neither is true, because `app` (rank 11) may call anything. |
+| 3 | Medium | architecture/INDEX.md:8, :11; architecture/module-map.md:23 (INDEX item 10) | The line counts in the architecture index are now wrong. The map row says 276 but the file has 287 lines. The choices row says 82 but the file has 101. The map's own INDEX item 10 still says "A1-A21", although §Choices now says A1-A22. The `known-issues-architecture.md` row says 243. It was already 251 before this card and is now 255. | `index-first.md` requires counts to be exact, or written `~N` when within 10%. `cleanup.sh` reports these as wrong counts, and a session budgeting its context from the index reads counts that are 4-23% too low. |
+| 4 | Low | adr/0010-test-tooling.md:91 (puppeteer row), :109 (E9) | "`chrome.ts` is ~100 lines", but the file has 136 lines at `6e01f17`. E9 names the `--headless` flag, but the code passes `--headless=new` (chrome.ts:47). | A reader weighing the puppeteer row underrates the size of the hand-written driver by about a third. Wording only; no failure beyond that. |
+
+Notes: Scope 1a8da1b3 vs ebook-app master 2e769b0, 6e01f17 and 1da538a. ADR checklist: one decision n/a (AC1 asks for one bundled tooling ADR); 7 alternatives each with reason and trigger; no prototype. ADR 0002 D6 agrees; ADR 0006 and 0009 untouched. Map 287 lines, INDEX first. Reproduced on Node 24.14.0 in a git archive copy of 6e01f17: E5 (bare pass 0 fail 2 ERR_UNKNOWN_FILE_EXTENSION; --import pass 2); E6 all four cases match, execArgv 27 entries; E13 0.74-0.78 s vs 0.11 s; E1, E14 (DEP0205), E17, E18 match. 20 test files, 84-105 s / 109 tests match. AC3/AC4 names match exports and imports. Departures (a), (b), (c) sound. Out-of-module edits legitimate; known-issues-rule.sh passes. Not verified: E9 page, E16, E19; full npm test not rerun. Map rule 10 cites a proposed ADR about tooling not yet on master; acceptable once 6e01f17 merges.
+````
+
+Closure: Passed. Findings 1-4 to known-issues-architecture.md
 
 ## Handoff log
 

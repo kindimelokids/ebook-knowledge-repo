@@ -19,6 +19,7 @@
 11. [p6-f02-map-sync: interfaces the test cards assumed that the map changes](#p6-f02-map-sync-interfaces-the-test-cards-assumed-that-the-map-changes) — `orders`, `catalog`, `billing`, `jobs`, `generation`: what `p6-f02-03`, `p6-f02-04`, `p6-f02-11` and `p6-f02-14` change, and the shape to use instead
 12. [p6-f02-map-sync round 1, findings 5-7, 10-12](#p6-f02-map-sync-round-1-findings-5-7-10-12) — `billing`, `accounts`, `messaging`, `generation`, `metering`, `ai-text`, `orders`: the real payment adapter's injection, `on` and factories for the other publishers, `record`'s `at` type, `AiText` type, rule 10's loader, ADR 0009 still proposed
 13. [p6-f02-map-sync round 2, findings 1-4](#p6-f02-map-sync-round-2-findings-1-4) — `billing`, `messaging`, `account-closure`, `jobs`: the capture-mismatch alert has no words, key or `messaging`; a held capture has no way out on closure; `jobs.lost` has no ADR 0002 row; two stale notes
+14. [p6-f02-tooling-adr-and-map-rows round 1, findings 1-4](#p6-f02-tooling-adr-and-map-rows-round-1-findings-1-4) — `app`: ADR 0010 and the map name different `modules:` strings for `test/helpers/`; route glue's definition misses that `page-context.ts` reads the session; stale index counts; `chrome.ts` size and `--headless=new`
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -253,3 +254,22 @@ chooses the language where the request cannot be read), or those two files move 
 Settled 2026-12-29 by `p6-f02-tooling-adr-and-map-rows` (AC5): the `app` row now says `src/app` holds route glue
 (module-map.md row `app`, §Files no module owns; module-map-choices.md A22); the files stay. Finding 4's command and the
 spawned-child rule are now in [ADR 0010](../adr/0010-test-tooling.md) Decisions 4-5.
+
+## p6-f02-tooling-adr-and-map-rows round 1, findings 1-4
+
+Source: review of p6-f02-tooling-adr-and-map-rows round 1 (`board/done/p6-f02-tooling-adr-and-map-rows.md` §Review,
+2026-12-29, a fresh `reviewer-architecture`, Opus 5.5 high, PASS). Copied word for word; not fixed by that card.
+
+Modules: `app` (findings 1, 2 and 4; finding 3 none).
+
+Carriers: finding 1 — until settled, any card touching `test/helpers/` or the `test` script lists `ebook-app/test` whole
+(the coarser string), so exact-string matching still serialises it. The move of `test/helpers/tsx-hooks.ts` to
+`module.registerHooks` (ADR 0010 Follow-ups) goes on `p6-f02-01-order-form.m2-gathered`, beside its Low 6 (coordinator,
+2026-12-29).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | adr/0010-test-tooling.md:57-58 (Decision 9); architecture/module-map.md:116 (§Files no module owns) | The two documents give different `modules:` entries for a card that edits `test/helpers/`. ADR 0010 says such a card "names the file … in `modules:`", which means a file path such as `ebook-app/test/helpers/server.ts`. The map says to list `ebook-app/test`, and the in-review card `p6-f02-01-order-form.m1-gathered` uses that form. The map sentence also puts the `test` script of `package.json` under the same `(ebook-app/test)` example, so it can be read as listing the script as `ebook-app/test` instead of `ebook-app/package.json`. | `claim.sh` (`module_holder`, lib.sh:250-265) only stops a card when two entries are the same string. Card A follows ADR 0010 and lists `ebook-app/test/helpers/tsx-hooks.ts` (for example the `registerHooks` follow-up). Card B follows the map and lists `ebook-app/test`. Both are claimed and both edit the same file, which the new section exists to prevent. The same happens with a `test`-script edit listed as `ebook-app/test` next to another card that holds `ebook-app/package.json`. |
+| 2 | Medium | architecture/module-map.md:64 (`app` row); architecture/module-map-choices.md:55-57 (A22) | The row and A22 define route glue as a file that "draws on `languages` and `ui-kit`". That does not match the code. `src/app/page-context.ts`, which the row names as glue, imports `accounts.session` and `next/headers` (ebook-app `6e01f17` and master `2e769b0`). The word "glue" is also used in two senses. The row uses it for three helpers. §Files no module owns (map line 117) uses it for `layout.tsx`, `not-found.tsx`, `error.tsx` and `global-error.tsx`, which are Next.js route files. | Say a reviewer of the card that replaces the sign-in stand-in (`p6-f01-06`) applies A22 as written. `page-context.ts` calls `accounts`, so it does not meet the definition, and the reviewer flags it or asks for it to move. Or an implementer adding a glue helper that reads the session concludes that A22 forbids it. Neither is true, because `app` (rank 11) may call anything. |
+| 3 | Medium | architecture/INDEX.md:8, :11; architecture/module-map.md:23 (INDEX item 10) | The line counts in the architecture index are now wrong. The map row says 276 but the file has 287 lines. The choices row says 82 but the file has 101. The map's own INDEX item 10 still says "A1-A21", although §Choices now says A1-A22. The `known-issues-architecture.md` row says 243. It was already 251 before this card and is now 255. | `index-first.md` requires counts to be exact, or written `~N` when within 10%. `cleanup.sh` reports these as wrong counts, and a session budgeting its context from the index reads counts that are 4-23% too low. |
+| 4 | Low | adr/0010-test-tooling.md:91 (puppeteer row), :109 (E9) | "`chrome.ts` is ~100 lines", but the file has 136 lines at `6e01f17`. E9 names the `--headless` flag, but the code passes `--headless=new` (chrome.ts:47). | A reader weighing the puppeteer row underrates the size of the hand-written driver by about a third. Wording only; no failure beyond that. |
