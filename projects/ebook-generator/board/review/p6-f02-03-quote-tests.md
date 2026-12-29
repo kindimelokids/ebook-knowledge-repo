@@ -156,3 +156,16 @@ Notes: Scope ebook-app a4cb7bf (base c750d6a); only tests/f02-quote/*; not a cha
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3 (round 2): reclaimed, rebased onto master c750d6a (ebook-app a4cb7bf on `card/p6-f02-03-quote-tests`, pushed). Suite adapted to known-issues-architecture §p6-f02-map-sync rows 1-4, 12 and ADR 0010: no `priceHold`; `createOrders({now, catalog, accounts})` with no `billing`, `draft` / `summary` / `held` / `reopen`; no currency argument (₹); Standard is `{refused: 'not-for-sale'}` at `summary`; `createCatalog({now})` with `seedLocal()`; a real embedded Postgres (`test/helpers/pg.ts`), `db.connect` once, the schema reset before each test, `stopDb()` in `after`; the USD held-price test is dropped (waits for f09's billing country). All round 1 fixes kept. `accounts` is a one-line stand-in (`isClosing` false), as it is not under test and `createAccounts` does not exist yet. Command (ADR 0010, one file at a time, hook carried): `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/*.test.ts` (or `npm test`, which now globs `tests/**`). Expected now: 30 tests, 0 pass, 30 fail, each "catalog (tiers, prices, quote) is not implemented yet: src/modules/catalog/index.ts does not exist (p6-f02-06 makes this pass)", before any Postgres starts. After p6-f02-06 the 8 `price-held` tests fail on "orders does not export createOrders ... (p6-f02-09)". `orders/index.ts` loads under the hook (checked: exports `OrderFormScreen`). Not run past the missing catalog: the Postgres path is unexercised until p6-f02-06.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: NOT MERGED AT CLOSURE (coordinator decision 2026-12-29): this branch stays unmerged; the p0f-63 AC6 case applies: this suite is made to pass by both p6-f02-06 (catalog tests) and p6-f02-09 (price-held tests). Released to review for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| suite-matches-map | `p6-f02-03-quote-tests.f1-suite-matches-map` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
