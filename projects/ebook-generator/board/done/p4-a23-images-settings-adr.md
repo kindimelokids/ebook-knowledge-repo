@@ -4,7 +4,7 @@ title: "Record IMAGE_USD_INR and sharp in an ADR that amends ADR 0005's settings
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr, projects/ebook-generator/adr/0012-image-rate-and-sharp.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p6-f03-03-placeholder-pictures]
 repo: knowledge-repo
@@ -98,3 +98,4 @@ Notes: ADR 0012, adr/INDEX rows 0005/0009/0012, HANDOFF accept list (0012 at lin
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed; wrote `adr/0012-image-rate-and-sharp.md` (proposed, 133 lines), `adr/INDEX.md` rows 0005, 0009, 0012; HANDOFF's ADR accept list gains 0012. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 1 PASS (fresh reviewer-architecture, Opus 5.5 medium); findings 1-5 to known-issues-architecture-part2.md; closing.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
