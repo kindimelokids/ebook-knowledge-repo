@@ -4,7 +4,7 @@ title: "any-tool.sh name check m2: true commit record, dated record correction, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/tests/any-tool.sh, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.m1-gathered.md, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.md]
 depends_on: [p0f-48-any-tool-check-holes.m1-gathered]
 repo: knowledge-repo
@@ -14,7 +14,7 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T14:23:11+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -120,3 +120,4 @@ Notes: Diffs 5eb90f16, 2da2d535, cbf4b97d; /bin/bash 3.2.57 worktree at f0787d6a
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round-1 FAIL: fixing High 1 and Lows 2-4
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL (High 1: the bare-"Agent tool" rule dropped every use after punctuation or as a label; Lows 2-4). Fixed: tests first `322671b7` (10 FAIL), fix `86405cce` (the opposite rule: match anywhere, exempt only the three openings, never "Agent tool:"), dated corrections on the m1 done card. All 8 factory test scripts pass under bash 3.2.57; any-tool.sh 0 FAIL on this checkout (46 files) and `../ebook-app` (2). Next: round 2, fresh reviewer.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). 
