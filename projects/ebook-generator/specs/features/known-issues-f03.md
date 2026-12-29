@@ -12,6 +12,7 @@
 4. [p5-02-plan-f03-generation round 1, findings 4-9](#p5-02-plan-f03-generation-round-1-findings-4-9) — `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `book-model`, `library`: render and blob-store adapters unwired, card 03's Files to load, the judge's stand-in marks, the `Profile` type; Lows: factory collisions, the time type
 5. [p5-02-plan-f03-generation round 2, findings 3-7](#p5-02-plan-f03-generation-round-2-findings-3-7) — `library`, `blob-store`, `generation`, `db`, `orders`, `catalog`: a refused save's orphan file, card 02's review depth (carried by fix card f2 AC4), fixtures and the database clock; Lows: f02-13's Goal, f02-14's catalog load
 6. [p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4](#p5-02-plan-f03-generationf1-image-count-per-chapter-round-1-findings-2-4) — `catalog`, `metering`, `images`, `validator`, `generation`: Basic course en breaks N1 at peak under m = max(T, 1 + chapters); feature-05 AC22, A5 and feature-06 AC7 still say a book holds T; Low: an f05 entry cited as m4, not m9
+7. [p5-02-plan-f03-generation.f1-image-count-per-chapter round 2, findings 1-3](#p5-02-plan-f03-generationf1-image-count-per-chapter-round-2-findings-1-3) — `catalog`, `writer`: the ₹0.85 image-price ceiling leaves out the fee and hosted lines (≈ ₹0.79 / ₹0.73); a per-type chapter cap K for `p5-04` not routed; Low: the round 1 fix has no Finding / Reproduced? table
 
 ## How to use this list
 
@@ -216,3 +217,20 @@ Modules: `catalog`, `metering`, `images`, `validator`, `generation`
 **Status** (2026-12-29): finding 4 is fixed in that card's own Pre-flight (it now cites f05 m9). Finding 2's figures
 are in plan Risk 12's cost-model item; findings 2 and 3 are open, for the coordinator (cost model; feature-05 AC22, A5
 and feature-06 AC7) and for `p5-03`'s and feature 06's planners.
+
+## p5-02-plan-f03-generation.f1-image-count-per-chapter round 2, findings 1-3
+
+Source: `board/*/p5-02-plan-f03-generation.f1-image-count-per-chapter.md` §Review, round 2 (2026-12-29, a fresh
+`reviewer-plan`, Opus 5.5 high, PASS), on `2648aa5`. Copied word for word; not fixed by that card.
+Modules: `catalog`, `writer`
+(`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-03-generation.md:200 (D7, "must cost at most ₹0.85 an image"); plans/feature-03-generation.md:226 (Risk 18 (e), "(₹23 − ₹16.14) ÷ 8"), :220 (Risk 12, "less once hosted lines and the fee count", no figure); against architecture/cost-model.md:171, :192 (fee 2.36% in the price formula), :115, :206 (render ₹0.50) | The ₹0.85 ceiling is worked out on C plus pictures only. Risk 12 says the true figure is lower once the fee and hosted lines count, but gives no number. D7, the row the owner bulk-reviews, gives ₹0.85 with no qualifier. Including the 2.36% fee (₹0.54 on ₹23), the ceiling that keeps Basic Hindi's worst-case book from losing money is (23 − 0.54 − 16.14) ÷ 8 ≈ ₹0.79. With the hosted render added it is ≈ ₹0.73. | `p4-09` picks a model at ₹0.84 a picture, which meets the stated condition. A 7-chapter Basic Hindi Course then costs 16.14 + 8 × 0.84 + 0.54 = ₹23.40 to make against the ₹23 price, so it loses money even locally, and ₹23.90 hosted. The owner approves D7 believing ₹0.85 is break-even. |
+| 2 | Medium | board/review/p5-02-plan-f03-generation.f1-image-count-per-chapter.md:130 (Pre-flight AC2 row, "with K per type: listed for the coordinator"); :137 ("For the coordinator"); plans/feature-03-generation.md:220 (Risk 12); board/todo/p6-f02-06-catalog-quote.md:45 (K is per tier); against architecture/cost-model.md:77, :79, :86-88 (Basic case and picture books plan 8 units; Premium case 50 and picture 51) | K is a per-tier value in `catalog`, seeded from Course chapter counts. The Pre-flight says a per-type K is "listed for the coordinator". It is not: neither the coordinator paragraph nor Risk 12 contains it. | `p5-04` adds case and picture books on `writer` (plan Risk 6, Risk 14) and reuses 01 AC1's outline cap with Basic K = 7. The outline of an 8-case Basic case book is refused three times, every attempt fails, and the order is refunded. Outside this slice (Course only, Risk 5), so `p5-04`'s own planning may catch it. Nothing routes it there. |
+| 3 | Low | board/review/p5-02-plan-f03-generation.f1-image-count-per-chapter.md:114 (Pre-flight, "Round 1 fix") | The fix is written as a prose line. It has no `Finding / Reproduced? / Change / Verified by` table (review-loop §What the author may fix), and no reproduction from before the fix is recorded. | A later reader cannot tell from the card whether High 1 was reproduced before it was changed. Round 2 found the fix only through the diff. |
+
+**Status** (2026-12-29): open. The coordinator carries finding 1's corrected ceiling to `p4-09` and the cost model;
+finding 2 is for `p5-04`'s planner (a chapter cap K per type in `catalog`, read by `writer`); finding 3 is a record gap
+on a closed card.

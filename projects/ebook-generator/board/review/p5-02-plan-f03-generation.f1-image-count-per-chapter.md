@@ -154,7 +154,21 @@ VERDICT: FAIL
 
 Notes: Reviewed 010ee65 at HEAD 8b51979. All option arithmetic re-checked and correct; finding 1 is about which Premium book they were priced on. The rule meets Q11, AC21, AC22 for every chapter count. G6's one price per tier holds. All six named cards state max(T, 1 + chapters), each keeps 5 ACs. Interface jobSpec.imageCount = T, status.images.total = m coherent for 10, 13, 16. AC3 regression greps: 7 lines on 99c6e56, 0 at HEAD. Exclusivity over 62 open cards (parent/child shared): 0 missing deps, 0 cycles, 0 app collisions; 14 pairs all p0f-53..57, predating this card. known-issues-rule.sh exits 0 over 18 lists. Plan buildable (₹0 placeholders, no paying tier); Basic needs only a cost-model update; the Premium impact makes this a FAIL. Not verified: I14's dear price for p4-09's eventual model.
 ````
-- Round 2: pending — fresh
+- Round 2: PASS, 2026-12-29 (a fresh `reviewer-plan`, Opus 5.5 at `high`)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | specs/features/feature-03-generation.md:200 (D7, "must cost at most ₹0.85 an image"); plans/feature-03-generation.md:226 (Risk 18 (e), "(₹23 − ₹16.14) ÷ 8"), :220 (Risk 12, "less once hosted lines and the fee count", no figure); against architecture/cost-model.md:171, :192 (fee 2.36% in the price formula), :115, :206 (render ₹0.50) | The ₹0.85 ceiling is worked out on C plus pictures only. Risk 12 says the true figure is lower once the fee and hosted lines count, but gives no number. D7, the row the owner bulk-reviews, gives ₹0.85 with no qualifier. Including the 2.36% fee (₹0.54 on ₹23), the ceiling that keeps Basic Hindi's worst-case book from losing money is (23 − 0.54 − 16.14) ÷ 8 ≈ ₹0.79. With the hosted render added it is ≈ ₹0.73. | `p4-09` picks a model at ₹0.84 a picture, which meets the stated condition. A 7-chapter Basic Hindi Course then costs 16.14 + 8 × 0.84 + 0.54 = ₹23.40 to make against the ₹23 price, so it loses money even locally, and ₹23.90 hosted. The owner approves D7 believing ₹0.85 is break-even. |
+| 2 | Medium | board/review/p5-02-plan-f03-generation.f1-image-count-per-chapter.md:130 (Pre-flight AC2 row, "with K per type: listed for the coordinator"); :137 ("For the coordinator"); plans/feature-03-generation.md:220 (Risk 12); board/todo/p6-f02-06-catalog-quote.md:45 (K is per tier); against architecture/cost-model.md:77, :79, :86-88 (Basic case and picture books plan 8 units; Premium case 50 and picture 51) | K is a per-tier value in `catalog`, seeded from Course chapter counts. The Pre-flight says a per-type K is "listed for the coordinator". It is not: neither the coordinator paragraph nor Risk 12 contains it. | `p5-04` adds case and picture books on `writer` (plan Risk 6, Risk 14) and reuses 01 AC1's outline cap with Basic K = 7. The outline of an 8-case Basic case book is refused three times, every attempt fails, and the order is refunded. Outside this slice (Course only, Risk 5), so `p5-04`'s own planning may catch it. Nothing routes it there. |
+| 3 | Low | board/review/p5-02-plan-f03-generation.f1-image-count-per-chapter.md:114 (Pre-flight, "Round 1 fix") | The fix is written as a prose line. It has no `Finding / Reproduced? / Change / Verified by` table (review-loop §What the author may fix), and no reproduction from before the fix is recorded. | A later reader cannot tell from the card whether High 1 was reproduced before it was changed. Round 2 found the fix only through the diff. |
+
+Notes: Scoped review of 2648aa5 at HEAD 0a9a4c0. Round-1 High 1 fixed: Risk 18 weighs (a)-(f) on p4-08's sold sizes at both ends of I14 against C and G5; dear-end loss stated in Risk 18 (bold) and D7; Risk 12 carries the Premium impact and the p4-09 condition. Every figure re-derived and matching (ceiling (23 − 16.14) ÷ 8 = 0.8575 → ₹0.85; Premium (122 − 75.70) ÷ 46 = 1.007; make costs 21.40/22.94/53.82, 105.97/114.80/292.36; options a-d figures; ₹4.24, ₹10.17). Q11, AC21, schema openerImage hold for every allowed chapter count. Card 01's outline cap buildable/testable via writer.outline and ai-text's fake. f02-06, f02-14, 01, 10, 13, 16: 5 ACs each, same rule. Files INDEX-first, ≤300 lines. Exclusivity over 69 open cards: 0 missing deps, 0 cycles, 0 app collisions; 14 factory pairs (p0f-53..57). known-issues-rule.sh exits 0 over 18 lists. p4-09 card does not carry the condition yet — depends on the coordinator acting on Risk 12. Not verified: I14 price of p4-09's eventual model. Round-1 Mediums 2-3 / Low 4 not re-raised; no worse.
+````
+
+Closure: Passed. Findings 1-3 to `specs/features/known-issues-f03.md`.
 
 ## Handoff log
 
@@ -166,3 +180,4 @@ Notes: Reviewed 010ee65 at HEAD 8b51979. All option arithmetic re-checked and co
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fix: High 1, pick (e) floor + admin-set chapter cap + `p4-09` ceiling, re-weighed on sold sizes; Mediums 2-3, Low 4 filed in known-issues-f03; Low 4 fixed. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fix: High 1, pick (e) floor + chapter cap + p4-09 ceiling
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 PASS recorded; findings 1-3 filed in `known-issues-f03.md` §p5-02-plan-f03-generation.f1-image-count-per-chapter round 2, findings 1-3. Closed.
