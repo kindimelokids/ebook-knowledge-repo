@@ -136,3 +136,16 @@ Notes: lib.sh and board-scripts.sh unchanged from 1b5fa481. All 8 tests/*.sh pas
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/ (round 1). Round 1 FAIL (verdict pasted above), one High. **Coordinator decision (owner-delegated): repair when safe, otherwise hold; AC3's "Decided" text updated.** Failing checks `3ff4bac8`, fix after it (ids before the final rebase). Mediums 2 to 7 and Lows 6 to 8 go to `p0f-46-quoted-markers-and-kept-copies.m2-gathered` (todo/, depends on this card; declares lib.sh, board-scripts.sh, claim-protocol.md, standards/INDEX.md). Finding 5 (edits to `claim-protocol.md` and `standards/INDEX.md`, outside this card's modules) is accepted on this card: coordinator-sanctioned, they only document the script.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 fix done. Every `factory/scripts/tests/*.sh` (all 8) on the final tree under /bin/bash 3.2: board-scripts 752 ok, 0 failures; chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0 (sandbox.sh is a helper, not run). `cleanup.sh` shows no drift. Released to review/ for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| repair-proven | `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
