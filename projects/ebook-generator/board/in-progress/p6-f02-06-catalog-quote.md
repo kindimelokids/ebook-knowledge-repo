@@ -83,7 +83,21 @@ pass).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 2 items fixed
+  (tsc errors on untyped `db` rows; my own test file had `maxPages: <n>` literals that tripped the card's own
+  "no limit in catalog code" test).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/catalog-quote.test.ts`: 18 of 18 pass; no file under `tests/` changed (`git diff --stat 8e07e63..HEAD` lists only `src/modules/catalog`) | Yes |
+| AC2 | `src/modules/catalog/seed.json` (Basic 24-50, 5, 7, 2300/96; Premium 24-300, 10, 45, 12200/214), `seedLocal` at `index.ts:169`; tests "seed: catalog holds..." and "seed: no app source file ... holds a price"; `tier()` at `index.ts:111`; `setTier` (`index.ts:157`) changes max pages, image count and chapter cap | Yes |
+| AC3 | `index.ts:105-119`: a tier with no row (Standard) gives `forSale: false`, `prices: null`, `tier` and `quote` `{refused: 'not-for-sale'}`; tests "plan Risk 2: Standard ..." (both) | Yes |
+| AC4 | `migrations/001-tiers-prices-quotes.sql` (rows only added), `addTerms` `index.ts:57`; tests "f02 AC16: a price change adds dated rows...", "...an admin change to maximum pages, image count and chapter cap...", "a stored quote reads back unchanged..." | Yes |
+| AC5 | `quote` `index.ts:116-141`, `quoteById` `index.ts:143`; tests "a stored quote holds the user, tier, page range, price and time", "a quote is stored with its user", "f02 AC15: ... extras / language ... same price" | Yes |
+
+Run: `npm test` 165 pass, 0 fail (`tests/f02-quote` skipped by `tests/PENDING`); the quote suite by hand 31 tests, 18 pass (every catalog
+test), 13 fail, all 13 the `price-held` tests, each on `orders does not export createOrders` (p6-f02-09); `npx tsc --noEmit` 0; `npm run build` 0;
+catalog's own `src/modules/catalog/catalog.test.ts` 6 of 6.
 
 ## Review
 
@@ -99,3 +113,5 @@ pass).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC2's picture rule stated per type, max(T, R) (`plans/feature-05-book-types.md` Risk 9 and §Type interface; known-issues-f05 §p5-04 round 1 finding 6). No other criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: implemented in `ebook-app` branch `card/p6-f02-06-catalog-quote` (commit `05fb8d9`, based on `8e07e63`), pushed, not merged. Only `src/modules/catalog` changed; `tests/` and `tests/PENDING` untouched (the line stays for p6-f02-09). Failing-first for `tests/f02-quote`: the suite is p6-f02-03's, which fails at `8e07e63` by design; the module's own `catalog.test.ts` was written after the code, so it has no failing-first run.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: choices the map does not state, for the reviewer. (1) The lowest page count (24) is not in the setter's five fields: `catalog_tiers` holds `min_pages`, seeded from `seed.json`'s `minPages`; `setTier` carries it forward from the tier's latest row, else the lowest of the other tiers' (Standard's first set), and refuses `{field: 'minPages', reason: 'missing'}` with none. The map's `setTier` has no `minPages` field; the admin cannot change it yet. (2) The tier ids are the fixed list basic, standard, premium; any other id is `tier` / `quote` not-for-sale and `setTier` `{field: 'tierId', reason: 'out-of-range'}`. (3) `reason: 'out-of-range'` also covers a maximum below the lowest page count. (4) `eraseUser(userId, bookIds)` is implemented (rule 8: `catalog_quotes` erased by `userId`), though no AC names it. (5) Not built, other cards': `prices()` (p6-f09-06), `packs`, `plan`, `signUpCredits`, `typeForSale`, `setTypeForSale` (p6-f05-11). (6) `npm test` runs only `test/` and `tests/`, so `src/modules/catalog/catalog.test.ts` does not run in it; run by hand with ADR 0010's command. A follow-up card could move it under `test/`.
