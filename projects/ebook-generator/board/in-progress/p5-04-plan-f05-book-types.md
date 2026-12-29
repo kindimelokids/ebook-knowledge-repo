@@ -4,13 +4,13 @@ title: "Plan feature 05 (lay out the book by its type) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T07:30:46+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -117,3 +117,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
