@@ -21,7 +21,7 @@
 7. [Ports the map does not decide](#ports-the-map-does-not-decide) — when choosing a vendor, or writing an adapter
 8. [Boundary test](#boundary-test) — when a change seems to need two modules
 9. [Rules every module keeps](#rules-every-module-keeps) — when reviewing code against the map
-10. [Choices this map makes](#choices-this-map-makes) — points to [module-map-choices.md](module-map-choices.md): the author's choices A1-A21, for the reviewer and the owner
+10. [Choices this map makes](#choices-this-map-makes) — points to [module-map-choices.md](module-map-choices.md): the author's choices A1-A22, for the reviewer and the owner
 11. [Gaps](#gaps) — points to [module-map-gaps.md](module-map-gaps.md): what no card or ADR covers yet
 
 ## Modules
