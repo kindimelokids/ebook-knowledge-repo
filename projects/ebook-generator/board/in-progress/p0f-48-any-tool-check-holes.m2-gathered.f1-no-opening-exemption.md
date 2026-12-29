@@ -3,7 +3,7 @@ id: p0f-48-any-tool-check-holes.m2-gathered.f1-no-opening-exemption
 title: Fix surviving finding — no-opening-exemption
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-48-any-tool-check-holes.m2-gathered
 depth: 1
 source: review of p0f-48-any-tool-check-holes.m2-gathered round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T15:23:16+0530
+branch: 
 ---
 
 # p0f-48-any-tool-check-holes.m2-gathered.f1-no-opening-exemption — fix surviving finding: no-opening-exemption
@@ -110,3 +110,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p0f-48-any-tool-check-holes.m2-gathered round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
