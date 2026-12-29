@@ -54,6 +54,8 @@ the download this page links to, and is the card before this one on `src/app` an
   accepted, no book, no job. The check is in `orders`, not only in the page; a test shows each mode refused. Given
   local mode outside the test runner with the AI `makeAi(env)` gives the fake (`AI_LIVE` not `on`), then "Make my
   book" starts nothing and says to set `AI_LIVE=on` and the DeepSeek key in `.env.local`; a test passes such an env.
+  And an outcome the fake AI computed is refused or re-checked before the book is started (`p6-f02-16` round 1, finding 1,
+  Medium, verbatim on that card: a topic kept from the fake, `{refused: false}`, is reused after `AI_LIVE=on` with no new check).
 - [ ] AC3 — Given an order being made, when its owner opens its page, then it shows the stage and counts
   `generation.status` returns ("chapters 3 of 8", "pictures 2 of 5"), refreshed while it runs; succeeded, "Your book is
   ready" and a link to the version's PDF (`p6-f08-12`); ended, "Your book could not be made" with the failure in plain
@@ -111,3 +113,4 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
   decision 2026-12-30: in local mode the order goes straight to generation, with no payment step). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 1, 4, 6; coordinator decision, owner-delegated: recommended option): AC2 refuses to make a book on the fake AI outside tests (the simpler of the two options); `modules:` adds `orders-topic-refusal.test.ts`, `orders-form-complete.test.ts` (rule (c)) and `start-up-database.test.ts` (rule (d): this card's `orders` migration, whose count assertion it updates). Files to load add `known-issues-f02.md` whole, f03 §2-§3, f04 §4, arch-part2 §16-§17. `p6-f03-17` now depends on `p6-f03-17a`; `p6-f03-17b` runs beside this card.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC1 refuses "Make my book" on a draft `p6-f02-16` refused and kept (round 2, Low 6).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (coordinator decision, owner-delegated): AC2 gains "an outcome the fake AI computed is refused or re-checked before the book is started", from `p6-f02-16-form-refuses-what-a-cannot-make` round 1, Medium 1 (routed here by its reviewer). Merged into AC2, as the card already has 5 ACs.

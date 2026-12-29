@@ -108,7 +108,18 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30 (a fresh `reviewer-code`, Opus 5.5 high). Medium 1 into `p6-f02-17-local-order-makes-the-book` AC2 (as the reviewer routed it); Low 2 seeded into `p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered` (side) (coordinator decision, owner-delegated).
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `src/modules/orders/orders.ts:122` (kept-outcome reuse, from `p6-f02-05`) with `src/app/local-ai.ts` `localAdapter` | A topic outcome computed by the local fake AI is kept and reused after the owner switches to the real AI. The fake answers `none` for every topic that lacks the Devanagari word `चिकित्सा`. Neither this card nor `p6-f02-17` AC2 refuses an outcome the fake produced; `p6-f02-17` AC2 only refuses while `makeAi` still gives the fake. | The owner runs `npm run dev` without `AI_LIVE`, enters "Managing type 2 diabetes with insulin" (an English course book) and goes on. The fake answers `{refused:false}` and that is kept. The owner then sets `AI_LIVE=on`, restarts and reopens `/new?order=<id>`. The kept outcome is reused with no new check, the order goes on, and `p6-f02-17` makes a medical book with no disclaimer. Route: add to `p6-f02-17` AC2 (still in `todo/`): refuse, or re-check, an outcome the fake computed. Otherwise this becomes a new card. |
+| 2 | Low | `src/modules/languages/catalogue/hi.ts` `form.notYet.note` | "कुछ भी तय, बनाया या चार्ज नहीं किया गया है" uses तय ("decided" or "fixed") where the English says "priced". | A Hindi reader is told that nothing was decided, not that nothing was priced. Wording only. |
+
+Notes: Trial merge already up to date (894c19f). npm test 572, 571 pass, 0 fail, 1 skip (book-schema copy). tsc 0; build 0. At the tests-only commit, 12 of 34 tests failed for the right reasons. Bypass checks: a crafted request, a reopened refused draft and no contentPolicy are all refused inside orders.draft. The decision order is required by AC4. The three changed tests are strengthened or justified. The helpers are needed (removing the press fails AC15). The Hindi strings have no Latin letters. Mutants: 13 of 13 killed (M1-M13).
+````
 
 ## Handoff log
 
