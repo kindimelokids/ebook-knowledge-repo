@@ -34,45 +34,45 @@ changes no document.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 4 (Medium), `test/helpers/server.ts:44-45; test/startup-refusal.test.ts:6`: "`startApp` returns as
+- [x] AC1 — Finding 4 (Medium), `test/helpers/server.ts:44-45; test/startup-refusal.test.ts:6`: "`startApp` returns as
   soon as `/sign-in` sends any reply, a 500 included. If the start-up refusal regresses, it hands back a running server
   that the test never stops." Concrete failure: "I emptied `register()`: both AC3 start-up tests failed (good), but
   `npm test` never exited. An orphaned `next dev` and `next-server` held a port until I killed them by pid. A later card
   that breaks the refusal gets a hung suite instead of a clean failure." Done when: with `register()` emptied, the suite
   fails and exits, and no `next` process is left.
-- [ ] AC2 — Finding 5 (Medium), `package.json:10`: "`"start": "APP_MODE=local next start"` hard-codes the one value that
+- [x] AC2 — Finding 5 (Medium), `package.json:10`: "`"start": "APP_MODE=local next start"` hard-codes the one value that
   turns on the stand-in. ADR 0002 uses `next start` for local end-to-end runs, so this is no defect today. No failure
   scenario identified while hosting stays deferred." Concrete failure: "If any self-hosted deploy runs `npm start`, every
   visitor is signed in as `local-test-user` and the start-up refusal never fires." Done when: `npm start` does not set
   `APP_MODE`, and a script the local end-to-end run uses does (name it in the README line or the card's log).
-- [ ] AC3 — Finding 6 (Medium), `test/helpers/chrome.ts:6; package.json`: "Deviation 1: no ADR records TypeScript,
+- [x] AC3 — Finding 6 (Medium), `test/helpers/chrome.ts:6; package.json`: "Deviation 1: no ADR records TypeScript,
   `node:test`, or the reliance on a system Google Chrome at a fixed macOS path. Next.js is from KICKOFF §3, and no npm
   package was added for testing, so the DoD rule "No new dependency without an ADR" is bent rather than broken."
   Concrete failure: "On a Linux runner or a Vercel build host without `CHROME_PATH`, the 7 browser tests fail with
   "Chrome did not start"." Done when: the browser tests, finding no Chrome, fail with a message that names `CHROME_PATH`
   and where Chrome was looked for. The ADR is the coordinator's (a document outside this repo): file it as a card.
-- [ ] AC4 — Finding 7 (Medium), `src/modules/accounts/index.ts:11; src/modules/languages/index.ts:21`: "Deviation 3:
+- [x] AC4 — Finding 7 (Medium), `src/modules/accounts/index.ts:11; src/modules/languages/index.ts:21`: "Deviation 3:
   `accounts.refuseStandInUnlessLocal`, `languages.OFFERED` and the `Lang`/`Key`/`LangInfo` types are public exports the
   map does not declare (map rule 7). `OrderFormScreen` is not a finding: the map's `orders` row lists "screens"."
   Concrete failure: "The next card trusts the map, does not see `OFFERED`, and builds a second list of offered
   languages." Done when: either the map names each of these exports (a coordinator edit, reviewed as the map is) or the
   export is gone; the card records which, for each.
-- [ ] AC5 — Finding 8 (Medium), `architecture/module-map.md:90` (`orders` row of Allowed calls): "A map gap, not the
+- [x] AC5 — Finding 8 (Medium), `architecture/module-map.md:90` (`orders` row of Allowed calls): "A map gap, not the
   author's defect. The card requires `orders` to draw its screen through `languages.t` and `ui-kit`. Both are rank 0, so
   the general rule allows it, but the `orders` "May call" list names neither." Concrete failure: "A reviewer of a later
   `orders` card who goes by the table flags lawful imports, or an author avoids `t` and writes literals." Done when: the
   coordinator has the map row edited; this card changes no document and only records the hand-off.
-- [ ] AC6 — Finding 9 (Low), `tsconfig.json, src/instrumentation.ts, .gitignore, package-lock.json`: "Deviation 2: files
+- [x] AC6 — Finding 9 (Low), `tsconfig.json, src/instrumentation.ts, .gitignore, package-lock.json`: "Deviation 2: files
   outside the declared modules. The scaffolding exception applies: the root card has to create them, and no other card
   can run at the same time because every p6 card depends on this one. The map still names no owner for root config
   files." Concrete failure: "The fix for #1 (a `next.config.ts`) and any later config change will again fall in no
   declared module." Done when: the coordinator names an owner for root config files (`next.config.ts` among them) in the
   map or a standard; this card changes no document and only records the hand-off.
-- [ ] AC7 — Finding 10 (Low), `test/startup-refusal.test.ts`: "This test arrived in the implementation commit d6d72df,
+- [x] AC7 — Finding 10 (Low), `test/startup-refusal.test.ts`: "This test arrived in the implementation commit d6d72df,
   not in a tests-first commit. `instrumentation.test.ts`, which did fail first, already covered the refusal." Concrete
   failure: "Nothing breaks now. The evidence that this particular test failed first is missing." Done when: the card shows
   `test/startup-refusal.test.ts` failing with the refusal removed (the run is the evidence), and keeps it.
-- [ ] AC8 — Round 2 finding 2 (Medium), `test/helpers/literals.ts` (`PLAIN_ATTRS`: `value`): "The allow-list exempts `value`
+- [x] AC8 — Round 2 finding 2 (Medium), `test/helpers/literals.ts` (`PLAIN_ATTRS`: `value`): "The allow-list exempts `value`
   on every element, but a browser shows it as text on `<input type="submit|button|reset">` and as pre-filled text on a
   text input. The other allowed names are not shown to the reader, or tsc limits them to codes (`kind`, `tone`, `icon`);
   `goto` and `marker` only reach `data-*`. No failure in the current files, which use `<button>`." Concrete failure: "A
@@ -80,7 +80,7 @@ changes no document.
   no finding (checked in memory)." Done when: `<input type="submit" value="Send" />` is found by the check. The split
   fix card `p6-f02-01-order-form.f1-no-word-outside-t` carries the same case in its AC1, so this closes there: confirm it
   and tick, or fix it here.
-- [ ] AC9 — `p6-f02-01-order-form.f1-no-word-outside-t` round 1 finding 2 (Medium), `test/helpers/literals.ts:16-20, 28-29,
+- [x] AC9 — `p6-f02-01-order-form.f1-no-word-outside-t` round 1 finding 2 (Medium), `test/helpers/literals.ts:16-20, 28-29,
   74-81`: "The check flags many ordinary strings that never reach the screen. Each new idiom either fails the suite or gets
   rewritten. This diff already rewrote three: `setStep('shape')` became destructured `STEPS`, `set('topic', …)` became
   `update({...})`, and the `tone = 'info'` default was dropped. That is the pressure that pushes strings into files the
@@ -94,7 +94,7 @@ changes no document.
   the form fails the check for no wrong text." **Closed by the rendered check if the source check is gone** (round 1 fix
   of the fix card deletes `test/helpers/literals.ts` and `test/no-literal-words.test.ts`): tick with the evidence that
   none of these idioms fails the suite, and that `rendered-words.test.ts` is the only guard.
-- [ ] AC10 — Same round, finding 3 (Medium), `test/helpers/literals.ts:6-10, 16, 70, 72, 77`: "The allow-list still has paths
+- [x] AC10 — Same round, finding 3 (Medium), `test/helpers/literals.ts:6-10, 16, 70, 72, 77`: "The allow-list still has paths
   a word can take to the screen. Object keys are allowed (AC2 allows them by design), but `Object.keys` or
   `Object.entries` turns a key into text on the screen. An `id` or `key` property value is allowed and can be rendered.
   `PLAIN_ATTRS` skips any component prop named `name`, `type`, `id`, `goto` or `marker`, not only HTML attributes. Every
@@ -104,18 +104,18 @@ changes no document.
   `.source`, `aria-braillelabel`, `class X extends mix('Hello')`) are also missed." **Closed by the rendered check**:
   the check reads what is shown, so each is found when it reaches a driven state (the fix card's log lists the runs of
   `Object.keys`, an `id` and `<Avatar name=…>` written into the real files). Tick with that evidence.
-- [ ] AC11 — Same round, finding 4 (Medium), `test/no-literal-words.test.ts:17-21`: "The screen-file list names two modules
+- [x] AC11 — Same round, finding 4 (Medium), `test/no-literal-words.test.ts:17-21`: "The screen-file list names two modules
   by hand. The module map gives screens to `billing`, `library`, `edits`, `fixes`, `admin` and `account-closure`, and
   `languages` gets the language switcher in `ui-kit`. No current file is missed." Concrete failure: "A later card that adds,
   say, `src/modules/library/library-screen.tsx` with `<h2>My books</h2>` passes "no word outside languages.t" unless that
   card remembers to extend the list." **Closed in part by the rendered check**: routes are read from `src/app` and every
   screen is reached through one; what stays by hand is the interactions in `DRIVE` of `test/rendered-words.test.ts` (a
   state no test drives is not read), so a card adding states to a screen adds them there. Tick with that said.
-- [ ] AC12 — Same round, finding 5 (Low), `src/modules/ui-kit/ui-kit.css` (not read by the check): "CSS generated text is a
+- [x] AC12 — Same round, finding 5 (Low), `src/modules/ui-kit/ui-kit.css` (not read by the check): "CSS generated text is a
   way for ui-kit to show words that the check does not see." Concrete failure: "I added `.notice b::after { content: "
   (note)"; }`: the screen tests and `ui-kit.test.ts` passed, and `next dev` served the rule to the Hindi page." **Closed by
   the rendered check** (it reads `::before` and `::after` content); the fix card's log lists the run. Tick with that.
-- [ ] AC13 — Same round, finding 6 (Low), `test/no-literal-words.test.ts:97, 138`: "At the tests-first commit 6ddebb2, two
+- [x] AC13 — Same round, finding 6 (Low), `test/no-literal-words.test.ts:97, 138`: "At the tests-first commit 6ddebb2, two
   of the five failing tests failed on a precondition, not on the missing behaviour. One failed on "no longer holds const
   steps = [t(…)…]" (that line exists only after the fix). The other failed on "found only 7 screen files" (`>= 8`, which
   the fix commit relaxed to `>= 7`). The round 2 case test is also tied to exact source text, so any edit of those lines
@@ -123,14 +123,14 @@ changes no document.
   (dfcc2c2) with f4b5517's sources fail 4 of 7 on deep-equal, so the regression check is real. The record that the tests
   failed first is weaker than the card says." **Not closed by the rendered check**, and moot once the source test is
   deleted: tick by recording that, or by nothing to do.
-- [ ] AC14 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 2 (Medium), test/helpers/rendered.ts:56-67 (`routes`): "Routes are found only through `page.tsx`. So `not-found.tsx`, `error.tsx`, `global-error.tsx` and `loading.tsx` under `src/app` are never shown to the check. Next's built-in 404 is not checked either, and it is English." Concrete failure: "`src/app/not-found.tsx` with `<h1>Page not found</h1>` passes; Hindi `/no-such-page` then shows "Page not found". `src/app/error.tsx` with "Something went wrong. Try again." also passes. At the unchanged head, `/` with `accept-language: hi` returns 404 with `<title>404: This page could not be found.</title>` in English (there is no `src/app/page.tsx`). Every Hindi visitor who opens the app root sees English." **Most visible: do this first.** Done when `/` (and any unknown address) in Hindi shows a Hindi 404 from `not-found.tsx` words in `languages`, and the rendered check also reads `not-found`, `error`, `global-error` and `loading` states.
-- [ ] AC15 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 1 (Medium), test/rendered-words.test.ts:46-61, 86 (`DRIVE`): "The check reads only the states that `DRIVE` reaches. Nothing fails if a later card adds a state and leaves it out of `DRIVE`. Nothing checks that every `[data-step]` was shown, and nothing checks for text sitting in hidden sections. The test's name says "in any state", which is more than it checks. Today every existing state is reached: I listed every conditional text in `order-form.tsx` and found none missed. This is the limit of the owner-delegated design, and the card's handoff log records it, so I grade it Medium. The next f02 card (the price step on `/new`) is the concrete risk." Concrete failure: "Each of these was written into the real files and `node --test test/rendered-words.test.ts` passed. (a) `{form.tier === 'basic' && <Hint>Cheapest option</Hint>}`. (b) A pages error, `{Number(form.pages) > 500 && <Notice tone="warn" title="Too many pages">Choose at most 500.</Notice>}`. (c) A new step `<section data-step="price" hidden={ready}><h3>Your price</h3>`. (d) A closed `<details>` whose body reads "Tell us more about your reader". I then drove Hindi `/new` in headless Chrome. Choosing Basic showed "Cheapest option", and pages 600 showed "Too many pages / Choose at most"." Done when the rendered check fails if a `[data-step]` section or a conditional state is not reached by `DRIVE` (e.g. every `[data-step]` is shown at least once and each conditional notice or error is driven), so a state added later is read or the suite names it.
-- [ ] AC16 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 3 (Medium), test/rendered-words.test.ts:32-35 (`width: 1280` only): "The check reads at one width. Text that only the phone view shows is never read. By the owner's decision of 2026-12-24 (parent AC5), the phone matters." Concrete failure: "I added `<a href="/help">Help</a>` inside `.bottomnav` (`display: none` above 40rem). The suite passed. The same probe at 360 px found `text: Help` on Hindi `/new`." Done when the rendered check also reads at 360 px (the phone view, parent AC5).
-- [ ] AC17 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 4 (Low), test/helpers/rendered.ts:28 (`innerText`): "Text a screen reader reads, or a no-JS visitor sees, but `innerText` leaves out, is missed." Concrete failure: "`aria-describedby="topic-err"` pointing at `<span id="topic-err" hidden>Required field</span>` passed; a screen reader reads "Required field" on the Hindi page. `<noscript>Please turn on JavaScript to order a book</noscript>` in `layout.tsx` passed, and it is in the served HTML. Text in a `.sr` (visually hidden) element is caught." Done when the check also reads `aria-describedby`/`aria-labelledby` targets and `<noscript>` text from the served HTML.
-- [ ] AC18 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 5 (Low), src/app/layout.tsx:9 (not read by any check): "A wrong page language tag is not a Latin word, so nothing checks it." Concrete failure: "`<html lang="en" dir="ltr">` hard-coded passed the suite. The Hindi page then declares English, so a screen reader reads the Hindi text with an English voice." Done when a test asserts `<html lang>` and `dir` equal the page's language for each offered language.
+- [x] AC14 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 2 (Medium), test/helpers/rendered.ts:56-67 (`routes`): "Routes are found only through `page.tsx`. So `not-found.tsx`, `error.tsx`, `global-error.tsx` and `loading.tsx` under `src/app` are never shown to the check. Next's built-in 404 is not checked either, and it is English." Concrete failure: "`src/app/not-found.tsx` with `<h1>Page not found</h1>` passes; Hindi `/no-such-page` then shows "Page not found". `src/app/error.tsx` with "Something went wrong. Try again." also passes. At the unchanged head, `/` with `accept-language: hi` returns 404 with `<title>404: This page could not be found.</title>` in English (there is no `src/app/page.tsx`). Every Hindi visitor who opens the app root sees English." **Most visible: do this first.** Done when `/` (and any unknown address) in Hindi shows a Hindi 404 from `not-found.tsx` words in `languages`, and the rendered check also reads `not-found`, `error`, `global-error` and `loading` states.
+- [x] AC15 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 1 (Medium), test/rendered-words.test.ts:46-61, 86 (`DRIVE`): "The check reads only the states that `DRIVE` reaches. Nothing fails if a later card adds a state and leaves it out of `DRIVE`. Nothing checks that every `[data-step]` was shown, and nothing checks for text sitting in hidden sections. The test's name says "in any state", which is more than it checks. Today every existing state is reached: I listed every conditional text in `order-form.tsx` and found none missed. This is the limit of the owner-delegated design, and the card's handoff log records it, so I grade it Medium. The next f02 card (the price step on `/new`) is the concrete risk." Concrete failure: "Each of these was written into the real files and `node --test test/rendered-words.test.ts` passed. (a) `{form.tier === 'basic' && <Hint>Cheapest option</Hint>}`. (b) A pages error, `{Number(form.pages) > 500 && <Notice tone="warn" title="Too many pages">Choose at most 500.</Notice>}`. (c) A new step `<section data-step="price" hidden={ready}><h3>Your price</h3>`. (d) A closed `<details>` whose body reads "Tell us more about your reader". I then drove Hindi `/new` in headless Chrome. Choosing Basic showed "Cheapest option", and pages 600 showed "Too many pages / Choose at most"." Done when the rendered check fails if a `[data-step]` section or a conditional state is not reached by `DRIVE` (e.g. every `[data-step]` is shown at least once and each conditional notice or error is driven), so a state added later is read or the suite names it.
+- [x] AC16 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 3 (Medium), test/rendered-words.test.ts:32-35 (`width: 1280` only): "The check reads at one width. Text that only the phone view shows is never read. By the owner's decision of 2026-12-24 (parent AC5), the phone matters." Concrete failure: "I added `<a href="/help">Help</a>` inside `.bottomnav` (`display: none` above 40rem). The suite passed. The same probe at 360 px found `text: Help` on Hindi `/new`." Done when the rendered check also reads at 360 px (the phone view, parent AC5).
+- [x] AC17 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 4 (Low), test/helpers/rendered.ts:28 (`innerText`): "Text a screen reader reads, or a no-JS visitor sees, but `innerText` leaves out, is missed." Concrete failure: "`aria-describedby="topic-err"` pointing at `<span id="topic-err" hidden>Required field</span>` passed; a screen reader reads "Required field" on the Hindi page. `<noscript>Please turn on JavaScript to order a book</noscript>` in `layout.tsx` passed, and it is in the served HTML. Text in a `.sr` (visually hidden) element is caught." Done when the check also reads `aria-describedby`/`aria-labelledby` targets and `<noscript>` text from the served HTML.
+- [x] AC18 — `p6-f02-01-order-form.f1-no-word-outside-t` round 2 finding 5 (Low), src/app/layout.tsx:9 (not read by any check): "A wrong page language tag is not a Latin word, so nothing checks it." Concrete failure: "`<html lang="en" dir="ltr">` hard-coded passed the suite. The Hindi page then declares English, so a screen reader reads the Hindi text with an English voice." Done when a test asserts `<html lang>` and `dir` equal the page's language for each offered language.
 
-- [ ] AC19 — `npm test` runs every test under `test/` and `tests/**` (p6-f02-03 round 1 Medium 6; `tests/f02-quote` is run by nothing else).
-- [ ] AC20 — `node --test` can load a module whose `index.ts` re-exports a `.tsx` screen (`src/modules/orders/index.ts`), with the loader choice recorded with the tooling-ADR AC (p6-f02-03 round 1 High 3).
+- [x] AC19 — `npm test` runs every test under `test/` and `tests/**` (p6-f02-03 round 1 Medium 6; `tests/f02-quote` is run by nothing else).
+- [x] AC20 — `node --test` can load a module whose `index.ts` re-exports a `.tsx` screen (`src/modules/orders/index.ts`), with the loader choice recorded with the tooling-ADR AC (p6-f02-03 round 1 High 3).
 
 ## Files to load
 
@@ -150,9 +150,36 @@ changes no document.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 2 items fixed (a probe edit left in the untracked `error-screen.tsx`, caught before commit; the word report that first listed a word once per state).
 
 `release.sh <id> review` refuses without this — see `factory/standards/review-loop.md#pre-flight`.
+
+## AC evidence
+
+App repo `ebook-app`, branch `card/p6-f02-01-order-form.m1-gathered`, head `930dbfe` (pushed, not merged; no rebase was needed, origin/master is still `14e521c`). Full suite `npm test`: 90 tests, 90 pass; `tsc --noEmit` clean; `npm run build` ok (`/_not-found`, `/new`, `/sign-in`).
+
+| AC | Evidence |
+|---|---|
+| 1 | `fb796ad`: `startApp` runs `next dev` in its own process group, `stop()` kills the group, the pipes are unref'd, and an exit hook kills a server nobody stopped. `startup-refusal.test.ts` stops a server that did start, then fails. `test/server-helper.test.ts` (2 tests; the second runs `test/helpers/leak-probe.ts`, which starts the app and never stops it: it must end by itself and leave no process in the group). Before the fix the probe hung (killed by hand). Run with `register()` emptied: both start-up tests fail in 1.8 s, `node --test` exits, `ps` shows no process of the worktree. |
+| 2 | `0114e8d`: `"start": "next start"`; `"start:local": "APP_MODE=local next start"` is the script for the local end-to-end run (ADR 0002 names `next start`). `test/package-scripts.test.ts`. |
+| 3 | `b030e25`: `findChrome` / `chromeCandidates` in `test/helpers/chrome.ts`; with no Chrome the error reads "No Chrome found. Set CHROME_PATH ... Looked in:" and lists each path. `test/chrome-finder.test.ts` (3). The ADR: see the handoff log, "For the coordinator" item 1. |
+| 4 | Each export is kept, and the map is to name each: `accounts.refuseStandInUnlessLocal` (used by `src/instrumentation.ts`), `languages.OFFERED` (used by `orders`, `form-model.ts`), `Lang`, `Key`, `LangInfo` (used by `orders` and the app). Map text proposed in the handoff log, item 2. |
+| 5 | Hand-off only, item 3 of the log. No document changed. |
+| 6 | Hand-off only, item 4 of the log. No document changed. |
+| 7 | `test/startup-refusal.test.ts` run with `src/instrumentation.ts` replaced by `export function register(): void {}`: `AssertionError: the app started with {"APP_MODE":"production"}` (2 fail, 0 pass, with `instrumentation.test.ts`). The file is kept; `instrumentation.ts` restored (`git checkout`). |
+| 8 | `test/helpers/literals.ts` is gone (f1 round 1). The rendered check reads `value` of every non-radio, non-checkbox `input`: the meta test in `rendered-words.test.ts` has `<input type="submit" value="Vv">` and requires `Vv` to be found. Ticked as the card allows. |
+| 9 | `test/helpers/literals.ts` and `test/no-literal-words.test.ts` do not exist (`ls test test/helpers`): no source scan, so none of the listed idioms can fail the suite. The only guard is `rendered-words.test.ts`, which reads what the browser shows. |
+| 10 | Same: a key, an `id`, `<Avatar name=...>` or `labels.get('Hello')` is found when it is shown, because the check reads the page, not the source. (f1's log lists the runs.) |
+| 11 | Routes come from `src/app`; what stays by hand was the `DRIVE` table. It is gone: `explore()` in `rendered-words.test.ts` drives any `form[data-order-form]` page by itself (see AC15), so a card that adds a screen with a form adds nothing by hand. A new screen without a form is read as opened. |
+| 12 | The check reads `::before` and `::after` content (the meta test has `.a::after` and `.b::before`, both found). |
+| 13 | Nothing to do: the source test it was about is deleted. |
+| 14 | `930dbfe` (tests first: `5c8ebd8`, failing on "src/app/not-found.tsx is missing" and "no Hindi on the page at all" for `/`). `src/app/not-found.tsx` (404 from the app, words `notfound.*` in `languages`, en and hi), `error.tsx` and `global-error.tsx` over `error-screen.tsx`, language chosen in the browser by `client-lang.ts`. The check opens `/` and `/no-such-page` in Hindi (status 404, Devanagari, no Latin word), and renders each `error`, `global-error` and `loading` file under `src/app` in Chrome in each other offered language at 1280 and 360 px. A nested `not-found.tsx` fails the test by name (it needs a sample address). A `loading.tsx` does not exist yet; any added is read. |
+| 15 | `explore()` reaches every step through `[data-go]`, then tries every option of every radio and select, a number at 13 values around plausible limits (`''`, 0, 1, 23, 24, 25, 100, 499, 500, 501, 1000, 99999, -5), an empty, short and long text, and each tick on and off, reading after every change. The reading includes text not shown (hidden step, closed `<details>`, CSS-hidden). A step no `[data-go]` leads to fails by name. Probe, written into the real `order-form.tsx` and run, then reverted: (a) `Cheapest option` on tier basic, (b) `Too many pages` at pages 501, (c) hidden `data-step="price"`, (d) closed `<details>` "Tell us more about your reader": all four reported, (c) also by the step-coverage test. |
+| 16 | `WIDTHS = [1280, 360]`; every page and state is read at both. Probe: `<a href="/help">Help</a>` in `.bottomnav` reported as `hi /new signed in 360px: text: Help`. Meta test "AC16" with a phone-only element. |
+| 17 | `aria-describedby`, `aria-labelledby`, `aria-errormessage` targets and `<noscript>` text (from the page and from the served HTML) are read. Probe: `aria-describedby="topic-err"` to a hidden "Required field" and a `<noscript>` in `layout.tsx` both reported. |
+| 18 | The check asserts `<html lang>` and `dir` equal the page's language (`dir()` from `languages`) in every state, for the 404, the pages and the rendered error pages; a probe with `<html lang="en" dir="ltr">` hard-coded failed it. |
+| 19 | `0114e8d`/`f041407`: `npm test` is `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'test/*.test.ts' 'tests/**/*.test.ts'`. `test/package-scripts.test.ts` writes a throwaway `tests/throwaway-<pid>/probe.test.ts` (and one a level deeper and a `support.ts`), expands the script's patterns, and requires both probes and no helper; the directory is removed after. `node --test 'test/accounts.test.ts' 'tests/**/*.test.ts'` also ran the throwaway file by hand (7 tests, 7 pass), and ran fine with no `tests/` directory. The `tests/f02-quote` and `tests/f02-pay` branches (`card/p6-f02-03-quote-tests`, `card/p6-f02-04-pay-tests`) hold `tests/<dir>/*.test.ts` and `support.ts`/`helpers/` files: the pattern takes their `*.test.ts` files and not `support.ts` or `helpers/`. |
+| 20 | `0114e8d`: `test/helpers/tsx-register.ts` registers `test/helpers/tsx-hooks.ts`, which turns `.tsx` into JavaScript with `typescript.transpileModule` (already a devDependency; `jsx: react-jsx`) and loads `.css` as an empty module. `test/tsx-modules.test.ts`: imports `src/modules/orders/index.ts` and renders `OrderFormScreen` in Hindi. Chosen over moving the screen export out of `orders/index.ts`: that breaks `src/app/new/page.tsx` importing it through the index (map rule 1) and is a change in `orders`, which this card does not declare. No package added. The record for the ADR: "For the coordinator", item 1. |
 
 ## Review
 
@@ -168,3 +195,12 @@ changes no document.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC14-AC18 added from `p6-f02-01-order-form.f1-no-word-outside-t` round 2 PASS (findings 1-5; AC14 is the English 404 at `/`, the most visible). Not claimed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-03 round 1): AC19 and AC20 added.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2 (implementer, Sonnet 5.5): claimed, worked in `ebook-app-wt/knowledge-repo-p4-06/p6-f02-01-order-form.m1-gathered`; app head `930dbfe` pushed to `card/p6-f02-01-order-form.m1-gathered`, not merged. Test-first order: AC19 and AC20 tests failed, then `package.json` and the hook; AC1 probe hung before the fix; AC3 tests; the rendered-check tests (`5c8ebd8`) failed on AC14 and AC18 before the pages (`930dbfe`). Commit trailer used: `Co-Authored-By: Claude Sonnet 5.5` (the harness's), not Opus 5.5.
+- Scope notes: AC14 needs files in `src/app` (route glue the root card made; no module owns it, as AC6 says), and words in `languages`; both were needed by the AC itself. `orders`, `ui-kit` and `accounts` were not edited (every probe edit in them was reverted before the commit). `tsconfig.json` was not changed: its `include` has `test/**/*.ts` and not `tests/**`, so `tsc` does not read `tests/`; whoever lands the f02-03 and f02-04 branches should add `"tests/**/*.ts"` to it.
+- To run one test file by hand it now needs the hook: `node --import ./test/helpers/tsx-register.ts --test test/<file>`. `npm test` has it.
+- Limits left, said plainly. AC15: the drive finds a conditional state only if some value it tries triggers it (a rule at pages > 5000 is not found); it reads a state the drive reaches by controls it knows (radio, select, number, text, checkbox) and `[data-go]` buttons. A control of another kind (a slider, a date picker, a custom widget) is not tried. Error pages: `error` and `global-error` are rendered by the test with the browser parts faked (`document.cookie`), not run through a failing request; `global-error` and `error` choose their language in the browser, so an account language set only on the server (not the layout's `<html lang>`, not the cookie) is not honoured for `global-error`.
+- For the coordinator (nothing below is written by this card; each is text to carry, and the card to carry it):
+  1. **Test-tooling ADR (AC3, AC20). Carrier: a new card, e.g. `p6-f02-adr-test-tooling` (architect).** Proposed text. Title: "Test tooling of the app: TypeScript, `node:test`, a `.tsx` hook, system Chrome". Decision: (a) app and tests are TypeScript run by Node's own type stripping (`erasableSyntaxOnly`), no build step for tests; (b) the runner is `node:test`, started by `npm test` as `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'test/*.test.ts' 'tests/**/*.test.ts'`; a test-first card puts its files under `tests/<feature>/`; (c) a module whose `index.ts` re-exports a `.tsx` screen loads under test through the hook in `test/helpers/tsx-hooks.ts`, which uses `typescript.transpileModule` (a devDependency already) with `jsx: react-jsx`, and loads `.css` as an empty module; the alternative of dropping the screen from `orders/index.ts` was refused because `src/app` imports screens through the index (map rule 1); (d) browser tests drive the system Chrome over its DevTools socket with Node's WebSocket, no package; Chrome is found by `CHROME_PATH`, else the macOS and Linux paths in `test/helpers/chrome.ts`, and with none the test fails naming `CHROME_PATH` and the paths tried. No npm package is added by any of this. Consequences: a CI runner or build host that runs `npm test` needs Chrome or `CHROME_PATH`; a Vercel build does not run tests. Refused: `tsx`, `jest`, `vitest`, `puppeteer`, `playwright` (each a new dependency).
+  2. **Map rows (AC4). Carrier: `p6-f02-map-sync` (in `todo/`).** `accounts` public surface: add "`refuseStandInUnlessLocal(env)` (start-up check, called by `src/instrumentation.ts`; goes when the real sign-in replaces the stand-in)". `languages` public surface: add "`OFFERED` (the offered codes, the one list), `LANGS`, `dir`, `pickLang`, `t`, and the types `Lang`, `Key`, `LangInfo`; catalogue keys `notfound.*` and `error.*` for the 404 and error pages". `orders` public surface already lists screens (no change).
+  3. **`orders` May call (AC5). Carrier: `p6-f02-map-sync`.** In the `orders` row of Allowed calls, add `languages` (`t`, `pickLang`) and `ui-kit` to "May call" (both rank 0, already lawful by the general rule): `orders` draws its screen through `languages.t` and `ui-kit` (the order form).
+  4. **Root config owner (AC6). Carrier: `p6-f02-map-sync`, or a line in a standard (architect's choice).** Proposed text: "Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`, `src/instrumentation.ts`, and `src/app` glue such as `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`) belong to no module. A card may edit one only when its Acceptance criteria name the file; a root config change that no card names goes to the planner as its own card. `package.json` scripts and `test/helpers` are owned by the tooling ADR above."
