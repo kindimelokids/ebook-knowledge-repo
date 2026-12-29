@@ -4,7 +4,7 @@
 > FAIL (Highs 1-4) fixed the same day. KICKOFF §7: the Phase 5 gate is **"No overlapping/vague tasks"**. It needs no owner
 > sign-off; the reviewer's verdict on this card and the checks below are its evidence (`factory/agents/orchestrator.md`
 > §Gates). The owner answers only §1, the bulk review promised under autopilot (HANDOFF §Decisions 2026-12-22,
-> 2026-12-28). Checks re-run after the round 1 fixes, from `86f21150` plus this card's edits. Paths are under
+> 2026-12-28). Checks re-run after the round 1 fixes, at `25a0d5c5` plus this card's edits. Paths are under
 > `projects/ebook-generator/` unless they start with `factory/` or `/private/tmp/`.
 
 ## INDEX
@@ -115,7 +115,7 @@ Figures are copied from the source named; none is new.
     takes". **Taken:** owner-delegated 2026-12-29: recommended option. Source: `board/HANDOFF.md` §Decisions 2026-12-29 (first chain row).
 30. **A chain runs as one line:** each chain card starts from the chain card that closed last; the last to pass merges the
     whole chain alone. **Taken:** owner-delegated 2026-12-29: recommended option. Source: same, second chain row.
-31. **An open chain is guarded by hand until `claim.sh` refuses its cards** (`p0f-61`, in review). **Taken:**
+31. **An open chain was guarded by hand until `claim.sh` refused its cards** (`p0f-61`, done 2026-12-29). **Taken:**
     owner-delegated 2026-12-29: recommended option. Source: same, third chain row; `factory/standards/split-code-cards.md`.
 32. **Local stand-ins for Google sign-in and the bot check**; the real ones are switched in later by a setting (Google needs
     your Google Cloud account then); start-up refuses the stand-ins outside local mode. **Taken:** option (a) each.
@@ -131,7 +131,7 @@ Figures are copied from the source named; none is new.
 
 | Check | Command (§3, §4) | Result |
 |---|---|---|
-| Exclusivity, every open card, parent and child paths shared | `excl.py` | 130 open, 103 `p6-`: **0 pairs with a `p6-` card**, 0 cycles, 0 missing dependencies, 0 cards with `modules: []`; 35 factory pairs, each held by `claim.sh` (§3) |
+| Exclusivity, every open card, parent and child paths shared | `excl.py` | 129 open, 103 `p6-`: **0 pairs with a `p6-` card**, 0 cycles, 0 missing dependencies, 0 cards with `modules: []`; 33 factory pairs, each held by `claim.sh` (§3) |
 | Suite-walk closure | `walk.py` (+ `walk_selftest.py`, 8 strings and 2 kinds) | 258 references, 65 walks: **0 violations**; 0 references to no card |
 | Every `p6-` card's fields | `fields.py` | 103 cards, 512 criteria, 1,435 rows, 1,463 paths judged at claim time: **0 failing** |
 | Review depth | `fields.py` | 18 payment or refund code cards, **18 at `xhigh`**; 6 excused with their reason (§4) |
@@ -146,17 +146,17 @@ library only). Run from the checkout root; they read `modules` and `depends_on`,
 module equals, contains or sits inside the other's and neither is in the other's `depends_on` closure.
 
 ```
-open cards: 130  p6 cards: 103
+open cards: 129  p6 cards: 103
 missing deps: 0
 cards in a cycle: 0
-unordered pairs sharing a module: 35  involving a p6 card: 0
+unordered pairs sharing a module: 33  involving a p6 card: 0
 pairs sharing only a parent/child path (claim.sh, which compares exact strings, would not hold them): 0
 open cards with modules: [] : 0
 ```
 
 Round 1 fix (High 4): 8 open factory cards had `modules: []` though they edit files. Each now names them, and three pairs are
 ordered: `p0f-26….f2` depends on `….f1`, `p0f-51` on `p0f-48`, `p0f-46` on `p0f-61` (coordinator edits, in each card's
-handoff log; `p0f-26….m1`, `p0f-49`, `p0f-50` got modules too). The 35 pairs left are all factory cards. Each pair shares at
+handoff log; `p0f-26….m1`, `p0f-49`, `p0f-50` got modules too). The 33 pairs left are all factory cards (`p0f-61` closed during the fix, taking 2 with it). Each pair shares at
 least one module string exactly, so `claim.sh` refuses the second while the first is in flight (exit 3, `HELD`): they run
 one after the other, each starting from the other's merged text. No `p6-` card depends on any of them.
 
@@ -168,7 +168,7 @@ one after the other, each starting from the other's merged text. No `p6-` card d
 | `factory/standards/definition-of-done.md` · `AGENTS.md` · `board/HANDOFF.md` | `p0f-26.m1`, `p0f-55.m1` · `p0f-26.m1`, `p0f-51` · `p0f-50`, `p0f-55.m1` |
 | `factory/INDEX.md` | `p0f-26.m1`, `p0f-50`, `p0f-54.m1`, `p0f-61.m1` |
 | `factory/agents/reviewer-code.md` (and `factory/agents`, held by `p0f-54.m1`) | `p0f-26.f2`, `.m1`; `p0f-54.m1` also with `p0f-26.f1`, `p0f-50`, `p0f-55.m1` |
-| `factory/scripts/lib.sh` · `split.sh` | `p0f-46`, `p0f-57.m1`, `p0f-61` (review), `p0f-61.m1` · `p0f-46`, `p0f-54.m1`, `p0f-61` |
+| `factory/scripts/lib.sh` · `split.sh` | `p0f-46`, `p0f-57.m1`, `p0f-61.m1` · `p0f-46`, `p0f-54.m1` |
 | `factory/scripts/release.sh` · `cleanup.sh` | `p0f-46`, `p0f-54.m1`, `p0f-56.m1` · `p0f-46`, `p0f-53` |
 | `factory/scripts/tests/board-scripts.sh` | `p0f-46`, `p0f-53`, `p0f-56.m1`, `p0f-57.m1` |
 | `factory/scripts/tests/any-tool.sh` | `p0f-48`, `p0f-51` (ordered), each against `p0f-58` |
@@ -237,8 +237,8 @@ cards failing a check: 0
 
 1. **`p6-f02-01-order-form` is the first claimable card**, and today the only one: its one dependency, `p5-10`, is done.
    Every one of the 103 `p6-` cards reaches `p5-10` through its closure.
-2. **`p0f-61-claim-respects-open-chains` must pass before any build card splits** (in review again after its round 1
-   fixes). Until it does, open split-code chains are guarded by hand (owner item 31). Then `p0f-26…f1`, then `…f2`.
+2. **`p0f-61-claim-respects-open-chains` had to pass before any build card splits: it is done** (round 2 PASS,
+   `25a0d5c5`), so `claim.sh` now refuses a card touching an open chain (owner item 31). Next `p0f-26…f1`, then `…f2`.
 3. **Before Phase 6 code** (HANDOFF §Next action): `p0f-26` (a split code card never merges with a known defect) and
    `p0f-57` (`board-scripts.sh` fails from the fold).
 4. **Follow-ups still to seed** (HANDOFF §Known gaps, from `p5-10`):
