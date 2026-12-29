@@ -62,7 +62,17 @@ the real reason. No test opens a link after 24 h.
       registered (round 2 Medium 3, if it belongs to the pick), and keeps ADR 0007 Decision 4 true.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
+      *Found (2026-12-29):* the shape is "a deletion that removes what a later answer needs". Walked every field the
+      one-time record holds against every reader: the refusal (`expired`, `used`: issue and used or voided time, kept);
+      the resend (address, language, return path: blanked at 24 h, so `resend-unknown`, and card 07 AC1 already asks
+      for the address then, unchanged); `messaging.signin` (card 04 AC4 drops its entry at the link's hour, before 24 h,
+      so it never needs the blanked address); erasure (round 2 Low 6: a tombstone holds no address and no user id, so
+      only a row under 24 hours old holds anything personal; noted for the coordinator in Risk 17). The job payload holds
+      only the record id, so no address reaches `pgboss.job`. No other instance.
 - [ ] AC3 — A regression check fails without the fix.
+      *Check:* card 01's new 25-hour tests (`p6-f01-01…md:59-62`) fail against the old design: with the whole record
+      deleted at 24 h, the open reads as an unknown token and answers `invalid`. `grep -n "deleted 24\|record is gone"`
+      over the plan and cards 01-07 finds 3 lines at `c3b69db4` and none after the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -88,7 +98,33 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 1 item fixed (the 25-hour test's
+  "with the offer" read as screen wording in an API test; now "with a `resend` reference").
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| High 2 — the whole record deleted at 24 h, so an expired or used link opened later reads as `invalid`, against ADR 0007 Decision 4 and feature-01 AC13; no test after 24 h | Yes: the reproduction's greps at `c3b69db4` match "deleted 24 hours after issue" in 04 AC3 and the plan (`:63`, `:202`), and no test in 01 opens a link after 24 h | Plan Risk 17 (new, `plans/feature-01-accounts.md:203`): options weighed, picks (a) a tombstone kept with no personal data and (t1) a per-link `accounts.links` job enqueued in the record's `db.tx` for 24 h on, plus a read guard past 24 h, owner-delegated 2026-12-28: recommended options; §Accounts interface rows (`:62-63`) and Risk 16 (`:202`) say "blanked", not "deleted"; 04 AC1 (`:50`) and AC3 (`:57-65`); 06 AC4 registers `accounts.links` (`p6-f01-06…md:61-64`); 01 AC1 adds the 25-hour `expired` and `used` tests and the blanked-row check (`p6-f01-01…md:59-62`) | AC3's check; walk below |
+| Medium 3 (round 2, folded in: it belongs to the pick) — nothing deleted the record at 24 h | Yes: no card held a job or a registration for it | the same: card 04 enqueues and exports the handler, card 06 registers it with Risk 17's settings, card 01 tests the row is blanked | the walk below |
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | 01 AC1 `:59-62` (25-hour open, `expired`/`used`, never `invalid`, row blanked); 04 AC3 `:57-65` no longer contradicts itself; Risk 17 `:203` (options, pick, owner-delegated, what blanks the fields and who registers it); ADR 0007 Decision 4 kept: every open is decided by the record, which keeps hash, kind and times | Yes |
+| AC2 | AC2's *Found* note | Yes |
+| AC3 | AC3's *Check* | Yes |
+
+Walk of the new tests, both directions (01's group rule): each 25-hour test makes one request with its own address,
+requester and empty store and meets the passing bot-check double. At card 04 (it builds the record, the job and the
+handler) they pass; at card 05 one request per test sits inside L2 and L3, and the double passes, so they pass
+unchanged; cards 06 and 07 register the queue and draw screens and change no rule the tests touch. The AC2, AC3 and AC4
+groups are untouched.
+
+Checks 2026-12-29: exclusivity over all 77 open cards: 10 unordered pairs, none with a `p6-` card or this card; no cycle,
+no missing dependency. `known-issues-rule.sh` and `any-tool.sh` pass; the find gives 18 lists. Known-issues by the rule:
+`known-issues-f01.md` read whole; §5 finding 3 folded in here; §5 findings 4-6 and §6 stay for their owners. Cards 01,
+04 and 06 keep 5 criteria each (120, 114, 114 lines); the plan is 203 lines.
+
+For the coordinator: `known-issues-f01.md` §5's status line can mark finding 3 as done by this card, and `plans/INDEX.md`
+row 3's count is now 203 (both outside this card's modules); ADR 0002's queue table has no `accounts.links` row (Risk 17).
 
 ## Review
 
@@ -111,3 +147,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   Risk 16. Add a 25-hour open test to 01's AC1 group (card 04's). Round 2 Low 6 (erasing `accounts_links` by address,
   not only user id) touches the same record: the coordinator routes it to the deletion plan.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: Risk 17 picks a tombstone with no personal data and a per-link `accounts.links` job that blanks the address, language and return path at 24 h (owner-delegated 2026-12-28: recommended options); card 06 registers it; card 01 tests an open at 25 h. Ready for review (a fresh `reviewer-plan`, Opus 5.5 high).

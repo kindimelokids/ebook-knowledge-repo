@@ -60,7 +60,8 @@ card switches that user off in local development (plan Risk 3).
   browser's differs (feature-01 AC1, AC11); a return address outside the app's own paths is ignored, tested.
 - [ ] AC4 — Given the app starts, then `src/app/api/auth/[...all]/route.ts` serves `accounts.handle`, `accounts`'
   migration runs, Better Auth, the Google fake, the bot-check stand-in and the local email log are chosen by setting,
-  and `messaging.signin` is registered in the worker entry; in any mode but local, start-up refuses the Google fake and
+  and `messaging.signin` and `accounts.links` (plan Risk 17's settings, its handler from `p6-f01-04`) are registered in the
+  worker entry; in any mode but local, start-up refuses the Google fake and
   the bot-check stand-in, each tested (plan Risks 2, 7).
 - [ ] AC5 — Given local development (the web and worker processes on this Mac) from this card on, then `p6-f02-01`'s
   stand-in user is off unless its local setting is on: a visitor opening "new book" is sent to this sign-in, and a
@@ -75,7 +76,7 @@ card switches that user off in local development (plan Risk 3).
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — an implementation card**) | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1-3, 7, 9 | where this card sits; the stand-ins |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1-3, 7, 9, 17 | where this card sits; the stand-ins |
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC1-AC3, AC11) | the behaviour |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision (item 5, the boundary and the route file) | where the route and the screens live |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `accounts`, `messaging`, `app`), §Allowed calls (row `app`) | the wiring |

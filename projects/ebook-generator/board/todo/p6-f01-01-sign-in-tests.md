@@ -56,9 +56,12 @@ within an hour; the bot-check double passes every token unless a test in the AC4
   malformed address gets `400 malformed-email` and none; a link opened at 59:59 signs in (the account made at first use,
   in the request's language), at 60:01 is refused `expired`, a second time `used`, both with a `resend` reference and
   no address in the URL, an unknown token `invalid` with none; `{resendOf}` sends a new link to the same address,
-  and past 24 hours gets `400 resend-unknown` (no limit is tested in this group, card 04 builds none; the resend test
-  moves the set clock more than a minute past its request first, by the rule above); two opens of one link at once give one session
-  (feature-01 AC3, AC13; ADR 0007 Decision 4; plan Risk 16).
+  and past 24 hours gets `400 resend-unknown`; a link opened 25 hours after issue, never opened before or opened once in
+  its hour, is refused `expired` or `used` with a `resend` reference, never `invalid`, and after the suite calls `accounts.links`'
+  handler its row (read with `db.query`) holds no address, language or return path (one request per test; no limit is
+  tested in this group, card 04 builds none; the resend test moves the set clock more than a minute past its request
+  first, by the rule above); two opens of one link at once give one session
+  (feature-01 AC3, AC13; ADR 0007 Decision 4; plan Risks 16, 17).
 - [ ] AC2 — Google half, needing no email-link route: given the fake Google answers a confirmed address, then the first
   sign-in makes the account in the request's language and publishes `UserSignedUp` once, a second sign-in reaches the
   same account and publishes nothing; given it answers a cancel or a failure, then no account and no session, ending at
@@ -87,7 +90,7 @@ within an hour; the bot-check double passes every token unless a test in the AC4
 | `factory/agents/test-writer.md` | role |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — a test-first card**) | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Determinism over cleverness | how the tests are written |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 5, 6, 8, 16 | the shapes the tests use |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 5, 6, 8, 16, 17 | the shapes the tests use |
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC3, AC9, AC13, AC16) | the behaviour |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision (items 3, 4), §Limits on sending codes (rows L1, L2, L3; the paragraph above the table), §Spec fit (rows AC8-AC13, AC16) | one-time links and the limits |
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | `messaging`'s fake and local log |

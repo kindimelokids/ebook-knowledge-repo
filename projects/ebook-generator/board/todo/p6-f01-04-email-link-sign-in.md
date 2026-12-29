@@ -47,7 +47,7 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
   within the request and appears in the local log, with a link valid for 1 hour; the answer is `200 {status: 'sent'}`
   whether or not the address has an account (known-issues-f01 m4; plan Risk 5); a malformed address gets
   `400 malformed-email` and nothing is sent (known-issues-f01 m8); `{resendOf: <reference>}` instead of an address sends
-  a new link to the address its record holds, or gets `400 resend-unknown` once the record is gone (plan Risk 16); no
+  a new link to the address its record holds, or gets `400 resend-unknown` once its address is blanked, 24 hours after issue (plan Risks 16, 17); no
   limit or bot check is applied here (the request's `captchaToken` and the bot-check port are accepted and ignored):
   `p6-f01-05` adds L1-L3 and counts a resend against L2.
 - [ ] AC2 — Given that link opened within the hour, then a database session starts for the account with that address,
@@ -57,9 +57,12 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
 - [ ] AC3 — Given a link opened after its hour, a second time, or with an unknown token, then it is refused as `expired`,
   `used` or `invalid` by `accounts`' own record before Better Auth sees the token, and nothing else changes. The record
   holds the token's hash, kind, issue time, used or voided time, and the address, language and return path the link was
-  asked with; it and its address are deleted 24 hours after issue. `expired` and `used` redirect with the record's
-  unguessable `resend` reference, never the address or the token; `invalid` with none. Two opens of one link at once
-  give one session (feature-01 AC13; ADR 0007 Decision 4; plan Risk 16).
+  asked with. At issue, in the same `db.tx`, it enqueues `accounts.links` `{recordId}` for 24 hours on (key
+  `<recordId>:blank`); the queue's handler, exported for `p6-f01-06` to register, blanks the address, language and
+  return path and keeps the rest, so a link opened after 24 hours is still refused `expired` or `used`, never
+  `invalid`; past 24 hours by the clock those fields are never read, even if the entry has not run. `expired` and
+  `used` redirect with the record's unguessable `resend` reference, never the address or the token; `invalid` with none. Two opens of one link at once
+  give one session (feature-01 AC13; ADR 0007 Decision 4; plan Risks 16, 17).
 - [ ] AC4 — Given the email provider refuses or times out, then the send goes to `messaging.signin` (sign-in kinds only,
   ADR 0002's settings for that queue) and is retried until sent or until its link's hour ends, when the entry and its
   `messaging_queued` row are dropped unsent and its address deleted; an entry found past its hour on the first run after
@@ -76,11 +79,11 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — an implementation card**) | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1, 5, 16 | where this card sits; the shapes |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1, 5, 16, 17 | where this card sits; the shapes; `accounts.links` |
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC3, AC9, AC13) | the behaviour |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision (items 3, 4), §What this means for p4-18, §Spec fit (rows AC8-AC13, AC9-AC10) | the one-time record, the kinds sent |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision (items 1, 4, 5, 6) | the port, the sign-in queue, failure |
-| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Queues, capacity and the scheduler (row `messaging.signin`) | the queue's settings |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Queues, capacity and the scheduler (row `messaging.signin`; `accounts.links`' settings are plan Risk 17's) | the queues' settings |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `messaging`, `accounts`, `languages`), §Allowed calls | interfaces |
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | the `messaging` and local log this card extends |
 | `projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md` §Acceptance criteria and its handoff log | the suite and its command |
