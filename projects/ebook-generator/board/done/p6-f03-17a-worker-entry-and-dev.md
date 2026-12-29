@@ -4,7 +4,7 @@ title: "npm run dev starts the web process and a worker that reaches the same da
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 milestone: A
@@ -203,3 +203,4 @@ Closure: Passed. Round 2 Lows 1-2 appended to `p6-f03-17a-worker-entry-and-dev.m
   `09f1005` (it lost one race to `p6-f08-12`'s merge and re-merged; its suite 601 pass, 0 fail, 1 skip). Follow-ups:
   `p6-f03-17a-worker-entry-and-dev.m1-gathered` (round 1 Lows 5-7, round 2 Lows 1-2). Next on the path: `p6-f03-17`
   builds on `startWorker`'s `{ai, jobs}`; `p6-f03-17c` fills the `render` slot.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 2 VERDICT: PASS
