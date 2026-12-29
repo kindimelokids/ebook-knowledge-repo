@@ -3,7 +3,7 @@ id: p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth
 title: "Grade card p6-f05-11 as payment code, and keep the payment-confirmed path free of the for-sale check"
 phase: 5
 agent: planner
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md, projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md]
 depends_on: []
 repo: knowledge-repo
@@ -124,3 +124,4 @@ Closure: Passed. Findings 1-2 to `specs/features/known-issues-f05.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed and fixed: card 11 regraded to payment code, AC3's confirmed-path rule and its test, plan row 11. Edited `p6-f05-11` (declared in `modules`). Not reviewed by its author. Next: `reviewer-plan`, Opus 5.5 `high`, a reviewer who graded neither round of the parent.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). High fixed: card 11 regraded to payment code, confirmed-path rule and test
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 1 VERDICT: PASS
