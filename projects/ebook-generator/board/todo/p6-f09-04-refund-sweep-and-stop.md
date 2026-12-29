@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
+modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
 depends_on: [p6-f09-03-refund-decided-and-issued, p6-f01-07-refusals-and-sign-out]
 milestone: M3
 repo: ebook-app
@@ -37,7 +37,7 @@ sweep and the daily jobs. If it will not finish in a day, split by the drift pro
 ## Why these dependencies
 
 `p6-f09-03-refund-decided-and-issued` (the row, the entry, the answer table's non-stop rows; `billing`).
-`p6-f01-07-refusals-and-sign-out`: this card edits `src/app` (the worker registers the schedules), and `p6-f01-07` is
+`p6-f01-07-refusals-and-sign-out`: this card edits `src/app` and `src/worker` (the worker entry registers the schedules), and `p6-f01-07` is
 the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` it follows `p6-f02-07` (`jobs`).
 
 ## Acceptance criteria
@@ -95,3 +95,4 @@ the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` i
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers the refund schedules there, so `ebook-app/src/worker` is added to `modules:`; §Why corrected (`p6-f09-03`, before it, holds `src/worker` too). No criterion's behaviour changed.

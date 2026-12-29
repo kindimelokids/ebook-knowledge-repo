@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/billing, ebook-app/src/modules/languages]
+modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/billing, ebook-app/src/modules/languages]
 depends_on: [p6-f09-01-refund-tests, p6-f02-14-deadlines-and-delay-notice]
 milestone: M3
 repo: ebook-app
@@ -38,8 +38,8 @@ The sweep and the stop are `p6-f09-04`, the owner's call `p6-f09-05`.
 
 ## Why these dependencies
 
-`p6-f09-01-refund-tests` (the failing tests). `p6-f02-14-deadlines-and-delay-notice`: this card edits `src/app` (the
-worker registers `billing.refunds`) and `languages` (the alert's words), which `p6-f02-14` edits; through it this card
+`p6-f09-01-refund-tests` (the failing tests). `p6-f02-14-deadlines-and-delay-notice`: this card edits `src/app` and `src/worker` (the
+worker entry registers `billing.refunds`) and `languages` (the alert's words), which `p6-f02-14` edits; through it this card
 follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the local log).
 `p6-f02-15` depends on this card once the coordinator swaps its interim gate (plan Risk 1).
 
@@ -107,3 +107,4 @@ follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the loca
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed. The card `p6-f02-15` waits for (plan Risk 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 2): see `architecture/known-issues-architecture.md` §p6-f02-map-sync round 2, finding 1: the owner alert gains the reason `capture-mismatch` (a capture of another amount or currency, held `captured`), which needs its words and a key of its own, as a held capture has no refund attempt for `alert:<provider key>:<reason>`. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `billing.refunds` there, so `ebook-app/src/worker` is added to `modules:`; §Why corrected. No criterion's behaviour changed.

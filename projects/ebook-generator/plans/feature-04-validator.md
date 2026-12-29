@@ -14,8 +14,8 @@ Planned: 2026-12-29 by s-Prashants-MacBook-Pro-94498ec3 (card `p5-03-plan-f04-va
 Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-12-28): text AI by setting (DeepSeek
 default, a fake in tests), placeholder pictures (never judged, ADR 0005 Decision 7), English and Hindi, the Course type,
 the screen PDF; the order's version only (no previews, rewrites, fixes, edits or checks with AI: map A6).
-Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files, the
-worker entry and subscriptions; `ebook-app/package.json`; `ebook-app/tests/<suite>`. Ids short: `01` = `p6-f04-01-…`,
+Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files; `src/worker` = the
+worker entry and subscriptions (`p5-generation-interface-decisions` D1); `ebook-app/package.json`; `ebook-app/tests/<suite>`. Ids short: `01` = `p6-f04-01-…`,
 `f03-07` = `p6-f03-07-…`. This plan **extends** `validator` as `p6-f03-06` and `-07` create it (free checks that decide
 delivery, the AI judge), and `generation` after `p6-f03-12`; it cuts neither again.
 

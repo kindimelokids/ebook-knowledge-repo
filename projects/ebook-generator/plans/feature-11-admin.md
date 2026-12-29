@@ -15,7 +15,7 @@ Planned: 2026-12-29 by s-Prashants-MacBook-Pro-a20c58c3 (card `p5-09-plan-f11-ad
 Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-12-28): the admin is the account whose
 verified address is the configured owner address (`p6-f01-03`), signed in through the local log; the fake payment
 provider; email to the local log. No key is read or needed. Module keys as `plans/feature-02-order.md`: `m/<name>` =
-`ebook-app/src/modules/<name>`; `src/app` = route files, the worker entry and subscriptions; `ebook-app/tests/<suite>`.
+`ebook-app/src/modules/<name>`; `src/app` = route files; `src/worker` = the worker entry and subscriptions (`p5-generation-interface-decisions` D1); `ebook-app/tests/<suite>`.
 Ids written short: `01` = `p6-f11-01-…`, `f09-10` = `p6-f09-10-…`.
 
 ## Phase table

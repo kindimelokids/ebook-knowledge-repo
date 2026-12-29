@@ -17,8 +17,8 @@ Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-1
 and by Google (ADR 0007 Decision 2), the link sent through `messaging` to the local log (ADR 0008 Decisions 4, 5),
 database sessions, the app language (English and Hindi, f02 plan Risk 13), the admin role. Google is a local fake and
 the bot check a local stand-in until the owner gives outside accounts; no key is read or needed.
-Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files, the
-worker entry and subscriptions; `ebook-app/package.json`; `ebook-app/tests/<suite>`. Card ids are written short
+Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files; `src/worker` = the
+worker entry and subscriptions (`p5-generation-interface-decisions` D1); `ebook-app/package.json`; `ebook-app/tests/<suite>`. Card ids are written short
 (`01` = `p6-f01-01-…`, `f03-15` = `p6-f03-15-…`).
 
 ## Phase table

@@ -14,7 +14,7 @@ Planned: 2026-12-29 by s-Prashants-MacBook-Pro-a20c58c3 (card `p5-05-plan-f09-pa
 Slice: core first (HANDOFF §Decisions 2026-12-23): the per-book payment in ₹ or $ by billing country, its receipt and its
 refund; local stand-ins only (2026-12-28): the fake payment provider (`billing/adapters/fake/`, from `p6-f02-07`), email
 to the local log. No key is read or needed by any card. Module keys as `plans/feature-02-order.md`: `m/<name>` =
-`ebook-app/src/modules/<name>`; `src/app` = route files, the worker entry, subscriptions and schedules;
+`ebook-app/src/modules/<name>`; `src/app` = route files; `src/worker` = the worker entry, subscriptions and schedules (`p5-generation-interface-decisions` D1);
 `ebook-app/tests/<suite>`. Ids written short: `01` = `p6-f09-01-…`, `f02-14` = `p6-f02-14-…`.
 
 ## Phase table

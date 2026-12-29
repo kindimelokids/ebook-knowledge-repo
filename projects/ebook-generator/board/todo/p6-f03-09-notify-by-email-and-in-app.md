@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/notifications, ebook-app/src/modules/messaging, ebook-app/src/modules/accounts]
+modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/notifications, ebook-app/src/modules/messaging, ebook-app/src/modules/accounts]
 depends_on: [p6-f02-12-order-record]
 milestone: M2
 repo: ebook-app
@@ -39,7 +39,7 @@ created: 2026-12-29
 
 - [ ] AC1 — Given a user and a kind, when `notify(userId, kind, params, {key})` runs, then one in-app notice is kept and one email is written to the local log in the user's app language, both within 1 minute (feature-03 Q8); the same key again writes and sends nothing (a redelivered event).
 - [ ] AC2 — Given `p6-f02-01`'s local stand-in user, when `notify` runs, then the contact and language come from `accounts.profile(userId)` read at that moment, and nothing is written or sent for a user `accounts.isErasing` reports (map row `notifications`; the stand-in answers false).
-- [ ] AC3 — Given `messaging.send`, then it is a `jobs` queue with ADR 0002's settings (1,000 tries, 60 s backoff to 540 s, an entry dropped 3 days from its first try), registered in the worker entry; the local-log adapter writes kind, language, recipient and words to a git-ignored file, and the entry's payload, which holds the address, is gone once it ends (ADR 0002 Decision 3).
+- [ ] AC3 — Given `messaging.send`, then it is a `jobs` queue with ADR 0002's settings (1,000 tries, 60 s backoff to 540 s, an entry dropped 3 days from its first try), registered in the worker entry (`src/worker/index.ts`); the local-log adapter writes kind, language, recipient and words to a git-ignored file, and the entry's payload, which holds the address, is gone once it ends (ADR 0002 Decision 3).
 - [ ] AC4 — Given a kind, then the email's words come from `languages.t(kind, lang, params)`, English or Hindi; this card adds no wording, and a kind with none fails loudly in a test, never sending an empty email (map §Boundary test).
 - [ ] AC5 — Given a notice sent, then `notifications_sent` keeps its kind and time and no address, and `notices(userId)` and `markRead` return and mark the user's notices (the list screen is `p6-f03-14`'s).
 
@@ -80,3 +80,4 @@ Known-issues lists by the rule for `notifications`, `messaging`, `accounts`, `ap
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers the `messaging.send` queue there, so `ebook-app/src/worker` is added to `modules:`; AC3 names the path. No criterion's behaviour changed.

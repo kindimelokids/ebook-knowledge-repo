@@ -5,7 +5,7 @@ phase: 5
 agent: planner
 reviewer: reviewer-plan
 status: in-progress
-modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md]
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md, projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-09-payments.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f09-03-refund-decided-and-issued.md, projects/ebook-generator/board/todo/p6-f09-04-refund-sweep-and-stop.md]
 depends_on: []
 milestone: M1
 repo: knowledge-repo
@@ -51,16 +51,19 @@ Coordinator decisions, 2026-12-30, owner-delegated (recommended option):
 ## Acceptance criteria
 
 - [x] AC1 — `architecture/module-map.md`'s `generation` row records D2-D5 (D5 in its Owns column as a third queue),
-  and D1 is where the map names the worker entry (`app` row or §Files no module owns); the map stays ≤300 lines.
+  and D1 is where the map names the worker entry (`app` row or §Files no module owns). Every document changed (AC1-AC5)
+  opens with an INDEX, stays ≤300 lines, and any directory INDEX giving its line count is exact.
 - [x] AC2 — ADR 0002 is not edited; `adr/known-issues-adr.md` gains an entry (with its INDEX line) saying ADR 0002
   §Queues lists no settings for `generation`'s timer queue (D5), sourced to `p6-f03-08` round 1 finding 8.
-- [x] AC3 — `plans/feature-03-generation.md` §Generation interface records D2-D5.
-- [x] AC4 — D1 on the cards: `p6-f02-11` creates the worker entry at `src/worker/index.ts` and has
-  `ebook-app/src/worker` in `modules:` and this card in `depends_on`; `p6-f03-12` AC5, `p6-f02-14` AC5 and
-  `p6-f03-worker-adapters` AC2 name the worker entry as `src/worker`; `p6-f03-12` and `p6-f02-14` have
-  `ebook-app/src/worker` in `modules:`. Each card changed gets a dated log line.
-- [x] AC5 — `p6-f02-13`'s expectations take policy times as `Date` objects (D2), stated in its criteria.
-- [x] AC6 — Every document changed opens with an INDEX, stays ≤300 lines, and any INDEX that gives line counts is exact.
+- [x] AC3 — `plans/feature-03-generation.md` §Generation interface records D2-D5, and the module key line of the eight
+  feature plans (f01, f02, f03, f04, f08, f09, f11, f12) says `src/app` is the route files and `src/worker` the worker
+  entry and subscriptions; `specs/features/known-issues-f03.md` §4 Low 9 and the timer-queue Medium 1 note D2 and D5.
+- [x] AC4 — D1 on the cards: `p6-f02-11` creates the worker entry at `src/worker/index.ts` and has this card in
+  `depends_on`; every todo card that registers a queue, a subscription or a schedule in the worker entry (`p6-f02-11`,
+  `p6-f02-14`, `p6-f03-12`, `p6-f03-worker-adapters`, `p6-f01-06`, `p6-f03-09`, `p6-f08-07`, `p6-f09-03`, `p6-f09-04`)
+  has `ebook-app/src/worker` in `modules:` and names the entry as `src/worker`, not `src/app`. Each card changed gets a
+  dated log line.
+- [x] AC5 — `p6-f02-13` AC2 and `p6-f02-14` AC2 state policy times as `Date` objects (D2).
 
 ## Files to load
 
@@ -70,8 +73,9 @@ Coordinator decisions, 2026-12-30, owner-delegated (recommended option):
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `jobs`, `generation`, `app`), §Files no module owns | AC1 |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | AC3 |
 | `projects/ebook-generator/adr/known-issues-adr.md` INDEX, §ADR 0002 round 1 | AC2 |
-| `projects/ebook-generator/board/*/p6-f03-08-attempt-policy-tests.md` §Review (round 1, findings 4 and 8) | the source |
-| the five cards in `modules:` (front matter, the criteria named in AC4-AC5) | AC4, AC5 |
+| `projects/ebook-generator/board/in-progress/p6-f03-08-attempt-policy-tests.md` §Review (round 1, findings 4 and 8) | the source |
+| `projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md`, `p6-f02-13-deadline-tests.md`, `p6-f02-14-deadlines-and-delay-notice.md`, `p6-f03-12-attempts-to-the-callers-policy.md`, `p6-f03-worker-adapters.md`, `p6-f01-06-sign-in-screens.md`, `p6-f03-09-notify-by-email-and-in-app.md`, `p6-f08-07-remake-a-missing-file.md`, `p6-f09-03-refund-decided-and-issued.md`, `p6-f09-04-refund-sweep-and-stop.md` (front matter, the criteria AC4-AC5 name) | AC4, AC5 |
+| `projects/ebook-generator/plans/feature-{01,02,03,04,08,09,11,12}-*.md` module key line (lines 15-21); `projects/ebook-generator/specs/features/known-issues-f03.md` §4 Low 9, the Medium 1 on the timer | AC3 |
 
 ## Out of scope
 
@@ -103,6 +107,18 @@ VERDICT: FAIL
 Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in-progress/review cards and known-issues lists grepped. D2-D5 consistent in map row generation, plan §Generation interface, known-issues-adr entry 7 and f03-12 AC5; no two-queue wording left; ISO hits unrelated. Accepted ADRs unedited. Dependencies fine, no cycle. Line counts ≤300, INDEX exact.
 ````
 
+- Fix (round 1, coordinator decision 2026-12-30, owner-delegated: Medium 3 and Lows 4-7 fixed in this loop as a recorded
+  exception to rule 6):
+  - Critical 1: reproduced (grep of todo/ for "worker", "subscri", "register", "queue", handler names: five more cards
+    register in the worker entry: `p6-f01-06`, `p6-f03-09`, `p6-f08-07`, `p6-f09-03`, `p6-f09-04`); changed: each has
+    `ebook-app/src/worker` in `modules:`, its text names `src/worker/index.ts`, and a log line; `p6-f02-15` and
+    `p6-f11-05` only add handlers that `p6-f02-14` and `p6-f09-03` register, so unchanged; verified: every todo card
+    whose text registers in the worker entry holds `ebook-app/src/worker`.
+  - High 2: reproduced (eight key lines); changed: each now reads `src/app` = route files, `src/worker` = the worker
+    entry and subscriptions; verified: no plan line pairs `src/app` with the worker entry; line counts unchanged.
+  - Medium 3: AC6 folded into AC1. Low 4: Files to load names exact files. Low 5: `p6-f03-12` AC2 points at
+    `generation.timers`. Low 6: notes on known-issues-f03 Low 9 and Medium 1. Low 7: `p6-f02-14` AC2 states `Date`.
+
 ## Handoff log
 
 - 2026-12-30 coordinator: seeded from `p6-f03-08-attempt-policy-tests` round 1 findings 4 and 8, with decisions D1-D5
@@ -114,3 +130,5 @@ Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in
   before it matters) and ADR 0011 (proposed) Decision 2. Next: `reviewer-plan`, Opus 5.5 at `medium`.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to in-progress/. 
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner): round 1 fixes done (above); `modules:` gains the seven other
+  plans, `known-issues-f03.md` and the five cards. Next: round 2, fresh `reviewer-plan`, Opus 5.5 at `medium`.

@@ -15,7 +15,7 @@ Slice: core first (HANDOFF §Decisions 2026-12-23): My Library, a book's version
 PDF's download through `blob-store` (ADR 0006 Decision 3), its remake on `library.remake`, the in-app file-ready notice.
 Local stand-ins only (2026-12-28): files in `blob-store`'s local folder, placeholder pictures, the fake payment provider,
 email to a local log. Module keys as `plans/feature-03-generation.md`: `m/<name>` = `ebook-app/src/modules/<name>`;
-`src/app` = route files, the worker entry and subscriptions; `tests/<suite>` = `ebook-app/tests/<suite>`. Ids short:
+`src/app` = route files; `src/worker` = the worker entry and subscriptions (`p5-generation-interface-decisions` D1); `tests/<suite>` = `ebook-app/tests/<suite>`. Ids short:
 `04` = `p6-f08-04-…`, `f05-07` = `p6-f05-07-…`.
 
 ## Phase table

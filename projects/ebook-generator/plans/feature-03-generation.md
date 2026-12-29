@@ -14,8 +14,8 @@ Planned: 2026-12-29 by s-Prashants-MacBook-Pro-f266b915 (card `p5-02-plan-f03-ge
 Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-12-28): text AI by setting (DeepSeek
 default, a fake in tests), placeholder pictures, the fake payment provider, email to a local log; English and Hindi;
 the Course / workbook type; the screen PDF.
-Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files, the
-worker entry and subscriptions; `ebook-app/package.json`; `ebook-app/tests/<suite>`. Card ids are written short
+Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files; `src/worker` = the
+worker entry and subscriptions (`p5-generation-interface-decisions` D1); `ebook-app/package.json`; `ebook-app/tests/<suite>`. Card ids are written short
 (`01` = `p6-f03-01-…`, `f02-14` = `p6-f02-14-…`).
 
 ## Phase table

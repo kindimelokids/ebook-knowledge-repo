@@ -15,8 +15,8 @@ Planned: 2026-12-29 by s-Prashants-MacBook-Pro-29c28627 (card `p5-08-plan-f12-la
 Slice: core first (HANDOFF §Decisions 2026-12-23: order, pay, download the PDF, in English and Hindi), local stand-ins only
 (2026-12-28): text AI by setting (a fake in tests), placeholder pictures, the fake payment provider, email to the local log,
 real Typst where a PDF's text is read. Offered languages: English and Hindi (`p6-f02-01` AC1; f02 plan Risk 13).
-Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files, the
-worker entry and subscriptions; `package.json` = `ebook-app/package.json`; `tests/<suite>` = `ebook-app/tests/<suite>`.
+Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files; `src/worker` = the
+worker entry and subscriptions (`p5-generation-interface-decisions` D1); `package.json` = `ebook-app/package.json`; `tests/<suite>` = `ebook-app/tests/<suite>`.
 Ids short: `05` = `p6-f12-05-…`, `f08-10` = `p6-f08-10-…`. Much of feature 12's core is already carried by earlier plans'
 cards (every screen's words through `languages`, Hindi layout, the validator's characters and readability): this plan
 adds what none of them carries and names the rest in §Feature criteria covered.

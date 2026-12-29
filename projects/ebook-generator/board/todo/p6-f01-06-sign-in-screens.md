@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-sign-in-screens.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-sign-in-screens.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f01-05-limits-on-link-requests, p6-f03-16-every-order-ends-e2e, p6-f04-01-dated-disclaimer-wording.m3-gathered]
 milestone: M3
 repo: ebook-app
@@ -32,7 +32,7 @@ created: 2026-12-29
 A visitor opens the sign-up or sign-in screen (direction 2's A02, A03), in their browser's language with a picker, and
 signs up or in by Google or by an email link from the local log; they land on My Library, or back on the page that sent
 them to sign in. This card puts sign-in into the running app: the route file for `accounts.handle`, `accounts`'
-migration at start-up, the adapters chosen by setting, `messaging.signin` in the worker entry, and the start-up refusal
+migration at start-up, the adapters chosen by setting, `messaging.signin` in the worker entry (`src/worker/index.ts`), and the start-up refusal
 of every local fake outside local mode (known-issues-f03 §4 finding 4). Since a person can now sign in for real on this
 Mac, it switches `p6-f02-01`'s stand-in user off in local development, leaving it as it was for the test runner. The
 screens are `accounts` screens (ADR 0007 Decision 5).
@@ -62,7 +62,7 @@ card switches that user off in local development (plan Risk 3).
 - [ ] AC4 — Given the app starts, then `src/app/api/auth/[...all]/route.ts` serves `accounts.handle`, `accounts`'
   migration runs, Better Auth, the Google fake, the bot-check stand-in and the local email log are chosen by setting,
   and `messaging.signin` and `accounts.links` (plan Risk 17's settings, its handler from `p6-f01-04`) are registered in the
-  worker entry; in any mode but local, start-up refuses the Google fake and
+  worker entry (`src/worker/index.ts`); in any mode but local, start-up refuses the Google fake and
   the bot-check stand-in, each tested (plan Risks 2, 7).
 - [ ] AC5 — Given local development (the web and worker processes on this Mac) from this card on, then `p6-f02-01`'s
   stand-in user is off unless its local setting is on: a visitor opening "new book" is sent to this sign-in, and a
@@ -118,3 +118,4 @@ Known-issues lists by the rule for `app`, `accounts`, `orders`, `languages`, `ui
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/accounts-sign-in-screens.test.ts`. The shared helpers `test/helpers/conditionals.ts`, `explore.ts`, `rendered.ts` and `test/rendered-words.test.ts` stay named (the coordinator's note above: `KNOWN` and the drive); the module's existing test files are named because this card already holds that module. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (coordinator decision 2026-12-29, owner-delegated): `p6-f04-01-dated-disclaimer-wording.m3-gathered` added to `depends_on`, so it merges before this card. It adds the test that `register` refuses a non-local mode while a draft wording is in force; AC5 here stops the stand-in refusal outside local mode, which that refusal then stands in for. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `messaging.signin` and `accounts.links` there, so `ebook-app/src/worker` is added to `modules:`; Goal and AC4 name the path. No criterion's behaviour changed.

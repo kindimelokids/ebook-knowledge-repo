@@ -12,8 +12,8 @@ Source spec: `specs/features/feature-02-order.md` (AC5a and AC10a added by this 
 Planned: 2026-12-29 by s-Prashants-MacBook-Pro-f266b915 (card `p5-01-plan-f02-order`)
 Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-12-28): sign-in by a local test user,
 text AI by setting (DeepSeek default) with a fake in tests, the fake payment provider, email to a local log.
-Module keys: `ebook-app/src/modules/<name>` for a module-map module, `ebook-app/src/app` for `app` (route files,
-the worker entry and subscriptions), `ebook-app/package.json` for a card that adds a dependency, and
+Module keys: `ebook-app/src/modules/<name>` for a module-map module, `ebook-app/src/app` for `app`'s route files,
+`ebook-app/src/worker` for its worker entry and subscriptions (`p5-generation-interface-decisions` D1), `ebook-app/package.json` for a card that adds a dependency, and
 `ebook-app/tests/<suite>` for a test-first suite. Below, `m/<name>` abbreviates `ebook-app/src/modules/<name>`.
 
 ## Phase table

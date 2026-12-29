@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/images, ebook-app/src/modules/notifications, ebook-app/src/modules/languages]
+modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/images, ebook-app/src/modules/notifications, ebook-app/src/modules/languages]
 depends_on: [p6-f08-02-remake-tests, p6-f08-06-my-library-list]
 milestone: M3
 repo: ebook-app
@@ -41,7 +41,7 @@ A download request for a version whose stored screen file is missing starts one 
 - [ ] AC2 — Given a version whose file `blob-store.list('library', key)` does not return, when its owner asks to download, then the route answers `202 {remaking: {requestedAt}}`, the book page shows it being made again (A12 `#s-progress`), and under the file row's lock one round starts with its attempt and deadline entries enqueued in that `db.tx` (row 8); a second request while `making` starts nothing (feature-08 AC22).
 - [ ] AC3 — Given an attempt, then it renders the stored content through `library`'s render port with each picture from `images.read` (rows 9, 11; the stand-in mark returned, known-issues-adr §2 finding 2), with no AI call or charge; fewer than N or more than N+2 pages fails it; the file is put outside any `db.tx` under a key not used before, then under the row lock, if the round is still `making`, the row takes the key and `notify(userId, 'file-ready', params, {key, inAppOnly: true})` keeps an in-app notice and sends no email; otherwise the put file is removed (AC14, AC22; known-issues-f03 §5 finding 3).
 - [ ] AC4 — Given a failed attempt, then the next follows at once, up to the 4th; the 4th failure, or the deadline entry run while `making`, ends the round `unavailable` once under the row lock, with the `file-not-available` notice and an entry in `unavailableFiles()`; the deadline is decided when its entry runs, so tests run it directly (known-issues-f03 §5 finding 5, f01 §7 finding 5); a later request starts the next round (AC23, D4).
-- [ ] AC5 — Given `library.remake`, then `library` defines it with ADR 0002's row and the worker entry in `src/app` registers it; its payloads hold ids only (known-issues-adr §5 finding 3); each step is safe to repeat after a kill or a sleep, keys per round and attempt and `put` answering `exists` (known-issues-adr §3 finding 3); `giveUp` ends the round as AC4 (plan Risk 5); the notices' words come from `languages` in English and Hindi.
+- [ ] AC5 — Given `library.remake`, then `library` defines it with ADR 0002's row and the worker entry `src/worker/index.ts` registers it; its payloads hold ids only (known-issues-adr §5 finding 3); each step is safe to repeat after a kill or a sleep, keys per round and attempt and `put` answering `exists` (known-issues-adr §3 finding 3); `giveUp` ends the round as AC4 (plan Risk 5); the notices' words come from `languages` in English and Hindi.
 
 ## Files to load
 
@@ -92,3 +92,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-02`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner, `p5-generation-interface-decisions` round 1 finding 1; coordinator decision D1 of 2026-12-30, owner-delegated): the worker entry is `ebook-app/src/worker/index.ts` (map row `app`), not in `src/app`; this card registers `library.remake` there, so `ebook-app/src/worker` is added to `modules:`; AC5's "the worker entry in `src/app`" corrected. No criterion's behaviour changed.
