@@ -75,7 +75,20 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 Beyond the card: a card whose Handoff log heading is missing gets one before the marker, so the marker is read; a SPLIT or ACCEPTED marker written by an older `split.sh` below no log heading would no longer count (none exists on the board).
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: 2026-12-29, independent `reviewer-code` agent
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High, regression | lib.sh:620-623, 647; claim.sh:72 | `kr_move_commit` can treat a user's commit as the script's own. It does this when the user's commit swept up the move that the script had already staged in the real index. Then the user's commit and the script's commit both match the move tree. The walk keeps the lowest match (the user's commit), and `U^ == base` takes the "theirs stands on ours" path. | Reproduced in the sandbox. A shim fires at the script's own-index `commit` and runs a user's `git add userwork.txt && git commit -m user` with no pathspec, which commits the whole index. Result: `claim pa` exits 0 with "claimed pa", and the pushed `claim(pa): s1` commit deletes `userwork.txt` (`userwork.txt \| 1 -`). The file is gone from HEAD and from origin; it survives only in history. This is finding 2's failure without any hook. On 388edc6 the same race refuses ("git refused the commit ... pathspec ... did not match") and pushes nothing. The AC1 check (board-scripts.sh:1047-1050) only uses `commit -- userwork-46.txt`, so it does not see this. Also, `KR_MOVE_COMMIT` becomes the user's commit, so a failed push would print a "give the move up" command aimed at that commit (not run). |
+| 2 | Medium | lib.sh:564-567; board-scripts.sh:1060-1064 | The new staged-blob branch of `kr_put_back` has no check that fails without it. Mutant m5 replaced it with `if false && ...`, and all seven "46 AC2" checks stayed ok. The hook in the test stages the same text that is on disk, so the disk copy alone keeps it. | The case where an edit is staged but no longer on disk (staged, then an editor saves an older buffer over the file) has no check. If that branch broke, the staged edit would be lost and the suite would stay green. So AC6 ("each behaviour has a check that fails without its fix") is not met for this branch. |
+| 3 | Low | board-scripts.sh:1113 | "46 AC4 ... its uncommitted file is found" passes on b6ef4224 and with the `pwd -P` resolution removed (mutant m8). It does not reproduce the missed-file half of finding 8. | If the uncommitted-file half of finding 8 came back, no check would fail. Only "not stray as well" guards the symlink fix. |
+| 4 | Low | lib.sh:299 | The marker gate is any `## Handoff log` line above the marker, not where the log really starts. | If an unfenced review quotes a `## Handoff log` line and then `## Review — round 2 outcome: SPLIT`, `card_closure` still gives SPLIT (checked with a scratch card). This needs an unfenced paste, which review-loop.md already forbids. |
+
+Notes: Release commit 694d4c9 in a throwaway worktree, every tests/*.sh under /bin/bash: all pass (board-scripts 619 ok, 0 failures; chain, session-identity 0 failures; dry-run 0 unexpected; gate-records 572 agree; known-issues-rule ok; any-tool ok). b6ef4224: 22 "46 ..." checks fail, AC1-AC5. Mutants m1, m2, m3, m4, m6, m7, m8 caught; m5 survived (finding 2). Marker walk: old and new lib.sh give identical card_verdicts/card_closure on all 567 real cards, including all 42 with SPLIT or ACCEPTED markers; every marker sits below the card's only ## Handoff log. chain.sh output identical before and after; chain functions byte-identical and none calls card_verdicts. Kept copies live in the git dir, unique names, listed never deleted by cleanup.sh --apply. worktree.sh refusal cannot strand cleanup (cleanup.sh:73 `|| warn`). Not verified: stale MERGE_AUTOSTASH without MERGE_HEAD; Linux or other git; a real two-session race.
+````
 - Round 2: pending (must be a **fresh** reviewer)
 
 ## Handoff log
