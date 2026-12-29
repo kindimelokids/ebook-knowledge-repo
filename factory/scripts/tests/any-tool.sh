@@ -97,6 +97,23 @@ for line in 'Whatever the agent tool is, read AGENTS.md first.' 'The Agent tool-
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
   expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
 done
+# p0f-48.m2 AC3: a capitalised "Agent tool(s)" that opens a sentence, heading or table cell is neutral prose
+for line in 'Agent tools differ by product; read AGENTS.md first.' '## Agent tools' '| Agent tool | Notes |' 'Read it. Agent tools differ.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
+done
+# p0f-48.m2 AC4: a backticked name is the tool in any case
+for line in 'Dispatch with the `agent` tool.' 'Dispatch with the `agent` tools.' 'Dispatch with `Agent tool`.' 'Dispatch with `agent tool`.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
+printf 'Use the agent tool to dispatch a reviewer.\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: ... but plain lowercase wording passes"        "$(names_in "$T/ok")" none
+# p0f-48.m2 AC5: a name written straight after a URL, past a pipe or a backtick, is still found
+for line in '\|https://x.y/a\|AskUserQuestion\|' 'See https://x.y/docs`AskUserQuestion`' '| https://x.y/a|TodoWrite |'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
 # a link whose path holds the name is not a use of the tool; the same line with a real use is
 printf 'Docs: (https://code.claude.com/docs/en/sub-agents, https://x.y/skills).\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: a name only inside a URL passes"                "$(names_in "$T/ok")" none
