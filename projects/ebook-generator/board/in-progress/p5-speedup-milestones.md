@@ -117,6 +117,11 @@ VERDICT: FAIL
 Notes: Scope: card, plans/milestones.md, HANDOFF/INDEX diffs, the 4 seeded cards, and 17 of the 23 re-moduled cards against their ACs and Files to load. Existing cards changed only in modules:, milestone: and dated log lines; no AC or depends_on changed. By script: M1 and M2 path edges all present, step tables equal todo-graph depth at release, counts 36/19/60/20/2 = 137, the 4 M3-on-M4 edges and 22 cards confirmed, no M1 or M2 card depends on a later milestone, longest chain 53. p0f-65's description is accurate; the four new cards' fields are complete. A22 recorded without being decided. Not verified: whether f02-11 AC5's worker test needs helpers/local-pg.ts.
 ````
 
+- Fix High 1: reproduced (`startApp` in `test/helpers/server.ts` runs `next dev` only; f02-05 AC3 also needs `next build` + `next start`). Changed: `p6-f02-05` `modules:` names `ebook-app/test/helpers/server.ts`, with a log line. Verified: its other holders are `p6-f02-05a.m1` (shares `src/modules/orders` with f02-05, held apart at claim) and `p6-f02-11` (after f02-05 by `depends_on`); in-flight `p6-f02-05b`, `p6-f03-02`, `p6-f03-06`, `p0f-65` do not name it.
+- Fix High 2: reproduced (reorder held the `plans` folder; `p0f-55.m2` holds `plans/known-issues-plans.md`). Changed: `p5-milestone-reorder` `modules:` names 16 exact files (the four edge cards, the five M4 chain ends it may re-point, its AC5 card, `milestones.md`, the four feature plans, `known-issues-plans.md`) and `depends_on` gains `p0f-55-lean-review.m2-gathered` (claimable now; the reverse would edit another card's `depends_on`). Verified: no open card holds `board/todo` or `plans` as a folder except this card, which reorder depends on.
+- Medium 4 (coordinator decision): HANDOFF §Decisions row (owner-delegated, recommended option); seeded `p4-a22-app-route-split` (architect, `reviewer-architecture` at high, M3, no code); reorder AC5 seeds the re-moduling card after ADR 0011 is accepted.
+- Mediums 3, 5 and Lows 6-8: verbatim in `plans/known-issues-plans.md` §p5-speedup-milestones round 1 (2026-12-29); `known-issues-rule.sh` passes. Medium 5 also in HANDOFF §Known gaps. Lows 6 and 7 were quick and are also fixed: the glance table splits path from beside-the-path cards (M2 7 + 8), the step tables are recomputed from today's todo graph and marked as a snapshot.
+
 - Round 2:
 
 ## Handoff log
@@ -126,3 +131,4 @@ Notes: Scope: card, plans/milestones.md, HANDOFF/INDEX diffs, the 4 seeded cards
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC5 in `6b001b11`, `ebc1c373`, `44efe357`, `7ddb4a69`. In flight and not edited: `p6-f02-07-per-book-payment`, `p6-f02-migrations-path-bundles` (review). Seeded `p0f-65`, `p6-f02-map-test-file-rows`, `p6-f02-shared-test-postgres`, `p5-milestone-reorder`. Next: review.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-AC5 done; pre-flight filled
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing Highs 1-2
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL fixed (Highs 1-2, Medium 4 by coordinator decision; the rest filed). Next: round 2.
