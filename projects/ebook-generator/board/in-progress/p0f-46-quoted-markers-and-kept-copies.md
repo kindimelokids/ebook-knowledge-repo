@@ -59,7 +59,7 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 
 ## Review
 
-**What changed, per criterion** (tests: `factory/scripts/tests/board-scripts.sh`, section "p0f-46"; failing first in `558de11e`, fix in `9c7d8601`)
+**What changed, per criterion** (tests: `factory/scripts/tests/board-scripts.sh`, section "p0f-46"; failing first in `b6ef4224`, fix in `830aa955`)
 
 | AC | Change | Checked by |
 |---|---|---|
@@ -68,7 +68,7 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 | AC3 | `kr_move_commit` walks down from HEAD to the lowest commit of the newest run that holds the move, so `KR_MOVE_COMMIT` is ours with any number of commits on top | "46 AC3": two commits from a post-commit hook; the printed command works; card back, both commits kept |
 | AC4 | `require_no_conflict` has its own message for `MERGE_HEAD`; `worktree.sh remove` refuses `MERGE_AUTOSTASH`; `WT_ROOT` is resolved with `pwd -P` as far as it exists | "46 AC4": conflict from `git merge` (claim and release, no mention of a stash); remove refused, edit comes back after `merge --abort`; `FACTORY_WT_ROOT` through a link: live, not stray, uncommitted file found |
 | AC5 | Copies only for what the script did not write; `cleanup.sh` has a "kept copies of edits" section (lists, never deletes); `claim-protocol.md` §Kept copies | "46 AC5": add fails, undone, no `factory-kept.*`; cleanup lists a copy and `--apply` keeps it; the document names `factory-kept` |
-| AC6 | Each check above was run on the unfixed scripts first: 22 of the new checks failed (`558de11e`), 0 after the fix. A temporary worktree for the move was considered and not taken: it would rewrite `claim.sh`, which no module of this card names. The move code grew by about 60 lines | read the commits |
+| AC6 | Each check above was run on the unfixed scripts first: 22 of the new checks failed (`b6ef4224`), 0 after the fix. A temporary worktree for the move was considered and not taken: it would rewrite `claim.sh`, which no module of this card names. The move code grew by about 60 lines | read the commits |
 
 Beyond the card: a card whose Handoff log heading is missing gets one before the marker, so the marker is read; a SPLIT or ACCEPTED marker written by an older `split.sh` below no log heading would no longer count (none exists on the board).
 
@@ -82,4 +82,4 @@ Beyond the card: a card whose Handoff log heading is missing gets one before the
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/lib.sh`, `factory/scripts/split.sh`, `factory/scripts/release.sh`, `factory/scripts/worktree.sh`, `factory/scripts/cleanup.sh`, `factory/scripts/tests/board-scripts.sh`, `factory/standards/claim-protocol.md`, because its ACs change lib.sh and its callers split.sh, release.sh, worktree.sh, cleanup.sh, extend board-scripts.sh (AC6) and edit claim-protocol.md (AC5); `depends_on` gains `p0f-61-claim-respects-open-chains` (they share a module). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
-- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: tests first (`558de11e`, 22 checks failing), then the fix (`9c7d8601`), both rebased on origin 24134298. Every `factory/scripts/tests/*.sh` run under /bin/bash (bash 3.2): board-scripts.sh 0 failures, chain.sh 0, session-identity.sh 0, any-tool.sh ok (re-run after the rebase), dry-run.sh 0 unexpected, gate-records.sh and known-issues-rule.sh no FAIL line. Files: `lib.sh`, `split.sh`, `release.sh` (one `kr_own` line), `worktree.sh`, `cleanup.sh`, `tests/board-scripts.sh`, `claim-protocol.md`; nothing else. The chain helpers in `lib.sh` were not touched. Released to review/.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: tests first (`b6ef4224`, 22 checks failing), then the fix (`830aa955`), both rebased on origin 388edc63. Every `factory/scripts/tests/*.sh` run under /bin/bash (bash 3.2): board-scripts.sh 0 failures, chain.sh 0, session-identity.sh 0, any-tool.sh ok (re-run after the rebase), dry-run.sh 0 unexpected, gate-records.sh and known-issues-rule.sh no FAIL line. Files: `lib.sh`, `split.sh`, `release.sh` (one `kr_own` line), `worktree.sh`, `cleanup.sh`, `tests/board-scripts.sh`, `claim-protocol.md`; nothing else. The chain helpers in `lib.sh` were not touched. Released to review/.
