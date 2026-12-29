@@ -4,7 +4,7 @@ title: "Be told of a missing field or an out-of-range page count; find the draft
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/modules/ui-kit, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-06-catalog-quote]
 milestone: A
@@ -171,3 +171,4 @@ Notes: Branch tip 7711ec7, trial-merged onto b527063 (already up to date). Full 
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: merged to ebook-app master (40a7efe), closure recorded.
 
 Closure: Passed. Round 2 Mediums 1 and 2 to `p6-f02-08-form-complete-and-pages.m1-gathered` (AC3, AC4); round 1 Lows 4 and 5 there too (AC1, AC2); round 1 Medium 3 recorded in `architecture/known-issues-architecture-part2.md` §p6-f02-08.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 2 VERDICT: PASS
