@@ -135,7 +135,20 @@ VERDICT: FAIL
 Notes: Diff 40a7efe..ed2be94, 7 files, all declared, tests first. Trial merge onto 894c19f: 569 tests, 568 pass, 0 fail, 1 skip; tsc clean; build 0. Live npm run dev stopped four ways, with nothing left. Mutants: 20 of 24 killed; the survivors are #3-#6. Web and worker share makeAi. The fake AI cannot make a book in 17a. The worker never starts Postgres. The lazy import does not affect the web or the shared test Postgres. No key printed. `worker ready` does not say whether the AI is fake or live (for p6-f03-17).
 ````
 
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high). Verdict verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | src/instrumentation.ts:60 | In the waiting loop, nothing tests the immediate refusal of a probe error that is neither "nothing listens" nor 57P03. A mutant that deletes the `throw taken(...)` line, so every error counts as "starting", survives all 15 tests in `test/worker-entry.test.ts`. | If that regresses, a server on `LOCAL_PG_PORT` that is not Postgres, or a Postgres with another password, makes the worker wait 120 s and then say "No database answered", instead of refusing at once and naming the port. The harm is small: the web refuses at once and the runner stops both. |
+| 2 | Low | src/instrumentation.ts:64 | Nothing tests the `real()` (realpath) side of the other-checkout check. A mutant that compares the raw strings (`found !== dir`) survives. I ran the current code live and it accepts this checkout's own Postgres in all four spellings I tried: a symlink on the web side, a symlink on the worker side, `/tmp` against `/private/tmp`, and a path with `x/..` in it. | If that regresses, a Postgres of this checkout left running from a start through another spelling of its path (a symlinked checkout, `/tmp` against `/private/tmp`) is refused by the worker as "another checkout's", and `npm run dev` stops. |
+
+Notes: Diff c61c7b8..0b0f9be, 7 files, all declared, tests first. Not a chain card. H1 closed: `loadEnvConfig(dir, true)`; under NODE_ENV=test no .env.local value is read; the pending startup.test case passes with the file present; precedence matches Next. Mutants: 7 of 9 killed; the survivors are the two Lows. M3 has no race (the probe connects to `postgres`; migrations take an advisory lock). Live npm run dev was stopped five ways, with nothing left. Trial merge: 588 tests, 587 pass, 0 fail, 1 skip; tsc clean; build 0.
+````
+
+Closure: Passed. Round 2 Lows 1-2 appended to `p6-f03-17a-worker-entry-and-dev.m1-gathered` (AC4, AC5); round 1 Lows 5-7 are its AC1-AC3.
 
 ## Handoff log
 

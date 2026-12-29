@@ -29,7 +29,8 @@ created: 2026-12-30
 
 ## Goal
 
-Source: review of `p6-f03-17a-worker-entry-and-dev` round 1, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high), Lows 5-7,
+Source: review of `p6-f03-17a-worker-entry-and-dev` round 1, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high), Lows 5-7
+(AC1-AC3), and round 2 (same day, fresh reviewer, PASS), Lows 1-2 (AC4-AC5, verbatim in each AC);
 copied word for word below (`review-loop.md` §Follow-up cards). Its High 1 and Mediums 2-4 were fixed on that card.
 
 | # | Severity | File:line | Finding | Concrete failure |
@@ -52,6 +53,22 @@ at once, and a test of "settings first" can include `render`'s setting.
   runner ended.
 - [ ] AC3 — Low 7: the comment at `embedded-postgres`'s import in `src/instrumentation.ts` says its exit hook turns any SIGTERM
   of a process that imported it into exit 143, the ready worker's included, not only a waiting one's.
+- [ ] AC4 — Round 2 Low 1, verbatim:
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Low | src/instrumentation.ts:60 | In the waiting loop, nothing tests the immediate refusal of a probe error that is neither "nothing listens" nor 57P03. A mutant that deletes the `throw taken(...)` line, so every error counts as "starting", survives all 15 tests in `test/worker-entry.test.ts`. | If that regresses, a server on `LOCAL_PG_PORT` that is not Postgres, or a Postgres with another password, makes the worker wait 120 s and then say "No database answered", instead of refusing at once and naming the port. The harm is small: the web refuses at once and the runner stops both. |
+
+  Done when a test shows a probe error that is neither "nothing listens" nor 57P03 (a server that is not Postgres, or a
+  Postgres refusing the password) is refused at once, naming `LOCAL_PG_PORT`, well within the wait.
+- [ ] AC5 — Round 2 Low 2, verbatim:
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 2 | Low | src/instrumentation.ts:64 | Nothing tests the `real()` (realpath) side of the other-checkout check. A mutant that compares the raw strings (`found !== dir`) survives. I ran the current code live and it accepts this checkout's own Postgres in all four spellings I tried: a symlink on the web side, a symlink on the worker side, `/tmp` against `/private/tmp`, and a path with `x/..` in it. | If that regresses, a Postgres of this checkout left running from a start through another spelling of its path (a symlinked checkout, `/tmp` against `/private/tmp`) is refused by the worker as "another checkout's", and `npm run dev` stops. |
+
+  Done when a test shows the waiting worker accepts this checkout's own Postgres reached through another spelling of
+  `LOCAL_PG_DIR` (a symlink, or `/tmp` against `/private/tmp`).
 
 ## Files to load
 
@@ -79,3 +96,5 @@ at once, and a test of "settings first" can include `render`'s setting.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: seeded from `p6-f03-17a-worker-entry-and-dev` round 1, Lows 5-7, by the
   coordinator's instruction. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: appended round 2 Lows 1-2 of `p6-f03-17a-worker-entry-and-dev` (PASS) as AC4 and
+  AC5, verbatim, by the coordinator's instruction. Not claimed.
