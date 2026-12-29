@@ -4,7 +4,7 @@ title: "Fix surviving finding: a word written outside languages.t must fail the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
 depends_on: []
 repo: ebook-app
@@ -16,6 +16,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T12:39:00+0530
 branch: card/p6-f02-01-order-form.f1-no-word-outside-t
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-01-order-form.f1-no-word-outside-t — fix surviving finding: no-word-outside-t
@@ -118,3 +120,4 @@ clean; `git status` after the suite shows only this card's files, `AGENTS.md` un
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p6-f02-01-order-form round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer): done: the word check inverted as the delegated design says; step codes to `form-model.ts`, handlers no longer carry string keys, `Notice` default dropped; 49 of 49 tests, `tsc` and `build` clean; branch `card/p6-f02-01-order-form.f1-no-word-outside-t` pushed at `f4b5517` from the chain tip, not merged (the chain merges when its last card passes; `chain.sh --may-merge` decides). Next: a fresh `reviewer-code` (graded neither round of the parent), who runs `chain.sh --check-base` from the worktree. The parent's Medium 2 (`value`) is closed here; `p6-f02-01-order-form.m1-gathered` AC8 can be ticked on confirming it.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built; 49 tests pass; branch pushed from the chain tip, not merged
