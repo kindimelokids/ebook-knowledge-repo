@@ -4,7 +4,7 @@ title: "metering, catalog and content-policy find their migrations in a way the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/metering, ebook-app/src/modules/catalog, ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
@@ -89,3 +89,4 @@ Notes: Diff origin/master...f849603: 3 files in declared modules, +7/-4, no new 
 - 2026-12-29 implementer: fix pushed on card/p6-f02-migrations-path-bundles; released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). fix pushed; AC-to-evidence in Pre-flight
 - 2026-12-29 implementer: merged at f352cc2.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 1 VERDICT: PASS
