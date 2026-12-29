@@ -47,8 +47,9 @@ plans' cards build.
   a redelivered `JobLate`, `JobSucceeded` or `JobEnded` does nothing; one delay notice per order at most (keyed); a
   failed order's refund is decided once, inside `orders`' `db.tx`, with no provider call in it (provider-calls.md §The rule).
 - [ ] AC3 — Given fixtures with an injected clock (made at 10 minutes: no notice; made at 31 minutes: one notice, then
-  delivered; every attempt failed at 10 minutes: refunded at once; not made at 24 hours: refunded; another owner's
-  `JobEnded`: ignored), when the suite runs, then each ends as SPEC F3 says (N4).
+  delivered; every attempt failed at 10 minutes: refunded at once; not made at 24 hours: refunded; a `JobSucceeded`
+  arriving after 24 hours: delivered, no refund, since `generation` alone decides (feature-03 plan Risk 3); another
+  owner's `JobEnded`: ignored), when the suite runs, then each ends as SPEC F3 says (N4).
 - [ ] AC4 — Given a failed order, when its owner opens it, then the suite expects the full record beside what was
   refunded (amount, currency, state, time) and the bank's time as the provider publishes it (owner 2026-12-24).
 - [ ] AC5 — Given the finished suite, then the exact command to run it and the expected failures are in this card's
@@ -65,7 +66,7 @@ plans' cards build.
 | `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | criteria to test |
 | `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N2, N4) | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `generation`, `notifications`, `library`, `billing`), §Boundary test (row "The order's 3 retries…") | the interfaces under test |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | the exact `generation` calls and event payloads the fakes publish (`JobLate`, `JobSucceeded`, `JobEnded` and its `reason`) |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks row 3 | the exact `generation` calls and event payloads the fakes publish (`JobLate`, `JobSucceeded`, `JobEnded` and its `reason`) |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule | the refund decided in the tx, called after |
 | `projects/ebook-generator/architecture/cost-model.md` §Refunds and failed books | the failed-book cases |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
@@ -89,3 +90,4 @@ Known-issues lists by the rule: the suite's module is `orders`; no section is ta
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risk 2): loads feature 03's §Generation interface.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3 adds a `JobSucceeded` after 24 hours: delivered (plan Risk 3).

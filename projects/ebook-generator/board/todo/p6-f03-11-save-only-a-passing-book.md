@@ -38,8 +38,8 @@ After the render, the attempt runs the free checks and the AI judge; a failing p
 
 - [ ] AC1 — Given `p6-f03-08`'s tests for this card, when it ends, then each passes, unchanged.
 - [ ] AC2 — Given a rendered attempt, when it is checked, then `validator.freeChecks` runs, then `validator.judge` with each picture's `standIn` mark; a failing part is regenerated with the report's reason as feedback and checked again, its fit changes and these together at most 2 (feature-04 AC18, AC19); still failing, or the checks `unavailable`, the attempt fails (AC20, AC21; feature-03 AC11).
-- [ ] AC3 — Given a passing attempt, when it saves, then `library.addVersion` runs outside any `db.tx` with the content, the screen PDF, origin `order`, the check record showing the pass, `originRef` = job and attempt, and `notAfter` = the job's `endAt`; the version shows that it passed (feature-03 AC7); answered `too-late`, the attempt keeps nothing and the job ends `deadline` (D6).
-- [ ] AC4 — Given the save step repeated after a crash, then the version already kept is returned and none is added (`p6-f03-02` AC3; ADR 0002 Decision 4).
+- [ ] AC3 — Given a passing attempt, when it saves, then `library.putFiles` runs outside any `db.tx`, and then one `db.tx` takes the job's row lock and, only if the job is running and the database clock read after the lock (`clock_timestamp()`, not the transaction's start) is before `endAt`, calls `library.addVersion` with the content, files, origin `order`, the check record showing the pass and `originRef` = job and attempt, marks the job succeeded and publishes `JobSucceeded`; otherwise it keeps nothing and the attempt stops, the job's end left to `p6-f03-12` (plan Risk 3; feature-03 AC7, D6). No other code marks a job succeeded.
+- [ ] AC4 — Given the save step repeated after a crash or by a second run of the attempt, then a job already succeeded with this `originRef` returns the version kept and publishes nothing again, and a job ended, or running past `endAt`, keeps nothing (`p6-f03-02` AC3; ADR 0002 Decision 4; plan Risk 3).
 - [ ] AC5 — Given a failed attempt, then nothing of it is in the library (feature-03 AC16; feature-04 AC22), and `status` shows "checking" and "making the file" as they happen (AC1).
 
 ## Files to load
@@ -49,7 +49,7 @@ After the render, the attempt runs the free checks and the AI judge; a failing p
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks row 3 | checks, save, status; the commit fence |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks row 3 | checks, save, status; the one decider |
 | `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC7, AC11, AC16) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts | regeneration and the attempt's failure |
@@ -71,10 +71,11 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three a
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: its transition decides delivered or refunded, plan Risk 3). Author: `implementer`, Sonnet 5.5 at `high` (HANDOFF §Decisions 2026-12-28).
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 passes the commit fence (feature-03 D6 revised).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3 saves under the job's lock with the database clock; AC4 says what a repeat answers past the mark; review at `xhigh`, author `high` (plan Risk 3).

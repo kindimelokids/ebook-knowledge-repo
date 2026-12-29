@@ -37,8 +37,8 @@ A test-first card: a failing suite in `ebook-app/tests/f03-generation/` for `gen
 ## Acceptance criteria
 
 - [ ] AC1 — Given the criteria of `p6-f03-11` and `p6-f03-12`, when the suite runs, then each has a test named after it, and each fails with a message naming the missing behaviour, not an import error.
-- [ ] AC2 — Given the invariants, then the suite states and asserts them: at most `maxAttempts` attempts; exactly one of `JobSucceeded` or `JobEnded` per job; `JobLate` at most once and never after either; no attempt starts and no save commits at or after the end mark or `stop`: a save not committed by then is rolled back, keeps no version and the job ends (feature-03 AC15, AC17, D6); each event carries exactly the fields of plan §Generation interface.
-- [ ] AC3 — Given fixtures with an injected clock and the writer, image, render and judge fakes (passes on attempt 1 at 10 minutes; passes on attempt 3 at 31 minutes; all 4 fail by 20 minutes; still running at 24 hours; a passing save still under way at 24 hours, which ends `deadline` with no version kept; `stop` called; a chapter failing the judge 3 times; a book still outside N to N+2 at the fit limit), when the suite runs, then each ends as feature-03 AC6a, AC11, AC12, AC13, AC15 and AC17 say.
+- [ ] AC2 — Given the invariants, then the suite states and asserts them: at most `maxAttempts` attempts; exactly one of `JobSucceeded` or `JobEnded` per job, each taken under the job's lock while it runs (plan Risk 3); `JobLate` at most once and never after either; no attempt starts and no save is decided at or after the end mark or `stop`: such a save keeps no version and the job ends (feature-03 AC15, AC17, D6); a version exists only for a succeeded job; each event carries exactly the fields of plan §Generation interface.
+- [ ] AC3 — Given fixtures with an injected clock for the attempts and `endAt` set a few seconds from the database's clock for the save cases, and the writer, image, render and judge fakes (passes on attempt 1 at 10 minutes; passes on attempt 3 at 31 minutes; all 4 fail by 20 minutes; still running at 24 hours; a save holding the lock as `endAt` passes: delivered, the timer changes nothing; a save step resumed past `endAt`: delivered if the first save succeeded, else no version; `stop` during a save: `succeeded` or `stopped`, never both; a chapter failing the judge 3 times; a book still outside N to N+2 at the fit limit), when the suite runs, then each ends as feature-03 AC6a, AC11, AC12, AC13, AC15 and AC17 say.
 - [ ] AC4 — Given a `generation.attempts` job the monitor retries while its first run is still going (a Mac sleep, `known-issues-adr.md` §ADR 0002 round 1, finding 3), when both runs finish, then the suite expects one outcome: a made book gets `JobSucceeded` and never `JobEnded` (§ADR 0002 fix card .f1-retention-sweep, finding 1).
 - [ ] AC5 — Given the finished suite, then the exact command to run it and the expected failures are in this card's handoff log.
 
@@ -48,7 +48,7 @@ A test-first card: a failing suite in `ebook-app/tests/f03-generation/` for `gen
 |---|---|
 | `factory/agents/test-writer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — a test-first card | the gate |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks row 3 | the cards and payloads under test; the commit fence |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks row 3 | the cards and payloads under test; the one decider |
 | `projects/ebook-generator/board/todo/p6-f03-11-save-only-a-passing-book.md` §Acceptance criteria | criteria to test |
 | `projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md` §Acceptance criteria | criteria to test |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria, §Open questions (D2, D3, D6) | the behaviour |
@@ -78,3 +78,4 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC2 and AC3 follow feature-03 D6 revised (a save fenced at commit), agreeing with AC15 and `p6-f02-13`'s "not made at 24 hours: refunded".
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2 asserts one decider; AC3 adds the three cases and sets `endAt` by the database's clock (plan Risk 3).

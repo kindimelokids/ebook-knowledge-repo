@@ -28,7 +28,7 @@ created: 2026-12-29
 
 ## Goal
 
-`library.createBook(userId, profile)` creates a book with no version, a book being made, inside its caller's `db.tx`, as `orders` does at acceptance (`p6-f02-14` AC2), and `library.addVersion(...)` keeps its version 1: the content, the check record and the screen PDF, stored through `blob-store`. It creates `library` (this part: the list screen is `p6-f03-15`'s; downloads, the book page and file remake are feature 08's plan, `p5-06`) and `blob-store` with its local-folder adapter (ADR 0002 Decision 1). A surface split: verified at the interfaces.
+`library.createBook(userId, profile)` creates a book with no version, a book being made, inside its caller's `db.tx`, as `orders` does at acceptance (`p6-f02-14` AC2), and `library.putFiles(...)` then `library.addVersion(...)` inside its caller's `db.tx` keeps its version 1: the content, the check record and the screen PDF, stored through `blob-store`. It creates `library` (this part: the list screen is `p6-f03-15`'s; downloads, the book page and file remake are feature 08's plan, `p5-06`) and `blob-store` with its local-folder adapter (ADR 0002 Decision 1). A surface split: verified at the interfaces.
 
 ## Why these dependencies
 
@@ -37,8 +37,8 @@ created: 2026-12-29
 ## Acceptance criteria
 
 - [ ] AC1 — Given a caller's `db.tx`, when it calls `createBook(userId, profile)` and commits, then the book exists with no version; when the transaction rolls back, no book exists (map rule 9, A12); its tables are `library_*` only, made by `library`'s own migration (rule 2).
-- [ ] AC2 — Given a book with no version, when `addVersion(bookId, content, {screenPdf}, 'order', null, disclaimerRev, {originRef})` runs outside any `db.tx`, then version 1 is kept with its content, check record and file, the file put by `blob-store.put('library', key, bytes, {cacheMaxAge: 60})` under a key never used before (ADR 0006 Decisions 2, 3); called inside a `db.tx`, `addVersion` refuses (rule 9).
-- [ ] AC3 — Given the same `addVersion` repeated with the same `originRef` (a job step retried after a crash, ADR 0002 Decision 4), when it runs, then it returns the version already kept and makes no second version or file (plan Risk 8); given `notAfter` and the database clock at or past it when the version would commit, it keeps nothing, no version and no file reference, and answers `too-late` (plan Risk 3; feature-03 D6).
+- [ ] AC2 — Given a book with no version, when `putFiles(bookId, {screenPdf})` runs outside any `db.tx`, then each file is put by `blob-store.put('library', key, bytes, {cacheMaxAge: 60})` under a key never used before and a `filesRef` returned (ADR 0006 Decisions 2, 3); when `addVersion(bookId, content, filesRef, 'order', null, disclaimerRev, {originRef})` runs inside the caller's `db.tx`, then version 1 with its content, check record and files is kept if that transaction commits and is gone if it rolls back; `putFiles` inside a `db.tx`, or `addVersion` outside one, refuses (rule 9; plan Risk 3).
+- [ ] AC3 — Given `addVersion` repeated with the same `originRef` (a job step resumed after a crash, ADR 0002 Decision 4), when it runs, then it returns the version already kept and adds none (plan Risk 8); `library` reads no clock and decides no deadline: whether a save counts is decided by its caller in the transaction that calls `addVersion` (plan Risk 3; feature-03 D6); `dropUnmade` answers `dropped`, `gone` or `has-version` and never raises an error (Risk 9).
 - [ ] AC4 — Given a later version of the book, when it is added, then its number is the book's highest plus one and a `profile` other than version 1's is refused naming the rule (map rule 6, these two rules only); `version(id)` returns its content, number, files and check record.
 - [ ] AC5 — Given `blob-store`'s local-folder adapter on a git-ignored folder, then `put` answers `created` or `exists` and never overwrites, `get` returns the bytes, and no other module reads the folder (rule 2; ADR 0006 Decision 5).
 
@@ -71,10 +71,11 @@ Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): 
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: the version it keeps decides delivered or refunded with `generation`'s lock, plan Risk 3). Author: `implementer`, Sonnet 5.5 at `high` (HANDOFF §Decisions 2026-12-28).
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 adds the commit fence `notAfter` (feature-03 D6 revised).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2 splits `putFiles` (outside) from `addVersion` (inside the caller's `db.tx`); AC3 drops `notAfter`, `library` decides no deadline, `dropUnmade` answers; review at `xhigh`, author `high` (plan Risk 3).

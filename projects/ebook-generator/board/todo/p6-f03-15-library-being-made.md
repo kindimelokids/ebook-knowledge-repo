@@ -38,7 +38,7 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 
 - [ ] AC1 — Given a signed-in user with a book being made and a made book, when they open My Library, then the first shows "being made" with a link to its order's page and the second its title, ready (feature-03 AC3; A11 `#s-progress`, `#s-success`).
 - [ ] AC2 — Given a running order, when the user signs out and in again, then My Library still lists it as being made and its link shows the stage reached (AC3).
-- [ ] AC3 — Given its own job's `JobEnded`, when `p6-f02-15`'s handler marks the order failed, then in that same `db.tx` `orders` calls `library.dropUnmade(bookId)` and the book is gone from My Library; a redelivered `JobEnded` does nothing; `dropUnmade` refuses a book that has a version, and no provider call joins the transaction (feature-03 AC16; provider-calls.md §The rule).
+- [ ] AC3 — Given its own job's `JobEnded`, when `p6-f02-15`'s handler marks the order failed, then in that same `db.tx` `orders` calls `library.dropUnmade(bookId)` and the book is gone from My Library; a redelivered `JobEnded` does nothing; an answer of `has-version` (which plan Risk 3 makes impossible for an ended job) alerts the owner and never rolls the refund back, and no provider call joins the transaction (feature-03 AC16; provider-calls.md §The rule).
 - [ ] AC4 — Given an order that ended, then nothing that existed before it, another book or version included, is changed or removed (AC16).
 - [ ] AC5 — Given English or Hindi and a 360 px window, then the words come from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
 
@@ -49,7 +49,7 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`dropUnmade`), §Risks row 9 | the call and why |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`dropUnmade`), §Risks rows 3, 9 | the call and why |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC3, AC16) | the behaviour |
 | `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the handler this card extends |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule | no provider call in the transaction |
@@ -79,3 +79,4 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3: `has-version` alerts the owner and never rolls the refund back (plan Risk 3).

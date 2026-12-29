@@ -45,7 +45,8 @@ events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (pla
 - [ ] AC1 — Given `p6-f02-13`'s tests for this card, when it ends, then each passes, unchanged.
 - [ ] AC2 — Given its own job's `JobEnded` (reason `attempts-failed`, `deadline` or `stopped`), when it arrives, then in one
   `db.tx` `orders` marks the order failed and calls `billing.refund(paymentId)` once; no provider call runs in that
-  `db.tx` (provider-calls.md §The rule); a redelivered `JobEnded` does nothing (SPEC F3; N4).
+  `db.tx` (provider-calls.md §The rule); a redelivered `JobEnded` does nothing; nothing a later step adds to that `db.tx`
+  (`p6-f03-15`'s `dropUnmade`) may roll the refund back (feature-03 plan Risk 3; SPEC F3; N4).
 - [ ] AC3 — Given the refund decided, when the transaction commits, then the user is told by email (the local log) and
   in the app that the book could not be made, that the refund is issued, and how long their bank may take as the
   provider publishes it, with a link to the order's page (SPEC F3 failure modes; feature-03 D5).
@@ -63,7 +64,7 @@ events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (pla
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Error handling | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 4 | the interim gate |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | the exact `generation` calls and event payloads, `JobEnded.reason` |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks row 3 | the exact `generation` calls and event payloads, `JobEnded.reason`; one decider |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Open questions (D5) | the notice links to the order's page |
 | `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N4) | the behaviour |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC29) | the record shown beside the refund |
@@ -96,3 +97,4 @@ refund machinery's findings (`architecture/known-issues-architecture.md` §1, §
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed. `depends_on` holds the interim gate `p5-05-plan-f09-payments` until the coordinator substitutes the real card id (plan Risk 4).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risks 2, 12): AC2 names `JobEnded.reason`; AC3 links to the order's page (D5); loads §Generation interface.
 - 2026-12-29 coordinator: interim gate swapped per plan Risk 4: `p5-05-plan-f09-payments` -> `p6-f09-03-refund-decided-and-issued` (creates `billing.refund`; plan `plans/feature-09-payments.md`). The interim-gate note above is now historical.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2: nothing added to the refund `db.tx` may roll it back (plan Risk 3).
