@@ -119,6 +119,18 @@ f1 round 1 findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-
 | 6 | Low | factory/standards/review-loop.md:216 | This card edited the paragraph, but it still says "`split.sh`'s "It gates nothing" is wrong for it". `split.sh` no longer writes that text (p0f-61; factory/scripts/tests/chain.sh:279-282). | A reader looks for "It gates nothing" in a new `risk-` card and does not find it. |
 | 7 | Low | factory/agents/implementer.md:38-40 vs factory/standards/split-code-cards.md:84-85 | The standard requires "the author before asking for review" to run the base check. `implementer.md` only points the author at `--tip`. | An implementer releases a chain card without running `--check-base`. The reviewer catches it, at the cost of a round. |
 
+- [ ] AC22 — f2 round 1 finding 3 (Medium): `reviewer-code.md`'s `--may-merge` line says any exit but 0 forbids the merge, and what the reviewer records in the verdict.
+- [ ] AC23 — f2 round 1 finding 4 (Medium): the `--may-merge` line also reaches reviewers of test-first chain cards.
+- [ ] AC24 — f2 round 1 finding 5 (Low): `split-code-cards.md`'s exit-code summary lists the causes that arise for `--may-merge` (and exit 3's document-card root).
+
+f2 round 1 findings 3-5, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open round 1):
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | factory/agents/reviewer-code.md:86 | The named checker's line covers exit 2 only. It does not say exit 1 (unreadable board, broken `parent:` link, wrong id) also forbids a merge, as rule 3 does ("only when exits 0"). It does not say what the reviewer does with the result: "its PASS must not merge it" means nothing to a reviewer, who never merges, and nothing says to record the output in the verdict. | A reviewer mistypes the id and gets exit 1. By the line's wording that is not exit 2, so it records no warning. Only the author's own re-check is left. |
+| 4 | Medium | factory/agents/reviewer-code.md:75-86 | The `--may-merge` line sits under "Implementation card" only. A test-first code card also has a `card/<id>` branch, and its chain's fix cards are test-first too. Their reviewers walk the test-first section, so rule 3's "its code reviewer, before the PASS" is never prompted for them. | A test-first chain card passes while a sibling is open. Its reviewer's checklist never runs `--may-merge`, which leaves one of AC2's two named checkers silent. |
+| 5 | Low | factory/standards/split-code-cards.md:47-49 | The exit-code summary's causes for exit 1 (no branch on origin, branches that diverge) never arise for `--may-merge`. The causes that do arise for it (unreadable board, broken `parent:` links) are left out, as is exit 3's "root is a document card". | Someone who gets exit 1 from `--may-merge` finds no cause listed that matches. |
+
 ## Files to load
 
 | Path | Why |
@@ -153,3 +165,4 @@ f1 round 1 findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f3 round 2 findings 1-3 appended (AC12-AC14).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/standards/split-code-cards.md`, `factory/standards/definition-of-done.md`, `factory/agents/reviewer-code.md`, `factory/standards/claim-protocol.md`, `factory/INDEX.md`, `AGENTS.md`, because its ACs edit split-code-cards.md (AC1, AC2, AC4-AC8), definition-of-done.md (AC1), reviewer-code.md (AC3), claim-protocol.md and AGENTS.md (AC9, AC11), factory/INDEX.md (AC10). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f1 round 1 findings 1-7 appended (AC15-AC21).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f2 round 1 findings 3-5 appended (AC22-AC24).

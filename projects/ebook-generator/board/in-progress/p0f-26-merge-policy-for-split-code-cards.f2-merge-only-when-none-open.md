@@ -80,6 +80,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Out of scope
 
+- `definition-of-done.md` §Closing order (not among this card's modules): it still runs the merge
+  before the release; `split-code-cards.md` §Closing a chain card says rules 4-5 run it after, and
+  governs chain cards. A one-line pointer there is for the coordinator or `.m1-gathered`.
+
 - The parent card's other scope — it passed and is closed.
 - Writing `chain.sh` → `p0f-61-claim-respects-open-chains` (this card depends on it). Until it lands,
   the standard's interim text stands.
@@ -90,6 +94,19 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
       definition-of-done "Factory — a document card" gate) on 2026-12-29, 1 item fixed: the
       `chain.sh` table in §The chain and its tip lacked `--may-merge`, so a reader of that section
       would not find the "is anything open?" question there.
+
+Round 1 fix (Highs 1-2 only):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| R1 High 1: nobody may merge when two chain cards close at once, each seeing the other open | Yes, by reading `chain.sh`: `--may-merge` reads the local board and fetches nothing; two closers on separate checkouts can each see the other in `review/` | `split-code-cards.md` §Closing a chain card, owner-delegated 2026-12-29: recommended option (the coordinator's design): (a) `git pull --rebase` right before `--may-merge`; (b) rule 4: a closer that closed unmerged pulls again after pushing its release and re-runs `--may-merge`; on exit 0 with the root not in main it merges the tip (`chain.sh --tip`) then, and records it; (c) a racing second merge is a no-op, said so; (d) rule 5: any session finding the chain all closed and unmerged (`claim.sh`'s "which has not merged") merges it first; the HANDOFF line format says so. The after-merge cleanup now applies to rules 3-5 | By paper: A and B both close; whichever release lands second sees the other in `done/` after its own pull, so rule 4 makes it merge; if both re-checks miss, rule 5 catches it at the next claim. `definition-of-done.md` is not among this card's modules, so §Closing a chain card says it governs chain cards and that rules 4-5 run the merge after the release (Out of scope) |
+| R1 High 2: review-loop §Depth guard merges unconditionally | Yes: `review-loop.md`:214-216 on HEAD 236e7cd3 | §Depth guard: "When it passes it merges the chain only if `chain.sh --may-merge` exits 0, else it closes unmerged (split-code-cards.md §Closing a chain card, rules 1, 3-5)" | Broader sweep, `grep -rniE "merg(e\|es\|ed\|ing)" factory AGENTS.md --include=*.md` filtered to chain/split/risk/last/passes, plus `factory/templates`, cleanup SKILL, implementer, DoD, claim-protocol, HANDOFF: review-loop:186-187 conditional (this card); :214-216 fixed; split-code-cards:18-19 is the owner's quoted 2026-12-23 words ("once the fix passes"), read through rules 3-5; implementer:47 already conditional ("while its chain is open"); DoD:74-75 ("until the last passes") and DoD:37 point to the standard (not this card's module); cleanup SKILL:22, :51 say nothing on when; HANDOFF rows 238-239 are decision records. No other unconditional merge left |
+
+Mediums 3-4 and Low 5 → `.m1-gathered` AC22-AC24. Line counts after the fix: `split-code-cards.md`
+153 (`standards/INDEX.md` count updated ~130 → ~155), `review-loop.md` 297, `reviewer-code.md` 118.
+`any-tool.sh` 0, `known-issues-rule.sh` 0.
+
+First pass:
 
 | Finding | Reproduced? | Change | Verified by |
 |---|---|---|---|
@@ -136,3 +153,4 @@ Notes: Read the card, split-code-cards.md (135), review-loop.md (296), reviewer-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: done; whether a chain may merge now comes from `chain.sh --may-merge`. Released to review (fresh `reviewer-spec`).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-2
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL, Highs 1-2 fixed (rules 4-5, pull first; depth guard conditional). **For the coordinator:** DoD §Closing order may want a pointer to rules 4-5 (not in this card's modules). Released for round 2.

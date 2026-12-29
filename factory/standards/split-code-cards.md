@@ -51,8 +51,9 @@ in no split-code chain. The script's header is the reference.
 ## Closing a chain card
 
 Whether any other chain card is open is never judged by hand, nor from the HANDOFF line: ask
-`factory/scripts/chain.sh --may-merge <id>`, from the knowledge-repo checkout. Exit 0: no other
-chain card is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
+`factory/scripts/chain.sh --may-merge <id>`, from the knowledge-repo checkout, **right after
+`git pull --rebase` there**: it reads the local board and pulls nothing. Exit 0: no other chain card
+is open. Exit 2: it prints an `open <id> <column>` line for each one still open.
 
 1. **A chain card that closes while `--may-merge` exits 2 never merges.** That covers the root, a
    fix card that splits again, the accepted card at the depth guard, and a fix card that passes
@@ -62,9 +63,25 @@ chain card is open. Exit 2: it prints an `open <id> <column>` line for each one 
 3. **The chain card that passes last merges the chain**, and it is last only when `--may-merge`
    exits 0. Who checks: its code reviewer, before the PASS, and its author again right before
    [Closing order step 2](definition-of-done.md#closing-order), which then merges its branch alone
-   (it holds the tip and its own work). Then delete every
-   chain branch on origin (`git push origin --delete card/<id>`), run `cleanup.sh --card <id> --apply`
-   for every earlier chain card, and remove the chain's line from HANDOFF Known gaps.
+   (it holds the tip and its own work).
+4. **Some closer always merges** (owner-delegated 2026-12-29: recommended option). Two chain cards
+   can close at once, each seeing the other open. So a closer that closed unmerged under rule 1,
+   once its release to `done/` is pushed, pulls again and re-runs `--may-merge <id>`. If that exits 0
+   and the root's branch is not yet in main (`git -C <app> merge-base --is-ancestor
+   origin/card/<root> origin/<main>` fails), it merges the chain then: Closing order step 2, run
+   after the release, on the branch `chain.sh --tip <id>` prints. It records the merge in its card's
+   handoff log. Two closers racing here is harmless: the second finds the tip already in main, so
+   its merge is a no-op.
+5. **Any session that finds a chain closed and unmerged merges it first.** If `chain.sh <root>`
+   lists no open card and the root's branch is not in main (`claim.sh` refuses a dependent with
+   "… which has not merged"), that session merges the tip (`chain.sh --tip <root>`) into main
+   before anything else, as in rule 4, and records it in HANDOFF.
+
+After a merge under rule 3, 4 or 5: delete every chain branch on origin (`git push origin --delete
+card/<id>`), run `cleanup.sh --card <id> --apply` for every earlier chain card, and remove the
+chain's line from HANDOFF Known gaps. Rules 4 and 5 run the merge after the release, where
+[Closing order](definition-of-done.md#closing-order) runs it before; for chain cards this section
+governs.
 
 ## Starting a chain card
 
@@ -111,7 +128,8 @@ card under [Closing](#closing-a-chain-card) rule 1, before its release:
 
 1. **Lists the chain in `board/HANDOFF.md` under Known gaps**, one line, updated at each close:
    `Open split-code chain <root>: open cards <every open card that chain.sh <root> lists>,
-   modules <list>. Off main until it merges: do
+   modules <list>. Off main until it merges; if every card of it is in done/ and it has not
+   merged, merge it first (rule 5). Until then do
    not claim a card on these modules, or one that depends on a closed card of this chain, unless
    the card is one of the chain's own open cards named on that line; claim those first.`
 2. **Re-points the dependents.** Every card not in `done/` whose `depends_on` names a closed chain

@@ -212,8 +212,9 @@ the parent, and prints the steps that are yours, in order:
    parent to `done/`.
 
 On a code card the branch still does not merge. The `risk-` card starts from the chain's tip
-(`chain.sh --tip <card-id>`), which here is the accepted card itself, and merges the chain when it passes
-([split-code-cards.md](split-code-cards.md)); `split.sh`'s "It gates nothing" is wrong for it.
+(`chain.sh --tip <card-id>`), which here is the accepted card itself. When it passes it merges the
+chain only if `chain.sh --may-merge` exits 0, else it closes unmerged ([split-code-cards.md](split-code-cards.md#closing-a-chain-card),
+rules 1, 3-5); `split.sh`'s "It gates nothing" is wrong for it.
 
 An accepted limitation is a deliberate, recorded decision to proceed with a known
 defect. It is not the finding being dismissed: it keeps its severity, it keeps its

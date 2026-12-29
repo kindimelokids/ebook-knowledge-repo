@@ -12,7 +12,7 @@
 | 5 | [task-sizing.md](task-sizing.md) | Writing or splitting cards (planner). | ~70 |
 | 6 | [index-first.md](index-first.md) | Writing any document. | ~55 |
 | 7 | [design-principles.md](design-principles.md) | Writing or reviewing code and module boundaries. | ~85 |
-| 8 | [split-code-cards.md](split-code-cards.md) | A code card closes by split or accepted limitation; you start, review or merge a card of its chain; or HANDOFF lists an open split-code chain when you claim. | ~130 |
+| 8 | [split-code-cards.md](split-code-cards.md) | A code card closes by split or accepted limitation; you start, review or merge a card of its chain; or HANDOFF lists an open split-code chain when you claim. | ~155 |
 
 `~` means within 10%. `cleanup.sh` reports a count that has drifted further.
 
