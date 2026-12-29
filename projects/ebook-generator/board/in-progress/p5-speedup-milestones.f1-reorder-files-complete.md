@@ -4,7 +4,7 @@ title: "p5-milestone-reorder names every file its ACs edit (feature-05 plan, f05
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/board/todo/p5-milestone-reorder.md, projects/ebook-generator/plans/milestones.md]
 depends_on: []
 milestone: M2
@@ -14,9 +14,9 @@ parent: p5-speedup-milestones
 depth: 1
 source: review of p5-speedup-milestones round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T22:14:00+0530
+branch: 
 ---
 
 # p5-speedup-milestones.f1-reorder-files-complete — fix surviving finding: reorder-files-complete
@@ -99,3 +99,4 @@ Observed 2026-12-29 (reviewer): dropping `p6-f04-11` → `p6-f11-09` removes `p6
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-speedup-milestones round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: filled from round 2 High 1 on the coordinator's instruction; Medium 4 (same table) folded in as AC4. Milestone M2: `p5-milestone-reorder` now depends on it.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
