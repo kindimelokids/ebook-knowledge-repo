@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam
 title: Fix surviving finding — hash-seam
 phase: 5
 agent: planner
-status: review
+status: done
 modules: [projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md, projects/ebook-generator/board/todo/p6-f03-17c-render-in-worker.md]
 depends_on: []
 repo: knowledge-repo
@@ -113,3 +113,4 @@ Closure: Passed. Medium 1 folded into `p6-f03-17c` AC3 (coordinator decision, ow
   folded). Next: `reviewer-plan`, Opus 5.5 at `high`, fresh.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). reviewer's wording applied; reviewer-plan Opus 5.5 high, fresh
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): round 1 PASS; Medium 1 folded into `p6-f03-17c` AC3 by the coordinator's decision (recorded exception to rule 6). The re-plan chain is complete.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
