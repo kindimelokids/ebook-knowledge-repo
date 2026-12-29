@@ -4,7 +4,7 @@ title: "Writer language check follow-ups: the Devanagari ratio counts marks and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -93,3 +93,4 @@ Notes: Diff b774764 (tests) then 04818fe (src); declared modules only; writer 44
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: AC1 chose to leave text inside “ ” out of the count (not to drop the comment's claim); the heading `मेनू में “Format Cells and Number Formatting” चुनें` is accepted, as an outline title and as a section heading. Devanagari share is now letters (`\p{L}` and `\p{Script=Devanagari}`) over all letters, 0.5 threshold. AC2 tests added for the four mutants. Built in the worktree; released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). AC1 and AC2 done; 288 tests, tsc and build green
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. round 1 FAIL: High 1 and Mediums 2-4 (coordinator exception)
