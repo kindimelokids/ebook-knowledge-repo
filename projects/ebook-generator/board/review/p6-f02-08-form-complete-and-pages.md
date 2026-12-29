@@ -132,7 +132,17 @@ Round 2: branch tip 7711ec7, rebased onto origin/master b527063. Full `npm test`
 | Medium 3 | `architecture/known-issues-architecture-part2.md` §p6-f02-08: the finding verbatim, and `languages.digitsToAscii`, `ui-kit` `Field`'s `error`/`errorFor`, `FieldError`, and that no dependency edge is added; 283 lines; `factory/scripts/tests/known-issues-rule.sh` passes |
 | Lows 4, 5 | filed verbatim as `p6-f02-08-form-complete-and-pages.m1-gathered` (todo, depends on this card) |
 
-- Round 2: pending
+- Round 2:
+VERDICT: PASS
+
+````
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `test/order-form-app.test.ts` ("round 1 Medium 2: a type or a tier left out is named next to its tiles"); `src/modules/orders/order-form.tsx` (`typeError`, `tierError`) | The test leaves type and tier both missing. It then checks only that each tile group has some message and that the notice contains it. It never checks which message sits by which tiles. | Mutant: swap the two (`typeError = errorAt('tier')`, `tierError = errorAt('type')`). It passes `order-form-app`, `rendered-words` and `conditionals`. With the swap, a user who left only the type unset sees "Choose what kind of book you want." next to the tier tiles and nothing next to the type tiles. The notice still names the field, so AC1 holds. A regression here would at worst bring back a Medium-level defect, so this is Medium. |
+| 2 | Medium | `test/rendered-words.test.ts` (AC15 "every conditional that draws words is reached", `wordsOf`); `test/helpers/conditionals.ts` (`props.error` row, `form.error.pages.min`) | With the placeholder loosening, `form.error.pages.min` becomes `/कम से कम[\s\S]*?पन्ने।/`. That pattern matches `form.pages.hint` ("कम से कम 24 पन्ने।"), and the hint is always shown on `/new`. So AC15's reach check for that entry is always met. `[\s\S]*?` also matches across every reading of every page joined together. | Mutant H: drop the "number boxes first" sort in `explore.ts`. The drive then never types a count before a tier, and AC15 still passes. Mutant H2 does the same and also adds " pages" to the Hindi no-range message. The rendered Latin check passes, because the drive no longer reaches that state. The direct tests still catch H2 (`order-form-app` en/hi equality and the `orders-form` unit tests), so the behaviour is covered elsewhere. Only the drive's coverage is overstated. |
+
+Notes: Branch tip 7711ec7, trial-merged onto b527063 (already up to date). Full npm test: 503, 502 pass, 0 fail, 1 skip (book-schema copy). tsc clean; build exit 0. Not a chain card. High 1 closed: both round 1 mutants killed (5 failures each). Placeholder loosening cannot hide a Latin word (mutant G caught). Medium 2 verified in en/hi. Mutants: 9 killed, 4 survived (findings 1-2 plus one equivalent). known-issues part2 §p6-f02-08 records Medium 3.
+````
 
 ## Handoff log
 
