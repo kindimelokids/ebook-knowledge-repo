@@ -187,3 +187,16 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL recorded; fixing High 1 and Low 6
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer, round 1 fixes, coordinator decision: fail closed, owner-delegated): High 1 and Low 6 fixed test-first. `orders_orders` keeps `checked_topic` and `checked_language` beside the outcome; the `draft` update clears the outcome in the same statement when either differs from the new form (so a row never holds a topic with another topic's outcome, with or without `contentPolicy`); the outcome write is a compare-and-set on the row's current topic and language, else dropped. Mutants (no clear; no compare-and-set) each fail `test/orders-draft.test.ts`. Low 7: AC-to-evidence table added to Pre-flight. Mediums 2-4 and the edge warnings are in `p6-f02-05a-order-draft-kept.m1-gathered`; Medium 5 is `p6-f02-migrations-path-bundles`. No SIGKILL of a Postgres, no `ipcrm`.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 High 1 and Low 6 fixed test-first; full suite green
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| language-cas-proven | `p6-f02-05a-order-draft-kept.f1-language-cas-proven` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
