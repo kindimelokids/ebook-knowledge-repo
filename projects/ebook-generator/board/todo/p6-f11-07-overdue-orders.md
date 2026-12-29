@@ -67,6 +67,7 @@ follows `p6-f11-05` (the last card on `orders`), `p6-f02-14` (deadlines) and `p6
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `admin`), §Rules every module keeps (2) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b18-admin-overdue-list.html` (the orders rows) | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f12.md` whole; `known-issues-f02.md` whole | by the rule (`admin`, `languages`, `orders`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule (tagged `admin`, `languages`, `orders`; recorded issues, not this card's criteria) |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; round 2, findings 3-7 | by the rule (`app`; `orders`); round 2 finding 5 is AC2 |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §p5-07-plan-f01-accounts round 1, findings 4-6 and round 2, findings 3-6; `known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10 and round 2, findings 11-15 | by the rule (tagged `app`, `orders`, `languages`); accounted in the plan |
 
@@ -86,3 +87,4 @@ follows `p6-f11-05` (the last card on `orders`), `p6-f02-14` (deadlines) and `p6
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.

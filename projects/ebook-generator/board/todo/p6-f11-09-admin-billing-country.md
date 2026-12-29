@@ -68,6 +68,7 @@ users list (later), the admin reaches a user through their order.
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `billing`, `admin`) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b14-admin-users-and-books.html` (the country control) | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f12.md` whole | by the rule (`admin`, `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule (tagged `admin`, `languages`; recorded issues, not this card's criteria) |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10; round 2, findings 11-15 | the payment list's sections (round 2 tagged `languages`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7; `known-issues-f01.md` §p5-07-plan-f01-accounts round 1, findings 4-6 and round 2, findings 3-6; `known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9 | by the rule (tagged `app`, `languages`); accounted in the plan |
 
@@ -88,3 +89,4 @@ users list (later), the admin reaches a user through their order.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.

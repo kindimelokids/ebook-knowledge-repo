@@ -77,6 +77,7 @@ the failing tests this card makes pass.
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `billing`, `admin`), §Allowed calls (rows `orders`, `admin`), §Rules every module keeps (2, 9) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b15-admin-book.html` (the refund outcomes) | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f09.md` whole; `known-issues-f02.md` whole; `known-issues-f12.md` whole | by the rule (`admin`, `billing`, `orders`, `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule (tagged `admin`, `orders`, `notifications`, `billing`, `languages`; findings 1 (who sends the notice after the commit), 3 (only `delivered` proceeds), 4 (`refunded-by-admin` on earlier screens), 6 (the age mark's last 14 days) and 7 (a refusal's `admin_actions` row) bear on this card) |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §risk-001…m1 round 2, findings 2-5; §risk-001…f1-close-note-intent round 1, findings 1-2; §risk-001…m1 round 1, findings 2-5 | by the rule (`billing`); `billing`'s issuing, carried by `p6-f09-04`, `-05` |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §p5-07-plan-f01-accounts round 1, findings 4-6 and round 2, findings 3-6; `known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9 and round 2, findings 3-7 | by the rule (tagged `app`, `orders`); accounted in the plan |
 
@@ -97,3 +98,4 @@ the failing tests this card makes pass.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.

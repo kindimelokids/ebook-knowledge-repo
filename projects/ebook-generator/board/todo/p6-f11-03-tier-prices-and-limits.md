@@ -77,6 +77,7 @@ the admin" the map names.
 | `projects/ebook-generator/architecture/cost-model.md` §Prices the owner could set | G5's planning prices, the seed |
 | `projects/ebook-generator/design/app/direction-2/b12-admin-prices-packs-and-plan.html` (`#s-success`, `#s-recov`, `#s-phone`; the per-book part only) | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f12.md` whole | by the rule (`admin`, `languages`); m4 is AC2 |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule (tagged `admin`, `languages`; recorded issues, not this card's criteria) |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; round 2, findings 3-7; `.f1-image-count-per-chapter` round 1, findings 2-4; round 2, findings 1-3 | by the rule (`app`; `catalog`); round 1 f1 finding 3 is AC5 |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10; round 2, findings 11-15 | by the rule (`catalog`; `languages`, `app`); finding 2 is AC5 |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1, findings 2-11, and round 2, findings 2-6; `architecture/known-issues-architecture.md` §p4-11-cost-model round 1, findings 2-7; round 2, findings 1-3 | by the rule (`catalog`); accounted in the plan |
@@ -99,3 +100,4 @@ the admin" the map names.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.

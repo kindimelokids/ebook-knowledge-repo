@@ -74,6 +74,7 @@ Every later admin card's route sits under the two folders this card's test walks
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `admin`, `accounts`, `app`), §Allowed calls (row `admin`), §Rules every module keeps (2, 8, 9) | boundaries |
 | `projects/ebook-generator/design/app/direction-2/b10-admin-gate.html`, `b11-admin-home.html` | the screens |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` whole; `known-issues-f12.md` whole | by the rule (headers name `admin`, `languages`); every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule (tagged `admin`, `accounts`, `languages`; findings 2 (a visitor in tests: the stand-in user, `known-issues-f01.md` §6 finding 1) and 7 (a refusal's `admin_actions` row) bear on this card) |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7; `known-issues-f01.md` §p5-07-plan-f01-accounts round 1, findings 4-6 and round 2, findings 3-6; `known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; `known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10 and round 2, findings 11-15 | by the rule (tagged `app`, `languages`, `ui-kit`); f09 round 1 finding 6 is AC5; the rest accounted in the plan |
 
 ## Out of scope
@@ -93,3 +94,4 @@ Every later admin card's route sits under the two folders this card's test walks
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
