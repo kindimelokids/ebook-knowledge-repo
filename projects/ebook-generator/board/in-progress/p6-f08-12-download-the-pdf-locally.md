@@ -80,7 +80,22 @@ generation.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 2 items fixed (a test's header list typed for
+  `tsc`; a `resolve` of the blob folder made Turbopack trace the whole project, now `turbopackIgnore`d, so `build` shows only
+  master's 4 edge-runtime warnings).
+- App branch `card/p6-f08-12-download-the-pdf-locally` at `415a6d5`, on `origin/master` `c61c7b8`; tests committed first
+  (`58ae4ec`, 4 `library.test.ts` tests failing and the route test file failing to load), then the code (`a33f7f3`, `415a6d5`).
+- `npm test` 584/584 pass, 0 skipped (run after the last commit); `tsc --noEmit` 0; `npm run build` 0, the route listed as
+  `ƒ /library/versions/[versionId]/screen.pdf`.
+- `pre-review.sh` output:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review p6-f08-12-download-the-pdf-locally: all checks passed
+  ```
 
 ## Review
 
@@ -92,3 +107,18 @@ generation.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
   decision 2026-12-30: the book is saved in the library and its PDF downloaded). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3 (implementer): built, app `415a6d5`. `library.screenPdf(userId, versionId) →
+  {pdf, title} | {refused: 'not-found'} | {refused: 'file-missing'}`: one query joins version, book (owner) and screen file
+  row, then `blob-store.get('library', key, {fresh: true})`; nothing is remade. Route
+  `src/app/library/versions/[versionId]/screen.pdf/route.ts`: `APP_MODE` not `local` → `404 {error:'not-found'}` before any
+  read; no session → `401 {error:'sign-in'}`; another's, unknown or non-id → the same `404`; file gone → `404
+  {error:'file-missing', file:'screen.pdf'}`; else the bytes, `application/pdf`, `attachment; filename="<ASCII title>.pdf"`
+  (accents dropped, other runs one hyphen, 80 chars, else `book.pdf`), `private, no-store`. `composition.ts` gains
+  `libraryStore()` (local mode only: the database once, shared with `composition()`, and `blob-store` on
+  `localFolder(resolve(LOCAL_BLOB_DIR || '.tmp/blobs'))`). **Setting:** master had no blob folder setting (the web never
+  connected `blob-store`); this reads `LOCAL_BLOB_DIR`, the name and default `p6-f03-17a`'s worker entry uses (its branch,
+  `src/worker/index.ts` line 45), not a second setting: **17a's `LOCAL_BLOB_DIR` must stay this one**, or the web reads
+  another folder than the worker writes. **For `p6-f03-17`/`p6-f02-17`:** the web's start-up (`src/instrumentation.ts`)
+  does not run `library.setup()`; the route relies on the worker (or `f03-17`) having made `library_`'s tables, else it
+  answers 500. **For the map card:** the `library` row gains `screenPdf(userId, versionId)` (card §Out of scope); `p6-f08-04`
+  removes it with the route.
