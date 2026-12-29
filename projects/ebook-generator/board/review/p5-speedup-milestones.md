@@ -148,3 +148,16 @@ Notes: Scope: the card, commits 9b35b4a5 and 9aa2d786, the HANDOFF diff, all 141
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL fixed (Highs 1-2, Medium 4 by coordinator decision; the rest filed). Next: round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). fixes done; ready for the next grading
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| reorder-files-complete | `p5-speedup-milestones.f1-reorder-files-complete` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
