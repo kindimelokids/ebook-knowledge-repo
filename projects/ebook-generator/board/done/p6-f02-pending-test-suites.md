@@ -4,7 +4,7 @@ title: "npm test skips the suites listed in tests/PENDING, so a test-first suite
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/package.json, ebook-app/tests/PENDING, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 repo: ebook-app
@@ -147,3 +147,4 @@ Notes: Card branch 6b329e8; real npm ci, ../knowledge-repo linked. tsc 0; npm te
   - (c) Deleted on origin: `card/p6-f02-03-quote-tests`, `card/p6-f02-03-quote-tests.f1-suite-matches-map`, `card/p6-f02-pending-test-suites`.
   - (d) HANDOFF Known-gaps chain line removed; merge recorded there.
   - Round 2 findings 2-4 (Low) are card `p6-f02-pending-test-suites.m1-gathered`; finding 1 is this entry.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 2 VERDICT: PASS
