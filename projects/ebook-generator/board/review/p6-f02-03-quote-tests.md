@@ -122,6 +122,7 @@ Map additions needed (proposed; the map is not edited here), the seams the tests
 3. `orders`: `priceHold({catalog, userId, currency, now}) -> {show(spec) -> Quote | {refused}, forPayment(spec) -> {quote, reshow}, leave()}` (the quote seen on the summary, held while the order is open and unchanged, f02 AC16-AC17).
 4. `orders`: its `index.ts` loads under `node --test` (m1 AC(b)).
 
+- Round 2: opened (the card entered review/ with two such lines, `review_lines: 2`): reviewer-code, Opus 5.5 high, fresh session
 - Round 2: FAIL, 2026-12-29 (ebook-app a4cb7bf)
 
 ````
