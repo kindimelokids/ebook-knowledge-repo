@@ -134,6 +134,10 @@ q46 '## Review — round 2 outcome: ACCEPTED LIMITATION' q46-acc
 q46 '## Review — round 2 outcome: SPLIT' q46-done
 for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k c46-l c46-n c46-o1 c46-o2 c46-p c46-q c46-r; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
+# p0f-46.m1-gathered: cards for the reflog, hold and token checks, and a review that quotes a log heading.
+for c in c46m-12 c46m-13 c46m-14 c46m-15 c46m-21 c46m-pf c46m-u1 c46m-u2 c46m-36 c46-t1 c46-t2 c46-t3 \
+         o46m-12 o46m-13 o46m-15 o46m-21 o46m-u1 o46m-a1 o46m-a2; do make_card todo "$c" </dev/null; done
+{ printf '## Review\n\n'; round 1; printf 'VERDICT: FAIL\n\nIt quotes the end of a card:\n\n## Handoff log\n\n## Review — round 2 outcome: SPLIT\n\n'; round 2; printf 'VERDICT: FAIL\n'; } | pasted q46-hl 2
 make_card todo park <<'EOF'
 ## Review
 
@@ -1030,6 +1034,7 @@ check "38 AC5 ... and nothing was made in this repo"    equal "$(git -C "$A" sta
 
 # --- p0f-46: quoted markers, hooks and kept copies ------------------------------
 not_grep() { ! grep -qF -- "$1" "$2"; }
+has() { case "$1" in *"$2"*) return 0 ;; esac; return 1; }
 reset_to_origin "$A"; reset_to_origin "$B"; rm -f "$A"/.git/factory-kept.*
 # A closing heading that a review quotes closes nothing; one the script wrote does.
 check "46 AC1 a quoted SPLIT heading: done is refused"   my refused "$A" release q46-done done
@@ -1041,6 +1046,10 @@ check "46 AC1 ... the card stays split"                  my refused "$A" split q
 check "46 AC1 ... says so"                               says "split already"
 check "46 AC1 ... and can close"                         my run "$A" release q46-split done
 check "46 AC1 a quoted ACCEPTED heading: not refused"    my run "$A" split --accept q46-acc slug
+check "46m AC2 a quoted log heading, then a quoted SPLIT heading: done is refused" my refused "$A" release q46-hl done
+check "46m AC2 ... as a card with no closing record"     says "no closing record"
+check "46m AC2 ... and the split is not refused"         my run "$A" split q46-hl slug
+check "46m AC2 ... the marker it writes below the real log closes the card" my refused "$A" split q46-hl two
 
 # A hook that changes files must not make the script take a commit of the user's for its own.
 reset_to_origin "$A"; rm -f "$TMP/landed-46"
@@ -1096,7 +1105,11 @@ amended() { # amended <card> <file> <other card for the second session> <amend o
   check "46 AC2 ... the user's file stays in HEAD"     equal "$(git -C "$A" show HEAD:$f 2>/dev/null)" x
   check "46 AC2 ... and nothing is only staged"        equal "$(git -C "$A" status --porcelain)" ""
   check "46 AC2 ... and the message says the commit was replaced" says "replaced"
+  adv="$(sed -n 's/^ *To keep it: //p' "$TMP/out" | head -n 1)"
   rm "$A/.git/hooks/post-commit"
+  check "46m AC7 ... and the advice pulls before it pushes" has "$adv" "pull --rebase"
+  check "46m AC7 ... and following it publishes the file" bash -c "${adv:-false}"
+  check "46m AC7 ... so origin has it"                 equal "$(git -C "$A" show origin/master:$f 2>/dev/null)" x
 }
 amended c46-l amend-46.txt c46-o1 --no-edit
 amended c46-n amend-46b.txt c46-o2 -m '"my words"'
@@ -1127,9 +1140,109 @@ fi ;; esac'
   check "46 AC2 ... and does not advise it"              silent "To keep it: git"
   rm "$A/.git/hooks/post-commit"
 }
+# The refusal must hold for the next script run in that checkout: it pushes whatever HEAD has.
+# It stays until the user's file is back in HEAD, or the user lifts it by hand.
+held_after() { # held_after <card> <file> <next card> <how the next script is run> <how the user resolves it>
+  local c="$1" f="$2" nc="$3" tip
+  git -C "$A" fetch -q; tip="$(git -C "$A" rev-parse origin/master)"
+  case "$4" in
+    claim)   check "46m AC3 the next claim is refused"        refused "$A" claim "$nc" ;;
+    release) check "46m AC3 the next release is refused"      refused "$A" release "$c" todo ;;
+  esac
+  check "46m AC3 ... and says why"                       says "factory-no-push"
+  git -C "$A" fetch -q
+  check "46m AC3 ... and nothing is pushed"              equal "$(git -C "$A" rev-parse origin/master)" "$tip"
+  case "$5" in
+    commit) git -C "$A" commit -qm "restore $f"
+            check "46m AC3 once the file is back in HEAD, the next script runs" run "$A" claim "$nc" ;;
+    remove) rm -f "$A/.git/factory-no-push"
+            check "46m AC3 once the user lifts it, the next script runs" run "$A" release "$c" todo ;;
+  esac
+  git -C "$A" fetch -q
+  check "46m AC3 ... and publishes the file"            equal "$(git -C "$A" show origin/master:$f 2>/dev/null)" x
+}
 landed_then c46-q u32-46.txt "git commit -q -C HEAD -- u32-46.txt.v"
+held_after c46-q u32-46.txt c46-t1 claim commit
 landed_then c46-r u33-46.txt "git commit -q --amend -m 'my words' -- u33-46.txt.v"
-reset_to_origin "$A"
+held_after c46-r u33-46.txt c46-t2 release remove
+rm -f "$A/.git/factory-no-push"; reset_to_origin "$A"
+
+# p0f-46.m1-gathered: which commit is ours must not depend on how long HEAD's reflog is, or on
+# whether it exists. A hook that amends or copies our commit, and a reflog that is empty, missing
+# or trimmed while the script runs, must still leave the user's file in HEAD.
+hook46() { # hook46 <body>: runs once, after the script's own commit only
+  printf '#!/bin/sh\ncase "${GIT_INDEX_FILE:-}" in *factory-index*) ;; *) exit 0 ;; esac\n[ -e "%s" ] && exit 0\n: > "%s"\nunset GIT_INDEX_FILE\n%s\n' "$TMP/once-46" "$TMP/once-46" "$1" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+}
+overtaken() { # overtaken <card of the other session>: origin moves just before the first push
+  shim 'case " $* " in *" push "*) [ -e "'"$TMP"'/overtaken-46" ] || { : > "'"$TMP"'/overtaken-46"; "'"$B"'/factory/scripts/claim.sh" '"$1"' >/dev/null 2>&1; } ;; esac'
+}
+age_first_reflog_entry() { local f="$A/.git/logs/HEAD"; awk 'NR==1{ sub(/> [0-9]+ /, "> 1500000000 ") } {print}' "$f" > "$f.t" && mv "$f.t" "$f"; }
+fresh46() { reset_to_origin "$A"; reset_to_origin "$B"; rm -f "$TMP/once-46" "$TMP/overtaken-46" "$TMP/landed-46" "$A/.git/factory-no-push" "$A/.git/hooks/post-commit"
+            git -C "$A" config --unset core.logAllRefUpdates 2>/dev/null || true; rm -f "$TMP/shim/git"; }
+amend_refused() { # amend_refused <name> <card> <file>: refused, the amended commit stays, nothing only staged
+  check "46m $1: refused"                       not_shimmed "$A" claim "$2"
+  check "46m $1: the file is in HEAD"           equal "$(git -C "$A" show HEAD:$3 2>/dev/null)" x
+  check "46m $1: and nothing is only staged"    equal "$(git -C "$A" status --porcelain)" ""
+  check "46m $1: and the claim is not on origin" equal "$(git -C "$A" fetch -q; git -C "$A" show origin/master:$BOARD_REL/in-progress/$2.md 2>/dev/null | wc -l | tr -d ' ')" 0
+}
+AMEND='git commit -q --amend --no-edit -- '
+
+fresh46; rm -f "$A/.git/logs/HEAD"
+hook46 "echo x > n12.txt; git add n12.txt; $AMEND n12.txt"; overtaken o46m-12
+amend_refused "AC5 HEAD's reflog is missing (S12)" c46m-12 n12.txt
+
+fresh46; git -C "$A" reflog expire --expire=now HEAD
+hook46 "echo x > n13.txt; git add n13.txt; $AMEND n13.txt"; overtaken o46m-13
+amend_refused "AC5 HEAD's reflog is emptied (S13)" c46m-13 n13.txt
+
+fresh46; age_first_reflog_entry
+hook46 "git reflog expire HEAD; echo x > n14.txt; git add n14.txt; git commit -q -C HEAD -- n14.txt"
+check "46m AC5 an entry expires during the commit, a copy on top (S14): claim works" run "$A" claim c46m-14
+check "46m AC5 ... the user's file is in HEAD"        equal "$(git -C "$A" show HEAD:n14.txt 2>/dev/null)" x
+check "46m AC5 ... and on origin"                     equal "$(git -C "$A" show origin/master:n14.txt 2>/dev/null)" x
+check "46m AC5 ... with the claim"                    in_col "$A" in-progress c46m-14
+check "46m AC5 ... and nothing only staged"           equal "$(git -C "$A" status --porcelain)" ""
+
+fresh46; age_first_reflog_entry
+hook46 "git reflog expire HEAD; echo x > n15.txt; git add n15.txt; $AMEND n15.txt"; overtaken o46m-15
+amend_refused "AC5 an entry expires during the commit, an amend (S15)" c46m-15 n15.txt
+
+# Our entry is gone too: nothing proves which commit is ours, so none is dropped.
+fresh46
+hook46 "echo x > n16.txt; git add n16.txt; $AMEND n16.txt; git reflog expire --expire=now --all"; overtaken o46m-u1
+amend_refused "AC5 every reflog is wiped after an amend" c46m-u1 n16.txt
+check "46m AC5 ... and it says it is not clear which commit is ours" says "not clear which commit"
+
+# The override of core.logAllRefUpdates is what keeps a reflog there to be read.
+fresh46; git -C "$A" config core.logAllRefUpdates false; rm -rf "$A/.git/logs"
+check "46m AC6 no reflog and logAllRefUpdates=false: a plain claim works" run "$A" claim c46m-pf
+check "46m AC6 ... and is on origin"                  equal "$(git -C "$A" fetch -q; git -C "$A" ls-tree --name-only origin/master -- $BOARD_REL/in-progress/c46m-pf.md)" "$BOARD_REL/in-progress/c46m-pf.md"
+fresh46; git -C "$A" config core.logAllRefUpdates false; rm -rf "$A/.git/logs"
+hook46 "echo x > n21.txt; git add n21.txt; $AMEND n21.txt"; overtaken o46m-21
+amend_refused "AC6 logAllRefUpdates=false, no logs, an amend (S21)" c46m-21 n21.txt
+fresh46
+
+# Low 4: a token that another commit carries with something added is not ours.
+rm -f "$TMP/landed-46"
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; for a in "$@"; do tok="$a"; done
+  ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > u36-46.txt && "'"$REAL_GIT"'" add u36-46.txt && "'"$REAL_GIT"'" commit -qm copy -m "${tok}7" -- u36-46.txt )
+fi ;; esac'
+check "46m AC4 a commit that holds our token plus a digit lands first: claim works" shimmed "$A" claim c46m-36
+check "46m AC4 ... the user's file is in HEAD"        equal "$(git -C "$A" show HEAD:u36-46.txt 2>/dev/null)" x
+check "46m AC4 ... and on origin"                     equal "$(git -C "$A" show origin/master:u36-46.txt 2>/dev/null)" x
+check "46m AC4 ... with the claim"                    in_col "$A" in-progress c46m-36
+fresh46
+
+# A commit lands first and our commit is then amended, with no reflog to prove which is ours: the
+# refusal still holds the next script back.
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > u17-46.txt && "'"$REAL_GIT"'" add u17-46.txt && "'"$REAL_GIT"'" commit -qm before -- u17-46.txt )
+fi ;; esac'
+hook46 "echo x > u17-46.v; git add u17-46.v; $AMEND u17-46.v; git reflog expire --expire=now --all"
+check "46m AC3 a commit lands first, ours is amended, no reflog: refused" not_shimmed "$A" claim c46m-u2
+held_after c46m-u2 u17-46.txt c46-t3 claim commit
+rm -f "$A/.git/hooks/post-commit"; fresh46
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
 reset_to_origin "$A"
@@ -1195,10 +1308,13 @@ git -C "$TMP/real-wt/c46-s" checkout -q --detach; echo x > "$TMP/real-wt/c46-s/l
 FACTORY_WT_ROOT="$TMP/link-wt" run "$A" cleanup
 check "46 AC4 a root through a link: the worktree is live" says "live: $TMP/real-wt/c46-s"
 check "46 AC4 ... and not stray as well"                 silent "stray:"
+# A second worktree of that name stands elsewhere, listed after it: this checkout's own must still be the one read.
+git -C "$APP" worktree add -q --detach "$TMP/other-wt/c46-s" HEAD || abort "second worktree"
 FACTORY_WT_ROOT="$TMP/link-wt" \
 check "46 AC4 ... its uncommitted file is found"         refused "$A" release c46-s review
 check "46 AC4 ... and named"                             says "loose.js"
 rm "$TMP/real-wt/c46-s/loose.js"
+git -C "$APP" worktree remove --force "$TMP/other-wt/c46-s"
 FACTORY_WT_ROOT="$TMP/link-wt" run "$A" worktree remove c46-s
 
 # What the script wrote itself is not copied; the copies that are made are listed.
