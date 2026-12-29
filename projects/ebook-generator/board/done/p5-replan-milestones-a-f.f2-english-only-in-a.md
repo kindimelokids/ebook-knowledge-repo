@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f2-english-only-in-a
 title: Fix surviving finding — english-only-in-a
 phase: 5
 agent: planner
-status: review
+status: done
 modules: [projects/ebook-generator/board/todo/p6-f02-16-form-refuses-what-a-cannot-make.md, projects/ebook-generator/board/todo/p6-f02-17-local-order-makes-the-book.md, projects/ebook-generator/board/todo/p5-reorder-milestones-b-to-e.md]
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ Closure: Passed. Medium 1 and Low 2 to `plans/known-issues-plans.md` §12.
   other than English; `p6-f02-17` AC1 refuses "Make my book" on a refused, kept draft; `p5-reorder-milestones-b-to-e`
   asked to give the lift to a D card on `orders`. Next: `reviewer-plan`, Opus 5.5 at `high`, fresh.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). English-only enforced in A; reviewer-plan Opus 5.5 high, fresh
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
