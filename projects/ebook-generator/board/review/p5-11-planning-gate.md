@@ -4,7 +4,7 @@ title: "The Phase 5 gate packet: plans passed, no overlapping or vague cards, ow
 phase: 5
 agent: orchestrator
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/phase-5-gate.md, projects/ebook-generator/board/todo]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T10:56:58+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -142,6 +142,8 @@ Notes: Scope: packet, card, frontmatter of all 129 open cards; scripted check of
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29: seeded by the coordinator (s-…747442ec) after `p5-10` passed.
@@ -151,3 +153,4 @@ Notes: Scope: packet, card, frontmatter of all 129 open cards; scripted check of
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix Highs 1-4
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL (Highs 1-4). `modules` widened to add `projects/ebook-generator/board/todo`, on the coordinator's authority, for the round-1 edits to open cards (each marked "coordinator edit 2026-12-29 (p5-11 round 1)" in its handoff log).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 Highs 1-4 fixed (Pre-flight table); Mediums and Lows filed. Next: round 2 by a fresh `reviewer-plan`, Opus 5.5 `xhigh`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 Highs 1-4 fixed: walk 0, claim-time paths 0 failing, 33 bulk items, factory modules declared
