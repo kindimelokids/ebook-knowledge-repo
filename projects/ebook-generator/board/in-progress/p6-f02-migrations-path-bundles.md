@@ -55,7 +55,7 @@ import these modules through the bundle and will hit the same wall. 05a's `order
 
 ## Pre-flight
 
-- [x] Walked `factory/agents/reviewer-code.md`'s checklist, with an AC-to-evidence table.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist, with an AC-to-evidence table.
 
 | AC | Evidence |
 |---|---|
