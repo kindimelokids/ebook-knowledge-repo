@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/generation]
+modules: [ebook-app/src/app, ebook-app/src/modules/generation, ebook-app/src/instrumentation.ts]
 depends_on: [p6-f03-11-save-only-a-passing-book, p6-f03-08-attempt-policy-tests, p6-f03-09-notify-by-email-and-in-app]
 milestone: M2
 repo: ebook-app
@@ -42,6 +42,7 @@ created: 2026-12-29
 - [ ] AC3 — Given `lateAt` passing, `endAt` passing, `stop(jobId)` or the last attempt failing, then each takes the job's row lock and acts only on a job still running: `JobLate` once; or, for an end, `library.seal(bookId, jobId)` in that transaction: `kept` marks the job succeeded and publishes `JobSucceeded`; `sealed` stops the attempt, starts none and publishes `JobEnded` with reason `deadline`, `stopped` or `attempts-failed`, so the order ends within 24 hours; `stop` answers `succeeded`, `stopped`, or for a job no longer running `succeeded` or `ended` (plan Risk 3; feature-03 AC12, AC15, AC17, D6; N4).
 - [ ] AC4 — Given any job, then exactly one of `JobSucceeded` (after the version is kept) or `JobEnded` is published, each keyed on `generation.events` with exactly plan §Generation interface's fields; a second run of the same attempt (a monitor retry while the first runs) records one outcome, and a made book never gets `JobEnded` (`known-issues-adr.md` §ADR 0002 round 1, finding 3; fix card .f1-retention-sweep, finding 1).
 - [ ] AC5 — Given the worker entry (`src/app`), then `generation.attempts` (2 crash retries, expiry 3,600 s, `giveUp` records the attempt failed) and `generation.events` (5,000 tries) are defined with ADR 0002's settings and registered there, with the `images` adapter chosen from settings (`p6-f03-03` AC4) so start-up stops when it is unset; `status(jobId)` returns plan §Generation interface's shape.
+- [ ] AC6 — Given web and worker start-up, then each calls `validator.setup()`, `library.setup()` and `generation.setup()` (each that exists) after `db.connect`; proven by a test that boots each role against a fresh database and finds their tables (`validator_reports` among them).
 
 ## Files to load
 
@@ -88,3 +89,4 @@ Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) and Medium 2 (post-lock fresh read) must be settled by this card's author and reviewer.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 finding 8): Files to load points the map's §Choices at `module-map-choices.md`, where A1-A21 moved. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer, `p6-f03-06-free-checks-decide` round 1 Medium 3; coordinator decision 2026-12-29, owner-delegated: recommended option): `ebook-app/src/instrumentation.ts` added to `modules:` and AC6 added, so the start-up calls `validator.setup()` (and `library`'s and `generation`'s) before the first `freeChecks` call that stores a report. No other criterion changed. Not claimed.

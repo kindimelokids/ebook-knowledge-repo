@@ -88,6 +88,20 @@ Mutants (each run against `test/validator.test.ts`, 6 killed): `pages <= max` to
 
 Choices the card left open, for the reviewer: `pageCounts` is `{screen: number}` (no shape was written down); the failure `partRef` is `book-model`'s `PartRef` for a chapter or the back cover, else a string (`'book'`, `'cover'`, `'createdAt'`, a top-level part); a report is stored only when `ctx.costRef` names a book (a report with no book cannot be erased by book); `book-model.validate` reports one schema problem per rule, so two defects of one kind in one part show once.
 
+**Round 1 fix (High 1), app branch rebased onto origin/master `fb73e47`, now at `396a07b`.** Test first (`5f0a311`, failing: the source still held the `new URL` form), then the fix (`396a07b`): `join(dirname(fileURLToPath(import.meta.url)), 'migrations')`, master's form; the test also reads `db_migrations` and finds one `validator` row, so `setup()` still applies the migration. Proof with an uncommitted scratch page, `src/app/scratch-validator/page.tsx` (`import { setup } from '../../modules/validator/index.ts'`, used in the page), removed afterwards:
+
+```
+$ npm run build   (with the scratch page, after the fix)
+Route (app)
+┌ ƒ /_not-found
+├ ƒ /new
+├ ƒ /scratch-validator
+└ ƒ /sign-in
+exit=0
+```
+
+After the fix: full `npm test` 305 pass, 0 fail, 0 skipped; `tsc` clean; `next build` exit 0; `git status` clean. Medium 2 and Lows 4-7 are in `p6-f03-06-free-checks-decide.m1-gathered` (todo); Medium 3 went to `p6-f03-12` (AC6, `instrumentation.ts` in `modules:`).
+
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high` (the page count, page fit).
@@ -119,3 +133,4 @@ Notes: Reviewed origin/master...4e305e6, 4 files; tests first at 3d3e2e3 (ERR_MO
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): built in `ebook-app` on `card/p6-f03-06-free-checks-decide`, pushed, released to review, not merged. Not done here, outside `modules:`: `src/instrumentation.ts` lists the modules whose `setup()` start-up calls (`metering`, `catalog`, `content-policy`, `orders`); `validator/index.ts`'s `setup` must be added there by the card that wires start-up (`p6-f03-11` or the coordinator's choice), before any caller passes a `costRef` with a book. The test file `test/validator.test.ts` is not named by the card; it follows `test/<module>.test.ts`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete, pushed card/p6-f03-06-free-checks-decide, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (High 1): fixing
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): round 1 FAIL (High 1) fixed as above; branch rebased onto origin/master and force-pushed with lease (only my branch); `.m1-gathered` seeded; `p6-f03-12` edited per the coordinator's decision. Released for round 2.
