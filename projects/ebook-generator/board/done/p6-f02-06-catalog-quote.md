@@ -4,7 +4,7 @@ title: "Quote a per-book price from the admin's prices for a tier and page range
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/catalog, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-03-quote-tests, p6-f02-map-sync]
 repo: ebook-app
@@ -154,3 +154,4 @@ Notes: Round 1 checked in files: H1 one MIN_PAGES = 24 (index.ts:28), no min_pag
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 fixes on `card/p6-f02-06-catalog-quote`, test-first (red `5b10f7e`, code `15df89e`, `95b8909`). The earlier log line's choice (1), a per-tier `min_pages`, is withdrawn: by the coordinator's decision of 2026-12-29 (owner-delegated, recommended option) the lowest page count is one constant, `MIN_PAGES = 24`, in `catalog`, so `setTier` needs no seed; the map side (module-map-surface.md:57, the `catalog` row) goes to `p6-f02-map-sync-2`, not edited here. High 2: the module's tests moved to `test/catalog.test.ts`, which `npm test` runs. Low 5, picked: `eraseUser` sets `catalog_tiers.changed_by` to null for that user, inside one `db.tx` with the quote delete; the terms and prices stay. Why: account-deletion.md:35 says `catalog_tiers` holds "no user or book", and the owner's id there would make that false once the owner's account is erased; this is the same anonymise-and-keep as `metering_usage`. account-deletion.md's `catalog_tiers` row should say "`changed_by` set to null": a map-side edit for `p6-f02-map-sync-2`, not made here. Choices (2) to (6) stand, except (6): the own tests now run in `npm test`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 fixes on card/p6-f02-06-catalog-quote (95b8909), pushed unmerged
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: closed. Round 2 PASS. Merged by hand in a throwaway worktree of `origin/master` (`4a73c11`): `--no-ff` merge `631e716`, clean; `npm ci`, `npm test` 241 tests, 240 pass, 0 fail, 1 skipped (the book-schema copy check, as the reviewer saw), `tsc` 0, `build` 0; pushed at the first try; remote branch deleted; shared `../ebook-app` fast-forwarded. Findings 1-3 to `p6-f02-06-catalog-quote.m1-gathered` (todo); finding 4 to `architecture/known-issues-architecture-part2.md`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to done/. Passed: round 2 VERDICT: PASS. Findings 1-3 to `p6-f02-06-catalog-quote.m1-gathered`; finding 4 to `known-issues-architecture-part2.md`; merged at 631e716
