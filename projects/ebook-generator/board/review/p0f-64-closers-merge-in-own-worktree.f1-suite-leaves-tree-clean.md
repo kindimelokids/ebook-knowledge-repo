@@ -3,7 +3,7 @@ id: p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean
 title: Fix surviving finding — suite-leaves-tree-clean
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T18:26:17+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -124,3 +124,4 @@ Notes: Held: tracked edit, untracked file, git add, git rm --cached, chmod, dele
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: install tests
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 High fixed: three install tests added; m14 now fails 4 checks. Findings 2-4 and the real-app check moved to `.m1-gathered` (AC9-AC12). Real app at origin/master 7e3901b: `npm ci` and `npm test` exit 0 and leave `git status --porcelain` empty (ignored: .next/, next-env.d.ts, node_modules/).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: tests/merge-card.sh 0 failures (70 checks); board-scripts.sh in full once: 0 failures (752 ok).
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 High fixed: install tests; m14 killed
