@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f02-quote]
-depends_on: [p6-f02-01-order-form]
+depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -87,3 +87,4 @@ holds only while the order is open and unchanged; extras and language never chan
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.

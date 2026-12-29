@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/package.json, ebook-app/test, ebook-app/src/modules/accounts, ebook-app/src/modules/languages]
-depends_on: [p6-f02-01-order-form]
+depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -112,3 +112,4 @@ changes no document.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-01-order-form` round 1, Mediums 4-8 and Lows 9-10. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC8 (round 2 Medium 2) added when `p6-f02-01-order-form` split. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.

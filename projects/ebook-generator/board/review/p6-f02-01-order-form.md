@@ -56,11 +56,12 @@ another, because it creates the app and `package.json`.
 - [x] AC3 — Given a visitor with no session, when they open "new book" by link or button, then no form is shown, they
   are sent to sign in (A01 `#s-recov`), and nothing is written anywhere (f02 AC2); and given the app started in any
   mode but local, then start-up refuses the local sign-in stand-in, tested.
-- [x] AC4 — Given a visitor or the local user who has never picked an app language, and a browser's ordered language
+- [ ] AC4 — Given a visitor or the local user who has never picked an app language, and a browser's ordered language
   list, when a page shows, then it is in the first language of that list the app offers (English or Hindi in the
   core), else English (known-issues-f12 m7), and the local user's account language is the language the page was shown
   in (known-issues-f01 m7); every word comes from `languages.t` (a test finds no literal string in the screen's files),
   and Hindi shows the Hindi entries. Both choices: owner-delegated 2026-12-28, recommended option (plan Risk 14).
+  (Unticked: round 2 High 1, the every-word-from-`languages.t` guard, is carried by `p6-f02-01-order-form.f1-no-word-outside-t`.)
 - [x] AC5 — Given a 360 px or a 1280 px wide window, when the form is shown, then the 360 px view follows direction 2's
   phone view of A07 with no sideways scroll, checked by a test at both widths (owner 2026-12-24, phone matters).
 
@@ -192,3 +193,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL (High 1: the literal-word check still lets words through) split into `p6-f02-01-order-form.f1-no-word-outside-t`; round 2 Medium 2 went to `p6-f02-01-order-form.m1-gathered` (AC8). Highs 1-3 of round 1 stay fixed. Closes as split: branch `card/p6-f02-01-order-form` is pushed at `dfcc2c2` and NOT merged (`chain.sh --may-merge` exit 2: open `p6-f02-01-order-form.f1-no-word-outside-t`); the gate's merge item stays unticked. The fix card starts from `chain.sh --tip` (this branch). Chain listed in HANDOFF Known gaps; dependents 02, 03, 04, 05 and m1 re-pointed to the fix card. Next: the fix card, then the card that passes last merges the chain.
