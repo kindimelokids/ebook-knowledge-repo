@@ -107,6 +107,16 @@ for line in 'Agent tools differ by product; read AGENTS.md first.' '## Agent too
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
   expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
 done
+# p0f-48.m2 round 1 (High 1): only an opening is exempt; everywhere else, and as a label, it is the tool
+for line in 'Spawn the reviewer with the **Agent tool**.' 'Spawn the reviewer with the *Agent tool*.' 'Dispatch reviewers (Agent tool).' \
+  'Spawn it with "Agent tool".' 'Reviewers run in parallel, Agent tool or not.' 'Agent tool: spawn one reviewer per card.' \
+  '- Agent tool: spawn one reviewer per card.' '1. Agent tool to spawn the reviewer.' '## Agent tool: spawn' '| Agent tool: spawn | x |' \
+  'Use the Agent tool' 'Dispatch via Agent tool' 'Dispatch with the `Agent` tool.' 'Use the Agent tool:' 'Read it. Then use Agent tools.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
+printf '  Agent tools differ by product.\n| Notes | Agent tool | Agent tools |\nRead it. Agent tools differ. Use Agent tool.\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: only the one use in a line of openings is found" "$(names_in "$T/ok" | wc -l | tr -d ' ' | grep -v -x 1)" none
 # p0f-48.m2 AC4: a backticked name is the tool in any case
 for line in 'Dispatch with the `agent` tool.' 'Dispatch with the `agent` tools.' 'Dispatch with `Agent tool`.' 'Dispatch with `agent tool`.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
