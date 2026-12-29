@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/generation]
+modules: [ebook-app/src/modules/generation, ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-10-attempt-makes-book, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-17b-rewrite-a-failing-part]
 milestone: C
 repo: ebook-app
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three a
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: C`. `depends_on` adds `p6-f03-17-one-attempt-in-the-worker` (A), the card before this one on `generation`: it builds one attempt's checks, the regeneration inside the attempt and the save. `p6-f03-08`'s save tests drive `generation.start` and `JobSucceeded`, which only `p6-f03-12` completes, so this card cannot close on one attempt alone; it makes those tests pass on 17's path, adding the published success and the seal. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 3): `depends_on` follows `p6-f03-17b-rewrite-a-failing-part` instead of `p6-f03-17` (`p6-f03-17` was split; 17b is now the last A card on `generation`). 17b already rewrites a failing part within the 2-change budget: extend it, as with `p6-f03-17`'s save.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer, `p6-f03-08-attempt-policy-tests` round 2, reviewer note "outside this card"): master's writer `Feedback` is `{targetWords?}` only, but `p6-f03-11` AC2 (and `tests/f03-generation/save.test.ts:34`) pass the judge's reason as feedback, and `p6-f03-11` declares only `generation`. The writer module needs a `Feedback` field for the reason; `modules:` needs `ebook-app/src/modules/writer`. No criterion changed here.
+- 2026-12-30 coordinator decision: this card carries the judge's reason into the writer's `Feedback` (A's `p6-f03-17b` writes a part again with `{targetWords?}` only). Added `ebook-app/src/modules/writer` and `ebook-app/test/writer.test.ts` to `modules:`.
