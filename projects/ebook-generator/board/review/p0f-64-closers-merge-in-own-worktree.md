@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 reviewer: reviewer-code
 status: review
-modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
+modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md, factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-fe54cef2
@@ -55,7 +55,7 @@ This card writes the safe closing order into the standards.
 
 ## Out of scope
 
-- A script that does the merge (a later card may add one).
+- Changing `cleanup.sh`, `worktree.sh` or `lib.sh`.
 
 ## Pre-flight
 
@@ -77,7 +77,27 @@ This card writes the safe closing order into the standards.
 
 ## Review
 
-- Round 1:
+- Round 1: 2026-12-29 (reviewer-code, fresh)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Critical | factory/standards/definition-of-done.md:53-54 | Line 53 ends `&& <full suite>`, but the `until git push` loop is on its own line, so it runs whatever line 53 returned. A failing first suite, or a conflict on the first merge, still goes straight to the push. | Scratch run under /bin/bash 3.2, suite fails on its first run: the output shows `SUITE FAIL`, then `344078e..e7713f9 HEAD -> master`. Origin master now holds a merge whose suite failed, and the block exits 0. Conflict on the first merge (origin had changed `shared.txt` first): `CONFLICT`, then `Everything up-to-date`, exit 0, worktree removed. Nothing was merged and nothing says so. |
+| 2 | Critical | definition-of-done.md:52-55 | If `worktree add` fails, `cd "$M"` fails too, and the loop runs in the closer's current directory. That is the knowledge-repo checkout, the directory `../ebook-app` assumes. | A stale worktree (registered, directory gone): `fatal: ... missing but already registered worktree`, then `cd: ... No such file or directory`. Next `git push origin HEAD:master` pushed to kr-origin and was rejected, so `git reset --hard origin/master` ran in the knowledge repo. The closer's unpushed closing commit ("k2") was gone from master, the block exited 0, and the only way back is the reflog. A rival push to the knowledge repo is normal on this busy board. |
+| 3 | High | definition-of-done.md:52-53 | A stale worktree directory that still exists is reused without a check. `worktree add` fails with "already exists", but `cd` succeeds into the leftover tree. | Crash leftover holding an old merge commit plus an uncommitted edit to `a.txt`: the merge printed `Already up to date`, and the suite ran on the dirty tree with the edit. The old commit `c1: merge (old)` was pushed. The tree that was tested was not the tree that was pushed. |
+| 4 | High | definition-of-done.md:54-56 | The loop retries on any refused push, has no retry limit, and does not check that the push was refused because origin moved. | Origin with a pre-receive hook that declines every push (as branch protection or a permission rule does): 19 full suite runs and 38 "declined" lines in 8 s before I killed it. Each round fetches, resets, merges and runs the full suite again. |
+| 5 | High | definition-of-done.md:57 vs 56 | The prose says "fix it there", but line 56 removes the worktree with `--force` straight after `break`. The block exits 0 whether it pushed or not, and nothing says how to resume. The rule cannot be followed or checked. | Conflict on the re-merge (case: push rejected, then re-merge): `CONFLICT ... Automatic merge failed`, `break`, then the worktree with the conflict is force-removed. Exit 0, origin unchanged. A closer going by exit status, or by the last line, goes on to `release.sh done` with the card not merged. |
+| 6 | Medium | definition-of-done.md:51 | `$APP-wt/merge-$ID` is a sibling of `WT_ROOT` (`ebook-app-wt/<checkout>/`), and its name is not a card id. `cleanup.sh` cannot see it. | A worktree left by a crash, holding an unpushed merge commit, under `FACTORY_APP_ROOT`/`FACTORY_WT_ROOT` set to the scratch copies: report mode printed `## worktrees  none`, and `git worktree list` still listed it. The leftover then triggers #2 or #3 on the next try. |
+| 7 | Medium | definition-of-done.md:53,55 | AC3 asks for "exact commands", but `<full suite>` is not defined. A fresh worktree has no installed dependencies (`node_modules` is ignored by git), and the text does not say from which directory to run the block. | A closer types `npm test` in the fresh worktree and it fails with the runner not found. Combined with #1, that failing merge is pushed. Run from the card's own worktree, `../ebook-app` does not resolve and `APP` is empty. |
+| 8 | Medium | definition-of-done.md:122-124 | Wording change: in Rule 1, "Such a gate is circular: the card cannot pass" became "that card cannot pass until the later one runs". Read in order, "that card" now means the card that depends on the gated one, which is the wrong card. | A planner reading Rule 1 takes it that the later card is the one blocked, so the explanation of why the gate is circular is wrong. |
+| 9 | Medium | definition-of-done.md:139-140 | Wording change: the explicit ban "do not quietly violate it" was dropped. That removes a rule, which the card said the tightening must not do. | An author facing a gate that cannot be met no longer reads that ignoring it is forbidden; only "raise it at review" is left. |
+| 10 | Low | definition-of-done.md:41-42 | Step 5 lost "A card in `done/` whose worktree still exists is an unfinished step 5, and `cleanup.sh` reports it" and "It removes the worktree and deletes the merged local branch". "earlier" in the new parenthesis has no clear reference point. | Small loss of meaning. A reader can take "earlier" to mean earlier report-mode runs rather than before `done/`. |
+| 11 | Low | definition-of-done.md:35-36 | "follows split-code-cards.md instead at step 2" lost the word "instead". | It now reads as if a chain card does both step 2 and the chain rules. |
+
+Notes: Passed: rejected push then re-merge; failing suite on the retry (break, nothing pushed); branch already merged. Shared checkout always stayed on master with no changes. AC2 fine. Other wording changes only rewrap. Line counts 299 and 258, INDEX figures within 10%. any-tool, gate-records (601 files), cleanup report mode all exit 0 / findings 0. Branch protection on ebook-app's GitHub master not checked; ../ebook-app not touched.
+````
 - Round 2:
 
 ## Handoff log
@@ -92,3 +112,4 @@ This card writes the safe closing order into the standards.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review. Note for the reviewer: the card lists
   `reviewer-code`, though the table in definition-of-done.md names `spec` for a standard.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). AC1-AC3 written; dry run proved reject then re-merge; tests clean
+- 2026-12-29 coordinator: round 1 FAIL (2 Critical, 3 High). Scope changed (owner-delegated, recommended option): the copy-paste block becomes a tested script `factory/scripts/merge-card.sh <card-id> [--suite <cmd>]`; the standard says to run it and what its exit codes mean. Modules gain the script and its test; "a script" leaves Out of scope; findings 8-11 wording restored.
