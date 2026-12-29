@@ -4,7 +4,7 @@ title: "claim.sh holds a folder and a file inside it apart: module paths compare
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 milestone: M1
@@ -12,9 +12,9 @@ repo: knowledge-repo
 severity: High
 source: p5-speedup-milestones AC2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T21:55:55+0530
+branch: 
 ---
 
 # p0f-65-claim-prefix-aware-modules — a folder and a file inside it are the same module at claim time
@@ -78,3 +78,4 @@ holds `ebook-app/test` while todo cards now name single test files.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC2): seeded. Severity High: two sessions
   can edit one file today. Until it lands, a new card that touches `ebook-app/test` names exact files, never the folder
   (HANDOFF §Milestone order).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
