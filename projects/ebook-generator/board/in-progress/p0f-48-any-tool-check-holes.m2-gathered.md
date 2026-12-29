@@ -4,7 +4,7 @@ title: "any-tool.sh name check m2: true commit record, dated record correction, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/scripts/tests/any-tool.sh, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.m1-gathered.md, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.md]
 depends_on: [p0f-48-any-tool-check-holes.m1-gathered]
 repo: knowledge-repo
@@ -109,3 +109,4 @@ Notes: Diffs 5eb90f16, 2da2d535, cbf4b97d; /bin/bash 3.2.57 worktree at f0787d6a
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: tests first `5eb90f16` (10 FAIL: AC3 x4, AC4 x3, AC5 x3), fix `2da2d535`, record corrections `cbf4b97d` (m1 and parent done cards, dated, old text kept). All 8 factory test scripts pass under bash 3.2.57. Did not touch lib.sh, split.sh, release.sh, claim.sh. Next: independent review (reviewer-code; walk reviewer-spec's document-card rows too).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round-1 FAIL: fixing High 1 and Lows 2-4
