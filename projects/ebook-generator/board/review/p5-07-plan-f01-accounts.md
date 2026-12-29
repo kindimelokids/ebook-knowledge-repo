@@ -210,3 +210,17 @@ Notes: Reviewed at HEAD f85209b. H1 fixed for Google, AC3, AC4 (02 → AC2, 04 �
   `jobs`, `app`, so later cards on `jobs` or `app` (e.g. `p6-f09-04`) load it by the rule. Next: round 2, a fresh
   `reviewer-plan`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fix: Highs 1-3 fixed (test groups split, resend reference, stand-in until card 06); Medium 4, Lows 5-6 filed
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| resend-not-counted-yet | `p5-07-plan-f01-accounts.f1-resend-not-counted-yet` |
+| link-reason-after-24h | `p5-07-plan-f01-accounts.f2-link-reason-after-24h` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
