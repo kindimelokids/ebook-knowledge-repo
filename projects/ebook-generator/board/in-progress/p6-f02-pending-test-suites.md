@@ -4,7 +4,7 @@ title: "npm test skips the suites listed in tests/PENDING, so a test-first suite
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/tests/PENDING, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 repo: ebook-app
@@ -119,3 +119,4 @@ Notes: Card branch 049a85b merges cleanly onto master 59a51fe; npm ci 0, tsc 0, 
     3. Remove the HANDOFF Known-gaps line about chain `p6-f02-03-quote-tests`; run `cleanup.sh --card <id> --apply` for the cards of the chain (`p6-f02-03-quote-tests`, `p6-f02-03-quote-tests.f1-suite-matches-map`) and this card; re-run without `--apply` until `findings: 0`.
     4. Tick AC4 and AC3 (quote line only) on this card, release to `done`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). AC1, AC2, AC5 built; AC3 deferred, AC4 open (closure plan in the handoff log)
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fixing High 1 and the Medium/Low findings
