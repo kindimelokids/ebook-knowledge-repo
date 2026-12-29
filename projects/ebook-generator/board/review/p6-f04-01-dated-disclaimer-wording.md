@@ -106,7 +106,6 @@ VERDICT: FAIL
 Notes: Diff 14e521c..5d58029 touches only content-policy (index.ts, migrations/002) plus test/; checkTopic's body unchanged (factory signature and return changed). 82/82, tsc exit 0, next build ok, git status clean; not a chain card. policy_disclaimers already in account-deletion.md:35; the map row's setup() still says it seeds only policy_refused_topics (map-side wording gap). Mutations 9/9 killed. Boundaries and time zones correct. Wording: drafts not kept from shipping (finding 3); apart from finding 8 they stay within "not advice, see a professional"; Hindi quality UNVERIFIED. Scratch worktree removed, Postgres stopped, no .env.local read, no paid call.
 ````
 
-- Round 2: pending
 
 - Round 2: PASS, 2026-12-29
 
