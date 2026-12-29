@@ -86,7 +86,7 @@ bash 3.2.57):
 | Commit | What it changes | Self-test result |
 |---|---|---|
 | `63397d99` | tests first for AC2 and AC4 | 6 FAIL (AC2 x4, AC4 x2) |
-| `b3a5b1b0` | the AC2/AC4 fix (`NAMES_I`, `NAMES_S`, the two-grep line, the header text) and the URL test | 1 FAIL (name only inside a URL) |
+| `b3a5b1b0` | the AC2/AC4 fix (`NAMES_I`, `NAMES_S`, the two-grep line, the header text) and the URL test | 1 self-test FAIL (name only inside a URL); 2 FAIL lines in all, the second being the real-repo check flagging the `.../en/sub-agents` URL lines (`README.md:162`, `factory/INDEX.md:60`) (corrected 2026-12-29 by `m2-gathered` round 1: this cell said "1 FAIL (name only inside a URL)") |
 | `5ff572d8` | URL blanking only (`sed`) | 0 FAIL |
 
 So reverting `5ff572d8` undoes only the URL blanking; the AC2/AC4 fix is `b3a5b1b0`.
@@ -124,3 +124,4 @@ Closure: Passed. Findings 1-5 to `p0f-48-any-tool-check-holes.m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). tests first 63397d99, b3a5b1b0; fix 5ff572d8; all factory tests pass; next: independent review
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: correction (m2 AC1): the entry above "done: tests first `63397d99` ... and `b3a5b1b0` (URL case); fix `5ff572d8`" is wrong on two points. `b3a5b1b0` holds the AC2/AC4 fix plus the URL test (1 FAIL there), and `5ff572d8` only adds URL blanking. The Pre-flight AC2/AC4 rows now say so, with the old text kept in the Correction note.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: correction (m2 round 1, Low 4): the entry "released to review/ (round 1). tests first 63397d99, b3a5b1b0; fix 5ff572d8; all factory tests pass" is wrong the same way as the "done:" entry. The AC2/AC4 fix is `b3a5b1b0` (it also holds the URL test); `5ff572d8` is only the URL blanking. See the Correction note under Pre-flight.
