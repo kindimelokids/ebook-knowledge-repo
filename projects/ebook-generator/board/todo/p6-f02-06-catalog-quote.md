@@ -42,9 +42,10 @@ pass).
 ## Acceptance criteria
 
 - [ ] AC1 — Given `p6-f02-03`'s catalog tests, when this card ends, then each passes, unchanged.
-- [ ] AC2 — Given the seed data file, when the local seed runs, then catalog holds Basic, 24 to 50 pages, 5 images, at
-  ₹23 and $0.96, and Premium, 24 to 300 pages, 10 images, at ₹122 and $2.14 (owner G5; one price per tier, G6; Basic's
-  5 images G6/D7, Premium's 10 owner-delegated 2026-12-28: recommended option, `plans/feature-03-generation.md` Risk 18);
+- [ ] AC2 — Given the seed data file, when the local seed runs, then catalog holds Basic, 24 to 50 pages, image count 5, at
+  ₹23 and $0.96, and Premium, 24 to 300 pages, image count 10, at ₹122 and $2.14 (owner G5; one price per tier, G6;
+  Basic's 5 G6/D7, Premium's 10 owner-delegated 2026-12-28: recommended option); the count is a floor T, and a book
+  gets max(T, 1 + chapters) pictures, which `generation` applies, not `catalog` (`plans/feature-03-generation.md` Risk 18);
   `tier(id)` returns its maximum pages and image count, which the admin setters change like the page limits; and a test
   finds no price, page limit or image count in `catalog`'s code.
 - [ ] AC3 — Given Standard has no maximum pages or price (SPEC §Left to Phase 4), when `tier` or `quote` is asked for
@@ -68,7 +69,7 @@ pass).
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `catalog`), §Rules every module keeps (2, 5, 8) | boundaries |
 | `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `catalog_` rows) | rule 8 |
 | `projects/ebook-generator/architecture/cost-model.md` §Prices the owner could set, §Basic's image count and text budget | G5's figures; Basic's 5 images (G6) |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`imageCount`), §Risks row 18 | who reads the image count; Premium's 10 |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`imageCount`), §Risks row 18 | who reads the image count; Premium's 10; a book's pictures, max(T, 1 + chapters) |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1 (finding 8) | loaded by the rule (`catalog`); dropped in the plan (no tier takes real money locally) |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-11-cost-model round 1 and round 2 | loaded by the rule (`catalog`); nothing in them is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
@@ -91,3 +92,4 @@ pass).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: amended under the coordinator's authority (p5-02 round 1, High 1): each tier's image count is admin-set catalog data (AC2, AC4; Goal); feature 03's `jobSpec.imageCount` reads it.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 seeds the count as a floor T; a book gets max(T, 1 + chapters) (plan Risk 18 (c)).

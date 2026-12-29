@@ -28,7 +28,7 @@ created: 2026-12-29
 
 ## Goal
 
-Inside `generation`, one attempt of an order job writes the outline and chapters (`writer`), makes the tier's pictures in the book's one style guide (`images`, at the sizes `layout.imagePlaces` gives), and renders the screen PDF (`render`), fitted to N to N+2 pages; each is a resumable `jobs.step` that records its stage and counts for `status`. It creates `generation` and its tables; the queues and the policy are `p6-f03-12`'s. Tested by calling the attempt directly, on fakes.
+Inside `generation`, one attempt of an order job writes the outline and chapters (`writer`), makes the book's pictures (the cover, every chapter opener, then section pictures up to the tier's count; plan Risk 18) in the book's one style guide (`images`, at the sizes `layout.imagePlaces` gives), and renders the screen PDF (`render`), fitted to N to N+2 pages; each is a resumable `jobs.step` that records its stage and counts for `status`. It creates `generation` and its tables; the queues and the policy are `p6-f03-12`'s. Tested by calling the attempt directly, on fakes.
 
 ## Why these dependencies
 
@@ -36,10 +36,10 @@ Inside `generation`, one attempt of an order job writes the outline and chapters
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given an order job's spec (plan §Generation interface) and the fakes, when an attempt runs, then it writes the outline and each chapter, makes `imageCount` pictures (the tier's count, admin-set in `catalog`, `p6-f02-06` AC2) in one style guide at the sizes `layout.imagePlaces` gives, and renders the screen PDF, each as a `jobs.step`; after a crash a finished step is not run again and its result, each picture's `standIn` mark included, is read back (ADR 0002 Decision 4; `known-issues-adr.md` §ADR 0005 round 2, finding 2).
+- [ ] AC1 — Given an order job's spec (plan §Generation interface) and the fakes, when an attempt runs, then it writes the outline and each chapter, makes m = max(`imageCount`, 1 + the outline's chapters) pictures (`imageCount` the tier's count T, admin-set in `catalog`, `p6-f02-06` AC2; plan Risk 18), the cover and every chapter opener first, then section pictures in book order up to m (feature-05 AC21, AC22), in one style guide at the sizes `layout.imagePlaces` gives, and renders the screen PDF, each as a `jobs.step`; after a crash a finished step is not run again and its result, each picture's `standIn` mark included, is read back (ADR 0002 Decision 4; `known-issues-adr.md` §ADR 0005 round 2, finding 2).
 - [ ] AC2 — Given a render outside N to N+2 pages, when the attempt fits it, then it gives `writer` per-chapter word targets and renders again, each change one of that chapter's 2 regenerations (feature-04 AC19), at most 6 fit renders (page-fit §AC2); still outside, the attempt fails and never reaches the save (feature-05 §I; `known-issues-architecture.md` §p4-12-architecture-gate round 2, finding 1).
 - [ ] AC3 — Given a picture `images.make` fails, when it is made again up to 2 times and still fails, then the attempt fails; no book goes on with a picture missing (SPEC F6 failure modes; known-issues-f04 m3).
-- [ ] AC4 — Given a running attempt, when each step ends, then `generation_attempts` holds its stage (contents, chapters, images, checking, files) and counts, chapters "k of n" (n from the outline) and pictures "k of m" (m = `imageCount`; no images stage at m = 0), which `status` returns (feature-03 AC1, A6).
+- [ ] AC4 — Given a running attempt, when each step ends, then `generation_attempts` holds its stage (contents, chapters, images, checking, files) and counts, chapters "k of n" (n from the outline) and pictures "k of m" (m as AC1, fixed once the outline is written; no images stage at m = 0), which `status` returns (feature-03 AC1, A6).
 - [ ] AC5 — Given an attempt, then every AI call, picture and render is recorded by `metering` with `costRef` `{bookId, jobId, attempt}` (map A7), and no step runs inside a `db.tx` (rule 9).
 
 ## Files to load
@@ -49,7 +49,8 @@ Inside `generation`, one attempt of an order job writes the outline and chapters
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks rows 7, 18 | the job spec, status, `imagePlaces`; where `imageCount` comes from |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks rows 7, 18 | the job spec, status, `imagePlaces`; where `imageCount` comes from, and m |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §G. Image places (AC21, AC22) | required pictures first, then optional ones in book order |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC1, AC6, AC11), §Assumptions (A4, A6) | stages and counts |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts (AC18, AC19) | fit changes count as regenerations |
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §G. Image places, §I. Fit, and what happens when it fails | places and fit |
@@ -83,3 +84,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issu
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 1: AC1 cites the catalog's per-tier image count.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: Goal, AC1 and AC4 make m = max(imageCount, 1 + chapters), required pictures first (plan Risk 18 (c)); loads feature-05 §G.

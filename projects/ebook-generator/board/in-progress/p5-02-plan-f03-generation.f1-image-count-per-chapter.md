@@ -58,7 +58,7 @@ Observed 2026-12-29: feature-05 AC21/Q11 (owner 2026-12-22) require the cover an
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a Basic Course order whose outline has 7 chapters and a Premium one with 12, when the plan's
+- [x] AC1 — Given a Basic Course order whose outline has 7 chapters and a Premium one with 12, when the plan's
       cards are followed, then each book gets every required picture (cover plus one opener per chapter, feature-05
       AC21, Q11, A5, schema 1.1 `openerImage`) and optional pictures only up to the tier's figure, so no attempt fails
       for a missing required picture. The plan records the choice as a delegated row (in feature-03's table, or Risk
@@ -71,10 +71,10 @@ Observed 2026-12-29: feature-05 AC21/Q11 (owner 2026-12-22) require the cover an
       Then `p6-f02-06` AC2, `p6-f02-14` AC2, `jobSpec` (plan §Generation interface), `p6-f03-01` AC1 (if a cap is
       picked), `p6-f03-10` AC1/AC4, `p6-f03-13` AC1 and `p6-f03-16` AC2 all state the same rule, each card still ≤5 ACs,
       and the figure is admin-set catalog data, never in code.
-- [ ] AC2 — The **class** is addressed, not only this instance: every other book type in the core-first slice (only
+- [x] AC2 — The **class** is addressed, not only this instance: every other book type in the core-first slice (only
       Course, plan Risk 5) and every card that names a picture count (`grep -n 'imageCount\|pictures\|k of m'` over the
       `p6-f03-*` and `p6-f02-*` cards) is checked against A5; what was found is written in this card's Pre-flight.
-- [ ] AC3 — A regression check fails without the fix: the reproduction's greps, re-run, show no card or plan row
+- [x] AC3 — A regression check fails without the fix: the reproduction's greps, re-run, show no card or plan row
       that fixes a flat picture count below 1 + chapters; on the parent's tree (`99c6e56`) the same check finds
       f02-06 AC2's flat 5/10 and 16 AC2's "5 pictures".
 
@@ -108,7 +108,25 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist (one kind: a planning card's plan and the cards it wrote) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist (one kind: a planning card's plan and the cards it wrote) on 2026-12-29, 1 item fixed (f02-14 AC2 named the rule only by reference; it now states max(T, 1 + chapters)).
+
+**The rule chosen** (plan Risk 18 (c), feature-03 D7, owner-delegated 2026-12-28: recommended option): a book gets
+m = max(T, 1 + chapters) pictures, T the tier's image count (admin-set `catalog` data, Basic 5, Premium 10): the cover
+and every chapter opener first (feature-05 AC21, owner-kept Q11, schema 1.1 `openerImage`), then section pictures in
+book order up to m (AC22). Options weighed in Risk 18 with cost per book at I14 against C: (a) a per-tier chapter cap,
+(b) 1 + chapters + admin-set extras, (c) T as a floor; OQ2 noted. The price stays one per tier (G6).
+
+| AC | Evidence |
+|---|---|
+| AC1 | 7-chapter Basic: max(5, 8) = 8 pictures, cover + 7 openers, no optional; 12-chapter Premium: max(10, 13) = 13. Plan Risk 18 rewritten (options (a)-(c), ₹ per book from I14 and C, OQ2, Q11 over the delegated counts) and feature-03 D7 added; the rule is stated in plan §Generation interface (`jobSpec.imageCount` = T, `status.images.total` = m) and §Feature criteria covered (AC1 row), plan feature-02 row 06, `p6-f02-06` AC2, `p6-f02-14` AC2, `p6-f03-10` Goal/AC1/AC4, `p6-f03-13` AC1, `p6-f03-16` AC2; `p6-f03-01` AC1 unchanged (no cap picked). Each card 5 ACs (`grep -c '^- \[ \] AC'`). T is seed data and admin setters (f02-06 AC2, AC4), never code |
+| AC2 | Class: only Course is in the slice (plan Risk 5). `grep -n -i -E 'imageCount\|pictures\|k of m\|image count\|[0-9]+ images'` over `p6-f03-*`, `p6-f02-*` (31 cards) and both plans: besides the six cards above, f03-03 (one picture per place request), f03-04 AC3 (places from the template), f03-07 (stand-in marks) and f02-08 (the map's "Basic's image count" boundary row) name no count, so none breaks A5. For `p5-04`'s case and picture books (no optional places, known-issues-f05 m4) the same rule reads m = max(T, required places): listed for the coordinator |
+| AC3 | An extended `grep -n -E` over the six edited files (f02-06, f02-14, 10, 13, 16, plan feature-03) for each flat-count phrase: "5 images, at", "10 images, at", "makes `imageCount` pictures", "image count of pictures (5", "m = `imageCount`;", "m = the tier's `imageCount` from `catalog`", ": Basic 5, Premium 10, Risk 18)". This tree: 0 lines. `99c6e56` (`git show`): 7 lines, f02-06 AC2's 5 and 10, 10 AC1 and AC4, 13 AC1, 16 AC2's "(5", plan :55 |
+
+Checks, 2026-12-29: exclusivity over all 62 open cards (parent and child paths shared; a scratch script, not committed): 0 missing deps, 0 cycles, 0 app-card collisions; 14 factory/planning pairs, all with `p0f-53`..`-57`, the class of the parent's round-1 Low 8 (this card and `.f2` share modules, ordered by `.f2`'s `depends_on`). `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0, 18 lists. Plan 226 lines, feature-03 225.
+
+Known-issues lists (review-loop §Finding every list, step 1 found 18): whole: `known-issues-f03.md` (names feature 03), `known-issues-f02.md` (names feature 02, whose plan row 06 is edited), `specs/known-issues-spec.md` (read at every planning card), `prototypes/ai-cost/known-issues-ai-cost.md` (names the generation module); sections: `architecture/known-issues-architecture.md` §3, §4 (`catalog`, the cost model); every other list's INDEX and tags read, skipped: names only features and modules this card does not touch. Entries that bear on this finding: f03 §p5-02 round 2 finding 7 (f02-14 loads no `catalog` row) — fixed in passing, f02-14 now loads the map's `catalog` row, so the entry can close (coordinator); f05 m3 and m4 (Q11 vs N1 for picture and case books; T for types with no optional places) — not this slice (Risk 5), the rule above is their answer's shape for `p5-04`; arch §3-4, spec list, f02 list, ai-cost list: no entry on a picture count — unchanged, each still accounted in its plan.
+
+**For the coordinator** (outside this card's modules): `specs/INDEX.md` row 03's line count is now 225 (plan Risk 12); SIGN-OFF's delegated list gets f03 D7; `cost-model.md` §Basic's image count and text budget: under (c) a mean 7-chapter Basic book makes 8 pictures, ₹5.26 at the cheapest price, leaving ₹4.24 of N1's ₹10 for text, not ₹6.21 (OQ2 leaves the product's count to feature 06 and `p4-09`); feature-05 A5's "the tier's count" now reads as the floor; close `known-issues-f03.md` §p5-02 round 2 finding 7.
 
 ## Review
 
@@ -122,3 +140,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: created by split.sh from p5-02-plan-f03-generation round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filled in (severity, modules, finding verbatim, reproduction, ACs, reviewer) from the parent's round-2 verdict, finding 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: rule (c) m = max(T, 1 + chapters) recorded in plan Risk 18 and feature-03 D7; six cards, the plan interface and feature-02 row 06 state it; pre-flight done. Ready for review.

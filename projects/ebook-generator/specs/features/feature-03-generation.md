@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — the author's, each with its one answer; not the owner's
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated; D1-D6 owner-delegated at planning
+7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated; D1-D7 owner-delegated at planning
 8. [Traceability](#traceability)
 
 ## User story
@@ -197,12 +197,13 @@ taken by `p5-02-plan-f03-generation` from `known-issues-f03.md`, options weighed
 | D4 | Does an ended order's page keep its stage list? (f1.m3) | AC16 | (a) no: ended, what was returned and the record (A10 `#s-fatal`); (b) the frozen stage list too | (a): AC17 already says "only that the order ended"; owner 2026-12-24 put the record beside the refund |
 | D5 | How does the user reach an ended order's page? (m8) | AC16 | (a) the "could not be made" notice, email and in app, links to it; (b) a past-orders list; (c) no path | (a): no new screen, and every failed order has that notice |
 | D6 | The 24-hour mark passes while a passing book is being saved? | AC17 | (a) a save begun before the mark finishes and the order is delivered — conflicts with AC15 ("at that moment"), AC6a ("before 24 hours"), N4 (100% end within 24 hours) and Q9 (owner-kept: "stopped at that moment"); (b) the mark wins and a saved version is removed — needs a version deletion the core lacks; (c) the save is fenced at commit: kept only if it commits before the mark, else rolled back and the order refunded | (c): it keeps Q9 and N4, which the owner kept and which outrank a delegated answer; (a) was this card's first answer (p5-02 round 1, High 2) and is withdrawn |
+| D7 | How many images does m (AC1) count for an order? (p5-02 round 2, High 1) | AC1 | (a) a per-tier chapter cap, so 1 + cap ≤ the tier's count T — a limit on the book's shape no spec states; (b) 1 + chapters + the tier's extras — every book pays for the extras on top; (c) T as a floor, raised to 1 + chapters when the outline needs more | (c): m = max(T, 1 + chapters), the cover and every chapter opener first, then section images in book order up to m; it keeps feature-05 AC21-AC22, A5 and feature-05 Q11 (owner-kept, which outranks a delegated count) and one price per tier (G6); T is admin-set catalog data; costs in plan Risk 18 |
 
 ## Traceability
 
 | AC | Source |
 |---|---|
-| AC1 | SPEC F3 step 1; R17; owner 2026-12-22 (Q5); A4; A6 |
+| AC1 | SPEC F3 step 1; R17; owner 2026-12-22 (Q5); A4; A6; owner-delegated 2026-12-28 (D7) |
 | AC2 | owner 2026-12-22 (Q7); owner-delegated 2026-12-28 (D1) |
 | AC3 | SPEC F3 step 2; R17; N4 |
 | AC4 | owner 2026-12-22 (Q1); R24 ("generation never waits for the user"); N4 |
