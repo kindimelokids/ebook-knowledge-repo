@@ -4,7 +4,7 @@ title: "The outcome write's language compare-and-set proven by a test, and the w
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders, ebook-app/test]
 depends_on: []
 repo: ebook-app
@@ -16,6 +16,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T20:11:40+0530
 branch: card/p6-f02-05a-order-draft-kept.f1-language-cas-proven
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05a-order-draft-kept.f1-language-cas-proven — the language half of the outcome write proven, and the write limited to an open order
@@ -104,3 +106,4 @@ refusal leaves `{form.language:'hi', checked_language:'en', topic_check:{refused
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): claimed; branch `card/p6-f02-05a-order-draft-kept.f1-language-cas-proven` from the tip `origin/card/p6-f02-05a-order-draft-kept` (7c32796); tests first (the Low 2 test red), then `and state = 'open'` on the outcome write. Head e340438, pushed, not merged: `chain.sh --may-merge` ends 2 while this card is open, and this card is the chain's last; its reviewer checks `--may-merge` and the merge of the chain follows split-code-cards.md rules 3-5. The parent is closed (split) and its worktree cleaned.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC4 done; mutants killed; full suite green
