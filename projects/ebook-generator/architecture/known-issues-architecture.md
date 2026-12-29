@@ -20,6 +20,7 @@
 12. [p6-f02-map-sync round 1, findings 5-7, 10-12](#p6-f02-map-sync-round-1-findings-5-7-10-12) — `billing`, `accounts`, `messaging`, `generation`, `metering`, `ai-text`, `orders`: the real payment adapter's injection, `on` and factories for the other publishers, `record`'s `at` type, `AiText` type, rule 10's loader, ADR 0009 still proposed
 13. [p6-f02-map-sync round 2, findings 1-4](#p6-f02-map-sync-round-2-findings-1-4) — `billing`, `messaging`, `account-closure`, `jobs`: the capture-mismatch alert has no words, key or `messaging`; a held capture has no way out on closure; `jobs.lost` has no ADR 0002 row; two stale notes
 14. [p6-f02-tooling-adr-and-map-rows round 1, findings 1-4](#p6-f02-tooling-adr-and-map-rows-round-1-findings-1-4) — `app`: ADR 0010 and the map name different `modules:` strings for `test/helpers/`; route glue's definition misses that `page-context.ts` reads the session; stale index counts; `chrome.ts` size and `--headless=new`
+15. [p6-f02-adr-0010-pending-runner round 1, findings 3 and 5](#p6-f02-adr-0010-pending-runner-round-1-findings-3-and-5) — `app`: `tsc` does not check `tests/` suites; two bad `tests/PENDING` lines that crash before every bad line is named
 
 ## risk-001…m1 round 2, findings 2-5
 
@@ -275,3 +276,17 @@ Carriers: finding 1 — until settled, any card touching `test/helpers/` or the 
 | 4 | Low | adr/0010-test-tooling.md:91 (puppeteer row), :109 (E9) | "`chrome.ts` is ~100 lines", but the file has 136 lines at `6e01f17`. E9 names the `--headless` flag, but the code passes `--headless=new` (chrome.ts:47). | A reader weighing the puppeteer row underrates the size of the hand-written driver by about a third. Wording only; no failure beyond that. |
 
 Settled 2026-12-29 (coordinator, 98882edb): finding 3. The INDEX counts were set to 287/101/275, and the map INDEX item 10 now says A1-A22. `cleanup.sh` does not check these counts (see p0f-53-index-counts-leftovers).
+
+## p6-f02-adr-0010-pending-runner round 1, findings 3 and 5
+
+Source: `board/*/p6-f02-adr-0010-pending-runner.md` §Review, round 1 (2026-12-29, a fresh `reviewer-architecture`, Opus 5.5
+high, FAIL), on `adr/0010-test-tooling.md`. Copied word for word. Module: `app` (the `test` script, `tsconfig.json`).
+Fixed on that card, in the ADR: High 1 and Lows 4, 6, 7; Medium 2 (one definition of "runner", a move to a file classified).
+
+Carriers: finding 3 — card `p6-f02-tsconfig-tests` (ADR 0010 Follow-ups). Finding 5 — the coordinator routes it to
+`p6-f02-pending-test-suites.m1-gathered`; ADR 0010 Decision 2 lists it among the known gaps meanwhile.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | adr/0010-test-tooling.md:104-105, :111 | The `tsconfig` gap is real and has no card. At `8e07e63`, `tsconfig.json` `include` has `test/**/*.ts` but not `tests/**`. `tests/f02-quote` is on master, and `tests/f02-pay` comes with the next merge. Before this amendment, the ADR gave the fix to "the card that lands the first `tests/` suite", and that card did not do it (it was also round 1 finding 18 of `p6-f02-04-pay-tests`, left open as "not this card's module"). It now waits on an uncarded Follow-up in a `proposed` ADR. The fix is small: `tsc --noEmit` with `include` set to `tests/**/*.ts`, on ebook-app `8e07e63` (scratch tsconfig, no build info written), exits 0. **It needs a card now:** a code card in ebook-app (`tsconfig.json`, plus a test that `include` covers `tests/**`). | `p6-f02-06-catalog-quote` is in progress against `tests/f02-quote`. A type error in that suite, or in the pay suite when it merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, because the one owner the ADR named has already closed. |
+| 5 | Low | adr/0010-test-tooling.md:42-44 | "It prints every bad line" is false in two cases. The first is a path through a file (`tests/live/z.test.ts/sub  p6-x`): `readdirSync` throws ENOTDIR. The second is a dangling symlink under `tests/`: `statSync` throws ENOENT. In both, the script dies with a stack trace on that line and never reports the other bad lines. It still exits 1 before any test runs. This is not among `m1-gathered`'s gaps. | Measured: with a second bad line `tests/nope  p6-x`, that line is never named. The person fixing `tests/PENDING` sees a Node stack trace instead of `tests/PENDING line <n> (…)`. |

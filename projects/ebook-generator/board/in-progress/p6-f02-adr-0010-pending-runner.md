@@ -66,6 +66,7 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
 
 ## Pre-flight
 
+- [x] Round 1 fixes re-checked against the same checklist on 2026-12-29: 1 item fixed (Decision 8 still said "the `test` script's runner"; the ADR now uses "runner" and "test script" only as Decision 2 defines them). ADR 178 lines, INDEX kept; `known-issues-rule.sh` and `gate-records.sh` pass.
 - [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on 2026-12-29, 2 items fixed: Decision 2 pointed at Decision 4's single-file command for the hand-run of a whole suite (reworded), and the `todo` alternative misstated `node:test`'s `todo` semantics (corrected; E3 extended with its source). One decision (test tooling, unchanged in scope); Alternatives rejected non-empty, four rows added, each with a reason and a trigger; no cost claim; the runner's behaviour re-measured in a temp folder (E20); no accepted ADR contradicted (0002 Decision 6 untouched); no new abstraction. Status stays `proposed`; not superseded. 169 lines, INDEX kept. `known-issues-rule.sh` and `gate-records.sh` pass.
 
 ## Review
@@ -100,3 +101,10 @@ Notes: Read ebook-app 8e07e63: package.json test (1,685 chars), tests/PENDING, t
   - For the coordinator: the `tsconfig.json` `include` of `tests/**` is not carded; it is listed under the ADR's Follow-ups.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). round 1: ADR 0010 Decisions 2, 8, E4 amended for the tests/PENDING runner
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fixing High 1; Mediums/Lows per the coordinator
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/ after round 1 FAIL (verdict above).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3 (architect, Opus 5.5 high), round 1 fixes:
+  - High 1: the hand-run command is `'<dir>/**/*.test.ts'` with `<dir>` as on the line, plus the rule "the run must report `tests` > 0". Measured on Node 24.14.0 in a scratch copy (removed): nested and top files both run (`tests 2`); a wrong `<dir>` gives `tests 0`, exit 0; the old `*.test.ts` form runs only the top file; a directory argument fails `ERR_UNSUPPORTED_DIR_IMPORT`. New E21.
+  - Medium 2: Decision 2 defines "runner" (`node:test`) and "test script" (`package.json` `test`, inline today); Decision 8 uses only those and lists the move to a file under `test/helpers/` as not a runner change; the Alternatives row points there.
+  - Lows 4, 6, 7: the unsourced "copy of it meanwhile" dropped; `skipping` printed only when a line was skipped; 17 of 21 tests run the script; "the same off this Mac" tagged UNVERIFIED (POSIX quotes, Linux untried).
+  - Medium 3: code card `p6-f02-tsconfig-tests` seeded in `todo/`; ADR Follow-up points at it. Finding 5 (Low): stated in Decision 2's known gaps; both 3 and 5 copied verbatim to `architecture/known-issues-architecture.md` (the coordinator routes 5 to `p6-f02-pending-test-suites.m1-gathered`).
+  - INDEX counts: `adr/INDEX.md` 0010 = 178; `architecture/INDEX.md` known-issues-architecture = 292.
