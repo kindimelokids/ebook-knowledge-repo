@@ -35,7 +35,7 @@ read of its current per-book prices; the page is a route.
 ## Why these dependencies
 
 `p6-f09-04-refund-sweep-and-stop`: both edit `src/app`, and 04 is the card before this one on it; through it this card
-follows `p6-f03-15` (`languages`) and `p6-f02-06` (`catalog`, the prices and their setters). It runs beside
+follows `p6-f01-07` and `p6-f03-15` (`languages`) and `p6-f02-06` (`catalog`, the prices and their setters). It runs beside
 `p6-f09-05`, which shares no module.
 
 ## Acceptance criteria

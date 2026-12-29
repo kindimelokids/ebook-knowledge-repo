@@ -107,15 +107,15 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 4 items fixed (feature 02's payment
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 5 items fixed (feature 02's payment
   cards named in the phase table for AC1; f12 m7 accounted as carried, not dropped; the exclusivity count corrected to
-  the four cards that reach 03 only through `f02-15`; the f02-14 swap found already made, so Risk 1 asks for one swap).
+  the cards that reach 03 only through `f02-15`; 04 re-ordered after `p5-07`'s `p6-f01-07`, which landed meanwhile; the f02-14 swap found already made, so Risk 1 asks for one swap).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
 | AC1 | `plans/feature-09-payments.md:1-191` (INDEX :3; phase table :20-44, no prose plan; per-book prices :35 (06), :37 (08), the payment on the fake provider :28 (f02-07, f02-11), the receipt :36 (07), the refund outside the transaction :29-34 (01, 03-05; provider-calls.md, `risk-001`)) | yes |
 | AC2 | `plans/feature-09-payments.md:84-101` (AC1-AC29 each a card, or later with the slice that carries it) | yes |
-| AC3 | `plans/feature-09-payments.md:64-82`; `python3 excl.py` over 73 open cards, parent and child paths shared: with Risk 1's swap 0 pairs among app cards, no cycle; without it 03 against `f02-15`, `f03-13`-`15`; 14 planning and factory pairs, none of this plan's cards (Risk 13). No module is created (all exist by `f02`/`f03` cards) | yes, given the swap |
+| AC3 | `plans/feature-09-payments.md:64-82`; `python3 excl.py` over 80 open cards (with `p5-07`'s, landed during this card: 04 now follows `p6-f01-07`, Risk 9), parent and child paths shared: with Risk 1's swap 0 pairs among app cards, no cycle; without it 03 against `f02-15`, `f03-13`-`15`, `f01-06`, `-07`; 14 planning and factory pairs, none of this plan's cards (Risk 13). No module is created (all exist by `f02`/`f03` cards) | yes, given the swap |
 | AC4 | `plans/feature-09-payments.md:103-162` (18 lists named: whole, sections, or skipped with the reason; step 3 literal: f02, f12 whole by header; adr §3-§5, arch §1-§5, §7, §8, f03 §4-§5 by tag; every entry loaded accounted); `known-issues-rule.sh` exit 0 | yes |
 | AC5 | `board/todo/p6-f09-01…11` (every field; 5 criteria each; modules from the map; Files to load by section with each card's lists by the rule; depends_on; test-writers 01 → 03-05 and 02 → 09, 10; reviewer `xhigh` / author Sonnet `high` for payment and refund code and their tests, `high` / `medium` for 06 and 11, each with its reason; fake provider only) | yes |
 | AC6 | `specs/features/feature-09-payments.md:230-231` (sign-up credits 0 until a guard, G6, cost-model §The sign-up credit loop); other places named in plan Risk 10 (SPEC F1 step 3, F11; feature-01 AC3, AC4, §States; feature-11 AC11) | yes |
@@ -145,3 +145,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
   9's status; seed the Razorpay switch-in card (Risk 2) and later credits and plan planning cards (Risk 11); order
   `p5-07`'s, `p5-08`'s and `p5-09`'s cards on `src/app`, `languages`, `orders`, `billing` against 04-10 (Risk 9).
   Next: `reviewer-plan`, Opus 5.5 at `high`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: after the rebase onto `p5-07`'s plan (`7ccda082`): `p6-f09-04` now depends on `p6-f01-07-refusals-and-sign-out` instead of `p6-f03-15`, so 04-10 follow the f01 chain on `src/app`, `languages`, `orders` (plan Risk 9, option (a); the coordinator may choose (b)); script over 80 open cards: 0 app pairs with Risk 1's swap. Still for the coordinator: order `p5-08`'s and `p5-09`'s cards against 04-10. `plans/INDEX.md` row is 4 (p5-07 took 3).

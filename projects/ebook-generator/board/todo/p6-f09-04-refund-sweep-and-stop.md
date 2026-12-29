@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
-depends_on: [p6-f09-03-refund-decided-and-issued, p6-f03-15-library-being-made]
+depends_on: [p6-f09-03-refund-decided-and-issued, p6-f01-07-refusals-and-sign-out]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -36,8 +36,8 @@ sweep and the daily jobs. If it will not finish in a day, split by the drift pro
 ## Why these dependencies
 
 `p6-f09-03-refund-decided-and-issued` (the row, the entry, the answer table's non-stop rows; `billing`).
-`p6-f03-15-library-being-made`: this card edits `src/app` (the worker registers the schedules), and `p6-f03-15` is the
-last open card on it; through `p6-f09-03` it follows `p6-f02-07` (`jobs`).
+`p6-f01-07-refusals-and-sign-out`: this card edits `src/app` (the worker registers the schedules), and `p6-f01-07` is
+the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` it follows `p6-f02-07` (`jobs`).
 
 ## Acceptance criteria
 

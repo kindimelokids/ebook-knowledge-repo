@@ -30,7 +30,7 @@ at Sonnet 5.5 `high`; the prices page and the end-to-end run at Opus 5.5 `high` 
 | 1 | p6-f09-02-duplicate-and-pending-tests | Failing tests: the first confirmed payment applies, a later one is refunded, a pending one ends by the provider's answer | test-writer (high) | xhigh | tests/f09-duplicates | f02-11 | cards 09, 10; f09 AC20-AC22, D1; deletion-payments §The handoff to orders |
 | 2 | p6-f09-03-refund-decided-and-issued | A refund decided inside the caller's transaction is sent after the commit, once, and recorded refunded when processed | implementer (high) | xhigh | src/app, m/billing | 01, f02-14 | provider-calls §The rule, §Refunds, §Keys, §What each provider answer does; ADR 0001 D4; ADR 0002 §Queues; arch KI §1, §2, §8; f02 KI §4; f03 KI §4 |
 | — | *f02-15* (feature 02's plan) | *a failed order is refunded at once* | | | | *03 after the swap (Risk 1)* | |
-| 3 | p6-f09-04-refund-sweep-and-stop | An owed or refused refund is sent again until processed; one that will not clear stops once, with the owner | implementer (high) | xhigh | src/app, m/jobs, m/billing | 03, f03-15 | provider-calls §Keys, §What each provider answer does, §The stop; ADR 0002 §Queues; adr KI §3, §5; arch KI §1, §2, §8 |
+| 3 | p6-f09-04-refund-sweep-and-stop | An owed or refused refund is sent again until processed; one that will not clear stops once, with the owner | implementer (high) | xhigh | src/app, m/jobs, m/billing | 03, f01-07 | provider-calls §Keys, §What each provider answer does, §The stop; ADR 0002 §Queues; adr KI §3, §5; arch KI §1, §2, §8 |
 | 4 | p6-f09-05-owner-resolves-refund | The owner issues a stopped refund again, or closes it as paid outside, never paying twice | implementer (high) | xhigh | m/billing | 04 | provider-calls §The stop and the failure bound; arch KI §1, §2, §8 |
 | 4 | p6-f09-06-public-prices | A visitor sees every per-book price in ₹ and $, as the admin set it | implementer (medium) | high | src/app, m/catalog, m/languages | 04 | f09 AC1; B01; map `catalog`; adr KI §4; arch KI §3, §4; f03 KI §5; KI f12 |
 | 5 | p6-f09-07-receipt | Get a receipt on screen, in the app and by email for a confirmed per-book payment | implementer (high) | xhigh | src/app, m/billing, m/orders, m/languages | 05, 06 | f09 AC5, AC6; B06; ADR 0008 §Consequences; KI f02, f12 |
@@ -40,8 +40,8 @@ at Sonnet 5.5 `high`; the prices page and the end-to-end run at Opus 5.5 `high` 
 | 9 | p6-f09-11-pay-and-refund-e2e | End to end on the fake provider: paid, receipted, refunded; every captured payment delivered or refunded | e2e-tester (medium) | high | tests/f09-e2e | 10 | f09 §AC; SPEC N4; provider-calls §The stop |
 
 Test-first pairs: 01 → 03, 04, 05 (refund invariants); 02 → 09, 10 (first confirmed wins). Every other implementer card
-writes its own failing tests first. Phases 3-9 follow `p6-f03-15` because they edit `src/app`, `languages` or `orders`,
-which every f02 and f03 screen card holds (Risk 9); 05 and 06 share no module and run side by side.
+writes its own failing tests first. Phases 3-9 follow `p6-f01-07` (after `p6-f03-15`) because they edit `src/app`,
+`languages` or `orders`, which every f02, f03 and f01 screen card holds (Risk 9); 05 and 06 share no module and run side by side.
 
 ## Billing interface
 
@@ -68,17 +68,17 @@ currency: 'INR' | 'USD'}`; every time is an ISO 8601 UTC string (f03 KI §4 find
 | tests/f09-refund | 01 | 1 | No — single card |
 | tests/f09-duplicates | 02 | 1 | No — single card |
 | m/billing | f02-07, 03, 04, 05, 07, 08, 09, 10 | —, 2-8 | No — chain 10 → 09 → 08 → 07 → 05 → 04 → 03 → f02-14 → … → f02-07 |
-| src/app | f02-01 … f02-14, 03, f02-15, f03-09 … f03-15, 04, 06, 07, 08, 10 | —, 2, —, 3-8 | No — 03 after f02-14, f02-15 after 03 (swap), 04 after f03-15, then one per phase |
+| src/app | f02-01 … f02-14, 03, f02-15, f03-09 … f03-15, f01-06, f01-07, 04, 06, 07, 08, 10 | —, 2, —, 3-8 | No — 03 after f02-14, f02-15 after 03 (swap), 04 after f01-07, then one per phase |
 | m/jobs | f02-07, 04 | —, 3 | No — 04 reaches f02-07 through 03 |
 | m/catalog | f02-06, 06 | —, 4 | No — 06 reaches f02-06 through 04 → 03 → f02-14 |
-| m/languages | f02-01 … f02-15, f03-04, f03-13 … f03-15, 06, 07, 08, 09, 10 | —, 4-8 | No — 06 after f03-15 (through 04); 07 after 06; one per phase |
-| m/orders | f02-01 … f02-15, f03-13 … f03-15, 07, 08, 09, 10 | —, 5-8 | No — 07 after 06 after f03-15; one per phase |
+| m/languages | f02-01 … f02-15, f03-04, f03-13 … f03-15, f01-04, f01-06, f01-07, 06, 07, 08, 09, 10 | —, 4-8 | No — 06 after f01-07 (through 04); 07 after 06; one per phase |
+| m/orders | f02-01 … f02-15, f03-13 … f03-15, f01-06, 07, 08, 09, 10 | —, 5-8 | No — 07 after 06 after 04 after f01-07; one per phase |
 | tests/f09-e2e | 11 | 9 | No — single card |
 
-Checked by script over every card in `todo/`, `in-progress/` and `review/` (73 with this plan's, 2026-12-29), a pair
+Checked by script over every card in `todo/`, `in-progress/` and `review/` (80 with this plan's and `p5-07`'s, 2026-12-29), a pair
 sharing a module key, a parent and child path counted as shared (f03 KI §4 finding 8), must reach each other through
-`depends_on`. Without the swap of Risk 1 it reports 03 against `p6-f02-15`, `p6-f03-13`, `-14` and `-15` (`src/app`;
-the three reach 03 only through `f02-15`); **with it, no pair among app cards**. It also reports 14 pairs among
+`depends_on`. Without the swap of Risk 1 it reports 03 against `p6-f02-15`, `p6-f03-13` to `-15`, `p6-f01-06` and `-07`
+(`src/app`; the five reach 03 only through `f02-15`); **with it, no pair among app cards**. It also reports 14 pairs among
 planning and factory cards, none of this plan's cards (Risk 13).
 
 ## Feature criteria covered
@@ -183,7 +183,7 @@ review), options weighed.
 | 6 | **Card size** (f02 KI §4 finding 7). The refund is three cards: deciding and issuing (03), the sweep and the stop (04), the owner's call (05). 04 is at the edge of a day; if it will not finish, split by the drift protocol (schedules and the sweep, then the stop) | 03-05 | implementer |
 | 7 | **`jobs` has no schedule call** in the map, though ADR 0002 runs every timed duty as a pg-boss schedule. 04 adds `jobs.schedule` behind the port unless `f02-07` exposed one | 04 | map change (Risk 10) |
 | 8 | **Owner alerts** have no module call in the map. (a) `billing` writes each, once per key, as an email to the owner's address setting in the local log, and lists the row for the admin — **recommended**: matches ADR 0002's "an owner alert" and the local stand-in; (b) wait for `p5-09` — refunds stop silently until then | 03-05 | owner-delegated: (a); `p5-09` shows the list |
-| 9 | **One long tail.** Phases 3-8 edit `src/app`, `languages` or `orders`, so they follow `p6-f03-15`, one per phase. `p5-07` (in progress), `p5-08` and `p5-09` will append cards on the same modules | 04, 06-10 | **Coordinator:** order those plans' cards against 04-10 by `depends_on` when they land |
+| 9 | **One long tail.** Phases 3-8 edit `src/app`, `languages` or `orders`, so they follow every open card on them, one per phase. `p5-07`'s plan landed during this card with `p6-f01-04` to `-07` after `p6-f03-15` on the same modules. (a) 04 depends on `p6-f01-07`, so 04-10 follow sign-in — **recommended**: edits only this plan's cards, no cycle; (b) `p6-f01-04` and `-06` depend on this plan's 10 — sign-in waits for payments and edits `p5-07`'s cards; (c) interleave — two plans' cards edited | 04, 06-10 | owner-delegated: (a). **Coordinator:** may move to (b) if refunds should come before sign-in; order `p5-08`'s and `p5-09`'s cards against 04-10 when they land |
 | 10 | **Edits outside this card's modules, for the coordinator**: `f02-15`'s swap (Risk 1); `f02-13`'s Files to load gains this plan's §Billing interface (f02 KI §4 f5; `f02-13` is also edited by `p5-02…f2`); module-map rows: `billing` (`payment`, `pay`'s `item`, `resolveRefund`'s arguments, `payments({refundRows})`, screens for the receipt and the country), `jobs.schedule`, `catalog.prices()` (06), Gaps: the notes `PATCH` and read (arch §1 f5); G6's default also in SPEC F1 step 3 and F11, feature-01 AC3, AC4 and §States, feature-11 AC11 (`p5-07`, `p5-09`); GLOSSARY's Mandate row (spec p2-20.m7, plan slice); `specs/INDEX.md` row 09's line count (297 → 300); SIGN-OFF's delegated list gets f09 D1 and Risks 2-5, 8; `projects/ebook-generator/INDEX.md` row 9's status ("feature-02 planned") | — | coordinator |
 | 11 | **The plan and credits slices** are not cut: ADR 0001 Decision 2 forbids building renewals or retries before RQ7 and F6, F7; Decision 3 has no US-dollar plan route (F1); `ledger` is outside the core. G6's guard (cost-model OQ1 (b) or (c)) is decided with the credits slice | later | **Coordinator:** seed `feature-09` credits and plan planning cards after the core launch |
 | 12 | `p5-02…f1` and `…f2` are editing `plans/feature-03-generation.md`, `feature-03-generation.md` and some `p6-f02`/`p6-f03` cards; this card edits none of them. 03 depends on `f02-14` and 04 on `f03-15` by id only | 03, 04 | none |

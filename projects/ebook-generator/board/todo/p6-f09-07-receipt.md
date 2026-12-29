@@ -36,7 +36,7 @@ email (the local log), in the app's language, naming the book's topic and tier, 
 ## Why these dependencies
 
 `p6-f09-05-owner-resolves-refund` (`billing`, the card before this one on it) and `p6-f09-06-public-prices` (`src/app`,
-`languages`); through them it follows `p6-f03-15` (`orders`) and `p6-f02-11` (the pay screen and acceptance).
+`languages`); through them it follows `p6-f01-06`, `p6-f03-15` (`orders`) and `p6-f02-11` (the pay screen and acceptance).
 
 ## Acceptance criteria
 
