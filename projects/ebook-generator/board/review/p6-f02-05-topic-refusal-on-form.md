@@ -4,7 +4,7 @@ title: "See a refused topic refused on the form, with the reason and the public 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/helpers/server.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-05a-order-draft-kept.f1-language-cas-proven, p6-f02-05b-refused-topics-read]
 milestone: M1
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T22:20:14+0530
 branch: card/p6-f02-05-topic-refusal-on-form
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -125,6 +125,8 @@ VERDICT: FAIL
 Notes: Diff fb73e47..61f8fd0 (2 commits, 16 files). Tests first: b918955 tests only, 61f8fd0 code. Card tip: npm test 300 (299 pass, 1 skipped), tsc 0, build 0. Trial merge onto 04c868a clean: npm test 319 (318 pass, 1 skipped), tsc 0, build 0; aborted. All 16 files inside modules:. Local mode never reaches a network AI unless AI_LIVE leaks in (finding 4); the trap is real. Devanagari fake words cannot reach production. Missing language or empty topic "could not run" not a finding (p6-f02-08 AC1). Fixing finding 2 alone makes rendered-words fail until finding 1 is fixed; they go together. Outside findings: with a clear topic, "Next: see the price" only stores the order; the price step is p6-f02-09's.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
@@ -151,3 +153,4 @@ Notes: Diff fb73e47..61f8fd0 (2 commits, 16 files). Tests first: b918955 tests o
   - **Medium 4**, fixed here by coordinator decision: `test/helpers/server.ts` blanks `AI_LIVE`, `AI_API_KEY` and `DEEPSEEK_API_KEY` in `childEnv` as it does `DATABASE_URL`; only a test passing them in `env` opts in. New test: a shell `AI_LIVE=on` + keys + `AI_BASE_URL` at the trap, a built test app, the fake still answers and the trap sees 0 requests; mutant (the blanking removed) fails it. **Recorded as a coordinator exception to rule 6**: `test/helpers/server.ts` is in this card's `modules:`, and the rule-6 (Medium goes to a card) route is replaced by this fix because the owner's standing rule is no paid AI call in a test.
   - Mediums 3, 5, 6 -> `p6-f02-05-topic-refusal-on-form.m1-gathered` (todo/); Medium 7 and Low 8 -> `architecture/known-issues-architecture-part2.md` (`known-issues-rule.sh` ok).
   - Full `npm test` 348 pass 0 fail 0 skipped, `tsc` clean, `next build` clean, `git status` clean.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes: Highs 1-2, Medium 4; tip 2e68336
