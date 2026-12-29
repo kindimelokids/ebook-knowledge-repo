@@ -4,7 +4,7 @@ title: "Disclaimer wording follow-ups: a guard against draft wording shipping, t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/content-policy, ebook-app/test]
 depends_on: [p6-f04-01-dated-disclaimer-wording, p6-f02-02-topic-check.m1-gathered]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-29T16:15:26+0530
 branch: card/p6-f04-01-dated-disclaimer-wording.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f04-01-dated-disclaimer-wording.m1-gathered — Disclaimer wording follow-ups
@@ -79,3 +81,4 @@ Gathered per speed-up (b). Source: `p6-f04-01-dated-disclaimer-wording` round 1 
 - 2026-12-29 implementer: seeded at the closure of `p6-f04-01-dated-disclaimer-wording`. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-29 implementer (Sonnet 5.5): built test-first, branch pushed unmerged. Open for the owner/map-sync: AC5 legal sentence; map row for the new shapes; something must call `draftsInForce` at start-up. No paid call, no .env.local read.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). implemented, awaiting review
