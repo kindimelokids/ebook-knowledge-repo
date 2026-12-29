@@ -50,7 +50,11 @@ branch: card/p6-f02-05a-start-up-test-tmpdir-race
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+- Tests first: commit 1 adds a test where a foreign `ebook-app-pg-*` folder appears during the refused start-up; it failed on the old check (actual `['ebook-app-pg-foreign-<pid>']`, expected `[]`). Commit 2 runs the attempt with `TMPDIR` set to a folder only that call uses and checks that folder is empty.
+- Mutant: `startApp` no longer removing its folder makes the AC4 tests fail ("the app that did not start left its temporary folder"); reverted.
+- `npm test` 288/288, `tsc --noEmit` 0, `npm run build` ok, one at a time. The fixed file run 10 times in a row, 5/5 each, while a second `npm test` ran on a copy (its only failure was the copy having no `.git`).
+- pre-review.sh: `OK pre-review p6-f02-05a-start-up-test-tmpdir-race: all checks passed` (a-e PASS).
 
 ## Review
 
@@ -61,3 +65,4 @@ branch: card/p6-f02-05a-start-up-test-tmpdir-race
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded at the closure of `p6-f04-01-dated-disclaimer-wording.m2-gathered` (the flake its reviewer's trial merge and merge-card hit). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): built; only `test/start-up-database-app.test.ts` changed. Released to review.
