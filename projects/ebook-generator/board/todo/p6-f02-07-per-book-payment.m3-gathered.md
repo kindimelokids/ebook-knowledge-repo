@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts]
+modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
 milestone: M2
 repo: ebook-app
@@ -71,3 +71,4 @@ that card's last commit `25ae40a`; re-find each one first.
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: seeded by the closer of `p6-f02-07-per-book-payment.m1-gathered` (round 1 PASS), rows 5-7 verbatim, coordinator decision 2026-12-30. Not claimed.
+- 2026-12-30 coordinator: added `ebook-app/test/billing.test.ts` to `modules:` for the row 6 regression test.
