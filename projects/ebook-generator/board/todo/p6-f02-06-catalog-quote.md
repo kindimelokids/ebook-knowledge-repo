@@ -74,6 +74,7 @@ pass).
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1 (finding 8) | loaded by the rule (`catalog`); dropped in the plan (no tier takes real money locally) |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-11-cost-model round 1 and round 2 | loaded by the rule (`catalog`); nothing in them is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | finding 6: AC2's "max(T, 1 + chapters)" is Course's rule; other types hold max(T, R), plan `feature-05-book-types.md` §Type interface |
 
 ## Out of scope
 
@@ -95,3 +96,4 @@ pass).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: amended under the coordinator's authority (p5-02 round 1, High 1): each tier's image count is admin-set catalog data (AC2, AC4; Goal); feature 03's `jobSpec.imageCount` reads it.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 seeds the count as a floor T; a book gets max(T, 1 + chapters) (plan Risk 18 (c)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC2 and AC4 add each tier's chapter cap K (Basic 7, Premium 45; plan Risk 18 (e)).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.

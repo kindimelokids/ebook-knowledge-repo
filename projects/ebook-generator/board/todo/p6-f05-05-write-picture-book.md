@@ -78,6 +78,7 @@ type to `book-model` (`sectionsOf`) and `writer`. A surface split (`task-sizing.
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §Medium (m1, m9) | picture extras once; T for a type with no optional place |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1, findings 2-11, and round 2, findings 2-6 | by the rule (`writer`, `book-model`) |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f1-image-count-per-chapter round 2, findings 1-3 | by the rule (`writer`); AC2 is finding 2 |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `writer`, `book-model`); not fixed by the plan |
 
 Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `known-issues-adr.md` §4,
 `known-issues-f03.md` §4 (accounted in the plan) and §7.

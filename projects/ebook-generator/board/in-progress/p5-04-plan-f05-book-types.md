@@ -117,16 +117,35 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `plans/feature-05-book-types.md:1-210` (INDEX :3; phase table :25-46, no prose plan; the four types' layouts in their themes: 02, 04, 06, 07, Course by f03-04; page fit 08, 09; screen PDF through Typst, RGB: 02, 04, 06, 07 via f03-05; English and Hindi in every card) | yes |
-| AC2 | `plans/feature-05-book-types.md:94-122` (AC1-AC31 each a card, or later with its carrier: AC25-AC26 feature 08, AC29-AC30 feature 07, EPUB and Urdu features 08 and 12) | yes |
-| AC3 | `plans/feature-05-book-types.md:64-78`; `python3 -I scratchpad/p504/excl.py board` over 109 open cards, `p5-03`'s and `p5-09`'s included (parent and child paths shared, `blocked/` included): 0 pairs among app cards, no cycle, no missing dependency; the 10 factory and planning pairs involve no `p6-` card (Risk 8). No module is new: all are created by f02/f03 cards (:80-92) | yes |
-| AC4 | `plans/feature-05-book-types.md:124-183` (18 lists named: whole, sections, or skipped with the reason; step 3 literal; every entry loaded accounted: criterion, spec edit or dropped); `find` and `known-issues-rule.sh` re-run 2026-12-29 | yes |
+| AC1 | `plans/feature-05-book-types.md:1-226` (INDEX :3; phase table :25-46, no prose plan; the four types' layouts in their themes: 02, 04, 06, 07, Course by f03-04; page fit 08, 09; screen PDF through Typst, RGB: 02, 04, 06, 07 via f03-05; English and Hindi in every card) | yes |
+| AC2 | `plans/feature-05-book-types.md:100-129` (AC1-AC31 each a card, or later with its carrier: AC25-AC26 feature 08, AC29-AC30 feature 07, EPUB and Urdu features 08 and 12) | yes |
+| AC3 | `plans/feature-05-book-types.md:66-83`; `python3 -I scratchpad/p504/excl.py board` over 109 open cards, `p5-03`'s and `p5-09`'s included (parent and child paths shared, `blocked/` included): 0 pairs among app cards, no cycle, no missing dependency; the 10 factory and planning pairs involve no `p6-` card (Risk 8). No module is new: all are created by f02/f03 cards (:85-98) | yes |
+| AC4 | `plans/feature-05-book-types.md:131-199` (18 lists named: whole, sections, or skipped with the reason; step 3 literal; every entry loaded accounted: criterion, spec edit or dropped); `find` and `known-issues-rule.sh` re-run 2026-12-29 | yes |
 | AC5 | `board/todo/p6-f05-01…10` (every task-card field; ≤5 Given/when/then criteria; modules from the map; Files to load by section with each card's lists by the rule; depends_on; test-writer 08 before 09; reviewer Opus 5.5 `high`, authors Sonnet 5.5 `medium`, `high` for page fit 08, 09; fakes and placeholders only) | yes |
-| AC6 | `specs/features/feature-05-book-types.md:34` (Theme), :77 (AC9), :248 (D12); `plans/feature-05-book-types.md:199` (Risk 1: no document argued (a) over (b), `known-issues-architecture.md` §5 finding 4); criteria 02, 04, 06, 07 AC4 | yes |
-| AC7 | `p6-f05-08` AC3, `p6-f05-09` AC4 (how-to at +75% and −29% on the Typst templates); `plans/feature-05-book-types.md:200` (Risk 2: the free `fit_bias.py` runs at 0.35, 0.50, 0.75) | yes |
+| AC6 | `specs/features/feature-05-book-types.md:34` (Theme), :77 (AC9), :248 (D12); `plans/feature-05-book-types.md:215` (Risk 1: no document argued (a) over (b), `known-issues-architecture.md` §5 finding 4); criteria 02, 04, 06, 07 AC4 | yes |
+| AC7 | `p6-f05-08` AC3, `p6-f05-09` AC4 (how-to at +75% and −29% on the Typst templates); `plans/feature-05-book-types.md:216` (Risk 2: the free `fit_bias.py` runs at 0.35, 0.50, 0.75) | yes |
 | AC8 | `git show --stat` of this card's commit: `feature-05-book-types.md` (297 lines), the plan, `plans/INDEX.md` row 7, the 10 new cards and this card; nothing in `../ebook-app`; edits outside listed in plan Risk 9 and the handoff log | yes |
 
 `factory/scripts/tests/any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
+
+**Round 1 fix (2026-12-29), High 1 only.** Checked again against `reviewer-plan.md`'s checklist. Exclusivity script
+re-run over all 109 open cards, parent and child paths shared: 0 pairs among app cards, no cycle, no missing dependency;
+9 among factory and planning cards (plan Risk 8). `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High): nothing enforces D10 | Yes: `p6-f02-01` AC1 offers all four types, `p6-f02-06` AC2 has one price per tier, no card holds a type off sale; Risk 9 did not route `p4-09` | New card `p6-f05-11-case-and-picture-off-sale` (`catalog`, `orders`, `src/app`, `languages`, `tests/f05-on-sale`; depends on `p6-f04-12`, the last open card on those): a dated per-type for-sale term seeded off for case and picture books, the form marking them, the order API refusing their price and payment start, test-first. 04 now depends on 11, so no case or picture template exists before the hold; 10 turns them on in its own fixture. D10 names the card. Risk 9 and this log route `p4-09`'s condition per type | `board/todo/p6-f05-11-case-and-picture-off-sale.md`; `plans/feature-05-book-types.md:36`, :73-75, :124, :218, :223; `specs/features/feature-05-book-types.md:246`; card 04 `depends_on`; card 10 AC1 |
+| 2 (Medium): owner told plainly | Yes | D10's row states it (break-even ₹0.10-0.48 a picture; about ₹30 against ₹23, about ₹191 against ₹122 with text free); Risk 4 and Risk 9 list it as an owner bulk-review item | `specs/features/feature-05-book-types.md:246`; `plans/feature-05-book-types.md:218`, :223 |
+| 3-10 (Medium 3-7, Low 8-10) | Not reworked (lean review) | Copied word for word to `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10, tagged `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`, INDEX line 4; in the Files to load of 01-09 and 11 by tag, and, coordinator-delegated, of `p6-f02-06`, `p6-f02-14`, `p6-f11-03` (handoff-log lines there) | `specs/features/known-issues-f05.md:125-143`; `plans/feature-05-book-types.md:193` |
+
+Suite walk for the new card, both directions. Forward: 11's group needs only `catalog` (`p6-f02-06`, `p6-f11-03`), the
+form, summary and pay routes (`p6-f02-01`, `-09`, `-11`) and `languages`, all upstream of `p6-f04-12`; no later card's
+code. Backward: `p6-f02-01` AC2's form tests still pass, since every type stays offered with its fields (11 AC2); the
+f02, f03, f09, f11 and f04 groups order Course, the only type `p6-f03-10` makes (11 AC5). Later: 04-09 touch neither
+`catalog` nor `orders`; 10 turns case and picture books on in its fixture (10 AC1). Turning a type on later changes
+only 11's seed test (11 AC4). Adding `catalog`, `orders` and `app` to the modules scheduled brought new loads:
+architecture §3-§4, f02 §2, f09 §4, f01 §4, §5, §7, and f11 §4 (added after the first commit). Each entry is accounted
+in the plan (:131-199).
 
 ## Review
 
@@ -168,6 +187,15 @@ Notes: Read card, plan, 10 cards, feature-05 and diff 21addbf..518bc7b, module m
   09 → `p6-f04-07`; `known-issues-f01.md`'s new sections (tagged `accounts`, `jobs`, `app`, `orders`, `account-closure`,
   `tests`) name no module this plan schedules on.
   Not reviewed by its author. Next: `reviewer-plan`, Opus 5.5 `high`.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 FAIL (High 1) fixed. New card `p6-f05-11-case-and-picture-off-sale`
+  (depends on `p6-f04-12`; 04 now depends on it). **For the coordinator**: (1) `p4-09`'s pass condition per type, not
+  Course only (`p4-09` gates Course only today). Break-even per picture: Basic case ₹0.12-0.14, Basic picture
+  ₹0.46-0.48, Premium case ₹0.10, Premium picture ₹0.38-0.39; how-to as Course. Putting a type on sale stays the owner's
+  call under D10. (2) **Owner bulk review**: case and picture books lose money at every listed image price (D10's row).
+  (3) module-map `catalog` gains `typeForSale` and `setTypeForSale`; `orders` gains `type-not-for-sale`. (4) A feature-11
+  card for the admin's per-type switch. (5) A feature-02 criterion for an off-sale type on the form. Mediums 3-7 and
+  Lows 8-10 are in `known-issues-f05.md` §p5-04 round 1. Loading edits on `p6-f02-06`, `p6-f02-14` and `p6-f11-03`
+  were made under the coordinator's word.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). feature 05 core slice planned: 10 cards p6-f05-01..10, ordered after p5-03/p5-09; coordinator edits in plan Risk 9
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: fix High 1

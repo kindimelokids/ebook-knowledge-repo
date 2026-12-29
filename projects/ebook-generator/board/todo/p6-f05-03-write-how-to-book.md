@@ -74,6 +74,7 @@ chapter's extras. It adds the how-to type to `book-model` (`sectionsOf`) and `wr
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `book-model`, `writer`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` INDEX only | accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1, findings 2-11, and round 2, findings 2-6 | by the rule (`writer`, `book-model`); AC5 is round 1, finding 3 |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `writer`, `book-model`); not fixed by the plan |
 
 Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `known-issues-adr.md` §4, and
 `known-issues-f03.md` §4, §7, accounted in the plan (`p6-f05-01` carries §7's K).

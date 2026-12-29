@@ -85,6 +85,7 @@ part, then the answer key, and the front pages of `p6-f05-02`, in English or Hin
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (header: `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 2, findings 11-15 | by the rule (tagged `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `layout`, `render`); not fixed by the plan |
 
 Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-12-29): the seven above;
 `known-issues-f05.md` is accounted in the plan.

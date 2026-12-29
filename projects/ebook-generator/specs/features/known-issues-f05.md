@@ -8,6 +8,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 05
 2. [Medium](#medium) — 5 entries; each can change a criterion of `feature-05-book-types.md`, two touch cost and images
 3. [Low](#low) — 6 entries; traces, terms, table columns, card records
+4. [p5-04-plan-f05-book-types round 1, findings 3-10](#p5-04-plan-f05-book-types-round-1-findings-3-10) — `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`: C quoted as a floor, the free bias runs on no card, card 08's Course test against its AC5, two Course-only image-count texts, the heading set with no ordering; Lows: a test suite on the generation row, f08 m1 unaccounted, the render line left out of the make cost
 
 ## How to use this list
 
@@ -120,3 +121,23 @@ D3 was re-chosen in the round-1 fix on 2026-12-23 but carries "owner-delegated 2
 
 - [ ] AC1 — D3's label carries the date it was chosen, and the trace rows match. Any choice with more than one real answer goes to the owner (spec-interview), or is recorded as "owner-delegated" if delegated.
 - [ ] AC2 — Any owner answer, and any change another feature file or SPEC.md needs, is recorded on this card for `p2-15`.
+
+## p5-04-plan-f05-book-types round 1, findings 3-10
+
+Source: `board/*/p5-04-plan-f05-book-types.md` §Review, round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on High 1, fixed on the card), on `plans/feature-05-book-types.md` and the cards `p6-f05-01` to `-10`. Copied word
+for word; not fixed by that card. Line numbers are of the round-1 text.
+Modules: `catalog`, `metering`, `writer`, `generation`, `admin`, `orders`, `book-model`, `layout`, `render`
+(`module-map.md`; finding 3 `catalog`, `metering`; 4 `writer`, `generation`; 5 and 8 `generation`; 6 `catalog`, `admin`;
+7 `orders`, `book-model`; 9 `layout`, `render`; 10 `catalog`, `render`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | plans/feature-05-book-types.md:202 ("C is `UNVERIFIED` (a floor beyond +25%)") | Risk 4 quotes cost-model §3's C as a floor beyond +25% writer bias. `known-issues-architecture.md` §4 finding 1 (skipped under step 3, though its header says "Read before quoting §3's C column") shows that floor is unsupported, because I5 does not rise steadily with bias. | Someone picking an image price from the ₹0.46-0.48 Basic picture break-even can still lose money once C is higher at the measured +74% bias. "Loses at every listed price" still holds, even at C = 0. |
+| 4 | Medium | plans/feature-05-book-types.md:200 (Risk 2) | The free `fit_bias.py` runs are to happen "before 09", but no card carries them and 09 depends on nothing that does. HANDOFF:70 lists them as "Owner, not blocking". The fix Risk 2 names if they miss (ADR 0004 B3 length control) lands in `writer`, built by `p6-f03-01` and card 03 phases earlier, so "before 09" is too late for the runs to change any card. 09 AC4 passes either way ("lands ... or fails the attempt"). | The runs happen after 03 closes and show the loop missing at +50% or +75%. Every real DeepSeek how-to order (measured +74%) then fails its fit and is refunded. 08, 09 and 10 all pass on fakes, so nothing on the board shows it. |
+| 5 | Medium | board/todo/p6-f05-08-type-attempt-tests.md AC1 vs AC5 | AC1 asks for "a 7-chapter Basic Course 8 (unchanged, f03-10)", which passes on `p6-f03-10`'s code as soon as it is written. AC5 says every test in the suite fails. | The test-writer cannot meet both: either the Course check is dropped or AC5 is false. Review fails the card on a contradiction the plan wrote in. |
+| 6 | Medium | plans/feature-05-book-types.md:207 (Risk 9) | The coordinator list leaves out two open cards that state the Course-only rule as every book's rule: `p6-f02-06` AC2 ("a book of at most K chapters gets max(T, 1 + chapters) pictures") and `p6-f11-03` AC5, where the admin's image-count field says exactly that. | The admin page tells the admin that a picture book gets max(T, 1 + chapters) pictures. The admin sets T and prices on that reading, while a 50-page picture book makes about 46 pictures. |
+| 7 | Medium | plans/feature-05-book-types.md:205 (Risk 7); board/todo/p6-f02-14-deadlines-and-delay-notice.md AC2 | Every case book needs `profile.caseHeadingSet` (book-schema.json:198 requires it for a case book). It depends on a line that is not yet on `p6-f02-14`, and that card has no ordering against this plan. | `p6-f02-14` is claimed and closed before the coordinator adds the line. `jobSpec.profile` then has no heading set, `book-model.validate` refuses every case book, each order is refunded, and 10 AC2 fails. A new `orders` card is needed after the fact. |
+| 8 | Low | plans/feature-05-book-types.md:72 | The exclusivity map lists `f03-08` on `m/generation`; its module is `ebook-app/tests/f03-generation`. | A coordinator re-pointing `generation` dependencies under Risk 8 treats a test suite as a `generation` card. |
+| 9 | Low | plans/feature-05-book-types.md:144 vs board/todo/p6-f05-02-shared-front-pages.md (Files to load) | The accounting marks `known-issues-f08.md` as skipped, yet card 02 loads its m1 and Risk 9 cites "f08 m1 AC2". The entry used is not accounted for. | The f08 planner cannot tell from this plan whether m1 is settled (G8) or still open. |
+| 10 | Low | plans/feature-05-book-types.md:202 | Risk 4's make cost leaves out the hosted render line (Typst ₹0.12-0.18, cost-model :115), which `p4-09`'s Course condition counts. | Break-even per picture is slightly too high, and the figures do not match `p4-09`'s formula when the coordinator copies them. |

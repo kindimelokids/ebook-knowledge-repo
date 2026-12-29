@@ -77,6 +77,7 @@ gives the job's image count. Never build those modules here.
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §The core-first slice, traced (steps 4-6) | timers are rows; keyed sends |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | finding 7: a case book's `profile.caseHeadingSet` (plan `feature-05-book-types.md` Risk 7) |
 
 Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
 
@@ -103,3 +104,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risks 2, 12): §Why for the 359e38e swap; AC2 `jobSpec` and its image count; AC3 folds D3; loads §Generation interface.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 passes the tier's T as read (plan Risk 18 (c)); loads the map's `catalog` row (known-issues-f03 §p5-02 round 2, finding 7).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC2 passes `chapterCap` K with T (plan Risk 18 (e)).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 7). No criterion changed.

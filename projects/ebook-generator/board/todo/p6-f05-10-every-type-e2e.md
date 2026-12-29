@@ -40,8 +40,9 @@ payment, refund and worker cards).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a 24-page Basic order of each type in English and in Hindi with every extra its type offers, when it
-  runs to the end, then each order is delivered and its screen PDF has the type's page size (A4, A4, 6×9 in, 8.5×8.5 in),
+- [ ] AC1 — Given case and picture books put on sale in the run's own fixture through `catalog.setTypeForSale` (as the
+  owner would; `p6-f05-11`), and a 24-page Basic order of each type in English and in Hindi with every extra its type
+  offers, when it runs to the end, then each order is delivered and its screen PDF has the type's page size (A4, A4, 6×9 in, 8.5×8.5 in),
   N to N+2 pages, its parts in feature-05 AC1's order (read from the PDF's text) and m pictures, each a placeholder.
 - [ ] AC2 — Given a case book ordered on a medical topic and one on another topic, in each language, then the first's
   cases carry the medical headings and the second's the general ones, in the book's language (feature-05 AC13; the
@@ -65,6 +66,7 @@ payment, refund and worker cards).
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §Acceptance criteria | the contract |
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N2, N3) | time and page count |
 | `projects/ebook-generator/board/done/p6-f03-16-every-order-ends-e2e.md` §Acceptance criteria, §Handoff log | the harness and how to run it |
+| `projects/ebook-generator/board/done/p6-f05-11-case-and-picture-off-sale.md` §Acceptance criteria | turning a type on in a fixture |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0005 round 1, findings 3-6; §ADR 0003 round 1, findings 2-7 | AC4 |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` INDEX only | accounted in the plan |
 

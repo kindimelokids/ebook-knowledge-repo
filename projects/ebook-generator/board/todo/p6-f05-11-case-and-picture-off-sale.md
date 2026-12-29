@@ -1,0 +1,107 @@
+---
+id: p6-f05-11-case-and-picture-off-sale
+title: "Hold case and picture books off sale until the owner puts them on: a per-type for-sale term, refused at the price and the payment"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/catalog, ebook-app/src/modules/orders, ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/tests/f05-on-sale]
+depends_on: [p6-f04-12-passed-and-disclaimer-shown]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f05-11-case-and-picture-off-sale — Case and picture books held off sale
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+Feature-05 D10: case and picture books are built now but sold only once the owner picks their price, page range or
+picture count, because at every listed image price they cost more to make than either tier's price (plan Risk 4). This
+card enforces it. `catalog` gains a dated for-sale term per book type, `typeForSale(type)` and the admin setter
+`setTypeForSale(type, forSale, {by})`, written as `p6-f02-06`'s dated rows. The seed data puts Course and how-to on sale
+and case and picture books off. The order form marks an off-sale type "not on sale yet", and the order API refuses to
+price it or start its payment. Test-first: the card writes `ebook-app/tests/f05-on-sale` failing first.
+
+## Why these dependencies
+
+`p6-f04-12-passed-and-disclaimer-shown` is the last open card on `src/app`, `orders` and `languages`. Through
+`p6-f04-11`, `p6-f11-09` and `p6-f11-03` it also follows the last open card on `catalog`, and every `p6-f02` screen
+this card changes. `p6-f05-04` waits on this card (it is the next card on `languages`), so the hold is in place before
+any case or picture template exists.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given the local seed, when it runs, then `catalog.typeForSale(type)` is true for course / workbook and how-to
+  / guide and false for reference / case book and children's picture book, each with its date (feature-05 D10). Given
+  `setTypeForSale(type, forSale, {by})`, it adds a dated row inside the caller's `db.tx` and overwrites none, and the
+  next call reads the new value. `catalog`'s code holds no type's for-sale value (`p6-f02-06` AC2's test passes).
+- [ ] AC2 — Given the order form in English and Hindi, when it opens, then every type is still offered with its fields
+  (`p6-f02-01` AC2's tests pass unchanged), and an off-sale type is marked with the words "not on sale yet" from
+  `languages`. Given a complete draft of an off-sale type, when the user goes on to the summary, then no price shows, no
+  pay control shows, the reason shows, and the draft is kept as entered (f02 AC28's keep-as-entered).
+- [ ] AC3 — Given an off-sale type, when the order API is asked to quote it or to start its payment (the routes behind
+  `p6-f02-09` and `p6-f02-11`, called directly, not through the form), then each refuses with `type-not-for-sale` and
+  writes no quote, no payment and no order. Given a draft quoted while its type was on sale that is then taken off,
+  then its payment cannot start. A payment already confirmed is accepted as `p6-f02-11` says and never refused.
+- [ ] AC4 — Given `tests/f05-on-sale`, written and failing before the code, then every test sets each type's state
+  through `setTypeForSale` in its own fixture, except one test that checks AC1's seed, so turning a type on later
+  changes only that test. The suite covers AC1-AC3 and runs in the full suite.
+- [ ] AC5 — Given every earlier group (`p6-f02-03`, `-04`, `-13`, `p6-f03-08`, `-16`, `p6-f09-01`, `-02`, `-11`,
+  `p6-f11-02`, `-10`, `p6-f04-03`, `-13`), when this card ends, then each passes unchanged. None orders a case or picture
+  book, because `p6-f03-10` writes Course only (plan Risk 12). If one fails only because it pays for an off-sale type,
+  it is named in the handoff log and left unedited, and the coordinator is told.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Risks rows 4, 9, 12 | why the hold; who turns it off |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §Open questions (D10) | the rule this card enforces |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC14-AC17, AC26, AC28) | price, pay, keep as entered |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `catalog`, `orders`, `languages`), §Allowed calls (rows `catalog`, `orders`) | interfaces |
+| `projects/ebook-generator/board/done/p6-f02-06-catalog-quote.md` §Acceptance criteria | dated rows, the seed file, Standard's "not for sale" |
+| `projects/ebook-generator/board/done/p6-f11-03-tier-prices-and-limits.md` §Goal, §Acceptance criteria | the admin setters' shape |
+| `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria | the form, its types and fields |
+| `projects/ebook-generator/board/done/p6-f02-09-price-shown-and-held.md` §Acceptance criteria | the summary and its quote |
+| `projects/ebook-generator/board/done/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | where payment starts and is accepted |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `catalog`) |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `orders`, `languages`) |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-8; round 2, findings 11-15 | by the rule (tagged `catalog`, `orders`, `languages`) |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (header: `languages`) |
+
+Known-issues lists by the rule for `catalog`, `orders`, `src/app`, `languages`: the four above (re-run 2026-12-29). The
+f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one follows.
+
+## Out of scope
+
+- Admin page for the switch → feature 11's later card (plan Risk 9). A price, page range or picture count per type →
+  the owner's choice under D10 (plan Risk 4). Public price page wording → `p6-f09-06`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` round 1 fix (High 1: D10 enforced by a card). Not claimed.

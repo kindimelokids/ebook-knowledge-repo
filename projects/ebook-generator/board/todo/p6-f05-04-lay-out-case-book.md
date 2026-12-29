@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
-depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f04-12-passed-and-disclaimer-shown]
+depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f05-11-case-and-picture-off-sale]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -38,8 +38,9 @@ fixed words go into `languages` in English and Hindi.
 ## Why these dependencies
 
 `p6-f05-01` (`sectionsOf('reference-case-book')`, valid case content). `p6-f05-02` is the card before this one on
-`layout` and `render`. `p6-f04-12-passed-and-disclaimer-shown` is the last open card on `languages`: every other open
-card on it leads to it, through `p6-f04-11`, `p6-f11-09` and `p6-f09-10` (plan Risk 3).
+`layout` and `render`. `p6-f05-11-case-and-picture-off-sale` is the last open card on `languages`: every other open
+card on it leads to it, through `p6-f04-12`, `p6-f04-11`, `p6-f11-09` and `p6-f09-10` (plan Risk 3), and case books
+are held off sale before their template exists (feature-05 D10).
 
 ## Acceptance criteria
 
@@ -91,6 +92,7 @@ card on it leads to it, through `p6-f04-11`, `p6-f11-09` and `p6-f09-10` (plan R
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (header: `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 2, findings 11-15 | by the rule (tagged `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `layout`, `render`); not fixed by the plan |
 
 Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-12-29): the seven above;
 `known-issues-f05.md` is accounted in the plan.

@@ -77,6 +77,7 @@ type's theme, so `p6-f05-04`, `-06` and `-07` compose the same pages in their ow
 | `projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md` whole | by the rule (`render`) |
 | `projects/ebook-generator/prototypes/print-files/known-issues-print-files.md` whole | by the rule (header: the renderer); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` §Medium, entry m1-small-text-black-vs-template | the G8 question, settled by the owner |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `layout`, `render`); not fixed by the plan |
 
 Known-issues lists by the rule for `layout`, `render` (re-run 2026-12-29): the four above; `known-issues-f05.md` is
 accounted in the plan.
