@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/modules/ui-kit, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-06-catalog-quote]
-milestone: M1
+milestone: A
 repo: ebook-app
 claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-30T00:04:06+0530

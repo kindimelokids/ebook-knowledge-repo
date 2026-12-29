@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: review
 modules: [ebook-app/tests/f03-generation, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
-milestone: M2
+milestone: C
 repo: ebook-app
 claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-29T23:42:33+0530
