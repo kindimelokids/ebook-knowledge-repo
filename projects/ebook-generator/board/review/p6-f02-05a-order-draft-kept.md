@@ -175,7 +175,6 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   Notes: Scope 3904289..7c32796; only declared modules; fix after tests (27744ef: 5 new fail, 14 pass). Round 1 High 1 and Low 6 fixed. Fuzz 40 rounds, 3-7 concurrent drafts, 7 topics, 2 languages, slow/never/throw/unavailable checks, no-contentPolicy drafts, invariant polled every ms: no mispairing, no wrong answer. Language-only changes re-checked; thrown check becomes unavailable and re-checked; other user's order unchanged; whitespace, case, NFD changes re-check (exact bytes, the safe choice). Map: only orders.ts reads topic_check; every write keeps the pairing rule; later writers (08, 09 reopen) must clear in the same statement (rule only in orders.ts and SQL comment, not map row). Mutants 12, 9 killed, #1 survives, 2 equivalent. Migration 001-orders.sql only on the card branch. npm test 278 (277 pass, 1 skipped); tsc 0; build 0; f02-quote 18/31 (13 orders.summary); f02-pay 0/68 (billing missing). Trial merge onto 7e3901b clean, no files in common with p6-f02-07. No paid calls, no SIGKILL, no ipcrm; worktrees and temp folders removed.
   ````
 
-- Round 2: pending
 
 ## Handoff log
 
