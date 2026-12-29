@@ -4,7 +4,7 @@ title: "Plan feature 12 (languages), English and Hindi, for the core-first slice
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-12-languages.md, projects/ebook-generator/plans/feature-12-languages.md]
 depends_on: [p5-03-plan-f04-validator, p5-04-plan-f05-book-types, p5-07-plan-f01-accounts]
 repo: knowledge-repo
@@ -304,3 +304,4 @@ Closure: Passed. Findings 1-7 to `specs/features/known-issues-f12.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 PASS recorded; findings 1-7 filed to known-issues-f12 §p5-08-plan-f12-languages round 2. **Coordinator item** (round 2 finding 3): SIGN-OFF's delegated list gets Risks 13 and 21 as well as Risks 1-10.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 2 VERDICT: PASS
