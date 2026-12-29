@@ -4,7 +4,7 @@ title: "Refuse at the order form a sensitive topic, and any book type but the co
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f03-04-compose-course-book]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-30T02:43:36+0530
 branch: card/p6-f02-16-form-refuses-what-a-cannot-make
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-16-form-refuses-what-a-cannot-make — Not offered yet: sensitive topics and other book types
@@ -133,3 +135,4 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
   type and language reasons in Hindi. For `p6-f02-09` (C) to know: the pending `tests/f02-quote/price-held.test.ts:44,79` draft a
   Hindi book and expect a price; while A's language refusal stands they will be refused `not-offered-yet` (whoever lifts it, asked
   of `p5-reorder-milestones-b-to-e`).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). round 1: AC1-AC5 built; 572/572, tsc, build, pre-review pass; branch pushed
