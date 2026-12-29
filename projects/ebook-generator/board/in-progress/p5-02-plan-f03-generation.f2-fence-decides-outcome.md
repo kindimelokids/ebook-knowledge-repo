@@ -4,7 +4,7 @@ title: "One module alone decides delivered or refunded at the 24-hour mark and a
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f03-02-first-version-in-library.md, projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md, projects/ebook-generator/board/todo/p6-f03-11-save-only-a-passing-book.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md]
 depends_on: [p5-02-plan-f03-generation.f1-image-count-per-chapter]
 repo: knowledge-repo
@@ -13,9 +13,9 @@ parent: p5-02-plan-f03-generation
 depth: 1
 source: review of p5-02-plan-f03-generation round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-29T07:06:12+0530
+branch: 
 ---
 
 # p5-02-plan-f03-generation.f2-fence-decides-outcome — fix surviving finding: fence-decides-outcome
@@ -119,3 +119,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: created by split.sh from p5-02-plan-f03-generation round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filled in (severity, modules, finding verbatim, reproduction, ACs, reviewer) from the parent's round-2 verdict, finding 2; round 2 Medium 4 folded into AC4.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
