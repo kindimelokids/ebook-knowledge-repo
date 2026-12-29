@@ -125,7 +125,16 @@ VERDICT: FAIL
 Notes: Diff fb73e47..61f8fd0 (2 commits, 16 files). Tests first: b918955 tests only, 61f8fd0 code. Card tip: npm test 300 (299 pass, 1 skipped), tsc 0, build 0. Trial merge onto 04c868a clean: npm test 319 (318 pass, 1 skipped), tsc 0, build 0; aborted. All 16 files inside modules:. Local mode never reaches a network AI unless AI_LIVE leaks in (finding 4); the trap is real. Devanagari fake words cannot reach production. Missing language or empty topic "could not run" not a finding (p6-f02-08 AC1). Fixing finding 2 alone makes rendered-words fail until finding 1 is fixed; they go together. Outside findings: with a clear topic, "Next: see the price" only stores the order; the price step is p6-f02-09's.
 ````
 
-- Round 2: pending
+- Round 2:
+VERDICT: PASS
+
+````
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/app/new/actions.ts:21-22; test/orders-topic-refusal.test.ts | No test covers the new "missing category" branch: when the category is not in `refusedTopicsIn(lang)`, the action throws and the form shows "try again". A mutant that replaces the `throw` with `return answer` (which brings back draft's book-language reason) passes the whole card file. The throw also comes after `draft` stored the row, so the client never gets `orderId`, and a retry stores a second draft. Today no failure is realistic: `checkTopic` and `refusedTopics` read the same `policy_refused_topics` table. | A policy row removed between `draft` and the lookup gives an orphan draft row. With the mutant, it also puts a book-language reason on the page, and no test catches it. By hand on the tip (lookup forced to miss): a hi page with an en book shows the Hindi "हम आपके विषय की जाँच नहीं कर सके… कृपया फिर से कोशिश करें।", an en page with a hi book shows the English "We could not check your topic… Please try again.", and the topic and book language are kept. |
+
+Notes: Tip 2e68336 (tests-first 9379010); all 16 changed files inside modules. Highs 1-2 closed for all four page/book pairs (four AC1 tests pass; drive baseline is en so the hi page drives a mixed pair; M1 lookup-removed fails rendered-words and the mixed tests). AI_LIVE blanking holds in dev and built mode with a scratch env file and shell AI_LIVE=on (trap 0 requests; control run 1). Mutants M1, M2, M4 killed; M3 survives (row 1). Trial merge onto 1ab38d1 clean: npm test 354 (353 pass, 1 skipped env), tsc 0, next build 0; aborted, cleaned up.
+````
 
 ## Handoff log
 
