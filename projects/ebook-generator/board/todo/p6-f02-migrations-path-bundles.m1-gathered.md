@@ -12,6 +12,7 @@ claimed_by:
 claimed_at:
 branch:
 created: 2026-12-29
+milestone: M1
 ---
 
 # p6-f02-migrations-path-bundles.m1-gathered — instrumentation.ts: update the register comment
