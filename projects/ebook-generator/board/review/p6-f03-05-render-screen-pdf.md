@@ -4,7 +4,7 @@ title: "Render a Course book's screen PDF with Typst and count its pages"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T02:43:54+0530
 branch: card/p6-f03-05-render-screen-pdf
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -145,3 +145,4 @@ Notes: Branch fbbace8, tests first. Not a chain card. Only declared modules touc
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). built at app fbbace8; pre-review OK; 3 real-engine tests skip when Typst is absent
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL (H1, H2); coordinator: fix Mediums 4-7, 9 in this loop
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer, round 1 fix): fixed H1, H2 and, by the coordinator's decision of 2026-12-30 (a recorded exception to rule 6: they touch the owner's first book or machine, each small), Mediums 4, 5, 6, 7 and 9; app `8beb441`, rebased onto `c61c7b8`. M3 → `p6-f03-05b-match-the-approved-course-layout` (A); M8, L10 → `.m1-gathered` (side); L11 → `adr/known-issues-adr.md` §ADR 0003. Released for round 2.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixed at app 8beb441: H1, H2, M4-M7, M9; M3 -> 05b, M8/L10 -> .m1-gathered, L11 -> known-issues-adr
