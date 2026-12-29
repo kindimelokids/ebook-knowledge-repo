@@ -4,7 +4,7 @@ title: "Topic check follow-ups: the schema check that misses keywords, topic mar
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy, ebook-app/test]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T15:05:24+0530
 branch: card/p6-f02-02-topic-check.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-02-topic-check.m1-gathered — Topic check follow-ups: the schema check that misses keywords, topic marker injection, unmetered paid answers
@@ -94,3 +96,4 @@ Branch `card/p6-f02-02-topic-check.m1-gathered`, head `9442dbc`, on master `c750
   - Environment: a worktree needs its own `node_modules`. A symlink to the main checkout's makes `next dev` ignore `instrumentation.ts`, so 8 browser/app tests fail (`startup-refusal` starts in production mode). I used `cp -Rc`; with it 133 of 133 pass.
   - Test reads `../knowledge-repo/projects/ebook-generator/architecture/book-schema.json` (the router's neighbour; in a worktree that is its own checkout's link). If a host lacks the neighbour the test fails naming the path, it does not skip.
   - Map: `createContentPolicy({ai})` in module-map.md row 3 still lacks `now` (the code requires it). That is for `p6-f02-map-sync`, not changed here.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). author work complete
