@@ -4,13 +4,13 @@ title: "any-tool.sh name check: more spellings, fewer false hits, and a true evi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: [p0f-48-any-tool-check-holes]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T13:01:32+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -76,3 +76,4 @@ done card. Implementer: Sonnet, high effort. Reviewer: `reviewer-code`, Opus, hi
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: filed from `p0f-48-any-tool-check-holes` round 1 findings 1-4.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
