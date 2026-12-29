@@ -4,7 +4,7 @@ title: "ADR 0010 describes the tests/PENDING runner that the test script now is"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0010-test-tooling.md]
 depends_on: [p6-f02-pending-test-suites]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T16:28:47+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -90,6 +90,8 @@ VERDICT: FAIL
 Notes: Read ebook-app 8e07e63: package.json test (1,685 chars), tests/PENDING, test/package-scripts.test.ts (21 tests), tsconfig.json; compared with Decisions 2 and 8 line by line. Match: format, card regex, trailing slash, .., doubled slash, file, wrong case, no-files exit, sorting, both flags, hook. E4 holds (package.json diff 6b329e8..8e07e63 empty). E20 reproduced in scratch (skip exit 0; no file exit 1; 4 bad lines named, exit 1), scratch removed. E20 master runs supported by the done card's log. Four new Alternatives honest ("do not merge" matches HANDOFF rows 221-222; todo and --test-skip-pattern reasons match E3). status: proposed untouched, so amending in place is valid (templates/adr.md:84). 169 lines, INDEX present, adr/INDEX.md consistent. E3 clauses not re-fetched. No edits, no .env.local.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 implementer of `p6-f02-pending-test-suites`: seeded from that card's round 1 finding 2, on the coordinator's instruction. Not claimed.
@@ -108,3 +110,4 @@ Notes: Read ebook-app 8e07e63: package.json test (1,685 chars), tests/PENDING, t
   - Lows 4, 6, 7: the unsourced "copy of it meanwhile" dropped; `skipping` printed only when a line was skipped; 17 of 21 tests run the script; "the same off this Mac" tagged UNVERIFIED (POSIX quotes, Linux untried).
   - Medium 3: code card `p6-f02-tsconfig-tests` seeded in `todo/`; ADR Follow-up points at it. Finding 5 (Low): stated in Decision 2's known gaps; both 3 and 5 copied verbatim to `architecture/known-issues-architecture.md` (the coordinator routes 5 to `p6-f02-pending-test-suites.m1-gathered`).
   - INDEX counts: `adr/INDEX.md` 0010 = 178; `architecture/INDEX.md` known-issues-architecture = 292.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 2: High 1 fixed, Mediums/Lows per the coordinator
