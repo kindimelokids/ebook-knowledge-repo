@@ -93,7 +93,21 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high`. Author: `planner`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p5-replan-milestones-a-f`
+- Round 1: FAIL, 2026-12-30 (fresh `reviewer-plan`, Opus 5.5 high; graded neither round of the parent)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | board/todo/p6-f03-17c-render-in-worker.md:9 (`depends_on`), :45-47 (AC1 "`generation` receives that `render`"); plans/milestones.md §A step table (step 3: "`f03-10`, `f08-12`, `f03-17c`" claimable together) | 17c's AC1 needs `generation` to take the worker's `render`. 17c does not depend on `p6-f03-10`, which creates `generation`, and `generation` is wired into the worker by `p6-f03-17` AC4, which comes after 17c. ebook-app `origin/master` has no `src/modules/generation`. This is the same kind of defect as the parent's H1: a card told to wire something that does not exist yet at its step. | At step 3, 17c is claimed while `f03-10` is still in progress. `generation` does not exist, and the worker has no `generation` to hand `render` to. Half of AC1 can be neither built nor tested. The implementer has two choices. They can close it untested, and reviewer-code fails AC1. Or they can stub `generation` or do f03-17's wiring, which is outside 17c's `modules:` or scope. |
+| 2 | High | board/todo/p6-f03-17c-render-in-worker.md:8 (`modules:`), :45-50 (AC1 "in any mode builds `render` with the Typst adapter", AC2 "stops before taking a job"); ebook-app `card/p6-f03-17a-worker-entry-and-dev:test/worker-entry.test.ts:27-34, :89, :100, :117, :135` | 17a's `worker-entry.test.ts` spawns `src/worker/index.ts` under Node with a bare environment: PATH, HOME, TMPDIR, `APP_MODE`, `DATABASE_URL` or `LOCAL_PG_*`, and no Typst path or font folder. After 17c, a worker that cannot find Typst stops at start-up. `which typst` finds nothing on this Mac. 17c's `modules:` does not include `test/worker-entry.test.ts`, which 17a and then `f03-17` hold. AC1's "no fake render is reachable outside the test runner" does not say whether a spawned child counts as inside the test runner. | When 17c merges, the four spawns in `worker-entry.test.ts` (ready, second start ready, waits for Postgres, clean stop) see the worker exit with "Typst missing", and `npm test` goes red on any host without the owner's setup. 17c cannot reach green without editing a file it has not declared. Otherwise every later card on `src/worker` inherits the red suite, and A's demo step 4 ("`npm test` is green") fails. |
+| 3 | Medium | board/todo/p6-f03-17c-render-in-worker.md:51-52 (AC3) | "The started worker renders a small Course book" does not say how a test reaches the worker's `render`. Until `f03-17` the worker has no job handler that renders. No failure scenario identified beyond this ambiguity. | The implementer may expose `render` from `startWorker` (as 17a exposes its AI), or may wait for a handler. Reviewer and implementer could read it differently. |
+| 4 | Low | commit 020f67a0, board/todo/p5-replan-milestones-a-f.f2-english-only-in-a.md (frontmatter `milestone: A`) | The f1 commit edited the `.f2` card, which is not in f1's `modules:` (`known-issues-plans.md` §3 f2: every edited file must be in `modules:`). | Harmless this time, because `.f2` was unclaimed and only its frontmatter changed. A second session claiming `.f2` at that moment would have collided. |
+
+Notes: Checks 2-5 hold (17a leaves render as a named slot; f03-17 depends on 17c; 17c AC2 names a missing Typst or font; the three C log lines are fixed). No 17c collision and no cycle; 17c is ordered after 17a and before f03-17 on src/worker; its modules are disjoint from f03-05's. Size: three criteria, a day or less. milestones.md 282 = plans/INDEX 282; HANDOFF 300; known-issues-rule.sh passes.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
