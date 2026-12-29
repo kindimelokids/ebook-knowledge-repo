@@ -4,7 +4,7 @@ title: "Plan feature 02 (order a book) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/plans/feature-02-order.md]
 depends_on: []
 repo: knowledge-repo
@@ -165,3 +165,4 @@ Notes: Reviewed card, plan, plans/INDEX.md, the 15 cards (59a09ab, HEAD af9be30)
   (5) outside this card's modules: `specs/INDEX.md` row 02 line count 250 → 262, SPEC F2 step 2 numbers (spec
   p2-20.m9), ANSWERS f02 D1 (p2-15.m2), SIGN-OFF's delegated list gains f02 D3 (Risk 9). Next: `reviewer-plan`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan feature-02 core slice written: plans/feature-02-order.md, 15 cards p6-f02-01..15 in todo, AC5a and AC10a added; pre-flight done
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-3
