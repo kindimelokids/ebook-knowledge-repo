@@ -4,7 +4,7 @@ title: "Plan feature 05 (lay out the book by its type) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -170,3 +170,4 @@ Notes: Read card, plan, 10 cards, feature-05 and diff 21addbf..518bc7b, module m
   Not reviewed by its author. Next: `reviewer-plan`, Opus 5.5 `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). feature 05 core slice planned: 10 cards p6-f05-01..10, ordered after p5-03/p5-09; coordinator edits in plan Risk 9
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: fix High 1
