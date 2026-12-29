@@ -227,3 +227,18 @@ Notes: HEAD a17fab69. No shell: merge-base and tip loops traced by hand; any-too
   scope: `claim.sh`/`lib.sh` guard plus `split.sh`'s two texts). Mediums 5-7 and Low 9 filed as
   `p0f-26-merge-policy-for-split-code-cards.m1-gathered`. Released to review for a fresh round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| chain-includes-risk-fixes | `p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes` |
+| merge-only-when-none-open | `p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open` |
+| claim-path-reads-skip-rule | `p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 3 fix card(s). Remaining scope closed, not parked.
