@@ -86,7 +86,18 @@ Full `npm test` 286 pass, 0 fail; `tsc --noEmit` clean; `npm run build` ok; `git
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: reviewer-code, Opus 5.5 at medium, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/content-policy-refused-topics.test.ts:87-100 (AC3 "row added" test) | After the test inserts a row, it checks only `en[0]`/`hi[0]`. It never checks that the whole list still matches the table. | A mutant that caps the list at the seeded row count, `(await categories()).slice(0,4)`, passes all 6 tests. With a 5th row added it drops `sexual-content`, and no test notices. No realistic code path produces this, so it is Low. |
+
+Notes: Branch 0550379..0d36f42 (2 commits); diff touches only content-policy/index.ts (+12, one export) and the new test file, matching modules: exactly; other content-policy functions untouched; description not returned. Tests first: 744974d fails on the missing export, 0d36f42 passes 6/6. Mutants 7: 6 killed, slice(0,4) survived (finding 1). Trial merge onto f352cc2 clean: npm test 286 (285 pass, 1 skipped env), tsc 0, build 0; aborted, scratch removed.
+````
+- Round 2:
 
 ## Handoff log
 
