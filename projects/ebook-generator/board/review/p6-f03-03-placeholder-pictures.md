@@ -103,6 +103,8 @@ VERDICT: PASS
 Notes: Whole diff (13 files) reviewed against AC1-AC5, ADR 0005, ADR 0009, the map row and the plan. Not a chain card. Tests first (c71f331, 5e551af before e6c5193); only declared modules. Card's tests 38/38. Trial merge onto 5fb0163 clean, lockfile unchanged: npm test 426 (425 pass, 1 skipped env), tsc 0, next build 0; aborted. Mutants 7 of 11 caught; 2 uncaught are rows 5-6, 2 are equivalent. sharp pinned exactly; lockfile only drops "optional" on sharp and its three deps; offline --ignore-scripts install works, nothing downloaded at run time. Performance: 0.78-1.0 s per picture, 502 KB; Premium's 46 pictures fit easily in one attempt's 3,600 s. sharp failure stores nothing; db failure after put rolls back and removes the picture (tested); migration path form correct.
 ````
 
+- Closure: Passed round 1; Mediums 4-6 and Low 7 to `p6-f03-03-placeholder-pictures.m1-gathered`; finding 1 to `architecture/known-issues-architecture-part2.md`; findings 2-3 to `p4-a23-images-settings-adr`; merged at 097e54f.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -117,3 +119,4 @@ Notes: Whole diff (13 files) reviewed against AC1-AC5, ADR 0005, ADR 0009, the m
   4. A picture takes about 2 s at 2067 x 1240 (ADR 0005 says about 1 s) and weighs 474 KB (ADR: 0.27 to 0.74 MB).
   5. The worktree's `node_modules` is a clone of a sibling worktree's; nothing was downloaded.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 1 PASS; follow-ups filed (`.m1-gathered`, `p4-a23-images-settings-adr`, known-issues part 2 finding 1); merged at 097e54f (merge-card.sh, run 1, offline install; 425 pass, 1 skipped); closing.
