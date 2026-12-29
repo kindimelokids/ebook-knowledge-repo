@@ -4,7 +4,7 @@ title: "Keep a book being made, then its first version with its screen PDF, in t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/test/library.test.ts, ebook-app/test/blob-store.test.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -147,3 +147,4 @@ Notes: Round 2 scope only (fix commit ac2065c). The fix test holds the book row 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (round 1 FAIL, High 1; coordinator decisions, owner-delegated): `ebook-app/test/library.test.ts` and `ebook-app/test/blob-store.test.ts` added to `modules:` (Medium 3). Medium 2 and Lows 6-7 gathered in `p6-f03-02-first-version-in-library.m1-gathered`. Medium 4 (map and `account-deletion.md` sync) recorded in `architecture/known-issues-architecture-part2.md`. Medium 5 (`library.setup()` at start-up) needs no change here: `p6-f03-12` AC6 now has web and worker start-up call `library.setup()`.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 2). round 1 High 1 fixed; ready for round 2
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 2 PASS; merged at ff73cb0 (merge-card.sh run 2 after the known start-up tmpdir flake on run 1); closing.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. Passed: round 2 VERDICT: PASS
