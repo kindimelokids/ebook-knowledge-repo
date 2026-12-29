@@ -4,7 +4,7 @@ title: "claim.sh holds a folder and a file inside it apart: module paths compare
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/claim.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 milestone: M1
@@ -113,3 +113,4 @@ Exception (High 1), coordinator decision 2026-12-29, owner-delegated: the `claim
 - 2026-12-29 implementer: tests first (1564553c, 24 fail); implemented module_overlap in lib.sh, claim.sh message, claim-protocol.md; full factory suite green; released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). prefix-aware module holds; AC-to-evidence in Pre-flight
 - 2026-12-29 implementer (round-1 fix): the diff edited `factory/scripts/claim.sh`, which the card did not declare. Recorded exception, coordinator decision (owner-delegated): `claim.sh` added to `modules:`; no other card in flight or in todo/ declares it. Low 5 fixed: the failing-first commit is 1564553c, not e4c9618c. Mediums 2-4 seeded as `.m1-gathered` and `.m2-gathered`.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: High 1 accepted as exception, Low 5 fixed, m1/m2 gathered
