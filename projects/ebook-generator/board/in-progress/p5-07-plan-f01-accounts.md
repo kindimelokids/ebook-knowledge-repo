@@ -4,7 +4,7 @@ title: "Plan feature 01 (accounts), email link and Google sign-in, for the core-
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-01-accounts.md, projects/ebook-generator/plans/feature-01-accounts.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -170,3 +170,4 @@ Notes: Reviewed at HEAD 8201392. Exclusivity over 69 open cards (parent/child as
   `p0f-55-lean-review.m1-gathered` overlaps this card; re-run exclusivity after `p5-05` and the `p5-02` fix cards land.
   Next: `reviewer-plan`, Opus 5.5 `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). plan feature-01-accounts (core: email link, Google, sessions, language, admin): 7 cards p6-f01-01..07; feature 01 amended for D4, G9-G11; pre-flight and exclusivity done
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix Highs 1-3
