@@ -44,7 +44,9 @@ names_in() {
   while IFS= read -r f; do
     n=$((n + 1))
     case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
-    { grep -n -i -E "$NAMES_I" "$f"; grep -n -E "$NAMES_S" "$f"; } | sort -u | grep -v -E "$keep" | sed "s|^|$f:|"
+    # a link's path (".../en/sub-agents") is an address, not a use of the tool: blank it first
+    sed -E 's#https?://[^[:space:]),>]*##g' "$f" > "$T/stripped"
+    { grep -n -i -E "$NAMES_I" "$T/stripped"; grep -n -E "$NAMES_S" "$T/stripped"; } | sort -u | grep -v -E "$keep" | sed "s|^|$f:|"
   done < <(files_of "$r")
   [ "$n" -gt 0 ] || echo "$r: read no rule files, so nothing was checked"
 }
