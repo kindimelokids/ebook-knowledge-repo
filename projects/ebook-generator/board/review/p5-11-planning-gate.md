@@ -4,7 +4,7 @@ title: "The Phase 5 gate packet: plans passed, no overlapping or vague cards, ow
 phase: 5
 agent: orchestrator
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/phase-5-gate.md]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: knowledge-repo
@@ -12,8 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T10:56:58+0530
 branch: 
 created: 2026-12-29
-review_round: 0
-review_lines: 0
+review_round: 1
+review_lines: 1
 ---
 
 # p5-11-planning-gate — The Phase 5 gate packet: plans passed, no overlapping or vague cards, owner bulk review
@@ -110,8 +110,11 @@ named. `factory/scripts/tests/any-tool.sh` and `known-issues-rule.sh` exit 0 (ru
 
 Reviewer: `reviewer-plan`, Opus 5.5 at `xhigh` (phase-gate card, HANDOFF §Decisions 2026-12-28 review depth). Author: Opus 5.5 at `high`.
 
+- Round 1: pending
+
 ## Handoff log
 
 - 2026-12-29: seeded by the coordinator (s-…747442ec) after `p5-10` passed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: packet written (`plans/phase-5-gate.md`, 293 lines; `plans/INDEX.md` row 10). AC3 fix: `p6-f05-08` criteria framed as Given/when/then (logged on that card). AC2 walk: 3 hits in `p6-f05-11` AC5 left open as owner item 22. Scripts in `/private/tmp/claude-501/s/911132847170/scratchpad/p511/`. Next: review by `reviewer-plan`, Opus 5.5 `xhigh`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). Phase 5 gate packet: 0 p6 overlaps, 3 walk hits in p6-f05-11 AC5 (owner item 22), 0 vague cards after p6-f05-08 fix, 22 bulk-review items
