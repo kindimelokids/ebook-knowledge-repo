@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit
 title: Fix surviving finding — newest-match-drops-user-commit
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -112,3 +112,4 @@ Notes: Release 483755e9, every tests/*.sh under /bin/bash 3.2 exit 0 (board-scri
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: done. Failing checks `ce61edd0` (12 FAIL on the old code), fix `95a5ccd9` (ids after the final rebase). Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Files: `lib.sh`, `tests/board-scripts.sh`, `claim-protocol.md` (one paragraph). The parent's Low 3 and Low 4 are on `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, which depends on this card. Released to review/.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
