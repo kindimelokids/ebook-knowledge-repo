@@ -4,7 +4,7 @@ title: "Declare src/app per route folder, so screen cards of different features 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/known-issues-architecture-part2.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 milestone: M3
@@ -13,7 +13,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T22:06:42+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -111,6 +111,8 @@ VERDICT: FAIL
 Notes: measure.py reproduces run-output.txt byte for byte (53/55/54/37/37) under three hash seeds, and on current HEAD. The 30/6 link split, 23 links inside one feature, 36/42 and 84/141 counts check out. The 3 KEEP edges are sound. Findings 1 and 2 come from the reviewer's own probes in a scratch copy (milestone-ordered script; upstream-card diff). Passed: the gate (Decision 7), layouts, route groups, not-found and glue files, the languages split for read-only reuse, api/admin and admin prefixes, route names matching the surface. Not verified: the Next.js page cited as E2.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` round 1 Medium 4): seeded on the
@@ -139,3 +141,4 @@ Notes: measure.py reproduces run-output.txt byte for byte (53/55/54/37/37) under
   `architecture/INDEX.md` line counts updated. `modules:` gains `known-issues-architecture-part2.md` and
   `architecture/INDEX.md` for that, on the coordinator's instruction; no in-flight card held either. Medium 10 also fixed
   (the AC table above), as it costs one table.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2), claimed as 's-Prashants-MacBook-Pro-29c28627'. round 1 fixes done; round 2
