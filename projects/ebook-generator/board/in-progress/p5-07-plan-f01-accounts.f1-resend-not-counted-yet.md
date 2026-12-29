@@ -109,11 +109,29 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC2 | AC2's *Found* note; plan `:52-55`; 04 AC1 `:49-52` | Yes |
 | AC3 | AC3's *Check* | Yes |
 
-Checks 2026-12-29: exclusivity over all 80 open cards (method as the parent's Pre-flight): 12 unordered pairs, none with a
+Checks 2026-12-29 (round 1 fix rerun: 78 open cards, 10 unordered pairs, none with a `p6-` card or this card or `.f2`; no cycle, no missing dependency; both scripts pass): exclusivity over all 80 open cards (method as the parent's Pre-flight): 12 unordered pairs, none with a
 `p6-` card or this card, no cycle, no missing dependency; `known-issues-rule.sh` and `any-tool.sh` pass. Known-issues
 lists by the rule: the find gives the same 18 lists; this card adds no module, so the parent plan's accounting stands;
 `known-issues-f01.md` read whole (round 2 findings 3-6 belong to `.f2` and the coordinator). For the coordinator:
-`plans/INDEX.md` row 3's line count is now 200 (outside this card's modules).
+`plans/INDEX.md` row 3's line count is now 202 (outside this card's modules).
+
+**Round 1 fix (2026-12-29).**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| High 1 — nothing kept the AC1/AC3 groups inside L1-L3 and past the bot check once card 05 turns them on; the class walk was forward only | Yes: at `72a59e24` 01's group rule (`:45-47`) bound each group only to its own card; 01 AC1 said only "no limit is tested"; Risk 7 called the double "a failing double in tests"; a resend at t0 after a request at t0 passes at 04 and is `429 L2` at 05 | 01's group rule: each group passes unchanged at every later card through 05; each test has its own address, requester and empty store, stays inside the L2/L3 windows by the set clock, and the bot-check double passes unless an AC4-group test sets it to fail (`p6-f01-01…md:45-51`); 01 AC1's resend test moves the clock more than a minute first (`:59-60`); 05 AC5 names the AC1-AC3 groups as passing unchanged (`p6-f01-05…md:56-58`); plan test-first note (`plans/feature-01-accounts.md:42-46`), Risk 7 (`:193`) | Walk below, both directions |
+| Low 2 — which limits a resend counts against was stated three ways | Yes: 01 AC4 named none, 05 AC2 and the interface row L2, Risk 16 L1-L3 | Stated once, in the §Accounts interface row (`:62`): a resend counts against L2 and L3 exactly as a request for its record's address (L3 only for an address with no account); 01 AC4 (`:72-75`, with an L3 test), 05 AC2 (`:47-48`) and Risk 16 point there | `grep -n "against L2 like\|counts for its record"` over the plan and cards: no match |
+
+Walk, both directions (each group at its own card and at every later card through 05):
+
+| Group | At 02 | At 03 | At 04 | At 05 |
+|---|---|---|---|---|
+| AC2 (Google) | built here | admin adds no rule to sign-in | email link adds no rule to Google | L1-L3 apply only to `POST /api/auth/link`; Google sends none |
+| AC1 (link, resend, refusals) | not yet required | — | built here; the bot-check port is accepted and ignored | own address and requester per test, at most one request a minute and three a day each, resend after the minute, double passing: inside L1-L3 |
+| AC3 (one account, both ways) | not yet required | — | built here | one link request per test, own address and requester, double passing |
+| AC4 (limits) | not yet required | — | not yet required | built here |
+
+Cards 06 and 07 add no limit and no rule to `accounts`' sign-in; they wire routes and screens and write their own tests.
 
 ## Review
 
@@ -141,3 +159,4 @@ Notes: Scope 72a59e24 at HEAD 9c4682a. "counted by L2" and "same limits" gone; c
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: the counted resend moved to 01's AC4 group (card 05); 04 names no limit; the unused bot-check port pinned in the plan. Ready for review (`reviewer-plan`, Opus 5.5 high, fresh: not a reviewer of the parent).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). fix: counted resend in card 05 group; card 04 names no limit; unused port pinned
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL recorded; fixed High 1 (01's group rule keeps AC1-AC3 inside L1-L3 and the bot check at every later card; walked both ways) and Low 2 (a resend counts against L2 and L3, stated once in §Accounts interface). Ready for round 2 (a fresh `reviewer-plan`).

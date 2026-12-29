@@ -44,7 +44,11 @@ app and its test runner, through its chain.
 
 Each criterion's tests are a named group, `f01-ac1-…` to `f01-ac4-…`, so a build card can be pointed at the groups it
 must pass: `p6-f01-02` passes AC2; `p6-f01-04` passes AC1 and AC3; `p6-f01-05` passes AC4; each **unchanged** (plan
-Risk 8 is the only allowed exception).
+Risk 8 is the only allowed exception). Each group must also pass, unchanged, at every later card through `p6-f01-05`,
+so the AC1-AC3 groups stay inside L1-L3 before those exist: every test starts from an empty store with its own address
+and its own requester (nothing shared between tests); by the set clock no test sends a second request for one address
+and requester within a minute or a fourth within a day, nor asks for more than ten new addresses from one requester
+within an hour; the bot-check double passes every token unless a test in the AC4 group sets it to fail (plan Risk 7).
 
 - [ ] AC1 — Given `accounts` built with its ports given (plan §Accounts interface: a fake Google, `messaging`'s fake, a
   set clock, a bot-check double), then one test per criterion of `p6-f01-04` AC1 and AC3: a link requested for a known
@@ -52,7 +56,8 @@ Risk 8 is the only allowed exception).
   malformed address gets `400 malformed-email` and none; a link opened at 59:59 signs in (the account made at first use,
   in the request's language), at 60:01 is refused `expired`, a second time `used`, both with a `resend` reference and
   no address in the URL, an unknown token `invalid` with none; `{resendOf}` sends a new link to the same address,
-  and past 24 hours gets `400 resend-unknown` (no limit is tested in this group: card 04 builds none); two opens of one link at once give one session
+  and past 24 hours gets `400 resend-unknown` (no limit is tested in this group, card 04 builds none; the resend test
+  moves the set clock more than a minute past its request first, by the rule above); two opens of one link at once give one session
   (feature-01 AC3, AC13; ADR 0007 Decision 4; plan Risk 16).
 - [ ] AC2 — Google half, needing no email-link route: given the fake Google answers a confirmed address, then the first
   sign-in makes the account in the request's language and publishes `UserSignedUp` once, a second sign-in reaches the
@@ -64,8 +69,9 @@ Risk 8 is the only allowed exception).
 - [ ] AC4 — Given limits L1-L3 (ADR 0007 §Limits), then: a failing bot check gets `403 bot-check`, nothing sent; per
   address and requester, a second request within a minute and a fourth in a day get `429 limit L2` with `retryAt`, while
   another requester for the same address is served; per requester, an eleventh new address in an hour gets `429 limit L3`
-  while a known address is never counted; a resend by `{resendOf}` counts as a request for its record's address (a
-  request, then its resend within a minute, gets `429 limit L2`); and 100 concurrent requests from one requester for
+  while a known address is never counted; a resend by `{resendOf}` counts against L2 and L3 as a request for its record's
+  address (plan §Accounts interface): a request, then its resend within a minute, gets `429 limit L2`, and resends for
+  eleven addresses with no account from one requester within an hour get `429 limit L3` on the eleventh; and 100 concurrent requests from one requester for
   one address send exactly one email.
 - [ ] AC5 — Given no implementation yet, when the suite runs, then every test fails with a message naming the missing
   behaviour, not an import error; the requests, responses and calls are exactly plan §Accounts interface's; fixtures
