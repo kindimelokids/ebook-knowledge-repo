@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards
 title: Decide whether a code card that closes by splitting merges its branch
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -248,3 +248,4 @@ See standards/review-loop.md#the-split.
   appended to `.m1-gathered`. Coordinator's decision (owner-delegated 2026-12-29: recommended
   option): chain state comes from a script, seeded as `p0f-61-claim-respects-open-chains`. AC2 and
   AC3 unticked with the fix cards beside them. Closed as split.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. round 2 split into 3 fix card(s)
