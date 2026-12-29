@@ -54,6 +54,19 @@ Gathered per speed-up (b). Source: `p6-f04-01-dated-disclaimer-wording` round 1 
 
 ## Pre-flight
 
+- Modules touched: `content-policy` (index.ts, migration 003) and `test/content-policy-disclaimer.test.ts` only. Failing tests committed first (151 tests, 7 failing before the code). Full suite 151/151, tsc 0, build ok, git status clean.
+
+| AC | Evidence |
+|---|---|
+| AC1 | `draftsInForce(at)` returns each kind/language whose wording in force is `draft`; test "AC1 (m1)". Start-up wiring is outside this module: the caller (start-up, B20 admin) must call it. |
+| AC2 | migration 003: statement trigger on truncate; test renamed and rejects `truncate`. Owner `disable trigger` is still possible and named in the migration. |
+| AC3 | Decided here: `disclaimer` returns `{error:'invalid-input', field:'at'}` for a bad `at`, no throw. Map edit (refusal shapes, `at`, `draftsInForce`, `{ai, now}`) is map-sync's. |
+| AC4 | regex case-insensitive, value upper-cased before `Date`; test "AC4 (m1)". |
+| AC5 | Not done: owner decision on the legal "lawyer and client relationship" sentence. Wording text unchanged, still UNVERIFIED drafts awaiting owner approval and a native Hindi check. |
+| AC6 | Nothing to do. |
+| AC7 | test "AC7 (m1)": +05:30 and -04:00 past values refused, equal allowed. |
+| AC8 | `now()` read once in `setDisclaimer`; test "AC8 (m1)". |
+
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
@@ -63,3 +76,4 @@ Gathered per speed-up (b). Source: `p6-f04-01-dated-disclaimer-wording` round 1 
 
 - 2026-12-29 implementer: seeded at the closure of `p6-f04-01-dated-disclaimer-wording`. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-29 implementer (Sonnet 5.5): built test-first, branch pushed unmerged. Open for the owner/map-sync: AC5 legal sentence; map row for the new shapes; something must call `draftsInForce` at start-up. No paid call, no .env.local read.
