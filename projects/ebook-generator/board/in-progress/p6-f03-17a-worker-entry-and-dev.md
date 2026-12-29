@@ -4,14 +4,14 @@ title: "npm run dev starts the web process and a worker that reaches the same da
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-30T02:11:34+0530
+branch: card/p6-f03-17a-worker-entry-and-dev
 created: 2026-12-30
 ---
 
@@ -98,3 +98,4 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 3): split out of
   `p6-f03-17` by the coordinator's decision (owner-delegated: recommended option). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: claimed.
