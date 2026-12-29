@@ -250,3 +250,4 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
   `tsconfig.json` exclusion of `tests/` from `tsc --noEmit` (round 1 finding 18) is still not this card's module. Released
   to `review/` for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). adapted to map-sync and ADR 0010; app 2ab29a2; 68 of 68 fail naming the missing module
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: coordinator note (tests/PENDING decision, 2026-12-29): at closure this card's branch merges normally, after `p6-f02-pending-test-suites` lands; its PENDING line (`tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`) is already planned there. This supersedes any "not merged at closure" note on this card.
