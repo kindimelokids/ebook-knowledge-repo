@@ -267,8 +267,9 @@ module_holder() {
 # --- review record -----------------------------------------------------------
 # card_verdicts <card-file> -> one word per line, in order: PASS, FAIL or BLOCKED
 # for each review round, SPLIT or ACCEPTED for split.sh's markers.
-# A SPLIT or ACCEPTED marker counts only below the "## Handoff log" heading, where split.sh
-# writes it: a review above that heading may quote one.
+# A SPLIT or ACCEPTED marker counts only below the last "## Handoff log" heading (outside a
+# fence), where split.sh writes it: a review above that heading may quote one, and may quote
+# a "## Handoff log" line before it. (The first pass finds that heading: ask "log".)
 # A verdict counts only on a line of its own (it may be indented) inside a
 # "## Review" section, and only the first after that heading or after each
 # "- Round N:" line: whatever follows it in the same round is the reviewer's text,
@@ -280,7 +281,14 @@ module_holder() {
 #   <number>  "<line> <verdict> <count>": the last "- Round <number>:" line, the verdict
 #             under it ("-" for none), and how many such lines there are
 card_verdicts() {
-  awk -v ask="${2:-}" '
+  local logat=0
+  if [ -z "${2:-}" ]; then
+    logat="$(awk -v ask=log -v logat=0 "$KR_VERDICTS_AWK" "$1")"
+    [ "${logat:-0}" -gt 0 ] || logat=999999999        # no log heading: no marker counts
+  fi
+  awk -v ask="${2:-}" -v logat="${logat:-0}" "$KR_VERDICTS_AWK" "$1"
+}
+KR_VERDICTS_AWK='
     function out(word) { if (ask == "") print word }
     function settle() { if (above != "" && !rounds) out(above); above = "" }
     # The fence on this line: its character, how many, and whether text follows.
@@ -296,9 +304,9 @@ card_verdicts() {
     n && F_char == char && n >= open && F_rest == "" { open = 0; next }
     !open && /^## / { if (review) end = NR - 1
                       settle(); review = /^## Review/; waiting = review; rounds = round = 0 }
-    !open && /^## Handoff log/ { logged = 1 }
-    !open && logged && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
-    !open && logged && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
+    !open && /^## Handoff log/ { lastlog = NR }
+    !open && NR > logat && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
+    !open && NR > logat && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
     !open && /^## Review — outcome: FOLDED into [^ ]/ { out("FOLDED") }
     !open && review && /^[ \t]*- Round [0-9]+:/ {
       waiting = rounds = 1; round = $0; sub(/^[ \t]*- Round /, "", round); round += 0
@@ -309,8 +317,9 @@ card_verdicts() {
       waiting = 0 }
     END { settle(); if (ask == "open" && open) print at
           if (ask == "end") print (review ? NR : end + 0)
-          if (line) print line " " verdict " " count }' "$1"
-}
+          if (ask == "log") print lastlog + 0
+          if (line) print line " " verdict " " count }'
+
 # A fence that is never closed hides every round and marker below it.
 require_closed_fences() {
   local at; at="$(card_verdicts "$1" open)"
@@ -483,6 +492,7 @@ kr_sync_report() {
 KR_PUSH_ERR=""
 kr_push() {
   kr_has_remote || return 0
+  kr_hold_check
   KR_PUSH_ERR="$(LC_ALL=C git -C "$KR_ROOT" push --quiet -u origin "$(kr_branch)" 2>&1)" && return 0
   case "$KR_PUSH_ERR" in
     # The second line is two pushes landing at the same moment.
@@ -508,6 +518,10 @@ $KR_PUSH_ERR
     git -C $(shquote "$KR_ROOT") push"
 }
 
+# The command that publishes a commit that origin refused because it had moved: origin's commits
+# come in first, or the push is refused again.
+kr_keep_it() { printf 'git -C %s pull --rebase --autostash && git -C %s push' "$(shquote "$KR_ROOT")" "$(shquote "$KR_ROOT")"; }
+
 # kr_take_back <path>...: undo the move that kr_commit_paths just committed and that
 # could not be pushed. Only these paths are touched: other commits stay, and so does
 # whatever else is edited or staged. (A reset to the commit before would unstage it.)
@@ -516,12 +530,13 @@ kr_take_back() {
   kr_git merge-base --is-ancestor "$KR_MOVE_COMMIT" HEAD 2>/dev/null \
     || die "the commit of the move was replaced in this checkout (amended?) and is not pushed. Nothing was dropped.
   git said: $KR_PUSH_ERR
-  What the script committed is $KR_MOVE_COMMIT; HEAD has what replaced it. To keep it: git -C $(shquote "$KR_ROOT") push
+  What the script committed is $KR_MOVE_COMMIT; HEAD has what replaced it.
+  To keep it: $(kr_keep_it)
   If origin has moved, somebody may have the card: look there before you choose."
   kr_git update-ref HEAD "$KR_MOVE_COMMIT^" "$KR_MOVE_COMMIT" 2>/dev/null \
     || die "the move is committed in this checkout but not pushed, and another commit was made on top of it.
   Nothing is lost. git said: $KR_PUSH_ERR
-  To keep both: git -C $(shquote "$KR_ROOT") push
+  To keep both: $(kr_keep_it)
   To give the move up: git -C $(shquote "$KR_ROOT") rebase --quiet --autostash --onto $KR_MOVE_COMMIT^ $KR_MOVE_COMMIT
   If origin has moved, somebody may have the card: look there before you choose."
   MOVE_PATHS=("$@"); MOVE_BASE="$(kr_git rev-parse HEAD)"; trap kr_undo_move EXIT
@@ -549,7 +564,7 @@ kr_undo_move() {
     warn "$KR_NO_PUSH"
   elif ! kr_git diff --quiet "$MOVE_BASE" HEAD -- "${MOVE_PATHS[@]}"; then
     warn "the move is committed in this checkout, by this script or with another commit, but not pushed.
-  To keep it: git -C $(shquote "$KR_ROOT") push
+  To keep it: $(kr_keep_it)
   To drop it, undo that commit first: git -C $(shquote "$KR_ROOT") log -2"
   elif kr_put_back; then warn "nothing was moved: the board is as it was"
   else warn "the move is half done, and git would not let it be undone. See:
@@ -620,44 +635,84 @@ moved_once() { # an editor that saves a card where it was would put it in two co
       || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
   done
 }
-# kr_own_commit <token> <reflog length before>: the exact id of the commit the script just made.
+# kr_own_commit <token>: the exact id of the commit the script just made, or nothing.
 # A hook may amend it, or add commits on either side, so HEAD does not say. The reflog of HEAD
-# does: of the entries made since, the oldest whose commit holds the made-up token is ours, as it
-# was when it was made. Without a reflog: the oldest of the newest 30 commits that hold the token
-# (an amended one would be taken for ours). Fails if there is none.
+# does: the token is made up for this one commit, so the oldest entry whose commit holds it as a
+# whole line is ours, as it was when it was made (an amend keeps the token, and comes later).
+# The whole reflog is read, not a window of it: how many entries there were before, or whether
+# some expired meanwhile, does not matter. No entry is no proof, and then nothing is ours.
 kr_own_commit() {
-  local c after n
-  after="$(kr_git reflog show --format=%H HEAD 2>/dev/null | wc -l | tr -d ' ')"; n=$((after - $2))
-  if [ "$n" -gt 0 ]; then
-    for c in $(kr_git reflog show --format=%H HEAD | awk -v n="$n" 'NR <= n { a[NR] = $0 } END { for (i = (NR < n ? NR : n); i > 0; i--) print a[i] }'); do
-      if kr_git log -1 --format=%B "$c" | grep -qF -- "$1"; then printf '%s' "$c"; return 0; fi
-    done
-  fi
-  c="$(kr_git rev-list -n 30 --fixed-strings --grep="$1" HEAD | tail -n 1)"
+  local c; c="$(kr_git log -g --format=%H --grep="^$1\$" HEAD 2>/dev/null | tail -n 1)"
   [ -n "$c" ] && printf '%s' "$c"
 }
+# kr_hold_write <commit> <landed> <base>: the commit takes back what landed before it
+# (<landed> is its parent, <base> what it was built on). Nothing may push it: write down, in a
+# file of this checkout, each path that landed changed and the blob that <base> had of it, which is
+# what the commit leaves in HEAD. kr_hold_check lets the next script go on once HEAD has none of
+# those states, whichever way the user got there (restored the file, rebased, dropped the commit).
+KR_HOLD_FILE=""
+kr_hold_file() { printf '%s/factory-no-push' "$(kr_git rev-parse --absolute-git-dir)"; }
+kr_hold_write() {
+  local moved="" p lines
+  for p in "${MOVE_PATHS[@]}"; do moved="$moved${p#"$KR_ROOT"/}
+"; done
+  lines="$(kr_git -c core.quotePath=false diff-tree -r --no-renames --raw "$3" "$2" \
+    | sed -n 's/^:[0-7]* [0-7]* \([0-9a-f]*\) [0-9a-f]* [A-Z]	\(.*\)$/\1	\2/p' \
+    | while IFS="$(printf '\t')" read -r blob path; do
+        printf '%s' "$moved" | grep -qxF -- "$path" || printf '%s\t%s\n' "$blob" "$path"; done)"
+  [ -n "$lines" ] || return 0
+  { printf '# Nothing may push this checkout until the files below are back in HEAD.\n'
+    printf '# Commit %s was built without %s and takes back what that changed.\n' "$1" "$2"
+    printf '# Delete this file to push anyway.\n%s\n' "$lines"; } > "$(kr_hold_file)"
+  KR_HOLD_FILE="$(kr_hold_file)"
+}
+# kr_hold_check: die while a refused commit still takes a landed file back in HEAD; else clear it.
+kr_hold_check() {
+  local f blob path cur still="" zeros=0000000000000000000000000000000000000000
+  f="$(kr_hold_file)"; [ -f "$f" ] || return 0
+  while IFS="$(printf '\t')" read -r blob path; do
+    case "$blob" in ''|'#'*) continue ;; esac
+    cur="$(kr_git rev-parse --verify --quiet "HEAD:$path" 2>/dev/null || true)"; [ -n "$cur" ] || cur="$zeros"
+    [ "$cur" != "$blob" ] || still="$still
+    $path"
+  done < "$f"
+  [ -n "$still" ] || { rm -f "$f"; return 0; }
+  die "an earlier move in this checkout was refused, and HEAD still has it: it takes these files back
+  from commits that landed before it, so nothing is pushed:$still
+  See $f. Put the files back and commit (git -C $(shquote "$KR_ROOT") log -5 shows the commits), then run this again.
+  To push anyway, delete $f."
+}
 kr_commit_paths() {
-  local msg="$1" idx err base token head ours before tries=0; shift
+  local msg="$1" idx err base token head ours tries=0; shift
   idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
   kr_own "$@"
   while :; do
     base="$(kr_git rev-parse HEAD)"
     token="Factory-Move: $$-$tries-$RANDOM$RANDOM"
-    before="$(kr_git reflog show --format=%H HEAD 2>/dev/null | wc -l | tr -d ' ')"
     err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
            && moved_once "$@" && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
            && GIT_INDEX_FILE="$idx" kr_git -c core.logAllRefUpdates=always commit --quiet -m "$msg" -m "$token"; } 2>&1 )" \
       || { rm -f "$idx" "$idx.lock"; die "git refused the commit. git said:
 $err"; }
     rm -f "$idx"
-    ours="$(kr_own_commit "$token" "$before")" || die "the move is committed in this checkout, but it is not clear which commit it is. Nothing is pushed.
-  Look: git -C $(shquote "$KR_ROOT") log -5"
+    ours="$(kr_own_commit "$token")" || {
+      # Nothing proves which commit is ours (its reflog entry is gone). It may be one that a hook
+      # amended, so none is dropped. If the newest holder of the token stands on commits that landed
+      # first, it takes them back: hold the checkout.
+      head="$(kr_git rev-list -n 30 --grep="^$token\$" HEAD 2>/dev/null | tail -n 1)"
+      [ -z "$head" ] || [ "$(kr_git rev-parse --verify --quiet "$head^" || true)" = "$base" ] \
+        || kr_hold_write "$head" "$head^" "$base"
+      die "the move is committed in this checkout, but it is not clear which commit it is. Nothing is pushed, and nothing was dropped.${KR_HOLD_FILE:+
+  It takes back what landed before it: see $KR_HOLD_FILE.}
+  Look: git -C $(shquote "$KR_ROOT") log -5"; }
     # Ours was built on $base. If another commit landed before it, it takes that commit back:
     # drop it, if it is still the newest, and build it again. If not, it must not be pushed.
     [ "$(kr_git rev-parse --verify --quiet "$ours^")" != "$base" ] || break
     if [ "$ours" != "$(kr_git rev-parse HEAD)" ]; then
+      kr_hold_write "$ours" "$(kr_git rev-parse "$ours^")" "$base"
       KR_NO_PUSH="commit $ours holds the move but was built without commits that landed before it, and would take their
-  changes back. Do NOT push. Nothing was dropped. Look: git -C $(shquote "$KR_ROOT") log -5"
+  changes back. Do NOT push. Nothing was dropped.${KR_HOLD_FILE:+ No script of this checkout pushes it until the files are back in HEAD: see $KR_HOLD_FILE.}
+  Look: git -C $(shquote "$KR_ROOT") log -5"
       die "the move was committed in this checkout after another commit landed, and then changed or covered.
   $KR_NO_PUSH"
     fi
@@ -671,6 +726,7 @@ $err"; }
 }
 
 require_clean_board() {
+  kr_hold_check                               # before anything pulls, rebases or pushes
   require_no_conflict                         # it says what to do; "discard" would be bad advice
   # --untracked-files: a setting of the user may hide them, and they matter here.
   if [ -n "$(kr_git status --porcelain --untracked-files=all -- "projects/$PROJECT/board")" ]; then

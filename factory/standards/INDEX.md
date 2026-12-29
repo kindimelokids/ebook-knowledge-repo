@@ -5,7 +5,7 @@
 
 | # | Standard | Read it when | Lines |
 |---|---|---|---|
-| 1 | [claim-protocol.md](claim-protocol.md) | **Every session, first thing.** Taking or finishing work. | ~220 |
+| 1 | [claim-protocol.md](claim-protocol.md) | **Every session, first thing.** Taking or finishing work. | ~250 |
 | 2 | [definition-of-done.md](definition-of-done.md) | Before moving a card out of `in-progress/`. | ~290 |
 | 3 | [review-loop.md](review-loop.md) | You are reviewing, or your output is being reviewed. | ~296 |
 | 4 | [severity-rubric.md](severity-rubric.md) | Tagging or triaging a review finding. | ~65 |

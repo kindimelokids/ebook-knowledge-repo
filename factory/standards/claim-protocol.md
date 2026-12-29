@@ -201,11 +201,25 @@ moved, or origin changed a file you are editing or added one you have untracked,
 then says how to get the staged version. None of this makes a shared checkout safe.)
 
 Every commit a script makes for a move ends with a line `Factory-Move: <pid>-<try>-<random>`, made up
-for that one commit. The script also notes the commit's id from the reflog as it is made. Together they
-are how it tells its own commit from yours when another commit lands beside it (a hook, a
-`git commit -C HEAD`, an amend). It drops only a commit it can prove is its own and still the newest; when
-that is not so (yours amended or covered it), it refuses, names the commit, and drops nothing. Leave the
-line in if you amend that commit.
+for that one commit. The script finds its own commit by that line, as a whole line, in the whole reflog of
+HEAD (the oldest entry that holds it; an amend keeps the line and comes later), so a hook, a
+`git commit -C HEAD` or an amend cannot be taken for it, and a reflog that is short, trimmed or
+expiring does not matter. The commit runs with `core.logAllRefUpdates=always`, so the entry is there
+even where the setting is off. If no entry holds the line (a hook wiped the reflog), nothing proves which
+commit is ours: the script refuses, names what to look at, and drops nothing. It drops only a commit it can
+prove is its own and still the newest; when that is not so (yours amended or covered it), it refuses, names
+the commit, and drops nothing. Leave the line in if you amend that commit.
+
+A refused commit that was built without a commit that landed before it takes that commit's files back, and
+`git push` would publish the deletion. So the refusal writes `.git/factory-no-push` (the git dir of
+this checkout): the paths that landed, and the state the refused commit leaves them in. Every later
+`claim.sh`, `release.sh` and `split.sh` in that checkout stops at its first step while HEAD still has
+one of those states, naming the files, and nothing is pushed. It lets go by itself once HEAD has none of them,
+whichever way you got there (put the files back and commit; rebase; drop the commit). To publish anyway,
+delete the file. A plain `git push` by hand is not stopped.
+
+When a push is refused because origin moved, the way to keep the commit is `git pull --rebase --autostash`
+and then `git push`; a bare `git push` is refused again.
 
 ## Worktree rule
 

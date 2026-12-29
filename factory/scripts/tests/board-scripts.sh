@@ -1131,11 +1131,11 @@ landed_then() { # landed_then <card> <file> <hook command>
   local c="$1" f="$2"
   reset_to_origin "$A"; rm -f "$TMP/landed-46" "$A/$f"
   shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
-  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > '"$f"' && "'"$REAL_GIT"'" add '"$f"' && "'"$REAL_GIT"'" commit -qm before -- '"$f"' )
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > '"$f"' && "'"$REAL_GIT"'" add '"$f"' && "'"$REAL_GIT"'" commit -qm "before '"$c"'" -- '"$f"' )
 fi ;; esac'
   printf '#!/bin/sh\ncase "$GIT_INDEX_FILE" in *factory-index*) ;; *) exit 0 ;; esac\n[ -e %s.v ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s.v; git add %s.v\n%s\n' "$f" "$f" "$f" "$3" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
   check "46 AC2 a commit lands first, then ours changes ($3): refused" not_shimmed "$A" claim "$c"
-  check "46 AC2 ... the user's commit is still in the history" equal "$(git -C "$A" log --format=%s | grep -c '^before$')" 1
+  check "46 AC2 ... the user's commit is still in the history" equal "$(git -C "$A" log --format=%s | grep -c "^before $c\$")" 1
   check "46 AC2 ... and the message says not to push"    says "Do NOT push"
   check "46 AC2 ... and does not advise it"              silent "To keep it: git"
   rm "$A/.git/hooks/post-commit"
@@ -1154,12 +1154,14 @@ held_after() { # held_after <card> <file> <next card> <how the next script is ru
   check "46m AC3 ... and nothing is pushed"              equal "$(git -C "$A" rev-parse origin/master)" "$tip"
   case "$5" in
     commit) git -C "$A" commit -qm "restore $f"
-            check "46m AC3 once the file is back in HEAD, the next script runs" run "$A" claim "$nc" ;;
+            check "46m AC3 once the file is back in HEAD, the next script runs" run "$A" claim "$nc"
+            git -C "$A" fetch -q
+            check "46m AC3 ... and publishes the file"   equal "$(git -C "$A" show origin/master:$f 2>/dev/null)" x ;;
     remove) rm -f "$A/.git/factory-no-push"
-            check "46m AC3 once the user lifts it, the next script runs" run "$A" release "$c" todo ;;
+            check "46m AC3 once the user lifts it by hand, the next script runs" run "$A" release "$c" todo
+            git -C "$A" fetch -q
+            check "46m AC3 ... and pushes"               differ "$(git -C "$A" rev-parse origin/master)" "$tip" ;;
   esac
-  git -C "$A" fetch -q
-  check "46m AC3 ... and publishes the file"            equal "$(git -C "$A" show origin/master:$f 2>/dev/null)" x
 }
 landed_then c46-q u32-46.txt "git commit -q -C HEAD -- u32-46.txt.v"
 held_after c46-q u32-46.txt c46-t1 claim commit
@@ -1308,13 +1310,14 @@ git -C "$TMP/real-wt/c46-s" checkout -q --detach; echo x > "$TMP/real-wt/c46-s/l
 FACTORY_WT_ROOT="$TMP/link-wt" run "$A" cleanup
 check "46 AC4 a root through a link: the worktree is live" says "live: $TMP/real-wt/c46-s"
 check "46 AC4 ... and not stray as well"                 silent "stray:"
-# A second worktree of that name stands elsewhere, listed after it: this checkout's own must still be the one read.
-git -C "$APP" worktree add -q --detach "$TMP/other-wt/c46-s" HEAD || abort "second worktree"
+# Another worktree of that name stands elsewhere, and git lists them by path, so it comes after this
+# checkout's own: the own one must still be the one read.
+git -C "$APP" worktree add -q --detach "$TMP/zz-wt/c46-s" HEAD || abort "second worktree"
 FACTORY_WT_ROOT="$TMP/link-wt" \
 check "46 AC4 ... its uncommitted file is found"         refused "$A" release c46-s review
 check "46 AC4 ... and named"                             says "loose.js"
 rm "$TMP/real-wt/c46-s/loose.js"
-git -C "$APP" worktree remove --force "$TMP/other-wt/c46-s"
+git -C "$APP" worktree remove --force "$TMP/zz-wt/c46-s"
 FACTORY_WT_ROOT="$TMP/link-wt" run "$A" worktree remove c46-s
 
 # What the script wrote itself is not copied; the copies that are made are listed.
