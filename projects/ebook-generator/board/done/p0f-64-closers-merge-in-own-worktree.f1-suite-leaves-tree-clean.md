@@ -3,7 +3,7 @@ id: p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean
 title: Fix surviving finding — suite-leaves-tree-clean
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -137,3 +137,4 @@ Closure: Passed; no findings
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: tests/merge-card.sh 0 failures (70 checks); board-scripts.sh in full once: 0 failures (752 ok).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 High fixed: install tests; m14 killed
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS, closed. A knowledge-repo card with no app branch: nothing to merge; the parent `p0f-64-closers-merge-in-own-worktree` closed earlier as SPLIT and its other findings are in `.m1-gathered` (todo/).
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Passed: round 2 VERDICT: PASS
