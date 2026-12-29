@@ -4,7 +4,7 @@ title: "Plan feature 08 (library and downloads), screen-PDF download, for the co
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-08-library.md, projects/ebook-generator/plans/feature-08-library.md]
 depends_on: [p5-04-plan-f05-book-types]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T08:25:24+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p5-06-plan-f08-library — Plan feature 08 (library and downloads), screen-PDF download, for the core-first slice
@@ -138,3 +140,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed; planned `plans/feature-08-library.md` (11 cards `p6-f08-01` to `-11`, 8 phases); spec edits to feature 08 (AC4, AC6, AC9, AC11, AC18, AC24, AC28, A7, D6, D7, the p2-15 note); `plans/INDEX.md` row 8. Owner-delegated 2026-12-28 (recommended option): plan Risks 1-5, 7, 8, 10 and feature 08 D6, D7. **For the coordinator** (plan Risk 16): module-map rows `library` (`download(requester, versionId, format)`, `open(token)`, `unavailableFiles()`, `disclaimerOf`'s shape, `addVersion`'s refusals, Owns `library_links`), `images` (`read`), `notifications` (`inAppOnly`), `orders` (`listFor`); account-deletion.md rows for `library_links` and the remake columns; SPEC N2 and N4 for remade files; `p6-f03-16` AC4 wording (Risk 6), before it is claimed; f11 plan Risk 11 and `p6-f11-07`'s pointer now to `p6-f08-09` and `-10`; SIGN-OFF's delegated list; `specs/INDEX.md` row 08 (268 lines). Next: `reviewer-plan`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
