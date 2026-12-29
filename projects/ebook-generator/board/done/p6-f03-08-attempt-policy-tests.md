@@ -4,7 +4,7 @@ title: "Write failing tests for an order job's attempts, deadlines, events and s
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tests/f03-generation, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: C
@@ -166,3 +166,4 @@ Notes: 41 of 41 fail for the right reasons, with no import error. A throwaway co
   D1-D5 are in `VERIFY.md` §Settled interfaces (D2 Date times and refusals, D3 no cap, D4 `validator: {judge}` plus `freeChecks`, D5 timers' queue); the stage rule (checking while render, free checks and judge run, `files` while the
   PDF is put in the library) is mine, item 9. Full `npm test` 457 pass, 0 fail; `tsc` and `next build` clean; `pre-review.sh` passes (a) to (e).
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 2). round 2: Highs 1-7 and Lows 9-10 fixed, 41 failing tests
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to done/. Passed: round 2 VERDICT: PASS
