@@ -4,7 +4,7 @@ title: "A book's image count covers its required places: the cover and every cha
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md, projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md]
 depends_on: []
 repo: knowledge-repo
@@ -181,3 +181,4 @@ Closure: Passed. Findings 1-3 to `specs/features/known-issues-f03.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fix: High 1, pick (e) floor + admin-set chapter cap + `p4-09` ceiling, re-weighed on sold sizes; Mediums 2-3, Low 4 filed in known-issues-f03; Low 4 fixed. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fix: High 1, pick (e) floor + chapter cap + p4-09 ceiling
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 PASS recorded; findings 1-3 filed in `known-issues-f03.md` §p5-02-plan-f03-generation.f1-image-count-per-chapter round 2, findings 1-3. Closed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 2 VERDICT: PASS
