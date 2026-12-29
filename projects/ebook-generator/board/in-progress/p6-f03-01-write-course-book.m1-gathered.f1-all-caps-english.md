@@ -3,7 +3,7 @@ id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english
 title: "A text in ALL-CAPS English passes the writer language check: the ALL-CAPS rule leaves it no counted letters"
 phase: 6
 agent: implementer
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
 reviewer: reviewer-code
@@ -14,9 +14,9 @@ parent: p6-f03-01-write-course-book.m1-gathered
 depth: 1
 source: review of p6-f03-01-write-course-book.m1-gathered round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-dedd060d
+claimed_at: 2026-12-30T01:14:19+0530
+branch: card/p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english
 ---
 
 # p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english — fix surviving finding: all-caps-english
@@ -89,3 +89,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p6-f03-01-write-course-book.m1-gathered round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: filled in. Chain order f1, then f3, then f2: every card edits `checks.ts` and `writer.test.ts`. Start from `factory/scripts/chain.sh --tip p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (`split-code-cards.md` §Starting a chain card); implementer Sonnet 5.5 at `high`; milestone M2. Guidance: A text whose letters are wholly or mostly removed by the ALL-CAPS rule counts whole. Keep the ALL-CAPS exclusion for function names mixed into Hindi.
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: claimed.
