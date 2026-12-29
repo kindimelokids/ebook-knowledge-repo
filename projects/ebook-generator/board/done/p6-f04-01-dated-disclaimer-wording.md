@@ -4,7 +4,7 @@ title: "Give the disclaimer wording in force when a book was ordered, per kind a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
@@ -137,3 +137,4 @@ Closure: Passed. Findings 1-2 to `p6-f04-01-dated-disclaimer-wording.m1-gathered
   - For Medium 3: the approval path for the drafts is "add the approved wording as a new row effective from now". With High 1 fixed that is safe for past orders. The m1 card builds a guard against draft wording shipping (the `status` column is read by nothing today and the trigger forbids changing it).
   - Round 1's note that the map row's `setup()` says it seeds only `policy_refused_topics` is a map-side gap for map-sync.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 Highs fixed, awaiting round 2
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 2 VERDICT: PASS
