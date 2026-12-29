@@ -4,7 +4,7 @@ title: "Re-plan the board to milestones A-F and a side track, with the shortest 
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules:
   - projects/ebook-generator/plans/milestones.md
   - projects/ebook-generator/plans/INDEX.md
@@ -164,6 +164,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-30T01:34:59+0530
 branch: 
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p5-replan-milestones-a-f — Milestones A-F and the side track
@@ -254,3 +256,4 @@ is claimable.
   Exception used: front-matter and log-line edits across `todo/`, and the `milestone:` line on the three in-flight cards
   (coordinator instruction). Not done: the map syncs (recorded in `known-issues-plans.md` §9; this card may not edit
   the map); the B-E re-order (`p5-reorder-milestones-b-to-e`). Next: `reviewer-plan`, Opus 5.5 at `high`.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). milestones A-F planned; A's path 5 cards; reviewer-plan Opus 5.5 high
