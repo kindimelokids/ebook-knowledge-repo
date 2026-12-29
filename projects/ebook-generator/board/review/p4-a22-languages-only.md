@@ -84,8 +84,27 @@ of the list is gone or has a card in done; ADR and README name the same board, `
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `medium`
-- Round 1: pending
-- Round 2: pending
+- Round 1: 2026-12-29, a fresh `reviewer-architecture` (Opus 5.5 medium). PASS.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | adr/0011-app-route-split.md Consequences ("54 → 50") and E1; prototypes/app-route-split/README.md §Results row "the decision" | The decision's claim-time figure of 50 only holds if no card that wires a subscription names the worker entry. That is true only under the folder read, which this ADR rejects. Decision 2 keeps wiring "in the worker entry" (`src/worker`, outside `src/app`), and that is the `-a` row: 47 / **51** / 25. I re-ran it on the board at `d5a54c65` and got 51. The Alternatives row for `_wiring` itself says the folder read is what gives 50. | At the owner's bulk review the claim-time gain reads 54 → 50. For the option actually chosen, the ADR's own measurement gives 54 → 51. The depends_on (47) and M1-M3 (25) figures are not affected. |
+| 2 | Medium | adr/0011-app-route-split.md:30-33 (Decision 1) | The `core/` ownership rule is unclear. `core` is said to hold `nav.*`, `notfound.*` and `error.*`. But "a word belongs to the feature of the card that adds it", and the measurement gives `catalogue/core` to `p6-f12-08` only. Nothing says whether a later card may add a `nav.*` or `error.*` key, or which folder it goes in. | An f01 or f08 screen card adds a navigation or error word. Its implementer follows Decision 1's list and puts it in `catalogue/core`, which the card does not hold and `p6-f12-08` does. Either the card has to stop and release, or it edits a folder it never claimed. |
+| 3 | Medium | board/todo/p5-milestone-reorder.md:44-47 (AC2, the fifth-edge sentence) | It is unclear which edge "AC1's script is run with that edge added" means. If it is the ADR's add (`f04-12` depends on `f11-09`), AC1 cannot pass, because that edge is itself an M3 card waiting on an M4 card. | The planner applies the ADR's add literally, sees AC1 fail, and uses AC2's escape route of moving `p6-f04-12` to M4. That shrinks M3 instead of re-ordering it. AC5's seeded quote has a similar slip: "this card's re-ordering" inside it would refer to the re-module card, not to `p5-milestone-reorder`. |
+| 4 | Medium | board/todo/p6-f02-05-topic-refusal-on-form.m1-gathered.md:40, 52 (AC2) | Not in this card's `modules:`. That card's AC2 assumes ADR 0011 puts composition in `_wiring/orders.ts` and `_wiring/content-policy.ts`, and it cites "Decision 2" as a list of allowed glue files. After this card, Decision 2 means "`src/app` stays whole" and `_wiring` is rejected. | Its implementer works AC2 against a decision that no longer exists, for example by creating `_wiring` files. This goes to known-issues or the coordinator, because the card is outside this one's scope. |
+| 5 | Low | plans/milestones.md:272-278 (§Next speed lever); board/HANDOFF.md:229 | Both still describe naming route folders as the planned lever. Neither file is in this card's `modules:`. | A planner reading milestones.md expects screen cards to be re-moduled to route folders. That conflicts with `p5-milestone-reorder` AC5's languages-only re-module. |
+| 6 | Low | adr/0011-app-route-split.md E5; README §Whitelist | "The f1 round 1 reviewer read all of them" is not true of `f04-01.m3`, newly lost by `f04-11` and `f12-01`. | Nothing breaks: I read both rows. `f04-01.m3` only names `test/instrumentation.test.ts`, and neither card relies on it. The sentence still overstates what was checked. |
+| 7 | Low | prototypes/app-route-split/measure.py:5, 22, 26 | The comments still say "Decision 4's rejected option" for `-a` and "Decision 8" for `-s`. In the narrowed ADR, `-a` is an Alternatives row and `-s` is Decision 4. | A re-module planner who follows a flag to "Decision 8" finds no such decision. |
+
+Notes: Scripts re-run on two scratch copies (d5a54c65 and HEAD 36955a69). At d5a54c65 measure.py matches run-output.txt byte for byte (also under PYTHONHASHSEED=7); diff_up.py exits 0 (11 cards lose 133 upstream, all whitelisted, 0 gained); --round2 exits 1 (389). -a 47/51/25, -s 47/50/25. At HEAD chain still 47 (25 on M1-M3), derived list unchanged. All 11 whitelist cards read; each dropped edge backed only by a languages sentence. Rejected options each have a measured reason and a trigger; shared keys reused with a planned no-duplicate test; three cards name languages index.ts; p0f-65 gate stated; map and A22 agree. Not verified: where the worker entry will live (p6-f03-worker-adapters AC2).
+````
+
+- Round 2: not needed
+
+Closure: Passed. Findings 1-7 (4 Medium, 3 Low) to `architecture/known-issues-architecture-part2.md` §p4-a22-languages-only round 1, findings 1-7.
 
 ## Handoff log
 
@@ -95,3 +114,5 @@ of the list is gone or has a card in done; ADR and README name the same board, `
   `_wiring`/folder read rejected with measurements; chain 52 → 47 on `depends_on`, 28 → 25 among M1-M3 cards (no change from
   the route split). Folder `prototypes/app-route-split` keeps its name to keep links stable.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-29c28627'. ADR 0011 narrowed to languages per feature; chain 52 -> 47 (M1-M3 28 -> 25); diff_up.py passes
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 PASS pasted; findings 1-7 to `known-issues-architecture-part2.md`
+  and the HANDOFF rows on the coordinator's instruction (files outside `modules:`); closed Passed.
