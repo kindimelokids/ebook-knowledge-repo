@@ -4,7 +4,7 @@ title: "Keep a book being made, then its first version with its screen PDF, in t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-29T21:59:25+0530
 branch: card/p6-f03-02-first-version-in-library
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-02-first-version-in-library — Keep a book being made, then its first version, in the library
@@ -108,3 +110,4 @@ Mutants (each a one-line change, run against its test file): seal reads versions
   8. Known-issues-f03 finding 2 settled here: `seal` and `addVersion`'s locked step lock the row first, then read versions and seals in separate statements; both interleavings are tests. Finding 3 (a second attempt's version after a first attempt's kept one) is `generation`'s and not enforced here: a job's later attempt with a new `originRef` is kept.
   9. Test files `test/library.test.ts` and `test/blob-store.test.ts` are new; the card names no test file.
 
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; awaiting reviewer-code at xhigh
