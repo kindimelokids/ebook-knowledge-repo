@@ -143,8 +143,20 @@ sys.exit(1 if bad else 0)
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper, as the parent; HANDOFF §Decisions 2026-12-28). Author: `planner`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p5-03-plan-f04-validator`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-29 (a fresh `reviewer-plan`, Opus 5.5 at `high`, who graded neither round of `p5-03-plan-f04-validator`)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | board/review/p5-03-plan-f04-validator.f1-suite-walk-upstream-only.md §Pre-flight (`walkcheck.py`: regex `` `(p6-f0\d)-(\d\d)`(?: to `-(\d\d)`)? ``, loop over `p6-f04-` cards only) | The closure script misses three kinds of reference. It does not match ids from f10 up (`p6-f11-…`). It does not expand a continuation list like "`p6-f02-03`, `-04`, `-13`" (it sees only the first id). It skips any criterion without the words `unchanged`, `suite`, G1 or G2 (for example "`p6-f03-08`'s still pass"). For today's f04 cards this changes nothing: my own check, written separately and covering every AC of all open p6 cards, finds no f04 walk that names a card outside its upstream. But as the regression check the plan's Risk 10 now points to, it is narrower than it says. | Suppose a later f04 edit writes "the tests of `p6-f04-05`, `-07`" or names `p6-f11-10`. Then `walkcheck.py` prints `violations 0`, and the same defect as round 2's High 1 gets through. |
+| 2 | Low | board/todo/p6-f04-11-characters-show.md:41 (AC3) vs p6-f04-09-template-check.md:43 (AC5) | 09 AC5 runs the tests of `p6-f03-06`, `-11` and `-12`. 11 AC3 does not, although 11 also adds a free check that runs on every `freeChecks` call. This was already true at `52eab11`, so the fix did not cause it. The f1 author's own reason for adding 11 → 07 ("so a `characters` regression in 07's record tests is still caught") applies to f03-06's tests just as much. | One of f03-06's free-check fixtures holds a character no theme font draws. `characters` then fails it, and 11's criteria never run that suite. The failure only shows in the DoD's full-suite run, not under any AC. Mitigated by the DoD, so Low (goes in `known-issues-f04.md`). |
+
+Notes: At c712f94 the author's walkcheck.py gives violations 0 (exit 0) on HEAD and violations 4 (exit 1) on 52eab11, matching the card. Reviewer's own check over every AC of every open p6 card (ranges, continuation lists, bare fNN-NN ids) finds no f04 or f05-02/-04/-09 walk naming a non-upstream card; f04-05 AC4 only names 07 as a later reader. No cycle, no missing dep. New order: 09 → 05 → 04/02/03/f03-12; 07 → 05, 09; 11 → 07, 10, f11-09; f05-09 → f04-07. p6-f05-11 AC5's non-upstream "earlier groups" is already known-issues-f05 finding 4, not re-raised. New edges only add waits; phases hold (05 in 4 before 09 in 6; 07 in 7 before 11 in 8); phase table and Risks 10/12 match frontmatter; ≤5 ACs. Exclusivity over 110 open cards (parent/child shared): 8 p0f/p5 pairs, none with p6- or this card; f2 depends on f1. known-issues-rule.sh and any-tool.sh exit 0.
+````
+
+Closure: Passed. Findings 1-2 to `specs/features/known-issues-f04.md`.
 
 ## Handoff log
 
@@ -152,3 +164,4 @@ sys.exit(1 if bad else 0)
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: fixed: 09 → 05, 11 → 07, suite-walk criteria name only upstream cards; plan rows updated. Next: a fresh `reviewer-plan`, round 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). f1 fixed; next: fresh reviewer-plan, round 1
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 PASS recorded; Lows 1-2 filed in known-issues-f04 §p5-03-plan-f04-validator.f1-suite-walk-upstream-only round 1, added to `p6-f04-12`'s Files to load (03, 04, 06, 08-11 load the list whole).

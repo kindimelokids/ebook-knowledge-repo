@@ -137,6 +137,7 @@ planning cards (Risk 11). The script's method is in the card's Pre-flight. Cards
 | f04 m3 | spec edit AC9a; carried by f03-06 AC4, f03-10 AC3 |
 | f04 §p5-03 round 1 f4-f13 | filed by this card's round 1 review (Mediums and Lows, `review-loop.md` §Follow-up cards), not fixed here; loaded by the cards their tags name: 03, 04, 06, 08-11 (whole), 05, 07, 12 (the section), and f03-06 (finding 6, a coordinator-delegated loading edit) |
 | f04 §p5-03 round 2 f3-f6 | filed by this card's round 2 review (Mediums and Lows), not fixed here; loaded by 03, 04, 06, 08-11 (whole), 02, 05, 07, 12 (the section); Highs 1-2 went to the fix cards `p5-03-plan-f04-validator.f1-…`, `.f2-…` |
+| f04 §.f1-suite-walk-upstream-only round 1 f1-f2 | filed by that fix card's review (Lows), not fixed there; loaded by 03, 04, 06, 08-11 (whole) and 12 (the section) |
 | f04 f1.m2, m5 / m4 | dropped: rewrite and fix rules (F7, F10) / previews: outside the core; those plans load this list (they schedule `validator`) |
 | spec p2-20.m2 / p2-20.m3 | spec edits: AC13 counts the print interior PDF / dated X5, X11 notes on D1, D4, D5 |
 | spec p2-15.m2 (feature-04 D4's F5, N5's X11 link), p2-15.m5 | dropped: SPEC, ANSWERS and SIGN-OFF bookkeeping outside this card's modules; listed for the coordinator (Risk 8) |
