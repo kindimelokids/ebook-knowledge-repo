@@ -4,7 +4,7 @@ title: "Render's tests are deterministic: no timing race in the work-folder and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
 milestone: A
@@ -14,9 +14,9 @@ parent: p6-f03-05-render-screen-pdf
 depth: 1
 source: review of p6-f03-05-render-screen-pdf round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-30T04:28:32+0530
+branch: card/p6-f03-05-render-screen-pdf.f1-stable-tests
 ---
 
 # p6-f03-05-render-screen-pdf.f1-stable-tests — Stable render tests
@@ -116,3 +116,4 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p6-f03-05-render-screen-pdf round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: filled in by the coordinator's decisions of 2026-12-30 (owner-delegated):
   Highs 1-2 in one card; Mediums 3, 6, 7 folded in (rule 6 exception, recorded); 4 and 5 to `p6-f03-05b`. Reproduced on `8beb441`.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
