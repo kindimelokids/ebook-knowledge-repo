@@ -108,7 +108,18 @@ VERDICT: FAIL
 Notes: Signature createValidator({ai}).judge follows map choice A16 (map row needs sync). Migration 002 uses master's path form. Fence holds (topic and chapter as one JSON string, <, >, look-alikes and line separators escaped); answers bounded by schema and single retry. unavailable code correct: only invalid-answer retried once; failed and timeout become unavailable; non-AiTextError rethrown. Real pictures not-checked: correct. Branch: validator 42/42, ai-text 17/17. Trial merge onto 1ab38d1 clean: npm test 364 (363 pass, 1 skipped), tsc 0, build 0; aborted. Tests first (2681a75).
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/validator.test.ts, test "the chapter is sent as data ... look-alikes and line separators in its text are escaped inside the fence"; src/modules/validator/judge.ts `ESCAPED` | The test's hostile text holds only the opening look-alikes (`\uff1c`, `\u2039`, `\u3008`). The closing ones (`\uff1e`, `\u203a`, `\u3009`) are never put in, so the `doesNotMatch` check on them proves nothing. Removing any one of them from `ESCAPED` passes 44/44 (3 separate mutants, all passed). | No fence break found. A closing look-alike without its escaped opening partner cannot form a marker. This is the round 1 Low 6 class, made narrower. |
+| 2 | Low | the same test; judge.ts `promptFor` | Hostile text goes only into the title and the first paragraph. A mutant that escapes the whole chapter but leaves `intro` (another text field) unescaped passes 44/44. | Needs the code changed to escape field by field, which it does not do today: `asData` covers the chapter in one call. If that change happened, `</chapter>` in an intro would leave the fence and the tests would stay green. |
+
+Notes: Round 1 fix 41552a0..51c708a (test/validator.test.ts only). Killed: M1 plain JSON.stringify for the chapter; M2 timeout retried; M3 timeout rethrown; escaping only the title; only the sections; dropping <, >, \uff1c, \u2039, \u3008, U+0085, U+2028 or U+2029 one at a time; no /g flag; < as &lt;. Survivors are rows 1-2. Timeout test 10/10 under 12 CPU-loading processes; adapter rejects only on abort, so no race. Trial merge onto 1ab38d1 clean: npm test 366 (365 pass, 1 skipped env), tsc 0, build 0; aborted, cleaned up. Fakes only.
+````
 
 ## Handoff log
 

@@ -1,6 +1,6 @@
 ---
 id: p6-f03-07-ai-judge.m1-gathered
-title: "AI judge follow-ups: the retry prompt keeps the chapter and the reason, and four judge mutants are killed"
+title: "AI judge follow-ups: the retry prompt keeps the chapter and the reason, and the judge's surviving mutants are killed"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
@@ -25,7 +25,7 @@ created: 2026-12-29
 
 ## Goal
 
-Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that card; the verdict is on its `## Review`): Medium 3 and Low 6, each row word for word. Medium 4 is in `known-issues-f04.md` (needs a decision); Medium 5 was settled by the coordinator on that card.
+Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that card; the verdict is on its `## Review`): Medium 3 and Low 6 of round 1, and Lows 1-2 of round 2 (PASS), each row word for word. Medium 4 is in `known-issues-f04.md` (needs a decision); Medium 5 was settled by the coordinator on that card.
 
 ## Acceptance criteria
 
@@ -40,6 +40,18 @@ Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that car
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 6 | Low | src/modules/ai-text/judge.ts `judgeSchema`; judge.ts `unavailable`, `ESCAPED`, `tier: profile.tier` | Four more mutants pass every test: `uniqueItems` removed (passes the ai-text and validator suites, 59/59), an unavailable report with `images: []`, the look-alike marker escapes removed (only `<` and `>` kept), and tier hard-wired to `basic`. | No failure scenario identified on default settings. Judge routing per tier is out of scope (ADR 0004's bar). |
+
+- [ ] AC3 — Round 2 finding 1 (Low), word for word, below. Done when the fence test's hostile text also holds the closing look-alikes (`\uff1e`, `\u203a`, `\u3009`) and removing any one of them from `ESCAPED` fails a test.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/validator.test.ts, test "the chapter is sent as data ... look-alikes and line separators in its text are escaped inside the fence"; src/modules/validator/judge.ts `ESCAPED` | The test's hostile text holds only the opening look-alikes (`\uff1c`, `\u2039`, `\u3008`). The closing ones (`\uff1e`, `\u203a`, `\u3009`) are never put in, so the `doesNotMatch` check on them proves nothing. Removing any one of them from `ESCAPED` passes 44/44 (3 separate mutants, all passed). | No fence break found. A closing look-alike without its escaped opening partner cannot form a marker. This is the round 1 Low 6 class, made narrower. |
+
+- [ ] AC4 — Round 2 finding 2 (Low), word for word, below. Done when a test puts the hostile text in every text field of a chapter (its `intro` and `summary` included, not only the title and the first paragraph) and the mutant the finding names is killed.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Low | the same test; judge.ts `promptFor` | Hostile text goes only into the title and the first paragraph. A mutant that escapes the whole chapter but leaves `intro` (another text field) unescaped passes 44/44. | Needs the code changed to escape field by field, which it does not do today: `asData` covers the chapter in one call. If that change happened, `</chapter>` in an intro would leave the fence and the tests would stay green. |
 
 ## Files to load
 
@@ -67,3 +79,4 @@ Gathered from `p6-f03-07-ai-judge` round 1 (FAIL on Highs 1-2, fixed on that car
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written from `p6-f03-07-ai-judge` round 1, finding 3 and finding 6. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: AC3-AC4 added from `p6-f03-07-ai-judge` round 2 (PASS), Lows 1 and 2, word for word.
