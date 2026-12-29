@@ -4,7 +4,7 @@ title: "Writer language check follow-ups: the Devanagari ratio counts marks and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -13,7 +13,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-29T23:43:35+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -87,6 +87,8 @@ VERDICT: FAIL
 Notes: Diff b774764 (tests) then 04818fe (src); declared modules only; writer 44/44. Trial merge onto 5fb0163 (npm ci for pg-boss): npm test 396, 394 pass, 1 fail = start-up-database-app AC4 shared tmpdir flake (alone 4/4); tsc and build clean; aborted. Mutants caught: 0.3 threshold, old numerator, no masking, summary/headings/chapter title/extras dropped, outline title or chapter-titles group dropped, back-cover no-op. Survivors in row 4; intro-dropped survives but predates this card. Straight, single curly, „“, «», reversed and unbalanced-within-one-text quotes are counted; nested masks to first ”. Hindi with numbers and a few bracketed terms in running text passes. Same 0.5 rule on outline, chapter and back-cover description; back-cover title not checked. Real AI quoting habits not verified.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29: written from `p6-f03-01-write-course-book` round 2 PASS, findings 1-2. Not claimed.
@@ -96,3 +98,4 @@ Notes: Diff b774764 (tests) then 04818fe (src); declared modules only; writer 44
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). AC1 and AC2 done; 288 tests, tsc and build green
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. round 1 FAIL: High 1 and Mediums 2-4 (coordinator exception)
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 1 fixes (rebased onto origin/master; `npm ci` again for pg-boss). High 1: a text with no letters outside “ ” counts whole (quoted English refused: title, all-quoted chapter titles, three quoted back-cover paragraphs); the heading with one quoted menu name is still accepted. I read "quoted letters are most of the group" per text, not by letter share, because by letter share the finding's accepted heading (31 quoted Latin letters against about 8 Devanagari) would be refused. Medium 2: quotes masked per text, an opener with no closer masks nothing. Medium 3: Latin text of at most 58 characters in round brackets right after Devanagari, formulas starting `=`, `#N/A`-style errors and ALL-CAPS function names are left out of the count. Medium 4: tests kill threshold 0.6 and 0.45, greedy quote, straight-quote masking, joined masking, and the new bracket, formula, #, ALL-CAPS and fallback mutants (checked by hand). DEVIATION for the reviewer and coordinator: I did NOT count Devanagari marks (vowel signs, virama, nukta) in the share. Counting them on both sides makes the share a code-point share, which accepts the AC1 cases this card requires refused (the chapter at 45% Devanagari letters would score about 65%; `Read the किताबें` scores exactly 0.5). The three reviewer headings and the VLOOKUP paragraph pass through the bracket and code-token rules alone. Round 2 requested.
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). round 1 fixes: High 1, Mediums 2-4; 410 tests, tsc and build green
