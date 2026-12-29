@@ -78,7 +78,7 @@ Two changes fix this:
 
 ## Pre-flight
 
-- [x] Walked `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 4 items fixed (step tables instead of card
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 4 items fixed (step tables instead of card
   lists, "the plan is a table"; `p5-milestone-reorder` Files to load named four files, not a glob; shared-Postgres card
   bound to ADR 0010 Decision 8; the reorder timing, "before M2 closes", made consistent in three files).
 
