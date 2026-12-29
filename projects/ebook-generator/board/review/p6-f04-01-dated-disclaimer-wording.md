@@ -108,6 +108,21 @@ Notes: Diff 14e521c..5d58029 touches only content-policy (index.ts, migrations/0
 
 - Round 2: pending
 
+- Round 2: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | test/content-policy-disclaimer.test.ts:108-123 (D2 test) | No test covers an `effectiveFrom` with a time-zone offset. The code handles offsets correctly: `+05:30` and `-04:00` values before `now()` are refused, and `05:30:00+05:30` equal to `now()` is allowed. But a mutant that compares as text (`effectiveFrom < new Date(now()).toISOString()`) passes all 22 content-policy tests. | Under that mutant, with now=2027-05-01T00:00Z, `setDisclaimer('financial','en',T,'2027-05-01T05:29:59+05:30')` (that is 2027-04-30T23:59:59Z, in the past) would be accepted, and no test fails. This is a regression the suite would miss. The current code has no failure. |
+| 2 | Low | src/modules/content-policy/index.ts:119, 129 | `now()` is read twice: once for the past-date check and once for `created_at`. Probe: with the clock moving from +10 s to +20 s, an `effectiveFrom` equal to the first reading is accepted, and the row gets `effective_from` 00:00:10 and `created_at` 00:00:20. Any `effectiveFrom` equal to `now()` leaves a window that lasts until the insert commits. Reading the clock once would not close it. | An order with `orderedAt` inside the window, whose disclaimer is fetched before the commit, gets the old wording. Later lookups return the new one. This needs the fetch to happen within milliseconds of the order, so it is very unlikely. A related point: a caller (the B20 admin screen, out of scope) that computes "now" and then awaits anything before calling `setDisclaimer` gets `invalid-input` on `effectiveFrom`. |
+
+Notes: Scope 14e521c..e58bc1f (3 commits); 85/85, tsc 0, next build 0, git status clean; not a chain card. High 1 fixed (1 ms, 0.1 ms, 0.5 ms before refused; +05:30 and -04:00 past values refused; equal to now() allowed in Z and +05:30; only writers are the index.ts:127 INSERT and the 1970 seeds). High 2 fixed (now: () => number required; only callers are the two content-policy test files, both number clocks; no bare new Date() or Date.now). Medium 5 fixed (impossible dates, 24:00, :60, +99:99, 2100-02-29 refused; 2028-02-29, 2400-02-29 accepted; disclaimer throws on an impossible at). Mutations 8, 7 killed; text comparison survived (finding 1). Tests first: 657e963 fails 5 tests and tsc on the old code. checkTopic unchanged. Cleanup done; no .env.local read; no paid call.
+````
+
+Closure: Passed. Findings 1-2 to `p6-f04-01-dated-disclaimer-wording.m1-gathered`; merged at 2e769b0.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
