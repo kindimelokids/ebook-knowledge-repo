@@ -40,7 +40,7 @@ Paste the reviewer's row and its concrete failure from `p0f-46-quoted-markers-an
 
 ```sh
 # in a sandbox checkout of origin, with a card s4 in todo/:
-printf '#!/bin/sh\n[ -e notes.txt ] && exit 0\nunset GIT_INDEX_FILE\necho n > notes.txt; git add notes.txt\ngit commit -qm "notes for: $(git log -1 --format=%%s)" -- notes.txt\n' > .git/hooks/post-commit; chmod +x .git/hooks/post-commit
+printf '#!/bin/sh\n[ -e notes.txt ] && exit 0\nunset GIT_INDEX_FILE\necho n > notes.txt; git add notes.txt\ngit commit -qm "notes for: $(git log -1 --format=%s)" -- notes.txt\n' > .git/hooks/post-commit; chmod +x .git/hooks/post-commit
 factory/scripts/claim.sh s4
 # and the race: right after the script's own-index commit, a user runs
 #   git add u1.txt && git commit --fixup=HEAD        (or: git commit -C HEAD)
