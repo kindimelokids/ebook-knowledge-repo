@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven
 title: "Prove the repair: checks for modified, deleted, chmod, renamed and raced paths, and exact handling of quoted paths"
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 repo: knowledge-repo
@@ -147,3 +147,4 @@ Closure: Passed round 2; findings 1-5 to `p0f-46-quoted-markers-and-kept-copies.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/ (round 1). Round 1 FAIL (verdict pasted above), one High. **Coordinator decision (owner-delegated): a hold file is never read as "nothing held" and never deleted unless it parses cleanly; the old line format is read.** Failing checks `dd953c4b`, fix after it (ids before the final rebase). Checks ("46f1 hold"): an old-format hold (header lines, then `<blob><TAB><path>` a line, as the code before this card wrote it) refuses the next claim, and lifts when HEAD no longer takes the file back, and the file goes; an old record with a quoted path and one cut before its newline are unreadable; a file cut before its last NUL, a header-only file, an empty file, a file with no header, a record that is none, and two records with the last cut: each keeps the hold, says "cannot be read", keeps the file; the good file put back holds as before; deleting it by hand lifts it. The old-format file the checks write is the printf of the code before this card (`kr_refuse_taken` / `kr_hold_write` at `eb485636`), read from its source, not produced by running it (the sandbox has no history). Mediums 2 and Low 3 of the round went to `p0f-46-quoted-markers-and-kept-copies.m2-gathered` (AC11, AC12; the old AC11 is AC13). Every `factory/scripts/tests/*.sh` (all 8) on the final tree under /bin/bash 3.2: board-scripts 856 ok, 0 failures; chain, merge-card, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Released to review/ for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 PASS (verdict pasted above). Findings 1 to 5 (Medium and Low) appended verbatim to `p0f-46-quoted-markers-and-kept-copies.m2-gathered` as AC13 to AC17. Factory script card: nothing to merge into ebook-app; the parent `p0f-46-quoted-markers-and-kept-copies.m1-gathered` was closed as a split earlier and records this card as its fix card. Released to done/.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 2 VERDICT: PASS
