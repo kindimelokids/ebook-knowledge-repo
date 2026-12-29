@@ -113,7 +113,18 @@ VERDICT: FAIL
 Notes: Held: tracked edit, untracked file, git add, git rm --cached, chmod, delete tracked, remove .git -> exit 5; commit, empty commit, amend, reset --soft/--hard, checkout another commit -> exit 5 "moved HEAD"; ignored file, commit then reset back, checkout -b same commit, stash -> exit 0, only merge commit pushed. node_modules edits cannot change what is pushed. Submodule cases -> exit 5. Declined push, origin unmoved: run 2 does not see run 1's ignored file. Origin moved: rival's commit and card both pushed. reset --hard and clean -fdx run only in the merge worktree; app checkout and caller untouched. Install test change not weaker. Mutation 14: killed m1, m2, m3, m5, m6, m8, m9, m10, m13; survived m4, m7 (equivalent), m12 (harmless), m14 (finding 1). Tests written first (98c142a7: 9 failures). All 9 tests exit 0 (board-scripts 752, merge-card 64). Not checked: whether the app's real npm ci && npm test leaves non-ignored files (coverage, *.tsbuildinfo, next-env.d.ts); if so every merge exits 5. Outside: relative origin URL makes every push fail (exit 6).
 ````
 
-- Round 2: pending — fresh
+- Round 2: 2026-12-29 (reviewer-code, fresh)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+
+Notes: Scope 9ffbd25b (tests/merge-card.sh +14, card, .m1-gathered AC9-AC12); merge-card.sh unchanged; round 1 findings 2-4 not re-graded (in .m1-gathered AC9-AC11). Mutants on scratch copies under /bin/bash 3.2: unmutated 0 failures; m14 4 fail; status only before install 9 fail; install outside worktree 8 fail; install exit ignored 2 fail; all killed. Invariant spot-checks: suite edit exit 5 origin unmoved; suite commit exit 5 origin unmoved; declined first push then run 2 does not see run 1's ignored file and the tested merge commit is pushed; declined push after suite edit exit 5 nothing pushed; push uses recorded $mc. All 9 factory/scripts/tests/*.sh on 412f0f76 exit 0 (board-scripts 752, merge-card 70, chain 151, session-identity 67). Not verified: real app npm ci/npm test (author's AC12 note).
+````
+
+Closure: Passed; no findings
 
 ## Handoff log
 
@@ -125,3 +136,4 @@ Notes: Held: tracked edit, untracked file, git add, git rm --cached, chmod, dele
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 High fixed: three install tests added; m14 now fails 4 checks. Findings 2-4 and the real-app check moved to `.m1-gathered` (AC9-AC12). Real app at origin/master 7e3901b: `npm ci` and `npm test` exit 0 and leave `git status --porcelain` empty (ignored: .next/, next-env.d.ts, node_modules/).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: tests/merge-card.sh 0 failures (70 checks); board-scripts.sh in full once: 0 failures (752 ok).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 1 High fixed: install tests; m14 killed
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 PASS, closed. A knowledge-repo card with no app branch: nothing to merge; the parent `p0f-64-closers-merge-in-own-worktree` closed earlier as SPLIT and its other findings are in `.m1-gathered` (todo/).
