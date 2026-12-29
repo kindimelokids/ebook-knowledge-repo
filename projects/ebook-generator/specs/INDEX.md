@@ -7,7 +7,7 @@
 |---|---|---|---|
 | 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 276 |
 | 2 | [GLOSSARY.md](GLOSSARY.md) | You need the exact meaning of a term SPEC.md or a feature file uses | 43 |
-| 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23, or Phase 5's delegated decisions for the next bulk review (§6) | 185 |
+| 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23, or Phase 5's delegated decisions for the next bulk review (§6) | 186 |
 | 4 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 89 |
 | 5 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) | You need an owner answer of feature files 01 to 06, and what it changes in SPEC.md | 154 |
 | 6 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |

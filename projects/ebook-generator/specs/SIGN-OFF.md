@@ -151,6 +151,7 @@ owner's next bulk review keeps each or picks another option. Added by `p5-10-pre
 | f01 | D4 a new account's language is the one the sign-up screen was shown in | feature-01 D4; f02 plan Risk 14 |
 | f01 | Risk 16 "send a new link" uses the one-time record's reference, never the address in a URL | plan Risk 16 |
 | f01 | Risk 17 at 24 hours the link's address is blanked by an `accounts.links` job; a tombstone with no personal data stays | plan Risk 17 |
+| p5-10 | On erasure a kept payment's `item` keeps `tierId` and has its `topic` blanked (not the whole `item` dropped), so the receipt line keeps the tier; feature-01 AC30 | `architecture/account-deletion.md` `billing_payments` row; known-issues-f09 §p5-05 round 1 finding 6 |
 | f11 | Risk 1 the core admin: guard, prices with T and K, orders and refunds, not-ended list, cost per book, owner's refund calls, billing country | plan Risk 1 |
 | f11 | Risk 2 an admin refund past the provider's age mark is refused with the reason | plan Risk 2 |
 | f11 | Risk 3 a refund of the admin's own book is refused (AC19 later) | plan Risk 3 |

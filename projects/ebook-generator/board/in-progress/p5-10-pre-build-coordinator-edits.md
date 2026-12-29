@@ -205,6 +205,31 @@ in its closure, so gating it gates all. `any-tool.sh` exit 0; `known-issues-rule
 INDEX (directory INDEX files keep their tables). Known-issues lists read for these modules: known-issues-architecture
 (header: architecture documents) §1; known-issues-f01 §4-§7, f03 §4, f05 §p5-04 r1, f08 §4, f12 r1-r2 (the items above).
 
+**Round 1 fix (High 1 only; Mediums and Lows 2-9 filed word for word to `known-issues-architecture.md` §9, tagged).**
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High: `billing_payments` keeps `item.topic` on erasure | yes: `account-deletion.md:41` read "kept, with the link … and the user's contact removed", nothing on `item`; map:50 "kept with the payment" | `account-deletion.md:41`: `item` keeps `tierId`, `topic` blanked (owner-delegated 2026-12-29: recommended option, feature-01 AC30); map:50 `pay` points there; SIGN-OFF §6 row `p5-10` | the row now names `item` and `topic`; no other `billing_payments` column holds book data (map:50 shapes); `known-issues-rule.sh` 0 |
+| 1 High, second half: known-issues-f09 §p5-05 r1 not read | yes: absent from the record above | loaded in full; each entry below; step 3 re-run for every module row edited | the re-run table below; `known-issues-rule.sh` 0 |
+
+**known-issues-f09 §p5-05 round 1, each entry:** 2 (T on the prices page, `p6-f09-06`), 3 (N4 count, `p6-f09-11`), 4 (a
+decline's reason, `p6-f02-11`), 5 (`notifications` not upstream of `p6-f09-02`), 7 (dashboard full refund, `p6-f09-03`/`-04`)
+and 8 (same-order duplicate, no carrier card): build-card criteria or a missing card, no plan asked this card to edit them,
+so they stay in the list for the cards' builders; the map's `billing` row already states 8's behaviour. 6: **fixed** (High 1).
+9, 10: fixed by `p5-05` itself.
+
+**Step 3 re-run** over every list, for the 20 module rows edited (`jobs`, `blob-store`, `book-model`, `languages`, `ui-kit`,
+`metering`, `catalog`, `accounts`, `notifications`, `content-policy`, `writer`, `layout`, `billing`, `images`, `validator`,
+`render`, `library`, `generation`, `orders`, `admin`). Added to the record: f02 §Medium (`images`, `orders`) and §p5-01 r1;
+f03 §p5-02 r1, r2, `.f1` r1-r2, `.f2` r1-r2; f04 all five `p5-03` sections; f05 §p5-04 r2 and `.f1` r1; f09 §p5-05 r1-r2;
+f11 §p5-09 r1; renderer-bench §p4-04 (`render`). Bearing on this card's own text: f03 `.f2` r2 4, 5 (`seal`, `stop` answers)
+and f03 r1 6, 7 (`judge` marks, `Profile`) are met by the map rows (A15; map:52, :55, `book-model`); f04 r1 7 (kinds so far)
+by `disclaimerOf` and rule 6; f09 r2 11 (`billing` → `messaging`) by Allowed calls :84; f09 r2 13 and f11 r1 1 are this
+review's Medium 2, f05 r2 4 its Medium 5 (filed). The rest are build-card or plan items no plan sent here: kept in their lists.
+Skipped, no section tags a module above: adr, ai-cost, print-files, spec, f06, f07, f10 (untagged); known-issues-architecture
+§1-§8 tag `billing`, `metering`, `catalog`, `layout` in prose (`Module:` lines, not `Modules:`), read: they concern
+`provider-calls.md`, cost-model §1-§9, `phase-4-gate.md` and a done card's check, all left unchanged by this card.
+
 ## Review
 
 Reviewer: `reviewer-architecture`, Opus 5.5 at `high` (paper). Author: `architect`, Opus 5.5 at `high`.
