@@ -70,7 +70,21 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the two abov
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed (two test mistakes of my own fixed before the first commit of the code: a default parameter that hid an `undefined` ctx, and two defects in one chapter reported once by `book-model`).
+
+App repo `card/p6-f03-06-free-checks-decide` at `4e305e6` (tests first at `3d3e2e3`, failing: module missing). Full `npm test` 298 pass 0 fail; `tsc` clean; `next build` clean; `git status` clean. Fakes only, no network, no key read.
+
+| AC | Evidence (all in `test/validator.test.ts`) |
+|---|---|
+| AC1 | "content book-model refuses fails the schema check, naming each part and the rule" (chapters 2 and 3 named, `detail {part, problem}`); "a table row ... wrong copyright year ... back cover" (back cover as `{kind: 'back-cover'}`); "content that is not an object"; createdAt fail-closed test (7 bad ctx values, named once); "copyright year is read at the offset" |
+| AC2 | "N and N+2 pages pass, N-1 and N+3 fail as the whole book" (N, N+1, N+2 pass; exact failure `{partRef: 'book', check: 'page-count', detail}`); "a page count that is not a whole number" |
+| AC3 | "each part in a non-empty overflows list fails the overflow check" (exact failures); "an empty overflows list adds no failure" |
+| AC4 | "a required picture place with no picture ... not made" (null, empty asset, absent cover image, figure with no asset: four places named); "an unfilled optional place ... is not a missing picture" |
+| AC5 | "the report is stored with the book, job and attempt of its costRef, and returned as {passed, failures}" (row read back, result has only those two keys); passing report stored; two attempts two rows; `setup` twice |
+
+Mutants (each run against `test/validator.test.ts`, 6 killed): `pages <= max` to `<` (killed); `pages >= min` to `>` (killed); no store when `costRef` has a book (killed); the null-figure exemption removed (killed); `asset.trim() !== ''` to `true` (killed); the filter that drops `book-model`'s own `createdAt` problem removed (killed after one assertion was added: createdAt named once). Two survivors, both equivalent: the placeholder time handed to `validate` when `createdAt` is bad (its only effect is a `createdAt` problem the filter drops), and the `typeof createdAt !== 'string'` guard (`schemaProblem` already refuses a non-string; kept for type narrowing).
+
+Choices the card left open, for the reviewer: `pageCounts` is `{screen: number}` (no shape was written down); the failure `partRef` is `book-model`'s `PartRef` for a chapter or the back cover, else a string (`'book'`, `'cover'`, `'createdAt'`, a top-level part); a report is stored only when `ctx.costRef` names a book (a report with no book cannot be erased by book); `book-model.validate` reports one schema problem per rule, so two defects of one kind in one part show once.
 
 ## Review
 
@@ -83,3 +97,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the two abov
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains `known-issues-f04.md` §p5-03-plan-f04-validator round 1 (finding 6, Medium), by `p5-03-plan-f04-validator`'s round 1 fix: a loading edit the coordinator delegated; no criterion changed. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): built in `ebook-app` on `card/p6-f03-06-free-checks-decide`, pushed, released to review, not merged. Not done here, outside `modules:`: `src/instrumentation.ts` lists the modules whose `setup()` start-up calls (`metering`, `catalog`, `content-policy`, `orders`); `validator/index.ts`'s `setup` must be added there by the card that wires start-up (`p6-f03-11` or the coordinator's choice), before any caller passes a `costRef` with a book. The test file `test/validator.test.ts` is not named by the card; it follows `test/<module>.test.ts`.
