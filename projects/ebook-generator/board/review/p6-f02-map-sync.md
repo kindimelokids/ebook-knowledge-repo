@@ -4,7 +4,7 @@ title: "Bring the module map and ADRs level with what f02 built and what its tes
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/adr, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,8 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T13:53:05+0530
 branch: 
 created: 2026-12-29
-review_round: 1
-review_lines: 1
+review_round: 2
+review_lines: 2
 ---
 
 # p6-f02-map-sync — Bring the module map and ADRs level with what f02 built and what its test cards assume
@@ -143,6 +143,8 @@ VERDICT: BLOCKED
 Not graded: taken back before round 2: coordinator added p6-f02-04 items 9f-9j to rule on
 A verdict that comes later is no round. Paste it below this line as input for the next one.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-02-topic-check` round 1 PASS (findings 4-5) and the open map needs of `p6-f02-03` and `p6-f02-04`. Not claimed.
@@ -155,3 +157,4 @@ A verdict that comes later is no round. Paste it below this line as input for th
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixes: on(), app wiring, billing optional
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. taken back before round 2: coordinator added p6-f02-04 items 9f-9j to rule on
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: taken back from review before round 2 to rule on p6-f02-04 items 9f-9j (coordinator); ruled in the map, account-deletion.md and KI rows 15-19. Ready for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixes and p6-f02-04 items 9f-9j
