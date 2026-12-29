@@ -162,3 +162,16 @@ Notes: Branch 8beb441 (base c61c7b8), tests first. Only declared modules touched
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL (H1, H2); coordinator: fix Mediums 4-7, 9 in this loop
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer, round 1 fix): fixed H1, H2 and, by the coordinator's decision of 2026-12-30 (a recorded exception to rule 6: they touch the owner's first book or machine, each small), Mediums 4, 5, 6, 7 and 9; app `8beb441`, rebased onto `c61c7b8`. M3 → `p6-f03-05b-match-the-approved-course-layout` (A); M8, L10 → `.m1-gathered` (side); L11 → `adr/known-issues-adr.md` §ADR 0003. Released for round 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixed at app 8beb441: H1, H2, M4-M7, M9; M3 -> 05b, M8/L10 -> .m1-gathered, L11 -> known-issues-adr
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| stable-tests | `p6-f03-05-render-screen-pdf.f1-stable-tests` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
