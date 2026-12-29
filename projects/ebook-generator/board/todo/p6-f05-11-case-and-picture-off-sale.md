@@ -55,7 +55,9 @@ any case or picture template exists.
 - [ ] AC3 — Given an off-sale type, when the order API is asked to quote it or to start its payment (the routes behind
   `p6-f02-09` and `p6-f02-11`, called directly, not through the form), then each refuses with `type-not-for-sale` and
   writes no quote, no payment and no order. Given a draft quoted while its type was on sale that is then taken off,
-  then its payment cannot start. A payment already confirmed is accepted as `p6-f02-11` says and never refused.
+  then its payment cannot start. **Rule:** `orders`' `PaymentConfirmed` path never reads `typeForSale`, so a captured
+  payment always ends delivered, refunded or refund-owed (`p6-f09-11` AC5), never captured with no order. A test turns
+  the type off between payment start and capture: the confirmation still accepts the order once, as `p6-f02-11` says.
 - [ ] AC4 — Given `tests/f05-on-sale`, written and failing before the code, then every test sets each type's state
   through `setTypeForSale` in its own fixture, except one test that checks AC1's seed, so turning a type on later
   changes only that test. The suite covers AC1-AC3 and runs in the full suite.
@@ -80,6 +82,7 @@ any case or picture template exists.
 | `projects/ebook-generator/board/done/p6-f02-01-order-form.md` §Acceptance criteria | the form, its types and fields |
 | `projects/ebook-generator/board/done/p6-f02-09-price-shown-and-held.md` §Acceptance criteria | the summary and its quote |
 | `projects/ebook-generator/board/done/p6-f02-11-pay-accepts-order.md` §Acceptance criteria | where payment starts and is accepted |
+| `projects/ebook-generator/board/todo/p6-f09-11-pay-and-refund-e2e.md` §Acceptance criteria (AC5) | every captured payment ends delivered, refunded or refund-owed |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 | by the rule (tagged `catalog`) |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `orders`, `languages`) |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-8; round 2, findings 11-15 | by the rule (tagged `catalog`, `orders`, `languages`) |
@@ -100,9 +103,10 @@ f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one foll
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (payment code: it decides whether a payment starts and must leave the confirmed path alone; HANDOFF §Decisions 2026-12-28, Review depth by risk; as `p6-f02-07`, `-11`, `p6-f09-08`, `-10`). Author: `implementer`, Sonnet 5.5 at `high`.
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` round 1 fix (High 1: D10 enforced by a card). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth`: regraded to payment code (reviewer Opus 5.5 `xhigh`, author Sonnet 5.5 `high`); AC3 gains the rule that the `PaymentConfirmed` path never reads `typeForSale`, with its test. Still 5 criteria.

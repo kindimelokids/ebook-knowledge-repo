@@ -80,7 +80,23 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 1 item fixed (the payment-rule test
+  placed in AC3, so card 11 keeps 5 criteria).
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High): card 11 graded as ordinary app code | Yes: the reproduction's greps showed `reviewer-code` Opus 5.5 `high`, author Sonnet 5.5 `medium`, plan row 11 "implementer (medium) \| high", against `p6-f02-11`'s `xhigh` / `high` | Card 11 §Review: `reviewer-code`, Opus 5.5 `xhigh` (payment code), author `implementer`, Sonnet 5.5 `high`, citing HANDOFF §Decisions 2026-12-28 and `p6-f02-07`, `-11`, `p6-f09-08`, `-10`; plan row 11 "implementer (high) \| xhigh". AC3 gains the rule: `orders`' `PaymentConfirmed` path never reads `typeForSale`, so a captured payment ends delivered, refunded or refund-owed (`p6-f09-11` AC5), with a test for a type turned off between payment start and capture. Card 11 loads `p6-f09-11` AC5 | `board/todo/p6-f05-11-case-and-picture-off-sale.md:55-60` (AC3), :106 (§Review), Files to load; `plans/feature-05-book-types.md:36` |
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | the reproduction's greps now show `xhigh` / Sonnet `high` on card 11 and plan row 11 | yes |
+| AC2 | card 11 AC3 (the rule and its test); `grep -c '^- \[ \] AC'` on card 11 gives 5 | yes |
+| AC3 | the class, checked over the plan's other cards: 01-09 touch no `billing`, `orders` payment path or refund; 10 is a test suite that reads an order's refund (f02-15's code) and decides none. Card 11 is the only payment card | yes |
+| AC4 | on the parent's text (`git show 9964b549:projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md`) the greps show `high` / `medium`; on this card's, `xhigh` / `high`. The exclusivity script over all 109 open cards (parent and child paths shared) finds 0 pairs among app cards, no cycle and no missing dependency; 9 pairs among factory and planning cards. `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0 | yes |
+
+Suite walk for card 11, both directions. Forward: the new test needs `p6-f02-11`'s `PaymentConfirmed` path and
+`p6-f02-07`'s fake provider, both upstream of `p6-f04-12`, and no later card's code. Backward: nothing else changes.
+The rule forbids adding a check to the confirmed path, so `p6-f02-04`'s and `p6-f02-11`'s groups stay as they are.
 
 ## Review
 
@@ -92,3 +108,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: created by split.sh from p5-04-plan-f05-book-types round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed and fixed: card 11 regraded to payment code, AC3's confirmed-path rule and its test, plan row 11. Edited `p6-f05-11` (declared in `modules`). Not reviewed by its author. Next: `reviewer-plan`, Opus 5.5 `high`, a reviewer who graded neither round of the parent.
