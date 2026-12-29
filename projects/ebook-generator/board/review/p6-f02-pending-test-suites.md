@@ -4,7 +4,7 @@ title: "npm test skips the suites listed in tests/PENDING, so a test-first suite
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/tests/PENDING, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 repo: ebook-app
@@ -12,7 +12,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T15:36:30+0530
 branch: card/p6-f02-pending-test-suites
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -103,6 +103,8 @@ Notes: Card branch 049a85b merges cleanly onto master 59a51fe; npm ci 0, tsc 0, 
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: seeded on the coordinator's decision. `modules:` names `ebook-app/test/package-scripts.test.ts` and also `ebook-app/test`: `claim.sh` matches module strings exactly, so the file alone would let this card and `p6-f02-01-order-form.m2-gathered` (which holds `ebook-app/test`) be claimed together; naming `ebook-app/test` serialises it after m2. `package.json` is also held by `p6-f02-07-per-book-payment`, so the two serialise. Not claimed.
@@ -124,3 +126,4 @@ Notes: Card branch 049a85b merges cleanly onto master 59a51fe; npm ci 0, tsc 0, 
   - High 1: the outside-`tests/` test uses `src` and the new `test  p9-card-one` line, both existing directories in the fixture. Mutation: deleting `d.startsWith("tests/") && ` from the script now fails 3 tests (it survived 12/12 before).
   - Low 5: the runner compares the line with `readdirSync` of the parent (exact spelling, case included), refuses a doubled slash; one trailing slash stays allowed. `tests/PENDING` header says names cannot contain spaces. Low 6: tests for a file, doubled slash, wrong case, a space, every bad line reported, one trailing slash, the empty-list refusal, `--test-concurrency=1`.
   - Mediums 3 and 4, Low 7: this card's text (AC3 revised, closure plan step 3 deletes both remote branches, count corrected). Medium 2: card `p6-f02-adr-0010-pending-runner` seeded in `todo/` (architect), depends on this card; HANDOFF Known gaps carries the gate prerequisite.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 fixes: High 1, Mediums 2-4, Lows 5-7; AC4 still open for after the PASS
