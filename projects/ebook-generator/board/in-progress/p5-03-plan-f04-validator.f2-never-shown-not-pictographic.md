@@ -54,9 +54,9 @@ Observed 2026-12-29: each of © ® ™ ↔ ✔ ▶ ♥ ☎ prints `true false`: 
 
 ## Acceptance criteria
 
-- [x] AC1 — Given the plan's `badChars` row and card 11, when read after the fix, then no Unicode class that holds text symbols decides on its own that a character never shows: `Extended_Pictographic` is gone, and what `badChars` refuses beyond control, format, private-use and unassigned code points and other-of-the-nine-script letters is only emoji that never render as text (characters with `Emoji_Presentation` and no text variation selector U+FE0E after them, and sequences joined by U+200D or ending in U+FE0F); every other symbol passes or fails by the font-glyph test alone.
-- [x] AC2 — Given card 11's criteria, then one tests © ® ™ ↔ ✔ ▶ ♥ ☎ in an English and a Hindi Course book: each passes when a font of the book's `RenderInput` has its glyph, and fails `characters` when none has (a fixture font without it), and an emoji such as U+1F600 or a ZWJ sequence fails whatever the fonts hold; card 11 keeps 5 criteria.
-- [x] AC3 — Given the node command of §Reproduction run on the class the fix names, then none of the eight symbols matches it, and U+1F600 does; that output is in this card's Pre-flight, a check that would have failed on the old class.
+- [x] AC1 — Given the plan's `badChars` and `characters` rows and card 11, when read after the fix, then no class of characters is refused on its own: one rule judges every code point — a Unicode `Default_Ignorable_Code_Point` never fails and needs no glyph, any other fails only when no font of the book's `RenderInput` maps it, and the failure names that code point (rewritten on round 1, coordinator-directed design; the first wording kept an `Emoji_Presentation` class, which round 1 failed).
+- [x] AC2 — Given card 11's criteria (still 5), then one tests © ® ™ ↔ ✔ ▶ ♥ ☎ (with ₹ % × ° ± ♈ ⭐ ➕ ☕) in an English and a Hindi Course book: each passes when a theme font maps it, and with `covers` lacking it the failure names exactly that code point; U+1F600 and a ZWJ emoji sequence fail on the real fonts, naming only their pictographs; ♥ U+FE0F, ✔ U+FE0F and क् U+200D pass.
+- [x] AC3 — Given the node check of the rule (`onerule.js`, in §Pre-flight) run on every symbol and sequence the round 1 verdict lists, then each named there as showing passes and U+1F600 and keycap U+20E3 fail, naming their own code points; the old classes (`Extended_Pictographic`, `Emoji_Presentation`) are shown to refuse symbols the new rule passes.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -166,6 +166,52 @@ for cid in sorted(k for k in cards if k.startswith(PFX)):
 print('ACs naming a card outside their closure:', hits)
 ```
 
+**Round 1 fixes (Highs 1-3, and Mediums 4-5 on the coordinator's word: the same design point; design owner-delegated 2026-12-28: recommended option, options in plan Risk 4).**
+
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist again on 2026-12-29, after the fixes, 0 items fixed. This card's AC1-AC3 were rewritten to the coordinator-directed design (handoff log); card 11 keeps 5 criteria and its `depends_on` and modules.
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) | Yes: node 24: ♈ ♓ ⭐ ⬛ ⬜ ➕ ➖ ➗ ❓ ❗ ⚡ ☕ ⌛ each match `Emoji_Presentation` (and `Extended_Pictographic`), which plan:58 refused | No class is refused. Plan `badChars(text, covers)`: (a) `Default_Ignorable_Code_Point` never named, (b) any other code point named only when `covers` is false; `characters` row: `covers` = the theme fonts' character maps. Card 11 Goal states the rule; AC2 tests ♈ ⭐ ➕ ☕ with the others | `onerule.js` (below): the reviewer's whole list → `[]` on a font set that maps them |
+| 2 (High) | Yes: `emojicheck.js` of the first fix gave ♥ U+FE0F → `[0]` (♥ named) | U+FE0F is default-ignorable: never named, needs no glyph; the base passes by its glyph. Keycap names U+20E3. 11 AC1 asserts U+20E3 and not the digit, AC5 asserts ♥ U+FE0F and ✔ U+FE0F pass, and checks on one real Typst render (`--format png`, the binary `p6-f03-05` runs) that U+FE0F changes nothing on the page (`UNVERIFIED` until then) | `onerule.js`: ♥ ✔ ⚠ © ❤ ➡ each + U+FE0F → `[]`; "1" U+FE0F U+20E3 → `[{index 2, U+20E3}]` |
+| 3 (High) | Yes: the first fix's rule named U+200D in "क्‍ " and "ന്‍," | U+200D and U+200C are default-ignorable: never named, wherever they stand. 11 AC5 lists क् U+200D before a space and before ष | `onerule.js`: "क्‍ क्‍ष क्‍," → `[]`; "ന്‍ ന്‍," → `[]`; "র‍্য क्‌ष" → `[]`; "a‍b" → `[]` |
+| 4 (Medium) | Yes: plan:59 sent every character to the cmap test; 11 AC5 had no expected result | Rule (a) exempts every default-ignorable from the glyph test; 11 AC5 states "none fails, whether or not a font maps U+200C, U+200D, U+FE0E or U+FE0F" | `onerule.js` DI lines: U+200D, U+200C, U+FE0E, U+FE0F, U+00AD, U+2060 true; U+20E3, U+0007 false |
+| 5 (Medium) | Yes: 11 AC2 "a fixture font set without that glyph", no font or tool named; fontTools not installed | No fixture font file: the fail half sets `covers` to the theme fonts' character maps less that one code point (the rule takes `covers`), and asserts the failure names exactly that code point and index, nothing else | `onerule.js` "fail half": "a ♥ b" with ♥ removed from `covers` → `[{index 2, U+2665}]` only |
+
+`onerule.js` output (node 24.14.0; `themeLike` stands in for the theme fonts' maps: everything but U+1F000-1FAFF, U+20E3 and controls): reviewer symbols `[]`; "₹10,000 25% 3 × 4 37°C ±2" `[]`; ♥ ✔ ⚠ © ❤ ➡ + U+FE0F `[]`; U+2648 U+FE0E `[]`; क्‍ at word end, before ष, before a comma `[]`; Malayalam chillus `[]`; Bengali ya-phala, ZWNJ `[]`; U+200D in English `[]`; keycap 1 `[{index 2, U+20E3}]`; U+1F600 `[{index 0, U+1F600}]`; U+1F469 U+200D U+1F4BB `[{0, U+1F469}, {2, U+1F4BB}]` (not U+200D); U+0007 `[{1, U+0007}]`. The old classes on the reviewer's symbols: © ® ™ ↔ ✔ ▶ ♥ ☎ `Extended_Pictographic` only; ♈ ♓ ⭐ ⬛ ⬜ ➕ ➖ ➗ ❓ ❗ ⚡ ☕ ⌛ both classes: each would have been refused, each passes now.
+
+Suite walk, both directions: `walkcheck.py` → `violations 0`; `walkcheck2.py projects/ebook-generator/board p6-f04-` → one f04 criterion naming a card outside its closure, 05 AC4 naming 07 as a later reader (as before); 11 AC5's `p6-f03-05` is upstream (through 09). Forward: the rule refuses less than before (no class), so nothing an earlier suite passed now fails; f03-01's fixtures hold no emoji or joiners (reviewer's note); 13 AC4's Tamil letter in a Hindi chapter still fails (no theme font for Hindi maps Tamil, `UNVERIFIED` until 11 AC1 runs). Exclusivity script: 108 open cards, 7 pairs, all among `p0f-53`…`-57`, none with a `p6-` card or this card; no missing dependency. `any-tool.sh` exit 0; `known-issues-rule.sh` passes. Card 11 87 lines, plan 194. Mediums 4-5 filed in known-issues-f04 §`.f2-never-shown-not-pictographic` round 1 with a fixed status.
+
+`onerule.js` (node; the rule as the plan states it, `covers` stubbed):
+
+```js
+// The one rule (f2 round 1 fix), with `covers` standing in for the theme fonts' character maps.
+// badChars(text, covers) -> [{index, codePoint}] ; index counts code points.
+const DI = /\p{Default_Ignorable_Code_Point}/u;
+function badChars(text, covers) {
+  return [...text].flatMap((c, index) => DI.test(c) || covers(c.codePointAt(0)) ? [] :
+    [{ index, codePoint: 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0') }]);
+}
+// A stand-in font set: draws everything except emoji-range, U+20E3, controls (as the theme, which has no emoji font).
+const themeLike = cp => !(cp >= 0x1F000 && cp <= 0x1FAFF) && cp !== 0x20E3 && cp >= 0x20;
+const show = (name, t, covers = themeLike) => console.log(name.padEnd(30), JSON.stringify(badChars(t, covers)));
+show('reviewer symbols', '© ® ™ ↔ ✔ ▶ ♥ ☎ ♈♉♊♋♌♍♎♏♐♑♒♓ ⭐ ⬛ ⬜ ➕ ➖ ➗ ❓ ❗ ⚡ ☕ ⌛ ⚠ ☑ ★');
+show('rupee etc', '₹10,000 25% 3 × 4 37°C ±2');
+show('heart/check/warn + FE0F', '\u2665\uFE0F \u2714\uFE0F \u26A0\uFE0F \u00A9\uFE0F \u2764\uFE0F \u27A1\uFE0F');
+show('FE0E after symbol', '\u2648\uFE0E');
+show('क्‍ at word end, before ष', 'क्\u200D क्\u200Dष क्\u200D,');
+show('Malayalam chillu (legacy)', 'ന്\u200D ന്\u200D,');
+show('Bengali ya-phala, ZWNJ', 'র\u200D্য क्\u200Cष');
+show('U+200D in English', 'a\u200Db');
+show('keycap 1', '1\uFE0F\u20E3');
+show('U+1F600', '\u{1F600}');
+show('ZWJ emoji sequence', '\u{1F469}\u200D\u{1F4BB}');
+show('control U+0007', 'a\u0007b');
+show('fail half: covers minus ♥', 'a \u2665 b', cp => themeLike(cp) && cp !== 0x2665);
+for (const c of ['\u200D','\u200C','\uFE0E','\uFE0F','\u20E3','\u0007','\u00AD','\u2060'])
+  console.log('DI', 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'), DI.test(c));
+```
+
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper, as the parent; HANDOFF §Decisions 2026-12-28). Author: `planner`, Opus 5.5 at `high`.
@@ -195,3 +241,4 @@ Notes: Scoped diff 3983163 to plan:58, :185 and card 11 (Goal, AC1, AC2), plus s
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed and fixed: the emoji class is `Emoji_Presentation` (unless U+FE0E), U+FE0F and ZWJ sequences; © ® ™ ↔ ✔ ▶ ♥ ☎ tested in English and Hindi on card 11. Next: a fresh `reviewer-plan`, round 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). f2 fixed; next: fresh reviewer-plan, round 1
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-3
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL fixed (Highs 1-3, Mediums 4-5): one rule for every code point; this card's AC1-AC3 rewritten to that design on the coordinator's word; Mediums 4-5 filed as fixed. Next: a fresh `reviewer-plan`, round 2.
