@@ -4,7 +4,7 @@ title: "Plan feature 09 (pay), per-book payment only, for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-09-payments.md, projects/ebook-generator/plans/feature-09-payments.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -168,3 +168,4 @@ Notes: Checked card, plan, 11 cards, feature diff (inside modules, D1 weighed in
   Next: `reviewer-plan`, Opus 5.5 at `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: after the rebase onto `p5-07`'s plan (`7ccda082`): `p6-f09-04` now depends on `p6-f01-07-refusals-and-sign-out` instead of `p6-f03-15`, so 04-10 follow the f01 chain on `src/app`, `languages`, `orders` (plan Risk 9, option (a); the coordinator may choose (b)); script over 80 open cards: 0 app pairs with Risk 1's swap. Still for the coordinator: order `p5-08`'s and `p5-09`'s cards against 04-10. `plans/INDEX.md` row is 4 (p5-07 took 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). plan and 11 cards p6-f09-01..11; billing.refund is p6-f09-03; coordinator edits in plan Risk 10
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix High 1
