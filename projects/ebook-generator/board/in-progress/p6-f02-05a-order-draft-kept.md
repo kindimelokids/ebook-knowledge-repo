@@ -44,13 +44,13 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the module, then `orders/index.ts` exports `setup()` (runs `db.migrate('orders', …)` over its own
+- [x] AC1 — Given the module, then `orders/index.ts` exports `setup()` (runs `db.migrate('orders', …)` over its own
   `migrations/` folder, creating `orders_orders`), `eraseUser(userId, bookIds)` (erases every `orders_orders` row of
   that user, another user's stay: `account-deletion.md`, rule 8) and `createOrders({now, catalog, accounts, billing?,
   contentPolicy?})` as map row `orders` has it. `createOrders` is **synchronous**: it returns the functions, never a
   Promise (`tests/f02-quote/support.ts` `newOrders` reads `o.draft` without `await`). `billing` is accepted and unused
   here (`p6-f02-11`'s); built without `contentPolicy`, `draft` keeps the form with no outcome and answers `{orderId}` (A26).
-- [ ] AC2 — Given a signed-in user's form and `contentPolicy`, when `draft(form, {userId})` runs, then the form is kept
+- [x] AC2 — Given a signed-in user's form and `contentPolicy`, when `draft(form, {userId})` runs, then the form is kept
   as entered as that user's open order in `orders_orders`, `contentPolicy.checkTopic(topic, lang, {orderRef: orderId})`
   runs once, outside any `db.tx` (map rule 9, `provider-calls.md` §The rule: a test counts open transactions on a
   separate connection when the fake check is called, as `tests/f02-pay` invariant 5 does), its outcome is kept with
@@ -59,12 +59,12 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   check is `draft`'s **last** step: a refusal decided without a model call (a missing field, `p6-f02-08`; a type off
   sale, `p6-f05-11`) answers before it and spends no `ai-text` call (known-issues-f05 §p5-04 round 2, finding 5;
   map row `orders`); here, with neither built yet, a test shows the check is reached only after the form is stored.
-- [ ] AC3 — Given an open order, when `draft(form, {userId, orderId})` runs again, then the same row is updated, and the
+- [x] AC3 — Given an open order, when `draft(form, {userId, orderId})` runs again, then the same row is updated, and the
   check runs again only when the topic or the language changed, the kept outcome is `unavailable`, or no outcome is
   kept (a draft an earlier refusal stopped before the check: a missing field, 08; a type off sale, `p6-f05-11`; a test
   stores such a draft and shows the next `draft` with the same topic runs the check); otherwise the kept outcome is reused and `checkTopic` is not called (shown by a counting fake). An `orderId` that is another user's, or
   that no open order has, changes nothing and answers `{refused: 'not-found'}`.
-- [ ] AC4 — Given the web process starting (`src/instrumentation.ts` `register`, after the stand-in refusal it already
+- [x] AC4 — Given the web process starting (`src/instrumentation.ts` `register`, after the stand-in refusal it already
   makes), then its database is, by ADR 0002 Decisions 1 and 6: `DATABASE_URL` when set, in any mode; else, under
   `APP_MODE=local`, an `embedded-postgres` it starts (the package and calls `test/helpers/pg.ts` uses, imported only on
   this path, as it is a devDependency) with its data in `LOCAL_PG_DIR` (default `.tmp/postgres`, git-ignored by the
@@ -80,7 +80,7 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   bundle would be), connects it to `process.env.DATABASE_URL` and reads `orders_orders`. The route proof under
   `next dev` and `next build` + `next start` is `p6-f02-05` AC3. `next.config.ts` may change only to list
   `embedded-postgres` in `serverExternalPackages`, if Next will not load it otherwise.
-- [ ] AC5 — Given `npm test`, then every suite stays green, `test/server-helper.test.ts` unchanged: `startApp` passes the
+- [x] AC5 — Given `npm test`, then every suite stays green, `test/server-helper.test.ts` unchanged: `startApp` passes the
   app a fresh temporary `LOCAL_PG_DIR` and a free `LOCAL_PG_PORT`, and sets `DATABASE_URL` to an empty string in the
   child's environment, so a `DATABASE_URL` in the developer's shell or `.env.local` is never reached (that Next's env
   loading leaves a set variable alone is UNVERIFIED: a test with `DATABASE_URL` pointing at a second throwaway Postgres
@@ -127,7 +127,7 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 3 items fixed (a leaked shared-memory segment per stopped app: `startApp` now waits for the Postgres to shut down; the bundler's `new URL('./migrations')` failure: `orders.ts` uses `dirname`, the start-up loads the modules natively; `next.config.ts` change dropped as unneeded).
 
 ## Review
 
@@ -140,3 +140,4 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC4 follows ADR 0002 D1, D6 (local `embedded-postgres`, refusal only outside local; coordinator decision, owner-delegated 2026-12-29: recommended option), names exactly four `setup()` calls, closes `register`'s pool and proves a second `db` instance reaches the database; AC1 `createOrders` synchronous, `eraseUser` folded in; AC2 the topic check last (f05 §p5-04 r2 f5); AC5 the leak-probe risk and the split path; `ebook-app/next.config.ts` added to `modules:`; both `support.ts` files and the test helpers added to Files to load.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` closure, coordinator-sanctioned, owner-delegated 2026-12-29: recommended options): round 2 findings 1-4, 9, 10 fixed here. AC4: a Postgres on the port is reused only if its `data_directory` is this checkout's `LOCAL_PG_DIR`, else refusal naming `LOCAL_PG_PORT`, with a test (f1); an empty `DATABASE_URL` counts as unset. AC5: `startApp` clears `DATABASE_URL` in the child, with a test (f2); `stop()` and an exit hook remove the temporary folder (f10); the split path is now stop-and-report to the coordinator, who cuts the card and wires `depends_on` before this card closes (f4). AC3: the check also runs when no outcome is kept (f3). Files to load: `src/instrumentation.ts`, the two start-up tests, `db/index.ts` (f9).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): AC1-AC5 done on `card/p6-f02-05a-order-draft-kept` (app repo, head 3904289, base 7e3901b), tests first (f7d4602). Leak probe passed: the Postgres is the app's child inside its process group; `startApp` gives a temp `LOCAL_PG_DIR`, a free `LOCAL_PG_PORT`, `DATABASE_URL=''`; `stop()` and an exit hook end the group gracefully and remove the folder. No split needed. Found and not fixed (outside `modules:`): (1) `metering`, `catalog`, `content-policy` find their migrations by `new URL('./migrations', import.meta.url)`, which Turbopack cannot resolve (a folder), so any bundle that imports them (`p6-f02-05`'s routes) fails with "Can't resolve './migrations'"; `register` therefore loads `db`, those three and `orders/orders.ts` natively with `import(/* turbopackIgnore */ file URL)`; `orders.ts` uses `dirname(fileURLToPath(import.meta.url))` and bundles. (2) `next build` and `next dev` warn 4 times that `instrumentation.ts` uses Node modules in the edge build; Next's remedy is a second file imported only on the Node runtime, outside `modules:`. (3) macOS allows 32 SysV shared-memory segments; a Postgres killed with SIGKILL leaves one, and 31 orphans (nattch 0) from this session's runs and others' had to be removed with `ipcrm` before any Postgres would start. Hand runs (ADR 0010): `tests/f02-quote` 31 tests, 18 pass, 13 red (all `orders.summary/held/reopen` not implemented, `p6-f02-09`); `tests/f02-pay` 68 tests, 0 pass (billing and jobs modules missing, `p6-f02-07`).
