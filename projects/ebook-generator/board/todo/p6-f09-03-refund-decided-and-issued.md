@@ -85,6 +85,7 @@ follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the loca
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | loaded by the rule (tagged `billing`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9 | loaded by the rule (tagged `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10; §p5-05-plan-f09-payments round 2, findings 11-15 | loaded by the rule (tagged `billing` (both), `languages`, `app` (round 2)); findings 7 (AC3) and 11-15 (AC5, Files to load) name this card; recorded issues, not this card's criteria |
 
 ## Out of scope
 
@@ -103,3 +104,4 @@ follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the loca
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed. The card `p6-f02-15` waits for (plan Risk 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.

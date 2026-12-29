@@ -69,6 +69,7 @@ refund as `p6-f09-03` does (deletion-payments.md §The handoff to orders).
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 2, findings 3-7 | loaded by the rule (tagged `orders`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (header: `orders`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10; §p5-05-plan-f09-payments round 2, findings 11-15 | loaded by the rule (tagged `billing`, `orders` (round 1), `languages` (round 2)); finding 8 (a same-order duplicate) bears on this card; recorded issues, not this card's criteria |
 
 ## Out of scope
 
@@ -87,3 +88,4 @@ refund as `p6-f09-03` does (deletion-payments.md §The handoff to orders).
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
