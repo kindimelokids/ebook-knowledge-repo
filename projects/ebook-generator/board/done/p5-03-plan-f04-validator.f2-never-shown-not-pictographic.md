@@ -4,7 +4,7 @@ title: Fix surviving finding — never-shown-not-pictographic
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f04-11-characters-show.md]
 depends_on: [p5-03-plan-f04-validator.f1-suite-walk-upstream-only]
 repo: knowledge-repo
@@ -260,3 +260,4 @@ Closure: Passed. Findings 1-5 to `specs/features/known-issues-f04.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL fixed (Highs 1-3, Mediums 4-5): one rule for every code point; this card's AC1-AC3 rewritten to that design on the coordinator's word; Mediums 4-5 filed as fixed. Next: a fresh `reviewer-plan`, round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 Highs 1-3 and Mediums 4-5 fixed; next: fresh reviewer-plan, round 2
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 PASS recorded; findings 1-5 filed in known-issues-f04 §p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2, added to `p6-f04-13`'s Files to load (`p6-f04-11` loads the list whole). Medium 2 goes to `p5-08` (coordinator).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 2 VERDICT: PASS
