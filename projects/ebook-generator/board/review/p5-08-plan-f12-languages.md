@@ -4,7 +4,7 @@ title: "Plan feature 12 (languages), English and Hindi, for the core-first slice
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-12-languages.md, projects/ebook-generator/plans/feature-12-languages.md]
 depends_on: [p5-03-plan-f04-validator, p5-04-plan-f05-book-types, p5-07-plan-f01-accounts]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T08:55:36+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -280,3 +280,4 @@ Notes: Loaded the card, plan, 9 cards, f12 spec, module-map, theme tokens, ADR 0
   narrow `p6-f04-11` AC5 (Risk 5); `specs/INDEX.md` row 12 is now 283 lines. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix Highs 1-2
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). 
