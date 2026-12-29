@@ -136,7 +136,24 @@ VERDICT: FAIL
 Notes: Suite fit by reading: tests/f02-pay and tests/f02-quote pass unchanged under every ruling (contentPolicy? matches support.ts:178/:246; f02-quote support.ts:109 passes none and never calls accept; listFor used at orders-pay:33, worker-kill:62/:91; second payment may be unclaimed, orders-pay:215; db.raw harmless, support.ts:57 checks five members). Every ruling has a real rejected alternative. No upward edge; ai-text(2) to book-model(0) legal, book-model imports nothing outside itself on the branch; jobs to db agrees with ADR 0002 Decision 3 and ADR 0006 Decision 1. db.raw never inside db.tx, no new injection surface, pool sizing open (UNVERIFIED, carried by 07). Year rule matches validate on 1dc2d36. AC2 refundUnclaimed builder p6-f09-09 exists. content-policy row matches master 721b23a. Every file at most 300 lines with an INDEX, counts right; known-issues-rule.sh and gate-records.sh exit 0. Scope: f4a497f7, beb84fa2, 353da891 plus ebook-app read-only. pg-boss internals not checked locally (rests on A23's cited run).
 ````
 
-- Round 2: pending — fresh
+- Round 2: PASS, 2026-12-29 (fresh reviewer-architecture, Opus 5.5 high)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | architecture/module-map.md:57 (`validator` row); plans/feature-04-validator.md:54; plans/feature-03-generation.md:68; known-issues-architecture-part2.md:45 (open item 3) | **The fail-closed ruling is in the text, but the signature still says optional.** The row says "`ctx` and its `createdAt` are **required**" yet keeps `freeChecks(content, pageCounts, overflows, ctx?)`. The same row also keeps the general rule "a check missing its input is `not-checked`", and `schema` is now the only stated exception to it. The two plans that the builder cards load were not brought level. The f04 plan row still has `ctx?` with no `createdAt`, and the f03 plan row has the 3-argument call. Open item 3 sends only card texts to the coordinator, not the plans. Neither the map nor the choices has a path where a missing `createdAt` gives `not-checked` or passes, so round 1 High 1 is closed. | `p6-f03-06` types `ctx?` from the map signature. `p6-f03-11` then calls `freeChecks` without `ctx`, as its AC text still says, and it compiles. At run time `schema` fails on every attempt (fail-closed, so no bad book is delivered). All 4 attempts are spent and the order ends refunded until someone finds the handoff note. The type-level guard the decision meant to give is lost. |
+| 2 | Medium | architecture/module-map.md:109 (`generation` (6) "May call"); module-map-choices.md:93-96 (A24); module-map.md:230 (boundary row) | A24, the boundary row and `p6-f03-10`'s new `depends_on` all have `generation` call `book-model.versionTime(ms)`. `generation`'s Allowed calls row does not list `book-model`, and `edits` (7) does. The table is treated as the complete list: AC7 itself had to add `book-model` to `ai-text`'s row. | The `p6-f03-10` implementer imports `versionTime`. The code reviewer checks imports against row :109 and raises a finding, so the card stops for a map change. Or the implementer goes by the row and writes `+05:30` inside `generation`, which is what boundary row :230 forbids. |
+| 3 | Medium | known-issues-architecture-part2.md:43 (open item 1), :27 (AC4 row); module-map-surface.md:79 ("the worker entry, none yet") | **Round 1 Medium 3 is back in a smaller form: the record does not point at the card that now holds the worker half.** `p6-f04-01-dated-disclaimer-wording.m2-gathered` AC6 (the worker-process half) was added at `ad8a41ab` (17:01:32), before the fix commit `6daba0ff` (17:05:51). The record still says the worker entry "has no card" and tells the coordinator to add it to that card. | The coordinator acts on open item 1 and adds a second worker AC to m2-gathered. Or the person who builds the worker entry reads surface :79, decides the guard has no owner, and builds a second one instead of calling AC6's exported function. |
+| 4 | Medium | board/todo/p6-f03-book-model-version-time.md:8-9; board/todo/p6-f05-01-write-case-book.md `modules:`/`depends_on` | The new card and `p6-f05-01` both hold `ebook-app/src/modules/book-model`, and both depend only on `p6-f03-01`. Once `p6-f03-01` closes, both can be claimed at the same time, which claim-protocol §Module exclusivity says the planner must never allow. | `claim.sh` refuses the second claim with exit 3. If `p6-f05-01` (the whole case-book writer) is claimed first, `versionTime` waits behind it, and so does `p6-f03-10` (generation) and the rest of the f03 chain after it. |
+| 5 | Low | known-issues-architecture-part2.md:10 (INDEX "17 card texts"); card handoff log ("all 17 `board/todo` cards") | Open item 3 lists 18 cards (17 callers plus `p6-f03-10`, the stamper), and all 18 got the note. | A stated count does not match the list next to it. |
+
+Notes: Round 1 closed or routed: High 1 fail-closed in map :57, A24 :97-103, part2 :29; all 17 caller cards carry the note (spot-checked p6-f03-02, -06, -11, p6-f04-07, p6-f08-08, p6-f12-01). Mediums 2, 4, 6 and Low 7 fixed; Medium 5 recorded as coordinator-sanctioned; Medium 3 reworded (see finding 3). AC8 holds against ebook-app read-only (catalog-quote.test.ts:36-56 accepts 24 and refuses 23 for both tiers; :178-181 unseeded Standard accepts 100 pages, evidence for a constant; :191, :218 tier() without minPages); setTier keeps five fields; surface keeps 24-300; billing-invariants 24 or more. Suites still fit by reading. No upward edge. version-time card sound apart from finding 4; p6-f03-10 depends on it. Every document at most 300 lines with an INDEX; counts match (295, 86, 166, 293, 59); both scripts exit 0. Not run in ebook-app; catalog branch code not read.
+```
+
+
+Closure: Passed; findings 1-5 fixed at closure (coordinator-sanctioned)
 
 ## Handoff log
 
@@ -159,10 +176,16 @@ Notes: Suite fit by reading: tests/f02-pay and tests/f02-quote pass unchanged un
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, Opus 5.5 high): round 1 FAIL fixed, per the coordinator's
   message. High 1: `ctx.createdAt` required, a missing or malformed one fails `schema` (coordinator decision,
   owner-delegated: fail closed); A24 and the `validator` row rewritten with the three rejected options; dated notes on all
-  17 `board/todo` cards whose `freeChecks`/`addVersion` text lacks `createdAt` (part2 open item 3). Medium 2: seeded
+  18 `board/todo` cards (17 callers and `p6-f03-10`) whose `freeChecks`/`addVersion` text lacks `createdAt` (part2 open item 3). Medium 2: seeded
   `p6-f03-book-model-version-time` (not `…m-version-time`: `lib.sh` `chain_followup` reads a follow-up only as
   `.m<n>-<slug>`), added to `p6-f03-10`'s `depends_on`, named in the map and part 2. Medium 3: web half is
   `p6-f04-01…m2-gathered` AC1, worker half open (surface :79, part2 item 1). Medium 4: boundary row for strict mode →
   `book-model`. Medium 5: accepted, in part 2. Medium 6: AC-to-evidence table. Low 7: counts. AC8 added and ruled
   (catalog's lowest page count 24, one constant; A27).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes: High 1, Mediums 2-4, 6, Low 7; Medium 5 accepted; AC8 ruled
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect): round 2 PASS recorded; findings 1-5 fixed at closure,
+  coordinator-sanctioned. (1) map `validator` row `freeChecks(…, ctx)`, `ctx.createdAt` required, `schema` the one
+  exception to "missing input is `not-checked`"; plans `feature-04-validator.md` row 54 and `feature-03-generation.md`
+  row 68 brought level. (2) `generation`'s Allowed calls gain `book-model` (`versionTime`). (3) surface §Settings and
+  part 2 (AC4 row, open item 1) point at `p6-f04-01…m2-gathered` AC1 (web) and AC6 (worker). (4) `p6-f05-01-write-case-book`
+  `depends_on` gains `p6-f03-book-model-version-time`, with a log note. (5) the count is 18 (part 2 INDEX, this log).

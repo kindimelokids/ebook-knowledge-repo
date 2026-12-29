@@ -65,7 +65,7 @@ The shapes below are this plan's (map §Modules gives the names; Risk 12 asks th
 | `layout.imagePlaces(type, format) → [{placeRef, widthPx, heightPx}]` | frames at 300 ppi from the theme (Risk 7) |
 | `images.make(guide, {placeRef, widthPx, heightPx, description, attempt, references}, costRef)` | → `{bytes, standIn}` or a typed failure |
 | `render(content, format) → {bytes, pages, overflows: [{partRef, neededPt, boxPt}]}` | ADR 0003 Decisions 2, 5 |
-| `validator.freeChecks(content, pageCounts, overflows)` | → `{passed, failures: [{partRef, check, detail}]}`; the 4th argument `ctx`, `results` and the later checks are `plans/feature-04-validator.md` §Validator interface's (f04 plan Risk 8) |
+| `validator.freeChecks(content, pageCounts, overflows, ctx)` | → `{passed, failures: [{partRef, check, detail}]}`; `ctx.createdAt`, the version's `createdAt` from `book-model.versionTime`, is required (missing or malformed, `schema` fails: module map row `validator`, A24, `p6-f02-map-sync-2`); the rest of `ctx`, `results` and the later checks are `plans/feature-04-validator.md` §Validator interface's (f04 plan Risk 8) |
 | `validator.judge(content, parts?, costRef, marks?)` | `marks: {[placeRef]: {standIn}}`, each picture's stand-in mark from `make`, so a stand-in is not judged (known-issues-f03 §4 finding 6; f04 plan Risk 8; map A15) → `{passed, chapters: [{partRef, scores: {simplicity, accuracy, repetition, topicFit}, kinds, passed, reason}], images: [{placeRef, result}]}`; `unavailable` never passes |
 | `notifications.notify(userId, kind, params, {key})` | the map's; one notice and one email per key |
 

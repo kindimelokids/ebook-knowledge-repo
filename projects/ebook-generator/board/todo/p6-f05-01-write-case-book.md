@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer]
-depends_on: [p6-f03-01-write-course-book]
+depends_on: [p6-f03-01-write-course-book, p6-f03-book-model-version-time]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -106,3 +106,4 @@ Known-issues lists by the rule for `book-model`, `writer` (re-run 2026-12-29): `
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 2 finding 4, coordinator-sanctioned): now depends on `p6-f03-book-model-version-time`, which also holds `ebook-app/src/modules/book-model`, so the small `versionTime` card goes first and the f03 chain (`p6-f03-10`) is not held behind this one (claim-protocol §Module exclusivity). No criterion changed.
