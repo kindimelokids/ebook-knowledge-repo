@@ -58,7 +58,7 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 |---|----------|-----------|---------|------------------|
 | 5 | Medium | claim-protocol.md:203-222, standards/INDEX.md:8 | The diff edits two files outside the card's `modules` (lib.sh, board-scripts.sh). The edits are recorded (handoff log, Review "Documents:"), but they are not allowed: claim-protocol §Module exclusivity says to stop, release, and let the planner re-cut. I graded this below the agent file's Critical default for four reasons: the edits only describe the script, which the factory gate requires ("Documented … match"); both parent cards declared claim-protocol.md; nothing collided; and p0f-26.m1 graded the same kind of edit Low. | While this card was in flight, claim.sh would have let a session claim `p0f-26-merge-policy-for-split-code-cards.m2-gathered`. It is in todo/, declares both files, and shares no module with this card, so the two sessions could have edited claim-protocol.md and INDEX.md at the same time. |
 
-- [ ] AC5 — Round 1 finding 6 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, verbatim below. Done when quoted paths are stored and read so that `HEAD:<path>` resolves (for example `-z` output), and a blank, emptied or CRLF-edited hold file is not read as "nothing held"; a check for each of the four cases.
+- [ ] AC5 — Round 1 finding 6 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, verbatim below. Done when quoted paths are stored and read so that `HEAD:<path>` resolves (for example `-z` output), and a blank, emptied or CRLF-edited hold file is not read as "nothing held"; a check for each of the four cases. **Also** (round 2 of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, notes): an old-format hold saved with CRLF line ends lifts and is deleted when the landed change **modified a file** (a CR stuck to the path means `HEAD:<path>` does not resolve); a check for that modified-file case, held until the file is restored.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -106,7 +106,37 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 |---|----------|-----------|---------|------------------|
 | 3 | Low | lib.sh:692 (`--literal-pathspecs`) | No check covers `--literal-pathspecs`. Mutant m-lit drops it and passes the whole suite. Without it the code fails safe: a false hold, nothing published. | Under m-lit, L modifies `z?.txt` next to `z1.txt`. The claim reports "z?.txt: what is staged is not what landed", holds the checkout, and leaves `z?.txt` only staged. The shipped tree repairs the same case ("restored", status clean). |
 
-- [ ] AC13 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
+- [ ] AC13 — Round 2 finding 1 (Medium) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when a check has an old-format hold of two records with the last (the held one) cut before its newline, and mutant M4 (the `[ "$last" = 0a ]` test replaced by `true`) fails it.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | lib.sh:737 (`[ "$last" = 0a ] \|\| bad=...`); board-scripts.sh:1424 | The check that an old-format file ends in a newline can be deleted, and the whole hold suite still passes. Mutant M4 replaces the test with `true`. The only check for this case is "an old record cut before its newline", which has one record, so the `n=0` "no record" guard catches it anyway. The NUL format has a check for two records with the last one cut short; the old format does not. The shipped code is correct. | Under M4, an old-format hold of `# h\n<base>\tmod.txt\n<blob>\tkeep.t` (two records, the held one cut short) gives LIFTED, and the file is deleted, so the take-back is published. On the shipped tree the same file is refused with "cannot be read" and kept. |
+
+- [ ] AC14 — Round 2 finding 2 (Medium) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when the hold check compares the mode that landed as well as the blob (and the hold lifts, and its message is true, once a mode-only change is restored); a check for a `chmod +x` landed with an edited file, restored by checkout from L and commit.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium (pre-existing: the blob-only compare dates from eb485636; fails safe) | lib.sh:748-750 (`ob="${info%% *}"`, `[ "$cur" != "$ob" ]`) | `kr_hold_check` compares only the blob. The record now carries the mode that landed, but the check ignores it. When the landed change is only a mode change, the hold can never lift. Its message also stays false after the user has done exactly what it asks. | On the final code, L runs `chmod +x keep.txt` and edits `mod.txt`, and the user then edits `mod.txt` again, so both paths are held. The user checks out both files from L and commits; `git diff L HEAD` for them is empty and keep.txt is 100755. The next `claim.sh u2` still exits 1 with "it takes these files back: keep.txt". It runs only after the file is deleted by hand. |
+
+- [ ] AC15 — Round 2 finding 3 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when mutants M8 (`[[ "$info" =~ $rx ]]` dropped) and M9 (`[ -z "$path" ]` dropped) each fail a check: a hand-corrupted record (`<blob>XX<TAB>keep.txt`, and a record with an empty path) is "cannot be read" and kept.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Low | lib.sh:746 | Mutants M8 (the `[[ "$info" =~ $rx ]]` test dropped) and M9 (`[ -z "$path" ]` dropped) both pass every hold check. Only a hand-corrupted file triggers them. The shipped code is correct. | Under M8, the old record `df96...aXX<TAB>keep.txt` gives LIFTED and the file is deleted. The shipped tree gives "cannot be read" and keeps the file. |
+
+- [ ] AC16 — Round 2 finding 4 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when an unreadable hold file (`chmod 000`) gives the "cannot be read" refusal that names the way out, not a bare `tail: ... Permission denied`; a check.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | lib.sh:731 (`last="$(tail -c 1 "$f" \| ...)"` under `set -euo pipefail`) | An unreadable hold file stops the script through `set -e`, not through the "cannot be read" refusal. That refusal is the one that names the way out. | After `chmod 000 .git/factory-no-push`, the claim exits 1 and prints only `tail: …/factory-no-push: Permission denied`. The hold is kept and nothing is pushed, but the user is not told what the file is or how to go on. |
+
+- [ ] AC17 — Round 2 finding 5 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when a hold path that is not a regular file (a dangling symlink, a directory, a FIFO, a symlink to `/dev/null`) is treated as unreadable and kept, not as "nothing held"; a check for each.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Low | lib.sh:728 (`[ -f "$f" ] \|\| return 0`) | A hold path that is not a regular file is taken as "nothing held", without being parsed. No script ever writes one, so a user would have to make it. | A dangling symlink, a directory, a FIFO, or a symlink to `/dev/null` or to a directory at `.git/factory-no-push` gives rc=0: the push goes on, and the entry is left where it is. A symlink to a regular file is handled correctly: it holds, and lifting removes only the link. |
+
+- [ ] AC18 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
 
 ## Files to load
 
@@ -137,3 +167,4 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from round 1 of `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (findings 2 to 8, verbatim), by that card's author on the coordinator's instruction.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended at the closure of `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (round 2 FAIL, split into `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`): ACs 8-10 (round 2 findings 3, 4, 5, verbatim; finding 4 also covers the retry message after a repair). The old AC8 is now AC11. Findings 1 and 2 are on the split card.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended from round 1 of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven` (FAIL on a High, fixed there: the hold file is read strictly, never deleted unless it parses): ACs 11-12 (findings 2 and 3, verbatim: the tab and newline path checks, and `--literal-pathspecs`). The old AC11 is now AC13.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended at the closure of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven` (round 2 PASS): ACs 13-17 (round 2 findings 1 to 5, verbatim). AC5 (CRLF) also covers the modified-file case the reviewer reproduced. The old AC13 is now AC18.
