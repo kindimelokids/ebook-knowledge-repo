@@ -127,6 +127,25 @@ done
 # p0f-48.m2.f1: the report prints the line as written, with its line number
 printf 'Fine.\nRead it. Agent tools differ. Use the Agent tool.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: the report prints the original line, numbered" "$([ "$(names_in "$T/ok")" = "$T/ok/factory/agents/y.md:2:Read it. Agent tools differ. Use the Agent tool." ] || echo "report was: $(names_in "$T/ok")")" none
+# p0f-48.m3 AC1: "tool" in any case; AC2: emphasis or backticks on either word; AC4: any space, NBSP, tab or hyphen between
+NBSP="$(printf '\302\240')"; TAB="$(printf '\t')"
+for line in 'Use the Agent Tool here.' '## Agent Tool' 'Use the AGENT TOOL here.' 'Use the Agent TOOLS here.' \
+  'Use the **Agent** tool here.' 'Use the *Agent* tool here.' 'Use the _Agent_ tool here.' 'Use the Agent **tool** here.' \
+  'Use the _Agent tool_ here.' 'Use the `agent` **tool** here.' 'Use the **AGENT TOOL** here.' \
+  "Use the Agent${NBSP}tool here." 'Use the Agent  tool here.' "Use the Agent${TAB}tool here." 'Use the Agent-tool here.' 'Use the Agent - Tool here.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
+for line in 'The Agent tool_use loop is not meant.' 'The Agent Toolkit is not meant.' 'A non-Agent Tool reads it.' 'Agent | Tool'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
+done
+# p0f-48.m3 AC3: the report prints each line as written (a URL kept, leading blanks kept), with its number
+for line in 'Spawn with the Agent tool (https://code.claude.com/docs/en/sub-agents).' 'See https://x.y/a|AskUserQuestion|' \
+  '    Indented, with https://x.y/z and the Agent tool.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: the report prints as written: $line" "$([ "$(names_in "$T/ok")" = "$T/ok/factory/agents/y.md:1:$line" ] || echo "report was: $(names_in "$T/ok")")" none
+done
 # p0f-48.m2 AC4: a backticked name is the tool in any case
 for line in 'Dispatch with the `agent` tool.' 'Dispatch with the `agent` tools.' 'Dispatch with `Agent tool`.' 'Dispatch with `agent tool`.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
