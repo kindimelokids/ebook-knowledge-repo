@@ -4,7 +4,7 @@ title: "Be told of a missing field or an out-of-range page count; find the draft
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/modules/ui-kit, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-06-catalog-quote]
 milestone: M1
@@ -144,3 +144,4 @@ Notes: Diff 5fb0163..0ef9bd2 (23 files), all in modules. Tests first: at c9fe9e9
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): built after the coordinator re-cut; released to review. Decisions and shapes for the map sync (`architecture/known-issues-architecture-part2.md` §p6-f02-08-form-complete-and-pages): `draft` answers `{refused: 'incomplete', problems: Problem[], orderId}` (a `Problem` is `{field, reason: 'missing'}`, `{field: 'language', reason: 'not-offered'}`, `{field: 'tier', reason: 'not-for-sale'}` or `{field: 'pages', reason: 'not-whole' | 'too-few' | 'too-many', tier, range: [24, max] | null}`), after the store and before the topic check; `createOrders` gains `tiers() -> {basic?, standard?, premium?: maxPages}` (the tiers `catalog.tier` sells) and `draftOf(orderId, {userId}) -> {orderId, form, level} | null` (an open order of that user; `level` the one chosen, else the type's default); `OrdersDeps.catalog` is `{tier}`; `FormState.language` is `string | null`. The level is derived, not stored: a second migration made `start-up-database.test.ts` (not in `modules:`) count two `orders` migrations. The minimum 24 is `MIN_PAGES` in `orders/form-model.ts`, as `catalog` keeps its own unexported one. `/new?order=<id>` is how a kept order is opened again (the form sets the address when the server answers; `p6-f02-09`'s `reopen` may take over). Check for the reviewer: the app-level refusal of a crafted unoffered language goes through `goOn` -> `parseForm` -> `draft`; it is tested at `draft` and `parseForm`, not by posting to the server action.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). built; tests first c9fe9e9, code 0ef9bd2; pre-review all PASS
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL (High 1); fixing
