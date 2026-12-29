@@ -4,7 +4,7 @@ title: "Keep an order's draft with its topic-check outcome, on a database the ap
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders, ebook-app/src/instrumentation.ts, ebook-app/next.config.ts, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T18:36:11+0530
 branch: card/p6-f02-05a-order-draft-kept
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05a-order-draft-kept — Keep an order's draft with its topic-check outcome
@@ -141,3 +143,4 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` closure, coordinator-sanctioned, owner-delegated 2026-12-29: recommended options): round 2 findings 1-4, 9, 10 fixed here. AC4: a Postgres on the port is reused only if its `data_directory` is this checkout's `LOCAL_PG_DIR`, else refusal naming `LOCAL_PG_PORT`, with a test (f1); an empty `DATABASE_URL` counts as unset. AC5: `startApp` clears `DATABASE_URL` in the child, with a test (f2); `stop()` and an exit hook remove the temporary folder (f10); the split path is now stop-and-report to the coordinator, who cuts the card and wires `depends_on` before this card closes (f4). AC3: the check also runs when no outcome is kept (f3). Files to load: `src/instrumentation.ts`, the two start-up tests, `db/index.ts` (f9).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): AC1-AC5 done on `card/p6-f02-05a-order-draft-kept` (app repo, head 3904289, base 7e3901b), tests first (f7d4602). Leak probe passed: the Postgres is the app's child inside its process group; `startApp` gives a temp `LOCAL_PG_DIR`, a free `LOCAL_PG_PORT`, `DATABASE_URL=''`; `stop()` and an exit hook end the group gracefully and remove the folder. No split needed. Found and not fixed (outside `modules:`): (1) `metering`, `catalog`, `content-policy` find their migrations by `new URL('./migrations', import.meta.url)`, which Turbopack cannot resolve (a folder), so any bundle that imports them (`p6-f02-05`'s routes) fails with "Can't resolve './migrations'"; `register` therefore loads `db`, those three and `orders/orders.ts` natively with `import(/* turbopackIgnore */ file URL)`; `orders.ts` uses `dirname(fileURLToPath(import.meta.url))` and bundles. (2) `next build` and `next dev` warn 4 times that `instrumentation.ts` uses Node modules in the edge build; Next's remedy is a second file imported only on the Node runtime, outside `modules:`. (3) macOS allows 32 SysV shared-memory segments; a Postgres killed with SIGKILL leaves one, and 31 orphans (nattch 0) from this session's runs and others' had to be removed with `ipcrm` before any Postgres would start. Hand runs (ADR 0010): `tests/f02-quote` 31 tests, 18 pass, 13 red (all `orders.summary/held/reopen` not implemented, `p6-f02-09`); `tests/f02-pay` 68 tests, 0 pass (billing and jobs modules missing, `p6-f02-07`).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC5 done, full suite green; leak probe passed, no split
