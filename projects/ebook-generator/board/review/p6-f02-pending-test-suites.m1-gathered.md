@@ -4,7 +4,7 @@ title: "The tests/PENDING runner: earlier path parts, symlinked directories, and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts]
 depends_on: [p6-f02-pending-test-suites]
 repo: ebook-app
@@ -12,6 +12,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T16:29:20+0530
 branch: card/p6-f02-pending-test-suites.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-pending-test-suites.m1-gathered — the `tests/PENDING` runner: three Lows from round 2
@@ -68,3 +70,4 @@ and `npm test` and `tsc --noEmit` are green.
 - 2026-12-29 implementer of `p6-f02-pending-test-suites`: seeded from its round 2 findings 2-4, on the coordinator's instruction. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 implementer: AC1-4 built in `package.json` and `test/package-scripts.test.ts` only. AC1-3 fixed before the tests were written (order slip); each was then mutation-checked: reverting the fix, the guard (`!!st && st.isDirectory()`), the symlink walk or the try/catch each fails a test. tests/f02-quote stays skipped. Full `npm test` and `tsc --noEmit` green. Branch pushed, not merged.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-4 done on branch card/p6-f02-pending-test-suites.m1-gathered (7808e52), pushed, not merged
