@@ -79,7 +79,21 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30 (a fresh `reviewer-code`, Opus 5.5 high).
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No findings | — |
+
+Notes: Reviewed app 7b28939 (tests first in e0cc282, base c61c7b8 = current origin/master) by `reviewer-code`, Opus 5.5 at high. Diff touches only layout (types.ts, themes/course.ts, templates/course.ts) and test/layout.test.ts, all declared; languages untouched. At e0cc282 the 4 targeted layout tests fail on behaviour (23 pass / 4 fail); at HEAD 27/27 pass.
+Styles vs theme.css: fieldLabel = `.field label` head 10pt 700, line height 1.4 inherited from body; tableHeader = `th` head 10pt Heavy (900 by the existing ADR 0003 mapping of --fw-heavy 800), 1.4 inherited; checkStatement = `.check td.st` head 10pt 400, 1.4; optionLetter = `.opts b` head 10pt 700, 1.2 inherited from `.opts`. All match. Each element gets its style; table cells stay tableText and option texts stay option.
+Answer key: uses `book.chapter.runningHead`, which gives "Chapter N: title" and "अध्याय N: title". This matches the English sample's `.key2 h3` ("Chapter 1: Start with a Plan" … "Chapter 4: Keep It Going"). The Hindi sample has no answer key; its running head reads "अध्याय 1: योजना से शुरुआत करें", the same wording. N is the chapter's own number when an earlier chapter has no answers. The one-pass `{name}` substitution means a title containing "{n}" is not substituted again.
+Mutants: 22/22 killed. Covered: each new style's weight, line height, size and face; each element's style reverted (draw/write/choose labels, worksheet and checklist columns, checklist statements, option letters) or spread (cells -> tableHeader, option text or choose options -> optionLetter); answer-key N renumbered by position, bare title, hard-coded English, wrong style, a QnA-only chapter dropped.
+Trial merge onto origin/master c61c7b8: already up to date. Then one at a time: `npm test` 574 tests, 573 pass, 0 fail, 1 skipped (the book-schema copy check needs the knowledge repo checked out next to the app, which the scratch worktree lacked; unrelated to this card); `tsc --noEmit` clean; `npm run build` exit 0. Merge aborted (nothing to abort). Worktree removed.
+````
 
 ## Handoff log
 
