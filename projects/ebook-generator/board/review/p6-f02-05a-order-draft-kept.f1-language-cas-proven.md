@@ -97,13 +97,26 @@ refusal leaves `{form.language:'hi', checked_language:'en', topic_check:{refused
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f02-05a-order-draft-kept`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-29 (fresh `reviewer-code`, Opus 5.5 at `medium`), verbatim:
+
+  ````
+  VERDICT: PASS
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | — | — | — | No findings. | — |
+
+  Notes: Diff 7c32796..e340438 changes only orders.ts (doc comment plus `and state = 'open'` on the outcome write) and orders-draft.test.ts (+47, two tests); declared modules only; tests first (53aed2f) then fix (e340438). Mutants on orders-draft.test.ts (21 pass unmutated): language condition removed 1 fail; state='open' removed 1 fail; topic condition removed 1 fail. Invariant holds: topic_check written in three places (draft update clears on change, only state='open'; outcome write CAS on topic, language and state='open'; eraseUser deletes). chain.sh --check-base 0; --may-merge 0. Trial merge onto 7e3901b clean, tree identical to e340438, tsc 0, build 0, aborted. Full npm test on e340438: 268 pass, 1 skipped, 11 fail all in rendered-words.test.ts (environment: next dev child died under load); that file alone on the merged tree 11/11 pass. No Postgres signalled.
+  ````
+
+Closure: Passed; no findings; chain merged at 0550379
+- Round 2: not needed (round 1 passed)
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: created by split.sh from p6-f02-05a-order-draft-kept round 2 (depth 1); filled in by the implementer (coordinator decision 2026-12-29: finding 1 and Low 2 here, finding 2 not to `.m1-gathered`).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 
-- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): claimed; branch `card/p6-f02-05a-order-draft-kept.f1-language-cas-proven` from the tip `origin/card/p6-f02-05a-order-draft-kept` (7c32796); tests first (the Low 2 test red), then `and state = 'open'` on the outcome write. Head e340438, pushed, not merged: `chain.sh --may-merge` ends 2 while this card is open, and this card is the chain's last; its reviewer checks `--may-merge` and the merge of the chain follows split-code-cards.md rules 3-5. The parent is closed (split) and its worktree cleaned.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): claimed; branch `card/p6-f02-05a-order-draft-kept.f1-language-cas-proven` from the tip `origin/card/p6-f02-05a-order-draft-kept` (7c32796); tests first (the Low 2 test red), then `and state = 'open'` on the outcome write. Head e340438, pushed, not merged then: `chain.sh --may-merge` ended 2 while this card is open, and this card is the chain's last; its reviewer checks `--may-merge` and the merge of the chain follows split-code-cards.md rules 3-5. The parent is closed (split) and its worktree cleaned.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC4 done; mutants killed; full suite green
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: round 1 PASS; `chain.sh --may-merge` exit 0. Chain merged by hand in a throwaway worktree (not `merge-card.sh`, whose follow-up `.m1-gathered` is still in review) onto master 7e3901b with `--no-ff`: merge commit 0550379 pushed to origin master; `npm test` 279 pass, 1 skipped, 0 fail in one run, `tsc` and `build` clean. Remote branches of both chain cards deleted; shared ebook-app master fast-forwarded to 0550379. The chain's line is removed from HANDOFF Known gaps.
