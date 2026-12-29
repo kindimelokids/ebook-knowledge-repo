@@ -758,7 +758,7 @@ chain_unmerged() {
     printf "the app repo %s has no origin, so it cannot be seen whether the chain's branches are on main" "$repo"
     return 0
   fi
-  if ! err="$(chain_git fetch -q origin 2>&1)"; then
+  if ! err="$(chain_git fetch -q --prune origin 2>&1)"; then
     printf "cannot fetch origin in %s, so it cannot be seen whether the chain's branches are on main (git said: %s)" \
       "$repo" "$(printf '%s' "$err" | sed -n 1p)"
     return 0
@@ -771,18 +771,36 @@ chain_unmerged() {
   return 0
 }
 
+# chain_merge_advice <root> -> what a session does about a chain that is closed and has not
+# merged: merge it (split-code-cards.md rule 5), or, if it cannot, leave it held (rule 6).
+chain_merge_advice() {
+  printf "  The chain is closed: merge it first. Any session may (split-code-cards.md rule 5): merge the tip, \`chain.sh --tip %s\`, into main and record it in HANDOFF.\n  If the merge cannot be finished (no right to push main, or a conflict that needs review), leave the chain held, file a reconcile card (rule 6), and pick a card off the chain's modules." "$1"
+}
+
 # chain_claim_refusal <card-file> -> says why a chain stops the claim, and returns 0;
-# returns 1 if none does, 2 if the chains could not be read (it has said why). A card of a
-# chain is never stopped by that chain. Stopped: (1) it holds a module of a chain that has an
-# open card, (2) it depends on a closed card of a chain that has not merged. In both the
-# chain's passed scope is off main, and the card would be built without it.
+# returns 1 if none does, 2 if the chains could not be read (it has said why). Stopped:
+# (1) the card is of a chain and another card of that chain is in in-progress/ or review/,
+# whatever their modules: two cards of one chain built at once start from the same tip and
+# diverge; (2) it holds a module of another chain that has not merged, whether a card of
+# that chain is open or every one is closed; (3) it depends on a closed card of another
+# chain that has not merged. In (2) and (3) the chain's passed scope is off main, and the
+# card would be built without it. A card of a chain is never stopped by (2) or (3) of its own.
 chain_claim_refusal() {
-  local f="$1" id mods deps roots r members open chain_mods m d why rc
+  local f="$1" id mods deps roots r members open chain_mods m d why rc own own_root c
   id="$(basename "$f" .md)"
   mods="$(fm_list "$f" modules)" || return 2
   deps="$(fm_list "$f" depends_on)" || return 2
-  [ -n "$mods$deps" ] || return 1
   chain_load
+  own_root="$(chain_root_of "$id")" || return 2
+  if is_code_card "$(card_file "$own_root")"; then
+    own="$(chain_open "$(chain_members "$own_root")" | awk -v id="$id" '$1 != id && ($2 == "in-progress" || $2 == "review")' | sed -n 1p)"
+    if [ -n "$own" ]; then
+      printf "card '%s' is a card of split-code chain '%s', and its card '%s' is in %s/.\n  One card of a chain at a time: both would start from the same tip and diverge. Wait until '%s' is merged to main or released to done/, or pick a different card." \
+        "$id" "$own_root" "${own% *}" "${own#* }" "${own% *}"
+      return 0
+    fi
+  fi
+  [ -n "$mods$deps" ] || return 1
   roots="$(chain_roots)" || return 2
   for r in $roots; do
     members="$(chain_members "$r")"
@@ -792,13 +810,24 @@ $members
 $id
 "*) continue ;; esac
     open="$(chain_open "$members" | sed -n 1p)"
-    if [ -n "$open" ] && [ -n "$mods" ]; then
+    if [ -n "$mods" ]; then
       chain_mods="$(chain_modules "$members")" || return 2
       for m in $chain_mods; do
         case " $(printf '%s' "$mods" | tr '\n' ' ') " in *" $m "*)
-          printf "card '%s' needs module '%s', which split-code chain '%s' holds: its card '%s' is open (in %s/).\n  The chain's passed scope stays off main until it merges. Claim '%s' first, or pick a different card." \
-            "$id" "$m" "$r" "${open% *}" "${open#* }" "${open% *}"
-          return 0 ;;
+          if [ -n "$open" ]; then
+            printf "card '%s' needs module '%s', which split-code chain '%s' holds: its card '%s' is open (in %s/).\n  The chain's passed scope stays off main until it merges. Claim '%s' first, or pick a different card." \
+              "$id" "$m" "$r" "${open% *}" "${open#* }" "${open% *}"
+            return 0
+          fi
+          rc=0; why="$(chain_unmerged "$r" "$members")" || rc=$?
+          case "$rc" in
+            0) printf "card '%s' needs module '%s', which split-code chain '%s' holds: every card of it is closed, but it has not merged: %s.\n  Its scope is not on main, so the card would build without it.\n%s" \
+                 "$id" "$m" "$r" "$why" "$(chain_merge_advice "$r")"
+               return 0 ;;
+            3) ;;
+            *) return 2 ;;
+          esac
+          break ;;
         esac
       done
     fi
@@ -810,8 +839,11 @@ $d
 "*) ;; *) continue ;; esac
       rc=0; why="$(chain_unmerged "$r" "$members")" || rc=$?
       case "$rc" in
-        0) printf "card '%s' depends on '%s', a closed card of split-code chain '%s', which has not merged: %s.\n  Its scope is not on main, so the card would build without it. Wait for the chain to merge, or pick a different card." \
-             "$id" "$d" "$r" "$why"
+        0) if [ -n "$open" ]; then c="  Its scope is not on main, so the card would build without it. Wait for the chain to merge, or pick a different card."
+           else c="  Its scope is not on main, so the card would build without it.
+$(chain_merge_advice "$r")"; fi
+           printf "card '%s' depends on '%s', a closed card of split-code chain '%s', which has not merged: %s.\n%s" \
+             "$id" "$d" "$r" "$why" "$c"
            return 0 ;;
         3) ;;
         *) return 2 ;;

@@ -3,10 +3,12 @@
 # The commit is the claim. A rejected push means you lost — pick another card.
 # Usage: claim.sh <card-id>
 # Exit codes: factory/standards/claim-protocol.md#exit-codes
-#   3 (HELD) is also given for an open split-code chain (chain.sh): the card holds one of
-#   the chain's modules, or depends on a closed card of a chain that has not merged. A chain
-#   counts as merged only when origin shows it (its root in main, or its branch gone after a
-#   fetch that worked); with no origin, or a fetch that fails, the card is held.
+#   3 (HELD) is also given for a split-code chain (chain.sh): the card holds one of the
+#   modules of a chain that has not merged (also when every card of it is closed), or depends
+#   on a closed card of one, or is itself a chain card while another card of its chain is in
+#   in-progress/ or review/. A chain counts as merged only when origin shows it (its root in
+#   main, or its branch gone after a fetch that worked); with no origin, or a fetch that
+#   fails, the card is held. The refusal says what to do.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
