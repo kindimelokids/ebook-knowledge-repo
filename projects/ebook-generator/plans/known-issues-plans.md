@@ -12,6 +12,7 @@
 5. [p5-speedup-milestones round 2, findings 2, 3 and 5](#p5-speedup-milestones-round-2-findings-2-3-and-5) — `app`: `p4-a22`'s Files to load miss the route folders; the re-module card does not wait for `p0f-65`; Mediums fixed inside the loop
 6. [p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5](#p5-speedup-milestones-f1-reorder-files-complete-round-1-findings-3-5) — no module: f05-04's Why after the reorder; six reorder files with no load row; walk counts
 7. [p5-speedup-milestones.f1-reorder-files-complete round 2, finding 1](#p5-speedup-milestones-f1-reorder-files-complete-round-2-finding-1) — no module: f12-08's Why after the reorder
+8. [p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, finding 2 (feature-11 plan)](#p6-f04-01-dated-disclaimer-wording-m2-gathered-round-1-finding-2-feature-11-plan) — no module: the B20 await-then-refuse case, for the card cut from the feature-11 plan
 
 ## How to use this list
 
@@ -107,3 +108,14 @@ Modules: none (the board's planning cards and their `Why these dependencies` tex
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 1 | Medium | board/todo/p6-f12-08-every-word-in-english-and-hindi.md §Why these dependencies ("through `p6-f12-05` every open screen card: plan Risk 12"); board/todo/p5-milestone-reorder.md:8 | Edge 4 (`f12-05` → `f08-10`) takes 9 cards out of f12-08's closure: `p6-f08-01`, `-02`, `-04`, `-05`, `-06`, `-07`, `-09`, `-10` and `p6-f11-10`. Its Why says every open screen card is upstream through f12-05, but it names none of them by id. So the id text search cannot find it, and f12-08 is not in `modules:` or Files to load. AC2 ("every `page.tsx` ... opened") still runs: it checks fewer pages, and later pages are still caught when its test re-runs. So this is not an upstream test need. | After the reorder, f12-08's dependency reasoning is false. A reorder session that follows rule 3 never opens f12-08, so the stale Why survives. The reorder card's AC3 says no other file the reorder must edit is missing, and this card is one. Nothing outside f12-08 is corrupted. This is the same class as round 1 Medium 3 (f05-04). |
+
+## p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, finding 2 (feature-11 plan)
+
+Source: review of p6-f04-01-dated-disclaimer-wording.m2-gathered round 1 (2026-12-29, `reviewer-code`, Opus 5.5 `high`, PASS), verbatim on
+`board/*/p6-f04-01-dated-disclaimer-wording.m2-gathered.md` §Review. Copied word for word (`review-loop.md` §Follow-up cards) on 2026-12-29.
+For whoever plans or cuts the B20 admin disclaimer-wording card from `plans/feature-11-admin.md` (Risk 11, Risk 14): read it before that card's
+saving behaviour is written. Modules: none (the plan).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Low | card Pre-flight Note 1 (AC3) | The claim "no card builds B20" is true. But the await-then-refuse case is now written only on this card and in a chat report to the coordinator. The plan that owns B20 is not named. That plan is `plans/feature-11-admin.md`: Risk 11 ("A wording card after `p5-03` and feature 12's translations: AC28-AC31") and Risk 14. `plans/feature-04-validator.md` Risk 6 also sends B20 to "feature 11 later". | The planner who cuts the B20 card from the feature-11 plan reads neither this card nor the chat. They build a "takes effect now" default that awaits before calling `setDisclaimer`, and saving fails at random with `invalid-input` on `effectiveFrom`. Follow-up: the coordinator adds the case to the feature-11 plan's known-issues (`plans/known-issues-plans.md`) or to its Risk 11 line. |

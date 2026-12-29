@@ -124,7 +124,20 @@ No paid call, no `.env.local` read, no SIGKILL of a Postgres, no `ipcrm`.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/instrumentation.test.ts (AC1, AC6 (m2) test); card Pre-flight line 90 and mutant row "`register` passes `'local'` as the mode always" | AC1 asks that `register` refuse to start when the mode is not local, but no test covers that refusal. The card says no `register` test can see it. That is wrong: a test can be written today. A probe set `APP_MODE=local` and `DATABASE_URL` to a `startTestPg` URL, called `register()`, then set `APP_MODE=production` before the first `await` resumed. It rejects with /draft/ on the current code. It also kills both `register` mutants that survive the shipped suite: `mode: 'local'` hard-coded, and `.catch(() => {})` on the guard. | `p6-f02-11` AC5 edits this `register` next: it adds `billing.setup()` and a `jobs` instance. If that edit hard-codes the mode or catches the guard's throw, every test still passes. Once `p6-f01-06` AC5 stops refusing the stand-in outside local mode, the web process then starts in production with all six draft wordings in force. Follow-up card on `test/instrumentation.test.ts`, to merge before `p6-f01-06`. |
+| 2 | Low | card Pre-flight Note 1 (AC3) | The claim "no card builds B20" is true. But the await-then-refuse case is now written only on this card and in a chat report to the coordinator. The plan that owns B20 is not named. That plan is `plans/feature-11-admin.md`: Risk 11 ("A wording card after `p5-03` and feature 12's translations: AC28-AC31") and Risk 14. `plans/feature-04-validator.md` Risk 6 also sends B20 to "feature 11 later". | The planner who cuts the B20 card from the feature-11 plan reads neither this card nor the chat. They build a "takes effect now" default that awaits before calling `setDisclaimer`, and saving fails at random with `invalid-input` on `effectiveFrom`. Follow-up: the coordinator adds the case to the feature-11 plan's known-issues (`plans/known-issues-plans.md`) or to its Risk 11 line. |
+
+Notes: Diff fb73e47..7f9c606 inside declared modules; tests first (05fba59) then code (7f9c606). Trial merge onto fb73e47: tsc 0, build 0, npm test 292 (290 pass, 1 skipped env, 1 failed: start-up-database-app.test.ts:55 AC4 tmpdir race with another session's ebook-app-pg-* folder; alone 4/4). Card files: disclaimer 20/20, instrumentation 2/2. Worker guard refuses in production, staging, '' and unset, naming each draft; carry to p6-f02-11 correct. Leap second :60 only at 23:59 UTC, read as 00:00:00 next day; boundary test kills <. Mutants: 10 killed; survived: leap fraction kept (unreachable), guard throwing on own error (unreachable), mode case-insensitive (matches refuseUnlessLocal), id asc (predates card), register 'local' and .catch (finding 1).
+````
+
+Closure: Passed; finding 1 to `p6-f04-01-dated-disclaimer-wording.m3-gathered`; finding 2 to known-issues-plans; merged at 1ab38d1
 
 ## Handoff log
 
