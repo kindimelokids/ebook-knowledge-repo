@@ -73,6 +73,7 @@ Known-issues lists by the rule for `layout`, `languages` (re-run 2026-12-29): th
 
 ## Pre-flight
 
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-30, 0 items fixed: full suite run; one test per AC, named after it; tests committed first; no bug fix; only declared modules; `imagePlaces` as the map; `compose` adds an optional `pictures` argument (handoff log note 1, for the map); errors thrown, none swallowed; no dead code, skip, `.only` or bare `TODO`; no new dependency.
 - [x] 2026-12-30, `factory/scripts/pre-review.sh p6-f03-04-compose-course-book <worktree>` at `4265332`, final output:
   ```
   PASS (a) every changed file is under a declared module
