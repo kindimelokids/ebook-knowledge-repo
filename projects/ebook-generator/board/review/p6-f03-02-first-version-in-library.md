@@ -120,6 +120,8 @@ VERDICT: PASS
 Notes: Round 2 scope only (fix commit ac2065c). The fix test holds the book row from a probe connection, waits until pg_locks shows 2 ungranted requests, asserts both saves put a file, commits in finally. Fix test alone 14 runs and library file 6 runs, all 24/24; bounded wait (~10 s) so it cannot hang. Mutants: M1 killed by the fix test only; also killed: no for update, no seal check in locked step, cleanup remove deleted, earlier answering sealed, wrong origin, no early repeat check, max+2; survived M4 (row 1). Trial merge onto 1ab38d1 clean: npm test 370 (369 pass, 1 skipped env), tsc 0, next build 0; aborted, cleaned up.
 ````
 
+- Closure: Passed round 2; Low to `.m1-gathered`; merged at ff73cb0.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -144,3 +146,4 @@ Notes: Round 2 scope only (fix commit ac2065c). The fix test holds the book row 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to in-progress/. round 1 FAIL (High 1); fixing
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (round 1 FAIL, High 1; coordinator decisions, owner-delegated): `ebook-app/test/library.test.ts` and `ebook-app/test/blob-store.test.ts` added to `modules:` (Medium 3). Medium 2 and Lows 6-7 gathered in `p6-f03-02-first-version-in-library.m1-gathered`. Medium 4 (map and `account-deletion.md` sync) recorded in `architecture/known-issues-architecture-part2.md`. Medium 5 (`library.setup()` at start-up) needs no change here: `p6-f03-12` AC6 now has web and worker start-up call `library.setup()`.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 2). round 1 High 1 fixed; ready for round 2
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: round 2 PASS; merged at ff73cb0 (merge-card.sh run 2 after the known start-up tmpdir flake on run 1); closing.
