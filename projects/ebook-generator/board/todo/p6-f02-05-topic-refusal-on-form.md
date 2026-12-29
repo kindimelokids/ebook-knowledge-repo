@@ -4,12 +4,12 @@ title: "See a refused topic refused on the form, with the reason and the public 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
-claimed_by: s-Prashants-MacBook-Pro-c8968afb
-claimed_at: 2026-12-29T17:55:11+0530
+claimed_by: 
+claimed_at: 
 branch: card/p6-f02-05-topic-refusal-on-form
 created: 2026-12-29
 ---
@@ -92,3 +92,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): settled in the map's `orders` row (choices A26): the name is `contentPolicy` (optional, as `billing` is), and `draft` itself runs `checkTopic` and keeps the outcome. Do not amend `tests/f02-pay/support.ts`; the note above's second option is withdrawn. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): STOPPED, no code written. AC3 needs the list of every category `content-policy` holds, but `content-policy` exports no such function (`createContentPolicy` returns only `checkTopic`, `disclaimer`, `draftsInForce`, `setDisclaimer`; the module-map row names none), and `ebook-app/src/modules/content-policy` is not in this card's `modules:`. Reading `policy_refused_topics` from `app` or `orders` would break table ownership. Re-cut: add a content-policy card (or add `ebook-app/src/modules/content-policy` to `modules:` here) with a read function, e.g. `refusedTopics(lang) → [{category, description, reason}]`, and its map row. Also unwired and in scope of `app`: no `db.connect`/`setup` at start-up and no `createOrders`/`createContentPolicy` composition exist yet (`orders` has only the screen; no `draft`, no `orders_orders` table, no migration), so this card also creates `createOrders`, `draft`, the first `orders_` table with its deletion row (rule 8), and the app's db start-up: size it accordingly. Worktree has no node_modules.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to todo/. needs content-policy read function outside declared modules; see handoff log
