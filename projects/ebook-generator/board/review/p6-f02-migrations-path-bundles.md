@@ -4,7 +4,7 @@ title: "metering, catalog and content-policy find their migrations in a way the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/metering, ebook-app/src/modules/catalog, ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T21:36:19+0530
 branch: card/p6-f02-migrations-path-bundles
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-migrations-path-bundles: Migrations paths the bundler can resolve
@@ -74,3 +76,4 @@ Notes: the build still prints the known edge-runtime warning on `instrumentation
 - 2026-12-29 coordinator: seeded from 05a's report. `p6-f02-05` and `p6-f02-05b` now depend on it.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 implementer: fix pushed on card/p6-f02-migrations-path-bundles; released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). fix pushed; AC-to-evidence in Pre-flight
