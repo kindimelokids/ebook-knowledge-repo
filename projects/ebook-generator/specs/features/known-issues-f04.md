@@ -10,6 +10,7 @@
 2. [Medium](#medium) — 8 entries; each can change a criterion of `feature-04-validator.md`
 3. [Low](#low) — 2 entries; a missing limit, unnamed checks
 4. [p5-03-plan-f04-validator round 1, findings 4-13](#p5-03-plan-f04-validator-round-1-findings-4-13) — `app`, `generation`, `validator`, `library`, `orders`, `notifications`, `metering`: lists left out of the accounting, a page that shrinks with no re-render, `freeChecks`' `costRef` before `ctx`, the rule without the book's kinds so far, a second email instead of the ready notice, the calibration command's entry file; Lows: a check renamed, `costRef` with no book, a rebuild not counted, two behaviours in one card
+5. [p5-03-plan-f04-validator round 2, findings 3-6](#p5-03-plan-f04-validator-round-2-findings-3-6) — `generation`, `validator`, `orders`, `notifications`, `languages`, `layout`: the render fake's bytes left unconstrained, two lists left out of the accounting; Lows: real Typst or the fake in the e2e, a stale card count
 
 ## How to use this list
 
@@ -174,3 +175,19 @@ Modules: `app`, `generation`, `validator`, `library`, `orders`, `notifications`,
 | 11 | Low | board/todo/p6-f04-10-readability-calibration.md (call `calibrate(…, costRef)`) | The `costRef` format is `{bookId, jobId, attempt}`, and a calibration run has no book or job. | Metering rows from the paid run have no book. They are refused or left orphaned in the admin's cost-per-book view. |
 | 12 | Low | board/todo/p6-f04-05-disclaimer-page-added.md:43 (AC5 rebuild); p6-f04-11-characters-show.md:40 | A `characters` failure on `disclaimerPage` is rebuilt from the same `content-policy` text, and nothing says whether a rebuild counts as one of the part's 2 regenerations. | A seeded wording holding a character outside the set fails, is rebuilt identically and fails again. The attempt ends only if the implementer happens to count rebuilds. |
 | 13 | Low | board/todo/p6-f04-12-passed-and-disclaimer-shown.md (Goal) | Two behaviours in one card: the progress page's pass state and the disclaimer notice. | No failure scenario identified. A larger review surface on 5 modules. |
+
+## p5-03-plan-f04-validator round 2, findings 3-6
+
+Source: `board/*/p5-03-plan-f04-validator.md` §Review, round 2 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on Highs 1-2, split into `p5-03-plan-f04-validator.f1-suite-walk-upstream-only` and `.f2-never-shown-not-pictographic`),
+on `plans/feature-04-validator.md` and the cards `p6-f04-01` to `-13` at `52eab11`. Copied word for word
+(`review-loop.md` §Follow-up cards); not fixed by that card.
+Modules: `generation`, `validator`, `orders`, `notifications`, `languages`, `layout` (`module-map.md`; finding 3 `generation`, `validator`; 4 `orders`, `notifications`, `languages`,
+`generation`, `layout`; 5 `validator`, `generation`; 6 none: the plan's own count).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | plans/feature-04-validator.md:191 (Risk 12, Coordinator note); board/todo/p6-f03-08-attempt-policy-tests.md:41 (AC3, unedited) | The fix for High 1 assumes f03-08's render fake returns bytes that are not a PDF, or a PDF with no text. f03-08 is unwritten, and only a coordinator note asks for this. f03-08's criteria still leave the bytes unconstrained. | f03-08's test-writer hand-writes a minimal PDF with "page 1" text, so the bytes look like the page count. At 09, `template` checks it and fails `page:<n>`, and 09 AC5 is unmeetable. This is unlikely: f03-08 owns only its test folder and cannot add a PDF library. |
+| 4 | Medium | plans/feature-04-validator.md:130 (f05, f06, f07, f08, f10, f11 "skipped … no tag"); board/todo/p6-f04-11, -12 Files to load | known-issues-f11 §4 (`p5-09…round 1, findings 1-7`) is tagged `orders`, `notifications` and `languages`, all modules this plan schedules. It was added at db9ccc8 (08:00), before the fix commit cbb612e (08:13), which says it re-ran the find. The plan skips it as untagged, and neither 11 nor 12 loads it. known-issues-f05 §4 (tagged `generation`, `layout`, `orders`) was added after the fix by 8810072 and is not loaded by 02, 05, 07 or 12. | No failure scenario identified for f04 code. The nearest is f11 §4 finding 4: a `refunded-by-admin` order on the progress page that 12 edits. Step 4 is still not met for these 7 + 8 entries. |
+| 5 | Low | plans/feature-04-validator.md:191 (Risk 12: "13's record shows it `not-checked`"); board/todo/p6-f04-13-validator-e2e.md AC1 | 13 "walks the app" and does not say whether it renders through the fake or real Typst. With real Typst, `template` is `passed`, not `not-checked` as Risk 12 says. Risk 12's "a real Typst render always holds text" has no source and is not tagged `UNVERIFIED`. | The 13 author gets a record that does not match the plan, and one of the two documents has to be reread. |
+| 6 | Low | plans/feature-04-validator.md:79-81 | The exclusivity paragraph still says "100 … at `e97d19c8`". The card's Pre-flight says 108 open cards; the board has 109 now. | The next reader re-runs the check to find out which count is current. |

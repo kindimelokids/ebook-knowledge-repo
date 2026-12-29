@@ -54,7 +54,7 @@ The `characters` free check fails the part holding a character the book cannot s
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3) | `RenderInput` names the font files; fonts only from the theme |
 | `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite AC3 keeps passing |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `languages`, `layout`), §Allowed calls (row `validator`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); AC2 is m5 |

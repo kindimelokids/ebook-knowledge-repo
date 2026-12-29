@@ -54,7 +54,7 @@ created: 2026-12-29
 | `projects/ebook-generator/board/todo/p6-f03-06-free-checks-decide.md` §Acceptance criteria | the call this card extends |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `Profile`, `DisclaimerPage`, `DisclaimerMatchesOrder` (read with a line limit) | the fields read |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `content-policy`), §Allowed calls (row `validator`) | interfaces, allowed calls |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 

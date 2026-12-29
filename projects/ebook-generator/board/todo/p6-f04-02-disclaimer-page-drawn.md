@@ -59,8 +59,9 @@ When a Course book's content holds a `disclaimerPage`, `layout.compose(content, 
 | `projects/ebook-generator/adr/known-issues-adr.md` §6 | by the rule (tagged `layout`); accounted in the plan |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §6 | by the rule (tagged `layout`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` INDEX only | the feature's list; every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 2, findings 3-6 | by the rule (tagged `generation`, `orders`, `notifications`, `languages`, `layout`); the plan's round 2 findings left open, accounted in the plan |
 
-Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two sections above.
+Known-issues lists by the rule for `layout` (re-run 2026-12-29): the two sections above, and the plan's round 2 section (tagged `layout`).
 
 ## Out of scope
 

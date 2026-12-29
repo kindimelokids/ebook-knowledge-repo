@@ -57,7 +57,7 @@ The `template` free check compares every page of the screen PDF (`ctx.files.scre
 | `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite and fakes AC5 keeps passing |
 | `projects/ebook-generator/board/todo/p6-f04-03-disclaimer-tests.md` §Acceptance criteria | G1 and G2, which AC5 keeps passing |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `layout`), §Allowed calls (row `validator`) | the call |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 

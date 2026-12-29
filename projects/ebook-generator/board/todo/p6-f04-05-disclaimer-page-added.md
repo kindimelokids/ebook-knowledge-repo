@@ -58,12 +58,13 @@ Inside an order's attempt, `generation` builds the book's `disclaimerPage` from 
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §6 | AC3 |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` INDEX only | the feature's list; every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13 | by the rule (tagged `generation`, `app`, `orders`, `notifications`); the plan's review findings left open, accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 2, findings 3-6 | by the rule (tagged `generation`, `orders`, `notifications`, `languages`, `layout`); the plan's round 2 findings left open, accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` whole | by the rule (its header names `generation`); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §3, §5 | by the rule (tagged `generation`); accounted in the plan |
 | `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (its header names the generation module); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`); accounted in the plan |
 
-Known-issues lists by the rule for `generation` (re-run 2026-12-29): the five above.
+Known-issues lists by the rule for `generation` (re-run 2026-12-29): the six above.
 
 ## Out of scope
 

@@ -54,7 +54,7 @@ The `readability` free check measures each chapter's running text as feature-04 
 | `projects/ebook-generator/specs/SPEC.md` §Left to Phase 4 (readability row), §Non-functional requirements (N6) | how the limits are set |
 | `projects/ebook-generator/architecture/book-schema.json` `$defs` `CourseBody` (read with a line limit) | which fields are running text |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `validator`) | interface, owned tables |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator rounds 1 and 2 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 

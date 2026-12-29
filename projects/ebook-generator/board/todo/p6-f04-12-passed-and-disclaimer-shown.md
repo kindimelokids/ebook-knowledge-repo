@@ -59,13 +59,14 @@ On the progress page of a delivered order the user sees "Passed our quality chec
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `notifications`, `library`) | interfaces |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` INDEX only | the feature's list; every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13 | by the rule (tagged `generation`, `app`, `orders`, `notifications`); the plan's review findings left open, accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 2, findings 3-6 | by the rule (tagged `generation`, `orders`, `notifications`, `languages`, `layout`); the plan's round 2 findings left open, accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (its header names `order`, so `orders`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` §p5-07-plan-f01-accounts round 1, findings 4-6; §round 2, findings 3-6 | by the rule (tagged `app`, `orders`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §5 | by the rule (tagged `app`, `orders`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §4, §5 | by the rule (tagged `orders`, `notifications`, `languages`, `app`); accounted in the plan |
 
-Known-issues lists by the rule for `app`, `orders`, `notifications`, `languages`, `ui-kit` (re-run 2026-12-29): the six above.
+Known-issues lists by the rule for `app`, `orders`, `notifications`, `languages`, `ui-kit` (re-run 2026-12-29): the seven above.
 
 ## Out of scope
 
