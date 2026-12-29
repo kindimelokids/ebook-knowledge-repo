@@ -192,3 +192,17 @@ Notes: Scope 67c4688 at HEAD 99c6e56. Round-1 Highs fixed as raised: AC6a, AC15,
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fixed: High 1 (catalog image count per tier, Premium 10 delegated, Risk 18), High 2 (D6 fenced at commit, refunded), Medium 3 f02 edits on the coordinator's word; findings 4-9 filed in known-issues-f03. See §Pre-flight, round 1 fix.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fixed: H1 catalog image count per tier; H2 D6 fenced at commit, refunded
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| image-count-per-chapter | `p5-02-plan-f03-generation.f1-image-count-per-chapter` |
+| fence-decides-outcome | `p5-02-plan-f03-generation.f2-fence-decides-outcome` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
