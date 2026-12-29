@@ -67,7 +67,7 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
 ## A23-A26: the second map sync
 
 Author `p6-f02-map-sync-2`, 2026-12-29, from ebook-app master `ebe800b` (`tests/f02-pay`, `tests/f02-quote`, `db`,
-`content-policy`) and the branches `card/p6-f04-01-dated-disclaimer-wording.m1-gathered` (`17329f5`) and
+`content-policy`), `p6-f04-01-dated-disclaimer-wording.m1-gathered` (merged at `721b23a`) and the branch
 `card/p6-f03-01-write-course-book` (`7de23cc`). Each keeps both test-first suites passing as written. What each card
 does: [known-issues-architecture-part2.md](known-issues-architecture-part2.md).
 

@@ -107,7 +107,7 @@ ADRs are never edited.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, Opus 5.5 high): AC7 added at the coordinator's request
   (`p6-f03-01` round 1 High 1, Medium 2). Ruled AC1-AC7 from ebook-app master `ebe800b` (read only) and the branches
-  `card/p6-f04-01-dated-disclaimer-wording.m1-gathered` `17329f5` and `card/p6-f03-01-write-course-book` `7de23cc`.
+  `card/p6-f04-01-dated-disclaimer-wording.m1-gathered` `17329f5` (merged at `721b23a` meanwhile) and `card/p6-f03-01-write-course-book` `7de23cc`.
   Map rows `db`, `jobs`, `book-model`, `ai-text`, `content-policy`, `validator`, `billing`, `library`, `orders`, the
   Allowed calls rule and rows, a boundary row; choices A23-A26 (each with what it beat); surface §Settings (the start-up
   draft check). `known-issues-architecture.md` is at 300 lines, so this card's record opens
