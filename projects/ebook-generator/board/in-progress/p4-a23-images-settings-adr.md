@@ -4,13 +4,13 @@ title: "Record IMAGE_USD_INR and sharp in an ADR that amends ADR 0005's settings
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr, projects/ebook-generator/adr/0012-image-rate-and-sharp.md, projects/ebook-generator/adr/INDEX.md]
 depends_on: [p6-f03-03-placeholder-pictures]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T00:42:33+0530
+branch: 
 created: 2026-12-30
 milestone: M2
 ---
@@ -76,3 +76,4 @@ Finding 3 (Medium) — `package.json:22` — "`sharp` 0.35.6 becomes a direct de
 ## Handoff log
 
 - 2026-12-30 coordinator (via the `p6-f03-03-placeholder-pictures` closer): filed from review findings 2 and 3, owner-delegated recommended option. `modules:` names the ADR file as `0012-image-rate-and-sharp.md`; if 0012 is taken when this is claimed, use the next number and edit `modules:` before the first commit.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
