@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/generation, ebook-app/src/instrumentation.ts]
+modules: [ebook-app/src/app, ebook-app/src/modules/generation, ebook-app/src/instrumentation.ts, ebook-app/test/start-up-database.test.ts, ebook-app/tests/PENDING]
 depends_on: [p6-f03-11-save-only-a-passing-book, p6-f03-08-attempt-policy-tests, p6-f03-09-notify-by-email-and-in-app]
 milestone: M2
 repo: ebook-app
@@ -90,3 +90,4 @@ Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 finding 8): Files to load points the map's §Choices at `module-map-choices.md`, where A1-A21 moved. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer, `p6-f03-06-free-checks-decide` round 1 Medium 3; coordinator decision 2026-12-29, owner-delegated: recommended option): `ebook-app/src/instrumentation.ts` added to `modules:` and AC6 added, so the start-up calls `validator.setup()` (and `library`'s and `generation`'s) before the first `freeChecks` call that stores a report. No other criterion changed. Not claimed.
+- 2026-12-30 coordinator (owner-delegated: recommended option): added `ebook-app/test/start-up-database.test.ts` and `ebook-app/tests/PENDING` to `modules:`. AC6 adds `setup()` calls that break that test's exact module list (p6-f02-map-test-file-rows round 1, finding 2), and this card ends the `tests/f03-generation` PENDING line.
