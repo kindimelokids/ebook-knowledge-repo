@@ -75,7 +75,21 @@ Known-issues lists by the rule for `book-model`: also `known-issues-architecture
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `src/modules/book-model/version-time.ts:13-19` | A finite `ms` whose local year falls outside 0000-9999 does not throw. It returns a string that is not RFC 3339, which goes against AC1 ("returns that instant as an RFC 3339 date-time"). The guard on line 14 catches only the last ~5.5 h before 8.64e15, and no test covers it: a mutant that removes it survives. | `versionTime(1e15)` returns `33658-09-27T07:16:40+05:30`. `versionTime(Date.parse('9999-12-31T18:30:00Z'))` returns `10000-01-01T00:00:00+05:30`. `versionTime(-62198755200000)` returns `00-1-01-01T05:30:00+05:30`. All three fail `validate`'s `createdAt` date-time check, and `Date.parse` gives NaN. A caller that passes microseconds by mistake (for example `Date.now()*1000`) gets no error at the stamp. Only later does `freeChecks`/`validate` (fail-closed) report "createdAt is not a date-time". No correct clock reaches this range, so Medium. |
+| 2 | Medium | `test/book-model.test.ts` (test "AC1: versionTime keeps a fraction of a second, so the instant is never another") | The test checks only one fraction, `.250`. A mutant that changes `padStart(3, '0')` to `padStart(2, '0')` passes the whole suite. | With that mutant, `versionTime(Date.parse('2026-12-31T19:00:00.005Z'))` writes `...00:30:00.05+05:30`, which is 50 ms, a different instant. The test's name promises the instant is never another, and it does not check that for fractions under 100 ms. |
+| 3 | Low | `src/modules/book-model/version-time.ts:9-10,15` | A sub-millisecond fraction of `ms` is dropped without notice (`Date` truncates it, which here means floor). The docstring says "with a fraction only when `ms` has one, so the answer is always the same instant". No test pins either behaviour: a `Math.round(ms)` mutant survives. | `versionTime(0.5)` returns `1970-01-01T05:30:00+05:30`, and `Date.parse` of that is 0, not 0.5. `versionTime(1767205800000.7)` reads back as `...000`. Every `now` in `src` is `() => number` from a Date.now-style clock and gives whole ms. Flooring also never moves an instant across a year boundary, so the copyright year cannot go wrong. Low. |
+
+Notes: Diff 4 files, all in declared modules, against module-map book-model row, boundary row and A24; no imports, no clock read, no new dependency. Tests first: 5804fc1 fails with a missing-export SyntaxError (acceptable failing-first evidence). Swept 201,380 inputs (every IST year boundary 1971-2200 at ±1 ms, 29 Feb at ±1 ms, 200k random ms): all round-trip, pass validate's createdAt check and year rule, 0 bad. Spot checks pass for epoch, -1, -1000, -19800000/-19800001, years 0001 and 0000, 9999-12-31T23:59:59+05:30, 1e12, 2100. Mutation: 13 mutants; killed offset 329/331, Z, fraction dropped, seconds 00, local hours, lowercase t, month off by one; survived padStart(3)->2 (f2), year padStart(4) (f1), NaN guard (f1), Math.round (f3), isFinite guard (harmless). Branch already contains master 631e716. npm test 247 (246 pass, 1 skipped schema-copy check), tsc 0, next build 0. Scratch worktrees removed; no .env.local or keys read. Findings 1-3 become follow-up cards under rule 6.
+````
+
+- Closure: Passed. Findings 1-3 to `p6-f03-book-model-version-time.m1-gathered`; merged at 7e3901b.
 
 ## Handoff log
 
