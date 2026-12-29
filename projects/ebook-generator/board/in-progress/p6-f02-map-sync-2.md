@@ -4,7 +4,7 @@ title: "Bring the module map level with what the pay suite and the built modules
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -137,3 +137,4 @@ Notes: Suite fit by reading: tests/f02-pay and tests/f02-quote pass unchanged un
   `p6-f02-11`); dated notes on `p6-f02-05`, `-07`, `-11`, `p6-f08-05`, `-06`; architecture/INDEX.md counts.
   `book-model` → `ai-text` (rank 0 → 2) is removed by A24; nothing here adds an upward edge.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC7 ruled in the map (A23-A26); record in known-issues-architecture-part2; no suite change
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL: fix High 1, Mediums 2-6, Low 7
