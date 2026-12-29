@@ -4,7 +4,7 @@ title: "p0f-46 leftovers: a check for the symlink half of finding 8, and where t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: High
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-46-quoted-markers-and-kept-copies, p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit]
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T16:08:49+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -121,3 +121,4 @@ Notes: Release 135e57d8, throwaway worktree removed. All 8 tests/*.sh under /bin
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/ (round 1). Round 1 FAIL (verdict pasted above), one High. **Coordinator decision (owner-delegated): repair when safe, otherwise hold; AC3's "Decided" text updated.** Failing checks `3ff4bac8`, fix after it (ids before the final rebase). Mediums 2 to 7 and Lows 6 to 8 go to `p0f-46-quoted-markers-and-kept-copies.m2-gathered` (todo/, depends on this card; declares lib.sh, board-scripts.sh, claim-protocol.md, standards/INDEX.md). Finding 5 (edits to `claim-protocol.md` and `standards/INDEX.md`, outside this card's modules) is accepted on this card: coordinator-sanctioned, they only document the script.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 fix done. Every `factory/scripts/tests/*.sh` (all 8) on the final tree under /bin/bash 3.2: board-scripts 752 ok, 0 failures; chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0 (sandbox.sh is a helper, not run). `cleanup.sh` shows no drift. Released to review/ for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). 
