@@ -183,7 +183,7 @@ card: the Pre-flight line and `Reviewer agent:`.
 
 The parent closes with the scope that passed; the surviving findings are no longer in it.
 On a code card the parent's branch is **not merged**. Every fix card starts from the chain's tip,
-`origin/card/<last>` (the chain card that closed last), and the chain merges as one when its last
+the branch `chain.sh --tip <card-id>` prints, and the chain merges as one when its last
 card passes; the reviewer runs the base check. All of it: [split-code-cards.md](split-code-cards.md).
 
 Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
@@ -211,8 +211,8 @@ the parent, and prints the steps that are yours, in order:
 3. record the Medium and Low findings ([Follow-up cards](#follow-up-cards)), then release the
    parent to `done/`.
 
-On a code card the branch still does not merge. The `risk-` card starts from the chain's tip,
-`origin/card/<last>`, which here is the accepted card itself, and merges the chain when it passes
+On a code card the branch still does not merge. The `risk-` card starts from the chain's tip
+(`chain.sh --tip <card-id>`), which here is the accepted card itself, and merges the chain when it passes
 ([split-code-cards.md](split-code-cards.md)); `split.sh`'s "It gates nothing" is wrong for it.
 
 An accepted limitation is a deliberate, recorded decision to proceed with a known

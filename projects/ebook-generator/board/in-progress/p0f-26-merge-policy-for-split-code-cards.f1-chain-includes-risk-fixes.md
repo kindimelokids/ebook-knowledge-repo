@@ -53,16 +53,16 @@ Observed 2026-12-29 by the round 2 reviewer (hand trace), the steps above.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `split-code-cards.md` §The chain and its tip lists chain cards with `factory/scripts/chain.sh <card-id>`
+- [x] AC1 — `split-code-cards.md` §The chain and its tip lists chain cards with `factory/scripts/chain.sh <card-id>`
       (from `p0f-61`), not a prose snippet; the reproduction's board run through it lists
       `risk-001-z.f1-a` as closed and `risk-001-z.f2-b` as open.
-- [ ] AC2 — The definition of a chain says membership is by `parent:` alone (no id-prefix claim), and
+- [x] AC2 — The definition of a chain says membership is by `parent:` alone (no id-prefix claim), and
       `.m<n>` follow-up cards are not members.
-- [ ] AC3 — §Starting and §The base check use `chain.sh --tip` and `chain.sh --check-base`; no hand
+- [x] AC3 — §Starting and §The base check use `chain.sh --tip` and `chain.sh --check-base`; no hand
       loop is left in the standard. Every other file that cites them agrees (search named).
-- [ ] AC4 — The class: every other place in the factory that finds chain cards by id prefix is named
+- [x] AC4 — The class: every other place in the factory that finds chain cards by id prefix is named
       and changed, or shown to be none.
-- [ ] AC5 — The regression check: the reproduction, re-run on the changed text and `chain.sh`, no longer shows the defect, and is recorded in the Pre-flight.
+- [x] AC5 — The regression check: the reproduction, re-run on the changed text and `chain.sh`, no longer shows the defect, and is recorded in the Pre-flight.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -83,7 +83,26 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (Factory document card, and the
+      definition-of-done "Factory — a document card" gate) on 2026-12-29, 1 item fixed: the first
+      draft said a `.m<n>` card is out of the chain because it has no `parent:`; `lib.sh`
+      `chain_followup` excludes it by name even with one, so the text now says so.
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| p0f-26 round 2 High 1: the listing snippet finds fix cards by `<root>.` prefix and misses a `risk-` card's own fix cards | Yes, by reading HEAD of `split-code-cards.md` before this card: the snippet's `ls … sed '<root>\.'` and `grep 'parent: <root>'` cannot match `risk-001-z.f1-a` (`parent: risk-001-z`) | §The chain and its tip: membership by `parent:` alone, `.m<n>` excluded; both snippets replaced by a `chain.sh` table (list, `--tip`, `--check-base`) with its exit codes. §Starting uses `chain.sh --tip`; §The base check uses `chain.sh --check-base`. `review-loop.md` §The split and §Depth guard, and `implementer.md` step 1, now cite `chain.sh --tip` instead of `origin/card/<last>` | AC5 run below; `grep -rn "origin/card/<last>\|chain card that closed last" factory AGENTS.md` finds only the example comment in §Starting; `any-tool.sh` 0, `known-issues-rule.sh` 0 |
+
+| AC | Met? | Evidence |
+|---|---|---|
+| AC1 | Yes | `split-code-cards.md` §The chain and its tip, the `chain.sh` table; reproduction board through `chain.sh` (AC5) |
+| AC2 | Yes | same section, first paragraph: "Membership is by `parent:` alone, never by id prefix"; `.m<n>` never a member |
+| AC3 | Yes | §Starting (`chain.sh --tip`), §The base check (`chain.sh --check-base`); no `merge-base` or `ls` loop left (`grep -n "merge-base\|ls \$B" split-code-cards.md`: none). Citing files: `grep -rn "base check\|chain and its tip\|Starting a chain card\|origin/card/<last>" factory AGENTS.md` → `review-loop.md` :185-187, :214-216 and `implementer.md` :39-40, all changed to `chain.sh --tip`; `factory/INDEX.md` only names the files |
+| AC4 | Yes | `grep -rniE "prefix\|<root>\|<parent-id>\.\|\.f<n>" factory AGENTS.md --include=*.md` outside the standard: only `templates/fix-card.md`:23 and `review-loop.md`:173, which give the fix card's id format and find no chain members. The scripts find members by `parent:` (`lib.sh` `chain_members`, from `p0f-61`). None left |
+| AC5 | Yes | Scratch knowledge-repo copy, 2026-12-29: board `done/` c1, c1.f1-x, c1.f1-x.f1-y, risk-001-z (`parent: c1.f1-x.f1-y`), risk-001-z.f1-a (`parent: risk-001-z`); `todo/` risk-001-z.f2-b, c1.m1-later (`parent: c1`). `chain.sh risk-001-z.f2-b` printed `root c1`, `closed` for all five, `open risk-001-z.f2-b todo`, exit 0; `chain.sh c1.m1-later` exit 3 ("never joins a chain"). `factory/scripts/tests/chain.sh` AC1 covers the same in the repo |
+
+Line counts: `split-code-cards.md` 126 (INDEX ~130, within 10%), `review-loop.md` 296,
+`implementer.md` 74; each opens with its INDEX. Not touched: `.f2`'s Closing and held-scope text, and
+the hand skip-rule lines (`.m1-gathered` AC9).
 
 ## Review
 
@@ -96,3 +115,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p0f-26-merge-policy-for-split-code-cards round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/standards/split-code-cards.md`, `factory/standards/review-loop.md`, `factory/agents/implementer.md`, because AC1-AC4 rewrite split-code-cards.md and every file citing its chain sections (grep for "base check", "chain and its tip", "Starting a chain card": review-loop.md, implementer.md; factory/INDEX.md only names the file). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: done; chain membership, tip and base now come from `chain.sh`. Released to review (fresh `reviewer-spec`). Next: `.f2`.

@@ -36,7 +36,7 @@ Load nothing else. The card's `Files to load` is the whole budget.
 ## Method
 
 1. `factory/scripts/worktree.sh create <card-id>` — own branch, own worktree. A fix or `risk-`
-   card first makes its branch at `origin/card/<last>`, the chain card that closed last:
+   card first makes its branch at the tip `factory/scripts/chain.sh --tip <card-id>` prints:
    `factory/standards/split-code-cards.md` §Starting a chain card.
 2. If tests do not exist yet, write them first and watch them fail.
 3. Implement against the module's public interface. Keep vendor types in adapters.
