@@ -4,7 +4,7 @@ title: "Pre-review check script: catch the repeat round-1 failures before review
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 priority: High
 milestone: M1
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/agents/implementer.md, factory/INDEX.md]
@@ -132,3 +132,4 @@ Coordinator decision 2026-12-29, owner-delegated: Mediums 3 and 4 are cheap, fix
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: built; tests first (failing), script, docs, AC4 against two real branches, mutants. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). built: tests first, pre-review.sh, docs, AC4, mutants; Pre-flight filled
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: two Highs
