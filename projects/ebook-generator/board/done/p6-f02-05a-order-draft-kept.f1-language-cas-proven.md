@@ -4,7 +4,7 @@ title: "The outcome write's language compare-and-set proven by a test, and the w
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/orders, ebook-app/test]
 depends_on: []
 repo: ebook-app
@@ -120,3 +120,4 @@ Closure: Passed; no findings; chain merged at 0550379
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): claimed; branch `card/p6-f02-05a-order-draft-kept.f1-language-cas-proven` from the tip `origin/card/p6-f02-05a-order-draft-kept` (7c32796); tests first (the Low 2 test red), then `and state = 'open'` on the outcome write. Head e340438, pushed, not merged then: `chain.sh --may-merge` ended 2 while this card is open, and this card is the chain's last; its reviewer checks `--may-merge` and the merge of the chain follows split-code-cards.md rules 3-5. The parent is closed (split) and its worktree cleaned.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC4 done; mutants killed; full suite green
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: round 1 PASS; `chain.sh --may-merge` exit 0. Chain merged by hand in a throwaway worktree (not `merge-card.sh`, whose follow-up `.m1-gathered` is still in review) onto master 7e3901b with `--no-ff`: merge commit 0550379 pushed to origin master; `npm test` 279 pass, 1 skipped, 0 fail in one run, `tsc` and `build` clean. Remote branches of both chain cards deleted; shared ebook-app master fast-forwarded to 0550379. The chain's line is removed from HANDOFF Known gaps.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 1 VERDICT: PASS
