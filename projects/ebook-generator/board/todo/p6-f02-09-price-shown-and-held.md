@@ -64,8 +64,9 @@ same modules; through it `catalog`).
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `catalog`), §Rules every module keeps (5) | boundaries; a price charged as quoted |
 | `projects/ebook-generator/design/app/direction-2/a08-order-summary-and-price.html` (`#s-summary`) | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
 
 ## Out of scope
 

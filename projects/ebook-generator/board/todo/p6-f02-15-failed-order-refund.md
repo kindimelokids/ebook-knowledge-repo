@@ -70,8 +70,9 @@ events; the same modules). **`p5-05-plan-f09-payments` is an interim gate** (pla
 | `projects/ebook-generator/architecture/cost-model.md` §Refunds and failed books | the case |
 | `projects/ebook-generator/design/app/direction-2/a10-order-progress.html` (`#s-fatal`) | the failed order's page |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them. The
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them. The
 refund machinery's findings (`architecture/known-issues-architecture.md` §1, §2, §8) are `p5-05`'s cards'.
 
 ## Out of scope

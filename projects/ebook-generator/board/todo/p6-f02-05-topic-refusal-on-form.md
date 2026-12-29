@@ -64,8 +64,9 @@ Anyone, signed in or not, can read the refused-topics list.
 | `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `orders` rows) | rule 8 for `orders_orders` |
 | `projects/ebook-generator/design/app/direction-2/a07-order-form.html` (`#s-recov`) | the refusal on the form |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
 
 ## Out of scope
 

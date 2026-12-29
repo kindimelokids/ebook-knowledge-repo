@@ -8,6 +8,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 02
 2. [Medium](#medium) — 4 entries; each can change a criterion of `feature-02-order.md`
 3. [Low](#low) — 4 entries; template order, an error path, a month boundary, a message
+4. [p5-01-plan-f02-order round 1, findings 4-7](#p5-01-plan-f02-order-round-1-findings-4-7) — `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, `accounts`, `ui-kit`, `languages`, `app`: interim planning-card gates on cards 14 and 15, tests written ahead of their interfaces, card 14's review depth, two large cards
 
 ## How to use this list
 
@@ -93,3 +94,21 @@ AC19 tells a user with 3 previews counted that previews reset on the 1st of next
 
 - [ ] AC1 — AC19's message is correct when one of the 3 counted previews is still being made (the owner chooses the wording's promise if it is a choice), and AC20's traceability row cites D2.
 - [ ] AC2 — Any answer is recorded on this card for `p2-15` to carry into SPEC.md.
+
+## p5-01-plan-f02-order round 1, findings 4-7
+
+Source: `board/*/p5-01-plan-f02-order.md` §Review, round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high, FAIL
+on Highs 1-3, fixed on the card), on `plans/feature-02-order.md` and the cards `p6-f02-01` to `-15` at `af9be30`.
+Modules: `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, `accounts`, `ui-kit`, `languages`, `app`
+(`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | `p6-f02-14-…md:9`, `p6-f02-15-…md` depends_on; plan Risk 4 | The temporary `depends_on` entries are planning cards. `claim.sh` frees a card once its dependency is in `done/`, which happens when p5-02 or p5-05 finishes planning, long before `generation.start`, `notifications.notify` or `billing.refund` exist. `library.createBook` may be cut by p5-06 (Risk 4), and card 14 does not depend on p5-06 at all. Only a manual swap by the coordinator closes the gap, and no card tracks that swap. | Cards 14 and 15 become claimable with their interfaces missing. Every session that picks one claims it, reads the guard and has to release it, and that repeats until somebody remembers the swap. |
+| 5 | Medium | `p6-f02-13-deadline-tests.md:9`; `p6-f02-14…md:45`, `p6-f02-15…md:45` (AC1 "passes, unchanged") | Card 13 can be claimed as soon as card 11 is done. It writes tests against payloads for `JobEnded`, `JobLate` and `billing.refund` that p5-02 and p5-05 have not planned yet. Cards 14 and 15 must then pass those tests unchanged. | p5-02 defines `JobEnded` with a different field for "every attempt failed" versus "ended at 24 h". Card 14 or 15 then cannot meet AC1 without editing the tests, so it fails review or splits. |
+| 6 | Medium | `p6-f02-14-…md:46, :84` | Card 14 AC2 extends the transaction of the `PaymentConfirmed` handler (`billing.claim` plus accept) with `library.createBook` and `generation.start`. That makes it payment-path code, yet its reviewer is set at `high`, not `xhigh`, and its author at `medium`, against the review-depth rule (card AC5). | A `createBook` or `start` that throws inside that transaction rolls back the claim on every redelivery. The payment is left captured and `unclaimed` with no refund path in the core, and that code is reviewed at the lower depth. |
+| 7 | Medium | `p6-f02-01-order-form.md` (6 modules), `p6-f02-07-per-book-payment.md` (Risk 12) | Card 01 creates the app, its test runner, `ui-kit`, `languages`, the `accounts` stand-in and the whole form with extras and phone views. Card 07 creates `jobs` from the prototype plus `billing`'s pay and events, and its 5 criteria carry about 10 checks. Both are at the edge of one day; for card 07 the plan only says to split it if needed. | No failure scenario identified beyond the drift protocol firing mid-card. |
+
+**Status after the round-1 fix** (2026-12-29): finding 6 — settled under `p5-01` AC5 (the review-depth rule): card 14
+is reviewed at Opus 5.5 `xhigh`, authored at Sonnet 5.5 `high`. Findings 4, 5, 7 — open, for the coordinator and the
+build sessions.

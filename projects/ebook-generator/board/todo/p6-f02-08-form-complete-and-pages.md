@@ -39,13 +39,16 @@ limits and which tiers are for sale).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given an empty topic, or no type, language, tier or page count, when the user asks for the price, then it is
-  refused with the missing field named, the topic check is not run and nothing is charged (f02 AC3).
+- [ ] AC1 — Given an empty topic, or no type, language, tier or page count, or a book language the core does not offer
+  (any but English and Hindi, sent by a crafted request), when the user asks for the price, then it is refused with the
+  field named, the topic check is not run and nothing is charged (f02 AC3; plan Risk 13).
 - [ ] AC2 — Given tier T from `catalog` and N with 24 ≤ N ≤ T's maximum, when entered, then N is accepted; given N
   below 24 or above it, or a change to a tier whose maximum is below N, then N is refused with the range shown ("Basic:
   24 to 50 pages") and no price is offered (f02 AC4, AC5; A07 `#s-recov`).
 - [ ] AC3 — Given a page count that is not a whole number ("30.5", "abc"), when entered, then it is refused as not a
-  whole number with the range shown (f02 AC5a).
+  whole number with the range shown (f02 AC5a); given a whole number typed in a script's own digits ("३०"), then it is
+  read as that number, checked against the range, and shown back in 0-9 (known-issues-f12 m4; owner 2026-12-22, 0 to 9
+  on every screen; owner-delegated 2026-12-28: recommended option, plan Risk 14).
 - [ ] AC4 — Given the user chose no reader level, when the draft is recorded, then it carries the type's default (child
   for a picture book, expert for a reference / case book, adult for a course / workbook and a how-to / guide), with
   every extra chosen (f02 AC8, AC6).
@@ -59,13 +62,16 @@ limits and which tiers are for sale).
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 2 | where this card sits; Standard |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks rows 2, 13, 14 | where this card sits; Standard; English and Hindi; native digits |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC3-AC5a, AC6, AC8), §Data in / data out | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `catalog`), §Boundary test (rows "Basic's image count or maximum pages", "The order form's fields") | which module owns what |
 | `projects/ebook-generator/design/app/direction-2/a07-order-form.html` (`#s-shape`, `#s-recov`) | the screen |
+| `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC9) | digits shown 0-9 |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); m4 is AC3, every other entry is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no
+section of any other list is tagged with them.
 
 ## Out of scope
 

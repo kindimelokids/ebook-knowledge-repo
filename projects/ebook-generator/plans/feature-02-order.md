@@ -23,20 +23,20 @@ All cards are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026
 
 | Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
 |---|---|---|---|---|---|---|---|
-| 1 | p6-f02-01-order-form | A signed-in user opens the order form; a visitor is sent to sign in | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | package.json, src/app, m/ui-kit, m/languages, m/accounts, m/orders | — | f02 AC1, AC2, AC6, AC7; map rows; ADR 0002 §Decision 1, ADR 0007 §Decision 5; A07, A01, tokens |
+| 1 | p6-f02-01-order-form | A signed-in user opens the order form (book language English or Hindi); a visitor is sent to sign in | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | package.json, src/app, m/ui-kit, m/languages, m/accounts, m/orders | — | f02 AC1, AC2, AC6, AC7; f12 AC1, AC2; map rows; ADR 0002 §Decision 1, ADR 0007 §Decision 5; A07, A01, tokens; KI f01, f12 |
 | 2 | p6-f02-02-topic-check | The topic check judges a topic refused, sensitive (kind) or clear, and fails closed | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | package.json, m/db, m/metering, m/ai-text, m/content-policy | 01 | f02 AC10, AC10a, AC11, AC13; ADR 0004 §Decision, §Settings; ADR 0006 §Decision; adr KI §ADR 0004 |
 | 2 | p6-f02-03-quote-tests | Failing tests: a quote by tier and page range, and how long it holds | test-writer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | tests/f02-quote | 01 | f02 AC14-AC17; map `catalog`, rule 5; cost-model §Prices |
 | 2 | p6-f02-04-pay-tests | Failing tests: a per-book payment confirmed once accepts its order once | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-pay | 01 | f02 AC16, AC26, AC28; map `billing`, `orders`, `jobs`; ADR 0001, 0002; adr KI §ADR 0002 ×2 |
 | 3 | p6-f02-05-topic-refusal-on-form | A refused topic is refused on the form with its reason and the public list | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 01, 02 | f02 AC10, AC10a; A07 `#s-recov` |
 | 3 | p6-f02-06-catalog-quote | Quote a per-book price from the admin's prices for a tier and page range | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/catalog | 02, 03 | f02 AC14-AC16; map `catalog`; cost-model §Prices; arch KI §3, §4; adr KI §ADR 0004 |
 | 4 | p6-f02-07-per-book-payment | Take a per-book payment on the local fake provider and confirm it exactly once | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | package.json, m/jobs, m/billing | 02, 04, 06 | ADR 0001 §Decision; ADR 0002 §Decision, §Queues; job-runner README; adr KI §ADR 0002 ×2; arch KI §1, §2, §8 |
-| 4 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 05, 06 | f02 AC3-AC5a, AC6, AC8; A07 `#s-shape`, `#s-recov` |
+| 4 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 05, 06 | f02 AC3-AC5a, AC6, AC8; f12 AC9; A07 `#s-shape`, `#s-recov`; KI f12 |
 | 5 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 03, 08 | f02 AC14-AC17; A08 `#s-summary` |
 | 6 | p6-f02-10-sensitive-tick-or-confirm | A topic judged sensitive needs the tick or a confirmation before pay | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 09 | f02 AC11-AC13; SPEC N7, C6; A08 `#s-summary` |
 | 7 | p6-f02-11-pay-accepts-order | Pay on the pay screen: the order is accepted, or kept as entered if payment fails | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders | 07, 10 | f02 AC16, AC26, AC28; map `orders` subscriptions; B05, A08 `#s-recov`; adr KI §ADR 0002 r1 |
 | 8 | p6-f02-12-order-record | See an accepted order's full record | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 11 | f02 AC29; A10 record (F2.29) |
 | 8 | p6-f02-13-deadline-tests | Failing tests: an order's deadlines, its delay notice and its refund | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-deadlines | 11 | SPEC F3; map `orders`, `generation`, `billing`; provider-calls §The rule; cost-model §Refunds |
-| 9 | p6-f02-14-deadlines-and-delay-notice | An accepted order starts its making with its deadlines; a late one sends the delay notice | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/languages, m/orders | 12, 13, **p5-02** (interim, Risk 4) | SPEC F3; map `orders`, `generation`, `library`; ADR 0002 §The core-first slice |
+| 9 | p6-f02-14-deadlines-and-delay-notice | An accepted order starts its making with its deadlines; a late one sends the delay notice | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh (payment path) | src/app, m/languages, m/orders | 12, 13, **p5-02** (interim, Risk 4) | SPEC F3; map `orders`, `generation`, `library`; ADR 0002 §The core-first slice |
 | 10 | p6-f02-15-failed-order-refund | A failed order is refunded at once; its page shows the record beside the refund | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders | 13, 14, **p5-05** (interim, Risk 4) | SPEC F3; provider-calls §The rule, §Refunds; A10 `#s-fatal`; cost-model §Refunds |
 
 Test-first pairs: 03 → 06 and 09 (quote hold); 04 → 07 and 11 (payment exactly once); 13 → 14 and 15 (deadlines and
@@ -48,7 +48,7 @@ refund). Every other implementer card writes its own failing tests first. Ids ar
 | Module key | Cards that touch it | Phases | Collision? |
 |---|---|---|---|
 | ebook-app/package.json | 01, 02, 07 | 1, 2, 4 | No — different phases |
-| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 15 | 1, 3, 4, 5, 6, 7, 8, 10 | No — one per phase |
+| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
 | m/orders | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
 | m/languages | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
 | m/ui-kit | 01 | 1 | No — single card |
@@ -72,7 +72,7 @@ Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refun
 
 | AC | Card | Notes |
 |---|---|---|
-| AC1 | 01 | uploads and the preset image style are not on the form here (AC9; Risk 7) |
+| AC1 | 01 | book language English and Hindi only in the core; the other seven with their launch under feature 12 (Risk 13); uploads and the preset image style not here (AC9; Risk 7) |
 | AC2 | 01 | |
 | AC3 | 08 | the price path; the preview path is later with AC18 |
 | AC4, AC5, AC5a | 08 | AC5a added by this card (known-issues-f02 m6) |
@@ -98,7 +98,8 @@ Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refun
 
 `find projects/ebook-generator -name 'known-issues-*.md' -not -path '*/board/*'` re-run 2026-12-29: 18 lists, as seeded;
 `factory/scripts/tests/known-issues-rule.sh` passes. Modules scheduled: `orders`, `catalog`, `content-policy`, `ai-text`,
-`metering`, `db`, `jobs`, `billing`, `accounts`, `languages`, `ui-kit`, `app`.
+`metering`, `db`, `jobs`, `billing`, `accounts`, `languages`, `ui-kit`, `app`. Round 1 (finding 2) added the two
+lists whose headers name `accounts` and `languages`: 109 entries loaded in all.
 
 | List | Loaded (step 4) |
 |---|---|
@@ -108,7 +109,8 @@ Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refun
 | architecture/known-issues-architecture.md | §1, §2, §8 (`billing`); §3, §4 (`catalog`, `metering`); §5, §7 (tagged `none`, loaded so nothing is ruled out); §6 skipped: names only features and modules this plan does not touch (`layout`) |
 | prototypes/ai-cost/known-issues-ai-cost.md | skipped: names only features and modules this plan does not touch (header: `generation`) |
 | prototypes/print-files/…, prototypes/renderer-bench/… | skipped: names only features and modules this plan does not touch (`prototypes/print-files`; `render`) |
-| specs/features/known-issues-f01, f03-f12 | skipped: names only features and modules this plan does not touch (each names its own feature; no `Module:` tag). Read for context: f05 m1 and f09 m7 mention f02 (Risk 8) |
+| specs/features/known-issues-f01.md, known-issues-f12.md | whole (their headers name `accounts` and `languages`, modules this plan schedules; added after round 1, finding 2) |
+| specs/features/known-issues-f03 to f11 | skipped: names only features and modules this plan does not touch (each header names its own feature and no module scheduled here; no `Module:` tag). Read for context: f05 m1 and f09 m7 mention f02 (Risk 8) |
 
 | Entry | Becomes |
 |---|---|
@@ -136,6 +138,14 @@ Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refun
 | arch §3 findings 2-7; §4 findings 1-3 | dropped: cost-model wording, addressed in its round-1 fix or `UNVERIFIED`; the seed takes G5's planning prices (owner 2026-12-29) |
 | arch §5 findings 2-9 | dropped: gate-packet wording the owner answered; finding 3 is honoured here (every list found); G8/G12 amendments are p5-04's and p5-06's |
 | arch §7 findings 1-2 | dropped: a check on a done card; nothing here merges it |
+| f12 m4 native digits | criterion: 08 AC3 (a page count typed in a script's own digits is read as that number, shown in 0-9; Risk 14); the entry's second half (digits the AI writes) stays for p5-08 |
+| f12 m7 browser language list | criterion: 01 AC4 (first offered language in the list, else English; Risk 14) |
+| f12 m5, m6, m10, m11, m9, m13 | dropped: characters an edit may hold, shaping checks, set-apart English, AC27's and AC22a's wording are the editor's, validator's and feature 12's text; p5-03, p5-08 take them |
+| f12 m8, m12 | dropped: Marathi and Urdu are not offered in the core (Risk 13); they stay for those languages' launches |
+| f01 m7 account language without picking | criterion: 01 AC4 (the language the page was shown in; Risk 14); p5-07 states it in feature 01 |
+| f01 m1, m2, m3, m5, m10, m11 | dropped: account deletion, previews, credits and mandates, none in this plan (map: `account-closure`, `ledger` not core); p5-07 takes them |
+| f01 m4, m6, m8, m9, m12, m13, m14 | dropped: sign-up and sign-in screens, terms and pointers; card 01 builds only a local stand-in for `session`; p5-07 takes them |
+| f02 §p5-01-plan-f02-order round 1, findings 4-7 | this plan's own round-1 Mediums, filed there after the plan; not reworked, except finding 6, fixed under card AC5 (14 reviewed at `xhigh`) |
 
 ## Cards produced
 
@@ -160,7 +170,9 @@ owner's next bulk review), with the options weighed.
 | 6 | **Feature 11 (admin) has no Phase 5 planning card**, though the core needs the admin's prices (f02 AC15-AC17, SPEC §Scope), the not-ended list, cost per book, refunds and the disclaimer wording (map §Core-first `admin` row). 06 gives catalog's setters with no screen; the admin's view of an order (AC29) waits | 06, 12 | **Coordinator:** seed a `p5-…-plan-f11-admin` (core part) |
 | 7 | **SPEC F2 step 1 names "an image style from the presets"; feature-02 has no criterion for it** (drawn on A07 as F2.08; presets are core `images`) | 01 | **Coordinator:** a spec card adds the criterion, or p5-02 / feature 06's plan takes it; not carded here |
 | 8 | known-issues-f05 m1 may change f02 AC6/AC7's "after each chapter" for picture books; f09 m7 points f09 AC4 at f02's price hold (Q6). The form records extras on or off, so no card changes | 01, 08 | p5-04 and p5-05 read them |
-| 9 | **Edits outside this card's modules, for the coordinator**: `specs/INDEX.md` row 02's line count (250 → 262 after AC5a, AC10a, D3); SPEC F2 step 2's extras numbers and F5's answer key (spec p2-20.m9); ANSWERS f02 D1's N7 (spec p2-15.m2); SIGN-OFF's list of delegated answers gets f02 D3 | — | coordinator |
+| 9 | **Edits outside this card's modules, for the coordinator**: `specs/INDEX.md` row 02's line count (250 → 262 after AC5a, AC10a, D3); SPEC F2 step 2's extras numbers and F5's answer key (spec p2-20.m9); ANSWERS f02 D1's N7 (spec p2-15.m2); SIGN-OFF's list of delegated answers gets f02 D3; feature-12 AC1 and AC9 and feature-01 AC3 to state Risk 14's choices (p5-08, p5-07) | — | coordinator |
 | 10 | **Currency**: locally every quote is in ₹ (09); the user's billing country and the $ quote are `billing.currencyFor`, feature 09's (f02 Out of scope) | 09 | p5-05 cuts it, then edits `orders` after 15 |
 | 11 | A second payment confirmed for an order already accepted is refunded through `billing.refundUnclaimed` (map `orders` row): not built here, as it is a refund | 11 | p5-05's refund cards; 11 records it unclaimed |
 | 12 | 07 creates `jobs` from the prototype (ADR 0002, `prototypes/job-runner/`) and `billing` in one card; if it will not finish in a day, the implementer splits by the drift protocol (jobs-and-events, then pay) rather than pushing on | 07 | implementer |
+| 13 | **Book languages in the core: English and Hindi only.** The owner's slice is "order, pay, download the PDF, in English and Hindi" (HANDOFF §Decisions 2026-12-23, core first; native readers "Hindi before the core launch; Urdu before Urdu ships"), and the map's core `languages`, `validator` and `layout` cover the two. 01 offers only them; 08 refuses any other sent by a crafted request. The other seven come with their launch under feature 12 (p5-08 plans English and Hindi; each later language its own card) | 01, 08 | owner decision 2026-12-23, no choice taken here |
+| 14 | **Language choices from known-issues f12 m4, m7 and f01 m7.** m4: (a) a page count typed in a script's own digits is read as that number and shown back in 0-9 — **recommended**: owner 2026-12-22 keeps 0-9 on screens, and a Hindi keyboard user is not told "not a whole number"; (b) refuse it with "type 0-9" — correct but hostile; (c) refuse as not a whole number — a wrong message. m7: (a) the first language of the browser's ordered list the app offers, else English — **recommended**: follows the user's own order; (b) the first entry only, else English — a French-then-Hindi browser gets English. f01 m7: (a) the language the page was shown in — **recommended**, as the entry itself suggests; (b) always English; (c) ask at first sign-in — an extra step | 01, 08 | owner-delegated 2026-12-28: recommended option, each. p5-07 and p5-08 write them into features 01 and 12 (Risk 9) |

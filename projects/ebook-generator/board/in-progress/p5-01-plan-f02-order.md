@@ -121,12 +121,25 @@ wins over this table. Every list: read its header and INDEX (step 2).
 | AC1 | `plans/feature-02-order.md`: from `plan-table.md`, INDEX first, 166 lines; §Phase table rows 01-15 cover form, topic check (02, 05, 10), quote (06, 09), the pay hand-off (07, 11), deadlines and delay notice (14), the failed order's refund with the record beside it (15) |
 | AC2 | plan §Feature criteria covered: AC1-AC29 with AC5a, AC10a, each a card or later with its carrier (previews: a later f02 plan; credits: after f09's `ledger`; uploads: f06; receipt and $: p5-05) |
 | AC3 | plan §Module exclusivity map; a script over the 15 cards' `modules:` (2026-12-29) found no key shared within a phase and none shared with any other card in `todo/`, `in-progress/`, `review/`; every shared key is ordered by `depends_on`. New modules are created by the first behaviour card needing them (01, 02, 06, 07) |
-| AC4 | plan §Known-issues accounting: the re-run `find` (18 lists) each named whole, by sections or skipped; 85 loaded entries, each a criterion (02 AC5, 07 AC3-AC5, 11 AC5), a spec edit (AC5a, AC10a with D3), or dropped with a reason |
+| AC4 | plan §Known-issues accounting: the re-run `find` (18 lists) each named whole, by sections or skipped; since round 1 `known-issues-f01.md` and `-f12.md` are whole (headers name `accounts`, `languages`); 109 loaded entries, each a criterion (01 AC4, 02 AC5, 07 AC3-AC5, 08 AC3, 11 AC5), a spec edit (AC5a, AC10a with D3), or dropped with a reason; every card on `accounts` or `languages` loads those lists whole |
 | AC5 | the 15 cards in `board/todo/p6-f02-*.md`: every template field, 5 Given/when/then criteria each, module keys from the map, section-level `Files to load` with their lists by the rule, `depends_on`, test-first pairs 03, 04, 13, reviewer with model and effort (Opus 5.5 `xhigh` on 04, 07, 11, 13, 15), local stand-ins only |
 | AC6 | plan §Risks row 5: no reorder of p5-02..p5-08; row 4 and the handoff log name the coordinator's change (the interim gates on 14 and 15) |
 | AC7 | `p6-f02-07` AC3 (this plan's first `jobs` card) carries adr known-issues §ADR 0002 fix card finding 1 |
 | AC8 | `p6-f02-06` AC2 (G5 prices as seed data, a test finds none in code); `p6-f02-15` AC2 (`billing.refund` decides in the tx, provider call after, provider-calls.md §The rule) |
 | AC9 | the commit touches only `feature-02-order.md`, `plans/feature-02-order.md`, `plans/INDEX.md`, row 9 of the project INDEX, the 15 new cards and this card; edits outside `modules` are listed in plan Risks rows 6, 7, 9 |
+
+Round 1 fix, pre-flight again 2026-12-29 against `reviewer-plan.md`'s checklist (collision script, `any-tool.sh`,
+`known-issues-rule.sh` re-run; 0 further items):
+
+| High | Fixed | Evidence |
+|---|---|---|
+| 1 | `p6-f02-14` declares `ebook-app/src/app` (it wires `orders`' subscriptions to `generation`'s events); checked every card that adds a route or a subscription: 01, 05, 08-12, 14, 15 declare it, 02, 06, 07 add none | plan §Module exclusivity map, `src/app` row now phases 1, 3-10, one card each; the script finds no shared key in a phase and none with any other open card |
+| 2 | `known-issues-f01.md` and `-f12.md` loaded whole, 24 entries accounted: f12 m4 → 08 AC3, f12 m7 and f01 m7 → 01 AC4 (owner-delegated 2026-12-28: recommended option, options in plan Risk 14), the rest dropped with reasons; the lists added to the `Files to load` of 01, 05, 08-12, 14, 15 | plan §Known-issues accounting rows f01, f12; Risk 14; the cards' tables |
+| 3 | the core form offers book language English and Hindi only (01 AC1), any other is refused (08 AC1); the other seven named later, with their launch under feature 12 (p5-08 plans English and Hindi), citing owner 2026-12-23 | plan §Feature criteria covered row AC1; Risk 13 |
+
+Mediums 4-7 appended word for word to `specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1 (tagged by
+module, INDEX line to match). Medium 6 is also met under AC5: `p6-f02-14` is payment-path code, so its review is Opus
+5.5 `xhigh` and its author Sonnet 5.5 `high`.
 
 ## Review
 
@@ -166,3 +179,4 @@ Notes: Reviewed card, plan, plans/INDEX.md, the 15 cards (59a09ab, HEAD af9be30)
   p2-20.m9), ANSWERS f02 D1 (p2-15.m2), SIGN-OFF's delegated list gains f02 D3 (Risk 9). Next: `reviewer-plan`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan feature-02 core slice written: plans/feature-02-order.md, 15 cards p6-f02-01..15 in todo, AC5a and AC10a added; pre-flight done
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-3
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL; Highs 1-3 fixed (see Pre-flight), Mediums 4-7 filed in `known-issues-f02.md`, card 14's review depth corrected (Medium 6, under AC5). Next: `reviewer-plan` round 2.

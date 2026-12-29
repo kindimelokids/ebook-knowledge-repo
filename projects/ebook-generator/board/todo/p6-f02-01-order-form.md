@@ -44,21 +44,23 @@ another, because it creates the app and `package.json`.
 
 - [ ] AC1 — Given a signed-in user (the local stand-in), when they open "new book", then the form (A07 `#s-empty`,
   `#s-shape`) offers topic, book type (course / workbook, reference / case book, how-to / guide, children's picture
-  book), book language (the nine), tier (Basic, Standard, Premium) and pages, with no upload control and no price
-  (f02 AC1; uploads are feature 06's).
+  book), book language (English and Hindi only, the languages `languages` marks offered in the core; the other seven
+  are not shown), tier (Basic, Standard, Premium) and pages, with no upload control and no price (f02 AC1; owner
+  2026-12-23, core first in English and Hindi; plan Risk 13; uploads are feature 06's).
 - [ ] AC2 — Given book type course / workbook, reference / case book or how-to / guide, when the user fills the form,
   then reader level (child, teen, adult, expert), MCQs, QnA, checklist, tips, worksheets and the "medical, legal or
-  financial" tick are offered (f02 AC6 without uploads; A07 `#s-extras`).
-- [ ] AC3 — Given book type children's picture book, when the form is shown, then the checklist is not offered; and
-  given the checklist was chosen and the type is switched to children's picture book, then it is no longer chosen
-  (f02 AC7; A07 `#s-progress`).
-- [ ] AC4 — Given a visitor with no session, when they open "new book" by link or button, then no form is shown, they
+  financial" tick are offered (f02 AC6 without uploads; A07 `#s-extras`); given children's picture book, the checklist
+  is not offered, and one chosen before switching to it is no longer chosen (f02 AC7; A07 `#s-progress`).
+- [ ] AC3 — Given a visitor with no session, when they open "new book" by link or button, then no form is shown, they
   are sent to sign in (A01 `#s-recov`), and nothing is written anywhere (f02 AC2); and given the app started in any
   mode but local, then start-up refuses the local sign-in stand-in, tested.
-- [ ] AC5 — Given the app language English or Hindi and a 360 px or a 1280 px wide window, when the form is shown,
-  then every word comes from `languages.t` (a test finds no literal string in the screen's files), Hindi shows the
-  Hindi entries, and the 360 px view follows direction 2's phone view of A07 with no sideways scroll (owner
-  2026-12-24, phone matters).
+- [ ] AC4 — Given a visitor or the local user who has never picked an app language, and a browser's ordered language
+  list, when a page shows, then it is in the first language of that list the app offers (English or Hindi in the
+  core), else English (known-issues-f12 m7), and the local user's account language is the language the page was shown
+  in (known-issues-f01 m7); every word comes from `languages.t` (a test finds no literal string in the screen's files),
+  and Hindi shows the Hindi entries. Both choices: owner-delegated 2026-12-28, recommended option (plan Risk 14).
+- [ ] AC5 — Given a 360 px or a 1280 px wide window, when the form is shown, then the 360 px view follows direction 2's
+  phone view of A07 with no sideways scroll, checked by a test at both widths (owner 2026-12-24, phone matters).
 
 ## Files to load
 
@@ -67,7 +69,7 @@ another, because it creates the app and `package.json`.
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §No premature abstraction | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks rows 1, 7 | where this card sits; the sign-in stand-in |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks rows 1, 7, 13, 14 | where this card sits; the sign-in stand-in; English and Hindi; the language choices |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC1, AC2, AC6, AC7), §States and edge cases | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `ui-kit`, `languages`, `accounts`, `orders`, `app`), §Choices this map makes (A1, A2), §Rules every module keeps | boundaries |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (item 1, the web process) | how the app runs locally |
@@ -75,14 +77,19 @@ another, because it creates the app and `package.json`.
 | `projects/ebook-generator/design/app/direction-2/a07-order-form.html` (`#s-empty`, `#s-shape`, `#s-extras`, `#s-progress`) | the screen, phone view included |
 | `projects/ebook-generator/design/app/direction-2/a01-public-home.html` (`#s-recov`) | the sign-in prompt |
 | `projects/ebook-generator/design/app/direction-2/tokens.md` | the tokens `ui-kit` turns into components |
+| `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC1, AC2) | the app language a visitor gets |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan; nothing more to act on |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); m7 is AC4, every other entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); m7 is AC4, every other entry is accounted in the plan |
 
-Known-issues lists by `review-loop.md` §Finding every list for this card's modules (2026-12-29): no section is tagged
-`ui-kit`, `languages`, `accounts`, `orders` or `app`.
+Known-issues lists by `review-loop.md` §Finding every list for this card's modules (re-run 2026-12-29): the two lists
+above, whose headers name `languages` and `accounts`; no section of any other list is tagged `ui-kit`, `languages`,
+`accounts`, `orders` or `app`.
 
 ## Out of scope
 
-- Real sign-in (email link, Google), the sign-in screens and app-language choice → feature 01's plan (`p5-07`).
+- Real sign-in (email link, Google), the sign-in screens and the language switcher → feature 01's and 12's plans (`p5-07`, `p5-08`).
+- Book languages beyond English and Hindi → each language's launch under feature 12 (plan Risk 13).
 - Uploads, the preset image style → feature 06's plan; plan Risk 7.
 - Saving the draft, required fields, page ranges → `p6-f02-08`; the topic check → `p6-f02-02`, `p6-f02-05`.
 

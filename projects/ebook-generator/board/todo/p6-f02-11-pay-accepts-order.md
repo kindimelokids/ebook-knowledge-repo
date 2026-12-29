@@ -69,8 +69,9 @@ its own process, every queue's handler) and `orders`' subscription to `billing.P
 | `projects/ebook-generator/design/app/direction-2/a08-order-summary-and-price.html` (`#s-recov`) | payment failed |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9 (finding 5) | AC5 |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
 
 ## Out of scope
 

@@ -62,8 +62,9 @@ stored on the order when it is accepted, so it never changes with later prices. 
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `orders`), §Rules every module keeps (2) | own table only |
 | `projects/ebook-generator/design/app/direction-2/a10-order-progress.html` (the order record section, F2.29) | the screen |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (2026-12-29): no section is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
 
 ## Out of scope
 

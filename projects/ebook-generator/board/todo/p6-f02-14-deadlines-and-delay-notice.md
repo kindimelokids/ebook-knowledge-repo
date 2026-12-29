@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
 depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p5-02-plan-f03-generation]
 repo: ebook-app
 claimed_by:
@@ -31,7 +31,9 @@ created: 2026-12-29
 When an order is accepted, its book's making starts with no step asked of the user, under `orders`' policy: 4
 attempts, late at 30 minutes, ended at 24 hours (SPEC F3). If the book is not made by 30 minutes, the user is told,
 by email (the local log) and in the app, that it is delayed and will arrive or be refunded within 24 hours. A made
-book marks the order delivered.
+book marks the order delivered. It wires `orders`' subscriptions to `generation`'s events in the worker entry
+(`src/app`: the map's "the higher one subscribes (`app` wires it)"). Because AC2 runs inside the `PaymentConfirmed`
+handler's transaction (`billing.claim` and the acceptance), this is payment-path code, reviewed as such.
 
 ## Why these dependencies
 
@@ -52,7 +54,8 @@ cards' ids. If any of them is not in `done/` when you claim this card, release i
 - [ ] AC4 — Given its own job's `JobSucceeded`, when it arrives, then the order is marked delivered, once, and no delay
   notice follows it.
 - [ ] AC5 — Given a `JobLate`, `JobSucceeded` or `JobEnded` of a job `orders` does not own (`edits`, `fixes`), when it
-  arrives, then `orders` does nothing; the notice's words, English and Hindi, come from `languages`.
+  arrives, then `orders` does nothing; the subscriptions are registered in the worker entry (`src/app`), and the
+  notice's words, English and Hindi, come from `languages`.
 
 ## Files to load
 
@@ -67,8 +70,9 @@ cards' ids. If any of them is not in `done/` when you claim this card, release i
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `generation`, `notifications`, `library`), §Allowed calls (`orders` row), §Boundary test, §Rules every module keeps (9) | interfaces and the one `db.tx` |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §The core-first slice, traced (steps 4-6) | timers are rows; keyed sends |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages` (2026-12-29): no section is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
 
 ## Out of scope
 
@@ -81,9 +85,11 @@ Known-issues lists by the rule for `orders`, `languages` (2026-12-29): no sectio
 
 ## Review
 
-- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (payment-path code: AC2 runs inside the `PaymentConfirmed`
+  handler's transaction). Author: `implementer`, Sonnet 5.5 at `high`.
 - Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed. `depends_on` holds the interim gate `p5-02-plan-f03-generation` until the coordinator substitutes the real card ids (plan Risk 4).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 of `p5-01` fixed: `ebook-app/src/app` added to `modules` (finding 1); review at Opus 5.5 `xhigh`, author Sonnet 5.5 `high` as payment-path code (finding 6, under `p5-01` AC5).
