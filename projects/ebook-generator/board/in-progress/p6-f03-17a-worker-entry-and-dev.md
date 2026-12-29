@@ -90,7 +90,8 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
 
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (AC3's test did not show
   the worker role; it now asserts the `jobs.lost` schedule, which only a worker makes, and fails with `role: 'web'`).
-- App branch `card/p6-f03-17a-worker-entry-and-dev` at `127ffd9`, based on origin/master `40a7efe`; tests first at `b92f243`.
+- App branch `card/p6-f03-17a-worker-entry-and-dev` at `ed2be94` (after the suite: one doc-comment commit naming the render
+  slot's card, `tsc` and `test/worker-entry.test.ts` 9 of 9 rerun on it), based on origin/master `40a7efe`; tests first at `b92f243`.
 - Full `npm test` 543 of 543 pass; `tsc --noEmit` clean; `npm run build` succeeds (run one at a time, after the last commit).
 - Smoke run, this Mac, free ports, no `.env.local`: `APP_MODE=local IMAGE_PROVIDER=placeholder node src/worker/dev.ts`
   printed `worker ready`, `/new` answered 200, SIGTERM ended runner, web, worker and Postgres. Without `IMAGE_PROVIDER` the
@@ -121,8 +122,8 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
   "A plan review found that `p6-f03-17a` cannot wire `render`: the `render` module (`p6-f03-05`) is not built yet, and 17a
   does not depend on it. In 17a, wire every adapter except the Typst `render`, and leave a clearly named slot for it. The
   real render wiring and the f03-05 AC5 start-up check (naming a missing Typst or fonts) move to a new split fix card
-  that depends on f03-05 and 17a." The slot: `startWorker`'s doc comment in `src/worker/index.ts` names it, beside
-  `images.connect` and `blobs.connect`. No render code was written.
+  that depends on f03-05 and 17a." The slot: `startWorker`'s doc comment in `src/worker/index.ts` names it and
+  `p6-f03-17c-render-in-worker`, beside `images.connect` and `blobs.connect`. No render code was written.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915 (implementer): built, released to review. What and why:
   - `src/worker/index.ts`: `startWorker(env, {fetch?, record?}) → {ai, jobs, stop}` and its `node` entry. Reads every
     setting first (`images.settingsFromEnv`, `makeAi`, `LOCAL_BLOB_DIR`), then the database, then the shared setups,
