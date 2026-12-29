@@ -4,7 +4,7 @@ title: "Plan feature 05 (lay out the book by its type) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-05-book-types.md, projects/ebook-generator/plans/feature-05-book-types.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -230,3 +230,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL (High 1: card 11 graded as ordinary app code). Split to `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth`; AC5 unticked in the evidence table. Mediums 2-4 and Low 5 in `known-issues-f05.md` §p5-04 round 2, loaded by `p6-f05-08`, `-09`, `-11`. Closure: split.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. round 2 split into 1 fix card(s)
