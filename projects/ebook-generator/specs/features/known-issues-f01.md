@@ -10,6 +10,7 @@
 3. [Low](#low) — 8 entries; wording, pointers, order
 4. [p5-07-plan-f01-accounts round 1, findings 4-6](#p5-07-plan-f01-accounts-round-1-findings-4-6) — `accounts`, `jobs`, `app`: no f01 card defines or registers the `accounts.events` queue `UserSignedUp` is published on; Lows: the plan's f03 row leaves out §6; AC21 and AC26 cited without lines
 5. [p5-07-plan-f01-accounts round 2, findings 3-6](#p5-07-plan-f01-accounts-round-2-findings-3-6) — `accounts`, `app`, `orders`, `account-closure`: nothing deletes the one-time record at 24 h; known-issues-f09 §4 (tagged `orders`) unaccounted; Lows: a stale stand-in line in the accounting; `accounts_links` addresses and erasure by user id
+6. [p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3](#p5-07-plan-f01-accountsf1-resend-not-counted-yet-round-2-findings-1-3) — `accounts`, `tests`: how card 01's tests see "no session" with the stand-in on; Lows: the bot-check double reset per test; card 05's load row narrows card 01 to AC4
 
 ## How to use this list
 
@@ -185,3 +186,19 @@ Modules: `accounts`, `app`, `orders`, `account-closure` (`module-map.md`).
 **Status at the split** (2026-12-29): finding 3 goes to `.f2-link-reason-after-24h` if its pick decides what removes the
 fields at 24 h (that card's AC1); findings 4, 5 and 6 are open, for the fix cards' authors, the coordinator (6: the
 deletion plan, `architecture/account-deletion.md`) and the builders of `p6-f01-06`.
+
+## p5-07-plan-f01-accounts.f1-resend-not-counted-yet round 2, findings 1-3
+
+Source: `board/*/p5-07-plan-f01-accounts.f1-resend-not-counted-yet.md` §Review, round 2 (2026-12-29, a fresh
+`reviewer-plan`, Opus 5.5 high, PASS), on `cd011ddd` and the cards `p6-f01-01` to `-07`. Copied word for word
+(`review-loop.md` §Follow-up cards).
+Modules: `accounts`, `tests` (`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `board/todo/p6-f01-01-sign-in-tests.md:62-65` (AC2 "no session"); `plans/feature-01-accounts.md:65` (`session` row) | This predates the fix and is outside this card's finding. It is not the same cross-card class: card 06 keeps the stand-in for test-runner processes, so its answer stays the same at 02-07. In the test runner, `session(request)` with no database session returns `p6-f02-01`'s stand-in user, not `null`. Card 01 never says how its tests see "no session" (no `Set-Cookie`? no real `userId`?), and its Files to load leave out `p6-f02-01`, whose AC3 has a visitor case. | The test-writer writes AC2's cancel test as `expect(session(req)).toBeNull()`. At card 02 this returns the stand-in, so the test fails. 02 AC5 forbids switching the stand-in off and Risk 8 forbids editing the test. Goes to known-issues-f01. |
+| 2 | Low | `board/todo/p6-f01-01-sign-in-tests.md:48-51` | "Nothing shared between tests" sits in a parenthesis about address and requester. It does not clearly cover the bot-check double: "passes every token unless a test in the AC4 group sets it to fail" can be read as a state that stays once set. Card 04 ignores the port, so the leak would first show at card 05. | One shared double is set to fail by the AC4 group's `403` test and never reset. At card 05, AC1/AC3 tests that run after it in the same worker get `403 bot-check`. Unlikely, because each test already starts from an empty store and builds `accounts` the same way. |
+| 3 | Low | `board/todo/p6-f01-05-limits-on-link-requests.md` §Files to load (row `p6-f01-01…` "§Acceptance criteria (AC4)") against AC5 `:56-58` | 05 AC5 now cites "01's group rule" (the paragraph before 01 AC1) and the AC1-AC3 groups. Its load row narrows 01 to AC4, which leaves out that paragraph and 01 AC5's rule that the set clock measures every limit window ("never the database's `now()`"). | 05's implementer writes L2's window as `now() - interval '1 minute'` in the conditional update. The AC4 group's "fourth in a day" test fails at card 05 itself, so the error is caught and fixed there with no edit to 01's tests. This costs one round of rework. It does not break the plan. |
+
+**Status** (2026-12-29): open, for the builders of `p6-f01-01` (findings 1-2) and `p6-f01-05` (finding 3); both cards
+name this section in their Files to load.

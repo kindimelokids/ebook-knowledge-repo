@@ -68,7 +68,7 @@ route goes live in `p6-f01-06`.
 | `projects/ebook-generator/adr/0007-sign-in.md` §Limits on sending codes (the paragraph above the first table; rows L1, L2, L3), §Consequences (Constraints this imposes) | the limits and their storage |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `accounts`, its owned `accounts_rate_limits`) | what the table may hold |
 | `projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md` §Acceptance criteria (AC4) and its handoff log | the suite and its command |
-| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan; §6 (`.f1-resend-not-counted-yet` round 2) finding 3 is this card's: read 01's group rule and AC5's set clock too |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 (and its round 2 finding 1) | by the rule (tagged `accounts`); accounted in the plan |
 
 Known-issues lists by the rule for `accounts` (re-run 2026-12-29): the two above.
@@ -91,3 +91,4 @@ Known-issues lists by the rule for `accounts` (re-run 2026-12-29): the two above
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: Files to load row for `known-issues-f01.md` names §6 (`.f1-resend-not-counted-yet` round 2, findings 1-3), a loading edit delegated by the coordinator.

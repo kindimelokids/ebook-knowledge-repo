@@ -91,7 +91,7 @@ within an hour; the bot-check double passes every token unless a test in the AC4
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC3, AC9, AC13, AC16) | the behaviour |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision (items 3, 4), §Limits on sending codes (rows L1, L2, L3; the paragraph above the table), §Spec fit (rows AC8-AC13, AC16) | one-time links and the limits |
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | `messaging`'s fake and local log |
-| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (the feature's list); m4 and m8 are AC1, every other entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (the feature's list); m4 and m8 are AC1, every other entry is accounted in the plan; §6 (`.f1-resend-not-counted-yet` round 2) findings 1-2 are this card's: how a test sees "no session" while the stand-in answers, and a bot-check double fresh per test |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 2, findings 3-7 | finding 5 (a test clock the code does not read) is in AC5; the rest is f03's, accounted in the plan |
 
 Known-issues lists by `review-loop.md` §Finding every list (re-run 2026-12-29): the suite tests feature 01, so its list;
@@ -115,3 +115,4 @@ no section of any list is tagged with a test suite; the f03 section is loaded fo
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: Files to load row for `known-issues-f01.md` names §6 (`.f1-resend-not-counted-yet` round 2, findings 1-3), a loading edit delegated by the coordinator.

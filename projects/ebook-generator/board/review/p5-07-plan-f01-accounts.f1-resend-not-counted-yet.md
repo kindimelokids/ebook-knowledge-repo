@@ -150,7 +150,21 @@ VERDICT: FAIL
 Notes: Scope 72a59e24 at HEAD 9c4682a. "counted by L2" and "same limits" gone; counted resend only in 01's AC4 group; 04 AC1 names no limit; 05 AC2/AC5 and plan match. Forward walk 02 → 04 → 05 clean. Each card ≤5 ACs. Ports-object rule fits the module map (rule 4, §Ports; accounts → messaging allowed); no ADR 0007 conflict. Not checked: how card 02 keeps p6-f02-01/p6-f03-09's callers on accounts working once accounts takes a ports object. Exclusivity over 79 open cards: 11 unordered pairs, none with p6-, this card or .f2; no cycle; no missing dep. known-issues-rule.sh passes; 18 lists. Not graded: .f2's record change; the stand-in's session() answer in the f01 suite (predates this fix).
 ````
 
-- Round 2: pending — fresh
+- Round 2: PASS, 2026-12-29 (a fresh `reviewer-plan`, Opus 5.5 at `high`)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `board/todo/p6-f01-01-sign-in-tests.md:62-65` (AC2 "no session"); `plans/feature-01-accounts.md:65` (`session` row) | This predates the fix and is outside this card's finding. It is not the same cross-card class: card 06 keeps the stand-in for test-runner processes, so its answer stays the same at 02-07. In the test runner, `session(request)` with no database session returns `p6-f02-01`'s stand-in user, not `null`. Card 01 never says how its tests see "no session" (no `Set-Cookie`? no real `userId`?), and its Files to load leave out `p6-f02-01`, whose AC3 has a visitor case. | The test-writer writes AC2's cancel test as `expect(session(req)).toBeNull()`. At card 02 this returns the stand-in, so the test fails. 02 AC5 forbids switching the stand-in off and Risk 8 forbids editing the test. Goes to known-issues-f01. |
+| 2 | Low | `board/todo/p6-f01-01-sign-in-tests.md:48-51` | "Nothing shared between tests" sits in a parenthesis about address and requester. It does not clearly cover the bot-check double: "passes every token unless a test in the AC4 group sets it to fail" can be read as a state that stays once set. Card 04 ignores the port, so the leak would first show at card 05. | One shared double is set to fail by the AC4 group's `403` test and never reset. At card 05, AC1/AC3 tests that run after it in the same worker get `403 bot-check`. Unlikely, because each test already starts from an empty store and builds `accounts` the same way. |
+| 3 | Low | `board/todo/p6-f01-05-limits-on-link-requests.md` §Files to load (row `p6-f01-01…` "§Acceptance criteria (AC4)") against AC5 `:56-58` | 05 AC5 now cites "01's group rule" (the paragraph before 01 AC1) and the AC1-AC3 groups. Its load row narrows 01 to AC4, which leaves out that paragraph and 01 AC5's rule that the set clock measures every limit window ("never the database's `now()`"). | 05's implementer writes L2's window as `now() - interval '1 minute'` in the conditional update. The AC4 group's "fourth in a day" test fails at card 05 itself, so the error is caught and fixed there with no edit to 01's tests. This costs one round of rework. It does not break the plan. |
+
+Notes: Scope cd011ddd at HEAD 8f9f00f plus cards 01-07, plan §Phase table, §Accounts interface, Risks 7 and 16. Round-1 H1 fixed; each group walked both ways (AC1 fits under L2/L3 at 05 from its own requester and empty store with the double passing; AC2 untouched by 03-05; AC3 one request per test for an address with an account; AC4 needs only 05; 06/07 don't change ports; stand-in unchanged in the test runner). Thresholds match ADR 0007 L2/L3 (adr/0007-sign-in.md:98-99). Low 2 stated once in the interface row; {resendOf} L3 test buildable. Regression greps clean. Every card ≤5 ACs; fix card 3. Exclusivity over 78 open cards: 10 pairs, all factory/planning; no cycle, no missing dep. known-issues-rule.sh passes, 18 lists. Not verified: how a requester (IP) is carried in a request (predates the fix).
+````
+
+Closure: Passed. Findings 1-3 to `specs/features/known-issues-f01.md`.
 
 ## Handoff log
 
@@ -161,3 +175,4 @@ Notes: Scope 72a59e24 at HEAD 9c4682a. "counted by L2" and "same limits" gone; c
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL recorded; fixed High 1 (01's group rule keeps AC1-AC3 inside L1-L3 and the bot check at every later card; walked both ways) and Low 2 (a resend counts against L2 and L3, stated once in §Accounts interface). Ready for round 2 (a fresh `reviewer-plan`).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fix: groups stay inside L1-L3 at later cards; resend counts against L2 and L3
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 PASS recorded; findings 1-3 filed in known-issues-f01 §6 and named in the Files to load of `p6-f01-01` and `-05` (coordinator-delegated).
