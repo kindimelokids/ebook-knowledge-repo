@@ -3,7 +3,7 @@ id: p0f-48-any-tool-check-holes
 title: Close the holes in any-tool.sh's Claude-name check
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T12:27:23+0530
 branch: 
 created: 2026-12-22
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-48 — Close the holes in any-tool.sh's Claude-name check
@@ -78,3 +80,4 @@ All checks are self-test cases in `factory/scripts/tests/any-tool.sh`. They fail
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/tests/any-tool.sh`, because AC1-AC3 change any-tool.sh. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: `names`/`files_of` replaced by `files_of`, `count_files`, `names_in` (reads paths line by line, so spaces are kept; case-insensitive; `the Agent tool` with or without backticks; fails on zero files; the real-repo label says how many were read). Tests first in `db308f23`, fix in `47fb688b`. All 8 scripts in `factory/scripts/tests/` pass under bash 3.2.57. Next: independent review.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). done: tests first db308f23, fix 47fb688b; all factory tests pass; next: independent review
