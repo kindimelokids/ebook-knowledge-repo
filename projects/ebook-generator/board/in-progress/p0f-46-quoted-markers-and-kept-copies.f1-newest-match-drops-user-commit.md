@@ -74,7 +74,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card; the only kind) on 2026-12-29, 0 items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card; the only kind) on 2026-12-29, 0 items fixed; again after round 1 on 2026-12-29, 1 item fixed (High 1: the amend), 1 check added (Medium 2), the message of Medium 3 fixed.
 
 ## Review
 
@@ -85,6 +85,15 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC1 | `kr_commit_paths` puts a line `Factory-Move: <pid>-<try>-<random>` in each commit it makes, a new one per try; `kr_move_commit <token>` returns the **oldest** of the newest 30 commits whose message holds it. A commit on top that copies or quotes the message (`-C`, `--fixup`, a note) is newer, so ours is found first; nothing that landed before ours can hold a token that did not exist yet | "46 AC1 a commit on top, ..." for the note hook (`-m "notes for: $(git log -1 --format=%s)" -- notes-46.txt`), `--fixup=HEAD` and `-C HEAD`: claim exits 0, the file is in HEAD and on origin, the claim is in-progress/, nothing only staged. 12 checks failed on the unfixed code |
 | AC2 | The class: what the script's own commit is told by can no longer be shared. The tree (round 1 original: a hook changes it), the paths (a sweeping commit has them) and the message (a quote has it) are all unused; the token is the only test. The round 1 and 2 cases stay green in the same section: sweeping commit before ours (refused, file stays, no give-up command), amend, plain commit on top, two commits on top, a hook that changes files, a commit landing before ours | the whole "46 AC1" to "46 AC3" and "44 AC2/AC8" checks, all ok |
 | AC3 | Each case above has its check; none passes on `83cac374` | `ce61edd0` run on the old code: 12 FAIL |
+
+Round 1 (High 1, Medium 2, 3): failing checks `b8b71dec` (their post-commit hooks first guarded on `GIT_INDEX_FILE` being set, which git also sets for the user's own commits; the guard was corrected to `*factory-index*` in `a0c6520c`, and the corrected checks fail 12 times on `7666e504`'s predecessor lib.sh), fix `a0c6520c`.
+
+| Finding | Change | Checked by |
+|---|---|---|
+| High 1 | `kr_commit_paths` takes the exact id of its own commit from the reflog of HEAD (`kr_own_commit`: of the entries made since before the commit, the oldest whose commit holds the made-up token; the commit runs with `core.logAllRefUpdates=always`; without a reflog, the oldest holder of the token). It breaks only if that commit's parent is the base it was built on; it drops a commit only if it is exactly that id and still HEAD. `kr_take_back` refuses, naming the commit and dropping nothing, if that id is no longer in HEAD's history (amended or replaced) | "46 AC2 a hook amends our commit (--no-edit / -m \"my words\"), origin moves": refused, file in HEAD, nothing only staged, message says "replaced" |
+| Medium 2 | Nothing new in code; a check that fails if the search goes back to the message | "46 AC2 a user's commit with our message lands first": a commit with exactly our message lands before ours; the claim is built on it and both are on origin. Mutant `kr_own_commit "$msg"` fails it |
+| Medium 3 | Only the advice: a move that was built without a landed commit, and then amended or covered, refuses with "Do NOT push", names the commit, and no longer says "To keep it: push" (`KR_NO_PUSH`). The user's file is still taken back by that commit in HEAD; it is in the history. Not repaired | "46 AC2 a commit lands first, then ours changes" for `-C HEAD` on top (18b) and an amend with new words (19b) |
+| Low 5 | `claim-protocol.md`: the real format of the line and what the script does | read |
 
 The trailer is described in `claim-protocol.md` §One checkout per session. A hook that strips the line makes the script refuse ("not clear which one is it"); it never drops a commit.
 
@@ -113,3 +122,5 @@ Notes: Release 483755e9, every tests/*.sh under /bin/bash 3.2 exit 0 (board-scri
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: done. Failing checks `ce61edd0` (12 FAIL on the old code), fix `95a5ccd9` (ids after the final rebase). Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Files: `lib.sh`, `tests/board-scripts.sh`, `claim-protocol.md` (one paragraph). The parent's Low 3 and Low 4 are on `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, which depends on this card. Released to review/.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 FAIL (verdict pasted above), back to in-progress/. High 1 fixed test-first: failing `b8b71dec`, fix `a0c6520c` (ids after the final rebase). Every scenario of the three reviews is in the suite and passes: sweeping commit before ours, amend (hook, with a rejected push first), plain commit on top, two commits on top, notes hook, `--fixup`, `-C`, a hook that changes files, a commit with our message landing first, a commit landing first then ours amended or covered. Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0.
+- Not fixed here, to be appended as ACs to `p0f-46-quoted-markers-and-kept-copies.m1-gathered` at closure: Medium 3's remainder (when a commit lands before ours and then ours is amended or covered, HEAD keeps our commit, which takes the landed file back; it is only in the history. A repair would apply the reverse of what ours took back on top); Low 4 (`--grep` matches the token as a substring; match the whole line); and the round 1 Lows of the parent (3, 4) already there. Medium 2 is done here.
