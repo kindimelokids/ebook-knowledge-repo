@@ -28,7 +28,7 @@ created: 2026-12-29
 
 ## Goal
 
-`catalog` holds the tiers (maximum pages), the per-book prices per tier and page range in ₹ and $, and gives a quote
+`catalog` holds the tiers (maximum pages and image count), the per-book prices per tier and page range in ₹ and $, and gives a quote
 that never changes once given. Prices are data the admin sets, seeded for local use with the owner's planning prices
 (G5), never written into code. A surface split (`task-sizing.md` §Splitting, 3): verified by `p6-f02-03`'s catalog
 tests; the summary shows it in `p6-f02-09`. The admin's screen is feature 11's (plan Risk 6); this card gives the
@@ -42,13 +42,15 @@ pass).
 ## Acceptance criteria
 
 - [ ] AC1 — Given `p6-f02-03`'s catalog tests, when this card ends, then each passes, unchanged.
-- [ ] AC2 — Given the seed data file, when the local seed runs, then catalog holds Basic, 24 to 50 pages, at ₹23 and
-  $0.96, and Premium, 24 to 300 pages, at ₹122 and $2.14 (owner G5; one price per tier, G6), and a test finds no price
-  or page limit in `catalog`'s code.
+- [ ] AC2 — Given the seed data file, when the local seed runs, then catalog holds Basic, 24 to 50 pages, 5 images, at
+  ₹23 and $0.96, and Premium, 24 to 300 pages, 10 images, at ₹122 and $2.14 (owner G5; one price per tier, G6; Basic's
+  5 images G6/D7, Premium's 10 owner-delegated 2026-12-28: recommended option, `plans/feature-03-generation.md` Risk 18);
+  `tier(id)` returns its maximum pages and image count, which the admin setters change like the page limits; and a test
+  finds no price, page limit or image count in `catalog`'s code.
 - [ ] AC3 — Given Standard has no maximum pages or price (SPEC §Left to Phase 4), when `tier` or `quote` is asked for
   it, then catalog answers that it is not for sale, until the admin setters give both (owner-delegated 2026-12-28:
   recommended option, plan Risk 2).
-- [ ] AC4 — Given an admin setter call that changes a price or a page range, when it runs, then it adds a dated row and
+- [ ] AC4 — Given an admin setter call that changes a price, a page range or an image count, when it runs, then it adds a dated row and
   overwrites none, quotes already given keep their price, and the next quote uses the new one (f02 AC15, AC16).
 - [ ] AC5 — Given `quote(userId, orderSpec, currency)`, when it runs, then it stores in `catalog_quotes` the user, tier,
   page range, price `{minor, currency}` and time, and returns a quote that reads back unchanged by its id; extras and
@@ -65,7 +67,8 @@ pass).
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC14-AC16), §Open questions (Q5) | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `catalog`), §Rules every module keeps (2, 5, 8) | boundaries |
 | `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `catalog_` rows) | rule 8 |
-| `projects/ebook-generator/architecture/cost-model.md` §Prices the owner could set | G5's figures |
+| `projects/ebook-generator/architecture/cost-model.md` §Prices the owner could set, §Basic's image count and text budget | G5's figures; Basic's 5 images (G6) |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (`imageCount`), §Risks row 18 | who reads the image count; Premium's 10 |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1 (finding 8) | loaded by the rule (`catalog`); dropped in the plan (no tier takes real money locally) |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-11-cost-model round 1 and round 2 | loaded by the rule (`catalog`); nothing in them is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
@@ -87,3 +90,4 @@ pass).
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: amended under the coordinator's authority (p5-02 round 1, High 1): each tier's image count is admin-set catalog data (AC2, AC4; Goal); feature 03's `jobSpec.imageCount` reads it.

@@ -38,7 +38,7 @@ created: 2026-12-29
 
 - [ ] AC1 — Given `p6-f03-08`'s tests for this card, when it ends, then each passes, unchanged.
 - [ ] AC2 — Given a caller's `db.tx`, when it calls `start(jobSpec, {maxAttempts, lateAt, endAt})`, then the job, attempt 1 and the `lateAt` and `endAt` timers (delayed entries, ADR 0002 §Queues) are recorded only if it commits; a failed attempt starts the next with no action from the user while the job runs, and after the last fails `JobEnded` with reason `attempts-failed` follows (feature-03 AC11).
-- [ ] AC3 — Given `lateAt` passing with the job neither succeeded nor ended, then `JobLate` is published once; given `endAt` passing or `stop(jobId)`, then the attempt is stopped, no attempt starts and no save begins after the mark, a save begun before it finishing (feature-03 D6), and `JobEnded` with reason `deadline` or `stopped` follows (AC12, AC17).
+- [ ] AC3 — Given `lateAt` passing with the job neither succeeded nor ended, then `JobLate` is published once; given `endAt` passing or `stop(jobId)`, then the attempt is stopped, no attempt starts and no save commits after the mark, a save not committed by then being rolled back by `p6-f03-02`'s fence (feature-03 D6), and `JobEnded` with reason `deadline` or `stopped` follows, so the order ends refunded within 24 hours (AC12, AC15, AC17; N4).
 - [ ] AC4 — Given any job, then exactly one of `JobSucceeded` (after the version is kept) or `JobEnded` is published, each keyed on `generation.events` with exactly plan §Generation interface's fields; a second run of the same attempt (a monitor retry while the first runs) records one outcome, and a made book never gets `JobEnded` (`known-issues-adr.md` §ADR 0002 round 1, finding 3; fix card .f1-retention-sweep, finding 1).
 - [ ] AC5 — Given the worker entry (`src/app`), then `generation.attempts` (2 crash retries, expiry 3,600 s, `giveUp` records the attempt failed) and `generation.events` (5,000 tries) are defined with ADR 0002's settings and registered there, with the `images` adapter chosen from settings (`p6-f03-03` AC4) so start-up stops when it is unset; `status(jobId)` returns plan §Generation interface's shape.
 
@@ -80,3 +80,4 @@ Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 follows feature-03 D6 revised, agreeing with AC15 and `p6-f02-13`.

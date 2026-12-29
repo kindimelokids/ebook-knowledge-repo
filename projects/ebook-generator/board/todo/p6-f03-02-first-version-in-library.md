@@ -38,7 +38,7 @@ created: 2026-12-29
 
 - [ ] AC1 — Given a caller's `db.tx`, when it calls `createBook(userId, profile)` and commits, then the book exists with no version; when the transaction rolls back, no book exists (map rule 9, A12); its tables are `library_*` only, made by `library`'s own migration (rule 2).
 - [ ] AC2 — Given a book with no version, when `addVersion(bookId, content, {screenPdf}, 'order', null, disclaimerRev, {originRef})` runs outside any `db.tx`, then version 1 is kept with its content, check record and file, the file put by `blob-store.put('library', key, bytes, {cacheMaxAge: 60})` under a key never used before (ADR 0006 Decisions 2, 3); called inside a `db.tx`, `addVersion` refuses (rule 9).
-- [ ] AC3 — Given the same `addVersion` repeated with the same `originRef` (a job step retried after a crash, ADR 0002 Decision 4), when it runs, then it returns the version already kept and makes no second version or file (plan Risk 8).
+- [ ] AC3 — Given the same `addVersion` repeated with the same `originRef` (a job step retried after a crash, ADR 0002 Decision 4), when it runs, then it returns the version already kept and makes no second version or file (plan Risk 8); given `notAfter` and the database clock at or past it when the version would commit, it keeps nothing, no version and no file reference, and answers `too-late` (plan Risk 3; feature-03 D6).
 - [ ] AC4 — Given a later version of the book, when it is added, then its number is the book's highest plus one and a `profile` other than version 1's is refused naming the rule (map rule 6, these two rules only); `version(id)` returns its content, number, files and check record.
 - [ ] AC5 — Given `blob-store`'s local-folder adapter on a git-ignored folder, then `put` answers `created` or `exists` and never overwrites, `get` returns the bytes, and no other module reads the folder (rule 2; ADR 0006 Decision 5).
 
@@ -49,7 +49,7 @@ created: 2026-12-29
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks rows 8, 9 | the library calls generation and orders make |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks rows 3, 8, 9 | the library calls generation and orders make |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `blob-store`), §Rules every module keeps (2, 6, 9) | interfaces and rules |
 | `projects/ebook-generator/adr/0006-data-and-storage.md` §Decision | keys never overwritten, cache age, boundary |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (1, 4) | local files; every step safe to repeat |
@@ -77,3 +77,4 @@ Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 adds the commit fence `notAfter` (feature-03 D6 revised).

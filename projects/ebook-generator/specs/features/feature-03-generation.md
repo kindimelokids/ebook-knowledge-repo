@@ -112,8 +112,8 @@ again after it.
   (for example at the 24-hour mark), then that attempt is stopped at that moment (owner-delegated 2026-12-22:
   recommended option, Q9); no new attempt starts; the progress page shows no further "attempt k of 4" or stage
   change, only that the order ended (AC16); no book is delivered and no ready notice is sent: an order ends
-  delivered or refunded, never both. An attempt that had already begun saving a book that passed the validator
-  before the mark finishes the save, and the order is delivered, not ended; no save begins after the mark (D6).
+  delivered or refunded, never both. A save of a book that passed the validator counts only if it commits before
+  the mark: one not committed by then is rolled back, nothing of it stays, and the order is refunded (D6).
 - **AC18** — Given 100% of the accepted orders in a test run, including ones whose every attempt is forced to fail,
   when 24 hours have passed from each acceptance, then each has ended delivered (AC6, AC13) or refunded (AC14,
   AC15), none is still running, and none waited for the user.
@@ -196,7 +196,7 @@ taken by `p5-02-plan-f03-generation` from `known-issues-f03.md`, options weighed
 | D3 | An order that ends inside the minute after the 30-minute mark? (m9) | AC12 | (a) no delayed notice after its "could not be made" notice, one state on the page; (b) send both | (a): the later, final fact wins; two notices contradict each other |
 | D4 | Does an ended order's page keep its stage list? (f1.m3) | AC16 | (a) no: ended, what was returned and the record (A10 `#s-fatal`); (b) the frozen stage list too | (a): AC17 already says "only that the order ended"; owner 2026-12-24 put the record beside the refund |
 | D5 | How does the user reach an ended order's page? (m8) | AC16 | (a) the "could not be made" notice, email and in app, links to it; (b) a past-orders list; (c) no path | (a): no new screen, and every failed order has that notice |
-| D6 | The 24-hour mark passes while a passing book is being saved? | AC17 | (a) the save begun before the mark finishes and the order is delivered; none begins after; (b) the mark wins and the saved version is removed | (a): the book exists and passed; (b) would refund and delete a made book, and needs a version deletion the core does not have |
+| D6 | The 24-hour mark passes while a passing book is being saved? | AC17 | (a) a save begun before the mark finishes and the order is delivered — conflicts with AC15 ("at that moment"), AC6a ("before 24 hours"), N4 (100% end within 24 hours) and Q9 (owner-kept: "stopped at that moment"); (b) the mark wins and a saved version is removed — needs a version deletion the core lacks; (c) the save is fenced at commit: kept only if it commits before the mark, else rolled back and the order refunded | (c): it keeps Q9 and N4, which the owner kept and which outrank a delegated answer; (a) was this card's first answer (p5-02 round 1, High 2) and is withdrawn |
 
 ## Traceability
 

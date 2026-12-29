@@ -36,8 +36,8 @@ An end-to-end run on this Mac with the local stand-ins (the fake payment provide
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given accepted orders with an injected or accelerated clock, including some whose every attempt is forced to fail and one whose attempts never finish, when 24 hours have passed from each acceptance, then each has ended delivered or refunded, none is running, and none waited for the user (feature-03 AC18; N4).
-- [ ] AC2 — Given one English and one Hindi Course order of 24 pages on the DeepSeek setting (the owner's key read from `ebook-app/.env.local`, never printed), when they run on a real clock, then each is in My Library with a screen PDF of 24 to 26 pages within 30 minutes of acceptance, its page showed each stage, and one ready notice was sent (AC1, AC6's screen-PDF part, AC8; N2).
+- [ ] AC1 — Given accepted orders with an injected or accelerated clock, including some whose every attempt is forced to fail, one whose attempts never finish and one whose passing save is under way at the 24-hour mark, when 24 hours have passed from each acceptance, then each has ended delivered or refunded, the last refunded with no version kept (D6), none is running, and none waited for the user (feature-03 AC15, AC18; N4).
+- [ ] AC2 — Given one English and one Hindi Course order of 24 pages on the DeepSeek setting (the owner's key read from `ebook-app/.env.local`, never printed), when they run on a real clock, then each is in My Library with a screen PDF of 24 to 26 pages and the seeded catalog's Basic image count of pictures (5, `p6-f02-06` AC2) within 30 minutes of acceptance, its page showed each stage, and one ready notice was sent (AC1, AC6's screen-PDF part, AC8; N2).
 - [ ] AC3 — Given an order made to pass only after the 30-minute mark, then one delay notice and then one ready notice were sent, and no refund was decided (AC12, AC13).
 - [ ] AC4 — Given an order whose 4 attempts fail, then one refund was decided, one "could not be made" notice linking to the order's page was sent, My Library holds nothing from it, and no ready notice was sent (AC15-AC17).
 - [ ] AC5 — Given the run, then the commands, the clock used, and each order's outcome and times are in this card's handoff log.
@@ -72,3 +72,4 @@ Known-issues lists by the rule: the suite is no module of the map; none applies 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, Highs 1-2: AC1 adds the save at the mark (D6 revised); AC2 counts the catalog's images.

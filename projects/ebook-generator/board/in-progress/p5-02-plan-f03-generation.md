@@ -118,7 +118,7 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `plans/feature-03-generation.md:1-224` (INDEX :3, phase table :21-46, no prose plan; core slice only) | yes |
+| AC1 | `plans/feature-03-generation.md:1-226` (INDEX :3, phase table :21-46, no prose plan; core slice only) | yes |
 | AC2 | `plans/feature-03-generation.md:102-125` (AC1-AC19 and AC6a: a card, or later with its carrier) | yes |
 | AC3 | `plans/feature-03-generation.md:71-100`; `python3 excl.py board` (61 open cards after the rebase onto `2ca3945`: 6 app collisions, all f02-14/-15 vs 04, 09, 12, gone with Risk 1's swap; 5 among p0f factory cards, Risk 15); modules created by their first behaviour card (Risk 6) | yes, given the swap |
 | AC4 | `plans/feature-03-generation.md:127-191` (18 lists named; every entry loaded accounted, f02 m9 added by `2ca3945` included); `known-issues-rule.sh` exit 0 | yes |
@@ -126,6 +126,20 @@ wins over this table. Every list: read its header and INDEX (step 2).
 | AC6 | `plans/feature-03-generation.md:125` (carried by `p6-f02-07` AC3, `p5-01`'s plan) | yes |
 | AC7 | Risk 11 (`:218`); `p6-f03-01` AC5, `p6-f03-07` AC2 (local setting; no paying tier) | yes |
 | AC8 | `git show --stat` of this card's commit: only `feature-03-generation.md` (spec), the plan, `plans/INDEX.md` row 2 and the 16 new cards; outside edits listed in Risk 12 | yes |
+
+**Round 1 fix (2026-12-29), Highs 1-2 only.** Checked again against `reviewer-plan.md`'s checklist; the exclusivity
+script re-run over all 61 open cards: 0 collisions among app cards, no cycles; 13 among factory and planning cards
+(parent and child paths counted, finding 8, filed, not fixed). `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
+
+| High | Change | Evidence |
+|---|---|---|
+| 1 | `catalog` holds each tier's image count as admin-set data, never in code: Basic 5 (G6/D7), Premium 10 (owner-delegated 2026-12-28: recommended option, options 5, 10, one per chapter and 20 weighed on cost-model I14 and C); folded into f02-06 AC2 and AC4 (still 5 ACs), its Goal and Files to load, under the coordinator's authority; f02 plan row 06 matches; `jobSpec.imageCount` cites `catalog.tier` and f02-06 AC2; f02-14 AC2 builds `jobSpec` with it (f02-14 reaches f02-06 through 12, 11, 07); cards 10 AC1, 13 AC1 and 16 AC2 cite it | `board/todo/p6-f02-06-catalog-quote.md:45, :53`; `plans/feature-02-order.md:31`; `plans/feature-03-generation.md:55, :226` (Risk 18); `p6-f02-14` AC2; `p6-f03-10` AC1; `p6-f03-13` AC1; `p6-f03-16` AC2 |
+| 2 | D6 is now (c): the save is fenced at commit, so one not committed by the 24-hour mark is rolled back and the order refunded. It is weighed against the old (a) and (b), and the conflict is recorded: the owner-kept Q9, plus N4, AC15 and AC6a, outrank the delegated (a), which is withdrawn. AC17's sentence, `generation.stop`, `JobEnded` and `addVersion`'s `notAfter` are changed in the interface, along with Risk 3. Cards 02 AC3 (the fence), 08 AC2/AC3 (with a "save under way at 24 hours: ends `deadline`, no version" fixture), 11 AC3, 12 AC3 and 16 AC1 now agree with AC15 and with f02-13's "not made at 24 hours: refunded" | `specs/features/feature-03-generation.md:115-116, :199`; `plans/feature-03-generation.md:56, :60, :62, :121, :211`; `p6-f03-02` AC3; `p6-f03-08` AC2, AC3; `p6-f03-11` AC3; `p6-f03-12` AC3; `p6-f03-16` AC1 |
+| Medium 3 (handed over) | f02-13 now loads §Generation interface. f02-14: its §Why describes the 359e38e swap, AC3 folds in D3 ("a `JobLate` after the order ended sends nothing"), and it loads §Generation interface and D3. f02-15: AC2 names the `JobEnded.reason` values, AC3 links to the order's page (D5), and it loads §Generation interface and D5. Each still has 5 ACs. Plan Risks 2 and 12 are marked done | `board/todo/p6-f02-13…`, `-14…`, `-15…` (handoff log lines); `plans/feature-03-generation.md:210, :220` |
+| Mediums 4-7, Lows 8-9 | Appended word for word to `known-issues-f03.md`, tagged `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `book-model` and `library`, with an INDEX line repeating them. Not fixed. Accounted in the plan | `specs/features/known-issues-f03.md:12, :162`; `plans/feature-03-generation.md:192` |
+
+Outside this card's modules, made on the coordinator's word: `p6-f02-06`, `-13`, `-14`, `-15`, `plans/feature-02-order.md`
+row 06, `known-issues-f03.md`, and its line count in `specs/INDEX.md` (159 → 178).
 
 ## Review
 
@@ -158,3 +172,4 @@ Notes: Exclusivity script over all 61 open cards (parent/child count as shared):
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: plan `plans/feature-03-generation.md` and 16 cards `p6-f03-01`…`-16` written; feature-03 spec edits AC6a, A6, D1-D6 (owner-delegated 2026-12-28: recommended option). **For the coordinator:** in `p6-f02-14` replace `p5-02-plan-f03-generation` with `p6-f03-12-attempts-to-the-callers-policy` (it reaches `p6-f03-02` createBook, `p6-f03-09` notify, `p6-f03-04` through its chain); edits outside this card's modules in plan Risk 12. Next: `reviewer-plan`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan plans/feature-03-generation.md + 16 cards p6-f03-01..16 + feature-03 spec edits (AC6a, A6, D1-D6); coordinator swap: p6-f02-14 depends_on p5-02 -> p6-f03-12
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-2
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fixed: High 1 (catalog image count per tier, Premium 10 delegated, Risk 18), High 2 (D6 fenced at commit, refunded), Medium 3 f02 edits on the coordinator's word; findings 4-9 filed in known-issues-f03. See §Pre-flight, round 1 fix.

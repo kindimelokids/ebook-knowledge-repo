@@ -36,7 +36,7 @@ The order's page (A10: the record from `p6-f02-12`, the ended state from `p6-f02
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a running order, when its owner opens its page, then it lists contents, chapters written "k of n", images made "k of m" (none at m = 0), checking, making the file, and ready, each marked done, in progress or to come from `generation.status` (feature-03 AC1, A6; A10 `#s-progress`).
+- [ ] AC1 — Given a running order, when its owner opens its page, then it lists contents, chapters written "k of n", images made "k of m" (m = the tier's `imageCount` from `catalog`; none at m = 0), checking, making the file, and ready, each marked done, in progress or to come from `generation.status` (feature-03 AC1, A6; A10 `#s-progress`).
 - [ ] AC2 — Given the page open, when a stage changes its mark, a count goes up, or the order becomes ready or ended, then the page shows it within 10 seconds with no reload (feature-03 AC2, D1); closed and opened again later, it shows the stage reached (AC3).
 - [ ] AC3 — Given attempt k of 4 starting, then the page shows "attempt k of 4" with no technical reason and every stage to come again (AC11, D2; A10 `#s-attempt`); given the order late, it says the book is delayed and will arrive or be refunded within 24 hours (AC12; A10 `#s-recov`), unless the order has ended, which wins (D3).
 - [ ] AC4 — Given any state, then no control cancels, pauses or changes the order (AC4); an ended order shows only `p6-f02-15`'s ended state, the record beside what was returned, with no stage list (AC16, AC17, D4); a delivered one shows every stage done and "ready" (AC6; A10 `#s-success`).
@@ -77,3 +77,4 @@ Known-issues lists by the rule for `orders`, `languages`, `ui-kit`, `app` (re-ru
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 1: AC1 names where m comes from.

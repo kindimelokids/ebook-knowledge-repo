@@ -9,6 +9,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 03
 2. [Medium](#medium) — 9 entries; each can change a criterion of `feature-03-generation.md`
 3. [Low](#low) — 6 entries; terms, traces, Given / when / then form
+4. [p5-02-plan-f03-generation round 1, findings 4-9](#p5-02-plan-f03-generation-round-1-findings-4-9) — `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `book-model`, `library`: render and blob-store adapters unwired, card 03's Files to load, the judge's stand-in marks, the `Profile` type; Lows: factory collisions, the time type
 
 ## How to use this list
 
@@ -157,3 +158,21 @@ AC12 and AC16 have no 'when' clause, but the parent card's AC2 says every criter
 
 - [ ] AC1 — AC12 and AC16 are in Given / when / then form, with no change of meaning.
 - [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+## p5-02-plan-f03-generation round 1, findings 4-9
+
+Source: `board/*/p5-02-plan-f03-generation.md` §Review, round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on Highs 1-2, fixed on the card), on `plans/feature-03-generation.md` and the cards `p6-f03-01` to `-16` at
+`359e38e`. Copied word for word; not fixed by that card (`review-loop.md` §Follow-up cards). Finding 3 was applied by
+that card for the coordinator.
+Modules: `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `book-model`, `library`
+(`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | board/todo/p6-f03-05-render-screen-pdf.md:43 (AC5 "Given start-up"); p6-f03-12 AC5; p6-f03-02 AC5 | Only `images`' adapter gets wired: card 12 does it, and card 3 AC4 points there. No card wires `render`'s Typst adapter or `blob-store`'s local-folder adapter into the worker (map row `app`: "adapters chosen by configuration"). Card 05's start-up check has no declared entry point. Card 05 declares only `m/render` and has no ordering against 09 (`src/app`) or 03 (`package.json`). | Card 05's implementer hooks the start-up check or a PDF page-count library into `src/app` or `package.json`, outside its modules, while 09 or 03 holds them. Or card 16 finds a worker with neither `blob-store` nor `render` configured, and the fix lands in no card. |
+| 5 | Medium | board/todo/p6-f03-03-placeholder-pictures.md:61 (Files to load) | `known-issues-f02.md` §Medium is tagged `images` (f02:9, :64), but card 03's Files to load leaves it out. The card's own note ("the three above") is wrong by the rule, which breaks planning-card AC5. | Card 03's implementer never loads the m9 text that AC1 cites, nor the rest of that section, which the rule assigns to `images`. |
+| 6 | Medium | plans/feature-03-generation.md:68; board/todo/p6-f03-11-save-only-a-passing-book.md:40; p6-f03-07 AC3 | `validator.judge(content, parts?, costRef)` has no way to receive the pictures' stand-in marks. `validator` may not call `images` (map §Allowed calls), and book schema 1.1 has no `standIn` field. Card 11 still passes "each picture's `standIn` mark", and 07 AC3 depends on it. | 07 builds a judge that cannot tell a stand-in picture, or adds a parameter that 11 and the plan's "exact" interface do not name. The contract the cards build to drifts. |
+| 7 | Medium | board/todo/p6-f03-02-first-version-in-library.md:35; plan :55, :61 | Card 02, `jobSpec.profile` and `createBook(userId, profile)` all depend on a `book-model` `Profile` type. Card 01's criteria do not create it, the map's `book-model` row does not list it, and Risk 12's map edits do not add it. | 02 has to add `Profile` to `book-model` (not its module; 01 is done by then) or define it inside `library`. f02-14 then builds `jobSpec.profile` against no shared type. |
+| 8 | Low | plans/feature-03-generation.md:222 (Risk 15) | Risk 15 counts 5 factory collisions and says none is this plan's. Counting parent and child paths, `p0f-55-lean-review.m1-gathered` (module `projects/ebook-generator/specs`) also overlaps p5-02 itself, which still holds the feature file in review, and p5-03 to p5-09: 13 pairs in all. | p0f-55.m1 can be claimed while round-1 fixes to this card edit `feature-03-generation.md`. |
+| 9 | Low | plans/feature-03-generation.md:51 | "Times are absolute" does not say which type (ISO string, Date or epoch ms). 08 AC2 and 12 AC4 assert "exactly the fields". | f02-13's fake events and 12's published events can differ in the type of `at`/`lateAt` and fail a strict equality. |
