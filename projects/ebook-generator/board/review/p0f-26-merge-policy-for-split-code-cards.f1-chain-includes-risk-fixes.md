@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes
 title: List every chain card by parent:, including a risk- card's own fix cards
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/standards/review-loop.md, factory/agents/implementer.md]
 depends_on: [p0f-61-claim-respects-open-chains]
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T11:40:37+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes — fix surviving finding: chain-includes-risk-fixes
@@ -116,3 +118,4 @@ the hand skip-rule lines (`.m1-gathered` AC9).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/standards/split-code-cards.md`, `factory/standards/review-loop.md`, `factory/agents/implementer.md`, because AC1-AC4 rewrite split-code-cards.md and every file citing its chain sections (grep for "base check", "chain and its tip", "Starting a chain card": review-loop.md, implementer.md; factory/INDEX.md only names the file). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: done; chain membership, tip and base now come from `chain.sh`. Released to review (fresh `reviewer-spec`). Next: `.f2`.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
