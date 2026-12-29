@@ -137,7 +137,21 @@ VERDICT: FAIL
 Notes: All 7 suites pass at 7ae375ed under /bin/bash 3.2.57; no bash 4+ constructs. Test-first real: bed0e816 precedes e1547405, tests/chain.sh identical in both; 79 failures on bed0e816 (card says 77). Checked and correct: AC1 membership, AC3 --tip, AC4 --check-base, AC5 --may-merge, chain's own open card claims, other cards on the chain's modules or depending on its closed cards HELD exit 3, refusal moves no card and makes no commit, AC7, exit codes match script headers. Deviations: (1) accepted, unowned (row 4); (2) accepted (row 3); (3) sound; (4) only three listed. Merge check assumes merge commits (DoD step 2); squash not used. Not verified against a real network remote. Guard on a copy of the real board ~3 s.
 ````
 
-- Round 2: pending
+- Round 2: PASS — fresh `reviewer-code`, Opus 5.5 high, 2026-12-29. Verdict word for word:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/lib.sh:761-766 | The code takes a successful fetch as proof that `origin/card/<root>` is gone. It is not proof when the app clone's fetch refspec leaves out `refs/heads/card/*`, as in a `--single-branch` or `--depth` clone. Rated Medium, not High, because the documented setup (README §Running two sessions at once) is one full clone of `../ebook-app`, and no factory path makes a narrowed clone. | Reproduced in a sandbox. `remote.origin.fetch=+refs/heads/master:refs/remotes/origin/master`. Chain `fe` (`fe`, `fe.f1-a`, both in done/, not merged) was pushed from a second clone. Card `dep-fe` has `depends_on: [fe.f1-a]`. `claim.sh dep-fe` gives `OK claimed dep-fe`, exit 0. The card builds from main without the chain's scope. |
+| 2 | Medium | factory/scripts/lib.sh:728-733; factory/scripts/chain.sh:71, :110 | When the fetch fails, `--check-base` and `--tip` warn and then use the local refs. A missing ref still fails closed, but a stale ref passes. Not High, for four reasons. The behaviour is declared (lib.sh:726-727 and the handoff). A WARN is printed. The stale ref needs a push from another clone: in the documented single-app-repo setup, every push from a worktree updates the shared refs. And the fetch has to fail both when the author builds and when the reviewer checks. Read strictly, AC4 ("exits 0 only when HEAD contains every closed chain card's origin branch") is not met while origin cannot be seen. The orchestrator may weigh that. | Reproduced in a sandbox. Closed `bs.f1-a` gets a later commit, pushed from a second clone. The worktree sits at the old commit, and the origin URL is unreachable. `chain.sh --check-base bs.f2-b` prints `WARN could not fetch origin ...` and `ok: HEAD holds every closed card of chain 'bs'`, exit 0. `--tip` prints the stale `origin/card/bs.f1-a`, exit 0. With origin back, the same check gives `missing origin/card/bs.f1-a`, exit 2. When the chain merges, it would leave that commit off main. |
+| 3 | Low | factory/scripts/tests/chain.sh:255 (comment) and :256-257 | The comment "after the fetch above: fz2 is not here" is false. The `--tip` check that the fix added on the next lines fetches `fz2` into `$APP` before the "origin unreachable" check runs. So that check runs against a ref that is present but not merged, not round 1's never-fetched case. Coverage still holds through the "names the fetch failure" check: my mutations 1 and 4 were both caught. | If a later edit drops the `says "cannot fetch origin"` check, the case "origin unreachable and never fetched" is no longer tested. The "held" check would still pass, because the stale fz2 ref is "not in master". |
+
+Notes: All 7 suites pass at 60143120 under /bin/bash 3.2.57 (throwaway worktree, removed). Round 1 High 1 fixed: (b) unreachable → HELD exit 3 "cannot fetch origin"; (c) no origin → HELD exit 3 "has no origin"; chain-free claim exit 0 with origin down; ref of a branch deleted unmerged → HELD; merged-then-deleted claims; main fresh after a successful fetch. High 2 fixed: fbc4f988 against old code gives 9 failures; mutations each caught (claim-path fetch→true 6; chain_fetch fetch→true 2; no-origin→return 3 4; failed-fetch→return 3 5). .m1-gathered rows 3-7 byte-identical to round 1. Not graded (pre-existing, accepted as deviation 3): only the root's branch checked against main (lib.sh:769). Not verified against a real network remote.
+````
+
+Closure: Passed. Findings 1-3 to `.m1-gathered`.
 
 ## Handoff log
 

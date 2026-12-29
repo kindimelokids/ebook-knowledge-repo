@@ -28,7 +28,7 @@ branch:
 
 ## Goal
 
-Gathered: the Mediums of `p0f-61-claim-respects-open-chains` round 1 that the card did not fix in
+Gathered: the Mediums of `p0f-61-claim-respects-open-chains` rounds 1 and 2 that the card did not fix in
 its loop (its Highs 1-2 were fixed there). Source: review of
 `p0f-61-claim-respects-open-chains` round 1, findings 3-7, verbatim on that card's §Review and
 below. Line numbers refer to HEAD 7ae375ed; re-find each one first.
@@ -59,6 +59,23 @@ Findings 3-7, verbatim (review of p0f-61-claim-respects-open-chains round 1):
 | 5 | Medium | projects/ebook-generator/board/review/p0f-61-claim-respects-open-chains.md:7 | The card's `modules:` list leaves out `factory/INDEX.md`, yet AC8 requires the diff to edit it, and it does. This is a fault in how the card was written, not the author's. It did no harm this time: the only other card holding that file is `p0f-54-cost-levers.m1-gathered`, which is in todo/. | `claim.sh`'s module check could not have kept a concurrent card off `factory/INDEX.md` while this card was in flight. |
 | 6 | Medium | factory/scripts/tests/chain.sh:199 | "AC6 ... names the chain" checks `says "cg"`. Any message containing the open card `cg.f2-b` satisfies that. The dependency refusal never checks the chain name at all. I rated this below the Critical default because the messages do name the chain today (seen in my probe: "split-code chain 'fz'"). Only the guard against regression is weak. | A later edit that drops "split-code chain '<root>'" from either refusal still passes the suite, although AC6 requires the chain to be named. |
 | 7 | Medium | factory/scripts/lib.sh:680-683 | One card with a dangling `parent:` anywhere on the board makes `chain_roots` fail. Every claim of a card that has modules or depends_on then exits 1. It fails closed and the message is clear. There are no dangling parents on the current board, so I found no realistic trigger. | Sandbox: `orphan.f1-a` has `parent: orphan`, and no card `orphan` exists. `claim.sh unrelated` (different modules, no dependencies) gives `FAIL card 'orphan.f1-a' names parent 'orphan'...`, exit 1. |
+
+- [ ] AC6 — Round 2 finding 1 (Medium): a fetch that cannot see `refs/heads/card/*` (a `--single-branch`
+      or `--depth` clone) is not read as "the branch is gone": the guard checks the fetch refspec, or
+      asks origin directly (`git ls-remote`), and holds the card when it cannot tell.
+- [ ] AC7 — Round 2 finding 2 (Medium): `chain.sh --check-base` and `--tip` do not pass on stale refs
+      when the fetch fails (they exit non-zero with the fetch failure named), or the exception is
+      written into the criterion it weakens (AC4 of `p0f-61-claim-respects-open-chains`).
+- [ ] AC8 — Round 2 finding 3 (Low): the comment at `tests/chain.sh:255` is true, and the "origin
+      unreachable" check runs against a chain no earlier check fetched.
+
+Round 2 findings 1-3, verbatim (review of p0f-61-claim-respects-open-chains round 2):
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/lib.sh:761-766 | The code takes a successful fetch as proof that `origin/card/<root>` is gone. It is not proof when the app clone's fetch refspec leaves out `refs/heads/card/*`, as in a `--single-branch` or `--depth` clone. Rated Medium, not High, because the documented setup (README §Running two sessions at once) is one full clone of `../ebook-app`, and no factory path makes a narrowed clone. | Reproduced in a sandbox. `remote.origin.fetch=+refs/heads/master:refs/remotes/origin/master`. Chain `fe` (`fe`, `fe.f1-a`, both in done/, not merged) was pushed from a second clone. Card `dep-fe` has `depends_on: [fe.f1-a]`. `claim.sh dep-fe` gives `OK claimed dep-fe`, exit 0. The card builds from main without the chain's scope. |
+| 2 | Medium | factory/scripts/lib.sh:728-733; factory/scripts/chain.sh:71, :110 | When the fetch fails, `--check-base` and `--tip` warn and then use the local refs. A missing ref still fails closed, but a stale ref passes. Not High, for four reasons. The behaviour is declared (lib.sh:726-727 and the handoff). A WARN is printed. The stale ref needs a push from another clone: in the documented single-app-repo setup, every push from a worktree updates the shared refs. And the fetch has to fail both when the author builds and when the reviewer checks. Read strictly, AC4 ("exits 0 only when HEAD contains every closed chain card's origin branch") is not met while origin cannot be seen. The orchestrator may weigh that. | Reproduced in a sandbox. Closed `bs.f1-a` gets a later commit, pushed from a second clone. The worktree sits at the old commit, and the origin URL is unreachable. `chain.sh --check-base bs.f2-b` prints `WARN could not fetch origin ...` and `ok: HEAD holds every closed card of chain 'bs'`, exit 0. `--tip` prints the stale `origin/card/bs.f1-a`, exit 0. With origin back, the same check gives `missing origin/card/bs.f1-a`, exit 2. When the chain merges, it would leave that commit off main. |
+| 3 | Low | factory/scripts/tests/chain.sh:255 (comment) and :256-257 | The comment "after the fetch above: fz2 is not here" is false. The `--tip` check that the fix added on the next lines fetches `fz2` into `$APP` before the "origin unreachable" check runs. So that check runs against a ref that is present but not merged, not round 1's never-fetched case. Coverage still holds through the "names the fetch failure" check: my mutations 1 and 4 were both caught. | If a later edit drops the `says "cannot fetch origin"` check, the case "origin unreachable and never fetched" is no longer tested. The "held" check would still pass, because the stale fz2 ref is "not in master". |
 
 ## Files to load
 
@@ -91,3 +108,4 @@ Findings 3-7, verbatim (review of p0f-61-claim-respects-open-chains round 1):
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from `p0f-61-claim-respects-open-chains` round 1, Mediums 3-7.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-61 round 2 findings 1-3 appended (AC6-AC8).
