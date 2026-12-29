@@ -55,6 +55,7 @@ created: 2026-12-29
 | `projects/ebook-generator/adr/0004-text-ai.md` §Decision (4, 6), §Settings | the judge purpose |
 | `projects/ebook-generator/adr/0005-image-ai.md` §Decision (7) | the stand-in rule |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `ai-text`) | interfaces |
+| `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface | `freeChecks`' 4th argument and `results`; `judge`'s `marks` (map A15) |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (`validator`, `ai-text`); AC1 cites §4 r2 finding 3, AC3 §4 r1 finding 4 |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); accounted in the plan |
@@ -78,3 +79,4 @@ Known-issues lists by the rule for `validator`, `ai-text` (re-run 2026-12-29): t
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: Files to load gains `plans/feature-04-validator.md` §Validator interface (f04 plan Risk 8). No criterion changed.

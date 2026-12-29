@@ -82,3 +82,4 @@ Known-issues lists by the rule for `layout`, `languages` (re-run 2026-12-29): th
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: note (`plans/feature-05-book-types.md` Risk 1, feature-05 D12): AC4's "every text style of 24 pt or below resolves to 100% black" reads as G8's ink reading: text in ink is 100% black; text reversed out of a coloured ground (white, no ink) stays as the theme draws it. Criterion text unchanged.

@@ -13,7 +13,7 @@
 | 6 | adr/ | You need to know why something is built this way. | 4 | 0001 proposed |
 | 7 | architecture/ | Module boundaries, schemas, measured cost model. | 4 | module map |
 | 8 | prototypes/ | You need the evidence behind an ADR, or want to re-run it. | 4 | page-fit |
-| 9 | [plans/](plans/INDEX.md) | You need a feature's phase table, or which cards may run side by side. | 5 | feature-02 planned |
+| 9 | [plans/](plans/INDEX.md) | You need a feature's phase table, or which cards may run side by side. | 5 | core planned: nine plans (f01-f05, f08, f09, f11, f12), coordinator edits by `p5-10` |
 | 10 | e2e/ | You need which flows were walked in the real app, and the evidence. | 7 | not created yet |
 
 Each directory gets its own `INDEX.md` with its first document; `cleanup.sh` reports one

@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/package.json, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/accounts, ebook-app/src/modules/orders]
-depends_on: []
+depends_on: [p5-10-pre-build-coordinator-edits]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -37,7 +37,7 @@ replaces it), and `orders` with the form screen. Nothing is stored yet.
 
 ## Why these dependencies
 
-None: the first card of `plans/feature-02-order.md`. Every other card of the plan depends on it, directly or through
+`p5-10-pre-build-coordinator-edits`, so no build card starts before the module map declares every interface the plans' cards build (DoD §Code); it is the only open `p6-` card with no `p6-` dependency, so every other build card waits on it through this one. Otherwise none: the first card of `plans/feature-02-order.md`. Every other card of the plan depends on it, directly or through
 another, because it creates the app and `package.json`.
 
 ## Acceptance criteria
@@ -106,3 +106,4 @@ above, whose headers name `languages` and `accounts`; no section of any other li
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: `depends_on` gains `p5-10-pre-build-coordinator-edits` (that card's AC5: the one root build card gated on the map edits). No criterion changed.

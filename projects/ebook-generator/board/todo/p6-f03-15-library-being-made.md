@@ -38,7 +38,7 @@ My Library (A11) lists the user's books: one being made links to its order's pag
 
 - [ ] AC1 — Given a signed-in user with a book being made and a made book, when they open My Library, then the first shows "being made" with a link to its order's page and the second its title, ready (feature-03 AC3; A11 `#s-progress`, `#s-success`).
 - [ ] AC2 — Given a running order, when the user signs out and in again, then My Library still lists it as being made and its link shows the stage reached (AC3).
-- [ ] AC3 — Given its own job's `JobEnded`, when `p6-f02-15`'s handler marks the order failed, then in that same `db.tx` `orders` calls `library.dropUnmade(bookId)` and the book is gone from My Library; a redelivered `JobEnded` does nothing; an answer of `has-version` (which plan Risk 3 makes impossible for an ended job) alerts the owner and never rolls the refund back, and no provider call joins the transaction (feature-03 AC16; provider-calls.md §The rule).
+- [ ] AC3 — Given its own job's `JobEnded`, when `p6-f02-15`'s handler marks the order failed, then in that same `db.tx` `orders` calls `library.dropUnmade(bookId)` and My Library holds no book, version or file from it (the order itself may still be listed, marked "refunded": feature-08 AC4); a redelivered `JobEnded` does nothing; an answer of `has-version` (which plan Risk 3 makes impossible for an ended job) alerts the owner and never rolls the refund back, and no provider call joins the transaction (feature-03 AC16; provider-calls.md §The rule).
 - [ ] AC4 — Given an order that ended, then nothing that existed before it, another book or version included, is changed or removed (AC16).
 - [ ] AC5 — Given English or Hindi and a 360 px window, then the words come from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
 
@@ -80,3 +80,4 @@ Known-issues lists by the rule for `library`, `orders`, `languages`, `ui-kit`, `
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3: `has-version` alerts the owner and never rolls the refund back (plan Risk 3).
+- 2026-12-29 p5-10-pre-build-coordinator-edits: AC3 "the book is gone from My Library" → "My Library holds no book, version or file from it", the order may still be listed as refunded, feature-08 AC4 (known-issues-f08 §4 finding 4; `p5-06` handoff log, coordinator item; f08 plan Risk 6). No other criterion changed.

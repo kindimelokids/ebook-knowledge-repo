@@ -67,6 +67,7 @@ plans' cards build.
 | `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N2, N4) | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `generation`, `notifications`, `library`, `billing`), §Boundary test (row "The order's 3 retries…") | the interfaces under test |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks row 3 | the exact `generation` calls and event payloads the fakes publish (`JobLate`, `JobSucceeded`, `JobEnded` and its `reason`) |
+| `projects/ebook-generator/plans/feature-09-payments.md` §Billing interface | the exact `billing.refund`, `payment` and notice shapes the fakes answer |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule | the refund decided in the tx, called after |
 | `projects/ebook-generator/architecture/cost-model.md` §Refunds and failed books | the failed-book cases |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
@@ -91,3 +92,4 @@ Known-issues lists by the rule: the suite's module is `orders`; no section is ta
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risk 2): loads feature 03's §Generation interface.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3 adds a `JobSucceeded` after 24 hours: delivered (plan Risk 3).
+- 2026-12-29 p5-10-pre-build-coordinator-edits: Files to load gains `plans/feature-09-payments.md` §Billing interface (f09 plan Risk 10; known-issues-f02 §4 finding 5). No criterion changed.

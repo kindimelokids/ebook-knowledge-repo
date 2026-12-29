@@ -68,7 +68,7 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 
 ## Out of scope
 
-- The progress stages on A10 → feature 03's plan (`p5-02`). The admin's view → feature 11 (plan Risk 6).
+- The progress stages on A10 → feature 03's plan (`p5-02`). The admin's view → `p6-f11-04-orders-and-order-page` (plan Risk 6; f11 plan Risk 10).
 - "Previewed and kept the preview", "paid in credits" → later (previews, credits). The failed order's refund beside
   the record → `p6-f02-15`.
 
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: Out of scope pointer: the admin's view of an order is `p6-f11-04` (f11 plan Risk 10). No criterion changed.

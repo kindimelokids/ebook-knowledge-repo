@@ -36,6 +36,7 @@ R4 and research rows 12-18 (P4-d). Prototype code goes in `../ebook-app` on bran
 - [ ] AC3 — Restyling an upload that carries facts (a chart, a photo) is tested; the README says when restyle must be refused or warned.
 
 - **Price condition carried from `p5-02…f1` (plan `feature-03-generation.md` Risk 18 (e), D7; known-issues-f03 §f1 round 2 finding 1):** the chosen image model must cost at most about **₹0.73 a picture hosted** (₹0.79 before the hosted render line): (₹23 − ₹0.54 payment fee − ₹0.50 render − ₹16.14 Basic Hindi course C) ÷ 8 pictures. D7's ₹0.85 counts C and pictures only. Above the ceiling the worst-case Basic Hindi book loses money; the admin then lowers K/T or the owner changes the price. Record the chosen model's price per picture against this ceiling.
+- **Per type (plan `feature-05-book-types.md` Risk 9, round 1; `architecture/cost-model.md` §10):** the ceiling above is Course's, and how-to's alike. Case and picture books break even only at Basic case ₹0.12-0.14, Basic picture ₹0.46-0.48, Premium case ₹0.10, Premium picture ₹0.38-0.39 a picture, under I14's cheapest; record the chosen price against each. Passing does not put a type on sale: that is the owner's call under feature-05 D10 (`p6-f05-11` holds them off).
 
 ## Files to load
 
@@ -72,3 +73,4 @@ R4 and research rows 12-18 (P4-d). Prototype code goes in `../ebook-app` on bran
 - 2026-12-28 s-Prashants-MacBook-Pro-312bee73: owner decision: the Phase 4 gate passes with `p4-07` and `p4-09` deferred; they run before launch, not before Phase 5 (HANDOFF §Decisions). Not a gate prerequisite. Risk to carry: a model without reference-picture input may force rework in feature 06.
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: restored: commit ba64af6 had truncated this card to its last log line (a script bug: the file was opened for writing before it was read). Content from ba64af6^ plus the 2026-12-28 line, unchanged.
 - 2026-12-29 coordinator: added the image-price condition from `p5-02-plan-f03-generation.f1-image-count-per-chapter` (round 2 finding 1 corrected the ceiling to ≈ ₹0.73 hosted).
+- 2026-12-29 p5-10-pre-build-coordinator-edits: the image-price condition stated per type (`plans/feature-05-book-types.md` Risk 9, round 1 coordinator item).

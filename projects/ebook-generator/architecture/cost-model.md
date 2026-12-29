@@ -15,8 +15,9 @@
 7. [The sign-up credit loop](#the-sign-up-credit-loop) (AC4)
 8. [Prices the owner could set](#prices-the-owner-could-set) — options at stated margins, ₹ and $ (AC3)
 9. [Basic's image count and text budget](#basics-image-count-and-text-budget) — for ADR 0004's release bar
-10. [UNVERIFIED, and what settles each](#unverified-and-what-settles-each) (AC2)
-11. [Owner questions](#owner-questions) — delegated answers, for the `p4-12` bulk review
+10. [What the Phase 5 plans added](#what-the-phase-5-plans-added) — the picture rule per type, `p4-09`'s ceiling per type, downloads, regeneration, calibration
+11. [UNVERIFIED, and what settles each](#unverified-and-what-settles-each) (AC2)
+12. [Owner questions](#owner-questions) — delegated answers, for the `p4-12` bulk review
 
 ## Answers
 
@@ -216,7 +217,29 @@ option*, OQ2). 0 images makes N1 easy but leaves the image feature (F6) empty in
 text, which only the English course book and the picture books meet, and the course book only off-peak. This figure
 feeds ADR 0004's bar. Feature 06 and `p4-09` set the product's real count; each image above 5 takes ₹0.66 from the text
 budget. Either way, Basic at peak clears ₹6.21 for only three types today. So ADR 0004's B1-B4 (fewer retries, length
-control, which also lower b and so I5) must cut the other five types' text cost by 60-64%.
+control, which also lower b and so I5) must cut the other five types' text cost by 60-64%. **Superseded for the Course
+book by Phase 5's picture rule:** 8 pictures leave ₹4.24 ([§10](#what-the-phase-5-plans-added), row 3).
+
+## What the Phase 5 plans added
+
+Carried by `p5-10-pre-build-coordinator-edits`, 2026-12-29; each row's figures are its plan's, rechecked here. Prices G5 (Basic
+₹23, Premium ₹122); C at peak from [§3](#text-per-book-per-tier-and-type) (`UNVERIFIED`, and not a floor beyond +25%:
+known-issues-architecture §4 finding 1); pictures at I14's ₹0.658 (cheap) and ₹4.71 (dear). Locally every picture is ₹0.
+
+| # | Result | Figure and arithmetic | Status | Source |
+|---|---|---|---|---|
+| 1 | The picture rule | m = max(T, R): R = 1 + chapters (course), 1 + cases (case), 1 (how-to), 1 + story pages (picture); K caps the outline's chapters (course, how-to, case), never cases or a picture book's parts. T and K are admin data: Basic T 5, K 7; Premium T 10, K 45 | owner-delegated 2026-12-28 | f03 plan Risk 18 (e), feature-03 D7; f05 plan §Type interface, Risk 5; `p6-f02-06` AC2 |
+| 2 | Course, worst case a book | Basic 8 pictures: ₹5.26 cheap, ₹6.80 at ₹0.85, ₹37.68 dear. Premium 46: ₹30.27, ₹39.10, ₹216.66. Make cost (C + pictures), Hindi: Basic ₹21.40 / ₹22.94 / ₹53.82 against ₹23; Premium ₹105.97 / ₹114.80 / ₹292.36 against ₹122; English at the dear end ₹42.09 and ₹265.48. **Both tiers lose money at the dear price** | pictures `UNVERIFIED` (`p4-09`) | f03 plan Risk 18 |
+| 3 | Basic text budget at 8 pictures | ₹10 − 8 × ₹0.658 − ₹0.50 = **₹4.24** (not §9's ₹6.21); Basic course en then breaks N1 at peak: ₹4.41 + ₹5.26 + ₹0.50 = ₹10.17 | C `UNVERIFIED` | f03 plan Risk 12 |
+| 4 | Course image-price ceiling (`p4-09`'s condition) | (₹23 − ₹0.54 fee − ₹0.50 render − ₹16.14 Basic Hindi course C) ÷ 8 = **₹0.73 a picture hosted** (₹0.79 before the render line; D7's ₹0.85 counts C and pictures only); Premium alone allows (₹122 − ₹75.70) ÷ 46 = ₹1.00. Above it the admin lowers K and T, or the price changes | binds `p4-09` | `board/todo/p4-09-image-consistency.md` (price condition); known-issues-f03 §…f1 round 2 finding 1 |
+| 5 | How-to (R 1, so m = T) | Basic ₹19.33-20.44, Premium ₹74.83-96.12 at the cheap end; at the dear end Basic ₹39.59-40.70 and Premium Hindi ₹136.64 lose (English ₹115.35 does not): the Course ceiling applies | C `UNVERIFIED` | f05 plan Risk 4 |
+| 6 | Case and picture books, worst case with no extras (+ 2.36% fee) | Basic case R 45: ₹46.21-47.42 cheap (₹228-230 dear); Basic picture R 46: ₹31.39-32.10 (₹218); Premium case R ≈ 287: ₹280-281 (₹1,443); Premium picture R ≈ 294: ₹200-203 (₹1,391). **Break-even a picture**: Basic case ₹0.12-0.14, Basic picture ₹0.46-0.48, Premium case ₹0.10, Premium picture ₹0.38-0.39, all under I14's cheapest: they lose at every listed price, so `p6-f05-11` holds them off sale (feature-05 D10) | C `UNVERIFIED`; the hosted render line (₹0.12-0.18) is left out, so break-even is a little high (known-issues-f05 §p5-04 round 1 findings 3, 10) | f05 plan Risk 4 |
+| 7 | `p4-09`'s condition per type | course and how-to: row 4's ₹0.73; case and picture books: at or under row 6's break-even. Passing it does not put a type on sale: that is the owner's call under D10 | as rows 4, 6 | f05 plan Risk 9 |
+| 8 | Hindi Basic course C against feature-12 AC28 | C at peak **₹16.14 > AC28's ₹10**: AC28 is not met at peak (G3: ADR 0004's B1-B4 rerun first) | C `UNVERIFIED` | f12 plan Risk 15 |
+| 9 | Regeneration after a `language` failure | one Hindi chapter ₹16.14 ÷ 7 = ₹2.31 at Basic (₹1.15 off-peak), ₹75.70 ÷ 43 = ₹1.76 at Premium; its 2 regenerations ₹4.61 and ₹3.52. The writer's prompt lines ≈ 100 input tokens a call ≈ ₹0.04 a book. One wording into 8 languages ≈ ₹0.45 (later, not core) | C `UNVERIFIED` | f12 plan Risk 15 |
+| 10 | Downloads | origin egress $0.317 a GB ≈ ₹0.030 a MB (I16); ADR 0006's assumed 25 MB file ≈ ₹0.74 a download; a 300-page photo book ≈ 140 MB (ADR 0006 E20) ≈ ₹4.15; a remake is one render ≈ ₹0.03 (300 pages, ADR 0003's cost row) | sizes `UNVERIFIED`: `p6-f08-11` AC4 measures on placeholder pictures, which understate them (known-issues-f08 §4 finding 6) | f08 plan Risk 12 |
+| 11 | A passed-on link | anyone holding a link may open it for 15 minutes, each a fresh origin read: 500 opens of a 140 MB book = 70 GB × $0.317 ≈ ₹2,075 (≈ ₹2,050 at ₹92.31) against ₹122 | `UNVERIFIED`; owner bulk review | known-issues-f08 §4 finding 7 |
+| 12 | Readability calibration (feature-04 AC30) | 8 pairs (4 levels × en, hi), 10-40 chapters each, ₹0.6 (en) and ₹2.3 (hi) a chapter at peak: 4 × 10-40 × (₹0.6 + ₹2.3) ≈ **₹116-464**, against a DeepSeek balance of $0.43 (≈ ₹40). The owner's spend before launch; AI judge only until then | `UNVERIFIED` | f04 plan Risk 5 |
 
 ## UNVERIFIED, and what settles each
 
@@ -229,7 +252,8 @@ control, which also lower b and so I5) must cut the other five types' text cost 
 | Other seven languages | not run | one Basic book ≈ $0.03 billed (Basic stage $0.2477 ÷ 8); the 4 types ≈ $0.12 a language |
 | Text on any model that clears ADR 0004's bar | `deepseek-flash` is not cleared; B1-B9 untested | ADR 0004 B1-B4 rerun ≈ $0.25 (deferred, no paid calls); B6 other providers (owner's keys) |
 | Order arrival by hour (peak share) | no orders yet | Phase 8 metering; then a time-weighted price |
-| Images (I14) | count and model not chosen | `p4-09`, feature 06 |
+| Images (I14) | count now m = max(T, R) ([§10](#what-the-phase-5-plans-added)); model not chosen | `p4-09` against §10's ceiling per type; feature 06 |
+| Download sizes (§10 rows 10-11) | measured only on placeholder pictures | `p6-f08-11` AC4 again with real pictures, after `p4-09` |
 | Rendering hosted (I7, I8) | laptop seconds × published rate | ADR 0002 M3 |
 | Database, files, worker (I9, I11) | published prices × assumed sizes; worker not priced | ADR 0002 M5 (`p4-07`); ADR 0006's S and D measured in Phase 6 |
 | PayPal fees (I13) | page dated 28 Mar 2024 | first live dollar payment (ADR 0001 PQ1) |

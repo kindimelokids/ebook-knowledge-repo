@@ -7,7 +7,7 @@
 > in §1 is kept, and every conflict in §2 takes its recommended option. `p2-20` made the §3 edits.
 > **Signed off by the owner on 2026-12-23** (asked with `AskUserQuestion`; answer "Sign off"): SPEC.md and the twelve
 > feature files as `p2-20` left them. **Phase 2 gate passed.** The Medium and Low cards wait (§4).
-> Last updated: 2026-12-23 by s-Prashants-MacBook-Pro-fad310b9
+> Last updated: 2026-12-29 by `p5-10-pre-build-coordinator-edits` (§6, Phase 5's delegated decisions; a note under §2's X11).
 
 ## INDEX
 1. [Conflicts and gaps to settle](#2-conflicts-and-gaps-to-settle) — §2; decide these first, each has a recommendation
@@ -15,6 +15,7 @@
 3. [SPEC.md and feature-file edits that follow](#3-specmd-and-feature-file-edits-that-follow) — §3; made by one card after §1 and §2
 4. [Medium and Low cards](#4-medium-and-low-cards) — §4; what waits and what goes with §3
 5. [Rests on Phase 4](#5-rests-on-phase-4) — §5; not for the owner to decide now
+6. [Phase 5 delegated decisions](#6-phase-5-delegated-decisions) — §6; the plans' choices taken on autopilot, for the owner's next bulk review
 
 ## 1. Delegated answers to review
 
@@ -58,6 +59,12 @@ no one asked. The recommendation is `p2-15`'s. **Owner 2026-12-23: the recommend
 | X9 | A previewed part that fails the validator in the paid book: feature-02 Q1 (AC23) and feature-03 Q4 (AC10) regenerate it and tell the user, while feature-04 Q2 and AC7 never regenerate the previewed parts, so a failure on their own content or pages fails the attempt (and, after 4, the order is refunded). All three are the owner's own answers | (a) regenerate the failing previewed part and tell the user (feature-02 Q1, feature-03 Q4); (b) never regenerate it; the attempt fails (feature-04 Q2, AC7) | (a): two of the three answers say so, the user gets their book instead of a refund for a part that could be fixed, and the ready notice already tells them it differs from the preview. Feature-04 AC7 and its D3 change: the previewed parts are still not regenerated for book-wide checks (repetition is fixed in the later chapter), only for a failure on their own content or pages |
 | X10 | A plan payment still pending at account deletion and confirmed after it: feature-09 Q16 (delegated, AC29) refunds it, cancels its mandate and tells the user by email, while feature-01 Q10 (owner, AC28) keeps no address or number after the final message; feature-01 D2 tells of an announced debit in advance for that reason | (a) refund it and cancel its mandate with no message after deletion; the deletion screen and the final message say in advance that a payment still pending will be refunded if it is confirmed, as D2 does for a debit; (b) keep the address until every pending payment settles, then send a notice; (c) refund it silently, with nothing said in advance | (a): it keeps the owner's Q10 and follows D2's pattern; (b) re-decides Q10; (c) leaves a refund the user cannot explain. Feature-01 AC19, AC21, AC22 and AC28 and feature-09 AC29 change |
 | X11 | The template check in a fix: feature-04 AC3 (through AC2) and D4 make a template difference on a page the fix did not touch a warning, while feature-10 AC13 counts "every page matching the type's template" among the whole-book checks that decide the result | (a) feature-04 D4: a difference on an untouched page is a warning, and every page the fix changes must match; (b) feature-10 AC13: every page must match, so a fix fails on a page the user saved past a warning | (a): R28 lets the user save past a template warning, and under (b) a fix of chapter 5 would fail, and refund the book, because of the user's own chapter 3. Feature-10 AC13 changes |
+
+*Note 2026-12-29 (`p5-10`, known-issues-spec `p2-15.m5`, carried by `plans/feature-04-validator.md` Risk 8):* X11 as written
+holds for a one-chapter fix (feature-04 AC3 through AC2, D4). A whole-book fix is validated as feature-04 AC1, where every
+page decides, so option (a) as kept extends D4 to whole-book fixes too: a difference on a page the fix did not change is a
+warning, and every page it changes must match (*owner-delegated 2026-12-29: recommended option*, the reading `p2-15.m5`
+gives; feature 10's plan applies it).
 
 ## 3. SPEC.md and feature-file edits that follow
 
@@ -117,3 +124,62 @@ before the Phase 5 planning card of its own feature file, so a plan is never cut
   card `p2-06-feature-05-book-types.m3-required-images-vs-n1`).
 - Whether IngramSpark prints A4 and 8.5 × 8.5 in (feature-05 D5, `UNVERIFIED`).
 - N1 measured in each of the nine languages (feature-12 answer 10).
+
+## 6. Phase 5 delegated decisions
+
+Each plan of Phase 5 took these on the owner's autopilot instruction (HANDOFF §Decisions 2026-12-28), each "owner-delegated
+2026-12-28 (or -29): recommended option" with the options weighed in its source. None is the owner's until kept here; the
+owner's next bulk review keeps each or picks another option. Added by `p5-10-pre-build-coordinator-edits`, 2026-12-29.
+
+| Plan | Decision | Source |
+|---|---|---|
+| f02 | D3 the topic check cannot run: refuse with "try again" — already in §1 (note of 2026-12-29) | `plans/feature-02-order.md` Risk 9 |
+| f03 | D1 ready or ended shows within 10 s too | feature-03 D1 |
+| f03 | D2 attempts 2-4 show the stages again, counts from 0 | feature-03 D2 |
+| f03 | D3 no delayed notice after its "could not be made" notice | feature-03 D3 |
+| f03 | D4 an ended order's page shows the end, what was returned and the record, not the stages | feature-03 D4 |
+| f03 | D5 the "could not be made" notice links to the order's page | feature-03 D5 |
+| f03 | D6 the 24-hour mark during a save: one decider, `generation`'s job row, with `library.seal` (answer (d)) | feature-03 D6; plan Risk 3 (g) |
+| f03 | D7 pictures: m = max(T, 1 + chapters) with an admin-set chapter cap K and `p4-09`'s price ceiling (option (e)) | feature-03 D7 |
+| f03 | Risk 18 the weighing behind D7: at I14's dear price both tiers lose money on the worst-case book (≈ ₹0.73/picture hosted ceiling) | plan Risk 18; `architecture/cost-model.md` §10 |
+| f09 | D1 a pending payment ends by the provider's answer; the app sets no timer | feature-09 D1; plan Risk 3 |
+| f09 | Risk 2 the core runs on the fake provider; Razorpay test mode is a later switch-in card | plan Risk 2 |
+| f09 | Risk 3 = D1 (when a pending payment ends) | plan Risk 3 |
+| f09 | Risk 4 every captured payment gets a receipt at capture | plan Risk 4 |
+| f09 | Risk 5 `pay` takes `item` (topic, tier); `billing` names it on its own receipts | plan Risk 5 |
+| f09 | Risk 8 `billing` sends the owner alert by `messaging.send` to `OWNER_ALERT_EMAIL` | plan Risk 8 |
+| f01 | D4 a new account's language is the one the sign-up screen was shown in | feature-01 D4; f02 plan Risk 14 |
+| f01 | Risk 16 "send a new link" uses the one-time record's reference, never the address in a URL | plan Risk 16 |
+| f01 | Risk 17 at 24 hours the link's address is blanked by an `accounts.links` job; a tombstone with no personal data stays | plan Risk 17 |
+| f11 | Risk 1 the core admin: guard, prices with T and K, orders and refunds, not-ended list, cost per book, owner's refund calls, billing country | plan Risk 1 |
+| f11 | Risk 2 an admin refund past the provider's age mark is refused with the reason | plan Risk 2 |
+| f11 | Risk 3 a refund of the admin's own book is refused (AC19 later) | plan Risk 3 |
+| f11 | Risk 4 the admin refund is decided in `orders.adminRefund`, under the order's lock | plan Risk 4 |
+| f04 | D6 an MCQ has exactly one correct option | feature-04 D6 |
+| f04 | D7 the judging of the content as delivered sets the disclaimer page's kinds | feature-04 D7 |
+| f04 | D8 sentence and word length measured over a chapter's running text | feature-04 D8 |
+| f04 | D9 a pair's limits: the 90th percentile of good at-level chapters, kept only if 90% of harder ones exceed one | feature-04 D9 |
+| f04 | D10 a page that differs from its template fails the attempt; it is not regenerated | feature-04 D10 |
+| f05 | D10 m = max(T, R); case and picture books built now, held off sale by `p6-f05-11` until the owner picks their price, page range or picture count. **Plainly: case and picture books lose money at every listed image price** (break-even ₹0.10-0.48 a picture) | feature-05 D10; plan Risk 4 |
+| f05 | D11 a continuation page is text only | feature-05 D11 |
+| f05 | D12 G8: text in ink is black; text reversed out of a ground stays as the themes draw it | feature-05 D12; plan Risk 1 |
+| f08 | D6 the 15 minutes bound a link's opening, not the download's end | feature-08 D6; plan Risk 7 |
+| f08 | D7 a delivered book whose order the admin refunded stays listed, marked "refunded" | feature-08 D7; plan Risk 8 |
+| f08 | Risk 1 the core carries My Library, the book page, the link, the remake, the rules across versions and the admin's two F8 parts | plan Risk 1 |
+| f08 | Risk 2 the rules across versions are built in `library` now | plan Risk 2 |
+| f08 | Risk 3 a link is a row per link, its token kept only as a hash | plan Risk 3 |
+| f08 | Risk 4 the local signed address falls back to a random key per process | plan Risk 4 |
+| f08 | Risk 5 a remake counts 1 + 3 attempts on the file row, with a deadline at 30 minutes | plan Risk 5 |
+| f08 | Risk 10 card 04's author at Sonnet `high` (security). Risks 6 and 9 are not delegated choices (a coordinator edit; the terms page is the owner's before launch); 7 and 8 are D6 and D7 | plan Risks 6-10 |
+| f12 | Risk 1 another script in generated text: a sentence-level `language` check on prose (spec edit AC22) | plan Risk 1 |
+| f12 | Risk 2 "set apart" is quotation marks, brackets and table cells | plan Risk 2 |
+| f12 | Risk 3 the writer turns every non-0-9 digit into 0-9 | plan Risk 3 |
+| f12 | Risk 4 `compose` drops bidi embeddings, overrides and isolates; keeps the marks | plan Risk 4 |
+| f12 | Risk 5 the real render is proved by `p6-f12-04`, not by `validator` | plan Risk 5 |
+| f12 | Risk 6 a visitor's choice is a `lang` cookie for a year | plan Risk 6 |
+| f12 | Risk 7 wrongly joined letters: a fixed sample per script, plus the native speaker (spec edit AC18) | plan Risk 7 |
+| f12 | Risk 8 an edit may hold what the theme's fonts draw (AC23) | plan Risk 8 |
+| f12 | Risk 9 AC26a: the six wordings tested to exist; approval on the Phase 7 checklist | plan Risk 9 |
+| f12 | Risk 10 Hindi and Marathi in one book: out of scope | plan Risk 10 |
+| f12 | Risk 13 production fonts: a pre-launch item, like `p4-07` | plan Risk 13 |
+| f12 | Risk 21 the `language` rule's shape: structural, N = 3. It narrows owner answer 3: whole English sentences in list items, headings, options and captions, sentences of under 3 counting words and an unterminated tail pass in a Hindi book | plan Risk 21; known-issues-f12 §round 2 finding 3 |

@@ -5,14 +5,16 @@
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 282 |
-| 2 | [account-deletion.md](account-deletion.md) | You build F1's deletion, add a table, prefix or queue, or write the restore runbook | 280 |
-| 3 | [deletion-payments.md](deletion-payments.md) | You build `billing`'s provider events, `orders`' payment handler, the restore of payments, or mandate cancels around a deletion | 227 |
-| 4 | [provider-calls.md](provider-calls.md) | You build any call to the payment provider: refunds and their queue, a refused refund's retry, the owner's close, debits, mandate cancels | 274 |
-| 5 | [provider-calls-alternatives.md](provider-calls-alternatives.md) | You review or change a provider-call design: the alternatives rejected, moved out of provider-calls.md | 48 |
-| 6 | [book-schema.md](book-schema.md) | You read or write a book's content: its fields, limits, versions, languages, and how to validate (the validation run is in the notes file) | 228 |
-| 7 | [book-schema.json](book-schema.json) | You validate a book (JSON Schema 2020-12; six sample books in `examples`) | 1404 |
-| 8 | [book-schema-notes.md](book-schema-notes.md) | You repeat the check of the six samples, the broken books and the legal edge cases against `book-schema.json` | 83 |
-| 9 | [known-issues-architecture.md](known-issues-architecture.md) | You plan or build a module named in it: Medium/Low review findings on these documents, kept instead of cards | 131 |
-| 10 | [cost-model.md](cost-model.md) | You price a tier, set a text or image budget, meter costs (F11), or judge N1: ₹ per book per tier and type, with the arithmetic and what stays `UNVERIFIED` | 266 |
-| 11 | [phase-4-gate.md](phase-4-gate.md) | You decide or check the Phase 4 gate, or plan Phase 5: owner decisions, delegated choices, what each card decided, risks R1-R6, deferred cards, the lists to read | 187 |
+| 1 | [module-map.md](module-map.md) | You plan or write app code, or need which module owns a behaviour, a table or a queue | 293 |
+| 2 | [module-map-surface.md](module-map-surface.md) | You send a notice, read a setting, write a route or a command, or need a table's or queue's columns: what the Phase 5 plans fixed beside the map | 85 |
+| 3 | [module-map-gaps.md](module-map-gaps.md) | You supersede an ADR the map extends, or build a call the map marks open (moved out of the map by `p5-10`) | 46 |
+| 4 | [account-deletion.md](account-deletion.md) | You build F1's deletion, add a table, prefix or queue, or write the restore runbook | 282 |
+| 5 | [deletion-payments.md](deletion-payments.md) | You build `billing`'s provider events, `orders`' payment handler, the restore of payments, or mandate cancels around a deletion | 227 |
+| 6 | [provider-calls.md](provider-calls.md) | You build any call to the payment provider: refunds and their queue, a refused refund's retry, the owner's close, debits, mandate cancels | 274 |
+| 7 | [provider-calls-alternatives.md](provider-calls-alternatives.md) | You review or change a provider-call design: the alternatives rejected, moved out of provider-calls.md | 48 |
+| 8 | [book-schema.md](book-schema.md) | You read or write a book's content: its fields, limits, versions, languages, and how to validate (the validation run is in the notes file) | 228 |
+| 9 | [book-schema.json](book-schema.json) | You validate a book (JSON Schema 2020-12; six sample books in `examples`) | 1404 |
+| 10 | [book-schema-notes.md](book-schema-notes.md) | You repeat the check of the six samples, the broken books and the legal edge cases against `book-schema.json` | 83 |
+| 11 | [known-issues-architecture.md](known-issues-architecture.md) | You plan or build a module named in it: Medium/Low review findings on these documents, kept instead of cards | 131 |
+| 12 | [cost-model.md](cost-model.md) | You price a tier, set a text or image budget, meter costs (F11), or judge N1: ₹ per book per tier and type, with the arithmetic and what stays `UNVERIFIED`; Phase 5's picture rule, `p4-09`'s ceiling per type and download costs (§10) | 290 |
+| 13 | [phase-4-gate.md](phase-4-gate.md) | You decide or check the Phase 4 gate, or plan Phase 5: owner decisions, delegated choices, what each card decided, risks R1-R6, deferred cards, the lists to read | 187 |

@@ -78,7 +78,7 @@ the card before this one on `billing`, `orders` and `languages`; through it this
 ## Out of scope
 
 - Pending pack and plan payments → their slices. The admin's list of payments still open at the 14-day window's end
-  (`billing.recheck`) → `p5-09`'s plan with account deletion.
+  (`billing.recheck`) → account deletion's plan (the f11 plan leaves it there: its Risks 10-11).
 
 ## Pre-flight
 
@@ -93,3 +93,4 @@ the card before this one on `billing`, `orders` and `languages`; through it this
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `p5-05-plan-f09-payments` round 2 (PASS, finding 14): Files to load gains `known-issues-f09.md` §round 1, findings 2-10 and §round 2, findings 11-15, the sections the rule selects for this card's modules. Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: Out of scope pointer: `billing.recheck` goes to account deletion's plan (f11 plan Risks 10-11). No criterion changed.

@@ -57,7 +57,7 @@ the admin" the map names.
 - [ ] AC4 — Given `setTier`, then it writes only `p6-f02-06`'s dated rows, inside the caller's `db.tx`, all five or none,
   committed with `admin.act`'s row; no row is overwritten; `catalog`'s code still holds no price, page limit, image count
   or chapter cap (`p6-f02-06` AC2's test passes).
-- [ ] AC5 — Given the image count field, then it says the book gets at least T pictures, max(T, 1 + chapters)
+- [ ] AC5 — Given the image count field, then it says the book gets at least T pictures, max(T, R), R its type's required pictures (1 + chapters for a Course book; `plans/feature-05-book-types.md` §Type interface)
   (`known-issues-f09.md` §p5-05 round 1, finding 2; `known-issues-f03.md` §…f1-image-count-per-chapter round 1, finding 3);
   the page's words come from `languages` in English and Hindi, and a 360 px window has no sideways scroll (B12 `#s-phone`).
 
@@ -103,3 +103,4 @@ the admin" the map names.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: AC5's picture rule stated per type, max(T, R) (`plans/feature-05-book-types.md` Risk 9; known-issues-f05 §p5-04 round 1 finding 6). No other criterion changed.

@@ -7,43 +7,43 @@
 |---|---|---|---|
 | 1 | [SPEC.md](SPEC.md) | You need v1's scope, roles, flows, NFRs; read first | 276 |
 | 2 | [GLOSSARY.md](GLOSSARY.md) | You need the exact meaning of a term SPEC.md or a feature file uses | 43 |
-| 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23 | 117 |
+| 3 | [SIGN-OFF.md](SIGN-OFF.md) | You are the owner signing off Phase 2, or you need what the owner settled on 2026-12-23, or Phase 5's delegated decisions for the next bulk review (§6) | 185 |
 | 4 | [TRACEABILITY.md](TRACEABILITY.md) | You need where a requirement (R-id) comes from, or which file holds a feature's answers | 89 |
 | 5 | [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) | You need an owner answer of feature files 01 to 06, and what it changes in SPEC.md | 154 |
 | 6 | [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md) | You need an owner answer of feature files 07 to 12, and what it changes in SPEC.md | 150 |
-| 7 | [known-issues-spec.md](known-issues-spec.md) | You plan any feature in Phase 5: open Mediums/Lows on SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY | 180 |
+| 7 | [known-issues-spec.md](known-issues-spec.md) | You plan any feature in Phase 5: open Mediums/Lows on SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY | 184 |
 
 `features/` holds the twelve feature files, one per flow of SPEC.md, each with its acceptance criteria:
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 01 | [features/feature-01-accounts.md](features/feature-01-accounts.md) | You build or test flow F1 | 253 |
+| 01 | [features/feature-01-accounts.md](features/feature-01-accounts.md) | You build or test flow F1 | 270 |
 | 02 | [features/feature-02-order.md](features/feature-02-order.md) | You build or test flow F2 | 262 |
-| 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 200 |
-| 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 258 |
-| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 285 |
+| 03 | [features/feature-03-generation.md](features/feature-03-generation.md) | You build or test flow F3 | 226 |
+| 04 | [features/feature-04-validator.md](features/feature-04-validator.md) | You build or test flow F4 | 273 |
+| 05 | [features/feature-05-book-types.md](features/feature-05-book-types.md) | You build or test flow F5 | 297 |
 | 06 | [features/feature-06-images.md](features/feature-06-images.md) | You build or test flow F6 | 288 |
 | 07 | [features/feature-07-editor.md](features/feature-07-editor.md) | You build or test flow F7 | 295 |
-| 08 | [features/feature-08-library.md](features/feature-08-library.md) | You build or test flow F8 | 256 |
-| 09 | [features/feature-09-payments.md](features/feature-09-payments.md) | You build or test flow F9 | 297 |
+| 08 | [features/feature-08-library.md](features/feature-08-library.md) | You build or test flow F8 | 268 |
+| 09 | [features/feature-09-payments.md](features/feature-09-payments.md) | You build or test flow F9 | 300 |
 | 10 | [features/feature-10-fixes-refunds.md](features/feature-10-fixes-refunds.md) | You build or test flow F10 | 255 |
 | 11 | [features/feature-11-admin.md](features/feature-11-admin.md) | You build or test flow F11 | 269 |
-| 12 | [features/feature-12-languages.md](features/feature-12-languages.md) | You build or test flow F12 | 257 |
+| 12 | [features/feature-12-languages.md](features/feature-12-languages.md) | You build or test flow F12 | 283 |
 
 `features/` also holds one known-issues list per feature: the open Medium and Low findings on its feature file, folded
 from their cards by `p0f-55-lean-review` (`factory/standards/review-loop.md` §Follow-up cards):
 
 | # | File | Read it when | Lines |
 |---|---|---|---|
-| 01 | [features/known-issues-f01.md](features/known-issues-f01.md) | You plan (Phase 5) or build (Phase 6) flow F1 | 149 |
-| 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 95 |
-| 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 199 |
-| 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 153 |
-| 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 122 |
+| 01 | [features/known-issues-f01.md](features/known-issues-f01.md) | You plan (Phase 5) or build (Phase 6) flow F1 | 225 |
+| 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 131 |
+| 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 279 |
+| 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 239 |
+| 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 173 |
 | 06 | [features/known-issues-f06.md](features/known-issues-f06.md) | You plan or build flow F6 | 161 |
 | 07 | [features/known-issues-f07.md](features/known-issues-f07.md) | You plan or build flow F7 | 122 |
-| 08 | [features/known-issues-f08.md](features/known-issues-f08.md) | You plan or build flow F8 | 85 |
-| 09 | [features/known-issues-f09.md](features/known-issues-f09.md) | You plan or build flow F9 | 168 |
+| 08 | [features/known-issues-f08.md](features/known-issues-f08.md) | You plan or build flow F8 | 115 |
+| 09 | [features/known-issues-f09.md](features/known-issues-f09.md) | You plan or build flow F9 | 209 |
 | 10 | [features/known-issues-f10.md](features/known-issues-f10.md) | You plan or build flow F10 | 104 |
-| 11 | [features/known-issues-f11.md](features/known-issues-f11.md) | You plan or build flow F11 | 114 |
-| 12 | [features/known-issues-f12.md](features/known-issues-f12.md) | You plan or build flow F12 | 134 |
+| 11 | [features/known-issues-f11.md](features/known-issues-f11.md) | You plan or build flow F11 | 135 |
+| 12 | [features/known-issues-f12.md](features/known-issues-f12.md) | You plan or build flow F12 | 183 |

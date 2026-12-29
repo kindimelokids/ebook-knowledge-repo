@@ -73,7 +73,7 @@ follows `p6-f11-05` (the last card on `orders`), `p6-f02-14` (deadlines) and `p6
 
 ## Out of scope
 
-- Fixes not ended (f11 AC17's other half) → feature 10. A file remake not ready at 30 minutes (F8.13 on B18) → `p5-06`.
+- Fixes not ended (f11 AC17's other half) → feature 10. A file remake not ready at 30 minutes (F8.13 on B18) → `p6-f08-10-admin-files-not-made` (f08 plan Risk 16).
 
 ## Pre-flight
 
@@ -88,3 +88,4 @@ follows `p6-f11-05` (the last card on `orders`), `p6-f02-14` (deadlines) and `p6
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-09-plan-f11-admin` (plan `plans/feature-11-admin.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator-delegated loading edit after `p5-09-plan-f11-admin` round 1 (PASS): Files to load gains `known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7, the section the rule selects for this card's modules. Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: Out of scope pointer: F8.13 is `p6-f08-10` (f08 plan Risk 16). No criterion changed.

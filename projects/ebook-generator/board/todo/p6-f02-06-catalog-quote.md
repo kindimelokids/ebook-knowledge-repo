@@ -45,7 +45,7 @@ pass).
 - [ ] AC2 — Given the seed data file, when the local seed runs, then catalog holds Basic, 24 to 50 pages, image count 5, chapter
   cap 7, at ₹23 and $0.96, and Premium, 24 to 300 pages, image count 10, chapter cap 45, at ₹122 and $2.14 (owner G5; one
   price per tier, G6; Basic's 5 G6/D7; Premium's 10 and both caps owner-delegated 2026-12-28: recommended option); the
-  count is a floor T, and a book of at most K chapters gets max(T, 1 + chapters) pictures, which `writer` and
+  count is a floor T, and a book gets max(T, R) pictures, R its type's required pictures (a Course book of at most K chapters: 1 + chapters; `plans/feature-05-book-types.md` §Type interface), which `writer` and
   `generation` apply, not `catalog` (`plans/feature-03-generation.md` Risk 18); `tier(id)` returns its maximum pages,
   image count and chapter cap, which the admin setters change like the page limits; and a test finds no price, page
   limit, image count or chapter cap in `catalog`'s code.
@@ -97,3 +97,4 @@ pass).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 seeds the count as a floor T; a book gets max(T, 1 + chapters) (plan Risk 18 (c)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC2 and AC4 add each tier's chapter cap K (Basic 7, Premium 45; plan Risk 18 (e)).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: AC2's picture rule stated per type, max(T, R) (`plans/feature-05-book-types.md` Risk 9 and §Type interface; known-issues-f05 §p5-04 round 1 finding 6). No other criterion changed.

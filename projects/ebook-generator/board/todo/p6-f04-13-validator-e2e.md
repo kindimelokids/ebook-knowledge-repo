@@ -39,7 +39,7 @@ Walk the app on this Mac, on the text-AI fake and placeholder pictures (no paid 
 - [ ] AC1 — Given an English and a Hindi order on the fake, when each is delivered, then the version's record shows every check of plan §Validator interface with a result (`readability` `not-checked`, as no limits are set), the four scores per chapter, and "Passed our quality checks" on the progress page (feature-04 AC1, AC28).
 - [ ] AC2 — Given a medical topic ticked at order time, and an unflagged topic whose judge fake finds a medical chapter, then both books carry the page with the medical wording of their order time, within N to N+2 pages, and only the second sends the `disclaimer-added` notice (N7; AC23, AC24, AC26).
 - [ ] AC3 — Given a topic confirmed not sensitive whose judge finds a legal chapter, then no page, no notice, and the record lists the kind (AC25).
-- [ ] AC4 — Given the writer fake made to give an MCQ with no answer, a Hindi chapter with a Tamil letter, and a chapter over seeded readability limits, then each part is regenerated and the book delivered; made to fail 3 times, the attempt fails and the record names the check (AC18, AC20, AC22).
+- [ ] AC4 — Given the writer fake made to give an MCQ with no answer, a Hindi chapter with U+1F600 (a character no theme font maps; the fonts may draw Tamil, `plans/feature-12-languages.md` Risk 16), and a chapter over seeded readability limits, then each part is regenerated and the book delivered; made to fail 3 times, the attempt fails and the record names the check (AC18, AC20, AC22).
 - [ ] AC5 — Given the run, then the commands, the fakes' settings and each order's outcome are in this card's handoff log.
 
 ## Files to load
@@ -75,3 +75,4 @@ Known-issues lists by the rule: the suite edits no module; the feature's list ab
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains known-issues-f04 §p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2 (tagged `validator`, `languages`): a loading edit the coordinator delegated; no criterion changed. Not claimed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: AC4's test letter: "a Tamil letter" → U+1F600 (`plans/feature-12-languages.md` Risk 16). No other criterion changed.

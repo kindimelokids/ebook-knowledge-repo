@@ -27,11 +27,12 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 
 | Owned item | At deletion | Why |
 |---|---|---|
-| `accounts_users` (with the paid mark and the closing state), `accounts_identities`, `accounts_sessions`, `accounts_verifications`, `accounts_links` | erased | AC23 (signed out everywhere), AC29 (no account found); `accounts_links` holds one-time link records (ADR 0007) |
+| `accounts_users` (with the paid mark, the closing state and the account language), `accounts_identities`, `accounts_sessions`, `accounts_verifications` | erased | AC23 (signed out everywhere), AC29 (no account found) |
+| `accounts_links` | a record under 24 hours old holds the address, language and return path it was asked with and may hold no user id: `accounts.eraseUser` erases it **by the user's address** as well as by user id (else an erased user's address could stay up to 24 hours: known-issues-f01 §5 finding 6, §7 finding 2). A tombstone (older than 24 hours: token hash, kind, issue and used or voided time; no address, no user id) holds no personal data: nothing to erase, kept | AC28 (no address kept), AC29; f01 plan Risks 16-17; ADR 0007 Decision 4 |
 | `accounts_rate_limits` | every row keyed by the user's number or address erased: L2 (per number and requester), L3's record of a new number counted against a requester, L5 (per number across requesters, known or new); kept only counts with no number or address in them (L3's per-requester totals), which lapse within their hour | AC28 (no number kept), AC30; ADR 0007 L2, L3, L5 |
 | `messaging_pools` | nothing to erase: rupee spend and counts per day, pool, share, part and country (L4, L6, L7), no user or contact | ADR 0008 Decision 7; AC28, AC30 |
 | `catalog_quotes` | the user's erased, found by `userId` | AC30 |
-| `catalog_tiers`, `_prices`, `_packs`, `_plan`; `policy_refused_topics`, `policy_disclaimers`; `images_presets`; `validator_readability_limits`; prompt, template, theme, catalogue, token and both routing files | nothing to erase | admin or product data; no user or book in them |
+| `catalog_tiers`, `_prices`, `_packs`, `_plan` (with T, K and the per-type for-sale rows); `policy_refused_topics`, `policy_disclaimers` (dated wordings, kept: f04 D2); `images_presets`; `validator_readability_limits`, `validator_calibrations` (run rows: pair, estimate, counts, limits; no user or book); prompt, template, theme, catalogue, token and both routing files | nothing to erase | admin or product data; no user or book in them (f04 plan Risk 8, f11 plan, `p6-f05-11`) |
 | `metering_usage` | anonymised: user and book removed, cost and date kept | AC30; the owner's cost totals stay right (author's choice) |
 | `notifications_notices`, `notifications_sent` | erased (neither holds an address) | AC28: no address or number kept |
 | queues `messaging.send`, `messaging.signin` | an entry holds a contact until sent or dropped (a queued notice at most 3 days, ADR 0007), a sign-in entry until its code or link expires (10 minutes or 1 hour); then `jobs` deletes its payload and keeps only its key | AC26 (a refund notice still arrives), AC28 (nothing kept after); ADR 0008 Decision 4 |
@@ -42,13 +43,14 @@ Every item the map's §Modules lists as owned. Each module with a user's or a bo
 | `billing_plans`, `billing_country` | erased | AC23 |
 | `images_assets`, `images_guides`, storage `images/` | erased | AC23 (uploads and generated images are the book's files) |
 | `validator_reports` | erased | AC30: no sensitive finding of the book left for the admin (R36) |
-| `library_books`, `library_versions`, `library_files`, storage `library/` | erased | AC23; AC29: a download fails |
+| `library_books`, `library_versions`, `library_files` (with the remake columns: state, round, times, attempts; no content), storage `library/` | erased | AC23; AC29: a download fails |
+| `library_links` | deleted with the user's books and with a book's versions (`library.eraseUser`, `deleteBook`), whoever requested the link (`requester_id` a user or an admin id; the token is kept only as its hash), so an open link of an erased book answers `refused` at once | AC29; f08 plan Risks 3, 16 |
 | `generation_jobs`, `generation_attempts` | erased | AC30: they hold topics and instructions |
 | `orders_orders`, `orders_previews`, `edits_requests`, `fixes_requests` | erased | AC30: they hold topics, instructions and complaints |
 | `admin_actions` | anonymised: user and book removed, the action and date kept | AC30 (author's choice: the owner keeps a record of grants and refunds) |
 | `closure_requests` | every row of the user erased in step 8, once none owes a record: the closing one with its contact, language, pool and final-notice facts, and any earlier cancelled one | AC28, AC29: nothing but payment records remains |
 | storage `closure/`, `closure/erasures/`, `library/erasures/` | write-once records of ids, a state and a time; each expires by itself 8 days after it is written | ADR 0006: a restore cannot bring an erased user or book back; lawful for 8 days: `UNVERIFIED`, its LQ2 |
-| every other queue (`*.events`, `messaging.events` among them, `billing.renewals`, `billing.mandates`, `billing.refunds`, `generation.attempts`, `library.remake`, `closure.steps`) | entries carry ids or keys, never content or addresses; a step for an erased id does nothing; `jobs` deletes each finished payload | AC24: running work has ended before erasure |
+| every other queue (`*.events`, `messaging.events` among them, `accounts.links` (`{recordId}` only), `billing.renewals`, `billing.mandates`, `billing.refunds`, `generation.attempts`, `library.remake` (file, round and attempt ids only, f08 plan row 8), `closure.steps`) | entries carry ids or keys, never content or addresses; a step for an erased id does nothing; `jobs` deletes each finished payload | AC24: running work has ended before erasure |
 
 ## The steps
 

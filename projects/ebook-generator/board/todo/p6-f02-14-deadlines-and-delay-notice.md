@@ -50,7 +50,7 @@ gives the job's image count. Never build those modules here.
   `library.createBook` and `generation.start(jobSpec, {maxAttempts: 4, lateAt: +30 min, endAt: +24 h})`, `jobSpec` as
   feature-03 plan §Generation interface with `imageCount` the tier's count T and `chapterCap` its cap K from `catalog.tier` (`p6-f02-06` AC2), passed as read
   (a book of at most K chapters gets max(T, 1 + chapters) pictures, raised by the attempt, feature-03 plan Risk 18), the three policy
-  values held in `orders` only (f02 AC26, "the making starts"; map §Boundary test).
+  values held in `orders` only (f02 AC26, "the making starts"; map §Boundary test); a case book's `profile.caseHeadingSet` is `medical` exactly when the topic check found medical, else `general` (feature-05 AC13, D6; book-schema).
 - [ ] AC3 — Given its own job's `JobLate`, when it arrives, then `orders` sends one delay notice through
   `notifications.notify(userId, kind, params, {key})`, by email to the local log and in the app, saying the book
   will arrive or be refunded within 24 hours (SPEC F3); a redelivered `JobLate`, or one arriving after the order
@@ -105,3 +105,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 passes the tier's T as read (plan Risk 18 (c)); loads the map's `catalog` row (known-issues-f03 §p5-02 round 2, finding 7).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC2 passes `chapterCap` K with T (plan Risk 18 (e)).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 7). No criterion changed.
+- 2026-12-29 p5-10-pre-build-coordinator-edits: AC2 gains `profile.caseHeadingSet` in the exact words `plans/feature-05-book-types.md` Risk 7 gives (known-issues-f05 §p5-04 round 1 finding 7). No other criterion changed.
