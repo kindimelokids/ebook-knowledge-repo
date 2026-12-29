@@ -114,3 +114,18 @@ Notes: Commits 3d981df (tests) then bc55b46 (src); only declared modules; not a 
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to in-progress/. round 1 FAIL: High 1 and Mediums 2-4 (coordinator exception)
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 1 fixes (rebased onto origin/master; `npm ci` again for pg-boss). High 1: a text with no letters outside “ ” counts whole (quoted English refused: title, all-quoted chapter titles, three quoted back-cover paragraphs); the heading with one quoted menu name is still accepted. I read "quoted letters are most of the group" per text, not by letter share, because by letter share the finding's accepted heading (31 quoted Latin letters against about 8 Devanagari) would be refused. Medium 2: quotes masked per text, an opener with no closer masks nothing. Medium 3: Latin text of at most 58 characters in round brackets right after Devanagari, formulas starting `=`, `#N/A`-style errors and ALL-CAPS function names are left out of the count. Medium 4: tests kill threshold 0.6 and 0.45, greedy quote, straight-quote masking, joined masking, and the new bracket, formula, #, ALL-CAPS and fallback mutants (checked by hand). DEVIATION for the reviewer and coordinator: I did NOT count Devanagari marks (vowel signs, virama, nukta) in the share. Counting them on both sides makes the share a code-point share, which accepts the AC1 cases this card requires refused (the chapter at 45% Devanagari letters would score about 65%; `Read the किताबें` scores exactly 0.5). The three reviewer headings and the VLOOKUP paragraph pass through the bracket and code-token rules alone. Round 2 requested.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 2). round 1 fixes: High 1, Mediums 2-4; 410 tests, tsc and build green
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| all-caps-english | `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` |
+| code-in-extras | `p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras` |
+| masking-test | `p6-f03-01-write-course-book.m1-gathered.f3-masking-test` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 3 fix card(s). Remaining scope closed, not parked.
