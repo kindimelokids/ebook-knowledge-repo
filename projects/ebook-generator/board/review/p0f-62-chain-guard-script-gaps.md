@@ -3,7 +3,7 @@ id: p0f-62-chain-guard-script-gaps
 title: Close the chain guard's script gaps: unmerged chains hold their modules, one chain card at a time, a merged answer
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/claim.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T12:16:41+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-62-chain-guard-script-gaps — Close the chain guard's script gaps
@@ -108,3 +110,4 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: test-first: 0a03ac41 holds the new checks, 32 failed on it (AC1 10, AC2 9, AC3 13); fix commit after it, tests/chain.sh 0 failures. Whole suite under /bin/bash: board-scripts, chain, dry-run, gate-records, known-issues-rule, session-identity, any-tool all pass.
   Deviations: (1) the old check `AC6 a closed chain frees its modules` (mod-cm1) asserted the behaviour AC1 removes; it now asserts the hold, and mod-cm2 (merged) / mod-cm3 (branch gone) assert the release. (2) `chain_unmerged`'s fetch now uses `--prune` (so the claim guard and `--merged` agree). (3) when a card both shares modules with an in-flight sibling and is of its chain, `module_holder`'s older refusal fires first; both exit 3 and name the card. (4) `claim-protocol.md` and `split-code-cards.md` still describe the hand rules: out of scope, `p0f-26...m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
