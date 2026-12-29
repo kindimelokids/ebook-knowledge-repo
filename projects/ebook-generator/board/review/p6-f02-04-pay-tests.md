@@ -41,20 +41,20 @@ more than once, a capture can follow a failure, and a crash can fall between the
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the criteria of `p6-f02-07` and `p6-f02-11`, when the suite runs, then each has a test named after it,
+- [x] AC1 — Given the criteria of `p6-f02-07` and `p6-f02-11`, when the suite runs, then each has a test named after it,
   and each fails with a message naming the missing behaviour, not an import error.
-- [ ] AC2 — Given the invariants, then the suite states and asserts them: a provider event whose event id is recorded
+- [x] AC2 — Given the invariants, then the suite states and asserts them: a provider event whose event id is recorded
   does nothing; a `PaymentConfirmed` published in a `db.tx` that rolls back is never delivered (ADR 0002 Decision 3);
   `billing.claim` returns true once per payment; the amount sent to the provider is the quote's, never the current
   price (f02 AC16; map rule 5).
-- [ ] AC3 — Given the fixtures (fake checkout completed, failed, cancelled; a confirmation delivered twice; a capture
+- [x] AC3 — Given the fixtures (fake checkout completed, failed, cancelled; a confirmation delivered twice; a capture
   after `failed`, Razorpay's late authorisation; the worker killed between the capture and the acceptance), when the
   suite runs, then each ends with one accepted order or none, and no payment is captured without its order accepted
   or held `unclaimed` (f02 AC26, AC28).
-- [ ] AC4 — Given a job whose first run is still going when a retry of it starts (ADR 0002 prototype case P9b), when the
+- [x] AC4 — Given a job whose first run is still going when a retry of it starts (ADR 0002 prototype case P9b), when the
   first run succeeds, then the suite expects no `giveUp` and no `jobs_lost` row, so `p6-f02-07` AC3 has its test
   (`adr/known-issues-adr.md` §ADR 0002 fix card .f1-retention-sweep, finding 1).
-- [ ] AC5 — Given the finished suite, then the exact command to run it (with the local Postgres it needs) and the
+- [x] AC5 — Given the finished suite, then the exact command to run it (with the local Postgres it needs) and the
   expected failures are in this card's handoff log.
 
 ## Files to load
