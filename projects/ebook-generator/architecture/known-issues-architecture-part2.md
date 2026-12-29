@@ -10,6 +10,7 @@
 2. [p6-f02-map-sync-2: open items](#p6-f02-map-sync-2-open-items) — `app`, `content-policy`, `db`, `jobs`, `library`, `book-model`, `ai-text`, `validator`, `generation`: the start-up draft check's two halves (`…m2-gathered` AC1, AC6); pool size UNVERIFIED; 18 card texts to bring level for `createdAt`
 3. [p6-f02-map-sync-2 round 1, finding 5](#p6-f02-map-sync-2-round-1-finding-5) — `db`, `jobs`, `billing`: edits outside the card's `modules:` (07's `modules:`, the f02 plan), accepted by the coordinator
 4. [p6-f02-06-catalog-quote round 2, finding 4](#p6-f02-06-catalog-quote-round-2-finding-4) — `catalog`: `account-deletion.md`'s `catalog_tiers` row does not say that `changed_by` is nulled at erasure
+5. [p6-f02-07-per-book-payment round 1, findings 9 and 11](#p6-f02-07-per-book-payment-round-1-findings-9-and-11) — `billing`, `jobs`: the table `billing_event_ids` is in neither the map's `billing` Owns cell nor `account-deletion.md`; `jobs.lost` has no `jobs:lost:<slot>` key and no row in ADR 0002's queue table
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -69,3 +70,16 @@ Modules: `catalog`.
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 4 | Low (document, not code) | knowledge-repo architecture/account-deletion.md:35 | The `catalog_tiers` row says "nothing to erase ... no user or book in them". But `catalog_tiers.changed_by` holds the admin's id (migration :10), and `eraseUser` now nulls it (index.ts:172). The handoff log routed this edit to p6-f02-map-sync-2, which is in `done/` and did not make it. The code meets the rule's intent: no user id is left after erasure. | Someone writing account-closure tests reads :35, asserts that `eraseUser` leaves `catalog_tiers` untouched, and that test fails against correct code. Or a reviewer flags the update as a breach of rule 8. |
+
+## p6-f02-07-per-book-payment round 1, findings 9 and 11
+
+Source: `board/*/p6-f02-07-per-book-payment.md` §Review, round 1 (2026-12-29, a fresh `reviewer-code`, Opus 5.5 xhigh, FAIL on
+Highs 1 and 2, fixed on the card). Copied word for word. Recorded 2026-12-29, for whoever syncs the map and ADR 0002.
+The map is not edited by this entry.
+
+Modules: `billing`, `jobs`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 9 | Medium | src/modules/billing/migrations/001-payments.sql:25-30 | The new `billing_event_ids` table is sound, but it differs from the map and has no row in account-deletion.md (rule 8). | Sound: its primary key spends each event id once across all payments, inside the handling transaction. An id list on `billing_payments` (the map's wording) could not do that without a lock across payments. But the map's `billing` Owns cell and account-deletion.md still name only `billing_payments`, so a deletion or planning card would miss the table. It holds an event id, a payment id and a time, so there is nothing to erase. Needs a map sync. |
+| 11 | Low | pg-boss/index.ts:154, 160 | `jobs.lost` is sent by `boss.schedule` with no `jobs:lost:<slot>` key (ADR 0002 "Every timed duty", map `jobs` row), and its settings have no ADR row. | The missing key causes no failure: pg-boss sends once per slot (E5), and a sweep pass is idempotent. The settings (5 retries, 60 s, no backoff, concurrency 1, expiry 900 s, 10 years) are workable; the dead letter is the unsound part (row 3). The ADR 0002 queue row and the map need syncing (known-issues-architecture §p6-f02-map-sync r2 finding 3). |

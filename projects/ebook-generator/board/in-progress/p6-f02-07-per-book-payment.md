@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
+modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-04-pay-tests, p6-f02-06-catalog-quote, p6-f02-map-sync-2]
 repo: ebook-app
 claimed_by: s-Prashants-MacBook-Pro-f577650c
@@ -89,9 +89,12 @@ tests), `p6-f02-06-catalog-quote` (the `Quote` type `pay` takes; `billing` may c
 
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 3 items fixed (own mutants found two untested money paths, a forged event signature and a capture or failure after the claim, each now has a test; `tsc` named pg-boss's `IDatabase` wrongly, now `Db`).
 
+- Round 1 High 1, scratch route (`src/app/scratch-bundle/route.ts`, imports `billing`'s `setup` and `createFakeProvider` and `jobs`' `createJobs`; deleted, never committed). Before the fix, `npm run build`: `Error: Module not found: Can't resolve './migrations'` at `src/modules/billing/index.ts:10:34` and the same for `jobs/adapters/pg-boss/index.ts`, import trace `./src/app/scratch-bundle/route.ts`. After the fix (`04bb97c`), `npm run build`: `✓ Compiled successfully`, `✓ Generating static pages (4/4)`, route table `ƒ /scratch-bundle` listed, no "Can't resolve". Regression tests `test/billing.test.ts` and `test/jobs.test.ts` "finds its migrations folder in a form the bundler resolves" failed on the old code and pass now; each module's `setup()` / `start()` still applies its migrations (the unchanged AC suite, 54 passing).
+
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (payment code). Author: `implementer`, Sonnet 5.5 at `high`.
+- **Accepted exception, High 2 (coordinator decision 2026-12-29, owner-delegated: recommended option; recorded, not reverted):** `ebook-app/test` is added to this card's `modules:`. `p6-f02-05a-order-draft-kept.f1-language-cas-proven` holds it too; the two branches share no file (the reviewer's trial merge is clean, 115/115 together). This card writes only `test/billing.test.ts`, `test/jobs.test.ts` and `test/db.test.ts`, and no other file under `test/`.
 - Round 1: FAIL, 2026-12-29. Two Highs (1, 2); the money path itself found sound. Verdict, verbatim (fresh `reviewer-code`, Opus 5.5 xhigh):
 
 ````
@@ -131,3 +134,11 @@ Notes: Diff 631e716..ed86ee3 (15 files). Branch npm test 264 (263 pass, 1 skippe
 - Next session: review round 1 (`reviewer-code`, Opus 5.5 xhigh); the branch is not merged. If the review passes, merge `card/p6-f02-07-per-book-payment` per `definition-of-done.md` §Closing order; `p6-f02-11` removes the `tests/f02-pay` PENDING line.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). implementer done: branch card/p6-f02-07-per-book-payment ed86ee3 pushed, not merged; f02-pay 54 of 68 pass, 14 are p6-f02-11 (orders)
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fix Highs 1 and 2
+
+Round 1 fixes (Highs only; the Mediums and Lows are `p6-f02-07-per-book-payment.m1-gathered`, findings 9 and 11 are in `architecture/known-issues-architecture-part2.md`):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 | scratch route plus `npm run build`: 2 "Can't resolve" errors (Pre-flight) | `billing/index.ts` and `jobs/adapters/pg-boss/index.ts`: `join(dirname(fileURLToPath(import.meta.url)), ...)`, as `orders` does; two regression tests | same route, `npm run build` passes (Pre-flight); `npm test` 266 pass; f02-pay 68: 54 pass, 14 fail (all `p6-f02-11`'s `createOrders`) |
+| 2 | by the claim record (05a claimed `test` at 18:36) | `ebook-app/test` in `modules:` (this log), restricted to three files | `git diff 631e716..HEAD --stat -- test` names only `db.test.ts`, `jobs.test.ts`, `billing.test.ts` |
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 prepared after round 1 FAIL. Coordinator decision 2026-12-29 (owner-delegated, recommended option): `ebook-app/test` added to `modules:` (High 2 accepted as a recorded exception; 05a holds it too, no shared file). High 1 fixed at `04bb97c` (pushed, not merged). Mediums 3-8 and Lows 10, 12, 13 seeded as `todo/p6-f02-07-per-book-payment.m1-gathered`; Medium 9 and Low 11 added to `architecture/known-issues-architecture-part2.md` (`known-issues-rule.sh` ok); the map is not edited. Checks: `npm test` 266 pass 0 fail; f02-pay hand run 68 tests, 54 pass, 14 fail (`p6-f02-11`); `tsc` clean; `build` ok; `git status` clean. `tests/PENDING` line kept for `p6-f02-11`. Note for round 2: the migrations folder is found the way `orders` does; whether the bundled output carries the `.sql` files at run time is the same question for every module (`p6-f02-migrations-path-bundles`), not tested here.
