@@ -134,3 +134,32 @@ Notes: Diff 0550379..eb34bfa, two declared files only; tests first (388d533); no
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). 
 - 2026-12-29 coordinator: `ebook-app/package.json` dropped from `modules:`. The branch never changed it, and the claim was holding `p6-f03-03-placeholder-pictures`.
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. 
+- 2026-12-30 s-Prashants-MacBook-Pro-f577650c (implementer, round 1 fixes; branch rebased onto ebook-app origin/master `5fb0163`).
+  Tests first, committed failing (5 of 16 red on the old helper): `test/pg-shared.test.ts`. Per finding:
+  - **High 1** (orphan owner). Before: the reviewer's fixture (runner SIGKILLed before the second test's first call) left an
+    owner watching pid 1, its Postgres and `ebook-pg-run-p1`; reproduced here by the new test on the old helper (it did
+    start a `p1` owner; I ended it with SIGTERM and removed my leftovers). Change: `pg.ts` takes the runner's pid when the
+    helper loads (`RUNNER`); `alive()` is true only when `kill(pid, 0)` succeeds (EPERM is not alive); `ensureCluster`
+    throws "The test runner (pid N) is gone" when the pid is <= 1 or not alive, before starting or joining anything; the
+    owner exits at once if its runner is already gone. After: the test (`High 1: ...`) kills only the `node --test` runner it
+    started; the orphan's call rejects naming the runner and no owner, Postgres or run folder appears.
+  - **Medium 2** (decision 2026-12-30, an exception to rule 6). The owner on a failed start stops what it started,
+    removes `data`, and writes `lock/error` as JSON with its time; the waiter that reads a fresh error (time >= its own
+    call's start) removes the whole run folder and throws; an older, unreadable or plain-text error, a dead starter, a dead
+    owner or a `lock` folder older than 30 s with no pid is cleared and the start retried. Tests: failed start (data folder
+    pre-made as a file) leaves no folder; a stale `lock/error` does not fail a new run.
+  - **Medium 3**. The owner removes its run folder in a `process.on('exit')` handler (embedded-postgres's exit hook calls
+    `process.exit` first on SIGINT/SIGTERM; 'exit' still runs). Tests: SIGTERM and SIGINT to four owners each, run folder and
+    Postgres gone every time (4 of 4, twice).
+  - **Medium 4**. The open-client test ends its client in `finally`; every test of the file has a 60 s timeout (fixture
+    runs 120-180 s). Check: with `stop()` made a no-op, that test fails in 7 s instead of hanging.
+  - **Medium 5** (ADR 0010 Decision 6 wording) is in `architecture/known-issues-architecture-part2.md`, section
+    "p6-f02-shared-test-postgres round 1, finding 5", INDEX row 13; `known-issues-rule.sh` passes; the architecture
+    INDEX line count is 227.
+  - Gates: `pg-shared.test.ts` 16/16; full `npm test` 404 tests, 403 pass, 1 fail =
+    `start-up-database-app.test.ts` AC4, which compares every `ebook-app-pg-*` folder in the machine's temp dir before and
+    after and is hit by other sessions' app start-ups (it passed alone on the next two runs; it does not use `startTestPg`);
+    `tsc` 0; `npm run build` 0; `pre-review.sh` all PASS; `git status` clean. Full run 487 s on a Mac under heavy load with
+    404 tests (not comparable with the round 1 figures); no `ebook-pg-run-*` folder, owner or Postgres left afterwards.
+    Peak 5 clusters at once is `pg-shared.test.ts`'s own fixture runs (its four SIGTERM/SIGINT children and the outer run).
+
