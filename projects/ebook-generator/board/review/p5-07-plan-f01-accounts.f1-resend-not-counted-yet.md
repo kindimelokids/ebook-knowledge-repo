@@ -119,7 +119,19 @@ lists by the rule: the find gives the same 18 lists; this card adds no module, s
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper: review depth by risk, HANDOFF §Decisions
   2026-12-28). Author: `planner`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p5-07-plan-f01-accounts`
+- Round 1: FAIL, 2026-12-29 (a fresh `reviewer-plan`, Opus 5.5 at `high`)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `board/todo/p6-f01-01-sign-in-tests.md:49-56` (AC1 group), `:45-47`; `p6-f01-05-limits-on-link-requests.md:56-57` (AC5 "the full suite passes"); `plans/feature-01-accounts.md:53-55`, `:191` (Risk 7) | The forward leak is fixed, but the same class now runs the other way. Nothing requires the AC1 group (and the AC3 group) to stay inside L1-L3 once card 05 turns them on. The AC1 group now says only "no limit is tested in this group: card 04 builds none". It does not say its requests must pass the bot check and stay inside the L2/L3 windows. Card 05 must pass the whole suite (AC5), and Risk 8 forbids changing 01's tests. The bot-check double is the port the card's AC2 names. The plan builds `accounts` "the same way for every group", and Risk 7 calls the test double "a failing double in tests". 01 AC1 never says the double passes in the AC1/AC3 groups. Card 04 ignores it, so nothing before 05 runs it. AC2's class walk only checked forwards ("each test group now needs only its card's work"). It never checked that an earlier group still passes after a later card adds its rules. | Card 01's test-writer writes `f01-ac1-…resend` the quick way: request a link for `a@x` from requester R at t0, open it, open it again to get `…refused=used&resend=<ref>`, then POST `{resendOf: ref}` at t0 and expect `200 sent`. This passes at card 04. At card 05 it is R's second request for `a@x` within a minute, so it gets `429 limit L2`, exactly what 01 AC4 (`:67-68`) requires. The AC1 group sends at least five requests for one fixture address in a day. If its state carries over between tests, that also crosses L2's "fourth in a day". A double that refuses by default makes every AC1/AC3 request `403 bot-check`. Card 05's implementer is back at round 1's choices: edit 01's tests (Risk 8), weaken L1/L2, or fail AC5 in review. |
+| 2 | Low | `board/todo/p6-f01-01-sign-in-tests.md:67-68` against `p6-f01-05-limits-on-link-requests.md:47-48`, `plans/feature-01-accounts.md:60` | 01 AC4 says a resend "counts as a request for its record's address", with no limit named. 05 AC2 and the §Accounts interface row say it counts against L2. Risk 16 says "through L1-L3". So it is open whether a resend of an expired link for an address with no account also counts toward L3. No test can see this. | Two readers build different L3 counts for resends. The suite stays green either way. |
+
+Notes: Scope 72a59e24 at HEAD 9c4682a. "counted by L2" and "same limits" gone; counted resend only in 01's AC4 group; 04 AC1 names no limit; 05 AC2/AC5 and plan match. Forward walk 02 → 04 → 05 clean. Each card ≤5 ACs. Ports-object rule fits the module map (rule 4, §Ports; accounts → messaging allowed); no ADR 0007 conflict. Not checked: how card 02 keeps p6-f02-01/p6-f03-09's callers on accounts working once accounts takes a ports object. Exclusivity over 79 open cards: 11 unordered pairs, none with p6-, this card or .f2; no cycle; no missing dep. known-issues-rule.sh passes; 18 lists. Not graded: .f2's record change; the stand-in's session() answer in the f01 suite (predates this fix).
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
