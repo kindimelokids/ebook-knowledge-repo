@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [States and edge cases](#states-and-edge-cases)
 5. [Data in / data out](#data-in--data-out)
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5), 2026-12-22
+7. [Open questions](#open-questions) — answered by the owner (Q1–Q4) or by delegation (D1–D5 2026-12-22, D6–D10 2026-12-29)
 8. [Traceability](#traceability)
 
 ## User story
@@ -49,8 +49,8 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   difference on a page the fix did not touch is a warning (owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X5, X11).
   In a whole-book fix the previewed parts are parts it may change (D5).
 - **AC4** — Given a user's own edit, when the user saves it, then only the free checks run: no AI judge and no
-  regeneration. A page count outside N to N+2 prevents the save; any other failed check is shown as a warning and
-  the user may save anyway (F7).
+  regeneration. A page count outside N to N+2, or a character the book's language cannot show (feature-12 AC23 and
+  its owner answer 2), prevents the save; any other failed check is shown as a warning and the user may save anyway (F7).
 - **AC5** — Given a paid "check with AI" on a version, when it runs, then the AI judge's findings for that version
   are reported to the user, and no part is regenerated, no version is made and no disclaimer page is added.
 - **AC6** — Given a free preview (contents page and chapter 1), when it has been written, then it passes the free
@@ -75,24 +75,30 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   The "how much did you learn" checklist is not required in a children's picture book.
 - **AC9** — Given a version, when the sections are checked, then it has the front cover, back cover, contents
   page and chapters in its type's order, and the sections its type's template requires (feature-05).
+- **AC9a** — Given a version, when its pictures are checked, then every image place its type's template fills
+  holds a picture that was made (or uploaded); a place whose picture is missing or could not be made fails that
+  place. How many places a book has is feature-05's and feature-03 D7's, never checked here as a count (F6, R6).
 - **AC10** — Given a version with MCQs or QnA, when they are checked, then every MCQ has exactly one answer marked
-  correct and that answer is one of its options, and every QnA question has a model answer that is not empty.
+  correct and that answer is one of its options (one correct option per MCQ, D6), and every QnA question has a
+  model answer that is not empty.
 - **AC11** — Given a chapter, its reader level (the one chosen, else its type's default) and the book's language,
   when readability is checked, then its sentence length and word length are within that pair's limits, set in
-  Phase 4 (R43). A pair with no limits (AC30) is recorded as not checked here, not as passed or failed.
+  Phase 4 (R43), measured as D8. A pair with no limits (AC30) is recorded as not checked here, not as passed or failed.
 - **AC12** — Given a version that must carry a disclaimer page (AC23 to AC26), when it is checked, then the page is
   present and carries the admin's wording for each kind AC26 names, as in force when the book was ordered. A later
   change of a wording applies to books ordered after it, never to a later version (rewrite, fix or the user's own
   edit) of a book ordered before it (D2). A missing page or a wording that differs fails.
-- **AC13** — Given a version of N ordered pages, when its pages are counted, then the screen PDF, the print-ready
-  PDF and a fixed-layout EPUB each have N to N+2 pages, the disclaimer page included, and a reflowing EPUB carries
+- **AC13** — Given a version of N ordered pages, when its pages are counted, then the screen PDF, the print
+  interior PDF and a fixed-layout EPUB each have N to N+2 pages, the disclaimer page included, and a reflowing EPUB carries
   the same content as the PDF (N3).
 - **AC14** — Given a version's files, when each page is compared with its type's template, then no page of the
   PDFs or a fixed-layout EPUB differs in fonts, colours or spacing; in a reflowing EPUB no text style's font
   differs, body text is at the reading app's default size and line height, and no font colour or background is
-  imposed on body text (N5).
+  imposed on body text (N5). A difference is not regenerated: the attempt fails (D10).
 - **AC15** — Given a page in any of the nine languages, when it is checked, then every character shows; a missing
-  or broken character fails the part on that page (F12).
+  or broken character fails the part on that page (F12). In a rewrite or a one-chapter fix a part that was not
+  rewritten or fixed is not regenerated for it, as feature-12 AC21 would: the attempt fails (AC2, D4); a previewed
+  part of an order's version is regenerated like any part (AC7, X9).
 
 ### C. AI judge
 
@@ -109,7 +115,8 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   regenerated, up to 2 times within the attempt, without asking the user, and the checks run again on the version
   as changed. The pass is recorded only for content that passed every check as it is delivered.
 - **AC19** — Given a version outside N to N+2 pages, when it is validated, then parts are lengthened or
-  shortened (never the previewed parts of an order's version, AC7; only the rewritten part of a rewrite, AC2);
+  shortened (never the previewed parts of an order's version, AC7; only the rewritten part of a rewrite, AC2;
+  only the fixed chapter of a one-chapter fix, AC3);
   each change is one of that part's 2 regenerations (F5).
 - **AC20** — *Error path:* Given a part that still fails after its 2 regenerations, when the attempt ends, then
   the attempt fails, and the next of the 3 more attempts (R32, R38, R39) starts while one is left: 4 attempts in
@@ -130,7 +137,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   AI judge finds a kind in it, then it is delivered without a disclaimer page, and the finding is recorded with the
   version and listed for the admin (F11).
 - **AC26** — Given a version that carries the disclaimer page, when its wording is set, then the page carries the
-  admin's wording for each kind the order's topic check or the AI judge found; a ticked book in which neither
+  admin's wording for each kind the order's topic check or the AI judge found (which judging counts: D7); a ticked book in which neither
   found a kind carries all three wordings.
 - **AC27** — Given a version that carries a disclaimer page, when any later version of the book is made, then that
   later version carries it too.
@@ -148,7 +155,7 @@ image, the contents page, the cover text, or the disclaimer page. A *kind* is me
   scored, then at most 20 at-level chapters and at most 20 harder chapters are written for the pair, and the
   record shows, per pair, how many of each were written and how many scored as hoped (4+ at level, 2 or less
   harder). A pair that reaches 20 of either kind without 5 gets no free readability check (AC11); the AI judge
-  alone checks its readability (N6).
+  alone checks its readability (N6). The limits are derived as D9.
 
 ## Assumptions
 
@@ -163,7 +170,7 @@ Points with one real answer, stated by this file's author; not owner answers.
 | A5 | Withdrawn after round 1 (finding 2): it was a choice, now D2 | — |
 | A6 | A disclaimer page stays in every later version (AC27) | SPEC roles: a user cannot remove a disclaimer page |
 | A7 | Extras are judged with their chapter (AC16) | N6 scores "each chapter" |
-| A8 | Withdrawn 2026-12-23 by `p2-20`: it said a failure on a previewed part fails the attempt; the owner settled that such a part is regenerated (SIGN-OFF.md X9, AC7) |
+| A8 | Withdrawn 2026-12-23 by `p2-20`: it said a failure on a previewed part fails the attempt; the owner settled that such a part is regenerated (SIGN-OFF.md X9, AC7). "Paid book" here means the version made for the order only (D5) |
 | A9 | Withdrawn in `p2-05-…f1` round 1 (finding 1): it was a choice, now D4 | — |
 
 ## States and edge cases
@@ -206,21 +213,28 @@ a confirmed-not finding, listed for the admin.
 | # | Question | Blocks | Asked of Amit on | Answer |
 |---|---|---|---|---|
 | Q1 | Pass mark for accuracy, repetition and topic fit | AC16 | 2026-12-22 | 4 or more out of 5 each, per chapter, as simplicity |
-| Q2 | Is the free preview validated, and may the paid book regenerate it? | AC6, AC7 | 2026-12-22 | Validated before it is shown; never regenerated in the paid book; a failed preview is not shown and not counted. Narrowed by the owner on 2026-12-23 (SIGN-OFF.md X9): a previewed part that fails its own check is regenerated |
+| Q2 | Is the free preview validated, and may the paid book regenerate it? | AC6, AC7 | 2026-12-22 | Validated before it is shown; never regenerated in the paid book (D5: the version made for the order only, in all its attempts); a failed preview is not shown and not counted. Narrowed by the owner on 2026-12-23 (SIGN-OFF.md X9): a previewed part that fails its own check is regenerated |
 | Q3 | Which wording(s) a disclaimer page carries | AC12, AC26 | 2026-12-22 | Each kind the topic check or AI judge found; a ticked book with none found carries all three |
 | Q4 | A stop and a record for R43's "written until 5 do" (card AC6) | AC30 | 2026-12-22 | At most 20 per kind per pair; rates recorded; a pair at 20 without 5 has no free readability check, AI judge only |
 
 Decided after round 1 by delegation: the owner told the coordinating session on 2026-12-22 to go ahead with the
 recommended option for each open choice. Each counts as the owner's decision, made by delegation, and is listed
 for the owner's review at the Phase 2 sign-off.
+D6–D10 were added on 2026-12-29 by `p5-03-plan-f04-validator` under the owner's standing instruction (HANDOFF §Decisions
+2026-12-28), with the options weighed, for the owner's next bulk review.
 
 | # | Question | Blocks | Decided | Answer |
 |---|---|---|---|---|
-| D1 | In a rewrite or a one-chapter fix, what does a failing part that was not rewritten do? | AC2, AC3 | owner 2026-12-23 (delegated 2026-12-22, kept) | It is a warning, as after the user's own edit; it does not fail the attempt. Narrowed by D4: the page count and a character that cannot be shown, on any page, still decide the result |
+| D1 | In a rewrite or a one-chapter fix, what does a failing part that was not rewritten do? | AC2, AC3 | owner 2026-12-23 (delegated 2026-12-22, kept) | It is a warning, as after the user's own edit; it does not fail the attempt. Narrowed by D4: the page count and a character that cannot be shown, on any page, still decide the result. Narrowed by the owner on 2026-12-23 (SIGN-OFF.md X5, X11): every fix, whole book or one chapter, is validated as AC2 with the parts it may change in the rewritten part's place (AC3) |
 | D2 | Which disclaimer wording does a later version of an older book carry? | AC12 | owner 2026-12-23 (delegated 2026-12-22, kept) | The wording in force when the book was ordered; an admin's change applies only to books ordered after it |
-| D3 | Are previewed parts judged again in the paid book? | AC1, AC7 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: the AI judge's preview results stand; book-wide checks are met in other parts. Scope narrowed to the AI judge by `p2-05-…f1`; a previewed part failing its own check is regenerated (owner 2026-12-23, SIGN-OFF.md X9) |
-| D4 | In a rewrite or a one-chapter fix, does a page or file check (AC13 to AC15) failing on a page not rewritten decide the result? | AC2, AC3 | owner 2026-12-23 (delegated 2026-12-22, kept) | The page count (AC13) and a character that cannot be shown (AC15) decide it, on any page; an AC14 difference from the template on a page not rewritten is a warning, as D1 |
-| D5 | Which rule governs a previewed part in a later version of the book (a rewrite, a fix, the user's edit)? | AC7, AC2, AC3, AC4 | owner 2026-12-23 (delegated 2026-12-22, kept) | AC7 governs only the version made for the order, in all its attempts; in every later version a previewed part is like any other part (AC2 to AC4), so in a rewrite or one-chapter fix it is a part not rewritten (D1, D4), and a whole-book fix (AC3, as AC1) may regenerate it |
+| D3 | Are previewed parts judged again in the paid book (D5: the version made for the order only)? | AC1, AC7 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: the AI judge's preview results stand; book-wide checks are met in other parts. Scope narrowed to the AI judge by `p2-05-…f1`; a previewed part failing its own check is regenerated (owner 2026-12-23, SIGN-OFF.md X9) |
+| D4 | In a rewrite or a one-chapter fix, does a page or file check (AC13 to AC15) failing on a page not rewritten decide the result? | AC2, AC3 | owner 2026-12-23 (delegated 2026-12-22, kept) | The page count (AC13) and a character that cannot be shown (AC15) decide it, on any page; an AC14 difference from the template on a page not rewritten is a warning, as D1. Narrowed by the owner on 2026-12-23 (SIGN-OFF.md X5, X11): this holds for every fix through AC3, the parts it may change in the rewritten part's place |
+| D5 | Which rule governs a previewed part in a later version of the book (a rewrite, a fix, the user's edit)? | AC7, AC2, AC3, AC4 | owner 2026-12-23 (delegated 2026-12-22, kept) | AC7 governs only the version made for the order, in all its attempts; in every later version a previewed part is like any other part (AC2 to AC4), so in a rewrite or one-chapter fix it is a part not rewritten (D1, D4), and a whole-book fix (AC3, as AC1) may regenerate it. Since X5, X11 (owner 2026-12-23) AC3 validates a whole-book fix as AC2, not AC1, with the previewed parts among the parts it may change |
+| D6 | How many options of an MCQ may be correct? (known-issues-f04 m1) | AC10 | owner-delegated 2026-12-28: recommended option (`p5-03`) | Exactly one. Weighed: (a) one — **recommended**: book schema 1.1's `Mcq.answer` is one index, the themes print one answer in the key, F5's answer key lists one; (b) one or more — a schema change (major, `book-schema.md` §Versioning) and a new key layout for one format |
+| D7 | Which run of the AI judge sets the disclaimer page's kinds? (known-issues-f04 m2) | AC24, AC26 | owner-delegated 2026-12-28: recommended option (`p5-03`) | The judging of the content as delivered: for each chapter its latest judging in the attempt; a kind found only in a chapter later regenerated away adds nothing. In a later version (a rewrite, a fix) a kind found in the part judged is added to the page the book already has; kinds only grow (AC27; module map rule 6). Weighed: (a) as delivered — **recommended**: the page matches the book the user gets; (b) every run of the attempt — a page for words no longer in the book; (c) only the first run — misses a kind a regeneration brings in |
+| D8 | How are a chapter's sentence and word length measured for AC11? | AC11 | owner-delegated 2026-12-28: recommended option (`p5-03`) | Over the chapter's running text (intro, section paragraphs, callouts, summary, tips, QnA model answers; not headings, MCQ options, worksheet labels or checklist lines): mean words per sentence and mean letters per word, letters counted as user-perceived characters (grapheme clusters), so a Devanagari vowel sign or virama is not a letter of its own; sentences end at `.` `?` `!` and, in Hindi, `।` `॥`. The pair's limits are a maximum of each. Weighed: (a) means over running text — **recommended**: two numbers per pair, stable on short chapters; (b) the longest sentence — one quotation fails a chapter; (c) a readability formula (Flesch and the like) — none is set for Hindi |
+| D9 | How are a pair's limits derived from AC30's chapters? | AC11, AC30 | owner-delegated 2026-12-28: recommended option (`p5-03`) | Each limit is the 90th percentile of the at-level chapters that scored 4 or more, so 90% of them pass; the pair keeps the limits only if 90% of the harder chapters that scored 2 or less exceed at least one of them, else it has no limits (not checked, AC11) and the record says why. Weighed: (a) percentile, then test — **recommended**: SPEC's two 90% targets, checked in that order; (b) the limit that best separates the two sets — may pass fewer than 90% at level; (c) hand-set — not from the measured chapters R43 asks for |
+| D10 | What does a page that differs from its template (AC14) do in an attempt? | AC14, AC18 | owner-delegated 2026-12-28: recommended option (`p5-03`) | It is not regenerated: fonts, colours and spacing come from the template (C3), so new words cannot change them; the attempt fails (AC20) and the record names the page. Weighed: (a) fail the attempt — **recommended**: the next attempt renders again; (b) regenerate the part on the page — spends 2 regenerations on a fault no text causes; (c) a warning — breaks N5's 0 pages |
 
 ## Traceability
 
@@ -229,30 +243,31 @@ for the owner's review at the Phase 2 sign-off.
 | AC1 | SPEC F3 step 3, F4 trigger, glossary "Free checks"; R10; KICKOFF §3 Content validator; owner-delegated 2026-12-22 (D3) |
 | AC2 | SPEC F4 trigger, F7, N3, N5, F12; R28, R47; A4; owner-delegated 2026-12-22 (D1, D4) |
 | AC3 | SPEC F10 steps; R12, R41; owner-delegated 2026-12-22 (D1, D4, D5); feature-10 O5, D1, AC11-AC13; owner 2026-12-23 (X5, X11) |
-| AC4 | SPEC F4 trigger, F7; R28 |
+| AC4 | SPEC F4 trigger, F7; R28; feature-12 AC23 and its owner answer 2 (known-issues-f04 f1.m3) |
 | AC5 | SPEC F7, glossary "Check with AI"; R29 |
 | AC6 | owner 2026-12-22 (Q2); R15, R35, R45 |
 | AC7 | owner 2026-12-22 (Q2); R45; SPEC glossary "Free checks", N5, F12; owner-delegated 2026-12-22 (D3, D5); owner 2026-12-23 (X9) |
 | AC8 | SPEC F4 steps ("counts"); R2, R33, R46; KICKOFF §3 Content validator, §6 Form inputs; feature-05 Q6 (X8) |
 | AC9 | SPEC F4 steps, F5; R3; KICKOFF §3 Book types, §6 Book contains |
-| AC10 | SPEC F4 steps; R33; KICKOFF §3 Content validator |
-| AC11 | SPEC F4 steps; R25, R31, R43; owner 2026-12-22 (Q4) |
+| AC9a | SPEC F6 failure modes; R6; known-issues-f04 m3; feature-03 D7 (how many places) |
+| AC10 | SPEC F4 steps; R33; KICKOFF §3 Content validator; owner-delegated 2026-12-28 (D6) |
+| AC11 | SPEC F4 steps; R25, R31, R43; owner 2026-12-22 (Q4); owner-delegated 2026-12-28 (D8, D9) |
 | AC12 | SPEC F4 steps, N7, C6, F11 success; R13; owner 2026-12-22 (Q3); owner-delegated 2026-12-22 (D2) |
-| AC13 | SPEC N3; R18; KICKOFF §3 Page count |
-| AC14 | SPEC N5; `book-design` C7.2 (PARTIAL: KDP's font-colour rule is a "should"; N5 is stricter, which `verification-book-design` says rejects nothing KDP needs) |
-| AC15 | SPEC F12 failure mode; R4 |
+| AC13 | SPEC N3; R18; KICKOFF §3 Page count; print interior PDF: feature-08 Q1 (known-issues-spec p2-20.m2) |
+| AC14 | SPEC N5; `book-design` C7.2 (PARTIAL: KDP's font-colour rule is a "should"; N5 is stricter, which `verification-book-design` says rejects nothing KDP needs); owner-delegated 2026-12-28 (D10) |
+| AC15 | SPEC F12 failure mode; R4; the exception to feature-12 AC21 (known-issues-f04 f1.m1) |
 | AC16 | SPEC F4 steps, N6; R31; owner 2026-12-22 (Q1); A7 |
 | AC17 | SPEC F4 steps; R36 |
 | AC18 | SPEC F4 steps; R49; N4; A2 |
-| AC19 | SPEC F5 failure modes; R18, R49; KICKOFF §3 Page count; AC2, AC7 |
+| AC19 | SPEC F5 failure modes; R18, R49; KICKOFF §3 Page count; AC2, AC7; AC3 (known-issues-f04 f1.f1.m2) |
 | AC20 | SPEC F3, F4, F7, F10 failure modes; R32, R38, R39, R49; A1 |
 | AC21 | SPEC F3 failure modes; R32; A3 |
 | AC22 | SPEC F3, F7, F10 failure modes; C2 |
 | AC23 | SPEC N7, C6; R24 |
 | AC24 | SPEC F4 failure modes, N7; R17, R36 |
 | AC25 | SPEC F4 failure modes, F11; R36 |
-| AC26 | owner 2026-12-22 (Q3); R13, R24, R36; SPEC "Left to Phase 4" (wordings drafted from common practice, `book-design` C5.5) |
+| AC26 | owner 2026-12-22 (Q3); R13, R24, R36; SPEC "Left to Phase 4" (wordings drafted from common practice, `book-design` C5.5); owner-delegated 2026-12-28 (D7) |
 | AC27 | SPEC Users and roles (cannot remove a disclaimer page); A6 |
 | AC28 | SPEC F4 success; C2 |
 | AC29 | SPEC F11 (sees every book); R23 |
-| AC30 | SPEC "Left to Phase 4" (readability limits); R43; owner 2026-12-22 (Q4) |
+| AC30 | SPEC "Left to Phase 4" (readability limits); R43; owner 2026-12-22 (Q4); owner-delegated 2026-12-28 (D9) |
