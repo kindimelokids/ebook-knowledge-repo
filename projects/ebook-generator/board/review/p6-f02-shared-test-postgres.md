@@ -180,3 +180,5 @@ Notes: Diff 5fb0163..0bc87b9, only the two declared files; tests first (4ddb201)
     Peak 5 clusters at once is `pg-shared.test.ts`'s own fixture runs (its four SIGTERM/SIGINT children and the outer run).
 
 - 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). 
+
+Closure: Passed. Lows 1-3 of round 2 to `p6-f02-shared-test-postgres.m1-gathered` (M2); Medium 5 of round 1 to `architecture/known-issues-architecture-part2.md`; Mediums 2-4 fixed in the loop by the coordinator's decision of 2026-12-30; merged at 23477fe in ebook-app master.

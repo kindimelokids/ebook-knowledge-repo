@@ -290,3 +290,4 @@ parallel session, clone the remote beside `ebook-app` first — see
 - Run `pre-review.sh` before every release (`implementer.md` step 6).
 - Merge with `FACTORY_MERGE_INSTALL='npm ci --offline'`.
 - Use one board checkout per agent (`knowledge-repo-p4-NN`).
+- The shared test Postgres is merged (`p6-f02-shared-test-postgres`): one cluster per `npm test` run, one database per `startTestPg` call; it stops itself when the runner ends.
