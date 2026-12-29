@@ -88,6 +88,7 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: `JobEnded` decides an order's refund). Author: `test-writer`, Sonnet 5.5 at `high`.
 - Round 1: FAIL, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high). Highs 1-7 fixed in round 2; Medium 8 goes to the planner card; Lows 9, 10 fixed.
 - Round 2: PASS, 2026-12-30 (verdict below, after round 1's).
+- Closure: Passed round 2; Mediums 1-2 and Lows 3-4 to `p6-f03-08-attempt-policy-tests.m1-gathered`; the writer `Feedback` note logged on `p6-f03-11` and `p6-f03-17b`; merged at 0f82c58.
 
 ````
 VERDICT: FAIL
