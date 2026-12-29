@@ -90,8 +90,19 @@ Observed 2026-12-30: f03-05 has no criterion on how a test gives its check anoth
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high`. Author: `planner`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p5-replan-milestones-a-f.f1-render-in-worker`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-plan`, Opus 5.5 high)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p6-f03-17c-render-in-worker.md:60-64 (AC3 "The spawns run `test/helpers/worker-stub-entry.ts`, which starts the worker through `src/worker/index.ts`'s own exported start"); ebook-app `card/p6-f03-17a-worker-entry-and-dev:src/worker/index.ts:75-99` (`main()`: `loadEnvFiles`, the "The worker did not start: …" line with exit 1, SIGTERM/SIGINT → `stop()`, "worker ready"; it is not exported and calls `startWorker(process.env)` with no options) | If the stub entry calls the exported `startWorker` (the obvious reading), it has to re-create `main`'s ready line, error line, exit code and signal handling. After that, the ready, second-start, waits-for-Postgres, clean-stop and `IMAGE_PROVIDER`-refusal spawns test that copy, not the real entry. Only AC2's no-Typst spawn still runs the real `main`, and only on its error path. The wording also allows a version that keeps the real `main` in the test, such as exporting `main` with a `startWorker` options parameter that the real entry never fills. So the card can be built and graded as written, and the gap is in test fidelity only. | Later, `p6-f03-17` (same file and module) changes `main`'s signal handling, for example by awaiting `generation` before `stop`. A clean stop of the real `npm run dev` worker then hangs or exits with code 1. Every spawn test stays green because the tests run `worker-stub-entry.ts`'s own handler. |
+
+Notes: The diff 997f89d6 matches the AC1 and AC3 wording word for word; Medium 2 is folded in. Both cards are buildable and testable within their modules. The hash can change only through an in-code argument. `worker-stub-entry.ts` is in no other card. The src/worker order is 17a, then 17c, then f03-17. No cycle. Exclusivity was checked by hand, with no full pair sweep.
+````
+
+Closure: Passed. Medium 1 folded into `p6-f03-17c` AC3 (coordinator decision, owner-delegated: recorded exception to rule 6).
 
 ## Handoff log
 
@@ -101,3 +112,4 @@ Observed 2026-12-30: f03-05 has no criterion on how a test gives its check anoth
   replaced; `p6-f03-17c` `modules:` += `test/helpers/worker-stub-entry.ts`, AC3's last sentence replaced (Medium 2
   folded). Next: `reviewer-plan`, Opus 5.5 at `high`, fresh.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). reviewer's wording applied; reviewer-plan Opus 5.5 high, fresh
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): round 1 PASS; Medium 1 folded into `p6-f03-17c` AC3 by the coordinator's decision (recorded exception to rule 6). The re-plan chain is complete.

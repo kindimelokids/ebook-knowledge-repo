@@ -62,6 +62,9 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
   starts the worker through `src/worker/index.ts`'s own exported start with the stub's hash as that option. AC2's
   no-Typst spawn runs `src/worker/index.ts` itself. No setting, file or argument the real entry reads can change the
   expected hash, and every other worker start in that file (spawned or in-process) is given the stub.
+  `src/worker/index.ts` exports its `main` with an optional `startWorker` options parameter that the real entry never
+  fills; `worker-stub-entry.ts` calls that `main`, so every spawn exercises the real ready line, error line, exit code
+  and signal handling.
 
 ## Files to load
 
@@ -97,3 +100,4 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
   milestone A by the coordinator's decision. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC1 exposes `render` on the started worker instead of handing it to `generation` (that is `p6-f03-17` AC4); spawned tests use a stub Typst under `test/helpers/` through the owner's own settings; `modules:` adds `test/worker-entry.test.ts` and the stub; AC2 adds a no-Typst spawn test (round 1, findings 1-3).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`; coordinator decision, owner-delegated: recommended option, the round 2 reviewer's wording): `modules:` adds `test/helpers/worker-stub-entry.ts`; AC3's last sentence now names the `startWorker` hash option, the test-only entry, and every worker start in `worker-entry.test.ts` (round 2, findings 1-2).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam` round 1 Medium 1; coordinator decision, owner-delegated: recorded exception to rule 6): AC3 adds that the stub entry calls the exported `main`, so the spawns test the real ready line, error line, exit code and signal handling.
