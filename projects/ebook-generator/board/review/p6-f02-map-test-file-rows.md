@@ -4,7 +4,7 @@ title: "The module map and ADR 0010 give one modules: form for test files and te
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 milestone: M1
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T00:42:18+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-map-test-file-rows — one `modules:` form for test files
@@ -87,3 +89,4 @@ different test files run in parallel. The map must say the same, or a new card w
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-30 architect (Opus 5.5, low): map paragraph and known-issues settled; rule widened to `tests/PENDING` and the
   lockfile at the coordinator's request; released to review.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). map names test files, lockfile and tests/PENDING by path; tooling finding 1 settled
