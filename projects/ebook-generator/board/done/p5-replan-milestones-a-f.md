@@ -4,7 +4,7 @@ title: "Re-plan the board to milestones A-F and a side track, with the shortest 
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules:
   - projects/ebook-generator/plans/milestones.md
   - projects/ebook-generator/plans/INDEX.md
@@ -341,3 +341,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to done/. round 2 split into 2 fix card(s)
