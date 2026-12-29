@@ -4,7 +4,7 @@ title: "Quote a per-book price from the admin's prices for a tier and page range
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/catalog, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-03-quote-tests, p6-f02-map-sync]
 repo: ebook-app
@@ -133,3 +133,4 @@ Notes: Worktree at 05fb8d9, real npm ci, Node 24.14.0. Hand run 'tests/f02-quote
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: choices the map does not state, for the reviewer. (1) The lowest page count (24) is not in the setter's five fields: `catalog_tiers` holds `min_pages`, seeded from `seed.json`'s `minPages`; `setTier` carries it forward from the tier's latest row, else the lowest of the other tiers' (Standard's first set), and refuses `{field: 'minPages', reason: 'missing'}` with none. The map's `setTier` has no `minPages` field; the admin cannot change it yet. (2) The tier ids are the fixed list basic, standard, premium; any other id is `tier` / `quote` not-for-sale and `setTier` `{field: 'tierId', reason: 'out-of-range'}`. (3) `reason: 'out-of-range'` also covers a maximum below the lowest page count. (4) `eraseUser(userId, bookIds)` is implemented (rule 8: `catalog_quotes` erased by `userId`), though no AC names it. (5) Not built, other cards': `prices()` (p6-f09-06), `packs`, `plan`, `signUpCredits`, `typeForSale`, `setTypeForSale` (p6-f05-11). (6) `npm test` runs only `test/` and `tests/`, so `src/modules/catalog/catalog.test.ts` does not run in it; run by hand with ADR 0010's command. A follow-up card could move it under `test/`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). implemented on card/p6-f02-06-catalog-quote (05fb8d9), pushed unmerged
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: coordinator edit after round 1 (High 2): `ebook-app/test` added to `modules:`, for `test/catalog.test.ts`. `p6-f03-01-write-course-book` (in review) also holds `ebook-app/test`, but touches other files there (`book-model`, `writer`, `ai-text` and their tests); this card adds one new file, `test/catalog.test.ts`, so the two do not collide.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fixing High 1-2, Medium 3, Lows 4-5
