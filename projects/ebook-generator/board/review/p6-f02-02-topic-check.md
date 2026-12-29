@@ -4,7 +4,7 @@ title: "Judge an order's topic: refused with a reason, sensitive with its kind, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/metering, ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T13:27:39+0530
 branch: card/p6-f02-02-topic-check
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-02-topic-check — Judge an order's topic: refused, sensitive with its kind, or clear, failing closed
@@ -104,3 +106,4 @@ creates the modules this needs: `db` (local Postgres 17, `tx`, `query`, `migrate
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: built test-first in `ebook-app` worktree on `card/p6-f02-02-topic-check`, head `bd28ff2` (tests `f5fede5`). Full suite 74 pass, `tsc` clean, `build` ok, `AGENTS.md` untouched. Decisions for the reviewer: (1) added `pg` and, as a dev dependency, `embedded-postgres@17.12.0-beta.19` (ADR 0002 Decision 6, ADR 0006 Decision 1) with `@types/pg`; tests start a real Postgres 17. (2) `db` keeps a ledger table `db_migrations` although the map says `db` owns no table; the map needs a one-line change. (3) New setting `AI_SCHEMA_MODE` (`json` default, or `strict`) and `AI_USD_INR` (default 93.5) are not in ADR 0004 §Settings; ADR needs a line. (4) `checkTopic` returns `{unavailable: true}` as a third shape and takes an optional third argument `costRef`; the map row says `{refused, reason?, kind?}` and needs both. (5) `metering.record` takes an optional `at` and a null `costMinor` for an unknown price; cost is rounded up to whole paise. (6) Nothing on screen, so `rendered-words` needs no new state. Not merged; released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built test-first; app head bd28ff2
