@@ -4,14 +4,14 @@ title: "Render a Course book's screen PDF with Typst and count its pages"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-30T02:43:54+0530
+branch: card/p6-f03-05-render-screen-pdf
 created: 2026-12-29
 ---
 
@@ -85,3 +85,4 @@ Known-issues lists by the rule for `render` (re-run 2026-12-29): the three above
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): `p6-f03-17c-render-in-worker` (A) calls AC5's start-up check in the worker and wires this card's adapter there; AC5's check is the export it calls. No criterion changed.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, round 1 Medium 5): `layout.compose` is `compose(content, format, pictures?)`; `pictures` is a `ReadonlyMap<assetId, Uint8Array>` of the picture bytes, and a place whose picture is not in it is drawn as an empty frame of its size. Call it with the pictures, or every place is empty. The map's `layout` row still reads `compose(content, format)` until `p6-f03-04-compose-course-book.m1-gathered` AC1 lands.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`; coordinator decision, owner-delegated: recommended option, the round 2 reviewer's wording): AC5 ends with the sentence on the start-up check's expected-sha256 argument (replacing this card's earlier log line on a spawned-worker seam); `p6-f03-17c` passes a stub's hash through it from a test-only entry.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
