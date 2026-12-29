@@ -71,6 +71,15 @@ Observed 2026-12-29 (reviewer): `npm test` 46 of 46 pass and `tsc` clean; the Hi
 - [x] AC3 — A regression check fails without the fix: the six cases above fail against the real files, and pass again
       once reverted; `npm test`, `npx tsc --noEmit` and `APP_MODE=local npx next build` pass, and `AGENTS.md` stays clean.
 
+**Changed in round 1 (owner-delegated 2026-12-29, recommended option):** the source scan of AC2 was a list of positions,
+and each round found another path round it (round 1 findings 1-5). The guard is now what the visitor **sees**:
+`test/rendered-words.test.ts` drives every route of `src/app` (read from the filesystem) in each non-English offered
+language, as a visitor and as the signed-in user, through each step of the form and a picture book, and fails on any
+word in Latin letters in the title, the text, `aria-label`/`title`/`alt`/`placeholder`, input values, option text, svg
+text or `::before`/`::after` content, bar a two-entry commented allow-list (`English`, `QnA`). The source scan and its
+helper are deleted. AC1 and AC2 read as met by that check; the six cases and the round 1 cases are run against the real
+files below.
+
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
@@ -91,23 +100,27 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Pre-flight
 
 - [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 1 item fixed
-  (`Notice`'s default `tone = 'info'` was a word-like string the new check found; the default is dropped, the
-  `=== 'warn'` comparison stays).
+  in the first pass (`Notice`'s default `tone`), and after the round 1 FAIL re-walked on 2026-12-29 (the source scan
+  deleted, no further item).
   Base check, from this worktree: `chain.sh --check-base p6-f02-01-order-form.f1-no-word-outside-t` printed `ok: HEAD holds
   every closed card of chain 'p6-f02-01-order-form'` (exit 0). Branch started from `chain.sh --tip` (`origin/card/p6-f02-01-order-form`).
 
-Evidence: tests first at `6ddebb2` (5 of 7 tests in `test/no-literal-words.test.ts` failing), fix at `f4b5517`. `npm test`
-gives 49 tests, 49 pass (Chrome headless for the screen tests); `npx tsc --noEmit` and `APP_MODE=local npx next build` are
-clean; `git status` after the suite shows only this card's files, `AGENTS.md` untouched. Real mutation run: writing the
-`steps` array and the template title into `order-form-screen.tsx` and `new/page.tsx` fails the screen-files test
-("src/app/new/page.tsx writes its own words"); reverted.
+Evidence: round 1 fix, tests in their own commit `0da684d` (`test/rendered-words.test.ts`, `test/helpers/rendered.ts`),
+fix at `aca3c5a`. `npm test` gives 46 tests, 46 pass (Chrome headless); `npx tsc --noEmit` and `APP_MODE=local npx next
+build` are clean; `git status` after the suite is clean, `AGENTS.md` untouched. Real-file mutations, each written into the
+real source, `node --test test/rendered-words.test.ts` run at `0da684d`, then reverted with `git checkout`: 11 of 11
+CAUGHT, each failing only "no English word on any page...": a `RAIL` const in `form-model.ts` imported by the screen,
+`Object.keys` of an object, an `id` rendered, `<Avatar name="Guest" />`, CSS `.notice b::after { content: " (note)" }`
+(message `::after: note` on four pages), and round 2's `steps` array, template metadata title, module `const`, local
+`const`, default parameter `title = 'Notice'` and `<input type="submit" value="Send" />`. The collector itself is proved on a
+fixed page (`the check collects every way text reaches a visitor`): title, description, text, `aria-label`, `title`,
+`alt`, `placeholder`, input value, option, textarea, svg text, `::before`, `::after`; not radio or checkbox values, not hidden text.
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 the six cases fail, and the submit button too | `test/no-literal-words.test.ts` "the cases of the round 2 review are each found when written into the real files" (the `steps` array, the template metadata title, a module `const`, a local `const`, a default parameter in `Notice`, `<input type="submit" value="Send" />`, each written into the real file in memory) and "a value the browser shows as text is a word" | yes |
-| AC2 the class: every string with a letter, anywhere | `test/helpers/literals.ts` `literalWords` scans every string and template text; allowed only in import/export specifiers, types, directives, object keys and plain-key values (`href`, `icon`, `key`, `id`), comparisons, `case`, element-access keys, `t()`/`dir()`/`redirect()` arguments, `.get()`/`.has()`/`.includes()` keys, `new Request/Headers/URL`, plain JSX attributes (`className`, `data-*`, non-wordy `aria-*`, `type`, `name`...), and `value` only on `<option>` and radio, checkbox, hidden inputs; handlers are scanned. Real files: zero findings (`test/no-literal-words.test.ts` "no word outside languages.t in the screen files"); no English had to move into `languages`; step codes moved to `orders/form-model.ts` `STEPS` | yes |
-| AC3 a check fails without the fix; suite, `tsc`, build pass; `AGENTS.md` clean | the old helper at `6ddebb2` fails 5 of 7; `npm test` 49/49, `tsc`, `build` clean; `git status` after the run | yes |
-
+| AC1 the cases fail, the submit button too | the eleven mutations above; `<input type="submit" value="Send" />` found as `value: Send` | yes |
+| AC2 the class: any word that reaches the page | `test/rendered-words.test.ts` "no English word on any page, in any state, in any other offered language" over `routes()` from `src/app`; `test/helpers/rendered.ts` `COLLECT_SEEN`, `latinWords`, `LATIN_ALLOWED` (2 entries, each with its reason); real pages: zero findings | yes |
+| AC3 a check fails without the fix; suite, `tsc`, build pass; `AGENTS.md` clean | the eleven mutations; `npm test` 46/46, `tsc`, `build` clean; `git status` clean | yes |
 
 ## Review
 
@@ -130,6 +143,12 @@ Notes: chain.sh --check-base from the app worktree at f4b5517: ok (exit 0). chai
 ````
 - Round 2: pending — fresh
 
+- Fix (round 1, High 1; Mediums and Lows 2-6 went to `p6-f02-01-order-form.m1-gathered` AC9-AC13, each with a note on what the rendered check closes):
+
+| # | Reproduced | Changed | Verified |
+|---|---|---|---|
+| 1 | a `RAIL` const in `form-model.ts` shown on the Hindi page with the old source test green | the source scan and its helper deleted; `test/rendered-words.test.ts` reads what is shown | the `RAIL` case and ten more, each written into the real files, fail the suite and pass again once reverted |
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p6-f02-01-order-form round 2 (depth 1).
@@ -137,3 +156,4 @@ Notes: chain.sh --check-base from the app worktree at f4b5517: ok (exit 0). chai
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer): done: the word check inverted as the delegated design says; step codes to `form-model.ts`, handlers no longer carry string keys, `Notice` default dropped; 49 of 49 tests, `tsc` and `build` clean; branch `card/p6-f02-01-order-form.f1-no-word-outside-t` pushed at `f4b5517` from the chain tip, not merged (the chain merges when its last card passes; `chain.sh --may-merge` decides). Next: a fresh `reviewer-code` (graded neither round of the parent), who runs `chain.sh --check-base` from the worktree. The parent's Medium 2 (`value`) is closed here; `p6-f02-01-order-form.m1-gathered` AC8 can be ticked on confirming it.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built; 49 tests pass; branch pushed from the chain tip, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 2): done: High 1 fixed as the class, not one more path: a rendered-output word check (tests in `0da684d`, fix `aca3c5a`), the source scan deleted, 46 of 46 tests, `tsc`, `build`, `git status` clean, `--check-base` ok; branch pushed from the chain tip, not merged. Findings 2-6 gathered on `p6-f02-01-order-form.m1-gathered` (AC9-AC13). Limits: only states the tests drive are read (`DRIVE` in the test); the allow-list is `English` and `QnA`. Next: a fresh `reviewer-code` for round 2, base check included.
