@@ -3,7 +3,7 @@ id: p4-a22-app-route-split.f1-upstream-closure-proven
 title: "ADR 0011 Follow-up: an edge list after which no open card loses an upstream card, proven by a full upstream diff"
 phase: 4
 agent: architect
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/app-route-split/measure.py, projects/ebook-generator/prototypes/app-route-split/run-output.txt, projects/ebook-generator/prototypes/app-route-split/README.md, projects/ebook-generator/prototypes/app-route-split/diff_up.py, projects/ebook-generator/prototypes/app-route-split/diff-output.txt, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p4-a22-app-route-split
 depth: 1
 source: review of p4-a22-app-route-split round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T22:49:08+0530
+branch: 
 ---
 
 # p4-a22-app-route-split.f1-upstream-closure-proven — fix surviving finding: upstream-closure-proven
@@ -96,3 +96,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p4-a22-app-route-split round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: filled in from the parent's round 2 verdict and the coordinator's note
   (2026-12-29): exact files in `modules:`, the reviewer's `diff_up.py` approach, a whitelist, an honest re-measure.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
