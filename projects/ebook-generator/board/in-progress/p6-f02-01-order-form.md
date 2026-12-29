@@ -97,23 +97,28 @@ above, whose headers name `languages` and `accounts`; no section of any other li
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 3 items fixed
-  (an unused icon and two unused style rules removed; the form-model tests, left out of the first commit by a failed
-  shell chain, were written and watched fail before the model was restored; a mistyped `test()` options argument).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 3 items fixed in
+  round 1's first pass and, after the round 1 FAIL, re-walked on 2026-12-29 with Highs 1-3 fixed (0 further items).
+  Scaffolding exception, as the reviewer found: `tsconfig.json`, `src/instrumentation.ts`, `.gitignore` lines,
+  `package-lock.json` and now `next.config.ts` sit outside the declared modules because the root card creates the app
+  and no other card can run beside it.
 
-Evidence: branch `card/p6-f02-01-order-form` in `ebook-app`, tests first at `0863fa4` and `471d6e0` (every one failing:
-missing modules, `Couldn't find any pages or app directory`), code at `d6d72df`. Run from the worktree: `npm test`
+Evidence: branch `card/p6-f02-01-order-form` in `ebook-app`. Round 1: tests first at `0863fa4` and `471d6e0`, code at
+`d6d72df`. Round 2 fixes, each with its failing test committed first: High 1 test then `next.config.ts`; High 2 test
+then `test/helpers/literals.ts`; High 3 test then `accounts.session`; head `dfcc2c2`. Run from the worktree: `npm test`
 (`node --test` on `test/*.test.ts`, Node 24 type stripping; Chrome headless for the screen tests, `CHROME_PATH` to
-override its place) gives 42 tests, 42 pass; `npx tsc --noEmit` and `APP_MODE=local npx next build` are clean. The
-older `demo/` suite (`cd demo && npm test`) is separate and gives 43 of 43. Mutation checks: widening `.wrap` fails the
-360 px tests; dropping the checklist filter in `chooseType` fails the switch-type test.
+override its place) gives 46 tests, 46 pass; `npx tsc --noEmit` and `APP_MODE=local npx next build` are clean; `git
+status` after the suite shows only the card's own files, `AGENTS.md` untouched. The older `demo/` suite is separate.
+Mutation checks: widening `.wrap` fails the 360 px tests; dropping the checklist filter in `chooseType` fails the
+switch-type test; the reviewer's three literal mutations (`hint=`, `brand=`, the conditional `'Extras'`) are now run
+against the real files by `test/no-literal-words.test.ts` and each is found.
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
 | AC1 form fields, no upload, no price, book language en and hi only | `test/order-form-app.test.ts` "AC1: a signed-in user sees topic, type, language, tier and pages, no upload and no price"; `test/orders-form.test.ts` "book language: English and Hindi only"; `test/languages.test.ts` "knows nine languages and offers English and Hindi only" | yes |
 | AC2 level, five extras and the tick; picture book drops the checklist | `test/order-form-app.test.ts` "AC2: reader level, the five extras..." (server HTML) and "AC2: a checklist chosen before switching..." (real Chrome, clicks); `test/orders-form.test.ts` "a checklist chosen before switching to a picture book is no longer chosen" | yes |
-| AC3 visitor sent to sign in, nothing written; start-up refuses the stand-in outside local mode | `test/order-form-app.test.ts` "AC3: a visitor is sent to sign in, shown no form, and nothing is set" (redirect, no `set-cookie`, A01 `#s-recov` words); `test/accounts.test.ts` "start-up refuses...", "session itself refuses..."; `test/instrumentation.test.ts`; `test/startup-refusal.test.ts` (the real `next dev` exits naming the stand-in) | yes |
-| AC4 language from the browser list, else English; account language is the page's; every word from `languages.t`; Hindi entries | `test/languages.test.ts` (pickLang cases, `t`, every key in both, Devanagari in each Hindi entry); `test/accounts.test.ts` "the account language of the local user is the language the page is shown in"; `test/order-form-app.test.ts` "AC4" (two tests, `<html lang>` and Hindi words); `test/no-literal-words.test.ts` (TypeScript syntax tree of `src/app`, `orders`, `ui-kit`) | yes |
+| AC3 visitor sent to sign in, nothing written; start-up refuses the stand-in outside local mode | `test/order-form-app.test.ts` "AC3: a visitor is sent to sign in, shown no form, and nothing is set" (redirect, no `set-cookie`, A01 `#s-recov` words); `test/accounts.test.ts` "start-up refuses...", "session itself refuses...", "session answers with a Promise"; `test/instrumentation.test.ts`; `test/startup-refusal.test.ts` (the real `next dev` exits naming the stand-in) | yes |
+| AC4 language from the browser list, else English; account language is the page's; every word from `languages.t`; Hindi entries | `test/languages.test.ts` (pickLang cases, `t`, every key in both, Devanagari in each Hindi entry); `test/accounts.test.ts` "the account language of the local user is the language the page is shown in"; `test/order-form-app.test.ts` "AC4" (two tests, `<html lang>` and Hindi words); `test/no-literal-words.test.ts` (TypeScript syntax tree of `src/app`, `orders`, `ui-kit`: any string with a letter inside JSX fails, bar a list of plain attributes; the round 1 mutations are found) | yes |
 | AC5 360 px and 1280 px, no sideways scroll, phone view of A07 | `test/order-form-app.test.ts` "AC5: at 360 px / 1280 px (English / Hindi) every step fits..." (Chrome over its DevTools socket: page width and every box inside the window, each of three steps) and "AC5: the phone view follows direction 2..." (only the current rail step named at 360 px); `test/ui-kit.test.ts` (tokens equal tokens.md, no raw value outside `:root`) | yes |
 
 
@@ -142,6 +147,14 @@ VERDICT: FAIL
 Notes: Scope: diff master...d6d72df (33 files), the card, f02 AC1/AC2/AC6/AC7, plan risks 1/7/13/14, map rows and Allowed calls, ADR 0002 item 1, ADR 0007 items 4 and 5, A01 #s-recov. Not a chain card (chain.sh exit 3). Throwaway worktree at d6d72df: npm test 42/42 (37 s); tsc clean; build with no APP_MODE clean; npm run dev served /new 200, local_visitor=1 → 307 /sign-in?next=/new. Start-up refusal does not break test runner or dev. No paid call, no outside service, .env.local not read. Tests first: at 471d6e0, 17 of 18 fail on missing modules. Mutations caught: checklist filter (4), visitor cookie (2), redirect (1), first browser language only (3), third offered language (2), .grid widened (both 360 px), phone rail rule (1), start-up refusal (2, suite hangs: #4); literals not caught (#2). Boundaries: every cross-module import through index.ts to a lower rank; no vendor types, TODOs or skipped tests. Deviations: 1→#6; 2→#9; 3→#7; 4 no finding; 5→#1; 6 no finding. Not verified: Devanagari digits in type="number" (p6-f02-08's work). Review worktree removed; ebook-app clean; leaked processes stopped.
 ````
 
+- Fix (round 1, Highs only; Mediums 4-8 and Lows 9-10 went to `p6-f02-01-order-form.m1-gathered`):
+
+| # | Reproduced | Changed | Verified |
+|---|---|---|---|
+| 1 | `test/agents-md-untouched.test.ts` failed first: `next dev` wrote 18 lines into `AGENTS.md` | `next.config.ts`: `agentRules: false`, `experimental.agentUpgrade: false` (names read in `node_modules/next` `start-server.js` log text and `config-shared.d.ts`) | the test passes; `git status` after `npm test` shows `AGENTS.md` clean |
+| 2 | `test/no-literal-words.test.ts` failed first on `hint`, `brand`, `navLabel`, `langName`, a conditional and a template | `test/helpers/literals.ts` rewritten: every string or template text with a letter inside JSX is a finding unless in a plain attribute, a `t()`/`dir()` argument, a comparison or a plain object key | the three mutations are found in the real files; the real files have none |
+| 3 | `test/accounts.test.ts` failed first: `session` was not a Promise, and threw before returning one | `accounts.session` is `async` and returns `Promise<Session \| null>`; `src/app/page-context.ts` awaits it | tests pass; `tsc` clean (no other caller) |
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
@@ -151,3 +164,4 @@ Notes: Scope: diff master...d6d72df (33 files), the card, f02 AC1/AC2/AC6/AC7, p
 - 2026-12-29 discoveries for the coordinator, no edit made: (1) no ADR names TypeScript, React, a test runner or a headless browser; used only Next.js, React and TypeScript (KICKOFF §3, the map's `index.ts`) and Node's own `node:test`, with Chrome headless over its DevTools socket and no package; an ADR should record them before a second card adds any. (2) Files outside the declared modules that creating a Next.js app needs: `tsconfig.json`, `src/instrumentation.ts` (the start-up hook), `.gitignore` lines, `package-lock.json`; the card names `package.json` and `src/app` only. (3) `LANGS`, `OFFERED`, `Lang` and `pickLang` are shaped from f12 plan §Languages interface (the map row names `LANGS` only); the `orders` row lists no screens, but the card has `orders` hold the form screen and `OrderFormScreen` is its one export; `accounts` also exports `refuseStandInUnlessLocal` for start-up. (4) The stand-in needs a way to be a visitor: the cookie `local_visitor=1` (the map says "with none, the stand-in user"); `p6-f01-06` should keep or replace it. (5) `next dev` rewrites `ebook-app/AGENTS.md` (an agent-rules block), so it was reverted before every commit; the owner may want `experimental` agent files turned off or the block accepted. (6) Setting `APP_MODE=local` is set by `npm run dev` and `npm start`; any other value, or none, refuses to start.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built; 42 tests pass; branch pushed, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix Highs 1-3
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 2): done: Highs 1-3 fixed test-first (above), 46 of 46 tests, `tsc` and `build` clean, branch pushed at `dfcc2c2`, not merged; Mediums and Lows moved to `p6-f02-01-order-form.m1-gathered` in `todo/`. Next: `reviewer-code`, a fresh reviewer for round 2.
