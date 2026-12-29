@@ -124,7 +124,21 @@ Notes: Reviewed origin/master...4e305e6, 4 files; tests first at 3d3e2e3 (ERR_MO
 ````
 
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| — | — | — | No Critical or High findings. Round 1 High 1 is closed. | — |
+
+Notes: Reviewed origin/master (fb73e47)...396a07b: 4 files, all inside validator, its test and its migration. Commit 5f0a311 adds a test that fails first, before the fix in 396a07b.
+High 1: in a scratch page that imports `setup` and `freeChecks` from validator/index.ts, `next build` exits 0 and lists /scratch-validator; the page was removed afterwards. The new test reads `db_migrations` and finds one `validator` row, so `setup()` still applies the migration. test/validator.test.ts: 19 pass.
+Mutants, 29 in all: 25 killed and 4 survived. They covered the page-count limits, overflow, cover, opener and figure pictures, the createdAt checks, `passed`, storage and the job/attempt order. The 4 survivors are equivalent, because a probe shows `book-model` already refuses each of those inputs (a bad pagesOrdered, an asset of spaces, a deleted figure, and the image-only `passed`). They belong to round 1's Low 4, already in .m1-gathered.
+Trial merge onto origin/master fb73e47, which is still the branch's base, run one at a time: npm test 305 tests, 304 pass, 0 fail, 1 skipped (the book-schema copy check, which skips when no knowledge repo sits beside the app); tsc 0; next build 0. The Edge Runtime warnings come from src/instrumentation.ts, which this card does not change. Merge aborted and worktree removed. Not a chain card.
+````
+
 
 ## Handoff log
 
