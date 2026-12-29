@@ -72,30 +72,30 @@ payment passes 28/28 of billing-pay. Mediums 3-5, each mutant passes. See each r
 
 ## Acceptance criteria
 
-- [ ] AC1 — High 1. Given `grep -n -i 'refundUnclaimed\|rf-' tests/f02-pay/*` , then it finds no test that calls
+- [x] AC1 — High 1. Given `grep -n -i 'refundUnclaimed\|rf-' tests/f02-pay/*` , then it finds no test that calls
   `refundUnclaimed` or expects a refund row, a `refund-*` state or an entry on `billing.refunds` as a result of `accept`,
   `pay` or an event, and no test in the suite needs anything that `p6-f02-07` and `p6-f02-11` put out of scope
   (checked by reading `grep -n -i refund` hit by hit, listed in the handoff log). VERIFY.md :53-55 no longer lists it.
   The two removed tests, in full, are recorded here and on `p6-f09-02-duplicate-and-pending-tests` (AC note), the
   test-first card of `p5-05`'s refund work, so that card holds them.
-- [ ] AC2 — High 2. Given two different mismatched captures, then the capture-mismatch test asserts two alert calls
+- [x] AC2 — High 2. Given two different mismatched captures, then the capture-mismatch test asserts two alert calls
   with two different keys, each key contains that payment's own id (the provider payment id the alert carries), and the
   key pattern rejects an empty id segment (`alert::capture-mismatch` fails it).
-- [ ] AC3 — Medium 3. After a mismatch no refund row exists and nothing was enqueued on `billing.refunds`.
-- [ ] AC4 — Medium 4. Map rule 9 is probed through `orders.accept` (no provider call while a transaction is open),
+- [x] AC3 — Medium 3. After a mismatch no refund row exists and nothing was enqueued on `billing.refunds`.
+- [x] AC4 — Medium 4. Map rule 9 is probed through `orders.accept` (no provider call while a transaction is open),
   not only on `billing.pay` called directly.
-- [ ] AC5 — Medium 5. A test makes the `jobs.lost` sweep run by itself (a short test schedule or by triggering the
+- [x] AC5 — Medium 5. A test makes the `jobs.lost` sweep run by itself (a short test schedule or by triggering the
   worker), and shows it calls `giveUp` on a waiting entry deleted outside `jobs`; the schedule row alone is not enough.
-- [ ] AC6 — Medium 6. `createOrders` is given a topic-check outcome the way the map's `orders` row and `p6-f02-10`'s
+- [x] AC6 — Medium 6. `createOrders` is given a topic-check outcome the way the map's `orders` row and `p6-f02-10`'s
   ACs expect, so a fail-closed `accept` still passes; or, if the map gives no seam, the gap and the smallest
   map-consistent setup are recorded in this card.
-- [ ] AC7 — Evidence per surviving mutant (findings 2-5): the new suite fails it. Either a throwaway scratch
+- [x] AC7 — Evidence per surviving mutant (findings 2-5): the new suite fails it. Either a throwaway scratch
   implementation, never committed, or a stated reason per mutant if none could be built.
-- [ ] AC8 — ADR 0010's command on `tests/f02-pay/*.test.ts`: every failure names a missing module, no import error;
+- [x] AC8 — ADR 0010's command on `tests/f02-pay/*.test.ts`: every failure names a missing module, no import error;
   `tsc --noEmit` clean. The branch starts from the parent's (`chain.sh --tip`, `--check-base` ok).
-- [ ] AC9 — Not merged here. Per the `tests/PENDING` decision (HANDOFF §Decisions 2026-12-29) the chain merges after
+- [x] AC9 — Not merged here. Per the `tests/PENDING` decision (HANDOFF §Decisions 2026-12-29) the chain merges after
   `p6-f02-pending-test-suites` lands.
-- [ ] AC10 — Closure note (coordinator, 2026-12-29): when the `p6-f02-04-pay-tests` chain merges to master, its merge
+- [x] AC10 — Closure note (coordinator, 2026-12-29): when the `p6-f02-04-pay-tests` chain merges to master, its merge
   commit must add this line to `ebook-app/tests/PENDING`, so `npm test` skips the suite until its implementers land:
   `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`. This card does not edit `tests/PENDING` (the
   file belongs to `p6-f02-pending-test-suites`, not yet on this branch); the merger does, in the merge commit.
@@ -120,7 +120,22 @@ payment passes 28/28 of billing-pay. Mediums 3-5, each mutant passes. See each r
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first card) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first card) on 2026-12-29, 0 items fixed after the scratch runs (every test written here was run against the scratch implementation and the failing suite before this line was ticked).
+
+Evidence: app branch `card/p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`, commit `3d3c543`, stacked on `card/p6-f02-04-pay-tests` (`2ab29a2`); `chain.sh --check-base` exit 0 ("HEAD holds every closed card of chain"); `npm ci` run. **Not merged** (AC9); the chain's merge commit adds `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order` to `ebook-app/tests/PENDING` (AC10).
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 High 1 | Both `refundUnclaimed` tests deleted from `billing-pay.test.ts` (a comment there says where they went); `grep -n -i refund tests/f02-pay/*` now hits only: the no-refund probe `assertNoRefundFor` and the mismatch test (they assert a refund does NOT exist), `support.ts` `billing.refunds` queue settings (read only if the queue exists), and `orders-pay.test.ts` :35-42 and :212-217 (below). VERIFY.md invariant 4, the Output contract and "Not covered" no longer name `refundUnclaimed`. The two tests are recorded on `p6-f09-02-duplicate-and-pending-tests` as its AC6 (that card is the test-first card of `p5-05`'s refund work; there is no card named after p5-05 itself, which is a done plan). **`orders-pay.test.ts` :212-213 checked against `p6-f02-11` §Out of scope** ("refunding a second payment (`billing.refundUnclaimed`) → p5-05"): the test needs only `unclaimed` (a handler that sees the order already accepted must not claim, so the second payment stays `unclaimed`); `refund-owed` is let through only so that p5-05's handler passes the test unchanged, and a comment says so. Not moved. :35-42 likewise accepts `refund*` as an allowance, never a requirement | yes |
+| AC2 High 2 | `billing-pay.test.ts` capture-mismatch test: each of 5 mismatched payments' alert key must match `/^alert:(.+):capture-mismatch$/` (`.+` rejects `alert::capture-mismatch`), the id segment must contain that payment's own id, and after the loop all 5 keys are distinct. Killed in scratch: key `alert:capture:capture-mismatch` for every payment ("the key ... does not hold this payment's id"), key `alert::capture-mismatch` ("is not alert:<id>:capture-mismatch with an id") | yes |
+| AC3 Medium 3 | Per case: `rec.refund` undefined, and `assertNoRefundFor`: no row in `billing_refunds` naming the payment (if the table exists), no `billing.refunds` entry naming it, no `jobs_keys` key `rf-<paymentId>…`. Killed in scratch: a refund row `owed` plus an entry keyed `rf-<id>-1:decided` ("a refund row exists for the held payment"); the entry alone ("an entry on billing.refunds names the held payment") | yes |
+| AC4 Medium 4 | `orders-pay.test.ts` "map rule 9: orders.accept makes no provider call while a database transaction is open": a web-role stack with `onProviderCall` counting `idle in transaction` connections on a separate connection (`openProbe`), through `draft`, `summary`, `accept`; asserts the provider was reached and no call saw an open transaction. Killed in scratch: `accept` that locks the order row in a `db.tx` and calls `pay` inside ("accept called the provider with a transaction open", count 1) | yes |
+| AC5 Medium 5 | `jobs.test.ts` "an entry on jobs.lost, as its schedule enqueues it, makes the worker run the sweep": a waiting entry is deleted outside `jobs`, `jobs_lost` records it, then `enqueue('jobs.lost', {}, {key: 'jobs:lost:test-…'})` (what an occurrence of the schedule does) and the test waits up to 30 s for `giveUp` to run once with the payload and for the record to go, with no `sweepLost()` call. The schedule-row test stays. Killed in scratch: schedule row kept, no worker registered for `jobs.lost` (the schedule-row test passes, the new one times out at 30 s) | yes |
+| AC6 Medium 6 | **The map gives no seam**: `createOrders({now, catalog, accounts, billing?, ...})` leaves later cards' instances to `...`, `draft(form, {userId, orderId?})` takes no check result, and `p6-f02-05` AC4 / `p6-f02-10` do not name the instance. Smallest map-consistent setup chosen (`orders` calls `content-policy`, map §Allowed calls): `support.ts` `clearTopicCheck` builds the real `createContentPolicy({ai, now})` (master) over `ai-text`'s own `fakeAdapter` (no network; a placeholder key passed in the settings, nothing read from the environment; metering record stubbed) so every topic is clear with no sensitive kind, and `createOrders` is given it as `contentPolicy`; `draft` runs the check and keeps its outcome, so a fail-closed `accept` after `summary` passes. Reaches every orders-level test and the kill-test worker through `makeStack`. Written in VERIFY.md §Settled interfaces; **the name `contentPolicy` is this suite's assumption**: `p6-f02-05`, which builds the call, should take it (a line is on its handoff log) or amend `makeOrders` and say so. Sanity in scratch: with a scratch `orders.accept` that refuses an order with no recorded check, the orders tests start payments | yes (assumption recorded) |
+| AC7 mutants | Scratch implementation, never committed: `/private/tmp/claude-501/s/911132847170/scratchpad/scratch-app` (a copy of the branch plus thin `jobs`, `catalog`, `billing`, `orders`; **not pg-boss**: `pgboss.job`, `pgboss.queue` and `pgboss.schedule` are my own tables with a guard trigger, because that is all the changed tests read; pg-boss 12.43.0 does install now (`npm pack` worked) but I did not build the adapter). Baseline: the 5 changed or touched tests pass (mismatch, rule 9 in billing-pay and in orders-pay, the new `jobs.lost` test, P9a). Mutants 2-5 each fail the new test with the message shown in AC2-AC5 above, 5 of 5 variants killed (one key, empty key, refund row plus entry, refund entry only, pay in a transaction, no `jobs.lost` worker = 6 runs). Not shown: the 59 other tests against the scratch (it is not a full implementation) | yes |
+| AC8 | `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f02-pay/*.test.ts'`: 68 tests, 0 pass, 68 fail: 34 + 1 "billing ... is not implemented yet: src/modules/billing/index.ts does not exist (p6-f02-07 makes this pass)", 17 + 2 the same for `jobs`, 14 "orders does not export createOrders(...): orders (payment accepts the order) is not implemented (p6-f02-11)". No `ERR_MODULE_NOT_FOUND`, no syntax error, no import error. `tsc --noEmit` on the suite (the project's `tsconfig.json` leaves `tests/` out, so a copy of it including `tests/f02-pay/**`: `/private/tmp/claude-501/s/911132847170/scratchpad/tsconfig.suite.json`): no output, 9 suite files listed | yes |
+| AC9 | Pushed, not merged; chain base check ok | yes |
+| AC10 | Recorded here (AC10 above); the merger adds the `tests/PENDING` line in the merge commit | yes (the merger acts) |
 
 ## Review
 
@@ -132,3 +147,4 @@ payment passes 28/28 of billing-pay. Mediums 3-5, each mutant passes. See each r
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p6-f02-04-pay-tests round 2 (depth 1); filled in by the coordinator's test-writer.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (test-writer, Sonnet 5.5, high; board checkout `knowledge-repo-p4-10`): claimed; worktree stacked on `origin/card/p6-f02-04-pay-tests` (`chain.sh --tip`), `npm ci`. Fixed test-first: Highs 1-2, Mediums 3-6 (see the Pre-flight table); app commit `3d3c543`, pushed. **Run**: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f02-pay/*.test.ts'` (ADR 0010 Decision 4; needs `embedded-postgres` or `F02_PAY_DATABASE_URL`). **Expected today: 68 of 68 fail**, each naming the missing module (billing 35, jobs 19, orders 14); none an import error. Against the parent's 68 (billing 37 with its static check, jobs 18 with its two, orders 13): billing -2 (the `refundUnclaimed` tests), jobs +1 (the `jobs.lost` sweep test), orders +1 (rule 9 through `accept`) = 68; the by-message counts above are this run's. **Not merged here**: the chain merges after `p6-f02-pending-test-suites` lands (HANDOFF §Decisions 2026-12-29, `tests/PENDING`), and its merge commit adds `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order` to `ebook-app/tests/PENDING` (coordinator, 2026-12-29). Lows 7-10 are in `p6-f02-04-pay-tests.m1-gathered` (it depends on this card). `p6-f09-02` AC6 holds the dropped `refundUnclaimed` tests. Open for the reviewer: (1) the `contentPolicy` name (AC6); (2) the scratch is a stand-in, not pg-boss; the jobs test relies on the map's "queue `jobs.lost`" meaning a queue whose worker runs the sweep and that `enqueue('jobs.lost', ...)` is allowed for it; (3) the `orders-pay.test.ts` :212 allowance of `refund-owed`. Released to review.
