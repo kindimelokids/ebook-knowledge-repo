@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f1-resend-not-counted-yet
 title: Fix surviving finding — resend-not-counted-yet
 phase: 5
 agent: planner
-status: in-progress
+status: review
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-05-limits-on-link-requests.md]
 depends_on: []
@@ -16,6 +16,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T07:26:28+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-07-plan-f01-accounts.f1-resend-not-counted-yet — fix surviving finding: resend-not-counted-yet
@@ -125,3 +127,4 @@ lists by the rule: the find gives the same 18 lists; this card adds no module, s
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p5-07-plan-f01-accounts round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: the counted resend moved to 01's AC4 group (card 05); 04 names no limit; the unused bot-check port pinned in the plan. Ready for review (`reviewer-plan`, Opus 5.5 high, fresh: not a reviewer of the parent).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). fix: counted resend in card 05 group; card 04 names no limit; unused port pinned
