@@ -1,6 +1,6 @@
 ---
 id: p0f-26-merge-policy-for-split-code-cards.m1-gathered
-title: "Split code cards: ticking rule for a held merge, empty-modules chains, reviewer-code check item, upstream wording"
+title: "Split code cards: ticking rule, empty modules, reviewer-code item, upstream wording, and round 2 Mediums 4-6"
 phase: 0
 agent: spec-writer
 status: todo
@@ -29,8 +29,8 @@ branch:
 ## Goal
 
 Gathered: the Mediums and Lows of `p0f-26` round 1 that the card did not fix in its loop.
-Source: review of `p0f-26-merge-policy-for-split-code-cards` round 1, findings 5, 6, 7 and 9,
-verbatim on that card's §Review. Line numbers there refer to HEAD 9b543ee1; the rule has since
+Source: review of `p0f-26-merge-policy-for-split-code-cards` round 1, findings 5, 6, 7 and 9, and
+round 2, findings 4, 5 and 6, verbatim on that card's §Review (round 2's also below). Line numbers there refer to HEAD 9b543ee1; the rule has since
 moved to `factory/standards/split-code-cards.md`, so re-find each one there first.
 
 ## Acceptance criteria
@@ -46,6 +46,23 @@ moved to `factory/standards/split-code-cards.md`, so re-find each one there firs
 - [ ] AC4 — Finding 9 (Low): no text says `cleanup.sh` keeps an unmerged chain branch without
       saying it holds only when the local branch has no upstream (`git branch -d` deletes a branch
       merged into its upstream); or the text no longer claims it.
+
+- [ ] AC5 — Round 2 finding 4 (Medium): listing a chain leaves out the root's `.mN` follow-up cards.
+- [ ] AC6 — Round 2 finding 5 (Medium): a chain card closed with no new commit does not make the tip
+      ambiguous or halt a correct chain.
+- [ ] AC7 — Round 2 finding 6 (Medium): "open chain" in the split-code-cards sense and the Phase 5
+      plans' "open chain on `<module>`" are told apart (a glossary entry, or one of them renamed).
+
+AC5 and AC6 may be met by the `chain.sh` script of the factory code card `claim-respects-open-chains`;
+if so, name its test.
+
+Round 2 findings 4-6, verbatim (review of p0f-26-merge-policy-for-split-code-cards round 2):
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | factory/standards/split-code-cards.md:37, :53-54; review-loop.md:102 | `ls done \| sed '<root>\.'` also lists the root's `.mN` follow-up cards (code Medium cards use that naming), which are not chain cards. | `c1.m1-x`, a Medium card on a module the chain does not hold, merges to main and its origin branch is deleted. Every chain base check then prints `missing c1.m1-x`, a false High on a correct branch, and the tip loop prints no id, so the text says "stop". The procedure fails safe but halts the chain. |
+| 5 | Medium | factory/standards/split-code-cards.md:53-54; review-loop.md:234-237 | "It prints exactly one id" is false when a chain card closes with no new commit. review-loop allows that: a disputed finding "was not real", closed without a code change. | `c1.f1-a` passes with no commits while `c1.f2-b` is open, so `origin/card/c1.f1-a` is the same commit as `origin/card/c1`. The tip loop prints both ids, and the text says "the chain was started wrongly: stop, and file a card", which parks a correct chain. |
+| 6 | Medium | factory/standards/split-code-cards.md:116; plans/feature-08-library.md:41, :69-78; board/todo/p6-f08-04-download-a-version.md:35 | Phase 5 plans already use "open chain on `<module>`" for a dependency sequence. The new skip rule ("holds a module of an open chain") reuses the term with another meaning, and no glossary entry separates them. | A session applying the skip rule reads p6-f08-04's "the open chain on `languages`" and skips every valid `languages` card. Or, the other way round, it treats the HANDOFF chain line as plan wording and claims through it. |
 
 ## Files to load
 
@@ -76,3 +93,4 @@ moved to `factory/standards/split-code-cards.md`, so re-find each one there firs
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: filed from `p0f-26` round 1.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 Mediums 4-6 appended (AC5-AC7).
