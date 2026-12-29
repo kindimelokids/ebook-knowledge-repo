@@ -15,4 +15,5 @@
 | 0007 | [0007-sign-in.md](0007-sign-in.md) | You build or plan sign-in, sessions, codes or links, or you send the owner the DLT, SMS-cap or Google brand questions | accepted 2026-12-29 (proposed 2026-12-24) | 300 |
 | 0008 | [0008-email-and-sms.md](0008-email-and-sms.md) | You build or plan any email or text message, the sending domain, or India DLT registration, or you send the owner, MSG91, AWS or DLT questions | accepted 2026-12-29 (proposed 2026-12-24) | 297 |
 | 0008 (part) | [0008-findings-and-evidence.md](0008-findings-and-evidence.md) | You weigh ADR 0008's findings for the owner (F1–F4), or check a price, limit or rule it cites (E1–E32) | accepted 2026-12-29 (proposed 2026-12-24), part of 0008 | 62 |
+| 0009 | [0009-text-ai-schema-mode-and-rupee-rate.md](0009-text-ai-schema-mode-and-rupee-rate.md) | You set or read `AI_SCHEMA_MODE` or `AI_USD_INR`, or turn a text call's dollar cost into rupees; amends ADR 0004 §Settings and Decision 4's default | proposed 2026-12-29 | 98 |
 | — | [known-issues-adr.md](known-issues-adr.md) | You plan or build a module an ADR constrains: the Medium and Low review findings on ADRs, by ADR | open list | 138 |
