@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text]
-depends_on: [p6-f02-02-topic-check]
+depends_on: [p6-f02-02-topic-check, p6-f02-02-topic-check.m1-gathered]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -80,3 +80,4 @@ Known-issues lists by the rule for `book-model`, `writer`, `ai-text` (re-run 202
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC1 caps the outline at `chapterCap` K (plan Risk 18 (e)); loads Risk 18.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC2 gains `book-model`'s `Profile` type with `caseHeadingSet` (`plans/feature-05-book-types.md` Risk 9; known-issues-f03 §4 finding 7); the map's `book-model` row lists it. No other criterion changed.
+- 2026-12-29 coordinator edit: depends also on `p6-f02-02-topic-check.m1-gathered`. Its AC1 (Medium 2: the ai-text schema check skips `$ref`/`oneOf`/`pattern`, which book-schema.json uses) "must land before any writing card relies on the ai-text schema check"; both cards also hold `ai-text`.
