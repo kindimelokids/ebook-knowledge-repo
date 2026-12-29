@@ -4,13 +4,13 @@ title: "Quote a per-book price from the admin's prices for a tier and page range
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/catalog]
 depends_on: [p6-f02-02-topic-check, p6-f02-03-quote-tests, p6-f02-map-sync]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f577650c
+claimed_at: 2026-12-29T16:30:35+0530
+branch: card/p6-f02-06-catalog-quote
 created: 2026-12-29
 ---
 
@@ -98,3 +98,4 @@ pass).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC2 and AC4 add each tier's chapter cap K (Basic 7, Premium 45; plan Risk 18 (e)).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 6). No criterion changed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC2's picture rule stated per type, max(T, R) (`plans/feature-05-book-types.md` Risk 9 and §Type interface; known-issues-f05 §p5-04 round 1 finding 6). No other criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
