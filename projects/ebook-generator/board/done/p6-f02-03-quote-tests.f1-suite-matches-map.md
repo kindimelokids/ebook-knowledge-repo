@@ -3,7 +3,7 @@ id: p6-f02-03-quote-tests.f1-suite-matches-map
 title: "Fix the f02 quote suite: orders setup at module level, price history kept, INR with paise"
 phase: 6
 agent: test-writer
-status: review
+status: done
 modules: [ebook-app/tests/f02-quote]
 depends_on: []
 repo: ebook-app
@@ -110,3 +110,4 @@ Closure: Passed. Finding 1 to `p6-f02-03-quote-tests.m1-gathered`; chain NOT mer
 - AC6, mutants (scratch copy in the session scratchpad, never committed): a throwaway map-shaped catalog on the real embedded Postgres (`catalog_tiers`, `catalog_prices`, `catalog_quotes`; seed from a JSON data file) passes `catalog-quote.test.ts` 18/18 as written here. With `MUT=overwrite` (`setTier` deletes the tier's earlier rows first): the old suite (a4cb7bf) passes 17/17, the new suite fails 1, "a price change adds dated rows and overwrites none ... catalog_tiers: a change adds a row, 2 rows after 2". With `MUT=round-quote` (INR rounded to whole rupees at `quote`) and `MUT=round-setter` (rounded at `setTier`): the old suite passes 17/17 each, the new fails 1 each, the paise test. The `orders` side (High 1) has no mutant run: no `orders` exists, so the check is that the test now requires the module-level `setup`.
 - Run (ADR 0010): `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/*.test.ts`: 31 tests, 0 pass, 31 fail, every one "catalog (tiers, prices, quote) is not implemented yet: src/modules/catalog/index.ts does not exist (p6-f02-06 makes this pass)". After p6-f02-06 the 13 `price-held` tests then fail on "orders does not export setup()/createOrders (p6-f02-09)". NOT MERGED AT CLOSURE for the whole chain (coordinator decision 2026-12-29): p0f-63 AC6 case. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
