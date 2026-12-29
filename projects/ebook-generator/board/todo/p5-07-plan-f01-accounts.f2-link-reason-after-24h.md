@@ -100,3 +100,13 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p5-07-plan-f01-accounts round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claim refused (exit 1): depends on `.f1-resend-not-counted-yet`, in review.
+  Not claimed, not hand-moved. Notes for whoever takes it (not decided; weigh them on the card): (a) at 24 h a sweep
+  blanks the address, language and return path and keeps a tombstone (token hash, kind, issue, used or voided time,
+  no personal data), so `expired`/`used` stay answerable and `resendOf` answers `resend-unknown` (the screen asks for
+  the address); the sweep is an `accounts` queue on a 10-minute schedule like ADR 0002's sweeps, registered by card 06
+  (folds round 2 Medium 3); the tombstone's own life (kept, or deleted after a stated time, then `invalid`) is the
+  choice to weigh; (b) a signed token carrying its issue time answers `expired` with no record, but `used` still needs
+  one, so (b) alone does not meet ADR 0007 Decision 4; (c) keep the whole record longer: keeps the address, against
+  Risk 16. Add a 25-hour open test to 01's AC1 group (card 04's). Round 2 Low 6 (erasing `accounts_links` by address,
+  not only user id) touches the same record: the coordinator routes it to the deletion plan.
