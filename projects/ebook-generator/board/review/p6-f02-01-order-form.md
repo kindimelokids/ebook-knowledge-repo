@@ -179,3 +179,16 @@ Notes: Scope: diff d6d72df..dfcc2c2 (7 files) and the claimed fixes for Highs 1-
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 2): done: Highs 1-3 fixed test-first (above), 46 of 46 tests, `tsc` and `build` clean, branch pushed at `dfcc2c2`, not merged; Mediums and Lows moved to `p6-f02-01-order-form.m1-gathered` in `todo/`. Next: `reviewer-code`, a fresh reviewer for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 Highs 1-3 fixed test-first; 46 tests pass; branch pushed, not merged
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| no-word-outside-t | `p6-f02-01-order-form.f1-no-word-outside-t` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
