@@ -4,7 +4,7 @@ title: "Keep a book being made, then its first version with its screen PDF, in t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -127,3 +127,4 @@ Notes: txid_current() double read sound (pooling, Supavisor transaction mode, sa
   9. Test files `test/library.test.ts` and `test/blob-store.test.ts` are new; the card names no test file.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; awaiting reviewer-code at xhigh
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to in-progress/. round 1 FAIL (High 1); fixing
