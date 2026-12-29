@@ -4,7 +4,7 @@ title: "Judge a book's chapters with the AI judge: each passes only with 4 or mo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text, ebook-app/test/validator.test.ts, ebook-app/test/ai-text.test.ts]
 depends_on: [p6-f03-06-free-checks-decide]
 milestone: M2
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T22:51:55+0530
 branch: card/p6-f03-07-ai-judge
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -120,3 +120,4 @@ Notes: Signature createValidator({ai}).judge follows map choice A16 (map row nee
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). built; awaiting review
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer, round 1 fix): coordinator decision 2026-12-29, owner-delegated: `ebook-app/test/validator.test.ts` and `ebook-app/test/ai-text.test.ts` added to `modules:` (round 1 Medium 5; the claim is by module, so the two files keep `m1-gathered` off while this card is open). Highs 1-2 fixed as in Pre-flight. Medium 3 and Low 6 are `p6-f03-07-ai-judge.m1-gathered`; Medium 4 is in `known-issues-f04.md` ("needs a decision: backstop for `kinds`"). Not fixed here, as told.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (Highs 1-2); author fixes
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fixes done; ready for round 2
