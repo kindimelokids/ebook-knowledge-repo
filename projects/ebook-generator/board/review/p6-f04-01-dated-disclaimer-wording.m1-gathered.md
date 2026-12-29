@@ -74,7 +74,24 @@ Gathered per speed-up (b). Source: `p6-f04-01-dated-disclaimer-wording` round 1 
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/content-policy/index.ts:128-138 (`draftsInForce`); card AC1 row | AC1's guard is built but nothing uses it. `draftsInForce` has no caller in `src/`. The card says start-up or B20 "must call it", but no card in `todo/` names `draftsInForce`, and no HANDOFF line does either. `status` is now read, but only when someone asks. | Finding 3's failure is unchanged. If launch goes ahead with the HANDOFF owner item missed, every medical, legal or financial book ships the draft wording, and no code check fails. |
+| 2 | Medium | card Handoff log ("Open for the owner/map-sync: …"); board/HANDOFF.md:44; architecture/module-map.md:50 | AC5 is not silently skipped. The AC table says `no` ("owner decision"), and the log lists it as open for the owner. But that log line on a card about to close is the only record. It is also the only record of the map edit: `{error:'invalid-input', field:'at'}` from `disclaimer`, the `setDisclaimer` refusal shapes, `draftsInForce`, and `{ai, now}`. HANDOFF:44 says only "six disclaimer wordings to approve; Hindi native reader". No owner line, card or map-sync item names the legal-effect sentence or the map row. | The owner approves "six disclaimer wordings" from HANDOFF:44 without being told about "it does not create a lawyer and client relationship", which is round-1 finding 8's failure. Also, `p6-f04-03`/`-05`, written from map row 50, have no `invalid-input` branch for `at`. |
+| 3 | Low | src/modules/content-policy/index.ts:75; test/content-policy-disclaimer.test.ts:112 (AC4 test name) | AC4 asks that every RFC 3339 date-time the schema allows is accepted, and the test name claims "every RFC 3339 date-time is accepted". Leap seconds are not: `instant` refuses `second > 59`, but the project's own checker (`ai-text/schema-check.ts:197-206`) accepts `23:59:60` UTC. | `disclaimer('medical','en','2016-12-31T23:59:60Z')` (and the lowercase form) returns `{error:'invalid-input', field:'at'}` for a schema-valid `orderedAt`. `orders` writes `toISOString()`, so real data never holds this value. |
+| 4 | Low | card AC table, AC8 row ("yes") | Round-2 finding 2's failure was the window between the check and the commit, plus the B20 caller that awaits before calling and then gets `invalid-input`. That finding itself says "Reading the clock once would not close it." The card marks AC8 met because `now()` is now read once. The window is unchanged, and the card does not record it as accepted. | A later reader takes AC8 as resolved. The B20 await-then-refuse case is carried nowhere. |
+| 5 | Low | src/modules/content-policy/index.ts:133 (`effective_from <= $1`) | No test covers `draftsInForce` at the exact instant a wording takes effect: the mutant `<` survives all 20 content-policy tests. | Under that mutant, `draftsInForce(T)` at an approval instant T still lists the draft, while `disclaimer(kind, lang, T)` returns the approved wording. The two disagree and no test fails. The current code is correct. |
+| 6 | Low | card Pre-flight ("151 tests, 7 failing before the code") | The number is wrong. At 1ec084f (only the test file changed) the disclaimer file fails 5 of 15 tests (the AC1, AC2, AC3, AC4 and AC8 (m1) tests), and no other file changed. AC7 passes on the old code, which is right for a regression guard. | A stated figure does not match a re-run (pre-flight's "re-run every number"). |
+
+Notes: Worktree at 17329f5, real npm ci: 151/151, tsc 0, build ok, git status clean. Trial merge onto 8e07e63: clean, 169/169, tsc 0. Tests first: 1ec084f tests only, fails 5 tests and tsc on old code. Diff only content-policy + test/; no new dependency, TODO or .only/skip. Not a chain card. AC2: TRUNCATE refused plain, ONLY, CASCADE, RESTART IDENTITY, two tables, FK cascade, inheritance; other tables unaffected; setup() twice no-op; pre-003 database upgrades; row-level UPDATE/DELETE still refused; 6 rows survive every attack. AC3 returning a value fits the map's refusal convention. AC4: /i loosens only T and Z; malformed variants refused. AC7: offsets compare as instants. Mutations 11 of 14 killed; survivors toUpperCase (no effect on V8), <= to < (finding 5), id tie-break (cannot tie). Cleanup done; no .env.local read, no paid call.
+````
+
+Closure: Passed. Findings 1, 3-6 to `p6-f04-01-dated-disclaimer-wording.m2-gathered`; finding 2's map part to `p6-f02-map-sync-2` AC4; owner line in HANDOFF; merged at 721b23a
 
 ## Handoff log
 
