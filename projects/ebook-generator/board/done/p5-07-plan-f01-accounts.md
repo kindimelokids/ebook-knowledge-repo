@@ -4,7 +4,7 @@ title: "Plan feature 01 (accounts), email link and Google sign-in, for the core-
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-01-accounts.md, projects/ebook-generator/plans/feature-01-accounts.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -231,3 +231,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 bookkeeping: verdict recorded, split (Highs 1-2 to .f1-resend-not-counted-yet, .f2-link-reason-after-24h; f2 depends on f1), fix cards filled (modules: the plan and the named `p6-f01-` cards; reviewer `reviewer-plan`, Opus 5.5 high), findings 3-6 filed in known-issues-f01.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Split: round 2 Highs to p5-07-plan-f01-accounts.f1-resend-not-counted-yet, p5-07-plan-f01-accounts.f2-link-reason-after-24h
