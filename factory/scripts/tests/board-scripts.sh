@@ -164,6 +164,28 @@ for c in rb-1 rb-2 rb-3 rs-1 rs-2 rs-3 ro-1 ro-2 ro-3; do
 done
 printf -- '- rb-1 rb-2 rb-3 rs-1 rs-2 rs-3 ro-1 ro-2 ro-3\n' >> "$SPECS/known-issues-t.md"
 make_card review fold-review claimed_by=me "claimed_at=$NOW" </dev/null
+# p0f-65: a folder and a file inside it are one module at claim time.
+make_card todo pm-h-dir   'modules=[pfx/dir]' </dev/null
+make_card todo pm-h-file  'modules=[pfx/dir/c.ts]' </dev/null
+make_card todo pm-h-slash 'modules=[pfx/dir/]' </dev/null
+make_card todo pm-c-file  'modules=[pfx/dir/c.ts]' </dev/null
+make_card todo pm-c-dir   'modules=[pfx/dir]' </dev/null
+make_card todo pm-c-slash 'modules=[pfx/dir/]' </dev/null
+make_card todo pm-c-name  'modules=[pfx/dirx.ts]' </dev/null
+make_card todo pm-c-sib   'modules=[pfx/dir/d.ts]' </dev/null
+# ... and in the split-code chain guard: three open chains, one module each.
+for k in pcd pcf pcs; do
+  case "$k" in pcd) m=pfx/chdir ;; pcf) m=pfx/chfile/c.ts ;; pcs) m=pfx/chslash/ ;; esac
+  make_card done "$k" repo=ebook-app "modules=[$m]" </dev/null
+  make_card done "$k.f1-a" repo=ebook-app "parent=$k" "modules=[$m]" </dev/null
+  make_card todo "$k.f2-b" repo=ebook-app "parent=$k" "modules=[$m]" </dev/null
+done
+make_card todo pc-file  repo=ebook-app 'modules=[pfx/chdir/c.ts]' </dev/null
+make_card todo pc-name  repo=ebook-app 'modules=[pfx/chdirx.ts]' </dev/null
+make_card todo pc-dir   repo=ebook-app 'modules=[pfx/chfile]' </dev/null
+make_card todo pc-slash repo=ebook-app 'modules=[pfx/chfile/]' </dev/null
+make_card todo pc-sib   repo=ebook-app 'modules=[pfx/chfile/d.ts]' </dev/null
+make_card todo pc-under repo=ebook-app 'modules=[pfx/chslash/c.ts]' </dev/null
 build_sandbox
 
 # --- p0f-02: only code cards get a branch --------------------------------------
@@ -249,6 +271,64 @@ for i in 1 2 3 4 5 6 7 8; do
   check "33 AC2 a list in no known form is refused: $i" exits 1 "$B" claim "odd-$i"
   check "33 AC2 ... and the field is named: $i"         says "'modules'"
 done
+
+# --- p0f-65: a folder and a file inside it are one module -----------------------
+# drop: undo a claim that wrongly succeeded, so one failing check does not fail the next.
+drop() { local r="$1" c; shift; for c in "$@"; do "$r/factory/scripts/release.sh" "$c" todo >/dev/null 2>&1 || true; done; }
+free() { run "$1" release "$2" todo || { cat "$TMP/out" >&2; return 1; }; }
+run "$A" claim pm-h-dir || abort "claim pm-h-dir"
+check "65 AC1 a file under a held folder is refused, exit 3" exits 3 "$B" claim pm-c-file
+check "65 AC1 ... naming the file"                      says "pfx/dir/c.ts"
+check "65 AC1 ... and the folder"                       says "'pfx/dir'"
+check "65 AC1 ... and the card that holds it"           says "pm-h-dir"
+drop "$B" pm-c-file
+check "65 AC1 the folder with a trailing / is the same" exits 3 "$B" claim pm-c-slash
+drop "$B" pm-c-slash
+check "65 AC1 another file under it is refused too"     exits 3 "$B" claim pm-c-sib
+drop "$B" pm-c-sib
+check "65 AC1 a name that only starts the same is free" run "$B" claim pm-c-name
+free "$B" pm-c-name || abort "release pm-c-name"
+free "$A" pm-h-dir || abort "release pm-h-dir"
+run "$A" claim pm-h-file || abort "claim pm-h-file"
+check "65 AC1 the folder over a held file is refused, exit 3" exits 3 "$B" claim pm-c-dir
+check "65 AC1 ... naming the folder"                    says "'pfx/dir'"
+check "65 AC1 ... and the file"                         says "pfx/dir/c.ts"
+check "65 AC1 ... and the card that holds it"           says "pm-h-file"
+drop "$B" pm-c-dir
+check "65 AC1 the folder with a trailing / over a file" exits 3 "$B" claim pm-c-slash
+drop "$B" pm-c-slash
+check "65 AC1 a sibling file is free"                   run "$B" claim pm-c-sib
+free "$B" pm-c-sib || abort "release pm-c-sib"
+check "65 AC1 a name that only starts the same is free (reverse)" run "$B" claim pm-c-name
+free "$B" pm-c-name || abort "release pm-c-name"
+free "$A" pm-h-file || abort "release pm-h-file"
+run "$A" claim pm-h-slash || abort "claim pm-h-slash"
+check "65 AC1 a held folder written with a trailing / holds its files" exits 3 "$B" claim pm-c-file
+drop "$B" pm-c-file
+check "65 AC1 ... and its folder written without it"    exits 3 "$B" claim pm-c-dir
+drop "$B" pm-c-dir
+check "65 AC1 ... and not a name that only starts the same" run "$B" claim pm-c-name
+free "$B" pm-c-name || abort "release pm-c-name"
+free "$A" pm-h-slash || abort "release pm-h-slash"
+check "65 AC2 a file under a chain's folder is held, exit 3" exits 3 "$A" claim pc-file
+check "65 AC2 ... naming the chain's open card"         says "pcd.f2-b"
+check "65 AC2 ... the file"                             says "pfx/chdir/c.ts"
+check "65 AC2 ... and the chain's folder"               says "pfx/chdir"
+check "65 AC2 ... and stayed in todo/"                  in_col "$A" todo pc-file
+drop "$A" pc-file
+check "65 AC2 a name that only starts the same is free" run "$A" claim pc-name
+free "$A" pc-name || abort "release pc-name"
+check "65 AC2 a folder over a chain's file is held, exit 3" exits 3 "$A" claim pc-dir
+check "65 AC2 ... naming the folder"                    says "'pfx/chfile'"
+check "65 AC2 ... and the chain's file"                 says "pfx/chfile/c.ts"
+drop "$A" pc-dir
+check "65 AC2 the folder with a trailing / is held too" exits 3 "$A" claim pc-slash
+drop "$A" pc-slash
+check "65 AC2 a sibling file of the chain's file is free" run "$A" claim pc-sib
+free "$A" pc-sib || abort "release pc-sib"
+check "65 AC2 a file under a chain's folder written with / is held" exits 3 "$A" claim pc-under
+check "65 AC2 ... naming the chain's open card"         says "pcs.f2-b"
+drop "$A" pc-under
 
 # --- p0f-15: the artifact is committed before review ----------------------------
 run "$A" claim dirty || abort "claim dirty"
