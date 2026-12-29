@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
 depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p6-f03-12-attempts-to-the-callers-policy]
 repo: ebook-app
 claimed_by:
@@ -107,3 +107,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types` round 1: Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types round 1, findings 3-10 (finding 7). No criterion changed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC2 gains `profile.caseHeadingSet` in the exact words `plans/feature-05-book-types.md` Risk 7 gives (known-issues-f05 §p5-04 round 1 finding 7). No other criterion changed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1): the module map changed what this card builds or calls; see `architecture/known-issues-architecture.md` §p6-f02-map-sync row 14: `app` keeps the wiring, as `generation.on(eventName, orders.on<Event>)` in the worker entry; `orders` exports one handler per event. No criterion changed.
+- 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.

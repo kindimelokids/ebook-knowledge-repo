@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
 claimed_by:
@@ -50,6 +50,7 @@ Anyone, signed in or not, can read the refused-topics list.
   `orders.draft` with the form and the check's result (clear, or the kind), for `p6-f02-09` and `p6-f02-10`.
 - [ ] AC5 — Given English or Hindi and a 360 px window, when these messages show, then their words come from
   `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
+- [ ] AC6 — *(coordinator edit 2026-12-29, m1 round 2 finding 4)* Under `npm test` (the rendered drive) and `APP_MODE=local`, `ai-text` uses its fake adapter unless a real-call test opts in explicitly; `npm test` makes no paid call even when a key is present. A test proves it.
 
 ## Files to load
 
@@ -86,3 +87,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
+- 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.

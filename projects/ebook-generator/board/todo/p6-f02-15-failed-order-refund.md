@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
 depends_on: [p6-f02-13-deadline-tests, p6-f02-14-deadlines-and-delay-notice, p6-f09-03-refund-decided-and-issued]
 repo: ebook-app
 claimed_by:
@@ -98,3 +98,4 @@ refund machinery's findings (`architecture/known-issues-architecture.md` §1, §
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risks 2, 12): AC2 names `JobEnded.reason`; AC3 links to the order's page (D5); loads §Generation interface.
 - 2026-12-29 coordinator: interim gate swapped per plan Risk 4: `p5-05-plan-f09-payments` -> `p6-f09-03-refund-decided-and-issued` (creates `billing.refund`; plan `plans/feature-09-payments.md`). The interim-gate note above is now historical.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2: nothing added to the refund `db.tx` may roll it back (plan Risk 3).
+- 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
