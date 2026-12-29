@@ -58,7 +58,7 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 | `projects/ebook-generator/plans/feature-08-library.md` §Phase table, §Module exclusivity map | f08-01, f08-09, f08-10 |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Phase table, §Module exclusivity map | f04-11, f04-13 |
 | `projects/ebook-generator/plans/feature-12-languages.md` §Phase table, §Module exclusivity map | f12-02, f12-05 |
-| each `board/todo/*.md` named in AC2, and each card whose `depends_on` changes | the edit |
+| `board/todo/p6-f04-11-characters-show.md`, `p6-f08-01-download-link-tests.md`, `p6-f12-02-book-text-in-its-language.md`, `p6-f12-05-public-pages-in-my-language.md` | the four edges |
 
 ## Out of scope
 
@@ -77,4 +77,4 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC3): seeded in M2's hardening pass; it
-  must be done before the first M3 card is claimed.
+  must be done before M2 closes, so M3's later steps are re-ordered before they are reached.
