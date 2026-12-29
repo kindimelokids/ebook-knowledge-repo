@@ -13,19 +13,45 @@
 #      ("Agent tool:"), at the start of a line, heading or table cell, wrapped or indented, and after
 #      "e.g.". Emphasis or backticks on either word ("**Agent** tool", "Agent **tool**", "_Agent tool_")
 #      and any run of spaces, tabs, non-breaking spaces or hyphens between the words ("Agent  tool",
-#      "Agent-tool") do not hide it. Nothing is exempt: a line-based check cannot tell an opening from
-#      a hard-wrapped mid-sentence use, so neutral prose that trips it is reworded (loud over-matching
-#      beats a silent miss). Not matched: the everyday lowercase "the agent tool", "Agent tool-use",
-#      "tool_use", "non-Agent tool", and a name split across two lines. A URL is blanked first, up to a
-#      space, ")", ",", ">", "|" or a backtick, so a name written right after one is still found, but
-#      the report prints each line as written. It fails when it read no file; its label says how
-#      many it read.
+#      "Agent-tool") do not hide it. Each line is first normalised, one for one: an HTML entity for a
+#      space or dash (&nbsp; &#160; &ndash; ...), an inline tag (<b>, </em>, <br> ...), a link's target
+#      ("[Agent](x) tool"), every Unicode space, dash, zero-width character and curly quote, and the
+#      characters " ' ~ ( ) [ ] { } all become a space, so quotes, brackets, tags, links and
+#      strikethrough around one word do not hide it either; the script runs in a UTF-8 locale, and a
+#      file that is not valid UTF-8 is reported, not skipped. Nothing is exempt: a line-based check
+#      cannot tell an opening from a hard-wrapped mid-sentence use, so neutral prose that trips it is
+#      reworded (loud over-matching beats a silent miss). ACCEPTED LIMITATIONS, not defects: the
+#      everyday lowercase "the agent tool", "Agent tool-use", "tool_use", "non-Agent tool", a name
+#      split across two lines, a name split inside a word ("Ag<ZWSP>ent"), upper-case HTML tags
+#      outside the list in the code, and any other variant not listed above; a new variant is recorded
+#      here, not filed as a card. A URL is blanked first, up to a space, ")", ",", ">", "|" or a
+#      backtick, so a name written right after one is still found, but the report prints each line as
+#      written. It fails when it read no file; its label says how many it read.
 # It first proves on scratch copies that it catches both, then checks the real repos.
 # Usage: any-tool.sh [<repo-dir>...]   default: this checkout and the app repo beside it
 # exit 0 = all agree
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+# A UTF-8 locale, so that sed and grep read a rule file as characters, not bytes; a file that is
+# not valid UTF-8 is then reported, not skipped. Without one the byte patterns below still work.
+for l in en_US.UTF-8 C.UTF-8 en_US.utf8 C.utf8; do
+  if [ "$(LC_ALL=$l locale charmap 2>/dev/null)" = UTF-8 ]; then export LC_ALL=$l; break; fi
+done
+# Characters that stand for a space or a break between words, as UTF-8 bytes (so they work in any
+# locale): every Unicode space (NBSP, U+1680, U+2000-200A, U+2028-2029, U+202F, U+205F, U+3000),
+# zero-width character (U+200B-200D, U+2060, U+FEFF, soft hyphen) and dash (U+2010-2015, U+2212,
+# U+FE63, U+FF0D), and curly or angle quotes. Each is replaced by one space before matching.
+UNI=""
+for c in '\302\240' '\341\232\200' '\342\200\250' '\342\200\251' '\342\200\257' '\342\201\237' '\343\200\200' \
+  '\342\201\240' '\357\273\277' '\302\255' '\342\210\222' '\357\271\243' '\357\274\215' \
+  '\342\200\230' '\342\200\231' '\342\200\232' '\342\200\234' '\342\200\235' '\342\200\236' '\302\253' '\302\273'; do
+  UNI="$UNI|$(printf "$c")"
+done
+for c in 200 201 202 203 204 205 206 207 210 211 212 213 214 215 220 221 222 223 224 225; do # U+2000-200D, U+2010-2015
+  UNI="$UNI|$(printf "\\342\\200\\$c")"
+done
+UNI="${UNI#|}"
 # Between the two words of "Agent tool": any run of spaces, tabs, a non-breaking space, a hyphen, or
 # emphasis marks (* _ and backticks), so "Agent  tool", "Agent-tool", "**Agent** tool" and "Agent **tool**" count.
 NBSP="$(printf '\302\240')"
@@ -60,8 +86,15 @@ names_in() {
   while IFS= read -r f; do
     n=$((n + 1))
     case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
-    # a link's path (".../en/sub-agents") is an address, not a use of the tool: blank it first
-    sed -E 's#https?://[^[:space:]),>|`]*##g' "$f" > "$T/stripped"
+    # a link's path (".../en/sub-agents") is an address, not a use of the tool: blank it first. Then
+    # normalise each line, one for one: an entity, an inline tag, a link's target, and any Unicode
+    # space, dash, zero-width or quote character become a space; so do " ' ~ ( ) [ ] { }
+    # (the line number is unchanged, and the report prints the line as written)
+    sed -E -e 's#https?://[^[:space:]),>|`]*##g' \
+      -e 's/&(nbsp|ensp|emsp|thinsp|ndash|mdash|zwsp|#160|#8203|#8211|#8212|#x[aA]0|#x200[bB]);/ /g' \
+      -e 's#</?(b|B|i|I|u|U|s|S|a|A|em|EM|strong|STRONG|code|CODE|tt|kbd|span|SPAN|del|mark|samp|var|small|sub|sup|br|BR|font)( [^>]*)?/?>#  #g' \
+      -e 's/\]\([^) ]*\)/ /g' -e "s/$UNI/ /g" -e "s/[][\"'~(){}]/ /g" "$f" > "$T/stripped" 2>/dev/null ||
+      { echo "$f: could not be read as UTF-8, so nothing was checked in it"; continue; }
     # the matches are found in the stripped copy (same line numbers); the report prints each line as written
     { grep -n -i -E "$NAMES_I" "$T/stripped"; grep -n -E "$NAMES_S" "$T/stripped"; } | cut -d: -f1 | sort -un |
       while IFS= read -r n; do printf '%s:%s\n' "$n" "$(sed -n "${n}p" "$f")"; done | grep -v -E "$keep" | sed "s|^|$f:|"
