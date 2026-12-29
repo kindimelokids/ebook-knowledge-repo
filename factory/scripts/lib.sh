@@ -513,6 +513,11 @@ $KR_PUSH_ERR
 # whatever else is edited or staged. (A reset to the commit before would unstage it.)
 KR_MOVE_COMMIT=""
 kr_take_back() {
+  kr_git merge-base --is-ancestor "$KR_MOVE_COMMIT" HEAD 2>/dev/null \
+    || die "the commit of the move was replaced in this checkout (amended?) and is not pushed. Nothing was dropped.
+  git said: $KR_PUSH_ERR
+  What the script committed is $KR_MOVE_COMMIT; HEAD has what replaced it. To keep it: git -C $(shquote "$KR_ROOT") push
+  If origin has moved, somebody may have the card: look there before you choose."
   kr_git update-ref HEAD "$KR_MOVE_COMMIT^" "$KR_MOVE_COMMIT" 2>/dev/null \
     || die "the move is committed in this checkout but not pushed, and another commit was made on top of it.
   Nothing is lost. git said: $KR_PUSH_ERR
@@ -529,7 +534,7 @@ kr_take_back() {
 # has: a move is either committed or it did not happen. Name files, never a directory:
 # whatever else is in it would be undone too. Callers have checked that the board was
 # clean, so nothing but the move itself is lost.
-MOVE_PATHS=(); MOVE_BASE=""
+MOVE_PATHS=(); MOVE_BASE=""; KR_NO_PUSH=""
 kr_begin_move() {
   # The board was clean when the script started. Somebody may have saved a file since.
   [ -z "$(kr_git status --porcelain --untracked-files=all -- "$@")" ] \
@@ -540,7 +545,9 @@ kr_begin_move() {
 kr_undo_move() {
   local code=$?
   trap - EXIT
-  if ! kr_git diff --quiet "$MOVE_BASE" HEAD -- "${MOVE_PATHS[@]}"; then
+  if [ -n "$KR_NO_PUSH" ]; then
+    warn "$KR_NO_PUSH"
+  elif ! kr_git diff --quiet "$MOVE_BASE" HEAD -- "${MOVE_PATHS[@]}"; then
     warn "the move is committed in this checkout, by this script or with another commit, but not pushed.
   To keep it: git -C $(shquote "$KR_ROOT") push
   To drop it, undo that commit first: git -C $(shquote "$KR_ROOT") log -2"
@@ -613,44 +620,53 @@ moved_once() { # an editor that saves a card where it was would put it in two co
       || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
   done
 }
-# kr_move_commit <token>: the commit that holds the move: the OLDEST of the newest 30 commits
-# whose message holds the token. The token is made up for this one commit (kr_commit_paths), so
-# nothing that landed before it has it, and a commit on top that copies the message (-C, --fixup,
-# a note that quotes it) is newer. Neither the message of the move, nor its paths, nor its tree
-# can tell it from a user's commit: a hook changes the tree, a sweeping commit has the paths.
-# Fails if there is none.
-kr_move_commit() {
-  local c; c="$(kr_git rev-list -n 30 --fixed-strings --grep="$1" HEAD | tail -n 1)"
+# kr_own_commit <token> <reflog length before>: the exact id of the commit the script just made.
+# A hook may amend it, or add commits on either side, so HEAD does not say. The reflog of HEAD
+# does: of the entries made since, the oldest whose commit holds the made-up token is ours, as it
+# was when it was made. Without a reflog: the oldest of the newest 30 commits that hold the token
+# (an amended one would be taken for ours). Fails if there is none.
+kr_own_commit() {
+  local c after n
+  after="$(kr_git reflog show --format=%H HEAD 2>/dev/null | wc -l | tr -d ' ')"; n=$((after - $2))
+  if [ "$n" -gt 0 ]; then
+    for c in $(kr_git reflog show --format=%H HEAD | awk -v n="$n" 'NR <= n { a[NR] = $0 } END { for (i = (NR < n ? NR : n); i > 0; i--) print a[i] }'); do
+      if kr_git log -1 --format=%B "$c" | grep -qF -- "$1"; then printf '%s' "$c"; return 0; fi
+    done
+  fi
+  c="$(kr_git rev-list -n 30 --fixed-strings --grep="$1" HEAD | tail -n 1)"
   [ -n "$c" ] && printf '%s' "$c"
 }
 kr_commit_paths() {
-  local msg="$1" idx err base token head tries=0; shift
+  local msg="$1" idx err base token head ours before tries=0; shift
   idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
   kr_own "$@"
   while :; do
     base="$(kr_git rev-parse HEAD)"
     token="Factory-Move: $$-$tries-$RANDOM$RANDOM"
+    before="$(kr_git reflog show --format=%H HEAD 2>/dev/null | wc -l | tr -d ' ')"
     err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
            && moved_once "$@" && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
-           && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg" -m "$token"; } 2>&1 )" \
+           && GIT_INDEX_FILE="$idx" kr_git -c core.logAllRefUpdates=always commit --quiet -m "$msg" -m "$token"; } 2>&1 )" \
       || { rm -f "$idx" "$idx.lock"; die "git refused the commit. git said:
 $err"; }
     rm -f "$idx"
-    # If another commit landed since $base was read, this one was built without it and
-    # would take it back. Drop this one, if it is still the newest, and build it again.
-    head="$(kr_git rev-parse HEAD)"
-    [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break
-    head="$(kr_move_commit "$token")" || die "the move is committed in this checkout, but other commits landed at the same
-  moment and it is not clear which one is it. Nothing is pushed. Look: git -C $(shquote "$KR_ROOT") log -5"
-    [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break      # theirs stands on ours
-    [ "$head" = "$(kr_git rev-parse HEAD)" ] || die "the move is committed in this checkout, built without commits that landed
-  before it, and other commits stand on it. Nothing is pushed, and nothing is dropped. Look: git -C $(shquote "$KR_ROOT") log -5"
+    ours="$(kr_own_commit "$token" "$before")" || die "the move is committed in this checkout, but it is not clear which commit it is. Nothing is pushed.
+  Look: git -C $(shquote "$KR_ROOT") log -5"
+    # Ours was built on $base. If another commit landed before it, it takes that commit back:
+    # drop it, if it is still the newest, and build it again. If not, it must not be pushed.
+    [ "$(kr_git rev-parse --verify --quiet "$ours^")" != "$base" ] || break
+    if [ "$ours" != "$(kr_git rev-parse HEAD)" ]; then
+      KR_NO_PUSH="commit $ours holds the move but was built without commits that landed before it, and would take their
+  changes back. Do NOT push. Nothing was dropped. Look: git -C $(shquote "$KR_ROOT") log -5"
+      die "the move was committed in this checkout after another commit landed, and then changed or covered.
+  $KR_NO_PUSH"
+    fi
     tries=$((tries+1))
-    kr_git update-ref HEAD "$head^" "$head"
+    kr_git update-ref HEAD "$ours^" "$ours"
     [ "$tries" -lt 5 ] || die "other commits keep landing in this checkout. One checkout per session: see
   factory/standards/claim-protocol.md#one-checkout-per-session"
   done
-  KR_MOVE_COMMIT="$head"
+  KR_MOVE_COMMIT="$ours"
   trap - EXIT
 }
 

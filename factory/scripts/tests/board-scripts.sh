@@ -1090,7 +1090,7 @@ reset_to_origin "$A"
 amended() { # amended <card> <file> <other card for the second session> <amend options...>
   local c="$1" f="$2" bc="$3"; shift 3
   reset_to_origin "$A"; reset_to_origin "$B"; rm -f "$A/$f" "$TMP/overtaken-46"
-  printf '#!/bin/sh\n[ -n "$GIT_INDEX_FILE" ] || exit 0\n[ -e %s ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s; git add %s\ngit commit -q --amend %s -- %s\n' "$f" "$f" "$f" "$*" "$f" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+  printf '#!/bin/sh\ncase "$GIT_INDEX_FILE" in *factory-index*) ;; *) exit 0 ;; esac\n[ -e %s ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s; git add %s\ngit commit -q --amend %s -- %s\n' "$f" "$f" "$f" "$*" "$f" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
   shim 'case " $* " in *" push "*) [ -e "'"$TMP"'/overtaken-46" ] || { : > "'"$TMP"'/overtaken-46"; "'"$B"'/factory/scripts/claim.sh" '"$bc"' >/dev/null 2>&1; } ;; esac'
   check "46 AC2 a hook amends our commit ($*), origin moves: refused" not_shimmed "$A" claim "$c"
   check "46 AC2 ... the user's file stays in HEAD"     equal "$(git -C "$A" show HEAD:$f 2>/dev/null)" x
@@ -1120,7 +1120,7 @@ landed_then() { # landed_then <card> <file> <hook command>
   shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
   : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > '"$f"' && "'"$REAL_GIT"'" add '"$f"' && "'"$REAL_GIT"'" commit -qm before -- '"$f"' )
 fi ;; esac'
-  printf '#!/bin/sh\n[ -n "$GIT_INDEX_FILE" ] || exit 0\n[ -e %s.v ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s.v; git add %s.v\n%s\n' "$f" "$f" "$f" "$3" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+  printf '#!/bin/sh\ncase "$GIT_INDEX_FILE" in *factory-index*) ;; *) exit 0 ;; esac\n[ -e %s.v ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s.v; git add %s.v\n%s\n' "$f" "$f" "$f" "$3" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
   check "46 AC2 a commit lands first, then ours changes ($3): refused" not_shimmed "$A" claim "$c"
   check "46 AC2 ... the user's commit is still in the history" equal "$(git -C "$A" log --format=%s | grep -c '^before$')" 1
   check "46 AC2 ... and the message says not to push"    says "Do NOT push"

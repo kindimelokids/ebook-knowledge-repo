@@ -200,10 +200,12 @@ commit, and stays staged. One exception: when this checkout has commits of its o
 moved, or origin changed a file you are editing or added one you have untracked, git puts staged edits back unstaged; the script
 then says how to get the staged version. None of this makes a shared checkout safe.)
 
-Every commit a script makes for a move ends with a line `Factory-Move: <number>`, made up for that one
-commit. It is how the script tells its own commit from yours when another commit lands beside it (a
-hook, a `git commit -C HEAD`): the script keeps every commit of yours and never pushes a move it
-cannot find. Leave the line in if you amend that commit.
+Every commit a script makes for a move ends with a line `Factory-Move: <pid>-<try>-<random>`, made up
+for that one commit. The script also notes the commit's id from the reflog as it is made. Together they
+are how it tells its own commit from yours when another commit lands beside it (a hook, a
+`git commit -C HEAD`, an amend). It drops only a commit it can prove is its own and still the newest; when
+that is not so (yours amended or covered it), it refuses, names the commit, and drops nothing. Leave the
+line in if you amend that commit.
 
 ## Worktree rule
 
