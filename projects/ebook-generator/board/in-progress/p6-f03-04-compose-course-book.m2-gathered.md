@@ -35,7 +35,7 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round 2 finding 2 (Medium), word for word, below. Done when each element named gets the style theme.css gives it
+- [x] AC1 — Round 2 finding 2 (Medium), word for word, below. Done when each element named gets the style theme.css gives it
   (worksheet field labels head face 10 pt bold; checklist statements head face 10 pt; MCQ option letters bold; table headers of
   worksheet and checklist Heavy), each by a named style in the `RenderInput` whose values a test pins against theme.css, and a test
   asserts which style each of these runs gets.
@@ -44,7 +44,7 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
 |---|----------|-----------|---------|------------------|
 | 2 | Medium | templates/course.ts:84,102,103,111,116,120,122; themes/course.ts:80-81 | More element-to-style mismatches with theme.css, which round 1's M3 did not list. (a) Worksheet field labels (write, draw, choose) use `body`, Charter 11 regular. The sample's `.field label` (:150) is head face, 10 pt, bold. (b) Checklist statements use `body`. The sample's `.check td.st` (:165) is head face, 10 pt. (c) The MCQ option letters use the regular `option` style. The sample has `.opts b`, which is bold. (d) Table headers (worksheet columns, checklist columns) use the regular `tableText`. The sample's `th` (:155) is Heavy. | On the screen PDF, the worksheet labels, checklist rows, option letters and table headers look different from the approved sample. The rule "every style is theme.css's" holds for the style table but not for which style each element gets. |
 
-- [ ] AC2 — Round 2 finding 3 (Medium), word for word, below. Done when each answer-key chapter heading reads as the sample's
+- [x] AC2 — Round 2 finding 3 (Medium), word for word, below. Done when each answer-key chapter heading reads as the sample's
   (`Chapter 1: Start with a Plan`; in Hindi `अध्याय 1: …`), its words from `languages` in the book's language (the existing
   `book.chapter.runningHead` wording, or a key of its own), and a test shows both languages.
 
@@ -70,7 +70,9 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed.
+- Full `npm test` 574 pass, 0 fail; `tsc --noEmit` clean; `npm run build` OK. `pre-review.sh` output:
+  `PASS (a)..(e)`, `OK ... all checks passed`.
 
 ## Review
 
@@ -81,3 +83,7 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, at the coordinator's request): seeded from that card's round 2 Mediums 2 and 3. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: built, app `7b28939` on `card/p6-f03-04-compose-course-book.m2-gathered`. AC1: four new named styles in the theme
+  (`fieldLabel` head 10 bold, `checkStatement` head 10, `optionLetter` head 10 bold tight, `tableHeader` head 10 Heavy), pinned in `THEME_CSS`, and a test of which
+  style each run gets. AC2: answer-key headings use the existing `book.chapter.runningHead` ("Chapter {n}: {title}", "अध्याय {n}: {title}"), N the chapter's own
+  number even when an earlier chapter has no answers; no catalogue change, so no new fixed words and `languages` untouched.
