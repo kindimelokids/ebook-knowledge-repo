@@ -133,3 +133,16 @@ Notes: Diff 2da2d535..e80bff54 plus 6b32a2c5; /bin/bash 3.2.57 at release 4fef05
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round-1 FAIL: fixing High 1 and Lows 2-4
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL (High 1: the bare-"Agent tool" rule dropped every use after punctuation or as a label; Lows 2-4). Fixed: tests first `f2a94cb8` (10 FAIL), fix `e80bff54` (the opposite rule: match anywhere, exempt only the three openings, never "Agent tool:"), dated corrections on the m1 done card. All 8 factory test scripts pass under bash 3.2.57; any-tool.sh 0 FAIL on this checkout (46 files) and `../ebook-app` (2). Next: round 2, fresh reviewer.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| no-opening-exemption | `p0f-48-any-tool-check-holes.m2-gathered.f1-no-opening-exemption` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
