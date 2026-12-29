@@ -4,7 +4,7 @@ title: "Write a Course book's outline and chapters as valid book content, in Eng
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-02-topic-check.m1-gathered, p6-f02-02-topic-check.m2-gathered]
 repo: ebook-app
@@ -143,3 +143,4 @@ Notes: Round 1 closed, checked against the file. High 1 fix (a) done: a bare imp
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 fixes, test-first on the same branch (`card/p6-f03-01-write-course-book`; tests red in the first commit after `7de23cc`, code in the next; head is the branch tip). Done: High 1 fix (a): `schema-check.ts` moved to `book-model` (`schemaProblem`, `unsupportedKeyword`, `strictSchema`, type `JsonSchema`), `ai-text` imports it and no longer exports `schemaProblem`; a test loads `book-model` in a child process and finds no module outside `src/modules/book-model/` (no `ai-text`, `metering`, `db`, `pg`). Medium 3: the year is the calendar year at the offset written in `createdAt` (`validate`'s doc comment, README, tests for +05:30 and -05:00). Medium 4: the Hindi check runs per group on the title, section headings, running text, each extra, and the outline's title and chapter titles. Medium 5: a too-few-cells row test. Medium 6: `ebook-app/test` added to `modules:` (line above). Low 7: `kind` names are not words (`countWords`, `prose`). Low 8: a recursive schema in strict mode is a plain `Error` from `complete` before any call. Low 9: the `book-model` tests carry `AC2:`. Medium 2 and the map edits from High 1 (`book-model` in `ai-text`'s "May call", `validate(content, createdAt)`, `schemaProblem` out of the `ai-text` row): not edited, routed to `p6-f02-map-sync-2`. Full suite 201 pass, 0 fail, 0 skipped; `tsc` and `build` ok; `git status` clean; a trial merge onto `ebe800b` is clean (aborted). `p6-f02-02-topic-check.m3-gathered` must now edit `book-model/schema-check.ts`. Paid calls: none. Keys: none read. Next: round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: closed. Round 2 PASS; findings 1-2 seeded as `p6-f03-01-write-course-book.m1-gathered`; `p6-f02-02-topic-check.m3-gathered` `modules:` gains `book-model`. Merged `--no-ff` in a throwaway worktree onto master `26c5311`: full suite 230 pass, 0 fail, 1 skipped (the knowledge-repo schema copy check, no knowledge repo beside the worktree), `tsc` and `build` ok; pushed as `4a73c11`; remote branch deleted.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Passed: round 2 VERDICT: PASS
