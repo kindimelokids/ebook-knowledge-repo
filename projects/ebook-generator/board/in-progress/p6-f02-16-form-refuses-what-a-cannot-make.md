@@ -89,7 +89,19 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 0 items fixed. At `d781312`: full `npm test`
+  572/572 pass; `tsc --noEmit` exit 0; `next build` exit 0 (one at a time); `git status` clean; branch pushed.
+- Branch `card/p6-f02-16-form-refuses-what-a-cannot-make`, base `origin/master` `894c19f`. Tests first: `fb54375` (tests only; 13
+  failed, 22 passed on the run before the code), code `d781312`.
+- `pre-review.sh` final output:
+  ```
+  PASS (a) every changed file is under a declared module
+  PASS (b) no relative new URL with import.meta.url under src/
+  PASS (c) a test-only commit precedes the first commit that touches src/
+  PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+  PASS (e) the working tree is clean
+  OK pre-review p6-f02-16-form-refuses-what-a-cannot-make: all checks passed
+  ```
 
 ## Review
 
@@ -103,3 +115,21 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 2, 4, 6; coordinator decision, owner-delegated: recommended option): AC1 also refuses a ticked "sensitive" box (refused, not hidden, so the form is unchanged for C); `modules:` adds `orders-form-complete.test.ts` (map §Files no module owns (c)); no migration or `setup()`, so not `start-up-database.test.ts` (d). Files to load add `known-issues-f02.md` whole and f05 §5. In local mode the topic check is the fake unless the owner sets `AI_LIVE=on` (`plans/milestones.md` §A); `p6-f02-17` refuses to make a book on the fake.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC2 also refuses any book language but English in A (round 2, finding 2: A renders English only; `p6-f03-05a`, D, renders Hindi). Who lifts it is asked of `p5-reorder-milestones-b-to-e` (a D card on `orders`).
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). Built: `orders.draft` answers `{refused:
+  'not-offered-yet', problems: [{field: 'topic' | 'sensitive' | 'type' | 'language', reason: 'not-offered-yet'}], orderId}`, every
+  field at once in form order, the draft kept as entered; a new `Problem` variant; the form shows each reason at its field (a
+  `FieldError` under the box, `data-error=sensitive`) and in one notice `data-notice=not-offered-yet`; six `form.notYet.*` keys in
+  `en` and `hi`. Order: incomplete first (no check), then the topic check, then a refused or `unavailable` outcome answers as
+  `p6-f02-05` built (AC4), then not-offered-yet. Why after the check: AC4 needs `orders-topic-refusal.test.ts`'s Hindi-book refusal
+  tests to pass unchanged, so a refused topic must beat the language refusal; f05 finding 5 thus stands for A (a how-to or Hindi
+  form spends one check; free locally). Without `contentPolicy`, the box, type and language are still refused. Map: `draft`'s
+  row ("the check is `draft`'s last step") is now behind, with the new refusal: for the map sync this card's Goal names.
+  Tests changed to expect AC1's refusal (AC4): `orders-topic-refusal.test.ts` "AC3: a clear topic … and a sensitive one" (the
+  sensitive half now expects `data-notice=not-offered-yet`, its id read from the address, the outcome still kept);
+  `orders-draft.test.ts` "AC2: a sensitive topic answers …" (now `not-offered-yet`, kept outcome, no second check);
+  `order-form-app.test.ts` "AC4 + AC5: a draft is found as entered …" (its box/case/Hindi draft is refused, so the id is read from
+  the address and asking again is refused on the same order). Helpers: `conditionals.ts` KNOWN gains the notice and the box error;
+  `explore.ts` adds one press with every box ticked and every radio and select at its last choice, so the drive reaches the box,
+  type and language reasons in Hindi. For `p6-f02-09` (C) to know: the pending `tests/f02-quote/price-held.test.ts:44,79` draft a
+  Hindi book and expect a price; while A's language refusal stands they will be refused `not-offered-yet` (whoever lifts it, asked
+  of `p5-reorder-milestones-b-to-e`).
