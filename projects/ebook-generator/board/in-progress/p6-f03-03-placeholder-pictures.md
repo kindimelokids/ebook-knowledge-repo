@@ -68,7 +68,9 @@ Known-issues lists by the rule for `images` (re-run 2026-12-29): the three above
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (a type error in a test). NOT RELEASED: one item open, see the handoff log.
+  `pre-review.sh` (final output): PASS (b), (c), (d), (e); FAIL (a) for `package-lock.json`, `test/images.test.ts`, `test/images-picture.test.ts`, `test/images-settings.test.ts`: not under `modules: src/modules/images package.json`. These are new files, no existing file was edited; the card's `modules:` omits its own tests and the lockfile that any `package.json` change rewrites.
+  Full `npm test`: 408 tests, 407 pass; the one failure, `test/start-up-database-app.test.ts` AC4, compares the shared OS temp folder and fails while other sessions run their own start-up tests (card `p6-f02-05a-start-up-test-tmpdir-race`); run alone with its own `TMPDIR` it passes 4 of 4. `tsc --noEmit` clean; `npm run build` succeeds, `git status` clean.
 
 ## Review
 
@@ -79,3 +81,5 @@ Known-issues lists by the rule for `images` (re-run 2026-12-29): the three above
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-1f155ad0: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: built on branch `card/p6-f03-03-placeholder-pictures` (pushed; tests `c71f331`, `5e551af` first and failing, code `e6c5193`). `src/modules/images` (public `index.ts`: `setup`, `connect`, `close`, `presets`, `styleGuide`, `make`, `settingsFromEnv`, `fakeAdapter`), adapter `adapters/placeholder/`, migration `001-images.sql` (presets seeded, one default), `sharp` 0.35.6 pinned in `package.json` (already a lockfile entry, optional via `next`; the lockfile now lists it as a direct dependency). NOT released: scope. `pre-review.sh` (a) fails on 3 new test files and `package-lock.json`, which the card's `modules:` does not name (the planner named neither; sibling cards name their tests). Next session: the coordinator adds `ebook-app/package-lock.json`, `ebook-app/test/images.test.ts`, `ebook-app/test/images-picture.test.ts`, `ebook-app/test/images-settings.test.ts` to `modules:` (or rules otherwise), then release to review.
+  Choices for the reviewer: (1) `make` answers `{ok: true, assetId, bytes, standIn}` or `{ok: false, failure}`, a superset of the map's `{bytes, standIn}` (callers need `assetId` for `Image.asset`). (2) Dollars to paise needs a rate, and ADR 0009 allows `AI_USD_INR` only inside `ai-text`, so `images` reads a new `IMAGE_USD_INR` (default 93.5, same source), not in ADR 0005's table: owner/coordinator to confirm or drop. (3) Preset names and palettes are a starting set of 5 (design in Phase 3 not read). (4) The picture takes about 2 s at 2067 x 1240 (ADR: about 1 s), 474 KB. (5) The worktree's `node_modules` is a clone of a sibling worktree's; no download.
