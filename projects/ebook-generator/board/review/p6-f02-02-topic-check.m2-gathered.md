@@ -125,7 +125,21 @@ Branch `card/p6-f02-02-topic-check.m2-gathered`, head `c667aae`, on master `59a5
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/schema-check.test.ts (AC2 tests); src/modules/ai-text/schema-check.ts:162 | The AC2 tests do not pin `SAME_VALUE` from either side. No test makes a cycle through `if` or through `else` (the if/then case goes through `then`). Every legal-recursion test reaches data only through `properties`, never directly through `items`, `additionalProperties` or `contains`. | Mutants that drop `'if'` or `'else'` from `SAME_VALUE` pass all 26 tests. With either one, `complete` on `{if:{$ref:'#'}}` or `{if:{type:'string'},else:{$ref:'#'}}` again makes 1 paid call and 1 metering row, then throws `RangeError` (reproduced): the bug AC2 closed. Mutants that add `items`, or `additionalProperties`+`contains`, also pass. They refuse the legal nested-list schema `{type:'array',items:{anyOf:[{type:'string'},{$ref:'#'}]}}` (reproduced). The code itself is right today: every loop and every legal recursion I tried behaves correctly. |
+| 2 | Low | src/modules/ai-text/schema-check.ts:148-158, 94 | `wrongShape` accepts shapes that the draft-07 metaschema (ajv 6) refuses and that no value can ever satisfy: `enum:[]`, `type:[]`, `anyOf:[]`, `oneOf:[]`. It also reads `type:null` as the type `"null"`: `Object.hasOwn(TYPES, null)` turns null into the string `"null"`. | `complete` with `{type:'object',properties:{k:{enum:[]}},required:['k']}` makes 1 paid call and 1 metering row, then returns `invalid-answer` on every call (reproduced). Only a hand-written schema can hit this. |
+| 3 | Low | schema-check.ts:168 (`loopFree`); test/schema-check.test.ts | No test needs the `loopFree` memo. | The mutant that drops it passes every test. A schema of 20 chained `$defs`, each `allOf:[{$ref:next},{$ref:next}]`, then takes 15.8 s in `unsupportedKeyword` instead of 2 ms, and it doubles with each level. This happens before the call, so nothing is paid. |
+
+Notes: Diff 59a51fe..c667aae, 7 files in declared modules; package.json untouched. Scratch worktree, npm ci: 147 tests, 146 pass, 1 skipped (copy check, no sibling; passes 1/1 when linked). tsc clean, build 0, git status clean; master 59a51fe ancestor (fast-forward). Tests first: 9225156 fails AC1/AC2, 7eed92e fails AC6 x2 and AC7, each on behaviour. AC2 loops all refused (anyOf/oneOf/not/if/else; $ref siblings; 3-def cycles; escaped refs; self allOf/0) with 0 calls, 0 records; legal recursion accepted (tree, null-terminated list, additionalProperties, contains, items, if.properties). 3,000-ref chain 48 ms; 10,000 RangeError before any call (unrealistic). AC6 vs ajv 6 on 85 schemas: no wrong-shape false refusals; only u-flag patterns and $ref:"" by design. 6 book samples validate. Mutants: 32 schema-check, 9 asData; survivors rows 1, 3 plus equivalent ones. AC5/AC8 asData prompt-only, round trip exact. AC4 copy byte-identical; skip names its path; README cp path resolves. Not covered by AC8: U+2329/232A, U+FE64/FE65, U+27E8/27E9 (no failure, UNVERIFIED). No paid call, no key read; cleanup done.
+````
+
+- Closure: Passed. Findings 1-3 to `p6-f02-02-topic-check.m3-gathered`; merged at 884b48b.
 
 ## Handoff log
 
