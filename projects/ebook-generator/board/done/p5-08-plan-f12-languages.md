@@ -149,88 +149,12 @@ wins over this table. Every list: read its header and INDEX (step 2).
 | 3, 6, 7, 12 | filed | known-issues-f12 §p5-08-plan-f12-languages round 1, module-tagged, INDEX line 4; named in cards 02-08's known-issues-f12 row | `known-issues-rule.sh` exit 0 |
 
 Checks after round 2: `excl.py` over 126 open cards, 0 pairs with a `p6-` card, 6 factory/planning pairs (Risk 18);
-`walk.py … p6-f12-` 0 violations; `any-tool.sh` and `known-issues-rule.sh` exit 0; `find` re-run: 18 lists. The node
-run of the final rule (`node rule.mjs 3`, scratchpad `p508/`; N = 2 gives 73/76, N = 4 gives 74/76):
-
-```
-ok [Deva] "y = mx + c" -> pass
-ok [Latn] "y = mx + c" -> pass
-ok [Deva] "x + y + z = 10" -> pass
-ok [Latn] "x + y + z = 10" -> pass
-ok [Deva] "(a + b)² = a² + 2ab + b²" -> pass
-ok [Latn] "(a + b)² = a² + 2ab + b²" -> pass
-ok [Deva] "Hyper Text Markup Language" -> pass
-ok [Latn] "Hyper Text Markup Language" -> pass
-ok [Deva] "pip install numpy pandas" -> pass
-ok [Latn] "pip install numpy pandas" -> pass
-ok [Deva] "HTML, CSS, JavaScript" -> pass
-ok [Latn] "HTML, CSS, JavaScript" -> pass
-ok [Deva] "10 kg, 5 km, 3 cm" -> pass
-ok [Latn] "10 kg, 5 km, 3 cm" -> pass
-ok [Deva] "DNA RNA ATP" -> pass
-ok [Latn] "DNA RNA ATP" -> pass
-ok [Deva] "Clean Code by Robert Martin" -> pass
-ok [Latn] "Clean Code by Robert Martin" -> pass
-ok [Latn] "α + β + γ = 180°" -> pass
-ok [Deva] "α + β + γ = 180°" -> pass
-ok [Deva] "y = mx + c." -> pass
-ok [Deva] "10 kg, 5 km, 3 cm." -> pass
-ok [Deva] "DNA RNA ATP." -> pass
-ok [Deva] "Clean Code by Robert Martin." -> pass
-ok [Deva] "HTML, CSS, JavaScript." -> pass
-ok [Deva] "Hyper Text Markup Language." -> pass
-ok [Latn] "x + y + z = 10." -> pass
-ok [Latn] "(a + b)² = a² + 2ab + b²." -> pass
-ok [Latn] "α + β + γ = 180°." -> pass
-ok [Deva] "x + y + z = 10." -> pass
-ok [Deva] "(a + b)² = a² + 2ab + b²." -> pass
-ok [Deva] "α + β + γ = 180°." -> pass
-ok [Latn] "y = mx + c." -> pass
-ok [Latn] "10 kg, 5 km, 3 cm." -> pass
-ok [Latn] "DNA RNA ATP." -> pass
-ok [Latn] "Clean Code by Robert Martin." -> pass
-ok [Latn] "HTML, CSS, JavaScript." -> pass
-ok [Latn] "Hyper Text Markup Language." -> pass
-ok [Latn] "\"name = input(\"Enter your name: \")\"" -> pass
-ok [Latn] "“name = input(\"Enter your name: \")”" -> pass
-ok [Deva] "\"name = input(\"Enter your name: \")\"" -> pass
-ok [Deva] "“name = input(\"Enter your name: \")”" -> pass
-ok [Deva] "यह कोड लिखें: “name = input(\"Enter your name: \")” और चलाएँ।" -> pass
-ok [Deva] "यह कोड लिखें: \"name = input(\"Enter your name: \")\" और चलाएँ।" -> pass
-ok [Deva] "चलाएँ: “pip install numpy pandas.”" -> pass
-ok [Deva] "print(\"Hello, world!\")" -> pass
-ok [Deva] "यह एक अध्याय है। This is a very important step. आगे बढ़ें।" -> Latn
-ok [Deva] "वह 5\" स्क्रीन है। This phone is very cheap. \"अच्छा\"" -> Latn
-ok [Deva] "This is a very important step.यह है।" -> Latn
-ok [Deva] "यह है।This is a very important step." -> Latn
-ok [Deva] "Python is easy to learn." -> Latn
-ok [Deva] "“यह” is a very good book." -> Latn
-ok [Deva] "Mix the flour and the water well!" -> Latn
-ok [Deva] "कहिए: \"How are you?\"" -> pass
-ok [Deva] "“This is a very important step.”" -> pass
-ok [Deva] "(This is a very important step.)" -> pass
-ok [Deva] "«This is a very important step.»" -> pass
-ok [Deva] "‘This is a very important step.’" -> pass
-ok [Deva] "कंप्यूटर (Computer) एक मशीन है।" -> pass
-ok [Deva] "हम Python में कोड लिखते हैं।" -> pass
-ok [Deva] "It is." -> pass
-ok [Latn] "The word नमस्ते means hello." -> pass
-ok [Latn] "राम घर जाता है।" -> Deva
-ok [Deva] "இது ஒரு நல்ல புத்தகம்." -> Taml
-ok [Latn] "ॐ नमः शिवाय" -> pass
-ok [Deva] "He said \"this is wrong. यह गलत है।" -> Latn
-ok [Deva] "pip install numpy pandas." -> Latn
-ok [Deva] "Introduction to Algorithms by Cormen." -> Latn
-ok [Deva] "Read “Introduction to Algorithms” by Cormen." -> pass
-ok [Deva] "पानी 100°C पर उबलता है। इसे H₂O कहते हैं।" -> pass
-ok [Deva] "अपने कंप्यूटर पर टर्मिनल (Terminal) खोलें और “python --version” लिखें।" -> pass
-ok [Latn] "In yoga, the pose called Tadasana (ताड़ासन) means mountain pose." -> pass
-ok [Latn] "Say “नमस्ते, आप कैसे हैं?” to greet someone politely." -> pass
-ok [Latn] "Use 2 cups of atta and 1 tsp of salt." -> pass
-ok [Deva] "Don’t do this, it is very bad." -> Latn
-ok [Deva] "" -> pass
-N=3: 76/76 as expected
-```
+`walk.py … p6-f12-` 0 violations; `any-tool.sh` and `known-issues-rule.sh` exit 0; `find` re-run: 18 lists. Node run
+of the final rule (`node rule.mjs 3`, scratchpad `p508/rule.mjs`): 76/76 cases as expected; N = 2 gives 73/76, N = 4 gives 74/76.
+- H1 examples: all ten pass in a Hindi and an English book, bare and ended with a full stop.
+- Code line: `"name = input("Enter your name: ")"` and its “ ” form pass, also inside a Hindi sentence.
+- Inch and no-space cases: `वह 5" स्क्रीन है। This phone is very cheap. "अच्छा"`, `…step.यह है।` and `यह है।This …` fail with Latn.
+- Hinglish: `Aap kaise ho.` and `Main ghar ja raha hoon.` fail with Latn (same rule file, checked after round 2).
 
 ## Review
 
