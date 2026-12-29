@@ -4,7 +4,7 @@ title: "Open the order form when signed in; be sent to sign in otherwise"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/package.json, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/accounts, ebook-app/src/modules/orders]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: ebook-app
@@ -194,3 +194,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL (High 1: the literal-word check still lets words through) split into `p6-f02-01-order-form.f1-no-word-outside-t`; round 2 Medium 2 went to `p6-f02-01-order-form.m1-gathered` (AC8). Highs 1-3 of round 1 stay fixed. Closes as split: branch `card/p6-f02-01-order-form` is pushed at `dfcc2c2` and NOT merged (`chain.sh --may-merge` exit 2: open `p6-f02-01-order-form.f1-no-word-outside-t`); the gate's merge item stays unticked. The fix card starts from `chain.sh --tip` (this branch). Chain listed in HANDOFF Known gaps; dependents 02, 03, 04, 05 and m1 re-pointed to the fix card. Next: the fix card, then the card that passes last merges the chain.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. round 2 split into 1 fix card
