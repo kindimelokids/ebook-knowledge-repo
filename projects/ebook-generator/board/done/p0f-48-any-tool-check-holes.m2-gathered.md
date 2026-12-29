@@ -4,7 +4,7 @@ title: "any-tool.sh name check m2: true commit record, dated record correction, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/tests/any-tool.sh, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.m1-gathered.md, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.md]
 depends_on: [p0f-48-any-tool-check-holes.m1-gathered]
 repo: knowledge-repo
@@ -147,3 +147,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL (High 1: an Agent tool at the start of a wrapped or indented line is exempt, so a mid-sentence use passes silently; Lows 2-3 folded into the fix card). Split into `p0f-48-any-tool-check-holes.m2-gathered.f1-no-opening-exemption` (coordinator decision 2026-12-29, owner-delegated: recommended option: no opening exemption, loud over-matching preferred; recorded in HANDOFF.md §Decisions). AC3 unticked; AC1, AC2, AC4-AC6 stand.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. round 2 split into 1 fix card(s)
