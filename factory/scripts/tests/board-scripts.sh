@@ -132,7 +132,7 @@ q46() { { printf '## Review\n\n'; round 1; printf 'VERDICT: FAIL\n\nIt quotes ho
 q46 '## Review — round 2 outcome: SPLIT' q46-split
 q46 '## Review — round 2 outcome: ACCEPTED LIMITATION' q46-acc
 q46 '## Review — round 2 outcome: SPLIT' q46-done
-for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k; do make_card todo "$c" </dev/null; done
+for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k c46-l c46-n c46-o1 c46-o2 c46-p c46-q c46-r; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
 make_card todo park <<'EOF'
 ## Review
@@ -1083,6 +1083,52 @@ on_top() { # on_top <card> <file> <git commit options...>: the commit that follo
 on_top c46-h notes-46.txt -m '"notes for: $(git log -1 --format=%s)"' -- notes-46.txt
 on_top c46-i fix-46.txt --fixup=HEAD
 on_top c46-j copy-46.txt -C HEAD
+reset_to_origin "$A"
+
+# A hook amends the script's own commit and origin moves before the push: the amended commit is
+# the user's, not the script's, so the undo must not drop it. (Round 1 of the fix card.)
+amended() { # amended <card> <file> <other card for the second session> <amend options...>
+  local c="$1" f="$2" bc="$3"; shift 3
+  reset_to_origin "$A"; reset_to_origin "$B"; rm -f "$A/$f" "$TMP/overtaken-46"
+  printf '#!/bin/sh\n[ -n "$GIT_INDEX_FILE" ] || exit 0\n[ -e %s ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s; git add %s\ngit commit -q --amend %s -- %s\n' "$f" "$f" "$f" "$*" "$f" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+  shim 'case " $* " in *" push "*) [ -e "'"$TMP"'/overtaken-46" ] || { : > "'"$TMP"'/overtaken-46"; "'"$B"'/factory/scripts/claim.sh" '"$bc"' >/dev/null 2>&1; } ;; esac'
+  check "46 AC2 a hook amends our commit ($*), origin moves: refused" not_shimmed "$A" claim "$c"
+  check "46 AC2 ... the user's file stays in HEAD"     equal "$(git -C "$A" show HEAD:$f 2>/dev/null)" x
+  check "46 AC2 ... and nothing is only staged"        equal "$(git -C "$A" status --porcelain)" ""
+  check "46 AC2 ... and the message says the commit was replaced" says "replaced"
+  rm "$A/.git/hooks/post-commit"
+}
+amended c46-l amend-46.txt c46-o1 --no-edit
+amended c46-n amend-46b.txt c46-o2 -m '"my words"'
+reset_to_origin "$A"
+
+# A commit of the user's that lands before ours with exactly our message must not be taken for ours.
+reset_to_origin "$A"; rm -f "$TMP/landed-46"
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > same-46.txt && "'"$REAL_GIT"'" add same-46.txt && "'"$REAL_GIT"'" commit -qm "claim(c46-p): '"$(id_in "$A")"'" -- same-46.txt )
+fi ;; esac'
+check "46 AC2 a user's commit with our message lands first" shimmed "$A" claim c46-p
+check "46 AC2 ... is kept, with the claim built on it"  equal "$(git -C "$A" show origin/master:same-46.txt 2>/dev/null)" x
+check "46 AC2 ... and the claim is on origin"           in_col "$A" in-progress c46-p
+reset_to_origin "$A"
+
+# A commit lands before ours, and ours is then amended or has a commit copied on top: ours takes
+# the user's file back, and must not be pushed. The message says so.
+landed_then() { # landed_then <card> <file> <hook command>
+  local c="$1" f="$2"
+  reset_to_origin "$A"; rm -f "$TMP/landed-46" "$A/$f"
+  shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > '"$f"' && "'"$REAL_GIT"'" add '"$f"' && "'"$REAL_GIT"'" commit -qm before -- '"$f"' )
+fi ;; esac'
+  printf '#!/bin/sh\n[ -n "$GIT_INDEX_FILE" ] || exit 0\n[ -e %s.v ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s.v; git add %s.v\n%s\n' "$f" "$f" "$f" "$3" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+  check "46 AC2 a commit lands first, then ours changes ($3): refused" not_shimmed "$A" claim "$c"
+  check "46 AC2 ... the user's commit is still in the history" equal "$(git -C "$A" log --format=%s | grep -c '^before$')" 1
+  check "46 AC2 ... and the message says not to push"    says "Do NOT push"
+  check "46 AC2 ... and does not advise it"              silent "To keep it: git"
+  rm "$A/.git/hooks/post-commit"
+}
+landed_then c46-q u32-46.txt "git commit -q -C HEAD -- u32-46.txt.v"
+landed_then c46-r u33-46.txt "git commit -q --amend -m 'my words' -- u33-46.txt.v"
 reset_to_origin "$A"
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
