@@ -4,14 +4,14 @@ title: "Per-book payment: the dead letter of jobs' own queues, a held event in a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/src/modules/db, ebook-app/test/billing.test.ts, ebook-app/test/db.test.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M1
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fe54cef2
+claimed_at: 2026-12-29T23:04:36+0530
+branch: card/p6-f02-07-per-book-payment.m1-gathered
 created: 2026-12-29
 ---
 
@@ -74,3 +74,4 @@ fixed in that card), verbatim from that card's §Review. Finding 3 comes first: 
 
 - 2026-12-29: written from `p6-f02-07-per-book-payment` round 1, Mediums 3-8 and Lows 10, 12, 13. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
