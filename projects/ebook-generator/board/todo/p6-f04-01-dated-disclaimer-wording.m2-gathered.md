@@ -58,6 +58,8 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 |---|----------|-----------|---------|------------------|
 | 6 | Low | card Pre-flight ("151 tests, 7 failing before the code") | The number is wrong. At 1ec084f (only the test file changed) the disclaimer file fails 5 of 15 tests (the AC1, AC2, AC3, AC4 and AC8 (m1) tests), and no other file changed. AC7 passes on the old code, which is right for a regression guard. | A stated figure does not match a re-run (pre-flight's "re-run every number"). |
 
+- [ ] AC6 — Coordinator edit 2026-12-29 (from `p6-f02-map-sync-2` round 1 finding 3). The worker process needs the same guard, but no worker entry exists in the app yet. Done when the start-up check is one exported `content-policy` function (for example `guardDraftsAtStart({mode, now})`) that `register` calls, with tests, so the card that creates the worker entry calls the same function; the card records which card that is (grep the board for the worker entry) and adds a dated note to that card's handoff log.
+
 ## Files to load
 
 | Path | Why |
@@ -83,3 +85,4 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 ## Handoff log
 
 - 2026-12-29 implementer: seeded at the closure of `p6-f04-01-dated-disclaimer-wording.m1-gathered`. Not claimed.
+- 2026-12-29 coordinator: added AC6 (worker-process half of the start-up guard, from `p6-f02-map-sync-2` round 1 finding 3).
