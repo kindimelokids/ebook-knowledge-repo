@@ -63,15 +63,30 @@ Later cards and the test suites assume the base exists: `p6-f02-07`, which is in
 
 | AC | Evidence |
 |---|---|
-| AC1 | `board/todo/p6-f02-05a-order-draft-kept.md`: the orders base (`setup`, `createOrders`, `orders_orders`, `draft` with the check, `eraseUser`, the web start-up's `db.connect` and `setup()` calls), 5 criteria, modules `orders`, `src/instrumentation.ts`, `test`, depends on `01.f1-no-word-outside-t` and `02` (both done); a drift split named in its log. Routing: 05 → 05a, and 08 → 05, 09 → 08, 10 → 09, 11 → 07 + 10, 12/13 → 11, 14 → 12 + 13, 15 → 13 + 14, so every later f02 card reaches 05a (08's log notes it). `p6-f04-01…m2` also depends on 05a |
+| AC1 | `board/todo/p6-f02-05a-order-draft-kept.md`: the orders base (`setup`, `createOrders`, `orders_orders`, `draft` with the check, `eraseUser`, the web start-up's database and `setup()` calls), 5 criteria, modules `orders`, `src/instrumentation.ts`, `next.config.ts`, `test`, depends on `01.f1-no-word-outside-t` and `02` (both done); a drift split named in its log. Routing: 05 → 05a, and 08 → 05, 09 → 08, 10 → 09, 11 → 07 + 10, 12/13 → 11, 14 → 12 + 13, 15 → 13 + 14, so every later f02 card reaches 05a (08's log notes it). `p6-f04-01…m2` also depends on 05a |
 | AC2 | map row `content-policy`: `refusedTopics(lang) → [{category, reason}] \| {error: 'invalid-input', field: 'lang'}`, three rejected alternatives; surface §Routes row `/refused-topics`; built by `board/todo/p6-f02-05b-refused-topics-read.md` (modules `content-policy`, `test`) |
 | AC3 | plan §Module exclusivity map: rows `m/orders`, `m/content-policy`, `src/instrumentation.ts`, `ebook-app/test` and the "Re-cut check" paragraph with the safe order on `ebook-app/test`. 05a and 05b share nothing with 07 (package.json, db, jobs, billing); 05a vs `p6-f04-01…m2` share `instrumentation.ts` and `test` and are ordered by `depends_on`; 05b vs `…m2` share `content-policy` and `test`, held apart by `claim.sh` (exact-string match, `lib.sh` `module_holder`); every new card lists `ebook-app/test`, never a file under it |
 | AC4 | 07 does **not** need `createOrders`: in ebook-app master `631e716`, `tests/f02-pay` `billing-pay`, `billing-events`, `billing-invariants` and `jobs` (+`helpers/boot-entry.ts`) build `lazyWorld([... 'billing', 'jobs', 'catalog', 'db'])` or `{jobsOnly: true}`; only `orders-pay` and `worker-kill` pass `{orders: true}` (`support.ts` `WHERE.orders` names `p6-f02-11`). Dated note in `board/in-progress/p6-f02-07-per-book-payment.md`, pushed first (`4a37229e`): go on, record those two files as expected red |
 | AC5 | plan §Phase table (05a phase 3, 05b phase 4, 05 phase 5, 08-15 renumbered 6-12; `test` and `src/instrumentation.ts` in the modules column), exclusivity rows, Risk 15, re-cut known-issues accounting (20 lists), §Cards produced. Dated log notes on `p6-f02-05`, `-07`, `-08`, `-11` (`src/instrumentation.ts` added to `modules:`), `p6-f04-01…m2` (`depends_on` + 05a); new cards 05a, 05b carry their creation note |
 
+Round 1 fix (2026-12-29, coordinator's instructions for each finding):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 High | yes: 05a AC5 refused in every mode; ADR 0002 D1, D6 | 05a AC4: `DATABASE_URL`, else under `APP_MODE=local` an `embedded-postgres` (`LOCAL_PG_DIR`, `LOCAL_PG_PORT`), else refuse; Risk 15 weighs refuse-everywhere (rejected, D1), local embedded (chosen), warn only; surface §Settings rows; `p6-f04-01…m2` log: "local work is never blocked" holds | `grep -n 'embedded-postgres' board/todo/p6-f02-05a*.md plans/feature-02-order.md architecture/module-map-surface.md` |
+| 2 High | yes: the two sentences, and the sections listed were not in the plan | both sentences replaced; a second accounting table in the plan names every section tagged `orders`, `app`, `content-policy` or `test` (awk over all 20 lists' `Modules:` lines), each carried or dropped; f05 r2 f5 decided: topic check last (05a AC2, `p6-f05-11` AC2, map `orders`) | plan §Known-issues accounting, second re-cut table |
+| 3 Medium | yes | 05a AC4 names exactly four `setup()` calls, `billing`'s excluded even after 07 merges | 05a AC4 |
+| 4 Medium | not run (no Next run in a planning card) | 05a AC4: `register` closes its pool, a test reaches the database from a second `db` instance; 05 AC3: route proof under `next dev` and `next build` + `next start`, UNVERIFIED until run | 05a AC4, 05 AC3 |
+| 5 Medium | yes: `newOrders` has no `await` | 05a AC1: `createOrders` synchronous; both `support.ts` files and VERIFY §Invariants in Files to load | 05a Files to load |
+| 6 Medium | yes: `leak-probe.ts` never calls `stop()` | 05a AC5: Postgres started by the app inside its process group via `LOCAL_PG_DIR`/`LOCAL_PG_PORT`; the risk named; run that test first; split path restated (AC1-AC3 kept, AC4-AC5 to a new card) | 05a AC5, Risk 15 |
+| 7 Medium | yes | 11 AC5 names `src/instrumentation.ts` and the worker entry's start-up; `depends_on` + `p6-f04-01…m2` | 11 front matter, AC5 |
+| 8 Medium | yes | Risk 15 weighs three options for `draft`'s answers, three for the start-up database, two for the refusal order | plan Risk 15 |
+| 9 Low | yes | `architecture/INDEX.md` 86 → 89, `plans/INDEX.md` 178 → 239 (both outside this card's `modules:`, done at the coordinator's word) | `wc -l` |
+| 10 Low | yes | the re-cut check names `p6-f02-tsconfig-tests.m1-gathered` and `p6-f02-pending-test-suites.m2-gathered` and why they may run beside 05a/05b/05 | plan §Module exclusivity map |
+
 Owner-delegated 2026-12-29: recommended option, each (plan Risk 15): the three-card re-cut; `draft`'s refusal shapes;
 `refusedTopics` module-level, reason only; the page path `/refused-topics`; start-up refuses without `DATABASE_URL`;
-the safe order on `ebook-app/test`; 07 goes on.
+the safe order on `ebook-app/test`; 07 goes on; (round 1) local `embedded-postgres` at start-up (coordinator decision); the topic check last in `draft`.
 
 ## Review
 
@@ -105,3 +120,4 @@ the safe order on `ebook-app/test`; 07 goes on.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner): done, to review. Wrote 05a and 05b, re-cut 05, noted 07 (AC4, pushed first), 08, 11, `p6-f04-01…m2`; map rows `content-policy` and `orders`, surface `/refused-topics`; plan table, exclusivity, Risk 15, accounting. No code.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). planning done; reviewer-plan next
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL; fixing Highs 1-2, Mediums 3-8, Lows 9-10 (coordinator)
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner): round 1 fixes done (Highs 1-2, Mediums 3-8, Lows 9-10; table in Pre-flight). Cards edited again: 05a, 05, 11, `p6-f04-01…m2`, `p6-f05-11` (AC2, dated note). Outside `modules:` at the coordinator's word: `architecture/INDEX.md`, `plans/INDEX.md` line counts. To review, round 2.

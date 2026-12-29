@@ -51,7 +51,9 @@ any case or picture template exists.
 - [ ] AC2 — Given the order form in English and Hindi, when it opens, then every type is still offered with its fields
   (`p6-f02-01` AC2's tests pass unchanged), and an off-sale type is marked with the words "not on sale yet" from
   `languages`. Given a complete draft of an off-sale type, when the user goes on to the summary, then no price shows, no
-  pay control shows, the reason shows, and the draft is kept as entered (f02 AC28's keep-as-entered).
+  pay control shows, the reason shows, and the draft is kept as entered (f02 AC28's keep-as-entered). *(2026-12-29,
+  `p6-f02-recut-05`.)* `orders.draft` refuses an off-sale type `{refused: 'type-not-for-sale', orderId}` before its
+  topic check, so the try spends no `ai-text` call (known-issues-f05 §p5-04 round 2, finding 5; map row `orders`).
 - [ ] AC3 — Given an off-sale type, when the order API is asked to quote it or to start its payment (the routes behind
   `p6-f02-09` and `p6-f02-11`, called directly, not through the form), then each refuses with `type-not-for-sale` and
   writes no quote, no payment and no order. Given a draft quoted while its type was on sale that is then taken off,
@@ -112,3 +114,4 @@ f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one foll
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth`: regraded to payment code (reviewer Opus 5.5 `xhigh`, author Sonnet 5.5 `high`); AC3 gains the rule that the `PaymentConfirmed` path never reads `typeForSale`, with its test. Still 5 criteria.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth` round 1 (PASS): Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 1). Owner-delegated 2026-12-29: recommended option. AC5 walks only the groups of cards in this card's `depends_on` closure: `p6-f04-13`, `p6-f09-11` and `p6-f11-10` are dropped from its list (none is upstream; each may be claimed before, with or after this card, so their groups may not exist when it ends). The Files to load row for `board/todo/p6-f09-11-pay-and-refund-e2e.md` is dropped (a card in another chain). AC3's rule is unchanged. Owner bulk review item 22 (`plans/phase-5-gate.md` §1).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC2 gains the order of `draft`'s refusals: an off-sale type is refused before the topic check (known-issues-f05 §p5-04 round 2, finding 5, decided by `p6-f02-recut-05` round 1; owner-delegated 2026-12-29: recommended option). `p6-f02-05a` makes the topic check `draft`'s last step.

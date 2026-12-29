@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test, ebook-app/src/instrumentation.ts]
-depends_on: [p6-f02-07-per-book-payment, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2]
+depends_on: [p6-f02-07-per-book-payment, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2, p6-f04-01-dated-disclaimer-wording.m2-gathered]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -52,7 +52,11 @@ its own process, every queue's handler) and `orders`' subscription to `billing.P
   confirmation delivered twice, then the order is accepted once.
 - [ ] AC5 — Given the worker process exits with an error while the local run command runs, when it does, then a new
   worker starts and a pending confirmation is still handled once (`adr/known-issues-adr.md` §ADR 0002 round 1,
-  finding 5).
+  finding 5). *(Re-cut 2026-12-29.)* Given either process starting, then `src/instrumentation.ts` `register` adds
+  `billing.setup()` after `p6-f02-05a`'s four `setup()` calls and starts a `web` `jobs` instance for the event route's
+  enqueue (ADR 0002 Decision 1a), and the worker entry gets its database the same way (`DATABASE_URL`, or the local
+  `embedded-postgres` the web process started, reused on its port), runs the same `setup()` calls and then
+  `p6-f04-01-dated-disclaimer-wording.m2-gathered`'s exported start-up check (that card's AC6), each shown by a test.
 
 ## Files to load
 
@@ -96,3 +100,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (coordinator edit): now depends on `p6-f02-map-sync-2` (the map rows for `createOrders`' content-policy instance, `listFor`, `refundUnclaimed`, and `jobs`/`db`); added to `depends_on`. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): this card builds `orders.listFor(userId)` (f08 plan row 6's shape; the pay suite's orders tests call it); its `PaymentConfirmed` handler leaves a second payment for an accepted order `unclaimed` and calls no `refundUnclaimed` (`p6-f09-09` adds it). Map `orders` row and Subscribes to. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05`): `ebook-app/src/instrumentation.ts` appended to `modules:`. `p6-f02-05a-order-draft-kept` makes the web process's start-up connect `db` and run each module's `setup()`; when this card wires `billing` and `jobs` into the web process, it adds `billing.setup()` to that list (and `jobs.start()` for a `web` instance, if the web process enqueues), and the worker entry it creates does the same connect-and-setup, then calls `p6-f04-01-dated-disclaimer-wording.m2-gathered`'s exported start-up check (that card's AC6). `orders.setup()` and `createOrders` exist from 05a. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC5 now names `src/instrumentation.ts` and the worker entry's start-up (round 1 finding 7: map §Files no module owns needs an AC to name the file); `p6-f04-01-dated-disclaimer-wording.m2-gathered` added to `depends_on`, as its exported guard is called here. The earlier log note's work is now this criterion.

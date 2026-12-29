@@ -54,7 +54,11 @@ again", and a clear or sensitive topic goes on. Anyone, signed in or not, can re
 - [ ] AC3 — *(re-cut 2026-12-29)* Given a clear or a sensitive topic, when the user goes on, then the form's request
   calls the `orders.draft` of `p6-f02-05a` (with the `orderId` it answered before, if any) and goes on with `{orderId}`;
   `app` builds `createOrders` with `contentPolicy` (`createContentPolicy({ai, now})` over `ai-text` by setting) once per
-  process, and the next try on a refused or unavailable draft passes that draft's `orderId`.
+  process, and the next try on a refused or unavailable draft passes that draft's `orderId`. That composition connects
+  `db` from `process.env.DATABASE_URL` once per process (05a's `register` closes its own pool), and a rendered test
+  drives the form's go-on to a stored draft under `startApp` (`next dev`) and once after `next build` + `next start`:
+  the route reaches the database the start-up prepared (UNVERIFIED until run; `p6-f02-recut-05` review round 1,
+  finding 4).
 - [ ] AC4 — Given English or Hindi and a 360 px window, when these messages show, then their words come from
   `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5.
 - [ ] AC5 — *(coordinator edit 2026-12-29, m1 round 2 finding 4)* Under `npm test` (the rendered drive) and `APP_MODE=local`, `ai-text` uses its fake adapter unless a real-call test opts in explicitly; `npm test` makes no paid call even when a key is present. A test proves it.
@@ -74,7 +78,7 @@ again", and a clear or sensitive topic goes on. Anyone, signed in or not, can re
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion, each is accounted in the plan |
 
-Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29): `known-issues-f12.md` above; no section of any other list is tagged with them.
+Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-29 by `p6-f02-recut-05`): `known-issues-f12.md` above; every other section tagged with them is accounted in the plan's §Known-issues accounting (re-cut tables), none as this card's criterion.
 
 ## Out of scope
 
@@ -101,3 +105,5 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): STOPPED, no code written. AC3 needs the list of every category `content-policy` holds, but `content-policy` exports no such function (`createContentPolicy` returns only `checkTopic`, `disclaimer`, `draftsInForce`, `setDisclaimer`; the module-map row names none), and `ebook-app/src/modules/content-policy` is not in this card's `modules:`. Reading `policy_refused_topics` from `app` or `orders` would break table ownership. Re-cut: add a content-policy card (or add `ebook-app/src/modules/content-policy` to `modules:` here) with a read function, e.g. `refusedTopics(lang) → [{category, description, reason}]`, and its map row. Also unwired and in scope of `app`: no `db.connect`/`setup` at start-up and no `createOrders`/`createContentPolicy` composition exist yet (`orders` has only the screen; no `draft`, no `orders_orders` table, no migration), so this card also creates `createOrders`, `draft`, the first `orders_` table with its deletion row (rule 8), and the app's db start-up: size it accordingly. Worktree has no node_modules.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to todo/. needs content-policy read function outside declared modules; see handoff log
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05`): re-cut. The orders base moved to the new `p6-f02-05a-order-draft-kept` and the list's read to the new `p6-f02-05b-refused-topics-read`; both added to `depends_on`. Goal rewritten; old AC1 and AC2 merged into AC1, reading `draft`'s answers; AC2 (was AC3) reads `refusedTopics(lang)` on `/refused-topics`; AC3 (was AC4) changed from building `draft` to calling it and composing `createOrders` in `app`; AC4, AC5 were AC5, AC6, unchanged (five criteria, task-sizing). `modules:` unchanged. Files to load: the account-deletion row went with the base; the surface page added.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC3 gains the composition's `db` connection from `DATABASE_URL` and the route proof under `next dev` and `next build` + `next start` (round 1 finding 4); the Files-to-load note under the table no longer claims no other list is tagged (finding 2).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): wording of AC3's source corrected. No criterion changed.

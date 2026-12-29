@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/orders, ebook-app/src/instrumentation.ts, ebook-app/test]
+modules: [ebook-app/src/modules/orders, ebook-app/src/instrumentation.ts, ebook-app/next.config.ts, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
 claimed_by:
@@ -31,8 +31,9 @@ created: 2026-12-29
 The orders base, cut out of `p6-f02-05` by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15). `orders`
 gets its data and its first behaviour: `setup()`, `createOrders`, the `orders_orders` table with its account-deletion
 row honoured by `eraseUser`, and `draft`, which keeps the form as the user's open order and runs the topic check itself,
-keeping the outcome (map row `orders`, A26). The web process connects its database and runs every module's `setup()`
-at start-up, so a route and `p6-f04-01-dated-disclaimer-wording.m2-gathered`'s start-up check have a database. No
+keeping the outcome (map row `orders`, A26). The web process gets its database at start-up as ADR 0002 Decisions 1
+and 6 have it (locally `embedded-postgres`, started by the same command), and runs the named modules' `setup()`, so
+`p6-f04-01-dated-disclaimer-wording.m2-gathered`'s start-up check and `p6-f02-05`'s first route have a database. No
 screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 card reaches this one through `05`.
 
 ## Why these dependencies
@@ -44,29 +45,45 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 ## Acceptance criteria
 
 - [ ] AC1 — Given the module, then `orders/index.ts` exports `setup()` (runs `db.migrate('orders', …)` over its own
-  `migrations/` folder, creating `orders_orders`) and `createOrders({now, catalog, accounts, billing?, contentPolicy?})`
-  as map row `orders` has it; `billing` is accepted and unused here (`p6-f02-11`'s); built with `{now, catalog,
-  accounts}` only (as `tests/f02-quote/support.ts` builds it), `draft` keeps the form with no outcome and answers
-  `{orderId}` (A26).
+  `migrations/` folder, creating `orders_orders`), `eraseUser(userId, bookIds)` (erases every `orders_orders` row of
+  that user, another user's stay: `account-deletion.md`, rule 8) and `createOrders({now, catalog, accounts, billing?,
+  contentPolicy?})` as map row `orders` has it. `createOrders` is **synchronous**: it returns the functions, never a
+  Promise (`tests/f02-quote/support.ts` `newOrders` reads `o.draft` without `await`). `billing` is accepted and unused
+  here (`p6-f02-11`'s); built without `contentPolicy`, `draft` keeps the form with no outcome and answers `{orderId}` (A26).
 - [ ] AC2 — Given a signed-in user's form and `contentPolicy`, when `draft(form, {userId})` runs, then the form is kept
   as entered as that user's open order in `orders_orders`, `contentPolicy.checkTopic(topic, lang, {orderRef: orderId})`
   runs once, outside any `db.tx` (map rule 9, `provider-calls.md` §The rule: a test counts open transactions on a
   separate connection when the fake check is called, as `tests/f02-pay` invariant 5 does), its outcome is kept with
   the form, and the answer is: clear or sensitive → `{orderId}`; refused → `{refused: 'topic', category, reason,
-  orderId}` (`reason` in the form's language); could not run → `{refused: 'check-unavailable', orderId}`.
+  orderId}` (`reason` in the form's language); could not run → `{refused: 'check-unavailable', orderId}`. The topic
+  check is `draft`'s **last** step: a refusal decided without a model call (a missing field, `p6-f02-08`; a type off
+  sale, `p6-f05-11`) answers before it and spends no `ai-text` call (known-issues-f05 §p5-04 round 2, finding 5;
+  map row `orders`); here, with neither built yet, a test shows the check is reached only after the form is stored.
 - [ ] AC3 — Given an open order, when `draft(form, {userId, orderId})` runs again, then the same row is updated, and the
   check runs again only when the topic or the language changed or the kept outcome is `unavailable`; otherwise the kept
   outcome is reused and `checkTopic` is not called (shown by a counting fake). An `orderId` that is another user's, or
   that no open order has, changes nothing and answers `{refused: 'not-found'}`.
-- [ ] AC4 — Given a user with open orders, when `eraseUser(userId, bookIds)` runs, then every `orders_orders` row of that
-  user is erased and another user's rows stay (`architecture/account-deletion.md`: `orders_orders` → erased, rule 8).
-- [ ] AC5 — Given the web process starting (`src/instrumentation.ts` `register`), then after the stand-in refusal it
-  already makes it calls `db.connect` with `DATABASE_URL`, then `setup()` of every module on master that exports one,
-  in rank order (`metering`, `catalog`, `content-policy`, `orders`); without `DATABASE_URL` it refuses to start with a
-  message naming the variable (owner-delegated 2026-12-29: recommended option, plan Risk 15); a second `register` in
-  one process connects nothing twice. `npm test` stays green: `test/helpers/server.ts` `startApp` gives the app a
-  throwaway Postgres (`test/helpers/pg.ts`) unless the caller passes `DATABASE_URL`, and `test/instrumentation.test.ts`
-  is amended only for the database.
+- [ ] AC4 — Given the web process starting (`src/instrumentation.ts` `register`, after the stand-in refusal it already
+  makes), then its database is, by ADR 0002 Decisions 1 and 6: `DATABASE_URL` when set, in any mode; else, under
+  `APP_MODE=local`, an `embedded-postgres` it starts (the package and calls `test/helpers/pg.ts` uses, imported only on
+  this path, as it is a devDependency) with its data in `LOCAL_PG_DIR` (default `.tmp/postgres`, git-ignored by the
+  existing `.tmp/` line, kept between runs) on `LOCAL_PG_PORT` (default 54329), reused when it already answers there,
+  and `process.env.DATABASE_URL` set to it; in any other mode, a refusal naming `DATABASE_URL`. Then it calls
+  `db.connect`, then `setup()` of exactly `metering`, `catalog`, `content-policy`, `orders`, in that order (not
+  `billing`'s, even once `p6-f02-07` merges: that is `p6-f02-11`'s), then `db.close()`: the pool is released, the
+  Postgres stays. No route relies on `register`'s module state (whether Next shares it with route code is UNVERIFIED):
+  a test runs `register`, then imports a second instance of `db` (a query-string import, as a separately compiled
+  bundle would be), connects it to `process.env.DATABASE_URL` and reads `orders_orders`. The route proof under
+  `next dev` and `next build` + `next start` is `p6-f02-05` AC3. `next.config.ts` may change only to list
+  `embedded-postgres` in `serverExternalPackages`, if Next will not load it otherwise.
+- [ ] AC5 — Given `npm test`, then every suite stays green, `test/server-helper.test.ts` unchanged: `startApp` passes the
+  app a fresh temporary `LOCAL_PG_DIR` and a free `LOCAL_PG_PORT`, so the Postgres is the app's child, inside its process
+  group, ended by `stop()` and covered by the leak probe's group check, and the test process holds no Postgres that could
+  keep its loop alive; `test/instrumentation.test.ts` is amended only for the database. **Risk named:** if
+  `embedded-postgres` starts its child outside the server's process group, `leak-probe.ts` (which never calls `stop()`)
+  leaves it running and `server-helper.test.ts` fails or times out. Run that test first, before AC1-AC3; if it fails,
+  never weaken it: by the drift protocol, finish AC1-AC3 here, write down what the probe showed, and hand AC4-AC5 to a
+  new card the coordinator cuts (plan Risk 15), which `p6-f02-05` and `p6-f04-01…m2` then also depend on.
 
 ## Files to load
 
@@ -75,12 +92,17 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 15 | where this card sits |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table, §Risks row 15 | where this card sits, and the start-up choice |
 | `projects/ebook-generator/specs/features/feature-02-order.md` §Acceptance criteria (AC10, AC10a) | the behaviour `draft` serves |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `db`, `content-policy`, `orders`), §Files no module owns, §Rules every module keeps (2, 4, 8, 9) | boundaries |
+| `projects/ebook-generator/architecture/module-map-surface.md` §Settings (rows `DATABASE_URL`, `LOCAL_PG_DIR`, `LOCAL_PG_PORT`) | the start-up's settings |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (1, 6) | the local database comes with the command |
 | `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `orders_` row) | rule 8 |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule | no model call inside a `db.tx` |
 | `projects/ebook-generator/architecture/known-issues-architecture-part2.md` §p6-f02-map-sync-2: rulings (AC1 row) | why `draft` runs the check |
+| `ebook-app/tests/f02-quote/support.ts` (`newOrders`) | builds `createOrders({now, catalog, accounts})` without `await` (AC1) |
+| `ebook-app/tests/f02-pay/support.ts` (`makeOrders`, `clearTopicCheck`) and `ebook-app/tests/f02-pay/VERIFY.md` §Invariants (5) | how the pay suite builds `orders`; the open-transaction count (AC2) |
+| `ebook-app/test/helpers/server.ts`, `ebook-app/test/helpers/pg.ts`, `ebook-app/test/helpers/leak-probe.ts`, `ebook-app/test/server-helper.test.ts` | AC4-AC5 |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
 
 ## Out of scope
@@ -90,7 +112,7 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   `accept`, the handlers, `listFor`, the worker entry, `billing.setup()` at start-up → `p6-f02-11`.
 - The start-up's disclaimer-draft check → `p6-f04-01-dated-disclaimer-wording.m2-gathered` (after this card).
 - Any new dependency (`package.json` is not this card's: if one is needed, stop and release), and any edit under
-  `src/app`, `content-policy`, `catalog`, `db`, `tests/f02-pay` or `tests/f02-quote`. `modules:` lists `ebook-app/test`,
+  `src/app`, `content-policy`, `catalog`, `db`, `tests/f02-pay` or `tests/f02-quote`; `next.config.ts` beyond AC4's line. `modules:` lists `ebook-app/test`,
   never one file under it (known-issues-architecture.md §p6-f02-tooling-adr-and-map-rows round 1, finding 1).
 
 ## Pre-flight
@@ -104,4 +126,5 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 
 ## Handoff log
 
-- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed. If it will not finish in one session, split start-up (AC5) from `draft` (AC1-AC4) by the drift protocol.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed. If it will not finish in one session, split start-up (AC4-AC5) from `draft` (AC1-AC3) by the drift protocol.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC4 follows ADR 0002 D1, D6 (local `embedded-postgres`, refusal only outside local; coordinator decision, owner-delegated 2026-12-29: recommended option), names exactly four `setup()` calls, closes `register`'s pool and proves a second `db` instance reaches the database; AC1 `createOrders` synchronous, `eraseUser` folded in; AC2 the topic check last (f05 §p5-04 r2 f5); AC5 the leak-probe risk and the split path; `ebook-app/next.config.ts` added to `modules:`; both `support.ts` files and the test helpers added to Files to load.
