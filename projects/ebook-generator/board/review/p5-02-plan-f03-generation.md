@@ -4,7 +4,7 @@ title: "Plan feature 03 (generate the book, with progress) for the core-first sl
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md]
 depends_on: [p5-01-plan-f02-order]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T05:45:13+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -165,6 +165,8 @@ VERDICT: FAIL
 Notes: Exclusivity script over all 61 open cards (parent/child count as shared): with the 359e38e swap, 0 collisions among app cards, no cycles. Every Files to load path exists. Known-issues steps 1-2: 18 lists, known-issues-rule.sh exits 0; skipped lists' tags read; every loaded entry accounted for. ADR 0002 finding 1 carried by f02-07 AC3, 12 AC4, 08 AC4. xhigh on 08, 12, 15. D1-D5 weigh options. Payload fields enough for f02-13 apart from findings 3 and 9. Not verified: whether claim.sh treats parent and child paths as the same module.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -173,3 +175,4 @@ Notes: Exclusivity script over all 61 open cards (parent/child count as shared):
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan plans/feature-03-generation.md + 16 cards p6-f03-01..16 + feature-03 spec edits (AC6a, A6, D1-D6); coordinator swap: p6-f02-14 depends_on p5-02 -> p6-f03-12
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fixed: High 1 (catalog image count per tier, Premium 10 delegated, Risk 18), High 2 (D6 fenced at commit, refunded), Medium 3 f02 edits on the coordinator's word; findings 4-9 filed in known-issues-f03. See §Pre-flight, round 1 fix.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fixed: H1 catalog image count per tier; H2 D6 fenced at commit, refunded
