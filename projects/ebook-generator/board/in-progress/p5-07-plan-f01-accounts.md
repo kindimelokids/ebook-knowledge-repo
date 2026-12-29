@@ -112,7 +112,27 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 3 items fixed: `known-issues-f03.md`
+  §5 was skipped though tagged `orders` (card 06), now loaded and accounted (finding 5 became 01 AC5); f02 was
+  loaded only at §4 though its header names "order", now whole (9 more entries accounted); card 06 lacked f03 §5 in its
+  Files to load.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `plans/feature-01-accounts.md:1-3` (INDEX), `:24-43` phase table, 192 lines (`wc -l`); slice in its header `:15-19` | Yes |
+| AC2 | `plans/feature-01-accounts.md:85-100` §Feature criteria covered: AC1-AC31, AC22a, AC22b each a card or later with its carrier | Yes |
+| AC3 | `plans/feature-01-accounts.md:63-83`; exclusivity script (below): 69 open cards, no unordered pair with a `p6-` card, no cycle, no missing dependency; 02 → f03-03, 04 → f03-15, the chain tails | Yes |
+| AC4 | `plans/feature-01-accounts.md:110-163`: 18 lists named; 91 entries, each a criterion, a spec edit or dropped; `known-issues-rule.sh` passes | Yes |
+| AC5 | `board/todo/p6-f01-01` … `-07`: every field; 5, 5, 3, 5, 5, 5, 5 criteria; Files to load by section with each card's lists; test-writer 01 before 02, 04, 05; reviewer Opus 5.5 `high`, authors Sonnet 5.5 `medium` (no payment, refund or deletion code) | Yes |
+| AC6 | `plans/feature-01-accounts.md:102-108`; `specs/features/feature-01-accounts.md` AC19 `:105-112`, AC22a `:124-128`, AC22b `:129-133`, AC24 `:136-141`, AC25 `:142-145`, AC28 `:152-156`, rows G9-G11 `:230-232`; AC21 and AC26 cited as agreeing; no deletion card cut | Yes |
+| AC7 | `git show --stat` of this card's commits: only the feature file, the plan, `plans/INDEX.md` (row 3), the seven new cards and this card; edits outside listed in plan Risk 12 and the handoff log | Yes |
+| AC8 | `specs/features/feature-01-accounts.md:46-49` (AC3), row D4 `:229`, Traceability AC3 | Yes |
+
+Exclusivity method (for the reviewer to re-run): read every card in `board/{todo,in-progress,review,blocked}/`, take
+`modules` and `depends_on` from the frontmatter, close `depends_on` transitively, and report every pair of cards that
+share a module (equal paths, or one a parent directory of the other) with neither reaching the other. Result on
+2026-12-29: 14 pairs, all among factory cards or `p0f-55-lean-review.m1-gathered` against the planning cards (this one
+included, plan Risk 10); none with a `p6-` card. `factory/scripts/tests/any-tool.sh` and `known-issues-rule.sh` pass.
 
 ## Review
 
@@ -124,3 +144,11 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: plan written (`plans/feature-01-accounts.md`), seven cards `p6-f01-01` to
+  `-07` in `todo/`, feature 01 amended (AC3/D4, AC8, AC19, AC22a, AC22b, AC24, AC25, AC28, rows G9-G11). Worked in the
+  new checkout `knowledge-repo-p4-07` (cloned per README §Running two sessions at once; it did not exist). **For the
+  coordinator** (plan Risks 9-13, 15): SPEC F1 failure modes for G9, G10, G11; SPEC glossary terms (f01 m9);
+  `specs/INDEX.md` row 01 line count 253 → 270; SIGN-OFF's delegated list gets f01 D4; G10's open-account half into
+  feature 09 (`p5-05`); prices on public pages and My Library's empty state have no card (`p5-05`, `p5-06`);
+  `p0f-55-lean-review.m1-gathered` overlaps this card; re-run exclusivity after `p5-05` and the `p5-02` fix cards land.
+  Next: `reviewer-plan`, Opus 5.5 `high`.

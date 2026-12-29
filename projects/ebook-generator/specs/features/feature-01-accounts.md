@@ -16,7 +16,7 @@ created: 2026-12-22
 3. [States and edge cases](#states-and-edge-cases)
 4. [Data in / data out](#data-in--data-out)
 5. [Out of scope](#out-of-scope)
-6. [Open questions](#open-questions) — answered by the owner (Q1–Q12) or by delegation (D1–D3); carried into SPEC.md by `p2-15`
+6. [Open questions](#open-questions) — answered by the owner (Q1–Q12; G9–G11 at the Phase 4 gate) or by delegation (D1–D4); Q1–Q12, D1–D3 carried into SPEC.md by `p2-15`
 7. [Traceability](#traceability)
 
 ## User story
@@ -44,10 +44,11 @@ Numbered, observable, independently checkable. These become the test names.
 ### Signing up
 
 - **AC3** — Given a visitor, when they sign up by any of the four methods (Google, email and password, phone
-  number and one-time code, email link), then the account is created with the app language they picked (AC2),
-  and, once it is usable, receives the free sign-up credits the admin has set at that moment, once only; they
-  land on their library (empty) with their credit balance shown, both in their language. If the admin has set 0,
-  the balance shows 0.
+  number and one-time code, email link), then the account is created with the app language they picked (AC2) or,
+  if they never used the picker, the language the sign-up screen was shown in (AC2): not always English, and with
+  no extra question at first sign-in (owner-delegated 2026-12-28: recommended option, D4); and, once it is usable,
+  receives the free sign-up credits the admin has set at that moment, once only; they land on their library (empty)
+  with their credit balance shown, both in their language. If the admin has set 0, the balance shows 0.
 - **AC4** — Given the admin changes the free sign-up credits, when an existing account is next opened, then its
   balance is unchanged; an account receives the amount set at the moment it becomes usable (at once for Google,
   phone code and email link; when its verification link is opened for email and password, AC6), so a sign-up
@@ -62,7 +63,7 @@ Numbered, observable, independently checkable. These become the test names.
 - **AC7** — Given an unopened verification link older than 1 hour, or one already used, when it is opened, then
   it is refused with the reason and an offer to send a new link; nothing else changes.
 - **AC8** — Given a phone number from any country, when the visitor asks for a code, then a one-time code is sent
-  by SMS, valid for 10 minutes and usable once; entering it creates the account (first time) or signs in (AC10).
+  by SMS, valid for 10 minutes and usable once; entering it creates the account (first time) or signs in (AC11).
 - **AC9** — Given an email address that already has an account, reached by any method, when it is used with
   Google, an email link, or email and password, then it reaches that same account, with its books and credits;
   no second account is made and no second set of sign-up credits is given. A phone-code account is its own
@@ -103,11 +104,12 @@ Numbered, observable, independently checkable. These become the test names.
   minutes it opens directly.
 - **AC19** — Given the deletion screen, when it opens, then it shows, in the user's language: their unspent
   credits, including what remains of this month's plan allowance; that an active plan and every mandate
-  registered for it are cancelled at once and this month's plan fee is not refunded; each order, fix, rewrite or check with AI still
-  running, with the statement that any credits it returns are given up too; that a per-book payment refunded by
-  a failing order or fix is still refunded; that no delivered book is refunded; and that books, files and
-  credits are then deleted and only the payment records the law requires are kept; and, when a renewal debit
-  was announced (C7), what AC22 says; and, when a plan payment is pending, what AC22a says.
+  registered for it are cancelled at once and this month's plan fee is not refunded; each order, fix, rewrite,
+  check with AI or paid image swap still running (G11), with the statement that any credits it returns are given
+  up too; that a per-book payment refunded by a failing order or fix is still refunded; that no delivered book is
+  refunded because of a deletion; and that books, files and credits are then deleted and only the payment records
+  the law requires are kept; and, when a renewal debit was announced (C7), what AC22 says; and, when a plan or pack
+  payment is pending, what AC22a says; and, always, what AC22b says of a payment captured late.
 - **AC20** — Given the deletion screen, when the user leaves it without confirming, then nothing changes: the plan,
   credits, books and running work are as before.
 - **AC21** — Given an active plan, when the user confirms the deletion, then the plan and every mandate registered
@@ -119,21 +121,28 @@ Numbered, observable, independently checkable. These become the test names.
   the deletion screen (AC19) and the final message (AC28) say that an announced debit, if taken anyway, is
   refunded in full at once, and how long their bank may take to show it (as in F3) (owner-delegated 2026-12-22:
   recommended option, D2).
-- **AC22a** — Given a plan payment still pending at confirmation, when it is confirmed after the deletion, then it
-  is refunded in full at once and its mandate cancelled, with no message after the deletion (feature-09 AC29, Q16);
+- **AC22a** — Given a plan payment or a credit-pack payment still pending at confirmation, when it is confirmed
+  while the deletion waits or after it, then it is refunded in full at once (a plan payment's mandate cancelled too),
+  with no message after the deletion (feature-09 AC29, Q16; a pack payment: owner 2026-12-29, G9);
   the deletion screen (AC19) and the final message (AC28) say in advance that a pending payment, if confirmed, is
   refunded in full, and how long their bank may take to show it (owner 2026-12-23, [SIGN-OFF.md](../SIGN-OFF.md) X10).
+- **AC22b** — Given a payment the provider reported failed and then captures late (a late authorization, up to 3
+  days after), when the capture comes while the deletion waits or after it, then it is refunded in full at once,
+  as the account is not open, with no message after the deletion; the deletion screen (AC19) and the final message
+  (AC28) say in advance that a payment that goes through late is refunded in full, and how long their bank may take
+  to show it (owner 2026-12-29, G10; while the account is open, a late capture is feature-09's, by the same answer).
 - **AC23** — Given nothing is running at confirmation, when the user confirms, then the account, every version of
   every book, every file and all credits are deleted at once; the user is signed out everywhere.
-- **AC24** — Given an order, fix, rewrite or check with AI running at confirmation, when the user confirms, then
-  each ends by its own flow's rules: an order or fix delivered, fixed or refunded within 24 hours (F3, F10), a
-  rewrite or check with AI ended, or its credits returned, within 30 minutes (F7, N4). When the last one ends,
-  the deletion of AC23 happens at once. A free preview still being made is stopped, and nothing is charged or
-  returned for it (assumption: the account is read-only, so it can no longer become an order).
+- **AC24** — Given an order, fix, rewrite, check with AI or paid image swap running at confirmation, when the user
+  confirms, then each ends by its own flow's rules: an order or fix delivered, fixed or refunded within 24 hours (F3,
+  F10), a rewrite, check with AI or paid image swap ended, or its credits returned, within 30 minutes (F7 AC36, N4;
+  a paid image swap counts as running and the deletion waits for it, as for a rewrite: owner 2026-12-29, G11).
+  When the last one ends, the deletion of AC23 happens at once. A free preview still being made is stopped, and
+  nothing is charged or returned for it (assumption: the account is read-only, so it can no longer become an order).
 - **AC25** — Given a deletion waiting for running work (AC24), when the user signs in, then they may watch the
-  running work, download any version, and cancel the deletion; asking to order, buy a pack or the plan, pay per
-  book, ask a fix, rewrite with AI or check with AI is refused with the reason and a pointer to cancelling the
-  deletion.
+  running work, download any version, and cancel the deletion; asking to order, start a free preview, buy a pack or
+  the plan, pay per book, ask a fix, rewrite with AI, check with AI, swap an image (paid or "keep original") or save
+  a text edit is refused with the reason and a pointer to cancelling the deletion (Q4: read-only, nothing new).
 - **AC26** — Given running work that fails after the confirmation, when it returns credits, then those credits are
   given up with the rest (as the deletion screen said, AC19); a per-book payment is still refunded by F3 or F10,
   and the user is told of the refund.
@@ -142,8 +151,9 @@ Numbered, observable, independently checkable. These become the test names.
   stays cancelled, and a new subscription needs a new mandate (C7; assumption, as the plan was cancelled at once).
 - **AC28** — Given the deletion has happened, when it completes, then a final message in the user's language, by
   email (or by SMS for a phone-only account), says the account, books and credits are deleted and that only the
-  payment records the law requires are kept, and, when a renewal debit was announced or a plan payment was pending,
-  says what AC22 or AC22a says; after it is sent, the address or number is not kept.
+  payment records the law requires are kept, and, when a renewal debit was announced or a plan or pack payment was
+  pending, says what AC22 or AC22a says, and always what AC22b says; after it is sent, the address or number is not
+  kept.
 - **AC29** — Error path: given a deleted account, when anyone signs in with its Google account, address or phone
   number, then no account is found and they may sign up afresh, which makes a new, empty account with the
   sign-up credits (AC3; assumption: nothing but payment records remains to recognise the old account); any
@@ -194,8 +204,10 @@ only the payment records the law requires remain.
 
 Q1–Q12 were asked of the owner with `AskUserQuestion` and answered by the owner. D1–D3 were settled after round 1
 by delegation: the owner told the coordinating session on 2026-12-22 to go ahead with the recommended option, so
-each is "owner-delegated 2026-12-22: recommended option", reviewed by the owner at the Phase 2 sign-off. None is
-open.
+each is "owner-delegated 2026-12-22: recommended option", reviewed by the owner at the Phase 2 sign-off. D4 was
+taken by `p5-01-plan-f02-order` (owner-delegated 2026-12-28: recommended option, for the owner's next bulk review)
+and written here by `p5-07-plan-f01-accounts`, which also carried in G9–G11, the owner's own answers at the Phase 4
+gate (HANDOFF §Decisions 2026-12-29). None is open.
 
 | # | Question | Blocks | Asked of Amit on | Answer |
 |---|---|---|---|---|
@@ -214,6 +226,10 @@ open.
 | D1 | A waiting password sign-up when the address gets an account another way | AC31 | owner 2026-12-23 (delegated 2026-12-22, kept) | The waiting sign-up is void; a password only by reset |
 | D2 | Telling the user of a refunded announced debit after deletion | AC22, AC28 | owner 2026-12-23 (delegated 2026-12-22, kept) | Told in advance, on the deletion screen and in the final message |
 | D3 | Which sign-up credit amount a waiting sign-up gets | AC4 | owner 2026-12-23 (delegated 2026-12-22, kept) | The amount set when the account becomes usable |
+| D4 | A new account's language when the picker is never used (known-issues-f01 m7) | AC3 | owner-delegated 2026-12-28: recommended option (`plans/feature-02-order.md` Risk 14) | The language the sign-up screen was shown in; not always English (b), no extra question at first sign-in (c) |
+| G9 | A pack payment pending at confirmation, confirmed later (OQ-D1) | AC19, AC22a, AC28 | owner 2026-12-29 (Phase 4 gate, `architecture/account-deletion.md:261-265`) | Refunded in full |
+| G10 | A payment captured late (OQ-D3) | AC19, AC22b, AC28 | owner 2026-12-29 (Phase 4 gate, `architecture/account-deletion.md:266-275`) | Accepted if its purchase is unpaid and the account open, else refunded; a plan's first or a paused plan's own payment captured late is refunded in full at once |
+| G11 | A paid image swap running at confirmation (OQ-D2) | AC19, AC24, AC25 | owner 2026-12-29 (Phase 4 gate, `architecture/account-deletion.md:276-280`) | It counts as running; the deletion waits for it, as for a rewrite |
 
 ## Traceability
 
@@ -221,7 +237,7 @@ open.
 |---|---|
 | AC1 | SPEC §Users and roles (Visitor); R1, R16 |
 | AC2 | R4, R5; owner 2026-12-22 (p2-02) Q11 |
-| AC3 | SPEC F1 steps 1–3, success; R15, R26, R5 |
+| AC3 | SPEC F1 steps 1–3, success; R15, R26, R5; owner-delegated 2026-12-28 D4 (known-issues-f01 m7) |
 | AC4 | R15, R23; SPEC F11 success ("applies after it"); assumption: no retroactive grant; owner-delegated 2026-12-22 D3 |
 | AC5 | owner 2026-12-22 (p2-02) Q7 |
 | AC6 | R15, R26; owner 2026-12-22 (p2-02) Q6, Q7 |
@@ -237,17 +253,18 @@ open.
 | AC16 | SPEC F1 failure modes (a way to try again); R26 |
 | AC17 | R17, R5; SPEC F3; owner 2026-12-23 (p2-02) Q12 |
 | AC18 | R14; owner 2026-12-22 (p2-02) Q9 |
-| AC19 | R48, R14; owner 2026-12-22 (p2-02) Q2, Q3 |
+| AC19 | R48, R14; owner 2026-12-22 (p2-02) Q2, Q3; owner 2026-12-29 G9, G10, G11; "because of a deletion" from SPEC F1 (known-issues-f01 m11) |
 | AC20 | R48 (deletion only on confirmation) |
 | AC21 | R48; C7; owner 2026-12-22 (p2-02) Q2; feature-09 Q15 (kept by the owner 2026-12-23) |
 | AC22 | C7; R40; owner 2026-12-22 (p2-02) Q1 (card AC5), Q10; owner-delegated 2026-12-22 D2 |
-| AC22a | R48; R40; feature-09 Q16; owner 2026-12-22 Q10; owner 2026-12-23 (SIGN-OFF.md X10) |
+| AC22a | R48; R40; feature-09 Q16; owner 2026-12-22 Q10; owner 2026-12-23 (SIGN-OFF.md X10); owner 2026-12-29 G9 (pack payments) |
+| AC22b | R48; R40; owner 2026-12-29 G10; `architecture/deletion-payments.md` (late authorization); owner 2026-12-22 Q10, D2 (told in advance) |
 | AC23 | R14, R48; SPEC F1 failure modes, F8 |
-| AC24 | R48; SPEC F3, F7, F10; N4; R32, R38, R39, R42; owner 2026-12-22 (p2-02) Q4 (card AC7); assumption (free preview) |
-| AC25 | owner 2026-12-22 (p2-02) Q4 (card AC7) |
+| AC24 | R48; SPEC F3, F7, F10; N4; R32, R38, R39, R42; owner 2026-12-22 (p2-02) Q4 (card AC7); assumption (free preview); owner 2026-12-29 G11; feature-07 AC36 |
+| AC25 | owner 2026-12-22 (p2-02) Q4 (card AC7), read as "nothing new" for previews, swaps and text edits (known-issues-f01 m2); owner 2026-12-29 G11 |
 | AC26 | R48, R12, R40; owner 2026-12-22 (p2-02) Q3 (card AC6) |
 | AC27 | owner 2026-12-22 (p2-02) Q4; C7; R48; assumption (plan stays cancelled) |
-| AC28 | R5; owner 2026-12-22 (p2-02) Q10, Q12; owner-delegated 2026-12-22 D2 |
+| AC28 | R5; owner 2026-12-22 (p2-02) Q10, Q12; owner-delegated 2026-12-22 D2; owner 2026-12-29 G9, G10 |
 | AC31 | R26; owner 2026-12-22 (p2-02) Q5, Q6; owner-delegated 2026-12-22 D1 |
 | AC29 | R14, R48; SPEC F8 failure modes; assumption (new sign-up) |
 | AC30 | R14, R48; SPEC F11 (admin sees every user) |

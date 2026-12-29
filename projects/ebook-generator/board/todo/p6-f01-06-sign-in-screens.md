@@ -1,0 +1,106 @@
+---
+id: p6-f01-06-sign-in-screens
+title: "Sign up or in from the sign-in screens by Google or an email link, in my language, and land where I was going"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f01-05-limits-on-link-requests]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f01-06-sign-in-screens — Sign up or in from the sign-in screens by Google or an email link, in my language
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+A visitor opens the sign-up or sign-in screen (direction 2's A02, A03), in their browser's language with a picker, and
+signs up or in by Google or by an email link from the local log; they land on My Library, or back on the page that sent
+them to sign in. This card puts sign-in into the running app: the route file for `accounts.handle`, `accounts`'
+migration at start-up, the adapters chosen by setting, `messaging.signin` in the worker entry, and the start-up refusal
+of every local fake outside local mode (known-issues-f03 §4 finding 4). The screens are `accounts` screens (ADR 0007
+Decision 5).
+
+## Why these dependencies
+
+`p6-f01-05-limits-on-link-requests` puts L1-L3 in place, so the link route never goes live without them (ADR 0007), and
+holds `accounts` before it. Through `p6-f01-04` it reaches `p6-f03-15-library-being-made`, the last open card on
+`src/app`, `languages`, `ui-kit` and `orders`, and My Library, where a signed-in user lands.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a visitor whose browser lists languages in order, when A02 or A03 opens (`#s-empty`), then it is in the
+  first language of that list the app offers (English or Hindi in the core), else English (known-issues-f12 m7; as
+  `p6-f02-01` AC4), offers Google and the email link only (password and phone are a later part), and its picker (`#s-lang`)
+  lists the offered languages and re-shows the screen in the one picked at once (feature-01 AC2); every word comes from
+  `languages`, and at 360 px the phone view has no sideways scroll (owner 2026-12-24).
+- [ ] AC2 — Given a visitor who asks for an email link, when they submit, then A02 `#s-code` says to check their email,
+  and the link in the local log opens to My Library signed in; given Google through the local fake, likewise; a new
+  account's language is the one the screen was shown in, picked or not (feature-01 AC3, D4); tested end to end through
+  the running app.
+- [ ] AC3 — Given a visitor sent to sign in from "new book" (`p6-f02-01` AC3, A01 `#s-recov`), when they sign in, then
+  they are back on the order form; any other sign-in lands on My Library in the account's saved language, even when the
+  browser's differs (feature-01 AC1, AC11); a return address outside the app's own paths is ignored, tested.
+- [ ] AC4 — Given the app starts, then `src/app/api/auth/[...all]/route.ts` serves `accounts.handle`, `accounts`'
+  migration runs, Better Auth, the Google fake, the bot-check stand-in and the local email log are chosen by setting,
+  and `messaging.signin` is registered in the worker entry; in any mode but local, start-up refuses the Google fake, the
+  bot-check stand-in and `p6-f02-01`'s stand-in user, each tested (plan Risks 2, 3, 7).
+- [ ] AC5 — Given a person really signed in, when they open "new book", then the order form opens for them; signed out,
+  they are sent to sign in, with `p6-f02-01`'s stand-in setting off (plan Risk 3); the full suite passes.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — an implementation card**) | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1-3, 7, 9 | where this card sits; the stand-ins |
+| `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC1-AC3, AC11) | the behaviour |
+| `projects/ebook-generator/adr/0007-sign-in.md` §Decision (item 5, the boundary and the route file) | where the route and the screens live |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `accounts`, `messaging`, `app`), §Allowed calls (row `app`) | the wiring |
+| `projects/ebook-generator/design/app/direction-2/a02-sign-up.html` (`#s-empty`, `#s-lang`, `#s-code`, `#s-phone`) | sign-up, phone view included |
+| `projects/ebook-generator/design/app/direction-2/a03-sign-in.html` (`#s-empty`, `#s-lang`, `#s-phone`) | sign-in |
+| `projects/ebook-generator/design/app/direction-2/a01-public-home.html` (`#s-recov`) | the prompt that sends a visitor here |
+| `projects/ebook-generator/board/todo/p6-f02-01-order-form.md` §Acceptance criteria (AC3, AC4) | the redirect and the page language |
+| `projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md` §Goal | My Library's route |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (its header names feature 02, `orders`; §4 tagged `accounts`, `ui-kit`, `languages`, `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9, and §… round 2, findings 3-7 | by the rule (tagged `app`; `orders`); round 1 finding 4 is AC4, the rest accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); m7 is AC1 |
+
+Known-issues lists by the rule for `app`, `accounts`, `orders`, `languages`, `ui-kit` (re-run 2026-12-29): the four above.
+
+## Out of scope
+
+- Refusals on screen, a cancelled Google sign-in and sign out → `p6-f01-07`.
+- My Library's empty state with the sign-up credit balance → `p5-06` and feature 09's credits (plan Risk 9).
+- The other seven languages in the picker → feature 12 (`p5-08`); changing the language when signed in (A05) → feature 12.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (UI and app code;
+  HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-07-plan-f01-accounts` (plan `plans/feature-01-accounts.md`). Not claimed.
