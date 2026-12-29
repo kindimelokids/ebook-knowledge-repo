@@ -110,7 +110,20 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 3 items fixed (Files to load
+  paths written with sections outside the backticks; `f05` §Medium loaded because its INDEX line names images; the
+  exclusivity script re-run with the coordinator's swap applied, and the remaining collisions named in Risks 1, 15).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `plans/feature-03-generation.md:1-223` (INDEX :3, phase table :21-46, no prose plan; core slice only) | yes |
+| AC2 | `plans/feature-03-generation.md:102-125` (AC1-AC19 and AC6a: a card, or later with its carrier) | yes |
+| AC3 | `plans/feature-03-generation.md:71-100`; `python3 excl.py board` (60 open cards: 6 app collisions, all f02-14/-15 vs 04, 09, 12, gone with Risk 1's swap; 5 among p0f factory cards, Risk 15); modules created by their first behaviour card (Risk 6) | yes, given the swap |
+| AC4 | `plans/feature-03-generation.md:127-190` (18 lists named; every entry loaded accounted); `known-issues-rule.sh` exit 0 | yes |
+| AC5 | the 16 cards `board/todo/p6-f03-01…16` (every field, <=5 criteria, map modules, exact Files to load with their lists, depends_on, test-writer 08 before 11, 12, reviewer and effort; local stand-ins) | yes |
+| AC6 | `plans/feature-03-generation.md:125` (carried by `p6-f02-07` AC3, `p5-01`'s plan) | yes |
+| AC7 | Risk 11 (`:217`); `p6-f03-01` AC5, `p6-f03-07` AC2 (local setting; no paying tier) | yes |
+| AC8 | `git show --stat` of this card's commit: only `feature-03-generation.md` (spec), the plan, `plans/INDEX.md` row 2 and the 16 new cards; outside edits listed in Risk 12 | yes |
 
 ## Review
 
@@ -122,3 +135,4 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: plan `plans/feature-03-generation.md` and 16 cards `p6-f03-01`…`-16` written; feature-03 spec edits AC6a, A6, D1-D6 (owner-delegated 2026-12-28: recommended option). **For the coordinator:** in `p6-f02-14` replace `p5-02-plan-f03-generation` with `p6-f03-12-attempts-to-the-callers-policy` (it reaches `p6-f03-02` createBook, `p6-f03-09` notify, `p6-f03-04` through its chain); edits outside this card's modules in plan Risk 12. Next: `reviewer-plan`.

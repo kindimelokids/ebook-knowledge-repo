@@ -1,0 +1,80 @@
+---
+id: p6-f03-06-free-checks-decide
+title: "Fail a book on the free checks that decide its delivery: content, page count, overflow, missing picture"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/validator]
+depends_on: [p6-f03-01-write-course-book]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-06-free-checks-decide — Fail a book on the free checks that decide its delivery
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`validator.freeChecks(content, pageCounts, overflows)` names every part that fails a free check generation needs before delivery: the content against `book-model`, the page count within N to N+2 (N3), no overflowing fixed box (ADR 0003 Decision 5), and no picture missing. It creates `validator` with this part; feature 04's plan (`p5-03`) adds the other free checks, readability per language and the disclaimer page, in cards that depend on this one.
+
+## Why these dependencies
+
+`p6-f03-01` creates `book-model`, whose `validate` the first check uses.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given content `book-model.validate` refuses, when `freeChecks` runs, then the report fails, naming each part and the rule.
+- [ ] AC2 — Given screen PDFs of N-1, N, N+2 and N+3 pages for N ordered, when `freeChecks` runs, then N and N+2 pass and N-1 and N+3 fail as the whole book's page count (N3; feature-04 AC13; feature-05 §I).
+- [ ] AC3 — Given a non-empty `overflows` list, then each listed part fails (ADR 0003 Decision 5; `known-issues-adr.md` §ADR 0003 round 1, finding 3).
+- [ ] AC4 — Given content with an image place that has no picture, or whose picture could not be made, then that place fails (known-issues-f04 m3; SPEC F6 failure modes).
+- [ ] AC5 — Given a report, then it is stored in `validator_reports`, made by `validator`'s own migration, with the book, job and attempt of its `costRef`, and returned as `{passed, failures: [{partRef, check, detail}]}` (plan §Generation interface).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`freeChecks`) | the report shape |
+| `projects/ebook-generator/specs/SPEC.md` §F4, §Non-functional requirements (N3) | what the free checks are for |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` §B. Free checks — each fails the version when its condition is not met (AC13) | the page count check |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §I. Fit, and what happens when it fails | N to N+2 |
+| `projects/ebook-generator/adr/0003-render-engine.md` §Decision (5) | overflow marks |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `validator`) | interface |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (`validator`); AC3 is §ADR 0003 finding 3 |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); AC4 is m3 |
+
+Known-issues lists by the rule for `validator` (re-run 2026-12-29): the two above.
+
+## Out of scope
+
+- Counts, required sections, MCQ and QnA answers, readability, characters, the disclaimer page → `p5-03` (characters with `p5-08`).
+- The AI judge → `p6-f03-07`. The check record of a raced page → `p5-06`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high` (the page count, page fit).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

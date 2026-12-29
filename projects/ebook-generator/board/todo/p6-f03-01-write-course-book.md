@@ -1,0 +1,80 @@
+---
+id: p6-f03-01-write-course-book
+title: "Write a Course book's outline and chapters as valid book content, in English or Hindi"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text]
+depends_on: [p6-f02-02-topic-check]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-01-write-course-book — Write a Course book's outline and chapters as valid content
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+From an order's profile (Course / workbook type, English or Hindi, N pages, tier, reader level, extras), `writer.outline(spec)` and `writer.writePart(spec, partRef, feedback?)` produce the book's content through `ai-text` (DeepSeek by setting, ADR 0004; a fake in tests), and the assembled content is valid against schema 1.1. It creates `book-model` (its types, `validate`, `sectionsOf`, `pageRange`, from `architecture/book-schema.json`) and `writer` (its prompt files), and adds the `outline` and `write` purposes to `ai-text`'s routing. Only the Course type: the other three come with feature 05's plan (`p5-04`), whose cards on these modules depend on this one. A surface split (`task-sizing.md` §Splitting, 3): verified at the modules' interfaces; generation calls them in `p6-f03-10`.
+
+## Why these dependencies
+
+`p6-f02-02-topic-check` creates `ai-text`, `metering`, `db` and the JSON Schema check this card uses, and is the only other card on `ai-text`; it follows `p6-f02-01`, which made the app and its test runner.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a Course profile in English and one in Hindi and `ai-text`'s fake, when `outline` and then `writePart` for each chapter run and the parts are assembled, then `book-model.validate` accepts the content (schema 1.1, each chapter's `intro` present), it has as many chapters as the outline, and the Hindi book's running text is in Devanagari.
+- [ ] AC2 — Given content that breaks a rule the schema cannot express (a table row whose cell count differs from its columns; `copyrightPage.year` not the year of `createdAt`), when `book-model.validate` runs, then it refuses, naming the part (`book-schema.md` §What the schema does not check); `sectionsOf('course')` returns feature-05 §B's order and `pageRange(n)` returns `[n, n+2]`.
+- [ ] AC3 — Given DeepSeek's strict mode rejects keywords the book schema uses (`allOf`, `if`, `minItems`, ...), when `writer` asks for a part, then `ai-text` sends a schema strict mode accepts or uses JSON mode, and either way the answer is checked against the full `book-model` schema; `book-schema.json` is not loosened (`adr/known-issues-adr.md` §ADR 0004 round 1, finding 3).
+- [ ] AC4 — Given an answer that is not valid JSON or fails the check, when `writePart` retries (at most 2 more calls), then each retry carries the check's own message, the best valid answer seen is kept, and a typed failure comes back only if none is valid (ADR 0004 B2); given `feedback` with a target word count, the part returned carries its words counted in code (B3).
+- [ ] AC5 — Given the default settings, when `outline` and `write` run, then each goes to the routing row ADR 0004 §Settings names (DeepSeek `deepseek-flash`, any provider by setting), its usage is recorded by `metering` against the caller's `costRef` (plan §Generation interface), the key appears in no log, error or test output, and the tests run on the fake with no network.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`costRef`) | where this card sits; the cost reference |
+| `projects/ebook-generator/architecture/book-schema.md` §Editable fields and their limits, §How to read the schema, §What the schema does not check, §Versioning | the content written |
+| `projects/ebook-generator/architecture/book-schema.json` | the schema `book-model` loads |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §B. Course / workbook, §F. Extras and the answer key | the Course parts and their order |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `book-model`, `writer`, `ai-text`), §Allowed calls | interfaces |
+| `projects/ebook-generator/adr/0004-text-ai.md` §Decision, §The release bar, and what must change to clear it (rows B1-B4), §Settings | routing, the schema on the port, retries, length |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0004 round 1, findings 2-11, and round 2, findings 2-6 | by the rule (`ai-text`, `writer`, `book-model`); AC3 is round 1, finding 3 |
+
+Known-issues lists by the rule for `book-model`, `writer`, `ai-text` (re-run 2026-12-29): `known-issues-adr.md` §4 above; no other list or section names them.
+
+## Out of scope
+
+- The other three book types → `p5-04`'s cards (they depend on this one).
+- Choosing word targets and fitting pages → `p6-f03-10`. The disclaimer page → `p5-03`.
+- A paying tier's model: ADR 0004 Decision 5's release bar stays a gate before any paying tier (plan Risk 11); not carded.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

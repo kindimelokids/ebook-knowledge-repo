@@ -1,0 +1,79 @@
+---
+id: p6-f03-11-save-only-a-passing-book
+title: "An attempt saves the book only once the validator passes it, regenerating a failing part up to twice"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/generation]
+depends_on: [p6-f03-10-attempt-makes-book, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-11-save-only-a-passing-book — Save the book only once the validator passes it
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+After the render, the attempt runs the free checks and the AI judge; a failing part is regenerated up to twice within the attempt (R49), and a book that passes is saved in the library as version 1, with its pass and its screen PDF. Nothing of a failed attempt reaches the library.
+
+## Why these dependencies
+
+`p6-f03-10` (the attempt, same module), `p6-f03-07` (the judge, after `p6-f03-06`'s free checks), `p6-f03-02` (`addVersion`), `p6-f03-08` (the failing tests).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f03-08`'s tests for this card, when it ends, then each passes, unchanged.
+- [ ] AC2 — Given a rendered attempt, when it is checked, then `validator.freeChecks` runs, then `validator.judge` with each picture's `standIn` mark; a failing part is regenerated with the report's reason as feedback and checked again, its fit changes and these together at most 2 (feature-04 AC18, AC19); still failing, or the checks `unavailable`, the attempt fails (AC20, AC21; feature-03 AC11).
+- [ ] AC3 — Given a passing attempt, when it saves, then `library.addVersion` runs outside any `db.tx` with the content, the screen PDF, origin `order`, the check record showing the pass and `originRef` = job and attempt; the version shows that it passed (feature-03 AC7).
+- [ ] AC4 — Given the save step repeated after a crash, then the version already kept is returned and none is added (`p6-f03-02` AC3; ADR 0002 Decision 4).
+- [ ] AC5 — Given a failed attempt, then nothing of it is in the library (feature-03 AC16; feature-04 AC22), and `status` shows "checking" and "making the file" as they happen (AC1).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface | checks, save, status |
+| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC7, AC11, AC16) | the behaviour |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts | regeneration and the attempt's failure |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `validator`, `library`), §Rules every module keeps (6, 9) | interfaces, no save in a tx |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/adr/known-issues-adr.md` §1, §3, §5 | by the rule (`generation`); accounted in the plan |
+| `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (its header names the generation module); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`, `app`); accounted in the plan |
+
+Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three above.
+
+## Out of scope
+
+- The disclaimer page the judge's kinds may add → `p5-03`. Attempts, timers and events → `p6-f03-12`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

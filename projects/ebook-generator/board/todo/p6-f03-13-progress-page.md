@@ -1,0 +1,79 @@
+---
+id: p6-f03-13-progress-page
+title: "Watch a book being made on its order's page: stages, counts, attempts, delay, ready or ended"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f03-12-attempts-to-the-callers-policy, p6-f02-15-failed-order-refund]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-13-progress-page — Watch a book being made on its order's page
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+The order's page (A10: the record from `p6-f02-12`, the ended state from `p6-f02-15`) shows the book being made from `generation.status`: each stage marked done, in progress or to come, the counts, "attempt k of 4", the delay, and the change to ready or ended, within 10 seconds and without a reload.
+
+## Why these dependencies
+
+`p6-f03-12` (`status`). `p6-f02-15` is the f02 chain's last card on `src/app`, `orders`, `languages` and builds the ended state this page shows.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a running order, when its owner opens its page, then it lists contents, chapters written "k of n", images made "k of m" (none at m = 0), checking, making the file, and ready, each marked done, in progress or to come from `generation.status` (feature-03 AC1, A6; A10 `#s-progress`).
+- [ ] AC2 — Given the page open, when a stage changes its mark, a count goes up, or the order becomes ready or ended, then the page shows it within 10 seconds with no reload (feature-03 AC2, D1); closed and opened again later, it shows the stage reached (AC3).
+- [ ] AC3 — Given attempt k of 4 starting, then the page shows "attempt k of 4" with no technical reason and every stage to come again (AC11, D2; A10 `#s-attempt`); given the order late, it says the book is delayed and will arrive or be refunded within 24 hours (AC12; A10 `#s-recov`), unless the order has ended, which wins (D3).
+- [ ] AC4 — Given any state, then no control cancels, pauses or changes the order (AC4); an ended order shows only `p6-f02-15`'s ended state, the record beside what was returned, with no stage list (AC16, AC17, D4); a delivered one shows every stage done and "ready" (AC6; A10 `#s-success`).
+- [ ] AC5 — Given English or Hindi and a 360 px window, then every word comes from `languages` and the phone view has no sideways scroll, as `p6-f02-01` AC5 (owner 2026-12-24: phone matters).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`status`) | what the page reads |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC1-AC4, AC11, AC12, AC16, AC17), §Open questions (D1-D4) | the behaviour |
+| `projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md` §Acceptance criteria | the ended state already on the page |
+| `projects/ebook-generator/design/app/direction-2/a10-order-progress.html` | A10: progress, attempt, recov, fatal, success |
+| `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `generation`), §Allowed calls (row `orders`) | interfaces |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (its header names `order`, so `orders`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `languages`, `ui-kit`, `app` (re-run 2026-12-29): `known-issues-f02.md` and `known-issues-f12.md`, whole.
+
+## Out of scope
+
+- A previewed order's first stages (AC5) → the later previews plan. The admin's not-ended list → feature 11.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

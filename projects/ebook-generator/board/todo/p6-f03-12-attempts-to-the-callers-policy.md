@@ -1,0 +1,82 @@
+---
+id: p6-f03-12-attempts-to-the-callers-policy
+title: "An order job runs attempts to its caller's policy, says when it is late, and ends delivered or ended, never both"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/generation]
+depends_on: [p6-f03-11-save-only-a-passing-book, p6-f03-08-attempt-policy-tests, p6-f03-09-notify-by-email-and-in-app]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-12-attempts-to-the-callers-policy — Run attempts to the caller's policy; end delivered or ended, never both
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`generation.start(jobSpec, policy)`, `stop(jobId)`, `status(jobId)` and the events `JobLate`, `JobSucceeded`, `JobEnded`, as plan §Generation interface fixes them: a failed attempt starts the next while the job runs, up to `maxAttempts`; at `lateAt` a running job says it is late; at `endAt` or on `stop` its attempt is stopped and the job ends. Its queues are registered in the worker entry with the image and text-AI settings. Because `JobEnded` decides an order's refund (`p6-f02-15`), this is refund-path code.
+
+## Why these dependencies
+
+`p6-f03-11` (the attempt, same module), `p6-f03-08` (the failing tests), `p6-f03-09` (the card before this one on `src/app`, after `p6-f02-12`). `p6-f02-14` waits for this card (plan Risk 1).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f03-08`'s tests for this card, when it ends, then each passes, unchanged.
+- [ ] AC2 — Given a caller's `db.tx`, when it calls `start(jobSpec, {maxAttempts, lateAt, endAt})`, then the job, attempt 1 and the `lateAt` and `endAt` timers (delayed entries, ADR 0002 §Queues) are recorded only if it commits; a failed attempt starts the next with no action from the user while the job runs, and after the last fails `JobEnded` with reason `attempts-failed` follows (feature-03 AC11).
+- [ ] AC3 — Given `lateAt` passing with the job neither succeeded nor ended, then `JobLate` is published once; given `endAt` passing or `stop(jobId)`, then the attempt is stopped, no attempt starts and no save begins after the mark, a save begun before it finishing (feature-03 D6), and `JobEnded` with reason `deadline` or `stopped` follows (AC12, AC17).
+- [ ] AC4 — Given any job, then exactly one of `JobSucceeded` (after the version is kept) or `JobEnded` is published, each keyed on `generation.events` with exactly plan §Generation interface's fields; a second run of the same attempt (a monitor retry while the first runs) records one outcome, and a made book never gets `JobEnded` (`known-issues-adr.md` §ADR 0002 round 1, finding 3; fix card .f1-retention-sweep, finding 1).
+- [ ] AC5 — Given the worker entry (`src/app`), then `generation.attempts` (2 crash retries, expiry 3,600 s, `giveUp` records the attempt failed) and `generation.events` (5,000 tries) are defined with ADR 0002's settings and registered there, with the `images` adapter chosen from settings (`p6-f03-03` AC4) so start-up stops when it is unset; `status(jobId)` returns plan §Generation interface's shape.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface, §Risks rows 1-3 | the contract the f02 cards also read |
+| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Handoff log | the command and the expected failures |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC11-AC13, AC15, AC17), §Open questions (D6) | the behaviour |
+| `projects/ebook-generator/specs/SPEC.md` §F3 (failure modes), §Non-functional requirements (N4) | nothing left hanging |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `jobs`), §Allowed calls (row `generation`), §Choices this map makes (A4) | policy is the caller's |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision, §Queues, capacity and the scheduler, §The core-first slice, traced | queues, timers, restarts |
+| `projects/ebook-generator/adr/0005-image-ai.md` §Choosing the adapter by setting | the image setting |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/adr/known-issues-adr.md` §1, §3, §5 | by the rule (`generation`); accounted in the plan |
+| `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (its header names the generation module); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`, `app`); accounted in the plan |
+
+Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the three above.
+
+## Out of scope
+
+- What `orders` does with the events → `p6-f02-14`, `p6-f02-15`, `p6-f03-14`, `p6-f03-15`.
+- Preview, rewrite, check and fix jobs → their features' plans.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: `JobEnded` decides an order's refund). Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

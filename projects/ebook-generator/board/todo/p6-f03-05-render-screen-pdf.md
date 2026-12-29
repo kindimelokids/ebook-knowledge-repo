@@ -1,0 +1,79 @@
+---
+id: p6-f03-05-render-screen-pdf
+title: "Render a Course book's screen PDF with Typst and count its pages"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/render]
+depends_on: [p6-f03-04-compose-course-book]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-05-render-screen-pdf — Render a Course book's screen PDF and count its pages
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`render(content, 'screen')` composes through `layout` and makes the screen PDF with Typst 0.15.1, run as a child process of the worker (ADR 0003), returning `{bytes, pages, overflows}`. Pages are counted from the PDF made, because the page count is the promise (N3). It creates `render` and its Typst adapter.
+
+## Why these dependencies
+
+`p6-f03-04` creates `layout`, which `render` calls for the `RenderInput`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a composed Course book, when `render(content, 'screen')` runs, then it returns the PDF's bytes, its page count read from the PDF, and `overflows` as `{partRef, neededPt, boxPt}` for each text taller than its fixed box (ADR 0003 Decisions 2, 5; plan §Generation interface); no Typst type or string crosses `render/index.ts`.
+- [ ] AC2 — Given a compile, then it runs as a child process with `--ignore-system-fonts --font-path <the theme's font folder>`, never inside a `db.tx`, and the same content rendered twice gives the same page count (ADR 0003 Decisions 1, 3; ADR 0002 Decisions 4, 5).
+- [ ] AC3 — Given an English and a Hindi book, then the document's first rule sets the book's language before any content, the binding side follows the book's direction, and the PDF's `/Lang` is the book's language (ADR 0003 Decision 6).
+- [ ] AC4 — Given the theme's faces, then the PDF embeds the heading face at the theme's weight (its Heavy face, not Bold) and Hindi in the face the tokens name (`known-issues-renderer-bench.md` finding 2); the screen PDF is sRGB, with bookmarks.
+- [ ] AC5 — Given start-up, then the Typst binary is checked against the sha256 pinned for this platform's release archive and refused otherwise, naming the hash expected (ADR 0003 Decisions 1, 8; `known-issues-adr.md` §ADR 0003 round 1, finding 6); each render is recorded by `metering` against `costRef`.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`render`) | the return shape |
+| `projects/ebook-generator/adr/0003-render-engine.md` §Decision, §The numbers it must meet | the engine and its rules |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (4, 5) | child process, repeatable steps |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `render`), §Allowed calls | interface |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9; §ADR 0003 round 1, findings 2-7 (and round 2) | by the rule (`render`); AC5 is §ADR 0003 finding 6 |
+| `projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md` whole | by the rule (`render`); AC4 is finding 2 |
+| `projects/ebook-generator/prototypes/print-files/known-issues-print-files.md` whole | by the rule (its header names the renderer); accounted in the plan |
+
+Known-issues lists by the rule for `render` (re-run 2026-12-29): the three above.
+
+## Out of scope
+
+- The fit loop → `p6-f03-10`. Print formats (CMYK, bleed), the wrap cover, EPUB → feature 08's later slice.
+- A Typst upgrade → its own card (ADR 0003 Decision 8).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high` (page fit, HANDOFF §Decisions 2026-12-27).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

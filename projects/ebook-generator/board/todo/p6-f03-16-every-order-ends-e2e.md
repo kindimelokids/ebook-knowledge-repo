@@ -1,0 +1,74 @@
+---
+id: p6-f03-16-every-order-ends-e2e
+title: "Check end to end that every accepted order ends delivered or refunded, and a passing one in time"
+phase: 6
+agent: e2e-tester
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/tests/f03-e2e]
+depends_on: [p6-f03-15-library-being-made, p6-f02-15-failed-order-refund]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-16-every-order-ends-e2e — Every accepted order ends delivered or refunded, end to end
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+An end-to-end run on this Mac with the local stand-ins (the fake payment provider, placeholder pictures, email to the local log, DeepSeek or its fake by setting): from a paid order to the screen PDF in My Library, and the failure paths to a refund. It verifies feature-03 AC18 and the core part of AC6.
+
+## Why these dependencies
+
+`p6-f03-15`, the last card of this plan; `p6-f02-15`, the refund it checks.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given accepted orders with an injected or accelerated clock, including some whose every attempt is forced to fail and one whose attempts never finish, when 24 hours have passed from each acceptance, then each has ended delivered or refunded, none is running, and none waited for the user (feature-03 AC18; N4).
+- [ ] AC2 — Given one English and one Hindi Course order of 24 pages on the DeepSeek setting (the owner's key read from `ebook-app/.env.local`, never printed), when they run on a real clock, then each is in My Library with a screen PDF of 24 to 26 pages within 30 minutes of acceptance, its page showed each stage, and one ready notice was sent (AC1, AC6's screen-PDF part, AC8; N2).
+- [ ] AC3 — Given an order made to pass only after the 30-minute mark, then one delay notice and then one ready notice were sent, and no refund was decided (AC12, AC13).
+- [ ] AC4 — Given an order whose 4 attempts fail, then one refund was decided, one "could not be made" notice linking to the order's page was sent, My Library holds nothing from it, and no ready notice was sent (AC15-AC17).
+- [ ] AC5 — Given the run, then the commands, the clock used, and each order's outcome and times are in this card's handoff log.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/e2e-tester.md` | role |
+| `factory/standards/definition-of-done.md` §End-to-end card | the gate |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Feature criteria covered | what this run checks |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria | the behaviour |
+| `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N2, N4) | the bounds |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §The core-first slice, traced | the processes run |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+
+Known-issues lists by the rule: the suite is no module of the map; none applies beyond the feature's list.
+
+## Out of scope
+
+- Print files, EPUBs, downloads → feature 08's plans. Previews, credits, account deletion → later features.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `e2e-tester`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

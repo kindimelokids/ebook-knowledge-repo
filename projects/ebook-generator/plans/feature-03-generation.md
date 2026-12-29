@@ -1,0 +1,223 @@
+# Plan — feature-03-generation (core-first slice)
+
+## INDEX
+1. [Phase table](#phase-table) — the plan: which card, when, on which modules
+2. [Generation interface](#generation-interface) — the calls and event payloads these cards and the f02 cards build to
+3. [Module exclusivity map](#module-exclusivity-map) — the collision check, against every open card
+4. [Feature criteria covered](#feature-criteria-covered) — every AC of the feature file: a card, or later with its carrier
+5. [Known-issues accounting](#known-issues-accounting) — every list found, and every entry loaded
+6. [Cards produced](#cards-produced)
+7. [Risks and open questions](#risks-and-open-questions) — owner-delegated choices, the f02 swap, edits for the coordinator
+
+Source spec: `specs/features/feature-03-generation.md` (AC6a, A6 and D1-D6 added by this card, from known-issues-f03)
+Planned: 2026-12-29 by s-Prashants-MacBook-Pro-f266b915 (card `p5-02-plan-f03-generation`)
+Slice: core first (HANDOFF §Decisions 2026-12-23), local stand-ins only (2026-12-28): text AI by setting (DeepSeek
+default, a fake in tests), placeholder pictures, the fake payment provider, email to a local log; English and Hindi;
+the Course / workbook type; the screen PDF.
+Module keys as `plans/feature-02-order.md`: `m/<name>` = `ebook-app/src/modules/<name>`; `src/app` = route files, the
+worker entry and subscriptions; `ebook-app/package.json`; `ebook-app/tests/<suite>`. Card ids are written short
+(`01` = `p6-f03-01-…`, `f02-14` = `p6-f02-14-…`).
+
+## Phase table
+
+Cards in one phase are parallel-safe. All are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026-12-27,
+2026-12-28: `reviewer-code` at Opus 5.5 `high`, `xhigh` for refund-path code; authors Sonnet 5.5.
+
+| Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
+|---|---|---|---|---|---|---|---|
+| 1 | p6-f03-01-write-course-book | Write a Course book's outline and chapters as valid content, English or Hindi | implementer (medium) | high | m/book-model, m/writer, m/ai-text | f02-02 | book-schema.md, .json; f05 §B, §F; ADR 0004; adr KI §4 |
+| 1 | p6-f03-08-attempt-policy-tests | Failing tests: attempts, deadlines, events, save | test-writer (high) | xhigh | tests/f03-generation | f02-07 | cards 11, 12; §Generation interface; ADR 0002 §Queues; adr KI §3, §5 |
+| 2 | p6-f03-02-first-version-in-library | Keep a book being made, then its version 1 with the screen PDF | implementer (medium) | high | m/library, m/blob-store | 01 | map rule 6, 9; ADR 0006; KI f08 |
+| 2 | p6-f03-06-free-checks-decide | Fail a book on content, page count, overflow, missing picture | implementer (high) | high | m/validator | 01 | f04 AC13; f05 §I; ADR 0003 D5; KI f04 |
+| 3 | p6-f03-03-placeholder-pictures | Make a book's pictures in one style, as placeholders | implementer (medium) | high | m/images, package.json | 02, f02-07 | ADR 0005; f06 AC2-3; KI f06, adr §1-2 |
+| 3 | p6-f03-07-ai-judge | Judge each chapter: 4 or more on every criterion | implementer (medium) | high | m/validator, m/ai-text | 06 | f04 §C, AC21; ADR 0004 D6; ADR 0005 D7 |
+| 4 | p6-f03-04-compose-course-book | Compose a Course book into its screen layout, English and Hindi | implementer (medium) | high | m/layout, m/languages | 01, f02-12 | f05 §A, §B, §G; ADR 0003 D2, D6; themes; KI f12 |
+| 4 | p6-f03-09-notify-by-email-and-in-app | Tell a user by email (local log) and in the app, once per key | implementer (medium) | high | src/app, m/notifications, m/messaging, m/accounts | f02-12 | map rows; ADR 0008; KI f01 |
+| 5 | p6-f03-05-render-screen-pdf | Render the screen PDF with Typst and count its pages | implementer (high) | high | m/render | 04 | ADR 0003; KI renderer-bench, print-files |
+| 6 | p6-f03-10-attempt-makes-book | One attempt writes, illustrates and renders within N to N+2 pages | implementer (high) | high | m/generation | 01, 03, 05 | f04 AC19; page-fit §AC2; arch KI §6 |
+| 7 | p6-f03-11-save-only-a-passing-book | Save only a book the validator passed; a failing part regenerated twice | implementer (medium) | high | m/generation | 10, 07, 02, 08 | f04 §D; map rule 6, 9 |
+| 8 | p6-f03-12-attempts-to-the-callers-policy | Attempts to the caller's policy; late; delivered or ended, never both | implementer (high) | **xhigh** | src/app, m/generation | 11, 08, 09 | ADR 0002; f03 D6; adr KI §3, §5 |
+| — | *f02-14, f02-15* (feature 02's plan) | *the delay notice; the failed order's refund* | | | | *f02-14 → 12 after the swap (Risk 1)* | |
+| 9 | p6-f03-13-progress-page | Watch the book being made: stages, counts, attempts, delay, ready or ended | implementer (medium) | high | src/app, m/orders, m/languages, m/ui-kit | 12, f02-15 | A10; f03 D1-D4; KI f02, f12 |
+| 10 | p6-f03-14-ready-notice | Get the ready notice by email and in the app; the notices list | implementer (medium) | high | src/app, m/orders, m/notifications, m/languages, m/ui-kit | 13 | A18; f02-14 AC4; KI f02, f12 |
+| 11 | p6-f03-15-library-being-made | My Library lists a book being made; nothing left from an ended order | implementer (high) | **xhigh** | src/app, m/library, m/orders, m/languages, m/ui-kit | 14 | A11; f02-15; provider-calls §The rule |
+| 12 | p6-f03-16-every-order-ends-e2e | End to end: every order ends delivered or refunded; one in time | e2e-tester (medium) | high | tests/f03-e2e | 15, f02-15 | f03 §AC; SPEC N2, N4 |
+
+Test-first pair: 08 → 11 and 12. Every other implementer card writes its own failing tests first.
+
+## Generation interface
+
+The shapes below are this plan's (map §Modules gives the names; Risk 12 asks the coordinator to copy them into the map).
+`p6-f02-13`, `-14`, `-15` build to them too (Risk 2). Times are absolute; `costRef` is `{bookId, jobId, attempt}`.
+
+| Call or event | Shape and rule |
+|---|---|
+| `generation.start(jobSpec, policy) → jobId` | `jobSpec` `{owner: 'orders', ownerRef: orderId, userId, bookId, profile, imageCount, presetId}` (`profile` is `book-model`'s: type, language, pages N, tier, level, extras, topic, tick, kinds, `orderedAt`; `imageCount` the tier's, read by `orders` from `catalog`); `policy` `{maxAttempts: 4, lateAt, endAt}` from `orders`. Inside the caller's `db.tx`: all or nothing |
+| `generation.stop(jobId)` | no attempt starts and no save begins after it; `JobEnded` with reason `stopped` follows |
+| `generation.status(jobId)` | `{state: 'running' \| 'succeeded' \| 'ended', attempt, maxAttempts, stage: 'contents' \| 'chapters' \| 'images' \| 'checking' \| 'files' \| 'ready', chapters: {done, total}, images: {done, total}, late, endedReason?, versionId?}`; at attempt k ≥ 2 the stages and counts start again (D2) |
+| `JobLate` | `{jobId, owner, ownerRef, attempt, lateAt}`; key `generation:<jobId>:late`; at most once, only while neither succeeded nor ended |
+| `JobSucceeded` | `{jobId, owner, ownerRef, bookId, versionId, attempt, at}`; key `generation:<jobId>:succeeded`; published in the `db.tx` that records success, after `addVersion` committed |
+| `JobEnded` | `{jobId, owner, ownerRef, reason: 'attempts-failed' \| 'deadline' \| 'stopped', attempts, at}`; key `generation:<jobId>:ended`. Per job exactly one of `JobSucceeded` and `JobEnded`; a save begun before the end mark finishes and wins (D6) |
+| `library.createBook(userId, profile) → bookId` | inside the caller's `db.tx` (f02-14 AC2): a book with no version is a book being made |
+| `library.addVersion(bookId, content, files, origin, madeFrom, disclaimerRev, {originRef})` | outside any `db.tx`; repeated with the same `originRef` (job and attempt) it returns the version kept (Risk 8) |
+| `library.dropUnmade(bookId)` | in the caller's `db.tx`; removes a book with no version, refuses one with a version (Risk 9) |
+| `layout.imagePlaces(type, format) → [{placeRef, widthPx, heightPx}]` | frames at 300 ppi from the theme (Risk 7) |
+| `images.make(guide, {placeRef, widthPx, heightPx, description, attempt, references}, costRef)` | → `{bytes, standIn}` or a typed failure |
+| `render(content, format) → {bytes, pages, overflows: [{partRef, neededPt, boxPt}]}` | ADR 0003 Decisions 2, 5 |
+| `validator.freeChecks(content, pageCounts, overflows)` | → `{passed, failures: [{partRef, check, detail}]}` |
+| `validator.judge(content, parts?, costRef)` | → `{passed, chapters: [{partRef, scores: {simplicity, accuracy, repetition, topicFit}, kinds, passed, reason}], images: [{placeRef, result}]}`; `unavailable` never passes |
+| `notifications.notify(userId, kind, params, {key})` | the map's; one notice and one email per key |
+
+## Module exclusivity map
+
+| Module key | Cards that touch it | Phases | Collision? |
+|---|---|---|---|
+| m/book-model, m/writer | 01 | 1 | No — single card |
+| m/ai-text | f02-02, 01, 07 | —, 1, 3 | No — 01 depends on f02-02; 07 on 06 on 01 |
+| tests/f03-generation | 08 | 1 | No — single card |
+| m/library | 02, 15 | 2, 11 | No — chain 15 → 14 → 13 → 12 → 11 → 02 |
+| m/blob-store | 02 | 2 | No — single card |
+| m/validator | 06, 07 | 2, 3 | No — 07 depends on 06 |
+| m/images | 03 | 3 | No — single card |
+| ebook-app/package.json | f02-01, f02-02, f02-07, 03 | —, 3 | No — 03 depends on f02-07 (chain 07 → 02 → 01) |
+| m/layout | 04 | 4 | No — single card |
+| m/languages | f02-01 … f02-12, 04, f02-14, f02-15, 13, 14, 15 | —, 4, —, 9-11 | No — 04 after f02-12; f02-14 after 12 → … → 04 (swap); 13 after f02-15 |
+| src/app | f02-01 … f02-12, 09, 12, f02-14, f02-15, 13, 14, 15 | —, 4, 8, —, 9-11 | No — 09 after f02-12; 12 after 09; f02-14 after 12 (swap); 13 after f02-15 |
+| m/notifications | 09, 14 | 4, 10 | No — 14 → 13 → 12 → 09 |
+| m/messaging | 09 | 4 | No — single card |
+| m/accounts | f02-01, 09 | —, 4 | No — 09 after f02-12, which follows f02-01 |
+| m/render | 05 | 5 | No — single card |
+| m/generation | 10, 11, 12 | 6, 7, 8 | No — one per phase |
+| m/orders | f02-01 … f02-15, 13, 14, 15 | —, 9-11 | No — 13 after f02-15 |
+| m/ui-kit | f02-01, 13, 14, 15 | —, 9-11 | No — 13 after f02-15, which follows f02-01 |
+| tests/f03-e2e | 16 | 12 | No — single card |
+
+Checked by script over every card in `todo/`, `in-progress/` and `review/` (60, 2026-12-29), pairs sharing a module key
+must reach each other through `depends_on`. Today it reports p6-f02-14 and -15 against 04, 09 and 12 (`languages`,
+`src/app`), because f02-14 still waits on the planning card `p5-02`: **with the coordinator's swap of Risk 1 applied,
+none remains** (the script run with the swap: 0 collisions among app cards). It also finds 5 pairs among `p0f-53`,
+`-54`, `-55`, `-56`, `-57` factory cards (Risk 15), none of this plan's. The other app-repo keys in `todo/`
+(`ebook-app/demo`, two prototypes) touch nothing above.
+
+## Feature criteria covered
+
+| AC | Card | Notes |
+|---|---|---|
+| AC1 | 10 (counts), 13 (page) | "making the four files" is "making the file" in the core (screen PDF only); m = 0 (A6): 10 AC4, 13 AC1 |
+| AC2 | 13 | D1: the change to ready and ended too |
+| AC3 | 15 (library entry), 13 (page), 12 (runs in the worker) | |
+| AC4 | 13 (no control), 12 (no step waits for the user) | |
+| AC5, AC9, AC10 | later | free previews: the later previews plan (map §Core-first `orders`, `generation` rows) |
+| AC6 | 05, 10 (N to N+2), 11 (version with the screen PDF), 16 (30 minutes) | print interior, wrap cover and EPUBs: feature 08's later slice (map §Core-first `layout`, `render`); downloads: `p5-06` |
+| AC6a | 11, 12, 16 | added by this card (known-issues-f03 m1) |
+| AC7 | 06, 07, 11 | |
+| AC8 | 14 | |
+| AC11 | 11 (regenerate twice), 12 (attempts), 13 (attempt k of 4) | D2 |
+| AC12 | 12 (`JobLate`), f02-14 (the notice), 13 (page) | D3; one f02-14 criterion asked of the coordinator (Risk 12) |
+| AC13 | 12, 14, 16 | |
+| AC14 | later | credits returned: feature 09's credits plan (map: `ledger` not in the core) |
+| AC15 | 12 (`JobEnded`), f02-15 (refund, with `p5-05`'s `billing.refund`), 16 | |
+| AC16 | 15 (nothing in My Library), 11 (nothing saved), 13 (page), 14 (notice link) | D4, D5 |
+| AC17 | 12 (stop, no save after the mark), 13, 14 (no ready notice) | D6 |
+| AC18 | 16 | |
+| AC19 | later | account deletion: feature 01's deletion slice (`account-closure` not in the core) |
+| card AC1: the failed book's refund | f02-15 (already cut) | not cut again (f02 plan Risk 5) |
+| card AC6: `jobs` known issue §5 finding 1 | f02-07 AC3 | `p5-01`'s plan carries it |
+
+## Known-issues accounting
+
+`find projects/ebook-generator -name 'known-issues-*.md' -not -path '*/board/*'` re-run 2026-12-29: 18 lists, as seeded;
+`known-issues-rule.sh` passes. Modules scheduled: `book-model`, `writer`, `ai-text`, `library`, `blob-store`, `images`,
+`layout`, `languages`, `render`, `validator`, `notifications`, `messaging`, `accounts`, `generation`, `orders`, `ui-kit`,
+`app`. Step 3 applied literally: any list whose name or header names one of them is loaded whole.
+
+| List | Loaded (step 4) |
+|---|---|
+| specs/features/known-issues-f03.md | whole (the feature planned) |
+| specs/known-issues-spec.md | whole (header: read at every Phase 5 planning card) |
+| adr/known-issues-adr.md | whole (§1-§6: every section is tagged with a module scheduled) |
+| architecture/known-issues-architecture.md | §3, §4 (seeded; `metering`, `catalog`), §5, §7 (tagged none), §6 (`layout`); §1, §2, §8 skipped: names only features and modules this plan does not touch (`billing`) |
+| prototypes/ai-cost/…, prototypes/renderer-bench/… | whole (headers: the generation module; `render`) |
+| prototypes/print-files/known-issues-print-files.md | whole (its header names the renderer) |
+| specs/features/known-issues-f01, f02, f04, f06, f08, f12 | whole (headers name `accounts`, `order(s)`, `validator`, `images`, `library`, `languages`) |
+| specs/features/known-issues-f05.md | §Medium (its INDEX line names images); §Low skipped: names only features and modules this plan does not touch |
+| specs/features/known-issues-f07, f09, f10, f11 | skipped: names only features and modules this plan does not touch (headers: editor, payments, fixes and refunds, admin; no tag) |
+
+| Entry | Becomes |
+|---|---|
+| f03 f1.m1, m6, m7, m11 | spec edits: Data out; AC2's trace on Q7; A6 and AC3 made measurable; AC12 and AC16 in Given/when/then |
+| f03 f1.m2, m2, m9, f1.m3, m8 | spec edits D1, D2, D3, D4, D5 (owner-delegated); carded by 13 AC2-AC4, 14 AC3, 16 AC4 |
+| f03 m1, m10 | spec edits AC6a and AC12; carded by 12 AC3, 08 AC2-AC3, 16 |
+| f03 f1.m4 | spec edit: AC17 says "an attempt not yet finished"; the Glossary entry is the coordinator's (Risk 12) |
+| f03 m3, m4 / m5 | dropped: previews / credits, outside the core; they stay for those plans |
+| f02 m1, m4, m7, m8; m2; m5 | dropped: previews; credits; feature 02's template |
+| f02 m3, m6 | dropped: done by `p5-01` (f02 AC10a, AC5a) |
+| f02 §p5-01 r1 f4, f5 | addressed here: Risk 1 names the swap's card ids; §Generation interface fixes the payloads (Risk 2) |
+| f02 §p5-01 r1 f6, f7; r2 f1 | dropped: settled on `p5-01`; feature 02's own cards |
+| spec p2-20.m2, m6 | spec edits: AC6 counts the print interior PDF; its trace cites feature-08 Q1 |
+| spec p2-15.m1, m2, m3, m5, m6; p2-20.m1, m3, m4, m5, m7-m12; owner-answers.m1 | dropped: SPEC.md, SIGN-OFF, ANSWERS, GLOSSARY, done cards or features 04-12, outside this card's modules (Risk 12) |
+| adr §1 f3 | criterion: 04 AC3, 10 AC1 (the map change, Risk 7) |
+| adr §1 f4, f5, f6 | dropped: local timing only, no NFR (16 times the path); ADR structure; a map pointer |
+| adr §2 f1 | dropped: the production marker is `p4-07`'s before launch; 03 AC4 keeps Decision 6; nothing here deploys |
+| adr §2 f2 | criterion: 10 AC1 (the mark read back after a resumed step); `edits`' read is later |
+| adr §3 f3 | criterion: 08 AC4, 12 AC4 |
+| adr §3 f5, f8 | carried by f02-11 AC5 and f02-07 AC5 |
+| adr §3 f4, f6, f7, f9; r2 f2 | dropped: `account-closure` (not core); demo wording; a cost line; key growth harmless; a backoff sum |
+| adr §4 r1 f3 / f4 | criterion: 01 AC3 / 07 AC3 |
+| adr §4 r1 f8; fix-card f1 | dropped: no card opens a paying tier (card AC7, Risk 11) |
+| adr §4 r1 f2, f5, f6, f7, f9, f10, f11; r2 f2-f6 | dropped: ADR structure, the bar's evidence and cost, metering's off-peak price (F11), B8's figure only seeds a first guess that 10 corrects on real pages |
+| adr §5 f1 | criterion: 12 AC4 (one outcome); f02-07 AC3 fences the deletes |
+| adr §5 f2, f4, f6 | carried by f02-07 AC4 |
+| adr §5 f3 | dropped: a queued notice copies an address `accounts` holds while the account lives; sign-in entries are `p5-07`'s |
+| adr §5 f5 | dropped: a table's blank line |
+| adr §6 f3 | criterion: 05 AC1, 06 AC3 (map change, Risk 12) |
+| adr §6 f6; r2 f1 | criterion: 05 AC5; 04 AC2 and 05 AC3 |
+| adr §6 f2, f4, f5, f7; r2 f2 | dropped: rejected alternatives, ADR structure, no NFR at risk, the wrap cover (later), wording |
+| arch §6 f1 | criterion: 10 AC2 (the fit limit is a stop) |
+| arch §3 f2-f7, §4 f1-f3, §5 f2-f9, §6 f2, §7 f1-f2 | dropped: cost-model wording; gate-packet wording the owner answered (f3 honoured: every list found); a count; a done card's check |
+| ai-cost f1-f4 | dropped: README wording; 01 AC4 keeps the best valid answer (B2) |
+| print-files f1-f5 | dropped: print files are feature 08's later slice; the screen PDF is sRGB (ADR 0003 D4) |
+| renderer-bench f2 / f1, f3, f4 | criterion: 05 AC4 / dropped: cost and other engines (the list holds rows 1-4; its INDEX says 1-5) |
+| f01 m7 | carried by f02-01 AC4; 09 AC2 reads that language |
+| f01 m1-m6, m8-m14 (Medium m10 included) | dropped: deletion, sign-up, wording; 09 only adds `profile`; `p5-07` takes them |
+| f04 m3 | criterion: 06 AC4, 10 AC3 |
+| f04 f1.f1.m1, f1.m1, f1.m2, f1.m3, m1, m2, m5, f1.f1.m2, m4 | dropped: feature-04 wording for rewrites, fixes, previews, MCQs; `p5-03` (and `p5-08` for characters) |
+| f05 m1, m2, m3, m8, m9 | dropped: picture and case books, print sizes; Course only here (Risk 5); `p5-04` |
+| f06 m5 | criterion: 04 AC3 |
+| f06 f1.m1, f1.m2, f1.m4, m1-m4, m8, m9; Lows f1.m3, f1.m5, m6, m7, m10 | dropped: uploads, swaps, retired models, captions on rewrite, wording; feature 06's later plan |
+| f08 m1-m4, f1.m2, f1.m3, l1 | dropped: print files and download links, `p5-06` and feature 08's later slice; m4: the core makes the screen PDF only |
+| f12 m4 (AI-written digits), m5, m6, m8-m13 | dropped: the digit check, editor characters, shaping, set-apart English, Marathi and Urdu: `p5-08`, `p5-03`, later launches |
+| f12 m7 | carried by f02-01 AC4 |
+
+## Cards produced
+
+- `board/todo/p6-f03-01-write-course-book.md` · `p6-f03-02-first-version-in-library.md` · `p6-f03-03-placeholder-pictures.md`
+- `board/todo/p6-f03-04-compose-course-book.md` · `p6-f03-05-render-screen-pdf.md` · `p6-f03-06-free-checks-decide.md`
+- `board/todo/p6-f03-07-ai-judge.md` · `p6-f03-08-attempt-policy-tests.md` · `p6-f03-09-notify-by-email-and-in-app.md`
+- `board/todo/p6-f03-10-attempt-makes-book.md` · `p6-f03-11-save-only-a-passing-book.md` · `p6-f03-12-attempts-to-the-callers-policy.md`
+- `board/todo/p6-f03-13-progress-page.md` · `p6-f03-14-ready-notice.md` · `p6-f03-15-library-being-made.md` · `p6-f03-16-every-order-ends-e2e.md`
+
+## Risks and open questions
+
+Each choice is owner-delegated 2026-12-28: recommended option (the owner's standing instruction, for the next bulk
+review), options weighed.
+
+| # | Risk or choice | Affects | Mitigation / who decides |
+|---|---|---|---|
+| 1 | **The f02 swap.** f02-14 needs `generation.start` and its events (12), `notifications.notify` (09), `library.createBook` (02); 04, 09 and 12 edit `languages` or `src/app`, which f02-14 and f02-15 edit too. (a) Insert them between f02-12 and f02-14 — **recommended**: one swap, no cycle; (b) after f02-15 — a cycle, f02-14 needs `start`; (c) before f02-05 — edits five f02 cards | f02-14, f02-15; 04, 09, 12 | **Coordinator:** in f02-14 replace `p5-02-plan-f03-generation` with `p6-f03-12-attempts-to-the-callers-policy` (which reaches 02, 04, 09 through its chain). f02-15 keeps `p5-05` for `billing.refund` and reaches 12 through f02-14. Without the swap the script reports the six collisions above |
+| 2 | **Payloads before tests** (known-issues-f02 §p5-01 finding 5): §Generation interface fixes them | f02-13, -14, -15 | **Coordinator:** add `plans/feature-03-generation.md` §Generation interface to the Files to load of f02-13, -14, -15 |
+| 3 | **Never both** (D6): a save begun before the 24-hour mark finishes and the order is delivered; none begins after. (b) the mark wins — would delete a made, passing book | 08, 12 | owner-delegated: (a), in feature-03 D6 |
+| 4 | **Critical path.** 04 waits for f02-12 because it adds the book's fixed words to `languages`. (a) as written — **recommended**: no other plan's card changes; (b) the coordinator moves 04 before f02-05 (add 04 to f02-05's `depends_on`, drop f02-12 from 04): about four cards less on the path to f02-14, f02-05 waits for 01 and 04 | 04, 05, 10-12 | owner-delegated: (a); (b) is the coordinator's option |
+| 5 | **One book type here.** (a) Course / workbook only — **recommended**: the demo's type, and feature 05 owns the types; (b) all four — doubles 01 and 04 and takes `p5-04`'s core | 01, 04, 05, 10 | owner-delegated: (a); `p5-04` adds the other three, its cards depending on 01, 04, 05 |
+| 6 | **Modules created here that later plans extend**: `book-model`, `writer`, `layout`, `render` (`p5-04`); `validator` (`p5-03`: other free checks, readability, the disclaimer page, also on `generation` after 11); `library`, `blob-store` (`p5-06`); `notifications`, `messaging`, `accounts` (`p5-07`); `images` (feature 06's later plan) | p5-03..p5-08 | each later card on one of them depends on this plan's last card on it (their AC3) |
+| 7 | **Frame sizes** (adr §1 f3): `generation` may not call `layout`. (a) add `layout` to `generation`'s allowed calls and `layout.imagePlaces` — **recommended**, rank 3 under 6, no cycle; (b) `render.places` passing through — a second hop for one value; (c) sizes in `book-model` — themes are `layout`'s | 04, 10 | **Coordinator:** the map change before 10 is reviewed |
+| 8 | **A save safe to repeat** (ADR 0002 D4): (a) `addVersion` takes `originRef` and returns the version kept — **recommended**; (b) generation looks the version up first — needs a read call and still races | 02, 11 | **Coordinator:** the map's `addVersion` row |
+| 9 | **An ended order leaves no book** (AC16): (a) `library.dropUnmade(bookId)` from `orders` in f02-15's `db.tx` — **recommended**; (b) `deleteBook` — erasure records and a closing-account refusal for a book never made; (c) the list hides it — `library` cannot ask `orders` (rank) | 15 | **Coordinator:** the map's `library` row |
+| 10 | **Validator scope here**: (a) create `validator` with the checks that decide delivery and the AI judge — **recommended**; (b) wait for `p5-03`'s cards — the interim-gate problem of f02 §p5-01 finding 4; (c) save unchecked until then — breaks AC7 | 06, 07, 11 | owner-delegated: (a); `p5-03` extends it |
+| 11 | **ADR 0004's release bar** (card AC7): every purpose runs on the local setting; no card opens a paying tier; G3's B1-B4 rerun is the owner's. 01 builds B2, B3 (no paid calls) | 01, 07 | the bar stays a named gate before any paying tier |
+| 12 | **Edits outside this card's modules, for the coordinator**: module-map rows (`render` returns `overflows`; `freeChecks` takes them; `generation` → `layout`, `imagePlaces`; `addVersion`'s `originRef`; `dropUnmade`; `images.make`'s request; `generation`'s `status` and event payloads from §Generation interface); SPEC Glossary "running" for orders and attempts (f03 f1.m4); `specs/INDEX.md` row 03's line count (200 → 224); SIGN-OFF's delegated list gets f03 D1-D6; f02-14: "a `JobLate` after the order ended does nothing" (D3) and its `jobSpec` as §Generation interface; f02-15: the notice links to the order's page (D5), `JobEnded.reason` as above | map, SPEC, f02-14, f02-15 | coordinator |
+| 13 | **Feature 06 and feature 11 have no Phase 5 card**: 03 carries the core of images (one style guide, presets); uploads, restyle and swaps, and the admin's not-ended list (N4's check) wait | 03 | **Coordinator:** seed them (f11 as f02 plan Risk 6) |
+| 14 | **No reordering of p5-03..p5-08** is needed: each already depends on `p5-02`; `p5-03`, `p5-04`, `p5-06`, `p5-07` now read this plan for the modules of Risk 6 | p5-03..p5-08 | none to change |
+| 15 | The exclusivity script found five pairs among open factory cards (`p0f-53`/`-56`/`-57` on `board-scripts.sh`, `p0f-54`/`-55` on `review-loop.md`, `p0f-54`/`-56` on `release.sh`) with no `depends_on` between them; `claim.sh` still refuses a held module | p0f cards | coordinator |
+| 16 | 10 and 12 are at the edge of one day; if either will not finish, the implementer splits by the drift protocol (10: write and illustrate, then fit; 12: attempts, then timers) | 10, 12 | implementer |
+| 17 | 16 AC2 makes real DeepSeek calls (two 24-page books, a few rupees) with the owner's key from `.env.local`, never printed; the rest runs on the fake | 16 | owner's standing setting (HANDOFF 2026-12-28) |

@@ -6,3 +6,4 @@
 | # | File | Read it when | Planning card | Lines |
 |---|---|---|---|---|
 | 1 | [feature-02-order.md](feature-02-order.md) | You build, review or reorder an order card (`p6-f02-…`), or plan a feature whose cards touch `orders`, `catalog`, `content-policy`, `ai-text`, `metering`, `db`, `jobs`, `billing`, `accounts`, `languages`, `ui-kit` or `app` | `p5-01-plan-f02-order` | 178 |
+| 2 | [feature-03-generation.md](feature-03-generation.md) | You build, review or reorder a generation card (`p6-f03-…`), build `p6-f02-13` to `-15` (its §Generation interface), or plan a feature whose cards touch `generation`, `writer`, `book-model`, `validator`, `layout`, `render`, `images`, `library`, `blob-store`, `notifications`, `messaging` or `accounts` | `p5-02-plan-f03-generation` | 223 |

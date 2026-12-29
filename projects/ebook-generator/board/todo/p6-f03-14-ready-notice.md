@@ -1,0 +1,79 @@
+---
+id: p6-f03-14-ready-notice
+title: "Get told the book is ready, by email and in the app, with a link to it"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
+depends_on: [p6-f03-13-progress-page]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-14-ready-notice — Get told the book is ready, by email and in the app
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+When an order's book is delivered, the user gets one ready notice, by email (the local log) and in the app, naming the book and linking to it in My Library, no earlier than the book is there. The app's notices list (A18) shows it, and every notice about an order links to that order's page.
+
+## Why these dependencies
+
+`p6-f03-13`, the card before this one on `src/app`, `orders`, `languages`, `ui-kit`; it follows `p6-f03-09` (`notify`, `notices`) and `p6-f02-14` (the `JobSucceeded` handler) in the chain.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given its own job's `JobSucceeded`, when `p6-f02-14`'s handler marks the order delivered, then in that handler `orders` calls `notifications.notify(userId, 'book-ready', {title, link}, {key: '<orderId>:ready'})` once; the email and the in-app notice come after the version is in the library and within 1 minute (feature-03 AC8).
+- [ ] AC2 — Given a redelivered `JobSucceeded`, then nothing more is sent; an order that ended never gets a ready notice (AC17); an order delivered after its delay notice gets the same ready notice (AC13).
+- [ ] AC3 — Given the user's notices, when they open the notices list (A18), then it shows them newest first with the unread marked, each notice about an order linking to its order page and the ready notice to the book in My Library, and opening one marks it read (feature-03 D5).
+- [ ] AC4 — Given English or Hindi, then the ready notice's words, in the email and in the app, come from `languages`, name the book and say where it is (A18 `#s-success`).
+- [ ] AC5 — Given a 360 px window, then the notices list has no sideways scroll, as `p6-f02-01` AC5.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`JobSucceeded`) | what the handler receives |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC8, AC13, AC17), §Open questions (D5) | the behaviour |
+| `projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md` §Acceptance criteria | the handler this card extends |
+| `projects/ebook-generator/design/app/direction-2/a18-notices.html` | A18: the notices and their list |
+| `projects/ebook-generator/design/app/direction-2/tokens.md` | the only values a screen uses |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `notifications`) | interfaces |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (its header names `order`, so `orders`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); accounted in the plan |
+
+Known-issues lists by the rule for `orders`, `notifications`, `languages`, `ui-kit`, `app` (re-run 2026-12-29): the two above, whole (f02 §4 names `notifications`).
+
+## Out of scope
+
+- "Chapter 1 differs from the preview" (AC10) → the later previews plan. Texts to phone-only accounts → `p5-07`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

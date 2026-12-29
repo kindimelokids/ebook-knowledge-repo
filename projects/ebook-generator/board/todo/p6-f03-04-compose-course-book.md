@@ -1,0 +1,84 @@
+---
+id: p6-f03-04-compose-course-book
+title: "Compose a Course book's content into its screen layout, in English and Hindi"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages]
+depends_on: [p6-f03-01-write-course-book, p6-f02-12-order-record]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f03-04-compose-course-book — Compose a Course book into its screen layout
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`layout.compose(content, 'screen')` turns a Course / workbook book's content into an engine-neutral `RenderInput` by the Course template and theme (ADR 0003 Decision 2), and `layout.imagePlaces(type, format)` gives each image place's pixel size, so generation can ask for pictures of the right size (plan Risk 7). It creates `layout` (Course, screen format; the other types and the print formats are feature 05's and feature 08's plans) and adds the template's fixed words, English and Hindi, to `languages`.
+
+## Why these dependencies
+
+`p6-f03-01` (the content types). `p6-f02-12-order-record` is the f02 chain's last card on `languages` before this one; `p6-f02-14` and `-15`, which edit `languages` after it, follow it through `p6-f03-12` (plan Risk 1).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given valid Course content, when `compose(content, 'screen')` runs, then the `RenderInput` holds every part feature-05 §A and §B give a Course book, in order (cover, title page, copyright page, contents, chapters with intro and extras, answer key, back cover), with the course theme's token values resolved and font files by path, and no engine string, type or file name (ADR 0003 Decision 2).
+- [ ] AC2 — Given an English and a Hindi book, then the `RenderInput` carries the book's language and direction at book level as well as per run (`known-issues-adr.md` §ADR 0003 round 2, finding 1), the fixed words (contents, chapter, answer key, copyright line) come from `languages` in the book's language, and Hindi is set in the face the Indian-language tokens name.
+- [ ] AC3 — Given content with pictures, when composed, then every picture is in an image place the Course template gives it (known-issues-f06 m5), and `imagePlaces('course', 'screen')` lists each place with its pixel size at 300 ppi (ADR 0005 §What a placeholder picture is, row Size; `known-issues-adr.md` §ADR 0005 round 1, finding 3).
+- [ ] AC4 — Given the theme, then every text style of 24 pt or below resolves to 100% black (owner G8, 2026-12-29), and each colour carries an RGB and a CMYK value (ADR 0003 Decision 2).
+- [ ] AC5 — Given a fixed word with no wording in `languages` for the book's language, when `compose` runs, then it fails naming the key; it never falls back to another language.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`imagePlaces`), §Risks rows 1, 7 | the interface and why this order |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §A. Parts and page order, every type, §B. Course / workbook, §F. Extras and the answer key, §G. Image places | the Course template |
+| `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3, 6) | `RenderInput`, fonts, language and direction |
+| `projects/ebook-generator/architecture/book-schema.md` §Parts of a book: stored or composed | what layout composes |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `layout`, `languages`), §Boundary test | interfaces |
+| `projects/ebook-generator/design/book-themes/course-workbook/tokens.md` | the course theme |
+| `projects/ebook-generator/design/book-themes/course-workbook/style-spec.md` | the course layout |
+| `projects/ebook-generator/design/book-themes/indian-languages/tokens.md` | the Hindi face |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0003 round 1, findings 2-7 (and round 2) | by the rule (`layout`); AC2 is round 2, finding 1 |
+| `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-12-architecture-gate round 2, findings 1-2 | by the rule (`layout`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `languages`); accounted in the plan |
+
+Known-issues lists by the rule for `layout`, `languages` (re-run 2026-12-29): the four above.
+
+## Out of scope
+
+- Rendering → `p6-f03-05`. The other types → `p5-04`. Print interior, wrap cover, EPUB, `spineFrom`, `fieldLimits` → feature 08's later slice, feature 07.
+- The disclaimer page → `p5-03`, `p5-04`. The other seven languages → feature 12's later launches.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.

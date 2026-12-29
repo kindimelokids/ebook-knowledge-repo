@@ -17,7 +17,7 @@ created: 2026-12-22
 4. [Data in / data out](#data-in--data-out)
 5. [Assumptions](#assumptions) — the author's, each with its one answer; not the owner's
 6. [Out of scope](#out-of-scope)
-7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated
+7. [Open questions](#open-questions) — eight answered by the owner (2026-12-22, 2026-12-23); one owner-delegated; D1-D6 owner-delegated at planning
 8. [Traceability](#traceability)
 
 ## User story
@@ -40,12 +40,14 @@ again after it.
   marked done, in progress or to come: contents; chapters written, as "k of n" where n is the number of chapters
   in the book's contents; images made, as "k of m" where m is the number of images the app makes or restyles for
   the book; checking; making the four files; ready. A book with m = 0 shows no images stage.
-- **AC2** — Given a running order's progress page open, when a stage changes its mark or a count goes up, then the page shows
-  the change within 10 seconds, without the user reloading it.
+- **AC2** — Given a running order's progress page open, when a stage changes its mark, a count goes up, or the order
+  becomes ready (AC6) or ended (AC16), then the page shows the change within 10 seconds, without the user reloading it
+  (D1).
 - **AC3** — Given a running order, when the user closes the page or signs out and later signs in again while it
   is still running, then
   "My Library" lists the book as being made, with a link to its progress page, and that page shows the stage
-  reached while the user was away: generation did not stop or slow because the user left.
+  reached while the user was away: with no page open, the stages advance and the order ends by AC6 to AC17 exactly
+  as with it open.
 - **AC4** — Given an accepted order, running or not, when the user is on its progress page or its library entry, then no control
   cancels, pauses or changes the order, and at no point after acceptance does generation stop to ask the user
   anything (it never waits for the user).
@@ -56,9 +58,12 @@ again after it.
 
 - **AC6** — Given an accepted order for N pages whose first attempt passes, when the book is delivered, then within
   30 minutes of acceptance "My Library" holds it as a version with a screen PDF, a print-ready PDF and an EPUB,
-  each downloadable; the screen PDF, the print-ready PDF and a fixed-layout EPUB each have N to N+2 pages, and a
-  reflowing EPUB carries the same content as the PDF (N3); and the progress page shows every stage done and
-  "ready".
+  each downloadable; the screen PDF, the print interior PDF and a fixed-layout EPUB each have N to N+2 pages (the
+  wrap cover is not counted), and a reflowing EPUB carries the same content as the PDF (N3); and the progress page
+  shows every stage done and "ready".
+- **AC6a** — Given an accepted order, when its book is delivered on any attempt before 24 hours from acceptance,
+  then it meets AC6's success state, except AC6's 30-minute limit when it is delivered after the 30-minute mark
+  (AC13).
 - **AC7** — Given a running order, when an attempt has finished writing, then the book is delivered only if that
   attempt passed the validator (F4), and the delivered version shows that it passed.
 - **AC8** — Given an accepted order, when its book is delivered (on time or late), then the user receives a notice
@@ -76,12 +81,15 @@ again after it.
 - **AC11** — Error path: given a running order, when an attempt cannot finish, or does not pass the validator
   after a failing part has been regenerated twice (R49), then, if the order is still running, a new attempt starts
   with no action from the user, up to attempt 4, and the progress page shows "attempt k of 4" with no technical
-  reason. No attempt starts for an order that is not running.
-- **AC12** — Error path: given an accepted order that, 30 minutes after acceptance, is neither delivered nor ended
-  as in AC14 or AC15, then within 1 minute of that mark the user receives a notice that the book is delayed and
-  will arrive, or be refunded, within 24 hours of the order; the progress page says the same; and attempts go on.
-  An order that ended as in AC14 or AC15 before the 30-minute mark gets no delayed notice, and its progress page
-  shows only that it ended (AC16).
+  reason. When attempt k (2 to 4) starts, every stage shows "to come" again and the counts start from 0, except
+  the contents and chapter 1 a previewed order keeps (AC5) (D2). No attempt starts for an order that is not running.
+- **AC12** — Error path: given an accepted order, when 30 minutes have passed from acceptance and it is neither
+  delivered nor ended as in AC14 or AC15, then within 1 minute of that mark the user receives a notice that the book
+  is delayed and will arrive, or be refunded, within 24 hours of the order; the progress page says the same; and
+  attempts go on. An order delivered, or ended as in AC14 or AC15, before the 30-minute mark gets no delayed notice,
+  and its progress page shows only that it is ready (AC6) or ended (AC16). An order that ends as in AC14 or AC15
+  within that minute gets no delayed notice after its "could not be made" notice, and its page shows only that it
+  ended (D3).
 - **AC13** — Given an order already reported delayed (AC12), when an attempt passes before 24 hours from
   acceptance, then the book is delivered as in AC6 (except the 30-minute limit) with the ready notice of AC8.
 
@@ -96,14 +104,16 @@ again after it.
   with no book delivered, whichever comes first, then one refund of the full amount paid is issued at that moment, with no action from the user; and
   the user receives a notice that states the amount refunded and how long their bank may take to show it, as the
   chosen payment provider publishes it (for Razorpay: 3–5 working days at Razorpay, then 5–7 at the bank).
-- **AC16** — Given an order that ended as in AC14 or AC15, then "My Library" holds no book, version or file from
-  it; the progress page shows that the order ended and what was returned; and nothing that existed before the
-  order, a free preview included, is changed or removed.
-- **AC17** — Error path: given an order with an attempt still running, when the order ends as in AC14 or AC15
+- **AC16** — Given an order, when it ends as in AC14 or AC15, then "My Library" holds no book, version or file from
+  it; its progress page shows that the order ended and what was returned, beside the order's record, with no stage
+  list (D4); the "could not be made" notice links to that page (D5); and nothing that existed before the order, a
+  free preview included, is changed or removed.
+- **AC17** — Error path: given an order with an attempt not yet finished, when the order ends as in AC14 or AC15
   (for example at the 24-hour mark), then that attempt is stopped at that moment (owner-delegated 2026-12-22:
   recommended option, Q9); no new attempt starts; the progress page shows no further "attempt k of 4" or stage
   change, only that the order ended (AC16); no book is delivered and no ready notice is sent: an order ends
-  delivered or refunded, never both.
+  delivered or refunded, never both. An attempt that had already begun saving a book that passed the validator
+  before the mark finishes the save, and the order is delivered, not ended; no save begins after the mark (D6).
 - **AC18** — Given 100% of the accepted orders in a test run, including ones whose every attempt is forced to fail,
   when 24 hours have passed from each acceptance, then each has ended delivered (AC6, AC13) or refunded (AC14,
   AC15), none is still running, and none waited for the user.
@@ -132,7 +142,7 @@ the optional extras, uploads and the disclaimer tick or confirmation; how it was
 per-book payment and its amount); the free preview's contents and chapter 1 when there was one.
 **Out:** on success, one version in "My Library" with its validator pass and four files (F8); on final failure,
 the credits returned or the refund issued, and nothing in the library. A notice in each case, and one at 30
-minutes when not yet delivered.
+minutes for an order still running then (AC12).
 **Persisted:** the order's stage, attempt number and outcome survive the user leaving or reloading (AC3); the
 returned credits and the refund's issue are kept with the order.
 
@@ -147,6 +157,7 @@ The author's, each with one real answer; none is an owner answer.
 | A3 | Once an order is refunded, no attempt starts for it and none delivers it | SPEC F3 and N4: an order ends delivered **or** refunded; R32's retries are for an order not yet ended |
 | A4 | m counts the images the app makes or restyles; uploads marked "keep original" are not counted | R19: those are not restyled, so no work shows for them |
 | A5 | A previewed order shows contents and chapter 1 done at the start | R45: the paid book keeps them, so they are not made again |
+| A6 | A stage with nothing to make is not shown: a book with m = 0 has no images stage (AC1) | Q5 shows stages as counts of work; "0 of 0" shows no work |
 
 ## Out of scope
 
@@ -175,26 +186,39 @@ The author's, each with one real answer; none is an owner answer.
 | Q8 | How soon is a notice sent after its event? | AC8, AC12, AC14, AC15 | on 2026-12-23 | Within 1 minute |
 | Q9 | An attempt still running when the order ends at 24 hours? | AC17 | owner 2026-12-23 (delegated 2026-12-22, kept) | Recommended option: stopped at that moment (not left to finish and be thrown away) |
 
+**Owner-delegated 2026-12-28: recommended option** (the owner's standing instruction; for the next bulk review),
+taken by `p5-02-plan-f03-generation` from `known-issues-f03.md`, options weighed; none is the owner's own:
+
+| # | Question | Blocks | Options weighed | Answer |
+|---|---|---|---|---|
+| D1 | Must the change to ready or ended show within 10 s too? (f1.m2) | AC2 | (a) yes, the same 10 s; (b) on the next reload only; (c) a separate bound | (a): the last change matters most to a user who is watching |
+| D2 | What does the page show when attempt 2-4 starts? (m2) | AC11 | (a) stages to come again, counts from 0; (b) keep the counts; (c) hide counts | (a): each attempt makes the whole book again (cost-model §Refunds), so kept counts would be untrue |
+| D3 | An order that ends inside the minute after the 30-minute mark? (m9) | AC12 | (a) no delayed notice after its "could not be made" notice, one state on the page; (b) send both | (a): the later, final fact wins; two notices contradict each other |
+| D4 | Does an ended order's page keep its stage list? (f1.m3) | AC16 | (a) no: ended, what was returned and the record (A10 `#s-fatal`); (b) the frozen stage list too | (a): AC17 already says "only that the order ended"; owner 2026-12-24 put the record beside the refund |
+| D5 | How does the user reach an ended order's page? (m8) | AC16 | (a) the "could not be made" notice, email and in app, links to it; (b) a past-orders list; (c) no path | (a): no new screen, and every failed order has that notice |
+| D6 | The 24-hour mark passes while a passing book is being saved? | AC17 | (a) the save begun before the mark finishes and the order is delivered; none begins after; (b) the mark wins and the saved version is removed | (a): the book exists and passed; (b) would refund and delete a made book, and needs a version deletion the core does not have |
+
 ## Traceability
 
 | AC | Source |
 |---|---|
-| AC1 | SPEC F3 step 1; R17; owner 2026-12-22 (Q5); A4 |
-| AC2 | owner 2026-12-22 (Q7); `pdf-rendering` C9.6 (Vercel advises streaming progress for long jobs) |
-| AC3 | SPEC F3 step 2; R17 |
+| AC1 | SPEC F3 step 1; R17; owner 2026-12-22 (Q5); A4; A6 |
+| AC2 | owner 2026-12-22 (Q7); owner-delegated 2026-12-28 (D1) |
+| AC3 | SPEC F3 step 2; R17; N4 |
 | AC4 | owner 2026-12-22 (Q1); R24 ("generation never waits for the user"); N4 |
 | AC5 | R45; A5 |
-| AC6 | SPEC F3 success; N2; R18; N3; R9; R20 |
+| AC6 | SPEC F3 success; N2; R18; N3; R9; R20; feature-08 Q1 (four files; the print interior counted, GLOSSARY) |
+| AC6a | SPEC F3 success; R32; N4 |
 | AC7 | SPEC F3 step 3; F4 success; R10 |
 | AC8 | R17; R5; A1; owner 2026-12-23 (Q8) |
 | AC9 | R45 |
 | AC10 | R45; R49; owner 2026-12-22 (Q4) |
-| AC11 | R32; R49; owner 2026-12-22 (Q6); A3 |
-| AC12 | SPEC F3 failure modes; R32; N4; A1; A3; owner 2026-12-23 (Q8) |
+| AC11 | R32; R49; owner 2026-12-22 (Q6); A3; owner-delegated 2026-12-28 (D2) |
+| AC12 | SPEC F3 failure modes; R32; N4; A1; A3; owner 2026-12-23 (Q8); owner-delegated 2026-12-28 (D3) |
 | AC13 | R32; N4 |
 | AC14 | R12; R32; R40; R44; A1; A2; owner 2026-12-23 (Q8) |
 | AC15 | R12; R32; R40; owner 2026-12-22 (Q3); owner 2026-12-23 (Q8); `payments-india` C6.1 (CONFIRMED) |
-| AC16 | owner 2026-12-22 (Q2) |
-| AC17 | N4; R32; A3; owner-delegated 2026-12-22 (Q9) |
+| AC16 | owner 2026-12-22 (Q2); owner 2026-12-24 (record beside the refund, HANDOFF); owner-delegated 2026-12-28 (D4, D5) |
+| AC17 | N4; R32; A3; owner-delegated 2026-12-22 (Q9); owner-delegated 2026-12-28 (D6) |
 | AC18 | N4; R32; R40 |
 | AC19 | R48; R14; SPEC F1 failure modes |
