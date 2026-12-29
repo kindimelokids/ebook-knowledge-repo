@@ -4,7 +4,7 @@ title: "Stamp a version's creation time at India's offset in one place, `book-mo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/test]
 depends_on: [p6-f03-01-write-course-book]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T17:57:45+0530
 branch: card/p6-f03-book-model-version-time
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-book-model-version-time — Stamp a version's creation time at India's offset in one place, `book-model.versionTime`
@@ -81,3 +83,4 @@ Known-issues lists by the rule for `book-model`: also `known-issues-architecture
   request): seeded. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: built on `card/p6-f03-book-model-version-time` (tests commit 5804fc1 first, then code); released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). 
