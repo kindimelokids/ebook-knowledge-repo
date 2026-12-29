@@ -90,7 +90,21 @@ VERDICT: FAIL
 Notes: Read ebook-app 8e07e63: package.json test (1,685 chars), tests/PENDING, test/package-scripts.test.ts (21 tests), tsconfig.json; compared with Decisions 2 and 8 line by line. Match: format, card regex, trailing slash, .., doubled slash, file, wrong case, no-files exit, sorting, both flags, hook. E4 holds (package.json diff 6b329e8..8e07e63 empty). E20 reproduced in scratch (skip exit 0; no file exit 1; 4 bad lines named, exit 1), scratch removed. E20 master runs supported by the done card's log. Four new Alternatives honest ("do not merge" matches HANDOFF rows 221-222; todo and --test-skip-pattern reasons match E3). status: proposed untouched, so amending in place is valid (templates/adr.md:84). 169 lines, INDEX present, adr/INDEX.md consistent. E3 clauses not re-fetched. No edits, no .env.local.
 ````
 
-- Round 2: pending
+- Round 2: PASS (fresh reviewer-architecture, Opus 5.5 high, 2026-12-29)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app `tests/PENDING`:2 (master `ebe800b`), against adr/0010-test-tooling.md:49-53 | The header comment of `tests/PENDING` on master still gives the hand-run command that round 1 found wrong: `node --import ./test/helpers/tsx-register.ts --test ... tests/<dir>/*.test.ts`, and it calls this "ADR 0010's command". The ADR now says `'<dir>/**/*.test.ts'` with the rule "tests > 0". This file is in ebook-app, outside this card's repo and module, so the card itself is not at fault. No card on the board carries the fix. | Implementers of `p6-f02-06`, `-07`, `-09` and `-11` edit this file. One of them takes `<dir>` from the line below (`tests/f02-quote`) and runs `tests/tests/f02-quote/*.test.ts`. I measured it on master: `tests 0`, exit 0, a false green, and the comment does not carry the "tests > 0" warning. Spelled the other way, the comment's form also skips nested `*.test.ts` files. It needs routing to an ebook-app card, for example `p6-f02-pending-test-suites.m1-gathered`, which owns the runner, or the next card that edits `tests/PENDING`. |
+| 2 | Low | adr/0010-test-tooling.md:54-56 | "Known gaps, all Low (`p6-f02-pending-test-suites.m1-gathered`)" says that card carries all three gaps. It carries only two of them: its AC1-3 are earlier path parts, symlinks and the missing-parent guard. The third gap is a path through a file or a dangling symlink, which ends in a stack trace. It is on no card. `known-issues-architecture.md` §15 says only that "the coordinator routes it", and the card (in progress, claimed by another session) does not list it. | When `m1-gathered` closes, a reader of the ADR takes every known gap as fixed. A line like `tests/live/z.test.ts/sub  p6-x` still crashes before the other bad lines are named. |
+| 3 | Low | board/todo/p6-f02-tsconfig-tests.md AC1-AC2 | The card has no committed test that `include` covers `tests/**`, which round 1 finding 3 asked for ("plus a test that `include` covers `tests/**`"). The red-first check is a deliberate type error that is reverted. Otherwise the card is sound: it is a code card in ebook-app, quotes finding 3 verbatim, has measurable ACs (`tsc --noEmit`, `npm run build`, `npm test`), and stops rather than fix a suite. | A later edit to `tsconfig.json` that drops `tests/**/*.ts` passes `npm test`, and the suites go unchecked again. |
+
+Notes: All 7 round 1 findings closed or routed. Fixed in the ADR: High 1 (:49-53, E21), Medium 2, Lows 4, 6, 7. Medium 3 and Low 5 verbatim in known-issues-architecture.md §15; 3 has its card. Hand-run command on a git archive of ebook-app ebe800b, Node 24.14.0: tests/f02-quote 31 tests, fail 31, exit 1 (also with trailing slash and wrong case); a nested test included (32); wrong dir tests 0, exit 0, caught by the "tests > 0" rule; tests/f02-pay 68, fail 68, exit 1. Scratch removed. Test script and tsconfig unchanged 8e07e63..ebe800b. Terminology consistent; Decision 8 unambiguous. ADR 178 lines, INDEX, status proposed, matches adr/INDEX.md; known-issues 292 lines matches architecture/INDEX.md. E20 not re-run; E3 URL not re-fetched. No edits, no .env.local.
+```
+
+Closure: Passed. Findings 1-2 to `p6-f02-pending-test-suites.m1-gathered` (AC4, AC5); finding 3 to `p6-f02-tsconfig-tests`.
 
 ## Handoff log
 
@@ -111,3 +125,4 @@ Notes: Read ebook-app 8e07e63: package.json test (1,685 chars), tests/PENDING, t
   - Medium 3: code card `p6-f02-tsconfig-tests` seeded in `todo/`; ADR Follow-up points at it. Finding 5 (Low): stated in Decision 2's known gaps; both 3 and 5 copied verbatim to `architecture/known-issues-architecture.md` (the coordinator routes 5 to `p6-f02-pending-test-suites.m1-gathered`).
   - INDEX counts: `adr/INDEX.md` 0010 = 178; `architecture/INDEX.md` known-issues-architecture = 292.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 2: High 1 fixed, Mediums/Lows per the coordinator
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 PASS recorded. Finding 2 fixed in the ADR (known gaps now cite m1-gathered AC1-AC4) and known-issues-architecture.md §15 (finding 5 routed to m1-gathered AC4). ADR stays `proposed` for the gate.

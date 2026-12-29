@@ -51,9 +51,9 @@ Every choice here is the author's, owner-delegated: recommended option, for the 
      `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 '<dir>/**/*.test.ts'`
      (e.g. `'tests/f02-quote/**/*.test.ts'`); it fails until its cards land (E20, E21). **The run must report `tests` > 0:**
      a `<dir>` that matches nothing gives `tests 0`, exit 0, a false green (E21).
-   - Known gaps, all Low (`p6-f02-pending-test-suites.m1-gathered`): earlier parts of `<dir>` match without regard to
-     case; symlinked directories are followed; a path through a file, or a dangling symlink, stops the check with a
-     stack trace before the other bad lines are named (still exit 1, no test run).
+   - Known gaps, all Low, carried by `p6-f02-pending-test-suites.m1-gathered`: earlier parts of `<dir>` match without
+     regard to case (its AC1); symlinked directories are followed (AC2); the missing-parent guard is untested (AC3); a path
+     through a file, or a dangling symlink, crashes before the other bad lines are named, still exit 1 (AC4).
 3. **A `.tsx` load hook.** Node does not load `.tsx` (E1), and a module whose `index.ts` re-exports a screen (`orders`)
    must load under test (map rule 10). `test/helpers/tsx-register.ts` registers `test/helpers/tsx-hooks.ts`, whose `load`
    hook turns `.tsx` into JavaScript with `typescript.transpileModule` (`typescript` is already a devDependency;

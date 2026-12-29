@@ -283,8 +283,8 @@ Source: `board/*/p6-f02-adr-0010-pending-runner.md` §Review, round 1 (2026-12-2
 high, FAIL), on `adr/0010-test-tooling.md`. Copied word for word. Module: `app` (the `test` script, `tsconfig.json`).
 Fixed on that card, in the ADR: High 1 and Lows 4, 6, 7; Medium 2 (one definition of "runner", a move to a file classified).
 
-Carriers: finding 3 — card `p6-f02-tsconfig-tests` (ADR 0010 Follow-ups). Finding 5 — the coordinator routes it to
-`p6-f02-pending-test-suites.m1-gathered`; ADR 0010 Decision 2 lists it among the known gaps meanwhile.
+Carriers: finding 3 — card `p6-f02-tsconfig-tests` (ADR 0010 Follow-ups). Finding 5 — routed: `p6-f02-pending-test-suites.m1-gathered`
+AC4 (added by the coordinator, 2026-12-29); ADR 0010 Decision 2's known gaps cite it.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
