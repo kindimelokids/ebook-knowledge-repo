@@ -5,12 +5,13 @@
 2. [Claiming a card](#claiming-a-card) — the only safe sequence, then reading tight
 3. [Exit codes](#exit-codes) — what `claim.sh` told you, and what to do about it
 4. [Losing the race](#losing-the-race) — what to do when push is rejected
-5. [Releasing a card](#releasing-a-card) — every legal move
-6. [Stale claims](#stale-claims) — reclaiming abandoned work
-7. [Session identity](#session-identity) — who holds a claim, and releasing one made under an old name
-8. [One checkout per session](#one-checkout-per-session) — never share a working tree
-9. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
-10. [Module exclusivity](#module-exclusivity) — the planner's job, checked again at claim time
+5. [Kept copies](#kept-copies) — the `.git/factory-kept.*` files an undone move leaves
+6. [Releasing a card](#releasing-a-card) — every legal move
+7. [Stale claims](#stale-claims) — reclaiming abandoned work
+8. [Session identity](#session-identity) — who holds a claim, and releasing one made under an old name
+9. [One checkout per session](#one-checkout-per-session) — never share a working tree
+10. [Worktree rule](#worktree-rule) — one session, one worktree, one branch
+11. [Module exclusivity](#module-exclusivity) — the planner's job, checked again at claim time
 
 ## Why
 
@@ -78,6 +79,18 @@ What you do about exit 2:
 - Do **not** retry that card. Do **not** force-push. Ever.
 - Pick a different card from `todo/` and claim that one.
 - If `todo/` is empty, write what you observed to `board/HANDOFF.md` and stop.
+
+## Kept copies
+
+A script that moves a card and then has to undo the move (a refused push, a git that failed)
+puts the card back as `HEAD` has it. If somebody saved or staged an edit of one of its files
+meanwhile, that edit is not the script's own work: before the file is replaced, the script
+copies it to `.git/factory-kept.<pid>.<n>.<column>.<card>.md` in this checkout and prints the
+path (`kept: ...`). If the copy cannot be made, the file is **not** replaced, and the message
+says so. Nothing the script wrote itself is copied.
+
+These files hold somebody's work, so no script deletes them. `cleanup.sh` lists them in its
+"kept copies of edits" section; compare each with the card, keep what you need, and delete the file.
 
 ## Releasing a card
 

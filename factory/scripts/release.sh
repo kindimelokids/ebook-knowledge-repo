@@ -85,6 +85,7 @@ if [ "${1:-}" = "--folded" ]; then
       /^## Handoff log/ && !done { print m; print ""; print "Folded, not reviewed: its content is in " l "."; print ""; done = 1 }
       { print }
       END { if (!done) { print ""; print m } }' "$dst" > "$tmp" && mv "$tmp" "$dst"
+    kr_own "$dst"
     handoff_append "$dst" "released to done/ as folded into $rel. $NOTE"
     kr_git add -- "$dst"
   done

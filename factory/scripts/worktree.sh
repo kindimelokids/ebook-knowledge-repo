@@ -56,6 +56,9 @@ case "$CMD" in
       # An edit that a rebase has put aside is in no status and on no branch.
       [ ! -d "$gitdir/rebase-merge" ] && [ ! -d "$gitdir/rebase-apply" ] \
         || die "a rebase is in progress in worktree $DIR; finish it or abort it first"
+      # So is an edit that 'git merge --autostash' has put aside until the merge is committed.
+      [ ! -e "$gitdir/MERGE_AUTOSTASH" ] \
+        || die "a merge with an autostash is in progress in worktree $DIR; commit the merge or run 'git merge --abort' there first"
       # --untracked-files: a setting of the user may hide them, and they would be deleted.
       if [ -n "$(git -C "$DIR" status --porcelain --untracked-files=all)" ]; then
         die "worktree $DIR has uncommitted changes; commit or discard them first"

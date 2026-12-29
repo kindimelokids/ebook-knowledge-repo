@@ -161,10 +161,12 @@ passed scope stays off main until this card passes (standards/split-code-cards.m
 
 - $(today) $SESSION: filed by split.sh --accept from $ID at depth $depth.
 EOF
+    kr_own "$BOARD/todo/$rid.md"
     kr_git add -- "$BOARD/todo/$rid.md"
     ok "accepted and filed $rid"
   done
 
+  handoff_log_heading "$src"                   # the marker is read below it
   {
     printf '\n## Review — round 2 outcome: ACCEPTED LIMITATION\n\n'
     printf 'VERDICT: FAIL (round 2) at decomposition depth %s. Further splitting was\n' "$depth"
@@ -174,6 +176,7 @@ EOF
     for slug in "$@"; do printf '| %s | `risk-*-%s` in `todo/` |\n' "$slug" "$slug"; done
     printf '\nSee standards/review-loop.md#depth-guard. On a code card the chain'"'"'s passed scope stays off main until the `risk-` card passes.\n'
   } >> "$src"
+  kr_own "$src"
   handoff_append "$src" "round 2 FAIL at depth $depth; finding(s) accepted and recorded as risk cards. Closed, not parked."
   kr_git add -- "$src"
   kr_commit_paths "split($ID): accepted at depth $depth, $# risk card(s) filed" "$src" "${new_cards[@]}"
@@ -274,10 +277,12 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - $(today) $SESSION: created by split.sh from $ID round 2 (depth $child_depth).
 EOF
+  kr_own "$BOARD/todo/$cid.md"
   kr_git add -- "$BOARD/todo/$cid.md"
   ok "created fix card $cid"
 done
 
+handoff_log_heading "$src"                     # the marker is read below it
 {
   printf '\n## Review — round 2 outcome: SPLIT\n\n'
   printf 'VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own\n'
@@ -287,6 +292,7 @@ done
   n=0; for slug in "$@"; do n=$((n+1)); printf '| %s | `%s.f%s-%s` |\n' "$slug" "$ID" "$n" "$slug"; done
   printf '\nSee standards/review-loop.md#the-split.\n'
 } >> "$src"
+kr_own "$src"
 handoff_append "$src" "round 2 FAIL; split into $n fix card(s). Remaining scope closed, not parked."
 kr_git add -- "$src"
 kr_commit_paths "split($ID): $n fix card(s) from round 2" "$src" "${new_cards[@]}"

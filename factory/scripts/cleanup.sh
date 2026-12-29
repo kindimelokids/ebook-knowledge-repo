@@ -151,6 +151,21 @@ for col in in-progress review; do
 done
 [ "$n" -eq 0 ] && say "  none"
 
+# 4b. copies of edits that a script kept -------------------------------------
+# A move that is undone keeps whatever somebody saved meanwhile in the git dir: standards/
+# claim-protocol.md#kept-copies. They are never removed here: they hold work.
+say ""
+say "## kept copies of edits (nothing is auto-deleted)"
+n=0
+for f in "$(kr_git rev-parse --absolute-git-dir)"/factory-kept.*; do
+  [ -f "$f" ] || continue
+  [ -z "$ONLY_CARD" ] || case "$f" in *".$ONLY_CARD.md") ;; *) continue ;; esac
+  say "  kept: $f"
+  say "        -> compare it with the card, keep what you need, then delete the file"
+  n=$((n+1)); findings=$((findings+1))
+done
+[ "$n" -eq 0 ] && say "  none"
+
 # 5. untracked scratch -------------------------------------------------------
 say ""
 say "## untracked files (review by eye; nothing is auto-deleted)"

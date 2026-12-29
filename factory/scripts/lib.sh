@@ -13,6 +13,11 @@ APP_NAME="${FACTORY_APP_NAME:-ebook-app}"
 APP_ROOT="${FACTORY_APP_ROOT:-$(cd "$KR_ROOT/.." && pwd)/$APP_NAME}"
 # One directory of worktrees per checkout, because each holds a link to its checkout.
 WT_ROOT="${FACTORY_WT_ROOT:-$(cd "$KR_ROOT/.." && pwd)/${APP_NAME}-wt/$(basename "$KR_ROOT")}"
+# git lists worktrees by their real paths, so a root that runs through a link is read as its
+# real path, as far as it exists.
+wt_tail=""
+while [ ! -d "$WT_ROOT" ] && [ "$WT_ROOT" != "/" ] && [ "$WT_ROOT" != "." ]; do wt_tail="/$(basename "$WT_ROOT")$wt_tail"; WT_ROOT="$(dirname "$WT_ROOT")"; done
+WT_ROOT="$(cd "$WT_ROOT" && pwd -P)$wt_tail"; unset wt_tail
 PROJECT="${FACTORY_PROJECT:-ebook-generator}"
 BOARD="$KR_ROOT/projects/$PROJECT/board"
 COLUMNS="todo in-progress review blocked done"
@@ -165,6 +170,17 @@ fm_get() {
       }
     }' "$file"
 }
+# kr_own <file>...: note what this script has written to a file, so that an undo knows its
+# own work from an edit that somebody saved meanwhile (see kr_put_back).
+KR_OWN=""
+kr_own() {
+  local f
+  for f in "$@"; do
+    [ ! -f "$f" ] || KR_OWN="$KR_OWN$(cksum < "$f")
+"
+  done
+  return 0
+}
 fm_set() {
   local file="$1" key="$2" val="$3" tmp
   tmp="$(mktemp)"
@@ -174,6 +190,7 @@ fm_set() {
     inside && index($0, k ":") == 1 { print k ": " v; done=1; next }
     { print }' "$file" > "$tmp"
   mv "$tmp" "$file"
+  kr_own "$file"
 }
 # fm_list <card-file> <key> -> the items of a list, one per line. Reads "[a, b]", a
 # single name, and one "  - a" per line with comments and blank lines between. Returns 1
@@ -250,6 +267,8 @@ module_holder() {
 # --- review record -----------------------------------------------------------
 # card_verdicts <card-file> -> one word per line, in order: PASS, FAIL or BLOCKED
 # for each review round, SPLIT or ACCEPTED for split.sh's markers.
+# A SPLIT or ACCEPTED marker counts only below the "## Handoff log" heading, where split.sh
+# writes it: a review above that heading may quote one.
 # A verdict counts only on a line of its own (it may be indented) inside a
 # "## Review" section, and only the first after that heading or after each
 # "- Round N:" line: whatever follows it in the same round is the reviewer's text,
@@ -277,8 +296,9 @@ card_verdicts() {
     n && F_char == char && n >= open && F_rest == "" { open = 0; next }
     !open && /^## / { if (review) end = NR - 1
                       settle(); review = /^## Review/; waiting = review; rounds = round = 0 }
-    !open && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
-    !open && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
+    !open && /^## Handoff log/ { logged = 1 }
+    !open && logged && /^## Review — round 2 outcome: SPLIT$/ { out("SPLIT") }
+    !open && logged && /^## Review — round 2 outcome: ACCEPTED LIMITATION$/ { out("ACCEPTED") }
     !open && /^## Review — outcome: FOLDED into [^ ]/ { out("FOLDED") }
     !open && review && /^[ \t]*- Round [0-9]+:/ {
       waiting = rounds = 1; round = $0; sub(/^[ \t]*- Round /, "", round); round += 0
@@ -336,6 +356,7 @@ insert_after() {
   local tmp; tmp="$(mktemp)"
   TEXT="$3" awk -v n="$2" '{ print } NR == n { print ENVIRON["TEXT"] }' "$1" > "$tmp" && cat "$tmp" > "$1"
   rm -f "$tmp"
+  kr_own "$1"
 }
 # open_round <card-file> <n>: the card enters round n. See that it has a line for it with
 # no verdict yet: the one from the template, or a new one at the end of the section.
@@ -364,11 +385,15 @@ card_closure() {
 }
 
 # --- handoff log -------------------------------------------------------------
+# The record of a split stands below this heading, so a review that quotes one above it
+# closes nothing (card_verdicts).
+handoff_log_heading() { grep -q '^## Handoff log' "$1" || printf '\n## Handoff log\n' >> "$1"; }
 handoff_append() {
   local file="$1" line="$2" sid
   sid="$(session_id)" || exit 1
-  grep -q '^## Handoff log' "$file" || printf '\n## Handoff log\n' >> "$file"
+  handoff_log_heading "$file"
   printf -- '- %s %s: %s\n' "$(today)" "$sid" "$line" >> "$file"
+  kr_own "$file"
 }
 
 # --- git ---------------------------------------------------------------------
@@ -397,6 +422,12 @@ require_no_conflict() {
     die "commits of this checkout and of origin change the same files, and git could not combine them:
 $files
   Settle these files and 'git add' them, then: git -C $(shquote "$KR_ROOT") rebase --continue"
+  fi
+  if [ -e "$dir/MERGE_HEAD" ]; then
+    die "a merge is in progress, and git could not combine these files:
+$files
+  Settle them and 'git add' them, then: git -C $(shquote "$KR_ROOT") commit
+  Or give the merge up: git -C $(shquote "$KR_ROOT") merge --abort"
   fi
   die "origin changed files that you are editing, and git could not combine the two:
 $files
@@ -504,6 +535,7 @@ kr_begin_move() {
   [ -z "$(kr_git status --porcelain --untracked-files=all -- "$@")" ] \
     || die "a card of this move was edited while the script was running. Commit or discard that, then try again"
   MOVE_PATHS=("$@"); MOVE_BASE="$(kr_git rev-parse HEAD)"; trap kr_undo_move EXIT
+  kr_own "$@"                                # clean: this is what HEAD has
 }
 kr_undo_move() {
   local code=$?
@@ -520,27 +552,54 @@ kr_undo_move() {
 }
 # Give MOVE_PATHS the state they have in HEAD. Another git program may hold the index
 # for a moment, so try for a few seconds.
+# What this script wrote is in KR_OWN (kr_own). Anything else, on disk or staged, was saved by
+# somebody meanwhile: keep a copy before it is replaced. A path whose copy cannot be made is
+# left as it is, and the answer is 1.
 kr_put_back() {
-  local p copy tries=0
-  # What the script wrote is in the index. Anything else on disk was saved by somebody
-  # meanwhile, so keep a copy before it is replaced.
+  local p dir sha tries=0 left=0 ok restore=()
+  dir="$(kr_git rev-parse --absolute-git-dir)"
   for p in "${MOVE_PATHS[@]}"; do
-    [ -f "$p" ] || continue
-    [ "$(kr_git hash-object -- "$p")" != "$(kr_git ls-files -s -- "$p" | awk '{ print $2 }')" ] || continue
-    copy="$(kr_git rev-parse --absolute-git-dir)/factory-kept.$$.$(basename "$(dirname "$p")").$(basename "$p")"
-    [ ! -e "$copy" ] && cp "$p" "$copy" && warn "$(basename "$p") was not as this script staged it. A copy is
-    kept: $copy"
+    ok=1
+    if [ -f "$p" ] && ! kr_is_own "$(cksum < "$p")"; then kr_keep "$p" "$dir" cp "$p" || ok=0; fi
+    sha="$(kr_git ls-files -s -- "$p" | awk '{ print $2 }')"
+    if [ -n "$sha" ] && ! kr_is_own "$(kr_git cat-file blob "$sha" | cksum)"; then
+      kr_keep "$p" "$dir" kr_blob_to "$sha" || ok=0
+    fi
+    if [ "$ok" -eq 1 ]; then restore+=("$p"); else left=1; fi
   done
+  [ "${#restore[@]}" -gt 0 ] || return "$left"
   while :; do
-    kr_git reset --quiet HEAD -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
-    kr_git clean --quiet -fdx -- "${MOVE_PATHS[@]}" >/dev/null 2>&1 || true
-    for p in "${MOVE_PATHS[@]}"; do
+    kr_git reset --quiet HEAD -- "${restore[@]}" >/dev/null 2>&1 || true
+    kr_git clean --quiet -fdx -- "${restore[@]}" >/dev/null 2>&1 || true
+    for p in "${restore[@]}"; do
       [ -z "$(kr_git ls-tree HEAD -- "$p")" ] || kr_git checkout --quiet HEAD -- "$p" 2>/dev/null || true
     done
-    [ -n "$(kr_git status --porcelain --untracked-files=all -- "${MOVE_PATHS[@]}")" ] || return 0
+    [ -n "$(kr_git status --porcelain --untracked-files=all -- "${restore[@]}")" ] || return "$left"
     tries=$((tries+1)); [ "$tries" -lt 5 ] || return 1
     sleep 1
   done
+}
+kr_is_own() { case "
+$KR_OWN" in *"
+$1
+"*) return 0 ;; esac; return 1; }
+kr_blob_to() { kr_git cat-file blob "$1" > "$2"; }
+# kr_keep <path> <git dir> <command...>: the command copies something of <path> to the file it is
+# given, in the git dir, under a name nobody else uses. Say where it is, or that it failed.
+kr_keep() {
+  local p="$1" dir="$2" copy n=0; shift 2
+  while :; do
+    copy="$dir/factory-kept.$$.$n.$(basename "$(dirname "$p")").$(basename "$p")"
+    [ ! -e "$copy" ] && break
+    n=$((n+1))
+  done
+  "$@" "$copy" 2>/dev/null || {
+    rm -f "$copy"
+    warn "$(basename "$p") was not as this script left it, and could not be copied, so it is
+    left as it is. Look at it by hand: $p"
+    return 1; }
+  warn "$(basename "$p") was not as this script left it. A copy is
+    kept: $copy"
 }
 
 # kr_commit_paths <message> <file>...: commit the board move, and nothing else.
@@ -554,9 +613,21 @@ moved_once() { # an editor that saves a card where it was would put it in two co
       || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
   done
 }
+# kr_move_commit <tree> <path>...: the commit that holds the move. Its paths are as in <tree>,
+# and so they are in the commits of others that stand on it, so it is the lowest of the newest
+# run of such commits. (A hook that changes other files does not change that.) Fails if there is
+# none.
+kr_move_commit() {
+  local tree="$1" c found=""; shift
+  for c in $(kr_git rev-list -n 30 HEAD); do
+    if kr_git diff --quiet "$tree" "$c" -- "$@"; then found="$c"; elif [ -n "$found" ]; then break; fi
+  done
+  [ -n "$found" ] && printf '%s' "$found"
+}
 kr_commit_paths() {
-  local msg="$1" idx err base tree head p tries=0; shift
+  local msg="$1" idx err base tree head tries=0; shift
   idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
+  kr_own "$@"
   while :; do
     base="$(kr_git rev-parse HEAD)"
     err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
@@ -568,12 +639,14 @@ $err"; }
     tree="$(cat "$idx.tree")"; rm -f "$idx" "$idx.tree"
     # If another commit landed since $base was read, this one was built without it and
     # would take it back. Drop this one, if it is still the newest, and build it again.
-    # Its files tell it apart: a hook may have changed its subject.
+    # Its paths tell it apart, not its subject or its whole tree: a hook may change both.
     head="$(kr_git rev-parse HEAD)"
     [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break
-    if [ "$(kr_git rev-parse "$head^{tree}")" != "$tree" ]; then
-      head="$(kr_git rev-parse "$head^")"; break     # theirs stands on ours
-    fi
+    head="$(kr_move_commit "$tree" "$@")" || die "the move is committed in this checkout, but other commits landed at the same
+  moment and it is not clear which one is it. Nothing is pushed. Look: git -C $(shquote "$KR_ROOT") log -5"
+    [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break      # theirs stands on ours
+    [ "$head" = "$(kr_git rev-parse HEAD)" ] || die "the move is committed in this checkout, built without commits that landed
+  before it, and other commits stand on it. Nothing is pushed, and nothing is dropped. Look: git -C $(shquote "$KR_ROOT") log -5"
     tries=$((tries+1))
     kr_git update-ref HEAD "$head^" "$head"
     [ "$tries" -lt 5 ] || die "other commits keep landing in this checkout. One checkout per session: see
