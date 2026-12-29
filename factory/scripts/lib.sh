@@ -613,16 +613,15 @@ moved_once() { # an editor that saves a card where it was would put it in two co
       || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
   done
 }
-# kr_move_commit <tree> <path>...: the commit that holds the move. Its paths are as in <tree>,
-# and so they are in the commits of others that stand on it, so it is the lowest of the newest
-# run of such commits. (A hook that changes other files does not change that.) Fails if there is
-# none.
+# kr_move_commit <message> <tree> <path>...: the commit that holds the move. Its message holds
+# <message> (a hook may add to it) and its paths are as in <tree>. Paths alone are not enough: a
+# user's commit that took the staged move along has them too. Fails if no commit is both.
 kr_move_commit() {
-  local tree="$1" c found=""; shift
-  for c in $(kr_git rev-list -n 30 HEAD); do
-    if kr_git diff --quiet "$tree" "$c" -- "$@"; then found="$c"; elif [ -n "$found" ]; then break; fi
+  local msg="$1" tree="$2" c; shift 2
+  for c in $(kr_git rev-list -n 30 --fixed-strings --grep="$msg" HEAD); do
+    if kr_git diff --quiet "$tree" "$c" -- "$@"; then printf '%s' "$c"; return 0; fi
   done
-  [ -n "$found" ] && printf '%s' "$found"
+  return 1
 }
 kr_commit_paths() {
   local msg="$1" idx err base tree head tries=0; shift
@@ -642,7 +641,7 @@ $err"; }
     # Its paths tell it apart, not its subject or its whole tree: a hook may change both.
     head="$(kr_git rev-parse HEAD)"
     [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break
-    head="$(kr_move_commit "$tree" "$@")" || die "the move is committed in this checkout, but other commits landed at the same
+    head="$(kr_move_commit "$msg" "$tree" "$@")" || die "the move is committed in this checkout, but other commits landed at the same
   moment and it is not clear which one is it. Nothing is pushed. Look: git -C $(shquote "$KR_ROOT") log -5"
     [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break      # theirs stands on ours
     [ "$head" = "$(kr_git rev-parse HEAD)" ] || die "the move is committed in this checkout, built without commits that landed

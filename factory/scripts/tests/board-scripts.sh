@@ -1029,6 +1029,7 @@ check "38 AC5 ... and the message says what it is"      says "knowledge-repo che
 check "38 AC5 ... and nothing was made in this repo"    equal "$(git -C "$A" status --porcelain)" ""
 
 # --- p0f-46: quoted markers, hooks and kept copies ------------------------------
+not_grep() { ! grep -qF -- "$1" "$2"; }
 reset_to_origin "$A"; reset_to_origin "$B"; rm -f "$A"/.git/factory-kept.*
 # A closing heading that a review quotes closes nothing; one the script wrote does.
 check "46 AC1 a quoted SPLIT heading: done is refused"   my refused "$A" release q46-done done
@@ -1057,9 +1058,10 @@ rm -f "$TMP/landed-46"
 shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
   : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > userwork-46b.txt && "'"$REAL_GIT"'" add userwork-46b.txt && "'"$REAL_GIT"'" commit -qm user )
 fi ;; esac'
-shimmed "$A" claim c46-f || true
+shimmed "$A" claim c46-f || true; cp "$TMP/out" "$TMP/out-46f"
 check "46 AC1 a commit that sweeps up the staged move: the file stays" equal "$(git -C "$A" show HEAD:userwork-46b.txt 2>/dev/null)" x
 git -C "$A" fetch -q
+check "46 AC1 ... and no way to give up that commit is printed" not_grep "To give the move up" "$TMP/out-46f"
 check "46 AC1 ... and origin never loses it"             equal "$(git -C "$A" log origin/master --diff-filter=D --name-only --format= | grep -c userwork-46b)" 0
 check "46 AC1 ... and no commit of the script undoes it" equal "$(git -C "$A" log --diff-filter=D --name-only --format= | grep -c userwork-46b)" 0
 reset_to_origin "$A"
@@ -1151,7 +1153,6 @@ check "46 AC5 claim-protocol.md says what they are"      grep -q 'factory-kept' 
 reset_to_origin "$A"
 
 not_in()   { [ ! -f "$A/$BOARD_REL/$1/$2.md" ]; }
-not_grep() { ! grep -qF -- "$1" "$2"; }
 # --- p0f-56: a todo card folded into a known-issues list -------------------------
 KI=kitest/known-issues-t.md
 run "$A" claim fold-claimed || abort "claim fold-claimed"
