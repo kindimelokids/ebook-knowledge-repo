@@ -66,7 +66,20 @@ holds `ebook-app/test` while todo cards now name single test files.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script kind), with an AC-to-evidence table.
+
+| AC | Evidence |
+|---|---|
+| AC1 | `module_overlap` (lib.sh): trailing `/` stripped, then equal, or one plus `/` starts the other plus `/`. `module_holder` uses it and now returns `<card> <mine> <theirs>`; `claim.sh` names both (`... as 'theirs'`). Tests `65 AC1`: file under held folder, folder over held file, trailing `/` on either side, `a/b` vs `a/bc` and `a/b/c.ts` vs `a/b/d.ts` both claim. A direct table of 14 pairs on `module_overlap` also matched (scratch, not committed). |
+| AC2 | `chain_claim_refusal` loops the chain's modules against the card's with `module_overlap`; the message names the card's entry and the chain's. Tests `65 AC2`: file under chain folder, folder over chain file, trailing `/` on the chain's entry and on the card's, sibling file and `a/bc`-style name claim. |
+| AC3 | Tests committed first (e4c9618c) and run on the old code: 24 `65` checks FAIL, 0 other, `board-scripts.sh` "24 failure(s)". On the final tree: 0 failures. |
+| AC4 | `claim-protocol.md` §Module exclusivity: a folder entry holds every path under it, whole path segments, trailing `/` changes nothing, a card names the narrowest paths; step 4 of Claiming points to it. 269 lines. |
+
+Mutants, each run against the `65` block (all killed): (1) plain string prefix, no `/` boundary: killed by `a name that only starts the same is free`; (2) file-under-folder direction only: 9 checks fail; (3) no trailing `/` strip: 5 fail; (4) chain guard back to exact match: 11 fail; (5) `module_holder` back to exact match: 13 fail.
+
+Run under `/bin/bash` 3.2, once on the final tree: `board-scripts.sh`, `chain.sh`, `any-tool.sh`, `dry-run.sh`, `gate-records.sh`, `known-issues-rule.sh`, `merge-card.sh`, `session-identity.sh` all exit 0, 0 failures.
+
+Notes: `board-scripts.sh` uses plain `release X todo` to free its test cards; the `65` block's `drop` helper undoes a claim that wrongly succeeded so one failure does not cascade. HANDOFF §Milestone order still tells new cards to name exact files, and `milestones.md` §Claim-time check still says "exact strings": both are other cards' files, left for the planner to update now this has landed.
 
 ## Review
 
@@ -79,3 +92,4 @@ holds `ebook-app/test` while todo cards now name single test files.
   can edit one file today. Until it lands, a new card that touches `ebook-app/test` names exact files, never the folder
   (HANDOFF §Milestone order).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 implementer: tests first (e4c9618c, 24 fail); implemented module_overlap in lib.sh, claim.sh message, claim-protocol.md; full factory suite green; released to review.

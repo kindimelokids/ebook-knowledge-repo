@@ -244,9 +244,29 @@ is_code_card() {
   case "$(fm_get "$1" repo)" in ''|knowledge-repo) return 1 ;; esac
 }
 
-# module_holder <card-file> -> "<card-id> <module>" for the first card in flight
-# that declares one of this card's modules. review/ counts: a round-1 FAIL sends
-# the card straight back to in-progress/ without a new claim.
+# module_overlap <a> <b> -> 0 if two module entries name the same path or one holds the
+# other: equal, or one is a folder of the other, compared on whole path segments, so
+# "a/b" holds "a/b/c.ts" and not "a/bc.ts". A trailing "/" changes nothing. An entry that
+# is empty once it has none overlaps nothing.
+module_overlap() {
+  local a="$1" b="$2"
+  while [ "${a%/}" != "$a" ]; do a="${a%/}"; done
+  while [ "${b%/}" != "$b" ]; do b="${b%/}"; done
+  [ -n "$a" ] && [ -n "$b" ] || return 1
+  [ "$a" = "$b" ] && return 0
+  case "$a/" in "$b/"*) return 0 ;; esac
+  case "$b/" in "$a/"*) return 0 ;; esac
+  return 1
+}
+
+# module_as <held> <asked> -> " as '<held>'" when the entry that holds the module is not
+# written as the entry that asks for it, so a message names both.
+module_as() { [ "$1" = "$2" ] || printf " as '%s'" "$1"; }
+
+# module_holder <card-file> -> "<card-id> <this card's module> <the holder's module>" for
+# the first card in flight that declares a module that overlaps one of this card's
+# (module_overlap). review/ counts: a round-1 FAIL sends the card straight back to
+# in-progress/ without a new claim.
 module_holder() {
   local mine theirs m t f col
   mine="$(fm_list "$1" modules)"
@@ -256,7 +276,7 @@ module_holder() {
       theirs="$(fm_list "$f" modules)"
       for m in $mine; do
         for t in $theirs; do
-          [ "$m" = "$t" ] && { printf '%s %s' "$(basename "$f" .md)" "$m"; return 0; }
+          module_overlap "$m" "$t" && { printf '%s %s %s' "$(basename "$f" .md)" "$m" "$t"; return 0; }
         done
       done
     done
@@ -1015,7 +1035,7 @@ chain_merge_advice() {
 # chain that has not merged. In (2) and (3) the chain's passed scope is off main, and the
 # card would be built without it. A card of a chain is never stopped by (2) or (3) of its own.
 chain_claim_refusal() {
-  local f="$1" id mods deps roots r members open chain_mods m d why rc own own_root c
+  local f="$1" id mods deps roots r members open chain_mods m d why rc own own_root c mine t
   id="$(basename "$f" .md)"
   mods="$(fm_list "$f" modules)" || return 2
   deps="$(fm_list "$f" depends_on)" || return 2
@@ -1042,22 +1062,23 @@ $id
     if [ -n "$mods" ]; then
       chain_mods="$(chain_modules "$members")" || return 2
       for m in $chain_mods; do
-        case " $(printf '%s' "$mods" | tr '\n' ' ') " in *" $m "*)
-          if [ -n "$open" ]; then
-            printf "card '%s' needs module '%s', which split-code chain '%s' holds: its card '%s' is open (in %s/).\n  The chain's passed scope stays off main until it merges. Claim '%s' first, or pick a different card." \
-              "$id" "$m" "$r" "${open% *}" "${open#* }" "${open% *}"
-            return 0
-          fi
-          rc=0; why="$(chain_unmerged "$r" "$members")" || rc=$?
-          case "$rc" in
-            0) printf "card '%s' needs module '%s', which split-code chain '%s' holds: every card of it is closed, but it has not merged: %s.\n  Its scope is not on main, so the card would build without it.\n%s" \
-                 "$id" "$m" "$r" "$why" "$(chain_merge_advice "$r")"
-               return 0 ;;
-            3) ;;
-            *) return 2 ;;
-          esac
-          break ;;
+        mine=""
+        for t in $mods; do module_overlap "$t" "$m" && { mine="$t"; break; }; done
+        [ -n "$mine" ] || continue
+        if [ -n "$open" ]; then
+          printf "card '%s' needs module '%s', which split-code chain '%s' holds%s: its card '%s' is open (in %s/).\n  The chain's passed scope stays off main until it merges. Claim '%s' first, or pick a different card." \
+            "$id" "$mine" "$r" "$(module_as "$m" "$mine")" "${open% *}" "${open#* }" "${open% *}"
+          return 0
+        fi
+        rc=0; why="$(chain_unmerged "$r" "$members")" || rc=$?
+        case "$rc" in
+          0) printf "card '%s' needs module '%s', which split-code chain '%s' holds%s: every card of it is closed, but it has not merged: %s.\n  Its scope is not on main, so the card would build without it.\n%s" \
+               "$id" "$mine" "$r" "$(module_as "$m" "$mine")" "$why" "$(chain_merge_advice "$r")"
+             return 0 ;;
+          3) ;;
+          *) return 2 ;;
         esac
+        break
       done
     fi
     for d in $deps; do

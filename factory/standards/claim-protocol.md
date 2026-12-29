@@ -31,8 +31,8 @@ Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 1. `git pull --rebase` — get the current board.
 2. Verify the card is still in `todo/`. If not, **abort: somebody else has it** (exit 2).
 3. Verify the card's `depends_on` cards are all in `done/`. If not, abort (exit 1).
-4. Verify no card in `in-progress/` or `review/` holds one of its `modules`. If one does,
-   abort (exit 3).
+4. Verify no card in `in-progress/` or `review/` holds one of its `modules`, a path under
+   it or a folder over it ([Module exclusivity](#module-exclusivity)). If one does, abort (exit 3).
 5. Record the current HEAD, so the attempt can be undone precisely.
 6. `git mv` the card to `in-progress/`.
 7. Stamp the frontmatter: `status`, `claimed_by`, `claimed_at`, and `branch` if the card
@@ -256,6 +256,13 @@ the later one declaring `Depends on:` the earlier.
 `claim.sh` checks it again (exit 3), because a bug card goes straight to `todo/` without
 meeting the planner. A card in `review/` still holds its modules: a FAIL sends it back to
 its author without a new claim.
+
+A module entry is a path, and a folder entry holds every path under it. `claim.sh` compares
+entries on whole path segments: `a/b` and `a/b/c.ts` are one module, so two cards declaring
+them cannot be in flight together; `a/b` and `a/bc.ts` are two, and so are `a/b/c.ts` and
+`a/b/d.ts`. A trailing `/` changes nothing. The same holds for the modules of a split-code
+chain ([split-code-cards.md](split-code-cards.md)). A card therefore names the narrowest
+paths it edits: a file, not its folder, unless it edits the folder's files broadly.
 
 A session that discovers it needs to edit a module its card did not declare must
 stop, release the card to `todo/` with the discovery in the handoff log, and let

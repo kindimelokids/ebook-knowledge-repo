@@ -41,7 +41,8 @@ while :; do
   # apart; a bug card goes straight to todo/ and never met the planner.
   require_lists_in_flight "$src"
   if holder="$(module_holder "$src")"; then
-    held "card '$ID' needs module '${holder#* }', which card '${holder% *}' is working on.
+    read -r h_card h_mine h_theirs <<< "$holder"   # <card> <this card's module> <the holder's module>
+    held "card '$ID' needs module '$h_mine', which card '$h_card' is working on$(module_as "$h_theirs" "$h_mine").
   Wait until that card leaves in-progress/ and review/, or pick a different card."
   fi
 
