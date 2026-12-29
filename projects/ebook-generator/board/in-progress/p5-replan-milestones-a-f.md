@@ -194,20 +194,20 @@ is claimable.
 
 ## Acceptance criteria
 
-- [ ] AC1 — `plans/milestones.md` describes A-F and the side track (for each: what it delivers, the demo, the critical
+- [x] AC1 — `plans/milestones.md` describes A-F and the side track (for each: what it delivers, the demo, the critical
   path in order, what runs beside it, the measured chain length), opens with an INDEX and is at most 300 lines;
   `plans/INDEX.md`'s row for it is current.
-- [ ] AC2 — Every card in `todo/` has `milestone:` A-F or `side`, and every card in `in-progress/` and `review/` has it
+- [x] AC2 — Every card in `todo/` has `milestone:` A-F or `side`, and every card in `in-progress/` and `review/` has it
   too, with nothing else of those changed; the edits to `todo/` cards are front matter and handoff log lines only.
-- [ ] AC3 — A's path is the minimum set of existing cards plus new cards seeded with every field, exact `modules:` per
+- [x] AC3 — A's path is the minimum set of existing cards plus new cards seeded with every field, exact `modules:` per
   `module-map.md` §Files no module owns, and Given/when/then criteria: a local-mode order starts generation with no
   payment and is refused outside local mode; a sensitive topic is refused at the form until C, by `content-policy`'s
   check; a one-attempt generation path (with the finding on `p6-f03-08`, `-11`, `-12`); a PDF download. Every
   `depends_on` edge on A's path that only orders a payment, sign-in, Hindi or deadline card is cut, with a log line and
   the reason; no two cards that can be claimable at once share a module (the collision check, recorded in the plan).
-- [ ] AC4 — `p5-milestone-reorder` leaves `todo/` with a recorded reason; any of its purpose that still applies is
+- [x] AC4 — `p5-milestone-reorder` leaves `todo/` with a recorded reason; any of its purpose that still applies is
   carried by a named card.
-- [ ] AC5 — HANDOFF §Decisions made since KICKOFF has the owner's decision; §State right now and §Next action name the
+- [x] AC5 — HANDOFF §Decisions made since KICKOFF has the owner's decision; §State right now and §Next action name the
   milestones and A's first claimable cards; in-flight cards whose work is now outside A are listed, none paused.
 
 ## Files to load
@@ -224,7 +224,8 @@ is claimable.
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface | the interface the one-attempt path builds a part of |
 | `projects/ebook-generator/plans/known-issues-plans.md` §4-§7 | the entries addressed to `p5-milestone-reorder` |
 | `projects/ebook-generator/board/HANDOFF.md` §State right now, §Next action, §Decisions made since KICKOFF | AC5 |
-| the front matter and `## Why these dependencies` of each card on A's path and each card an edge is cut on | AC3 |
+| `board/todo/p6-f03-04-compose-course-book.md`, `p6-f03-05-render-screen-pdf.md`, `p6-f03-10-attempt-makes-book.md`, `p6-f03-11-save-only-a-passing-book.md`, `p6-f03-12-attempts-to-the-callers-policy.md`, `p6-f02-09-price-shown-and-held.md`, `p6-f02-11-pay-accepts-order.md`, `p6-f08-04-download-a-version.md` §front matter, §Goal, §Why these dependencies, §Acceptance criteria | AC3: A's path and the cards an edge is cut or added on |
+| `ebook-app` branch `card/p6-f03-08-attempt-policy-tests`: `tests/f03-generation/support.ts` (`startJob`), `save.test.ts` (test names) | AC3: whether `p6-f03-11`/`-12` can be cut to one attempt |
 
 ## Out of scope
 
@@ -234,7 +235,7 @@ is claimable.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 3 items fixed: the counts and chains re-measured after `p6-f02-08` closed mid-card (A 8 open, chain 5); this card's Files to load made exact; `p6-f02-08…m1-gathered`'s new test files (added by its author meanwhile) kept beside the new `depends_on` in a rebase. Collision check re-run: 0 pairs; no cycle; every open card has a milestone A-F or side; `known-issues-rule.sh` passes.
 
 ## Review
 
@@ -245,3 +246,12 @@ is claimable.
 
 - 2026-12-30 coordinator: seeded on the owner's decision of 2026-12-30 ("Yes, re-plan to milestones A–F").
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC5. Commits: seed of A's four cards and B's
+  re-order card (c8bc777b); milestone on every todo card and A's edges (8bfaf435); in-flight milestone lines (5e6112e6);
+  `plans/milestones.md`, `plans/INDEX.md`, `known-issues-plans.md` §9-§10 (26373b56); `p5-milestone-reorder` folded
+  (e35ad2d2); HANDOFF (57b691df). A's path: `p6-f03-04` → `-05` → `-10` → `p6-f03-17` → `p6-f02-17` (5 cards, about
+  15-20 h), beside it `p6-f02-16` → `p6-f08-12`. Edge cut: `p6-f03-04` → `p6-f02-12`. `p6-f03-08`'s suite is C's.
+  Exception used: front-matter and log-line edits across `todo/`, and the `milestone:` line on the three in-flight cards
+  (coordinator instruction). Not done: the map syncs (recorded in `known-issues-plans.md` §9; this card may not edit
+  the map); the B-E re-order (`p5-reorder-milestones-b-to-e`). Next: `reviewer-plan`, Opus 5.5 at `high`.

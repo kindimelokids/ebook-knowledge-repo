@@ -24,14 +24,14 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 9 | **6** (5 in `todo/`) | 6 |
-| B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 47 | 10 |
-| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 38 | 22 |
-| D | Hindi and other languages: the language checks, fonts, app language, every word in both | 14 | 52 | 5 |
-| E | Admin screens, every end-to-end suite, monitoring | 21 | 53 | 11 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 8 | **5** (`f02-08`, the sixth, closed 2026-12-30) | 5 |
+| B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
+| D | Hindi and other languages: the language checks, fonts, app language, every word in both | 14 | 51 | 5 |
+| E | Admin screens, every end-to-end suite, monitoring | 21 | 52 | 11 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
 | side | Factory cards and non-customer hardening | 43 | — | — |
-| | | **150** | | |
+| | | **149** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
 excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
@@ -60,21 +60,21 @@ with no retry, deadline, refund or email. Outside local mode "Make my book" does
 
 | # | Card | Why it is on the path | Hours |
 |---|---|---|---|
-| 0 | `f02-08-form-complete-and-pages` (review, round 2 PASS) | the complete order; the last card on `languages` | closing |
+| 0 | `f02-08-form-complete-and-pages` (done 2026-12-30) | the complete order; the last card before `f03-04` on `languages` | done |
 | 1 | `f03-04-compose-course-book` | `layout`: the course template and its picture places | 3-4 |
 | 2 | `f03-05-render-screen-pdf` | `render`: the screen PDF and its page count | 3-4 |
 | 3 | `f03-10-attempt-makes-book` | `generation`: writes, illustrates and fits one attempt | 3-4 |
 | 4 | `f03-17-one-attempt-in-the-worker` (new) | checks, save, failure record, `start` and `status`, the worker entry, `npm run dev` | 3-4 |
 | 5 | `f02-17-local-order-makes-the-book` (new) | local accept with no payment, refused elsewhere; the order's page | 3-4 |
 
-Chain: 6 cards, 5 in `todo/`: **about 15-20 hours** of serial work after `f02-08` closes.
+Chain: 5 cards in `todo/`: **about 15-20 hours** of serial work; `f03-04` is claimable now.
 
 **Beside the path** (done before step 5 needs them, at no extra time): `f02-16-form-refuses-what-a-cannot-make` (new;
 after `f03-04` on `languages`) and `f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`).
 
 | Step | Claimable together (`claim.sh` permitting) |
 |---|---|
-| 1 | `f03-04` (as soon as `f02-08` is in `done/`) |
+| 1 | `f03-04` (claimable now: `f02-08` is in `done/`) |
 | 2 | `f03-05`, `f02-16` |
 | 3 | `f03-10`, `f08-12` |
 | 4 | `f03-17` |
@@ -113,7 +113,7 @@ each type locally; open each from My Library; download a version; delete a store
 **Path today** (B's own cards, by depth in the open graph): `p5-reorder-milestones-b-to-e` (first; planning, runs
 beside A) · `f05-01` → `f05-03` → `f05-05` (after the `f03-01…m1` chain merges) · `f05-02` · `f03-15` · `f08-02` ·
 `f08-01` · `f05-11`, `f08-03` → `f05-04` → `f05-06` → `f05-07` → `f05-08`, `f08-04` → `f05-09`, `f08-05` → `f08-06` →
-`f08-07` → `f08-08`. **Chain today 47**, 10 of them B's: `f05-02`, `f03-15`, `f08-01`, `f08-03` and `f05-11` wait on C,
+`f08-07` → `f08-08`. **Chain today 46**, 10 of them B's: `f05-02`, `f03-15`, `f08-01`, `f08-03` and `f05-11` wait on C,
 D or E cards ([§Dependency conflicts](#dependency-conflicts)). **Beside:** nothing until A ends.
 
 ## C Ready to sell
@@ -128,7 +128,7 @@ order is refunded; a receipt is in the mail log.
 
 **Path today:** `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` → `f02-15` → `f03-13` →
 `-14` → (B's `f03-15`) → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10`, then
-`f04-12` behind E's `f11-01` to `-09` and D's `f04-11`. **Chain today 38**, 22 of them C's. **Beside:** `f03-08` (in
+`f04-12` behind E's `f11-01` to `-09` and D's `f04-11`. **Chain today 37**, 22 of them C's. **Beside:** `f03-08` (in
 review), `f09-01`, `f04-02`, `f03-11`, `f01-01` to `-03`, `f04-03` to `-10`, `f02-13`, `f09-02`, `f03-worker-adapters`.
 
 ## D Hindi and other languages
@@ -138,7 +138,7 @@ that draw every character (`f12-04`), public pages and the app in the user's lan
 `f03-01…m1-gathered` fix chain (`.f1` in review, `.f3`, `.f2`) and its `.m2`, and the Indian-language samples' index
 (`p3-12…m4`). **Demo:** switch the app to Hindi, order a Hindi course book locally, open its PDF: Devanagari joined, ₹
 drawn, the language check passed. **Path today:** the chain `.f1` → `.f3` → `.f2` → `.m2` (`writer`; beside A) ·
-`f12-03` · `f04-11` → `f12-01` → `f12-02` · `f12-04` · `f12-05` → `-06` → `-07` → `-08`. **Chain today 52**, 5 of them
+`f12-03` · `f04-11` → `f12-01` → `f12-02` · `f12-04` · `f12-05` → `-06` → `-07` → `-08`. **Chain today 51**, 5 of them
 D's (`f04-11`, `f12-02` and `f12-05` wait on E's).
 
 ## E Admin and launch-ready
@@ -148,7 +148,7 @@ D's (`f04-11`, `f12-02` and `f12-05` wait on E's).
 `f09-11`, `f11-10`, `f12-09`); monitoring (not carded yet: the coordinator seeds it with the owner when C is half
 done). **Demo:** sign in as the owner: change a tier's price, find an order, refund a book, see overdue orders and a
 book's cost; one `npm test` run with nothing left in `tests/PENDING` is green. **Path today:** `f11-01` → … → `-10` ·
-`f08-09` → `-10` → `-11` · `f12-09` last. **Chain today 53**, 11 of them E's.
+`f08-09` → `-10` → `-11` · `f12-09` last. **Chain today 52**, 11 of them E's.
 
 ## F Live
 
@@ -190,7 +190,7 @@ each; A has none.
 
 | Card | Milestone | Advice |
 |---|---|---|
-| `f02-08-form-complete-and-pages` (review, round 2 PASS) | A | close now: A's step 1 waits for it |
+| `f02-08-form-complete-and-pages` (done 2026-12-30, while this card ran) | A | nothing: A's step 1 is free |
 | `f03-08-attempt-policy-tests` (review, round 2) | C | finish this round, then stop: its suite is C's (the policy) |
 | `f03-01…m1-gathered.f1-all-caps-english` (review) | D | finish this round; then run `.f3`, `.f2` in side slots rather than pause: the open chain holds `writer`, which B's writer cards need |
 
@@ -224,5 +224,5 @@ AC5) re-modules the cards. A is not on that line: its three `src/app` cards are 
   modules A does not touch or already accounted by the feature plan of the card that carries it; this card changes no
   existing card's criteria.
 - **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as the previous version of this
-  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30: 150 open cards (A 9, B 20, C 41,
-  D 14, E 21, F 2, side 43) once `p5-milestone-reorder` has left `todo/`.
+  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30: 149 open cards (A 8, B 20, C 41,
+  D 14, E 21, F 2, side 43), after `p5-milestone-reorder` was folded and `f02-08` closed.

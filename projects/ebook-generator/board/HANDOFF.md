@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is 6 cards (5 in `todo/`, about 15-20 h); B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
+**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is a chain of 5 `todo/` cards (about 15-20 h; `p6-f03-04` claimable now); B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
 
 **Phase 1 (research) is done: its gate passed on 2026-12-21 (`p1-08`, round 1 PASS).** 308 claims in six files were checked by 51
 agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
@@ -50,7 +50,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: close `p6-f02-08` (round 2 PASS), then
+**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first (`p6-f02-08` is done):
 claim `p6-f03-04-compose-course-book` → `-05` → `-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f02-16`, then `p6-f08-12`.
 Side cards only when nothing on A's path is claimable; `p5-reorder-milestones-b-to-e` (B, planning) may run beside A.
 `claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder holds every path under it; name test files by path.
