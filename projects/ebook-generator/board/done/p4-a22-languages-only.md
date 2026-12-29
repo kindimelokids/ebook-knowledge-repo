@@ -4,7 +4,7 @@ title: "Narrow ADR 0011 to languages per feature, keeping src/app whole, with an
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/board/todo/p5-milestone-reorder.md]
 depends_on: []
 milestone: M2
@@ -116,3 +116,4 @@ Closure: Passed. Findings 1-7 (4 Medium, 3 Low) to `architecture/known-issues-ar
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-29c28627'. ADR 0011 narrowed to languages per feature; chain 52 -> 47 (M1-M3 28 -> 25); diff_up.py passes
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 PASS pasted; findings 1-7 to `known-issues-architecture-part2.md`
   and the HANDOFF rows on the coordinator's instruction (files outside `modules:`); closed Passed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/, claimed as 's-Prashants-MacBook-Pro-29c28627'. Passed: round 1 VERDICT: PASS
