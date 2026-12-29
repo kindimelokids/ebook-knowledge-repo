@@ -4,7 +4,7 @@ title: "ADR 0010 describes the tests/PENDING runner that the test script now is"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr/0010-test-tooling.md]
 depends_on: [p6-f02-pending-test-suites]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T16:28:47+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-adr-0010-pending-runner — ADR 0010 describes the `tests/PENDING` runner
@@ -80,3 +82,4 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
   - Alternatives added: do not merge test-first branches (the superseded HANDOFF row; dropped because `claim.sh` exits 3 on a closed unmerged chain and the chain rules require the merge), `todo` marks, glob exclusion, a runner file of its own.
   - AC2: Decision 4 (hand-run, now "pending or not"), Consequences (two new accepted costs: pending suites unseen by `npm test`; a 1,685-character inline script pinned by 21 tests), the `tsconfig` constraint (was "the card that lands the first `tests/` suite adds it"; that suite landed at `8e07e63` without it, so now an uncarded follow-up), Revisit when (a runner change; a stale line) and Context checked. `adr/INDEX.md`: line count 135 -> 169, trigger names `tests/PENDING`.
   - For the coordinator: the `tsconfig.json` `include` of `tests/**` is not carded; it is listed under the ADR's Follow-ups.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). round 1: ADR 0010 Decisions 2, 8, E4 amended for the tests/PENDING runner
