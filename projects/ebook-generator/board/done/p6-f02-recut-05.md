@@ -4,7 +4,7 @@ title: "Re-cut p6-f02-05 onward: who builds the orders base and the refused-topi
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md]
 depends_on: []
 repo: knowledge-repo
@@ -144,3 +144,4 @@ Notes: Reviewed knowledge-repo 3077e34e (fix b4199ff4) and ebook-app master 631e
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner): round 1 fixes done (Highs 1-2, Mediums 3-8, Lows 9-10; table in Pre-flight). Cards edited again: 05a, 05, 11, `p6-f04-01…m2`, `p6-f05-11` (AC2, dated note). Outside `modules:` at the coordinator's word: `architecture/INDEX.md`, `plans/INDEX.md` line counts. To review, round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes done; reviewer-plan round 2
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner): closed at the coordinator's word. Round 2 PASS pasted; findings 1-4, 8-10 fixed at closure (05a AC3-AC5 and Files to load, map `orders` row, surface `LOCAL_PG_*` row, plan Risk 15 and two stale references, the delegated list above); findings 5-7 filed word for word in `specs/features/known-issues-f02.md` §p6-f02-recut-05 round 2, with dated notes on 05 (5) and 11 (6, 7). `specs/INDEX.md` count 132 → 147.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 2 VERDICT: PASS
