@@ -4,12 +4,12 @@ title: "Write failing tests for a quote's price by tier and page range, and how 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered]
 repo: ebook-app
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T15:05:10+0530
 branch: card/p6-f02-03-quote-tests
 created: 2026-12-29
 review_round: 1
@@ -134,3 +134,4 @@ Map additions needed (proposed; the map is not edited here), the seams the tests
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to todo/. round 1 FAIL: re-planned, waits on p6-f02-02 and f02-01.m1
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1): the module map changed what this card builds or calls; see `architecture/known-issues-architecture.md` §p6-f02-map-sync rows 1-4 and 12: `priceHold` replaced by `draft`/`summary`/`held`/`reopen` on `createOrders({now, catalog, accounts})` with no `billing`; the suite connects a real `db` (embedded Postgres) and `seedLocal()` runs `catalog.setup()`. No criterion changed.
 - 2026-12-29 coordinator: coordinator note (p6-f02-01-order-form.m1-gathered round 1, finding 5; decision recorded in HANDOFF §Decisions): this card's branch is NOT merged to master when the card closes. `npm test` now globs `tests/**`, so a merged failing suite turns master red. The implementer card that makes it pass (p6-f02-06 and the cards after it) starts its branch from this branch and merges both together. Rule to be written into the standards by `p0f-63-test-first-branches-merge-with-implementer`.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
