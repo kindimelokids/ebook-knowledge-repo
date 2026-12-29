@@ -22,6 +22,7 @@
 14. [p6-f02-08-form-complete-and-pages: `orders` shapes](#p6-f02-08-form-complete-and-pages-orders-shapes) — `orders`: the map's `draft` row has no `incomplete` refusal, and `tiers`, `draftOf` are not in it
 15. [p4-a23-images-settings-adr round 1, findings 1-5](#p4-a23-images-settings-adr-round-1-findings-1-5) — `images`, `metering`, `ai-text` (ADR 0012): "never mixes two rates" holds only for rows written after a reset; `@img/sharp-wasm32` not weighed; E1's formula omits the epsilon; no install-script record, the implementer's 2 s left out; no AC table, INDEX row's section name
 16. [p6-f02-map-test-file-rows round 1, finding 3](#p6-f02-map-test-file-rows-round-1-finding-3) — `app`: the map's test-files rule gives a planner no way to find an existing test file a behaviour change breaks (`p6-f02-08`'s stop)
+17. [p6-f02-map-test-file-rows round 2, findings 1-2](#p6-f02-map-test-file-rows-round-2-findings-1-2) — `app`: clause (d) misses that `start-up-database.test.ts` also names the four tables; (c) and (d) paths lack the `ebook-app/` prefix
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -263,3 +264,15 @@ Modules: `app`.
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 3 | Medium | board/review/p6-f02-map-test-file-rows.md (Pre-flight, AC1 evidence) | The pre-flight overclaims. It says the rule covers all three stops. Taking them in turn: `p6-f03-03` (its own new tests and the lockfile) is covered. `p6-f03-08` (`tests/PENDING`) is covered. `p6-f02-08` is not. Its stop came from `test/orders-topic-refusal.test.ts`, an existing test file from another card that the card's new behaviour broke. The planner did not know about that file, and the new rule ("each existing test file ... it changes") gives no way to find such files before the claim. | A planner reading this rule still cannot predict which existing test files a behaviour change breaks, so `p6-f02-08`'s kind of stop happens again. |
+
+## p6-f02-map-test-file-rows round 2, findings 1-2
+
+Source: `board/*/p6-f02-map-test-file-rows.md` §Review, round 2 (2026-12-30, a fresh `reviewer-architecture`, Opus 5.5 medium, PASS).
+Copied word for word. Recorded 2026-12-30 for whoever next edits module-map.md §Files no module owns; the map is not edited by this entry.
+
+Modules: `app`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | architecture/module-map.md:73-75 (clause (d)) | Clause (d) sends a table rename or drop only to `test/start-up-database-app.test.ts`. But `test/start-up-database.test.ts` names the same four tables too (`orders_orders`, `metering_usage`, `catalog_tiers`, `policy_refused_topics`, at :50; `orders_orders` again at :97 and :114, on ebook-app master `e34f84d`). The Pre-flight says the `-app` test is the one for "named tables", which is half right. | A card renames `catalog_tiers`. Following (d), it lists only `start-up-database-app.test.ts`. Its change then breaks `start-up-database.test.ts:50`, which is outside its `modules:`, so it stops on scope (the kind of stop this card set out to prevent). No todo card does this today. |
+| 2 | Low | architecture/module-map.md:72-76 | The rule says "each by its path" and gives `ebook-app/test/helpers/server.ts` as the example. The files named in (c) and (d) are then written without the `ebook-app/` prefix (`test/helpers/conditionals.ts`, `test/start-up-database.test.ts`). `module_overlap` (lib.sh:251) compares exact path segments. | A planner copies (c) or (d) word for word into `modules:`. `claim.sh` then does not hold that card apart from one listing `ebook-app/test/start-up-database.test.ts`. Every `modules:` line on the board uses the prefix today, so this is wording only. |

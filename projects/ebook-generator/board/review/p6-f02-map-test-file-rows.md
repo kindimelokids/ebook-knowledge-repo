@@ -106,7 +106,19 @@ VERDICT: FAIL
 
 Notes: Module-map card plus known-issues settlement. Agrees with claim-protocol §Module exclusivity and lib.sh module_overlap; p0f-65 account correct; short of Decision 9 only on AC naming. Would have prevented f03-03 and f03-08 stops, not f02-08's. Misses shared screen helpers and registry tests. Finding 1 correctly settled. module-map 299 lines = INDEX; known-issues-architecture 296 vs INDEX 293. App read on origin/master 097e54f.
 ````
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-architecture`, Opus 5.5 medium)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | architecture/module-map.md:73-75 (clause (d)) | Clause (d) sends a table rename or drop only to `test/start-up-database-app.test.ts`. But `test/start-up-database.test.ts` names the same four tables too (`orders_orders`, `metering_usage`, `catalog_tiers`, `policy_refused_topics`, at :50; `orders_orders` again at :97 and :114, on ebook-app master `e34f84d`). The Pre-flight says the `-app` test is the one for "named tables", which is half right. | A card renames `catalog_tiers`. Following (d), it lists only `start-up-database-app.test.ts`. Its change then breaks `start-up-database.test.ts:50`, which is outside its `modules:`, so it stops on scope (the kind of stop this card set out to prevent). No todo card does this today. |
+| 2 | Low | architecture/module-map.md:72-76 | The rule says "each by its path" and gives `ebook-app/test/helpers/server.ts` as the example. The files named in (c) and (d) are then written without the `ebook-app/` prefix (`test/helpers/conditionals.ts`, `test/start-up-database.test.ts`). `module_overlap` (lib.sh:251) compares exact path segments. | A planner copies (c) or (d) word for word into `modules:`. `claim.sh` then does not hold that card apart from one listing `ebook-app/test/start-up-database.test.ts`. Every `modules:` line on the board uses the prefix today, so this is wording only. |
+
+Notes: The module map's rows, interfaces, edges and vendor types are unchanged. High 1 is closed: (c) matches milestones.md §Test files per card (a)-(c). High 2 is closed: on e34f84d only the three named registry tests hold start-up-wide lists. The rule agrees with ADR 0010 Decision 9, claim-protocol §Module exclusivity and lib.sh module_overlap. Line counts are exact (299/296/265). Part 2's INDEX lists 16 entries for 16 sections, in order, and known-issues-rule.sh passes.
+````
+- Closure: Passed round 2; Medium 1 and Low 2 to `architecture/known-issues-architecture-part2.md` §p6-f02-map-test-file-rows round 2 (product document, no cards); round 1 Medium 3 there too; no merge (knowledge-repo card).
 
 ## Handoff log
 
