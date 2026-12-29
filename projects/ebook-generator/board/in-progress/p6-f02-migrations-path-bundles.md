@@ -55,7 +55,14 @@ import these modules through the bundle and will hit the same wall. 05a's `order
 
 ## Pre-flight
 
-- [ ] Walked `factory/agents/reviewer-code.md`'s checklist, with an AC-to-evidence table.
+- [x] Walked `factory/agents/reviewer-code.md`'s checklist, with an AC-to-evidence table.
+
+| AC | Evidence |
+|---|---|
+| AC1 | The three `index.ts` use `join(dirname(fileURLToPath(import.meta.url)), 'migrations')`, as `orders` does. `catalog`'s `seed.json` path has the same form, since it had the same flaw. Full `npm test`: 280 pass, 0 fail, tests unchanged. `tsc --noEmit` clean. |
+| AC2 | A scratch route (not committed) imported the three index files. `next build` succeeded with the route listed. `APP_MODE=local next start -p 3917` then served `GET /scratch-bundle` with 200, and the log had 0 "Can't resolve" lines. No test fits inside the held modules (`test/` is not held), so this run is the evidence. |
+
+Notes: the build still prints the known edge-runtime warning on `instrumentation.ts` (out of scope). Without `APP_MODE=local`, `next start` fails in instrumentation by design. The check covers bundling and import only. It did not call `setup()` under the bundle.
 
 ## Review
 
@@ -66,3 +73,4 @@ import these modules through the bundle and will hit the same wall. 05a's `order
 
 - 2026-12-29 coordinator: seeded from 05a's report. `p6-f02-05` and `p6-f02-05b` now depend on it.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-29 implementer: fix pushed on card/p6-f02-migrations-path-bundles; released to review.
