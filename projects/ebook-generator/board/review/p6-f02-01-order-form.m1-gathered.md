@@ -4,7 +4,7 @@ title: "Order form follow-ups: no hung suite on a regressed refusal, undeclared 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/test, ebook-app/src/modules/accounts, ebook-app/src/modules/languages]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T13:53:21+0530
 branch: card/p6-f02-01-order-form.m1-gathered
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-01-order-form.m1-gathered — Order form follow-ups: no hung suite on a regressed refusal, undeclared exports, map and ADR gaps
@@ -204,3 +206,4 @@ App repo `ebook-app`, branch `card/p6-f02-01-order-form.m1-gathered`, head `930d
   2. **Map rows (AC4). Carrier: `p6-f02-map-sync` (in `todo/`).** `accounts` public surface: add "`refuseStandInUnlessLocal(env)` (start-up check, called by `src/instrumentation.ts`; goes when the real sign-in replaces the stand-in)". `languages` public surface: add "`OFFERED` (the offered codes, the one list), `LANGS`, `dir`, `pickLang`, `t`, and the types `Lang`, `Key`, `LangInfo`; catalogue keys `notfound.*` and `error.*` for the 404 and error pages". `orders` public surface already lists screens (no change).
   3. **`orders` May call (AC5). Carrier: `p6-f02-map-sync`.** In the `orders` row of Allowed calls, add `languages` (`t`, `pickLang`) and `ui-kit` to "May call" (both rank 0, already lawful by the general rule): `orders` draws its screen through `languages.t` and `ui-kit` (the order form).
   4. **Root config owner (AC6). Carrier: `p6-f02-map-sync`, or a line in a standard (architect's choice).** Proposed text: "Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`, `src/instrumentation.ts`, and `src/app` glue such as `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`) belong to no module. A card may edit one only when its Acceptance criteria name the file; a root config change that no card names goes to the planner as its own card. `package.json` scripts and `test/helpers` are owned by the tooling ADR above."
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). 
