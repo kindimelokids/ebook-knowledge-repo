@@ -77,6 +77,24 @@ Round 2 findings 1-3, verbatim (review of p0f-61-claim-respects-open-chains roun
 | 2 | Medium | factory/scripts/lib.sh:728-733; factory/scripts/chain.sh:71, :110 | When the fetch fails, `--check-base` and `--tip` warn and then use the local refs. A missing ref still fails closed, but a stale ref passes. Not High, for four reasons. The behaviour is declared (lib.sh:726-727 and the handoff). A WARN is printed. The stale ref needs a push from another clone: in the documented single-app-repo setup, every push from a worktree updates the shared refs. And the fetch has to fail both when the author builds and when the reviewer checks. Read strictly, AC4 ("exits 0 only when HEAD contains every closed chain card's origin branch") is not met while origin cannot be seen. The orchestrator may weigh that. | Reproduced in a sandbox. Closed `bs.f1-a` gets a later commit, pushed from a second clone. The worktree sits at the old commit, and the origin URL is unreachable. `chain.sh --check-base bs.f2-b` prints `WARN could not fetch origin ...` and `ok: HEAD holds every closed card of chain 'bs'`, exit 0. `--tip` prints the stale `origin/card/bs.f1-a`, exit 0. With origin back, the same check gives `missing origin/card/bs.f1-a`, exit 2. When the chain merges, it would leave that commit off main. |
 | 3 | Low | factory/scripts/tests/chain.sh:255 (comment) and :256-257 | The comment "after the fetch above: fz2 is not here" is false. The `--tip` check that the fix added on the next lines fetches `fz2` into `$APP` before the "origin unreachable" check runs. So that check runs against a ref that is present but not merged, not round 1's never-fetched case. Coverage still holds through the "names the fetch failure" check: my mutations 1 and 4 were both caught. | If a later edit drops the `says "cannot fetch origin"` check, the case "origin unreachable and never fetched" is no longer tested. The "held" check would still pass, because the stale fz2 ref is "not in master". |
 
+- [ ] AC9 — p0f-62 round 1 finding 1 (Medium): a check in `tests/chain.sh` fails if `chain_unmerged`'s
+      fetch loses `--prune` (the `claim dep-pr` check must not share a prune with a `chain.sh --merged`
+      call that ran first on the same clone).
+- [ ] AC10 — p0f-62 round 1 finding 2 (Medium): the `AC2b ... and the chain` check asserts the chain's
+      name as `split-code chain 'ot'`, not the bare substring `ot`.
+- [ ] AC11 — p0f-62 round 1 finding 4 (Low): `chain.sh --merged` does not answer "merged" for a chain
+      with an open card whose root has no branch on origin (a root never pushed), or its header and
+      `split-code-cards.md` say that it must be read with `chain.sh <root>` showing no open card.
+
+p0f-62 round 1 findings 1, 2 and 4, verbatim (review of p0f-62-chain-guard-script-gaps round 1; line
+numbers refer to HEAD 814dc2dc):
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/chain.sh:328-329 | The check "AC3m ... and the claim guard prunes too" passes even without the claim guard's `--prune` (deviation 2, lib.sh:761). The `chain.sh --merged pr.f1-a` call on :328 runs first, does its own `fetch --prune` on the same app clone, and deletes `origin/card/pr` before `claim dep-pr` runs. It "failed before the code" only because `--merged` did not exist yet. No check covers deviation 2. Rated below the Critical default: if `--prune` is lost again, the result is a card held that should be free, never a card let through. The factory merges with a real merge, so a merged root is in main either way. | Mutation on a scratch copy: lib.sh:761 `fetch -q --prune origin` changed to `fetch -q origin` gives tests/chain.sh 0 failures. With :328 skipped, the same mutant fails "and the claim guard prunes too"; unmutated, the skipped suite passes. Once lost, a clone that had fetched a root branch later deleted on origin, and not in main, holds dependent and module cards. `chain.sh --merged` would say merged for the same chain, so the two disagree, which is the disagreement deviation 2 was made to remove. |
+| 2 | Medium | factory/scripts/tests/chain.sh:305 | `"AC2b ... and the chain" says "ot"` asserts nothing. The substring "ot" is in the card in flight `ot.f1-a` and in "not". This is the same pattern as p0f-61 round 1 finding 6, which was rated Medium. | A later edit that drops "split-code chain 'ot'" from the AC2 refusal still passes the suite. |
+| 4 | Low | factory/scripts/chain.sh:156-159 | `--merged` answers "merged" whenever the root's branch is missing from origin, even while chain cards are open. Example: a root closed by split whose session died before pushing `card/<root>` (rule 1). The header says so ("whether a card is still open is not asked"), and the claim guard is unaffected because it checks for open cards first. | If `p0f-26...m2-gathered` writes rule 4 or 5 around `--merged` alone, a session finds an open chain with an unpushed root, gets exit 0 "merged: ... deleted when the chain merged", and skips a merge it owes. |
+
 ## Files to load
 
 | Path | Why |
@@ -110,3 +128,4 @@ Round 2 findings 1-3, verbatim (review of p0f-61-claim-respects-open-chains roun
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from `p0f-61-claim-respects-open-chains` round 1, Mediums 3-7.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-61 round 2 findings 1-3 appended (AC6-AC8).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-62 round 1 findings 1, 2, 4 appended (AC9-AC11). Modules already cover `factory/scripts/chain.sh` and `factory/scripts/tests/chain.sh`.

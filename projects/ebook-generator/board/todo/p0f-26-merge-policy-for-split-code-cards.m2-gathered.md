@@ -53,6 +53,7 @@ depends on `p0f-62-chain-guard-script-gaps` so the text describes the scripts as
       what a card does when `--may-merge` exits 1 (a stated closing procedure).
 - [ ] AC8 — Finding 7: this card's Pre-flight names the search for files that cite the changed text,
       and edits outside its modules are none (`standards/INDEX.md` counts are in its modules).
+- [ ] AC9 — Rule 4/5 text must not rely on `chain.sh --merged` alone (p0f-62 round 1 finding 4): check `chain.sh <root>` shows no open card first.
 
 Findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gathered round 1):
 

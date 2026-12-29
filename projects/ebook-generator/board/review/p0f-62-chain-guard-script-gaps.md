@@ -89,7 +89,7 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
 | AC1 | `lib.sh` `chain_claim_refusal` (module overlap with a closed, unmerged chain -> `chain_unmerged` -> held) and `chain_merge_advice`; tests `AC6 a closed chain that has not merged holds its modules` ... `pick a card off the chain's modules`, `AC6 ... and to merge it first` (dependency refusal); `mod-cm2`/`mod-cm3` still claimable | yes |
 | AC2 | `lib.sh` `chain_claim_refusal` first block; tests `AC2b` (disjoint modules `ot.f1-a` in-progress; both `[]` with `oe.f1-a` in review; card outside the chain claimed) | yes |
 | AC3 | `chain.sh` `merged)` branch, header, `factory/INDEX.md` row; tests `AC3m` (0 merged, gone, pruned; 2 not merged; 1 failed fetch, no origin, no main; 3 no chain) | yes |
-| AC4 | failing commit 0a03ac41 (32 failures), fix commit follows; `for t in factory/scripts/tests/*.sh; do /bin/bash $t; done` all 0 failures; no bash 4 syntax | yes |
+| AC4 | failing commit bef66c51 (32 failures), fix commit follows; `for t in factory/scripts/tests/*.sh; do /bin/bash $t; done` all 0 failures; no bash 4 syntax | yes |
 
 
 `release.sh <id> review` refuses without this — see
@@ -98,7 +98,22 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
 ## Review
 
 - Reviewer agent: `reviewer-code` (Opus 5.5 at `high`)
-- Round 1: pending
+- Round 1: 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/chain.sh:328-329 | The check "AC3m ... and the claim guard prunes too" passes even without the claim guard's `--prune` (deviation 2, lib.sh:761). The `chain.sh --merged pr.f1-a` call on :328 runs first, does its own `fetch --prune` on the same app clone, and deletes `origin/card/pr` before `claim dep-pr` runs. It "failed before the code" only because `--merged` did not exist yet. No check covers deviation 2. Rated below the Critical default: if `--prune` is lost again, the result is a card held that should be free, never a card let through. The factory merges with a real merge, so a merged root is in main either way. | Mutation on a scratch copy: lib.sh:761 `fetch -q --prune origin` changed to `fetch -q origin` gives tests/chain.sh 0 failures. With :328 skipped, the same mutant fails "and the claim guard prunes too"; unmutated, the skipped suite passes. Once lost, a clone that had fetched a root branch later deleted on origin, and not in main, holds dependent and module cards. `chain.sh --merged` would say merged for the same chain, so the two disagree, which is the disagreement deviation 2 was made to remove. |
+| 2 | Medium | factory/scripts/tests/chain.sh:305 | `"AC2b ... and the chain" says "ot"` asserts nothing. The substring "ot" is in the card in flight `ot.f1-a` and in "not". This is the same pattern as p0f-61 round 1 finding 6, which was rated Medium. | A later edit that drops "split-code chain 'ot'" from the AC2 refusal still passes the suite. |
+| 3 | Low | projects/ebook-generator/board/review/p0f-62-chain-guard-script-gaps.md:92, :110 | The pre-flight table (AC4) and the handoff log name the failing commit `0a03ac41`. No such object exists; the test commit is `bef66c51` (author's deviation 4). | A round-2 reviewer or auditor who runs `git show 0a03ac41` to check the failing-first evidence gets "Not a valid object name". |
+| 4 | Low | factory/scripts/chain.sh:156-159 | `--merged` answers "merged" whenever the root's branch is missing from origin, even while chain cards are open. Example: a root closed by split whose session died before pushing `card/<root>` (rule 1). The header says so ("whether a card is still open is not asked"), and the claim guard is unaffected because it checks for open cards first. | If `p0f-26...m2-gathered` writes rule 4 or 5 around `--merged` alone, a session finds an open chain with an unpushed root, gets exit 0 "merged: ... deleted when the chain merged", and skips a merge it owes. |
+
+Notes: Read the card, diff bef66c51..814dc2dc, the lib.sh chain helpers, chain.sh and claim.sh, in a throwaway worktree at 814dc2d (removed). All 7 suites pass under /bin/bash 3.2.57; on bef66c5 tests/chain.sh has 32 failures. Mutations: M1 8 fail; M2 9; M6 4; M7 2; M4 1; M5 2; M3 survived (finding 1). Sandbox probes: AC1 holds a narrowed-away module; module path fails closed on failed fetch and no origin; --merged exits 1 on failed fetch, 0/2 correctly. --prune: a never-fetched branch on origin comes in on the prune fetch, cannot read as gone; narrowed-refspec case unchanged; a root branch deleted from origin without merging now reads as merged by design. No deadlock found. Not tested: squash-merge mains, a real network remote.
+````
+
+  Closure: Passed. Findings 1, 2, 4 to `p0f-61-claim-respects-open-chains.m1-gathered`; 3 fixed at closure; 4 also noted on `p0f-26...m2-gathered`.
 
 ## Handoff log
 
@@ -107,7 +122,7 @@ Findings, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gather
   (both hold `lib.sh`; those two now depend on this card). `factory/INDEX.md` is in the modules
   for AC3's row; `p0f-50` and `p0f-54…m1` (todo) also hold it, and `claim.sh` serializes them.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
-- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: test-first: 0a03ac41 holds the new checks, 32 failed on it (AC1 10, AC2 9, AC3 13); fix commit after it, tests/chain.sh 0 failures. Whole suite under /bin/bash: board-scripts, chain, dry-run, gate-records, known-issues-rule, session-identity, any-tool all pass.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: test-first: bef66c51 holds the new checks, 32 failed on it (AC1 10, AC2 9, AC3 13); fix commit after it, tests/chain.sh 0 failures. Whole suite under /bin/bash: board-scripts, chain, dry-run, gate-records, known-issues-rule, session-identity, any-tool all pass.
   Deviations: (1) the old check `AC6 a closed chain frees its modules` (mod-cm1) asserted the behaviour AC1 removes; it now asserts the hold, and mod-cm2 (merged) / mod-cm3 (branch gone) assert the release. (2) `chain_unmerged`'s fetch now uses `--prune` (so the claim guard and `--merged` agree). (3) when a card both shares modules with an in-flight sibling and is of its chain, `module_holder`'s older refusal fires first; both exit 3 and name the card. (4) `claim-protocol.md` and `split-code-cards.md` still describe the hand rules: out of scope, `p0f-26...m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
