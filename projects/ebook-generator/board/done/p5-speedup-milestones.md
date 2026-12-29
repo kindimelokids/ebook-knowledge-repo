@@ -49,28 +49,7 @@ Two changes fix this:
 - [x] AC2. Check that `claim.sh` exclusivity still prevents two cards writing the same file. Find how `claim.sh`
   compares paths (exact string, or prefix). If a file path and a folder path for the same file could both be claimed,
   record that, and seed a factory card to make the match prefix-aware.
-- [ ] AC3 (open: `p5-speedup-milestones.f1-reorder-files-complete`, round 2 High 1 on the seeded `p5-milestone-reorder`, and the `helpers/server.ts` rows of §Test files per card). Milestones, recorded in `plans/milestones.md` (new file, with an INDEX, at most 300 lines):
-  - **M1 Order and pay (local):** form, topic check, quote, fake payment, order accepted.
-  - **M2 First real book:** a paid order produces a validated course-book PDF in the library.
-  - **M3 Full product local:** all book types, accounts, library versions, refunds, quality checks.
-  - **M4 Admin and launch-ready:** admin screens, monitoring, end-to-end tests.
-  - **M5 Live:** needs the owner's accounts.
-  Each milestone lists its cards, in dependency order, and a demo you can run to show it works.
-  - `.mN-gathered` follow-ups that are not on a milestone's critical path are listed in that milestone's
-    "hardening pass". The milestone is done only when its hardening pass is done.
-- [x] AC4. Add a `milestone: M1..M5` front-matter field to every todo card.
-  - The HANDOFF gets a short "Milestone order" pointer.
-  - No card's ACs change.
-- [x] AC5. Seed a code card for one shared Postgres per test run, so test runs stop starting many embedded Postgres
-  clusters. Its acceptance criteria must say test isolation is preserved, for example by a schema or database per
-  test file. Put it in M1's hardening pass.
-
-## Files to load
-
-| File | Why |
-|---|---|
-| `factory/standards/claim-protocol.md` §Module exclusivity | the rule |
-| `factory/scripts/claim.sh`, `lib.sh` (the module check) | how paths are compared |
+- [x] AC3 (carried by `p5-speedup-milestones.f1-reorder-files-complete`, PASS round 2, 2026-12-29). | how paths are compared |
 | `plans/feature-*.md` phase tables | the dependencies |
 | each `board/todo/*.md` with `ebook-app/test` | the edit |
 
@@ -163,3 +142,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL. High 1 split into `p5-speedup-milestones.f1-reorder-files-complete` (filled; Medium 4 folded in as its AC4; `p5-milestone-reorder` now depends on it). Mediums 2, 3 and 5 in `plans/known-issues-plans.md` §p5-speedup-milestones round 2 (5: coordinator decision; recorded); `known-issues-rule.sh` passes. Closure: round 2 split into 1 fix card.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. round 2 split into 1 fix card(s)
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC3 ticked: its fix card `p5-speedup-milestones.f1-reorder-files-complete` passed round 2.

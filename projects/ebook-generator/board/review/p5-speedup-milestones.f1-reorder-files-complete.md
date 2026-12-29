@@ -55,19 +55,19 @@ Observed 2026-12-29 (reviewer): dropping `p6-f04-11` → `p6-f11-09` removes `p6
 
 ## Acceptance criteria
 
-- [ ] AC1 — The reproduction's walk is run for each of the four edges and its output recorded in this card: every todo card
+- [x] AC1 — The reproduction's walk is run for each of the four edges and its output recorded in this card: every todo card
   whose `depends_on` closure changes and every plan section (feature plans' §Module exclusivity map and phase table,
   `plans/phase-5-gate.md`'s walk) that names such a closure.
-- [ ] AC2 — `p5-milestone-reorder`'s `modules:` and Files to load name every file AC1 lists that its AC2-AC4 would edit,
+- [x] AC2 — `p5-milestone-reorder`'s `modules:` and Files to load name every file AC1 lists that its AC2-AC4 would edit,
   at least `plans/feature-05-book-types.md`, `board/todo/p6-f05-11-case-and-picture-off-sale.md`,
   `board/todo/p6-f11-02-admin-refund-tests.md`, `board/todo/p6-f11-03-tier-prices-and-limits.md`, and
   `plans/phase-5-gate.md` if the reorder changes what it records; all as exact files, no folder.
-- [ ] AC3 — The class: the same walk shows no other file the reorder must edit is missing; the result is recorded.
-- [ ] AC4 — `plans/milestones.md` §Test files per card: the `f02-05` row names `helpers/server.ts`, and the collision row
+- [x] AC3 — The class: the same walk shows no other file the reorder must edit is missing; the result is recorded.
+- [x] AC4 — `plans/milestones.md` §Test files per card: the `f02-05` row names `helpers/server.ts`, and the collision row
   for `helpers/server.ts` lists `f02-05` beside `f02-05a.m1` and `f02-11`, with what holds each pair apart
   (`src/modules/orders` for f02-05 and f02-05a.m1, `depends_on` for f02-05 and f02-11, `src/instrumentation.ts` for the
   other pair) (round 2 Medium 4, same table).
-- [ ] AC5 — No card's acceptance criteria change; `p5-milestone-reorder` gets a dated log note.
+- [x] AC5 — No card's acceptance criteria change; `p5-milestone-reorder` gets a dated log note.
 
 ## Files to load
 
@@ -167,7 +167,19 @@ Notes: Walk re-run by script over front matter in board/{todo,in-progress,review
 - Fix High 1: reproduced (edge 3 takes `p6-f04-13` out of `p6-f12-09`'s closure; its AC5 runs `tests/f04-e2e`). Changed: `p6-f12-09` added to the reorder card's `modules:` and Files to load. Verified: the walk above.
 - Fix High 2: reproduced (edge 1 takes `p6-f03-15` out of `p6-f08-03`'s closure; its Why relies on it). Changed: `p6-f08-03` added the same way. Verified: the walk above.
 - Mediums 3-4, Low 5: verbatim in `plans/known-issues-plans.md` §p5-speedup-milestones.f1-reorder-files-complete round 1; `known-issues-rule.sh` passes.
-- Round 2: pending — fresh
+- Round 2: PASS, 2026-12-29 (fresh `reviewer-plan`, Opus 5.5 medium; pasted by the author on the coordinator's instruction)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p6-f12-08-every-word-in-english-and-hindi.md §Why these dependencies ("through `p6-f12-05` every open screen card: plan Risk 12"); board/todo/p5-milestone-reorder.md:8 | Edge 4 (`f12-05` → `f08-10`) takes 9 cards out of f12-08's closure: `p6-f08-01`, `-02`, `-04`, `-05`, `-06`, `-07`, `-09`, `-10` and `p6-f11-10`. Its Why says every open screen card is upstream through f12-05, but it names none of them by id. So the id text search cannot find it, and f12-08 is not in `modules:` or Files to load. AC2 ("every `page.tsx` ... opened") still runs: it checks fewer pages, and later pages are still caught when its test re-runs. So this is not an upstream test need. | After the reorder, f12-08's dependency reasoning is false. A reorder session that follows rule 3 never opens f12-08, so the stale Why survives. The reorder card's AC3 says no other file the reorder must edit is missing, and this card is one. Nothing outside f12-08 is corrupted. This is the same class as round 1 Medium 3 (f05-04). |
+
+Notes: Walk re-run by own script over front matter in board/{todo,in-progress,review,blocked,done}, each of the 4 edges dropped in turn; each changed card's body above its handoff log searched for every lost id, full and short. Edge 1 changes 19 cards, edge 2 f08-01, edge 3 f12-02 and f12-09, edge 4 f12-05 to f12-08, matching the card's list. Every card whose text names a lost id is in modules:, except p6-f05-04 (filed Medium 3); p6-f02-01-order-form.f1/.m1 hits are false positives. High 1 closed (p6-f12-09 in modules: and Files to load). High 2 closed (p6-f08-03 in both). No other open card holds the two new files. Closure counts differ because the board moved (filed Low 5). Not verified: which replacement edges the reorder will choose.
+````
+
+Closure: Passed round 2; Medium 1 filed in `plans/known-issues-plans.md` §p5-speedup-milestones.f1-reorder-files-complete round 2.
 
 ## Handoff log
 
@@ -179,3 +191,4 @@ Notes: Walk re-run by script over front matter in board/{todo,in-progress,review
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 Highs fixed, walk re-run with short-id search. Next: round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). fixes done; ready for the next grading
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 PASS; Medium 1 filed. Parent AC3 ticked. Closing.

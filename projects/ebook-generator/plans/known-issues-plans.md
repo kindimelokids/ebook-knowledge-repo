@@ -11,6 +11,7 @@
 4. [p5-speedup-milestones round 1, findings 3 and 5-8](#p5-speedup-milestones-round-1-findings-3-and-5-8) — `app`: `tests/PENDING` named by no card; the milestones file's list accounting, path size, step snapshot, split folder
 5. [p5-speedup-milestones round 2, findings 2, 3 and 5](#p5-speedup-milestones-round-2-findings-2-3-and-5) — `app`: `p4-a22`'s Files to load miss the route folders; the re-module card does not wait for `p0f-65`; Mediums fixed inside the loop
 6. [p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5](#p5-speedup-milestones-f1-reorder-files-complete-round-1-findings-3-5) — no module: f05-04's Why after the reorder; six reorder files with no load row; walk counts
+7. [p5-speedup-milestones.f1-reorder-files-complete round 2, finding 1](#p5-speedup-milestones-f1-reorder-files-complete-round-2-finding-1) — no module: f12-08's Why after the reorder
 
 ## How to use this list
 
@@ -94,3 +95,15 @@ Modules: none (the board's planning cards and their `Why these dependencies` tex
 | 3 | Medium | board/todo/p6-f05-04-lay-out-case-book.md:41-44 (§Why these dependencies) | f05-04's Why says every other open card on `languages` reaches `p6-f05-11` "through `p6-f04-12`, `p6-f04-11`, `p6-f11-09` and `p6-f09-10`". Edge 1 breaks that path: f05-11 loses f09-10 and f11-09. f05-04 is not named. | After the reorder, the collision reasoning in f05-04's Why is false. Nothing outside f05-04 is corrupted, but the reorder card's AC3 ("no other file the reorder must edit is missing") is not met. |
 | 4 | Medium | board/todo/p5-milestone-reorder.md Files to load table; review card Pre-flight AC2 evidence ("Files to load: one row each, with why") | Six of the 24 `modules:` entries have no Files to load row: `p6-f04-13` (in the walk's text column: it loads `done/` f03-16, which leaves its closure), `p6-f11-01`, `p6-f11-09`, `p6-f08-09`, `p6-f08-10` and `plans/known-issues-plans.md`. | A reorder session that follows rule 3 never opens f04-13, so its stale Why survives the reorder. The AC2 evidence claim is false. |
 | 5 | Low | review card Pre-flight walk table | The closure-loss counts are off. Over open cards (todo, in-progress, review) the walk gives f08-01 losing 63, not 50, and f12-05/06/07 losing 95, not 82 (62 and 94 over todo only). | Cosmetic. The lists of affected cards match, so no decision changes. |
+
+## p5-speedup-milestones.f1-reorder-files-complete round 2, finding 1
+
+Source: review of p5-speedup-milestones.f1-reorder-files-complete round 2 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5
+`medium`, PASS), verbatim on `board/*/p5-speedup-milestones.f1-reorder-files-complete.md` §Review. Copied word for word
+(`review-loop.md` §Follow-up cards) on 2026-12-29. For `p5-milestone-reorder` to read before it edits: `p6-f12-08` is
+not in its Files to load. Same class as round 1 finding 3 above (`p6-f05-04`).
+Modules: none (the board's planning cards and their `Why these dependencies` text).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/todo/p6-f12-08-every-word-in-english-and-hindi.md §Why these dependencies ("through `p6-f12-05` every open screen card: plan Risk 12"); board/todo/p5-milestone-reorder.md:8 | Edge 4 (`f12-05` → `f08-10`) takes 9 cards out of f12-08's closure: `p6-f08-01`, `-02`, `-04`, `-05`, `-06`, `-07`, `-09`, `-10` and `p6-f11-10`. Its Why says every open screen card is upstream through f12-05, but it names none of them by id. So the id text search cannot find it, and f12-08 is not in `modules:` or Files to load. AC2 ("every `page.tsx` ... opened") still runs: it checks fewer pages, and later pages are still caught when its test re-runs. So this is not an upstream test need. | After the reorder, f12-08's dependency reasoning is false. A reorder session that follows rule 3 never opens f12-08, so the stale Why survives. The reorder card's AC3 says no other file the reorder must edit is missing, and this card is one. Nothing outside f12-08 is corrupted. This is the same class as round 1 Medium 3 (f05-04). |
