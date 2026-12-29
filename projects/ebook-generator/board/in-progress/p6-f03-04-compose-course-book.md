@@ -4,14 +4,14 @@ title: "Compose a Course book's content into its screen layout, in English and H
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f02-08-form-complete-and-pages]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-1f155ad0
+claimed_at: 2026-12-30T01:46:39+0530
+branch: card/p6-f03-04-compose-course-book
 created: 2026-12-29
 ---
 
@@ -85,3 +85,4 @@ Known-issues lists by the rule for `layout`, `languages` (re-run 2026-12-29): th
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: note (`plans/feature-05-book-types.md` Risk 1, feature-05 D12): AC4's "every text style of 24 pt or below resolves to 100% black" reads as G8's ink reading: text in ink is 100% black; text reversed out of a coloured ground (white, no ink) stays as the theme draws it. Criterion text unchanged.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: A` (A's path, first card). `depends_on`: cut `p6-f02-12-order-record`, an edge that only ordered this card on `languages` behind the f02 payment chain (`p6-f02-09` to `-12`, now C); added `p6-f02-08-form-complete-and-pages` (in review), the last card before this one on `languages`. The C chain now follows A (`p6-f02-09` depends on `p6-f02-17`), so no other open card shares `languages` with it. `modules:` adds `ebook-app/test/layout.test.ts` (the new test file) and `ebook-app/test/languages.test.ts` (the fixed words it adds; map §Files no module owns (a), (b)). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: claimed.
