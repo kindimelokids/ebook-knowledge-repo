@@ -4,7 +4,7 @@ title: "ADR 0010 describes the tests/PENDING runner that the test script now is"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0010-test-tooling.md]
 depends_on: [p6-f02-pending-test-suites]
 repo: knowledge-repo
@@ -126,3 +126,4 @@ Closure: Passed. Findings 1-2 to `p6-f02-pending-test-suites.m1-gathered` (AC4, 
   - INDEX counts: `adr/INDEX.md` 0010 = 178; `architecture/INDEX.md` known-issues-architecture = 292.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 2: High 1 fixed, Mediums/Lows per the coordinator
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 PASS recorded. Finding 2 fixed in the ADR (known gaps now cite m1-gathered AC1-AC4) and known-issues-architecture.md §15 (finding 5 routed to m1-gathered AC4). ADR stays `proposed` for the gate.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 2 VERDICT: PASS
