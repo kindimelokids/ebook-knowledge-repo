@@ -121,6 +121,8 @@ VERDICT: PASS
 Notes: Round 1 fix 41552a0..51c708a (test/validator.test.ts only). Killed: M1 plain JSON.stringify for the chapter; M2 timeout retried; M3 timeout rethrown; escaping only the title; only the sections; dropping <, >, \uff1c, \u2039, \u3008, U+0085, U+2028 or U+2029 one at a time; no /g flag; < as &lt;. Survivors are rows 1-2. Timeout test 10/10 under 12 CPU-loading processes; adapter rejects only on abort, so no race. Trial merge onto 1ab38d1 clean: npm test 366 (365 pass, 1 skipped env), tsc 0, build 0; aborted, cleaned up. Fakes only.
 ````
 
+- Closure: Passed round 2; round 1 Mediums/Lows in `.m1-gathered`, round 2 Lows added to it; merged at e34f84d.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -132,3 +134,4 @@ Notes: Round 1 fix 41552a0..51c708a (test/validator.test.ts only). Killed: M1 pl
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer, round 1 fix): coordinator decision 2026-12-29, owner-delegated: `ebook-app/test/validator.test.ts` and `ebook-app/test/ai-text.test.ts` added to `modules:` (round 1 Medium 5; the claim is by module, so the two files keep `m1-gathered` off while this card is open). Highs 1-2 fixed as in Pre-flight. Medium 3 and Low 6 are `p6-f03-07-ai-judge.m1-gathered`; Medium 4 is in `known-issues-f04.md` ("needs a decision: backstop for `kinds`"). Not fixed here, as told.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (Highs 1-2); author fixes
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fixes done; ready for round 2
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: merged at e34f84d (`merge-card.sh`, third run; the first two stopped on the start-up tmpdir test AC4, a known flake). Closed.
