@@ -17,6 +17,7 @@
 9. [p4-a22-languages-only round 1, findings 1-7](#p4-a22-languages-only-round-1-findings-1-7) — `app`, `languages`: the claim-time 50 is 51 for the option chosen; who owns `catalogue/core`; `p5-milestone-reorder` AC2's fifth edge read literally fails AC1; `p6-f02-05…m1-gathered` AC2 cites the rejected `_wiring`; milestones.md and HANDOFF still name route folders; the whitelist read overstated; `measure.py` flag comments
 10. [p6-f03-02-first-version-in-library round 1, finding 4](#p6-f03-02-first-version-in-library-round-1-finding-4) — `library`: the map's `library` row and `account-deletion.md` do not name `originRef`'s shape, `checkRecord`, the table `library_seals` or the columns `origin_job` and `origin_attempt`
 11. [p6-f02-05-topic-refusal-on-form round 1, findings 7 and 8](#p6-f02-05-topic-refusal-on-form-round-1-findings-7-and-8) — `orders`, `app`: the map's `orders` row omits `parseForm`, `GoOn`, `FormState`; `AI_LIVE` has no row in the surface §Settings
+12. [p6-f02-08-form-complete-and-pages: `orders` shapes](#p6-f02-08-form-complete-and-pages-orders-shapes) — `orders`: the map's `draft` row has no `incomplete` refusal, and `tiers`, `draftOf` are not in it
 12. [p6-f03-03-placeholder-pictures round 1, finding 1](#p6-f03-03-placeholder-pictures-round-1-finding-1) — `images`, `generation`: the map's `images` row and the plan's `images.make` row omit `assetId`, the `ok` tag, the failure shape and five exports; fix the map and plan rows before `p6-f03-10` is claimed
 13. [p6-f02-shared-test-postgres round 1, finding 5](#p6-f02-shared-test-postgres-round-1-finding-5) — `app` (ADR 0010): Decision 6 and E8 still say `startTestPg()` starts a cluster of its own and `stop()` deletes it
 
@@ -225,3 +226,11 @@ Modules: `app`.
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 5 | Medium | ADR 0010 Decision 6 and E8 (knowledge repo) | The ADR still says `startTestPg()` "starts one in a temp folder on a random port and deletes it on `stop()`". After this card that is false: one cluster per run, and `stop()` drops only the caller's database. | A test author following Decision 6 who calls `stop()` to simulate the database going down will get "database does not exist", not a server that has gone. The ADR is still `proposed`, so the wording can be corrected. |
+
+## p6-f02-08-form-complete-and-pages: `orders` shapes
+
+Source: `p6-f02-08-form-complete-and-pages` (coordinator re-cut 2026-12-30, owner-delegated 2026-12-29: recommended option). Map sync for `orders`, not a review finding.
+
+- `draft` also answers `{refused: 'incomplete', problems, orderId}`, after the form is stored and before the topic check: a `problem` is `{field: 'topic' | 'type' | 'language' | 'tier' | 'pages', reason: 'missing'}`, `{field: 'language', reason: 'not-offered'}`, `{field: 'tier', reason: 'not-for-sale'}`, or `{field: 'pages', reason: 'not-whole' | 'too-few' | 'too-many', tier, range: [24, max] | null}`. A page count in a script's own digits is kept in 0-9.
+- `createOrders` also returns `tiers() -> {basic?, standard?, premium?}` (each the maximum pages `catalog.tier` gives; a tier not for sale is absent) and `draftOf(orderId, {userId}) -> {orderId, form, level} | null` (the user's open order as entered; `level` the one chosen, else the type's default). `OrdersDeps.catalog` needs `tier(tierId)`.
+- The page minimum 24 is `MIN_PAGES` in `orders` as well as `catalog`'s own, until `catalog` exports it.

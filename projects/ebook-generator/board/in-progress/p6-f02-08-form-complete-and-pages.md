@@ -81,7 +81,27 @@ section of any other list is tagged with them.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-30, 1 item fixed (a second migration file made `test/start-up-database.test.ts` count two `orders` migrations; the level is now derived from the form, no migration).
+
+Branch `card/p6-f02-08-form-complete-and-pages` in ebook-app, off `origin/master` 5fb0163. Tests first: commit `c9fe9e9` (failing), then the code. Full `npm test` 427 tests, 426 pass; the one failure is `test/start-up-database-app.test.ts` "AC4: a server on LOCAL_PG_PORT with another folder's data ... its temporary folder is removed" (the first run failed `start-up-database.test.ts` AC4 on my own second migration, fixed). It fails with the same message run alone, and it compares the `ebook-app-pg-*` folders of the shared temporary directory, which other sessions' test apps add and remove at the same time: the known race of the todo card `p6-f02-05a-start-up-test-tmpdir-race`, not this card. `tsc --noEmit` clean; `npm run build` clean (the four `instrumentation.ts` Edge-runtime warnings are old); `git status` clean.
+
+| AC | Evidence |
+|---|---|
+| AC1 | `test/orders-form-complete.test.ts`: each of topic, type, language, tier, pages missing is named alone and all together; an unoffered language ('fr', 'mr', 'ur', 'EN', '') is `{refused: 'incomplete', problems: [{field: 'language', reason: 'not-offered'}]}`; the topic check is never called (a counting `checkTopic`), no outcome kept; the form is stored as entered and the next try on that order goes on. `test/order-form-app.test.ts`: the rendered form names every field in a notice and at the topic, language and pages, no `data-order-id`, `metering_usage` unchanged. `test/orders-topic-refusal.test.ts`: `parseForm` passes 'fr' through |
+| AC2 | 24 and the tier's maximum accepted, 23 and max+1 refused with `range: [24, max]`, the range is catalog's now (a changed maximum is the new range), a change to a tier below N refused and back accepted (module test); rendered: "Basic: 24 to 50 pages" at the pages as soon as typed, gone when the count or tier fits; go-on stopped |
+| AC3 | "30.5", "abc", "3 0" are `not-whole` with the range; "३०" is read, stored as "30", "५१" is `too-many` and kept as "51"; rendered, Hindi page: typing "३०" shows "30", the range message is Hindi (बेसिक: 24 से 50 पन्ने।) with no Latin letter and no Devanagari digit; `digitsToAscii` for the eight digit sets (`test/languages.test.ts`) |
+| AC4 | `draftOf(...).level` is child / expert / adult / adult for picture / reference / course / howto, a chosen level stays, follows a change of type, null with no type; every extra kept (module test); `form.level` stays null in the stored form so a screen shows what the user chose. Derived, not stored: no migration |
+| AC5 | `draftOf` finds the user's open order as entered (not another user's, unknown or accepted ones); `/new?order=<id>` shows every field as entered, asks again on the same order; an unknown id shows an empty form; `orders.tiers()` is `{basic: 50, premium: 300}`, Standard absent, and the rendered form offers only those two (catalog seeded by `seedLocal` in local mode, after `next build` + `next start` too: the existing built-app test) |
+
+pre-review.sh output (all checks passed):
+```
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only(, .skip(, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f02-08-form-complete-and-pages: all checks passed
+```
 
 ## Review
 
@@ -107,3 +127,4 @@ section of any other list is tagged with them.
   - Update the tests in `orders-topic-refusal.test.ts` that the complete-form rule breaks (`askToGoOn` picks a type, a tier and a page count first). Keep what each one checks.
   - Map gap: the `orders.draft` refusal shapes for a missing field and a page range go to `architecture/known-issues-architecture-part2.md` as a map-sync note.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): built after the coordinator re-cut; released to review. Decisions and shapes for the map sync (`architecture/known-issues-architecture-part2.md` §p6-f02-08-form-complete-and-pages): `draft` answers `{refused: 'incomplete', problems: Problem[], orderId}` (a `Problem` is `{field, reason: 'missing'}`, `{field: 'language', reason: 'not-offered'}`, `{field: 'tier', reason: 'not-for-sale'}` or `{field: 'pages', reason: 'not-whole' | 'too-few' | 'too-many', tier, range: [24, max] | null}`), after the store and before the topic check; `createOrders` gains `tiers() -> {basic?, standard?, premium?: maxPages}` (the tiers `catalog.tier` sells) and `draftOf(orderId, {userId}) -> {orderId, form, level} | null` (an open order of that user; `level` the one chosen, else the type's default); `OrdersDeps.catalog` is `{tier}`; `FormState.language` is `string | null`. The level is derived, not stored: a second migration made `start-up-database.test.ts` (not in `modules:`) count two `orders` migrations. The minimum 24 is `MIN_PAGES` in `orders/form-model.ts`, as `catalog` keeps its own unexported one. `/new?order=<id>` is how a kept order is opened again (the form sets the address when the server answers; `p6-f02-09`'s `reopen` may take over). Check for the reviewer: the app-level refusal of a crafted unoffered language goes through `goOn` -> `parseForm` -> `draft`; it is tested at `draft` and `parseForm`, not by posting to the server action.
