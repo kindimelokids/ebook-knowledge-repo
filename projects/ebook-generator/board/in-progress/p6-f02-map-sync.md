@@ -4,13 +4,13 @@ title: "Bring the module map and ADRs level with what f02 built and what its tes
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/adr, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T13:53:05+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -68,3 +68,4 @@ the new settings go in a new ADR that amends ADR 0004 §Settings.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-02-topic-check` round 1 PASS (findings 4-5) and the open map needs of `p6-f02-03` and `p6-f02-04`. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
