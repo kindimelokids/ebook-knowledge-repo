@@ -4,7 +4,7 @@ title: "Judge a book's chapters with the AI judge: each passes only with 4 or mo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text]
 depends_on: [p6-f03-06-free-checks-decide]
 milestone: M2
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T22:51:55+0530
 branch: card/p6-f03-07-ai-judge
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-07-ai-judge — Judge a book's chapters with the AI judge
@@ -96,3 +98,4 @@ Mutants run against `src/modules/validator/judge.ts` (each killed by the suite u
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): built. Decisions for the reviewer. (1) `judge` needs an `ai-text` instance and the map's signature has none, so it is `createValidator({ai}).judge(content, parts?, costRef, marks?)` (as `createWriter({ai})`, `createContentPolicy({ai, now})`); `freeChecks` stays a plain function. Map row `validator` wants a note for the coordinator. (2) `ai-text` gains `judgeSchema`, `judgeChapterLine`, `JUDGE_CRITERIA` and `fakeJudge({fail: [{chapter, call, criterion?}], kinds?})` (the AC5 fake, found by the line `Chapter to judge: <n>`); the `judge` purpose itself and its DeepSeek route already existed in `settings.ts`. (3) Migration 002 adds `kind` (default `free-checks`) and `report jsonb` to `validator_reports`; the map-surface table shape for `validator_reports` needs the two columns (coordinator). (4) A real, non-stand-in picture is `not-checked`: no image input exists yet (`p4-09`). (5) Unavailable report has `chapters: []`; the first chapter the judge cannot answer ends it. (6) Test files: the card names none, so tests went into the existing `test/validator.test.ts` and `test/ai-text.test.ts` (no new file); the old migration-count assertion there now counts the `.sql` files. (7) `validator` imports `CostRef` from its own index, not `metering`, as the map's dependency row has no `metering` edge. Verified: full `npm test` 333 pass, tsc and build clean.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). built; awaiting review
