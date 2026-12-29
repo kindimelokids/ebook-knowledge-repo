@@ -4,7 +4,7 @@ title: "Fix surviving finding: a word written outside languages.t must fail the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
 depends_on: []
 repo: ebook-app
@@ -16,7 +16,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T12:39:00+0530
 branch: card/p6-f02-01-order-form.f1-no-word-outside-t
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -157,3 +157,4 @@ Notes: chain.sh --check-base from the app worktree at f4b5517: ok (exit 0). chai
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built; 49 tests pass; branch pushed from the chain tip, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 2): done: High 1 fixed as the class, not one more path: a rendered-output word check (tests in `0da684d`, fix `aca3c5a`), the source scan deleted, 46 of 46 tests, `tsc`, `build`, `git status` clean, `--check-base` ok; branch pushed from the chain tip, not merged. Findings 2-6 gathered on `p6-f02-01-order-form.m1-gathered` (AC9-AC13). Limits: only states the tests drive are read (`DRIVE` in the test); the allow-list is `English` and `QnA`. Next: a fresh `reviewer-code` for round 2, base check included.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 High 1 fixed as a rendered-output check; 46 tests pass; branch pushed, not merged
