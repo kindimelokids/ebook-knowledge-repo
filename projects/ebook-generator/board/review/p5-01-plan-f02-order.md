@@ -4,7 +4,7 @@ title: "Plan feature 02 (order a book) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/plans/feature-02-order.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T05:07:45+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -164,6 +164,8 @@ Notes: Reviewed card, plan, plans/INDEX.md, the 15 cards (59a09ab, HEAD af9be30)
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -180,3 +182,4 @@ Notes: Reviewed card, plan, plans/INDEX.md, the 15 cards (59a09ab, HEAD af9be30)
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan feature-02 core slice written: plans/feature-02-order.md, 15 cards p6-f02-01..15 in todo, AC5a and AC10a added; pre-flight done
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL; Highs 1-3 fixed (see Pre-flight), Mediums 4-7 filed in `known-issues-f02.md`, card 14's review depth corrected (Medium 6, under AC5). Next: `reviewer-plan` round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 Highs 1-3 fixed; Mediums 4-7 filed in known-issues-f02; pre-flight redone
