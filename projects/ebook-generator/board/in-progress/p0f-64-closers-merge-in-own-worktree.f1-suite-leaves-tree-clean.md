@@ -91,8 +91,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 | AC | Evidence |
 |---|---|
 | AC1 | `tests/merge-card.sh` "suite edits a tracked file", "suite adds an untracked file", "suite commits" (all exit 5, nothing pushed), "first push declined ... the re-run did not see the first run's ignored file" |
-| AC2 | `test_head()` in `merge-card.sh`: reset --hard, clean -fdx -e node_modules, install, suite, HEAD and status checks; "node_modules was kept for the re-run" |
-| AC3 | mutants, run on scratch copies: no status check 5 checks fail; no HEAD check 3 fail; no reset/clean 1 fails |
+| AC2 | `tests/merge-card.sh` "install edits a tracked file", "install writes a non-ignored file (a lockfile)", "install commits" (each exit 5, nothing pushed); "node_modules was kept for the re-run"; the code is `test_head()` in `merge-card.sh` |
+| AC3 | mutants, run on scratch copies: no status check 5 checks fail; no HEAD check 3 fail; no reset/clean 1 fails; round 1's m14 (status recorded after the install, compared after the suite) 4 fail |
 | AC4 | `tests/merge-card.sh` 0 failures; `board-scripts.sh` in full once: see the handoff log |
 
 ## Review
@@ -122,3 +122,5 @@ Notes: Held: tracked edit, untracked file, git add, git rm --cached, chmod, dele
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: done. merge-card.sh tests 0 failures; board-scripts.sh in full once: 0 failures. Mutants: 5, 3 and 1 checks fail. Closers still merge by hand until this passes review; NOTE: definition-of-done.md step 2 and claim-protocol.md already point at the script (merged in round 2); the coordinator decides whether to hold that pointer until this passes.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). tree-clean checks, clean start per run, mutants killed
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: install tests
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 High fixed: three install tests added; m14 now fails 4 checks. Findings 2-4 and the real-app check moved to `.m1-gathered` (AC9-AC12). Real app at origin/master 7e3901b: `npm ci` and `npm test` exit 0 and leave `git status --porcelain` empty (ignored: .next/, next-env.d.ts, node_modules/).
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: tests/merge-card.sh 0 failures (70 checks); board-scripts.sh in full once: 0 failures (752 ok).

@@ -48,6 +48,19 @@ the same script and test. Finding 6 is declared here: both INDEX files are in `m
 - [ ] AC7 — Finding 8 (Low), verbatim. `merge-card.sh:123,90; definition-of-done.md:56`: Exit 1 is described as "nothing done ... left alone". But the fetch failure in the retry loop (`keep 1`) and any `set -e` failure after the worktree is made keep a worktree. The header says only fetch, worktree add and prune run against the app repo, but `worktree remove --force` (line 97) does too.
   Concrete failure: A closer reads exit 1 as nothing to clean up. The rerun then refuses with "already exists", which does say how to recover.
 - [ ] AC8 — `tests/merge-card.sh` and `board-scripts.sh` pass; each survivor mutant the reviewer named (m10, m11, m13, m14) now fails a test.
+- [ ] AC9 — From `.f1-suite-leaves-tree-clean` round 1, finding 2 (Medium), verbatim. `factory/scripts/merge-card.sh:107`: `git status --porcelain` obeys the `status.showUntrackedFiles` setting. When it is `no`, the untracked-file check is silently off, though the header says "the tree must be clean".
+  Concrete failure: Set `status.showUntrackedFiles=no` in the app repo (or in `~/.gitconfig`; it is not set on this machine) and use the suite `touch new.txt`. The run exits 0, says "merged and pushed", and origin moves. A suite that writes a generated, non-ignored file and then reads it passes, but the pushed tree does not contain that file.
+- [ ] AC10 — From `.f1-suite-leaves-tree-clean` round 1, finding 3 (Medium), verbatim. `factory/scripts/merge-card.sh:100`: `clean -fdx` with a single `-f` skips nested git repos, even inside ignored directories. So "each suite run starts from a clean checkout of the merge commit" is not always true.
+  Concrete failure: The first push is declined and origin has not moved. On run 1 the suite runs `git -C dist/fx init` (dist/ is ignored), touches `dist/fx/marker` and exits 0. On run 2 it passes only if the marker exists. Result: exit 0, pushed. Run 2 passed only because of what run 1 left behind.
+- [ ] AC11 — From `.f1-suite-leaves-tree-clean` round 1, finding 4 (Low), verbatim. `factory/scripts/merge-card.sh:100,107`: A file the suite marks skip-worktree is hidden from the status check and survives `reset --hard`.
+  Concrete failure: Run 1: `git update-index --skip-worktree c1.txt; echo good > c1.txt`, exit 0. After a declined push, run 2 sees `good`; exit 0, and origin gets `c1.txt=bad`. This needs a deliberately hostile suite. (With assume-unchanged instead, `reset --hard` does restore the file; I checked.)
+- [ ] AC12 — From the f1 reviewer's notes: the real app's `npm ci && npm test` leaves no non-ignored file, so the
+  tree-clean check does not make every real merge exit 5. Checked 2026-12-29 by the f1 author, read-only against the
+  app (`ebook-app` cloned to scratch, no write to it; `.env.local` untouched): at `origin/master` 7e3901b `npm ci`
+  and `npm test` both exit 0 and `git status --porcelain` is empty; the ignored files are `.next/`, `next-env.d.ts`,
+  `node_modules/`. Recheck at the time of the first real merge, and name any file that appears there (a coverage
+  directory, `*.tsbuildinfo`) and who ignores it. Do not ask for the app to be edited: if one appears, the fix is
+  the app's `.gitignore` as its own card.
 
 ## Files to load
 
@@ -76,3 +89,4 @@ the same script and test. Finding 6 is declared here: both INDEX files are in `m
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: gathered at the split of `p0f-64-closers-merge-in-own-worktree`.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: added AC9-AC12 from the f1 card round 1 (findings 2-4 verbatim, and the real-app check with its result).

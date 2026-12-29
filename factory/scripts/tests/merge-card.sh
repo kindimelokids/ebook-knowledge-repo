@@ -158,6 +158,20 @@ check "  the card is on origin"                   origin_has c1.txt
 check "  the re-run did not see the first run's ignored file" test ! -e "$TMP/stale"
 check "  node_modules was kept for the re-run"    test -e "$TMP/kept"
 
+# The install is held to the same check as the suite.
+mkapp
+check "install edits a tracked file: exit 5, nothing pushed" bash -c "
+  cd '$DECOY'; FACTORY_MERGE_INSTALL='echo x >> shared.txt' '$MC' c1 --suite true >/dev/null 2>&1; [ \$? -eq 5 ]"
+check "  nothing pushed"                          nothing_pushed
+mkapp
+check "install writes a non-ignored file (a lockfile): exit 5, nothing pushed" bash -c "
+  cd '$DECOY'; FACTORY_MERGE_INSTALL='touch package-lock.json' '$MC' c1 --suite true >/dev/null 2>&1; [ \$? -eq 5 ]"
+check "  nothing pushed"                          nothing_pushed
+mkapp
+check "install commits: exit 5, nothing pushed"   bash -c "
+  cd '$DECOY'; FACTORY_MERGE_INSTALL='git commit -q --allow-empty -m by-install' '$MC' c1 --suite true >/dev/null 2>&1; [ \$? -eq 5 ]"
+check "  nothing pushed"                          nothing_pushed
+
 # --- leftovers of an earlier run ---------------------------------------------------------
 mkapp; mksuite 0
 g worktree add -q --detach "$M" origin/master 2>/dev/null || { mkdir -p "$(dirname "$M")"; g worktree add -q --detach "$M" origin/master; }
