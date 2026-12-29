@@ -4,7 +4,7 @@ title: "Keep a book being made, then its first version with its screen PDF, in t
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/test/library.test.ts, ebook-app/test/blob-store.test.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-29T21:59:25+0530
 branch: card/p6-f03-02-first-version-in-library
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -108,6 +108,8 @@ VERDICT: FAIL
 Notes: txid_current() double read sound (pooling, Supavisor transaction mode, savepoint; 12 parallel saves no false refusals). Lock ordering sound (20 rounds of 3 saves + 2 seals, 20 rounds of dropUnmade vs save: no deadlock, gapless numbers, disk equals rows). Mutants killed: no in-tx refusal, no early repeat check, no early seal or book check, seal not inserted, temp file not unlinked, profile not compared; survived M1 (row 1), M6 and M30 (row 2), job-only key. Trial merge onto fb73e47: npm test 320 (319 pass, 1 skipped), tsc clean, next build 0. Tests failing first (4a953e8). library uses master's migrations path form; blob-store reads no file of its own; scratch page importing both builds. Cleanup done.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -131,3 +133,4 @@ Notes: txid_current() double read sound (pooling, Supavisor transaction mode, sa
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; awaiting reviewer-code at xhigh
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to in-progress/. round 1 FAIL (High 1); fixing
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (round 1 FAIL, High 1; coordinator decisions, owner-delegated): `ebook-app/test/library.test.ts` and `ebook-app/test/blob-store.test.ts` added to `modules:` (Medium 3). Medium 2 and Lows 6-7 gathered in `p6-f03-02-first-version-in-library.m1-gathered`. Medium 4 (map and `account-deletion.md` sync) recorded in `architecture/known-issues-architecture-part2.md`. Medium 5 (`library.setup()` at start-up) needs no change here: `p6-f03-12` AC6 now has web and worker start-up call `library.setup()`.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 2). round 1 High 1 fixed; ready for round 2
