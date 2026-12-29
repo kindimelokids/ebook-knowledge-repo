@@ -4,7 +4,7 @@ title: "Plan feature 01 (accounts), email link and Google sign-in, for the core-
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-01-accounts.md, projects/ebook-generator/plans/feature-01-accounts.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T06:42:52+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -173,6 +173,8 @@ Notes: Reviewed at HEAD 8201392. Exclusivity over 69 open cards (parent/child as
 - Fix: H3 reproduced / 02 leaves the stand-in alone; 06 AC5 switches it off in local development only, keeps it for the
   test runner, depends on `p6-f03-16`; Risk 3 rewritten / verified by the exclusivity script and the declared modules.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -192,3 +194,4 @@ Notes: Reviewed at HEAD 8201392. Exclusivity over 69 open cards (parent/child as
   holds. New for the coordinator: card 06 now depends on `p6-f03-16`; the f01 list's new section is tagged `accounts`,
   `jobs`, `app`, so later cards on `jobs` or `app` (e.g. `p6-f09-04`) load it by the rule. Next: round 2, a fresh
   `reviewer-plan`.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fix: Highs 1-3 fixed (test groups split, resend reference, stand-in until card 06); Medium 4, Lows 5-6 filed
