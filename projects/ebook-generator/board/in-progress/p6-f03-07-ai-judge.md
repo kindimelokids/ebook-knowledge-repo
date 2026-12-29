@@ -4,7 +4,7 @@ title: "Judge a book's chapters with the AI judge: each passes only with 4 or mo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/ai-text, ebook-app/test/validator.test.ts, ebook-app/test/ai-text.test.ts]
 depends_on: [p6-f03-06-free-checks-decide]
 milestone: M2
@@ -119,3 +119,4 @@ Notes: Signature createValidator({ai}).judge follows map choice A16 (map row nee
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): built. Decisions for the reviewer. (1) `judge` needs an `ai-text` instance and the map's signature has none, so it is `createValidator({ai}).judge(content, parts?, costRef, marks?)` (as `createWriter({ai})`, `createContentPolicy({ai, now})`); `freeChecks` stays a plain function. Map row `validator` wants a note for the coordinator. (2) `ai-text` gains `judgeSchema`, `judgeChapterLine`, `JUDGE_CRITERIA` and `fakeJudge({fail: [{chapter, call, criterion?}], kinds?})` (the AC5 fake, found by the line `Chapter to judge: <n>`); the `judge` purpose itself and its DeepSeek route already existed in `settings.ts`. (3) Migration 002 adds `kind` (default `free-checks`) and `report jsonb` to `validator_reports`; the map-surface table shape for `validator_reports` needs the two columns (coordinator). (4) A real, non-stand-in picture is `not-checked`: no image input exists yet (`p4-09`). (5) Unavailable report has `chapters: []`; the first chapter the judge cannot answer ends it. (6) Test files: the card names none, so tests went into the existing `test/validator.test.ts` and `test/ai-text.test.ts` (no new file); the old migration-count assertion there now counts the `.sql` files. (7) `validator` imports `CostRef` from its own index, not `metering`, as the map's dependency row has no `metering` edge. Verified: full `npm test` 333 pass, tsc and build clean.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). built; awaiting review
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer, round 1 fix): coordinator decision 2026-12-29, owner-delegated: `ebook-app/test/validator.test.ts` and `ebook-app/test/ai-text.test.ts` added to `modules:` (round 1 Medium 5; the claim is by module, so the two files keep `m1-gathered` off while this card is open). Highs 1-2 fixed as in Pre-flight. Medium 3 and Low 6 are `p6-f03-07-ai-judge.m1-gathered`; Medium 4 is in `known-issues-f04.md` ("needs a decision: backstop for `kinds`"). Not fixed here, as told.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (Highs 1-2); author fixes
