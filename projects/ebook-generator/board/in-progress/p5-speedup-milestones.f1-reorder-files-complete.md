@@ -87,7 +87,30 @@ Observed 2026-12-29 (reviewer): dropping `p6-f04-11` → `p6-f11-09` removes `p6
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 2 items fixed (two Files to load rows
+  cited sections by names the plans do not use; corrected to §Risks and open questions and §3 No overlapping tasks).
+
+**The walk (AC1).** Over the front matter of every open card (todo, in-progress, review), each edge dropped in turn; a
+card is listed when its `depends_on` closure changes. Then each such card's text above its handoff log was searched for
+the ids it loses, and every plan for the edge targets.
+
+| Edge dropped | Closures that change | Texts that rely on a lost card |
+|---|---|---|
+| `f04-11` → `f11-09` | 19 cards lose up to 32 (f04-11, -12, -13; f05-04, -06 to -11; f08-03 to -08; f12-01, -02, -04) | `f05-11` (AC5's `p6-f11-02` group; line 42 via `f11-03` on `catalog`), `f04-12` (loads `done/` f03-13, f03-14), `f04-13` (loads `done/` f03-16); plans feature-05 map rows m/languages, m/catalog, m/orders + src/app and Risks row 3, feature-04 map rows m/languages, src/app and Risks row 10, `phase-5-gate.md` §1 item 28 and §3 (f05-11 AC5's nine groups) |
+| `f08-01` → `f11-01` | `f08-01` loses 50 | `f08-01` (its Why: the closure holds f03-02, f03-15, f01-07; loads `done/` f03-02); feature-08 plan |
+| `f12-02` → `f04-13` | `f12-02` loses 2, `f12-09` loses 1 | `f12-02` (its Why); feature-12 map row m/validator |
+| `f12-05` → `f08-10` | `f12-05`, `-06`, `-07` lose 82, `f12-08` loses 9 | `f12-05` (loads `done/` f01-06), `f12-06` ("all in its closure": f01-02, f01-07, f03-09), `f12-07` (f03-09's tests); feature-12 map row src/app… and Risks row 12 |
+
+| AC | Evidence |
+|---|---|
+| AC1 | The walk above, run with a script over `board/{todo,in-progress,review}/*.md` front matter on 2026-12-29. |
+| AC2 | `p5-milestone-reorder` `modules:` gains `plans/feature-05-book-types.md`, `plans/phase-5-gate.md` (it records f05-11 AC5's closure, which edge 1 can change) and the cards `p6-f05-11`, `p6-f11-02`, `p6-f11-03`, `p6-f04-12`, `p6-f12-06`, `p6-f12-07`; 24 exact files, no folder. Files to load: one row each, with why; the walk is cited from this card. |
+| AC3 | Every card and plan in the walk's third column is now in its `modules:` (the four edge cards, f04-13, f11-01, f11-09, f08-09, f08-10, f04-12, f05-11, f11-02, f11-03, f12-06, f12-07; plans feature-04, -05, -08, -11, -12, phase-5-gate, milestones, known-issues-plans). feature-01 and feature-09 maps end their chains at f09-10 and are unchanged by the four edges. |
+| AC4 | `plans/milestones.md` §Test files per card: the f02-05 row names `helpers/server.ts`; the `helpers/server.ts` collision row lists f02-05, f02-05a.m1 and f02-11 with what holds each pair apart. |
+| AC5 | No criterion changed: the reorder card's diff touches `modules:`, Files to load and its log only; dated log note added. |
+
+Not verified: which replacement edges the reorder will choose; a choice that reaches a card outside this list is still a
+re-cut under its AC2.
 
 ## Review
 
@@ -100,3 +123,4 @@ Observed 2026-12-29 (reviewer): dropping `p6-f04-11` → `p6-f11-09` removes `p6
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-speedup-milestones round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: filled from round 2 High 1 on the coordinator's instruction; Medium 4 (same table) folded in as AC4. Milestone M2: `p5-milestone-reorder` now depends on it.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: done AC1-AC5 (walk recorded in Pre-flight). Next: review.

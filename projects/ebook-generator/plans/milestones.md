@@ -212,7 +212,7 @@ under `ebook-app/test/`; `+S` = the four shared screen files; `+O` = `orders-dra
 |---|---|
 | `f01-06-sign-in-screens` | `accounts-sign-in-screens.test.ts` (new), `accounts.test.ts`, +O +L +U +S |
 | `f01-07-refusals-and-sign-out` | `accounts-refusals-sign-out.test.ts` (new), `accounts.test.ts`, +L +U +S |
-| `f02-05-topic-refusal-on-form` | `orders-topic-refusal.test.ts` (new), +O +L +S |
+| `f02-05-topic-refusal-on-form` | `orders-topic-refusal.test.ts` (new), `helpers/server.ts` (its AC3: `next build` + `next start`), +O +L +S |
 | `f02-08-form-complete-and-pages` | `orders-form-complete.test.ts` (new), +O +L +S |
 | `f02-09-price-shown-and-held` | `orders-price.test.ts` (new), +O +L +S |
 | `f02-10-sensitive-tick-or-confirm` | `orders-sensitive.test.ts` (new), +O +L +S |
@@ -241,7 +241,7 @@ under `ebook-app/test/`; `+S` = the four shared screen files; `+O` = `orders-dra
 | the four +S files, +O, +L, +U | the 13 screen cards and (+S) `f02-01.m2` | `src/app` (the screen cards are also chained by `depends_on`) |
 | `package-scripts.test.ts` | `f02-01.m2`, `f02-pending-test-suites.m2` | the file itself; before this card they did **not** collide (folder vs file string) |
 | `instrumentation.test.ts`, `startup-refusal.test.ts` | `f02-05a.m1`, `f04-01.m2`, `f02-11` | `src/instrumentation.ts` |
-| `helpers/server.ts` | `f02-05a.m1`, `f02-11` | `src/instrumentation.ts` |
+| `helpers/server.ts` | `f02-05`, `f02-05a.m1`, `f02-11` | `f02-05` and `f02-05a.m1`: `src/modules/orders`; `f02-05` and `f02-11`: `depends_on` (and `src/app`); `f02-05a.m1` and `f02-11`: `src/instrumentation.ts` |
 
 Cards that now run beside each other and beside the screen chain: `f02-02.m3`, `f02-06.m1`, `f02-07.m1`, `f03-01.m1`,
 `f03-book-model-version-time.m1`, `f02-05b`, `f03-worker-adapters`, `f02-shared-test-postgres`, and `f02-05a.m1` beside
