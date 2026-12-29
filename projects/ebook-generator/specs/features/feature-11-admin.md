@@ -234,9 +234,9 @@ of grants, returns, refunds and fixes.
 | 11 | How much of a user's book may the admin see? | AC14 | yes | Open and download any version, read-only |
 | 12 | May a price be zero? | AC7 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: every price > 0 (owner-delegated 2026-12-22) |
 | 13 | Can a refunded book be paid back again by a failed fix? | AC25, AC26 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: the admin may still fix it, but nothing returns twice; the user's own fix requests are refused, per feature-10 O7, O11 (owner-delegated 2026-12-22) |
+| 14 | Does a wording change reach later versions of older books? | AC29, AC31 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: a book keeps the wording of its order date (owner-delegated 2026-12-22) |
 | 15 | Does the admin returning a rewrite's credits close its fix window? | AC22, AC32 | owner 2026-12-23 (delegated 2026-12-22, kept) | Yes, as feature-10 O12 does for a failed fix's return (owner-delegated 2026-12-22) |
 | 16 | May the admin pay back while a run that may pay it back itself is still going? | AC34 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: refused until the run ends (owner-delegated 2026-12-22) |
-| 14 | Does a wording change reach later versions of older books? | AC29, AC31 | owner 2026-12-23 (delegated 2026-12-22, kept) | No: a book keeps the wording of its order date (owner-delegated 2026-12-22) |
 
 ## Traceability
 
@@ -259,7 +259,7 @@ of grants, returns, refunds and fixes.
 | AC20, AC21 | SPEC F11 step 3; R22, R23; owner 2026-12-22 (Q3); A4 |
 | AC22 | SPEC F11 step 3; R38, R44; A5; feature-10 O12; owner-delegated 2026-12-22 (Q15) |
 | AC23 | SPEC F11 step 3; R12, R40; `payments-india` C6.4; owner 2026-12-22 (Q1) |
-| AC24 | `payments-india` C6.1, C6.4; owner 2026-12-22 (Q10) |
+| AC24 | `payments-india` C6.1; owner 2026-12-22 (Q10). C6.4 (refund to the original method unless the payer asks otherwise) is a tension with AC24, not support: for Phase 4's legal review (known-issues-f11 m5, 2026-12-29) |
 | AC25 | SPEC F3, F7, F10, F11 step 3; R12, R38, R50; feature-10 O7, O11; owner-delegated 2026-12-22 (Q13) |
 | AC26 | SPEC F10 Failure modes, F11 step 3; R12, R35, R39, R40, R41; owner 2026-12-22 (Q2); owner-delegated 2026-12-22 (Q13); feature-10 O10, AC30; owner 2026-12-23 (X1) |
 | AC27 | SPEC §Users and roles (Admin cannot) |

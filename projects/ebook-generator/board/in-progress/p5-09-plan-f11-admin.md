@@ -42,13 +42,13 @@ session: this card plans `feature-11-admin` only and writes no code.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `projects/ebook-generator/specs/features/feature-11-admin.md`, when the plan is written, then `projects/ebook-generator/plans/feature-11-admin.md` exists from `factory/templates/plan-table.md`, opens with an INDEX, stays at or under 300 lines, and holds a phase table (no prose plan) for the core-first part only: the admin's guard (`accounts.isAdmin`, f11 AC1-AC3), the per-book prices and each tier's maximum pages through `catalog`'s setters (AC5-AC7), the refund of a book (AC23-AC25, calling `billing.refund` outside the transaction, `architecture/provider-calls.md`, `risk-001`), and the admin's view of an order that the core needs (AC14, f02 AC29).
-- [ ] AC2 — Given the feature file's acceptance criteria, then each is either covered by a named card of this plan or listed in the plan as later (outside the core-first slice, owner 2026-12-23) with the feature or slice that will carry it (packs, the plan, sign-up credits and grants, users, fixes and credit returns, disclaimer wording, sensitive findings); none is silently dropped (DoD §Plan, read under the core-first decision).
-- [ ] AC3 — Given the module exclusivity map, then no two concurrently-claimable cards share a module, counting the cards already in `board/todo/` from earlier plans: a card that shares a module with one of them `depends_on` it, by id. A module that does not exist yet is created by the first behaviour card that needs it, never by a layer card.
-- [ ] AC4 — Given §Finding every list, then the plan's known-issues accounting names every list the re-run `find` returns, each as `whole`, `§<n>, §<m>` or `skipped: ...` (step 4), and every entry loaded becomes exactly one of: a criterion of a named card, a spec edit made by this card to the feature file, or a drop with a one-line reason.
-- [ ] AC5 — Given the cards written to `board/todo/`, then each has every task-card field, one behaviour as a vertical slice, at most 5 Given/when/then criteria, `modules` from `module-map.md`, an exact `Files to load` (sections, not whole files where a section will do, with that card's known-issues lists found by the rule), its `depends_on`, a test-writer card before it where the invariants are not obvious, and its reviewer with a model and effort by the review-depth rule (Opus 5.5 `xhigh` for refund and payment code; app code at Sonnet 5.5 `medium`, `high` for payments, refunds, deletion and page fit; the refund and payment code cards at `xhigh`). Each plans against the local stand-ins, not a live service.
-- [ ] AC6 — Given the owner's G6 and Risk 2 of the f02 plan (Standard has no maximum pages or price), then the plan's price card lets the admin set a tier's maximum pages and price together, and `catalog` sells no tier that has neither, so the form offers only what the admin has set.
-- [ ] AC7 — Given the card's commits, then none touches `../ebook-app` and none edits a file outside this card's `modules`, the new cards in `board/todo/` and `plans/INDEX.md` (one row for this plan). A spec edit the plan needs outside `modules` is listed in the plan's Risks and the handoff log for the coordinator, not made.
+- [x] AC1 — Given `projects/ebook-generator/specs/features/feature-11-admin.md`, when the plan is written, then `projects/ebook-generator/plans/feature-11-admin.md` exists from `factory/templates/plan-table.md`, opens with an INDEX, stays at or under 300 lines, and holds a phase table (no prose plan) for the core-first part only: the admin's guard (`accounts.isAdmin`, f11 AC1-AC3), the per-book prices and each tier's maximum pages through `catalog`'s setters (AC5-AC7), the refund of a book (AC23-AC25, calling `billing.refund` outside the transaction, `architecture/provider-calls.md`, `risk-001`), and the admin's view of an order that the core needs (AC14, f02 AC29).
+- [x] AC2 — Given the feature file's acceptance criteria, then each is either covered by a named card of this plan or listed in the plan as later (outside the core-first slice, owner 2026-12-23) with the feature or slice that will carry it (packs, the plan, sign-up credits and grants, users, fixes and credit returns, disclaimer wording, sensitive findings); none is silently dropped (DoD §Plan, read under the core-first decision).
+- [x] AC3 — Given the module exclusivity map, then no two concurrently-claimable cards share a module, counting the cards already in `board/todo/` from earlier plans: a card that shares a module with one of them `depends_on` it, by id. A module that does not exist yet is created by the first behaviour card that needs it, never by a layer card.
+- [x] AC4 — Given §Finding every list, then the plan's known-issues accounting names every list the re-run `find` returns, each as `whole`, `§<n>, §<m>` or `skipped: ...` (step 4), and every entry loaded becomes exactly one of: a criterion of a named card, a spec edit made by this card to the feature file, or a drop with a one-line reason.
+- [x] AC5 — Given the cards written to `board/todo/`, then each has every task-card field, one behaviour as a vertical slice, at most 5 Given/when/then criteria, `modules` from `module-map.md`, an exact `Files to load` (sections, not whole files where a section will do, with that card's known-issues lists found by the rule), its `depends_on`, a test-writer card before it where the invariants are not obvious, and its reviewer with a model and effort by the review-depth rule (Opus 5.5 `xhigh` for refund and payment code; app code at Sonnet 5.5 `medium`, `high` for payments, refunds, deletion and page fit; the refund and payment code cards at `xhigh`). Each plans against the local stand-ins, not a live service.
+- [x] AC6 — Given the owner's G6 and Risk 2 of the f02 plan (Standard has no maximum pages or price), then the plan's price card lets the admin set a tier's maximum pages and price together, and `catalog` sells no tier that has neither, so the form offers only what the admin has set.
+- [x] AC7 — Given the card's commits, then none touches `../ebook-app` and none edits a file outside this card's `modules`, the new cards in `board/todo/` and `plans/INDEX.md` (one row for this plan). A spec edit the plan needs outside `modules` is listed in the plan's Risks and the handoff log for the coordinator, not made.
 
 ## Files to load
 
@@ -108,7 +108,22 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 4 items fixed (the home's links
+  moved to each later card, so 01 never links a page not built; a visitor's request answer named, `401`; card 02's row
+  names the architecture sections it loads; the exclusivity script moved to a private scratch folder after another
+  session overwrote the shared copy, and re-run).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `plans/feature-11-admin.md:1-208` (INDEX :3; phase table :29-40, no prose plan; the guard :31 (01); prices with maximum pages, T and K :33 (03); the refund of a book :32, :35 (02, 05: `billing.refund` decided in `orders.adminRefund`'s `db.tx`, the provider call after the commit, provider-calls.md §The rule, `risk-001`); the admin's view of an order :34 (04, f02 AC29)) | yes |
+| AC2 | `plans/feature-11-admin.md:88-116` (AC1-AC34 each a card, or later with its carrier; Risk 11 names the carriers: credits and plan slices, features 07 and 10, a wording card after `p5-03` and feature 12, downloads after `p5-06`) | yes |
+| AC3 | `plans/feature-11-admin.md:67-86`; script over all 89 open cards (todo, in-progress, review, blocked), parent and child paths shared, `depends_on` transitive: 0 pairs among `p6-` cards, no cycle, no missing dependency; 11 pairs among planning and factory cards (Risk 13). `admin` is created by 01, the first card that needs it | yes |
+| AC4 | `plans/feature-11-admin.md:118-178` (the re-run find's 18 lists named: whole, sections or skipped with the reason; 151 entries loaded, each a card criterion, a spec edit or a drop with its reason); `known-issues-rule.sh` exit 0 | yes |
+| AC5 | `board/todo/p6-f11-01…10` (every field; at most 5 criteria; modules from the map; Files to load by section, each card's lists by the rule; depends_on; test-writer 02 before 05; reviewer Opus 5.5 `xhigh`, author Sonnet `high` for 02, 05, 06, 09 (refund, the currency charged), `high`/`medium` for the rest; local stand-ins only) | yes |
+| AC6 | `board/todo/p6-f11-03-tier-prices-and-limits.md` AC1, AC3 (price and maximum pages set together; Standard not for sale until both, then offered by the form); plan §Admin interface `catalog.setTier`, `tierTerms` | yes |
+| AC7 | `git show --stat` of this card's commit: `feature-11-admin.md` (269 lines: Open questions in number order, AC24's trace), the plan, `plans/INDEX.md` row 5, the 10 new cards and this card; nothing in `../ebook-app`; outside edits listed in plan Risks 7, 10 and the handoff log | yes |
+
+`factory/scripts/tests/any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
 
 ## Review
 
@@ -120,3 +135,12 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-p4-03: seeded by the spec-writer coordinator edit for `plans/feature-02-order.md` Risk 6 (owner-delegated 2026-12-28: recommended option: core part only, depends on p5-01 and p5-05). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed; planned. `plans/feature-11-admin.md` and 10 cards
+  `p6-f11-01` to `-10` in `todo/`, a chain after `p6-f09-10` (01, 03-09 on `src/app`, `admin`, `languages`; 02 beside
+  01). Owner-delegated 2026-12-28 (recommended option, options weighed in plan Risks 1-4): scope = the four parts plus
+  the not-ended list, cost per book, the owner's refund calls and the billing country; an old payment's refund refused
+  in the core; the admin's own book refused; the refund decided in `orders`. Spec edits: Open questions rows in number
+  order (f11 f1.m2), AC24's trace (f11 m5). **For the coordinator**: the module-map edits of plan Risk 7, before
+  `p6-f11-01` is claimed; the order against `p5-03`, `p5-04`, `p5-06`, `p5-08`'s cards on `src/app` and `languages`, and
+  `p5-04`'s K per type against 03 (Risk 6); SPEC §Left to Phase 4 C6.4, N4/f10 AC32, SIGN-OFF, f02 plan Risk 6, `p6-f02-12`
+  and `p6-f09-10` pointers (Risk 10); seed the later feature-11 cards (Risk 11). Next: `reviewer-plan`, Opus 5.5 `high`.
