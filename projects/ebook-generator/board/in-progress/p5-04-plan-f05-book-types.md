@@ -106,7 +106,23 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 4 items fixed (AC31 named its
+  covering cards, f03-06 AC1 and the write cards, instead of "later"; Risk 4's how-to dear-end line corrected, Premium
+  English ₹115.35 is under ₹122; card 05's title quoting simplified for the scripts; 08 made to depend on 07, so its
+  how-to fixtures run on real templates and no test needs a later card's code).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `plans/feature-05-book-types.md:1-211` (INDEX :3; phase table :25-46, no prose plan; the four types' layouts in their themes: 02, 04, 06, 07, Course by f03-04; page fit 08, 09; screen PDF through Typst, RGB: 02, 04, 06, 07 via f03-05; English and Hindi in every card) | yes |
+| AC2 | `plans/feature-05-book-types.md:95-123` (AC1-AC31 each a card, or later with its carrier: AC25-AC26 feature 08, AC29-AC30 feature 07, EPUB and Urdu features 08 and 12) | yes |
+| AC3 | `plans/feature-05-book-types.md:64-79`; `python3 -I scratchpad/p504/excl.py board` over 89 open cards (parent and child paths shared, `blocked/` included): 0 pairs among app cards, no cycle, no missing dependency; the 11 factory and planning pairs predate this card (Risk 8). No module is new: all are created by f02/f03 cards (:81-93) | yes |
+| AC4 | `plans/feature-05-book-types.md:125-184` (18 lists named: whole, sections, or skipped with the reason; step 3 literal; every entry loaded accounted: criterion, spec edit or dropped); `find` and `known-issues-rule.sh` re-run 2026-12-29 | yes |
+| AC5 | `board/todo/p6-f05-01…10` (every task-card field; ≤5 Given/when/then criteria; modules from the map; Files to load by section with each card's lists by the rule; depends_on; test-writer 08 before 09; reviewer Opus 5.5 `high`, authors Sonnet 5.5 `medium`, `high` for page fit 08, 09; fakes and placeholders only) | yes |
+| AC6 | `specs/features/feature-05-book-types.md:34` (Theme), :77 (AC9), :248 (D12); `plans/feature-05-book-types.md:200` (Risk 1: no document argued (a) over (b), `known-issues-architecture.md` §5 finding 4); criteria 02, 04, 06, 07 AC4 | yes |
+| AC7 | `p6-f05-08` AC3, `p6-f05-09` AC4 (how-to at +75% and −29% on the Typst templates); `plans/feature-05-book-types.md:201` (Risk 2: the free `fit_bias.py` runs at 0.35, 0.50, 0.75) | yes |
+| AC8 | `git show --stat` of this card's commit: `feature-05-book-types.md` (297 lines), the plan, `plans/INDEX.md` row 5, the 10 new cards and this card; nothing in `../ebook-app`; edits outside listed in plan Risk 9 and the handoff log | yes |
+
+`factory/scripts/tests/any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
 
 ## Review
 
@@ -117,4 +133,13 @@ wins over this table. Every list: read its header and INDEX (step 2).
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed; planned. Plan `plans/feature-05-book-types.md`, cards
+  `p6-f05-01` to `-10` in `todo/`, feature-05 amended (G8, A5/AC22 m = max(T, R), D10-D12, known-issues edits; 297 lines).
+  Owner-delegated 2026-12-28 (recommended option): Risks 1, 3-7. **For the coordinator** (plan Risk 9, not made here):
+  module-map rows `layout`, `render`, `writer`, `generation`, §Boundary test; feature-06 AC7 and feature-03 D7/AC1
+  (m = max(T, R) per type); `p6-f03-04` AC4 note (G8 ink reading, D12); `p6-f02-14` AC2 (`profile.caseHeadingSet`,
+  Risk 7); `p6-f03-01` the `Profile` type; cost-model per-type rows and break-even picture prices (Risk 4); SPEC N5/F5
+  G8 sentence; SIGN-OFF D10-D12; `specs/INDEX.md` feature-05 285 → 297 lines. Overlaps: `p5-03` (validator) cards on
+  `generation` or `languages` and `p5-09` cards on `languages` must be ordered against 09 and 04/06/07 (Risk 8).
+  Not reviewed by its author. Next: `reviewer-plan`, Opus 5.5 `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.

@@ -1,0 +1,106 @@
+---
+id: p6-f05-07-lay-out-picture-book
+title: "Lay out a children's picture book in its theme on 8.5×8.5 in: one picture a page, its extras once at the end, English or Hindi"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
+depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f05-07-lay-out-picture-book — Lay out a children's picture book in its theme
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`layout.compose(content, 'screen')` and `render(content, 'screen')` make a picture book's screen PDF in the approved
+picture-book theme (2026-12-24) on 8.5×8.5 in: short titled parts, each content page one large picture and its 1 to 3
+sentences in a fixed text box whose overflow `render` reports, the extras once in "Let's talk and play" after the last
+part, then the answer key, and the front pages of `p6-f05-02`, in English or Hindi. Its fixed words go into
+`languages`.
+
+## Why these dependencies
+
+`p6-f05-05` (`sectionsOf('picture-book')`, valid picture content). `p6-f05-06` is the card before this one on `layout`,
+`render` and `languages`.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given valid picture-book content in English and in Hindi, with extras and without, when it is composed and
+  rendered, then its pages come in feature-05 AC1's order; each part's title is on its first page and every content
+  page holds one large picture and its sentences (AC15); no page carries the checklist and no extras sit between parts
+  (AC16); with extras, "Let's talk and play" comes once after the last part, then the answer key grouped under it
+  (AC17, AC20 as amended); without, neither; the contents lists it (AC7); the page is 8.5×8.5 in (AC24), none blank (AC2).
+- [ ] AC2 — Given a page whose text is taller than its box, when it is rendered, then `overflows` lists
+  `{partRef, neededPt, boxPt}` for that page, the text is clipped to its box and the page count is unchanged (ADR 0003
+  Decision 5); given a picture not made yet, its frame is drawn empty at its size with the same page count (plan Risk 6).
+- [ ] AC3 — Given the fixed words ("Let's talk and play", the extras' headings, the answer key's), then they come from
+  `languages` in the book's language (English and Hindi added by this card); a key with no wording for it fails naming
+  the key, with no fallback; the pictures carry no caption (AC23, D7).
+- [ ] AC4 — Given the picture-book theme, then every text style of 24 pt or below resolves to 100% black ink (owner G8,
+  2026-12-29; feature-05 D12: the coloured story text turns black, text reversed out of a ground stays), each colour
+  with an RGB and a CMYK value; two picture books in the same language compose with identical style values (AC9, N5).
+- [ ] AC5 — Given an English and a Hindi book, then the `RenderInput` carries the book's language and direction at book
+  level (as `p6-f03-04` AC2), Hindi is set in the faces `indian-languages/tokens.md` §Hindi names, applied to the
+  picture theme's font tokens, the PDF embeds each face it uses (`known-issues-renderer-bench.md` finding 2), and
+  `imagePlaces('picture-book', 'screen')` lists `cover` and `story-picture` with their pixel sizes at 300 ppi (plan
+  §Type interface; `known-issues-adr.md` §ADR 0005 round 1, finding 3).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Type interface, §Risks rows 1, 6, 10 | shapes; G8's reading; empty frames |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §Terms used here (Content page), §A. Parts and page order, every type, §E. Children's picture book, §F. Extras and the answer key, §G. Image places, §H. Page size and print files | the picture template |
+| `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3, 5, 6) | `RenderInput`, fonts, overflow marks, language |
+| `projects/ebook-generator/adr/0005-image-ai.md` §What a placeholder picture is (row Size) | frame sizes at 300 ppi |
+| `projects/ebook-generator/design/book-themes/picture-book/tokens.md` | the picture theme |
+| `projects/ebook-generator/design/book-themes/picture-book/STYLE.md` | story page, front and back matter, extras |
+| `projects/ebook-generator/design/book-themes/indian-languages/tokens.md` §Hindi: what changes | the Hindi faces |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `layout`, `render`, `languages`) | interfaces |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0003 round 1, findings 2-7 (and round 2) | by the rule (`render`, `layout`) |
+| `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-12-architecture-gate round 1, findings 2-9; §p4-12-architecture-gate round 2, findings 1-2 | by the rule (G8; `layout`) |
+| `projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md` whole | by the rule (`render`); AC5 |
+| `projects/ebook-generator/prototypes/print-files/known-issues-print-files.md` whole | by the rule (header: the renderer); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (header: `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `languages`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 2, findings 11-15 | by the rule (tagged `languages`); accounted in the plan |
+
+Known-issues lists by the rule for `layout`, `render`, `languages` (re-run 2026-12-29): the seven above;
+`known-issues-f05.md` is accounted in the plan.
+
+## Out of scope
+
+- Writing the story → `p6-f05-05`. Its whole-page fit and pictures → `p6-f05-09`. Urdu mirroring → feature 12's later
+  launch. Print interior, wrap cover, fixed-layout EPUB → feature 08's later slice.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.

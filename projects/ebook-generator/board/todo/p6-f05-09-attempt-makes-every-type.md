@@ -1,0 +1,103 @@
+---
+id: p6-f05-09-attempt-makes-every-type
+title: "One attempt makes a case, how-to or picture book: its pictures by type and its fit to N to N+2 pages, English or Hindi"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/generation]
+depends_on: [p6-f05-08-type-attempt-tests, p6-f05-07-lay-out-picture-book, p6-f03-12-attempts-to-the-callers-policy]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f05-09-attempt-makes-every-type — One attempt makes every type
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`generation`'s attempt, built for Course by `p6-f03-10`, makes the other three types: it asks `writer` for the type's
+outline and parts, makes m = max(T, R) pictures with R the type's required places, fits a case or picture book to N to
+N+2 pages by whole cases or story pages before its pictures are made, and fits a how-to book by words as Course is.
+Each new step is a resumable `jobs.step` that records its stage and counts for `status`. It changes no save, end or
+policy path (`p6-f03-11`, `-12`).
+
+## Why these dependencies
+
+`p6-f05-08` (its failing tests). `p6-f05-07` (the last type card: every type's outline, template and `imagePlaces`).
+`p6-f03-12` is the last card on `generation`: every other card on it leads to it.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `p6-f05-08`'s tests, when this card ends, then each passes, unchanged, and `p6-f03-08`'s still pass.
+- [ ] AC2 — Given an order job of any type, when an attempt runs, then it makes m = max(T, R) pictures, R = 1 + cases
+  (case), 1 (how-to), 1 + story pages (picture), 1 + chapters (Course, as f03-10), the required places first, then the
+  optional ones (how-to steps, Course sections) in book order up to m (feature-05 AC21, AC22, A5), each at the size
+  `layout.imagePlaces(type, 'screen')` gives (`known-issues-adr.md` §ADR 0005 round 1, finding 3).
+- [ ] AC3 — Given a case or picture book, when it is fitted, then the fit runs before the images stage, on a render with
+  its frames empty (plan Risk 6): outside N to N+2 it adds a case or story page through `writePart` or removes the
+  last, at most 6 fit renders, else the attempt fails before any picture is made; from the images stage `status`
+  shows pictures "k of m" with m fixed (feature-03 AC1, A6).
+- [ ] AC4 — Given a how-to book, when it is fitted, then it uses f03-10 AC2's loop (per-chapter word targets, each change
+  one of that chapter's 2 regenerations, at most 6 fit renders) and, with the writer biased +75% or −29%, lands in N to
+  N+2 or fails the attempt, never saving a book outside; the renders each book took are recorded by `metering`
+  (`known-issues-architecture.md` §p4-12-architecture-gate round 2, finding 1; `known-issues-adr.md` §ADR 0002 round 1,
+  finding 7).
+- [ ] AC5 — Given a crash during the whole-page fit, when the attempt resumes, then the finished step is not run again
+  and its result is read back (ADR 0002 Decision 4; `known-issues-adr.md` §ADR 0002 round 1, finding 3); a Hindi book
+  of each type completes on the fakes; every AI call, picture and render is recorded against `costRef`, and no step
+  runs inside a `db.tx` (map rule 9).
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-05-book-types.md` §Phase table, §Type interface, §Risks rows 2, 4, 5, 6, 8 | m, R, the fit order, overlaps with `p5-03` |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks rows 7, 18 | the job spec, status, `imagePlaces`, Course's m |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §G. Image places, §I. Fit, and what happens when it fails, §Assumptions (A5) | places and fit |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria (AC1, AC11), §Assumptions (A6) | stages and counts |
+| `projects/ebook-generator/specs/features/feature-04-validator.md` §D. Regeneration and attempts (AC18, AC19) | fit changes as regenerations |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `writer`, `images`, `render`, `layout`), §Allowed calls (row `generation`) | interfaces |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision (4, 5) | resumable steps |
+| `projects/ebook-generator/prototypes/page-fit/README.md` §A writer biased one way, §AC2: the fit loop | the loop and its stop rule |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/architecture/known-issues-architecture.md` §p4-12-architecture-gate round 2, findings 1-2 | AC4 |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0005 round 1, findings 3-6; §ADR 0002 round 1, findings 3-9; §ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6 | by the rule (`generation`); AC2, AC4, AC5 |
+| `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (header: the generation module); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`); accounted in the plan |
+
+Known-issues lists by the rule for `generation` (re-run 2026-12-29): `known-issues-adr.md` §1, §3, §5,
+`known-issues-ai-cost.md`, `known-issues-f02.md` §4, and `known-issues-f03.md` (accounted in the plan).
+
+## Out of scope
+
+- The checks, the save and the regeneration of a failing part → `p6-f03-11`; policy, queues, events → `p6-f03-12`.
+- The disclaimer page in an attempt → `p5-03`'s cards (plan Risk 8). Real pictures → `p4-09`. Uploads → feature 06.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high` (page fit, HANDOFF §Decisions 2026-12-27).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` (plan `plans/feature-05-book-types.md`). Not claimed.
