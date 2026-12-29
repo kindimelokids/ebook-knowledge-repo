@@ -58,6 +58,7 @@ created: 2026-12-29
 | `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (`validator`); AC3 is §ADR 0003 finding 3 |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); AC4 is m3 |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13 | finding 6: `freeChecks`' 4th argument is `ctx` `{costRef?, …}` (`plans/feature-04-validator.md` §Validator interface), not a positional `costRef`; included in the row above, named so it is read |
 
 Known-issues lists by the rule for `validator` (re-run 2026-12-29): the two above.
 
@@ -78,3 +79,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the two abov
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: Files to load gains `known-issues-f04.md` §p5-03-plan-f04-validator round 1 (finding 6, Medium), by `p5-03-plan-f04-validator`'s round 1 fix: a loading edit the coordinator delegated; no criterion changed. Not claimed.

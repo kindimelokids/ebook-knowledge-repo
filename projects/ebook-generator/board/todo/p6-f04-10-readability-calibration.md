@@ -55,7 +55,7 @@ created: 2026-12-29
 | `projects/ebook-generator/adr/0004-text-ai.md` §Decision (4, 6), §Settings | purposes, schema mode, settings |
 | `projects/ebook-generator/architecture/cost-model.md` §Text per book, per tier and type | the estimate |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `ai-text`), §Allowed calls (row `validator`) | the calls |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 

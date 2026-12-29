@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/validator, ebook-app/src/modules/languages]
+modules: [ebook-app/src/modules/validator, ebook-app/src/modules/languages, ebook-app/package.json]
 depends_on: [p6-f04-10-readability-calibration, p6-f11-09-admin-billing-country]
 repo: ebook-app
 claimed_by:
@@ -28,19 +28,19 @@ created: 2026-12-29
 
 ## Goal
 
-`languages.badChars(text, lang)` names each character outside the book language's showable set, and the `characters` free check runs it on every text of the version, failing the part that holds one (feature-04 AC15, F12), so that part is regenerated like any failing part. The sets for English and Hindi are named here; the other seven come with their launch (`p5-08`), and the course theme's fonts drawing every character of the two sets is a `layout` font test (plan Risk 4).
+The `characters` free check fails the part holding a character the book cannot show (feature-04 AC15, F12), so that part is regenerated like any failing part. What shows is decided by the fonts, not by a list of allowed characters: a character shows when a font file the book's `RenderInput` names (`layout.compose(content, 'screen')`, the theme's fonts, among which Typst falls back) has a glyph for it in its character map, so ₹, %, ×, °, ± and every other symbol those fonts draw pass. On top, `languages.badChars(text, lang)` names what never shows or is refused whatever the fonts draw: control and format characters other than the zero-width joiner and non-joiner, private-use and unassigned code points, emoji, and letters of another of the nine languages' scripts than the book's own (Latin letters are allowed in every book, feature-12 AC22a; known-issues-f12 m5). English and Hindi here; the other seven with their launch (`p5-08`).
 
 ## Why these dependencies
 
-`p6-f04-10` is the card before this one on `validator`. `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10).
+`p6-f04-10` is the card before this one on `validator` and on `ebook-app/package.json` (a font-reading library may be added). `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10). `layout.compose` and the theme's font files exist from `p6-f03-04` and `-05`, upstream through `p6-f04-09`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a part with an emoji, a control character, or a script other than the book's (Tamil letters in a Hindi book), when `freeChecks` runs, then it fails `characters` naming the part and each character with its index (feature-04 AC15).
-- [ ] AC2 — Given `languages.badChars`, then English's set is Latin letters, digits 0-9, common punctuation and typographic quotes and dashes, and Hindi's is the Devanagari block, `।` `॥`, digits 0-9, the same punctuation and Latin letters (set-apart English, feature-12 AC22a), each named in `languages` (known-issues-f12 m5).
-- [ ] AC3 — Given English and Hindi fixtures from `p6-f03-01`, then every check passes.
+- [ ] AC1 — Given a part with an emoji, a control character, Tamil letters in a Hindi book, Devanagari letters in an English book, or a symbol no font of the book's `RenderInput` has a glyph for (the test picks one from the fonts' character maps), when `freeChecks` runs, then it fails `characters` naming the part and each character with its index (feature-04 AC15).
+- [ ] AC2 — Given "₹10,000", "25%", "3 × 4", "37°C" and "±2" in the running text of an English and of a Hindi Course book, then `characters` passes for each, because the theme's fonts draw them; `languages.badChars` holds no list of allowed symbols, digits or punctuation, only the classes the goal names, each named in `languages` (known-issues-f12 m5). That today's theme fonts draw all five is `UNVERIFIED` (they are macOS fonts until Phase 4's choice, ADR 0003 E24): if one lacks a symbol, the test keeps the symbol and runs that case on the theme's font files plus a fixture font in the test folder that draws it (the theme folder is `layout`'s and is not edited), and the gap goes to the handoff log for `layout`'s font test (plan Risk 4).
+- [ ] AC3 — Given English and Hindi fixtures from `p6-f03-01`, then every check passes; and `p6-f03-08`'s suite, `p6-f04-03`'s G1 and G2 and the tests of `p6-f04-04` to `-10` pass unchanged when this card ends.
 - [ ] AC4 — Given the check's answer, then the failing `partRef` is the part as `book-model` names it, so `p6-f03-11`'s loop regenerates that part (feature-04 AC18).
-- [ ] AC5 — Given the tests, then they include text at the edges of each set (the first and last Devanagari code points, a zero-width joiner in a conjunct).
+- [ ] AC5 — Given the tests, then they include text at the edges (the first and last Devanagari code points, a zero-width joiner in a conjunct, a combining mark on a Latin letter), and a font file that cannot be read makes the call `{passed: false, unavailable: true, reason}`, never a pass (feature-04 AC21).
 
 ## Files to load
 
@@ -49,10 +49,12 @@ created: 2026-12-29
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, `languages.badChars`), §Risks (row 4) | the calls and the split with `p5-08` |
+| `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, `languages.badChars`), §Risks (row 4) | the calls, the font rule, the split with `p5-08` |
 | `projects/ebook-generator/specs/features/feature-04-validator.md` §B. Free checks (AC15) | the behaviour |
-| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `languages`) | interfaces |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); accounted in the plan |
+| `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2, 3) | `RenderInput` names the font files; fonts only from the theme |
+| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite AC3 keeps passing |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `languages`, `layout`), §Allowed calls (row `validator`) | interfaces |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); AC2 is m5 |
@@ -64,7 +66,7 @@ Known-issues lists by the rule for `validator`, `languages` (re-run 2026-12-29):
 ## Out of scope
 
 - Wrongly joined letters (shaping), AI-written native digits, characters an edit may hold → feature 12 (`p5-08`).
-- The other seven languages → feature 12's launches.
+- The other seven languages → feature 12's launches. Choosing or licensing production fonts → Phase 4 (ADR 0003 §Consequences, E24).
 
 ## Pre-flight
 
@@ -78,3 +80,4 @@ Known-issues lists by the rule for `validator`, `languages` (re-run 2026-12-29):
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: re-cut by `p5-03`'s round 1 fix (High 3): what shows comes from the theme fonts' character maps, not a whitelist; `badChars` names only never-shown classes and letters of another of the nine scripts; adds `ebook-app/package.json`. Not claimed.

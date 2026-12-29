@@ -28,19 +28,19 @@ created: 2026-12-29
 
 ## Goal
 
-The `template` free check compares every page of the screen PDF (`ctx.files.screen`) with the values the template sets, read from `layout.compose(content, 'screen')`'s `RenderInput` (the theme's resolved tokens and fonts): a page whose fonts, colours or spacing differ fails, named `page:<n>` (feature-04 AC14, N5). With no screen file it is `not-checked`. A failure is not regenerated: the attempt fails (D10, `p6-f04-05` AC5). A PDF reading library may be added.
+The `template` free check compares every page of the screen PDF (`ctx.files.screen`) with the values the template sets, read from `layout.compose(content, 'screen')`'s `RenderInput` (the theme's resolved tokens and fonts): a page whose fonts, colours or spacing differ fails, named `page:<n>` (feature-04 AC14, N5). It checks only a PDF that `render` made: with no screen file, with bytes that do not parse as a PDF, or with a PDF holding no text on any page (what a `render` fake hands over), it is `not-checked`, never `failed` or `unavailable`, so every earlier suite that runs on the fakes passes unchanged (plan Risk 12). A failure is not regenerated: the attempt fails (D10; `generation`'s side is `p6-f04-07` AC3). A PDF reading library may be added.
 
 ## Why these dependencies
 
-`p6-f04-08` is the card before this one on `validator`; `p6-f03-05` makes the screen PDF (and follows `p6-f03-04`'s `compose`); `p6-f01-02` is the last open card on `ebook-app/package.json`.
+`p6-f04-08` is the card before this one on `validator`; `p6-f03-05` makes the screen PDF (and follows `p6-f03-04`'s `compose`); `p6-f01-02` is the last open card on `ebook-app/package.json`. The suites AC5 runs are all upstream: `p6-f03-08` (through `p6-f03-12`) and `p6-f04-03` (through `p6-f04-05`).
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given Course content and its screen PDF made by `p6-f03-05`'s `render`, when `freeChecks` runs with `ctx.files.screen`, then `template` passes, its expected values taken from `layout.compose`, not from theme files or constants (map: `validator` calls `layout` for template values; `known-issues-adr.md` §ADR 0003 round 1, finding 3).
 - [ ] AC2 — Given the same book rendered with one text style's font swapped, with a colour changed, and with the line spacing changed, then each page that shows the change fails `template` as `page:<n>`, with what differs in `detail` (N5).
-- [ ] AC3 — Given an English and a Hindi book, then both pass, the Hindi face being the one the tokens name for Devanagari.
-- [ ] AC4 — Given no `ctx.files.screen`, then `template` is `not-checked`, never `passed`.
-- [ ] AC5 — Given a 300-page book, then the check finishes within 10 seconds on this Mac, and any dependency added is pinned in `ebook-app/package.json`.
+- [ ] AC3 — Given an English and a Hindi book, then both pass, the Hindi face being the one the tokens name for Devanagari; a 300-page book's check finishes within 10 seconds on this Mac, and any dependency added is pinned in `ebook-app/package.json`.
+- [ ] AC4 — Given no `ctx.files.screen`, bytes that do not parse as a PDF, or a PDF with no text on any page, then `template` is `not-checked` with `detail.reason` `no-file`, `not-a-pdf` or `no-text`, never `passed`, `failed` or `unavailable`, and the call throws nothing; a PDF holding text is always checked (plan §Validator interface).
+- [ ] AC5 — Given `p6-f03-08`'s suite (its writer, image, render and judge fakes), `p6-f04-03`'s groups G1 and G2, and the tests of `p6-f03-06`, `p6-f03-11`, `p6-f03-12` and `p6-f04-04` to `-08`, when this card ends, then each passes unchanged, with the render fake's bytes giving `template` `not-checked`; the commands and their results are in this card's handoff log.
 
 ## Files to load
 
@@ -54,8 +54,10 @@ The `template` free check compares every page of the screen PDF (`ctx.files.scre
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N5) | zero pages differ |
 | `projects/ebook-generator/adr/0003-render-engine.md` §Decision (2) | what `RenderInput` holds |
 | `projects/ebook-generator/board/todo/p6-f03-04-compose-course-book.md` §Acceptance criteria | the resolved tokens and fonts |
+| `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria | the suite and fakes AC5 keeps passing |
+| `projects/ebook-generator/board/todo/p6-f04-03-disclaimer-tests.md` §Acceptance criteria | G1 and G2, which AC5 keeps passing |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `validator`, `layout`), §Allowed calls (row `validator`) | the call |
-| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` whole | by the rule (its header names `validator`; §p5-03-plan-f04-validator round 1, findings 4-13 included); accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §2, §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §4, §6 | by the rule (tagged `validator`); accounted in the plan |
 
@@ -65,6 +67,7 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the three ab
 
 - Print interior and EPUB pages → feature 08's later slice. Reflowing EPUB styles → later.
 - A difference on a page a rewrite did not touch being a warning (D4) → feature 07 (later).
+- What `generation` does with a `page:<n>` failure → `p6-f04-07` AC3. Editing `p6-f03-08`'s fakes or any earlier test → never; AC5 keeps them as they are.
 
 ## Pre-flight
 
@@ -78,3 +81,4 @@ Known-issues lists by the rule for `validator` (re-run 2026-12-29): the three ab
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: re-cut by `p5-03`'s round 1 fix (High 1): AC4 says what `template` does with a render fake's bytes (`not-checked`), AC5 walks every earlier suite forward; old AC3 and AC5 merged. Not claimed.
