@@ -42,9 +42,9 @@ yet, so nothing is wrong today. Settle it before Phase 6.
 
 - [x] AC1 — The owner's decision is recorded with its date: merge, hold the branch
       for the fix card, or depend on severity.
-- [x] AC2 — `definition-of-done.md`, `review-loop.md#the-split`, `implementer.md`
+- [ ] AC2 (→ `p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes`, `.f2-merge-only-when-none-open`, `.f3-claim-path-reads-skip-rule`) — `definition-of-done.md`, `review-loop.md#the-split`, `implementer.md`
       and `skills/cleanup/SKILL.md` state the same rule.
-- [x] AC3 — Following the rule literally, the parent can close and the fix card can
+- [ ] AC3 (→ `p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes`, `.f2-merge-only-when-none-open`) — Following the rule literally, the parent can close and the fix card can
       start; walked through on paper for a Critical finding.
 
 ## Decisions
@@ -242,3 +242,9 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 3 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL (three Highs). Split by `split.sh` into
+  `.f1-chain-includes-risk-fixes`, `.f2-merge-only-when-none-open` (both depend on
+  `p0f-61-claim-respects-open-chains`) and `.f3-claim-path-reads-skip-rule` (can go now). Mediums 4-6
+  appended to `.m1-gathered`. Coordinator's decision (owner-delegated 2026-12-29: recommended
+  option): chain state comes from a script, seeded as `p0f-61-claim-respects-open-chains`. AC2 and
+  AC3 unticked with the fix cards beside them. Closed as split.
