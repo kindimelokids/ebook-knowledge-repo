@@ -4,7 +4,7 @@ title: "Lean review: one meaning of 'document card', SIGN-OFF and KICKOFF pointe
 phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
-status: review
+status: done
 modules: [factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/reviewer-spec.md, projects/ebook-generator/specs, projects/ebook-generator/board/HANDOFF.md, factory/standards/severity-rubric.md, AGENTS.md, factory/skills/review/SKILL.md, factory/standards/claim-protocol.md, projects/ebook-generator/board/done/p0f-55-lean-review.md]
 depends_on: [p0f-55-lean-review]
 repo: knowledge-repo
@@ -150,3 +150,4 @@ Source: review of p0f-55-lean-review.f1-load-every-list round 2 (2026-12-29, fre
 | 2 | Medium | factory/standards/review-loop.md:268-276 (step 3 "each section with no tag whose INDEX line names no feature or module"); prototypes/print-files/known-issues-print-files.md:14; architecture/known-issues-architecture.md:51, :67 | New in the fix. Before it, a section whose INDEX line named nothing was loaded unambiguously. Now step 3 selects by tag, and the "no tag" clause does not cover a tag paragraph that names no `module-map.md` module. print-files §1 has `Module: \`prototypes/print-files\``. Architecture §3-§4 say `Module: none (…read by \`metering\`, \`catalog\`…)`, and the script counts those two names while a reader may take the "none" literally. reviewer-plan:58 flags a skip only when the tag *names* a scheduled module, so it accepts this skip. | A `render` planner (F5/F8) reads the body tags rather than the INDEX, as step 2's fallback and reviewer-plan:56-57 both show. print-files §1 has a tag, and it names no module, so neither branch of step 3 selects it. Print-files finding 2 is then never accounted for: Typst tags every picture ICCBased, so Typst books fail IngramSpark row 8 and Pothi row 7. A planner reading only the INDEX would load it (the line names nothing), so the result depends on which reading the planner uses. Hence Medium. |
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). AC1-AC5 done; checks pass; to fresh reviewer-spec
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
