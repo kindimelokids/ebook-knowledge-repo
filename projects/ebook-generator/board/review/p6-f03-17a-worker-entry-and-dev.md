@@ -199,3 +199,7 @@ Closure: Passed. Round 2 Lows 1-2 appended to `p6-f03-17a-worker-entry-and-dev.m
     and made again; the shared test cluster as another checkout's.
   - `plans/milestones.md` §A setup now names `IMAGE_PROVIDER=placeholder` (no in-flight card held `plans/`).
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 H1 and M2-M4 fixed; 588/588, tsc, build green
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: closed. Round 2 PASS; merged by `merge-card.sh` into ebook-app master at
+  `09f1005` (it lost one race to `p6-f08-12`'s merge and re-merged; its suite 601 pass, 0 fail, 1 skip). Follow-ups:
+  `p6-f03-17a-worker-entry-and-dev.m1-gathered` (round 1 Lows 5-7, round 2 Lows 1-2). Next on the path: `p6-f03-17`
+  builds on `startWorker`'s `{ai, jobs}`; `p6-f03-17c` fills the `render` slot.
