@@ -4,14 +4,14 @@ title: "ADR 0010 describes the tests/PENDING runner that the test script now is"
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0010-test-tooling.md]
 depends_on: [p6-f02-pending-test-suites]
 repo: knowledge-repo
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T16:28:47+0530
+branch: 
 ---
 
 # p6-f02-adr-0010-pending-runner — ADR 0010 describes the `tests/PENDING` runner
@@ -74,3 +74,4 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
 ## Handoff log
 
 - 2026-12-29 implementer of `p6-f02-pending-test-suites`: seeded from that card's round 1 finding 2, on the coordinator's instruction. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
