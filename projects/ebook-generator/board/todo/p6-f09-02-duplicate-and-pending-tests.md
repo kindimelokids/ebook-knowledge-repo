@@ -52,6 +52,15 @@ suite drives them; it is written against this plan's §Billing interface for wha
   (`payment-extra-refunded`, `payment-failed`, `payment-extra-failed`), so a second send fails the test.
 - [ ] AC5 — Given the finished suite, then the exact command to run it and the expected failures are in this card's
   handoff log.
+- [ ] AC6 — `billing.refundUnclaimed` is tested here and nowhere earlier (coordinator note 2026-12-29, owner-delegated:
+  recommended option; `p6-f02-04-pay-tests` round 2 High 1; plan `feature-02-order.md` Risk 11): `p6-f02-04-pay-tests` takes its
+  two `refundUnclaimed` tests out, so this card holds them. (a) Of a race between `claim` and `refundUnclaimed` on one
+  captured payment, exactly one wins, five rounds; afterwards both answer false (`tests/f02-pay/billing-pay.test.ts:194-204` at
+  ebook-app `card/p6-f02-04-pay-tests` `2ab29a2`). (b) `refundUnclaimed` decides the refund as `billing.refund` does: it
+  answers true, the payment is `refund-owed`, a refund row `owed` with attempt 1 exists, one entry `rf-<paymentId>-1:decided`
+  is on `billing.refunds`, and a second call answers false and writes nothing (same file :206-221). (c) A second payment of an
+  order already accepted reaches `refundUnclaimed` through `orders`' handler and ends `refund-owed` with its refund row
+  (what `tests/f02-pay/orders-pay.test.ts` no longer requires).
 
 ## Files to load
 
@@ -84,3 +93,4 @@ suite drives them; it is written against this plan's §Billing interface for wha
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written by `p5-05-plan-f09-payments` (plan `plans/feature-09-payments.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3 (coordinator edit, `p6-f02-04-pay-tests` round 2 High 1): AC6 added: this card holds the two `refundUnclaimed` tests that the pay suite drops.
