@@ -101,8 +101,25 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`
-- Round 1: pending — **not** a reviewer who graded either round of `p4-a22-app-route-split`
-- Round 2: pending — fresh
+- Round 1: 2026-12-29, a fresh `reviewer-architecture` (Opus 5.5 high), not a reviewer of either parent round. PASS.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `adr/0011-app-route-split.md:122-126` (Accepted costs), `:170-171` (Alternatives), `:185` (E1) | The committed `measure.py` shows that the `src/app` route split adds nothing to any measure this ADR states. I ran `derive(0,1,0)` in scratch: `languages` per feature with `src/app` kept whole gives 47 on `depends_on`, 51 in the claim-time model, 34 of 42 `src/app` cards and 74 of 142 open cards starting earlier, and 25 on the M1-M3 subgraph. Those are the same numbers as the decision. Its only measurable effect is 165 against 177 overlapping, unordered pairs, which is a claim-time count and not a chain number. The Alternatives table has "Split `src/app` only" but not "split `languages` only, keep `src/app` whole". "What remains: 34 of the 42 `src/app` cards … start earlier" reads as a gain from the route split. | At the bulk review the owner accepts the route split believing it buys 52 → 47. The planner then re-modules 42 cards to about 30 route entries and fixes route names ahead of the cards. Every unforeseen route file makes a card stop and release. All of this is for no chain gain in the committed measurement. Graded Medium because the `src/app` decision is the parent's passed scope; see Notes. |
+| 2 | Medium | `adr/0011-app-route-split.md:131-135`, `:153-157`; `board/todo/p5-milestone-reorder.md` AC2, AC5 | The M4 → M3 add `f11-09 → f04-12` is handed over only in the ADR text. `p5-milestone-reorder` AC2 lists `f04-11 → f11-09`, not `f04-12`. Its AC5 seeds the re-module card with no mention of the edge list, `diff_up.py` or a re-derive. The add only exists once that re-module card applies the list. That card waits on ADR acceptance and `p0f-65`, while the reorder must be done before M2 closes. So the reorder will probably run first, and its AC1 script will not see the add. | The reorder removes `f04-11 → f11-09`. Later the re-module card applies README §Edge list as written and adds `f11-09 → f04-12`. M3's `f04-12` then waits on M4 admin work again, and no card re-orders it. What prevents this today: `diff_up.py` stops with an AssertionError on the dropped edge that is now missing, and ADR :157 says to re-derive. |
+| 3 | Medium | `adr/0011-app-route-split.md:56-60` (Decision 6), `:172`, `:185` | The ui-kit option's "45" has no closure proof. Its derived list is drop 4 and add 4, not "one dropped edge": it drops `f09-10 → f11-01` and adds `f01-07 → f11-01`, `f09-06 → f11-03` and `f09-10 → f11-04`. It also leaves 22 losses that are not in any README table: f08-01 and f11-01 lose f09-02 and f09-04..10, and f11-03 loses f09-02, -05 and -07..10. `diff_up.py` has never run against that list. | Decision 6 says "the owner may take the 2 cards". If the owner does, the planner has no committed edge list or whitelist for that option, and `diff_up.py` checks only README's single list. |
+| 4 | Low | `prototypes/app-route-split/diff_up.py:44-45` | It tolerates a whitelist row whose card is now done, but not a dropped edge whose card is now done. A drop whose card is done ends in a bare `AssertionError`, with no message telling the planner to re-derive with `measure.py -v`. | Once f02-12 (M2) is done, a planner running the Follow-up gets `AssertionError: ('drop of a missing edge', 'f02-12', 'f03-04')` and nothing saying what to do next. |
+| 5 | Low | `adr/0011-app-route-split.md:24` against `prototypes/app-route-split/README.md:11` | The ADR's numbers are over the board "after `15671f2c`", the README's over the board "after `8f22b202`". | Small drift that confuses a reader. Both give 142 open cards and the same results today. |
+
+Notes: diff_up.py on the stated list: 3 drops, 1 add, 11 cards lose 141 upstream cards, 0 not whitelisted, exit 0; --round2 exits 1 (385 losses on 32 cards). f12-06/07/08 and f04-13 lose nothing. All 141 whitelist rows read against Goal, ACs, Why and Files to load: no screen-id, "every screen" or board/done reliance lost. Chain 47 depends_on, 51 claim-time, run-output byte-identical under two seeds. ui-kit split safe per card text but needs a restructure card, fixed component names, its own edge list and 22 whitelist rows; recommend keeping ui-kit whole (25 either way on M1-M3). Finding 1: all of 52 → 47 comes from languages per feature; the src/app split adds work and risk without shortening any measured chain.
+````
+
+- Round 2: not needed
+
+Closure: Passed. Findings 1-5 (3 Medium, 2 Low) to `architecture/known-issues-architecture-part2.md` §p4-a22-app-route-split.f1-upstream-closure-proven round 1, findings 1-5; finding 1 acted on by the coordinator's decision of 2026-12-29 (`p4-a22-languages-only`).
 
 ## Handoff log
 
@@ -118,3 +135,5 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: after release, before any review: the pull brought `p6-f03-06` to done, and
   `diff_up.py` crashed on a whitelist row naming it. Fixed: it resolves labels over every card and counts a row naming a
   card done since as no loss; README §Whitelist re-derived (141), outputs regenerated. Chain unchanged: 52 → 47.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 PASS pasted; findings 1-5 to `known-issues-architecture-part2.md`
+  on the coordinator's instruction (a file outside `modules:`, held by no in-flight card); closed Passed.
