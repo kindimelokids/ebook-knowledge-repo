@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule
 title: Put the open-chain skip rule on the claim path
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T10:29:22+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -150,3 +150,4 @@ Notes: HEAD 6b66634. Read the card, claim-protocol.md, split-code-cards.md, stan
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL, High 1 fixed (open chain cards exempt, same words as p0f-61 AC6); other findings gathered. Released for round 2 (fresh reviewer).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). 
