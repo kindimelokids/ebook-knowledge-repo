@@ -49,15 +49,15 @@ commit is pushed; the second suite run sees the first run's edit.
 
 ## Acceptance criteria
 
-- [ ] AC1 — The three reproductions above: the suite edits a file, the suite commits, and a re-run after a
+- [x] AC1 — The three reproductions above: the suite edits a file, the suite commits, and a re-run after a
       declined push sees the old edit. Each exits 5 with a clear message and pushes nothing (the third: the re-run
       starts from a clean merge commit, so it does not see the edit).
-- [ ] AC2 — After the suite passes, `git -C "$M" status --porcelain` is empty and HEAD equals the merge commit
+- [x] AC2 — After the suite passes, `git -C "$M" status --porcelain` is empty and HEAD equals the merge commit
       that was tested; if not, exit 5 and nothing pushed. Every suite run starts from a clean checkout of the
       merge commit (`reset --hard` and `clean -fdx`, keeping `node_modules` if the install is kept). The class:
       the install step is held to the same check; any other place the script trusts HEAD is named in the log.
-- [ ] AC3 — Removing each check (the clean-status check, the HEAD check, the reset/clean) fails a test.
-- [ ] AC4 — `tests/merge-card.sh` and `board-scripts.sh` run in full, once, and pass; the script header says what
+- [x] AC3 — Removing each check (the clean-status check, the HEAD check, the reset/clean) fails a test.
+- [x] AC4 — `tests/merge-card.sh` and `board-scripts.sh` run in full, once, and pass; the script header says what
       the checks are.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -77,7 +77,21 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed.
+  - Test-first: the three scenarios were committed failing alone ("failing tests for a suite that leaves the tree
+    changed", 9 checks red) before the script changed.
+  - Only the two declared files changed. No dead code, TODO or dependency. The pushed commit is the recorded merge
+    commit (`$mc`), not `HEAD`.
+  - Class (AC2): the install is inside the same check (a tracked or untracked file it leaves counts); the one
+    existing install test now writes to an ignored `node_modules`, as `npm ci` does. No other place trusts HEAD:
+    the re-merge path records a new `mc` before the next run.
+
+| AC | Evidence |
+|---|---|
+| AC1 | `tests/merge-card.sh` "suite edits a tracked file", "suite adds an untracked file", "suite commits" (all exit 5, nothing pushed), "first push declined ... the re-run did not see the first run's ignored file" |
+| AC2 | `test_head()` in `merge-card.sh`: reset --hard, clean -fdx -e node_modules, install, suite, HEAD and status checks; "node_modules was kept for the re-run" |
+| AC3 | mutants, run on scratch copies: no status check 5 checks fail; no HEAD check 3 fail; no reset/clean 1 fails |
+| AC4 | `tests/merge-card.sh` 0 failures; `board-scripts.sh` in full once: see the handoff log |
 
 ## Review
 
@@ -89,3 +103,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: created by split.sh from p0f-64-closers-merge-in-own-worktree round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: done. merge-card.sh tests 0 failures; board-scripts.sh in full once: 0 failures. Mutants: 5, 3 and 1 checks fail. Closers still merge by hand until this passes review; no document points at the script as the way yet.

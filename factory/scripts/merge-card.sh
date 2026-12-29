@@ -11,8 +11,11 @@
 #      $WT_ROOT/merge/<card-id>. cleanup.sh lists it under that name.
 #   2. exits 0 at once, "already merged", if card/<id> is in main.
 #   3. merges card/<id> with --no-ff, runs the install, then the suite, in the worktree.
-#   4. pushes the exact commit the suite passed on, never anything else. A refused push is
-#      followed, if origin moved, by fetch, reset, re-merge and a new suite run: a push
+#   4. pushes the exact commit the suite passed on, never anything else. Each suite run starts
+#      from a clean checkout of the merge commit (reset --hard, clean -fdx, node_modules kept),
+#      and afterwards the tree must be clean and HEAD unmoved, or it exits 5: a suite that
+#      rewrites files (lint --fix, prettier --write, jest -u) or commits is not what is pushed.
+#      A refused push is followed, if origin moved, by fetch, reset, re-merge and a new suite run: a push
 #      follows a suite that passed on the commit pushed. At most 3 pushes are tried.
 #   5. removes the worktree on success. On any failure after step 1 it is kept, and its path
 #      printed. To resume: fix card/<id>, remove the kept worktree
@@ -89,10 +92,23 @@ merge() {
   if wt merge-base --is-ancestor "$BRANCH" HEAD; then return 3; fi
   wt merge --no-ff -q "$BRANCH" -m "$ID: merge" >/dev/null 2>&1 || return 4
 }
-# test_head: install, then the suite, in the worktree.
+# test_head <merge commit>: from a clean checkout of that commit, install, then the suite, in the
+# worktree. The suite must leave the tree as it found it: nothing changed, nothing added, HEAD
+# where it was. Otherwise what passed is not what would be pushed. Ignored files go too, except
+# node_modules, which the install keeps.
 test_head() {
+  wt reset -q --hard "$1" && wt clean -q -fdx -e node_modules || return 5
   ( cd "$M" && bash -c "$INSTALL" ) || return 5
   ( cd "$M" && bash -c "$SUITE" ) || return 5
+  if [ "$(wt rev-parse HEAD)" != "$1" ]; then
+    warn "the install or suite moved HEAD ($1 -> $(wt rev-parse HEAD)); only the merge commit may be pushed"
+    return 5
+  fi
+  if [ -n "$(wt status --porcelain)" ]; then
+    warn "the install or suite changed the tree it tested; what passed is not what would be pushed:"
+    wt status --porcelain >&2
+    return 5
+  fi
 }
 done_merged() {
   app_git worktree remove --force "$M" || warn "could not remove $M"
@@ -107,12 +123,12 @@ rc=0; merge || rc=$?
 
 n=0
 while :; do
-  rc=0; test_head || rc=$?
+  mc="$(wt rev-parse HEAD)"                           # the merge commit, tested then pushed
+  rc=0; test_head "$mc" || rc=$?
   [ "$rc" -eq 0 ] || keep 5 "install or suite failed on the merge of $BRANCH; nothing pushed"
-  tested="$(wt rev-parse HEAD)"                       # the commit the suite passed on
   n=$((n+1))
-  if wt push -q origin "$tested:refs/heads/$MAIN" 2>/dev/null; then
-    done_merged "merged $BRANCH into $MAIN ($tested) and pushed"
+  if wt push -q origin "$mc:refs/heads/$MAIN" 2>/dev/null; then
+    done_merged "merged $BRANCH into $MAIN ($mc) and pushed"
   fi
   [ "$n" -lt "$TRIES" ] || keep 6 "push refused $TRIES times; nothing pushed"
   warn "push refused (try $n of $TRIES)"

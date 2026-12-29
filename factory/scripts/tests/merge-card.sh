@@ -87,9 +87,9 @@ check "install fails: exit 5, nothing pushed, suite never ran" bash -c "
   cd '$DECOY'; FACTORY_MERGE_INSTALL=false '$MC' c1 --suite '$SUITE' >/dev/null 2>&1; [ \$? -eq 5 ]" 
 check "  nothing pushed, suite not run"           test "$(runs)" = 0 && nothing_pushed
 
-mkapp
+mkapp; echo node_modules >> "$APP/.git/info/exclude"
 check "install runs in the worktree before the suite" bash -c "
-  cd '$DECOY'; FACTORY_MERGE_INSTALL='touch installed.flag' '$MC' c1 --suite 'test -f installed.flag' >/dev/null 2>&1"
+  cd '$DECOY'; FACTORY_MERGE_INSTALL='mkdir -p node_modules && touch node_modules/installed.flag' '$MC' c1 --suite 'test -f node_modules/installed.flag' >/dev/null 2>&1"
 check "  and the card is on origin"               origin_has c1.txt
 
 mkapp; mkdir -p "$TMP/bin"
