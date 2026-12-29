@@ -83,7 +83,15 @@ creates the modules this needs: `db` (local Postgres 17, `tx`, `query`, `migrate
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 2 items fixed (a paid answer failing the schema is now metered; `p6-f02-02` commit message trailers).
+
+| AC | Evidence (app branch `card/p6-f02-02-topic-check`, head `bd28ff2`; tests `f5fede5`, code `bd28ff2`) |
+|---|---|
+| AC1 | `test/content-policy.test.ts`: the four categories are rows seeded by `content-policy/migrations/001-refused-topics.sql` through `db.migrate`; refused with category and reason in en and hi; a changed row changes the answer; an added row reaches the model's categories |
+| AC2 | same file: medical, legal, financial and clear topics in en and hi |
+| AC3 | same file: error, timeout, off-schema category or kind, missing field, non-JSON, bad lang, empty topic all give `{unavailable: true}` |
+| AC4 | `test/ai-text.test.ts`: default route is `deepseek-flash` at `https://api.deepseek.com`; usage recorded through `metering.record` against `costRef`; the key is in no error, log line or record; every test uses a fake adapter or fake `fetch` |
+| AC5 | `test/ai-text.test.ts` and `test/content-policy.test.ts`: strict mode sends only strict-accepted keywords (`strictSchema`) and checks the full schema after; JSON mode sends the full schema and checks it; the topic-check schema passes both ways |
 
 ## Review
 
@@ -95,3 +103,4 @@ creates the modules this needs: `db` (local Postgres 17, `tx`, `query`, `migrate
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: built test-first in `ebook-app` worktree on `card/p6-f02-02-topic-check`, head `bd28ff2` (tests `f5fede5`). Full suite 74 pass, `tsc` clean, `build` ok, `AGENTS.md` untouched. Decisions for the reviewer: (1) added `pg` and, as a dev dependency, `embedded-postgres@17.12.0-beta.19` (ADR 0002 Decision 6, ADR 0006 Decision 1) with `@types/pg`; tests start a real Postgres 17. (2) `db` keeps a ledger table `db_migrations` although the map says `db` owns no table; the map needs a one-line change. (3) New setting `AI_SCHEMA_MODE` (`json` default, or `strict`) and `AI_USD_INR` (default 93.5) are not in ADR 0004 §Settings; ADR needs a line. (4) `checkTopic` returns `{unavailable: true}` as a third shape and takes an optional third argument `costRef`; the map row says `{refused, reason?, kind?}` and needs both. (5) `metering.record` takes an optional `at` and a null `costMinor` for an unknown price; cost is rounded up to whole paise. (6) Nothing on screen, so `rendered-words` needs no new state. Not merged; released to review.
