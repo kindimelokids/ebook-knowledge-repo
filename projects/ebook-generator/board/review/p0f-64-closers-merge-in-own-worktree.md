@@ -4,7 +4,7 @@ title: "A closer merges a card into ebook-app master in its own merge worktree, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T17:11:39+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-64-closers-merge-in-own-worktree — Closers merge in their own worktree
@@ -89,3 +91,4 @@ This card writes the safe closing order into the standards.
   rival's commit. The shared clone ended with 0 changes and still on `master`; the worktree was removed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review. Note for the reviewer: the card lists
   `reviewer-code`, though the table in definition-of-done.md names `spec` for a standard.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). AC1-AC3 written; dry run proved reject then re-merge; tests clean
