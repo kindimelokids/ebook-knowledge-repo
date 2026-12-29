@@ -4,7 +4,7 @@ title: "Make a book's pictures in one style as placeholder pictures, stored and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/images, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/images.test.ts, ebook-app/test/images-picture.test.ts, ebook-app/test/images-settings.test.ts]
 depends_on: [p6-f03-02-first-version-in-library, p6-f02-07-per-book-payment]
 milestone: M2
@@ -120,3 +120,4 @@ Notes: Whole diff (13 files) reviewed against AC1-AC5, ADR 0005, ADR 0009, the m
   5. The worktree's `node_modules` is a clone of a sibling worktree's; nothing was downloaded.
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: round 1 PASS; follow-ups filed (`.m1-gathered`, `p4-a23-images-settings-adr`, known-issues part 2 finding 1); merged at 097e54f (merge-card.sh, run 1, offline install; 425 pass, 1 skipped); closing.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to done/. Passed: round 1 VERDICT: PASS
