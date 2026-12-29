@@ -110,7 +110,19 @@ VERDICT: FAIL
 
 Notes: Diffs 5eb90f16, 2da2d535, cbf4b97d; /bin/bash 3.2.57 worktree at f0787d6a (removed). All 8 tests/*.sh exit 0, 0 FAIL; any-tool.sh 0 FAIL on knowledge-repo (46 files) and ebook-app (2); old and new patterns give the same results on both real repos (14 hits / 0). Tests first: 5eb90f16 10 FAIL, 2da2d535 0. Mutations: old NAMES_S 4 FAIL; NAMES_I backtick removed 3 FAIL; old URL stop set 3 FAIL; pipe removed 1; backtick removed 1. Record corrections dated, show old wording; no other file cites the wrong commit. AC1, AC2, AC4, AC5, AC6 met; AC3's own probes pass but see finding 1. URL blanking hides nothing realistic. "Every Agent tool works." and "An Agent tool reads AGENTS.md." still flagged (loud, not raised).
 ````
-- Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
+- Round 2: **FAIL**, 2026-12-29, independent `reviewer-code` agent (Opus 5.5, high)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/any-tool.sh:31 (OPEN `^[[:space:]]*`), header :13 | The rule exempts any "Agent tool" at the start of a line, indented or not, and treats it as a sentence opening. The factory's markdown is hard-wrapped, so a mid-sentence use often lands at a line start: a wrapped sentence, or the indented continuation of a list item. No test covers a wrapped line. The self-test at :128 treats an indented line ("  Agent tools differ...") as an opening. This is the same silent miss as round-1 High 1, and this card introduced it: `5ff572d8` (before the card) flags both lines below. `2da2d535` and `e80bff54` pass them. Rule files already wrap mid-sentence before a capitalised word after "the"/"a"/"with" (e.g. factory/standards/review-loop.md:48, factory/agents/researcher.md:42). | An agents file holding `1. For each card in review, spawn one fresh reviewer with the` / `   Agent tool, and wait for its verdict before the next card.` and `Spawn one reviewer per card with the` / `Agent tool and wait for its verdict.` prints "ok no Claude-only name ..." at the release commit. At `5ff572d8` it prints FAIL for :9 and :12. The rule reaches Codex and the check says ok. |
+| 2 | Low | factory/scripts/tests/any-tool.sh:31 (`[[:alpha:]][.] `) | "After a word and '. '" also matches an abbreviation's dot, so "e.g. Agent tool" and "i.e. Agent tool" mid-sentence are exempt. `5ff572d8` flags them. | "Spawn one, e.g. Agent tool, per card." and "Use the tool, i.e. Agent tool." both pass silently. The rule files have 4 uses of "e.g."/"i.e." and none is followed by a capital, so this is not likely today. |
+| 3 | Low | factory/scripts/tests/any-tool.sh:53, :49-50 | No test checks that the original line is printed and not the blanked copy. A mutation that drops `-e x` (M9) gives 0 FAIL. | No realistic input found. A later edit could print "Xgent tools differ. Use the Agent tool." in the defect report and no test would notice. |
+
+Notes: Diff 2da2d535..e80bff54 plus 6b32a2c5; /bin/bash 3.2.57 at release 4fef0580. All 8 tests/*.sh exit 0; any-tool.sh ok on both repos. Tests first: f2a94cb8 exactly 10 FAIL. High 1 (round 1) closed: all 8 probes flagged, AC3's 4 openings pass. Step 3 attacks all flagged. Mutations of loop, ":" exclusion, "#+ ", "[|] ", ". " opening, indent each 1-4 FAIL. Low 2 parts confirmed redundant. Lows 3-4 corrections accurate, dated, quote old wording. Not raised: real uses opening a sentence/heading/cell or a dash label pass silently (AC3's accepted exemption); "the Agent\ntool" split across lines was missed before this card too.
+````
 
 ## Handoff log
 
