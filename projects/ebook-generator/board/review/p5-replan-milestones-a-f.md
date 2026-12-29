@@ -205,7 +205,7 @@ is claimable.
   `plans/INDEX.md`'s row for it is current.
 - [x] AC2 — Every card in `todo/` has `milestone:` A-F or `side`, and every card in `in-progress/` and `review/` has it
   too, with nothing else of those changed; the edits to `todo/` cards are front matter and handoff log lines only.
-- [x] AC3 — A's path is the minimum set of existing cards plus new cards seeded with every field, exact `modules:` per
+- [ ] AC3 (→ `p5-replan-milestones-a-f.f1-render-in-worker`, `.f2-english-only-in-a`) — A's path is the minimum set of existing cards plus new cards seeded with every field, exact `modules:` per
   `module-map.md` §Files no module owns, and Given/when/then criteria: a local-mode order starts generation with no
   payment and is refused outside local mode; a sensitive topic is refused at the form until C, by `content-policy`'s
   check; a one-attempt generation path (with the finding on `p6-f03-08`, `-11`, `-12`); a PDF download. Every

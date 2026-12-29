@@ -15,6 +15,7 @@
 8. [p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, finding 2 (feature-11 plan)](#p6-f04-01-dated-disclaimer-wording-m2-gathered-round-1-finding-2-feature-11-plan) — no module: the B20 await-then-refuse case, for the card cut from the feature-11 plan
 9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`, `app`, `render`: the map rows A's new cards change, for the next card that holds the map
 10. [p5-milestone-reorder, folded](#p5-milestone-reorder-folded) — no module: the M3-before-M4 re-order card, superseded by milestones A-F; carried by `p5-reorder-milestones-b-to-e`
+11. [p5-replan-milestones-a-f round 2, findings 4-5](#p5-replan-milestones-a-f-round-2-findings-4-5) — no module: a stale `f03-04a` in milestones, the demo's test file
 
 ## How to use this list
 
@@ -150,3 +151,15 @@ board's planning cards and their `Why these dependencies` text). What of it stil
 | 1 | AC1-AC4: remove or replace the edges that make a card wait on a later milestone, keep each card behind the last earlier card on every shared module, keep the collision check, recompute `milestones.md`, change no criterion | `p5-reorder-milestones-b-to-e` AC1-AC4, for the eleven A-F edges in `milestones.md` §Dependency conflicts (its four M3-on-M4 edges and the fifth, `p6-f04-12` → `p6-f11-09`, are among them or upstream of them) |
 | 2 | AC5: seed `board/todo/p5-a22-remodule-screens.md`, a planner card that depends on `p4-a22-languages-only` and `p0f-65-claim-prefix-aware-modules` (done) and re-modules every todo card's `languages` entry to the catalogue folder ADR 0011 names (`src/app` and `ui-kit` stay whole) once the owner accepts ADR 0011; first criterion "ADR 0011 is `accepted`, or the card is released untouched"; second "before changing any `depends_on`, re-derive README §Edge list and §Whitelist with `measure.py -v` on the board as it then stands, apply no edge the re-ordering already removed or replaced, and apply the list only when `diff_up.py` exits 0 (exit 2: the board moved, re-derive)" | `p5-reorder-milestones-b-to-e` AC5 |
 | 3 | §4-§7 of this list, addressed to it | `p5-reorder-milestones-b-to-e` AC5 accounts each |
+
+## p5-replan-milestones-a-f round 2, findings 4-5
+
+Source: `board/done/p5-replan-milestones-a-f.md` §Review, round 2 (2026-12-30, fresh `reviewer-plan`, Opus 5.5 high,
+FAIL, split), word for word. Modules: none (`plans/milestones.md` text). Finding 4's correction is made by
+`p5-replan-milestones-a-f.f1-render-in-worker` (coordinator, 2026-12-30); finding 5 stays open for the next card that
+holds `plans/milestones.md`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | plans/milestones.md:114, :211 | They say `f03-04`'s Hindi part will be cut to `f03-04a` by its implementer. f03-04's log (review/…:102-103) says it was built whole, English and Hindi, and released to review before the round 1 fix commit. | D's planner and the reorder card look for an `f03-04a` that will never exist, and D's scope is misstated. |
+| 5 | Low | plans/milestones.md:104-105 (demo step 4) | It says "`f03-17`'s [tests] show a failed attempt's page naming the stage". f03-17 builds no page; the page is `f02-17` AC3's. | The demo reader looks in the wrong test file. |
