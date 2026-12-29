@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes
 title: List every chain card by parent:, including a risk- card's own fix cards
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md, factory/standards/review-loop.md, factory/agents/implementer.md]
 depends_on: [p0f-61-claim-respects-open-chains]
 repo: knowledge-repo
@@ -138,3 +138,4 @@ Closure: Passed. Findings 1-7 to `.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: done; chain membership, tip and base now come from `chain.sh`. Released to review (fresh `reviewer-spec`). Next: `.f2`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 PASS recorded; findings 1-7 to `.m1-gathered` (AC15-AC21). Closing.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
