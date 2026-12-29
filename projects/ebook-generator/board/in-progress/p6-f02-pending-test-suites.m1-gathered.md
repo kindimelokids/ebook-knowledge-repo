@@ -4,14 +4,14 @@ title: "The tests/PENDING runner: earlier path parts, symlinked directories, and
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts]
 depends_on: [p6-f02-pending-test-suites]
 repo: ebook-app
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T16:29:20+0530
+branch: card/p6-f02-pending-test-suites.m1-gathered
 ---
 
 # p6-f02-pending-test-suites.m1-gathered — the `tests/PENDING` runner: three Lows from round 2
@@ -65,3 +65,4 @@ and `npm test` and `tsc --noEmit` are green.
 ## Handoff log
 
 - 2026-12-29 implementer of `p6-f02-pending-test-suites`: seeded from its round 2 findings 2-4, on the coordinator's instruction. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
