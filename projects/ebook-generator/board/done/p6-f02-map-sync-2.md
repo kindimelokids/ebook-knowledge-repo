@@ -4,7 +4,7 @@ title: "Bring the module map level with what the pay suite and the built modules
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -189,3 +189,4 @@ Closure: Passed; findings 1-5 fixed at closure (coordinator-sanctioned)
   row 68 brought level. (2) `generation`'s Allowed calls gain `book-model` (`versionTime`). (3) surface §Settings and
   part 2 (AC4 row, open item 1) point at `p6-f04-01…m2-gathered` AC1 (web) and AC6 (worker). (4) `p6-f05-01-write-case-book`
   `depends_on` gains `p6-f03-book-model-version-time`, with a log note. (5) the count is 18 (part 2 INDEX, this log).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 2 VERDICT: PASS
