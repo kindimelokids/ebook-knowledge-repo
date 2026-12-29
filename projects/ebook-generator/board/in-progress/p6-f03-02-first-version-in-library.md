@@ -69,7 +69,19 @@ Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 1 item fixed (a type error in the test's check record, found by `tsc`). Not a chain card (`chain.sh` exit 3).
+
+Evidence, app branch `card/p6-f03-02-first-version-in-library`, tests `test/library.test.ts` (24) and `test/blob-store.test.ts` (10); tests committed failing first (4a953e8, both files failed on the missing modules), implementation after. Full `npm test` 314 pass, 0 fail, 0 skipped; `tsc --noEmit` clean; `npm run build` clean; `git status` clean.
+
+| AC | Test (named after it) | What it proves |
+|---|---|---|
+| AC1 | `createBook ... commits`; `... rolls back`; `migration makes library_* tables only` | book row with no version; none after rollback; only `library_*` tables, migration recorded under module `library` |
+| AC2 | `addVersion outside any tx keeps version 1 ...`; `each version's file under a key never used before`; `inside a db.tx, addVersion refuses ...`; `createdAt missing or not a date-time` | content, check record, `createdAt` as given, one `screen` file; put as `('library', key, bytes, {cacheMaxAge: 60})` with no `db.tx` open; distinct keys; inside a tx it throws before any put or write |
+| AC3 | `same addVersion repeated ...`; `two runs at once`; `seal with no version ...`; `seal after the version was kept`; `seal of a book that is not there`; `a save that sat behind the seal's lock`; `a seal that sat behind a save's lock`; `reads no clock`; four `dropUnmade` tests | repeat returns the version, no put; seal ordered with save under the book lock, both interleavings (finding 2); sealed save puts nothing the first time and removes the file it put in a race; no clock in `library`; `dropped`/`gone`/`has-version` |
+| AC4 | `numbered the highest plus one` (3 saves at once: 2, 3, 4); `a profile other than version 1's is refused` (key order ignored); `only the profile and the number are enforced`; `other disclaimer revision refused`; `version(id) of an id nothing has` | numbering, rule `profile`, `version(id)` |
+| AC5 | the ten `blob-store` tests | `created`/`exists`, never overwrites (also two at once), `get` bytes, `null`, `remove`, names cannot leave the folder, cache age under 60 refused, `.tmp/blobs` is git-ignored, `library` imports no `fs` |
+
+Mutants (each a one-line change, run against its test file): seal reads versions before the lock; locked step skips the seal check; no check before the put; no in-tx refusal; file not removed when not kept; profile not compared; cache age 120; addVersion's locked step without `for update`; blob put overwrites; dropUnmade ignores versions: all KILLED. Number as `count + 1` instead of `max + 1`: SURVIVED, an equivalent mutant (numbers have no gap, so count equals max).
 
 ## Review
 
@@ -85,3 +97,14 @@ Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read in `seal` and `addVersion`'s locked step) must be settled by this card's author and reviewer.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: built and pushed `card/p6-f03-02-first-version-in-library` (not merged); released to review. Decisions and gaps for the reviewer and coordinator:
+  1. `originRef` is `{jobId, attempt}` so `seal(bookId, jobId)` can find the job's version (columns `origin_job`, `origin_attempt`; unique per book). The map and plan say only "job and attempt".
+  2. The check record is passed as `checkRecord` in the last options object, `{originRef, createdAt, checkRecord}`: the map's `addVersion` signature has no other place for it (AC2 and `p6-f03-11` AC3 both need it stored). Map text to be brought level by the coordinator.
+  3. Answers are `{versionId, number}`, `{sealed: true}`, `{refused: true, rule: 'profile' | 'disclaimer'}`; `seal` `{kept: versionId} | {sealed: true}`. A book that is not there answers `sealed` (a late save to a book `dropUnmade` removed keeps nothing).
+  4. Rule 9: `db` has no "in a transaction" call and is not this card's module, so `addVersion` detects one with two `txid_current()` reads (same id = inside a tx). A `db.inTx()` would be cleaner: a card for `db`, if the coordinator wants it.
+  5. `disclaimerRev` is compared with the book's under the lock and a mismatch is refused as rule `disclaimer`; the map's re-render-and-retry is `p5-06`'s.
+  6. Not built, not in the ACs: `eraseUser` and the `library/erasures` records (rule 8; feature 08), `list`, `download`, `open`, `deleteBook`. `library_books.disclaimer_rev` exists (default 0); the remake columns are feature 08's.
+  7. `blob-store`: `connect(adapter)` / `close()` plain functions like `db`'s, `localFolder(dir)` the adapter; `put`, `get`, `remove` only (`list`, `signedUrl` and the `/blob` route are later cards). Nothing calls `blob-store.connect` at start-up yet: wiring `localFolder('.tmp/blobs')` into `src/instrumentation.ts` is for a card that owns it. `.tmp/` is already git-ignored.
+  8. Known-issues-f03 finding 2 settled here: `seal` and `addVersion`'s locked step lock the row first, then read versions and seals in separate statements; both interleavings are tests. Finding 3 (a second attempt's version after a first attempt's kept one) is `generation`'s and not enforced here: a job's later attempt with a new `originRef` is kept.
+  9. Test files `test/library.test.ts` and `test/blob-store.test.ts` are new; the card names no test file.
+
