@@ -146,8 +146,8 @@ whose round 1 failed. The suite follows the map as written and keeps the two ope
 
 | # | Assumed | Status |
 |---|---|---|
-| 9a | `billing.subscribe(eventName, handler)` for events | still open: the map row now has A19's `subscribe(eventName, handler)` **and** the monthly plan's bare `subscribe`; the architect is renaming one. Suite: `support.ts` `onBillingEvent` |
-| 9b | `createOrders` registers orders' handlers itself | still open (A19 says the subscriber's factory; the architect may move it to `app`). Suite: `support.ts` `makeOrders` |
+| 9a | `billing.subscribe(eventName, handler)` for events | ruled by map-sync: `billing.on(eventName, handler)` (`subscribe` is the plan); KI §p6-f02-map-sync row 6. Suite: `support.ts` `onBillingEvent` |
+| 9b | `createOrders` registers orders' handlers itself | ruled by map-sync: `app` wires them; `orders` exports `onPaymentConfirmed`/`onPaymentFailed` and `makeOrders` adds the two `billing.on` lines; KI rows 5, 19 |
 | 9c | `orders.summary(orderId)` beside `priceHold` | settled by map-sync: `priceHold` rejected; `draft`, `summary`, `held`, `reopen`, `accept` (A18). Suite uses `summary` before `accept` |
 | 9d | `createCatalog({now})` against `{db, now}` | settled by map-sync (A16): `createCatalog({now})`, `db` never passed |
 | 9e | `draft(form, {userId})` against `draft(form)` | settled by map-sync: `draft(form, {userId, orderId?}) → {orderId} | {refused}` |
@@ -155,7 +155,7 @@ whose round 1 failed. The suite follows the map as written and keeps the two ope
 | 9g | `createBilling({..., messaging: {send}, config: {OWNER_ALERT_EMAIL}})` | open, new: the owner alert's injection (f09 plan Risk 8) is not in the `createBilling` signature |
 | 9h | the sweep's schedule is a `pgboss.schedule` row named `jobs.*`, cron `*/10 * * * *` | open, new: the queue's name is not in the map |
 | 9i | the fake's event-id header name contains `event-id` | open, new: the header is the fake's own |
-| 9j | the map's `createOrders` takes `billing` | open (the architect is deciding whether it needs it) |
+| 9j | the map's `createOrders` takes `billing` | ruled by map-sync: `createOrders({now, catalog, accounts, billing?})`, `billing` needed only by `accept` and the handlers; KI rows 5, 19 |
 
 Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); not this card's module.
 
@@ -220,3 +220,4 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
   `todo/` for the author to adapt to those rulings and run again before review round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to todo/. round 1 FAIL: tests fixed; waits on map-sync and f02-01.m1
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 fix): items 9a-9j ruled; see `architecture/known-issues-architecture.md` §p6-f02-map-sync rows 5-11 and 15-19: `billing.on` for events, `app`-style wiring of `orders.onPaymentConfirmed`/`onPaymentFailed` in `makeOrders`, `billing.setup()`/`orders.setup()`, `createOrders({now, catalog, accounts, billing})`, `webhook(..., {eventId, amount?, currency?})`, `createBilling({..., messaging, config: {OWNER_ALERT_EMAIL}})`, schedule `jobs.lost`, header `x-fake-event-id`. No criterion changed.
+- 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 2): see `architecture/known-issues-architecture.md` §p6-f02-map-sync row 12 and §round 1 finding 11: run the suite with the project's `node --test` command, which since `p6-f02-01-order-form.m1-gathered` AC20 carries `--import ./test/helpers/tsx-register.ts`, not the bare `node --test` this card documents. Items 9a, 9b and 9j in this card's table are marked ruled (round 2 finding 4). No criterion changed.
