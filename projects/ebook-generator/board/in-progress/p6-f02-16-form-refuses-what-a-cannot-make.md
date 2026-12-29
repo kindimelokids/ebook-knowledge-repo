@@ -4,14 +4,14 @@ title: "Refuse at the order form a sensitive topic, and any book type but the co
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f03-04-compose-course-book]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-30T02:43:36+0530
+branch: card/p6-f02-16-form-refuses-what-a-cannot-make
 created: 2026-12-30
 ---
 
@@ -102,3 +102,4 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
   decision 2026-12-30: English, course book only, sensitive topics refused until C). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 2, 4, 6; coordinator decision, owner-delegated: recommended option): AC1 also refuses a ticked "sensitive" box (refused, not hidden, so the form is unchanged for C); `modules:` adds `orders-form-complete.test.ts` (map §Files no module owns (c)); no migration or `setup()`, so not `start-up-database.test.ts` (d). Files to load add `known-issues-f02.md` whole and f05 §5. In local mode the topic check is the fake unless the owner sets `AI_LIVE=on` (`plans/milestones.md` §A); `p6-f02-17` refuses to make a book on the fake.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC2 also refuses any book language but English in A (round 2, finding 2: A renders English only; `p6-f03-05a`, D, renders Hindi). Who lifts it is asked of `p5-reorder-milestones-b-to-e` (a D card on `orders`).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: claimed.
