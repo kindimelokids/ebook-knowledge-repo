@@ -4,7 +4,7 @@ title: "A closer merges a card into ebook-app master in its own merge worktree, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md, factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -168,3 +168,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 FAIL, 1 High (the suite may leave the tree changed, and the script pushes it): split into `.f1-suite-leaves-tree-clean`. Findings 2-8 gathered in `.m1-gathered`. Until the f1 card passes, closers keep merging by hand with explicit stops; nothing points a closer at `merge-card.sh`. The DoD section and the INDEX rows describe the script as it is.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to done/. round 2 split into 1 fix card(s)
