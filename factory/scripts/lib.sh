@@ -743,17 +743,28 @@ chain_main() {
   return 1
 }
 # chain_unmerged <root> <members> -> says why the chain is not on main yet and returns 0;
-# returns 3 when it is on main. (Not 1: that is what die returns.) A card still open means
-# it is not. Otherwise the root's branch decides: on origin and not in main, not merged; in
-# main, or gone from origin (deleted at the merge), merged.
+# returns 3 only on positive evidence that it is on main. (Not 1: that is what die returns.)
+# A card still open means it is not merged. Otherwise origin decides, and what cannot be
+# seen counts as not merged: no origin, or a fetch that failed, is a reason, never a "gone".
+# Merged is: the root's branch is in main, or a fetch that succeeded just now shows it is
+# no longer on origin (deleted when the chain merged).
 chain_unmerged() {
-  local open main
+  local open main repo err
   open="$(chain_open "$2" | sed -n 1p)"
   if [ -n "$open" ]; then printf "card '%s' of the chain is still open (in %s/)" "${open% *}" "${open#* }"; return 0; fi
   chain_require_repo
-  chain_fetch
+  repo="${CHAIN_REPO:-$APP_ROOT}"
+  if ! chain_git remote get-url origin >/dev/null 2>&1; then
+    printf "the app repo %s has no origin, so it cannot be seen whether the chain's branches are on main" "$repo"
+    return 0
+  fi
+  if ! err="$(chain_git fetch -q origin 2>&1)"; then
+    printf "cannot fetch origin in %s, so it cannot be seen whether the chain's branches are on main (git said: %s)" \
+      "$repo" "$(printf '%s' "$err" | sed -n 1p)"
+    return 0
+  fi
   chain_has_ref "origin/card/$1" || return 3
-  main="$(chain_main)" || die "cannot tell which branch of ${CHAIN_REPO:-$APP_ROOT} is main: it has no origin/main or origin/master.
+  main="$(chain_main)" || die "cannot tell which branch of $repo is main: it has no origin/main or origin/master.
   Set FACTORY_APP_MAIN to its name."
   if chain_git merge-base --is-ancestor "origin/card/$1" "$main"; then return 3; fi
   printf "its root's branch origin/card/%s is not in %s" "$1" "$main"

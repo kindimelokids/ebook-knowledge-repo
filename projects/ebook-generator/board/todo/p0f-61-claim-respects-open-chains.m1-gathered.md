@@ -1,0 +1,93 @@
+---
+id: p0f-61-claim-respects-open-chains.m1-gathered
+title: "chain.sh and the claim guard: main-branch typo, exit-code table, module list, test strength, dangling parent"
+phase: 0
+agent: implementer
+status: todo
+modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/standards/claim-protocol.md, factory/INDEX.md]
+depends_on: [p0f-61-claim-respects-open-chains]
+repo: knowledge-repo
+severity: Medium
+source: review of p0f-61-claim-respects-open-chains round 1, 2026-12-29
+created: 2026-12-29
+claimed_by:
+claimed_at:
+branch:
+---
+
+# p0f-61-claim-respects-open-chains.m1-gathered — chain.sh and the claim guard: Mediums of round 1
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered: the Mediums of `p0f-61-claim-respects-open-chains` round 1 that the card did not fix in
+its loop (its Highs 1-2 were fixed there). Source: review of
+`p0f-61-claim-respects-open-chains` round 1, findings 3-7, verbatim on that card's §Review and
+below. Line numbers refer to HEAD 7ae375ed; re-find each one first.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 3 (Medium): a `FACTORY_APP_MAIN` that names no branch fails closed in
+      `chain.sh --check-base` (and wherever `chain_main` is used): a nonexistent main is an error,
+      never "not on main". A check in `tests/chain.sh` uses a mistyped name.
+- [ ] AC2 — Finding 4 (Medium): `claim-protocol.md` §Exit codes row 3 says that `HELD` is also given
+      for a card on an open split-code chain's modules or one that depends on a closed card of a
+      chain that has not merged, and for a chain whose merge cannot be seen (no origin, failed fetch).
+- [ ] AC3 — Finding 5 (Medium): the rule that a card's `modules:` list names every file its criteria
+      edit is stated where cards are written (the planner's skill or the card template), or the finding
+      is shown not to apply to script cards with a reason.
+- [ ] AC4 — Finding 6 (Medium): the AC6 checks in `tests/chain.sh` assert the chain's name in both
+      refusals (module and dependency), so a message that drops "split-code chain '<root>'" fails.
+- [ ] AC5 — Finding 7 (Medium): a card with a dangling `parent:` does not stop the claim of a card
+      that is in no chain (it is skipped with a warning naming it), or the rule that it stops every
+      claim that has modules or `depends_on` is written in `chain.sh`'s header and `claim-protocol.md`.
+
+Findings 3-7, verbatim (review of p0f-61-claim-respects-open-chains round 1):
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | factory/scripts/lib.sh:739; factory/scripts/chain.sh:120 | `FACTORY_APP_MAIN` is used without checking that the branch exists. A merge-base error (exit 128) inside `if` is read as "not on main". In `--check-base` that silently skips the "root already on main" fault. | Root `rm` is merged to main, run in a worktree at `origin/card/rm.f1-a`. Unset: exit 2 "root already on main". With `FACTORY_APP_MAIN=mian`: it prints `fatal: Not a valid object name origin/mian`, then `ok: HEAD holds every closed card of chain 'rm'`, exit 0. The reviewer's base check passes a High. (In the claim path the same typo fails closed.) |
+| 4 | Medium | factory/standards/claim-protocol.md:56 | Deviation 1 is outside this card's modules, which is accepted. But no card owns it: the handoff says "left for a docs card" and none was filed. `p0f-26…m1-gathered` AC9 covers only removing the hand skip line, not the exit-code row. | A session that gets `HELD` for a dependency on an unmerged chain looks up exit 3. The table says "a card in flight holds one of its modules", which is not what happened. The documented exit codes no longer match the script (factory-script checklist). |
+| 5 | Medium | projects/ebook-generator/board/review/p0f-61-claim-respects-open-chains.md:7 | The card's `modules:` list leaves out `factory/INDEX.md`, yet AC8 requires the diff to edit it, and it does. This is a fault in how the card was written, not the author's. It did no harm this time: the only other card holding that file is `p0f-54-cost-levers.m1-gathered`, which is in todo/. | `claim.sh`'s module check could not have kept a concurrent card off `factory/INDEX.md` while this card was in flight. |
+| 6 | Medium | factory/scripts/tests/chain.sh:199 | "AC6 ... names the chain" checks `says "cg"`. Any message containing the open card `cg.f2-b` satisfies that. The dependency refusal never checks the chain name at all. I rated this below the Critical default because the messages do name the chain today (seen in my probe: "split-code chain 'fz'"). Only the guard against regression is weak. | A later edit that drops "split-code chain '<root>'" from either refusal still passes the suite, although AC6 requires the chain to be named. |
+| 7 | Medium | factory/scripts/lib.sh:680-683 | One card with a dangling `parent:` anywhere on the board makes `chain_roots` fail. Every claim of a card that has modules or depends_on then exits 1. It fails closed and the message is clear. There are no dangling parents on the current board, so I found no realistic trigger. | Sandbox: `orphan.f1-a` has `parent: orphan`, and no card `orphan` exists. `claim.sh unrelated` (different modules, no dependencies) gives `FAIL card 'orphan.f1-a' names parent 'orphan'...`, exit 1. |
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `projects/ebook-generator/board/done/p0f-61-claim-respects-open-chains.md` | §Review: the findings verbatim |
+| `factory/scripts/lib.sh` (the chain section) | AC1, AC5 |
+| `factory/scripts/chain.sh` | AC1 |
+| `factory/scripts/tests/chain.sh` | AC1, AC4 |
+| `factory/standards/claim-protocol.md` §Exit codes | AC2 |
+| `factory/skills/plan-feature/SKILL.md` or `factory/templates/` card template | AC3 |
+
+## Out of scope
+
+- The fetch and "merged only with positive evidence" rule: fixed in `p0f-61-claim-respects-open-chains`.
+- Removing the hand skip rule: `p0f-26-merge-policy-for-split-code-cards.m1-gathered` AC9.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see
+`factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from `p0f-61-claim-respects-open-chains` round 1, Mediums 3-7.

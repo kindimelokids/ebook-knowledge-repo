@@ -4,7 +4,9 @@
 # Usage: claim.sh <card-id>
 # Exit codes: factory/standards/claim-protocol.md#exit-codes
 #   3 (HELD) is also given for an open split-code chain (chain.sh): the card holds one of
-#   the chain's modules, or depends on a closed card of a chain that has not merged.
+#   the chain's modules, or depends on a closed card of a chain that has not merged. A chain
+#   counts as merged only when origin shows it (its root in main, or its branch gone after a
+#   fetch that worked); with no origin, or a fetch that fails, the card is held.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 

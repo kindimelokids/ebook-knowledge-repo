@@ -77,6 +77,10 @@ for k in fz1 fz2 fz3; do
   make_card todo "dep-$k" repo=ebook-app "depends_on=[$k.f1-a]" </dev/null
 done
 make_card todo plain repo=ebook-app 'modules=[core/plain]' </dev/null
+# C10: the tip and the base check also read branches that only origin has.
+code done tp
+code done tp.f1-a tp
+code todo tp.f2-b tp.f1-a
 # C8: a chain's open card is not held by its own chain, and a card that is not of the chain is.
 code done  oc  "" core/own
 code todo  oc.f1-a oc core/own
@@ -248,6 +252,9 @@ check "FETCH ... because the chain has not merged"        says "has not merged"
 check "FETCH ... naming the chain"                        says "split-code chain 'fz1'"
 check "FETCH ... and the card stayed in todo/"            in_col "$A" todo dep-fz1
 push2 fz2 origin/master; push2 fz2.f1-a card/fz2     # after the fetch above: fz2 is not here
+push2 tp origin/master; push2 tp.f1-a card/tp
+check "FETCH --tip fetches before it reads the branches"  exits 0 "$A" chain --tip tp.f2-b
+check "FETCH ... and finds the tip only origin had"       equal "$(cat "$TMP/out")" "origin/card/tp.f1-a"
 good_url="$(git -C "$APP" remote get-url origin)"
 git -C "$APP" remote set-url origin "$TMP/no-such-origin.git"
 check "FETCH origin unreachable: the card is held, not claimed" exits 3 "$A" claim dep-fz2
