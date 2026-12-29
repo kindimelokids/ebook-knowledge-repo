@@ -4,7 +4,7 @@ title: "Bring the module map level with what the pay suite and the built modules
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T16:42:18+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-map-sync-2 — Bring the module map level with what the pay suite and the built modules assume (second round)
@@ -117,3 +119,4 @@ ADRs are never edited.
   (it builds `db.raw`), f02 plan row 4 and exclusivity map likewise; f08 plan row 6 and Risk 13 (`listFor` by
   `p6-f02-11`); dated notes on `p6-f02-05`, `-07`, `-11`, `p6-f08-05`, `-06`; architecture/INDEX.md counts.
   `book-model` → `ai-text` (rank 0 → 2) is removed by A24; nothing here adds an upward edge.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC7 ruled in the map (A23-A26); record in known-issues-architecture-part2; no suite change
