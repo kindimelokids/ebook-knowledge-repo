@@ -68,7 +68,7 @@ Known-issues lists by the rule for `book-model`: also `known-issues-architecture
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed. AC1: `test/book-model.test.ts` first three versionTime tests, non-finite test; AC2: the 18:29:59/18:30:00 UTC year test; AC3: source-scan test (no import, no clock). Mutants killed: offset 0/331/300 min, `+05:00` text, year off at 1 January, month off by one. Full `npm test` 247 pass, `tsc` clean, `build` ok, git status clean. Format choice: seconds, plus `.mmm` only when nonzero, so the instant is never changed.
 
 ## Review
 
@@ -80,3 +80,4 @@ Known-issues lists by the rule for `book-model`: also `known-issues-architecture
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 Medium 2, at the coordinator's
   request): seeded. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: built on `card/p6-f03-book-model-version-time` (tests commit 5804fc1 first, then code); released to review.
