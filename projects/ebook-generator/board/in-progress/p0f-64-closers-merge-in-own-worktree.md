@@ -4,13 +4,13 @@ title: "A closer merges a card into ebook-app master in its own merge worktree, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-fe54cef2
+claimed_at: 2026-12-29T17:11:39+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -67,3 +67,4 @@ This card writes the safe closing order into the standards.
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded after two concurrent closers shared the `../ebook-app` master checkout.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
