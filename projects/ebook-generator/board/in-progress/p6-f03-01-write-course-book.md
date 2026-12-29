@@ -4,7 +4,7 @@ title: "Write a Course book's outline and chapters as valid book content, in Eng
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text]
 depends_on: [p6-f02-02-topic-check, p6-f02-02-topic-check.m1-gathered, p6-f02-02-topic-check.m2-gathered]
 repo: ebook-app
@@ -123,3 +123,4 @@ Notes: Full suite on the branch (7de23cc): 189 pass, 0 fail, 0 skipped. Merged w
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: built test-first on `card/p6-f03-01-write-course-book` (`61617ef` red, `69a6ca1`, `7de23cc`). Done: AC1-AC5; `book-model` (types, `validate`, `sectionsOf`, `pageRange`), `writer` (`outline`, `writePart`, its prompts), and in `ai-text` the `schemaProblem` export and `strictSchema` reading `$ref` and `const`. Next: review (`reviewer-code`), then merge. Open for the coordinator: the `book-model` to `ai-text` import (Pre-flight, last list), and `m3-gathered` touches `schema-check.ts` too. Paid calls: none. Keys: none read.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. 
