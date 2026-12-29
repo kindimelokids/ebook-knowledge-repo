@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
+modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test, ebook-app/src/instrumentation.ts]
 depends_on: [p6-f02-07-per-book-payment, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2]
 repo: ebook-app
 claimed_by:
@@ -95,3 +95,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (coordinator edit): now depends on `p6-f02-map-sync-2` (the map rows for `createOrders`' content-policy instance, `listFor`, `refundUnclaimed`, and `jobs`/`db`); added to `depends_on`. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): this card builds `orders.listFor(userId)` (f08 plan row 6's shape; the pay suite's orders tests call it); its `PaymentConfirmed` handler leaves a second payment for an accepted order `unclaimed` and calls no `refundUnclaimed` (`p6-f09-09` adds it). Map `orders` row and Subscribes to. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05`): `ebook-app/src/instrumentation.ts` appended to `modules:`. `p6-f02-05a-order-draft-kept` makes the web process's start-up connect `db` and run each module's `setup()`; when this card wires `billing` and `jobs` into the web process, it adds `billing.setup()` to that list (and `jobs.start()` for a `web` instance, if the web process enqueues), and the worker entry it creates does the same connect-and-setup, then calls `p6-f04-01-dated-disclaimer-wording.m2-gathered`'s exported start-up check (that card's AC6). `orders.setup()` and `createOrders` exist from 05a. No criterion changed.

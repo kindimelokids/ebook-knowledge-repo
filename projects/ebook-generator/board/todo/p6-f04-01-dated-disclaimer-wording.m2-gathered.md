@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/content-policy, ebook-app/src/instrumentation.ts, ebook-app/test]
-depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered]
+depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered, p6-f02-05a-order-draft-kept]
 repo: ebook-app
 created: 2026-12-29
 ---
@@ -86,3 +86,4 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 
 - 2026-12-29 implementer: seeded at the closure of `p6-f04-01-dated-disclaimer-wording.m1-gathered`. Not claimed.
 - 2026-12-29 coordinator: added AC6 (worker-process half of the start-up guard, from `p6-f02-map-sync-2` round 1 finding 3).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05`): now depends on `p6-f02-05a-order-draft-kept`. AC1 calls `draftsInForce` in `register`, which needs `db.connect` and `content-policy`'s `setup()` there first; on master `register` connects nothing (it only refuses the stand-in). 05a adds the connect and every module's `setup()` to `register` (its AC5); this card calls the check after them. It holds `content-policy` as `p6-f02-05b-refused-topics-read` does, and `ebook-app/test` as most open code cards do: `claim.sh` keeps them apart. No criterion changed.

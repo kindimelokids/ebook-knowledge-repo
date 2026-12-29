@@ -34,7 +34,8 @@ level and every extra chosen, and is found as entered when the user comes back.
 
 ## Why these dependencies
 
-`p6-f02-05-topic-refusal-on-form` (`orders.draft`, and the same modules), `p6-f02-06-catalog-quote` (each tier's page
+`p6-f02-05-topic-refusal-on-form` (the form's go-on and the same modules; through it `p6-f02-05a-order-draft-kept`,
+which builds `orders.draft`), `p6-f02-06-catalog-quote` (each tier's page
 limits and which tiers are for sale).
 
 ## Acceptance criteria
@@ -90,3 +91,4 @@ section of any other list is tagged with them.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05`): `orders.draft`, `createOrders`, `orders_orders` and the start-up database are built by the new `p6-f02-05a-order-draft-kept`, which `p6-f02-05` now depends on; this card reaches it through `05`. "Why these dependencies" reworded to say so. `draft`'s refusal shapes (`{refused: 'topic' | 'check-unavailable' | 'not-found', ...}`) are in map row `orders`; this card adds the missing-field and page-range refusals beside them. No criterion changed.

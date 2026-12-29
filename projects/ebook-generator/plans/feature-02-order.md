@@ -19,6 +19,9 @@ the worker entry and subscriptions), `ebook-app/package.json` for a card that ad
 ## Phase table
 
 Cards in one phase are parallel-safe. A later phase starts when every card of the earlier phases is in `done/`.
+Re-cut 2026-12-29 by `p6-f02-recut-05` (Risk 15): 05a and 05b inserted, later phases renumbered, `test` and
+`src/instrumentation.ts` added to the modules columns. From then a card starts once its own `depends_on` are in `done/`
+and `claim.sh` finds its modules free, as 07 did (it shares no module with 05a or 05b).
 All cards are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026-12-27 and 2026-12-28.
 
 | Phase | Card id | Behaviour (one line) | Agent (author effort) | Reviewer | Modules touched | Depends on | Files to load (beyond the agent file) |
@@ -27,17 +30,19 @@ All cards are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026
 | 2 | p6-f02-02-topic-check | The topic check judges a topic refused, sensitive (kind) or clear, and fails closed | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | package.json, m/db, m/metering, m/ai-text, m/content-policy | 01 | f02 AC10, AC10a, AC11, AC13; ADR 0004 §Decision, §Settings; ADR 0006 §Decision; adr KI §ADR 0004 |
 | 2 | p6-f02-03-quote-tests | Failing tests: a quote by tier and page range, and how long it holds | test-writer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | tests/f02-quote | 01 | f02 AC14-AC17; map `catalog`, rule 5; cost-model §Prices |
 | 2 | p6-f02-04-pay-tests | Failing tests: a per-book payment confirmed once accepts its order once | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-pay | 01 | f02 AC16, AC26, AC28; map `billing`, `orders`, `jobs`; ADR 0001, 0002; adr KI §ADR 0002 ×2 |
-| 3 | p6-f02-05-topic-refusal-on-form | A refused topic is refused on the form with its reason and the public list | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 01, 02 | f02 AC10, AC10a; A07 `#s-recov` |
 | 3 | p6-f02-06-catalog-quote | Quote a per-book price from the admin's prices for a tier and page range; hold each tier's image count T (Basic 5, Premium 10) and chapter cap K (7, 45): a book of at most K chapters gets max(T, 1 + chapters) pictures, f03 plan Risk 18 (amended for p5-02 round 1 and its fix card f1) | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/catalog | 02, 03 | f02 AC14-AC16; map `catalog`; cost-model §Prices, §Basic's image count; f03 plan Risk 18; arch KI §3, §4; adr KI §ADR 0004 |
+| 3 | p6-f02-05a-order-draft-kept | **The orders base** (re-cut): an order's draft is kept with its topic-check outcome; `createOrders`, `setup`, `orders_orders` and its erasure; the web start-up connects `db` and runs each `setup()` | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 high | m/orders, src/instrumentation.ts, test | 01, 02 | f02 AC10, AC10a; map `db`, `content-policy`, `orders`, rules 2, 4, 8, 9; account-deletion `orders_`; provider-calls §The rule; arch KI part2 §rulings AC1 |
 | 4 | p6-f02-07-per-book-payment | Take a per-book payment on the local fake provider and confirm it exactly once | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | package.json, m/db, m/jobs, m/billing | 02, 04, 06 | ADR 0001 §Decision; ADR 0002 §Decision, §Queues; job-runner README; adr KI §ADR 0002 ×2; arch KI §1, §2, §8 |
-| 4 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 05, 06 | f02 AC3-AC5a, AC6, AC8; f12 AC9; A07 `#s-shape`, `#s-recov`; KI f12 |
-| 5 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 03, 08 | f02 AC14-AC17; A08 `#s-summary` |
-| 6 | p6-f02-10-sensitive-tick-or-confirm | A topic judged sensitive needs the tick or a confirmation before pay | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 09 | f02 AC11-AC13; SPEC N7, C6; A08 `#s-summary` |
-| 7 | p6-f02-11-pay-accepts-order | Pay on the pay screen: the order is accepted, or kept as entered if payment fails | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders | 07, 10 | f02 AC16, AC26, AC28; map `orders` subscriptions; B05, A08 `#s-recov`; adr KI §ADR 0002 r1 |
-| 8 | p6-f02-12-order-record | See an accepted order's full record | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 11 | f02 AC29; A10 record (F2.29) |
-| 8 | p6-f02-13-deadline-tests | Failing tests: an order's deadlines, its delay notice and its refund | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-deadlines | 11 | SPEC F3; map `orders`, `generation`, `billing`; provider-calls §The rule; cost-model §Refunds |
-| 9 | p6-f02-14-deadlines-and-delay-notice | An accepted order starts its making with its deadlines; a late one sends the delay notice | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh (payment path) | src/app, m/languages, m/orders | 12, 13, **p5-02** (interim, Risk 4) | SPEC F3; map `orders`, `generation`, `library`; ADR 0002 §The core-first slice |
-| 10 | p6-f02-15-failed-order-refund | A failed order is refunded at once; its page shows the record beside the refund | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders | 13, 14, **p5-05** (interim, Risk 4) | SPEC F3; provider-calls §The rule, §Refunds; A10 `#s-fatal`; cost-model §Refunds |
+| 4 | p6-f02-05b-refused-topics-read | `content-policy.refusedTopics(lang)`: the refused-topics list in English or Hindi, the one read of it (re-cut) | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/content-policy, test | 02 | map `content-policy` (its rejected alternatives); surface §Routes `/refused-topics` |
+| 5 | p6-f02-05-topic-refusal-on-form | A refused topic is refused on the form with its reason, and the public list is readable by anyone (re-cut by `p6-f02-recut-05`) | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 01, 02, 05a, 05b | f02 AC10, AC10a; A07 `#s-recov`; map `orders` (`draft`), `content-policy` (`refusedTopics`); surface §Routes
+| 6 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 05, 06 (05a through 05) | f02 AC3-AC5a, AC6, AC8; f12 AC9; A07 `#s-shape`, `#s-recov`; KI f12 |
+| 7 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 03, 08 | f02 AC14-AC17; A08 `#s-summary` |
+| 8 | p6-f02-10-sensitive-tick-or-confirm | A topic judged sensitive needs the tick or a confirmation before pay | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 09 | f02 AC11-AC13; SPEC N7, C6; A08 `#s-summary` |
+| 9 | p6-f02-11-pay-accepts-order | Pay on the pay screen: the order is accepted, or kept as entered if payment fails | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders, test, src/instrumentation.ts | 07, 10 | f02 AC16, AC26, AC28; map `orders` subscriptions; B05, A08 `#s-recov`; adr KI §ADR 0002 r1 |
+| 10 | p6-f02-12-order-record | See an accepted order's full record | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders, test | 11 | f02 AC29; A10 record (F2.29) |
+| 10 | p6-f02-13-deadline-tests | Failing tests: an order's deadlines, its delay notice and its refund | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-deadlines | 11 | SPEC F3; map `orders`, `generation`, `billing`; provider-calls §The rule; cost-model §Refunds |
+| 11 | p6-f02-14-deadlines-and-delay-notice | An accepted order starts its making with its deadlines; a late one sends the delay notice | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh (payment path) | src/app, m/languages, m/orders, test | 12, 13, **p5-02** (interim, Risk 4) | SPEC F3; map `orders`, `generation`, `library`; ADR 0002 §The core-first slice |
+| 12 | p6-f02-15-failed-order-refund | A failed order is refunded at once; its page shows the record beside the refund | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | src/app, m/languages, m/orders, test | 13, 14, **p5-05** (interim, Risk 4) | SPEC F3; provider-calls §The rule, §Refunds; A10 `#s-fatal`; cost-model §Refunds |
 
 Test-first pairs: 03 → 06 and 09 (quote hold); 04 → 07 and 11 (payment exactly once); 13 → 14 and 15 (deadlines and
 refund). Every other implementer card writes its own failing tests first. Ids are written short (`01` =
@@ -48,25 +53,38 @@ refund). Every other implementer card writes its own failing tests first. Ids ar
 | Module key | Cards that touch it | Phases | Collision? |
 |---|---|---|---|
 | ebook-app/package.json | 01, 02, 07 | 1, 2, 4 | No — different phases |
-| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
-| m/orders | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
-| m/languages | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
+| ebook-app/src/app | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase |
+| m/orders | 01, 05a, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase |
+| m/languages | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase |
 | m/ui-kit | 01 | 1 | No — single card |
 | m/accounts | 01 | 1 | No — single card |
 | m/db | 02, 07 (`db.raw`, `p6-f02-map-sync-2`) | 2, 4 | No — different phases |
 | m/metering | 02 | 2 | No — single card |
 | m/ai-text | 02 | 2 | No — single card |
-| m/content-policy | 02 | 2 | No — single card |
+| m/content-policy | 02, 05b | 2, 4 | No — different phases; `p6-f04-01…m2-gathered` (f04) also holds it: `claim.sh` keeps it apart from 05b |
+| ebook-app/src/instrumentation.ts | 05a, 11 | 3, 9 | No — different phases; `p6-f04-01…m2-gathered` holds it too and now depends on 05a |
+| ebook-app/test | 05a, 05b, 05, 08, 09, 10, 11, 12, 14, 15 | 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 | No — one per phase; held by other plans' cards too, see the safe order below |
 | ebook-app/tests/f02-quote | 03 | 2 | No — single card |
 | ebook-app/tests/f02-pay | 04 | 2 | No — single card |
 | m/catalog | 06 | 3 | No — single card |
 | m/jobs | 07 | 4 | No — single card |
 | m/billing | 07 | 4 | No — single card |
-| ebook-app/tests/f02-deadlines | 13 | 8 | No — single card |
+| ebook-app/tests/f02-deadlines | 13 | 10 | No — single card |
 
 Against `board/todo/` (2026-12-29): the only other app-repo keys are `ebook-app/demo` (demo-01…m1),
 `projects/ebook-generator/prototypes/vercel-pdf` (p4-07) and `…/prototypes/image-consistency` (p4-09); none is above.
 Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refund` but edit none of them.
+
+**Re-cut check, 2026-12-29 (`p6-f02-recut-05`).** In flight: `p6-f02-07` (package.json, m/db, m/jobs, m/billing) and
+`p6-f03-book-model-version-time` (m/book-model, test). 05a and 05b share no module with 07, so either may run beside it.
+Ready cards holding `ebook-app/test`, which `claim.sh` runs one at a time: `p6-f02-06…m1` (+catalog), `p6-f03-01…m1`
+(+writer), `p6-f02-02…m3` (+ai-text, book-model), `p6-f04-01…m2` (+content-policy, instrumentation.ts),
+`p6-f02-01…m2` (+src/app, orders, ui-kit), 05a, 05b. **Safe order on `ebook-app/test`** (owner-delegated 2026-12-29:
+recommended option): when `p6-f03-book-model-version-time` leaves review, (1) 05a (it unblocks the f02 chain and
+`p6-f04-01…m2`); (2) 05b; (3) `p6-f04-01…m2` (after 05a by `depends_on`; never beside 05b, `content-policy`);
+(4) `p6-f02-01…m2` (before 05: both edit the form); (5) `p6-f02-06…m1`, `p6-f03-01…m1`, `p6-f02-02…m3` in any order
+(`…m3` after `p6-f03-book-model-version-time`, `book-model`); (6) 05, then 08 onward by `depends_on`. A session that
+finds the next one held takes the following one: `claim.sh` refuses every unsafe pair, so the order is a preference.
 
 ## Feature criteria covered
 
@@ -80,7 +98,7 @@ Cards 14 and 15 call `generation`, `notifications`, `library` and `billing.refun
 | AC7 | 01 | |
 | AC8 | 08 | |
 | AC9 | later | uploads: feature-06 (`images`, F6 in the map's later column) |
-| AC10, AC10a | 02 (judge), 05 (form) | the preview path later; AC10a added by this card (m3) |
+| AC10, AC10a | 02 (judge), 05a (kept with the draft), 05b (the list's read), 05 (form) | the preview path later; AC10a added by this card (m3) |
 | AC11, AC13 | 02 (kind), 10 (gate) | |
 | AC12 | 10 (tick recorded) | the disclaimer page in the book: feature-04 and feature-05 (p5-03, p5-04) |
 | AC14 | 06, 09 | money in ₹; the price in credits later (F9 credits, `ledger`); $ by billing country: p5-05 |
@@ -147,6 +165,24 @@ lists whose headers name `accounts` and `languages`: 109 entries loaded in all.
 | f01 m4, m6, m8, m9, m12, m13, m14 | dropped: sign-up and sign-in screens, terms and pointers; card 01 builds only a local stand-in for `session`; p5-07 takes them |
 | f02 §p5-01-plan-f02-order round 1, findings 4-7 | this plan's own round-1 Mediums, filed there after the plan; not reworked, except finding 6, fixed under card AC5 (14 reviewed at `xhigh`) |
 
+**Re-cut accounting, 2026-12-29 (`p6-f02-recut-05`).** `find … -name 'known-issues-*.md' -not -path '*/board/*'` re-run:
+20 lists (new since the plan: `architecture/known-issues-architecture-part2.md`, `plans/known-issues-plans.md`). Modules
+the re-cut schedules: `orders`, `content-policy`, `src/instrumentation.ts` (start-up, `app`'s), `test`. Loaded: part2
+whole (its INDEX names `orders`, `content-policy`, `app`); `known-issues-architecture.md` §11, §12 (name `orders`), §14
+(names `app`); `known-issues-plans.md` §p5-11 round 2 (names `orders`); `known-issues-f02.md` INDEX (unchanged, its
+entries accounted above). The other lists name none of these modules beyond what the plan loaded.
+
+| Entry | Becomes |
+|---|---|
+| arch part2 §rulings AC1 (`contentPolicy`, `draft` runs the check) | criterion: 05a AC1, AC2, AC3 |
+| arch part2 §rulings AC4 and open item 1 (start-up calls `draftsInForce`) | `p6-f04-01…m2` now depends on 05a, whose AC5 connects `db` and runs `setup()` first; the worker half is 11's (its log) |
+| arch part2 §rulings AC2, AC3, AC5, AC7, AC8; open items 2-5; round 1 finding 5; §p6-f02-06 round 2 finding 4 | dropped: `billing`, `jobs`, `db.raw`, `book-model`, `catalog`, `listFor`, card texts of f03, f04, f08; each already on its own card (07, 11, the f03/f04 cards) or accepted by the coordinator |
+| arch §11 rows 5, 7, 19 (`createOrders`' arguments; `orders.setup()` after `db.connect`) | criterion: 05a AC1, AC5 |
+| arch §11 rows 1-4, 6, 8-18 | dropped: `summary`/`held` (09), `accept` and the handlers (11), `billing` and `jobs` (07); on those cards already |
+| arch §12 findings 5-7, 10-12 | dropped: map wording for `billing`, `accounts`, `messaging`, `metering`, `ai-text`; finding 11 (rule 10's loader) is settled by `p6-f02-01…m1` AC20's loader, which 05a's tests use |
+| arch §14 finding 1 (`modules:` string for `test/helpers/`) | criterion: 05a §Out of scope and 05b AC4: they list `ebook-app/test`, never a file under it, so `claim.sh` sees the overlap |
+| plans KI §p5-11 round 2 findings 1-5 | dropped: the gate packet, factory cards and `p6-f05-11`'s log text; no `orders` code |
+
 ## Cards produced
 
 - `board/todo/p6-f02-01-order-form.md` · `p6-f02-02-topic-check.md` · `p6-f02-03-quote-tests.md` · `p6-f02-04-pay-tests.md`
@@ -154,6 +190,8 @@ lists whose headers name `accounts` and `languages`: 109 entries loaded in all.
 - `board/todo/p6-f02-08-form-complete-and-pages.md` · `p6-f02-09-price-shown-and-held.md` · `p6-f02-10-sensitive-tick-or-confirm.md`
 - `board/todo/p6-f02-11-pay-accepts-order.md` · `p6-f02-12-order-record.md` · `p6-f02-13-deadline-tests.md`
 - `board/todo/p6-f02-14-deadlines-and-delay-notice.md` · `p6-f02-15-failed-order-refund.md`
+- Re-cut 2026-12-29 (`p6-f02-recut-05`): `board/todo/p6-f02-05a-order-draft-kept.md` · `p6-f02-05b-refused-topics-read.md`;
+  edited with a dated log note: `p6-f02-05`, `-07` (AC4 note), `-08`, `-11`, and f04's `p6-f04-01-dated-disclaimer-wording.m2-gathered`
 
 ## Risks and open questions
 
@@ -176,3 +214,4 @@ owner's next bulk review), with the options weighed.
 | 12 | 07 creates `jobs` from the prototype (ADR 0002, `prototypes/job-runner/`) and `billing` in one card; if it will not finish in a day, the implementer splits by the drift protocol (jobs-and-events, then pay) rather than pushing on | 07 | implementer |
 | 13 | **Book languages in the core: English and Hindi only.** The owner's slice is "order, pay, download the PDF, in English and Hindi" (HANDOFF §Decisions 2026-12-23, core first; native readers "Hindi before the core launch; Urdu before Urdu ships"), and the map's core `languages`, `validator` and `layout` cover the two. 01 offers only them; 08 refuses any other sent by a crafted request. The other seven come with their launch under feature 12 (p5-08 plans English and Hindi; each later language its own card) | 01, 08 | owner decision 2026-12-23, no choice taken here |
 | 14 | **Language choices from known-issues f12 m4, m7 and f01 m7.** m4: (a) a page count typed in a script's own digits is read as that number and shown back in 0-9 — **recommended**: owner 2026-12-22 keeps 0-9 on screens, and a Hindi keyboard user is not told "not a whole number"; (b) refuse it with "type 0-9" — correct but hostile; (c) refuse as not a whole number — a wrong message. m7: (a) the first language of the browser's ordered list the app offers, else English — **recommended**: follows the user's own order; (b) the first entry only, else English — a French-then-Hindi browser gets English. f01 m7: (a) the language the page was shown in — **recommended**, as the entry itself suggests; (b) always English; (c) ask at first sign-in — an extra step | 01, 08 | owner-delegated 2026-12-28: recommended option, each. p5-07 and p5-08 write them into features 01 and 12 (Risk 9) |
+| 15 | **The orders base had no card** (`p6-f02-05` stopped 2026-12-29: no `content-policy` read of the list, and no `createOrders`, `draft`, `orders_orders` or start-up database). (a) re-cut: 05a builds the base and the web start-up's `db.connect` and `setup()` calls, 05b adds `content-policy.refusedTopics(lang)`, 05 keeps the screens and depends on both — **recommended**: each fits one session, cut by behaviour, and 05a shares no module with 07; (b) widen 05 to hold `content-policy` and `src/instrumentation.ts` too — over one session, and it would hold two keys `p6-f04-01…m2` needs; (c) leave the base to 07 or 11 — 07 is billing and in flight, 11 comes after 08-10, which need `draft`. Sub-choices, each the recommended one: `draft`'s answers `{refused: 'topic', category, reason, orderId}`, `{refused: 'check-unavailable', orderId}`, `{refused: 'not-found'}` (map `orders`); the page `/refused-topics`, showing each `reason` in the app language, with no translated description (surface §Routes; map `content-policy` lists the rejected alternatives); a web start-up without `DATABASE_URL` refuses, naming it; `p6-f02-07` goes on, as its billing and jobs tests build no `orders` (its log, AC4 of the re-cut) | 05, 05a, 05b, 07, 08, 11; `p6-f04-01…m2` | owner-delegated 2026-12-29: recommended option (a) and each sub-choice. `p6-f04-01…m2` now depends on 05a; 11 holds `src/instrumentation.ts` to add `billing.setup()` |

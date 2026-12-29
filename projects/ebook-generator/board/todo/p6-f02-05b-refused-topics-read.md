@@ -1,0 +1,80 @@
+---
+id: p6-f02-05b-refused-topics-read
+title: "Read the refused-topics list from content-policy, in English or Hindi"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/content-policy, ebook-app/test]
+depends_on: [p6-f02-02-topic-check]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch: card/p6-f02-05b-refused-topics-read
+created: 2026-12-29
+---
+
+# p6-f02-05b-refused-topics-read — Read the refused-topics list from content-policy
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+`content-policy` exports `refusedTopics(lang)`, the one read of `policy_refused_topics` other modules and `app` may
+use, so `p6-f02-05`'s public refused-topics page lists exactly what `checkTopic` refuses. Cut out of `p6-f02-05` by
+`p6-f02-recut-05` (plan Risk 15; map row `content-policy`, with the alternatives it rejected).
+
+## Why these dependencies
+
+`p6-f02-02-topic-check` (the module, its table and seed). It shares no module with `p6-f02-07` (in progress). It holds
+`content-policy`, as `p6-f04-01-dated-disclaimer-wording.m2-gathered` does: `claim.sh` keeps the two apart.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given `lang` `en` or `hi`, when `refusedTopics(lang)` is called (a module-level export beside `setup`, no
+  instance, no model call), then it answers `[{category, reason}]`, one entry per row of `policy_refused_topics`,
+  ordered by `category`, `reason` the row's sentence in `lang` (the same text `checkTopic` returns for that category).
+- [ ] AC2 — Given any other `lang` (another offered-later language, an empty string, `undefined`), then it answers
+  `{error: 'invalid-input', field: 'lang'}` and never throws, as `disclaimer` does.
+- [ ] AC3 — Given the seeded table, then a test shows every category `checkTopic` can refuse appears in both languages,
+  and that a row added to the table appears without a code change.
+- [ ] AC4 — Given the card, then the English-only `description` column stays internal (the check's prompt text) and is
+  not returned; `checkTopic`, `disclaimer`, `draftsInForce` and `setDisclaimer` and their tests are unchanged; the new
+  tests are in a new file under `test/`, and no file under `test/helpers/` changes.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `content-policy`), §Rules every module keeps (2) | the interface and the rejected alternatives |
+| `projects/ebook-generator/architecture/module-map-surface.md` §Routes (the `/refused-topics` row) | who reads it |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` INDEX only | every entry is accounted in the plan |
+
+## Out of scope
+
+- The page that shows the list, and its words → `p6-f02-05`. Translated descriptions or category titles → not in the
+  core (Risk 15).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed.
