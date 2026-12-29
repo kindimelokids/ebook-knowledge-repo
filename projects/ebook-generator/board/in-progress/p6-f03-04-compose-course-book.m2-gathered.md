@@ -4,14 +4,14 @@ title: "Course layout: each element in theme.css's style, and the answer key's \
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-30T03:28:39+0530
+branch: card/p6-f03-04-compose-course-book.m2-gathered
 created: 2026-12-30
 ---
 
@@ -80,3 +80,4 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, at the coordinator's request): seeded from that card's round 2 Mediums 2 and 3. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
