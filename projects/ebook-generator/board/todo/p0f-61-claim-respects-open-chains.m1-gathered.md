@@ -5,7 +5,7 @@ phase: 0
 agent: implementer
 status: todo
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/standards/claim-protocol.md, factory/INDEX.md]
-depends_on: [p0f-61-claim-respects-open-chains]
+depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-61-claim-respects-open-chains round 1, 2026-12-29
@@ -109,3 +109,4 @@ Round 2 findings 1-3, verbatim (review of p0f-61-claim-respects-open-chains roun
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from `p0f-61-claim-respects-open-chains` round 1, Mediums 3-7.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-61 round 2 findings 1-3 appended (AC6-AC8).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
