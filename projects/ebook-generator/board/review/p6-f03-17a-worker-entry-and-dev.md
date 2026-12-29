@@ -112,7 +112,25 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high). Verdict verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/worker/index.ts:20-29 (`ENV_FILES`, `loadEnvFiles`), :76 | AC2 says the worker reads its settings "as `next dev` does", but it reads `.env.local` (and `.env.development*`) whatever `NODE_ENV` is. Next's loader (`@next/env` `loadEnvConfig`) uses mode `test` when `NODE_ENV=test`: it skips `.env.local` and reads `.env.test.local`, `.env.test`, `.env`. Shown on a synthetic folder holding `.env.local` with `IMAGE_PROVIDER=placeholder` and `AI_LIVE=on`, run with `NODE_ENV=test`: Next loaded no files and set neither variable; `loadEnvFiles` set both. | The pending suite on master, `tests/f03-generation/startup.test.ts:62`, starts the worker with `cwd` the repo root and `NODE_ENV: 'test'`. Its case at `:94` expects "IMAGE_PROVIDER unset → the worker stops". The owner's checkout has a `.env.local`, and this card's handoff tells the owner to put `IMAGE_PROVIDER=placeholder` in it. There the worker picks that value up, becomes ready instead of exiting, and the case fails on its 90 s wait (p6-f03-12's run). Card worktrees have no `.env.local`, so no implementer or reviewer will see it. Second effect: the demo's `AI_LIVE=on` and the owner's real key, both in `.env.local`, reach any worker a test starts from the repo root. Only a test that blanks them is safe, which `test/helpers/server.ts:39-41` does for the web. When p6-f03-17 runs attempts in a spawned worker, the owner's `npm test` can make paid DeepSeek calls. |
+| 2 | Medium | src/worker/dev.ts:19 | `runBoth` has no `'error'` listener on either child. A spawn failure (ENOENT) throws an uncaught exception in the runner and leaves the other child running. | Reproduced with the web command missing: the runner crashed with "Unhandled 'error' event … spawn ENOENT", exit 1, and the stand-in worker kept running with parent 1. Real trigger: `node src/worker/dev.ts` (the handoff's own smoke command) from a shell whose PATH lacks `node_modules/.bin`. The orphaned worker waits 120 s in local mode, or runs indefinitely when `DATABASE_URL` is set. That breaks "either exiting stops the other". |
+| 3 | Medium | src/instrumentation.ts:47-48 | The wait on `3D000` (database not created yet) and `57P03` (starting up) has no test. A mutant that drops `3D000` survives the suite; the AC1 test only reaches the window by timing luck. | If that branch regresses, the first `npm run dev` on a fresh `LOCAL_PG_DIR` fails some of the time. That happens when the worker polls between the web's `server.start()` and its `create database ebook`. The worker then refuses with the misleading "LOCAL_PG_PORT … is answered by a server that is not this checkout's Postgres (database "ebook" does not exist)". |
+| 4 | Medium | src/instrumentation.ts:68 | The worker-mode refusal of another checkout's Postgres (`real(found) !== real(dir)`) has no test. A mutant that deletes it survives. | If that check regresses, a worker whose `LOCAL_PG_PORT` is answered by another checkout's Postgres runs every `setup()` migration and installs pg-boss's schema in that checkout's `ebook` database. Only after that does the web refuse and the runner stop both. |
+| 5 | Low | src/worker/index.ts:43-46 | "Reads every setting first, so a missing one stops it before anything is opened" has no test. A mutant that moves `images.settingsFromEnv` after `databaseUrl` and `db.connect` survives. | In local mode with no web running, a missing `IMAGE_PROVIDER` would be reported only after the 120 s database wait. |
+| 6 | Low | src/worker/dev.ts (the `process.on('SIGINT', stopBoth)` line) | The runner's SIGINT handler has no test. A mutant that removes it survives. | Little effect: Ctrl-C sends SIGINT to the whole process group anyway (checked live: nothing was left). A runner sent SIGINT alone, without its group, would die and leave both children running. |
+| 7 | Low | src/instrumentation.ts:87 | The comment says the exit hook's SIGTERM is one "a waiting worker handles itself". The worker installs its handlers only after `worker ready`. The hook's harm was to the ready worker (exit 143 instead of 0); mutant M15 confirms that. | A reader who later moves the import back for the web believes only the waiting phase matters. |
+
+Notes: Diff 40a7efe..ed2be94, 7 files, all declared, tests first. Trial merge onto 894c19f: 569 tests, 568 pass, 0 fail, 1 skip; tsc clean; build 0. Live npm run dev stopped four ways, with nothing left. Mutants: 20 of 24 killed; the survivors are #3-#6. Web and worker share makeAi. The fake AI cannot make a book in 17a. The worker never starts Postgres. The lazy import does not affect the web or the shared test Postgres. No key printed. `worker ready` does not say whether the AI is fake or live (for p6-f03-17).
+````
+
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ## Handoff log
 
