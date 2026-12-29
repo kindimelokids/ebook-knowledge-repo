@@ -133,6 +133,31 @@ check "  it tried exactly 3 times"                equal "$(wc -l < "$TMP/hook" |
 check "  nothing pushed, worktree kept"           test -d "$M" && nothing_pushed
 check "  the app and caller are untouched"        untouched
 
+# --- the suite must leave the tree as it found it (p0f-64.f1) -----------------------------
+mkapp
+check "suite edits a tracked file: exit 5, nothing pushed" code 5 c1 --suite 'echo changed > c1.txt'
+check "  the message names the edit"             says "c1.txt"
+check "  the worktree is kept"                    test -d "$M"
+check "  the app and caller are untouched"        untouched
+
+mkapp
+check "suite adds an untracked file: exit 5, nothing pushed" code 5 c1 --suite 'touch new.txt'
+check "  nothing pushed"                          nothing_pushed
+
+mkapp
+check "suite commits: exit 5, nothing pushed"     code 5 c1 --suite 'git commit -q --allow-empty -m made-by-suite'
+check "  the message says HEAD moved"             says "HEAD"
+check "  nothing pushed"                          nothing_pushed
+
+mkapp; printf '*.tmp\nnode_modules\n' >> "$APP/.git/info/exclude"
+printf '#!/usr/bin/env bash\n[ -e cache.tmp ] && echo stale >> "%s/stale"\ntouch cache.tmp\n[ -e node_modules/k ] && echo kept >> "%s/kept"\nmkdir -p node_modules && touch node_modules/k\nexit 0\n' "$TMP" "$TMP" > "$TMP/suite3.sh"; chmod +x "$TMP/suite3.sh"
+rm -f "$TMP/stale" "$TMP/kept" "$TMP/hook"
+printf '#!/bin/sh\nn=0; [ -f "%s/hook" ] && n=$(wc -l < "%s/hook")\necho x >> "%s/hook"\n[ "$n" -ge 1 ]\n' "$TMP" "$TMP" "$TMP" > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+check "first push declined, origin unmoved: the re-run succeeds, exit 0" code 0 c1 --suite "$TMP/suite3.sh"
+check "  the card is on origin"                   origin_has c1.txt
+check "  the re-run did not see the first run's ignored file" test ! -e "$TMP/stale"
+check "  node_modules was kept for the re-run"    test -e "$TMP/kept"
+
 # --- leftovers of an earlier run ---------------------------------------------------------
 mkapp; mksuite 0
 g worktree add -q --detach "$M" origin/master 2>/dev/null || { mkdir -p "$(dirname "$M")"; g worktree add -q --detach "$M" origin/master; }
