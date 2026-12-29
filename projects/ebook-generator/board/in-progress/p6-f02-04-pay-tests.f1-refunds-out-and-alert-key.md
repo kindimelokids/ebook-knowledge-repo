@@ -4,7 +4,7 @@ title: Fix surviving finding — refunds-out-and-alert-key
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-pay]
 depends_on: []
 repo: ebook-app
@@ -13,9 +13,9 @@ parent: p6-f02-04-pay-tests
 depth: 1
 source: review of p6-f02-04-pay-tests round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T15:53:03+0530
+branch: card/p6-f02-04-pay-tests.f1-refunds-out-and-alert-key
 ---
 
 # p6-f02-04-pay-tests.f1-refunds-out-and-alert-key — fix the two surviving Highs (refunds out of the suite, one alert key per payment) and Mediums 3-6
@@ -127,3 +127,4 @@ payment passes 28/28 of billing-pay. Mediums 3-5, each mutant passes. See each r
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p6-f02-04-pay-tests round 2 (depth 1); filled in by the coordinator's test-writer.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
