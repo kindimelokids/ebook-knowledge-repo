@@ -3,15 +3,15 @@ id: p0f-61-claim-respects-open-chains
 title: Read a split code card's chain from a script, and make claim.sh respect an open chain
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/chain.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/tests/chain.sh]
 depends_on: []
 repo: knowledge-repo
 severity: High
 source: p0f-26-merge-policy-for-split-code-cards round 2 (Highs 1-3, Mediums 4-5) and round 1 (High 2, High 3); seeded by the coordinator's decision, 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T10:31:36+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -106,3 +106,4 @@ there are only two — see `standards/review-loop.md#pre-flight`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: seeded from the coordinator's decision after
   `p0f-26` round 2 (owner-delegated 2026-12-29: recommended option): chain state comes from a
   script, not prose.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
