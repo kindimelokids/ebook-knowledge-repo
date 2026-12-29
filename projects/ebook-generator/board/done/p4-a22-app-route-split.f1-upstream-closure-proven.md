@@ -3,7 +3,7 @@ id: p4-a22-app-route-split.f1-upstream-closure-proven
 title: "ADR 0011 Follow-up: an edge list after which no open card loses an upstream card, proven by a full upstream diff"
 phase: 4
 agent: architect
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/app-route-split/measure.py, projects/ebook-generator/prototypes/app-route-split/run-output.txt, projects/ebook-generator/prototypes/app-route-split/README.md, projects/ebook-generator/prototypes/app-route-split/diff_up.py, projects/ebook-generator/prototypes/app-route-split/diff-output.txt, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
@@ -137,3 +137,4 @@ Closure: Passed. Findings 1-5 (3 Medium, 2 Low) to `architecture/known-issues-ar
   card done since as no loss; README §Whitelist re-derived (141), outputs regenerated. Chain unchanged: 52 → 47.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 PASS pasted; findings 1-5 to `known-issues-architecture-part2.md`
   on the coordinator's instruction (a file outside `modules:`, held by no in-flight card); closed Passed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/, claimed as 's-Prashants-MacBook-Pro-29c28627'. Passed: round 1 VERDICT: PASS
