@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: in-progress
-modules: [ebook-app/tsconfig.json]
+modules: [ebook-app/tsconfig.json, ebook-app/test]
 depends_on: []
 repo: ebook-app
 created: 2026-12-29
@@ -38,12 +38,12 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 
 ## Acceptance criteria
 
-- [ ] AC1 — `tsconfig.json`'s `include` covers `tests/**/*.ts` (every suite under `tests/`, its `support.ts` included).
-- [ ] AC2 — On master with both pending suites present (`tests/f02-quote`, and `tests/f02-pay` if its chain has merged; if not,
+- [x] AC1 — `tsconfig.json`'s `include` covers `tests/**/*.ts` (every suite under `tests/`, its `support.ts` included).
+- [x] AC2 — On master with both pending suites present (`tests/f02-quote`, and `tests/f02-pay` if its chain has merged; if not,
   its branch tip merged in a throwaway worktree, nothing committed from it), `npx tsc --noEmit` exits 0 and `npm run build`
   exits 0. Record both commands, the commit and the exit codes. Failing first: show that a deliberate type error in a
   `tests/` file is reported by `tsc` after the change and not before (reverted, not committed).
-- [ ] AC3 — `npm test` stays green on master (`tests/PENDING` unchanged).
+- [x] AC3 — `npm test` stays green on master (`tests/PENDING` unchanged).
 
 ## Files to load
 
@@ -72,3 +72,5 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 
 - 2026-12-29 architect of `p6-f02-adr-0010-pending-runner` (s-Prashants-MacBook-Pro-94498ec3): seeded from that card's round 1 finding 3, on the coordinator's instruction. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 coordinator: added AC4 (guard test) and `ebook-app/test` to modules. Other cards hold `ebook-app/test` but touch other files; this card adds only the new `test/tsconfig-include.test.ts`.
+- 2026-12-29 implementer: done on ebook-app `fce8d75` (branch card/p6-f02-tsconfig-tests, pushed, not merged; base master `ebe800b`). AC1: `"tests/**/*.ts"` added to include. AC2: with tests/f02-quote and tests/f02-pay both present on master, `npx tsc --noEmit` exit 0 before and after (no errors in either suite); `npm run build` exit 0. Failing first: a deliberate `tests/f02-quote/zz-err.ts` type error gave exit 0 before the change, exit 2 (TS2322) after; reverted. AC3: `npm test` 166 pass, 0 fail, tests/PENDING unchanged. AC4 (coordinator): `test/tsconfig-include.test.ts` runs `tsc --listFilesOnly` and asserts both suites' support.ts are listed; written first, failed without the include change (support.ts not listed), passes with it.
