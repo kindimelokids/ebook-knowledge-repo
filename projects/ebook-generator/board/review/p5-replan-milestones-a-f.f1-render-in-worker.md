@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f1-render-in-worker
 title: Fix surviving finding — render-in-worker
 phase: 5
 agent: planner
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p6-f03-17c-render-in-worker.md, projects/ebook-generator/board/in-progress/p6-f03-17a-worker-entry-and-dev.md, projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md, projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-30T02:20:07+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-replan-milestones-a-f.f1-render-in-worker — fix surviving finding: render-in-worker
@@ -103,3 +105,4 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
   line); the three C log lines name 17a and 17c; f03-05 log line; milestones §A, §In-flight, §Decisions and HANDOFF
   §Next action updated, `f03-04` stated as built whole (no `f03-04a`). A's chain stays 5. Next: `reviewer-plan`, Opus
   5.5 at `high`, fresh (graded neither round of the parent).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). f03-17c seeded; A chain 5; reviewer-plan Opus 5.5 high, fresh
