@@ -30,10 +30,13 @@ test card must change is on [known-issues-architecture.md](known-issues-architec
   the pay request, and a second mechanism beside `draft`/`accept`; the quote id kept in the browser (a topic, extras or
   language change moves no quote row, so the server could not tell a changed order without keeping the form, which
   `draft` does anyway).
-- **A19** A publisher's events reach a subscriber through the publisher's `subscribe(eventName, handler)`, called by the
-  subscriber's own factory on the instance `app` passes it (`createOrders({billing, ...})` registers its
-  `PaymentConfirmed` and `PaymentFailed` handlers). The dependency still points down. Beat: `app` registering each
-  handler (a subscriber built without its wiring is silently deaf, and the handler is the subscriber's code anyway).
+- **A19** Every publisher registers handlers with `on(eventName, handler(event))`, one name for all of them (`billing`'s
+  `subscribe` stays the plan's start). The subscriber exports each handler (`orders.onPaymentConfirmed`,
+  `onPaymentFailed`), and `app` registers it once, in the worker entry, before `jobs.start()`: the map's `app` row,
+  p6-f02-11 and p6-f02-14 already say `app` wires subscriptions. A test wires the same two lines itself. The
+  dependency still points down. Beat: the subscriber's factory registering its own handlers (round 1 of this card:
+  `createOrders` would then need a `billing` instance before `p6-f02-07` exists, and a second registration in `app`
+  would run every handler twice); `subscribe` as the event name (`billing` already has a `subscribe`, the plan).
 - **A20** A port's fake is exported through its module's `index.ts` (`ai-text`'s `fakeAdapter`, `billing`'s
   `createFakeProvider`), for tests and the local stand-ins (ADR 0002 Decision 1); vendor adapters never are. Beat:
   tests importing `<module>/adapters/fake/` (rule 1; and `app`, which runs the fake locally, may import only `index.ts`).

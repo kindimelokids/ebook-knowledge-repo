@@ -50,7 +50,7 @@ Tests before code for module-map rule 6 as `library.addVersion` keeps it over ev
 | `factory/standards/definition-of-done.md` §Code — a test-first card | the gate: a failing suite |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
 | `projects/ebook-generator/plans/feature-08-library.md` §Library interface (rows 11-13), §Risks rows 2, 18 | the shapes under test |
-| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `validator`, `content-policy`), §Rules every module keeps (6, 9), §Choices this map makes (A10, A11) | the rules and the raced page |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `library`, `validator`, `content-policy`), §Rules every module keeps (6, 9); `projects/ebook-generator/architecture/module-map-choices.md` (A10, A11) | the rules and the raced page |
 | `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (rows `freeChecks`, disclaimer rule, `ValidationRecord`) | `ctx`, the rule, the record |
 | `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface (rows `addVersion`, `seal`), §Risks row 3 | the save and the seal it must keep |
 | `projects/ebook-generator/architecture/book-schema.md` §Versioning, §What the schema does not check | what a version holds; the page put in by the caller |
@@ -80,3 +80,4 @@ Known-issues lists by the rule for `library` (re-run 2026-12-29): the 4 above; n
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f04-09`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 finding 8): Files to load points the map's §Choices at `module-map-choices.md`, where A1-A21 moved. No criterion changed.

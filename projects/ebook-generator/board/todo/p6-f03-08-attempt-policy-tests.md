@@ -52,7 +52,7 @@ A test-first card: a failing suite in `ebook-app/tests/f03-generation/` for `gen
 | `projects/ebook-generator/board/todo/p6-f03-11-save-only-a-passing-book.md` §Acceptance criteria | criteria to test |
 | `projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md` §Acceptance criteria | criteria to test |
 | `projects/ebook-generator/specs/features/feature-03-generation.md` §Acceptance criteria, §Open questions (D2, D3, D6) | the behaviour |
-| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `jobs`), §Choices this map makes (A4) | the interfaces |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `generation`, `jobs`); `projects/ebook-generator/architecture/module-map-choices.md` (A4) | the interfaces |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Queues, capacity and the scheduler (row `generation.attempts`), §The core-first slice, traced | queues, restarts |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9; §ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6 | by the rule (`generation`); AC4 |
@@ -83,3 +83,4 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC2, AC3 follow the seal (plan Risk 3 (g)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read, tested by overlapping the seal and the save) and Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) must be settled by this card's author and reviewer.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC3: the render fake returns non-PDF or text-free bytes (`plans/feature-04-validator.md` Risk 12, coordinator note). No other criterion changed.
+- 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1 finding 8): Files to load points the map's §Choices at `module-map-choices.md`, where A1-A21 moved. No criterion changed.

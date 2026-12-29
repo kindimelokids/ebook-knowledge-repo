@@ -85,3 +85,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
+- 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1): the module map changed what this card builds or calls; see `architecture/known-issues-architecture.md` §p6-f02-map-sync row 1: `orders` is built as `createOrders({now, catalog, accounts})`, `billing` optional and used only by `accept`, so `draft`, `reopen`, `summary` and `held` are built and tested before `p6-f02-07`. No criterion changed.

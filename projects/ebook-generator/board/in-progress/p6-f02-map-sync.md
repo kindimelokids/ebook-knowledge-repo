@@ -77,6 +77,20 @@ numbers are of this commit. Code read at ebook-app main `14e521c` with `git show
   limit, capacity; `jobs_keys`, `jobs_steps`, `jobs_lost`, `jobs.giveup`) now present, no module added or removed.
   `factory/scripts/tests/known-issues-rule.sh`: ok.
 
+**Round-1 fix** (2026-12-29, same session; line numbers of this commit). **High 1:** event registration is `on(eventName,
+handler(event))` for every publisher (map:71, `billing` row map:52, "not `subscribe`, which starts the plan"); `billing.subscribe`
+stays the plan's start (account-deletion.md:101 unchanged). **High 2:** one wiring owner, `app`: the subscriber exports its
+handlers (`orders.onPaymentConfirmed`, `onPaymentFailed`, map:58) and the worker entry calls `billing.on(...)` once, before
+`jobs.start()` (map:71, `app` row map:100 restored to "wires all subscriptions"); A19 rewritten (choices:33), so the `app` row,
+map:69, p6-f02-11's Goal and p6-f02-14 stand as written; tests wire the same two lines. **High 3:** `createOrders({now, catalog,
+accounts, billing?})`, `billing` needed only by `accept` and the handlers (map:58), so p6-f02-09 builds `draft`/`reopen`/
+`summary`/`held` without it; KI row 4 (`known-issues-architecture.md`:190) states the f02-quote suite connects a real `db`
+(embedded Postgres) and `seedLocal()` runs `catalog.setup()`. KI rows 1-14 (:187-200) now tell p6-f02-03, p6-f02-04, p6-f02-11 and
+p6-f02-14 what to change; coordinator-edit notes on the todo cards 03, 09, 11 and 14 (04 is in review/: its row stands in KI).
+Also fixed: **4** `setup()` on the `billing` and `orders` rows (KI row 7 tells p6-f02-04); **8** the four cards' Files to load
+now name `module-map-choices.md` (coordinator edit, noted on each); **9** `architecture/INDEX.md` counts. Findings 5, 6 (rest),
+7, 10, 11, 12 copied to `known-issues-architecture.md` §p6-f02-map-sync round 1 (:202). `known-issues-rule.sh`: ok.
+
 **Map split.** The new choices would have taken the map past 300 lines, so its §Choices (A1-A15) moved to `choices`
 with A16-A21, and a pointer section with the same heading stays (`index-first.md` §Size limits; the `p5-10` precedent).
 Map 293 → 275 lines. `architecture/INDEX.md` gains the row (not in `modules:`, an index line only).
@@ -123,3 +137,4 @@ Notes: Reviewed knowledge-repo 294ce25 (author b955a56) against ebook-app 14e521
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: work complete. Map rows `db`, `jobs`, `metering`, `catalog`, `ai-text`, `content-policy`, `billing`, `orders` now match ebook-app `14e521c` and the accepted test-card interfaces; rules 2, 4 and a new rule 10; §Allowed calls gains `subscribe` and type-only imports (this also settles `p6-f02-02-topic-check` finding 8, carried by its `.m1-gathered`: no code change needed); Choices split to `module-map-choices.md` (A16-A21 new). ADR 0009 (proposed) amends ADR 0004 §Settings. `account-deletion.md` gains `db_migrations` and the `jobs` tables. **For the test cards** (full table in `known-issues-architecture.md` §p6-f02-map-sync): **p6-f02-03** — `orders.priceHold` rejected: use `createOrders({now, catalog, billing, accounts})`, `draft(form, {userId, orderId?})` + `summary(orderId)` for `show`, `draft` + `held(orderId)` for `forPayment` (`null` = reshow), `reopen(orderId)` for `leave`; no `currency` argument (₹ until f09's `billing.currencyFor`); Standard is `{refused: 'not-for-sale'}` from `summary`/`accept`, not a reshow; `createCatalog({now})` as already written. **p6-f02-04** — `createOrders` without `jobs`; call `summary(orderId)` before `accept`, which answers `{paymentId, quote}` (or `{reshow}` with no quote shown); import `createFakeProvider` from `billing/index.ts`, not `billing/adapters/fake/index.ts`; a tampered quote is refused `{refused: 'quote'}`; `await` every `catalog` call (`support.ts` `quoteFor` does not); the "no `.tsx` re-export" wording follows m1 AC20's choice. Left for code: `content-policy`'s built `costRef` default `{}` (the map now has it required: `p6-f02-02-topic-check.m1-gathered` finding 10) and `AI_USD_INR=0` (finding 7; ADR 0009 says more than zero). Noted, not in scope: `accounts` exports `refuseStandInUnlessLocal`, which the map's row does not list.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). map level with f02 as built; ADR 0009; priceHold rejected
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fixing Highs 1-3
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 fixes: Highs 1-3 (`on` for event registration, `app` wires every subscription, `billing` optional in `createOrders`; KI rows for 03, 04, 11, 14), Mediums 4 and 8 and Low 9 fixed; 5, 6 (rest), 7, 10-12 to `known-issues-architecture.md`. Ready for round 2.

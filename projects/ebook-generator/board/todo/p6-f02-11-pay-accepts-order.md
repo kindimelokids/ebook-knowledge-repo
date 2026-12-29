@@ -91,3 +91,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
+- 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1): the module map changed what this card builds or calls; see `architecture/known-issues-architecture.md` §p6-f02-map-sync rows 5, 6 and 13: `app` keeps the wiring, in the worker entry, as `billing.on('PaymentConfirmed', orders.onPaymentConfirmed)` and `billing.on('PaymentFailed', orders.onPaymentFailed)`; event registration is `on`, not `subscribe` (the plan's start); `orders` registers nothing itself. No criterion changed.
