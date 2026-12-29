@@ -4,7 +4,7 @@
 > KICKOFF §7: the Phase 5 gate is **"No overlapping/vague tasks"**. It needs no owner sign-off; the reviewer's verdict on
 > this card and the checks below are its evidence (`factory/agents/orchestrator.md` §Gates). The owner answers only §1,
 > the bulk review promised under autopilot (HANDOFF §Decisions 2026-12-22, 2026-12-28). Checks were run at `f10b11e1`
-> (this card's claim) and again before release. Paths are under `projects/ebook-generator/` unless they start with
+> (this card's claim) and again at `f6747e0f`, before release: same results. Paths are under `projects/ebook-generator/` unless they start with
 > `factory/` or `/private/tmp/`.
 
 ## INDEX
@@ -163,7 +163,7 @@ factory cards, no `p6-` card depends on any of them.
 | `p0f-56.m1` · `p0f-57.m1` | same | both todo |
 | `p0f-54.m1` · `p0f-55.m1` | `factory/standards/review-loop.md`; `factory/agents` ~ `factory/agents/reviewer-spec.md` | both todo |
 | `p0f-54.m1` · `p0f-56.m1` | `factory/scripts/release.sh` | both todo |
-| `p0f-54.m1` · `p0f-61` | `factory/scripts/split.sh` | `p0f-61` in review: `p0f-54.m1` is held until it closes |
+| `p0f-54.m1` · `p0f-61` | `factory/scripts/split.sh` | `p0f-61` in progress (round 1 FAIL, being fixed): `p0f-54.m1` is held until it closes |
 | `p0f-57.m1` · `p0f-61` | `factory/scripts/lib.sh` | same |
 
 **Check 2, suite-walk closure.** `python3 -I /private/tmp/claude-501/s/911132847170/scratchpad/p511/walk.py projects/ebook-generator/board`
@@ -235,7 +235,7 @@ cards failing a check: 0
 
 1. **`p6-f02-01-order-form` is the first claimable card**, and today the only one: its one dependency, `p5-10`, is done.
    Every one of the 103 `p6-` cards reaches `p5-10` through its closure.
-2. **`p0f-61-claim-respects-open-chains` must pass before any build card splits** (in `review/` now). Until it does,
+2. **`p0f-61-claim-respects-open-chains` must pass before any build card splits** (in progress after its round 1 FAIL, `27ddc70b`). Until it does,
    open split-code chains are guarded by hand (HANDOFF §Decisions 2026-12-29). Then `p0f-26…f1`, `…f2` (todo).
 3. **Before Phase 6 code** (HANDOFF §Next action): `p0f-26` (a split code card never merges with a known defect) and
    `p0f-57` (`board-scripts.sh` fails from the fold).
