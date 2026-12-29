@@ -103,7 +103,23 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card, chain card) on 2026-12-30, 2 items fixed (a stand-in left hanging by a test killed mid-run: the hand-passed limit makes every hang end; the first draft of the sweep test counted footers as followers, so 9 pt runs are skipped).
+- App branch `card/p6-f03-05-render-screen-pdf.f1-stable-tests`, head `508d973`, from the tip `origin/card/p6-f03-05-render-screen-pdf` (`8beb441`); tests first (`81bf659`, failing on `8beb441`: 7 timing/settings tests failed or hung), then the fix. `chain.sh --check-base` exit 0 (`ok: HEAD holds every closed card of chain 'p6-f03-05-render-screen-pdf'`).
+- **How the tests are now deterministic (AC1, AC2):** the stand-in builds its call record aside and renames it into place, then writes `ready-<command>`; a command it is told to `hang` waits for a signal, never on wall time. The render's one time limit is an injectable `AbortSignal` (`createRender({timeLimit})`, default `AbortSignal.timeout(timeoutMs)`), so a test passes the limit itself, only after the stand-in is ready. Every timing-dependent test found was converted: the work-folder test (stopped case), the whole-render test, the SIGTERM-ignoring test, the late-exit-0 test; the default-limit test keeps the real clock but its outcome does not depend on when the limit passes (a hanging engine is stopped either way), with no elapsed-time assertion left anywhere.
+- **Run counts (AC1):** "the work folder is removed after every render": 30 of 30 isolated; 6 of 6 with 6 copies at once, and 12 of 12 in two more batches of 6. "the time limit is for the whole render": 30 of 30 isolated; 6 of 6 at once, and 12 of 12 in two more batches. The whole `test/render.test.ts` (stand-in tests) as 6 copies at once: 6 of 6, 30 of 30 tests each.
+- **Mutants, each alone, each killed:** m34 (`if (stopped && code !== 0)`), m31 (`table.header(repeat: false, …)`), m32 (`breakable: true`), m40 (extras heading `sticky: false`; fails on "the heading \"How much did you learn?\" on page 40 is followed on its page").
+- AC3 (Medium 6): `settingsFromEnv` resolves both settings with `path.resolve`; the test runs relative settings through the check and a render, which gets the absolute `--font-path`.
+- `npm test` 610 tests: 602 pass, 0 fail, 8 skipped (the real-engine tests, with no Typst); then `tsc --noEmit` exit 0; then `npm run build` exit 0. With the scratchpad Typst 0.15.1 and the font copies: `test/render.test.ts` 38 of 38.
+- pre-review.sh output:
+```
+pre-review p6-f03-05-render-screen-pdf.f1-stable-tests: origin/master...HEAD in /Users/prashantkumar/projects/ebook/ebook-app-wt/knowledge-repo-p4-07/p6-f03-05-render-screen-pdf.f1-stable-tests
+PASS (a) every changed file is under a declared module
+PASS (b) no relative new URL with import.meta.url under src/
+PASS (c) a test-only commit precedes the first commit that touches src/
+PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added under src/, test/ or tests/
+PASS (e) the working tree is clean
+OK pre-review p6-f03-05-render-screen-pdf.f1-stable-tests: all checks passed
+```
 
 ## Review
 
@@ -117,3 +133,4 @@ The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: filled in by the coordinator's decisions of 2026-12-30 (owner-delegated):
   Highs 1-2 in one card; Mediums 3, 6, 7 folded in (rule 6 exception, recorded); 4 and 5 to `p6-f03-05b`. Reproduced on `8beb441`.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer): built at app `508d973`; released to review. Interface change: `createRender` takes `timeLimit?` (noted on `.m1-gathered` AC1). When this card passes it is the chain's last: its reviewer runs `chain.sh --may-merge`, and the closer merges the chain (split-code-cards.md §Closing a chain card, rule 3).
