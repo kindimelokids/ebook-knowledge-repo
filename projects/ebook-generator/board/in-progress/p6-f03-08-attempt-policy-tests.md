@@ -71,16 +71,23 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first card) on 2026-12-30: 5 items fixed in the first pass
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first card) on 2026-12-30, round 1: 5 items fixed in the first pass
   (the key check counted the module's own queue keys, now only `generation:<jobId>:late|succeeded|ended`; the render fake took the last
   caller's job when two ran, now the book is found by its order's topic; a sealed save's file check assumed an empty blob folder; the
-  quiet check waited on a retry row an hour away; a type error in `startup.test.ts` that `next build` found). Each test's name begins with its
-  card and AC; all 36 fail today with a message naming the missing behaviour, none with an import error; `tests/PENDING` lists the suite.
-
+  quiet check waited on a retry row an hour away; a type error in `startup.test.ts` that `next build` found).
+- [x] Round 2 (2026-12-30), Highs 1-7 and Lows 9-10: each fixed and each killed by a throwaway wrong model of `generation` (written only to
+  run the suite, removed before the commit). Kills: H1 a `start` with no `lateAt < endAt` check fails the malformed-policy test, and the race
+  tests now use valid policies (`nearPolicy` asserts it); H2 a model that ignores `ok` fails the `images` answers test; H3, H4 a worker
+  entry with no `IMAGE_PROVIDER` check fails the unset test (the worker is spawned with `IMAGE_PROVIDER=placeholder`, at `src/worker/index.ts`, D1);
+  H5 a late timer that reads the job before taking its lock fails the new job-row test (the lock is taken after the row exists, success queued first);
+  H6 a model that ignores `freeChecks`' `passed` fails the overflow test (and `image-missing` and the never-passing book are tests too); H7 a model that
+  never sets the `files` stage fails the `files` check; L10 a generic error fails the check that a refusal names its field. With D3 there is no cap
+  (`maxAttempts` 5 runs 5 attempts). The unmutated model passed all 41 tests.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: `JobEnded` decides an order's refund). Author: `test-writer`, Sonnet 5.5 at `high`.
 - Round 1: FAIL, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high). Highs 1-7 fixed in round 2; Medium 8 goes to the planner card; Lows 9, 10 fixed.
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
 
 ````
 VERDICT: FAIL
@@ -136,3 +143,9 @@ Notes: 36 of 36 fail today for the right reasons, with no import error. On the t
 - 2026-12-30 coordinator (owner-delegated: recommended option): `ebook-app/tests/PENDING` added to `modules:`. The card has to add its suite's PENDING line, and no active card holds the file. This clears pre-review (a).
 - 2026-12-30 coordinator decisions (owner-delegated, recommended option) for round 2: D1 worker entry `ebook-app/src/worker/index.ts`; D2 policy times are `Date` objects, `start` refuses a missing or invalid time, `lateAt >= endAt`, `maxAttempts` < 1; D3 no fixed attempt cap in `generation` (map A4); D4 `createGeneration` takes `validator: {judge}` as master's `createValidator` returns it and `freeChecks` as a separate plain function (A16); D5 the timers' own queue stays.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to in-progress/. round 1 FAIL: fixing Highs 1-7
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer, round 2): **Highs 1-7 and Lows 9-10 fixed, awaiting round 2.** Branch rebased onto `origin/master` (real `images`, `validator`) and
+  force-pushed with lease; one commit. Medium 8 is the planner card's. **Command:** `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f03-generation/**/*.test.ts'` from `ebook-app`.
+  **Expected failures today: 41 of 41 fail, 0 pass** (attempts 8, deadlines 9, save 17, events 4, startup 3): 38 "...: the module generation is not built (src/modules/generation/index.ts does not exist)",
+  the web start-up test "did not create validator_reports, library_books, ..., generation_jobs", the two worker tests "the worker entry src/worker/index.ts does not exist (coordinator decision D1)".
+  D1-D5 are in `VERIFY.md` §Settled interfaces (D2 Date times and refusals, D3 no cap, D4 `validator: {judge}` plus `freeChecks`, D5 timers' queue); the stage rule (checking while render, free checks and judge run, `files` while the
+  PDF is put in the library) is mine, item 9. Full `npm test` 457 pass, 0 fail; `tsc` and `next build` clean; `pre-review.sh` passes (a) to (e).
