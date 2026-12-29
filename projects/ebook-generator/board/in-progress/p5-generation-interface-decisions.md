@@ -4,7 +4,7 @@ title: "Record the generation interface choices and the worker entry path in the
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md]
 depends_on: []
 milestone: M1
@@ -113,3 +113,4 @@ Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in
   queue). Not edited: `plans/milestones.md` (this card is not in its M1 list; `p6-f02-11`'s new dependency is done
   before it matters) and ADR 0011 (proposed) Decision 2. Next: `reviewer-plan`, Opus 5.5 at `medium`.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). 
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to in-progress/. 
