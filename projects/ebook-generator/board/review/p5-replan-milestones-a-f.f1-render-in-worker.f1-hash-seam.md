@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam
 title: Fix surviving finding — hash-seam
 phase: 5
 agent: planner
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md, projects/ebook-generator/board/todo/p6-f03-17c-render-in-worker.md]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-30T02:33:57+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam — fix surviving finding: hash-seam
@@ -98,3 +100,4 @@ Observed 2026-12-30: f03-05 has no criterion on how a test gives its check anoth
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC4: `p6-f03-05` AC5 appended and its seam log line
   replaced; `p6-f03-17c` `modules:` += `test/helpers/worker-stub-entry.ts`, AC3's last sentence replaced (Medium 2
   folded). Next: `reviewer-plan`, Opus 5.5 at `high`, fresh.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). reviewer's wording applied; reviewer-plan Opus 5.5 high, fresh
