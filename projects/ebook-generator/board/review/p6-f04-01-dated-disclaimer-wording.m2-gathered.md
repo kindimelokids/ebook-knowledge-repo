@@ -4,7 +4,7 @@ title: "Draft-wording start-up guard, leap second, AC8 window recorded, draftsIn
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/content-policy, ebook-app/src/instrumentation.ts, ebook-app/test/content-policy-disclaimer.test.ts, ebook-app/test/instrumentation.test.ts, ebook-app/test/startup-refusal.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered, p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 milestone: M1
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-29T22:19:48+0530
 branch: card/p6-f04-01-dated-disclaimer-wording.m2-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f04-01-dated-disclaimer-wording.m2-gathered — Draft-wording start-up guard and pins
@@ -133,3 +135,4 @@ No paid call, no `.env.local` read, no SIGKILL of a Postgres, no `ipcrm`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer, Sonnet 5.5): built test-first on fb73e47; branch pushed unmerged; no B20 admin card exists to carry the await-then-refuse case (Pre-flight Note 1); `p6-f02-11` is the card that creates the worker entry and calls `guardDraftsAtStart`.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). implemented, awaiting review
