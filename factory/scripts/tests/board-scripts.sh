@@ -135,7 +135,7 @@ q46 '## Review — round 2 outcome: SPLIT' q46-done
 for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k c46-l c46-n c46-o1 c46-o2 c46-p c46-q c46-r; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
 # p0f-46.m1.f1: cards for the repair checks (one claimed per case, one claimed after it).
-for c in r46-1 r46-2 r46-3 r46-4 r46-5 r46-6 r46-7 r46-8 r46-9 r46-10 r46n-1 r46n-2 r46n-3 r46n-4 r46n-5 r46n-6 r46n-7; do make_card todo "$c" </dev/null; done
+for c in r46-1 r46-2 r46-3 r46-4 r46-5 r46-6 r46-7 r46-8 r46-9 r46-10 r46-11 r46-12 r46n-11 r46n-12 r46n-1 r46n-2 r46n-3 r46n-4 r46n-5 r46n-6 r46n-7; do make_card todo "$c" </dev/null; done
 # p0f-46.m1-gathered: cards for the reflog, hold and token checks, and a review that quotes a log heading.
 for c in c46m-12 c46m-13 c46m-14 c46m-15 c46m-21 c46m-pf c46m-u1 c46m-u2 c46m-u3 c46m-36 c46-t1 c46-t2 c46-t3 c46-t4 c46-t5 c46-t6 c46-qe c46-re \
          o46m-12 o46m-13 o46m-15 o46m-21 o46m-u1 o46m-a1 o46m-a2; do make_card todo "$c" </dev/null; done
@@ -1290,8 +1290,8 @@ fresh46
 
 # p0f-46.m1.f1: the repair for each kind of change that can land first, with names git quotes, and its guards.
 # L lands just before ours, and a hook then puts a -C HEAD commit on top of ours: ours takes L back.
-( cd "$A" && echo base > mod.txt && echo base > del.txt && echo base > exe.sh && echo base > old.txt && echo base > 'q"t.txt' && echo base > 'q"u.txt' && echo base > mod2.txt && echo base > del2.txt \
-  && git add mod.txt del.txt exe.sh old.txt 'q"t.txt' 'q"u.txt' mod2.txt del2.txt && git commit -qm "files for the repair checks" && git push -q ) >/dev/null 2>&1 || abort "repair files"
+( cd "$A" && echo base > mod.txt && echo base > del.txt && echo base > exe.sh && echo base > old.txt && echo base > 'q"t.txt' && echo base > 'q"u.txt' && echo base > mod2.txt && echo base > del2.txt && echo base > mod3.txt && echo base > mod4.txt \
+  && git add mod.txt del.txt exe.sh old.txt 'q"t.txt' 'q"u.txt' mod2.txt del2.txt mod3.txt mod4.txt && git commit -qm "files for the repair checks" && git push -q ) >/dev/null 2>&1 || abort "repair files"
 reset_to_origin "$B"
 rland() { # rland <card> <what L does, a shell script> <hook tail> [<more git shim cases>]
   local c="$1"
@@ -1385,6 +1385,44 @@ check "46f1 r46-9: ... what the user staged is still staged" equal "$(git -C "$A
 rland r46-10 'git rm -q del2.txt; git commit -qm L' "; echo y > del2.txt; git add del2.txt"
 held r46-10
 check "46f1 r46-10: ... the file is as the user has it"  equal "$(git -C "$A" show :del2.txt)" y
+
+# The hold file is read strictly: one that cannot be read keeps the hold, and is never deleted by the script.
+HOLD="$A/.git/factory-no-push"
+oblob="$(printf 'base\n' | git -C "$A" hash-object --stdin)"; nblob="$(printf 'base\nL\n' | git -C "$A" hash-object --stdin)"
+unreadable() { # unreadable <what was done to the file>: refused, says so, and the file is still there
+  check "46f1 hold: $1: the next claim is refused"     refused "$A" claim "$2"
+  check "46f1 hold: $1: ... it says it cannot be read"  says "cannot be read"
+  check "46f1 hold: $1: ... and the file is kept"       test -f "$HOLD"
+}
+rland r46-11 'echo L >> mod3.txt; git add mod3.txt; git commit -qm L' "; echo other > mod3.txt; git add mod3.txt; printf 'base\nL\n' > mod3.txt"
+held r46-11
+cp "$HOLD" "$TMP/hold-good"
+check "46f1 hold: a file that reads is held"            refused "$A" claim r46n-11
+check "46f1 hold: ... and says the files are taken back" says "takes these files back"
+size="$(wc -c < "$TMP/hold-good" | tr -d ' ')"
+head -c $((size - 1)) "$TMP/hold-good" > "$HOLD";                       unreadable "cut before its last NUL" r46n-11
+printf '# a header, and nothing else\0' > "$HOLD";                       unreadable "header only" r46n-11
+: > "$HOLD";                                                             unreadable "empty" r46n-11
+printf '%s 100644 %s\tmod3.txt\0' "$oblob" "$nblob" > "$HOLD";           unreadable "no header" r46n-11
+printf '# a header\0not a record\0' > "$HOLD";                           unreadable "a record that is none" r46n-11
+cp "$TMP/hold-good" "$HOLD"
+check "46f1 hold: put back, it holds as before"         refused "$A" claim r46n-11
+rm -f "$HOLD"
+check "46f1 hold: deleted by hand, the next claim runs" run "$A" claim r46n-11
+
+# A hold written before this card (one line a record, no NUL) is read, not thrown away.
+rland r46-12 'echo L >> mod4.txt; git add mod4.txt; git commit -qm L' "; echo other > mod4.txt; git add mod4.txt; printf 'base\nL\n' > mod4.txt"
+held r46-12
+printf '# Nothing may push this checkout until the files below are back in HEAD.\n# Commit %s was built without %s and takes back what that changed.\n# Delete this file to push anyway.\n%s\tmod4.txt\n' x y "$oblob" > "$HOLD"
+check "46f1 hold: a hold of the old format: the next claim is refused" refused "$A" claim r46n-12
+check "46f1 hold: ... it says the files are taken back"  says "takes these files back"
+check "46f1 hold: ... and the file is kept"             test -f "$HOLD"
+printf '# header\n%s\t"q\\"t.txt"\n' "$oblob" > "$HOLD";                 unreadable "an old record with a quoted path" r46n-12
+printf '# header\n%s\tmod4.txt' "$oblob" > "$HOLD";                      unreadable "an old record cut before its newline" r46n-12
+printf '# header\n%s\tmod4.txt\n' "$oblob" > "$HOLD"
+git -C "$A" commit -qm "what the user staged"
+check "46f1 hold: once HEAD no longer takes it back, the next claim runs" run "$A" claim r46n-12
+check "46f1 hold: ... and the hold is gone"             test ! -e "$HOLD"
 fresh46
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
