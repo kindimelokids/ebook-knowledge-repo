@@ -43,7 +43,11 @@ Load nothing else. The card's `Files to load` is the whole budget.
 4. Run the full suite, not just your tests. A chain card: from its worktree, `chain.sh
    --check-base <card-id>` must exit 0 before you ask for review (`split-code-cards.md` §The base check).
 5. Commit in small steps with the card id in each message.
-6. Release to `review/`. After PASS or a split, follow
+6. Before `release.sh`, run `factory/scripts/pre-review.sh <card-id> <app-worktree>`. Fix every `FAIL`
+   it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
+   not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree), and paste its final output
+   into the card's Pre-flight. It does not replace the review.
+7. Release to `review/`. After PASS or a split, follow
    `factory/standards/definition-of-done.md` §Closing order. A chain card merges only when
    `chain.sh --may-merge` exits 0; otherwise it pushes unmerged, and after its release re-checks and
    may merge the chain then (`split-code-cards.md` §Closing a chain card, rules 1, 3-5).
@@ -65,7 +69,7 @@ Per `factory/standards/definition-of-done.md`, gate "Code — an implementation 
 also when this card wrote its own tests: tests written first and failed first, full suite
 green, regression test for any bug fixed, public interfaces matching the module map, no dead
 or commented-out code, no `TODO` without a card id. That is when you release to `review/`.
-Merging and cleaning up come after the PASS: Method, step 6.
+Merging and cleaning up come after the PASS: Method, step 7.
 
 ## Never
 

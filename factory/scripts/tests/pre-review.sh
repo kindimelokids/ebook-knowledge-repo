@@ -8,6 +8,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
 unset FACTORY_APP_MAIN
 
 make_card in-progress pr repo=ebook-app 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pr-app repo=ebook-app 'modules=[ebook-app/src/mod, ebook-app/test/mod]' </dev/null
 make_card in-progress pr-none repo=ebook-app 'modules=[]' </dev/null
 build_sandbox
 
@@ -16,6 +17,7 @@ APPSRC="$TMP/appsrc"; APPGIT="$TMP/app.git"; W="$TMP/w"
 mkdir -p "$APPSRC/src/mod" "$APPSRC/test/mod"
 printf 'export const a = 1;\n// TODO p9-9 old\n' > "$APPSRC/src/mod/old.ts"
 printf 'export const t = 1;\n' > "$APPSRC/test/mod/old.test.ts"
+printf "export const u = new URL('./legacy', import.meta.url);\nexport const n = 1;\n" > "$APPSRC/src/mod/legacy.ts"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -58,6 +60,7 @@ branch a-deleted
 put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
 git -C "$W" rm -q src/mod/old.ts && commit "delete"
 check "(a) a deleted file under a module passes"       exits 0 "$A" pre-review pr "$W"
+check "(a) modules written as ebook-app/<path> are read as <path>" exits 0 "$A" pre-review pr-app "$W"
 check "(a) a card with no modules fails every file"    exits 1 "$A" pre-review pr-none "$W"
 
 echo "== (b) relative new URL with import.meta.url =="
@@ -84,6 +87,14 @@ branch b-remote
 put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
 put src/mod/b.ts "const u = new URL('https://x.example/a', import.meta.url);"; commit "impl"
 check "(b) an absolute URL passes"                     exits 0 "$A" pre-review pr "$W"
+branch b-legacy
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+printf "export const u = new URL('./legacy', import.meta.url);\nexport const n = 2;\n" > "$W/src/mod/legacy.ts"; commit "impl touches a file that already had it on main"
+check "(b) a pattern already on main, not added: exits 0" exits 0 "$A" pre-review pr "$W"
+branch b-nometa
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+put src/mod/b.ts "const u = new URL('./asset.png', base);"; commit "impl"
+check "(b) a relative new URL without import.meta.url passes" exits 0 "$A" pre-review pr "$W"
 branch b-test
 put test/mod/b.test.ts "const m = new URL('../migrations', import.meta.url);"; commit "tests"
 put src/mod/b.ts 'export const b = 1;'; commit "impl"

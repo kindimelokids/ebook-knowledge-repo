@@ -62,7 +62,45 @@ Coordinator decision, owner-delegated: recommended option.
 
 ## Pre-flight
 
-- [ ] AC-to-evidence table, mutants, all `factory/scripts/tests/*.sh` pass.
+- [x] AC-to-evidence table, mutants, all `factory/scripts/tests/*.sh` pass.
+
+Tests were committed first and failed (62 failing; no script yet), then the script was added. Run under /bin/bash 3.2.
+`module_overlap` is called from lib.sh, not copied (a test greps for both).
+
+| AC | Evidence |
+|---|---|
+| AC1 | `factory/scripts/pre-review.sh <card-id> <app-worktree>`: exit 0 all passed, 1 a check failed (each named `FAIL (x)`), 2 bad use. A card's `ebook-app/<path>` module is read as `<path>` (cards write modules that way; without it every file fails (a)). (b) reads only lines the branch adds, so code already on main in a touched file is not flagged: a first version that read whole files failed a branch that passed round 1 |
+| AC2 | `factory/scripts/tests/pre-review.sh`: 0 failures, a passing and a failing case for each of (a) to (e), plus several-at-once and bad use |
+| AC3 | `factory/agents/implementer.md` Method step 6; `factory/INDEX.md` lists the script and its tests (the test checks both) |
+| AC4 | below |
+
+Mutants, each run against the test file; all killed: (a) every file counted covered; (a) `ebook-app/` prefix not stripped; (a) plain prefix instead of `module_overlap`; (b) pattern broken (`\.\.?/` to `\.\.X/`); (b) `import.meta.url` not required (this one first SURVIVED, so a test was added: a relative `new URL` without `import.meta.url` passes); (b) comment lines read; (c) test-only commit never noticed; (c) first `src/` commit ignored; (d) `.only(` / `.skip(` / `TODO` / `FIXME` each unmatched; (e) status not read; exit 1 turned into exit 0.
+
+AC4, in throwaway ebook-app worktrees under the scratchpad (removed afterwards; `../ebook-app` was only read, apart from the worktree entries `git worktree add` and `remove` make):
+
+```
+p6-f03-06-free-checks-decide @ 5f0a311 (round-1 failure state, defect (b) present)
+FAIL (a) test/validator.test.ts is not under any of the card's modules (modules: src/modules/validator)
+FAIL (b) src/modules/validator/index.ts adds a relative new URL(...) and uses import.meta.url: ...
+PASS (c) (d) (e)                                                              exit 1
+
+p6-f03-06-free-checks-decide @ 396a07b (the round-1 fix)
+FAIL (a) test/validator.test.ts is not under any of the card's modules (modules: src/modules/validator)
+PASS (b) (c) (d) (e)                                                          exit 1
+```
+
+So (b) catches the real defect and clears after the fix. The (a) hit is a true finding: that card declares only `src/modules/validator` yet edits `test/validator.test.ts`. A card must declare its test file, as `p6-f02-05b-refused-topics-read` does.
+
+The pass case: `p6-f02-05b-refused-topics-read` passed round 1, but its branch is already merged, so against today's `origin/master` the diff is empty. It was run in a throwaway `git clone --local` of `../ebook-app` (a worktree cannot move `origin/master`, and a moved ref in a worktree is a write to the shared repo), at 0d36f42 with `origin/master` set to 0550379, its base:
+
+```
+PASS (a) (b) (c) (d) (e)
+OK pre-review p6-f02-05b-refused-topics-read: all checks passed          exit 0
+```
+
+That is the order of the commits as it was: tests (744974d), then source (0d36f42). Running this case first found the whole-file (b) false positive above: `content-policy/index.ts` already had `new URL('./migrations', import.meta.url)` on main.
+
+All of `factory/scripts/tests/*.sh` once on the final tree, /bin/bash 3.2: any-tool, board-scripts (0 failures), chain (0), dry-run (0 unexpected steps), gate-records, known-issues-rule, merge-card (0), pre-review (0), session-identity (0). Output of the script is not yet pasted by the card's own run of itself: the card changes no app code, so there is no app worktree to run it on.
 
 ## Review
 
@@ -73,3 +111,4 @@ Coordinator decision, owner-delegated: recommended option.
 
 - 2026-12-29 coordinator: seeded on the owner's request to cut build time without lowering quality.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: built; tests first (failing), script, docs, AC4 against two real branches, mutants. Released to review.
