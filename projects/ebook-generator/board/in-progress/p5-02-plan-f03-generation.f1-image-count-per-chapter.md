@@ -4,7 +4,7 @@ title: "A book's image count covers its required places: the cover and every cha
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md, projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md]
 depends_on: []
 repo: knowledge-repo
@@ -13,9 +13,9 @@ parent: p5-02-plan-f03-generation
 depth: 1
 source: review of p5-02-plan-f03-generation round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f266b915
+claimed_at: 2026-12-29T06:42:25+0530
+branch: 
 ---
 
 # p5-02-plan-f03-generation.f1-image-count-per-chapter — fix surviving finding: image-count-per-chapter
@@ -121,3 +121,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: created by split.sh from p5-02-plan-f03-generation round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filled in (severity, modules, finding verbatim, reproduction, ACs, reviewer) from the parent's round-2 verdict, finding 1.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
