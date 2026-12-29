@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test]
+modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/billing.test.ts, ebook-app/test/jobs.test.ts, ebook-app/test/db.test.ts]
 depends_on: [p6-f02-02-topic-check, p6-f02-04-pay-tests, p6-f02-06-catalog-quote, p6-f02-map-sync-2]
 repo: ebook-app
 claimed_by: s-Prashants-MacBook-Pro-f577650c
@@ -145,3 +145,5 @@ Round 1 fixes (Highs only; the Mediums and Lows are `p6-f02-07-per-book-payment.
 | 2 | by the claim record (05a claimed `test` at 18:36) | `ebook-app/test` in `modules:` (this log), restricted to three files | `git diff 631e716..HEAD --stat -- test` names only `db.test.ts`, `jobs.test.ts`, `billing.test.ts` |
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 prepared after round 1 FAIL. Coordinator decision 2026-12-29 (owner-delegated, recommended option): `ebook-app/test` added to `modules:` (High 2 accepted as a recorded exception; 05a holds it too, no shared file). High 1 fixed at `04bb97c` (pushed, not merged). Mediums 3-8 and Lows 10, 12, 13 seeded as `todo/p6-f02-07-per-book-payment.m1-gathered`; Medium 9 and Low 11 added to `architecture/known-issues-architecture-part2.md` (`known-issues-rule.sh` ok); the map is not edited. Checks: `npm test` 266 pass 0 fail; f02-pay hand run 68 tests, 54 pass, 14 fail (`p6-f02-11`); `tsc` clean; `build` ok; `git status` clean. `tests/PENDING` line kept for `p6-f02-11`. Note for round 2: the migrations folder is found the way `orders` does; whether the bundled output carries the `.sql` files at run time is the same question for every module (`p6-f02-migrations-path-bundles`), not tested here.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 2 ready: High 1 fixed 04bb97c, High 2 recorded exception; branch pushed, not merged
+
+- 2026-12-29 coordinator: `modules:` narrowed from `ebook-app/test` to the three test files the round 1 exception allows, so prefix-aware claims (p0f-65) do not hold every test-file card behind this one. Branch diff touches only these three (round 1 and plan reviewers checked).
