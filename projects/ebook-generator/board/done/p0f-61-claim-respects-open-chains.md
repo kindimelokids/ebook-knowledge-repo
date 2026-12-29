@@ -3,7 +3,7 @@ id: p0f-61-claim-respects-open-chains
 title: Read a split code card's chain from a script, and make claim.sh respect an open chain
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/chain.sh, factory/scripts/claim.sh, factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/tests/chain.sh]
 depends_on: []
 repo: knowledge-repo
@@ -164,3 +164,4 @@ Closure: Passed. Findings 1-3 to `.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 FAIL, Highs 1-2 fixed. High 1: `chain_unmerged` (lib.sh) now treats a chain as merged only on positive evidence: root's branch in main, or a fetch that succeeded in this run shows `origin/card/<root>` gone. No `origin`, or a failed fetch, is HELD (exit 3) with the reason in the message. High 2: `FETCH` checks in `tests/chain.sh` (written first, 9 failures against the old code), mutation shown. Mediums 3-7 filed verbatim as `p0f-61-claim-respects-open-chains.m1-gathered` (todo/). Not changed: `chain_fetch` still warns and continues for `--tip` and `--check-base`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). round 1 Highs 1-2 fixed; Mediums 3-7 filed as .m1-gathered
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 2 VERDICT: PASS
