@@ -125,6 +125,19 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 `factory/scripts/tests/any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
 
+**Round 1 fix (2026-12-29), High 1 only.** Checked again against `reviewer-plan.md`'s checklist. Exclusivity script
+re-run over all 79 open cards, parent and child paths shared: 0 pairs among app cards, no cycle, no missing dependency;
+13 among planning and factory cards (plan Risk 13). `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0.
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High): the owner alert has no route the map allows | Yes: `module-map.md:80` (`billing`'s row) lists no `messaging`; 03-05 declared no `languages`; no module owned the owner's address; no `p6-f01` card is upstream of 03 | Route chosen, options (a)-(d) weighed, owner-delegated 2026-12-28: recommended option (a): `billing` calls `messaging.send` (a new downward edge, rank 4 → 1) with the address from `billing`'s config setting `OWNER_ALERT_EMAIL` (local stand-in), kind `owner-alert`, English, key `alert:<provider key>:<reason>`. 03 declares `languages` and adds the words of every reason 03-05 raise; 04 and 05 add none and say so. Map edits (the edge, the setting, the kind) added to Risk 10 | `plans/feature-09-payments.md:31` (03's modules), `:61` (§Billing interface, Owner alert), `:74` (`languages` row), `:78-83` (script), `:187` (Risk 8), `:189` (Risk 10); `p6-f09-03…md:8` (modules), AC5 `:62-67`, Why, Files to load (map rows, ADR 0008, KI f12); `p6-f09-04…md:79`, `p6-f09-05…md:72` (no wording); script output: 0 app pairs, 05 and 06 share no module |
+| 2-8 (Medium) | Not reworked (lean review) | Appended word for word to `known-issues-f09.md` §p5-05-plan-f09-payments round 1, tagged `billing`, `catalog`, `orders`, `notifications`, `account-closure`, with an INDEX line repeating them; accounted in the plan | `specs/features/known-issues-f09.md:12, :171`; `plans/feature-09-payments.md:164`; `known-issues-rule.sh` exit 0 |
+| 9 (Low): Risk 12's stale id | Yes | Risk 12 reads `p6-f01-07` | `plans/feature-09-payments.md:191` |
+| 10 (Low): D1 under "all asked" | Yes | The line now says Q1-Q11 were asked, Q12-Q16 and D1 delegated; the file stays at 300 lines | `specs/features/feature-09-payments.md:243` |
+
+Outside this card's modules, on the coordinator's word: `specs/features/known-issues-f09.md` (the round-1 findings).
+
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper: review depth by risk, HANDOFF §Decisions
@@ -169,3 +182,4 @@ Notes: Checked card, plan, 11 cards, feature diff (inside modules, D1 weighed in
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: after the rebase onto `p5-07`'s plan (`7ccda082`): `p6-f09-04` now depends on `p6-f01-07-refusals-and-sign-out` instead of `p6-f03-15`, so 04-10 follow the f01 chain on `src/app`, `languages`, `orders` (plan Risk 9, option (a); the coordinator may choose (b)); script over 80 open cards: 0 app pairs with Risk 1's swap. Still for the coordinator: order `p5-08`'s and `p5-09`'s cards against 04-10. `plans/INDEX.md` row is 4 (p5-07 took 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). plan and 11 cards p6-f09-01..11; billing.refund is p6-f09-03; coordinator edits in plan Risk 10
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL (High 1). Fixed High 1: the owner alert goes `billing` → `messaging.send`, address from `billing`'s config `OWNER_ALERT_EMAIL`, words in `languages` added by `p6-f09-03` (which now declares `languages`); map edits in plan Risk 10. Mediums 2-8 and Lows 9-10 filed in `known-issues-f09.md`; Lows 9-10 fixed. Next: `reviewer-plan` round 2.

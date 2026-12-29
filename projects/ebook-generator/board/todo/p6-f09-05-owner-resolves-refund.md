@@ -61,7 +61,7 @@ module (`billing`).
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks row 8 | the shapes; owner alerts |
+| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks row 8 | the shapes; owner alerts, raised through `p6-f09-03`'s alert with its worded reasons (this card adds no words) |
 | `projects/ebook-generator/architecture/provider-calls.md` §Refunds: the billing.refunds queue (Issuing step 2), §Keys, attempts and job keys, §The stop and the failure bound | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `billing`, `resolveRefund`), §Rules every module keeps (3, 9) | boundaries |
 | `projects/ebook-generator/architecture/known-issues-architecture.md` §risk-001…m1 round 2, findings 2-5; §risk-001…f1-close-note-intent round 1; §risk-001…m1 round 1, findings 2-5 | loaded by the rule (`billing`); AC3, AC4 |
@@ -69,6 +69,7 @@ module (`billing`).
 
 ## Out of scope
 
+- Any owner-alert wording → `p6-f09-03` adds every reason this card raises; this card edits no `languages`.
 - The admin's payments screen and its audit log → `p5-09`'s plan. A restore's replay of a close → later (account deletion).
 
 ## Pre-flight

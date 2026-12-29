@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/billing]
+modules: [ebook-app/src/app, ebook-app/src/modules/billing, ebook-app/src/modules/languages]
 depends_on: [p6-f09-01-refund-tests, p6-f02-14-deadlines-and-delay-notice]
 repo: ebook-app
 claimed_by:
@@ -31,13 +31,15 @@ created: 2026-12-29
 `billing.refund(paymentId)` decides a whole-payment refund inside its caller's `db.tx` and makes no provider call; the
 `billing.refunds` entry then reads the fake provider, sends the refund once under its provider key, and records the
 answer, so a failed order's money goes back (SPEC F3, N4). A surface split (`task-sizing.md` §Splitting, 3): verified by
-`p6-f09-01`'s tests; `p6-f02-15` calls it for a failed order. The sweep and the stop are `p6-f09-04`, the owner's call
-`p6-f09-05`.
+`p6-f09-01`'s tests; `p6-f02-15` calls it for a failed order. It also builds the owner alert every refund card raises
+(plan §Billing interface, Risk 8): an email to the owner's address setting through `messaging`, worded in `languages`.
+The sweep and the stop are `p6-f09-04`, the owner's call `p6-f09-05`.
 
 ## Why these dependencies
 
 `p6-f09-01-refund-tests` (the failing tests). `p6-f02-14-deadlines-and-delay-notice`: this card edits `src/app` (the
-worker registers `billing.refunds`), which `p6-f02-14` edits; through it this card follows `p6-f02-07` (`billing`).
+worker registers `billing.refunds`) and `languages` (the alert's words), which `p6-f02-14` edits; through it this card
+follows `p6-f02-07` (`billing`) and `p6-f03-09` (`messaging`'s email to the local log).
 `p6-f02-15` depends on this card once the coordinator swaps its interim gate (plan Risk 1).
 
 ## Acceptance criteria
@@ -46,7 +48,8 @@ worker registers `billing.refunds`), which `p6-f02-14` edits; through it this ca
 - [ ] AC2 — Given a `captured`, `unclaimed` or `delivered` payment, when `refund(paymentId)` runs in a caller's `db.tx`,
   then it moves the payment to `refund-owed` by compare-and-set, inserts a row `owed`, attempt 1, of the whole amount,
   enqueues `rf-<paymentId>-1:decided` and returns `decided`; a second call returns `already`; no provider call runs; a
-  rollback leaves nothing (provider-calls.md §Refunds, Deciding; map rule 9).
+  rollback leaves nothing (provider-calls.md §Refunds, Deciding; map rule 9); `billing.payment(paymentId)` returns the
+  §Billing interface shape `p6-f02-15` AC4 shows.
 - [ ] AC3 — Given the entry after the commit, when it runs, then it reads the payment and its refunds, records a refund
   of ours (`receipt` one of its attempt keys) found `pending` or `processed`, and otherwise, on a payment the provider
   shows `captured`, sends the refund with header and `receipt` the current attempt's key, the attempt raised past every
@@ -56,9 +59,12 @@ worker registers `billing.refunds`), which `p6-f02-14` edits; through it this ca
   gets it, then the row is settled by `receipt` once per event id; `failed` → `owed`, next attempt, owner alerted at the
   row's first failure only; low balance → `refused`, next attempt, alerted at the first refusal; a timeout, unnamed 5xx
   or 409 in progress → `owed`, same key; the other non-stop rows of §What each provider answer does as written there.
-- [ ] AC5 — Given `billing.payment(paymentId)`, then it returns the §Billing interface shape `p6-f02-15` AC4 shows; the
-  worker registers `billing.refunds` and its settings read back from pg-boss equal ADR 0002's row (adr KI §ADR 0002
-  round 1, finding 8); two entries for one row at once send one refund (finding 3).
+- [ ] AC5 — Given an owner alert, when `billing` raises one, then it calls `messaging.send` with the address in the
+  setting `OWNER_ALERT_EMAIL` (refused at start-up when unset), language `en`, kind `owner-alert` and key
+  `alert:<provider key>:<reason>`, so the local log holds one email per key; this card adds to `languages` the words of
+  every reason 03-05 raise (first failure, first refusal, `owner-fix`, `stopped`, `owed` 24 hours, `closing` 24 hours,
+  close note found); the worker registers `billing.refunds`, its settings read back equal to ADR 0002's row (adr KI
+  §ADR 0002 round 1, finding 8); two entries for one row at once send one refund (finding 3).
 
 ## Files to load
 
@@ -67,9 +73,10 @@ worker registers `billing.refunds`), which `p6-f02-14` edits; through it this ca
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks rows 1, 6, 8 | where this card sits; the shapes; owner alerts |
+| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks rows 1, 6, 8, 10 | where this card sits; the shapes; the owner alert's route and the map edit it needs |
 | `projects/ebook-generator/architecture/provider-calls.md` §The rule, §Refunds: the billing.refunds queue, §Keys, attempts and job keys, §What each provider answer does | the behaviour |
-| `projects/ebook-generator/architecture/module-map.md` §Modules (row `billing`), §Rules every module keeps (2, 3, 4, 5, 8, 9) | boundaries |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `billing`, `messaging`, `languages`), §Allowed calls (`billing` row, with Risk 10's `messaging`), §Rules every module keeps (2, 3, 4, 5, 8, 9) | boundaries |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision | email through `messaging`; the local log stand-in |
 | `projects/ebook-generator/architecture/account-deletion.md` §What every owned item becomes (the `billing_refunds` row) | rule 8 |
 | `projects/ebook-generator/adr/0001-payment-provider.md` §Decision (4, 5) | refunds; the adapter boundary |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Queues, capacity and the scheduler (the `billing.refunds` row) | queue settings |
@@ -77,6 +84,7 @@ worker registers `billing.refunds`), which `p6-f02-14` edits; through it this ca
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9 | findings 3, 8 (AC5) |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | loaded by the rule (tagged `billing`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9 | loaded by the rule (tagged `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (its header names `languages`); no entry is this card's criterion |
 
 ## Out of scope
 

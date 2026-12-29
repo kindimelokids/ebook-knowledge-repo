@@ -9,6 +9,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 09
 2. [Medium](#medium) — 13 entries; mandates, retries, renewal day, pending payments, price hold
 3. [Low](#low) — 3 entries; an assumption's wording, the empty state, a Given
+4. [p5-05-plan-f09-payments round 1, findings 2-10](#p5-05-plan-f09-payments-round-1-findings-2-10) — `billing`, `catalog`, `orders`, `notifications`, `account-closure`: image count on the prices page, the e2e N4 count, a decline's reason, notices before `notifications`, a topic kept after deletion, a dashboard refund, a same-order duplicate; Lows: two stale lines (fixed)
 
 ## How to use this list
 
@@ -166,3 +167,23 @@ AC14's Given is "an active plan", but the retries it now covers (AC24) run on a 
 
 - [ ] AC1 — AC14's Given covers a paused plan's retries, or AC24 states the notice itself.
 - [ ] AC2 — Any choice with more than one real answer is asked of the owner (`spec-interview`), never guessed, and recorded on this card for `p2-15`; no `TBD`; SPEC.md and TRACEABILITY.md are not edited here.
+
+## p5-05-plan-f09-payments round 1, findings 2-10
+
+Source: `board/*/p5-05-plan-f09-payments.md` §Review, round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on High 1, fixed on the card), on `plans/feature-09-payments.md` and the cards `p6-f09-01` to `-11`. Copied word
+for word; not fixed by that card, except Lows 9 and 10, the card's own text (fixed in the round-1 fix).
+Modules: `billing`, `catalog`, `orders`, `notifications`, `account-closure`
+(`module-map.md`; finding 2 `catalog`, 4 `orders`, 5 `notifications`, 6 `billing` and `account-closure` (deletion), the rest `billing`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | plans/feature-09-payments.md:117; board/todo/p6-f09-06-public-prices.md:44, Files to load | `specs/features/known-issues-f03.md` §6 (`p5-02…f1-image-count-per-chapter` round 1, tagged `catalog`, a module this plan schedules) is not in the accounting: it is neither loaded nor skipped. It landed at 06:59, 3 minutes before ecd082d. Its finding 3 applies to card 06: a book holds max(T, 1 + chapters) images, not T. | Card 06 AC1 shows "image count" from `catalog.tier`, which is T = 5 for Basic. A visitor reads "5 images", and a 7-chapter Basic book gets 8 (`p6-f02-06` AC2). This is the stale "holds T" claim the finding warns about, now on a public page. |
+| 3 | Medium | board/todo/p6-f09-11-pay-and-refund-e2e.md:53 | AC5's N4 count accepts `delivered`. In `billing`, `delivered` means claimed (deletion-payments.md:89), not that the book arrived. | A failed order whose refund was never decided keeps its payment `delivered` and passes AC5. For example, f02-15 mishandles `JobEnded.reason: 'deadline'` while AC3 only forces `attempts-failed`. The run then "shows" N4 while money is kept for an undelivered book. |
+| 4 | Medium | plans/feature-09-payments.md:96 (AC20 row); p6-f02-11 AC4; p6-f09-10 AC3 | AC20's clause "with the reason where the payment's answer gives one" is carried only for a pending payment that fails (10 AC3). A payment declined or failed straight on the pay screen goes to f02-11 AC4 and f02 AC28, which do not mention a reason. | A card declined by the bank on B05 shows a generic failure. Every card's reviewer passes it, and f09 AC20 is unmet at launch. |
+| 5 | Medium | board/todo/p6-f09-02-duplicate-and-pending-tests.md:9, :51 (AC4), :46 (AC1) | 02 can be claimed once f02-11 is done, but `notifications` (`notices`, `p6-f03-09`) is not upstream of it. AC4 reads notices "from … the in-app list by key". | The test-writer's import of `notifications` fails, which contradicts AC1 ("not an import error"). Otherwise they guess its shape, and 09 and 10 then cannot pass the tests unchanged. This is the same class as f02 KI §4 finding 5. |
+| 6 | Medium | board/todo/p6-f09-07-receipt.md:43 (AC1), Files to load | 07 stores the book's `topic` in `billing_payments` (`pay`'s `item`). account-deletion.md:40 keeps that table after erasure, with only "the link to orders and books and the user's contact removed". 07 does not load that row or map rule 8. | When account deletion is built from that row, the topic is neither a link nor a contact, so it is kept. A deleted user's book topic, perhaps a sensitive one, stays in the payments table indefinitely. |
+| 7 | Medium | board/todo/p6-f09-03-refund-decided-and-issued.md:50 (AC3); p6-f09-04 AC3/AC4 | Issuing step 2's "so does a full refund by any other refund" (for example the owner's full refund in the dashboard) is in no card's criterion. 03 sends only on a `captured` payment, and 04 stops only on a part refund. | The owner fully refunds P in the dashboard. Each entry reads P as `refunded`, sends nothing and records nothing. The row stays `owed`, the sweep re-enqueues it every 10 minutes, and it alerts at 24 hours. P never ends `refunded`, and 11 AC5 would count it `refund-owed` with no `stopped` row. |
+| 8 | Medium | module-map.md:46 (`billing` row: a second payment on the same provider order is recorded, never refunded by `billing`, user told with the bank's time, f09 AC22); plans/feature-09-payments.md:98 | The case of a duplicate on the same provider order (Razorpay `auto-refunded`) is carried by no card. It is also not listed as later with the switch-in card (Risk 2). 09 covers only other provider orders. | Once Razorpay is switched in, such a capture goes through the normal `PaymentConfirmed`, then `refundUnclaimed`, then `refund` path. The read-first design stops a double payout, but the user gets no AC22 notice from the provider's own refund, and the row sits `owed` (finding 7). |
+| 9 | Low | plans/feature-09-payments.md:189 (Risk 12) | The text still says "04 on `f03-15` by id only". Since 690bfe1, 04 depends on `p6-f01-07`. | A reader re-checking the order follows the wrong id. |
+| 10 | Low | specs/features/feature-09-payments.md:243 | "All asked of the owner on 2026-12-22 by this card's session; all answered" now sits above D1, which was delegated, not asked. The next line does say so. | A reader at sign-off takes D1 for an answer the owner gave. |

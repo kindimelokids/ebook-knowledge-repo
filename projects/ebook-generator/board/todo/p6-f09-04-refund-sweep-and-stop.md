@@ -64,7 +64,7 @@ the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` i
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks rows 6-8 | where this card sits; `jobs.schedule`; owner alerts |
+| `projects/ebook-generator/plans/feature-09-payments.md` §Phase table, §Billing interface, §Risks rows 6-8 | where this card sits; `jobs.schedule`; owner alerts, raised through `p6-f09-03`'s alert with its worded reasons (this card adds no words) |
 | `projects/ebook-generator/architecture/provider-calls.md` §Refunds: the billing.refunds queue (Issuing), §Keys, attempts and job keys, §What each provider answer does, §The stop and the failure bound | the behaviour |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (rows `jobs`, `billing`), §Ports the map does not decide (job runner), §Rules every module keeps (3, 4, 9) | boundaries |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision, §Queues, capacity and the scheduler | schedules, slots, UTC |
@@ -76,6 +76,7 @@ the last open card on it, after `p6-f03-15` (plan Risk 9); through `p6-f09-03` i
 
 ## Out of scope
 
+- Any owner-alert wording → `p6-f09-03` adds every reason this card raises; this card edits no `languages`.
 - The owner's reissue and close → `p6-f09-05`; the admin's screen → `p5-09`'s plan. A restore's `:restored:` entries and
   the daily read of payments left open after a restore → later (account deletion). Mandates' and renewals' schedules → the plan slice.
 

@@ -240,7 +240,7 @@ credits. Payment records the law requires survive account deletion (F1, R48).
 
 **Kept by the owner, 2026-12-23:** at the Phase 2 sign-off the owner kept every answer marked "owner-delegated" below as their own ([SIGN-OFF.md](../SIGN-OFF.md) §1).
 
-All asked of the owner on 2026-12-22 by this card's session; all answered.
+Q1–Q11 asked of the owner on 2026-12-22 by this card's session; Q12–Q16 and D1 were delegated, not asked (below); all answered.
 
 Q1–Q11: the owner's own answers. D1: added 2026-12-29 by `p5-05-plan-f09-payments`. Q12–Q16: arose in the review (Q14 in fix card `.f1`, Q15 in `.f2`, Q16 in `.f2.f1`), after the owner delegated open choices
 on 2026-12-22; each records the recommended option, for the owner to review at the Phase 2 sign-off.
