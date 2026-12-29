@@ -95,7 +95,22 @@ holds only while the order is open and unchanged; extras and language never chan
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `test-writer`, Sonnet 5.5 at `medium`.
 - Round 1: FAIL, 2026-12-29 (verdict below)
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD> (ebook-app a4cb7bf; this is round 2)
+- Round 2: FAIL, 2026-12-29 (ebook-app a4cb7bf). The verdict as the coordinator relayed it, its table cells shortened where they only repeated code lines; the full text is in the coordinator's message:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | tests/f02-quote/support.ts:103-105 | The suite expects `setup` on the instance that `createOrders(...)` returns: it asserts `typeof o.setup === 'function'` and then calls `o.setup()`. The map puts `orders`' `setup()` beside `createOrders` as a module export. A17 says "each module with tables exports `setup()`". KI row 1 says "`orders.setup()`, then `createOrders(...)`". Same pattern as round 1 High 4: a seam the map does not declare. | A map-following `orders` fails all 13 `price-held` tests with "orders.setup is not implemented (p6-f02-09)"; with an instance `setup` added, all 30 pass. |
+| 2 | High | tests/f02-quote/catalog-quote.test.ts:116-125 | "a price change adds a dated row and overwrites none" never checks that a row was added or that none was overwritten; it checks only a new `since` and new prices. Nothing counts or reads the earlier `catalog_tiers`/`catalog_prices` rows. | A `setTier` that deletes the tier's earlier tier and price rows before inserting leaves the suite at 30 of 30 passing. |
+| 3 | High | catalog-quote.test.ts:37, 49, 107, 121, 157; price-held.test.ts:10-12 | Every INR price in the suite is a whole number of rupees. No test quotes an admin price with paise in it. | INR rounded to whole rupees at `quote`, and at `setTier`, both pass all 30 tests: an admin price of Rs 23.50 (2350) is charged as Rs 24. |
+| 4 | Medium | tests/f02-quote/VERIFY.md:29-30; catalog-quote.test.ts:1; support.ts:32; VERIFY.md:25 | The Run line and file header give `node --test ...` without ADR 0010's hook; the load-failure message blames a closed card; VERIFY.md:25 still says the suite "waits on" `db`. | The documented command gives 17 pass and 13 fail against a correct implementation. |
+| 5 | Low | catalog-quote.test.ts:143 | `assert.equal(q.at, clock.now())` requires `Quote.at` to be a number of milliseconds; the map gives `at` no type. | An implementer returning a `Date` fails it. |
+| 6 | Low | card §Pre-flight "AC to evidence"; round 2 log | Stale: cites e727163 and "all 23 fail", lists INR and USD for the held price (dropped), says 8 `price-held` tests where there are 13. | A reader checks the wrong commit and count. |
+
+Notes: Scope ebook-app a4cb7bf (base c750d6a); only tests/f02-quote/*; not a chain card. ADR 0010 command: 30 tests, 0 pass, 30 fail, all assertions. Mutants killed: rounding both currencies 3, stored quote repriced 2, Standard sold 1, hold kept through topic/extras/language 1 each, 10-minute expiry 1, admin max pages not read back 1. Survived: overwrite (#2), INR-only rounding at quote and setter (#3). Round 1: Critical 1, Highs 2, 3, 5 closed; High 4 repeated by #1 for orders. Map match, accounts stand-in, not-merged record all fine. No paid call, no key read.
+````
 
 ````
 VERDICT: FAIL
