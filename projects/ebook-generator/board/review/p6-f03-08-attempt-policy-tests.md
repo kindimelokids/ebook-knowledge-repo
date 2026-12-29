@@ -4,7 +4,7 @@ title: "Write failing tests for an order job's attempts, deadlines, events and s
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f03-generation, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M2
@@ -13,8 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-29T23:42:33+0530
 branch: card/p6-f03-08-attempt-policy-tests
 created: 2026-12-29
-review_round: 1
-review_lines: 1
+review_round: 2
+review_lines: 2
 ---
 
 # p6-f03-08-attempt-policy-tests — Write failing tests for an order job's attempts, deadlines, events and save
@@ -109,6 +109,8 @@ Notes: 36 of 36 fail today for the right reasons, with no import error. On the t
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -149,3 +151,4 @@ Notes: 36 of 36 fail today for the right reasons, with no import error. On the t
   the web start-up test "did not create validator_reports, library_books, ..., generation_jobs", the two worker tests "the worker entry src/worker/index.ts does not exist (coordinator decision D1)".
   D1-D5 are in `VERIFY.md` §Settled interfaces (D2 Date times and refusals, D3 no cap, D4 `validator: {judge}` plus `freeChecks`, D5 timers' queue); the stage rule (checking while render, free checks and judge run, `files` while the
   PDF is put in the library) is mine, item 9. Full `npm test` 457 pass, 0 fail; `tsc` and `next build` clean; `pre-review.sh` passes (a) to (e).
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 2). round 2: Highs 1-7 and Lows 9-10 fixed, 41 failing tests
