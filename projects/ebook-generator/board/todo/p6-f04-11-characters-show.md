@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/languages, ebook-app/package.json]
-depends_on: [p6-f04-10-readability-calibration, p6-f11-09-admin-billing-country]
+depends_on: [p6-f04-10-readability-calibration, p6-f04-07-version-validation-record, p6-f11-09-admin-billing-country]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -32,13 +32,13 @@ The `characters` free check fails the part holding a character the book cannot s
 
 ## Why these dependencies
 
-`p6-f04-10` is the card before this one on `validator` and on `ebook-app/package.json` (a font-reading library may be added). `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10). `layout.compose` and the theme's font files exist from `p6-f03-04` and `-05`, upstream through `p6-f04-09`.
+`p6-f04-10` is the card before this one on `validator` and on `ebook-app/package.json` (a font-reading library may be added). `p6-f11-09` is the last open card on `languages`: it follows `p6-f09-10` and every other card that edits it (plan Risk 10). `layout.compose` and the theme's font files exist from `p6-f03-04` and `-05`, upstream through `p6-f04-09`. `p6-f04-07` is here so that every suite AC3 runs is upstream (`p6-f04-05` and `-02` come with it, through `p6-f04-09`).
 
 ## Acceptance criteria
 
 - [ ] AC1 — Given a part with an emoji, a control character, Tamil letters in a Hindi book, Devanagari letters in an English book, or a symbol no font of the book's `RenderInput` has a glyph for (the test picks one from the fonts' character maps), when `freeChecks` runs, then it fails `characters` naming the part and each character with its index (feature-04 AC15).
 - [ ] AC2 — Given "₹10,000", "25%", "3 × 4", "37°C" and "±2" in the running text of an English and of a Hindi Course book, then `characters` passes for each, because the theme's fonts draw them; `languages.badChars` holds no list of allowed symbols, digits or punctuation, only the classes the goal names, each named in `languages` (known-issues-f12 m5). That today's theme fonts draw all five is `UNVERIFIED` (they are macOS fonts until Phase 4's choice, ADR 0003 E24): if one lacks a symbol, the test keeps the symbol and runs that case on the theme's font files plus a fixture font in the test folder that draws it (the theme folder is `layout`'s and is not edited), and the gap goes to the handoff log for `layout`'s font test (plan Risk 4).
-- [ ] AC3 — Given English and Hindi fixtures from `p6-f03-01`, then every check passes; and `p6-f03-08`'s suite, `p6-f04-03`'s G1 and G2 and the tests of `p6-f04-04` to `-10` pass unchanged when this card ends.
+- [ ] AC3 — Given English and Hindi fixtures from `p6-f03-01`, then every check passes; and `p6-f03-08`'s suite, `p6-f04-03`'s G1 and G2 and the tests of `p6-f04-02` and `p6-f04-04` to `-10` (every one upstream of this card) pass unchanged when this card ends.
 - [ ] AC4 — Given the check's answer, then the failing `partRef` is the part as `book-model` names it, so `p6-f03-11`'s loop regenerates that part (feature-04 AC18).
 - [ ] AC5 — Given the tests, then they include text at the edges (the first and last Devanagari code points, a zero-width joiner in a conjunct, a combining mark on a Latin letter), and a font file that cannot be read makes the call `{passed: false, unavailable: true, reason}`, never a pass (feature-04 AC21).
 
@@ -81,3 +81,4 @@ Known-issues lists by the rule for `validator`, `languages` (re-run 2026-12-29):
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: re-cut by `p5-03`'s round 1 fix (High 3): what shows comes from the theme fonts' character maps, not a whitelist; `badChars` names only never-shown classes and letters of another of the nine scripts; adds `ebook-app/package.json`. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `p5-03-plan-f04-validator.f1-suite-walk-upstream-only`: depends on `p6-f04-07` too, so every suite AC3 names is upstream. Not claimed.

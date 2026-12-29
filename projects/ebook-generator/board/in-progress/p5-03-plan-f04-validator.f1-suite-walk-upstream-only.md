@@ -54,9 +54,9 @@ Observed 2026-12-29: the check prints `p6-f04-09 AC5 … not upstream: [p6-f04-0
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the closure check of §Reproduction over every open card, when it is run after the fix, then it prints `violations 0` and exits 0: every suite 09 AC5 and 11 AC3 name is in that card's transitive `depends_on`.
-- [ ] AC2 — Given every other criterion of `p6-f04-01` to `-13` that asks earlier tests to pass (04 AC1, 05 AC1, and any other), then the same check covers it, and the result for each is in this card's Pre-flight; the plan's suite walk (Risk 12) and card 09's Why name only upstream suites.
-- [ ] AC3 — Given the check run on the board at `52eab11`, then it fails (`violations 4`), so it is a regression check that fails without the fix; the exclusivity check still finds no `p6-` pair and no cycle after any `depends_on` added.
+- [x] AC1 — Given the closure check of §Reproduction over every open card, when it is run after the fix, then it prints `violations 0` and exits 0: every suite 09 AC5 and 11 AC3 name is in that card's transitive `depends_on`.
+- [x] AC2 — Given every other criterion of `p6-f04-01` to `-13` that asks earlier tests to pass (04 AC1, 05 AC1, and any other), then the same check covers it, and the result for each is in this card's Pre-flight; the plan's suite walk (Risk 12) and card 09's Why name only upstream suites.
+- [x] AC3 — Given the check run on the board at `52eab11`, then it fails (`violations 4`), so it is a regression check that fails without the fix; the exclusivity check still finds no `p6-` pair and no cycle after any `depends_on` added.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -80,7 +80,63 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 0 items fixed. Choice for 11: narrow AC3 to drop 07's tests, or depend on 07; depending on 07 was taken, so a `characters` regression in 07's record tests is still caught (11 waits for 07, which runs beside 10).
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 (High) | Yes: `walkcheck.py` (below) on the board at `52eab11` (`git archive` into a temp folder): `p6-f04-09 AC5` and `p6-f04-11 AC3` each "not upstream: [p6-f04-05, p6-f04-07]", `violations 4` | `p6-f04-09` `depends_on` adds `p6-f04-05` (no cycle: 05 → 04, 02, 03, f03-12; 07 → 05, 09 stays), its Why says which suites are upstream and why 07's are not, AC5 names 02, 04, 05, 06, 08 instead of "04 to 08" (07 was in that range). `p6-f04-11` `depends_on` adds `p6-f04-07` (07 → 05, 09; nothing under 11 is above 07), its Why says so, AC3 names 02 and 04-10. Plan: phase table `Depends on` for 09 and 11, Risk 10 (the rule: a card that runs earlier cards' tests depends on each), Risk 12's walk. Ids unchanged | `python3 walkcheck.py projects/ebook-generator/board` → `violations 0`, exit 0 (10 suite-walk criteria checked: 04 AC1, 05 AC1, 09 AC5, 11 AC3, and six with none named) |
+
+AC evidence:
+
+| AC | Evidence | Met? |
+|---|---|---|
+| AC1 | `walkcheck.py` on the pushed board: `violations 0`, exit 0 | Yes |
+| AC2 | The class: every criterion of `p6-f04-01` to `-13` matching `unchanged`, `suite`, G1 or G2 is checked (04 AC1 → 03 upstream; 05 AC1 → 03 upstream; 09 AC5 → 10 cards upstream; 11 AC3 → 11 cards upstream). A wider scan of every criterion naming any `p6-f0x` card not upstream finds one, 05 AC4 naming 07 as the later reader of `generation_attempts`: not a test of 07's work. Plan Risk 12's walk and 09's Why name only upstream suites | Yes |
+| AC3 | `walkcheck.py` on the `52eab11` board: `violations 4`, exit 1. Exclusivity script after the fix: 110 open cards, 8 pairs, all among `p0f-53`…`-57`, none with a `p6-` card or with this card; no cycle (separate check over 110 cards); no missing dependency | Yes |
+
+Suite walk, both directions, after the fix: backward, every suite each card names is in its closure (script). Forward, 09 now lands after 05, so G2 meets `template` at 09: the render fake's bytes give `not-checked` (09 AC4), delivery unchanged; 11 lands after 07, so 07's record tests meet `characters`: f03-01's fixtures pass it (11 AC3). No earlier card's criteria change. `factory/scripts/tests/any-tool.sh` exit 0; `known-issues-rule.sh` passes.
+
+The closure check (`walkcheck.py`, for the reviewer to re-run; Python 3, reads the board only):
+
+```python
+# Suite-walk closure check: every card named in a suite-walk criterion of an f04 card
+# must be in that card's transitive depends_on. Usage: python3 walkcheck.py <board-dir>
+import glob, re, sys
+B = sys.argv[1]
+cards = {}
+for f in glob.glob(B + '/*/*.md'):
+    t = open(f).read()
+    m = re.search(r'^id: (\S+)', t, re.M)
+    if not m: continue
+    d = re.search(r'^depends_on: \[(.*)\]', t, re.M)
+    cards[m.group(1)] = (t, [x.strip() for x in d.group(1).split(',')] if d and d.group(1).strip() else [])
+def full(short):
+    for k in cards:
+        if k.startswith(short + '-') or k == short: return k
+    return short
+def closure(c, seen=None):
+    seen = set() if seen is None else seen
+    for d in cards.get(c, ('', []))[1]:
+        if d not in seen: seen.add(d); closure(d, seen)
+    return seen
+bad = 0
+for cid in sorted(k for k in cards if k.startswith('p6-f04-')):
+    t = cards[cid][0]
+    acs = re.findall(r'^- \[[ x]\] (AC\d) — (.*)$', t, re.M)
+    up = closure(cid)
+    for ac, txt in acs:
+        if not re.search(r'unchanged|suite|\bG1\b|\bG2\b', txt): continue
+        named = set()
+        for a, b, c in re.findall(r'`(p6-f0\d)-(\d\d)`(?: to `-(\d\d)`)?', txt):
+            for n in range(int(b), int(c or b) + 1): named.add(full(f'{a}-{n:02d}'))
+        if re.search(r'\bG1\b|\bG2\b', txt): named.add(full('p6-f04-03'))
+        named.discard(cid)
+        miss = sorted(n for n in named if n not in up)
+        print(f"{cid} {ac}: names {len(named)}, not upstream: {miss or 'none'}")
+        bad += len(miss)
+print('violations', bad)
+sys.exit(1 if bad else 0)
+```
 
 ## Review
 
@@ -92,3 +148,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p5-03-plan-f04-validator round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: fixed: 09 → 05, 11 → 07, suite-walk criteria name only upstream cards; plan rows updated. Next: a fresh `reviewer-plan`, round 1.
