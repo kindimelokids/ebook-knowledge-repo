@@ -4,7 +4,7 @@ title: "merge-card.sh: keep failure reasons, treat lost races as retries, pick m
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/scripts/cleanup.sh, factory/INDEX.md, factory/standards/INDEX.md, factory/standards/definition-of-done.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
 claimed_at: 2026-12-29T19:38:44+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-64-closers-merge-in-own-worktree.m1-gathered — merge-card.sh Medium and Low findings
@@ -129,3 +131,4 @@ c04 no dirty guard (1), c05 unknown card unseen (1), c06 merge/ left behind (1).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: added AC9-AC12 from the f1 card round 1 (findings 2-4 verbatim, and the real-app check with its result).
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: the checkout `knowledge-repo-p4-04` did not exist; cloned it from origin (same remote and ssh option as `knowledge-repo`). Tests committed first (7821a5df), fix 0a92507c. All AC met; see Pre-flight.
+- 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). merge-card.sh + cleanup.sh fixes, AC1-AC12; see Pre-flight
