@@ -38,6 +38,8 @@ Implementer: Sonnet, high effort. Reviewer: `reviewer-code`, Opus, medium effort
 - [ ] AC2 — Finding 3 (Medium), verbatim. `factory/scripts/lib.sh:251-260` (`module_overlap`): Only trailing `/` is normalised. `./` prefixes, `//` inside a path and `/./` are not, so one path spelled two ways is two modules. No failure scenario on today's board: none of the 173 distinct module entries in todo/, in-progress/ and review/ uses these spellings.
   Concrete failure: Scratch board, run end to end through claim.sh: with `y/two` held, `./y/two/f.ts` and `y//two/f.ts` both claim (exit 0), and two sessions could edit `y/two/f.ts`.
 - [ ] AC3 — Each of the three mutants of finding 2 (a, b, c) now fails a check; the full `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
+- [ ] AC4 — Round 2 Low 1 (Low), verbatim. card Pre-flight, "Round 2 run" line: The card says "all eight `factory/scripts/tests/*.sh`" were run. The folder now holds ten. The two extra ones, `pre-review.sh` and `sandbox.sh`, are other cards' work, and both pass.
+  Concrete failure: An auditor checking the count against the folder finds two scripts the card does not account for. The evidence is wrong, but the result is not.
 
 ## Files to load
 
@@ -66,3 +68,4 @@ Implementer: Sonnet, high effort. Reviewer: `reviewer-code`, Opus, medium effort
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: gathered from round 1 of `p0f-65-claim-prefix-aware-modules`: Mediums 2-3.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: AC4 added from round 2 (PASS) of `p0f-65-claim-prefix-aware-modules`: Low 1.

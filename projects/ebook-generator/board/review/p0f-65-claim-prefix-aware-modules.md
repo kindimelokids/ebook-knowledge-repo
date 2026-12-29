@@ -106,7 +106,19 @@ Notes: Reviewed ec89df37 + 1564553c under /bin/bash 3.2.57. 30-pair table on mod
 
 Exception (High 1), coordinator decision 2026-12-29, owner-delegated: the `claim.sh` edit stands. AC1 needs it (the message must name both entries), so the card was cut too narrow. `factory/scripts/claim.sh` is now in `modules:`. No card in `in-progress/`, `review/` or `todo/` declares it. Mediums 2 and 3 go to `p0f-65-claim-prefix-aware-modules.m1-gathered`, Medium 4 to `.m2-gathered`.
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-29
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | card Pre-flight, "Round 2 run" line | The card says "all eight `factory/scripts/tests/*.sh`" were run. The folder now holds ten. The two extra ones, `pre-review.sh` and `sandbox.sh`, are other cards' work, and both pass. | An auditor checking the count against the folder finds two scripts the card does not account for. The evidence is wrong, but the result is not. |
+
+Notes: Round 1 High 1 is closed. Commit 6bdc902e adds `factory/scripts/claim.sh` to `modules:` and records the exception in §Review and the handoff log. No other card in in-progress/ (empty) or review/ declares claim.sh. Nothing there holds a folder above any of this card's modules either: `factory`, `factory/scripts`, `factory/scripts/tests` and `factory/standards` were all checked. The gathered cards declare `lib.sh` + `board-scripts.sh` (.m1) and `milestones.md` + `HANDOFF.md` (.m2). Neither declares claim.sh. No commit after ec89df37 touches lib.sh, claim.sh, tests/board-scripts.sh or claim-protocol.md. The only changes under factory/ since then are p0f-66's (pre-review.sh and its test, implementer.md, INDEX.md), which this review does not cover. Ran every factory/scripts/tests/*.sh once under /bin/bash 3.2.57. All ten exit 0: any-tool, board-scripts (0 failures), chain (0), dry-run, gate-records, known-issues-rule, merge-card (0), pre-review (0), sandbox, session-identity (0). Mediums 2-4 were not re-graded.
+````
+
+Closure: passed (round 2, `VERDICT: PASS`). Low 1 (the count of test scripts) is AC4 of `p0f-65-claim-prefix-aware-modules.m1-gathered`. No app repo, so no merge.
 
 ## Handoff log
 
@@ -119,3 +131,4 @@ Exception (High 1), coordinator decision 2026-12-29, owner-delegated: the `claim
 - 2026-12-29 implementer (round-1 fix): the diff edited `factory/scripts/claim.sh`, which the card did not declare. Recorded exception, coordinator decision (owner-delegated): `claim.sh` added to `modules:`; no other card in flight or in todo/ declares it. Low 5 fixed: the failing-first commit is 1564553c, not e4c9618c. Mediums 2-4 seeded as `.m1-gathered` and `.m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: High 1 accepted as exception, Low 5 fixed, m1/m2 gathered
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). round 2: exception recorded, Low 5 fixed, Mediums seeded
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 PASS. Low 1 appended as AC4 of `.m1-gathered`; closing to done/.
