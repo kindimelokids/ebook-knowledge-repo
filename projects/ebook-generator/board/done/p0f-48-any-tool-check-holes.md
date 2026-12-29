@@ -59,7 +59,7 @@ All checks are self-test cases in `factory/scripts/tests/any-tool.sh`. They fail
 | AC | Check (label in the script) | Result |
 |---|---|---|
 | AC1 | "a Claude name in a checkout with a space in its path fails" | failed before, passes now |
-| AC2 | "... and so does: Dispatch a Subagent with the Agent tool." / "Use the Agent tool here." / "Ask with askuserquestion." fail the check; "an Agent column heading passes" | first and third failed before; all pass now |
+| AC2 | "... and so does: Dispatch a Subagent with the Agent tool." / "Use the Agent tool here." / "Ask with askuserquestion." fail the check; "an Agent column heading passes" | first, third and fourth failed before (`8569360`; "Dispatch a subagent." passed); all pass now (corrected by `p0f-48-any-tool-check-holes.m1-gathered`) |
 | AC3 | "a repo with files reports a count of 3"; "a repo with no files read fails"; the real-repo label ends "(46 files read)" | failed before (no `count_files`, `names_in`), pass now |
 | AC4 | every `factory/scripts/tests/*.sh` run under `/bin/bash` (3.2.57): any-tool, board-scripts, chain, dry-run, gate-records, known-issues-rule, sandbox, session-identity | all exit 0, no FAIL line |
 
