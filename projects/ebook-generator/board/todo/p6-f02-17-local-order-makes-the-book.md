@@ -47,7 +47,8 @@ the download this page links to, and is the card before this one on `src/app` an
   accepts the order as made locally and not paid, `library.createBook(userId, profile)` makes its book, and
   `generation.start(jobSpec, {maxAttempts: 1, lateAt: +30 min, endAt: +24 h})` starts it, `imageCount` and
   `chapterCap` read from `catalog.tier(id)`; the user lands on the order's page. Asking again for the same order starts
-  nothing more.
+  nothing more. On a draft `p6-f02-16` refused and kept (a ticked box, a sensitive kind, another type or language),
+  "Make my book" starts nothing and shows that refusal; `orders` checks it, so a crafted request is refused too.
 - [ ] AC2 — Given any `APP_MODE` but `local` (`production`, unset), then no page offers "Make my book", and the action
   called directly, or `orders`' accept-without-payment called by any route, is refused and records nothing: no order
   accepted, no book, no job. The check is in `orders`, not only in the page; a test shows each mode refused. Given
@@ -109,3 +110,4 @@ An `orders` migration this card adds (the accepted-locally state, the job and bo
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
   decision 2026-12-30: in local mode the order goes straight to generation, with no payment step). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 1, 4, 6; coordinator decision, owner-delegated: recommended option): AC2 refuses to make a book on the fake AI outside tests (the simpler of the two options); `modules:` adds `orders-topic-refusal.test.ts`, `orders-form-complete.test.ts` (rule (c)) and `start-up-database.test.ts` (rule (d): this card's `orders` migration, whose count assertion it updates). Files to load add `known-issues-f02.md` whole, f03 §2-§3, f04 §4, arch-part2 §16-§17. `p6-f03-17` now depends on `p6-f03-17a`; `p6-f03-17b` runs beside this card.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC1 refuses "Make my book" on a draft `p6-f02-16` refused and kept (round 2, Low 6).

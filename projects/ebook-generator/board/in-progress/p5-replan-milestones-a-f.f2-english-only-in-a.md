@@ -57,12 +57,12 @@ Observed 2026-12-30: no A criterion refuses a Hindi book language, so A would re
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given `p6-f02-16`, then a criterion refuses any book language but English in A, naming the language field,
+- [x] AC1 — Given `p6-f02-16`, then a criterion refuses any book language but English in A, naming the language field,
   with the message that other languages come later; `orders` decides it, as AC3; a test shows `hi` refused and `en`
   going on. The criteria stay at most 5.
-- [ ] AC2 — Given `p6-f02-17` AC1, then "Make my book" on a draft `p6-f02-16` refused and kept (a ticked box, a
+- [x] AC2 — Given `p6-f02-17` AC1, then "Make my book" on a draft `p6-f02-16` refused and kept (a ticked box, a
   sensitive kind, another type or language) starts nothing and shows that refusal, the check in `orders` (Low 6).
-- [ ] AC3 — Given the lift of the language refusal, then a log line on `p5-reorder-milestones-b-to-e` asks it to give
+- [x] AC3 — Given the lift of the language refusal, then a log line on `p5-reorder-milestones-b-to-e` asks it to give
   that lift to a D card holding `orders`, as `p6-f02-10` and `p6-f05-11` lift the other two; a log line on each edited
   card records the change.
 
@@ -81,7 +81,7 @@ Observed 2026-12-30: no A criterion refuses a Hindi book language, so A would re
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 1 item fixed: f02-16 AC3's "either refusal" now reads "any of these refusals". f02-16 keeps 5 criteria; no `modules:` or `depends_on` changed, so the collision check is as `.f1` left it (0 pairs on A).
 
 ## Review
 
@@ -93,3 +93,6 @@ Observed 2026-12-30: no A criterion refuses a Hindi book language, so A would re
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-replan-milestones-a-f round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC3. `p6-f02-16` AC2 refuses a book language
+  other than English; `p6-f02-17` AC1 refuses "Make my book" on a refused, kept draft; `p5-reorder-milestones-b-to-e`
+  asked to give the lift to a D card on `orders`. Next: `reviewer-plan`, Opus 5.5 at `high`, fresh.

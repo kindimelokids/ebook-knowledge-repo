@@ -51,9 +51,11 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
   with the reason that sensitive books come later; the box stays on the form, unchanged for C, and a test shows the
   refusal for a topic the check calls `none`.
 - [ ] AC2 — Given a complete form whose type is how-to, case or picture book, when the user goes on, then it is refused
-  naming the type field, with the reason that only the course book is offered yet; a complete course-book form with a
-  topic of no sensitive kind goes on as before.
-- [ ] AC3 — Given either refusal, then `orders` decides it in the draft's answer, not only the page: a crafted request
+  naming the type field, with the reason that only the course book is offered yet; given a book language other than
+  English (`hi`, though `languages` offers it), it is refused naming the language field, with the reason that other
+  languages come later; a test shows `hi` refused and `en` going on; a complete English course-book form with a topic
+  of no sensitive kind goes on as before.
+- [ ] AC3 — Given any of these refusals, then `orders` decides it in the draft's answer, not only the page: a crafted request
   with a sensitive topic or another type is refused the same way, and the draft is kept as entered, so the user can
   change the topic or the type and go on (as `p6-f02-08` AC5 keeps a draft).
 - [ ] AC4 — Given a topic on the refused-topics list, or one the check cannot answer (`unavailable`), then the answer
@@ -99,3 +101,4 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
   decision 2026-12-30: English, course book only, sensitive topics refused until C). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 2, 4, 6; coordinator decision, owner-delegated: recommended option): AC1 also refuses a ticked "sensitive" box (refused, not hidden, so the form is unchanged for C); `modules:` adds `orders-form-complete.test.ts` (map §Files no module owns (c)); no migration or `setup()`, so not `start-up-database.test.ts` (d). Files to load add `known-issues-f02.md` whole and f05 §5. In local mode the topic check is the fake unless the owner sets `AI_LIVE=on` (`plans/milestones.md` §A); `p6-f02-17` refuses to make a book on the fake.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f2-english-only-in-a`; coordinator decision, owner-delegated: recommended option): AC2 also refuses any book language but English in A (round 2, finding 2: A renders English only; `p6-f03-05a`, D, renders Hindi). Who lifts it is asked of `p5-reorder-milestones-b-to-e` (a D card on `orders`).
