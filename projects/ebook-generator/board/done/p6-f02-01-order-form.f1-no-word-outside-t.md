@@ -4,7 +4,7 @@ title: "Fix surviving finding: a word written outside languages.t must fail the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/test, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
 depends_on: []
 repo: ebook-app
@@ -175,3 +175,4 @@ Closure: Passed. Findings 1-5 to `p6-f02-01-order-form.m1-gathered`; chain merge
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 2): done: High 1 fixed as the class, not one more path: a rendered-output word check (tests in `0da684d`, fix `aca3c5a`), the source scan deleted, 46 of 46 tests, `tsc`, `build`, `git status` clean, `--check-base` ok; branch pushed from the chain tip, not merged. Findings 2-6 gathered on `p6-f02-01-order-form.m1-gathered` (AC9-AC13). Limits: only states the tests drive are read (`DRIVE` in the test); the allow-list is `English` and `QnA`. Next: a fresh `reviewer-code` for round 2, base check included.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 High 1 fixed as a rendered-output check; 46 tests pass; branch pushed, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: closure: Passed (round 2). `chain.sh --may-merge` exit 0 after `git pull --rebase`; merged `origin/card/p6-f02-01-order-form.f1-no-word-outside-t` (it holds the parent's commits, which `--tip` printed as the closed parent's branch `origin/card/p6-f02-01-order-form`; the fix branch is a superset of it) into `ebook-app` master with a merge commit `75e3e5a`, pushed. On main: `npm test` 46/46, `tsc` and `APP_MODE=local next build` clean; `demo/` 43/43. Findings 1-5 to `p6-f02-01-order-form.m1-gathered` (AC14-AC18, AC14 the English 404 at `/` first). HANDOFF chain line removed. Next: `p6-f02-02-topic-check` and the other dependents (re-pointed to this card, now done); `p6-f02-01-order-form.m1-gathered`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 2 VERDICT: PASS; chain merged
