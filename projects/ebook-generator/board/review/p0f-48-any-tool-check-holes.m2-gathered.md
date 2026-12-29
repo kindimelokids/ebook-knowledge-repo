@@ -4,7 +4,7 @@ title: "any-tool.sh name check m2: true commit record, dated record correction, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/tests/any-tool.sh, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.m1-gathered.md, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.md]
 depends_on: [p0f-48-any-tool-check-holes.m1-gathered]
 repo: knowledge-repo
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T14:23:11+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-48-any-tool-check-holes.m2-gathered — any-tool.sh name check m2
@@ -93,3 +95,4 @@ AC-to-evidence (commits after the final rebase; checks are self-test cases in `f
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: seeded from `p0f-48-any-tool-check-holes.m1-gathered` round 1 findings 1-5 (coordinator's instruction).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: tests first `5eb90f16` (10 FAIL: AC3 x4, AC4 x3, AC5 x3), fix `2da2d535`, record corrections `cbf4b97d` (m1 and parent done cards, dated, old text kept). All 8 factory test scripts pass under bash 3.2.57. Did not touch lib.sh, split.sh, release.sh, claim.sh. Next: independent review (reviewer-code; walk reviewer-spec's document-card rows too).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
