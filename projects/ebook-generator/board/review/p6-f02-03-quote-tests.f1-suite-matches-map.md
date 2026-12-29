@@ -86,8 +86,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `test-writer`.
-- Round 1: pending — **not** a reviewer who graded either round of `p6-f02-03-quote-tests`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-29 (fresh reviewer-code, Opus 5.5 high)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | tests/f02-quote/catalog-quote.test.ts:136-146 | The only price with a fractional minor unit is INR 2350. That is a multiple of 50 and of 10, and it survives a float round trip (2350/100*100 = 2350). Every other price in the suite also round-trips (2300, 96, 12200, 214, 3000, 120, 2500, 100, 6000). A catalog that loses minor units in a way that keeps these exact values passes. | I tried two mutants on a correct catalog, and both pass 31 of 31. (a) INR rounded to 10 paise at `quote`: the admin sets ₹23.99 (2399), and the user is quoted and charged 2400. (b) Price converted to major units and back with `Math.floor(x/100*100)`: the admin sets $1.15 (115), and the user is quoted 114 cents. Both break map rule 5 and f02 AC15 ("the price is the one the admin set"). This is narrower than parent High 3: whole-rupee rounding is now killed. |
+
+Notes: Scope ebook-app 6808150, stacked on origin/card/p6-f02-03-quote-tests a4cb7bf. The diff touches only tests/f02-quote/ (VERIFY.md, catalog-quote.test.ts, support.ts), the declared module; no implementation. Base check `chain.sh --check-base`: exit 0, "ok: HEAD holds every closed card". `chain.sh --may-merge` (after pull): exit 0, "ok: no other card of chain 'p6-f02-03-quote-tests' is open". The branch still stays unmerged under the recorded coordinator decision (p0f-63 AC6: the implementer merges the suite). ADR 0010 command: 31 tests, 0 pass, 31 fail, each an assertion "catalog (tiers, prices, quote) is not implemented yet ... (p6-f02-06 makes this pass)". Correct implementation built to the map (module-level setup() in both modules, createCatalog({now}), seedLocal from a JSON seed, quotes stored on real embedded Postgres, createOrders({now, catalog, accounts}) with draft/summary/held/reopen): 31/31 pass. With the catalog present and orders missing, all 13 price-held tests fail on "orders does not export createOrders ... (p6-f02-09)". Killed, 1 test each unless noted: the overwrite; INR rounding at quote; INR rounding at the setter; an old price row's `since` changed; an old tier row's `since` changed; rounding only paise ending in 50, at quote and at the setter; a quoteById cache repriced by setTier; a stale quote cache (7 tests). Survived: #1 only. Parent findings: High 1 closed (setup with only an instance `setup` and no module-level one fails 13/13, and a map-shaped orders passes). High 2 closed. High 3 closed. Medium 4 closed (Run line, header and load message carry the ADR 0010 command; no "waits on", "m1-gathered" or bare `node --test` remains). Low 6 closed in this card's handoff log, as AC5 allows; the parent's table in done/ still shows e727163 and "23". I did not run `npm test`. Worktree and temp branch removed. The Postgres I started stopped with the runs; the one still running belongs to another session's p604r2 worktree, so I left it. No .env read, no paid call.
+````
+
+Closure: Passed. Finding 1 to `p6-f02-03-quote-tests.m1-gathered`; chain NOT merged (coordinator decision 2026-12-29: the test-first suite merges with its implementer, p0f-63 AC6)
+
 
 ## Handoff log
 
