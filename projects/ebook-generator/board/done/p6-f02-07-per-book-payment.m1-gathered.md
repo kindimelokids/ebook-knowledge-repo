@@ -4,7 +4,7 @@ title: "Per-book payment: the dead letter of jobs' own queues, a held event in a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/src/modules/db, ebook-app/test/billing.test.ts, ebook-app/test/db.test.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M1
@@ -121,3 +121,4 @@ Notes: Diff e83ce0c..25ae40a, 8 files, all in modules; tests first (ea55075). AC
 ## Closure
 
 Passed round 1; round 1 Mediums/Lows are `p6-f02-11` AC6, `.m2-gathered` and `.m3-gathered`; merged at 6758e19
+- 2026-12-30 s-Prashants-MacBook-Pro-fe54cef2: released to done/. Passed: round 1 VERDICT: PASS
