@@ -4,7 +4,7 @@ title: "Order form follow-ups: no hung suite on a regressed refusal, undeclared 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/test, ebook-app/src/modules/accounts, ebook-app/src/modules/languages, ebook-app/src/app]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T13:53:21+0530
 branch: card/p6-f02-01-order-form.m1-gathered
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -206,6 +206,8 @@ VERDICT: FAIL
 Notes: Reviewed 20c7a34 vs 14e521c in a throwaway worktree. npm test 90/90 three times (105/84/86 s); tsc 0; build ok (/_not-found, /new, /sign-in); git status clean; AGENTS.md and CLAUDE.md unchanged. Probes: the fix card's round 2 misses are all caught now (basic hint, Too many pages at 501, hidden data-step="price", closed <details>, 360 px bottom-nav Help, aria-describedby hidden text, noscript in page and served HTML, <html lang="en">). Still missed: a two-control state, a state behind a non-data-go button, a form without the marker (#1). Navigation gated on valid input times out (#2). AC1/AC7: startup-refusal with register() emptied fails in 4 s, exits 1, no leftover next. AC14 under a real failing request: 500, Hindi error screen with lang="hi", no SSR document error; Next's __next_error__ shell has no lang until hydration. Not a chain card. Linux Chrome path not verified.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-01-order-form` round 1, Mediums 4-8 and Lows 9-10. Not claimed.
@@ -230,3 +232,4 @@ Notes: Reviewed 20c7a34 vs 14e521c in a throwaway worktree. npm test 90/90 three
 - 2026-12-29 coordinator edit (round 1, Medium 3, carried out by the implementer at the coordinator's instruction): `modules:` gains `ebook-app/src/app`. `error-screen.tsx` and `client-lang.ts` stay in `src/app`; a note for the next map pass was appended to `architecture/known-issues-architecture.md` §p6-f02-map-sync round 2.
 - 2026-12-29 coordinator: Medium 4 is now card `p6-f02-tooling-adr-and-map-rows` (architect, in `todo/`), carrying "For the coordinator" items 1-4 above plus finding 7's `process.execArgv` rule and the hand-run command. Medium 5 is the coordinator decision in HANDOFF §Decisions (a test-first branch is not merged at closure) and `p0f-63-test-first-branches-merge-with-implementer`; notes added to `p6-f02-03-quote-tests` and `p6-f02-04-pay-tests`.
 - For `p6-f02-01-order-form.m2-gathered`, to be seeded at closure (round 1 Lows, none fixed here): (6) `test/helpers/tsx-hooks.ts:3` imports `typescript` eagerly, 0.45 s in every process that has the hook (about 7 s per `npm test`, again for every child): load it on the first `.tsx`; (8) `test/package-scripts.test.ts` leaves an empty `tests/` directory when it had none: remove it if empty; (9) three commits put tests and fix together (`ff1a66a`, `75aa508`, `9c4b1f3`) and `TEXTS` changed in the implementation commit: the failing-first record is weaker than the log said (the reviewer confirmed the tests fail on the base); and (7) the `process.execArgv` rule and the hand-run command go into the ADR of `p6-f02-tooling-adr-and-map-rows` (done there, not here); plus the Medium 3 map note (done above, as a note, not a map edit).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). 
