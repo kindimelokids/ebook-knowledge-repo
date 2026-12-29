@@ -209,3 +209,17 @@ Notes: Reviewed at 52eab11 (after 6c63a549): card, fix cbb612e, plan, p6-f04-01.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 Highs 1-3 fixed (pre-flight table); Mediums 4-9, Lows 10-13 filed in known-issues-f04 §p5-03-plan-f04-validator round 1 and added to the Files to load of 05, 07, 12 (03, 04, 06, 08-11 load the list whole) and of `p6-f03-06` (coordinator-delegated). Ids kept. **For the coordinator:** 07 now depends on 09, so `p5-04`'s f05-09 starts later (no id change); `p6-f03-08`'s render fake should return non-PDF or text-free bytes (plan Risk 12); production fonts must draw ₹ % × ° ± (Risk 4); module-map `languages` row wording (Risk 8); 11 now also holds `ebook-app/package.json`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 Highs 1-3 fixed; next: fresh reviewer-plan, round 2
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| suite-walk-upstream-only | `p5-03-plan-f04-validator.f1-suite-walk-upstream-only` |
+| never-shown-not-pictographic | `p5-03-plan-f04-validator.f2-never-shown-not-pictographic` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
