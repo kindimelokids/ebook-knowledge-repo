@@ -3,7 +3,7 @@ id: p0f-48-any-tool-check-holes
 title: Close the holes in any-tool.sh's Claude-name check
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 repo: knowledge-repo
@@ -96,3 +96,4 @@ Closure: Passed. Findings 1-4 to `p0f-48-any-tool-check-holes.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: `names`/`files_of` replaced by `files_of`, `count_files`, `names_in` (reads paths line by line, so spaces are kept; case-insensitive; `the Agent tool` with or without backticks; fails on zero files; the real-repo label says how many were read). Tests first in `8569360`, fix in `2050239`. All 8 scripts in `factory/scripts/tests/` pass under bash 3.2.57. Next: independent review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). done: tests first 8569360, fix 2050239; all factory tests pass; next: independent review
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
