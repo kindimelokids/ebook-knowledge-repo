@@ -4,7 +4,7 @@ title: "Writer language check follow-ups: the Devanagari ratio counts marks and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -131,3 +131,4 @@ See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL; split into 3 fix card(s). Remaining scope closed, not parked.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: round 2 FAIL, split into `p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english`, `.f2-code-in-extras`, `.f3-masking-test` (chain order f1, f3, f2) and the follow-up `p6-f03-01-write-course-book.m2-gathered` (Mediums 4 to 6). Branch `card/p6-f03-01-write-course-book.m1-gathered` pushed, not merged: the chain merges as one when its last card passes.
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: released to done/. round 2 split into 3 fix card(s)
