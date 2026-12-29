@@ -98,7 +98,21 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-64-closers-merge-in-own-worktree`
+- Round 1: 2026-12-29 (reviewer-code, fresh)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/merge-card.sh:90-93 (merge-card.sh:101) | AC2 says "the install step is held to the same check". No test covers that. The card's AC2 evidence points at the code in `test_head()`, not at a test. The only install test writes to an ignored `node_modules`, which the check is meant to allow. The script is right today: install `echo x >> shared.txt`, `touch lock.json` and `git commit` each exit 5 with nothing pushed. But nothing pins this behaviour. | Mutant m14: record `git status --porcelain` after the install and fail only if the suite changes it. It passes all 64 checks. With m14, `FACTORY_MERGE_INSTALL='npm install'` rewrites `package-lock.json` (or a postinstall step regenerates a tracked file), the suite passes on that edited tree, and the merge commit is pushed with the old lockfile. This is the parent's finding 1, reached through the install step. |
+| 2 | Medium | factory/scripts/merge-card.sh:107 | `git status --porcelain` obeys the `status.showUntrackedFiles` setting. When it is `no`, the untracked-file check is silently off, though the header says "the tree must be clean". | Set `status.showUntrackedFiles=no` in the app repo (or in `~/.gitconfig`; it is not set on this machine) and use the suite `touch new.txt`. The run exits 0, says "merged and pushed", and origin moves. A suite that writes a generated, non-ignored file and then reads it passes, but the pushed tree does not contain that file. |
+| 3 | Medium | factory/scripts/merge-card.sh:100 | `clean -fdx` with a single `-f` skips nested git repos, even inside ignored directories. So "each suite run starts from a clean checkout of the merge commit" is not always true. | The first push is declined and origin has not moved. On run 1 the suite runs `git -C dist/fx init` (dist/ is ignored), touches `dist/fx/marker` and exits 0. On run 2 it passes only if the marker exists. Result: exit 0, pushed. Run 2 passed only because of what run 1 left behind. |
+| 4 | Low | factory/scripts/merge-card.sh:100,107 | A file the suite marks skip-worktree is hidden from the status check and survives `reset --hard`. | Run 1: `git update-index --skip-worktree c1.txt; echo good > c1.txt`, exit 0. After a declined push, run 2 sees `good`; exit 0, and origin gets `c1.txt=bad`. This needs a deliberately hostile suite. (With assume-unchanged instead, `reset --hard` does restore the file; I checked.) |
+
+Notes: Held: tracked edit, untracked file, git add, git rm --cached, chmod, delete tracked, remove .git -> exit 5; commit, empty commit, amend, reset --soft/--hard, checkout another commit -> exit 5 "moved HEAD"; ignored file, commit then reset back, checkout -b same commit, stash -> exit 0, only merge commit pushed. node_modules edits cannot change what is pushed. Submodule cases -> exit 5. Declined push, origin unmoved: run 2 does not see run 1's ignored file. Origin moved: rival's commit and card both pushed. reset --hard and clean -fdx run only in the merge worktree; app checkout and caller untouched. Install test change not weaker. Mutation 14: killed m1, m2, m3, m5, m6, m8, m9, m10, m13; survived m4, m7 (equivalent), m12 (harmless), m14 (finding 1). Tests written first (98c142a7: 9 failures). All 9 tests exit 0 (board-scripts 752, merge-card 64). Not checked: whether the app's real npm ci && npm test leaves non-ignored files (coverage, *.tsbuildinfo, next-env.d.ts); if so every merge exits 5. Outside: relative origin URL makes every push fail (exit 6).
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
