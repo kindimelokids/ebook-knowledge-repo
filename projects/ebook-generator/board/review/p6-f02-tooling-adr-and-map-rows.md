@@ -4,7 +4,7 @@ title: "Test-tooling ADR, the map rows for exports built in f02-01, and an owner
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/adr, projects/ebook-generator/architecture/module-map.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T14:41:17+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-tooling-adr-and-map-rows — Test-tooling ADR, the map rows for exports built in f02-01, and an owner for root config files
@@ -130,3 +132,4 @@ and three map edits. It changes no code.
 - For the coordinator: when `p6-f02-01-order-form.m2-gathered` is seeded, add to its Low 6 item (`tsx-hooks.ts`) the move
   from `module.register` to `module.registerHooks` (ADR 0010 Follow-ups; DEP0205 warns on Node 26).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). ADR 0010 and map rows done; next: reviewer-architecture round 1 (Opus high)
