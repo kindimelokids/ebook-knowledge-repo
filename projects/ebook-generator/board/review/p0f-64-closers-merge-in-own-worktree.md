@@ -154,3 +154,16 @@ Notes: All under /bin/bash 3.2, git 2.31.1, scratch removed. Held: every round 1
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fixing
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 work. Tests first, then `merge-card.sh`; DoD section reduced to a pointer and the exit codes; Out of scope now lists cleanup.sh, worktree.sh, lib.sh as untouched. The merge worktree is detached at `WT_ROOT/merge/<id>`, which `cleanup.sh` lists by its directory name (the parent `merge/` is removed when empty, so it never shows as stray). cleanup.sh has no `--dry`; report mode is the default.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 2: merge-card.sh + tests; findings 1-11 addressed
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| suite-leaves-tree-clean | `p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
