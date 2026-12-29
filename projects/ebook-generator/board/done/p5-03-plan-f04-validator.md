@@ -4,7 +4,7 @@ title: "Plan feature 04 (validate the content) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/plans/feature-04-validator.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -224,3 +224,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 FAIL (Highs 1-2) split into `p5-03-plan-f04-validator.f1-suite-walk-upstream-only` and `.f2-never-shown-not-pictographic` (f2 after f1: both edit card 11); findings 3-6 filed in known-issues-f04 §p5-03-plan-f04-validator round 2, added to the Files to load of 02, 05, 07, 12 (03, 04, 06, 08-11 load the list whole). AC2 and AC5 unticked with those ids. f04 ids unchanged.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. round 2 split into 2 fix card(s)
