@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies
 title: Quoted markers, hooks and kept copies in the board scripts
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 repo: knowledge-repo
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T13:01:22+0530
 branch: 
 created: 2026-12-20
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -101,3 +101,4 @@ Notes: Release commit 694d4c9 in a throwaway worktree, every tests/*.sh under /b
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 FAIL (verdict pasted above), released to in-progress/. High 1 fixed test-first: failing check `8d888775`, fix `83cac374` (final ids, after the last rebase on origin 04cabb90): `kr_move_commit` now needs the script's message as well as its paths, so a user's whole-index commit that took the staged move along is never taken for the script's own; the script refuses instead ("committed, not pushed") and no give-up command points at a user's commit. Medium 2: staged-only check added; it fails with the staged-blob branch of `kr_put_back` switched off. Every `factory/scripts/tests/*.sh` under /bin/bash (3.2): board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Low 3 (the symlink check does not reproduce the missed-file half of finding 8) and Low 4 (the marker gate is any `## Handoff log` line above it) are not fixed here: they go to `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, which the coordinator seeds at closure. Released to review/ for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). 
