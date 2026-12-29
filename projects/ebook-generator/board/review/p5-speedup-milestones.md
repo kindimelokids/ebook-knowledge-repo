@@ -39,17 +39,17 @@ Two changes fix this:
 
 ## Acceptance criteria
 
-- [ ] AC1. Every todo card that declares `ebook-app/test` instead declares the exact test files it creates or edits,
+- [x] AC1. Every todo card that declares `ebook-app/test` instead declares the exact test files it creates or edits,
   for example `ebook-app/test/catalog.test.ts`, plus any helper files it changes. Read each card's ACs and Files to
   load to name them.
   - Two cards that need the same test file or helper stay exclusive: they share the path string, or one depends on
     the other.
   - Shared helpers (`test/helpers/*`) are named only by the cards that change them.
   - Each edited card gets a dated log note.
-- [ ] AC2. Check that `claim.sh` exclusivity still prevents two cards writing the same file. Find how `claim.sh`
+- [x] AC2. Check that `claim.sh` exclusivity still prevents two cards writing the same file. Find how `claim.sh`
   compares paths (exact string, or prefix). If a file path and a folder path for the same file could both be claimed,
   record that, and seed a factory card to make the match prefix-aware.
-- [ ] AC3. Milestones, recorded in `plans/milestones.md` (new file, with an INDEX, at most 300 lines):
+- [ ] AC3 (open: `p5-speedup-milestones.f1-reorder-files-complete`, round 2 High 1 on the seeded `p5-milestone-reorder`, and the `helpers/server.ts` rows of §Test files per card). Milestones, recorded in `plans/milestones.md` (new file, with an INDEX, at most 300 lines):
   - **M1 Order and pay (local):** form, topic check, quote, fake payment, order accepted.
   - **M2 First real book:** a paid order produces a validated course-book PDF in the library.
   - **M3 Full product local:** all book types, accounts, library versions, refunds, quality checks.
@@ -58,10 +58,10 @@ Two changes fix this:
   Each milestone lists its cards, in dependency order, and a demo you can run to show it works.
   - `.mN-gathered` follow-ups that are not on a milestone's critical path are listed in that milestone's
     "hardening pass". The milestone is done only when its hardening pass is done.
-- [ ] AC4. Add a `milestone: M1..M5` front-matter field to every todo card.
+- [x] AC4. Add a `milestone: M1..M5` front-matter field to every todo card.
   - The HANDOFF gets a short "Milestone order" pointer.
   - No card's ACs change.
-- [ ] AC5. Seed a code card for one shared Postgres per test run, so test runs stop starting many embedded Postgres
+- [x] AC5. Seed a code card for one shared Postgres per test run, so test runs stop starting many embedded Postgres
   clusters. Its acceptance criteria must say test isolation is preserved, for example by a schema or database per
   test file. Put it in M1's hardening pass.
 
@@ -161,3 +161,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL. High 1 split into `p5-speedup-milestones.f1-reorder-files-complete` (filled; Medium 4 folded in as its AC4; `p5-milestone-reorder` now depends on it). Mediums 2, 3 and 5 in `plans/known-issues-plans.md` §p5-speedup-milestones round 2 (5: coordinator decision; recorded); `known-issues-rule.sh` passes. Closure: round 2 split into 1 fix card.

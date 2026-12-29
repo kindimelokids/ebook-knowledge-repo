@@ -6,7 +6,7 @@ agent: planner
 reviewer: reviewer-plan
 status: todo
 modules: [projects/ebook-generator/board/todo/p6-f04-11-characters-show.md, projects/ebook-generator/board/todo/p6-f08-01-download-link-tests.md, projects/ebook-generator/board/todo/p6-f12-02-book-text-in-its-language.md, projects/ebook-generator/board/todo/p6-f12-05-public-pages-in-my-language.md, projects/ebook-generator/board/todo/p6-f11-01-admin-gate.md, projects/ebook-generator/board/todo/p6-f11-09-admin-billing-country.md, projects/ebook-generator/board/todo/p6-f04-13-validator-e2e.md, projects/ebook-generator/board/todo/p6-f08-09-admin-downloads.md, projects/ebook-generator/board/todo/p6-f08-10-admin-files-not-made.md, projects/ebook-generator/board/todo/p5-a22-remodule-screens.md, projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/plans/known-issues-plans.md]
-depends_on: [p5-speedup-milestones, p0f-55-lean-review.m2-gathered]
+depends_on: [p5-speedup-milestones, p0f-55-lean-review.m2-gathered, p5-speedup-milestones.f1-reorder-files-complete]
 milestone: M2
 repo: knowledge-repo
 created: 2026-12-29
@@ -85,3 +85,4 @@ chains, with the same exclusivity, lets M3 (full product, local) ship before M4 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC3): seeded in M2's hardening pass; it
   must be done before M2 closes, so M3's later steps are re-ordered before they are reached.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (`p5-speedup-milestones` round 1 High 2, Medium 4): `modules:` narrowed from the `plans` and `board/todo` folders to the exact files (the four edges' cards, the M4 chain ends they may re-point, AC5's new card, the plans, `known-issues-plans.md` for this card's own Mediums); `depends_on` gains `p0f-55-lean-review.m2-gathered`, which holds `known-issues-plans.md` (it is claimable now, so M1 is not held). AC5 added (A22 split, coordinator decision); old AC5 folded into AC3.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (`p5-speedup-milestones` round 2 split): `depends_on` gains `p5-speedup-milestones.f1-reorder-files-complete`, which completes this card's `modules:` and Files to load (round 2 High 1); do not claim this card before it. No criterion changed.
