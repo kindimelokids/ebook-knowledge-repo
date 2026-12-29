@@ -58,6 +58,7 @@ After the render, the attempt runs the free checks and the AI judge; a failing p
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §3, §5 | by the rule (`generation`); accounted in the plan |
 | `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (its header names the generation module); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`, `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | findings 1-3: the save against the timer, the post-lock read, a kept version with no success |
 
 Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three above.
 
@@ -80,3 +81,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three a
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 passes the commit fence (feature-03 D6 revised).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3 saves under the job's lock with the database clock; AC4 says what a repeat answers past the mark; review at `xhigh`, author `high` (plan Risk 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC3 saves in `library`'s own transaction, then records success under the job's lock; AC4 `sealed` (plan Risk 3 (g)).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read) and Medium 1 (the `endAt` timer's queue and bound against AC15/Q9) must be settled by this card's author and reviewer.

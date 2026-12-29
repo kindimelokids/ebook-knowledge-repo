@@ -60,6 +60,7 @@ created: 2026-12-29
 | `projects/ebook-generator/adr/known-issues-adr.md` §1, §3, §5 | by the rule (`generation`); accounted in the plan |
 | `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (its header names the generation module); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`, `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | findings 1-3, 5: the `endAt` timer's queue and bound, the post-lock read, a kept version with no success, `stop`'s map text |
 
 Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the three above.
 
@@ -83,3 +84,4 @@ Known-issues lists by the rule for `generation`, `app` (re-run 2026-12-29): the 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 follows feature-03 D6 revised, agreeing with AC15 and `p6-f02-13`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC3: late, end, `stop` and the last failure act under the job's lock only while it runs; `stop` answers `succeeded` (plan Risk 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC3 ends seal the job's saves; `stop` answers `succeeded`, `stopped` or `ended` (plan Risk 3 (g)).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) and Medium 2 (post-lock fresh read) must be settled by this card's author and reviewer.

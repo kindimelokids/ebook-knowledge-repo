@@ -57,6 +57,7 @@ created: 2026-12-29
 | `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule (its header names `library`); no entry is this card's criterion, each is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `library`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | findings 2, 3: `seal` and the locked step read versions and seals after the lock is granted, and a kept version with no success; settle finding 2 here |
 
 Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): the two above; no other list or section names them.
 
@@ -80,3 +81,4 @@ Known-issues lists by the rule for `library`, `blob-store` (re-run 2026-12-29): 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC3 adds the commit fence `notAfter` (feature-03 D6 revised).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2 splits `putFiles` (outside) from `addVersion` (inside the caller's `db.tx`); AC3 drops `notAfter`, `library` decides no deadline, `dropUnmade` answers; review at `xhigh`, author `high` (plan Risk 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC2 back to the map's own-transaction `addVersion`; AC3 adds `seal`, no second file on a repeat (plan Risk 3 (g)).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read in `seal` and `addVersion`'s locked step) must be settled by this card's author and reviewer.

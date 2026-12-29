@@ -53,6 +53,7 @@ An end-to-end run on this Mac with the local stand-ins (the fake payment provide
 | `projects/ebook-generator/specs/SPEC.md` §Non-functional requirements (N2, N4) | the bounds |
 | `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §The core-first slice, traced | the processes run |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | every entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | finding 1: the `endAt` timer's queue and bound against AC15/Q9, for the save-at-the-mark orders |
 
 Known-issues lists by the rule: the suite is no module of the map; none applies beyond the feature's list.
 
@@ -75,3 +76,4 @@ Known-issues lists by the rule: the suite is no module of the map; none applies 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, Highs 1-2: AC1 adds the save at the mark (D6 revised); AC2 counts the catalog's images.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 expects max(5, 1 + chapters) pictures, not a flat 5 (plan Risk 18 (c)).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` edited on the coordinator's word: AC1's save at the mark, kept first delivered, after the end refunded (plan Risk 3 (g); feature-03 AC17).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) must be settled by this card's author and reviewer.

@@ -58,6 +58,7 @@ A test-first card: a failing suite in `ebook-app/tests/f03-generation/` for `gen
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9; §ADR 0002 fix card .f1-retention-sweep, round 1, findings 1-6 | by the rule (`generation`); AC4 |
 | `projects/ebook-generator/prototypes/ai-cost/known-issues-ai-cost.md` whole | by the rule (its header names the generation module); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `generation`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | findings 1-3: test the overlapping seal/save interleaving, the timer's queue and bound, and a kept version with no success |
 
 Known-issues lists by the rule for the suite's subject, `generation` (re-run 2026-12-29): the three above.
 
@@ -80,3 +81,4 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: p5-02 round 1, High 2: AC2 and AC3 follow feature-03 D6 revised (a save fenced at commit), agreeing with AC15 and `p6-f02-13`'s "not made at 24 hours: refunded".
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome`: AC2 asserts one decider; AC3 adds the three cases and sets `endAt` by the database's clock (plan Risk 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f2-fence-decides-outcome` round 1 fix: AC2, AC3 follow the seal (plan Risk 3 (g)).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: coordinator's delegated edit (`p5-02-plan-f03-generation.f2-fence-decides-outcome` round 2): loads `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; Medium 2 (post-lock fresh read, tested by overlapping the seal and the save) and Medium 1 (which queue the `endAt` timer runs on, and its bound against AC15/Q9) must be settled by this card's author and reviewer.
