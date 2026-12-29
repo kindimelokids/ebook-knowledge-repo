@@ -104,3 +104,4 @@ Trial merge onto origin/master c61c7b8: already up to date. Then one at a time: 
   style each run gets. AC2: answer-key headings use the existing `book.chapter.runningHead` ("Chapter {n}: {title}", "अध्याय {n}: {title}"), N the chapter's own
   number even when an earlier chapter has no answers; no catalogue change, so no new fixed words and `languages` untouched.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; tests, tsc, build green
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `3db250b` on the app's master.
