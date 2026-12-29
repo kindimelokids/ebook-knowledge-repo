@@ -53,16 +53,16 @@ refusal leaves `{form.language:'hi', checked_language:'en', topic_check:{refused
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 1: a test where a slow English check returns after a Hindi draft wrote its refusal, on the same
+- [x] AC1 — Finding 1: a test where a slow English check returns after a Hindi draft wrote its refusal, on the same
   topic, leaves the row with the Hindi refusal and `checked_language: 'hi'`. The mutant that drops only the language
   condition of the outcome write fails it (run and recorded in Pre-flight).
-- [ ] AC2 — Finding 2: the outcome write is limited to `state = 'open'`. A test with a hand-set `state = 'accepted'`
+- [x] AC2 — Finding 2: the outcome write is limited to `state = 'open'`. A test with a hand-set `state = 'accepted'`
   shows a late outcome does not overwrite the accepted order's outcome. The mutant that removes the limit fails it
   (run and recorded in Pre-flight).
-- [ ] AC3 — The class: every write of `topic_check` in `orders` keeps the pairing rule and the open-state limit; state
+- [x] AC3 — The class: every write of `topic_check` in `orders` keeps the pairing rule and the open-state limit; state
   where else the shape occurs and what was found. `test/orders-draft.test.ts` still has the topic-only test
   ("two topics submitted at once") and the mutant that drops only the topic condition still fails it.
-- [ ] AC4 — No Postgres is killed with SIGKILL and no shared-memory segment is removed by hand: the mutants run on the
+- [x] AC4 — No Postgres is killed with SIGKILL and no shared-memory segment is removed by hand: the mutants run on the
   test suite's own throwaway Postgres, which `pg.stop()` ends gracefully.
 
 ## Files to load
@@ -82,7 +82,15 @@ refusal leaves `{form.language:'hi', checked_language:'en', topic_check:{refused
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed (the walk found nothing to change after the fix).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `test/orders-draft.test.ts` "round 2 High 1: a slow English check returning after a Hindi draft...". Mutant: outcome write without `and form ->> 'language' is not distinct from $4`: 1 fail (this test), 20 pass | yes |
+| AC2 | `test/orders-draft.test.ts` "round 2 Low 2: a late outcome does not overwrite...", hand-set `state = 'accepted'`. Red before the fix (20 pass, 1 fail), green after. Mutant: outcome write without `state = 'open'`: 1 fail (this test) | yes |
+| AC3 | The only writes of `topic_check` in `orders.ts` are the `draft` update (clears on a changed pairing, `state = 'open'`) and the outcome write (all three conditions), and `eraseUser` (delete). Mutant: outcome write without `form ->> 'topic' = $3`: 1 fail ("two topics submitted at once"), 20 pass | yes |
+| AC4 | The mutants ran on the suite's own throwaway Postgres (`startTestPg`, stopped with `pg.stop()`); no SIGKILL, no `ipcrm`; `ipcs -m` shows only another session's live segment | yes |
+| Suite | `npm test` 280 of 280 pass; `tsc` clean; `build` passes; `chain.sh --check-base` exit 0; hand runs `tests/f02-quote` 18 of 31 pass (13 red: `orders.summary`, `p6-f02-09`), `tests/f02-pay` 0 of 68 (billing and jobs missing, `p6-f02-07`) | yes |
 
 ## Review
 
@@ -94,3 +102,5 @@ refusal leaves `{form.language:'hi', checked_language:'en', topic_check:{refused
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: created by split.sh from p6-f02-05a-order-draft-kept round 2 (depth 1); filled in by the implementer (coordinator decision 2026-12-29: finding 1 and Low 2 here, finding 2 not to `.m1-gathered`).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): claimed; branch `card/p6-f02-05a-order-draft-kept.f1-language-cas-proven` from the tip `origin/card/p6-f02-05a-order-draft-kept` (7c32796); tests first (the Low 2 test red), then `and state = 'open'` on the outcome write. Head e340438, pushed, not merged: `chain.sh --may-merge` ends 2 while this card is open, and this card is the chain's last; its reviewer checks `--may-merge` and the merge of the chain follows split-code-cards.md rules 3-5. The parent is closed (split) and its worktree cleaned.
