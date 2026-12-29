@@ -85,6 +85,7 @@ Round 2 findings 1-3, verbatim (review of p0f-61-claim-respects-open-chains roun
 - [ ] AC11 — p0f-62 round 1 finding 4 (Low): `chain.sh --merged` does not answer "merged" for a chain
       with an open card whose root has no branch on origin (a root never pushed), or its header and
       `split-code-cards.md` say that it must be read with `chain.sh <root>` showing no open card.
+- [ ] AC12 — Last chain card and `--tip` (coordinator, 2026-12-29): `chain.sh --tip` run by the last chain card before its own release (DoD §Closing order merges before release) prints the previous closed card's branch, not the last card's own. Seen on the first real chain merge (p6-f02-01, 2026-12-29): `--tip` gave `origin/card/p6-f02-01-order-form`, and merging it would have left the fix off main. The closer merged its own branch instead (a superset). The standard must say the last card merges its own branch, after checking it contains `--tip`; or `--tip` must count the asking card. Coordinate with `p0f-61…m1-gathered` if a script change is chosen. This card holds `factory/scripts/chain.sh`, so the script half is here; the text half is AC10 of `p0f-26-merge-policy-for-split-code-cards.m2-gathered`. Do one of them, and record the choice on both cards.
 
 p0f-62 round 1 findings 1, 2 and 4, verbatim (review of p0f-62-chain-guard-script-gaps round 1; line
 numbers refer to HEAD 814dc2dc):
@@ -129,3 +130,4 @@ numbers refer to HEAD 814dc2dc):
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-61 round 2 findings 1-3 appended (AC6-AC8).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: p0f-62 round 1 findings 1, 2, 4 appended (AC9-AC11). Modules already cover `factory/scripts/chain.sh` and `factory/scripts/tests/chain.sh`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC12 appended (coordinator's instruction; first real chain merge, p6-f02-01).

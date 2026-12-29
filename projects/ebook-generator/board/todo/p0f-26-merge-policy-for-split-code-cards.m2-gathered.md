@@ -54,6 +54,7 @@ depends on `p0f-62-chain-guard-script-gaps` so the text describes the scripts as
 - [ ] AC8 — Finding 7: this card's Pre-flight names the search for files that cite the changed text,
       and edits outside its modules are none (`standards/INDEX.md` counts are in its modules).
 - [ ] AC9 — Rule 4/5 text must not rely on `chain.sh --merged` alone (p0f-62 round 1 finding 4): check `chain.sh <root>` shows no open card first.
+- [ ] AC10 — Last chain card and `--tip` (coordinator, 2026-12-29): `chain.sh --tip` run by the last chain card before its own release (DoD §Closing order merges before release) prints the previous closed card's branch, not the last card's own. Seen on the first real chain merge (p6-f02-01, 2026-12-29): `--tip` gave `origin/card/p6-f02-01-order-form`, and merging it would have left the fix off main. The closer merged its own branch instead (a superset). The standard must say the last card merges its own branch, after checking it contains `--tip`; or `--tip` must count the asking card. Coordinate with `p0f-61…m1-gathered` if a script change is chosen. `factory/scripts/chain.sh` is held by the open card `p0f-61-claim-respects-open-chains.m1-gathered`, so it is not added to this card's modules: if a script change is chosen, it belongs to that card (AC12 there carries the same text).
 
 Findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-gathered round 1):
 
@@ -100,3 +101,4 @@ Findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.m1-ga
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: seeded from p0f-26-merge-policy-for-split-code-cards.m1-gathered round 1 (coordinator's instruction).
   Modules overlap `p0f-50`, `p0f-54…m1`, `p0f-55…m1` (`review-loop.md`) and `p0f-56…m1`,
   `p0f-61…m1` (`claim-protocol.md`); `claim.sh` serializes them at claim time.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC10 appended (coordinator's instruction; first real chain merge, p6-f02-01). `chain.sh` stays out of the modules: `p0f-61…m1-gathered` holds it.

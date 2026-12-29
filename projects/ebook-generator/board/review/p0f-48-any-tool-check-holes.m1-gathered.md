@@ -84,7 +84,23 @@ AC-to-evidence (commits after the final rebase; checks are self-test cases in `f
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: **PASS**, 2026-12-29, independent `reviewer-code` agent (Opus 5.5, high)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/review/p0f-48-any-tool-check-holes.m1-gathered.md (Pre-flight AC2/AC4/AC5 rows; Handoff log) | `b3a5b1b0` is labelled "failing check for a name that sits only inside a URL", but it also holds the AC2/AC4 fix: NAMES_I/NAMES_S, the two-grep line and the header text. `5ff572d8` only adds URL blanking (`sed`, :47-48). The card gives `5ff572d8` as the fix for AC2 and AC4 and lists `b3a5b1b0` as "tests first". Tests still came first (`63397d99`: 6 FAIL, then `b3a5b1b0`). | Someone who runs `b3a5b1b0` expecting the 7 tests-first failures gets 1 FAIL (the URL case). A check that "the fix" fails without it, done by reverting `5ff572d8`, leaves AC2/AC4 fixed, so it proves nothing for them. This is the kind of record error AC1/AC3 were filed to correct. |
+| 2 | Medium | board/done/p0f-48-any-tool-check-holes.md:62; this card's Pre-flight | AC3 corrects a board record, so per DoD §Which gate applies this card is two kinds. The "Factory — a document card" gate (reviewer-spec: "A corrected record is dated and shows what it said before") applies too. The corrected cell has no date and does not keep the old "first and third failed before". The parent's Handoff log has no entry. The pre-flight names only reviewer-code's checklist. | A reader of the closed card cannot tell when the Evidence row changed after closure, or what it said before. Only `git log` shows it. The missing checklist is the one DoD tells the reviewer to report. |
+| 3 | Low | factory/scripts/tests/any-tool.sh:22 | A bare capitalised "Agent tool(s)" now matches anywhere, including at the start of a sentence, in headings and in table cells of neutral prose. The old pattern needed "the " or a backtick. | These three probe lines are flagged: "Agent tools differ by product; read AGENTS.md first.", "## Agent tools", "\| Agent tool \| Notes \|". The failure is loud and AC2 makes it hard to avoid; neither repo has such a line today. |
+| 4 | Low | factory/scripts/tests/any-tool.sh:22, :49 | NAMES_S is case-sensitive, so a lowercase backticked tool name now passes. The old pattern caught it. AC4 only asked that everyday lowercase wording pass. | "Dispatch with the `agent` tool." in an agent file passes (probed). Plain "Use the agent tool to dispatch a reviewer." also passes, but AC4 asked for that, so it is not a defect. |
+| 5 | Low | factory/scripts/tests/any-tool.sh:48 | The URL-blanking pattern `https?://[^[:space:]),>]*` does not stop at `\|` or a backtick, so it can swallow a name written right after a URL. The URL exception is only in the inline comment at :47, not in the header (:6-12) that lists what is checked. | "\|https://x.y/a\|AskUserQuestion\|" and "See https://x.y/docs`AskUserQuestion`" both pass (probed). Neither repo has such a line. |
+
+Notes: Scope: diffs 63397d9, b3a5b1b, 5ff572d, 226a588, 53fbc6c; script at 53fbc6c; parent done card; DoD script and document gates; factory/INDEX.md:92, AGENTS.md:60. All /bin/bash 3.2.57 in a throwaway worktree at 53fbc6c (removed): 8569360 FAIL on the space path, 1st/3rd/4th AC2 cases and both count cases, "Dispatch a subagent." ok, so the AC3 correction is accurate. 63397d9: 6 FAIL. b3a5b1b: 1 FAIL (URL). 5ff572d: 0 FAIL. All 8 factory/scripts/tests/*.sh exit 0. any-tool.sh against the live knowledge-repo (46 files) and ../ebook-app (2 files): 32/32 ok. AC1 ids resolve. Mutants all killed. URL blanking hides nothing realistic. The done/ edit is legitimate as a record correction; its form is finding 2.
+````
+
+Closure: Passed. Findings 1-5 to `p0f-48-any-tool-check-holes.m2-gathered`.
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
