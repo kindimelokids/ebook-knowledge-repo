@@ -104,6 +104,21 @@ That is the order of the commits as it was: tests (744974d), then source (0d36f4
 
 All of `factory/scripts/tests/*.sh` once on the final tree, /bin/bash 3.2: any-tool, board-scripts (0 failures), chain (0), dry-run (0 unexpected steps), gate-records, known-issues-rule, merge-card (0), pre-review (0), session-identity (0). The card changes no app code, so there is no app worktree of its own to run the script on; AC4 is its run.
 
+### Round 1 fixes (2026-12-30)
+
+Tests were committed first and failed (20 failing), then the script was fixed.
+
+| Finding | Fix and evidence |
+|---|---|
+| High 1 | (c) passes when a card in `depends_on:` is done with `agent: test-writer`; `tests/PENDING` is left out of a commit's file list, so emptying it is not a test-first commit. Tests: a test-writer dependency (alone and among others) passes; an implementer, an open or a missing dependency fails; PENDING alone fails; a test plus PENDING passes |
+| High 2 | The reviewer's four mutants are each killed: `tests` out of (d)'s pathspec, `--no-renames` out of (a), `tests/*` and `*.test.*` out of `is_test` (each of the six patterns on its own too), `ln++` or the path offset out of (d). The "(d) names the check" test now asserts `FAIL (d) added <path>:<line>:`, with a file whose hit is on line 3 and a later hunk in a second file |
+| Medium 3, Medium 4 | Fixed here by the coordinator's decision of 2026-12-29 (a recorded exception to rule 6): (b) reads multi-line, spaced, backtick and trailing-comment forms, and blanks line and block comments (also after code); (d) catches `{ only: true }`, `{ skip: true }`, `{ todo: true }`, `.todo(`, `.only.each` and `.only (`, and leaves a conditional `{ skip: cond }` alone. Tests for each form and for the pass cases |
+| Low 5, Low 6 | `todo/p0f-66-pre-review-check.m1-gathered.md` |
+
+AC4 re-run after the fixes: that card's branch has since been merged, so against today's `origin/master` its diff is empty; in a throwaway `git clone --local` with `origin/master` set to e7a3d81^ the result is the same as before (FAIL (a) on `test/validator.test.ts`, FAIL (b) now naming `src/modules/validator/index.ts:26`, PASS (c) (d) (e)).
+
+Mutants run again, 31 in all (the reviewer's four above, the (c), (b) and (d) forms, each pattern alone): all killed except two that are equivalent or redundant. Joining lines with a space instead of a newline changes nothing. `tests/PENDING` in `is_test` was redundant with the file-list filter, so it was removed. Two others first survived (the end of a multi-line match, the word boundary before `only:`); each gained a test and is killed.
+
 ## Review
 
 - Round 1: FAIL, 2026-12-29, fresh `reviewer-code` (Opus 5.5 medium). Verdict, verbatim:
@@ -133,3 +148,4 @@ Coordinator decision 2026-12-29, owner-delegated: Mediums 3 and 4 are cheap, fix
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: built; tests first (failing), script, docs, AC4 against two real branches, mutants. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). built: tests first, pre-review.sh, docs, AC4, mutants; Pre-flight filled
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: two Highs
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: round 1 fixes (Highs 1 and 2, Mediums 3 and 4); Lows 5 and 6 seeded as `p0f-66-pre-review-check.m1-gathered`. Released for round 2.

@@ -30,6 +30,7 @@ printf 'x\n' > "$APPSRC/tests/PENDING"
 printf 'it("f99", () => {});\n' > "$APPSRC/tests/f99/x.test.ts"
 printf 'export const m = 1;\nexport const m2 = 2;\nexport const m3 = 3;\nexport const m4 = 4;\n' > "$APPSRC/src/other/m.ts"
 printf "export const u = new URL(\n  './legacy2',\n  import.meta.url);\nexport const n = 1;\n" > "$APPSRC/src/mod/legacy2.ts"
+printf "export const u = new URL(\n  'https://x.example/',\n  import.meta.url);\n" > "$APPSRC/src/mod/legacy3.ts"
 { git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
   && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
 
@@ -133,6 +134,11 @@ branch b-legacy2
 put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
 printf "export const u = new URL(\n  './legacy2',\n  import.meta.url);\nexport const n = 2;\n" > "$W/src/mod/legacy2.ts"; commit "impl touches an unrelated line"
 check "(b) a split pattern already on main, not added: exits 0" exits 0 "$A" pre-review pr "$W"
+branch b-spanned
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+printf "export const u = new URL(\n  './migrations',\n  import.meta.url);\n" > "$W/src/mod/legacy3.ts"; commit "impl changes only the path line"
+check "(b) only the path line of a split new URL( is added: exits 1" exits 1 "$A" pre-review pr "$W"
+check "(b) ... names the line it starts on"            says "FAIL (b) src/mod/legacy3.ts:1"
 branch b-test
 put test/mod/b.test.ts "const m = new URL('../migrations', import.meta.url);"; commit "tests"
 put src/mod/b.ts 'export const b = 1;'; commit "impl"
@@ -225,6 +231,9 @@ for form in "test('x', { skip: true }, () => {});" "test('x', { only: true }, ()
   put test/mod/d.test.ts "$form"; commit "tests"
   check "(d) form: $form"                               exits 1 "$A" pre-review pr "$W"
 done
+branch d-lonely
+put test/mod/d.test.ts "export const lonely = { lonely: true, toskip: true };"; commit "tests"
+check "(d) an option name that merely ends in only/skip passes" exits 0 "$A" pre-review pr "$W"
 branch d-cond
 put test/mod/d.test.ts "test('x', { skip: process.env.CI === undefined }, () => {});"; commit "tests"
 check "(d) a skip that depends on a condition passes"  exits 0 "$A" pre-review pr "$W"
