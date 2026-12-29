@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open
 title: Merge a chain only when chain.sh says no chain card is open
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/standards/review-loop.md, factory/agents/reviewer-code.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes]
 repo: knowledge-repo
@@ -15,7 +15,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T11:47:46+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -154,3 +154,4 @@ Notes: Read the card, split-code-cards.md (135), review-loop.md (296), reviewer-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-2
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL, Highs 1-2 fixed (rules 4-5, pull first; depth guard conditional). **For the coordinator:** DoD §Closing order may want a pointer to rules 4-5 (not in this card's modules). Released for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). 
