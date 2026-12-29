@@ -4,7 +4,7 @@ title: "The start-up database test's temporary-folder check compares only the fo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/start-up-database-app.test.ts]
 depends_on: []
 milestone: M1
@@ -12,9 +12,9 @@ repo: ebook-app
 severity: Medium
 source: closure of p6-f04-01-dated-disclaimer-wording.m2-gathered, 2026-12-29 (reviewer note and coordinator)
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
+claimed_at: 2026-12-29T23:42:11+0530
+branch: card/p6-f02-05a-start-up-test-tmpdir-race
 ---
 
 # p6-f02-05a-start-up-test-tmpdir-race — the AC4 "left its temporary folder" check ignores other sessions' folders
@@ -60,3 +60,4 @@ branch:
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded at the closure of `p6-f04-01-dated-disclaimer-wording.m2-gathered` (the flake its reviewer's trial merge and merge-card hit). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
