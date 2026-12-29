@@ -107,17 +107,22 @@ conflict with the chain when it merges.
 card under [Closing](#closing-a-chain-card) rule 1, before its release:
 
 1. **Lists the chain in `board/HANDOFF.md` under Known gaps**, one line, updated at each close:
-   `Open code chain <root>: open card <id>, modules <list>. Off main until it merges.`
+   `Open split-code chain <root>: open cards <ids>, modules <list>. Off main until it merges: do
+   not claim a card on these modules, or one that depends on a closed card of this chain.`
 2. **Re-points the dependents.** Every card not in `done/` whose `depends_on` names a closed chain
    card gets the chain's open card in its place, in one board commit. A planner depends on a chain's
    open card, never on a closed one.
 3. **Claims the chain's open card next** if it goes on working, so its modules stay held.
 
 And every session, before claiming a card (it reads HANDOFF first): if the card holds a module of an
-open chain, or depends on a closed chain card, it picks another card.
+open split-code chain, or depends on a closed card of one, it picks another card. This is the
+[claim protocol](claim-protocol.md#claiming-a-card)'s first line and the AGENTS.md "Taking work" row.
+An "open split-code chain" is this standard's chain; a Phase 5 plan's "open chain on `<module>`" is
+an ordinary sequence of dependencies and is not one.
 
-**Later — in the script.** A factory code card, to be seeded by the coordinator, makes `claim.sh`
+**Later — in the script.** `p0f-61-claim-respects-open-chains` (factory script card) makes `claim.sh`
 refuse a card whose `depends_on` names a closed but unmerged chain card, and counts an open chain's
 modules as held; it also rewrites the text `split.sh` writes ("It gates nothing", "Nothing waits on
 this") to say the chain waits. Until it lands this section is the only guard, and it is required.
-When it lands, the HANDOFF check before claiming retires; steps 1-3 stay.
+When it lands, `claim.sh` refuses those claims itself and the skip by hand retires (claim-protocol
+and AGENTS.md lose their line); steps 1-3 stay.
