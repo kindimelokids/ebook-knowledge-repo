@@ -38,7 +38,7 @@ This card writes the safe closing order into the standards.
 
 ## Acceptance criteria
 
-- [x] AC1: `definition-of-done.md` §Closing order says the closer merges in a fresh, throwaway worktree of
+- [ ] AC1 (carried by p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean): `definition-of-done.md` §Closing order says the closer merges in a fresh, throwaway worktree of
   `origin/master` that it creates and removes itself. It runs the suite there, pushes `HEAD:master` from there, and
   retries on a rejected push by fetching, re-merging and re-running the suite. It never merges in the shared
   `../ebook-app` checkout.
@@ -167,3 +167,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 FAIL, 1 High (the suite may leave the tree changed, and the script pushes it): split into `.f1-suite-leaves-tree-clean`. Findings 2-8 gathered in `.m1-gathered`. Until the f1 card passes, closers keep merging by hand with explicit stops; nothing points a closer at `merge-card.sh`. The DoD section and the INDEX rows describe the script as it is.
