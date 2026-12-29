@@ -4,7 +4,7 @@ title: "merge-card.sh: keep failure reasons, treat lost races as retries, pick m
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/scripts/cleanup.sh, factory/INDEX.md, factory/standards/INDEX.md, factory/standards/definition-of-done.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean]
 repo: knowledge-repo
@@ -149,3 +149,4 @@ Closure: Passed. Findings 1-6(a) to `.m2-gathered`; 6(b) fixed at closure
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: the checkout `knowledge-repo-p4-04` did not exist; cloned it from origin (same remote and ssh option as `knowledge-repo`). Tests committed first (cf83c7ac), fix 5df216d1 (ids after the rebase; the hashes first written here, 7821a5df and 0a92507c, no longer exist). All AC met; see Pre-flight.
 - 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 1). merge-card.sh + cleanup.sh fixes, AC1-AC12; see Pre-flight
+- 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: released to done/. Passed: round 1 VERDICT: PASS
