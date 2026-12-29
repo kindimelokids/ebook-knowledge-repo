@@ -4,7 +4,7 @@ title: "Split test-folder claims per file; order the board by milestones M1-M4"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/board/todo, projects/ebook-generator/plans, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 repo: knowledge-repo
@@ -162,3 +162,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL. High 1 split into `p5-speedup-milestones.f1-reorder-files-complete` (filled; Medium 4 folded in as its AC4; `p5-milestone-reorder` now depends on it). Mediums 2, 3 and 5 in `plans/known-issues-plans.md` §p5-speedup-milestones round 2 (5: coordinator decision; recorded); `known-issues-rule.sh` passes. Closure: round 2 split into 1 fix card.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. round 2 split into 1 fix card(s)
