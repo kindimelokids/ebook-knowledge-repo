@@ -4,7 +4,7 @@ title: "Bring the module map level with what the pay suite and the built modules
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T16:42:18+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -165,3 +165,4 @@ Notes: Suite fit by reading: tests/f02-pay and tests/f02-quote pass unchanged un
   `p6-f04-01…m2-gathered` AC1, worker half open (surface :79, part2 item 1). Medium 4: boundary row for strict mode →
   `book-model`. Medium 5: accepted, in part 2. Medium 6: AC-to-evidence table. Low 7: counts. AC8 added and ruled
   (catalog's lowest page count 24, one constant; A27).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes: High 1, Mediums 2-4, 6, Low 7; Medium 5 accepted; AC8 ruled
