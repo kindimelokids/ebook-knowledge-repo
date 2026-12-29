@@ -195,7 +195,7 @@ continuation lists `-NN`, ranges `X to -NN`; bare plan-local numbers are not rea
 Every edited card's own walks name only upstream cards; adding `p6-f04-05` to f03-16 adds no cycle (`p6-f04-05`'s closure
 holds no f03-16).
 
-**Exclusivity (AC5)** over all 126 open cards, parent and child paths shared: 0 missing dependencies, 0 cycles, 6 pairs,
+**Exclusivity (AC5)** over all 126 open cards (130 after the rebase onto `p0f-26`'s split, re-run: the same result), parent and child paths shared: 0 missing dependencies, 0 cycles, 6 pairs,
 the same 6 as before this card (5 among `p0f-53`…`-57`; `p0f-55…m1` holding `projects/ebook-generator/specs` against this
 card). **Roots:** `p6-f02-01-order-form` is the only open `p6-` card with no `p6-` dependency; every other `p6-` card has it
 in its closure, so gating it gates all. `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0; `cleanup.sh` 0 findings.
