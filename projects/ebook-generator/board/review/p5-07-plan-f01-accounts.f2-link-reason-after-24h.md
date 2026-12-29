@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f2-link-reason-after-24h
 title: Fix surviving finding — link-reason-after-24h
 phase: 5
 agent: planner
-status: in-progress
+status: review
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md]
 depends_on: [p5-07-plan-f01-accounts.f1-resend-not-counted-yet]
@@ -16,6 +16,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T07:41:51+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-07-plan-f01-accounts.f2-link-reason-after-24h — fix surviving finding: link-reason-after-24h
@@ -148,3 +150,4 @@ row 3's count is now 203 (both outside this card's modules); ADR 0002's queue ta
   not only user id) touches the same record: the coordinator routes it to the deletion plan.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: Risk 17 picks a tombstone with no personal data and a per-link `accounts.links` job that blanks the address, language and return path at 24 h (owner-delegated 2026-12-28: recommended options); card 06 registers it; card 01 tests an open at 25 h. Ready for review (a fresh `reviewer-plan`, Opus 5.5 high).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). fix: tombstone keeps the reason; accounts.links blanks the address at 24 h; 25-hour test
