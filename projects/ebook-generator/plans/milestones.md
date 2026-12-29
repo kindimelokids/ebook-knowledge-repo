@@ -89,7 +89,8 @@ second round on a few; 10 cards in all, so 2 sessions keep the path busy. No car
 
 **The owner's one-time setup** (before the demo; agents never edit `.env.local`, download a binary or copy a font):
 1. In `ebook-app/.env.local`: `AI_LIVE=on`, with the DeepSeek key already there. Without it the web and the worker use
-   the no-network fake (`src/app/ai.ts` `makeAi`), and `f02-17` refuses to make a book.
+   the no-network fake (`src/app/ai.ts` `makeAi`), and `f02-17` refuses to make a book. Also `IMAGE_PROVIDER=placeholder`
+   in `.env.local` (ADR 0005 Decision 6a): without it the worker stops at start, and `npm run dev` with it (`f03-17a`).
 2. Typst 0.15.1 from its release archive `typst-x86_64-apple-darwin` (the one ADR 0003 pins by sha256; `brew install
    typst` gives 0.15.1 built from source, whose binary may not match the pin), at the path `f03-05`'s setting names.
 3. The course theme's fonts: no font in the repo or in `node_modules` fits (only `next`'s single Geist weight), so copy

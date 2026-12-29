@@ -1,0 +1,81 @@
+---
+id: p6-f03-17a-worker-entry-and-dev.m1-gathered
+title: "Worker entry follow-ups: settings read before the database, the runner's SIGINT, the exit-hook comment"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/worker-entry.test.ts]
+depends_on: [p6-f03-17c-render-in-worker]
+milestone: side
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p6-f03-17a-worker-entry-and-dev.m1-gathered — Worker entry follow-ups
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: review of `p6-f03-17a-worker-entry-and-dev` round 1, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high), Lows 5-7,
+copied word for word below (`review-loop.md` §Follow-up cards). Its High 1 and Mediums 2-4 were fixed on that card.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Low | src/worker/index.ts:43-46 | "Reads every setting first, so a missing one stops it before anything is opened" has no test. A mutant that moves `images.settingsFromEnv` after `databaseUrl` and `db.connect` survives. | In local mode with no web running, a missing `IMAGE_PROVIDER` would be reported only after the 120 s database wait. |
+| 6 | Low | src/worker/dev.ts (the `process.on('SIGINT', stopBoth)` line) | The runner's SIGINT handler has no test. A mutant that removes it survives. | Little effect: Ctrl-C sends SIGINT to the whole process group anyway (checked live: nothing was left). A runner sent SIGINT alone, without its group, would die and leave both children running. |
+| 7 | Low | src/instrumentation.ts:87 | The comment says the exit hook's SIGTERM is one "a waiting worker handles itself". The worker installs its handlers only after `worker ready`. The hook's harm was to the ready worker (exit 143 instead of 0); mutant M15 confirms that. | A reader who later moves the import back for the web believes only the waiting phase matters. |
+
+## Why these dependencies
+
+`p6-f03-17c-render-in-worker` also holds `ebook-app/src/worker`; this card follows it so the two never edit the worker entry
+at once, and a test of "settings first" can include `render`'s setting.
+
+## Acceptance criteria
+
+- [ ] AC1 — Low 5: a test fails if `startWorker` reads a setting (`IMAGE_PROVIDER` first) after it waits for or connects the
+  database: in local mode with no web running and `IMAGE_PROVIDER` unset, the worker refuses naming `IMAGE_PROVIDER` well within
+  the database wait, and opens no connection.
+- [ ] AC2 — Low 6: a test sends SIGINT to the dev runner alone (not its process group) and sees both children stopped and the
+  runner ended.
+- [ ] AC3 — Low 7: the comment at `embedded-postgres`'s import in `src/instrumentation.ts` says its exit hook turns any SIGTERM
+  of a process that imported it into exit 143, the ready worker's included, not only a waiting one's.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `ebook-app/src/worker/index.ts`, `ebook-app/src/worker/dev.ts`, `ebook-app/src/instrumentation.ts` | the lines |
+| `ebook-app/test/worker-entry.test.ts` | the tests to extend |
+
+## Out of scope
+
+- Anything else in the worker entry; `render`'s wiring (`p6-f03-17c-render-in-worker`).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `medium`. Author: `implementer`, Sonnet 5.5 at `medium`.
+- Round 1: pending
+- Round 2: pending — fresh
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: seeded from `p6-f03-17a-worker-entry-and-dev` round 1, Lows 5-7, by the
+  coordinator's instruction. Not claimed.
