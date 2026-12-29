@@ -4,7 +4,7 @@ title: "Plan feature 03 (generate the book, with progress) for the core-first sl
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md]
 depends_on: [p5-01-plan-f02-order]
 repo: knowledge-repo
@@ -157,3 +157,4 @@ Notes: Exclusivity script over all 61 open cards (parent/child count as shared):
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: plan `plans/feature-03-generation.md` and 16 cards `p6-f03-01`…`-16` written; feature-03 spec edits AC6a, A6, D1-D6 (owner-delegated 2026-12-28: recommended option). **For the coordinator:** in `p6-f02-14` replace `p5-02-plan-f03-generation` with `p6-f03-12-attempts-to-the-callers-policy` (it reaches `p6-f03-02` createBook, `p6-f03-09` notify, `p6-f03-04` through its chain); edits outside this card's modules in plan Risk 12. Next: `reviewer-plan`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). plan plans/feature-03-generation.md + 16 cards p6-f03-01..16 + feature-03 spec edits (AC6a, A6, D1-D6); coordinator swap: p6-f02-14 depends_on p5-02 -> p6-f03-12
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-2
