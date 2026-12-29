@@ -1,33 +1,33 @@
 $ python3 -I ../prototypes/app-route-split/diff_up.py
-list: 3 drops, 1 adds; open cards 142; whitelist covers 141 losses (0 more name a card done since)
+list: 3 drops, 1 adds; open cards 142; whitelist covers 133 losses (0 more name a card done since)
 f01-04: loses 15; all whitelisted
 f01-05: loses 15; all whitelisted
-f03-04: loses 8; all whitelisted
-f03-05: loses 8; all whitelisted
-f03-10: loses 7; all whitelisted
-f03-11: loses 7; all whitelisted
+f03-04: loses 6; all whitelisted
+f03-05: loses 6; all whitelisted
+f03-10: loses 6; all whitelisted
+f03-11: loses 6; all whitelisted
 f03-worker-adapters: loses 1; all whitelisted
-f04-02: loses 8; all whitelisted
-f04-11: loses 32; all whitelisted
-f05-02: loses 8; all whitelisted
-f12-01: loses 32; all whitelisted
+f04-02: loses 6; all whitelisted
+f04-11: loses 33; all whitelisted
+f05-02: loses 6; all whitelisted
+f12-01: loses 33; all whitelisted
 cards losing upstream: 11; losses not whitelisted: 0; whitelist rows that no longer occur: 0; upstream cards gained: 0
 exit 0
 
 $ python3 -I ../prototypes/app-route-split/diff_up.py --round2
-list: 4 drops, 12 adds; open cards 142; whitelist covers 141 losses (0 more name a card done since)
+list: 4 drops, 12 adds; open cards 142; whitelist covers 133 losses (0 more name a card done since)
 f01-04: loses 15; all whitelisted
 f01-05: loses 15; all whitelisted
-f03-04: loses 8; all whitelisted
-f03-05: loses 8; all whitelisted
-f03-10: loses 7; all whitelisted
-f03-11: loses 7; all whitelisted
+f03-04: loses 6; all whitelisted
+f03-05: loses 6; all whitelisted
+f03-10: loses 6; all whitelisted
+f03-11: loses 6; all whitelisted
 f03-worker-adapters: loses 1; all whitelisted
-f04-02: loses 8; all whitelisted
-f04-11: loses 32; all whitelisted
-f04-12: loses 25; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-15, f03-16, f03-worker-adapters, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
-f04-13: loses 25; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-15, f03-16, f03-worker-adapters, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
-f05-02: loses 8; all whitelisted
+f04-02: loses 6; all whitelisted
+f04-11: loses 33; all whitelisted
+f04-12: loses 26; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-15, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
+f04-13: loses 26; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-15, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
+f05-02: loses 6; all whitelisted
 f05-04: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f05-06: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f05-07: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
@@ -35,18 +35,18 @@ f05-08: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-1
 f05-09: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f05-10: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f05-11: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
-f08-03: loses 24; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
+f08-03: loses 25; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f08-04: loses 7; NOT WHITELISTED: f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f08-05: loses 7; NOT WHITELISTED: f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f08-06: loses 7; NOT WHITELISTED: f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f08-07: loses 7; NOT WHITELISTED: f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f08-08: loses 7; NOT WHITELISTED: f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
-f12-01: loses 32; all whitelisted
-f12-02: loses 25; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-15, f03-16, f03-worker-adapters, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
+f12-01: loses 33; all whitelisted
+f12-02: loses 26; NOT WHITELISTED: f01-03, f01-04, f01-05, f01-06, f01-07, f03-15, f03-16, f03-worker-adapters, f04-01.m3, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f12-04: loses 14; NOT WHITELISTED: f09-02, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09
 f12-05: loses 39; NOT WHITELISTED: f04-06, f04-07, f04-08, f04-09, f04-10, f04-11, f04-12, f05-01, f05-02, f05-03, f05-04, f05-05, f05-06, f05-07, f05-11, f08-01, f08-02, f08-04, f08-05, f08-06, f08-07, f08-09, f08-10, f09-02, f09-05, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09, f11-10
 f12-06: loses 39; NOT WHITELISTED: f04-06, f04-07, f04-08, f04-09, f04-10, f04-11, f04-12, f05-01, f05-02, f05-03, f05-04, f05-05, f05-06, f05-07, f05-11, f08-01, f08-02, f08-04, f08-05, f08-06, f08-07, f08-09, f08-10, f09-02, f09-05, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09, f11-10
 f12-07: loses 39; NOT WHITELISTED: f04-06, f04-07, f04-08, f04-09, f04-10, f04-11, f04-12, f05-01, f05-02, f05-03, f05-04, f05-05, f05-06, f05-07, f05-11, f08-01, f08-02, f08-04, f08-05, f08-06, f08-07, f08-09, f08-10, f09-02, f09-05, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09, f11-10
 f12-08: loses 22; NOT WHITELISTED: f08-01, f08-02, f08-04, f08-05, f08-06, f08-07, f08-09, f08-10, f09-02, f09-07, f09-08, f09-09, f09-10, f11-01, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09, f11-10
-cards losing upstream: 32; losses not whitelisted: 385; whitelist rows that no longer occur: 0; upstream cards gained: 82
+cards losing upstream: 32; losses not whitelisted: 389; whitelist rows that no longer occur: 0; upstream cards gained: 82
 exit 1

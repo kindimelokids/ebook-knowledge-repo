@@ -6,7 +6,7 @@
 
 ## INDEX
 1. [A16-A21: f02 as built, and what its test cards assumed](#a16-a21-f02-as-built-and-what-its-test-cards-assumed) — before building or testing `db`, `jobs`, `catalog`, `orders`, `billing`, or any factory or event subscription
-2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, editing a root config file, or naming `src/app` or `languages` in a card (amended by ADR 0011 once accepted)
+2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, editing a root config file, or naming `src/app` or `languages` in a card (`languages` amended by ADR 0011 once accepted)
 3. [A23-A27: the second map sync](#a23-a27-the-second-map-sync) — before building `jobs`, `db`, `book-model`'s schema check, start-up, `orders.draft`, or `catalog`'s page span
 4. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
 
@@ -63,18 +63,15 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
   `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`: the `app` row already owns `src/app/`, and a file no
   module owns is held apart from a parallel card only when each card names it; one name for the folder is simpler.
   Would change: a piece of glue that decides something (a rule, a price, a refusal) moves into its module.
-- **A22, amended by [ADR 0011](../adr/0011-app-route-split.md)** (`p4-a22-app-route-split`, 2026-12-29; **takes effect when
-  ADR 0011 is accepted**, and a card is re-moduled only once `p0f-65-claim-prefix-aware-modules` is done; until both, the
-  bullet above holds and every card keeps `ebook-app/src/app` and `languages` whole). The "lists `src/app` whole" half is
-  replaced: a screen card names one route folder per route it adds or edits (`ebook-app/src/app/<route>`; under `admin` and
-  `api`, `<area>/<screen>`), a file entry for each glue file directly in `src/app` it edits (`layout.tsx`, `not-found.tsx`,
-  `error.tsx`, `global-error.tsx`, `page.tsx`, `page-context.ts`, `client-lang.ts`, `error-screen.tsx`), and
-  `src/app/_wiring/<module>.ts` for an instance, subscription or queue; the worker entry `src/worker/index.ts` (made by
-  `p6-f02-11`) loads every `_wiring` file itself, so no card adding one names it; the M3 sweeps (`p6-f12-07`, `-08`) name
-  the M1-M3 routes, not `src/app` whole. `languages` is held per feature (`…/languages/catalogue/<fNN>`, `index.ts` for its
-  code); `ui-kit` stays whole. ADR 0011 §Route folders names each folder and its holders. Beat, measured on `depends_on`
-  with each variant's exact edge list (ADR 0011 E1, E5): keeping A22 (52-card chain), splitting only `src/app` (52), also
-  splitting `ui-kit` (45, for a `ui-kit` restructure; ADR 0011 Decision 6); this split: 47. Would change: `p0f-65` rejected.
+- **A22, amended by [ADR 0011](../adr/0011-app-route-split.md)** (`p4-a22-app-route-split`, narrowed by
+  `p4-a22-languages-only`, 2026-12-29; **takes effect when ADR 0011 is accepted**, and a card is re-moduled only once
+  `p0f-65-claim-prefix-aware-modules` is done; until both, every card keeps `languages` whole). `src/app` stays whole as
+  the bullet above says. `languages` is held per feature: a card names `…/languages/catalogue/<fNN>` for its words
+  (`index.ts` too for `languages`' code), and `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features'
+  folders; `ui-kit` stays whole. Beat, measured on `depends_on` with each variant's exact edge list (ADR 0011 E1, E5):
+  keeping A22 (52-card chain; 28 among M1-M3 cards); `src/app` per route folder (52 alone, 47 with this split: no gain,
+  42 cards to re-module); `ui-kit` per component (47 with `src/app` whole); this split: 47 (25 among M1-M3).
+  Would change: `p0f-65` rejected.
 
 ## A23-A27: the second map sync
 

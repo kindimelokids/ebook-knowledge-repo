@@ -74,10 +74,9 @@ change that no card names goes to the planner as its own card. The `test` script
 follow [ADR 0010](../adr/0010-test-tooling.md), and are listed the same way (`ebook-app/test`). `src/app/`, its glue
 (`layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, the helpers above) included, is the `app` row's, and a card
 lists it whole as `ebook-app/src/app`, never one file in it (A22). **Takes effect when [ADR 0011](../adr/0011-app-route-split.md)
-is accepted and `p0f-65` is done:** a card names one route folder per route it edits (`ebook-app/src/app/library`; under
-`admin` and `api` one level deeper), each glue file directly in `src/app` by file, its `_wiring/<module>.ts`, and its words
-as `…/languages/catalogue/<fNN>` (`index.ts` for code); `ui-kit` stays whole; the M3 sweeps name the M1-M3 routes; the worker entry
-`src/worker/index.ts` loads every `_wiring` file itself, so only a card changing the worker process names `ebook-app/src/worker`.
+is accepted and `p0f-65` is done:** a card names its words as `…/languages/catalogue/<fNN>` (`index.ts` too for
+`languages`' code), not `languages` whole; `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features' folders.
+`src/app` and `ui-kit` stay whole.
 
 ## Allowed calls
 

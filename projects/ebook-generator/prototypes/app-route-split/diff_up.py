@@ -1,6 +1,7 @@
-# ADR 0011 check (p4-a22-app-route-split.f1-upstream-closure-proven), after the reviewer's diff_up.py (round 2, 2026-12-29):
+# ADR 0011 check (p4-a22-app-route-split.f1-upstream-closure-proven; p4-a22-languages-only), after the reviewer's diff_up.py (round 2, 2026-12-29):
 # apply an edge list to the board's depends_on and diff each open card's full upstream set before and after.
-# Every lost upstream card must be a row of README §Whitelist; anything else fails (exit 1). Independent of measure.py.
+# Every lost upstream card must be a row of README §Whitelist; anything else fails (exit 1). Exit 2: the board moved and an
+# edge of the list is gone or has a card in done/ (re-derive). Independent of measure.py.
 # Run from projects/ebook-generator/board:
 #   python3 -I ../prototypes/app-route-split/diff_up.py            the list in README §Edge list (must pass)
 #   python3 -I ../prototypes/app-route-split/diff_up.py --round2   ADR 0011 round 2's list, 4 drops and 12 adds (must fail)
@@ -39,9 +40,19 @@ for r in table('Whitelist'):
         else: gone+=1
 old={c:{d for d in cards[c]['deps'] if d in O} for c in O}
 new={c:set(v) for c,v in old.items()}
+stale_list=[]
 for a,b in drops:
-    A,B=full(a),full(b); assert A in new[B],('drop of a missing edge',a,b); new[B].discard(A)
-for a,b in adds: new[full(b)].add(full(a))
+    A,B=full(a),full(b)
+    if B not in O or A not in new[B]: stale_list.append(f'drop {a} -> {b}')
+    else: new[B].discard(A)
+for a,b in adds:
+    A,B=full(a),full(b)
+    if A not in O or B not in O: stale_list.append(f'add {a} -> {b}')
+    else: new[B].add(A)
+if stale_list:  # the board moved since README was derived: an edge is gone, or a card of it is done
+    print('the board no longer matches README §Edge list:', '; '.join(stale_list))
+    print('re-derive both tables with: python3 -I ../prototypes/app-route-split/measure.py -v, copy them into README, and re-run this check')
+    sys.exit(2)
 def clo(dep):
     memo={}
     def f(c,stack=()):

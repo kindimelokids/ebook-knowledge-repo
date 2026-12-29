@@ -1,4 +1,4 @@
-# ADR 0011 measurement (p4-a22-app-route-split.f1-upstream-closure-proven): which depends_on edges the split lets the planner
+# ADR 0011 measurement (p4-a22-app-route-split.f1-upstream-closure-proven, narrowed by p4-a22-languages-only): which depends_on edges the split lets the planner
 # drop, which it must add so that no open card loses an upstream card it relies on, and the longest open chain before and after.
 # Run from projects/ebook-generator/board:
 #   python3 -I ../prototypes/app-route-split/measure.py [-v the edge list and the whitelist] [-w why each link] [-d depth, route holders]
@@ -67,6 +67,8 @@ def remod(c,app,lang,ui):
         elif m==L and lang: out.append(f'{L}/catalogue/{k[:3]}')
         elif m==U and ui and k not in UWHOLE:  # -u: the card also adds an export to ui-kit's index.ts (routes import index.ts only)
             out+=[f'{U}/components/{c}']+([f'{U}/index.ts'] if '-u' in sys.argv else [])
+        elif m==A and not app and '-a' in sys.argv and '_wiring' in (R.get(k) or '') and WK not in cards[c]['mods']:
+            out+=[m,WK]  # -a with src/app whole: a card that composes a module also edits the worker entry (no folder read)
         else: out.append(m)
     return out
 def closure(dep):
@@ -162,13 +164,21 @@ if __name__=='__main__':
     (c0,_),_=longest(claimtime(olddep,{c:cards[c]['mods'] for c in O}))
     print(f'before: depends_on only, as the board stands (plans/milestones.md method): {n0}; claim-time model: {c0}')
     res={}
-    for name,args in [('src/app split',(1,0,0)),('src/app + languages (the decision)',(1,1,0)),('+ ui-kit split',(1,1,1))]:
+    DEC='languages per feature, src/app whole (the decision)'
+    def m13(dep):  # the longest chain among M1-M3 cards only (what ships before admin)
+        sub={c:{d for d in dep[c] if cards[d]['ms']<=3} for c in O if cards[c]['ms']<=3}
+        @functools.lru_cache(None)
+        def f(c): return 1+max([f(d) for d in sub[c]],default=0)
+        return max(f(c) for c in sub)
+    print('  M1-M3 cards only:',m13(olddep))
+    for name,args in [('src/app split only',(1,0,0)),(DEC,(0,1,0)),('languages per feature + src/app per route (round 2 ADR)',(1,1,0)),
+                      ('languages per feature + ui-kit per component',(0,1,1)),('all three split (round 2 ui-kit option; no closure proof)',(1,1,1))]:
         S,dep,drops,adds,white=derive(*args); (n,p),depth=longest(dep); res[name]=(S,dep,drops,adds,white,p,depth)
         (ct,_),_=longest(claimtime(dep,S))
         late=closure(dep); m34=sum(1 for c in O if cards[c]['ms']==3 and any(cards[d]['ms']==4 for d in late(c)))
-        print(f'{name}: {n}; claim-time model: {ct} (drop {len(drops)}, add {len(adds)}, whitelisted losses {len(white)}; M3 cards with an M4 card upstream: {m34})')
+        print(f'{name}: {n}; claim-time model: {ct}; M1-M3 cards only: {m13(dep)} (drop {len(drops)}, add {len(adds)}, whitelisted losses {len(white)}; M3 cards with an M4 card upstream: {m34})')
         print('  '+' > '.join(x.replace('p6-','') for x in p))
-    S,dep,drops,adds,white,p,depth=res['src/app + languages (the decision)']
+    S,dep,drops,adds,white,p,depth=res[DEC]
     rd=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'README.md')).read()
     rl=set(re.findall(r'^\| (drop|add) \| `([^`]+)` \| `([^`]+)` \|$',rd,re.M))
     print('README §Edge list is the derived list:', rl=={('drop',label(d),label(c)) for d,c in drops}|{('add',label(u),label(c)) for u,c in adds})
