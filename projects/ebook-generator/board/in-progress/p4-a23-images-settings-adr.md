@@ -40,11 +40,11 @@ Finding 3 (Medium) — `package.json:22` — "`sharp` 0.35.6 becomes a direct de
 
 ## Acceptance criteria
 
-- [ ] AC1 — A new ADR, `adr/0012-image-rate-and-sharp.md` (the next free number; rename the file in `modules:` if it is taken), from `factory/templates/adr.md`, states that it amends ADR 0005 §Choosing the adapter by setting by adding a row `IMAGE_USD_INR` (rupees per US dollar, used only to turn `IMAGE_PRICE_PER_IMAGE` into the paise `metering.record` stores; a number above zero, anything else stops start-up naming the setting; default 93.5, with the source and date ADR 0009 E5 gives), and that ADR 0005 stays accepted.
-- [ ] AC2 — It records why `images` has its own rate: ADR 0009 allows `AI_USD_INR` to be read only inside `ai-text`, and `images` may not call `ai-text` (module map §Allowed calls); with the alternatives weighed and rejected, each with what would change the choice (at least: `images` reads `AI_USD_INR`; the price set in paise; one shared rate in `metering`).
-- [ ] AC3 — It records `sharp` 0.35.6 as a direct dependency of `images`, pinned exactly: what it does here (the placeholder's drawing and JPEG encoding, ADR 0005 E11; later the normalising step and `restyle`), its licence, that it ships prebuilt binaries per platform and what that means for the Vercel build, and the alternatives rejected.
-- [ ] AC4 — It makes ADR 0009's revisit trigger "the ECB rate moves more than 5% from 93.5" name both rates: this ADR's trigger says that resetting `AI_USD_INR` also resets `IMAGE_USD_INR`, in the cost model and in both ADRs' records, so one book's cost total never mixes two rates. ADR 0009 is not edited; `adr/INDEX.md` row 0009 says "trigger amended by 0012".
-- [ ] AC5 — `adr/INDEX.md` has the 0012 row (read-it-when, status `proposed`, line count) and ADR 0005's row says "settings amended by 0012"; the ADR opens with its priority-sorted INDEX and is 300 lines or fewer.
+- [x] AC1 — A new ADR, `adr/0012-image-rate-and-sharp.md` (the next free number; rename the file in `modules:` if it is taken), from `factory/templates/adr.md`, states that it amends ADR 0005 §Choosing the adapter by setting by adding a row `IMAGE_USD_INR` (rupees per US dollar, used only to turn `IMAGE_PRICE_PER_IMAGE` into the paise `metering.record` stores; a number above zero, anything else stops start-up naming the setting; default 93.5, with the source and date ADR 0009 E5 gives), and that ADR 0005 stays accepted.
+- [x] AC2 — It records why `images` has its own rate: ADR 0009 allows `AI_USD_INR` to be read only inside `ai-text`, and `images` may not call `ai-text` (module map §Allowed calls); with the alternatives weighed and rejected, each with what would change the choice (at least: `images` reads `AI_USD_INR`; the price set in paise; one shared rate in `metering`).
+- [x] AC3 — It records `sharp` 0.35.6 as a direct dependency of `images`, pinned exactly: what it does here (the placeholder's drawing and JPEG encoding, ADR 0005 E11; later the normalising step and `restyle`), its licence, that it ships prebuilt binaries per platform and what that means for the Vercel build, and the alternatives rejected.
+- [x] AC4 — It makes ADR 0009's revisit trigger "the ECB rate moves more than 5% from 93.5" name both rates: this ADR's trigger says that resetting `AI_USD_INR` also resets `IMAGE_USD_INR`, in the cost model and in both ADRs' records, so one book's cost total never mixes two rates. ADR 0009 is not edited; `adr/INDEX.md` row 0009 says "trigger amended by 0012".
+- [x] AC5 — `adr/INDEX.md` has the 0012 row (read-it-when, status `proposed`, line count) and ADR 0005's row says "settings amended by 0012"; the ADR opens with its priority-sorted INDEX and is 300 lines or fewer.
 
 ## Files to load
 
@@ -66,7 +66,7 @@ Finding 3 (Medium) — `package.json:22` — "`sharp` 0.35.6 becomes a direct de
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-30, 1 item fixed (follow-up card name `p4-07` made exact: `p4-07-vercel-pdf`). "One decision per ADR": the ADR holds two linked records as the card and finding 3 ask, and says superseding either restates the other. No prototype: the measurements are the reviewer's committed trial-merge numbers (E10); the Vercel build is `UNVERIFIED` (E11) with a trigger.
 
 ## Review
 
@@ -77,3 +77,4 @@ Finding 3 (Medium) — `package.json:22` — "`sharp` 0.35.6 becomes a direct de
 
 - 2026-12-30 coordinator (via the `p6-f03-03-placeholder-pictures` closer): filed from review findings 2 and 3, owner-delegated recommended option. `modules:` names the ADR file as `0012-image-rate-and-sharp.md`; if 0012 is taken when this is claimed, use the next number and edit `modules:` before the first commit.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed; wrote `adr/0012-image-rate-and-sharp.md` (proposed, 133 lines), `adr/INDEX.md` rows 0005, 0009, 0012; HANDOFF's ADR accept list gains 0012. Released to review.
