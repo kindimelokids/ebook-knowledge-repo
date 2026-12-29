@@ -13,6 +13,7 @@
 5. [p5-02-plan-f03-generation round 2, findings 3-7](#p5-02-plan-f03-generation-round-2-findings-3-7) — `library`, `blob-store`, `generation`, `db`, `orders`, `catalog`: a refused save's orphan file, card 02's review depth (carried by fix card f2 AC4), fixtures and the database clock; Lows: f02-13's Goal, f02-14's catalog load
 6. [p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4](#p5-02-plan-f03-generationf1-image-count-per-chapter-round-1-findings-2-4) — `catalog`, `metering`, `images`, `validator`, `generation`: Basic course en breaks N1 at peak under m = max(T, 1 + chapters); feature-05 AC22, A5 and feature-06 AC7 still say a book holds T; Low: an f05 entry cited as m4, not m9
 7. [p5-02-plan-f03-generation.f1-image-count-per-chapter round 2, findings 1-3](#p5-02-plan-f03-generationf1-image-count-per-chapter-round-2-findings-1-3) — `catalog`, `writer`: the ₹0.85 image-price ceiling leaves out the fee and hosted lines (≈ ₹0.79 / ₹0.73); a per-type chapter cap K for `p5-04` not routed; Low: the round 1 fix has no Finding / Reproduced? table
+8. [p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6](#p5-02-plan-f03-generationf2-fence-decides-outcome-round-1-findings-2-4-6) — `library`, `blob-store`, `generation`: `putFiles` before the lock orphaned files on every resume (undone by the round 1 fix); two lists left out of the accounting; Lows: `stop`'s answers, a stray backtick and two letters for one pick
 
 ## How to use this list
 
@@ -234,3 +235,23 @@ Modules: `catalog`, `writer`
 **Status** (2026-12-29): open. The coordinator carries finding 1's corrected ceiling to `p4-09` and the cost model;
 finding 2 is for `p5-04`'s planner (a chapter cap K per type in `catalog`, read by `writer`); finding 3 is a record gap
 on a closed card.
+
+## p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6
+
+Source: `board/*/p5-02-plan-f03-generation.f2-fence-decides-outcome.md` §Review, round 1 (2026-12-29, a fresh
+`reviewer-plan`, Opus 5.5 high, FAIL on High 1), on `1267b49`. Copied word for word.
+Modules: `library`, `blob-store`, `generation`
+(`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | board/todo/p6-f03-02-first-version-in-library.md:40-41 (AC2 `putFiles` before the transaction; AC3 "returns the version already kept and adds none", where the old text said "makes no second version or file"); plan:62 | This makes known-issues-f03 §p5-02 round 2, finding 3 (orphan file) worse. Before, only a refused save left a blob, and a repeat with the same `originRef` explicitly made no second file. Now `putFiles` runs before the lock on every run. So a step resumed after its transaction committed, and every duplicate run from a monitor retry (11 AC4, 08 AC4), each puts a fresh full set of files under new keys, and nothing refers to them. | A Mac sleep during the save step: the step reruns, puts a second screen PDF, then `addVersion` returns the kept version. The first PDF set stays in `library/` with no version pointing at it. Per finding 3, account deletion (map rule 8) never finds it. This now happens on ordinary resumes, not only at the 24-hour mark. |
+| 4 | Medium | board/review/p5-02-plan-f03-generation.f2-fence-decides-outcome.md:153-157 (known-issues accounting) | The accounting says every other list was skipped because it "names only features and modules this card does not touch". But `specs/features/known-issues-f08.md` has a header that names `library` (02 and 15 are edited here), and `adr/known-issues-adr.md` §ADR 0005 round 1 is tagged `generation`. Both were skipped and neither is named. | No failure scenario identified. Their entries cover print files and image frame sizes, which the parent plan already accounted for, and none bears on the job's end. |
+| 5 | Low | plans/feature-03-generation.md:56 vs board/todo/p6-f03-12-attempts-to-the-callers-policy.md:41 | The plan says `stop` answers `succeeded` or `ended`. 12 AC3 states only `succeeded`. | The account-closure caller (p5-07) builds against 12 and has no case for `ended`. |
+| 6 | Low | plans/feature-03-generation.md:220, :211 | Line 220 has a stray backtick (``` ``library.putFiles` ```) that breaks the code spans in the Risk 12 cell. Risk 3 calls the pick (b), feature-03 D6 calls it (d), and Risk 3's decision column says "(b), in feature-03 D6". | The coordinator copying the map rows gets broken markdown, and the SIGN-OFF entry may record the wrong letter. |
+
+**Status** (2026-12-29, that card's round 1 fix): finding 2's regression is gone with `putFiles` (plan Risk 3 (g):
+`addVersion` is again the map's, and a repeat checks for a kept version before any put); the orphan of a refused or
+concurrent duplicate save (§p5-02-plan-f03-generation round 2, finding 3) stays open. Finding 4 is corrected in that
+card's Pre-flight. Findings 5 and 6 are fixed (12 AC3 names every `stop` answer; Risk 12's backtick; Risk 3 names
+its pick (g) as D6's (d)).

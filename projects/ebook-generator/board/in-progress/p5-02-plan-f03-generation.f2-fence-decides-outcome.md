@@ -109,64 +109,66 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Pre-flight
 
 - [x] Checked against `factory/agents/reviewer-plan.md`'s checklist (one kind: a planning card's plan and the cards it wrote) on 2026-12-29, 1 item fixed (f02-13, f02-15, 08, 11, 15 now load plan Risk 3, the rule they state).
+- [x] Round 1 fix, 2026-12-29: checked again against the same checklist; 1 more item fixed (02's AC2 cited rule 9 while asking its opposite; it is the map's own-transaction `addVersion` again). The table below covers High 1, Medium 3 (on the coordinator's word) and Lows 5-6.
 
-**The decider** (plan Risk 3 (b), feature-03 D6 (d), owner-delegated 2026-12-28: recommended option): `generation`
-alone, by one transition on its job row under a row lock, each taken only while the job is running. The save
-(11 AC3): `library.putFiles` outside any `db.tx`, then one `db.tx` takes the lock, reads `clock_timestamp()` after it
-(never the transaction's start `now()`), and only before `endAt` calls `library.addVersion` inside that transaction,
-marks the job succeeded and publishes `JobSucceeded`. The `endAt` timer, `stop` and the last failed attempt (12 AC3)
-take the same lock and end a running job with `JobEnded`; `JobLate` likewise. `library` keeps no clock (02 AC3).
-Weighed: (a) `library`'s fence read by the end handler, (c) a hook inside `library`'s transaction, (d) `orders`.
+**The decider** (plan Risk 3 option (g), which is feature-03 D6's answer (d); owner-delegated 2026-12-28: recommended
+option): `generation` alone records the outcome, by one transition on its job row under a row lock, taken only while
+the job runs. The save (11 AC3) calls `library.addVersion` in `library`'s own short transaction (map rules 6, 9, A11
+unchanged) and, on a version, marks the job succeeded under the job's lock. An end (the `endAt` timer, `stop`, the last
+failed attempt; 12 AC3) takes the job's lock and calls `library.seal(bookId, jobId)` in that transaction; `seal` takes
+the book's row lock, the one `addVersion`'s locked step takes, so the version and the end are ordered: `kept` → the end
+records success; `sealed` → `JobEnded`, and every later `addVersion` of the job answers `sealed`. `library` reads no clock;
+the only clock is the timer's. Weighed in Risk 3: (a) fence by clock, (b) save inside the job's transaction (this
+card's round-0 pick), (c) hook in `library`'s transaction, (d) `orders`, (e) decide-then-save, (f) a rule 9 exception.
 
 | Finding | Reproduced? | Change | Verified by |
 |---|---|---|---|
-| Round 2, High 2: the fence decides in `library`, the end in `generation`; no card connects them; `stop` cannot fence; a repeat after `notAfter` unstated; `dropUnmade` aborts the refund | Yes, on `99c6e56`: 02 AC3 fences by `notAfter` fixed at the save's start; 11 AC3 ends `deadline` on `too-late`; 12 AC3 publishes `JobEnded` at `endAt` "whenever not succeeded" and on `stop`; 15 AC3 "`dropUnmade` refuses a book that has a version" (`git show 99c6e56:…`, 1-2 lines each); walk below | Plan Risk 3 rewritten ((a)-(d), walk, pick (b)); §Generation interface rows `stop`, `JobLate`, `JobSucceeded`, `JobEnded`, `putFiles`/`addVersion`, `dropUnmade`; Risk 9, Risk 12 (map rows); feature-03 D6 (d) and AC17's last sentence ("records it as delivered before the mark"); 02 Goal, AC2, AC3; 11 AC3, AC4; 12 AC3; 08 AC2, AC3; 15 AC3; f02-13 AC3; f02-15 AC2 | The walk below; `grep -c 'notAfter\|too-late\|refuses a book that has a version'` over 11, 12, 15: 1 each on `99c6e56`, 0 now (02: only its handoff log); every card 5 ACs |
-| Round 2, Medium 4 (folded as AC4): 02 at `high` while its save decides a refund | Yes: 02 §Review read Opus `high` / Sonnet `medium` | 02 and 11 (the decider's card) at Opus 5.5 `xhigh`, Sonnet 5.5 `high`, in §Review and the plan's phase table; 12 was already | `grep -n 'Reviewer agent'` on 02, 11, 12 |
+| p5-02 round 2, High 2 (the card's finding): fence in `library`, end in `generation`, unconnected; `stop` cannot fence; repeat after `notAfter` unstated; `dropUnmade` aborts the refund | Yes, on `99c6e56`: 02 AC3 `notAfter`; 11 AC3 `too-late` → `deadline`; 12 AC3 `JobEnded` at `endAt` "whenever not succeeded" and on `stop`; 15 AC3 "refuses a book that has a version" (`git show 99c6e56:…`); walk below | Risk 3 (g); §Generation interface rows `stop`, `JobLate`, `JobSucceeded`, `JobEnded`, `addVersion`, `seal`, `dropUnmade`; Risk 9; Risk 12 map text; D6 (d), AC17; 02 AC2-AC3; 11 AC3-AC4; 12 AC3; 08 AC2-AC3; 15 AC3; f02-13 AC3; f02-15 AC2 | Walk below; `grep -c 'notAfter\|too-late\|putFiles\|clock_timestamp'` over the plan and the edited cards' criteria: 0 |
+| p5-02 round 2, Medium 4 (folded, AC4): 02 at `high` | Yes: 02 §Review read Opus `high` / Sonnet `medium` | 02 and 11 at Opus 5.5 `xhigh`, Sonnet 5.5 `high` (12 already) | `grep -n 'Reviewer agent'` on 02, 11, 12; plan phase table |
+| This card's round 1, High 1: `addVersion` inside `generation`'s `db.tx` reverses map rule 9 and the `library` row; A11's re-render cannot run under the lock; "rule 9's exception list" does not exist | Yes, on `1267b49`: plan :62 "`addVersion` only inside the caller's `db.tx`"; 02 AC2 "`addVersion` outside one, refuses (rule 9…)" against map :235-236 "refuses to run inside a caller's" | `addVersion` back to the map's own transaction (02 AC2, plan row); the decision moved to `seal` under `library`'s book lock, called in the end's transaction (database work only, allowed by rule 9); Risk 3 weighs (e)-(f) and names rule 6/A11; Risk 12 gives the exact `library` row and rule 6 text, rule 9 unchanged, before 02 is reviewed | `grep -n 'inside the caller' plans/feature-03-generation.md`: `addVersion` no longer; 02 AC2 matches map rule 9 word for word in effect; 02 and 11 cite plan §Generation interface for `seal` |
+| Round 1, Medium 3: AC17 and 16 AC1 expect a save at the mark refunded, 08 AC3 delivers it | Yes: AC17 "one not recorded by then is rolled back", 16 AC1 "under way at the 24-hour mark … refunded", 08 AC3 "holding the lock … delivered" | AC17: kept before the end is recorded → delivered, after → refused and refunded; 16 AC1 (coordinator's word) and 08 AC3 say the same | AC17, 08 AC3, 16 AC1 read side by side |
+| Round 1, Lows 5-6 | Yes: 12 AC3 only `succeeded`; Risk 12 stray backtick; (b) vs (d) letters | 12 AC3 lists `succeeded`, `stopped`, `ended`; Risk 12 rewritten; Risk 3's decision column says "(g), which is feature-03 D6's answer (d)" | read |
 
-**AC3 walk.** On `99c6e56`: (1) a version commits at 23:59:59.5 by 02's own transaction; success is not yet recorded when
-the `endAt` timer fires, so 12 AC3 publishes `JobEnded(deadline)`; f02-15's `db.tx` calls `dropUnmade` (15 AC3), which
-refuses a book with a version: the refund transaction aborts on every redelivery, the book stays in My Library. (2) A
-resumed save past the mark: 02 AC3 gives both "returns the version kept" and `too-late` with no order between them.
-(3) `stop` during a save: `notAfter` = `endAt` is still ahead, so the version commits after `JobEnded(stopped)`. Now:
-(1) the save's transaction holds the job's lock and commits version and success together; the timer's transaction
-waits, finds the job succeeded, does nothing: delivered, one event. (2) The resumed step's transaction finds the job
-succeeded with its `originRef` (returns the version, publishes nothing) or ended, or running past `endAt` (keeps
-nothing; the timer ends it): one outcome. (3) `stop` and the save serialise: the save first, `stop` answers
-`succeeded`; `stop` first, the save finds the job ended and keeps nothing. In every case a job that ended has no version,
-so `dropUnmade` never meets one, and its `has-version` answer cannot roll a refund back (15 AC3, f02-15 AC2). Each
-ends within 24 hours, never both, never neither (AC15, AC17, D6; N4; owner-kept Q9: the attempt stops at the mark).
+**AC3 walk.** On `99c6e56`: (1) a version commits at 23:59:59.5 in 02's own transaction; success not yet recorded when the
+`endAt` timer fires, so 12 AC3 publishes `JobEnded(deadline)`; f02-15's `db.tx` calls `dropUnmade`, which refuses a book
+with a version: the refund aborts on every redelivery, the book stays in My Library. (2) A resumed save past the mark:
+02 AC3 gives "returns the version kept" and `too-late` with no order between them. (3) `stop` during a save: `notAfter`
+= `endAt` is ahead, so the version commits after `JobEnded(stopped)`. Now: (1) the timer's transaction takes the job's
+lock and calls `seal`; the version is already kept, so `seal` answers `kept` and the timer records success with
+`JobSucceeded`; the save's own success step finds the job no longer running: delivered, one event. Had the seal
+reached the book first, `addVersion`'s locked step answers `sealed`: refunded, no version. (2) The resumed step's
+`addVersion` returns the version kept (no second file) or `sealed`, matching what the end recorded. (3) `stop` is an end:
+`kept` → `succeeded`, `sealed` → `stopped`. A job that ended has no version, so `dropUnmade` never meets one, and
+`has-version` cannot roll a refund back (15 AC3, f02-15 AC2). Each ends within 24 hours (the timer's poll), never both,
+never neither (AC15, AC17, D6; N4; owner-kept Q9: the attempt stops at the mark).
 
-**AC2, the class.** Places where two paths can each end one job: `lateAt` vs `JobSucceeded` — `JobLate` only under the
-lock while running (12 AC3); a monitor retry running an attempt twice (`known-issues-adr.md` §ADR 0002 round 1,
-finding 3) — both runs' saves serialise on the lock, the second finds the job succeeded (11 AC4, 12 AC4, 08 AC4); the
-attempts queue's `giveUp` and the last failed attempt vs the `endAt` timer — the same lock, first wins (12 AC3); `orders`'
-`JobSucceeded` vs `JobEnded` handlers — only one event exists per job, and `orders` runs no 24-hour timer of its own
-(f02-13 AC2-AC3, f02-14 AC2); f02-15's refund vs `dropUnmade` — answered above; the job row's success delete in
-`jobs` (`known-issues-adr.md` §ADR 0002 fix card .f1-retention-sweep, finding 1) — already in 08 AC4, 12 AC4.
-Outside the slice: account closure calling `stop` (feature-03 AC19, `p5-07`) and later `edits`/`fixes` jobs use the
-same lock, since `generation` is owner-blind. No second decider found.
+**AC2, the class.** `lateAt` vs `JobSucceeded`: `JobLate` only under the job's lock while it runs (12 AC3). A monitor
+retry running an attempt twice (`known-issues-adr.md` §ADR 0002 round 1, finding 3): both runs' `addVersion` share an
+`originRef`, one version; both success steps take the job's lock, one acts (11 AC4, 12 AC4, 08 AC4). `giveUp` or the
+last failed attempt vs the `endAt` timer: both ends, same lock, first wins, each seals first. `orders`' two handlers:
+one event per job, and `orders` runs no 24-hour timer (f02-13 AC2-AC3, f02-14 AC2). f02-15's refund vs `dropUnmade`:
+above. `jobs`' success delete (§ADR 0002 fix card .f1-retention-sweep, finding 1): 08 AC4, 12 AC4. Outside the slice,
+account closure's `stop` (feature-03 AC19, `p5-07`) and `edits`/`fixes` jobs end through the same seal. No second decider.
 
-Checks, 2026-12-29: exclusivity over all 79 open cards (parent and child paths shared; a scratch script, not committed):
-0 missing deps, 0 cycles, 0 app-card collisions; 13 pairs, each with a `p0f-53`..`-57` card. `any-tool.sh` exit 0;
-`known-issues-rule.sh` exit 0, 18 lists. Plan 226 lines, feature-03 225.
+Checks, 2026-12-29 (after the round 1 fix): exclusivity over all open cards (parent and child paths shared; a scratch
+script, not committed): result in the handoff log line below; `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0, 18
+lists. Plan 227 lines, feature-03 226, known-issues-f03 257.
 
 Known-issues lists (§Finding every list; step 1 found 18): whole: `known-issues-f03.md` (names feature 03),
-`known-issues-f02.md` (names feature 02, whose cards f02-13 and f02-15 are edited), `specs/known-issues-spec.md` (read at
-every planning card), `prototypes/ai-cost/known-issues-ai-cost.md` (names the generation module); sections:
-`adr/known-issues-adr.md` §ADR 0002 round 1 findings 3-9, §ADR 0002 fix card .f1-retention-sweep (`jobs`, `generation`);
-every other list's INDEX and tags read, skipped: names only features and modules this card does not touch. Entries
-that bear on this finding: adr §3 finding 3 — answered by the lock (AC2 above); adr §5 finding 1 — unchanged, carried by
-08 AC4, 12 AC4; f03 §p5-02 round 2 finding 3 (a refused save's orphan file) — not settled: `putFiles` still runs
-before the transaction, so a refused save leaves its file; finding 4 — done here (AC4); finding 5 (fixtures and the
-database clock) — settled for 08 (its save cases set `endAt` from the database's clock), open for 16; finding 6 —
-unchanged; f03 §f1 rounds 1-2 and the spec, f02 and ai-cost lists — no entry on the job's end, each still accounted in
-its plan.
+`known-issues-f02.md` (feature 02; f02-13, f02-15 edited), `known-issues-f08.md` (its header names `library`; 02, 15
+edited), `specs/known-issues-spec.md` (read at every planning card), `prototypes/ai-cost/known-issues-ai-cost.md`
+(names the generation module); sections: `adr/known-issues-adr.md` §ADR 0005 round 1 (tagged `generation`), §ADR 0002
+round 1 findings 3-9, §ADR 0002 fix card .f1-retention-sweep (`jobs`, `generation`); every other list's INDEX and tags
+read, skipped: names only features and modules this card does not touch. Entries that bear on the job's end: adr §3
+finding 3 — answered (AC2); adr §5 finding 1 — carried by 08 AC4, 12 AC4; f03 §p5-02 round 2 finding 3 (orphan file) —
+not settled, but no longer worsened (a repeat puts no second file); finding 4 — done (AC4); finding 5 (fixtures and the
+database clock) — settled: the only clock is the timer's, and 08 and 16 set `endAt` by the database; finding 6 —
+unchanged. f08's entries (print files, a download link), adr §1 (frame sizes), the spec, f02 and ai-cost lists: none on
+the job's end, each still accounted in its plan.
 
-**For the coordinator** (outside this card's modules): module-map rows (in plan Risk 12): `library.putFiles`, and
-`addVersion` inside the caller's `db.tx` (rule 9's exception list) with `originRef` and no `notAfter`; `dropUnmade`'s
-answers; `generation`'s job lock. `p6-f03-16` AC1: "a passing save under way at the 24-hour mark" should read "a save not
-decided by the mark", with `endAt` set by the database's clock (round 2 finding 5). SIGN-OFF's delegated list: f03 D6
-now answer (d).
+**For the coordinator** (outside this card's modules; plan Risk 12): the `library` row and rule 6 text for `seal`, word
+for word in Risk 12, landing before 02 is reviewed; rule 9 unchanged. `specs/INDEX.md` row 03: 226 lines; the
+`known-issues-f03.md` row: 257. SIGN-OFF's delegated list: f03 D6 answer (d). `p6-f03-16` AC1 was edited here on your word.
 
 ## Review
 
@@ -198,3 +200,4 @@ Notes: Scoped review of 1267b49 plus map rules 6, 9, library row, A11, ADR 0002 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: one decider, `generation` under the job's row lock (plan Risk 3 (b), D6 (d)); 02, 08, 11, 12, 15, f02-13, f02-15 state it; 02 and 11 at `xhigh`; pre-flight done. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). one decider: generation under the job row lock; Risk 3 (b), D6 (d)
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix High 1
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fix: High 1, pick Risk 3 (g) / D6 (d): `addVersion` back in its own transaction, ends call `library.seal` under the book's lock; Medium 3 (AC17, 08, 16 on the coordinator's word), Lows 5-6 fixed; Mediums 2, 4 and Lows 5-6 filed in known-issues-f03. Exclusivity over 79 open cards: 0 missing deps, 0 cycles, 0 app collisions, 13 pairs each with a p0f-53..57 card. Ready for review.
