@@ -4,7 +4,7 @@ title: Fix surviving finding — refunds-out-and-alert-key
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f02-pay]
 depends_on: []
 repo: ebook-app
@@ -16,6 +16,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T15:53:03+0530
 branch: card/p6-f02-04-pay-tests.f1-refunds-out-and-alert-key
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-04-pay-tests.f1-refunds-out-and-alert-key — fix the two surviving Highs (refunds out of the suite, one alert key per payment) and Mediums 3-6
@@ -148,3 +150,4 @@ Evidence: app branch `card/p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`, co
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p6-f02-04-pay-tests round 2 (depth 1); filled in by the coordinator's test-writer.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (test-writer, Sonnet 5.5, high; board checkout `knowledge-repo-p4-10`): claimed; worktree stacked on `origin/card/p6-f02-04-pay-tests` (`chain.sh --tip`), `npm ci`. Fixed test-first: Highs 1-2, Mediums 3-6 (see the Pre-flight table); app commit `3d3c543`, pushed. **Run**: `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f02-pay/*.test.ts'` (ADR 0010 Decision 4; needs `embedded-postgres` or `F02_PAY_DATABASE_URL`). **Expected today: 68 of 68 fail**, each naming the missing module (billing 35, jobs 19, orders 14); none an import error. Against the parent's 68 (billing 37 with its static check, jobs 18 with its two, orders 13): billing -2 (the `refundUnclaimed` tests), jobs +1 (the `jobs.lost` sweep test), orders +1 (rule 9 through `accept`) = 68; the by-message counts above are this run's. **Not merged here**: the chain merges after `p6-f02-pending-test-suites` lands (HANDOFF §Decisions 2026-12-29, `tests/PENDING`), and its merge commit adds `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order` to `ebook-app/tests/PENDING` (coordinator, 2026-12-29). Lows 7-10 are in `p6-f02-04-pay-tests.m1-gathered` (it depends on this card). `p6-f09-02` AC6 holds the dropped `refundUnclaimed` tests. Open for the reviewer: (1) the `contentPolicy` name (AC6); (2) the scratch is a stand-in, not pg-boss; the jobs test relies on the map's "queue `jobs.lost`" meaning a queue whose worker runs the sweep and that `enqueue('jobs.lost', ...)` is allowed for it; (3) the `orders-pay.test.ts` :212 allowance of `refund-owed`. Released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). Highs 1-2 and Mediums 3-6 fixed test-first; 68 of 68 fail naming the missing module; app 3d3c543
