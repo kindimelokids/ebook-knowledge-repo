@@ -4,7 +4,7 @@ title: "Fail a book on the free checks that decide its delivery: content, page c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T21:59:38+0530
 branch: card/p6-f03-06-free-checks-decide
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -124,6 +124,8 @@ Notes: Reviewed origin/master...4e305e6, 4 files; tests first at 3d3e2e3 (ERR_MO
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -134,3 +136,4 @@ Notes: Reviewed origin/master...4e305e6, 4 files; tests first at 3d3e2e3 (ERR_MO
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete, pushed card/p6-f03-06-free-checks-decide, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (High 1): fixing
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): round 1 FAIL (High 1) fixed as above; branch rebased onto origin/master and force-pushed with lease (only my branch); `.m1-gathered` seeded; `p6-f03-12` edited per the coordinator's decision. Released for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 High 1 fixed, pushed, not merged
