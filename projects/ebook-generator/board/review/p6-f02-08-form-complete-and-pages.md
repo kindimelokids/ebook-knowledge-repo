@@ -4,7 +4,7 @@ title: "Be told of a missing field or an out-of-range page count; find the draft
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/modules/ui-kit, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-06-catalog-quote]
 milestone: M1
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-30T00:04:06+0530
 branch: card/p6-f02-08-form-complete-and-pages
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -132,6 +132,8 @@ Round 2: branch tip 7711ec7, rebased onto origin/master b527063. Full `npm test`
 | Medium 3 | `architecture/known-issues-architecture-part2.md` §p6-f02-08: the finding verbatim, and `languages.digitsToAscii`, `ui-kit` `Field`'s `error`/`errorFor`, `FieldError`, and that no dependency edge is added; 283 lines; `factory/scripts/tests/known-issues-rule.sh` passes |
 | Lows 4, 5 | filed verbatim as `p6-f02-08-form-complete-and-pages.m1-gathered` (todo, depends on this card) |
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
@@ -155,3 +157,4 @@ Round 2: branch tip 7711ec7, rebased onto origin/master b527063. Full `npm test`
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). built; tests first c9fe9e9, code 0ef9bd2; pre-review all PASS
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL (High 1); fixing
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): round 1 fixes done (High 1, Mediums 2 and 3) and released for round 2; Lows 4 and 5 filed as `p6-f02-08-form-complete-and-pages.m1-gathered`. `explore.ts` now also presses a form's non-step buttons once on the fresh form, even in a hidden step.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes; tip 7711ec7
