@@ -4,7 +4,7 @@ title: "Test-tooling ADR, the map rows for exports built in f02-01, and an owner
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr, projects/ebook-generator/architecture/module-map.md]
 depends_on: []
 repo: knowledge-repo
@@ -148,3 +148,4 @@ Closure: Passed. Findings 1-4 to known-issues-architecture.md
   from `module.register` to `module.registerHooks` (ADR 0010 Follow-ups; DEP0205 warns on Node 26).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). ADR 0010 and map rows done; next: reviewer-architecture round 1 (Opus high)
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 1 VERDICT: PASS
