@@ -214,6 +214,8 @@ printf 'Use the %sAgent%s tool here.\n' "$LQ" "$RQ" > "$T/ok/factory/agents/y.md
 expect "self-test: the report prints a curly-quoted line as written" "$([ "$(names_in "$T/ok")" = "$T/ok/factory/agents/y.md:1:Use the ${LQ}Agent${RQ} tool here." ] || echo "report was: $(names_in "$T/ok")")" none
 printf 'Fine.\377 Use the Agent tool.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: a file that is not UTF-8 is reported, not skipped" "$(names_in "$T/ok")" some
+printf 'Fine.\377 Nothing to see here.\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: ... even when it holds no name"                "$(names_in "$T/ok")" some
 # p0f-48.m2 AC4: a backticked name is the tool in any case
 for line in 'Dispatch with the `agent` tool.' 'Dispatch with the `agent` tools.' 'Dispatch with `Agent tool`.' 'Dispatch with `agent tool`.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
