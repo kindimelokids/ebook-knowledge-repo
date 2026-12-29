@@ -4,7 +4,7 @@ title: "Fail a book on the free checks that decide its delivery: content, page c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -118,3 +118,4 @@ Notes: Reviewed origin/master...4e305e6, 4 files; tests first at 3d3e2e3 (ERR_MO
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): built in `ebook-app` on `card/p6-f03-06-free-checks-decide`, pushed, released to review, not merged. Not done here, outside `modules:`: `src/instrumentation.ts` lists the modules whose `setup()` start-up calls (`metering`, `catalog`, `content-policy`, `orders`); `validator/index.ts`'s `setup` must be added there by the card that wires start-up (`p6-f03-11` or the coordinator's choice), before any caller passes a `costRef` with a book. The test file `test/validator.test.ts` is not named by the card; it follows `test/<module>.test.ts`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete, pushed card/p6-f03-06-free-checks-decide, not merged
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL (High 1): fixing
