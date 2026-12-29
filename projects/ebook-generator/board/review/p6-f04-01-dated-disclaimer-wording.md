@@ -4,7 +4,7 @@ title: "Give the disclaimer wording in force when a book was ordered, per kind a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T13:52:55+0530
 branch: card/p6-f04-01-dated-disclaimer-wording
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -106,6 +106,8 @@ VERDICT: FAIL
 Notes: Diff 14e521c..5d58029 touches only content-policy (index.ts, migrations/002) plus test/; checkTopic's body unchanged (factory signature and return changed). 82/82, tsc exit 0, next build ok, git status clean; not a chain card. policy_disclaimers already in account-deletion.md:35; the map row's setup() still says it seeds only policy_refused_topics (map-side wording gap). Mutations 9/9 killed. Boundaries and time zones correct. Wording: drafts not kept from shipping (finding 3); apart from finding 8 they stay within "not advice, see a professional"; Hindi quality UNVERIFIED. Scratch worktree removed, Postgres stopped, no .env.local read, no paid call.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
@@ -120,3 +122,4 @@ Notes: Diff 14e521c..5d58029 touches only content-policy (index.ts, migrations/0
   - Going to `p6-f04-01-dated-disclaimer-wording.m1-gathered`: Mediums 3, 4, 6, 7 (7 is answered here, so the m1 card may drop it), and Lows 8, 9.
   - For Medium 3: the approval path for the drafts is "add the approved wording as a new row effective from now". With High 1 fixed that is safe for past orders. The m1 card builds a guard against draft wording shipping (the `status` column is read by nothing today and the trigger forbids changing it).
   - Round 1's note that the map row's `setup()` says it seeds only `policy_refused_topics` is a map-side gap for map-sync.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 Highs fixed, awaiting round 2
