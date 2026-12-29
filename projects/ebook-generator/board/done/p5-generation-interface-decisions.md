@@ -4,7 +4,7 @@ title: "Record the generation interface choices and the worker entry path in the
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md, projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-09-payments.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f09-03-refund-decided-and-issued.md, projects/ebook-generator/board/todo/p6-f09-04-refund-sweep-and-stop.md]
 depends_on: []
 milestone: M1
@@ -149,3 +149,4 @@ Closure: Passed. Mediums 1-2 to `architecture/known-issues-architecture-part2.md
   plans, `known-issues-f03.md` and the five cards. Next: round 2, fresh `reviewer-plan`, Opus 5.5 at `medium`.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 2). 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (closer): round 2 PASS recorded; Mediums 1-2 verbatim to `architecture/known-issues-architecture-part2.md` §p5-generation-interface-decisions round 2 (its INDEX count in `architecture/INDEX.md` corrected to 293; it read 278); `known-issues-rule.sh` ok. No app merge. Next: none; `p6-f02-11` may be claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to done/. Passed: round 2 VERDICT: PASS
