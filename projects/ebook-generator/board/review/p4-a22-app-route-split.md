@@ -41,14 +41,14 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
   screen card: one route folder (`ebook-app/src/app/<route>`) per route it adds or edits, and a file entry for each shared
   glue file it edits (`layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, the A22 helpers). It names every
   route folder that exists or that a todo card creates, and which feature's cards hold it.
-- [x] AC2 — The ADR decides the same question for `languages` (the string catalogue) and `ui-kit`: split them (for example
+- [ ] AC2 (split to `p4-a22-app-route-split.f1-upstream-closure-proven`, round 2 High 1) — The ADR decides the same question for `languages` (the string catalogue) and `ui-kit`: split them (for example
   one string file per feature) or keep them whole, with the reason. It recomputes the longest todo chain under its choice
   (the method of `plans/milestones.md` §Dependency conflicts) and states the before (53) and after.
 - [x] AC3 — It states that a folder entry is safe beside file entries inside it only once `p0f-65-claim-prefix-aware-modules`
   is done, and that until the ADR is accepted every card keeps `ebook-app/src/app` whole.
 - [x] AC4 — `module-map.md` §Files no module owns and `module-map-choices.md` A22 say the same as the ADR, marked "takes
   effect when ADR 0011 is accepted"; `adr/INDEX.md` gets the row.
-- [x] AC5 — The ADR lists, as its Follow-ups, the planner step that re-modules the todo screen cards once it is accepted
+- [ ] AC5 (split to `p4-a22-app-route-split.f1-upstream-closure-proven`, round 2 High 1) — The ADR lists, as its Follow-ups, the planner step that re-modules the todo screen cards once it is accepted
   (`p5-milestone-reorder` AC5 seeds it).
 
 ## Files to load
@@ -170,3 +170,8 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627 (architect): round 2 FAIL on High 1 (the Follow-up's edge list loses upstream
+  cards that ACs rely on through screen ids, "every screen" sentences and Files to load); split by `split.sh` into
+  `p4-a22-app-route-split.f1-upstream-closure-proven` (AC2's after-number and AC5's edge list unticked for it). Mediums 2-5
+  and Low 6 copied word for word to `architecture/known-issues-architecture-part2.md` §p4-a22-app-route-split round 2;
+  `known-issues-rule.sh` passes; `architecture/INDEX.md` count 126.

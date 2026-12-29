@@ -1,13 +1,13 @@
 ---
 id: p4-a22-app-route-split.f1-upstream-closure-proven
-title: Fix surviving finding — upstream-closure-proven
+title: "ADR 0011 Follow-up: an edge list after which no open card loses an upstream card, proven by a full upstream diff"
 phase: 4
 agent: architect
 status: todo
-modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/known-issues-architecture-part2.md, projects/ebook-generator/architecture/INDEX.md]
+modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/prototypes/app-route-split/measure.py, projects/ebook-generator/prototypes/app-route-split/run-output.txt, projects/ebook-generator/prototypes/app-route-split/README.md, projects/ebook-generator/prototypes/app-route-split/diff_up.py, projects/ebook-generator/prototypes/app-route-split/diff-output.txt, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p4-a22-app-route-split
 depth: 1
 source: review of p4-a22-app-route-split round 2, 2026-12-29
@@ -34,23 +34,35 @@ branch:
 Paste the reviewer's row and its concrete failure from `p4-a22-app-route-split`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | # | Severity | File:line | Finding | Concrete failure |
+> |---|----------|-----------|---------|------------------|
+> | 1 | High | `adr/0011-app-route-split.md:147-156` (Follow-ups), `:185` (E5), `:138-139`; `prototypes/app-route-split/measure.py:52-63`, `:155-157` | The Follow-up tells the planner to "change exactly these `depends_on` edges" (4 dropped, 12 added) and to verify with `-e`. `-e` only flags a lost card that is named by id in a card's Goal or ACs, or in a Why sentence that names a call. It misses reliance stated by screen id, by "every screen" Why sentences, and by `Files to load` paths under `board/done/`. I applied exactly the 4 drops and 12 adds to the board at `e9b1a60a` and diffed each card's upstream with my own script: 32 cards lose upstream cards. Several of those losses break ACs, Goals or Why sentences: **f12-07** loses f08-05 (A12), f08-06 (A11 list) and f09-07 (B06). Its AC1 opens A11, A12 and B06, and its Why says "the screens AC1 opens are all upstream". **f12-06** loses the same three; its AC1 opens My Library, the book page and the receipt in Hindi. **f12-08** loses f08-04..07 and f09-07..10. Its Goal says "After every core screen, email and notice exists", its AC2 fixture needs a receipt, and its Why says "through `p6-f12-05` every open screen card". **f04-13** loses f03-16, f03-worker-adapters and f01-06. Its Goal walks the app on this Mac to a delivered book, and its Files to load names `board/done/p6-f03-16…` with the log note "each is upstream". All of these are upstream only in the measured graph, through the 90 shared-module re-serialisations. Those re-serialisations are not among the 16 edges, and they contradict "exactly". `:138-139` says the planner orders the holders with `depends_on`; the Follow-up says it changes exactly 16 edges. | A planner follows the Follow-up literally, and `-e` shows "relied on (F) and lost: []" for every card. Now f12-05 needs only f01-06, f02-05 and f09-06 in place of f08-10. f12-06 and f12-07 then become claimable while f08-05 still waits on f05-07 and on f08-01 → f11-01 (M4). The Decision 8 sweep entries only hold f12-07 apart from f08-05 while one of them is in progress; they set no order. f12-06 shares no entry with f09-07 at all. So f12-07 is claimed with no A12 or B06 to open, and its AC1 cannot be checked. f04-13 can be claimed before the worker has the Typst adapter or f03-16's harness exists. |
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+cd projects/ebook-generator/board && python3 -I /private/tmp/claude-501/s/911132847170/scratchpad/tools/diff_up.py .
+# the reviewer's script; this card commits it as prototypes/app-route-split/diff_up.py (the scratch copy may be gone)
 ```
 
-Observed 2026-12-29: <what happens>
+Observed 2026-12-29 (reviewer, board `e9b1a60a`): with ADR 0011's 4 drops and 12 adds applied, 32 open cards lose upstream
+cards; among them f12-07 and f12-06 lose f08-05, f08-06, f09-07; f12-08 loses f08-04..07 and f09-07..10; f04-13 loses
+f03-16, f03-worker-adapters and f01-06. `measure.py -e` reports none of it.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — ADR 0011's Follow-up gives the planner one complete edge list (drops and adds), and `diff_up.py`, run on the
+      board with exactly that list applied, diffs each open card's full upstream set (through `depends_on`) before and
+      after: no card loses an upstream card, except those whose only tie to it is holding a module this ADR splits
+      (`src/app`, `languages`).
+- [ ] AC2 — Every remaining loss is a row of a whitelist table in the ADR (or the prototype README, linked from it): the
+      card, the lost card, and why the tie was only the split module. `diff_up.py` reads that table and fails on any loss
+      not in it.
+- [ ] AC3 — `measure.py` uses the same edge list (no re-serialisation stands in for an edge the planner does not add), and
+      the chain after the complete list is re-measured and stated, before and after, in ADR 0011 (E1), the README and
+      `run-output.txt`; `module-map-choices.md` A22's numbers match.
+- [ ] AC4 — A regression check: `diff_up.py` fails (non-zero exit) on the round 2 list (4 drops, 12 adds), and passes on the
+      new one; both runs are in `diff-output.txt`.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,7 +71,10 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `projects/ebook-generator/adr/0011-app-route-split.md` §Consequences (Follow-ups), §Evidence (E1, E5) | the defect |
+| `projects/ebook-generator/prototypes/app-route-split/measure.py`, `README.md` | the measurement to change |
+| `/private/tmp/claude-501/s/911132847170/scratchpad/tools/diff_up.py` | the reviewer's check, to commit |
+| the open cards' front matter, by script, and the Goal, ACs, Why and Files to load of each card that loses an upstream card | the whitelist reasons |
 | `projects/ebook-generator/board/done/p4-a22-app-route-split.md` | the parent's round-2 verdict |
 
 ## Out of scope
@@ -68,14 +83,16 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/high.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card and prototype) on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `high`
+- Reviewer agent: `reviewer-architecture`, Opus 5.5 at `high`
 - Round 1: pending — **not** a reviewer who graded either round of `p4-a22-app-route-split`
 - Round 2: pending — fresh
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p4-a22-app-route-split round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: filled in from the parent's round 2 verdict and the coordinator's note
+  (2026-12-29): exact files in `modules:`, the reviewer's `diff_up.py` approach, a whitelist, an honest re-measure.
