@@ -4,12 +4,12 @@ title: "Write failing tests for a quote's price by tier and page range, and how 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: todo
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered]
 repo: ebook-app
-claimed_by: s-Prashants-MacBook-Pro-94498ec3
-claimed_at: 2026-12-29T13:27:52+0530
+claimed_by: 
+claimed_at: 
 branch: card/p6-f02-03-quote-tests
 created: 2026-12-29
 review_round: 1
@@ -131,3 +131,4 @@ Map additions needed (proposed; the map is not edited here), the seams the tests
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1).
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-03 round 1): `depends_on` gains `p6-f02-02-topic-check` and `p6-f02-01-order-form.m1-gathered`; round 1 verdict pasted under Review; Map additions needed listed there.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 fixes Highs 2, 4, 5 and Mediums 7-9 (and 8, 10, 11) in the tests (ebook-app 0543cf7): calls awaited, read-back checked against fixed values, every order change driven (pages, tier, topic, extras, language), a reopened form pays the price shown with no second showing, tier limits read back, Premium 23 pages, a 3-hour hold; no invented interface beyond the Map additions list. 29 tests, 0 pass, 29 fail on "catalog ... is not implemented yet". Critical 1 (real Postgres through `db`) and High 3 wait on p6-f02-02 and m1 AC(b). Released to todo.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to todo/. round 1 FAIL: re-planned, waits on p6-f02-02 and f02-01.m1
