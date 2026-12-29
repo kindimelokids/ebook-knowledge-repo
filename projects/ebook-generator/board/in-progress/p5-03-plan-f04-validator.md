@@ -4,7 +4,7 @@ title: "Plan feature 04 (validate the content) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/plans/feature-04-validator.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -164,3 +164,4 @@ Notes: Reviewed at HEAD 21addbf: card, plan, 13 cards, feature-04, module map, f
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: plan `plans/feature-04-validator.md` and 13 cards `p6-f04-01` … `-13` written; feature-04 spec edits (AC9a, D6-D10, known-issues fixes). **For the coordinator (plan Risk 8, not made here):** module-map rows `validator` (`freeChecks` 4th argument `ctx` and `results`, `calibrate`, owns `validator_calibrations`), `content-policy` (`disclaimer`, `setDisclaimer` shapes), `languages` (`badChars` answer), `notifications` (kind `disclaimer-added`); `account-deletion.md` rows for `validator_calibrations`, `policy_disclaimers`; f03 plan §Generation interface: `freeChecks` row → this plan's §Validator interface, `judge` gains `marks` (f03 KI §4 f6), f03-07 and f03-11 load §Validator interface; SIGN-OFF delegated list + f04 D6-D10; `specs/INDEX.md` row 04 258 → 273 lines; ANSWERS/SPEC for spec p2-15.m2 (f04 D4's F5, N5's X11) and SIGN-OFF X11 (p2-15.m5); feature-12 AC21/AC23 to mirror f04 AC15/AC4 (`p5-08`). Overlaps: `p5-04` orders its `layout` cards against `p6-f04-02` and adds the page to its three templates (Risk 1), its `validator` cards after `p6-f04-11` (Risk 2); `p5-08` extends `badChars` and owns the font coverage test (Risk 4); `p5-06`'s A12 book page depends on `p6-f04-07` (Risk 6); f03-16 keeps its orders unticked or depends on `p6-f04-05` (Risk 7); if `p5-09`'s review renames `p6-f11-09`, carry it into `p6-f04-11` (Risk 10). Owner items for HANDOFF: the calibration run's spend (Risk 5), approving the six drafted wordings, the Hindi native reader on them.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). plan plans/feature-04-validator.md and 13 cards p6-f04-01..13 written, pre-flight done; next: reviewer-plan (Opus 5.5 high), round 1
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-3
