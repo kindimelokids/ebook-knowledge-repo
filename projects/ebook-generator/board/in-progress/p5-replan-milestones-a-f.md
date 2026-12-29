@@ -157,6 +157,10 @@ modules:
   - projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md
   - projects/ebook-generator/board/todo/p6-f08-12-download-the-pdf-locally.md
   - projects/ebook-generator/board/todo/p5-reorder-milestones-b-to-e.md
+  - projects/ebook-generator/board/todo/p6-f03-17a-worker-entry-and-dev.md
+  - projects/ebook-generator/board/todo/p6-f03-17b-rewrite-a-failing-part.md
+  - projects/ebook-generator/board/todo/p6-f03-05a-render-hindi.md
+  - projects/ebook-generator/board/in-progress/p6-f03-04-compose-course-book.md
 depends_on: []
 milestone: A
 repo: knowledge-repo
@@ -227,17 +231,20 @@ is claimable.
 | `projects/ebook-generator/plans/known-issues-plans.md` §4-§7 | the entries addressed to `p5-milestone-reorder` |
 | `projects/ebook-generator/board/HANDOFF.md` §State right now, §Next action, §Decisions made since KICKOFF | AC5 |
 | `board/todo/p6-f03-04-compose-course-book.md`, `p6-f03-05-render-screen-pdf.md`, `p6-f03-10-attempt-makes-book.md`, `p6-f03-11-save-only-a-passing-book.md`, `p6-f03-12-attempts-to-the-callers-policy.md`, `p6-f02-09-price-shown-and-held.md`, `p6-f02-11-pay-accepts-order.md`, `p6-f08-04-download-a-version.md` §front matter, §Goal, §Why these dependencies, §Acceptance criteria | AC3: A's path and the cards an edge is cut or added on |
+| every `known-issues-*.md` the find returns: INDEX, and what `review-loop.md` §Finding every list selects for A | round 1, finding 6: `plans/milestones.md` §Known-issues accounting |
+| `ebook-app/src/app/ai.ts`, `src/instrumentation.ts`, `test/start-up-database.test.ts`; `design/book-themes/course-workbook/tokens.md` §Type | round 1, findings 1, 4, 8 |
 | `ebook-app` branch `card/p6-f03-08-attempt-policy-tests`: `tests/f03-generation/support.ts` (`startJob`), `save.test.ts` (test names) | AC3: whether `p6-f03-11`/`-12` can be cut to one attempt |
 
 ## Out of scope
 
 - Re-ordering the B-E chains so no card waits on a later milestone → `p5-reorder-milestones-b-to-e` (seeded here).
 - Any change to an existing card's criteria, and any module-map edit (the map syncs the new cards need are recorded in
-  `plans/milestones.md` §A for the next card that holds the map).
+  `known-issues-plans.md` §9 for the next card that holds the map). Exception, round 1 (the coordinator's decisions,
+  owner-delegated: recommended option): `p6-f03-05` AC3-AC5, and the one Why sentence of in-progress `p6-f03-04`.
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 3 items fixed: the counts and chains re-measured after `p6-f02-08` closed mid-card (A 8 open, chain 5); this card's Files to load made exact; `p6-f02-08…m1-gathered`'s new test files (added by its author meanwhile) kept beside the new `depends_on` in a rebase. Collision check re-run: 0 pairs; no cycle; every open card has a milestone A-F or side; `known-issues-rule.sh` passes.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30 (and again after round 1: 0 collision pairs for A, `f03-05a` and the reorder card; no cycle; chains unchanged; `known-issues-rule.sh` passes), 3 items fixed: the counts and chains re-measured after `p6-f02-08` closed mid-card (A 8 open, chain 5); this card's Files to load made exact; `p6-f02-08…m1-gathered`'s new test files (added by its author meanwhile) kept beside the new `depends_on` in a rebase. Collision check re-run: 0 pairs; no cycle; every open card has a milestone A-F or side; `known-issues-rule.sh` passes.
 
 ## Review
 
@@ -265,6 +272,27 @@ VERDICT: FAIL
 Notes: Re-ran a full collision, depth and cycle script before and after. A's chain is 5; B 46, C 37, D 51, E 52. No cycles; the re-plan adds 0 new collision pairs, and 0 pairs touch an A card. The cut edge f03-04 → f02-12 is safe. The 7 held side cards are correct. Skip-payment safety in f02-17 AC2 and f08-12 AC3 is adequate. 232 module-sharing pairs already existed (pre-existing). The chain is structurally complete, but the owner would not get a validated PDF because of findings 1 and 8.
 ````
 
+Round 1 fixes (the coordinator's decisions of 2026-12-30, owner-delegated: recommended option; Mediums and Lows fixed in
+this loop as a recorded exception to rule 6, by the coordinator's instruction):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| 1 AI rule | yes: `ai.ts:10` gives the fake unless `AI_LIVE=on` | `f03-17a` AC2 (worker uses `makeAi`, reads `.env.local`); `f02-17` AC2 refuses the fake outside tests; owner step in milestones §A and HANDOFF §Next action | read back |
+| 2 sensitive box | yes: `order-form.tsx:124` | `f02-16` AC1 refuses a ticked box, with a test; the box stays | read back |
+| 3 f03-17 size | yes | split: `f03-17a` (entry, `npm run dev`; no dependency), `f03-17` (the attempt; after 17a, f03-10), `f03-17b` (rewrites; beside `f02-17`); `f03-11` now follows 17b | chain script: A 5, B 46, C 37, D 51, E 52; 0 collisions |
+| 4 test files | yes: `start-up-database.test.ts:81` | `f02-17` += `orders-topic-refusal`, `orders-form-complete`, `start-up-database` (count note); `f02-16` += `orders-form-complete` (no migration, so no (d)) | collision script |
+| 5 reorder modules | yes | `p5-reorder-milestones-b-to-e` `modules:` += the eight waited-on cards | read back |
+| 6 accounting | yes | `plans/milestones.md` §Known-issues accounting: 20 lists named; entries to cards; `f03-17` AC4 is f03 §9 f3; Files to load rows on `f02-16`, `f02-17`, `f03-17`, `-17a`, `-17b` | `known-issues-rule.sh` passes |
+| 7 Hindi on A | yes | `f03-05` AC3, AC4 English only; `f03-05a-render-hindi` (D, after `f03-05`, `f05-07`); `f03-04` untouched (its implementer cuts `f03-04a`) | collision script |
+| 8 Typst, fonts | yes: no `typst`; no fitting font in repo or `node_modules` | `f03-05` AC5 start-up check; owner step (Typst archive, two macOS fonts) in milestones §A and HANDOFF | read back |
+| 9 C pages | yes | log lines on `f03-13`, `f02-12` | read back |
+| 10 in-flight | yes | HANDOFF §Next action lists `f03-08` (C) and the `f03-01…m1` chain (D) | read back |
+| 11, 12 | yes | milestones §Next speed lever; `f03-04`'s Why sentence only (after `pull --rebase`) | read back |
+
+Also found and fixed: `p0f-55…m2` and `p0f-65…m2` shared a plans file with the reorder card unordered (now after it).
+
+- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
 ## Handoff log
 
 - 2026-12-30 coordinator: seeded on the owner's decision of 2026-12-30 ("Yes, re-plan to milestones A–F").
@@ -279,3 +307,7 @@ Notes: Re-ran a full collision, depth and cycle script before and after. A's cha
   the map); the B-E re-order (`p5-reorder-milestones-b-to-e`). Next: `reviewer-plan`, Opus 5.5 at `high`.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). milestones A-F planned; A's path 5 cards; reviewer-plan Opus 5.5 high
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fixing H1-H6, M7-M9, M10, L11-L12 with the coordinator's decisions
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): round 1 fixes done (table under §Review). A: 9 cards, chain 5
+  (`p6-f03-04` → `-05` → `-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a`, `p6-f02-16` → `p6-f08-12`,
+  `p6-f03-17b`), about 15-20 h, plus the owner's one-time setup (`AI_LIVE=on`, Typst 0.15.1, two fonts). New:
+  `p6-f03-17a`, `p6-f03-17b` (A), `p6-f03-05a` (D). Next: `reviewer-plan` round 2, Opus 5.5 at `high`.

@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-30 by session `s-Prashants-MacBook-Pro-a20c58c3` (`p5-replan-milestones-a-f`: milestones A-F, A's path, the decision row)
+> Last updated: 2026-12-30 by session `s-Prashants-MacBook-Pro-a20c58c3` (`p5-replan-milestones-a-f` round 1 fixes: A's 9 cards, the owner's one-time setup, in-flight cards)
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is a chain of 5 `todo/` cards (about 15-20 h; `p6-f03-04` claimable now); B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
+**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is a chain of 5 cards (about 15-20 h; `p6-f03-04` in progress), 9 cards in all; B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
 
 **Phase 1 (research) is done: its gate passed on 2026-12-21 (`p1-08`, round 1 PASS).** 308 claims in six files were checked by 51
 agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
@@ -50,9 +50,13 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first (`p6-f02-08` is done):
-claim `p6-f03-04-compose-course-book` → `-05` → `-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f02-16`, then `p6-f08-12`.
-Side cards only when nothing on A's path is claimable; `p5-reorder-milestones-b-to-e` (B, planning) may run beside A.
+**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: `p6-f03-04` (in progress) → `p6-f03-05` →
+`-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a` (claimable now), `p6-f02-16` → `p6-f08-12`, `p6-f03-17b`.
+**Owner, once, before A's demo** (no agent does these): `AI_LIVE=on` in `ebook-app/.env.local` (else the fake AI, and
+no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Charter.ttc` from `/System/Library/Fonts`
+(and `Supplemental/`) into a font folder outside git; both paths in `.env.local` (milestones.md §A).
+**In flight, not A:** `p6-f03-08` (C): finish its review round, then stop; the `p6-f03-01…m1-gathered` chain (D): `.f1`
+in review, then `.f3`, `.f2` in side slots. Side cards only when nothing on A's path is claimable.
 `claim.sh` holds module entries by prefix (`p0f-65`, landed): a folder holds every path under it; name test files by path.
 
 **2026-12-29 (s-…747442ec): Phase 5 gate passed** — `p5-11-planning-gate` done (`b7883d90`; round 1 FAIL, 4 Highs fixed; round 2 PASS at xhigh). Packet [plans/phase-5-gate.md](../plans/phase-5-gate.md): 103 `p6-` cards, 0 overlapping pairs with a `p6-` card, 0 cycles, 0 suite-walk violations, every Files to load path valid at claim time. **Owner bulk review answered 2026-12-29: "Accept all"** (items 1-33 and the p5-10 choices; see §Decisions). **Next: Phase 6, claim `p6-f02-01-order-form`** (only root; implementer Sonnet high, reviewer-code Opus high; xhigh for payment/refund/deletion cards). Factory: `p0f-61` done (claim guard for split chains); `p0f-26` fixes f1, f3 done, `.f2` in round 2 (author in knowledge-repo-p4-08); then `.m1-gathered` (incl. a DoD §Closing order pointer to split-code-cards rules 4-5). **Owner, not blocking:** printer question (G7); spend for ADR 0004 B1-B4 (≈ $0.25) and two Premium Hindi books; calibration run (≈ ₹116-464 UNVERIFIED vs $0.43 balance).
@@ -231,7 +235,7 @@ On 2026-12-29, Phase 6 started (`ls board/<column>/` for the live state).
 | 2026-12-29 | Coordinator decision 2026-12-29, owner-delegated: recommended option. `any-tool.sh` drops the "opening" exemption for a capitalised "Agent tool(s)" (parent `p0f-48-any-tool-check-holes.m2-gathered` AC3): it is flagged everywhere, as `m1-gathered` did; neutral prose that trips it is reworded | Two review rounds found silent misses with any opening exemption (wrapped lines, indented continuations, abbreviations); the problem it solved was a Low, a loud false positive. Loud over-matching beats a silent miss | `p0f-48-any-tool-check-holes.m2-gathered.f1-no-opening-exemption` Goal |
 | 2026-12-29 | **Split `src/app` per route to shorten the 53-card screen chain** (map choice A22 lists it whole; with `languages` and `ui-kit` it puts 53 todo cards on one serial line). An architect card writes ADR 0011 and the map change, no code; the screen cards are re-moduled only after the ADR is accepted. Coordinator decision 2026-12-29, owner-delegated: recommended option, for the owner's bulk review (weighed: keep A22 and accept the serial chain) | The owner asked for faster delivery without lowering quality; this is the largest speed lever left (`p5-speedup-milestones` round 1 Medium 4) | `plans/milestones.md` §Next speed lever; `p4-a22-app-route-split`; `p5-milestone-reorder` AC5 |
 | 2026-12-29 | **ADR 0011 (proposed) narrowed to `languages` per feature; route split, `_wiring` and ui-kit split rejected with measurements** (`p4-a22-languages-only`, round 1 PASS; it supersedes the 2026-12-29 route-split row above as the plan). Longest open chain 52 → 47 on `depends_on`, 28 → 25 among M1-M3 cards; the route split changed no number. Owner-delegated 2026-12-29: recommended option; accept at bulk review | The f1 card's round 1 finding 1: all of the gain comes from `languages` | `adr/0011-app-route-split.md`, `prototypes/app-route-split/README.md`, `architecture/known-issues-architecture-part2.md` §p4-a22-languages-only |
-| 2026-12-30 | **Milestones A-F replace M1-M5.** A: my first book, locally (English course book, local mode with no payment step, DeepSeek and placeholder pictures, free checks and the AI judge, saved and downloaded, sensitive topics refused, one attempt). B: my book types. C: ready to sell. D: Hindi and other languages. E: admin and launch-ready. F: live. Side: factory and non-customer hardening, only when nothing on A's path is claimable | The owner, in chat: "Yes, re-plan to milestones A–F"; runs the product end to end locally first, deploys later; English-only to start | `plans/milestones.md`; `p5-replan-milestones-a-f` |
+| 2026-12-30 | **Milestones A-F replace M1-M5.** A: my first book, locally (English course book, local mode with no payment step, DeepSeek and placeholder pictures, free checks and the AI judge, saved and downloaded, sensitive topics refused, one attempt; English only to start: Hindi PDFs move to `p6-f03-05a`, D). B: my book types. C: ready to sell. D: Hindi and other languages. E: admin and launch-ready. F: live. Side: factory and non-customer hardening, only when nothing on A's path is claimable | The owner, in chat: "Yes, re-plan to milestones A–F"; runs the product end to end locally first, deploys later; English-only to start | `plans/milestones.md`; `p5-replan-milestones-a-f` |
 
 ## Open risks / blocked
 

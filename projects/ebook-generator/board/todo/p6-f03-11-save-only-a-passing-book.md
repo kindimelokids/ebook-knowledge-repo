@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
-depends_on: [p6-f03-10-attempt-makes-book, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-17-one-attempt-in-the-worker]
+depends_on: [p6-f03-10-attempt-makes-book, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests, p6-f03-17b-rewrite-a-failing-part]
 milestone: C
 repo: ebook-app
 claimed_by:
@@ -88,3 +88,4 @@ Known-issues lists by the rule for `generation` (re-run 2026-12-29): the three a
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`), and every `library.addVersion` call this card makes or tests passes `{originRef, createdAt}`, stored as `Version.createdAt`, never stamped by `library` (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: C`. `depends_on` adds `p6-f03-17-one-attempt-in-the-worker` (A), the card before this one on `generation`: it builds one attempt's checks, the regeneration inside the attempt and the save. `p6-f03-08`'s save tests drive `generation.start` and `JobSucceeded`, which only `p6-f03-12` completes, so this card cannot close on one attempt alone; it makes those tests pass on 17's path, adding the published success and the seal. No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 3): `depends_on` follows `p6-f03-17b-rewrite-a-failing-part` instead of `p6-f03-17` (`p6-f03-17` was split; 17b is now the last A card on `generation`). 17b already rewrites a failing part within the 2-change budget: extend it, as with `p6-f03-17`'s save.

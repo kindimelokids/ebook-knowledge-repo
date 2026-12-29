@@ -39,9 +39,9 @@ created: 2026-12-29
 
 - [ ] AC1 — Given a composed Course book, when `render(content, 'screen')` runs, then it returns the PDF's bytes, its page count read from the PDF, and `overflows` as `{partRef, neededPt, boxPt}` for each text taller than its fixed box (ADR 0003 Decisions 2, 5; plan §Generation interface); no Typst type or string crosses `render/index.ts`.
 - [ ] AC2 — Given a compile, then it runs as a child process with `--ignore-system-fonts --font-path <the theme's font folder>`, never inside a `db.tx`, and the same content rendered twice gives the same page count (ADR 0003 Decisions 1, 3; ADR 0002 Decisions 4, 5).
-- [ ] AC3 — Given an English and a Hindi book, then the document's first rule sets the book's language before any content, the binding side follows the book's direction, and the PDF's `/Lang` is the book's language (ADR 0003 Decision 6).
-- [ ] AC4 — Given the theme's faces, then the PDF embeds the heading face at the theme's weight (its Heavy face, not Bold) and Hindi in the face the tokens name (`known-issues-renderer-bench.md` finding 2); the screen PDF is sRGB, with bookmarks.
-- [ ] AC5 — Given start-up, then the Typst binary is checked against the sha256 pinned for this platform's release archive and refused otherwise, naming the hash expected (ADR 0003 Decisions 1, 8; `known-issues-adr.md` §ADR 0003 round 1, finding 6); each render is recorded by `metering` against `costRef`.
+- [ ] AC3 — Given an English book, then the document's first rule sets the book's language before any content, the binding side follows the book's direction, and the PDF's `/Lang` is the book's language, all read from the book, none written as English (ADR 0003 Decision 6); a Hindi book is `p6-f03-05a`'s (D).
+- [ ] AC4 — Given the theme's faces, then the PDF embeds the heading face at the theme's weight (its Heavy face, not Bold; `known-issues-renderer-bench.md` finding 2) and every face it uses; the screen PDF is sRGB, with bookmarks.
+- [ ] AC5 — Given start-up, then a missing Typst 0.15.1 binary, or a missing font file of the course theme, stops it with a message naming what is missing (the path looked at, the version wanted, each font file); the binary is checked against the sha256 pinned for this platform's release archive and refused otherwise, naming the hash expected (ADR 0003 Decisions 1, 8; `known-issues-adr.md` §ADR 0003 round 1, finding 6). The theme's font files are read from a folder a setting names; no font file or binary is committed or downloaded by an agent (the owner's one-time step, `plans/milestones.md` §A). Each render is recorded by `metering` against `costRef`.
 
 ## Files to load
 
@@ -58,6 +58,8 @@ created: 2026-12-29
 | `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9; §ADR 0003 round 1, findings 2-7 (and round 2) | by the rule (`render`); AC5 is §ADR 0003 finding 6 |
 | `projects/ebook-generator/prototypes/renderer-bench/known-issues-renderer-bench.md` whole | by the rule (`render`); AC4 is finding 2 |
 | `projects/ebook-generator/prototypes/print-files/known-issues-print-files.md` whole | by the rule (its header names the renderer); accounted in the plan |
+| `projects/ebook-generator/plans/milestones.md` §A My first book, locally | English only; the owner's Typst and font step |
+| `projects/ebook-generator/design/book-themes/course-workbook/tokens.md` §Type | the theme's faces (macOS system fonts, `tokens.md:14`) |
 
 Known-issues lists by the rule for `render` (re-run 2026-12-29): the three above.
 
@@ -79,3 +81,4 @@ Known-issues lists by the rule for `render` (re-run 2026-12-29): the three above
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: A` (A's path). `modules:` adds `ebook-app/test/render.test.ts`, its new test file (map §Files no module owns (a)). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 7, 8; coordinator decision, owner-delegated: recommended option; owner decision "English only to start", 2026-12-30): AC3 and AC4 keep the language plumbing and drop the Hindi book and the Hindi face, which move to `p6-f03-05a` (D); AC5 adds the start-up check for a missing Typst binary and missing theme fonts. Files to load add milestones §A and the theme's tokens.

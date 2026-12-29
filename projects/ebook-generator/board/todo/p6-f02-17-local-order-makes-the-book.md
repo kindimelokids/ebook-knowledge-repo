@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-local-make.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-local-make.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f03-17-one-attempt-in-the-worker, p6-f08-12-download-the-pdf-locally]
 milestone: A
 repo: ebook-app
@@ -50,7 +50,9 @@ the download this page links to, and is the card before this one on `src/app` an
   nothing more.
 - [ ] AC2 — Given any `APP_MODE` but `local` (`production`, unset), then no page offers "Make my book", and the action
   called directly, or `orders`' accept-without-payment called by any route, is refused and records nothing: no order
-  accepted, no book, no job. The check is in `orders`, not only in the page; a test shows each mode refused.
+  accepted, no book, no job. The check is in `orders`, not only in the page; a test shows each mode refused. Given
+  local mode outside the test runner with the AI `makeAi(env)` gives the fake (`AI_LIVE` not `on`), then "Make my
+  book" starts nothing and says to set `AI_LIVE=on` and the DeepSeek key in `.env.local`; a test passes such an env.
 - [ ] AC3 — Given an order being made, when its owner opens its page, then it shows the stage and counts
   `generation.status` returns ("chapters 3 of 8", "pictures 2 of 5"), refreshed while it runs; succeeded, "Your book is
   ready" and a link to the version's PDF (`p6-f08-12`); ended, "Your book could not be made" with the failure in plain
@@ -61,6 +63,9 @@ the download this page links to, and is the card before this one on `src/app` an
   `languages` in both and its phone view has no sideways scroll, as `p6-f02-01` AC5; the web process enqueues through a
   `web` `jobs` instance built where `src/app`'s glue builds its instances, not in `src/instrumentation.ts`
   (`known-issues-f02.md` §p6-f02-recut-05 round 2, finding 6 (a)).
+
+An `orders` migration this card adds (the accepted-locally state, the job and book ids) is the module's second, so
+`test/start-up-database.test.ts`'s count of `orders` migrations (`:81`, exactly 1) is updated to 2 here.
 
 ## Files to load
 
@@ -77,7 +82,11 @@ the download this page links to, and is the card before this one on `src/app` an
 | `projects/ebook-generator/board/done/p6-f02-08-form-complete-and-pages.md` §Acceptance criteria | the complete order |
 | `projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md` §Acceptance criteria (in `done/` by claim time) | `status` and its failure record |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p6-f02-recut-05 round 2, findings 5-7 | AC5's web `jobs` instance |
-| `projects/ebook-generator/architecture/known-issues-architecture-part2.md` §11, §14 | `orders`' map row is behind; this card's accept joins that map sync |
+| `projects/ebook-generator/architecture/known-issues-architecture-part2.md` §11, §14, §16, §17 | `orders`' map row is behind; this card's accept joins that map sync; test-file rules (c), (d) and their gaps |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` whole | the feature's list; §5 finding 6 (a) is AC5; the rest is C's (`plans/milestones.md` §Decisions and accounting) |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §2, §3 (m8, f1.m3) | how the owner reaches an ended order's page, and whether it keeps its stages: AC3 shows the last stage |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13 | finding 8: the ready notice is C's; AC3's "ready" is the page only |
+| `ebook-app/src/app/ai.ts` | AC2's fake-AI refusal uses the same rule |
 
 ## Out of scope
 
@@ -99,3 +108,4 @@ the download this page links to, and is the card before this one on `src/app` an
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
   decision 2026-12-30: in local mode the order goes straight to generation, with no payment step). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 1, 4, 6; coordinator decision, owner-delegated: recommended option): AC2 refuses to make a book on the fake AI outside tests (the simpler of the two options); `modules:` adds `orders-topic-refusal.test.ts`, `orders-form-complete.test.ts` (rule (c)) and `start-up-database.test.ts` (rule (d): this card's `orders` migration, whose count assertion it updates). Files to load add `known-issues-f02.md` whole, f03 §2-§3, f04 §4, arch-part2 §16-§17. `p6-f03-17` now depends on `p6-f03-17a`; `p6-f03-17b` runs beside this card.

@@ -18,20 +18,21 @@
 10. [Dependency conflicts](#dependency-conflicts) — eleven edges where a card waits on a later milestone
 11. [In-flight cards](#in-flight-cards) — what keeps running
 12. [Next speed lever](#next-speed-lever)
-13. [Decisions and accounting](#decisions-and-accounting) — edges cut and added, `p6-f03-08`, known issues, method
+13. [Decisions and accounting](#decisions-and-accounting) — owner decisions, edges cut and added, `p6-f03-08`, method
+14. [Known-issues accounting](#known-issues-accounting) — the 20 lists, each loaded, and where each entry went
 
 ## Milestones at a glance
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 8 | **5** (`f02-08`, the sixth, closed 2026-12-30) | 5 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 10 | **5** (`f02-08` closed 2026-12-30; `f03-04` in progress) | 5 |
 | B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
 | C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
-| D | Hindi and other languages: the language checks, fonts, app language, every word in both | 14 | 51 | 5 |
+| D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 15 | 51 | 5 |
 | E | Admin screens, every end-to-end suite, monitoring | 21 | 52 | 11 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
 | side | Factory cards and non-customer hardening | 43 | — | — |
-| | | **149** | | |
+| | | **152** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
 excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
@@ -50,57 +51,73 @@ excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E a
 ## A My first book, locally
 
 **Delivers.** In local mode (`APP_MODE=local`) the owner fills the order form in English, chooses "Make my book" and
-the order goes straight to generation, with no price and no payment. The book is a course book; a sensitive topic and
-any other type are refused at the form. One attempt writes it with DeepSeek (ADR 0004) and placeholder pictures (ADR
-0005), renders it with Typst, runs the free checks and the AI judge (a failing part is written again, at most 2 times,
-inside the attempt), and saves it in the library; the order's page links to its PDF. A failure is shown in plain words,
-with no retry, deadline, refund or email. Outside local mode "Make my book" does not exist and is refused if called.
+the order goes straight to generation, with no price and no payment. The book is an English course book (owner
+decision "English only to start", 2026-12-30); a sensitive topic, a ticked "sensitive" box and any other type are
+refused at the form, and a book the AI judge finds sensitive is not saved. One attempt writes it with DeepSeek (ADR
+0004) and placeholder pictures (ADR 0005), renders it with Typst, runs the free checks and the AI judge (a failing part
+is written again, at most 2 times), and saves it in the library; the order's page links to its PDF. A failure is shown
+in plain words, with no retry, deadline, refund or email. Outside local mode "Make my book" does not exist and is
+refused if called; on the no-network fake AI it is refused outside tests.
 
 **Critical path** (each needs the one before it; about 3-4 hours a card, review included):
 
 | # | Card | Why it is on the path | Hours |
 |---|---|---|---|
-| 0 | `f02-08-form-complete-and-pages` (done 2026-12-30) | the complete order; the last card before `f03-04` on `languages` | done |
-| 1 | `f03-04-compose-course-book` | `layout`: the course template and its picture places | 3-4 |
-| 2 | `f03-05-render-screen-pdf` | `render`: the screen PDF and its page count | 3-4 |
+| 1 | `f03-04-compose-course-book` (in progress) | `layout`: the course template and its picture places | 3-4 |
+| 2 | `f03-05-render-screen-pdf` | `render`: the English screen PDF, its page count; refuses a missing Typst or font | 3-4 |
 | 3 | `f03-10-attempt-makes-book` | `generation`: writes, illustrates and fits one attempt | 3-4 |
-| 4 | `f03-17-one-attempt-in-the-worker` (new) | checks, save, failure record, `start` and `status`, the worker entry, `npm run dev` | 3-4 |
-| 5 | `f02-17-local-order-makes-the-book` (new) | local accept with no payment, refused elsewhere; the order's page | 3-4 |
+| 4 | `f03-17-one-attempt-in-the-worker` (new) | `start`, the checks, save or failure record, `status`, a crash after the save | 3-4 |
+| 5 | `f02-17-local-order-makes-the-book` (new) | local accept with no payment, refused elsewhere and on the fake AI; the order's page | 3-4 |
 
-Chain: 5 cards in `todo/`: **about 15-20 hours** of serial work; `f03-04` is claimable now.
-
-**Beside the path** (done before step 5 needs them, at no extra time): `f02-16-form-refuses-what-a-cannot-make` (new;
-after `f03-04` on `languages`) and `f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`).
+**Beside the path** (no step waits for them longer than the path does): `f03-17a-worker-entry-and-dev` (new; step 1,
+before `f03-17`), `f02-16-form-refuses-what-a-cannot-make` (new; after `f03-04` on `languages`),
+`f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`), `f03-17b-rewrite-a-failing-part` (new; after
+`f03-17`, beside `f02-17`).
 
 | Step | Claimable together (`claim.sh` permitting) |
 |---|---|
-| 1 | `f03-04` (claimable now: `f02-08` is in `done/`) |
+| 1 | `f03-04` (in progress), `f03-17a` |
 | 2 | `f03-05`, `f02-16` |
 | 3 | `f03-10`, `f08-12` |
 | 4 | `f03-17` |
-| 5 | `f02-17` |
+| 5 | `f02-17`, `f03-17b` |
 
-**Demo** (this Mac): `npm run dev` in `ebook-app` (web and worker, local mode, the DeepSeek key in the AI settings).
-1. Open `/new` and fill an English course book (topic, tier, pages). A medical topic is refused as not offered yet, and
-   so is a how-to book.
+**ETA:** 5 serial steps of 3-4 hours: **about 15-20 hours** if each card passes its first review, about 20-25 with a
+second round on a few; 9 cards in all, so 2 sessions keep the path busy. No card on the path exceeds a day since
+`f03-17` was split three ways (round 1 of this card, finding 3).
+
+**The owner's one-time setup** (before the demo; agents never edit `.env.local`, download a binary or copy a font):
+1. In `ebook-app/.env.local`: `AI_LIVE=on`, with the DeepSeek key already there. Without it the web and the worker use
+   the no-network fake (`src/app/ai.ts` `makeAi`), and `f02-17` refuses to make a book.
+2. Typst 0.15.1 from its release archive `typst-x86_64-apple-darwin` (the one ADR 0003 pins by sha256; `brew install
+   typst` gives 0.15.1 built from source, whose binary may not match the pin), at the path `f03-05`'s setting names.
+3. The course theme's fonts: no font in the repo or in `node_modules` fits (only `next`'s single Geist weight), so copy
+   `/System/Library/Fonts/Avenir Next.ttc` and `/System/Library/Fonts/Supplemental/Charter.ttc` (the theme's own faces,
+   `course-workbook/tokens.md` §Type) into a folder outside git, named by `f03-05`'s setting. Their licences are not
+   checked: this Mac only; production fonts are F's (ADR 0003 §Consequences, E24).
+
+**Demo** (this Mac, after the setup): `npm run dev` in `ebook-app` (web and worker, local mode).
+1. Open `/new` and fill an English course book (topic, tier, pages). A medical topic, the "sensitive" box ticked and a
+   how-to book are each refused as not offered yet.
 2. Choose "Make my book": the order's page shows "chapters k of n", "pictures k of m", then "Your book is ready".
-3. Download the PDF from the link and open it: N to N+2 pages, placeholder pictures, the course template.
-4. With the AI key removed, a new order's page says "Your book could not be made" and names the stage; nothing retries.
-5. `npm test` is green; `f02-17`'s tests show "Make my book" refused with `APP_MODE=production` and with it unset.
+3. Download the PDF from the link and open it: N to N+2 pages, placeholder pictures, the course template's faces.
+4. `npm test` is green: `f02-17`'s tests show "Make my book" refused with `APP_MODE=production`, with it unset and on
+   the fake AI; `f03-17`'s show a failed attempt's page naming the stage, and nothing retried.
 One book's text costs about ₹0.6-11 at peak (`prototypes/ai-cost/README.md`); the DeepSeek balance was $0.43.
 
 **What A leaves out, and who brings it back:**
 
 | A's limit | Lifted by |
 |---|---|
-| a sensitive topic refused (`f02-16` AC1) | `f02-10-sensitive-tick-or-confirm` (C) |
+| a sensitive topic or ticked box refused (`f02-16` AC1); a judged sensitive kind not saved (`f03-17` AC5) | `f02-10-sensitive-tick-or-confirm`, `f04-05-disclaimer-page-added` (C) |
 | course book only (`f02-16` AC2) | `f05-11-case-and-picture-off-sale` (B) |
+| English book PDFs only | `f03-05a-render-hindi` (D, new); `f03-04`'s Hindi part → `f03-04a`, cut by its implementer (D) |
 | the local download route (`f08-12`) | `f08-04-download-a-version` (B), which removes it |
-| one attempt, no deadline acts, no events (`f03-17`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
-| the run command stops when the worker exits (`f03-17` AC5) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
+| one attempt, no deadline acts, no events (`f03-17`, `-17b`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
+| the run command stops when the worker exits (`f03-17a` AC4) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
 | no price and no payment in local mode (`f02-17`) | `f02-09` to `-11` (C); the local accept stays local-only |
 
-The map syncs the new cards owe (rows `generation`, `orders`, `library`) are in `known-issues-plans.md`
+The map syncs the new cards owe (rows `generation`, `orders`, `library`, `app`) are in `known-issues-plans.md`
 §p5-replan-milestones-a-f.
 
 ## B My book types
@@ -164,7 +181,8 @@ code. None changes what A shows, so no demo depends on them; they run only when 
 
 | Rule | Cards |
 |---|---|
-| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2` after `f03-17`; `f03-02…m1` after `f08-12` |
+| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2` after `f03-17` (and so `f03-17a`); `f03-02…m1` after `f08-12` |
+| after B's first card on a plans file | `p0f-55…m2` (`known-issues-plans.md`), `p0f-65…m2` (`milestones.md`) after `p5-reorder-milestones-b-to-e` |
 | needed by a later milestone's card first | `f02-07…m2` before `f02-11` (C); `f04-01…m3` before `f01-06` (C) |
 | any time | every `p0f-`, `demo-01…m1`, `p3-13…m1` and `…m2`, `f02-02…m3`, `f02-03…m1`, `f02-04…m1`, `f02-05a-start-up-test-tmpdir-race…m1`, `f02-05b…m1`, `f02-06…m1`, `f02-07…m3`, `f02-shared-test-postgres…m1`, `f02-tsconfig-tests…m1`, `f03-03…m1`, `f03-06…m1`, `f03-07…m1`, `f03-book-model-version-time…m1` |
 
@@ -190,7 +208,8 @@ each; A has none.
 
 | Card | Milestone | Advice |
 |---|---|---|
-| `f02-08-form-complete-and-pages` (done 2026-12-30, while this card ran) | A | nothing: A's step 1 is free |
+| `f03-04-compose-course-book` (in progress) | A | step 1; its implementer cuts its Hindi part to `f03-04a` (D) |
+| `f02-08-form-complete-and-pages` (done 2026-12-30, while this card ran) | A | nothing |
 | `f03-08-attempt-policy-tests` (review, round 2) | C | finish this round, then stop: its suite is C's (the policy) |
 | `f03-01…m1-gathered.f1-all-caps-english` (review) | D | finish this round; then run `.f3`, `.f2` in side slots rather than pause: the open chain holds `writer`, which B's writer cards need |
 
@@ -198,31 +217,61 @@ each; A has none.
 
 `src/app` (map choice A22) and `languages` put most screen cards of B to E on one line. ADR 0011 (proposed) narrows
 `languages` per feature; once the owner accepts it, `p5-a22-remodule-screens` (seeded by `p5-reorder-milestones-b-to-e`
-AC5) re-modules the cards. A is not on that line: its three `src/app` cards are off its critical path.
+AC5) re-modules the cards. A is on that line once: `f02-17` (step 5) holds `src/app` after `f02-16` and `f08-12`,
+which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
 
 ## Decisions and accounting
 
 - **Milestone = the scope a card delivers**, not when it can start; conflicts are listed, not hidden.
+- **Round 1 decisions** (coordinator, 2026-12-30, owner-delegated: recommended option): web and worker choose the AI by
+  one rule, `makeAi`, and a real local book needs the owner's `AI_LIVE=on` (`f03-17a` AC2; `f02-17` AC2 refuses the
+  fake outside tests, the simpler option); a ticked "sensitive" box is refused, not hidden (`f02-16` AC1); `f03-17` is
+  split into `f03-17a` (worker entry, `npm run dev`), `f03-17` (the attempt) and `f03-17b` (rewriting, by data path);
+  "English only to start" moves `f03-05`'s Hindi parts to `f03-05a` (D); `f03-05` AC5 refuses a missing Typst or font.
 - **Edge cut on A's path:** `f03-04` → `f02-12-order-record`, which only ordered `f03-04` on `languages` behind the payment
   chain; replaced by `f03-04` → `f02-08` (the last card before it on `languages`). No sign-in, Hindi or deadline edge was
   on A's path: `f03-05` and `f03-10` wait only on A's cards.
 - **Edges added** (collision check): `f02-09` → `f02-17` (the C chain, and every card after it on `src/app`, `orders`,
-  `languages`, follows A); `f03-11` → `f03-17` (`generation`); the seven side cards above.
+  `languages`, follows A); `f03-17` → `f03-17a`; `f03-11` → `f03-17b` (`generation`); `f03-05a` → `f05-07` (B's last
+  card on `render`); the seven side cards above; `p0f-55…m2`, `p0f-65…m2` → `p5-reorder-milestones-b-to-e`.
 - **Collision check:** for each A card and each other open card sharing a module (by prefix), one reaches the other
-  through `depends_on`, or both are in flight: 0 pairs left (script run on 2026-12-30).
+  through `depends_on`, or both are in flight: 0 pairs left; the same for `f03-05a` and the reorder card (script run on
+  2026-12-30, after round 1). No cycle; every open card has a milestone.
 - **`p6-f03-08`'s suite is C's.** Its tests for `f03-11` and `f03-12` drive `generation.start(spec, policy)`,
   `JobSucceeded`, the `endAt` timer and the seal (`tests/f03-generation/support.ts` `startJob`; `save.test.ts`), so
-  neither card can close on one attempt without the policy. `f03-17` was seeded instead; `f03-11` and `-12` build on it.
+  neither card can close on one attempt without the policy. `f03-17`, `-17a`, `-17b` were seeded instead; C builds on them.
 - **`p5-milestone-reorder` folded** into `known-issues-plans.md` (its purpose, M3 before M4, no longer exists); its
   re-ordering and its re-module seed are carried by `p5-reorder-milestones-b-to-e`.
-- **Known-issues lists:** the find returned 20 lists, and each one's INDEX was read. Loaded in full, for A's modules:
-  `known-issues-adr.md` §3 (findings 3 and 5 → `f03-17` AC3, AC5; 4 and 6-9 stay with their cards) and §5 (→ `f03-17`
-  Files to load: fenced deletes); `known-issues-f02.md` §5 (finding 6 → `f02-17` AC5, `f03-17` AC4; 5 and 7 stay with
-  `f02-11`); `known-issues-f03.md` §4 (finding 4 → `f03-17` AC4; 5-9 stay with their f03 cards);
-  `known-issues-architecture-part2.md` §11, §14 (map rows behind → `known-issues-plans.md` §p5-replan-milestones-a-f);
-  `known-issues-plans.md` §4-§7 (→ `p5-reorder-milestones-b-to-e` AC5). Skipped: every other section, each naming only
-  modules A does not touch or already accounted by the feature plan of the card that carries it; this card changes no
-  existing card's criteria.
 - **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as the previous version of this
-  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30: 149 open cards (A 8, B 20, C 41,
-  D 14, E 21, F 2, side 43), after `p5-milestone-reorder` was folded and `f02-08` closed.
+  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30, after round 1: 152 open cards
+  (A 10, B 20, C 41, D 15, E 21, F 2, side 43); chains A 5, B 46, C 37, D 51, E 52 (unchanged by round 1).
+
+## Known-issues accounting
+
+`review-loop.md` §Finding every list, run on 2026-12-30 for A's cards (features 02, 03, 08; modules `layout`,
+`languages`, `render`, `generation`, `app`, `orders`, `library`): the find returns 20 lists; `known-issues-rule.sh`
+passes. "f" is a finding, "→ card" an AC or a Files to load row there; "dropped" ends with its reason. B to F cards keep
+what their own plans gave them.
+
+| List | Loaded | Each entry loaded: where it went |
+|---|---|---|
+| `adr/known-issues-adr.md` | §1, §3, §5, §6, §7 | §1 f3 → `f03-10` (frame sizes, loaded there); f4-f6 dropped: ADR wording and timing. §3 f3 → `f03-17` AC4, `f03-17a`; f5 → `f03-17a` AC4; f4, f6-f9 and its round-2 Low dropped: closure backlog (C), demo record, cost counts, evidence wording, sweep keys (C). §5 f1, f2 → `f03-17` (fenced deletes); f6 → `f03-17a` (migration order); f3-f5 dropped: payload retention (C), evidence, a blank line. §6 f6 → `f03-05` AC5; round 2 f1, f2 → `f03-05` AC3; f2-f5, f7 dropped: WeasyPrint, map wording (loaded by `f03-05`), decision count, render count, wrap cover (B). §7 → `f03-17` (timers are C's) |
+| `architecture/known-issues-architecture-part2.md` | §1, §2, §6, §7, §8, §9, §10, §11, §12, §13, §14, §16, §17, §18 | §1 AC7 → `f03-17` AC2 (`versionTime`); its other rulings are in the map rows each card loads. §2 item 2 → `f03-17a`; item 3 → `f03-17` AC2; items 1, 4, 5 dropped: the worker's disclaimer check (`f02-11`, C), an unmerged branch since merged, `listFor` (B). §6 f4-f11 dropped: route-folder rules of ADR 0011 (proposed; A's cards hold `src/app` whole), ADR records. §7 f2 → `f03-17a` AC5; f3, f4 → `f03-17a` AC3; f5 dropped: no `_wiring` folder exists; f6 dropped: an edge record. §8, §9 dropped: route-split measures; carried by `p5-reorder-milestones-b-to-e`, `p5-a22-remodule-screens` (B). §10, §11, §14 → `known-issues-plans.md` §9 (map syncs) and `f03-17`, `f02-16`, `f02-17`; §11 f8 → `f03-17a`. §12 → `f03-17` AC2 (`standIn`). §13 dropped: ADR 0010 wording. §16, §17 → `f02-17`, `f03-17a` (test-file rules). §18 → `f03-17a` (`src/worker` holders ordered after it) |
+| `architecture/known-issues-architecture.md` | §5, §6, §7, §9, §10, §11, §12, §14, §15 | §5, §7 (no module) dropped: gate-packet and done-card wording. §6 f1 → `f03-10` AC2; f2 dropped: a count. §9 f6 → `f03-10` AC1 (required places); f2-f5, f7-f9 dropped: surface records and e2e groups (E). §10 dropped: notice payloads (C), records. §11 item 7 → `f03-17a` AC3 (a `setup()` per module with tables); the rest dropped: payment and quote interfaces (C). §12 f7 → `f03-17` AC1 (times are `Date`); f5, f6, f10-f12 dropped: payment adapter, subscriptions (C), built exports. §14, §15 dropped: test-helper wording, `tsconfig` (side `f02-tsconfig-tests…m1`) |
+| `plans/known-issues-plans.md` | whole | §1 read. §2 f8 and §4 f3, f6, f7 → this file (the method in prose, measured today, lists named here); §3 f2 → this card (every file it edits is in its `modules:`); §2 f6, f7, f9-f11, §3 f1, f3-f5 dropped: gate-packet records. §4 f5 dropped: `tests/PENDING` is the side card `f02-pending-test-suites…m2`'s; f8 dropped: split rule, since landed (`p0f-65`). §5, §6, §7, §10 → `p5-reorder-milestones-b-to-e`, `p5-a22-remodule-screens`. §8 dropped: feature-11 plan (E). §9 → the next card that holds the map |
+| `prototypes/ai-cost/known-issues-ai-cost.md` | whole | f1-f4 → `f03-17` (loaded); none changes an A criterion: README wording only |
+| `prototypes/print-files/known-issues-print-files.md` | whole | f2 → `f03-05` (loaded there: pictures and ICC); f1, f3-f5 dropped: print-file wording, B and F's |
+| `prototypes/renderer-bench/known-issues-renderer-bench.md` | whole | f2 → `f03-05` AC4, `f03-05a` AC2; f1, f3, f4 dropped: cost and other engines' wording (the list has no row 5) |
+| `specs/features/known-issues-f01.md` | §4, §5, §7 | all dropped: sign-in, its queues and records (C); A uses the local stand-in user |
+| `specs/features/known-issues-f02.md` | whole | m3 → `f02-16` AC4; m1, m4, m8 dropped: no preview in A; m2, m7: credits (C); m5: template order; m6: the pages field, done (`f02-08`); m9: style presets (B). §4 f6 → `f02-17` (accept, book and start in one transaction); f4, f5, f7, Low f1 dropped: C's planning edges, done cards. §5 f6 (a) → `f02-17` AC5, (b) → `f03-17a` AC1; f7 → `f03-17a` AC2; f5 dropped: `next build` proof, side card `f02-05a…m1` |
+| `specs/features/known-issues-f03.md` | whole | §2 f1.m2 → `f02-17` (refresh to the last state); m1, m2, m5, m9, f1.m1 dropped: retries, notices, credits (C); m3, m4: previews; m6: a trace. §3 f1.m3, m8 → `f02-17` AC3; m7, m11, f1.m4: traces and wording; m10: notices (C). §4 f4 → `f03-17a` AC2; f6, f9 → `f03-17` AC2, AC1; f5, f7, f8 dropped: done cards (`f03-03`, `book-model`), a count. §5 f3 and §8 f2 → `f03-17` (an orphan file in the local folder, accepted for A); §5 f4-f7, §8 f4-f6 dropped: done card's depth, fence clocks and `stop` (C), records. §6 f2, f3 → `f03-10` AC1; f4, §7 dropped: catalog prices (C, E). §9 f3 → `f03-17` AC4; f1, f2, f4, f5 dropped: the seal, `endAt` and `stop` (C) |
+| `specs/features/known-issues-f04.md` | §4, §5, §6, §7, §8, §10 | §4 f8 → `f02-17` (ready shown on the page only); f12 → `f03-17b`; f4-f7, f9-f11, f13 dropped: disclaimer cards and calibration (C), built `freeChecks`. §5-§8 dropped: render fake, suites, language checks (C, D, E). §10, beyond the rule (`validator`), → `f03-17` AC5 |
+| `specs/features/known-issues-f05.md` | §4, §5, §6 | §5 f5 → `f02-16`; §4 f6 → `f02-16` AC2 (course only, lifted by `f05-11`); the rest dropped: other types, costs, payment depth (B, C) |
+| `specs/features/known-issues-f06.md` | skipped: names only features and modules this plan does not touch | — |
+| `specs/features/known-issues-f07.md` | skipped: names only features and modules this plan does not touch | — |
+| `specs/features/known-issues-f08.md` | whole | all dropped: print files, links, versions, remakes, suites (B, E); `f08-12` has no link (l1) and its route is removed by `f08-04`; §4 f5 → `known-issues-plans.md` §9 |
+| `specs/features/known-issues-f09.md` | §4, §5 | all dropped: payments and refunds (C) |
+| `specs/features/known-issues-f10.md` | skipped: names only features and modules this plan does not touch | — |
+| `specs/features/known-issues-f11.md` | §4 | all dropped: admin (E); f2's stand-in user: `f02-17` AC4's test makes the other user's order itself |
+| `specs/features/known-issues-f12.md` | §4 | all dropped: language checks, Urdu, app language (D) |
+| `specs/known-issues-spec.md` | whole (read at every planning card) | all 18 dropped: SPEC and feature-file record edits for `p2-15` and `p2-20`, print page counts and covers (B, F); none changes an A criterion |

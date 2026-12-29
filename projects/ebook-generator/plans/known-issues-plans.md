@@ -13,7 +13,7 @@
 6. [p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5](#p5-speedup-milestones-f1-reorder-files-complete-round-1-findings-3-5) — no module: f05-04's Why after the reorder; six reorder files with no load row; walk counts
 7. [p5-speedup-milestones.f1-reorder-files-complete round 2, finding 1](#p5-speedup-milestones-f1-reorder-files-complete-round-2-finding-1) — no module: f12-08's Why after the reorder
 8. [p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, finding 2 (feature-11 plan)](#p6-f04-01-dated-disclaimer-wording-m2-gathered-round-1-finding-2-feature-11-plan) — no module: the B20 await-then-refuse case, for the card cut from the feature-11 plan
-9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`: the map rows A's four new cards change, for the next card that holds the map
+9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`, `app`, `render`: the map rows A's new cards change, for the next card that holds the map
 10. [p5-milestone-reorder, folded](#p5-milestone-reorder-folded) — no module: the M3-before-M4 re-order card, superseded by milestones A-F; carried by `p5-reorder-milestones-b-to-e`
 
 ## How to use this list
@@ -125,16 +125,18 @@ saving behaviour is written. Modules: none (the plan).
 ## p5-replan-milestones-a-f: map syncs A's new cards owe
 
 Source: `board/*/p5-replan-milestones-a-f.md` (2026-12-30, planner), not a review finding: A's four new cards change
-module interfaces, and that card may not edit `architecture/module-map.md`. Whoever next holds the map applies these
+module interfaces (four new cards at first; round 1 split `p6-f03-17` three ways), and that card may not edit `architecture/module-map.md`. Whoever next holds the map applies these
 (with `known-issues-architecture-part2.md` §11 and §14, the same rows), from the interfaces the cards' handoff logs
-record. Modules: `generation`, `orders`, `library`.
+record. Modules: `generation`, `orders`, `library`, `app`, `render`.
 
 | # | Row | What changes | Card |
 |---|---|---|---|
-| 1 | `generation` | `start` runs attempt 1 only, and keeps `lateAt`/`endAt` without acting on them, until `p6-f03-12` (C); `status` adds the failure record (the stage; the check and the part) | `p6-f03-17-one-attempt-in-the-worker` |
-| 2 | `orders` | the draft's two "not offered yet" refusals (a sensitive kind; a type other than course), until `p6-f02-10` and `p6-f05-11` lift them | `p6-f02-16-form-refuses-what-a-cannot-make` |
-| 3 | `orders` | accepting an order with no payment, in local mode only, refused in every other mode | `p6-f02-17-local-order-makes-the-book` |
+| 1 | `generation` | `start` runs attempt 1 only, and keeps `lateAt`/`endAt` without acting on them, until `p6-f03-12` (C); `status` adds the failure record (the stage; the check and the part); a judged sensitive kind fails the attempt until `p6-f04-05` (C) | `p6-f03-17-one-attempt-in-the-worker`, `p6-f03-17b-rewrite-a-failing-part` |
+| 2 | `orders` | the draft's "not offered yet" refusals (a sensitive kind or a ticked "sensitive" box; a type other than course), until `p6-f02-10` and `p6-f05-11` lift them | `p6-f02-16-form-refuses-what-a-cannot-make` |
+| 3 | `orders` | accepting an order with no payment, in local mode only, refused in every other mode and on the fake AI outside tests | `p6-f02-17-local-order-makes-the-book` |
 | 4 | `library` (and the surface's §Routes) | an owner-checked read of a version's screen PDF and the route `GET /library/versions/<versionId>/screen.pdf`, local mode only, removed by `p6-f08-04` (B) | `p6-f08-12-download-the-pdf-locally` |
+| 5 | `app` (and the surface's §Settings) | the worker entry `src/worker/index.ts` reads `.env.local` and chooses the AI by `makeAi` as the web does; `AI_LIVE` gets its §Settings row (`known-issues-architecture-part2.md` §11, finding 8); one `setup()` list for both roles; `npm run dev` starts both | `p6-f03-17a-worker-entry-and-dev` |
+| 6 | `render` (and the surface's §Settings) | the Typst binary's path and the theme font folder come from settings; start-up names a missing binary or font file | `p6-f03-05-render-screen-pdf` |
 
 ## p5-milestone-reorder, folded
 

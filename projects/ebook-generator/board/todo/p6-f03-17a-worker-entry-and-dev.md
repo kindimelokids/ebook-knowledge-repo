@@ -1,0 +1,100 @@
+---
+id: p6-f03-17a-worker-entry-and-dev
+title: "npm run dev starts the web process and a worker that reaches the same database, AI and setups"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/package-scripts.test.ts]
+depends_on: []
+milestone: A
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p6-f03-17a-worker-entry-and-dev — `npm run dev` starts the web process and its worker
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+The owner types `npm run dev` once and gets both processes milestone A needs: the web process as today, and the worker
+(`src/worker/index.ts`, map row `app`, decision D1 of 2026-12-30), which reaches the same database, chooses its AI by
+the same rule as the web, runs the same `setup()` calls, and stops visibly if it dies. A named exception to cutting by
+behaviour (coordinator decision 2026-12-30, round 1 of `p5-replan-milestones-a-f`, finding 3): it is the start-up half
+of "one attempt in the worker", built beside `p6-f03-04` and `-05` so that A's path does not wait for it.
+
+## Why these dependencies
+
+None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17-one-attempt-in-the-worker` follows it
+(it adds `generation.setup()` and the `generation.attempts` handler to what this card starts).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given the worker starts, then it gets its database as the web process does (`DATABASE_URL`, else local
+  mode's embedded Postgres through `src/instrumentation.ts`'s `databaseUrl`), and waits for it, with a bound and a
+  clear message when it is never reached, if the worker starts before the web process has started Postgres
+  (`known-issues-f02.md` §p6-f02-recut-05 round 2, finding 6 (b)).
+- [ ] AC2 — Given its settings, then the worker reads `.env.local` as `next dev` does, and builds its AI with
+  `makeAi(env)` from `src/app/ai.ts`, the web's own rule: in local mode the no-network fake unless `AI_LIVE=on`, then
+  the provider `settingsFromEnv(env)` names (DeepSeek by default); `images` by setting (`p6-f03-03` AC4), `render` with
+  Typst and `blob-store` with its local folder (`known-issues-f03.md` §4, finding 4). A test shows web and worker pick
+  the same AI for the same env. No agent edits `.env.local`: `AI_LIVE=on` and the key are the owner's
+  (`plans/milestones.md` §A, the demo).
+- [ ] AC3 — Given start-up in either role, then both run one list of `setup()` calls: the web's present four, then
+  `validator`'s, `library`'s and `images`' (built, done), in the order `test/start-up-database.test.ts` checks, so a
+  setup added to the list later runs in both; the worker's `jobs` instance is built in the worker role; a second start
+  on the same database is ready again.
+- [ ] AC4 — Given `npm run dev`, then it starts `APP_MODE=local next dev` and the worker, with no new npm dependency;
+  when the worker exits, both stop and the worker's error is shown (no restart: `known-issues-adr.md` §ADR 0002 round
+  1, finding 5); `test/package-scripts.test.ts` checks the script.
+- [ ] AC5 — Given a fresh test database, then a test starts the worker entry as Node runs it, with no bundler
+  (`known-issues-architecture-part2.md` §7, finding 2), sees it ready, and stops it with nothing left running.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
+| `projects/ebook-generator/plans/milestones.md` §A My first book, locally | the demo, and the owner's one-time setup |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `app`, `jobs`, `db`), §Files no module owns | the worker entry; test files (c), (d) |
+| `projects/ebook-generator/adr/0002-hosting-and-jobs.md` §Decision | the worker process |
+| `ebook-app/src/app/ai.ts`, `ebook-app/src/instrumentation.ts` | the AI rule and the start-up this card shares |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p6-f02-recut-05 round 2, findings 5-7 | AC1; finding 7 is AC2's adapters |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9 | AC2's adapters (finding 4) |
+| `projects/ebook-generator/adr/known-issues-adr.md` §ADR 0002 round 1, findings 3-9; §ADR 0002 fix card .f1-retention-sweep, finding 6 | AC4 (finding 5); a Mac asleep mid-job (finding 3); `jobs`' migration before pg-boss's schema |
+| `projects/ebook-generator/architecture/known-issues-architecture-part2.md` §2 (items 1, 2), §7, §11 (finding 8), §17, §18 | the worker's half of start-up; pool size; how the worker loads TypeScript; `AI_LIVE`; test-file rule (d) |
+
+## Out of scope
+
+- `generation.setup()`, the `generation.attempts` handler → `p6-f03-17`. A worker that restarts itself, the owner
+  alert, the worker's start-up disclaimer check, billing subscriptions → `p6-f02-11` (C).
+- Every other adapter by setting (`p6-f03-worker-adapters`, C). The map's `app` row → the next card that holds
+  `architecture/module-map.md` (`plans/known-issues-plans.md` §9).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 3): split out of
+  `p6-f03-17` by the coordinator's decision (owner-delegated: recommended option). Not claimed.

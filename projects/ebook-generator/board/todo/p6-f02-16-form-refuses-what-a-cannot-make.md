@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f03-04-compose-course-book]
 milestone: A
 repo: ebook-app
@@ -47,6 +47,9 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
   with `kind` `medical`, `legal` or `financial` (locally: `LOCAL_WORDS.medical` in the topic, `src/app/local-ai.ts`),
   when the user goes on, then the order is refused naming the topic field, with the reason that books on medical, legal
   and money topics are not offered yet; no tick or confirmation is asked and nothing starts (the tick is `p6-f02-10`'s).
+  A form whose "sensitive" box is ticked (`form.sensitive`, `order-form.tsx:124`) is refused likewise, naming that box,
+  with the reason that sensitive books come later; the box stays on the form, unchanged for C, and a test shows the
+  refusal for a topic the check calls `none`.
 - [ ] AC2 — Given a complete form whose type is how-to, case or picture book, when the user goes on, then it is refused
   naming the type field, with the reason that only the course book is offered yet; a complete course-book form with a
   topic of no sensitive kind goes on as before.
@@ -73,6 +76,8 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
 | `projects/ebook-generator/board/done/p6-f02-08-form-complete-and-pages.md` §Acceptance criteria | the go-on and the refusals this card extends |
 | `projects/ebook-generator/board/done/p6-f02-05-topic-refusal-on-form.md` §Acceptance criteria | the refusal it keeps (AC4) |
 | `projects/ebook-generator/architecture/known-issues-architecture-part2.md` §11, §14 | `orders`' map row is behind (`parseForm`, the `draft` refusals); this card's two refusals join that map sync, not done here |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` whole | the feature's list; m3 (the check cannot run) is AC4; the rest is C's (`plans/milestones.md` §Decisions and accounting) |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 2, findings 2-5 | finding 5: whether the topic check runs before a type not offered is refused; either order passes AC2 if both reasons show |
 
 ## Out of scope
 
@@ -93,3 +98,4 @@ modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is t
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
   decision 2026-12-30: English, course book only, sensitive topics refused until C). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (`p5-replan-milestones-a-f` round 1, findings 2, 4, 6; coordinator decision, owner-delegated: recommended option): AC1 also refuses a ticked "sensitive" box (refused, not hidden, so the form is unchanged for C); `modules:` adds `orders-form-complete.test.ts` (map §Files no module owns (c)); no migration or `setup()`, so not `start-up-database.test.ts` (d). Files to load add `known-issues-f02.md` whole and f05 §5. In local mode the topic check is the fake unless the owner sets `AI_LIVE=on` (`plans/milestones.md` §A); `p6-f02-17` refuses to make a book on the fake.
