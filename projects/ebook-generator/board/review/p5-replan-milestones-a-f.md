@@ -4,7 +4,7 @@ title: "Re-plan the board to milestones A-F and a side track, with the shortest 
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules:
   - projects/ebook-generator/plans/milestones.md
   - projects/ebook-generator/plans/INDEX.md
@@ -168,7 +168,7 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-30T01:34:59+0530
 branch: 
 created: 2026-12-30
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -311,3 +311,4 @@ Also found and fixed: `p0f-55…m2` and `p0f-65…m2` shared a plans file with t
   (`p6-f03-04` → `-05` → `-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a`, `p6-f02-16` → `p6-f08-12`,
   `p6-f03-17b`), about 15-20 h, plus the owner's one-time setup (`AI_LIVE=on`, Typst 0.15.1, two fonts). New:
   `p6-f03-17a`, `p6-f03-17b` (A), `p6-f03-05a` (D). Next: `reviewer-plan` round 2, Opus 5.5 at `high`.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 fixes done; A 9 cards, chain 5; reviewer-plan Opus 5.5 high, round 2
