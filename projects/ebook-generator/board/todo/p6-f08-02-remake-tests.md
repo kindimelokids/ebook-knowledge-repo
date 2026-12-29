@@ -56,7 +56,7 @@ Tests before code for feature-08 AC22 and AC23 at the interfaces of plan §Libra
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | `notify` as it stands |
 | `projects/ebook-generator/board/todo/p6-f02-07-per-book-payment.md` §Acceptance criteria | `jobs` and its fakes |
 | `projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md` §Acceptance criteria (AC3) | how a suite builds a module with fakes |
-| `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion |
+| `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule; each entry is accounted in the plan, none is this card's criterion; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; §p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4 | by the rule (tagged `library`, `blob-store`, `images`); §5 finding 5 is AC5, §5 finding 3 is tested by AC3; the rest are accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7; §Medium | by the rule; each entry is accounted in the plan, none is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13; §p5-03-plan-f04-validator round 2, findings 3-6 | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -66,7 +66,7 @@ Tests before code for feature-08 AC22 and AC23 at the interfaces of plan §Libra
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-10 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f11.md` §p5-09-plan-f11-admin round 1, findings 1-7 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 
-Known-issues lists by the rule for `library`, `blob-store`, `images`, `notifications` (re-run 2026-12-29): the 9 above; no other list or section names them. `specs/known-issues-spec.md` is read at planning cards, not build cards; `architecture/known-issues-architecture.md` §5 and §7 are tagged none.
+Known-issues lists by the rule for `library`, `blob-store`, `images`, `notifications` (re-run 2026-12-29): the 9 above; no other list or section names them (re-checked 2026-12-29 after p5-06 round 1 finding 1; known-issues-f01 §6's `tests` is feature 01's test cards, not a module-map module, so it is not loaded). `specs/known-issues-spec.md` is read at planning cards, not build cards; `architecture/known-issues-architecture.md` §5 and §7 are tagged none.
 
 ## Out of scope
 
@@ -84,3 +84,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `images`, `notificat
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.

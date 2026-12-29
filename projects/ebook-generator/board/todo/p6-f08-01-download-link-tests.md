@@ -56,7 +56,7 @@ Tests, written before the code, for the download link of plan §Library interfac
 | `projects/ebook-generator/board/todo/p6-f03-02-first-version-in-library.md` §Acceptance criteria | how a version is kept for the fixtures |
 | `projects/ebook-generator/board/todo/p6-f11-01-admin-gate.md` §Acceptance criteria (AC1) | how a visitor is made in tests |
 | `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (row `session`), §Risks row 3 | the stand-in user in the test runner |
-| `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule (its header names `library`); l1 is AC3, every other entry is accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f08.md` whole | by the rule (its header names `library`); l1 is AC3, every other entry is accounted in the plan; §4 (p5-06-plan-f08-library round 1, findings 1-14, this plan's review) added 2026-12-29 by the coordinator's loading edit |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9; §p5-02-plan-f03-generation round 2, findings 3-7; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 1, findings 2, 4-6; §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f04.md` §p5-03-plan-f04-validator round 1, findings 4-13 | by the rule; each entry is accounted in the plan, none is this card's criterion |
@@ -64,7 +64,7 @@ Tests, written before the code, for the download link of plan §Library interfac
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 2, findings 2-5 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 2, findings 11-15 | by the rule; each entry is accounted in the plan, none is this card's criterion |
 
-Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-12-29): the 7 above; no other list or section names them. `specs/known-issues-spec.md` is read at planning cards, not build cards; `architecture/known-issues-architecture.md` §5 and §7 are tagged none.
+Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-12-29): the 7 above; no other list or section names them (re-checked 2026-12-29 after p5-06 round 1 finding 1; known-issues-f01 §6's `tests` is feature 01's test cards, not a module-map module, so it is not loaded). `specs/known-issues-spec.md` is read at planning cards, not build cards; `architecture/known-issues-architecture.md` §5 and §7 are tagged none.
 
 ## Out of scope
 
@@ -83,3 +83,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app` (re-run 2026-1
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row. Not claimed.
