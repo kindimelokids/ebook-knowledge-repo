@@ -36,22 +36,22 @@ moved to `factory/standards/split-code-cards.md`, so re-find each one there firs
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 5 (Medium): the gate item "merged … (or only pushed)" and
+- [x] AC1 — Finding 5 (Medium): the gate item "merged … (or only pushed)" and
       `split-code-cards.md` §Closing rule 1 ("leave it unticked") agree on whether it is ticked, and
       a chain card that closes with PASS while its chain is open is allowed its unticked item in
       definition-of-done.md (today only split and accepted closures are).
-- [ ] AC2 — Finding 6 (Medium): a chain whose cards have `modules: []` still runs one card at a
+- [x] AC2 — Finding 6 (Medium): a chain whose cards have `modules: []` still runs one card at a
       time (stated rule, or a refusal), so no two chain cards start from the same tip.
-- [ ] AC3 — Finding 7 (Medium): `factory/agents/reviewer-code.md`'s checklist has an item for
+- [x] AC3 — Finding 7 (Medium): `factory/agents/reviewer-code.md`'s checklist has an item for
       `split-code-cards.md` §The base check.
-- [ ] AC4 — Finding 9 (Low): no text says `cleanup.sh` keeps an unmerged chain branch without
+- [x] AC4 — Finding 9 (Low): no text says `cleanup.sh` keeps an unmerged chain branch without
       saying it holds only when the local branch has no upstream (`git branch -d` deletes a branch
       merged into its upstream); or the text no longer claims it.
 
-- [ ] AC5 — Round 2 finding 4 (Medium): listing a chain leaves out the root's `.mN` follow-up cards.
-- [ ] AC6 — Round 2 finding 5 (Medium): a chain card closed with no new commit does not make the tip
+- [x] AC5 — Round 2 finding 4 (Medium): listing a chain leaves out the root's `.mN` follow-up cards.
+- [x] AC6 — Round 2 finding 5 (Medium): a chain card closed with no new commit does not make the tip
       ambiguous or halt a correct chain.
-- [ ] AC7 — Round 2 finding 6 (Medium): "open chain" in the split-code-cards sense and the Phase 5
+- [x] AC7 — Round 2 finding 6 (Medium): "open chain" in the split-code-cards sense and the Phase 5
       plans' "open chain on `<module>`" are told apart (a glossary entry, or one of them renamed).
 
 AC5 and AC6 may be met by the `chain.sh` script of the factory code card `claim-respects-open-chains`;
@@ -65,14 +65,14 @@ Round 2 findings 4-6, verbatim (review of p0f-26-merge-policy-for-split-code-car
 | 5 | Medium | factory/standards/split-code-cards.md:53-54; review-loop.md:234-237 | "It prints exactly one id" is false when a chain card closes with no new commit. review-loop allows that: a disputed finding "was not real", closed without a code change. | `c1.f1-a` passes with no commits while `c1.f2-b` is open, so `origin/card/c1.f1-a` is the same commit as `origin/card/c1`. The tip loop prints both ids, and the text says "the chain was started wrongly: stop, and file a card", which parks a correct chain. |
 | 6 | Medium | factory/standards/split-code-cards.md:116; plans/feature-08-library.md:41, :69-78; board/todo/p6-f08-04-download-a-version.md:35 | Phase 5 plans already use "open chain on `<module>`" for a dependency sequence. The new skip rule ("holds a module of an open chain") reuses the term with another meaning, and no glossary entry separates them. | A session applying the skip rule reads p6-f08-04's "the open chain on `languages`" and skips every valid `languages` card. Or, the other way round, it treats the HANDOFF chain line as plan wording and claims through it. |
 
-- [ ] AC8 — f3 round 1 finding 2 (Medium): the dependency half of the skip rule can be followed from
+- [x] AC8 — f3 round 1 finding 2 (Medium): the dependency half of the skip rule can be followed from
       HANDOFF alone (the line names the chain's closed cards, `risk-` cards included), or the rule
       says where to look.
-- [ ] AC9 — f3 round 1 finding 3 (Medium): some card owns removing the hand skip rule from
+- [x] AC9 — f3 round 1 finding 3 (Medium): some card owns removing the hand skip rule from
       `claim-protocol.md` and AGENTS.md when `p0f-61-claim-respects-open-chains` lands. **For the coordinator.**
-- [ ] AC10 — f3 round 1 finding 4 (Low): `claim.sh`'s usage text and `factory/INDEX.md`'s claiming
+- [x] AC10 — f3 round 1 finding 4 (Low): `claim.sh`'s usage text and `factory/INDEX.md`'s claiming
       entries mention the skip, or it is shown they need not (claim.sh belongs to `p0f-61`).
-- [ ] AC11 — f3 round 1 finding 5 (Low): in AGENTS.md's "Taking work" row the skip comes before the
+- [x] AC11 — f3 round 1 finding 5 (Low): in AGENTS.md's "Taking work" row the skip comes before the
       `claim.sh` step.
 
 f3 round 1 findings 2-5, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule round 1):
@@ -84,11 +84,11 @@ f3 round 1 findings 2-5, verbatim (review of p0f-26-merge-policy-for-split-code-
 | 4 | Low | factory/scripts/claim.sh:2-5; factory/INDEX.md:10, :81 | The usage text of `claim.sh` and the `factory/INDEX.md` entries for claiming (row 3's entry point and the Scripts row) do not mention the skip. `claim.sh` is outside this card's modules and belongs to `p0f-61`. Every session gets AGENTS.md in context (Claude Code through the import, Codex by itself), so the router row reaches each of them. | A session that goes straight from a HANDOFF line like "next: claim <id>", or from factory/INDEX.md row 3, to `claim.sh <id>` never sees the rule. That only happens if it ignores the router it already has loaded. |
 | 5 | Low | AGENTS.md:12 | The column header is "Load, in this order", and the skip sentence comes after the `claim.sh` step. claim-protocol's "First, skip" fixes the order once the file is read. | A reader skimming the row could run `claim.sh` and only then read "Skip a card that …". |
 
-- [ ] AC12 — f3 round 2 finding 1 (Medium): the exception does not hang on the HANDOFF line being
+- [x] AC12 — f3 round 2 finding 1 (Medium): the exception does not hang on the HANDOFF line being
       complete (membership by `parent:`, as `p0f-61` AC6), or the line's completeness is checked.
-- [ ] AC13 — f3 round 2 finding 2 (Low): "that line" and the person of the every-session paragraph in
+- [x] AC13 — f3 round 2 finding 2 (Low): "that line" and the person of the every-session paragraph in
       `split-code-cards.md` §The held scope read unambiguously.
-- [ ] AC14 — f3 round 2 finding 3 (Low): the hand rule and `p0f-61` AC6 exempt chain cards from the
+- [x] AC14 — f3 round 2 finding 3 (Low): the hand rule and `p0f-61` AC6 exempt chain cards from the
       same halves (modules, `depends_on`).
 
 f3 round 2 findings 1-3, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule round 2):
@@ -99,13 +99,13 @@ f3 round 2 findings 1-3, verbatim (review of p0f-26-merge-policy-for-split-code-
 | 2 | Low | factory/standards/split-code-cards.md:112, :118-120 | The wording differs slightly between places. Inside the line format the line calls itself "that line" rather than "this line". The every-session paragraph shifts from third person ("it picks another card") to an imperative ("claim those first"). The wording in claim-protocol and AGENTS.md is the same as each other and reads correctly there. | A reader of :118-120 has to work out which line "that line" means; the nearest one is in step 1. |
 | 3 | Low | factory/standards/claim-protocol.md:26; projects/ebook-generator/board/in-progress/p0f-61-claim-respects-open-chains.md:59-62 | The hand rule exempts chain cards from both halves (modules and `depends_on`). AC6 exempts them only from the modules half. This has no effect today: `split.sh` writes `depends_on: []` into every fix and `risk-` card (split.sh:100, :201), and step 2 re-points only dependents. | A hand-added `depends_on` on a closed chain card would be allowed by the hand rule and refused by `claim.sh` once `p0f-61` lands. That cannot happen through the scripts today, so I found no failure scenario on the current board. |
 
-- [ ] AC15 — f1 round 1 finding 1 (Medium): `split-code-cards.md` says `--check-base` runs from the app worktree, not the knowledge-repo checkout.
-- [ ] AC16 — f1 round 1 finding 2 (Medium): the `--tip` snippet stops by itself when `--tip` fails, before `worktree.sh create`.
-- [ ] AC17 — f1 round 1 finding 3 (Medium): the standard says what a failed-fetch warning from `--tip`/`--check-base` means and that it is not a safe answer.
-- [ ] AC18 — f1 round 1 finding 4 (Medium): §The base check says exit 1 leaves the check owed: no PASS without a 0.
-- [ ] AC19 — f1 round 1 finding 5 (Low): the membership prose also leaves out a `.m<n>` card's own fix cards, as `chain.sh` does.
-- [ ] AC20 — f1 round 1 finding 6 (Low): `review-loop.md` §Depth guard no longer says `split.sh` writes "It gates nothing".
-- [ ] AC21 — f1 round 1 finding 7 (Low): `implementer.md` has the author run `chain.sh --check-base` before asking for review.
+- [x] AC15 — f1 round 1 finding 1 (Medium): `split-code-cards.md` says `--check-base` runs from the app worktree, not the knowledge-repo checkout.
+- [x] AC16 — f1 round 1 finding 2 (Medium): the `--tip` snippet stops by itself when `--tip` fails, before `worktree.sh create`.
+- [x] AC17 — f1 round 1 finding 3 (Medium): the standard says what a failed-fetch warning from `--tip`/`--check-base` means and that it is not a safe answer.
+- [x] AC18 — f1 round 1 finding 4 (Medium): §The base check says exit 1 leaves the check owed: no PASS without a 0.
+- [x] AC19 — f1 round 1 finding 5 (Low): the membership prose also leaves out a `.m<n>` card's own fix cards, as `chain.sh` does.
+- [ ] AC20 (→ new card: `review-loop.md` is not in this card's modules) — f1 round 1 finding 6 (Low): `review-loop.md` §Depth guard no longer says `split.sh` writes "It gates nothing".
+- [x] AC21 — f1 round 1 finding 7 (Low): `implementer.md` has the author run `chain.sh --check-base` before asking for review.
 
 f1 round 1 findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f1-chain-includes-risk-fixes round 1):
 
@@ -119,9 +119,9 @@ f1 round 1 findings 1-7, verbatim (review of p0f-26-merge-policy-for-split-code-
 | 6 | Low | factory/standards/review-loop.md:216 | This card edited the paragraph, but it still says "`split.sh`'s "It gates nothing" is wrong for it". `split.sh` no longer writes that text (p0f-61; factory/scripts/tests/chain.sh:279-282). | A reader looks for "It gates nothing" in a new `risk-` card and does not find it. |
 | 7 | Low | factory/agents/implementer.md:38-40 vs factory/standards/split-code-cards.md:84-85 | The standard requires "the author before asking for review" to run the base check. `implementer.md` only points the author at `--tip`. | An implementer releases a chain card without running `--check-base`. The reviewer catches it, at the cost of a round. |
 
-- [ ] AC22 — f2 round 1 finding 3 (Medium): `reviewer-code.md`'s `--may-merge` line says any exit but 0 forbids the merge, and what the reviewer records in the verdict.
-- [ ] AC23 — f2 round 1 finding 4 (Medium): the `--may-merge` line also reaches reviewers of test-first chain cards.
-- [ ] AC24 — f2 round 1 finding 5 (Low): `split-code-cards.md`'s exit-code summary lists the causes that arise for `--may-merge` (and exit 3's document-card root).
+- [x] AC22 — f2 round 1 finding 3 (Medium): `reviewer-code.md`'s `--may-merge` line says any exit but 0 forbids the merge, and what the reviewer records in the verdict.
+- [x] AC23 — f2 round 1 finding 4 (Medium): the `--may-merge` line also reaches reviewers of test-first chain cards.
+- [x] AC24 — f2 round 1 finding 5 (Low): `split-code-cards.md`'s exit-code summary lists the causes that arise for `--may-merge` (and exit 3's document-card root).
 
 f2 round 1 findings 3-5, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open round 1):
 
@@ -131,12 +131,12 @@ f2 round 1 findings 3-5, verbatim (review of p0f-26-merge-policy-for-split-code-
 | 4 | Medium | factory/agents/reviewer-code.md:75-86 | The `--may-merge` line sits under "Implementation card" only. A test-first code card also has a `card/<id>` branch, and its chain's fix cards are test-first too. Their reviewers walk the test-first section, so rule 3's "its code reviewer, before the PASS" is never prompted for them. | A test-first chain card passes while a sibling is open. Its reviewer's checklist never runs `--may-merge`, which leaves one of AC2's two named checkers silent. |
 | 5 | Low | factory/standards/split-code-cards.md:47-49 | The exit-code summary's causes for exit 1 (no branch on origin, branches that diverge) never arise for `--may-merge`. The causes that do arise for it (unreadable board, broken `parent:` links) are left out, as is exit 3's "root is a document card". | Someone who gets exit 1 from `--may-merge` finds no cause listed that matches. |
 
-- [ ] AC25 — f2 round 2 finding 1 (Medium): rule 4 does not promise a merge when two racing chain cards diverged, and says what reconciles them.
-- [ ] AC26 — f2 round 2 finding 2 (Medium): rule 5 is reachable from claim.sh's refusal, claim-protocol's HELD row and the AGENTS skip rule, not only from the HANDOFF line.
-- [ ] AC27 — f2 round 2 finding 3 (Medium): the DoD §Closing order gap is owned by a criterion (see AC30).
-- [ ] AC28 — f2 round 2 finding 4 (Low): rule 4's "root not yet in main" test fetches the app repo first and does not misread pruned refs.
-- [ ] AC29 — f2 round 2 finding 5 (Low): the after-merge cleanup says whether the merger's own card is included.
-- [ ] AC30 — (coordinator, 2026-12-29) definition-of-done.md §Closing order points chain cards to split-code-cards.md §Closing a chain card rules 4-5 (merge after release), and its 'only place that states the order' sentence and implementer.md:46-47 are made consistent with them.
+- [x] AC25 — f2 round 2 finding 1 (Medium): rule 4 does not promise a merge when two racing chain cards diverged, and says what reconciles them.
+- [x] AC26 — f2 round 2 finding 2 (Medium): rule 5 is reachable from claim.sh's refusal, claim-protocol's HELD row and the AGENTS skip rule, not only from the HANDOFF line.
+- [x] AC27 — f2 round 2 finding 3 (Medium): the DoD §Closing order gap is owned by a criterion (see AC30).
+- [x] AC28 — f2 round 2 finding 4 (Low): rule 4's "root not yet in main" test fetches the app repo first and does not misread pruned refs.
+- [x] AC29 — f2 round 2 finding 5 (Low): the after-merge cleanup says whether the merger's own card is included.
+- [x] AC30 — (coordinator, 2026-12-29) definition-of-done.md §Closing order points chain cards to split-code-cards.md §Closing a chain card rules 4-5 (merge after release), and its 'only place that states the order' sentence and implementer.md:46-47 are made consistent with them.
 
 f2 round 2 findings 1-5, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f2-merge-only-when-none-open round 2):
 
@@ -160,11 +160,68 @@ f2 round 2 findings 1-5, verbatim (review of p0f-26-merge-policy-for-split-code-
 
 ## Out of scope
 
-- The `claim.sh` guard for open chains: the factory code card named in `p0f-26` §Out of scope.
+- The `claim.sh` guard for open chains: done by `p0f-61-claim-respects-open-chains`.
+- **Script changes found, for new cards (no script edited here):**
+  1. `claim.sh`/`lib.sh`: keep holding a chain's modules while every card is closed but the chain is
+     unmerged (today they free at the last close: f2 round 2 finding 2), and make the "has not merged"
+     refusal name rule 5 ("merge it first") instead of only "wait" (AC26).
+  2. `claim.sh`: refuse a chain card while another card of its chain is in `in-progress/` or `review/`,
+     for chains whose cards hold `modules: []` (AC2; the standard checks it by hand meanwhile).
+  3. Optional: a `chain.sh --merged <id>` answer for rule 4's "root not yet in main" test (AC28 is met
+     in prose with `fetch --prune`).
+- **Document outside this card's modules:** AC20, `review-loop.md`:217 still says `split.sh`'s "It
+  gates nothing" is wrong for a `risk-` card; `split.sh` no longer writes it. One-line removal.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (Factory document card, and the
+      definition-of-done "Factory — a document card" gate) on 2026-12-29, 2 items fixed: the
+      `standards/INDEX.md` count for `split-code-cards.md` drifted past 10% (~155 → ~175; that INDEX
+      is outside the modules, a count-only edit as in earlier rounds), and `reviewer-code.md`'s INDEX
+      did not name the new chain-card section.
+
+Source of truth: `chain.sh`, `lib.sh` chain helpers and `claim.sh` as of p0f-61 (`25a0d5c5`);
+`factory/scripts/tests/chain.sh` passes (0 failures). SCC = `split-code-cards.md`.
+
+| AC | Met? | How | Where |
+|---|---|---|---|
+| 1 | Yes, done | Gate item says a chain card closed unmerged leaves it unticked with the open cards; "Items a surviving finding breaks" extends to a PASS chain card; SCC rule 1 says "whatever the closure" | DoD §Universal gate, §The three closures; SCC rule 1 |
+| 2 | Yes, done (hand rule) | "One chain card at a time": claim only when `chain.sh` shows no other chain card in flight; script change 2 listed. Owner-delegated 2026-12-29: recommended option (weighed: a hand rule now plus a script later; accepting diverged branches, which rule 6 then has to reconcile) | SCC §Starting |
+| 3 | Yes, done | `reviewer-code.md` new "Chain card" section: base-check item | reviewer-code §Checklist |
+| 4 | Already met | No text claims `cleanup.sh` keeps an unmerged chain branch (`grep -rn "cleanup.sh. keeps\|keeps an unmerged" factory AGENTS.md`: none); `.f1` removed it | — |
+| 5 | Already met | `chain.sh` leaves `.m<n>` cards out (`lib.sh` `chain_followup`; tests/chain.sh AC1 "a follow-up (.m) card is not"); SCC says so | SCC §The chain and its tip |
+| 6 | Already met | `--tip` counts heads by commit, so a closed card with no new commit is no second head (tests/chain.sh C2, "same commit") | — |
+| 7 | Already met | SCC §The held scope, last paragraph, tells the two senses apart (kept in the rewrite) | SCC §The held scope |
+| 8 | Yes, done | The hand rule is retired; `claim.sh` reads dependencies by `parent:` membership, so nobody follows it from HANDOFF | SCC §The held scope |
+| 9 | Yes, done | This card owns it (claim-protocol and AGENTS.md are its modules): the hand skip line is gone from both; claim-protocol's first step is now rule 5, its HELD row covers the chain guard | claim-protocol §Claiming a card, §Exit codes; AGENTS.md "Taking work" |
+| 10 | Yes; `claim.sh` part already met | `claim.sh` header lines 6-9 already describe the chain guard (p0f-61); `factory/INDEX.md`'s `claim.sh` row now says it | factory/INDEX.md Scripts |
+| 11 | Yes, done | The "Taking work" row names claim-protocol's first step (merge a waiting chain) before `claim.sh` | AGENTS.md |
+| 12 | Yes, done | No exception hangs on the line any more: `claim.sh` exempts chain cards by membership | SCC §The held scope |
+| 13 | Yes, done | The every-session paragraph and "that line" are gone with the hand rule | SCC §The held scope |
+| 14 | Yes, done | `claim.sh` exempts a chain's own cards on both counts (`chain_claim_refusal`: "never stopped by that chain"); SCC says so; the hand rule is gone, so no two rules to disagree. Note: p0f-61's AC6 text named modules only; its code covers both | SCC §The held scope |
+| 15 | Yes, done | The intro says `--check-base` runs from the app worktree; its table row says so | SCC §The chain and its tip |
+| 16 | Yes, done | Snippet chained with `&&`, so a failing `--tip` stops before `worktree.sh` | SCC §Starting |
+| 17 | Yes, done | A fetch warning from `--tip`/`--check-base` is "not a safe answer" | SCC §The chain and its tip; §Starting; §The base check |
+| 18 | Yes, done | Exit 1 or a fetch warning: the check is owed, no PASS without exit 0; same in reviewer-code | SCC §The base check; reviewer-code |
+| 19 | Yes, done | A `.m<n>` card's own fix cards are not members, it roots its own chain (matches `chain_followup`, which stops the link up only at the `.m` card) | SCC §The chain and its tip |
+| 20 | No: outside modules | `review-loop.md` not in this card's modules; listed in Out of scope | — |
+| 21 | Yes, done | Implementer step 4: chain card runs `--check-base` (exit 0) before review | implementer §Method |
+| 22 | Yes, done | Any exit but 0 means close unmerged; record exit and output in Notes; not a finding | reviewer-code "Chain card" |
+| 23 | Yes, done | The chain-card section applies to test-first and implementation cards | reviewer-code "Chain card" |
+| 24 | Yes, done | Exit codes listed per option, `--may-merge`'s exit-1 causes and exit 3's document-card root included | SCC §The chain and its tip |
+| 25 | Yes, done | Rule 4 promises "Already up to date" only on one tip; diverged → rule 6, a reconcile card (fix-card shape, `parent:` a head) that becomes the tip | SCC rules 4, 6 |
+| 26 | Yes, doc part done | Reached from claim-protocol's first step and HELD row and from the AGENTS row; `claim.sh`'s own message is script change 1 | claim-protocol; AGENTS.md; SCC rule 5 |
+| 27 | Yes | Owned by AC30, done here | — |
+| 28 | Yes, done | Rule 4 fetches the app repo with `--prune` first; a gone `origin/card/<root>` means already merged | SCC rule 4 |
+| 29 | Yes, done | After-merge cleanup covers every chain card, the merger's own included | SCC §Closing |
+| 30 | Yes, done | DoD §Closing order: "only place … for a card on its own"; chain cards follow SCC at step 2, rules 4-5 can merge after step 4; implementer step 6 agrees | DoD §Closing order; implementer §Method |
+
+Conflicts between ACs: AC12-AC14 and AC8 asked to repair the hand skip rule; AC9 retires it now that
+`claim.sh` guards. Retiring resolves all four, so they were not edited separately.
+
+Line counts: SCC 174, DoD 295, claim-protocol 222, reviewer-code 127, implementer 76, factory/INDEX
+108, AGENTS.md 59; each keeps its INDEX. Tests 2026-12-29: `any-tool.sh`, `known-issues-rule.sh`,
+`gate-records.sh`, `chain.sh` all exit 0.
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
@@ -185,3 +242,4 @@ f2 round 2 findings 1-5, verbatim (review of p0f-26-merge-policy-for-split-code-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f2 round 1 findings 3-5 appended (AC22-AC24).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f2 round 2 findings 1-5 appended (AC25-AC29) and the coordinator's AC30; modules now include `factory/standards/definition-of-done.md` and `factory/agents/implementer.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed and worked AC1-AC30 (AC20 outside modules; script changes listed in Out of scope). Released to review (fresh `reviewer-spec`).

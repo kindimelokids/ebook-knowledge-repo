@@ -11,7 +11,7 @@ effort: high
 ## INDEX
 1. [Verdict first](#verdict-first) — the required output
 2. [What you load](#what-you-load)
-3. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation / end-to-end / factory script
+3. [Checklist](#checklist) — **identify the card kind first**: test-first / implementation / end-to-end / factory script; plus chain card
 4. [Critical by default](#critical-by-default)
 5. [Never](#never)
 
@@ -83,8 +83,17 @@ Go by what the card delivers, not by whether it contains tests:
 - [ ] Error paths: nothing swallowed, nothing logged-and-continued past data loss; user-entered state survives downstream failure.
 - [ ] No dead code, commented-out code, skipped/`.only` tests, or `TODO` without a card id.
 - [ ] No new dependency without an ADR.
-- [ ] A card of a split-code chain: run `chain.sh --may-merge <id>`; on exit 2 its PASS must not merge it (`split-code-cards.md` §Closing a chain card).
 - [ ] Dead code removed: repeat the search for users of it, including dynamic ones.
+
+### Chain card (a test-first or implementation card of a split-code chain: `chain.sh <id>` exits 0)
+
+Walk these as well as the card's own section above.
+
+- [ ] **Base check:** from the card's app worktree, `chain.sh --check-base <id>`. Exit 2 is a High
+      finding; exit 1 or a fetch warning means it has not run, so no PASS until it exits 0.
+- [ ] **May merge:** `chain.sh --may-merge <id>`, after `git pull --rebase` in the knowledge repo. Record
+      its exit and output in the verdict's Notes. Any exit but 0 means the author must close it
+      unmerged (`split-code-cards.md` §Closing a chain card, rule 1); that is not a finding.
 
 ### End-to-end card (the real app, after the code exists)
 

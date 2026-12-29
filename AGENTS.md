@@ -9,7 +9,7 @@
 | Situation | Load, in this order |
 |---|---|
 | **Starting any session** | `projects/ebook-generator/board/HANDOFF.md` → list `board/todo/` |
-| **Taking work** | `factory/standards/claim-protocol.md` → `factory/scripts/claim.sh <card-id>` (no setup; `FACTORY_SESSION` is optional). Skip a card that touches an open split-code chain listed in HANDOFF Known gaps, unless the card is one of the chain's own open cards named on that line; claim those first |
+| **Taking work** | `factory/standards/claim-protocol.md` (first: merge a closed, unmerged split-code chain) → `factory/scripts/claim.sh <card-id>` (no setup; `FACTORY_SESSION` is optional; exit 3 also guards split-code chains) |
 | **Doing the work** | your card → `factory/agents/<agent>.md` → only the card's `Files to load` |
 | **Reviewing** | `factory/standards/review-loop.md` + `severity-rubric.md` → `factory/agents/reviewer-<kind>.md` |
 | **Round 2 failed** | `factory/standards/review-loop.md#the-split` → `factory/scripts/split.sh <id> <slug>` — never `blocked/` |

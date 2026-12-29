@@ -78,7 +78,7 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 | Script | Does |
 |---|---|
 | `scripts/lib.sh` | shared helpers; sourced, never run |
-| `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; exit codes in `standards/claim-protocol.md#exit-codes` |
+| `scripts/claim.sh` | `todo/` → `in-progress/`, stamped, committed, pushed; holds back (exit 3) a card that touches an open or unmerged split-code chain; exit codes in `standards/claim-protocol.md#exit-codes` |
 | `scripts/release.sh` | moves a claimed card between columns (`done/` only from `review/`, with a recorded `VERDICT: PASS`, split, or accepted limitation); counts review rounds and refuses a third; `--folded <known-issues-list> -m '...' <id>...` moves unclaimed document cards `todo/` -> `done/` once the list holds their ids |
 | `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding, record it on the parent, print what to do before closing it; `--accept` at the depth limit. **Review failure never parks a card.** |
 | `scripts/chain.sh` | read-only answers about a split code card's chain (`standards/split-code-cards.md`): `<id>` lists it, `--tip` the branch a new chain card starts from, `--check-base` whether HEAD holds every closed card, `--may-merge` whether the chain may merge; exit codes in its header. `claim.sh` uses the same helpers (`lib.sh`) to hold a card that touches an open chain |

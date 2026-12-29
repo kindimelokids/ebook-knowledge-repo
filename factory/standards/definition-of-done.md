@@ -25,13 +25,16 @@ done depends on why; every case is in the table of
 - [ ] Medium/Low findings recorded: **new cards in `todo/`** on code, the **known-issues list** on a
       document ([review-loop.md](review-loop.md#follow-up-cards)).
 - [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and pushed
-      ([or only pushed](split-code-cards.md#closing-a-chain-card)), its worktree has nothing uncommitted, and temp files are gone.
+      (a [chain card closed unmerged](split-code-cards.md#closing-a-chain-card) leaves this unticked, with its
+      chain's open cards beside it), its worktree has nothing uncommitted, and temp files are gone.
 - [ ] The card's **handoff log** records what was done and what the next session needs.
 - [ ] Any document created opens with a priority-sorted **INDEX** ([index-first.md](index-first.md)).
 
 ## Closing order
 
-This is the only place that states the order; other documents point here.
+This is the only place that states the order for a card on its own; other documents point here. A
+card of a split-code chain follows [split-code-cards.md](split-code-cards.md#closing-a-chain-card)
+instead at step 2, and its rules 4-5 can merge the chain after step 4.
 
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
 2. Code card: merge `card/<id>` into the app's main branch and push ([or only push it](split-code-cards.md#closing-a-chain-card)).
@@ -67,7 +70,9 @@ the list exists and holds the card's id; the other gates do not apply, since not
 **Items a surviving finding breaks.** On a split or accepted closure, an acceptance
 criterion or gate item that fails *only* because of a surviving finding does not
 hold the card back. Leave it unticked and write the id of the card that now carries
-it beside it. Every other item in both gates applies to all three closures unchanged.
+it beside it. A chain card that closes unmerged, even with PASS, leaves its merge item unticked
+the same way ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 1). Every other
+item in both gates applies to all three closures unchanged.
 
 ## Split code cards
 

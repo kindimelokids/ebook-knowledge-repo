@@ -23,7 +23,7 @@ that moves a card file is the lock acquisition.
 
 ## Claiming a card
 
-**First, skip a card that touches an open split-code chain** (one that holds a module of it, or depends on a closed card of it), as listed in `board/HANDOFF.md` Known gaps, unless the card is one of the chain's own open cards named on that line; claim those first: [split-code-cards.md](split-code-cards.md#the-held-scope). By hand until `p0f-61-claim-respects-open-chains` makes `claim.sh` refuse it.
+**First, merge any split-code chain that waits for it:** if HANDOFF Known gaps lists an open split-code chain and `chain.sh <root>` shows no open card, merge it before claiming ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5). `claim.sh` holds back a card that touches an open or unmerged chain itself (exit 3, below).
 
 Use `factory/scripts/claim.sh <card-id>`. It performs, in this order:
 
@@ -53,7 +53,7 @@ whole-file dump of a file over 100 lines. Re-reading context is most of what a c
 | 0 | `OK` | Claimed and pushed. The card is yours. (In a checkout with no `origin` it is only committed: the script warns, and no other session can see the claim) | Work on it |
 | 1 | `FAIL` | Refused, and nothing was claimed: no such card, an unmet dependency, uncommitted board changes, a list that cannot be read on this card or on one in flight, an unusable setting or session name, or git could not fetch, combine your edits with origin's, commit or push | Read the message, which names the cause. Retrying without fixing it gives the same answer |
 | 2 | `LOST` | The card is not in `todo/`, so somebody else has it. Or origin moved at every attempt | Pick a different card; never retry this one at once |
-| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules | Wait for the card it names, or pick a different one |
+| 3 | `HELD` | Nobody has this card, but a card in flight holds one of its modules, or a split-code chain holds it back (a module of a chain with an open card, or a dependency on a closed card of a chain that has not merged) | Wait for the card it names, or pick a different one. If it says the chain "has not merged" and `chain.sh <root>` shows no open card, merge the chain first ([split-code-cards.md](split-code-cards.md#closing-a-chain-card) rule 5) |
 
 ## Losing the race
 
