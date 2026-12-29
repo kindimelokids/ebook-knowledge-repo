@@ -4,7 +4,7 @@ title: "Write failing tests for an order job's attempts, deadlines, events and s
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/tests/f03-generation]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M2
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-747442ec
 claimed_at: 2026-12-29T23:42:33+0530
 branch: card/p6-f03-08-attempt-policy-tests
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-08-attempt-policy-tests — Write failing tests for an order job's attempts, deadlines, events and save
@@ -110,3 +112,4 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
   map leaves open (`createGeneration({now, jobs, writer, images, layout, render, validator})`, `on`, ISO policy times, `src/worker/index.ts`) are in VERIFY.md §Settled interfaces and in one place of `support.ts`;
   `p6-f03-11` and `-12` build to them or the reviewer reopens them here. Full `npm test` on this branch: 369 pass, 1 fail (`test/start-up-database-app.test.ts` AC4, "left its temporary folder":
   the tmpdir race `p6-f02-05a-start-up-test-tmpdir-race` fixes, other sessions' `ebook-app-pg-*` folders in the shared tmp; not this card). `tsc` and `next build` pass.
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). failing suite written: 36 tests, all fail naming the missing behaviour
