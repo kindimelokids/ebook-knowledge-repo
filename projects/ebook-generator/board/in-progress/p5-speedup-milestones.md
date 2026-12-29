@@ -4,13 +4,13 @@ title: "Split test-folder claims per file; order the board by milestones M1-M4"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/board/todo, projects/ebook-generator/plans, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T21:41:38+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -88,3 +88,4 @@ Two changes fix this:
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded on the owner's request for faster delivery with milestones.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
