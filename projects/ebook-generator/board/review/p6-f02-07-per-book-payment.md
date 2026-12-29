@@ -4,7 +4,7 @@ title: "Take a per-book payment on the local fake provider and confirm it exactl
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
 depends_on: [p6-f02-02-topic-check, p6-f02-04-pay-tests, p6-f02-06-catalog-quote, p6-f02-map-sync-2]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T17:55:30+0530
 branch: card/p6-f02-07-per-book-payment
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-07-per-book-payment — Take a per-book payment on the local fake provider and confirm it exactly once
@@ -105,3 +107,4 @@ tests), `p6-f02-06-catalog-quote` (the `Quote` type `pay` takes; `billing` may c
 - Own mutants on the money paths (each applied alone to `billing.ts`, the fake or the runner, run against the billing and jobs suites, then reverted; script not committed). KILLED: amount sent +1; quote's price, currency, user or the whole quote comparison removed; capture amount, capture currency or whole mismatch check removed (a mismatch confirmed); signature check removed (killed **only by own test**, the AC suite does not reach it: its malformed bodies fail for other reasons); capture guard removed (double capture, killed by own test); failure guard removed; event id never spent; row lock removed (killed by the invariants test, a race, ran once); `claim` without its state predicate; runner: unfenced delete on success (both AC3 tests); no queue settings update on drift. SURVIVED: "recorded amount is the caller's price" (equivalent: `pay` refuses unless the caller's price equals the stored one, and each comparison mutant above is killed); a no-op rewrite I wrote for "publish outside the tx" (not a mutant; the rollback tests of `billing-events.test.ts` cover that path, not mutated).
 - Choices and gaps for the reviewer and the planner (none changes a criterion): (1) the map's `billing_payments` "with the provider event ids seen" is a second table `billing_event_ids (event_id primary key, payment_id)`, so an id is unique across payments under concurrency; map text to sync. (2) The fake signs its events (`x-fake-signature`, HMAC per fake instance, beside the map's `x-fake-event-id`), so "not the provider's" is a real check; the Razorpay adapter's signature check stays `p5-05`'s. (3) `pay` makes the intent row, then the provider order outside any transaction; if the order call throws the row stays `created` with no provider order (not `failed`: the provider may have made it); `recheck` is later. (4) Not built, no criterion and no caller yet: `jobs.step`/`jobs_steps`, generic `jobs.schedule(name, cron, handler)` (only the `jobs.lost` schedule), `billing.unclaimed`, `billing.eraseUser`, `refundableNow`, `refund*`, receipts. (5) `jobs.lost` has no row in ADR 0002's queue table (open in known-issues-architecture-part2 §p6-f02-map-sync round 2, finding 3): defined as retry limit 5, delay 60 s, dead letter `jobs.giveup`, concurrency 1, expiry 900 s. (6) Pool: `db`'s pool is 50 connections, from the queue table (24 handler slots, a connection each for the handler's `db.tx` and the runner's settle: 48, plus supervision), not measured under load; open item 2 stays for `p4-07`'s M5. (7) The owner alert for a given-up event is `PaymentConfirmed-given-up` / `PaymentFailed-given-up`, key `alert:<paymentId>:<reason>`; `messaging` is the injected object (map-sync round 2, finding 1: no card builds it before this one). (8) Several workers on one database whose queue sets differ retry a dead-letter copy until the right one takes it; one worker stack per database, as the suite assumes. (9) The fake's event URL `http://localhost/api/billing/events` is a placeholder for `p6-f02-11`'s route. (10) The own tests (`test/jobs.test.ts`, `test/billing.test.ts`) were written after the code, for coverage the AC suite lacks; the AC suite and the `db.raw` tests were failing first.
 - Next session: review round 1 (`reviewer-code`, Opus 5.5 xhigh); the branch is not merged. If the review passes, merge `card/p6-f02-07-per-book-payment` per `definition-of-done.md` §Closing order; `p6-f02-11` removes the `tests/f02-pay` PENDING line.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). implementer done: branch card/p6-f02-07-per-book-payment ed86ee3 pushed, not merged; f02-pay 54 of 68 pass, 14 are p6-f02-11 (orders)
