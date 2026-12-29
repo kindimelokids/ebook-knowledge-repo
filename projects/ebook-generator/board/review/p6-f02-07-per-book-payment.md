@@ -4,7 +4,7 @@ title: "Take a per-book payment on the local fake provider and confirm it exactl
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-04-pay-tests, p6-f02-06-catalog-quote, p6-f02-map-sync-2]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T17:55:30+0530
 branch: card/p6-f02-07-per-book-payment
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -119,6 +119,8 @@ VERDICT: FAIL
 Notes: Diff 631e716..ed86ee3 (15 files). Branch npm test 264 (263 pass, 1 skipped). f02-pay 68: 54 pass, 14 fail (all p6-f02-11 createOrders). No tests/ file changed; db.raw tests failing first. Trial merge onto 7e3901b clean: npm test 270 (269 pass), tsc 0, build 0, f02-pay 54/14, f02-quote 18/13. Mutants 19, run through full npm test plus f02-pay: 14 killed (forged signature and raw-joins-tx only by own tests), 5 survived (rows 5, 6, 12, 13, and a 60 s monitor interval). Kill-to-resume 12.1 s, no loss. Sound: amount and currency from stored quote; HMAC-SHA256 over event id and raw body with timingSafeEqual after length check; event ids spent under row lock with a primary key (replays, ten at once, reuse across payments); double capture; provider throw leaves row created; rollback; db.raw never in db.tx; SQL parameterised; pg-boss pinned 12.43.0; no TODO, skip or dead code. Merge-time collision with 05a unlikely (row 2). Not verified: hosted pool limits, Razorpay.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
@@ -142,3 +144,4 @@ Round 1 fixes (Highs only; the Mediums and Lows are `p6-f02-07-per-book-payment.
 | 1 | scratch route plus `npm run build`: 2 "Can't resolve" errors (Pre-flight) | `billing/index.ts` and `jobs/adapters/pg-boss/index.ts`: `join(dirname(fileURLToPath(import.meta.url)), ...)`, as `orders` does; two regression tests | same route, `npm run build` passes (Pre-flight); `npm test` 266 pass; f02-pay 68: 54 pass, 14 fail (all `p6-f02-11`'s `createOrders`) |
 | 2 | by the claim record (05a claimed `test` at 18:36) | `ebook-app/test` in `modules:` (this log), restricted to three files | `git diff 631e716..HEAD --stat -- test` names only `db.test.ts`, `jobs.test.ts`, `billing.test.ts` |
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 2 prepared after round 1 FAIL. Coordinator decision 2026-12-29 (owner-delegated, recommended option): `ebook-app/test` added to `modules:` (High 2 accepted as a recorded exception; 05a holds it too, no shared file). High 1 fixed at `04bb97c` (pushed, not merged). Mediums 3-8 and Lows 10, 12, 13 seeded as `todo/p6-f02-07-per-book-payment.m1-gathered`; Medium 9 and Low 11 added to `architecture/known-issues-architecture-part2.md` (`known-issues-rule.sh` ok); the map is not edited. Checks: `npm test` 266 pass 0 fail; f02-pay hand run 68 tests, 54 pass, 14 fail (`p6-f02-11`); `tsc` clean; `build` ok; `git status` clean. `tests/PENDING` line kept for `p6-f02-11`. Note for round 2: the migrations folder is found the way `orders` does; whether the bundled output carries the `.sql` files at run time is the same question for every module (`p6-f02-migrations-path-bundles`), not tested here.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 2 ready: High 1 fixed 04bb97c, High 2 recorded exception; branch pushed, not merged
