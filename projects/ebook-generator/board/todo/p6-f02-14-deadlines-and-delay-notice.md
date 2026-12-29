@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
-depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p5-02-plan-f03-generation]
+depends_on: [p6-f02-12-order-record, p6-f02-13-deadline-tests, p6-f03-12-attempts-to-the-callers-policy]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -93,3 +93,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed. `depends_on` holds the interim gate `p5-02-plan-f03-generation` until the coordinator substitutes the real card ids (plan Risk 4).
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 of `p5-01` fixed: `ebook-app/src/app` added to `modules` (finding 1); review at Opus 5.5 `xhigh`, author Sonnet 5.5 `high` as payment-path code (finding 6, under `p5-01` AC5).
+- 2026-12-29 coordinator: interim gate swapped per plan Risk 4: `p5-02-plan-f03-generation` -> `p6-f03-12-attempts-to-the-callers-policy` (creates `generation.start` and its events; its chain reaches `notifications.notify` p6-f03-09, `library.createBook` p6-f03-02 and p6-f03-04 on `languages`). The interim-gate note above is now historical.
