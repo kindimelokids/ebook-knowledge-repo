@@ -140,7 +140,21 @@ VERDICT: FAIL
 Notes: HEAD 6b66634. Read the card, claim-protocol.md, split-code-cards.md, standards/INDEX.md, AGENTS.md, CLAUDE.md, factory/INDEX.md, any-tool.sh, claim.sh, split.sh (modules lines), p0f-61; grepped "open chain". Passing: claim-protocol 222 and split-code-cards 128 lines, both with INDEX, counts ~220/~130 within 10%; INDEX row 8 includes claiming; term told apart at split-code-cards:120-121. No edits to fixes 1-2 or p0f-61's script work. No shell: any-tool.sh not run (by inspection should pass); diff of dbb46a66 not read, scope judged from current text.
 ````
 
-- Round 2: pending — fresh
+- Round 2: PASS — fresh `reviewer-spec`, Opus 5.5 high, 2026-12-29. Verdict word for word:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/claim-protocol.md:26; AGENTS.md:12; factory/standards/split-code-cards.md:110-112, :118-120 | The exception covers a chain card only if it is "named on that line", so the HANDOFF line now has to be complete. `p0f-61` AC6 exempts chain cards by membership (`parent:`), which does not depend on the line. Nothing checks that the line lists every open card: this card's AC3 leaves that to `.f2-merge-only-when-none-open` AC3. The standard's own statement at :30-31 ("every fix card of the chain starts with `<root>.`", false and owned by `.f1`) leads a closer to leave out a `risk-` card's fix cards. Before the fix every chain card was skipped; now only a card missing from the line is, so the fix is a strict improvement. What is left is how this wording interacts with the gaps owned by `.f1` and `.f2`. | Chain `c1` on module A. `risk-001-z` splits into `risk-001-z.f1-a` and `risk-001-z.f2-b`. `c1.f2-q` then passes while both are open. Its closer rewrites the line, listing open cards with the `c1.` prefix as :31 says, and writes `open cards (none besides …)`, leaving out `risk-001-z.f2-b`. That card holds module A and is not named, so every session following the rule skips it. The chain never merges, and every todo card on A is skipped until someone notices. |
+| 2 | Low | factory/standards/split-code-cards.md:112, :118-120 | The wording differs slightly between places. Inside the line format the line calls itself "that line" rather than "this line". The every-session paragraph shifts from third person ("it picks another card") to an imperative ("claim those first"). The wording in claim-protocol and AGENTS.md is the same as each other and reads correctly there. | A reader of :118-120 has to work out which line "that line" means; the nearest one is in step 1. |
+| 3 | Low | factory/standards/claim-protocol.md:26; projects/ebook-generator/board/in-progress/p0f-61-claim-respects-open-chains.md:59-62 | The hand rule exempts chain cards from both halves (modules and `depends_on`). AC6 exempts them only from the modules half. This has no effect today: `split.sh` writes `depends_on: []` into every fix and `risk-` card (split.sh:100, :201), and step 2 re-points only dependents. | A hand-added `depends_on` on a closed chain card would be allowed by the hand rule and refused by `claim.sh` once `p0f-61` lands. That cannot happen through the scripts today, so I found no failure scenario on the current board. |
+
+Notes: HEAD 4eb01e9d. Read the card, the three changed files, CLAUDE.md, standards/INDEX.md row 8, split.sh, any-tool.sh, p0f-61, .f1, .f2, .m1 AC8-11; grepped every citation of the rule. High fixed: the same clause in all four places, usable only if the card is both a chain open card and named on the line, so naming an unrelated card does not exempt it (membership check by parent: not stated: a note). AGENTS.md still a router with ## INDEX (59 lines); CLAUDE.md only @AGENTS.md; no Claude-only tool name, so any-tool.sh should pass. claim-protocol 222, split-code-cards 130 lines, both with INDEX. Diff of bbd7646b not read; scope judged from current text; nothing outside High 1.
+````
+
+Closure: Passed. Findings 1-3 to `.m1-gathered`.
 
 ## Handoff log
 
@@ -151,3 +165,4 @@ Notes: HEAD 6b66634. Read the card, claim-protocol.md, split-code-cards.md, stan
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL, High 1 fixed (open chain cards exempt, same words as p0f-61 AC6); other findings gathered. Released for round 2 (fresh reviewer).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). 
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 PASS recorded; findings 1-3 to `.m1-gathered` (AC12-AC14). Closing.

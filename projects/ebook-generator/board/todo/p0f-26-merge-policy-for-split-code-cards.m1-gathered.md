@@ -84,6 +84,21 @@ f3 round 1 findings 2-5, verbatim (review of p0f-26-merge-policy-for-split-code-
 | 4 | Low | factory/scripts/claim.sh:2-5; factory/INDEX.md:10, :81 | The usage text of `claim.sh` and the `factory/INDEX.md` entries for claiming (row 3's entry point and the Scripts row) do not mention the skip. `claim.sh` is outside this card's modules and belongs to `p0f-61`. Every session gets AGENTS.md in context (Claude Code through the import, Codex by itself), so the router row reaches each of them. | A session that goes straight from a HANDOFF line like "next: claim <id>", or from factory/INDEX.md row 3, to `claim.sh <id>` never sees the rule. That only happens if it ignores the router it already has loaded. |
 | 5 | Low | AGENTS.md:12 | The column header is "Load, in this order", and the skip sentence comes after the `claim.sh` step. claim-protocol's "First, skip" fixes the order once the file is read. | A reader skimming the row could run `claim.sh` and only then read "Skip a card that …". |
 
+- [ ] AC12 — f3 round 2 finding 1 (Medium): the exception does not hang on the HANDOFF line being
+      complete (membership by `parent:`, as `p0f-61` AC6), or the line's completeness is checked.
+- [ ] AC13 — f3 round 2 finding 2 (Low): "that line" and the person of the every-session paragraph in
+      `split-code-cards.md` §The held scope read unambiguously.
+- [ ] AC14 — f3 round 2 finding 3 (Low): the hand rule and `p0f-61` AC6 exempt chain cards from the
+      same halves (modules, `depends_on`).
+
+f3 round 2 findings 1-3, verbatim (review of p0f-26-merge-policy-for-split-code-cards.f3-claim-path-reads-skip-rule round 2):
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/standards/claim-protocol.md:26; AGENTS.md:12; factory/standards/split-code-cards.md:110-112, :118-120 | The exception covers a chain card only if it is "named on that line", so the HANDOFF line now has to be complete. `p0f-61` AC6 exempts chain cards by membership (`parent:`), which does not depend on the line. Nothing checks that the line lists every open card: this card's AC3 leaves that to `.f2-merge-only-when-none-open` AC3. The standard's own statement at :30-31 ("every fix card of the chain starts with `<root>.`", false and owned by `.f1`) leads a closer to leave out a `risk-` card's fix cards. Before the fix every chain card was skipped; now only a card missing from the line is, so the fix is a strict improvement. What is left is how this wording interacts with the gaps owned by `.f1` and `.f2`. | Chain `c1` on module A. `risk-001-z` splits into `risk-001-z.f1-a` and `risk-001-z.f2-b`. `c1.f2-q` then passes while both are open. Its closer rewrites the line, listing open cards with the `c1.` prefix as :31 says, and writes `open cards (none besides …)`, leaving out `risk-001-z.f2-b`. That card holds module A and is not named, so every session following the rule skips it. The chain never merges, and every todo card on A is skipped until someone notices. |
+| 2 | Low | factory/standards/split-code-cards.md:112, :118-120 | The wording differs slightly between places. Inside the line format the line calls itself "that line" rather than "this line". The every-session paragraph shifts from third person ("it picks another card") to an imperative ("claim those first"). The wording in claim-protocol and AGENTS.md is the same as each other and reads correctly there. | A reader of :118-120 has to work out which line "that line" means; the nearest one is in step 1. |
+| 3 | Low | factory/standards/claim-protocol.md:26; projects/ebook-generator/board/in-progress/p0f-61-claim-respects-open-chains.md:59-62 | The hand rule exempts chain cards from both halves (modules and `depends_on`). AC6 exempts them only from the modules half. This has no effect today: `split.sh` writes `depends_on: []` into every fix and `risk-` card (split.sh:100, :201), and step 2 re-points only dependents. | A hand-added `depends_on` on a closed chain card would be allowed by the hand rule and refused by `claim.sh` once `p0f-61` lands. That cannot happen through the scripts today, so I found no failure scenario on the current board. |
+
 ## Files to load
 
 | Path | Why |
@@ -115,3 +130,4 @@ f3 round 1 findings 2-5, verbatim (review of p0f-26-merge-policy-for-split-code-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: filed from `p0f-26` round 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 2 Mediums 4-6 appended (AC5-AC7).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f3 round 1 Mediums 2-3 and Lows 4-5 appended (AC8-AC11). **For the coordinator: AC9 (f3 Medium 3)** — nobody owns removing the hand skip rule from `claim-protocol.md` and AGENTS.md when `p0f-61` lands; p0f-61's Out of scope forbids editing `claim-protocol.md`.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f3 round 2 findings 1-3 appended (AC12-AC14).
