@@ -4,7 +4,7 @@ title: "Stamp a version's creation time at India's offset in one place, `book-mo
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/book-model, ebook-app/test]
 depends_on: [p6-f03-01-write-course-book]
 repo: ebook-app
@@ -98,3 +98,4 @@ Notes: Diff 4 files, all in declared modules, against module-map book-model row,
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: built on `card/p6-f03-book-model-version-time` (tests commit 5804fc1 first, then code); released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 1 VERDICT: PASS
