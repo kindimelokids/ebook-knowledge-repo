@@ -163,3 +163,6 @@ Notes: Tip 2e68336 (tests-first 9379010); all 16 changed files inside modules. H
   - Mediums 3, 5, 6 -> `p6-f02-05-topic-refusal-on-form.m1-gathered` (todo/); Medium 7 and Low 8 -> `architecture/known-issues-architecture-part2.md` (`known-issues-rule.sh` ok).
   - Full `npm test` 348 pass 0 fail 0 skipped, `tsc` clean, `next build` clean, `git status` clean.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes: Highs 1-2, Medium 4; tip 2e68336
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): round 2 PASS. Merged into ebook-app master as 5fb0163 by `merge-card.sh` (first run exit 5 on the start-up tmpdir test only, known flake; rerun after 5 minutes passed: 388 tests, 387 pass, 0 fail, 1 skipped). Round 2 finding 1 (Medium) is AC4 of `p6-f02-05-topic-refusal-on-form.m1-gathered`.
+
+Closure: Passed. Round 2 finding 1 to `p6-f02-05-topic-refusal-on-form.m1-gathered` (AC4); round 1 Mediums 3, 5, 6 there too; Medium 7 and Low 8 to `architecture/known-issues-architecture-part2.md`.
