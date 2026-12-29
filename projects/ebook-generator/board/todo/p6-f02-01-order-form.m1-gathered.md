@@ -1,0 +1,105 @@
+---
+id: p6-f02-01-order-form.m1-gathered
+title: "Order form follow-ups: no hung suite on a regressed refusal, undeclared exports, map and ADR gaps"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/package.json, ebook-app/test, ebook-app/src/modules/accounts, ebook-app/src/modules/languages]
+depends_on: [p6-f02-01-order-form]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-01-order-form.m1-gathered — Order form follow-ups: no hung suite on a regressed refusal, undeclared exports, map and ADR gaps
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Gathered from `p6-f02-01-order-form` round 1 (FAIL, 2026-12-29): its Mediums 4-8 and Lows 9-10, each row verbatim as the
+reviewer wrote it (the verdict is on that card's `## Review`). Highs 1-3 were fixed on that card in round 2's place.
+Findings 8 and 9 name a gap in documents outside the app repo: the card says what to hand to the coordinator and
+changes no document.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 4 (Medium), `test/helpers/server.ts:44-45; test/startup-refusal.test.ts:6`: "`startApp` returns as
+  soon as `/sign-in` sends any reply, a 500 included. If the start-up refusal regresses, it hands back a running server
+  that the test never stops." Concrete failure: "I emptied `register()`: both AC3 start-up tests failed (good), but
+  `npm test` never exited. An orphaned `next dev` and `next-server` held a port until I killed them by pid. A later card
+  that breaks the refusal gets a hung suite instead of a clean failure." Done when: with `register()` emptied, the suite
+  fails and exits, and no `next` process is left.
+- [ ] AC2 — Finding 5 (Medium), `package.json:10`: "`"start": "APP_MODE=local next start"` hard-codes the one value that
+  turns on the stand-in. ADR 0002 uses `next start` for local end-to-end runs, so this is no defect today. No failure
+  scenario identified while hosting stays deferred." Concrete failure: "If any self-hosted deploy runs `npm start`, every
+  visitor is signed in as `local-test-user` and the start-up refusal never fires." Done when: `npm start` does not set
+  `APP_MODE`, and a script the local end-to-end run uses does (name it in the README line or the card's log).
+- [ ] AC3 — Finding 6 (Medium), `test/helpers/chrome.ts:6; package.json`: "Deviation 1: no ADR records TypeScript,
+  `node:test`, or the reliance on a system Google Chrome at a fixed macOS path. Next.js is from KICKOFF §3, and no npm
+  package was added for testing, so the DoD rule "No new dependency without an ADR" is bent rather than broken."
+  Concrete failure: "On a Linux runner or a Vercel build host without `CHROME_PATH`, the 7 browser tests fail with
+  "Chrome did not start"." Done when: the browser tests, finding no Chrome, fail with a message that names `CHROME_PATH`
+  and where Chrome was looked for. The ADR is the coordinator's (a document outside this repo): file it as a card.
+- [ ] AC4 — Finding 7 (Medium), `src/modules/accounts/index.ts:11; src/modules/languages/index.ts:21`: "Deviation 3:
+  `accounts.refuseStandInUnlessLocal`, `languages.OFFERED` and the `Lang`/`Key`/`LangInfo` types are public exports the
+  map does not declare (map rule 7). `OrderFormScreen` is not a finding: the map's `orders` row lists "screens"."
+  Concrete failure: "The next card trusts the map, does not see `OFFERED`, and builds a second list of offered
+  languages." Done when: either the map names each of these exports (a coordinator edit, reviewed as the map is) or the
+  export is gone; the card records which, for each.
+- [ ] AC5 — Finding 8 (Medium), `architecture/module-map.md:90` (`orders` row of Allowed calls): "A map gap, not the
+  author's defect. The card requires `orders` to draw its screen through `languages.t` and `ui-kit`. Both are rank 0, so
+  the general rule allows it, but the `orders` "May call" list names neither." Concrete failure: "A reviewer of a later
+  `orders` card who goes by the table flags lawful imports, or an author avoids `t` and writes literals." Done when: the
+  coordinator has the map row edited; this card changes no document and only records the hand-off.
+- [ ] AC6 — Finding 9 (Low), `tsconfig.json, src/instrumentation.ts, .gitignore, package-lock.json`: "Deviation 2: files
+  outside the declared modules. The scaffolding exception applies: the root card has to create them, and no other card
+  can run at the same time because every p6 card depends on this one. The map still names no owner for root config
+  files." Concrete failure: "The fix for #1 (a `next.config.ts`) and any later config change will again fall in no
+  declared module." Done when: the coordinator names an owner for root config files (`next.config.ts` among them) in the
+  map or a standard; this card changes no document and only records the hand-off.
+- [ ] AC7 — Finding 10 (Low), `test/startup-refusal.test.ts`: "This test arrived in the implementation commit d6d72df,
+  not in a tests-first commit. `instrumentation.test.ts`, which did fail first, already covered the refusal." Concrete
+  failure: "Nothing breaks now. The evidence that this particular test failed first is missing." Done when: the card shows
+  `test/startup-refusal.test.ts` failing with the refusal removed (the run is the evidence), and keeps it.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `board/review/p6-f02-01-order-form.md` or its `done/` copy §Review | the verdict these rows come from |
+| `ebook-app/test/helpers/server.ts`, `test/helpers/chrome.ts`, `test/startup-refusal.test.ts` | AC1, AC3, AC7 |
+| `ebook-app/package.json` | AC2 |
+| `ebook-app/src/modules/accounts/index.ts`, `src/modules/languages/index.ts` | AC4 |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `accounts`, `languages`, `orders`), §Allowed calls | AC4-AC6 |
+
+## Out of scope
+
+- Highs 1-3 of the parent card (`next.config.ts`, the structural literal check, an async `session`): fixed there.
+- Editing the module map, an ADR or a standard: the coordinator's, from AC3-AC6.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+`release.sh <id> review` refuses without this — see `factory/standards/review-loop.md#pre-flight`.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-01-order-form` round 1, Mediums 4-8 and Lows 9-10. Not claimed.
