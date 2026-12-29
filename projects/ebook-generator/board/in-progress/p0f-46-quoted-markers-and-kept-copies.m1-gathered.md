@@ -4,14 +4,14 @@ title: "p0f-46 leftovers: a check for the symlink half of finding 8, and where t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 severity: High
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-46-quoted-markers-and-kept-copies, p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T16:08:49+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -71,3 +71,4 @@ Source: review of `p0f-46-quoted-markers-and-kept-copies` round 1, findings 3 an
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from round 1 of `p0f-46-quoted-markers-and-kept-copies` (Low 3, Low 4); seeded after its round 2 split.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended at the closure of `p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit` (round 2 PASS): ACs 3-7 (Medium 3 widened with round 2 finding 2, Low 4, findings 1, 3, 4 verbatim). **Priority raised to High (`severity: High`):** finding 2 shows that a refused move whose commit takes back a landed user file is pushed, without a word, by the next `claim.sh` or `release.sh` in that checkout, so a user-file deletion can reach origin.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
