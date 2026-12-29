@@ -77,7 +77,17 @@ holds only while the order is open and unchanged; extras and language never chan
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed (no implementation written; AGENTS.md untouched; no paid call, no key read).
+
+### AC to evidence
+
+| AC | Evidence (ebook-app `card/p6-f02-03-quote-tests` e727163) |
+|---|---|
+| AC1 | `tests/f02-quote/catalog-quote.test.ts`, `price-held.test.ts`: tests named by f02 AC14-AC17; all 23 fail with `X is not implemented yet: src/modules/... does not exist (p6-f02-06/09 makes this pass)`, an assertion, not an import error |
+| AC2 | extras-only, language-only, bounds 23/24/50/51 and 24/300/301, tier change, INR and USD, malformed pages |
+| AC3 | invariants: stored quote immutable, whole minor `{minor,currency}`, user stored, Standard not for sale, seed G5 and no price in source |
+| AC4 | `price-held.test.ts` with injected clock: held after admin change, reshown after change or leave |
+| AC5 | handoff log below; contract in `tests/f02-quote/VERIFY.md` |
 
 ## Review
 
@@ -89,3 +99,4 @@ holds only while the order is open and unchanged; extras and language never chan
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: tests written, ebook-app e727163 on `card/p6-f02-03-quote-tests` (pushed, not merged). Command: `cd ebook-app && node --test tests/f02-quote/*.test.ts` (`npm test` globs `test/` only). Expected now: 23 tests, 0 pass, 23 fail, each "catalog ... is not implemented yet: src/modules/catalog/index.ts does not exist (p6-f02-06 makes this pass)". After p6-f02-06 the `price-held` tests then fail on "orders does not export priceHold" until p6-f02-09. Assumed interfaces (createCatalog({now}), seedLocal, quoteById, priceHold) are in `tests/f02-quote/VERIFY.md`; the card's db is not yet in the app, so the implementer may adapt the factory shape with a note. The seed data file location is not fixed; the source scan allows no price in any .ts/.tsx/.js file. Released to review.
