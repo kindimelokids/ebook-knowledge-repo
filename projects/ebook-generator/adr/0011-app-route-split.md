@@ -12,7 +12,7 @@ supersedes:      # none; amends A22, a map choice, not an ADR
 
 ## INDEX
 1. [Decision](#decision) — the `modules:` entry of a screen card, the worker entry, the sweeps, the route folders and who holds them
-2. [Consequences](#consequences) — the honest gain (54 → 48), what still serialises, the edges the planner changes
+2. [Consequences](#consequences) — the honest gain (52 → 47), what still serialises, the exact edges the planner changes
 3. [Alternatives rejected](#alternatives-rejected) — each with what would change our mind
 4. [Evidence](#evidence) — the measurement, its command, and the sources
 5. [Context](#context) — the 53-card chain
@@ -20,8 +20,9 @@ supersedes:      # none; amends A22, a map choice, not an ADR
 
 `E<n>`: [Evidence](#evidence). Coordinator decision 2026-12-29, owner-delegated (recommended option, for the owner's bulk
 review): split `src/app` per route. Every route-folder name and rule below that no plan or the surface fixes is the
-author's choice, marked *(author)*. Numbers: `prototypes/app-route-split/measure.py` (E1) over knowledge-repo `e9b1a60a`.
-Round 2 (after round 1's Highs 1-3): milestone-aware ordering, the edges each card relies on, the worker entry settled.
+author's choice, marked *(author)*. Numbers: `prototypes/app-route-split/measure.py` (E1) over the board after
+knowledge-repo `15671f2c` (142 open cards). Round 2 settled the worker entry and the sweeps; `.f1-upstream-closure-proven`
+replaced the edge list and the numbers: an exact list, checked by a full upstream diff (E5), measured on `depends_on` alone.
 
 ## Decision
 
@@ -52,9 +53,11 @@ Round 2 (after round 1's Highs 1-3): milestone-aware ordering, the edges each ca
    (`ebook-app/src/modules/languages/catalogue/f08`); a card that changes `languages`' code (`badChars`, `pickLang`,
    `sms`, `OFFERED`) names `ebook-app/src/modules/languages/index.ts` as well. A word belongs to the feature of the card
    that adds it; a later card of another feature that needs it reuses the key and does not move it.
-6. **`ui-kit` stays whole** (`ebook-app/src/modules/ui-kit`). Measured in the milestone order the board must use:
-   splitting it too gives 48, the same as keeping it whole (E1 rows 4, 5), because `orders`, `billing`, `admin` and the
-   f05 layout cards bound the same path.
+6. **`ui-kit` stays whole** (`ebook-app/src/modules/ui-kit`), at a measured cost: splitting it too, one file per
+   component, gives 45 against 47 (E1), even with every card also editing `ui-kit/index.ts` (routes import a module only
+   through its `index.ts`, surface §Routes). The gain is one dropped edge, `f09-10 → f11-01`, at the M3/M4 boundary that
+   `p5-milestone-reorder` is re-ordering anyway; for 2 of 47 the split asks a restructure of `ui-kit` (`components.tsx`
+   into a file per component) and two entries on 14 cards. *(author; the owner may take the 2 cards: Revisit when.)*
 7. **Root files** stay as module-map §Files no module owns says, by file. A request proxy, if a card adds one, is Next 16's
    `proxy.ts`, the file once called middleware (E2), at `src/proxy.ts`: a root file no module owns, named by file
    (`ebook-app/src/proxy.ts`). None exists at ebook-app `origin/master` `fb73e47` (E3).
@@ -65,8 +68,8 @@ Round 2 (after round 1's Highs 1-3): milestone-aware ordering, the edges each ca
    catalogue folders of the features with an M1-M3 card on `languages`, not `languages` whole. Each M4 admin card carries
    its own words in both languages and keeps the sweeps' checks green for its pages: `p6-f12-08`'s check walks every
    `page.tsx` it finds, so a later admin page is checked when it lands. Rejected: the sweeps hold `src/app` whole and come
-   last (M3 then waits on M4); the admin cards wait for the sweeps with `languages` whole (milestone order kept, but every
-   M4 card on `languages` then waits on `p6-f12-08`: 51 against 48, E1 `-s`).
+   last (M3 then waits on M4); the admin cards wait for the sweeps with `languages` whole (milestone order kept; no longer
+   measured as longer, 47 and 51 either way, E1 `-s`, but the narrower entries let f11's word cards run beside `p6-f12-08`).
 9. **Gate.** A folder entry beside file entries inside it (`ebook-app/src/worker` and a file in it, or
    `…/languages/catalogue` and `…/catalogue/f08`) is safe only once `p0f-65-claim-prefix-aware-modules` is done: until
    then `claim.sh` compares entries as exact strings. So re-moduling a screen card from `ebook-app/src/app` to route
@@ -116,27 +119,30 @@ this ADR that list is one per route folder (`src/app/<route>/conditionals.known.
 ## Consequences
 
 **Accepted costs**
-- The honest gain is small: **54 → 48** in the order the board must use (E1). Measured the way round 1 did (today's
-  order, no reliance edges) it looked like 55 → 37; ordering shared holders M3-first (`p5-milestone-reorder` AC1) and
-  keeping every ordering a card's ACs or Why rely on (E5) takes most of that back. What remains: 27 of the 42 `src/app`
-  cards and 66 of 140 open cards start earlier, and two of the four M3-waits-on-M4 edges go (E5).
+- The honest gain is small: **52 → 47** on `depends_on` alone, the planner's graph after the edge list (E1); in a model
+  that also orders the pairs `claim.sh` holds apart, 54 → 51. Rounds 1 and 2 reported 37 and 48 from a model in which
+  re-serialisation stood in for edges no planner adds, and which dropped orders cards rely on; neither holds. The split
+  lets the planner drop 3 edges, not the 8 of round 2: the others carry something a card relies on (E5). What remains: 34 of the 42
+  `src/app` cards and 74 of 142 open cards start earlier, and 11 cards lose upstream cards they never relied on.
 - Longer `modules:` lists: a screen card names 1-6 entries where it named one, and a card that later finds it edits a
   route or glue file it did not name must stop and release (claim-protocol §Module exclusivity).
 - Most route names are fixed here, ahead of the cards: 3 of the 42 `src/app` cards name a `src/app` path today, 9 a URL
   (E4). A card that needs another folder name changes this table through the planner, not silently.
 - One code change before any re-moduled card names a catalogue folder (Follow-ups).
 
-**What still serialises work** (the links of the 48-card chain, E1 `-w`)
-- The chain runs M1 → M2 → M3 → M4: f02's form cards, two test-tooling cards on `package.json` and the test helpers, f03's
-  attempt cards, f09's refunds (`billing`), f04-12 and the f05 layout cards (`orders`, `layout`, `render`), f08's library
-  screens, `p6-f12-05` (`catalog` with `p6-f11-03`), then f11's admin cards on `admin` and the M4 end-to-end cards.
-- `orders` (26 open cards), `billing` (10), `admin` (10), `ui-kit` (14), the shared test helpers until
-  `p6-f02-01-order-form.m2-gathered` lands, `new` (8 holders besides the sweeps), `_wiring/orders.ts` (5).
-- Three M4 → M3 `depends_on` edges remain, outside this ADR: `f11-01 → f08-01` and `f04-13 → f12-02` (milestones.md
-  §Dependency conflicts), and `f11-02 → f05-11` (f05-11's AC names f11-02's suite). 18 M3 cards still have an M4 card
-  upstream through them; `p5-milestone-reorder` re-orders them, and the 48 includes them.
-- Each of these is claimed the same way: the card names the entry, `claim.sh` holds it apart (exit 3), and the planner
-  orders the holders with `depends_on`, by (milestone, today's order).
+**What still serialises work** (the links of the 47-card chain, E1 `-w`; every link is a `depends_on` edge)
+- f02's form cards and `f02-12`; f03's notice and attempt cards; f09's refunds and payments (`billing`, `orders`); f11's
+  admin cards (`admin`); `f04-12`, `f05-11` and the f05 layout cards; f08's library screens; `f12-05` to `f12-09`.
+- It crosses the milestones twice, through edges cards rely on: `f11-09 → f04-12` (M4 → M3, the one edge this ADR adds:
+  `f04-12`'s Why names `p6-f11-09` for `orders` and `ui-kit`, which stay whole; it was upstream already, through the
+  dropped `f11-09 → f04-11`) and `f08-10 → f12-05` (M4 → M3, kept: `f12-05`'s Why names it for `accounts`, `orders`,
+  `catalog`, `messaging`). With `f11-01 → f08-01` and `f04-13 → f12-02` (milestones.md §Dependency conflicts) these are the
+  four direct M4 → M3 edges left; 20 M3 cards have an M4 card upstream (22 today). `p5-milestone-reorder` re-orders them;
+  the 47 includes them.
+- Shared entries the claim check still holds apart: `orders` (26 open cards), `billing` (10), `admin` (10), `ui-kit` (14),
+  the shared test helpers until `p6-f02-01-order-form.m2-gathered` lands, `new` (8 holders besides the sweeps),
+  `_wiring/orders.ts` (5). They are in the claim-time model (51), not in the edge list: by milestones.md §Decisions a
+  same-module pair needs no `depends_on`; `claim.sh` holds it apart (exit 3).
 
 **Constraints this imposes**
 - No card lists `ebook-app/src/app` whole. No card edits `catalogue/index.ts` after the restructure card. No card but one
@@ -145,15 +151,13 @@ this ADR that list is one per route folder (`src/app/<route>/conditionals.known.
 
 **Follow-ups**
 - The planner step `p5-milestone-reorder` AC5 seeds: once this ADR is accepted **and** `p0f-65` is done, re-module the todo
-  screen cards to the table above, and change exactly these `depends_on` edges (E1 `-v`, net of the old graph):
-  - **Drop 4:** `f02-12 → f03-04`, `f03-15 → f01-04`, `f08-10 → f12-05`, `f11-09 → f04-11`.
-  - **Add 12:** `f01-06 → f12-05`, `f02-05 → f12-05`, `f09-06 → f12-05` (the pages f12-05 translates); `f01-07 → f08-01`,
-    `f03-15 → f08-03`, `f02-14 → f04-12`, `f03-14 → f04-12`, `f11-02 → f05-11` (named in an AC or for a call);
-    `f01-07 → f11-01`, `f04-12 → f11-01`, `f05-11 → f11-03`, `f12-05 → f08-10` (a module kept whole, ordered M3-first).
-  - The other four dropped edges come back as they are (`f05-07 → f08-04`, `f01-07 → f09-04`, `f09-10 → f11-01`,
-    `f02-12 → f03-09`): their cards' Why names a module this ADR keeps whole.
-  - Then `measure.py -e` must show, for every card whose upstream shrinks, no lost card its Goal or ACs name (E5); it
-    re-runs the chain and records it.
+  screen cards to the table above, and change exactly these `depends_on` edges, no others
+  ([README §Edge list](../prototypes/app-route-split/README.md#edge-list), the one source):
+  - **Drop 3:** `f02-12 → f03-04`, `f03-15 → f01-04`, `f11-09 → f04-11`.
+  - **Add 1:** `f11-09 → f04-12`.
+  - Then `diff_up.py` must exit 0: every upstream card any open card loses is a row of README §Whitelist (143 losses on 11
+    cards), and none is stale. If the board has changed since, `measure.py -v` re-derives both tables (it prints whether
+    README's list is still the derived one), and a reviewer reads the new rows.
 - A code card *(not yet carded; the planner step cuts it, before the first re-moduled card)*: move the catalogue to
   `catalogue/<fNN>/` and `core/` with `catalogue/index.ts` listing f01-f12 and core, and a test that no key is defined twice.
 - `p6-f02-11-pay-accepts-order` gains, through the same planner step, `ebook-app/src/worker` in `modules:` and Decision 4's
@@ -163,11 +167,11 @@ this ADR that list is one per route folder (`src/app/<route>/conditionals.known.
 
 | Alternative | Why rejected | What would change our mind |
 |---|---|---|
-| Keep A22: `src/app` whole | 54 (E1 row 1); every screen card of f08, f09, f11 waits on every other | `p0f-65` is rejected, so a folder and a file inside it cannot be held apart |
-| Split `src/app` only, `languages` and `ui-kit` whole | 54 → 54 (E1 row 3): 44 open cards hold `languages`, so the chain moves onto it | — (measured; the choice only if the catalogue could not be split) |
-| Split `ui-kit` too, one file per component | 48 → 48 (E1 row 5); costs an export list every new component edits, itself a serialiser | `orders`, `billing` and `admin` stop bounding the path, and `ui-kit` shows in the chain |
-| Split `orders` (26 open cards, 4 of round 1's 6 shared links) | Not a file-ownership change: `orders` is a domain module with one table set and one state machine (map row `orders`); splitting it is a boundary decision with its own ADR, and in the milestone order its cards are mostly ordered by their own ACs (E1 `-w`: of the 48-card chain's 7 shared-entry links, 3 include `orders` and none is `orders` alone) | A re-run in which `orders`-only links are the longest part of the chain |
-| Each card that adds a `_wiring` file names the worker entry | Safe without a folder read, but 12 cards from five features then hold one file: 49 against 48 (E1 `-a`), and none of them can run beside another | The folder read proves unsafe (a file loaded that should not be), or Next bundles the worker |
+| Keep A22: `src/app` whole | 52 (54 in the claim-time model, E1); every screen card of f08, f09, f11 waits on every other | `p0f-65` is rejected, so a folder and a file inside it cannot be held apart |
+| Split `src/app` only, `languages` and `ui-kit` whole | 52 → 52 (E1): 44 open cards hold `languages`, so no cross-feature edge can drop | — (measured; the choice only if the catalogue could not be split) |
+| Split `ui-kit` too, one file per component | 47 → 45 (E1), all of it from one edge at the M3/M4 boundary, for a `ui-kit` restructure and two entries on 14 cards (Decision 6) | The owner takes the 2 cards, or `p5-milestone-reorder` leaves `f09-10 → f11-01` on the longest path |
+| Split `orders` (26 open cards) | Not a file-ownership change: `orders` is a domain module with one table set and one state machine (map row `orders`); splitting it is a boundary decision with its own ADR, and its cards are ordered by their own `depends_on` (E1 `-w`: every link of the 47-card chain is an edge) | A re-run in which `orders`-only ties are the longest part of the chain |
+| Each card that adds a `_wiring` file names the worker entry | Safe without a folder read, but 12 cards from five features then hold one file: 52 against 51 in the claim-time model (E1 `-a`; 47 either way on `depends_on`), and none of them can run beside another | The folder read proves unsafe (a file loaded that should not be), or Next bundles the worker |
 | A generated import list for the worker, written by a script | Still one committed file every new `_wiring` file changes, unless generated at start-up, which is the folder read with an extra step | — |
 | Route groups by feature (`(f08)/library`) | URLs stay, but screens are shared: A10 by F3, F4; A11 by F8, F3; `admin/orders` by f08, f11 (table) | Each screen ends up edited by one feature only |
 | Name every file a card edits | Most parallel, but 39 of 42 cards name no `src/app` path today (E4): every unforeseen file would release a card | Cards that list their files at planning time |
@@ -178,12 +182,12 @@ this ADR that list is one per route folder (`src/app/<route>/conditionals.known.
 
 | # | Claim | Source / measurement | Date |
 |---|---|---|---|
-| E1 | Longest open chain: `depends_on` only 52 (milestones.md method). With every overlapping unordered pair ordered by (milestone, today's order), in-flight first (p0f-65 prefix rule): today's modules 54; `src/app` split 54; + `languages` per feature 48; + `ui-kit` split 48; Decision 4's rejected option 49. 27 of 42 `src/app` cards and 66 of 140 open cards start earlier | `cd projects/ebook-generator/board && python3 -I ../prototypes/app-route-split/measure.py -v -e -w -d` (`-a`: the rejected worker option), output `prototypes/app-route-split/run-output.txt`; identical under three hash seeds | 2026-12-29 |
+| E1 | Longest open chain on `depends_on` alone (milestones.md method), each variant with its own derived edge list: today 52; `src/app` split 52 (no edge droppable); + `languages` per feature 47; + `ui-kit` split 45 (`-u`, each card also on `ui-kit/index.ts`: 45). Claim-time model (also orders, by (milestone, today's order), every still-overlapping pair no edge orders): 54, 54, 51, 49; Decision 4's rejected option 52 (`-a`), Decision 8's 51 (`-s`). 34 of 42 `src/app` cards and 74 of 142 open cards start earlier | `cd projects/ebook-generator/board && python3 -I ../prototypes/app-route-split/measure.py -v -w -d`, output `prototypes/app-route-split/run-output.txt`; identical under two hash seeds | 2026-12-29 |
 | E2 | `_folder` opts it and its subfolders out of routing; `(group)` leaves the URL unchanged; `proxy.ts` is the request proxy file; a route is public only with `page` or `route` | https://nextjs.org/docs/app/getting-started/project-structure (last updated 2026-07-21); ebook-app `package.json` `"next": "^16.5.3"` | 2026-12-29 |
 | E3 | `src/app` at ebook-app `origin/master` `fb73e47`: `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, `page-context.ts`, `client-lang.ts`, `error-screen.tsx`, `new/page.tsx`, `sign-in/page.tsx`; no `src/worker`, `proxy.ts` or `middleware.ts` | `git ls-tree -r --name-only origin/master src/app src/worker` in ebook-app | 2026-12-29 |
 | E4 | Open cards holding: `languages` 44, `src/app` 42, `orders` 26, `ui-kit` 14; of the 42, 3 name a `src/app` path and 9 a URL path; screen ids per card | grep of `modules:` and card bodies over `todo/`, `in-progress/`, `review/` | 2026-12-29 |
-| E5 | 8 edges shared only `src/app` or `languages`. For each card whose upstream shrinks (32 cards), every lost card is classed by the card's own text: named in its Goal or ACs, or in a Why sentence naming a call → kept upstream (F); named in a Why sentence for a module kept whole, or for none → ordered by (milestone, today's order) (M); named only for a split module → dropped. After the fixpoint no card loses an upstream card its Goal or ACs name (`-e`). f08-04 keeps f03-02, f03-15, f03-16 and f04-12; it loses only f11-03…f11-09 (M4). Two of the four M3-on-M4 edges go: f11-09 → f04-11 (dropped), f08-10 → f12-05 (reversed) | `measure.py` rules KEEP, ADD, REQ; `-v` lists the edges, `-e` the diff per card | 2026-12-29 |
-| E6 | The (milestone, today's order) order is the one `p5-milestone-reorder` AC1 requires, not the shortest one; a planner who also removes the three M4 → M3 edges left (Consequences) may get below 48 (`UNVERIFIED` how far) | `measure.py` rule; re-run by the Follow-up planner step | 2026-12-29 |
+| E5 | 11 cross-feature edges shared only split modules and share no entry after; 8 come back because a card relies on what they carried (named outside a split-only Why sentence, a screen of the lost card named, an "every screen" or "every public page" need, a call by function name, or an entry still shared). Net: 3 drops, 1 add. With them applied, `diff_up.py` diffs every open card's full upstream set: 11 cards lose 143 upstream cards, every one a README §Whitelist row; 0 not whitelisted, 0 stale, 0 gained. On round 2's list (4 drops, 12 adds) it fails: 32 cards lose upstream, 385 losses not whitelisted (the reviewer's f12-07 and f12-08 among them) | `python3 -I ../prototypes/app-route-split/diff_up.py` (exit 0) and `… --round2` (exit 1), output `prototypes/app-route-split/diff-output.txt`; the checks are `measure.py` `relies` | 2026-12-29 |
+| E6 | The reliance checks read the cards' text; a tie no card writes down is not seen. `diff_up.py` lists every loss for a reviewer; that each of the 143 is truly split-only beyond the checks is `UNVERIFIED` until that review. A planner who also removes the four M4 → M3 edges left may get below 47 (`UNVERIFIED` how far) | `measure.py` `relies`; README §Whitelist | 2026-12-29 |
 | E7 | `fs.readdirSync` lists a folder; `fs.globSync` is stable since Node 24.0.0 and 22.17.0 if a pattern is wanted | https://nodejs.org/api/fs.html (`fs.globSync` history: "Marking the API stable", v24.0.0, v22.17.0); this Mac's Node 24.14.0 | 2026-12-29 |
 
 ## Context
@@ -197,9 +201,10 @@ for routes and words.
 
 ## Revisit when
 
-- The planner step's re-run of `measure.py` after re-moduling gives more than 48, or a route folder gets more than 8
-  open holders besides the sweeps (today's most: `new`, 8).
-- `p5-milestone-reorder` removes the three M4 → M3 edges: re-measure; if `ui-kit` then shows in the chain, reopen Decision 6.
+- The planner step's re-run of `measure.py` after re-moduling gives more than 47, `diff_up.py` fails, or a route folder
+  gets more than 8 open holders besides the sweeps (today's most: `new`, 8).
+- `p5-milestone-reorder` removes the four M4 → M3 edges, or leaves `f09-10 → f11-01` on the longest path: re-measure, and
+  reopen Decision 6 if the `ui-kit` split still saves 2 cards or more.
 - `orders` is split, or `orders`-only links become the longest part of the chain: re-measure.
 - `p0f-65` is rejected or reverted: Decision 9 falls, and every card returns to A22.
 - The worker is bundled or its `_wiring` folder read loads a file it should not: reopen Decision 4.

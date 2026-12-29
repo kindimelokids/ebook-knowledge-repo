@@ -72,9 +72,9 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
   `src/app/_wiring/<module>.ts` for an instance, subscription or queue; the worker entry `src/worker/index.ts` (made by
   `p6-f02-11`) loads every `_wiring` file itself, so no card adding one names it; the M3 sweeps (`p6-f12-07`, `-08`) name
   the M1-M3 routes, not `src/app` whole. `languages` is held per feature (`…/languages/catalogue/<fNN>`, `index.ts` for its
-  code); `ui-kit` stays whole. ADR 0011 §Route folders names each folder and its holders. Beat, and measured in milestone
-  order (ADR 0011 E1): keeping A22 (54-card chain), splitting only `src/app` (54), also splitting `ui-kit` (48, the same as
-  without); this split: 48. Would change: `p0f-65` rejected.
+  code); `ui-kit` stays whole. ADR 0011 §Route folders names each folder and its holders. Beat, measured on `depends_on`
+  with each variant's exact edge list (ADR 0011 E1, E5): keeping A22 (52-card chain), splitting only `src/app` (52), also
+  splitting `ui-kit` (45, for a `ui-kit` restructure; ADR 0011 Decision 6); this split: 47. Would change: `p0f-65` rejected.
 
 ## A23-A27: the second map sync
 
