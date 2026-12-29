@@ -4,7 +4,7 @@ title: "any-tool.sh name check: more spellings, fewer false hits, and a true evi
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: [p0f-48-any-tool-check-holes]
 repo: knowledge-repo
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T13:01:32+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-48-any-tool-check-holes.m1-gathered — any-tool.sh name check: more spellings, fewer false hits, and a true evidence record
@@ -90,3 +92,4 @@ AC-to-evidence (commits after the final rebase; checks are self-test cases in `f
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: filed from `p0f-48-any-tool-check-holes` round 1 findings 1-4.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: done: tests first `63397d99` (6 FAIL: AC2 x4, AC4 x2) and `b3a5b1b0` (URL case); fix `5ff572d8`. AC1 verified, no change; AC3 Evidence row corrected on the closed parent card. All 8 factory test scripts pass under bash 3.2.57. Next: independent review.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). tests first 63397d99, b3a5b1b0; fix 5ff572d8; all factory tests pass; next: independent review
