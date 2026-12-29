@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f2-link-reason-after-24h
 title: Fix surviving finding — link-reason-after-24h
 phase: 5
 agent: planner
-status: review
+status: done
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md]
 depends_on: [p5-07-plan-f01-accounts.f1-resend-not-counted-yet]
@@ -169,3 +169,4 @@ Closure: Passed. Findings 1-6 to `specs/features/known-issues-f01.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: Risk 17 picks a tombstone with no personal data and a per-link `accounts.links` job that blanks the address, language and return path at 24 h (owner-delegated 2026-12-28: recommended options); card 06 registers it; card 01 tests an open at 25 h. Ready for review (a fresh `reviewer-plan`, Opus 5.5 high).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). fix: tombstone keeps the reason; accounts.links blanks the address at 24 h; 25-hour test
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 PASS recorded; findings 1-6 filed in known-issues-f01 §7 and named in the Files to load of `p6-f01-01`, `-04`, `-06` (coordinator-delegated); §5 finding 3 marked done.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
