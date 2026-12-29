@@ -4,7 +4,7 @@ title: "Make a book's pictures in one style as placeholder pictures, stored and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/images, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/images.test.ts, ebook-app/test/images-picture.test.ts, ebook-app/test/images-settings.test.ts]
 depends_on: [p6-f03-02-first-version-in-library, p6-f02-07-per-book-payment]
 milestone: M2
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-29T23:43:13+0530
 branch: card/p6-f03-03-placeholder-pictures
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-03-placeholder-pictures — Make a book's pictures in one style as placeholders
@@ -98,3 +100,4 @@ Known-issues lists by the rule for `images` (re-run 2026-12-29): the three above
   3. The five presets (watercolour default, flat colour, pencil sketch, bold comic, soft pastel) and their palettes are a starting set; Phase 3's designs were not read.
   4. A picture takes about 2 s at 2067 x 1240 (ADR 0005 says about 1 s) and weighs 474 KB (ADR: 0.27 to 0.74 MB).
   5. The worktree's `node_modules` is a clone of a sibling worktree's; nothing was downloaded.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). 
