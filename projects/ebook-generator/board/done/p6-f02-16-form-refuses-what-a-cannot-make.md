@@ -4,7 +4,7 @@ title: "Refuse at the order form a sensitive topic, and any book type but the co
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-08-form-complete-and-pages, p6-f03-04-compose-course-book]
 milestone: A
@@ -149,3 +149,4 @@ Notes: Trial merge already up to date (894c19f). npm test 572, 571 pass, 0 fail,
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). round 1: AC1-AC5 built; 572/572, tsc, build, pre-review pass; branch pushed
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `c61c7b8` on the app's master (suite 572: 571 pass, 1 skip, 0 fail).
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: closed. Medium 1 merged into `p6-f02-17-local-order-makes-the-book` AC2; Low 2 seeded as `p6-f02-16-form-refuses-what-a-cannot-make.m1-gathered` (side).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
