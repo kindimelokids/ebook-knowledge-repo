@@ -119,7 +119,20 @@ Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in
   - Medium 3: AC6 folded into AC1. Low 4: Files to load names exact files. Low 5: `p6-f03-12` AC2 points at
     `generation.timers`. Low 6: notes on known-issues-f03 Low 9 and Medium 1. Low 7: `p6-f02-14` AC2 states `Date`.
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-plan`, Opus 5.5 medium)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `plans/feature-02-order.md:41, :44`; `plans/feature-03-generation.md:35, :39, :89`; `plans/feature-01-accounts.md:38, :83`; `plans/feature-08-library.md:34, :69`; `plans/feature-09-payments.md:31, :33, :71`; `plans/feature-11-admin.md:71`; `plans/feature-12-languages.md:72` | The key lines are fixed, but the phase tables' Modules column still lists only `src/app` for the 8 cards that edit the worker entry (f01-06, f02-11, f02-14, f03-09, f03-12, f08-07, f09-03, f09-04). None of the exclusivity maps has a `src/worker` row, so each plan's "No collision" claim never checks that module. The cards themselves are correct, and `claim.sh` reads only the cards. | A planner who re-cuts one of these cards from its phase-table row drops `ebook-app/src/worker` and brings back the round-1 collision. This only happens if the key line two screens up is ignored, so it is Medium, not High. |
+| 2 | Medium | `board/todo/p6-f03-worker-adapters.md:8-9` against `p6-f02-14…:8-9`, `p6-f03-09…:8-9`, `p6-f03-12…:8-9`, `p6-f09-03…:8-9` | Now that all five cards declare `ebook-app/src/worker`, `p6-f03-worker-adapters` shares it with these four cards, and no `depends_on` path connects it to any of them (checked over the whole board). This breaks the plans' rule that cards sharing a module reach each other through `depends_on`. `claim.sh` refuses a second claim while the first card is in flight, and both cards hold the exact same string, so two sessions never edit `src/worker/index.ts` at once. The order between them is left to `milestones.md` steps 7/9/11/12/13. | After `p6-f02-11` merges, sessions claim worker-adapters and `p6-f03-09` in either order. The second session is refused ("held") and loses a claim attempt. Nothing in a card fixes the order in which the two wire the entry. |
+
+Notes: All 14 cards that mention the worker entry were checked. 9 cards edit `src/worker/index.ts`, and all 9 list `ebook-app/src/worker` and name `src/worker`. No card or plan line still places the worker entry in `src/app`. All 8 plan key lines are correct. `p6-f02-15`, `p6-f11-05`, `p6-f01-04` and `p6-f09-05` do not edit the entry. The collision check holds. `p6-f02-11` depends on this card. Milestone-field edits from the re-plan were ignored.
+````
+
+Closure: Passed. Mediums 1-2 to `architecture/known-issues-architecture-part2.md` §p5-generation-interface-decisions round 2 (product document, rule 6); no app merge (knowledge-repo card).
 
 ## Handoff log
 
@@ -135,3 +148,4 @@ Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner): round 1 fixes done (above); `modules:` gains the seven other
   plans, `known-issues-f03.md` and the five cards. Next: round 2, fresh `reviewer-plan`, Opus 5.5 at `medium`.
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 2). 
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (closer): round 2 PASS recorded; Mediums 1-2 verbatim to `architecture/known-issues-architecture-part2.md` §p5-generation-interface-decisions round 2 (its INDEX count in `architecture/INDEX.md` corrected to 293; it read 278); `known-issues-rule.sh` ok. No app merge. Next: none; `p6-f02-11` may be claimed.

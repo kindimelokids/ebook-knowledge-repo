@@ -23,6 +23,7 @@
 15. [p4-a23-images-settings-adr round 1, findings 1-5](#p4-a23-images-settings-adr-round-1-findings-1-5) — `images`, `metering`, `ai-text` (ADR 0012): "never mixes two rates" holds only for rows written after a reset; `@img/sharp-wasm32` not weighed; E1's formula omits the epsilon; no install-script record, the implementer's 2 s left out; no AC table, INDEX row's section name
 16. [p6-f02-map-test-file-rows round 1, finding 3](#p6-f02-map-test-file-rows-round-1-finding-3) — `app`: the map's test-files rule gives a planner no way to find an existing test file a behaviour change breaks (`p6-f02-08`'s stop)
 17. [p6-f02-map-test-file-rows round 2, findings 1-2](#p6-f02-map-test-file-rows-round-2-findings-1-2) — `app`: clause (d) misses that `start-up-database.test.ts` also names the four tables; (c) and (d) paths lack the `ebook-app/` prefix
+18. [p5-generation-interface-decisions round 2, findings 1-2](#p5-generation-interface-decisions-round-2-findings-1-2) — `app`: the plans' phase tables and exclusivity maps have no `src/worker`; `p6-f03-worker-adapters` reaches no other `src/worker` card by `depends_on`
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -281,3 +282,12 @@ Modules: `app`.
 - `ui-kit` `Field({label, hint?, error?, errorFor?, children})`: with `error` the field is drawn `field err` and the message follows the control (`errorFor` names the field in `data-error`); `FieldError({field, children})`: the same message for a group that is no `Field` (the type and tier tiles); both in the danger colour with the alert icon.
 - Dependency rows: `orders` already lists `languages` and `ui-kit`, so no edge is added.
 
+## p5-generation-interface-decisions round 2, findings 1-2
+
+Source: `board/done/p5-generation-interface-decisions.md` §Review, round 2 (2026-12-30, `reviewer-plan`, Opus 5.5 medium), PASS.
+Modules: `app`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | `plans/feature-02-order.md:41, :44`; `plans/feature-03-generation.md:35, :39, :89`; `plans/feature-01-accounts.md:38, :83`; `plans/feature-08-library.md:34, :69`; `plans/feature-09-payments.md:31, :33, :71`; `plans/feature-11-admin.md:71`; `plans/feature-12-languages.md:72` | The key lines are fixed, but the phase tables' Modules column still lists only `src/app` for the 8 cards that edit the worker entry (f01-06, f02-11, f02-14, f03-09, f03-12, f08-07, f09-03, f09-04). None of the exclusivity maps has a `src/worker` row, so each plan's "No collision" claim never checks that module. The cards themselves are correct, and `claim.sh` reads only the cards. | A planner who re-cuts one of these cards from its phase-table row drops `ebook-app/src/worker` and brings back the round-1 collision. This only happens if the key line two screens up is ignored, so it is Medium, not High. |
+| 2 | Medium | `board/todo/p6-f03-worker-adapters.md:8-9` against `p6-f02-14…:8-9`, `p6-f03-09…:8-9`, `p6-f03-12…:8-9`, `p6-f09-03…:8-9` | Now that all five cards declare `ebook-app/src/worker`, `p6-f03-worker-adapters` shares it with these four cards, and no `depends_on` path connects it to any of them (checked over the whole board). This breaks the plans' rule that cards sharing a module reach each other through `depends_on`. `claim.sh` refuses a second claim while the first card is in flight, and both cards hold the exact same string, so two sessions never edit `src/worker/index.ts` at once. The order between them is left to `milestones.md` steps 7/9/11/12/13. | After `p6-f02-11` merges, sessions claim worker-adapters and `p6-f03-09` in either order. The second session is refused ("held") and loses a claim attempt. Nothing in a card fixes the order in which the two wire the entry. |
