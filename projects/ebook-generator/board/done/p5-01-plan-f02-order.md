@@ -4,7 +4,7 @@ title: "Plan feature 02 (order a book) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-02-order.md, projects/ebook-generator/plans/feature-02-order.md]
 depends_on: []
 repo: knowledge-repo
@@ -196,3 +196,4 @@ Closure: Passed. Low 1 to `specs/features/known-issues-f02.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL; Highs 1-3 fixed (see Pre-flight), Mediums 4-7 filed in `known-issues-f02.md`, card 14's review depth corrected (Medium 6, under AC5). Next: `reviewer-plan` round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 Highs 1-3 fixed; Mediums 4-7 filed in known-issues-f02; pre-flight redone
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 PASS recorded; Low 1 filed in `specs/features/known-issues-f02.md` §p5-01-plan-f02-order. Closing as done.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 2 VERDICT: PASS
