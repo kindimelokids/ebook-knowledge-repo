@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f2-link-reason-after-24h
 title: Fix surviving finding — link-reason-after-24h
 phase: 5
 agent: planner
-status: todo
+status: in-progress
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md]
 depends_on: [p5-07-plan-f01-accounts.f1-resend-not-counted-yet]
@@ -13,9 +13,9 @@ parent: p5-07-plan-f01-accounts
 depth: 1
 source: review of p5-07-plan-f01-accounts round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T07:41:51+0530
+branch: 
 ---
 
 # p5-07-plan-f01-accounts.f2-link-reason-after-24h — fix surviving finding: link-reason-after-24h
@@ -110,3 +110,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
   one, so (b) alone does not meet ADR 0007 Decision 4; (c) keep the whole record longer: keeps the address, against
   Risk 16. Add a 25-hour open test to 01's AC1 group (card 04's). Round 2 Low 6 (erasing `accounts_links` by address,
   not only user id) touches the same record: the coordinator routes it to the deletion plan.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
