@@ -34,7 +34,7 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 2 of round 1 of `p6-f02-pending-test-suites`, verbatim, and its fix: "ADR 0010 now contradicts the shipped
+- [x] AC1 — Finding 2 of round 1 of `p6-f02-pending-test-suites`, verbatim, and its fix: "ADR 0010 now contradicts the shipped
   script. Decision 2 says `npm test` runs "exactly" the glob command. Decision 8 says a change to the script's runner is a new,
   superseding ADR. E4 still cites `package.json` `test` at `6e01f17`. The ADR is `proposed` (templates/adr.md: it becomes
   accepted only at the gate), and AGENTS.md forbids editing only accepted ADRs, so amending Decisions 2, 8 and E4 is enough;
@@ -45,7 +45,7 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
   of ADR 0010 to describe the `tests/PENDING` runner (the file's format, the checks that fail `npm test` loudly, the node
   flags and the hook unchanged, the hand-run command that still runs a pending suite); do **not** supersede the ADR, and do not
   change its status.
-- [ ] AC2 — Every other mention of the old command in ADR 0010 (Decisions 4-5, Consequences, Context) still reads true after
+- [x] AC2 — Every other mention of the old command in ADR 0010 (Decisions 4-5, Consequences, Context) still reads true after
   AC1, and `adr/INDEX.md`'s line count for 0010 is updated.
 
 ## Files to load
@@ -64,7 +64,7 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card) on 2026-12-29, 2 items fixed: Decision 2 pointed at Decision 4's single-file command for the hand-run of a whole suite (reworded), and the `todo` alternative misstated `node:test`'s `todo` semantics (corrected; E3 extended with its source). One decision (test tooling, unchanged in scope); Alternatives rejected non-empty, four rows added, each with a reason and a trigger; no cost claim; the runner's behaviour re-measured in a temp folder (E20); no accepted ADR contradicted (0002 Decision 6 untouched); no new abstraction. Status stays `proposed`; not superseded. 169 lines, INDEX kept. `known-issues-rule.sh` and `gate-records.sh` pass.
 
 ## Review
 
@@ -75,3 +75,8 @@ gate does not take it until this card passes (HANDOFF §Known gaps).
 
 - 2026-12-29 implementer of `p6-f02-pending-test-suites`: seeded from that card's round 1 finding 2, on the coordinator's instruction. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3 (architect, Opus 5.5 high): amended `adr/0010-test-tooling.md` in place (still `proposed`), read-only against ebook-app master `8e07e63`.
+  - AC1: Decision 2 now gives the command with `<files>` = the glob minus `tests/PENDING` directories, the line format, the loud failures (every bad line named, exit 1 before any test; empty file list refused), the unchanged flags and hook, the hand-run command for a pending suite, and the two Low gaps carried by `p6-f02-pending-test-suites.m1-gathered`. Decision 8 defines a runner change (runner, flags, which files are tests, Decision 2's `tests/PENDING` rules) and what is not one (a `tests/PENDING` line; a fix that makes the script match Decision 2). E4 cites `6b329e8`, merged `07bc831`, unchanged at `8e07e63`. New E20: the `8e07e63` script re-run in a scratch temp folder (skip, no-file, four bad lines) plus the master runs from the pending-test-suites card. E3 gains the default-pattern, `todo` and `--test-skip-pattern` lines (nodejs.org/api/test.html).
+  - Alternatives added: do not merge test-first branches (the superseded HANDOFF row; dropped because `claim.sh` exits 3 on a closed unmerged chain and the chain rules require the merge), `todo` marks, glob exclusion, a runner file of its own.
+  - AC2: Decision 4 (hand-run, now "pending or not"), Consequences (two new accepted costs: pending suites unseen by `npm test`; a 1,685-character inline script pinned by 21 tests), the `tsconfig` constraint (was "the card that lands the first `tests/` suite adds it"; that suite landed at `8e07e63` without it, so now an uncarded follow-up), Revisit when (a runner change; a stale line) and Context checked. `adr/INDEX.md`: line count 135 -> 169, trigger names `tests/PENDING`.
+  - For the coordinator: the `tsconfig.json` `include` of `tests/**` is not carded; it is listed under the ADR's Follow-ups.
