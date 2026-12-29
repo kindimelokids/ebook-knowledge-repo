@@ -4,10 +4,10 @@ title: Fix surviving finding — no-opening-exemption
 phase: 0
 agent: implementer
 status: todo
-modules: [factory/scripts/tests/any-tool.sh, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.m1-gathered.md, projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.md]
+modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p0f-48-any-tool-check-holes.m2-gathered
 depth: 1
 source: review of p0f-48-any-tool-check-holes.m2-gathered round 2, 2026-12-29
@@ -29,28 +29,55 @@ branch:
 7. [Review](#review)
 8. [Handoff log](#handoff-log)
 
+## Goal
+
+**Coordinator decision 2026-12-29, owner-delegated: recommended option.** The AC3 exemption of the parent card is
+dropped. Two rounds show that any "opening" exemption makes silent misses (wrapped lines, indented continuations,
+abbreviations), while the problem it solved was a Low, a loud false positive. So: a capitalised "Agent tool(s)" is
+flagged everywhere, as `p0f-48-any-tool-check-holes.m1-gathered` did (`5ff572d8`); neutral prose that trips it gets
+reworded; loud over-matching is preferred to silent misses. The parent's two Lows (2: "e.g. Agent tool" is exempt;
+3: no check that the original line is printed) are folded into this card by the same decision. Implementer: Sonnet,
+high effort. Reviewer: `reviewer-code`, Opus, high effort. Kept from the parent: a backticked `agent` tool in any
+case, and URL blanking that stops at `|` and a backtick. A real line that now fails is reworded and listed in the
+handoff log (at 2026-12-29 `5ff572d8`'s rule gives 0 FAIL on both real repos, so none is expected).
+
 ## The finding, verbatim
 
 Paste the reviewer's row and its concrete failure from `p0f-48-any-tool-check-holes.m2-gathered`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+> | 1 | High | factory/scripts/tests/any-tool.sh:31 (OPEN `^[[:space:]]*`), header :13 | The rule exempts any "Agent tool" at the start of a line, indented or not, and treats it as a sentence opening. The factory's markdown is hard-wrapped, so a mid-sentence use often lands at a line start: a wrapped sentence, or the indented continuation of a list item. No test covers a wrapped line. The self-test at :128 treats an indented line ("  Agent tools differ...") as an opening. This is the same silent miss as round-1 High 1, and this card introduced it: `5ff572d8` (before the card) flags both lines below. `2da2d535` and `e80bff54` pass them. Rule files already wrap mid-sentence before a capitalised word after "the"/"a"/"with" (e.g. factory/standards/review-loop.md:48, factory/agents/researcher.md:42). | An agents file holding `1. For each card in review, spawn one fresh reviewer with the` / `   Agent tool, and wait for its verdict before the next card.` and `Spawn one reviewer per card with the` / `Agent tool and wait for its verdict.` prints "ok no Claude-only name ..." at the release commit. At `5ff572d8` it prints FAIL for :9 and :12. The rule reaches Codex and the check says ok. |
+>
+> Folded in by the decision above, the parent's Lows: 2 (`[[:alpha:]][.] `): "e.g. Agent tool" and "i.e. Agent tool" mid-sentence are exempt, so "Spawn one, e.g. Agent tool, per card." and "Use the tool, i.e. Agent tool." pass silently. 3: no test checks that the original line is printed and not a blanked copy.
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+d=$(mktemp -d); mkdir -p "$d/factory/agents"; printf '# A\n## INDEX\n' > "$d/AGENTS.md"; printf '@AGENTS.md\n' > "$d/CLAUDE.md"
+printf 'Spawn one reviewer per card with the\nAgent tool and wait for its verdict.\n' > "$d/factory/agents/y.md"
+/bin/bash factory/scripts/tests/any-tool.sh "$d"
 ```
 
-Observed 2026-12-29: <what happens>
+Observed 2026-12-29 (round-2 reviewer, release commit `4fef0580`): prints "ok no Claude-only name ..." for the wrapped line; at `5ff572d8` it prints FAIL for it.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — The reproduction now prints a FAIL line naming the wrapped line, and so do the reviewer's two wrapped
+      probes ("1. For each card in review, spawn one fresh reviewer with the" / "   Agent tool, and wait ..." and
+      "Spawn one reviewer per card with the" / "Agent tool and wait ..."). The probes are self-tests that must be
+      flagged; they pass on the current script, so they fail first.
+- [ ] AC2 — The class: a capitalised "Agent tool(s)" is flagged at every position, with no exemption. Self-tests that
+      must be flagged: "e.g. Agent tool", "i.e. Agent tool" (as in "Spawn one, e.g. Agent tool, per card."), and the
+      four opening probes of the parent's AC3 ("Agent tools differ by product; read AGENTS.md first.",
+      "## Agent tools", "| Agent tool | Notes |", "Read it. Agent tools differ."). The opening exemption
+      (`OPEN`) and the `agent_tool_uses` blanking are removed. Kept: a backticked `agent` tool in any case; URL
+      blanking that stops at `|` and a backtick; the m1 cases (`The Agent tool-use loop`, `A non-Agent tool`, lowercase
+      "the agent tool" still pass). The header lists what is matched and that nothing is exempt. Both real repos
+      are run; any line that now fails is reworded, and each edit is listed in the handoff log.
+- [ ] AC3 — A regression check fails without the fix: the AC1 and AC2 cases fail on the current script (first run
+      shown). A check that the defect report prints the original line, not an altered copy (parent Low 3), e.g.
+      "Read it. Agent tools differ. Use the Agent tool." reports that text.
+- [ ] AC4 — Every file in `factory/scripts/tests/` passes under `/bin/bash` 3.2.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,16 +86,20 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/scripts/tests/any-tool.sh` | the defect |
 | `projects/ebook-generator/board/done/p0f-48-any-tool-check-holes.m2-gathered.md` | the parent's round-2 verdict |
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Factory — a script card | the gate |
 
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
+- A name split across two lines ("the Agent\ntool"): missed before the parent card too; a line-based check cannot see it.
+- The router check (`p0f-51-router-check-other-claude-files`).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
