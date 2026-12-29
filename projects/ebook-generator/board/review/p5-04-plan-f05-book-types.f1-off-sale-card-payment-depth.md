@@ -103,8 +103,20 @@ The rule forbids adding a check to the confirmed path, so `p6-f02-04`'s and `p6-
 ## Review
 
 - Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper: HANDOFF §Decisions 2026-12-28). Author: `planner`, Opus 5.5 at `high`.
-- Round 1: pending — **not** a reviewer who graded either round of `p5-04-plan-f05-book-types`
-- Round 2: pending — fresh
+- Round 1: PASS, 2026-12-29 (a fresh `reviewer-plan`, Opus 5.5 at `high`, who graded neither round of `p5-04-plan-f05-book-types`)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | projects/ebook-generator/plans/feature-05-book-types.md:27-29 ("`reviewer-code` at Opus 5.5 `high` (no payment, refund or deletion code here); authors Sonnet 5.5 `medium`, `high` for page fit (08, 09)") vs :36 (row 11 "implementer (high) \| xhigh (payment code …)") | The fix regraded row 11 but left the Phase-table preamble unchanged. That preamble still says the plan has no payment code and that authors run at Sonnet `medium`. The plan now contradicts itself on the exact point the High was about. | A coordinator or next planner reads the preamble as the plan's grading rule ("no payment … code here") and takes row 11's `xhigh` for a typo, or copies the preamble into a later plan. Card 11's own §Review (line 106) is correct and is what governs the claim, so the fix still holds. This will confuse the next session but breaks nothing. |
+| 2 | Low | projects/ebook-generator/board/todo/p6-f05-11-case-and-picture-off-sale.md:58-59 ("… refund-owed (`p6-f09-11` AC5) …"), :85 (Files to load `board/todo/p6-f09-11-pay-and-refund-e2e.md`) | `p6-f09-11` is not in card 11's transitive depends_on (closure walked: 70 cards, f09-11 absent; it hangs off f09-10). It runs in parallel with card 11. AC3 cites it only as the source of the rule, and the test itself is defined without it. But the Files-to-load path pins `board/todo/`, while every other upstream card is cited at `board/done/`. This is the same class as known-issues-f05 §5 finding 4(a). | When card 11 is claimed, f09-11 may already be in `in-progress/`, `review/` or `done/`, and the path fails to resolve. An `xhigh` reviewer could also read "always ends delivered, refunded or refund-owed (f09-11 AC5)" as asking for f09-11's end-of-run count, which card 11 cannot run. That costs one round of dispute. It is not a money-loss path. |
+
+Notes: High fixed: card 11 §Review reviewer-code Opus 5.5 xhigh (payment code), author Sonnet 5.5 high, matching f02-07/-11, f09-08/-10 and HANDOFF §Decisions 2026-12-28; plan row 11 matches. AC3's rule exact and testable (type off between billing.pay start and fake capture; acceptance happens once; also catches an indirect for-sale check e.g. in catalog.quote). 5 ACs, 112 lines. Forward walk: new test needs f02-11 and f02-07, both in closure. Backward walk: only tests/f05-on-sale changes; f05-10 turns types on via setTypeForSale; f05-04 depends on 11. Exclusivity over 110 open cards (parent/child shared): 0 app pairs, card 11 in none, no cycle, no missing dep; 14 factory/planning pairs (the only one with this card is p0f-55-lean-review.m1-gathered on the whole specs dir vs feature-05, pre-existing; fix commit cb7b6aa4 edited no spec). known-issues-rule.sh and any-tool.sh exit 0. known-issues-f05 §5 carried by card 11; the plan's Entry table has no §5 row (out of the fix card's scope, not graded). HEAD ca64ef8.
+````
+
+Closure: Passed. Findings 1-2 to `specs/features/known-issues-f05.md`.
 
 ## Handoff log
 

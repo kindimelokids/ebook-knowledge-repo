@@ -88,6 +88,7 @@ any case or picture template exists.
 | `projects/ebook-generator/specs/features/known-issues-f09.md` §p5-05-plan-f09-payments round 1, findings 2-8; round 2, findings 11-15 | by the rule (tagged `catalog`, `orders`, `languages`) |
 | `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (header: `languages`) |
 | `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types round 2, findings 2-5 | by the rule (tagged `orders`, `catalog`, `app`); findings 3-5 are this card |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2 | by the rule (tagged `orders`, `billing`, `catalog`); both findings are about this card |
 
 Known-issues lists by the rule for `catalog`, `orders`, `src/app`, `languages`: the four above (re-run 2026-12-29). The
 f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one follows.
@@ -110,3 +111,4 @@ f01, f04 and f11 sections tagged `app` or `orders` belong to cards this one foll
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-04-plan-f05-book-types` round 1 fix (High 1: D10 enforced by a card). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth`: regraded to payment code (reviewer Opus 5.5 `xhigh`, author Sonnet 5.5 `high`); AC3 gains the rule that the `PaymentConfirmed` path never reads `typeForSale`, with its test. Still 5 criteria.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth` round 1 (PASS): Files to load gains `known-issues-f05.md` §p5-04-plan-f05-book-types.f1-off-sale-card-payment-depth round 1, findings 1-2. No criterion changed.
