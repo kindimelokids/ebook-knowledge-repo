@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards
 title: Decide whether a code card that closes by splitting merges its branch
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,6 +13,8 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T10:04:50+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards — Decide whether a code card that closes by splitting merges its branch
@@ -146,3 +148,4 @@ not run: it fails on master already, `p0f-57`).
   detail, the reviewer's `merge-base` check, and `implementer.md` step 1. `worktree.sh` needs no
   card. Released to review for `reviewer-spec` round 1. Next: review; on PASS, nothing to clean
   in `../ebook-app` (this card wrote nothing there).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
