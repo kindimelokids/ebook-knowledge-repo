@@ -156,6 +156,31 @@ for line in 'Spawn with the Agent tool (https://code.claude.com/docs/en/sub-agen
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
   expect "self-test: the report prints as written: $line" "$([ "$(names_in "$T/ok")" = "$T/ok/factory/agents/y.md:1:$line" ] || echo "report was: $(names_in "$T/ok")")" none
 done
+# p0f-48.m4 AC1: quotes, tags, links, strikethrough or brackets around "Agent" alone do not hide it
+LQ="$(printf '\342\200\234')"; RQ="$(printf '\342\200\235')"; LS="$(printf '\342\200\230')"; RS="$(printf '\342\200\231')"
+for line in 'Use the "Agent" tool here.' "Use the 'Agent' tool here." "Use the ${LQ}Agent${RQ} tool here." "Use the ${LS}Agent${RS} tool here." \
+  'Use the <b>Agent</b> tool here.' 'Use the <em>Agent</em> <code>tool</code> here.' 'Use the [Agent](x) tool here.' 'Use the [Agent](../a/b.md) tool here.' \
+  'Use the ~~Agent~~ tool here.' 'Use the (Agent) tool here.' 'Use the {Agent} tool here.' 'Use the Agent<br>tool here.' 'Use the "Agent tool" here.' '<Agent tool name> is not an inline tag.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
+# p0f-48.m4 AC2: any Unicode space, dash or zero-width character, or an entity, between the words
+ZW="$(printf '\342\200\213')"; ENDASH="$(printf '\342\200\223')"; EMDASH="$(printf '\342\200\224')"; NBHY="$(printf '\342\200\221')"
+THIN="$(printf '\342\200\211')"; NNBSP="$(printf '\342\200\257')"; IDEO="$(printf '\343\200\200')"; BOM="$(printf '\357\273\277')"
+for line in 'Use the Agent&nbsp;tool here.' "Use the Agent${ZW}tool here." "Use the Agent${ZW} tool here." "Use the Agent ${ZW}tool here." \
+  "Use the Agent${ENDASH}tool here." "Use the Agent ${EMDASH} tool here." "Use the Agent${NBHY}tool here." "Use the Agent${THIN}tool here." \
+  "Use the Agent${NNBSP}tool here." "Use the Agent${IDEO}tool here." "Use the Agent${BOM}tool here." 'Use the Agent&#160;tool here.' 'Use the Agent&ndash;tool here.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
+for line in 'Use the "agent" tool here.' 'See [Agent](x) and the tool.' 'Agent (tool-use) is not meant.' '| Agent | Tool |'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
+done
+printf 'Use the %sAgent%s tool here.\n' "$LQ" "$RQ" > "$T/ok/factory/agents/y.md"
+expect "self-test: the report prints a curly-quoted line as written" "$([ "$(names_in "$T/ok")" = "$T/ok/factory/agents/y.md:1:Use the ${LQ}Agent${RQ} tool here." ] || echo "report was: $(names_in "$T/ok")")" none
+printf 'Fine.\377 Use the Agent tool.\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: a file that is not UTF-8 is reported, not skipped" "$(names_in "$T/ok")" some
 # p0f-48.m2 AC4: a backticked name is the tool in any case
 for line in 'Dispatch with the `agent` tool.' 'Dispatch with the `agent` tools.' 'Dispatch with `Agent tool`.' 'Dispatch with `agent tool`.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
