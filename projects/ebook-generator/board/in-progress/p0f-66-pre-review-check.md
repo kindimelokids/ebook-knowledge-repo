@@ -62,7 +62,7 @@ Coordinator decision, owner-delegated: recommended option.
 
 ## Pre-flight
 
-- [x] AC-to-evidence table, mutants, all `factory/scripts/tests/*.sh` pass.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card) on 2026-12-29, 2 items fixed (a surviving mutant, which gained a test; a whole-file false positive in check (b), which now reads added lines only). AC-to-evidence table, mutants, all `factory/scripts/tests/*.sh` pass.
 
 Tests were committed first and failed (62 failing; no script yet), then the script was added. Run under /bin/bash 3.2.
 `module_overlap` is called from lib.sh, not copied (a test greps for both).
