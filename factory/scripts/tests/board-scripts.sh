@@ -127,6 +127,13 @@ printf '## Review — outcome: FOLDED into some-list.md\n\n- Round 1: pending\n\
 printf '## Review\n\n```\n## Review — outcome: FOLDED into x.md\n```\n' | make_card review fold-fenced claimed_by=me "claimed_at=$NOW" review_round=1 depth=0
 twice_failed | pasted there 2; make_card todo there.f1-slug </dev/null; twice_failed | pasted risky 2
 for c in c44-a c44-b c44-c c44-d c44-e c44-f c44-g; do make_card todo "$c" </dev/null; done
+# p0f-46: a quoted closing heading in a review that is not in a fence, and cards for the rest.
+q46() { { printf '## Review\n\n'; round 1; printf 'VERDICT: FAIL\n\nIt quotes how a split ends:\n\n%s\n\n' "$1"; round 2; printf 'VERDICT: FAIL\n'; } | pasted "$2" 2; }
+q46 '## Review — round 2 outcome: SPLIT' q46-split
+q46 '## Review — round 2 outcome: ACCEPTED LIMITATION' q46-acc
+q46 '## Review — round 2 outcome: SPLIT' q46-done
+for c in c46-a c46-b c46-c c46-d c46-e c46-k; do make_card todo "$c" </dev/null; done
+make_card todo c46-s repo=ebook-app </dev/null
 make_card todo park <<'EOF'
 ## Review
 
@@ -1020,6 +1027,109 @@ FACTORY_WT_ROOT="$TMP/oldlink" \
 check "38 AC5 an old shared link is not followed"       refused "$A" worktree create old-link
 check "38 AC5 ... and the message says what it is"      says "knowledge-repo checkout"
 check "38 AC5 ... and nothing was made in this repo"    equal "$(git -C "$A" status --porcelain)" ""
+
+# --- p0f-46: quoted markers, hooks and kept copies ------------------------------
+reset_to_origin "$A"; reset_to_origin "$B"; rm -f "$A"/.git/factory-kept.*
+# A closing heading that a review quotes closes nothing; one the script wrote does.
+check "46 AC1 a quoted SPLIT heading: done is refused"   my refused "$A" release q46-done done
+check "46 AC1 ... as a card with no closing record"      says "no closing record"
+check "46 AC1 ... and the split is not refused"          my run "$A" split q46-split slug
+check "46 AC1 ... it writes its own marker"              equal "$(grep -c '^## Review — round 2 outcome: SPLIT$' "$A/$BOARD_REL/review/q46-split.md")" 2
+printf '\nVERDICT: FAIL\n' >> "$A/$BOARD_REL/review/q46-split.md"; publish "$A" q46-split || abort q46-split
+check "46 AC1 ... the card stays split"                  my refused "$A" split q46-split two
+check "46 AC1 ... says so"                               says "split already"
+check "46 AC1 ... and can close"                         my run "$A" release q46-split done
+check "46 AC1 a quoted ACCEPTED heading: not refused"    my run "$A" split --accept q46-acc slug
+
+# A hook that changes files must not make the script take a commit of the user's for its own.
+reset_to_origin "$A"; rm -f "$TMP/landed-46"
+printf '#!/bin/sh\ncase "${GIT_INDEX_FILE:-}" in *factory-index*) echo hooked > hooked.txt; git add hooked.txt ;; esac\n' > "$A/.git/hooks/pre-commit"; chmod +x "$A/.git/hooks/pre-commit"
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > userwork-46.txt && "'"$REAL_GIT"'" add userwork-46.txt && "'"$REAL_GIT"'" commit -qm user -- userwork-46.txt )
+fi ;; esac'
+check "46 AC1 a hook edits files, a commit lands first"  shimmed "$A" claim c46-a
+check "46 AC1 ... the user's commit is not undone"       equal "$(git -C "$A" show HEAD:userwork-46.txt 2>/dev/null)" x
+check "46 AC1 ... nor on origin"                         equal "$(git -C "$A" show origin/master:userwork-46.txt 2>/dev/null)" x
+rm "$A/.git/hooks/pre-commit"; reset_to_origin "$A"
+
+# An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
+reset_to_origin "$A"
+pre_push "unset GIT_DIR GIT_INDEX_FILE; cd '$A' && echo staged-by-hook >> '$A/$BOARD_REL/in-progress/c46-b.md' && git add '$A/$BOARD_REL/in-progress/c46-b.md'"
+check "46 AC2 an edit that a hook staged: refused"       refused "$A" claim c46-b
+check "46 AC2 ... is kept, and the place is said"        kept_has staged-by-hook
+check "46 AC2 ... and the claim is undone"               in_col "$A" todo c46-b
+check "46 AC2 ... with nothing left over"                equal "$(git -C "$A" status --porcelain)" ""
+reset_to_origin "$A"
+pre_push "echo typed-3 >> '$A/$BOARD_REL/in-progress/c46-c.md'"
+mkdir "$TMP/cpfail"; printf '#!/bin/sh\nexit 1\n' > "$TMP/cpfail/cp"; chmod +x "$TMP/cpfail/cp"
+no_cp() { ! PATH="$TMP/cpfail:$PATH" run "$@"; }
+check "46 AC2 a copy that cannot be made: refused"       no_cp "$A" claim c46-c
+check "46 AC2 ... the edited file is not replaced"       grep -q typed-3 "$A/$BOARD_REL/in-progress/c46-c.md"
+check "46 AC2 ... and the message says so"               says "could not be copied"
+rm -f "$A/$BOARD_REL/in-progress/c46-c.md" "$A/.git/hooks/pre-push"; reset_to_origin "$A"; rm -rf "$TMP/cpfail"
+
+# Two commits on top of ours: the printed way to give the move up keeps both.
+rm -f "$A/mine-5.txt" "$A/mine-6.txt"
+printf '#!/bin/sh\n[ -e mine-5.txt ] && exit 0\nunset GIT_INDEX_FILE\necho x > mine-5.txt; echo x > mine-6.txt\ngit add mine-5.txt; git commit -qm mine-5 -- mine-5.txt\ngit add mine-6.txt; git commit -qm mine-6 -- mine-6.txt\n' > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
+pre_push :
+check "46 AC3 two commits right after ours: refused"     refused "$A" claim c46-c
+rm "$A/.git/hooks/pre-push" "$A/.git/hooks/post-commit"
+give_up="$(sed -n 's/^ *To give the move up: //p' "$TMP/out")"
+check "46 AC3 ... the printed way to give it up works"   bash -c "${give_up:-false}"
+check "46 AC3 ... the card is back"                      in_col "$A" todo c46-c
+check "46 AC3 ... and both commits are still there"      equal "$(git -C "$A" show HEAD:mine-5.txt 2>/dev/null)$(git -C "$A" show HEAD:mine-6.txt 2>/dev/null)" xx
+reset_to_origin "$A"; rm -f "$A/mine-5.txt" "$A/mine-6.txt"
+
+# A merge with conflicts, a merge that put an edit aside, and a worktree root that is a link.
+reset_to_origin "$A"; reset_to_origin "$B"
+echo theirs-46 >> "$B/$H"; publish "$B" theirs-46 || abort theirs-46
+echo ours-46 >> "$A/$H"; git -C "$A" commit -qam ours-46; git -C "$A" fetch -q; git -C "$A" merge -q origin/master >/dev/null 2>&1
+check "46 AC4 a merge that has conflicts: refused"       refused "$A" claim c46-d
+check "46 AC4 ... and is called a merge"                 says "merge"
+check "46 AC4 ... not an empty stash"                    silent "git stash list"
+check "46 AC4 the same for a release"                    refused "$A" release c46-d todo
+check "46 AC4 ... says it too"                           silent "git stash list"
+git -C "$A" merge --abort; reset_to_origin "$A"
+run "$A" worktree create c46-w || abort c46-w
+WN="$TMP/ebook-app-wt/a/c46-w"
+{ echo a > "$WN/t.txt"; git -C "$WN" add t.txt; git -C "$WN" commit -qm t; git -C "$WN" checkout -q -b side; git -C "$WN" commit -q --allow-empty -m s
+  git -C "$WN" checkout -q card/c46-w; git -C "$WN" commit -q --allow-empty -m m; echo edit >> "$WN/t.txt"
+  git -C "$WN" merge --autostash --no-commit --no-ff side >/dev/null 2>&1; } || true
+[ -e "$(git -C "$WN" rev-parse --absolute-git-dir)/MERGE_AUTOSTASH" ] || abort "no merge autostash"
+check "46 AC4 a merge with an autostash: not removed"    refused "$A" worktree remove c46-w
+check "46 AC4 ... and the message says why"              says "autostash"
+git -C "$WN" merge --abort
+check "46 AC4 ... the edit comes back"                   equal "$(tail -n 1 "$WN/t.txt")" edit
+git -C "$WN" checkout -q -- t.txt
+check "46 AC4 ... and then it is removed"                run "$A" worktree remove c46-w
+git -C "$APP" branch -q -D side 2>/dev/null || true
+mkdir "$TMP/real-wt"; ln -s "$TMP/real-wt" "$TMP/link-wt"
+run "$A" claim c46-s && FACTORY_WT_ROOT="$TMP/link-wt" run "$A" worktree create c46-s || abort c46-s
+git -C "$TMP/real-wt/c46-s" checkout -q --detach; echo x > "$TMP/real-wt/c46-s/loose.js"
+FACTORY_WT_ROOT="$TMP/link-wt" run "$A" cleanup
+check "46 AC4 a root through a link: the worktree is live" says "live: $TMP/real-wt/c46-s"
+check "46 AC4 ... and not stray as well"                 silent "stray:"
+FACTORY_WT_ROOT="$TMP/link-wt" \
+check "46 AC4 ... its uncommitted file is found"         refused "$A" release c46-s review
+check "46 AC4 ... and named"                             says "loose.js"
+rm "$TMP/real-wt/c46-s/loose.js"
+FACTORY_WT_ROOT="$TMP/link-wt" run "$A" worktree remove c46-s
+
+# What the script wrote itself is not copied; the copies that are made are listed.
+reset_to_origin "$A"; rm -f "$A"/.git/factory-kept.*
+shim 'case " $* " in *" add -- "*) [ -n "${GIT_INDEX_FILE:-}" ] || { echo "index.lock exists" >&2; exit 128; } ;; esac'
+check "46 AC5 the script's own half-written card"        not_shimmed "$A" claim c46-k
+check "46 AC5 ... is undone"                             says "nothing was moved"
+check "46 AC5 ... without a copy of it"                  test -z "$(ls "$A"/.git/factory-kept.* 2>/dev/null)"
+echo "an edit" > "$A/.git/factory-kept.99.todo.c46-x.md"
+run "$A" cleanup
+check "46 AC5 cleanup lists a kept copy"                 says "factory-kept.99.todo.c46-x.md"
+run "$A" cleanup --apply
+check "46 AC5 ... and --apply keeps it"                  test -f "$A/.git/factory-kept.99.todo.c46-x.md"
+rm "$A/.git/factory-kept.99.todo.c46-x.md"; run "$A" cleanup
+check "46 AC5 ... with none, nothing is listed"          silent "factory-kept"
+check "46 AC5 claim-protocol.md says what they are"      grep -q 'factory-kept' "$FACTORY_DIR/standards/claim-protocol.md"
+reset_to_origin "$A"
 
 not_in()   { [ ! -f "$A/$BOARD_REL/$1/$2.md" ]; }
 not_grep() { ! grep -qF -- "$1" "$2"; }
