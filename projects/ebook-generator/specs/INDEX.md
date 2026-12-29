@@ -37,7 +37,7 @@ from their cards by `p0f-55-lean-review` (`factory/standards/review-loop.md` §F
 |---|---|---|---|
 | 01 | [features/known-issues-f01.md](features/known-issues-f01.md) | You plan (Phase 5) or build (Phase 6) flow F1 | 149 |
 | 02 | [features/known-issues-f02.md](features/known-issues-f02.md) | You plan or build flow F2 | 95 |
-| 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 178 |
+| 03 | [features/known-issues-f03.md](features/known-issues-f03.md) | You plan or build flow F3 | 199 |
 | 04 | [features/known-issues-f04.md](features/known-issues-f04.md) | You plan or build flow F4 | 153 |
 | 05 | [features/known-issues-f05.md](features/known-issues-f05.md) | You plan or build flow F5 | 122 |
 | 06 | [features/known-issues-f06.md](features/known-issues-f06.md) | You plan or build flow F6 | 161 |

@@ -10,6 +10,7 @@
 2. [Medium](#medium) — 9 entries; each can change a criterion of `feature-03-generation.md`
 3. [Low](#low) — 6 entries; terms, traces, Given / when / then form
 4. [p5-02-plan-f03-generation round 1, findings 4-9](#p5-02-plan-f03-generation-round-1-findings-4-9) — `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `book-model`, `library`: render and blob-store adapters unwired, card 03's Files to load, the judge's stand-in marks, the `Profile` type; Lows: factory collisions, the time type
+5. [p5-02-plan-f03-generation round 2, findings 3-7](#p5-02-plan-f03-generation-round-2-findings-3-7) — `library`, `blob-store`, `generation`, `db`, `orders`, `catalog`: a refused save's orphan file, card 02's review depth (carried by fix card f2 AC4), fixtures and the database clock; Lows: f02-13's Goal, f02-14's catalog load
 
 ## How to use this list
 
@@ -176,3 +177,23 @@ Modules: `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `bo
 | 7 | Medium | board/todo/p6-f03-02-first-version-in-library.md:35; plan :55, :61 | Card 02, `jobSpec.profile` and `createBook(userId, profile)` all depend on a `book-model` `Profile` type. Card 01's criteria do not create it, the map's `book-model` row does not list it, and Risk 12's map edits do not add it. | 02 has to add `Profile` to `book-model` (not its module; 01 is done by then) or define it inside `library`. f02-14 then builds `jobSpec.profile` against no shared type. |
 | 8 | Low | plans/feature-03-generation.md:222 (Risk 15) | Risk 15 counts 5 factory collisions and says none is this plan's. Counting parent and child paths, `p0f-55-lean-review.m1-gathered` (module `projects/ebook-generator/specs`) also overlaps p5-02 itself, which still holds the feature file in review, and p5-03 to p5-09: 13 pairs in all. | p0f-55.m1 can be claimed while round-1 fixes to this card edit `feature-03-generation.md`. |
 | 9 | Low | plans/feature-03-generation.md:51 | "Times are absolute" does not say which type (ISO string, Date or epoch ms). 08 AC2 and 12 AC4 assert "exactly the fields". | f02-13's fake events and 12's published events can differ in the type of `at`/`lateAt` and fail a strict equality. |
+
+## p5-02-plan-f03-generation round 2, findings 3-7
+
+Source: `board/*/p5-02-plan-f03-generation.md` §Review, round 2 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on Highs 1-2, split into `p5-02-plan-f03-generation.f1-image-count-per-chapter` and
+`.f2-fence-decides-outcome`), on `67c4688`. Copied word for word; not fixed by that card.
+Modules: `library`, `blob-store`, `generation`, `db`, `orders`, `catalog`
+(`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | specs/features/feature-03-generation.md:116 (AC17 "nothing of it stays"); board/todo/p6-f03-02-first-version-in-library.md:40-41 (AC2 puts the file, AC3 "no file reference") | A save refused by the fence keeps its file. `blob-store.put` runs before the version commits, under a key never reused, and 02 AC3 only drops the reference. | Every save refused at the 24-hour mark leaves the user's full screen PDF in the blob folder after the refund. Nothing points to it, so account deletion (map rule 8) never finds it. A reviewer reading 02 against AC17's "nothing of it stays" fails 02. |
+| 4 | Medium | board/todo/p6-f03-02-first-version-in-library.md:74 | The fence in `addVersion` now decides whether an order is delivered or refunded, yet 02 is still reviewed at Opus `high` with a Sonnet `medium` author. Card 12 is `xhigh` because its event decides a refund. The review-depth rule (HANDOFF 2026-12-28) asks `xhigh` for refund code. | Suppose 02's fence checks Postgres `now()` (the time the transaction started) instead of the time at commit. A save whose transaction starts before the mark then commits after it, which is the case finding 2 depends on, and a `high` review is less likely to catch it. |
+| 5 | Medium | board/todo/p6-f03-08-attempt-policy-tests.md:41 (fixture "save still under way at 24 hours", injected clock); board/todo/p6-f03-16-every-order-ends-e2e.md:39 (injected or accelerated clock); plan :62 ("by the database clock") | The fence reads the database clock, but the fixtures that test it advance an injected app clock. No card says how a fixture reaches Postgres's clock or makes `endAt` past by it. | The test writer advances the app clock to 24 h while Postgres shows real time, so `addVersion` commits and the fixture fails against a correct fence. Or the implementer compares `notAfter` with the app clock, which contradicts the interface. |
+| 6 | Low | board/todo/p6-f02-13-deadline-tests.md:34 | The Goal still says the suite is "written against module-map's interfaces", but the card now loads the plan's §Generation interface for exact payloads. | The test writer follows the Goal and uses the map rows, which have no payloads. That is the drift round-1 finding 3 meant to close. |
+| 7 | Low | board/todo/p6-f02-14-deadlines-and-delay-notice.md (AC2; Files to load) | AC2 reads `imageCount` from `catalog.tier` (`p6-f02-06` AC2), but Files to load lists neither f02-06 nor the map's `catalog` row. | The implementer looks for `tier(id)`'s return shape in the code, or guesses the field name. |
+
+**Status at the split** (2026-12-29): finding 4 is carried by `p5-02-plan-f03-generation.f2-fence-decides-outcome` AC4
+(card 02 at Opus 5.5 `xhigh`, author Sonnet 5.5 `high`). Findings 3, 5, 6, 7 are open, for the fix cards' authors and the build
+sessions.

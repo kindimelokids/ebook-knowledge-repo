@@ -1,13 +1,14 @@
 ---
 id: p5-02-plan-f03-generation.f1-image-count-per-chapter
-title: Fix surviving finding — image-count-per-chapter
+title: "A book's image count covers its required places: the cover and every chapter opener"
 phase: 5
 agent: planner
+reviewer: reviewer-plan
 status: todo
-modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md]
+modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md, projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md]
 depends_on: []
 repo: knowledge-repo
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p5-02-plan-f03-generation
 depth: 1
 source: review of p5-02-plan-f03-generation round 2, 2026-12-29
@@ -34,23 +35,48 @@ branch:
 Paste the reviewer's row and its concrete failure from `p5-02-plan-f03-generation`'s round-2 verdict,
 **unedited**. Rewriting it is how a finding becomes a different, easier problem.
 
-> <finding, verbatim>
+````
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | board/todo/p6-f02-06-catalog-quote.md:45 (AC2); plans/feature-03-generation.md:55, :226 (Risk 18); board/todo/p6-f03-10-attempt-makes-book.md:39 (AC1); board/todo/p6-f03-16-every-order-ends-e2e.md:40 (AC2); against specs/features/feature-05-book-types.md:130-134 (AC21, AC22, owner Q11), :248 (A5), architecture/book-schema.md:62, :100 (`openerImage` required) | The fix sets each tier's total image count to Basic 5 and Premium 10. A Course book needs at least 1 + its chapter count: feature-05 AC21 and owner-kept Q11 make the cover and every chapter-opener image required, and schema 1.1 requires `openerImage`. A5 says no tier's count may be lower than that. No card limits the outline's chapter count: 01 AC1 allows "as many chapters as the outline". Risk 18 rejects "one per chapter" because of G6's one price per tier, but never weighs Q11 or A5. Owner-kept Q11 outranks the delegated Premium 10. Cost-model OQ2 also calls Basic's 5 only "a planning figure; feature 06 and `p4-09` decide the product's count". | Take a Basic Course order whose outline has 7 chapters, the mean in `p4-08`'s Basic books (58 chapters over 8 books). It needs 8 required images but gets 5. Either card 10 makes 5 pictures, `book-model.validate` refuses content with chapters missing `openerImage` (01 AC1, 06 AC1), and 06 AC4 fails each image place that has no picture. Every attempt then fails the same way and the order is refunded. Or the implementer makes 8 pictures, which breaks 10 AC1, 13's "k of m" and 16 AC2's "5 pictures". A Premium Course book with 10 or more chapters fails every time. 16 AC2's real 24-page DeepSeek run fails whenever the outline has 5 or more chapters. |
+````
 
 ## Reproduction
 
 ```sh
-<the exact command or steps that show the defect>
+cd knowledge-repo   # any checkout of master after the split commit
+grep -n 'AC21\|AC22\|A5 \|^| Q11' projects/ebook-generator/specs/features/feature-05-book-types.md
+grep -n 'openerImage' projects/ebook-generator/architecture/book-schema.md
+grep -n '5 images\|10 images' projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md
+grep -n 'imageCount\|^| 18 |' projects/ebook-generator/plans/feature-03-generation.md
+grep -n 'imageCount\|pictures' projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md
+grep -n 'as many chapters' projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md
+grep -n 'OQ2' projects/ebook-generator/architecture/cost-model.md
 ```
 
-Observed 2026-12-29: <what happens>
+Observed 2026-12-29: feature-05 AC21/Q11 (owner 2026-12-22) require the cover and every course chapter opener in every tier, A5 says required places ≤ the tier's count T, and schema 1.1 requires `openerImage` on every chapter. Yet f02-06 AC2 seeds a flat 5 (Basic) and 10 (Premium) images, `jobSpec.imageCount` is that flat number (plan :55), card 10 AC1 makes exactly `imageCount` pictures and 16 AC2 expects 5, while card 01 AC1 caps no chapter count. A 7-chapter Basic Course outline needs 8 required pictures, gets 5, and fails every attempt (06 AC1/AC4), so the order is refunded. Risk 18 (plan :226) weighs only G6, not Q11 or A5. Cost-model OQ2 calls Basic's 5 a planning figure.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — Given a Basic Course order whose outline has 7 chapters and a Premium one with 12, when the plan's
+      cards are followed, then each book gets every required picture (cover plus one opener per chapter, feature-05
+      AC21, Q11, A5, schema 1.1 `openerImage`) and optional pictures only up to the tier's figure, so no attempt fails
+      for a missing required picture. The plan records the choice as a delegated row (in feature-03's table, or Risk
+      18 rewritten) that weighs the owner-kept Q11, feature-05 AC21-AC22 and A5 against G6's one price per tier, with
+      at least these options: (a) a per-tier chapter cap held in `catalog` so that 1 + cap ≤ the tier's count; (b)
+      count = 1 + chapters + the tier's extra pictures, the extras admin-set in `catalog`; (c) the tier's count as a
+      floor, raised to 1 + chapters when the outline needs more. Each option shows its cost per book from cost-model I14
+      and C, notes cost-model OQ2 (Basic's 5 is a planning figure; feature 06 and `p4-09` set the product's count), and
+      the pick is marked "owner-delegated 2026-12-28: recommended option". An owner-kept answer outranks a delegated one.
+      Then `p6-f02-06` AC2, `p6-f02-14` AC2, `jobSpec` (plan §Generation interface), `p6-f03-01` AC1 (if a cap is
+      picked), `p6-f03-10` AC1/AC4, `p6-f03-13` AC1 and `p6-f03-16` AC2 all state the same rule, each card still ≤5 ACs,
+      and the figure is admin-set catalog data, never in code.
+- [ ] AC2 — The **class** is addressed, not only this instance: every other book type in the core-first slice (only
+      Course, plan Risk 5) and every card that names a picture count (`grep -n 'imageCount\|pictures\|k of m'` over the
+      `p6-f03-*` and `p6-f02-*` cards) is checked against A5; what was found is written in this card's Pre-flight.
+- [ ] AC3 — A regression check fails without the fix: the reproduction's greps, re-run, show no card or plan row
+      that fixes a flat picture count below 1 + chapters; on the parent's tree (`99c6e56`) the same check finds
+      f02-06 AC2's flat 5/10 and 16 AC2's "5 pictures".
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,23 +85,39 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
-| `projects/ebook-generator/board/done/p5-02-plan-f03-generation.md` | the parent's round-2 verdict |
+| `projects/ebook-generator/board/done/p5-02-plan-f03-generation.md` §Review (round 2) | the parent's round-2 verdict |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Generation interface, §Risks rows 5, 18 | `jobSpec.imageCount`; Course only; the flat count |
+| `projects/ebook-generator/specs/features/feature-05-book-types.md` §Acceptance criteria (AC21, AC22), §Assumptions (A5), §Open questions (Q11) | the owner-kept required places |
+| `projects/ebook-generator/architecture/book-schema.md` §How to read the schema (image places), §Field trace (the `CourseBody.chapters` row) | `openerImage` required |
+| `projects/ebook-generator/architecture/cost-model.md` §The other lines per book, §Basic's image count and text budget, §Owner questions (OQ2) | picture price I14, C, and OQ2 |
+| `projects/ebook-generator/specs/features/feature-03-generation.md` §Open questions (the delegated choices table), §Acceptance criteria (AC1, AC6) | where a delegated choice is recorded; "k of m" |
+| `projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md` §Acceptance criteria | the seeded counts |
+| `projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md` §Acceptance criteria (AC2) | builds `jobSpec` |
+| `projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md` §Acceptance criteria (AC1) | the outline's chapter count |
+| `projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md` §Acceptance criteria (AC1, AC4) | makes `imageCount` pictures |
+| `projects/ebook-generator/board/todo/p6-f03-13-progress-page.md` §Acceptance criteria (AC1) | "k of m" |
+| `projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md` §Acceptance criteria (AC2) | "5 pictures" |
+| `projects/ebook-generator/plans/feature-02-order.md` §Phase table (row 06) | the catalog card's row |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` INDEX only | the parent's round-1 and round-2 Mediums near this finding |
 
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
+- Finding 2 (the fence and the job's end): `p5-02-plan-f03-generation.f2-fence-decides-outcome`, which waits for this card.
+- The parent's Mediums and Lows (`known-issues-f03.md`); feature-05's own text (owner-kept, not edited here).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/high.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist (one kind: a planning card's plan and the cards it wrote) on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `high`
+- Reviewer agent: `reviewer-plan`, Opus 5.5 at `high` (a plan is paper: review depth by risk, HANDOFF §Decisions
+  2026-12-28). Author: `planner`, Opus 5.5 at `high`.
 - Round 1: pending — **not** a reviewer who graded either round of `p5-02-plan-f03-generation`
 - Round 2: pending — fresh
 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: created by split.sh from p5-02-plan-f03-generation round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filled in (severity, modules, finding verbatim, reproduction, ACs, reviewer) from the parent's round-2 verdict, finding 1.
