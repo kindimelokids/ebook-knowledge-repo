@@ -4,13 +4,13 @@ title: "Judge an order's topic: refused with a reason, sensitive with its kind, 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/metering, ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T13:27:39+0530
+branch: card/p6-f02-02-topic-check
 created: 2026-12-29
 ---
 
@@ -94,3 +94,4 @@ creates the modules this needs: `db` (local Postgres 17, `tx`, `query`, `migrate
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
