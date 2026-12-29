@@ -56,17 +56,17 @@ Observed 2026-12-29 (reviewer): `npm test` 46 of 46 pass and `tsc` clean; the Hi
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction's two edits (and the module `const`, the local `const` and the default
+- [x] AC1 — Given the reproduction's two edits (and the module `const`, the local `const` and the default
       parameter above), when `npm test` runs, then `test/no-literal-words.test.ts` fails on each, and on
       `<input type="submit" value="Send" />` (parent Medium 2): shown by running each against the real files in the test.
-- [ ] AC2 — The **class** is addressed, not only this instance. Owner-delegated 2026-12-29, recommended option: the
+- [x] AC2 — The **class** is addressed, not only this instance. Owner-delegated 2026-12-29, recommended option: the
       check is inverted. Every string literal and template-literal text containing a letter in the screen files
       (`src/app/**`, the `orders` screen files, the `ui-kit` components) is a finding, wherever it sits, except in these
       non-text positions: import and export specifiers, `t()` and `dir()` arguments, plain attributes that are not
       shown (`value` only on non-text input types, or not at all), object keys, comparisons, type positions,
       directives such as `'use client'`, and test ids. The real files have no finding: any English left is moved into
       `languages` keys (both catalogues, with the Hindi entry).
-- [ ] AC3 — A regression check fails without the fix: the six cases above fail against the real files, and pass again
+- [x] AC3 — A regression check fails without the fix: the six cases above fail against the real files, and pass again
       once reverted; `npm test`, `npx tsc --noEmit` and `APP_MODE=local npx next build` pass, and `AGENTS.md` stays clean.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
@@ -88,7 +88,24 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 1 item fixed
+  (`Notice`'s default `tone = 'info'` was a word-like string the new check found; the default is dropped, the
+  `=== 'warn'` comparison stays).
+  Base check, from this worktree: `chain.sh --check-base p6-f02-01-order-form.f1-no-word-outside-t` printed `ok: HEAD holds
+  every closed card of chain 'p6-f02-01-order-form'` (exit 0). Branch started from `chain.sh --tip` (`origin/card/p6-f02-01-order-form`).
+
+Evidence: tests first at `6ddebb2` (5 of 7 tests in `test/no-literal-words.test.ts` failing), fix at `f4b5517`. `npm test`
+gives 49 tests, 49 pass (Chrome headless for the screen tests); `npx tsc --noEmit` and `APP_MODE=local npx next build` are
+clean; `git status` after the suite shows only this card's files, `AGENTS.md` untouched. Real mutation run: writing the
+`steps` array and the template title into `order-form-screen.tsx` and `new/page.tsx` fails the screen-files test
+("src/app/new/page.tsx writes its own words"); reverted.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 the six cases fail, and the submit button too | `test/no-literal-words.test.ts` "the cases of the round 2 review are each found when written into the real files" (the `steps` array, the template metadata title, a module `const`, a local `const`, a default parameter in `Notice`, `<input type="submit" value="Send" />`, each written into the real file in memory) and "a value the browser shows as text is a word" | yes |
+| AC2 the class: every string with a letter, anywhere | `test/helpers/literals.ts` `literalWords` scans every string and template text; allowed only in import/export specifiers, types, directives, object keys and plain-key values (`href`, `icon`, `key`, `id`), comparisons, `case`, element-access keys, `t()`/`dir()`/`redirect()` arguments, `.get()`/`.has()`/`.includes()` keys, `new Request/Headers/URL`, plain JSX attributes (`className`, `data-*`, non-wordy `aria-*`, `type`, `name`...), and `value` only on `<option>` and radio, checkbox, hidden inputs; handlers are scanned. Real files: zero findings (`test/no-literal-words.test.ts` "no word outside languages.t in the screen files"); no English had to move into `languages`; step codes moved to `orders/form-model.ts` `STEPS` | yes |
+| AC3 a check fails without the fix; suite, `tsc`, build pass; `AGENTS.md` clean | the old helper at `6ddebb2` fails 5 of 7; `npm test` 49/49, `tsc`, `build` clean; `git status` after the run | yes |
+
 
 ## Review
 
@@ -100,3 +117,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p6-f02-01-order-form round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer): done: the word check inverted as the delegated design says; step codes to `form-model.ts`, handlers no longer carry string keys, `Notice` default dropped; 49 of 49 tests, `tsc` and `build` clean; branch `card/p6-f02-01-order-form.f1-no-word-outside-t` pushed at `f4b5517` from the chain tip, not merged (the chain merges when its last card passes; `chain.sh --may-merge` decides). Next: a fresh `reviewer-code` (graded neither round of the parent), who runs `chain.sh --check-base` from the worktree. The parent's Medium 2 (`value`) is closed here; `p6-f02-01-order-form.m1-gathered` AC8 can be ticked on confirming it.
