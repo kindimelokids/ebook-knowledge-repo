@@ -4,13 +4,13 @@ title: "Re-cut p6-f02-05 onward: who builds the orders base and the refused-topi
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-surface.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T17:57:19+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -66,3 +66,4 @@ Later cards and the test suites assume the base exists: `p6-f02-07`, which is in
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded after `p6-f02-05` stopped. Owner-delegated: recommended option (a planner re-cut, not an ad-hoc module grab).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
