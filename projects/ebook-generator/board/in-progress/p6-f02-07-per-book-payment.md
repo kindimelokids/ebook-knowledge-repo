@@ -4,13 +4,13 @@ title: "Take a per-book payment on the local fake provider and confirm it exactl
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
 depends_on: [p6-f02-02-topic-check, p6-f02-04-pay-tests, p6-f02-06-catalog-quote, p6-f02-map-sync-2]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f577650c
+claimed_at: 2026-12-29T17:55:30+0530
+branch: card/p6-f02-07-per-book-payment
 created: 2026-12-29
 ---
 
@@ -98,3 +98,4 @@ tests), `p6-f02-06-catalog-quote` (the `Quote` type `pay` takes; `billing` may c
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 2): the map's `billing` and `jobs` rows now carry what this card builds: `billing.on` for events (`subscribe` is the plan), `setup()`, `createBilling({now, jobs, catalog, provider, messaging, config: {OWNER_ALERT_EMAIL}})`, a capture of another amount or currency held `captured` with an owner alert `capture-mismatch`, the fake's `webhook(..., {eventId, amount?, currency?})` and header `x-fake-event-id`, and the sweep's queue `jobs.lost` (see `architecture/known-issues-architecture.md` §p6-f02-map-sync rows 5-7, 15-18). Open, in §p6-f02-map-sync round 2: finding 1 (the alert needs `messaging`, which no card this one depends on builds) and finding 3 (`jobs.lost` has no row in ADR 0002's queue table, so AC5 has no ADR values to read back for it). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (coordinator edit): now depends on `p6-f02-map-sync-2` (the map rows for `createOrders`' content-policy instance, `listFor`, `refundUnclaimed`, and `jobs`/`db`); added to `depends_on`. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2`): `ebook-app/src/modules/db` added to `modules:`. This card adds `db.raw(sql, args?)` for the pg-boss adapter, and `jobs` may call `db` (map rows `db`, `jobs`, Allowed calls; choices A23): pg-boss built with `db: {executeSql}` over `db.raw`, `send` inside a `db.tx` with pg-boss's per-call `db` option over `db.query`. Size the pool or measure it (known-issues-architecture-part2.md open item 2). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
