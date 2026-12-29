@@ -168,3 +168,6 @@ Notes: Branch tip 7711ec7, trial-merged onto b527063 (already up to date). Full 
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL (High 1); fixing
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb (implementer): round 1 fixes done (High 1, Mediums 2 and 3) and released for round 2; Lows 4 and 5 filed as `p6-f02-08-form-complete-and-pages.m1-gathered`. `explore.ts` now also presses a form's non-step buttons once on the fresh form, even in a hidden step.
 - 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 fixes; tip 7711ec7
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: merged to ebook-app master (40a7efe), closure recorded.
+
+Closure: Passed. Round 2 Mediums 1 and 2 to `p6-f02-08-form-complete-and-pages.m1-gathered` (AC3, AC4); round 1 Lows 4 and 5 there too (AC1, AC2); round 1 Medium 3 recorded in `architecture/known-issues-architecture-part2.md` §p6-f02-08.
