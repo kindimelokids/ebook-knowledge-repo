@@ -17,6 +17,7 @@
 9. [p4-a22-languages-only round 1, findings 1-7](#p4-a22-languages-only-round-1-findings-1-7) — `app`, `languages`: the claim-time 50 is 51 for the option chosen; who owns `catalogue/core`; `p5-milestone-reorder` AC2's fifth edge read literally fails AC1; `p6-f02-05…m1-gathered` AC2 cites the rejected `_wiring`; milestones.md and HANDOFF still name route folders; the whitelist read overstated; `measure.py` flag comments
 10. [p6-f03-02-first-version-in-library round 1, finding 4](#p6-f03-02-first-version-in-library-round-1-finding-4) — `library`: the map's `library` row and `account-deletion.md` do not name `originRef`'s shape, `checkRecord`, the table `library_seals` or the columns `origin_job` and `origin_attempt`
 11. [p6-f02-05-topic-refusal-on-form round 1, findings 7 and 8](#p6-f02-05-topic-refusal-on-form-round-1-findings-7-and-8) — `orders`, `app`: the map's `orders` row omits `parseForm`, `GoOn`, `FormState`; `AI_LIVE` has no row in the surface §Settings
+12. [p6-f03-03-placeholder-pictures round 1, finding 1](#p6-f03-03-placeholder-pictures-round-1-finding-1) — `images`, `generation`: the map's `images` row and the plan's `images.make` row omit `assetId`, the `ok` tag, the failure shape and five exports; fix the map and plan rows before `p6-f03-10` is claimed
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -197,3 +198,17 @@ Modules: `orders`, `app`.
 
 The card's choices: `orders` exports `parseForm(input) → FormState | null`, type `GoOn`, type `FormState`; `OrderFormScreen({lang, goOn?})`;
 the setting `AI_LIVE=on` (in `APP_MODE=local` only) asks for the real text AI, and `test/helpers/server.ts` blanks it and the AI keys for every test app.
+
+## p6-f03-03-placeholder-pictures round 1, finding 1
+
+Source: `board/*/p6-f03-03-placeholder-pictures.md` §Review, round 1 (2026-12-30, a fresh `reviewer-code`, Opus 5.5 high, PASS). Copied word for
+word. Recorded 2026-12-30 for whoever syncs the map and the plan: **fix the map and plan rows before `p6-f03-10` is claimed.** Neither is edited by
+this entry. The card's choices: `make` answers `{ok: true, assetId, bytes, standIn}` or `{ok: false, failure: {kind: 'failed', placeRef, attempt, reason}}`;
+`images`' public `index.ts` exports `setup`, `connect`, `close`, `presets`, `styleGuide`, `make`, `settingsFromEnv` and `fakeAdapter`. Findings 4-7 are the
+card `p6-f03-03-placeholder-pictures.m1-gathered`; findings 2 and 3 are the card `p4-a23-images-settings-adr`.
+
+Modules: `images`, `generation`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/images/types.ts:28; architecture/module-map.md:56 (`images` row); plans/feature-03-generation.md §Generation interface row `images.make` | Map drift (map-sync). `make` returns `{ok: true, assetId, bytes, standIn}` or `{ok: false, failure}`. The map row and the plan say `{bytes, standIn}` or a typed failure, with no failure shape. The row also leaves out `setup`, `connect`, `close`, `settingsFromEnv` and `fakeAdapter`. The extra fields are acceptable and needed: `book-schema` `Image.asset` needs the id. The map is out of date, not the code. | `p6-f03-10`, built to the map row, has no `assetId` to write into `Image.asset`, and does not know `ok` is how to tell a picture from a failure. |
