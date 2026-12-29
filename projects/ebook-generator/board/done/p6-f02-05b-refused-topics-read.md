@@ -4,7 +4,7 @@ title: "Read the refused-topics list from content-policy, in English or Hindi"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/content-policy, ebook-app/test/content-policy-refused-topics.test.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f02-02-topic-check]
 milestone: M1
@@ -109,3 +109,4 @@ Notes: Branch 0550379..0d36f42 (2 commits); diff touches only content-policy/ind
 - 2026-12-29 implementer: built and pushed `card/p6-f02-05b-refused-topics-read` (2 commits); released to review, not merged.
 - 2026-12-29 implementer: round 1 PASS; merged at fb73e47; finding 1 filed as `p6-f02-05b-refused-topics-read.m1-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). built; tests first, 286 pass, tsc and build clean
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 1 VERDICT: PASS
