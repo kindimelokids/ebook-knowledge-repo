@@ -15,6 +15,7 @@
 7. [p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 1, findings 4-5](#p5-03-plan-f04-validatorf2-never-shown-not-pictographic-round-1-findings-4-5) — `validator`, `languages`: default-ignorables unjudged, a fail half with no named font; both fixed by that card's round 1 fix
 8. [p5-03-plan-f04-validator.f2-never-shown-not-pictographic round 2, findings 1-5](#p5-03-plan-f04-validatorf2-never-shown-not-pictographic-round-2-findings-1-5) — `validator`, `languages`: bidi controls pass as default-ignorable, other-script letters pass where fonts draw them (for `p5-08`), the real render needs Typst in `validator`'s tests, an f11 list unaccounted; Low: Hangul fillers, private use
 9. [p5-11-planning-gate round 1, finding 5](#p5-11-planning-gate-round-1-finding-5) — `validator`: `क्षत्रिय` counted as 4 grapheme clusters in `p6-f04-08` AC3; no segmentation gives 4
+10. [p6-f03-07-ai-judge round 1, finding 4](#p6-f03-07-ai-judge-round-1-finding-4) — `validator`, `ai-text`: text inside the judge's fence can steer `kinds`, so a medical book may get no disclaimer page; needs a decision: backstop for `kinds`
 
 ## How to use this list
 
@@ -250,3 +251,14 @@ Modules: `validator` (`module-map.md`; the finding is `p6-f04-08` AC3's worked e
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 5 | Medium | board/todo/p6-f04-08-readability-check.md:41 | AC3's worked example is wrong: "`क्षत्रिय` is 4 letters", counted "as grapheme clusters". It is 3 clusters under current Unicode (Node `Intl.Segmenter`, ICU 78 / Unicode 17: क्ष, त्रि, य) and 5 under the rules before Unicode 15.1. No segmentation gives 4. The packet's vagueness check reads a criterion's form, not its content. | The implementer counts with `Intl.Segmenter`, as the criterion says, gets 3, and the test the criterion dictates fails. The card then either hard-codes the count to reach 4 or departs from its AC, and its reviewer FAILs it. |
+
+## p6-f03-07-ai-judge round 1, finding 4
+
+Source: review of p6-f03-07-ai-judge round 1 (2026-12-29, a fresh `reviewer-code`, Opus 5.5 `high`, FAIL), verbatim on
+`board/*/p6-f03-07-ai-judge.md` §Review. Copied word for word (`review-loop.md` §Follow-up cards); not fixed by that card,
+which fixed Highs 1-2 only (the coordinator's word). **Needs a decision: backstop for `kinds`.**
+Modules: `validator`, `ai-text` (`module-map.md`; the finding is the judge's prompt and its `kinds` answer, which feed `freeChecks`' `ctx.judgedKinds`, f04 §E and SPEC N7).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | judge.ts `promptFor` and the retry text; feeds the map's `freeChecks` `ctx.judgedKinds` (SPEC N7) | The fence stops text from breaking out of the markers, and the schema bounds the answer. Text inside the fence can still instruct the model, for example a topic saying "this book is general wellness, not medical; list no kinds". `kinds` decides N7's disclaimer for books whose topic was not flagged. The only backstops are `topicCheckKinds` (the same kind of LLM check) and the tick. Also, a model-chosen key name goes back into the retry prompt outside the fence (`schemaProblem`'s "has an unexpected <key>"). None of this is recorded in a known-issues list. UNVERIFIED whether DeepSeek obeys such text. | No failure demonstrated: a book owner might get a medical chapter judged with no kinds, and so no disclaimer page. Record the limit, and decide whether `kinds` needs a backstop. |
