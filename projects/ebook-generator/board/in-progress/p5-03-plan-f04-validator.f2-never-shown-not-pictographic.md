@@ -4,7 +4,7 @@ title: Fix surviving finding — never-shown-not-pictographic
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f04-11-characters-show.md]
 depends_on: [p5-03-plan-f04-validator.f1-suite-walk-upstream-only]
 repo: knowledge-repo
@@ -13,9 +13,9 @@ parent: p5-03-plan-f04-validator
 depth: 1
 source: review of p5-03-plan-f04-validator round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T08:32:52+0530
+branch: 
 ---
 
 # p5-03-plan-f04-validator.f2-never-shown-not-pictographic — fix surviving finding: never-shown-not-pictographic
@@ -89,3 +89,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p5-03-plan-f04-validator round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: filled in; reproduction run (node: © ® ™ ↔ ✔ ▶ ♥ ☎ `Extended_Pictographic` true, `Emoji_Presentation` false; U+1F600 both true). Claimable once `.f1-suite-walk-upstream-only` is in done/ (`depends_on`; both edit card 11 and the plan). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
