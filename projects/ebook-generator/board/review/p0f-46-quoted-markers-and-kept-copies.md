@@ -34,7 +34,7 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 
 ## Acceptance criteria
 
-- [x] AC1 — Findings 1 and 2, both made worse by `p0f-44`: a quoted SPLIT or ACCEPTED heading closes no card and stops no split, while a card that was really split stays split. No commit of the user is undone when a hook changes files.
+- [ ] AC1 — (round 2: the user-commit half is carried by `p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit`) Findings 1 and 2, both made worse by `p0f-44`: a quoted SPLIT or ACCEPTED heading closes no card and stops no split, while a card that was really split stays split. No commit of the user is undone when a hook changes files.
 - [x] AC2 — Findings 3 and 5: an edit made during a move is kept whether or not it was staged. If the copy cannot be made, the file is not replaced, and the message says so.
 - [x] AC3 — Finding 4: after two commits on top of ours, the printed command gives up the move and keeps both commits.
 - [x] AC4 — Findings 6 to 8: a conflict from a merge gets its own message. `worktree.sh remove` refuses a worktree with a merge autostash. A `FACTORY_WT_ROOT` through a symlink gives the same results as the real path.
@@ -125,3 +125,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL (verdict pasted above), High 1: `kr_move_commit` (`83cac374`) takes the newest commit that matches by message and paths, so a user's commit on top that quotes our message is dropped. Split into `p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit`. Low 3 and Low 4 of round 1 go to `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (seeded by this session). Closed as split.
