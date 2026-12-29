@@ -4,7 +4,7 @@ title: "Draft-wording start-up guard, leap second, AC8 window recorded, draftsIn
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/content-policy, ebook-app/src/instrumentation.ts, ebook-app/test/content-policy-disclaimer.test.ts, ebook-app/test/instrumentation.test.ts, ebook-app/test/startup-refusal.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered, p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 milestone: M1
@@ -149,3 +149,4 @@ Closure: Passed; finding 1 to `p6-f04-01-dated-disclaimer-wording.m3-gathered`; 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer, Sonnet 5.5): built test-first on fb73e47; branch pushed unmerged; no B20 admin card exists to carry the await-then-refuse case (Pre-flight Note 1); `p6-f02-11` is the card that creates the worker entry and calls `guardDraftsAtStart`.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). implemented, awaiting review
+- 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: released to done/. Passed: round 1 VERDICT: PASS
