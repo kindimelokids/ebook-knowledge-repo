@@ -106,7 +106,24 @@ All of `factory/scripts/tests/*.sh` once on the final tree, /bin/bash 3.2: any-t
 
 ## Review
 
-- Round 1:
+- Round 1: FAIL, 2026-12-29, fresh `reviewer-code` (Opus 5.5 medium). Verdict, verbatim:
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/pre-review.sh:75-88 | Check (c) only looks for a test-only commit on the card's own branch. It doesn't consider implementer cards whose failing tests a test-writer card already put on main. | 18 test-writer cards have implementer dependants, e.g. `p6-f02-14-deadlines-and-delay-notice`, whose AC1 is "p6-f02-13's tests ... pass, unchanged". I reproduced it: main holds `tests/f99/x.test.ts` and `tests/PENDING`, and the branch's first commit adds `src/mod/x.ts` and empties `tests/PENDING`. Result: `FAIL (c) ... commit the failing tests first`, exit 1. implementer.md step 6 says "Fix every FAIL", and here the only fix is a hollow commit. Emptying `tests/PENDING` in a commit of its own (it counts as a test file) turns (c) to PASS. So the check fails honest cards and passes a gamed one. |
+| 2 | High | factory/scripts/tests/pre-review.sh:125-131, 39 (script) | Behaviours the script documents have no test that fails without them. I ran 4 of my own mutants and all 4 survived with 0 failures. (1) Dropping `tests` from the pathspec in (d) (line 91). (2) Dropping `--no-renames` from (a) (line 39). (3) Dropping `tests/*` and `*.test.*` from `is_test` (line 37). (4) Removing `ln++`, or reading the path at the wrong offset, in (d). Also, the test called "(d) ... names the check and the line" only checks for `FAIL (d)`. | The app keeps 15 test files under `tests/`. If someone later drops `tests` from the pathspec, an `it.only(` added in `tests/f02-pay/` passes pre-review and the suite stays green. If rename detection comes back, a file moved from another module into a declared one passes (a), because only the new path is listed. |
+| 3 | Medium | factory/scripts/pre-review.sh:63-65 | Check (b) matches `new URL('./` and `new URL("../` only when they sit on one line. | Each of these passes (b) with exit 0: `new URL(` with `'./migrations',` on the next line (the split form named in the brief); `new URL ('./x', import.meta.url)`; `` new URL(`./x`, import.meta.url) ``; and `/* x */ const m = new URL('./x', import.meta.url)`, because a line starting with `/*` is dropped as a comment. Review would still catch these at normal cost, so this is not High. |
+| 4 | Medium | factory/scripts/pre-review.sh:95 | Check (d) only knows the chained `.only(`/`.skip(` form. The app's runner is node:test, which marks tests skipped or exclusive through an options object. | Each of these passes (d): `test('x', { skip: true }, ...)`, `{ only: true }`, `{ todo: true }`, `it.todo(`, `it.only.each(`, `describe.skip.each(`, `it.only (`. The app already uses this form: `test/book-schema-copy.test.ts:14` passes `{ skip }`. The AC only names `.only(`/`.skip(`, so this is not High. |
+| 5 | Low | factory/scripts/pre-review.sh:18, 104 | The header says "writes nothing", but `git status` refreshes the worktree's index. | After `touch src/mod/old.ts`, a run changed `.git/index`'s mtime (1798566773 to 1798566776). Only cached file metadata changes; no content or refs. |
+| 6 | Low | factory/scripts/pre-review.sh:39, 62, 79, 92 | Git quotes non-ASCII paths in `--name-only` output, and adds a tab after a path containing a space on `+++` lines. | Adding `src/mod/café.ts` gives a false `FAIL (a) "src/mod/caf\303\251.ts"`, and (b) and (c) skip the file. A spaced file prints as `test/mod/my d.test.ts<TAB>:1:`. There are no such names in the app today. |
+
+Notes: Whole script, tests, implementer.md step 6, INDEX rows and lib.sh module_overlap/chain_main/fm_list read; probed under /bin/bash 3.2 in throwaway clones. Held up: spaced files in (a)/(b), deleted files, renames (both paths), files outside src/test caught by (a), mixed first commit fails (c), merge commits, ebook-app/ prefix and file-vs-folder modules. Tests first (fa7441d2 then 127c9314); diff within modules. Not a finding: many implementer cards declare only src/modules/X, so expect (a) FAILs on their test edits once in force. All ten factory/scripts/tests/*.sh exit 0 on 5f5b9cc6.
+````
+
+Coordinator decision 2026-12-29, owner-delegated: Mediums 3 and 4 are cheap, fixed in this loop as a recorded exception to rule 6, with tests. Lows 5 and 6 go to `p0f-66-pre-review-check.m1-gathered`.
 - Round 2:
 
 ## Handoff log
