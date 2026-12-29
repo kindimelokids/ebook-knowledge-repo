@@ -21,6 +21,7 @@
 13. [p6-f02-shared-test-postgres round 1, finding 5](#p6-f02-shared-test-postgres-round-1-finding-5) — `app` (ADR 0010): Decision 6 and E8 still say `startTestPg()` starts a cluster of its own and `stop()` deletes it
 14. [p6-f02-08-form-complete-and-pages: `orders` shapes](#p6-f02-08-form-complete-and-pages-orders-shapes) — `orders`: the map's `draft` row has no `incomplete` refusal, and `tiers`, `draftOf` are not in it
 15. [p4-a23-images-settings-adr round 1, findings 1-5](#p4-a23-images-settings-adr-round-1-findings-1-5) — `images`, `metering`, `ai-text` (ADR 0012): "never mixes two rates" holds only for rows written after a reset; `@img/sharp-wasm32` not weighed; E1's formula omits the epsilon; no install-script record, the implementer's 2 s left out; no AC table, INDEX row's section name
+16. [p6-f02-map-test-file-rows round 1, finding 3](#p6-f02-map-test-file-rows-round-1-finding-3) — `app`: the map's test-files rule gives a planner no way to find an existing test file a behaviour change breaks (`p6-f02-08`'s stop)
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -250,3 +251,15 @@ Modules: `images`, `metering`, `ai-text`.
 | 3 | Low | adr/0012-image-rate-and-sharp.md:79, :37 | E1 quotes the cost as `Math.ceil(price × rate × 100)`. The code at 097e54f `settings.ts:57` is `Math.ceil(price * rate * 100 - 1e-9)`. The claim "never understated" holds only up to the 1e-9 epsilon. | A reader checking E1 against the code finds a different formula. The effect on money is negligible. |
 | 4 | Low | adr/0012-image-rate-and-sharp.md:88 (E10) | The install evidence is an offline `--ignore-scripts` install. That run would hide an install script the package needs. The ADR does not record that `sharp` 0.35.6 has no install script. I checked it: the lockfile has no `hasInstallScript`, and the package has no `scripts.install` or `postinstall`. E10 also cites only the reviewer's 0.78-1.0 s and 502 KB. The implementer measured about 2 s and 474 KB at the same size, and the ADR leaves that out. | A later upgrade card (a Constraint at :107) has nothing written down to re-check "no install script" against. The pure-JS speed comparison rests on a baseline with a conflicting measurement left out. |
 | 5 | Low | board/review/p4-a23-images-settings-adr.md:71 | The Pre-flight line has no AC-to-evidence table, which `review-loop.md` §Pre-flight requires. Separately, the INDEX row for 0012 says "ADR 0005 §Settings", but the section is titled "§Choosing the adapter by setting". | The reviewer has to hunt for the evidence instead of checking it, and the section name does not match an anchor. |
+
+## p6-f02-map-test-file-rows round 1, finding 3
+
+Source: `board/*/p6-f02-map-test-file-rows.md` §Review, round 1 (2026-12-30, a fresh `reviewer-architecture`, Opus 5.5 medium, FAIL).
+Copied word for word. The card's Pre-flight claim was corrected in round 2; the gap it names is open: a way to find, before the claim,
+the existing test files a behaviour change breaks.
+
+Modules: `app`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | board/review/p6-f02-map-test-file-rows.md (Pre-flight, AC1 evidence) | The pre-flight overclaims. It says the rule covers all three stops. Taking them in turn: `p6-f03-03` (its own new tests and the lockfile) is covered. `p6-f03-08` (`tests/PENDING`) is covered. `p6-f02-08` is not. Its stop came from `test/orders-topic-refusal.test.ts`, an existing test file from another card that the card's new behaviour broke. The planner did not know about that file, and the new rule ("each existing test file ... it changes") gives no way to find such files before the claim. | A planner reading this rule still cannot predict which existing test files a behaviour change breaks, so `p6-f02-08`'s kind of stop happens again. |

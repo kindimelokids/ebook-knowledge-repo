@@ -5,7 +5,7 @@ phase: 6
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md]
+modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/known-issues-architecture-part2.md]
 depends_on: []
 milestone: M1
 repo: knowledge-repo
@@ -65,16 +65,26 @@ different test files run in parallel. The map must say the same, or a new card w
 
 - [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-30, 0 items fixed. Module map card:
   no row, interface or edge changed (one paragraph of §Files no module owns); vendor types and ADR-required modules
-  untouched. No ADR edited (0010 already says "names the file"). Line counts: module-map.md 299, known-issues 296.
+  untouched. No ADR edited (0010 already says "names the file"). Line counts (round 2): module-map.md 299,
+  known-issues 296, known-issues part 2 265, each matching architecture/INDEX.md.
 - AC1 evidence: module-map.md §Files no module owns, "**Test files**" sentences: each file under `test/` or `tests/` by
   path, `test/helpers/` example `ebook-app/test/helpers/server.ts`, `test` script = `ebook-app/package.json`, folder whole
-  not used. Also covers the three 2026-12-29/30 pre-review stops (`p6-f03-03`, `p6-f03-08`, `p6-f02-08`): the card's own
-  new test files, `ebook-app/package-lock.json` on a dependency change, `ebook-app/tests/PENDING` on a line change.
+  not used. Corrected in round 2 (Medium 3): it covers the stops of `p6-f03-03` (own new tests, lockfile) and
+  `p6-f03-08` (`tests/PENDING`), and now `p6-f02-08`'s registry limit (`start-up-database.test.ts`, (d)), but not its
+  stop on `test/orders-topic-refusal.test.ts`, an existing test another card wrote that its behaviour broke: no rule finds
+  such a file before the claim (recorded, known-issues-architecture-part2.md item 16).
+- Round 2 (2026-12-30): High 1 = clause (c), the screen-card files of milestones.md §Test files per card; High 2 = clause
+  (d), registry tests found on ebook-app master `097e54f`: `start-up-database.test.ts` (exact `setup()` order, one `orders`
+  migration), `start-up-database-app.test.ts` (named tables), `instrumentation.test.ts` (one start-up warning); no other
+  test on master asserts a module list or a migration count. Medium 4: helpers named in the ACs too. Medium 5: a suite
+  folder `tests/<suite>` allowed, `test`/`tests` whole not. Low 7: "Takes effect when ADR 0011 is accepted (`p0f-65` has
+  landed)". Medium 6: INDEX counts. `known-issues-rule.sh` passes (it also needed part 2's INDEX items 12-14 put in
+  section order; they were numbered 12, 12, 13).
 - AC2 evidence: same paragraph. `p0f-65-claim-prefix-aware-modules` is in `done/` (`module_overlap`, lib.sh:251), so the
   text says "until it landed (2026-12-29) … unsafe; since then a folder holds every path under it".
 - AC3 evidence: known-issues-architecture.md §p6-f02-tooling-adr-and-map-rows: Carriers sentence rewritten; "Settled
   2026-12-30 by `p6-f02-map-test-file-rows`: finding 1" added.
-- Not done (outside `modules:`): `architecture/INDEX.md` still says 298 for module-map.md (now 299).
+- Round 1's "not done" INDEX count is done (INDEX.md now in `modules:`; module-map 299 matches).
 
 ## Review
 
@@ -108,3 +118,8 @@ Notes: Module-map card plus known-issues settlement. Agrees with claim-protocol 
   lockfile at the coordinator's request; released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). map names test files, lockfile and tests/PENDING by path; tooling finding 1 settled
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: 2 High; Mediums 4,5, Low 7 fixed as recorded exception; M3 to part2
+- 2026-12-30 architect (Opus 5.5, low), round 2: verdict pasted; Highs 1-2 fixed; Mediums 4, 5 and Low 7 fixed as a
+  recorded exception to rule 6 (coordinator decision 2026-12-30, owner-delegated: same paragraph); Medium 6 fixed;
+  Medium 3's Pre-flight claim corrected and the finding copied to known-issues-architecture-part2.md. `modules:` gains
+  `architecture/INDEX.md` (counts) and `known-issues-architecture-part2.md` (Medium 3's record), coordinator-directed.
+  module-map.md kept at 299 by rewrapping its header and this paragraph. `p6-f03-12` not edited (coordinator adds the test).

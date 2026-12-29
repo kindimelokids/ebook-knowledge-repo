@@ -1,17 +1,14 @@
 # Module map — the ebook generator app
 
-> Which module owns which behaviour and which data, which calls between modules are allowed, and what the
-> core-first launch needs. Phase 5 cards name modules from this map in `modules:`; Phase 6 code obeys it.
-> Written for `p4-01-module-map`, 2026-12-23, by the architect session. Every choice here not traced to
-> SPEC.md, a KICKOFF decision or HANDOFF §Decisions is the author's, listed in [Choices](#choices-this-map-makes).
-> Phase 5's nine plans' interfaces copied in by `p5-10-pre-build-coordinator-edits`, 2026-12-29: each row names the
-> plan section that fixes the full rule (`plans/feature-NN-*.md` §… interface); notice kinds, settings, routes,
-> commands and table shapes are in [module-map-surface.md](module-map-surface.md), the gaps in [module-map-gaps.md](module-map-gaps.md).
-> Rows `db`, `jobs`, `metering`, `catalog`, `ai-text`, `content-policy`, `billing` and `orders` brought level with f02 as built
-> (ebook-app `14e521c`) and as its test cards assumed, by `p6-f02-map-sync`, 2026-12-29 (A16-A21). Rows `languages`, `accounts`,
-> `app`, `orders`' calls, [Files no module owns](#files-no-module-owns) and rule 10 by `p6-f02-tooling-adr-and-map-rows`, 2026-12-29 (A22, ADR 0010).
-> Rows `db`, `jobs`, `book-model`, `ai-text`, `catalog`, `content-policy`, `validator`, `billing`, `library`, `orders` and the `jobs` → `db` edge by
-> `p6-f02-map-sync-2`, 2026-12-29 (A23-A27; what each card does: [known-issues-architecture-part2.md](known-issues-architecture-part2.md)). `content-policy`'s `refusedTopics` and `orders`' `draft` answers by `p6-f02-recut-05`, 2026-12-29.
+> Which module owns which behaviour and which data, which calls between modules are allowed, and what the core-first launch needs. Phase 5 cards name modules from this map in
+> `modules:`; Phase 6 code obeys it. Written for `p4-01-module-map`, 2026-12-23, by the architect session. Every choice here not traced to SPEC.md, a KICKOFF decision or HANDOFF
+> §Decisions is the author's, listed in [Choices](#choices-this-map-makes). Phase 5's nine plans' interfaces copied in by `p5-10-pre-build-coordinator-edits`, 2026-12-29: each row names
+> the plan section that fixes the full rule (`plans/feature-NN-*.md` §… interface); notice kinds, settings, routes, commands and table shapes are in
+> [module-map-surface.md](module-map-surface.md), the gaps in [module-map-gaps.md](module-map-gaps.md). Rows `db`, `jobs`, `metering`, `catalog`, `ai-text`, `content-policy`, `billing`
+> and `orders` brought level with f02 as built (ebook-app `14e521c`) and as its test cards assumed, by `p6-f02-map-sync`, 2026-12-29 (A16-A21). Rows `languages`, `accounts`, `app`,
+> `orders`' calls, [Files no module owns](#files-no-module-owns) and rule 10 by `p6-f02-tooling-adr-and-map-rows`, 2026-12-29 (A22, ADR 0010). Rows `db`, `jobs`, `book-model`,
+> `ai-text`, `catalog`, `content-policy`, `validator`, `billing`, `library`, `orders` and the `jobs` → `db` edge by `p6-f02-map-sync-2`, 2026-12-29 (A23-A27; what each card does:
+> [known-issues-architecture-part2.md](known-issues-architecture-part2.md)). `content-policy`'s `refusedTopics` and `orders`' `draft` answers by `p6-f02-recut-05`, 2026-12-29.
 
 ## INDEX
 1. [Modules](#modules) — before writing or planning any code: one responsibility, one interface, the data each owns; [files no module owns](#files-no-module-owns) (root config, tests)
@@ -67,17 +64,20 @@ prefix and job queue below appears in one row only, and a module's tables share 
 
 ### Files no module owns
 
-Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`, `src/instrumentation.ts`) belong to no module. A card may edit
-one only when its Acceptance criteria name the file, and it lists the file's path in `modules:` (`ebook-app/package.json`), so `claim.sh` holds two such cards apart; a
-root config change that no card names goes to the planner as its own card. **Test files** ([ADR 0010](../adr/0010-test-tooling.md) Decision 9, by
-`p6-f02-map-test-file-rows`): a card names in `modules:`, as a path, each file under `test/` or `tests/` it creates or edits: its own new test files, each existing test
-file and each `test/helpers/` file it changes (`ebook-app/test/helpers/server.ts`), and `ebook-app/tests/PENDING` if it adds or removes a line. The `test` script is
-`ebook-app/package.json`; a card that adds, removes or bumps a dependency also names `ebook-app/package-lock.json`. `ebook-app/test` (or `tests`) whole is not used:
-until `p0f-65-claim-prefix-aware-modules` landed (2026-12-29), `claim.sh` did not hold a folder entry and a file inside it apart, so the folder form was unsafe; since
-then a folder holds every path under it, so it would serialise every test card. `src/app/`, its glue (`layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`,
-the helpers above) included, is the `app` row's, and a card lists it whole as `ebook-app/src/app`, never one file in it (A22). **Takes effect when [ADR
-0011](../adr/0011-app-route-split.md) is accepted and `p0f-65` is done:** a card names its words as `…/languages/catalogue/<fNN>` (`index.ts` too for `languages`'
-code), not `languages` whole; `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features' folders. `src/app` and `ui-kit` stay whole.
+Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`, `src/instrumentation.ts`) belong to no module. A card may edit one only when its
+Acceptance criteria name the file, and it lists the file's path in `modules:` (`ebook-app/package.json`), so `claim.sh` holds two such cards apart; a root config change that no card
+names goes to the planner as its own card. **Test files** ([ADR 0010](../adr/0010-test-tooling.md) Decision 9, by `p6-f02-map-test-file-rows`): a card lists in `modules:`, each by its
+path, (a) every test file it creates; (b) every existing test file and `test/helpers/` file it edits, a helper also named in its Acceptance criteria
+(`ebook-app/test/helpers/server.ts`); (c) if it holds `ebook-app/src/app`, the test files of each source module it holds and the four shared screen files `test/helpers/conditionals.ts`
+(`KNOWN`), `test/helpers/explore.ts`, `test/helpers/rendered.ts` and `test/rendered-words.test.ts`; (d) the registry tests its change reaches: `test/start-up-database.test.ts` if it
+adds a migration or a module's `setup()` to start-up (exact `setup()` order, one `orders` migration), `test/start-up-database-app.test.ts` if it renames or drops a table that one names,
+`test/instrumentation.test.ts` if it changes a start-up warning; (e) `ebook-app/tests/PENDING` if it adds or removes a line, and `ebook-app/package-lock.json` if it changes a
+dependency. The `test` script is `ebook-app/package.json`. A test-first suite card may hold its own folder `ebook-app/tests/<suite>`, whose files are not known when it is planned;
+`ebook-app/test` or `ebook-app/tests` whole is never used. Until `p0f-65-claim-prefix-aware-modules` landed (2026-12-29), `claim.sh` did not hold a folder entry and a file inside it
+apart, so the folder form was unsafe; since then a folder holds every path under it, so it would serialise every test card. `src/app/`, its glue (`layout.tsx`, `not-found.tsx`,
+`error.tsx`, `global-error.tsx`, the helpers above) included, is the `app` row's, and a card lists it whole as `ebook-app/src/app`, never one file in it (A22). **Takes effect when [ADR
+0011](../adr/0011-app-route-split.md) is accepted** (`p0f-65` has landed): a card names its words as `…/languages/catalogue/<fNN>` (`index.ts` too for `languages`' code), not
+`languages` whole; `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features' folders. `src/app` and `ui-kit` stay whole.
 
 ## Allowed calls
 
