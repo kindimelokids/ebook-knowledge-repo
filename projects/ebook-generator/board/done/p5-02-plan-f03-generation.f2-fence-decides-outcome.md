@@ -4,7 +4,7 @@ title: "One module alone decides delivered or refunded at the 24-hour mark and a
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-15-failed-order-refund.md, projects/ebook-generator/board/todo/p6-f03-02-first-version-in-library.md, projects/ebook-generator/board/todo/p6-f03-08-attempt-policy-tests.md, projects/ebook-generator/board/todo/p6-f03-11-save-only-a-passing-book.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md]
 depends_on: [p5-02-plan-f03-generation.f1-image-count-per-chapter]
 repo: knowledge-repo
@@ -219,3 +219,4 @@ Closure: Passed. Findings 1-5 to `specs/features/known-issues-f03.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 fix: High 1, pick Risk 3 (g) / D6 (d): `addVersion` back in its own transaction, ends call `library.seal` under the book's lock; Medium 3 (AC17, 08, 16 on the coordinator's word), Lows 5-6 fixed; Mediums 2, 4 and Lows 5-6 filed in known-issues-f03. Exclusivity over 79 open cards: 0 missing deps, 0 cycles, 0 app collisions, 13 pairs each with a p0f-53..57 card. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 fix: seal under the book lock; addVersion in its own tx
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 PASS recorded; findings 1-5 filed in `known-issues-f03.md` §p5-02-plan-f03-generation.f2-fence-decides-outcome round 2, findings 1-5; that section added to the Files to load of 02, 08, 11, 12, 16 (coordinator's delegated edit). Closed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Passed: round 2 VERDICT: PASS
