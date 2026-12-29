@@ -69,6 +69,16 @@ Notes: the build still prints the known edge-runtime warning on `instrumentation
 ## Review
 
 - Round 1:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | ebook-app/src/instrumentation.ts:91-94 (not a module this card holds) | The comment on `register` is now out of date. It says Node loads the modules itself "because the bundler cannot follow the `new URL('./migrations', import.meta.url)` that metering, catalog and content-policy use". This branch removes that form. The comment's second reason (a bundled copy would have its own `db`) is still true. | Someone reading `register` will think the three modules still can't be bundled. That could stop them using these modules in routes, or lead them to repeat the workaround. Raise this as a follow-up card for whoever next holds `instrumentation.ts`. |
+
+Notes: Diff origin/master...f849603: 3 files in declared modules, +7/-4, no new dependency. npm test 280 (279 pass, 1 skipped env), tsc 0, next build 0 with 0 "Can't resolve". Turbopack: /scratch-bundle 200 and /scratch-setup 200 under APP_MODE=local next start ("metering: ok / catalog: ok / content-policy: ok / seedLocal: ok"); file trace lists migrations/*.sql and seed.json. setup() finds its files at run time both from register (native import) and from bundled code; no bundled src code calls setup() today. No other src module uses new URL for disk files (remaining uses are in test/ and tests/, never bundled). Trial merge onto 0550379 clean (fast-forward). Postgres shut down cleanly; scratch removed.
+````
 - Round 2:
 
 ## Handoff log
