@@ -1,13 +1,15 @@
 ---
 id: p6-f03-05-render-screen-pdf.f1-stable-tests
-title: Fix surviving finding — stable-tests
+title: "Render's tests are deterministic: no timing race in the work-folder and whole-render tests; relative settings resolved once"
 phase: 6
 agent: implementer
+reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
+milestone: A
 repo: ebook-app
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p6-f03-05-render-screen-pdf
 depth: 1
 source: review of p6-f03-05-render-screen-pdf round 2, 2026-12-30
@@ -17,7 +19,7 @@ claimed_at:
 branch:
 ---
 
-# p6-f03-05-render-screen-pdf.f1-stable-tests — fix surviving finding: stable-tests
+# p6-f03-05-render-screen-pdf.f1-stable-tests — Stable render tests
 
 ## INDEX
 1. [The finding, verbatim](#the-finding-verbatim) — the contract
@@ -31,51 +33,86 @@ branch:
 
 ## The finding, verbatim
 
-Paste the reviewer's row and its concrete failure from `p6-f03-05-render-screen-pdf`'s round-2 verdict,
-**unedited**. Rewriting it is how a finding becomes a different, easier problem.
+From `p6-f03-05-render-screen-pdf`'s round 2 verdict (2026-12-30, fresh `reviewer-code`, Opus 5.5 high), unedited. Highs 1
+and 2 survived round 2 and are this card's (one fix card for both: the same test file, serial anyway; coordinator decision
+2026-12-30). Mediums 3, 6 and 7 are folded in by the coordinator's decision of 2026-12-30 (owner-delegated), a recorded
+exception to rule 6: Medium 6 breaks the owner's one-time setup, and 3 and 7 are in the same file and the same loop. Mediums 4
+and 5 are `p6-f03-05b-match-the-approved-course-layout`'s.
 
-> <finding, verbatim>
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | test/render.test.ts:386-397 (with :91-94) | The test "the work folder is removed after every render" is racy. In its stopped case it sends SIGTERM to the stand-in at 300 ms. When that lands after the stand-in has made `calls/NNN` but before it writes `call.json` (while it copies the folder), `calls()` throws. On unchanged code, 5 of 12 isolated runs of this one test failed with `ENOENT …/render-standin-*/calls/000/call.json`. It also failed once during an unrelated mutant run. | Merged, `npm test` on master fails in about 2 runs out of 5, whatever the change, for every later card's pre-flight and review gate. |
+| 2 | High | test/render.test.ts:372-377 | The test "the time limit is for the whole render" needs compile alone to finish within 1,300 ms: the stand-in's Node start-up plus a 500 ms wait, against a 1,300 ms limit. When the machine is loaded, compile alone passes the limit and the calls are `['compile']` or `[]`, not `['compile','eval']`. It failed in 2 of about 13 sequential runs where the mutation could not affect it (the m08b and m30 runs), and in 4 of 6 when 6 copies ran at once. | The factory runs parallel sessions on one machine, so the full suite goes red intermittently on master. That is the same gate damage as #1. |
+| 3 | Medium | test/render.test.ts:379-384 | The test named "… and its late exit 0 is no success" never sees a late exit 0. Its stand-in is SIGKILLed (code null). Mutant m34 (`if (stopped && code !== 0)`) survives 32/32. The code is right: a stand-in that exits 0 on SIGTERM makes the render fail with "time limit", and nothing is recorded. Graded Medium rather than the default Critical because no failure exists on the real binary (Typst dies on SIGTERM), as round 1 graded M7. | A regression that lets a stopped engine's exit 0 count as success, so a book.pdf the engine may not have finished is returned. The suite stays green. |
+| 6 | Medium | src/modules/render/adapters/typst/index.ts:61, :153 (with :43 and render.ts:18) | A relative `RENDER_TYPST_PATH` or `RENDER_FONT_DIR` passes the start-up check, which resolves it against the worker's folder. The child then runs in the work folder, where the same path means something else. Verified for the binary: `checkEngine` passed, then every render failed with `Typst compile could not start: spawn ../late/engine ENOENT`. The font folder goes the same way by reading: `--font-path` resolves in the work folder, no fonts are found, and the render fails on "unknown font family". | The owner's one-time setup (milestones §A) with `RENDER_TYPST_PATH=vendor/typst/typst` in `.env.local` starts cleanly, and then every book fails to render. |
+| 7 | Medium | test/render.test.ts:549-578 | The M4 table rules are tested only through the sample, whose tables all fit on a page. Mutants m31 (`repeat: false`) and m32 (`breakable: true` always) each survive alone; they are killed only together. m40 (headings no longer sticky) also survives. The 80-row check in the pre-flight was done by hand and is not in the suite. | A regression in `fits` alone, or in the repeated header alone, gives headerless table rows or split tables on a long worksheet table, and nothing fails. |
+
+The code is right for Highs 1 and 2 (round 2 notes); the defect is in the tests. Line numbers are those of the parent's app
+commit `8beb441`.
 
 ## Reproduction
 
+In the parent's worktree, on `8beb441` (the chain's tip), with no Typst:
+
 ```sh
-<the exact command or steps that show the defect>
+for i in $(seq 1 12); do node --import ./test/helpers/tsx-register.ts --test --test-name-pattern="work folder is removed" test/render.test.ts; done
+for i in 1 2 3 4 5 6; do node --import ./test/helpers/tsx-register.ts --test --test-name-pattern="whole render" test/render.test.ts & done; wait
 ```
 
-Observed 2026-12-30: <what happens>
+Observed 2026-12-30 (s-Prashants-MacBook-Pro-29c28627): High 1, 7 of 12 isolated runs failed, each with `ENOENT: no such file
+or directory, open …/render-standin-*/calls/000/call.json`; High 2, 4 of 6 failed when 6 copies ran at once. Medium 6, as the
+reviewer verified: `checkEngine` passes with a relative `RENDER_TYPST_PATH`, then every render fails with `Typst compile could not
+start: spawn ../late/engine ENOENT`.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+Coordinator decisions (owner-delegated, 2026-12-30), written in as criteria:
 
-If the finding is disputed, AC1 becomes "determine whether the finding is real,
-with evidence"; closing with "it was not, and here is why" is a valid outcome.
+- [ ] AC1 — Highs 1 and 2: both tests are deterministic, with no timing race. The stand-in signals that it is ready (through a
+  file or a pipe) before any signal is sent to it, and the time-limit tests use a stand-in that waits on a signal, not on wall
+  time. Each of the two tests passes 30 of 30 isolated runs, and 6 of 6 with 6 copies running at once; the counts are recorded
+  in Pre-flight.
+- [ ] AC2 — The class: every other test in `test/render.test.ts` that depends on the stand-in's timing (the time-limit tests,
+  the SIGTERM test) is made deterministic the same way, and Pre-flight names each one found.
+- [ ] AC3 — Medium 6: `RENDER_TYPST_PATH` and `RENDER_FONT_DIR` are resolved to absolute paths once, in `settingsFromEnv`,
+  before the start-up check, and the child gets the absolute paths. A test fails without it: with relative settings, the check
+  passes and a render still runs the engine with the font folder the check looked at.
+- [ ] AC4 — Medium 3: one test where the stopped engine exits 0 after its SIGTERM, and the render fails on the time limit
+  with nothing recorded; it kills mutant m34 (`if (stopped && code !== 0)`).
+- [ ] AC5 — Medium 7: the table rules have tests that kill mutants m31 (`repeat: false`), m32 (`breakable: true` always) and m40
+  (headings no longer sticky), each alone: a table longer than a page repeats its header on every page it runs onto, a table that
+  fits on a page is not split, and an extras heading is never the last thing on its page. They may be real-engine tests.
+- [ ] AC6 — A regression check fails without each fix, and the full `npm test` passes.
 
 ## Files to load
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `factory/agents/implementer.md`; `factory/standards/split-code-cards.md` §Starting a chain card, §The base check | role; the chain |
+| `ebook-app/test/render.test.ts` | the tests (stand-in at :46-100 on `8beb441`) |
+| `ebook-app/src/modules/render/adapters/typst/settings.ts`, `index.ts`, `book.typ`; `ebook-app/src/modules/render/render.ts` | Medium 6's paths; the table and heading rules |
 | `projects/ebook-generator/board/done/p6-f03-05-render-screen-pdf.md` | the parent's round-2 verdict |
 
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
+- Mediums 4 and 5 (`fits` against the room left; a kept-together group taller than a page): `p6-f03-05b-match-the-approved-course-layout`.
+
+The real-engine tests need Typst 0.15.1 and the theme fonts (milestones §A, the owner's step): `RENDER_TYPST_PATH` and
+`RENDER_FONT_DIR`. No agent downloads or installs them.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/high.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `high`
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Opus 5.5 at `high`.
 - Round 1: pending — **not** a reviewer who graded either round of `p6-f03-05-render-screen-pdf`
 - Round 2: pending — fresh
 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p6-f03-05-render-screen-pdf round 2 (depth 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: filled in by the coordinator's decisions of 2026-12-30 (owner-delegated):
+  Highs 1-2 in one card; Mediums 3, 6, 7 folded in (rule 6 exception, recorded); 4 and 5 to `p6-f03-05b`. Reproduced on `8beb441`.

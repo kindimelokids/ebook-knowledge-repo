@@ -39,11 +39,11 @@ review_lines: 1
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a composed Course book, when `render(content, 'screen')` runs, then it returns the PDF's bytes, its page count read from the PDF, and `overflows` as `{partRef, neededPt, boxPt}` for each text taller than its fixed box (ADR 0003 Decisions 2, 5; plan §Generation interface); no Typst type or string crosses `render/index.ts`.
-- [ ] AC2 — Given a compile, then it runs as a child process with `--ignore-system-fonts --font-path <the theme's font folder>`, never inside a `db.tx`, and the same content rendered twice gives the same page count (ADR 0003 Decisions 1, 3; ADR 0002 Decisions 4, 5).
-- [ ] AC3 — Given an English book, then the document's first rule sets the book's language before any content, the binding side follows the book's direction, and the PDF's `/Lang` is the book's language, all read from the book, none written as English (ADR 0003 Decision 6); a Hindi book is `p6-f03-05a`'s (D).
-- [ ] AC4 — Given the theme's faces, then the PDF embeds the heading face at the theme's weight (its Heavy face, not Bold; `known-issues-renderer-bench.md` finding 2) and every face it uses; the screen PDF is sRGB, with bookmarks.
-- [ ] AC5 — Given start-up, then a missing Typst 0.15.1 binary, or a missing font file of the course theme, stops it with a message naming what is missing (the path looked at, the version wanted, each font file); the binary is checked against the sha256 pinned for this platform's release archive and refused otherwise, naming the hash expected (ADR 0003 Decisions 1, 8; `known-issues-adr.md` §ADR 0003 round 1, finding 6). The theme's font files are read from a folder a setting names; no font file or binary is committed or downloaded by an agent (the owner's one-time step, `plans/milestones.md` §A). Each render is recorded by `metering` against `costRef`. The start-up check is an export of `render` that takes the expected sha256 as an argument, defaulting to the one pinned for this platform; `test/render.test.ts` passes a stand-in's hash through that argument; no setting, file or command-line argument changes it.
+- [x] AC1 — Given a composed Course book, when `render(content, 'screen')` runs, then it returns the PDF's bytes, its page count read from the PDF, and `overflows` as `{partRef, neededPt, boxPt}` for each text taller than its fixed box (ADR 0003 Decisions 2, 5; plan §Generation interface); no Typst type or string crosses `render/index.ts`.
+- [x] AC2 — Given a compile, then it runs as a child process with `--ignore-system-fonts --font-path <the theme's font folder>`, never inside a `db.tx`, and the same content rendered twice gives the same page count (ADR 0003 Decisions 1, 3; ADR 0002 Decisions 4, 5).
+- [x] AC3 — Given an English book, then the document's first rule sets the book's language before any content, the binding side follows the book's direction, and the PDF's `/Lang` is the book's language, all read from the book, none written as English (ADR 0003 Decision 6); a Hindi book is `p6-f03-05a`'s (D).
+- [x] AC4 — Given the theme's faces, then the PDF embeds the heading face at the theme's weight (its Heavy face, not Bold; `known-issues-renderer-bench.md` finding 2) and every face it uses; the screen PDF is sRGB, with bookmarks.
+- [ ] AC5 — Given start-up, then a missing Typst 0.15.1 binary, or a missing font file of the course theme, stops it with a message naming what is missing (the path looked at, the version wanted, each font file); the binary is checked against the sha256 pinned for this platform's release archive and refused otherwise, naming the hash expected (ADR 0003 Decisions 1, 8; `known-issues-adr.md` §ADR 0003 round 1, finding 6). The theme's font files are read from a folder a setting names; no font file or binary is committed or downloaded by an agent (the owner's one-time step, `plans/milestones.md` §A). Each render is recorded by `metering` against `costRef`. The start-up check is an export of `render` that takes the expected sha256 as an argument, defaulting to the one pinned for this platform; `test/render.test.ts` passes a stand-in's hash through that argument; no setting, file or command-line argument changes it. — **unticked:** round 2 Medium 6 (a relative `RENDER_TYPST_PATH` or `RENDER_FONT_DIR` passes the check, then every render fails) is carried by `p6-f03-05-render-screen-pdf.f1-stable-tests` AC3
 
 ## Files to load
 
@@ -104,6 +104,8 @@ PASS (d) no .only, .skip, .todo, only/skip/todo option, TODO or FIXME added unde
 PASS (e) the working tree is clean
 OK pre-review p6-f03-05-render-screen-pdf: all checks passed
 ```
+- [ ] Code gate, "full test suite passes": it passes, but two of its tests are racy (round 2 Highs 1-2) — carried by `p6-f03-05-render-screen-pdf.f1-stable-tests`.
+- [ ] Merged: not merged, the chain is open (`chain.sh --may-merge` exit 2: `open p6-f03-05-render-screen-pdf.f1-stable-tests todo`); `card/p6-f03-05-render-screen-pdf` is pushed at `8beb441` (split-code-cards.md §Closing a chain card, rule 1).
 
 ## Review
 
@@ -162,6 +164,7 @@ Notes: Branch 8beb441 (base c61c7b8), tests first. Only declared modules touched
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL (H1, H2); coordinator: fix Mediums 4-7, 9 in this loop
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer, round 1 fix): fixed H1, H2 and, by the coordinator's decision of 2026-12-30 (a recorded exception to rule 6: they touch the owner's first book or machine, each small), Mediums 4, 5, 6, 7 and 9; app `8beb441`, rebased onto `c61c7b8`. M3 → `p6-f03-05b-match-the-approved-course-layout` (A); M8, L10 → `.m1-gathered` (side); L11 → `adr/known-issues-adr.md` §ADR 0003. Released for round 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixed at app 8beb441: H1, H2, M4-M7, M9; M3 -> 05b, M8/L10 -> .m1-gathered, L11 -> known-issues-adr
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL (Highs 1-2, racy tests; the code right) split by `split.sh` into `p6-f03-05-render-screen-pdf.f1-stable-tests` (Highs 1-2, and Mediums 3, 6, 7 by the coordinator's decision, 2026-12-30). Mediums 4, 5 → `p6-f03-05b-match-the-approved-course-layout` AC3, AC4. Closed with the scope that passed (AC1-AC4); AC5 left unticked for Medium 6. Branch pushed, unmerged: the chain merges when `.f1` passes.
 
 ## Review — round 2 outcome: SPLIT
 
