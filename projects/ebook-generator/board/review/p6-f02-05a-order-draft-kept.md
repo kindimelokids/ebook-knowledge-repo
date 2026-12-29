@@ -4,7 +4,7 @@ title: "Keep an order's draft with its topic-check outcome, on a database the ap
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/orders, ebook-app/src/instrumentation.ts, ebook-app/next.config.ts, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T18:36:11+0530
 branch: card/p6-f02-05a-order-draft-kept
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -162,6 +162,8 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
   Notes: Scope 7e3901b..3904289; only declared modules; next.config.ts no net change; server-helper.test.ts unchanged; leak-probe.ts +2 output lines, group check intact. Red tests f7d4602: 15 of 16 fail. AC1-AC3 met apart from #1 (createOrders sync; check outside tx; not-found for another user's order; eraseUser scoped). AC4 start-up: probe connects postgres/postgres to localhost:LOCAL_PG_PORT; ECONNREFUSED -> launch; answering server's data_directory compared after realpath; any other error refuses naming LOCAL_PG_PORT; only fooled by a server reporting this checkout's folder; race ends in bind failure (refusal). Native-import workaround in modules; next dev works; next build does not run register, passes with 4 warnings; next start local works, SIGINT ends group. Mutations 21, 19 killed, 2 equivalent. Merge: npm test 273 (272 pass, 1 skipped); with p6-f02-07 no common file, 296 tests, 295 pass. Hand runs: f02-quote 18 pass, 13 fail on orders.summary (p6-f02-09); f02-pay 0 pass (billing/jobs missing). No ipcrm, no SIGKILL; worktrees and temp folders removed.
   ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed. If it will not finish in one session, stop after AC1-AC3 and report to the coordinator (AC5's split path; reworded at `p6-f02-recut-05`'s closure).
@@ -172,3 +174,4 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). AC1-AC5 done, full suite green; leak probe passed, no split
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to in-progress/. round 1 FAIL recorded; fixing High 1 and Low 6
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer, round 1 fixes, coordinator decision: fail closed, owner-delegated): High 1 and Low 6 fixed test-first. `orders_orders` keeps `checked_topic` and `checked_language` beside the outcome; the `draft` update clears the outcome in the same statement when either differs from the new form (so a row never holds a topic with another topic's outcome, with or without `contentPolicy`); the outcome write is a compare-and-set on the row's current topic and language, else dropped. Mutants (no clear; no compare-and-set) each fail `test/orders-draft.test.ts`. Low 7: AC-to-evidence table added to Pre-flight. Mediums 2-4 and the edge warnings are in `p6-f02-05a-order-draft-kept.m1-gathered`; Medium 5 is `p6-f02-migrations-path-bundles`. No SIGKILL of a Postgres, no `ipcrm`.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 2). round 1 High 1 and Low 6 fixed test-first; full suite green
