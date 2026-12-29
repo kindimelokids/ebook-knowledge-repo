@@ -4,7 +4,7 @@ title: "Plan feature 04 (validate the content) for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-04-validator.md, projects/ebook-generator/plans/feature-04-validator.md]
 depends_on: [p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T07:30:38+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -182,6 +182,8 @@ Notes: Reviewed at HEAD 21addbf: card, plan, 13 cards, feature-04, module map, f
 ````
 
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -190,3 +192,4 @@ Notes: Reviewed at HEAD 21addbf: card, plan, 13 cards, feature-04, module map, f
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). plan plans/feature-04-validator.md and 13 cards p6-f04-01..13 written, pre-flight done; next: reviewer-plan (Opus 5.5 high), round 1
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 Highs 1-3 fixed (pre-flight table); Mediums 4-9, Lows 10-13 filed in known-issues-f04 §p5-03-plan-f04-validator round 1 and added to the Files to load of 05, 07, 12 (03, 04, 06, 08-11 load the list whole) and of `p6-f03-06` (coordinator-delegated). Ids kept. **For the coordinator:** 07 now depends on 09, so `p5-04`'s f05-09 starts later (no id change); `p6-f03-08`'s render fake should return non-PDF or text-free bytes (plan Risk 12); production fonts must draw ₹ % × ° ± (Risk 4); module-map `languages` row wording (Risk 8); 11 now also holds `ebook-app/package.json`.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 Highs 1-3 fixed; next: fresh reviewer-plan, round 2
