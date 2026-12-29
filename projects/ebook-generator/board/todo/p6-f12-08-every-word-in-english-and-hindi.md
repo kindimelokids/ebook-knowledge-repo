@@ -1,0 +1,106 @@
+---
+id: p6-f12-08-every-word-in-english-and-hindi
+title: "Every screen, email and notice has its words in English and Hindi, none missing or in the other language; the Hindi reader's sheet"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/languages, ebook-app/src/app, ebook-app/tests/f12-catalogue, ebook-app/package.json]
+depends_on: [p6-f12-07-titles-in-their-own-script, p6-f12-04-theme-fonts-draw-every-character]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f12-08-every-word-in-english-and-hindi — The catalogue complete in both languages
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+After every core screen, email and notice exists, a user whose app language is English or Hindi sees every heading,
+label, button, message and help text in it, none missing, none in the other language and none as an internal name
+(feature-12 AC5, AC6, the automated half of AC27), with every number in 0-9 (AC9). The card fills any gap in the
+`languages` catalogue, keeps a test that fails on the next one, and adds `npm run strings:export`, the sheet the Hindi
+native speaker reads at the Phase 7 launch checklist (plan Risk 14). It also tests that each disclaimer topic has a
+wording in both languages (AC26a's core half, plan Risk 9).
+
+## Why these dependencies
+
+`p6-f12-07-titles-in-their-own-script` is the last card on `src/app` (after `p6-f12-06` on `languages`, and through
+`p6-f12-05` every open screen card: plan Risk 12). `p6-f12-04-theme-fonts-draw-every-character` is the card before this
+one on `package.json`. The six wordings are `p6-f04-01`'s seed (AC1), in its closure.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given the `languages` catalogue and `ebook-app/src`, when the test runs, then every key has an entry in each
+  offered language (English and Hindi in the core), none empty, all with the same `{param}` names; every key named by a
+  literal in a `t(` call under `ebook-app/src` exists, and every catalogue key is named by one; a Hindi entry equal to
+  its English one is allowed only for keys on the catalogue's own "same in every language" list (the product's name,
+  "PDF", and the switcher's language names, each written in its own script).
+- [ ] AC2 — Given this card's fixture (a Hindi user and an English user, each with a delivered book, a receipt and a
+  notice, and the admin), when every `page.tsx` under `ebook-app/src/app` is opened in Hindi and in English, then no
+  page shows a catalogue key, the Hindi pages show no English entry of 4 or more letters that differs from its Hindi
+  entry, and the English pages no Hindi entry, outside text a person typed (topic, title as stored).
+- [ ] AC3 — Given every email and in-app notice kind in the catalogue, sent through `notifications.notify` (or
+  `messaging.send` for sign-in kinds) to a Hindi and an English user with sample params, then each subject, plain part,
+  HTML part and notice meets AC2's rule in its user's language (feature-12 AC6).
+- [ ] AC4 — Given numbers, prices, dates and page counts shown through `languages` in Hindi and English, then they use
+  only 0-9, and AC2's walk finds no Devanagari digit (U+0966-U+096F) outside typed text (feature-12 AC9).
+- [ ] AC5 — Given `npm run strings:export -- --lang hi`, then standard output is a CSV with header `key,en,hi,used_in`
+  and one row per key, run with no database and no adapter; and `content-policy.disclaimer(kind, lang, now)` returns a
+  wording, never `{error: 'no-wording'}`, for each of medical, legal and financial in English and Hindi.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (row `strings:export`), §Risks (rows 9, 12, 14) | the export, the launch step |
+| `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC5, AC6, AC9, AC26a, AC27) | the behaviour |
+| `projects/ebook-generator/plans/feature-04-validator.md` §Validator interface (row `content-policy.disclaimer`) | the wording call |
+| `projects/ebook-generator/board/todo/p6-f04-01-dated-disclaimer-wording.md` §Acceptance criteria (AC1) | the six seeded wordings |
+| `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | notices, the local log |
+| `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision (1, 2) | email parts, every word from `languages` |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `languages`, `notifications`, `messaging`, `content-policy`) | interfaces |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m9 (native speaker) is the sheet's reader |
+| `projects/ebook-generator/specs/features/known-issues-f01.md` §4-§7 | by the rule (tagged `app`, `tests`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 | by the rule (tagged `languages`, `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f04.md` §4-§8 | by the rule (tagged `app`, `languages`); §4 finding 9 is AC5's "no adapter" |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §4 | by the rule (tagged `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §5 | by the rule (tagged `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f09.md` §5 | by the rule (tagged `languages`, `app`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f11.md` §4 | by the rule (tagged `languages`); finding 4 (a state label shown raw) is what AC2 catches |
+| `projects/ebook-generator/specs/features/known-issues-f08.md` §p5-06-plan-f08-library round 1, findings 1-14 | by the rule (tagged `app`, `languages`, `tests`); accounted in the plan |
+
+Known-issues lists by the rule for `languages`, `app`, `tests/f12-catalogue`, `package.json` (re-run 2026-12-29): the nine above.
+
+## Out of scope
+
+- The native speaker's reading and sign-off → the Phase 7 launch checklist (plan Risk 14). The owner's approval of the six wordings → HANDOFF's owner items (f04 plan Risk 8).
+- The other seven languages' entries → their launches; this test then requires them (AC1 reads the offered languages).
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (not payment, refund or deletion code: HANDOFF §Decisions 2026-12-28). Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.

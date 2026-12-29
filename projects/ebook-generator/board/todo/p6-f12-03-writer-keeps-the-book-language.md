@@ -1,0 +1,97 @@
+---
+id: p6-f12-03-writer-keeps-the-book-language
+title: "Write the book in its book language whatever the topic's, with terms in its script and digits 0-9"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/modules/writer]
+depends_on: [p6-f05-05-write-picture-book]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f12-03-writer-keeps-the-book-language — The writer's language rules
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+A user who types the topic in English and orders a Hindi book gets a Hindi book (feature-12 AC13): every prompt of
+`writer` names the book language, never the topic's. A Hindi book writes each technical term in Devanagari with its
+English form after it in brackets (AC15), and puts English shown as its subject in quotation marks or a table, which
+`p6-f12-02`'s check counts as set apart (AC22a). Digits the AI writes in a script's own form become 0-9 before any
+check sees them (AC9, as `p5-08` edited it), so no part is regenerated for them. The rules are
+`plans/feature-12-languages.md` §Languages interface row "writer rules", for all four types.
+
+## Why these dependencies
+
+`p6-f05-05-write-picture-book` is the last open card on `writer` (`p6-f03-01` → `p6-f05-01` → `-03` → `-05`); after it all
+four types' prompts exist, and every suite AC5 names is upstream.
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a profile with `language` `hi` and a topic typed in English (and one typed in Devanagari with
+  `language` `en`), when `outline` and `writePart` run on `ai-text`'s fake for each of the four types, then every prompt
+  the fake receives names the book language (code and English name) as the language to write in, and none asks for
+  the topic's language.
+- [ ] AC2 — Given a Hindi profile, then each part prompt states that a technical term is written in Devanagari with
+  its English form after it in brackets in English letters, and that English shown as the subject (a quotation, an
+  example, code) goes in quotation marks or a table; given an English profile, neither line is in any prompt.
+- [ ] AC3 — Given the fake answering a part with "अध्याय ३", "२०२६" and "٣" (Arabic-Indic) in its Texts, when the
+  answer passes the schema check, then the content holds "अध्याय 3", "2026" and "3"; an answer holding only 0-9 comes
+  back unchanged byte for byte, and `profile` is never changed (known-issues-f12 m4, plan Risk 3).
+- [ ] AC4 — Given an English and a Hindi Course book on the fake whose answers all pass, then `metering` records one
+  `outline` call and one `write` call per part, as `p6-f03-01`'s tests count them: the rules and the digit step add no
+  `ai-text` call (plan Risk 15).
+- [ ] AC5 — Given the earlier suites, then the tests `p6-f03-01`, `p6-f05-01`, `p6-f05-03` and `p6-f05-05` wrote pass
+  with no edit; each is in this card's `depends_on` closure.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/plans/feature-12-languages.md` §Languages interface (rows writer rules, `language`), §Risks (rows 2, 3, 15) | the rules and the options weighed |
+| `projects/ebook-generator/specs/features/feature-12-languages.md` §Acceptance criteria (AC9, AC13, AC15, AC22a) | the behaviour |
+| `projects/ebook-generator/adr/0004-text-ai.md` §Decision | prompts, the schema check, the routing |
+| `projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md` §Acceptance criteria | `outline`, `writePart`, the fake |
+| `projects/ebook-generator/board/todo/p6-f05-05-write-picture-book.md` §Acceptance criteria | the last type's prompts |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (row `writer`), §Allowed calls (row `writer`) | interfaces |
+| `projects/ebook-generator/specs/features/known-issues-f12.md` whole | by the rule (the feature planned); m4 is AC3 |
+| `projects/ebook-generator/adr/known-issues-adr.md` §4 | by the rule (tagged `writer`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §7 | by the rule (tagged `writer`); accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f05.md` §4 | by the rule (tagged `writer`); accounted in the plan |
+
+Known-issues lists by the rule for `writer` (re-run 2026-12-29): the four above.
+
+## Out of scope
+
+- Judging what the AI wrote → `p6-f12-02` (`language`), `p6-f04-11` (characters), `p6-f03-07` (simplicity in the book's language).
+- Rewrites and fixes (F7, F10) → their plans, which reuse these prompts. The other seven languages → their launches.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high` (not payment, refund or deletion code: HANDOFF §Decisions 2026-12-28). Author: `implementer`, Sonnet 5.5 at `medium` (app code, HANDOFF §Decisions 2026-12-27, 2026-12-28).
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.

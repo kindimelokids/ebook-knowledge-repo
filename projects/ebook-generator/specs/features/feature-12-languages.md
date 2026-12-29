@@ -35,10 +35,10 @@ script, so that I can order, read, sell and print books my readers understand, w
 
 ### The app language (R5)
 
-- **AC1** — Given a visitor who is not signed in and has not picked a language, whose browser's preferred language
-  is one of the nine, when they open any public page (home, prices, refused-topics list, sign-up, sign-in), then
-  the page is in that language. Given a browser whose preferred language is not one of the nine, then it is in
-  English.
+- **AC1** — Given a visitor who is not signed in and has not picked a language, whose browser sends its ordered list
+  of preferred languages, when they open any public page (home, prices, refused-topics list, sign-up, sign-in), then
+  the page is in the first language of that list that the app offers. Given a list that holds none of them, then it
+  is in English (owner-delegated 2026-12-28: recommended option, `plans/feature-02-order.md` Risk 14; known-issues-f12 m7 (a)).
 - **AC2** — Given any public page, when the visitor uses its language switcher, then it lists the nine, and after
   they pick one, that page and every public page they open next are in it.
 - **AC3** — Given a visitor whose public pages are in language X (AC1 or AC2), when they sign up and reach F1
@@ -63,7 +63,11 @@ script, so that I can order, read, sell and print books my readers understand, w
   languages sits on the right). Numbers and English words inside an Urdu line keep their own left-to-right order.
 - **AC9** — Given any of the nine, when a screen, email, receipt or book shows a number (a page number, a chapter
   or question number, a price, a credit balance, a date, a page count), then it uses the digits 0 to 9, never a
-  script's own digits.
+  script's own digits. A page count typed in a script's own digits is read as that number and shown back in 0 to 9
+  (owner-delegated 2026-12-28: recommended option, `plans/feature-02-order.md` Risk 14; known-issues-f12 m4 (a)).
+  Digits a person typed in other text (a topic, a title) stay as typed (AC5, AC14); digits the AI writes in a
+  script's own form are turned into 0 to 9 before the version is checked, so no check fails on them
+  (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risk 3; m4).
 - **AC10** — Given a user whose app language is Hindi and who is outside India, when they see any price, then it
   is in US dollars; given a user in India whose app language is English, then it is in rupees. The app language
   never changes the currency (R8).
@@ -108,13 +112,18 @@ script, so that I can order, read, sell and print books my readers understand, w
 - **AC18** — Given a version in any of the nine, when its four files are made, then every character on every page
   is drawn as its letter: no empty boxes, no question marks or blank spaces in its place, Indian-script letters
   joined into their combined forms, and Urdu letters joined as the script joins them. The validator checks every
-  page of every version for characters the page cannot show and records the result with the version.
+  page of every version for characters the page cannot show and records the result with the version. Letters drawn
+  but wrongly joined cannot be read from the text, so they are kept from delivery otherwise: a fixed sample of each
+  offered script is rendered with the theme's fonts on every font change and must draw each sample conjunct joined,
+  and a native speaker checks each language's books before it ships (owner-delegated 2026-12-29: recommended
+  option, `plans/feature-12-languages.md` Risk 7; known-issues-f12 m6).
 - **AC19** — Given a version in any of the nine, when the validator compares it with its type's template (N5),
   then 0 pages of the PDFs and fixed-layout EPUB differ in fonts, colours or spacing, each script set in the
   template's font for that script; and a reflowing EPUB meets N5's rules for reflowing books. For Urdu the
   template is the mirrored one (AC17).
 - **AC20** — Given an order for N pages in any of the nine, when the version is delivered, then its screen PDF,
-  print-ready PDF and any fixed-layout EPUB have N to N+2 pages (N3, R18), whatever the script's length per page.
+  print-ready interior PDF and any fixed-layout EPUB have N to N+2 pages (N3, R18), whatever the script's length
+  per page (the wrap cover is not counted: feature-08 Q1; known-issues-spec p2-20.m2).
 
 ### Error paths
 
@@ -124,22 +133,36 @@ script, so that I can order, read, sell and print books my readers understand, w
   order, F3's further attempts, then the delayed notice and refund; for a rewrite, F7's further attempts, then the
   credits back and the version unchanged; for a fix, F10's further attempts, then what F10
   gives back (R39, R41, R50). In every case the user
-  is never delivered a file with such a page.
-- **AC22** — Error path: Given a generated or AI-rewritten version in one of the eight Indian languages that has a
-  whole sentence or paragraph written in English outside brackets, when the free checks run (F4), then the version
-  fails them and follows AC21's path from regeneration on.
+  is never delivered a file with such a page. In a rewrite or a one-chapter fix, a part that was not rewritten or
+  fixed is not regenerated for this: the attempt fails; a previewed part of an order's version is regenerated like
+  any part (feature-04 AC15, AC2, D4, AC7).
+- **AC22** — Error path: Given a generated or AI-rewritten version that has a whole sentence or paragraph of its
+  running text written in a script other than the book's (English in one of the eight Indian languages; in any of
+  the nine, another script, such as Devanagari in an English book or Tamil in a Hindi book) outside brackets and
+  outside set-apart text (AC22a), when the free checks run (F4), then the version fails them and follows AC21's path
+  from regeneration on. A word or term in another script inside a sentence of the book's own does not count
+  (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risk 1; known-issues-f04
+  §f2 round 2 finding 2).
 - **AC22a** — Given a generated or AI-rewritten version in one of the eight Indian languages whose content shows
   English as its subject (program code and commands, an English sentence quoted or taught, as in a "spoken
   English" or "Python for beginners" book), when that English is set apart from the running text as an example,
   a quotation or code, then it stays in English letters exactly as written, is not counted by AC22, and the version
-  passes that check. An English sentence in the running text, outside brackets and outside such set-apart text,
-  still fails (AC22).
+  passes that check. Set apart means in quotation marks, also inside a running sentence (`कहिए: "How are you?"`
+  passes), in brackets, or in a table; book schema 1.1 has no code or quotation block, and one added later counts
+  as set apart too (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risk 2;
+  known-issues-f12 m11). An English sentence in the running text, outside brackets and outside such set-apart
+  text, still fails (AC22).
 - **AC23** — Error path: Given a user editing a version (F7), when the text they type or paste holds characters
-  the book's language cannot show (for example an emoji, or Chinese text in a Tamil book), then the edit cannot be
-  saved; the editor names each such character and where it is; once they are removed the edit saves as F7 says.
+  the book's language cannot show, that is characters no font of the book's theme draws (feature-04 AC15's rule:
+  an emoji, or Chinese text in a Tamil book, cannot be saved; an author's name in English letters, or a script of
+  the nine the theme draws, saves), then the edit cannot be saved; the editor names each such character and where
+  it is; once they are removed the edit saves as F7 says. A page count outside N to N+2 also prevents the save;
+  any other failed free check is a warning (feature-04 AC4; owner-delegated 2026-12-29: recommended option,
+  `plans/feature-12-languages.md` Risk 8; known-issues-f12 m5).
 - **AC24** — Given a user editing a version in one of the eight Indian languages, when they type a whole sentence
-  in English, then it saves, with a warning that the sentence is not in the book's language (R28: failed free
-  checks other than page count and AC23 are warnings).
+  in English in the running text, then it saves, with a warning that the sentence is not in the book's language
+  (R28: failed free checks other than page count and AC23 are warnings). English set apart as AC22a says gets no
+  warning (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risk 2; m10).
 
 ### Disclaimer wording in nine languages (R13, N7)
 
@@ -157,7 +180,7 @@ script, so that I can order, read, sell and print books my readers understand, w
 ### Checked before launch (R5, N1, N6)
 
 - **AC27** — Given the app before launch, when every screen and email text is checked in each of the nine, then
-  none is missing, none shows in another language or as an internal name, and one fluent reader per language has
+  none is missing, none shows in another language or as an internal name, and one native speaker per language has
   read every screen and email in it and signed off, with their fixes made first.
 - **AC28** — Given Phase 4's cost model (N1), when a 50-page Basic book is measured, then it is measured in each
   of the nine languages, and each costs at most ₹10 to make.
@@ -195,7 +218,8 @@ each topic's approved disclaimer wording per language, and which wording each ve
 
 - Book languages beyond the nine, and right-to-left scripts other than Urdu (SPEC §Scope).
 - Translating an existing book into another language; changing a book's language (AC16).
-- Telling apart two languages that share a script (Hindi and Marathi) inside one book: AC22 checks English only.
+- Telling apart two languages that share a script (Hindi and Marathi) inside one book: AC22 checks scripts only
+  (owner-delegated 2026-12-29: recommended option, `plans/feature-12-languages.md` Risk 10; known-issues-f12 m8).
 - Fonts, the way characters are checked, and how translations are stored: ADRs in Phase 4; the look of each
   script's template: Phase 3.
 - Prices as numbers (Phase 4); the per-book price's other inputs → feature-02.
@@ -215,7 +239,7 @@ the sessions to go ahead with their recommended options, and are owner-delegated
 | 4 | Which digits? | AC9 | 2026-12-22 | 0 to 9 everywhere, books and screens |
 | 5 | A visitor's language? | AC1–AC3 | 2026-12-22 | The browser's if one of the nine, else English; switcher; carried into sign-up |
 | 6 | Disclaimer wording in nine languages? | AC25, AC26 | 2026-12-22 | AI-translated, approved by the admin before use |
-| 7 | How are screen and email translations checked? | AC27 | 2026-12-22 | One fluent reader per language signs off before launch |
+| 7 | How are screen and email translations checked? | AC27 | 2026-12-22 | One native speaker per language signs off before launch (the owner's option "Native speaker per language"; known-issues-f12 m9) |
 | 8 | Does price depend on language? | AC12 | 2026-12-22 | No: one price for all nine |
 | 9 | Urdu script style? | AC17 | 2026-12-22 | Nastaliq |
 | 10 | Does N1's ₹10 hold in every language? | AC28 | 2026-12-22 | Yes, measured in each of the nine |
@@ -226,32 +250,32 @@ the sessions to go ahead with their recommended options, and are owner-delegated
 
 | AC | Source |
 |---|---|
-| AC1, AC2 | R5; owner 2026-12-22 (visitor language) |
+| AC1, AC2 | R5; owner 2026-12-22 (visitor language); AC1's ordered list: owner-delegated 2026-12-28, `plans/feature-02-order.md` Risk 14 (m7 (a)) |
 | AC3 | F1 step 2, success; R5; owner 2026-12-22 (the choice carries into sign-up, still changeable) |
 | AC4 | R5; owner 2026-12-22 (the app language stays changeable). Assumption: emails follow the language at sending |
 | AC5 | R5; F12 steps ("every screen"); SPEC roles (the admin view is a screen) |
 | AC6 | R5; F12 steps ("every email"). Assumption: an email is in the reader's app language, not the book's |
 | AC7 | F12 success ("no missing or broken characters"); R4 |
 | AC8 | F12 steps ("Urdu right to left"). Assumption: screens mirror as Urdu books do (owner 2026-12-22, Urdu books) |
-| AC9 | owner 2026-12-22 (digits) |
+| AC9 | owner 2026-12-22 (digits); typed page count: owner-delegated 2026-12-28, `plans/feature-02-order.md` Risk 14 (m4 (a)); AI-written digits: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 3 |
 | AC10 | R8 |
 | AC11 | R4; F2 step 1; `competitors` C5.4 (CONFIRMED: a rival writes books in these nine) |
 | AC12 | owner 2026-12-22 (one price for all nine); `competitors` C5.2 (CONFIRMED: a rival charges more per page for Malayalam and Kannada) |
 | AC13 | R4; R47; F10 steps. Assumption: the book language, not the typing language, decides what is written |
-| AC14 | R4; F12 steps ("every book page"); F5 steps (the book's parts); R15, R33, R46; feature-08 D3; owner 2026-12-23 (X7); answer 1 (binding on the right) for the Urdu wrap cover |
+| AC14 | R4; F12 steps ("every book page"); F5 steps (the book's parts); R15, R33, R46; feature-08 D3; feature-08 Q1 (four files; known-issues-spec p2-20.m6); owner 2026-12-23 (X7); answer 1 (binding on the right) for the Urdu wrap cover |
 | AC15 | owner 2026-12-22 (English words); owner-delegated 2026-12-22: recommended option (English as subject matter) |
 | AC16 | R4; F2 step 1; SPEC §Scope (translation is not in v1). Assumption: a version keeps its book's language |
 | AC17 | R4; F12 steps; owner 2026-12-22 (Urdu books open from the right; Nastaliq) |
-| AC18 | F12 success; F12 failure modes; R10 |
+| AC18 | F12 success; F12 failure modes; R10; wrongly joined letters: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 7 |
 | AC19 | N5; F12 success ("every page passes N5"); `book-design` C7.2 |
-| AC20 | N3; R18 |
-| AC21 | F12 failure modes; F4; R49; F3 (R32, R40); F7 (R38); F10 (R39) |
-| AC22 | owner 2026-12-22 (whole English sentences fail); F4; R49 |
-| AC22a | owner-delegated 2026-12-22: recommended option (English as subject matter, set apart); F2 (a topic not refused before payment is not refused after it, R16) |
-| AC23 | owner 2026-12-22 (cannot be saved; narrows R28); F12 success; F7 |
+| AC20 | N3; R18; feature-08 Q1 (the interior's pages) |
+| AC21 | F12 failure modes; F4; R49; F3 (R32, R40); F7 (R38); F10 (R39); feature-04 AC15, D4 (parts not rewritten or fixed) |
+| AC22 | owner 2026-12-22 (whole English sentences fail); F4; R49; other scripts: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 1 |
+| AC22a | owner-delegated 2026-12-22: recommended option (English as subject matter, set apart); F2 and R16 (refused topics are refused before any charge); that a topic not refused before payment is not refused after it is the author's reasoning (known-issues-f12 m13); set apart: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 2 |
+| AC23 | owner 2026-12-22 (cannot be saved; narrows R28); F12 success; F7; feature-04 AC4, AC15; which characters: owner-delegated 2026-12-29, `plans/feature-12-languages.md` Risk 8 |
 | AC24 | R28; owner 2026-12-22 (English words). Assumption: the English-sentence check, a free check, runs on every version (SPEC glossary), so on a user's edit it is a warning |
 | AC25, AC26 | R13; N7; owner 2026-12-22 (AI-translated, admin approves). Assumption: the last approved wording stays until a new one is approved |
 | AC26a | owner-delegated 2026-12-22: recommended option (all three topics approved in all nine before launch); R24; N7; SPEC §Left to Phase 4 (wording approved before launch) |
-| AC27 | R5; owner 2026-12-22 (fluent reader per language) |
+| AC27 | R5; owner 2026-12-22 (native speaker per language) |
 | AC28 | N1; R34; owner 2026-12-22 (N1 in every language) |
 | AC29 | N6; R31 |

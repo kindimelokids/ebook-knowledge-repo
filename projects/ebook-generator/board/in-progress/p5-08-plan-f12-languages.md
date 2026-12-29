@@ -111,7 +111,26 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 7 items fixed (the re-run `find` after
+  pulling showed known-issues-f08 §4, added by `p5-06`'s review while this plan was written and tagged `languages`,
+  `orders`, `app`, `tests`: now loaded by cards 01, 04-09 and accounted, finding 14 made card 09 AC5 leave out
+  `p6-f03-16` AC2's paid DeepSeek run; reading every skipped section's `Modules:` line found known-issues-f03 §5 (`orders`,
+  `catalog`) and adr §4 (`catalog`) missing for card 05: both loaded and accounted; the plan's card-criterion numbers for
+  04 and 09 corrected to the cards as written; Risk 17's coordinator edits given deadlines (f08 §4 finding 5's lesson);
+  Risk 12 closed, `p6-f08-10` unrenamed; the open-card count corrected to 126).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `plans/feature-12-languages.md:1-201` (INDEX :3; phase table :24-42, no prose plan; core only, English and Hindi: scripts per book 01, 02; showable characters and fonts 04 with `p6-f04-11`; digits 03, 08 with `p6-f02-08`; every message 08; Devanagari shaping on a real render 04; readability limits `p6-f04-09` (row AC19); the app language 05, 06, 07; the Hindi native speaker Risk 14 :195) | yes |
+| AC2 | `plans/feature-12-languages.md:80-110` (AC1-AC29 each a named card, an earlier plan's card, or later with its carrier: AC8, AC17 the Urdu launch; AC23, AC24 feature 07's plan; AC25 feature 11's wording card; AC28 Phase 7's owner spend) | yes |
+| AC3 | `plans/feature-12-languages.md:62-78`; `python3 excl.py board` (scratchpad `p508/`) over 126 open cards in `todo/`, `in-progress/`, `review/`, parent and child paths shared: 0 unordered pairs with a `p6-` card, no missing dependency, 6 among factory and planning cards (Risk 18); `python3 walk.py board p6-f12-` (ranges, continuation lists, `f10`+ ids; parser self-tested): every card a criterion names is in that card's `depends_on` closure, 0 violations. Modules created: `tests/f12-language` 01, `tests/f12-fonts` 04, `tests/f12-catalogue` 08, `tests/f12-e2e` 09; every other module and route exists upstream (Risk 17 names the map rows) | yes |
+| AC4 | `plans/feature-12-languages.md:112-168` (18 lists named: whole, sections, or skipped with the reason; every skipped section's `Modules:` line read; every entry loaded: criterion, spec edit or dropped); `find` re-run and `known-issues-rule.sh` exit 0 at start and before release | yes |
+| AC5 | `board/todo/p6-f12-01…09` (every task-card field; ≤5 Given/when/then criteria; modules from the map; Files to load by section, with each card's lists by the rule for its modules; depends_on; test-writer 01 before 02; reviewer Opus 5.5 `high`, authors Sonnet 5.5 `medium`, no payment, refund or deletion code; every card runs on the fakes and local stand-ins, 04 and 09 with the pinned real Typst) | yes |
+| AC6 | `plans/feature-12-languages.md:195` (Risk 14: the Phase 7 core-launch checklist step, reading 08's `strings:export` sheet, 09's emails, the core screens and the Hindi sample books) | yes |
+| AC7 | `git show --stat` of this card's commit: `feature-12-languages.md` (spec, 281 lines), the plan (201), `plans/INDEX.md` row 9, the 9 new cards, this card; nothing in `../ebook-app`; edits outside listed in plan Risk 17 (:198) and the handoff log | yes |
+| AC8 | `specs/features/feature-12-languages.md:38` (AC1, the browser's ordered list), :64 (AC9, typed and AI digits), traces :253, :260 | yes |
+
+`factory/scripts/tests/any-tool.sh` exit 0; `factory/scripts/tests/known-issues-rule.sh` exit 0.
 
 ## Review
 
@@ -123,3 +142,10 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: planned. Plan `plans/feature-12-languages.md`, 9 cards `p6-f12-01`…`-09`
+  in `todo/`, spec edits to `feature-12-languages.md` (AC1, AC9, AC18, AC20-AC24, AC27, out of scope, traces). Owner-delegated
+  2026-12-29 (recommended option, options weighed): plan Risks 1-10, 13. **Coordinator** (plan Risk 17, with deadlines):
+  module-map rows `languages`, `accounts`, `validator`, `writer`, `layout`, `ui-kit`; the f04 plan :59, :166 and Risk 4;
+  `p6-f04-11` AC1 and AC5; `p6-f04-13` AC4 (Risk 16, U+1F600); `specs/INDEX.md` row 12 (257 → 281 lines); SIGN-OFF's
+  delegated list (Risks 1-10); HANDOFF items: production fonts (Risk 13), the Hindi native speaker's Phase 7 step
+  (Risk 14), the AC28 cost measurement (Risk 15). Released to review.
