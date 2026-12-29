@@ -4,12 +4,12 @@ title: "Keep an order's draft with its topic-check outcome, on a database the ap
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/orders, ebook-app/src/instrumentation.ts, ebook-app/next.config.ts, ebook-app/test]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check]
 repo: ebook-app
-claimed_by:
-claimed_at:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T18:36:11+0530
 branch: card/p6-f02-05a-order-draft-kept
 created: 2026-12-29
 ---
@@ -139,3 +139,4 @@ screen and no route: `p6-f02-05` puts `draft` behind the form. Every later f02 c
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed. If it will not finish in one session, stop after AC1-AC3 and report to the coordinator (AC5's split path; reworded at `p6-f02-recut-05`'s closure).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): AC4 follows ADR 0002 D1, D6 (local `embedded-postgres`, refusal only outside local; coordinator decision, owner-delegated 2026-12-29: recommended option), names exactly four `setup()` calls, closes `register`'s pool and proves a second `db` instance reaches the database; AC1 `createOrders` synchronous, `eraseUser` folded in; AC2 the topic check last (f05 §p5-04 r2 f5); AC5 the leak-probe risk and the split path; `ebook-app/next.config.ts` added to `modules:`; both `support.ts` files and the test helpers added to Files to load.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` closure, coordinator-sanctioned, owner-delegated 2026-12-29: recommended options): round 2 findings 1-4, 9, 10 fixed here. AC4: a Postgres on the port is reused only if its `data_directory` is this checkout's `LOCAL_PG_DIR`, else refusal naming `LOCAL_PG_PORT`, with a test (f1); an empty `DATABASE_URL` counts as unset. AC5: `startApp` clears `DATABASE_URL` in the child, with a test (f2); `stop()` and an exit hook remove the temporary folder (f10); the split path is now stop-and-report to the coordinator, who cuts the card and wires `depends_on` before this card closes (f4). AC3: the check also runs when no outcome is kept (f3). Files to load: `src/instrumentation.ts`, the two start-up tests, `db/index.ts` (f9).
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
