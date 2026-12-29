@@ -114,7 +114,7 @@ and three map edits. It changes no code.
 ## Review
 
 - Reviewer agent: `reviewer-architecture`, Opus at `high`
-- Round 1 (reviewer-architecture, Opus 5.5 high, 2026-12-29):
+- Round 1: (reviewer-architecture, Opus 5.5 high, 2026-12-29):
 
 ````
 VERDICT: PASS
