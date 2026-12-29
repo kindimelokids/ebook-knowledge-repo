@@ -115,7 +115,21 @@ Notes: Diff 0550379..eb34bfa, two declared files only; tests first (388d533); no
   Coordinator decision 2026-12-30 (owner-delegated): Mediums 2, 3 and 4 share the file and feed the same leak or hang,
   so they are fixed in this loop as a recorded exception to rule 6; Medium 5 goes to `known-issues-architecture-part2.md`.
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `test/helpers/pg.ts:80-115` (runner checked once, before the loop) with `:156-159` (owner exits at once if its runner is gone) | If the runner dies after the waiter's check but before the owner's own check (the owner's boot, about 100-300 ms), each owner removes the run folder and exits. The waiter then makes a new lock and spawns another owner, and this repeats until the 90 s deadline. It does not check the runner again inside the loop. | Simulated by tying the run key to a 50 ms process: `startTestPg` took 90.0 s, ps saw 136 owner processes, and it then threw "did not come up" instead of "runner is gone". Nothing was left. Six real tries that SIGKILLed the runner during `startTestPg` did not hit this window, because the orphan usually dies of EPIPE first. |
+| 2 | Low | `test/helpers/pg.ts:100` (the waiter's stale `rmSync`) with `:174` (the `exit` handler is set only after `start()`) | A SIGTERM to an owner while it is still starting kills it before its `exit` cleanup exists, and initdb keeps writing to `data/`. The waiter's stale-folder `rmSync` then races initdb. The owner is detached, so this needs a deliberate signal. | 1 of 9 tries: `startTestPg` rejected with "ENOTEMPTY, Directory not empty" and an empty `ebook-pg-run-p40035` folder stayed in TMPDIR. In the other 8 the waiter cleared the folder and a new owner served it. |
+| 3 | Low | `test/pg-shared.test.ts` (Medium 2 / High 1 cases) against `pg.ts:99`, `:156-159`, `:179` | Three cleanup branches are not pinned by a test. Removing any one of them leaves the suite green. | Mutants that survived: M7a (unreadable `lock/error` clause removed): a plain-text stale error is then cleared only by the 30 s old-lock rule, and the file takes 70 s instead of 40 s, still green. M8 (owner's runner check removed). M10 (owner keeps `data` after a failed start). None of these is wrong behaviour today. |
+
+Notes: Diff 5fb0163..0bc87b9, only the two declared files; tests first (4ddb201). High 1 fixture: the orphan got "runner is gone"; no owner, Postgres, p1 or run folder appeared. SIGKILL during startTestPg and after the owner appeared: nothing left. M2: stale states were cleared in 2-4 s; a fresh lock with no pid waited 30 s; a live owner was never stolen (17 waiters got one owner and one port). M3: SIGTERM and SIGHUP left nothing. M4: the mutants failed fast, with no hang. A live run beside a pg-shared run: both passed, nothing left. Trial merge onto e34f84d: npm test 473 (472 pass, 1 skip) in 356 s, tsc 0, build 0; merge aborted.
+````
+
+  Lows 1-3 are the card `p6-f02-shared-test-postgres.m1-gathered` (M2).
 
 ## Handoff log
 
