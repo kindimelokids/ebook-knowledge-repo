@@ -4,7 +4,7 @@ title: "One Postgres per test run: each test file gets its own database on one s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: []
 milestone: M1
@@ -133,3 +133,4 @@ Notes: Diff 0550379..eb34bfa, two declared files only; tests first (388d533); no
   Needs reviewer-code (implementation kind). Not merged.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). 
 - 2026-12-29 coordinator: `ebook-app/package.json` dropped from `modules:`. The branch never changed it, and the claim was holding `p6-f03-03-placeholder-pictures`.
+- 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. 
