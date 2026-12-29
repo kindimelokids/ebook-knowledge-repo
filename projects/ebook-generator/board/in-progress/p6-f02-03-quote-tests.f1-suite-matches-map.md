@@ -54,12 +54,12 @@ Observed 2026-12-29 (the reviewer, base a4cb7bf): 30 tests, 0 pass, 30 fail on t
 
 ## Acceptance criteria
 
-- [ ] AC1 (High 1) — Given a map-shaped `orders` (a module-level `setup()` and `createOrders` with `draft`, `summary`, `held`, `reopen`), when the `price-held` tests run, then none fails on `setup`: they call `orders.setup()` (`import * as orders`), never `o.setup()`.
-- [ ] AC2 (High 2) — Given a price change, when the test reads `catalog_tiers` and `catalog_prices` through `db.query`, then the earlier rows are still there, unchanged, and one row more exists per table.
-- [ ] AC3 (High 3) — Given an admin INR price with paise (2350), when a quote is given, then its price and the stored quote (`quoteById`) carry exactly 2350; `setTier` and `tierTerms` carry it too.
-- [ ] AC4 (class) — The same three shapes are checked across the suite: every instance method the map lists as a module export, every "adds, overwrites none" claim, every money value (INR and USD) with a fractional unit; result recorded in the handoff log.
-- [ ] AC5 (Medium 4, Low 6) — `VERIFY.md`'s Run line and the suite header give the ADR 0010 command; messages name the right cards; `VERIFY.md` no longer says the suite "waits on" `db`; the parent's evidence table and counts are corrected in this card's log.
-- [ ] AC6 — No correct implementation exists, so the new assertions are shown to kill the reviewer's mutants (the overwrite; INR rounded at `quote`; INR rounded at `setTier`), each run in an uncommitted scratch copy; results are in the handoff log. The full ADR 0010 run still fails only on the missing catalog.
+- [x] AC1 (High 1) — Given a map-shaped `orders` (a module-level `setup()` and `createOrders` with `draft`, `summary`, `held`, `reopen`), when the `price-held` tests run, then none fails on `setup`: they call `orders.setup()` (`import * as orders`), never `o.setup()`.
+- [x] AC2 (High 2) — Given a price change, when the test reads `catalog_tiers` and `catalog_prices` through `db.query`, then the earlier rows are still there, unchanged, and one row more exists per table.
+- [x] AC3 (High 3) — Given an admin INR price with paise (2350), when a quote is given, then its price and the stored quote (`quoteById`) carry exactly 2350; `setTier` and `tierTerms` carry it too.
+- [x] AC4 (class) — The same three shapes are checked across the suite: every instance method the map lists as a module export, every "adds, overwrites none" claim, every money value (INR and USD) with a fractional unit; result recorded in the handoff log.
+- [x] AC5 (Medium 4, Low 6) — `VERIFY.md`'s Run line and the suite header give the ADR 0010 command; messages name the right cards; `VERIFY.md` no longer says the suite "waits on" `db`; the parent's evidence table and counts are corrected in this card's log.
+- [x] AC6 — No correct implementation exists, so the new assertions are shown to kill the reviewer's mutants (the overwrite; INR rounded at `quote`; INR rounded at `setTier`), each run in an uncommitted scratch copy; results are in the handoff log. The full ADR 0010 run still fails only on the missing catalog.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -79,7 +79,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed.
 
 ## Review
 
@@ -91,3 +91,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p6-f02-03-quote-tests round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed; the worktree started from master, so I reset it to the chain's tip `origin/card/p6-f02-03-quote-tests` (`chain.sh --tip`), then fixed. ebook-app `card/p6-f02-03-quote-tests.f1-suite-matches-map` at 6808150, pushed, not merged (chain: merges with its parent once this passes).
+- AC1: `support.ts` `newOrders` asserts and calls the module-level `setup()` of `orders/index.ts`, then `createOrders`; no `o.setup()` anywhere (`grep 'o.setup'` empty). AC2: `catalog-quote.test.ts` "a price change adds dated rows and overwrites none" reads `catalog_tiers` and `catalog_prices` through `db.query` (support `rows()`), asserts more rows after and every earlier row, as JSON, still there. AC3: new test "map rule 5: ... paise (Rs 23.50 = 2350)" checks the setter's read-back (`tierTerms`), the quote, `quoteById`, and USD unchanged. AC4 (class): other module-level exports: `catalog.setup` and `seedLocal` are called through the instance by design (map: `createCatalog` returns the functions; `seedLocal` in the list), `orders.setup` was the only one wrongly put on an instance; other "adds, overwrites none" claim: none (Standard is set once); other fractional money: USD 96 and 214 already; Premium INR 12200 is whole, so a paise check on the Premium and on the held price was not added (the rounding sits in the one `quote` and `setTier` path). AC5: `VERIFY.md` and the suite header carry the ADR 0010 command; the load message names it; "waits on db" gone. Parent's evidence, corrected: its table cites e727163 and "23 fail" (now a4cb7bf for round 2; 30, now 31 with the paise test), "INR and USD" held price was dropped (KI row 2), and `price-held` has 13 tests, not 8 (the change loop makes 5).
+- AC6, mutants (scratch copy in the session scratchpad, never committed): a throwaway map-shaped catalog on the real embedded Postgres (`catalog_tiers`, `catalog_prices`, `catalog_quotes`; seed from a JSON data file) passes `catalog-quote.test.ts` 18/18 as written here. With `MUT=overwrite` (`setTier` deletes the tier's earlier rows first): the old suite (a4cb7bf) passes 17/17, the new suite fails 1, "a price change adds dated rows and overwrites none ... catalog_tiers: a change adds a row, 2 rows after 2". With `MUT=round-quote` (INR rounded to whole rupees at `quote`) and `MUT=round-setter` (rounded at `setTier`): the old suite passes 17/17 each, the new fails 1 each, the paise test. The `orders` side (High 1) has no mutant run: no `orders` exists, so the check is that the test now requires the module-level `setup`.
+- Run (ADR 0010): `cd ebook-app && node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/*.test.ts`: 31 tests, 0 pass, 31 fail, every one "catalog (tiers, prices, quote) is not implemented yet: src/modules/catalog/index.ts does not exist (p6-f02-06 makes this pass)". After p6-f02-06 the 13 `price-held` tests then fail on "orders does not export setup()/createOrders (p6-f02-09)". NOT MERGED AT CLOSURE for the whole chain (coordinator decision 2026-12-29): p0f-63 AC6 case. Released to review.
