@@ -4,7 +4,7 @@ title: Fix surviving finding — suite-walk-upstream-only
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f04-09-template-check.md, projects/ebook-generator/board/todo/p6-f04-11-characters-show.md]
 depends_on: []
 repo: knowledge-repo
@@ -165,3 +165,4 @@ Closure: Passed. Findings 1-2 to `specs/features/known-issues-f04.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: fixed: 09 → 05, 11 → 07, suite-walk criteria name only upstream cards; plan rows updated. Next: a fresh `reviewer-plan`, round 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). f1 fixed; next: fresh reviewer-plan, round 1
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 PASS recorded; Lows 1-2 filed in known-issues-f04 §p5-03-plan-f04-validator.f1-suite-walk-upstream-only round 1, added to `p6-f04-12`'s Files to load (03, 04, 06, 08-11 load the list whole).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
