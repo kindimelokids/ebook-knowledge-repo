@@ -51,7 +51,7 @@ back cover as 05b leaves it.
 - [ ] AC1 — Medium 8, a map-row change for the architect (`factory/agents/architect.md`; the map is the knowledge repo's):
   `architecture/module-map.md` row `render` gives the port as built by `p6-f03-05`: `settingsFromEnv(env) → {binaryPath,
   fontDir}`, `checkEngine(settings, expectedSha256?) → Engine` (the start-up check), and `createRender({engine, inTx, record?,
-  now?, timeoutMs?})`, which returns `render(content, format, {costRef, pictures?}) → {bytes, pages, overflows}`; the
+  now?, timeoutMs?, timeLimit?})`, which returns `render(content, format, {costRef, pictures?}) → {bytes, pages, overflows}`; the
   `library` row's "built with `{render}` … `render(content, 'screen')`" names the third argument too, so `library` wired as
   the map says passes a `costRef` and the pictures.
 - [ ] AC2 — Low 10: a test fails if an overflowing fixed box is not clipped (mutant `clip: false` in `book.typ`'s
@@ -89,3 +89,4 @@ The real-engine test needs Typst 0.15.1 and the theme fonts (milestones §A, the
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: seeded from `p6-f03-05-render-screen-pdf` round 1, Medium 8 and Low 10, by
   the coordinator's instruction (milestone side, after `p6-f03-05b`). AC1 is a knowledge-repo map change and AC2 app code; if
   one card cannot carry both repos, the planner may cut AC1 to its own `architect` card. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: AC1's `createRender` options add `timeLimit?` (the render's one time limit as an `AbortSignal`, `AbortSignal.timeout(timeoutMs)` by default), added by `p6-f03-05-render-screen-pdf.f1-stable-tests`; `settingsFromEnv` now returns absolute paths.
