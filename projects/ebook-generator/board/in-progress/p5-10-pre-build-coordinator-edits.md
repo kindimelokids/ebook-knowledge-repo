@@ -72,6 +72,8 @@ Line numbers are of this commit. `map` = `architecture/module-map.md`, `surface`
 **N** not applied (reason), **V** verified already true (no edit needed). Owner-delegated choices are marked **OD**
 ("owner-delegated 2026-12-29: recommended option").
 
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (two kinds: module map, cost model) on 2026-12-29, 1 item fixed (`p6-f03-15` AC3 pointed at a later card's criterion, `p6-f08-06` AC3; it now cites feature-08 AC4). Module map: one responsibility sentence each (only `languages` and `catalog` reworded, still one), each new boundary row names one module, no vendor SDK type in an interface (Better Auth's paths are routes, in `surface`), no module added or removed, ADR 0002's event-queue settings differ for `accounts.links` openly (A15, gaps). Cost model §10: every figure recomputed from its inputs (I14, I16, §3's C), currency ₹93.50 = $1 (I16), `UNVERIFIED` on every unmeasured input.
+
 **Map split (OD).** With every row filled the map would have passed 300 lines, so its Gaps moved to `gaps` and the new
 notice kinds, routes, settings, commands and table shapes went to `surface` (the `account-deletion.md` precedent: a pointer
 section stays). §Modules, §Allowed calls (which `known-issues-rule.sh` parses) and §Rules stay, so no card's Files to load
