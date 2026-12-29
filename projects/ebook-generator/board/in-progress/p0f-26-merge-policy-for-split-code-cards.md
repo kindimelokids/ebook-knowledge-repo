@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards
 title: Decide whether a code card that closes by splitting merges its branch
 phase: 0
 agent: spec-writer
-status: review
+status: in-progress
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -169,3 +169,4 @@ Notes: HEAD 9b543ee1. Read all edited files, worktree.sh, split.sh, cleanup.sh, 
   card. Released to review for `reviewer-spec` round 1. Next: review; on PASS, nothing to clean
   in `../ebook-app` (this card wrote nothing there).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-4
