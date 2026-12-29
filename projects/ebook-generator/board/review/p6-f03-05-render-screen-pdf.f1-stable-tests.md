@@ -4,7 +4,7 @@ title: "Render's tests are deterministic: no timing race in the work-folder and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: []
 milestone: A
@@ -17,6 +17,8 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T04:28:32+0530
 branch: card/p6-f03-05-render-screen-pdf.f1-stable-tests
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-05-render-screen-pdf.f1-stable-tests — Stable render tests
@@ -134,3 +136,4 @@ OK pre-review p6-f03-05-render-screen-pdf.f1-stable-tests: all checks passed
   Highs 1-2 in one card; Mediums 3, 6, 7 folded in (rule 6 exception, recorded); 4 and 5 to `p6-f03-05b`. Reproduced on `8beb441`.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer): built at app `508d973`; released to review. Interface change: `createRender` takes `timeLimit?` (noted on `.m1-gathered` AC1). When this card passes it is the chain's last: its reviewer runs `chain.sh --may-merge`, and the closer merges the chain (split-code-cards.md §Closing a chain card, rule 3).
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). built; 30/30 isolated and 6/6 parallel for both tests; mutants m31 m32 m34 m40 killed
