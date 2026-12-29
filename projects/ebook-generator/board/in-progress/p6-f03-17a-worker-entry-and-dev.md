@@ -48,8 +48,9 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
   (`known-issues-f02.md` §p6-f02-recut-05 round 2, finding 6 (b)).
 - [ ] AC2 — Given its settings, then the worker reads `.env.local` as `next dev` does, and builds its AI with
   `makeAi(env)` from `src/app/ai.ts`, the web's own rule: in local mode the no-network fake unless `AI_LIVE=on`, then
-  the provider `settingsFromEnv(env)` names (DeepSeek by default); `images` by setting (`p6-f03-03` AC4), `render` with
-  Typst and `blob-store` with its local folder (`known-issues-f03.md` §4, finding 4). A test shows web and worker pick
+  the provider `settingsFromEnv(env)` names (DeepSeek by default); `images` by setting (`p6-f03-03` AC4) and `blob-store`
+  with its local folder (`known-issues-f03.md` §4, finding 4); `render` is a named slot left unwired, which
+  `p6-f03-17c-render-in-worker` fills with the Typst adapter once `p6-f03-05` exists. A test shows web and worker pick
   the same AI for the same env. No agent edits `.env.local`: `AI_LIVE=on` and the key are the owner's
   (`plans/milestones.md` §A, the demo).
 - [ ] AC3 — Given start-up in either role, then both run one list of `setup()` calls: the web's present four, then
@@ -99,3 +100,4 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 3): split out of
   `p6-f03-17` by the coordinator's decision (owner-delegated: recommended option). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): AC2's `render` part becomes a named slot this card leaves unwired, for `p6-f03-17c` (`render` does not exist until `p6-f03-05`; round 2, finding 1). The implementer was told so by the coordinator. Nothing else changed.

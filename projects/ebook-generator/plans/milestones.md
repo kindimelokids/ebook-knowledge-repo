@@ -25,14 +25,14 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 10 | **5** (`f02-08` closed 2026-12-30; `f03-04` in review) | 5 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 12 (10 code, 2 planning fix cards) | **5** (`f02-08` closed 2026-12-30; `f03-04` in progress) | 5 |
 | B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
-| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 42 | 37 | 22 |
 | D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 15 | 51 | 5 |
 | E | Admin screens, every end-to-end suite, monitoring | 21 | 52 | 11 |
 | F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
 | side | Factory cards and non-customer hardening | 43 | — | — |
-| | | **152** | | |
+| | | **155** | | |
 
 "Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
 excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
@@ -63,7 +63,7 @@ refused if called; on the no-network fake AI it is refused outside tests.
 
 | # | Card | Why it is on the path | Hours |
 |---|---|---|---|
-| 1 | `f03-04-compose-course-book` (in review) | `layout`: the course template and its picture places | 3-4 |
+| 1 | `f03-04-compose-course-book` (in progress) | `layout`: the course template and its picture places | 3-4 |
 | 2 | `f03-05-render-screen-pdf` | `render`: the English screen PDF, its page count; refuses a missing Typst or font | 3-4 |
 | 3 | `f03-10-attempt-makes-book` | `generation`: writes, illustrates and fits one attempt | 3-4 |
 | 4 | `f03-17-one-attempt-in-the-worker` (new) | `start`, the checks, save or failure record, `status`, a crash after the save | 3-4 |
@@ -71,20 +71,21 @@ refused if called; on the no-network fake AI it is refused outside tests.
 
 **Beside the path** (no step waits for them longer than the path does): `f03-17a-worker-entry-and-dev` (new; step 1,
 before `f03-17`), `f02-16-form-refuses-what-a-cannot-make` (new; after `f03-04` on `languages`),
-`f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`), `f03-17b-rewrite-a-failing-part` (new; after
-`f03-17`, beside `f02-17`).
+`f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`), `f03-17c-render-in-worker` (new; the real Typst
+in the worker and its start-up check, after `f03-05` and `f03-17a`, before `f03-17`), `f03-17b-rewrite-a-failing-part`
+(new; after `f03-17`, beside `f02-17`).
 
 | Step | Claimable together (`claim.sh` permitting) |
 |---|---|
-| 1 | `f03-04` (in review), `f03-17a` |
+| 1 | `f03-04` (in progress), `f03-17a` (in progress) |
 | 2 | `f03-05`, `f02-16` |
-| 3 | `f03-10`, `f08-12` |
+| 3 | `f03-10`, `f08-12`, `f03-17c` |
 | 4 | `f03-17` |
 | 5 | `f02-17`, `f03-17b` |
 
 **ETA:** 5 serial steps of 3-4 hours: **about 15-20 hours** if each card passes its first review, about 20-25 with a
-second round on a few; 9 cards in all, so 2 sessions keep the path busy. No card on the path exceeds a day since
-`f03-17` was split three ways (round 1 of this card, finding 3).
+second round on a few; 10 cards in all, so 2 sessions keep the path busy. No card on the path exceeds a day since
+`f03-17` was split three ways (round 1 of this card, finding 3) and its render wiring cut to `f03-17c` (round 2).
 
 **The owner's one-time setup** (before the demo; agents never edit `.env.local`, download a binary or copy a font):
 1. In `ebook-app/.env.local`: `AI_LIVE=on`, with the DeepSeek key already there. Without it the web and the worker use
@@ -111,7 +112,7 @@ One book's text costs about ₹0.6-11 at peak (`prototypes/ai-cost/README.md`); 
 |---|---|
 | a sensitive topic or ticked box refused (`f02-16` AC1); a judged sensitive kind not saved (`f03-17` AC5) | `f02-10-sensitive-tick-or-confirm`, `f04-05-disclaimer-page-added` (C) |
 | course book only (`f02-16` AC2) | `f05-11-case-and-picture-off-sale` (B) |
-| English book PDFs only | `f03-05a-render-hindi` (D, new); `f03-04`'s Hindi part → `f03-04a`, cut by its implementer (D) |
+| English book PDFs only | `f03-05a-render-hindi` (D, new); `f03-04` was built whole, English and Hindi: there is no `f03-04a` |
 | the local download route (`f08-12`) | `f08-04-download-a-version` (B), which removes it |
 | one attempt, no deadline acts, no events (`f03-17`, `-17b`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
 | the run command stops when the worker exits (`f03-17a` AC4) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
@@ -208,7 +209,8 @@ each; A has none.
 
 | Card | Milestone | Advice |
 |---|---|---|
-| `f03-04-compose-course-book` (in review) | A | step 1; its implementer cuts its Hindi part to `f03-04a` (D) |
+| `f03-04-compose-course-book` (in progress, round 1 fixes) | A | step 1; built whole, English and Hindi: no `f03-04a` |
+| `f03-17a-worker-entry-and-dev` (in progress) | A | beside step 1; `render` left as a named slot for `f03-17c` |
 | `f02-08-form-complete-and-pages` (done 2026-12-30, while this card ran) | A | nothing |
 | `f03-08-attempt-policy-tests` (review, round 2) | C | finish this round, then stop: its suite is C's (the policy) |
 | `f03-01…m1-gathered.f1-all-caps-english` (review) | D | finish this round; then run `.f3`, `.f2` in side slots rather than pause: the open chain holds `writer`, which B's writer cards need |
@@ -228,11 +230,14 @@ which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
   fake outside tests, the simpler option); a ticked "sensitive" box is refused, not hidden (`f02-16` AC1); `f03-17` is
   split into `f03-17a` (worker entry, `npm run dev`), `f03-17` (the attempt) and `f03-17b` (rewriting, by data path);
   "English only to start" moves `f03-05`'s Hindi parts to `f03-05a` (D); `f03-05` AC5 refuses a missing Typst or font.
+- **Round 2 decisions** (coordinator, 2026-12-30, owner-delegated): `f03-17c` wires the real `render` into the worker
+  and calls `f03-05` AC5's check at start-up (17a leaves a named slot); A refuses any book language but English at the
+  form (`.f2-english-only-in-a`). Round 2 split this card into `.f1-render-in-worker` and `.f2-english-only-in-a`.
 - **Edge cut on A's path:** `f03-04` → `f02-12-order-record`, which only ordered `f03-04` on `languages` behind the payment
   chain; replaced by `f03-04` → `f02-08` (the last card before it on `languages`). No sign-in, Hindi or deadline edge was
   on A's path: `f03-05` and `f03-10` wait only on A's cards.
 - **Edges added** (collision check): `f02-09` → `f02-17` (the C chain, and every card after it on `src/app`, `orders`,
-  `languages`, follows A); `f03-17` → `f03-17a`; `f03-11` → `f03-17b` (`generation`); `f03-05a` → `f05-07` (B's last
+  `languages`, follows A); `f03-17` → `f03-17a`, `f03-17c`; `f03-17c` → `f03-05`, `f03-17a`; `f03-11` → `f03-17b` (`generation`); `f03-05a` → `f05-07` (B's last
   card on `render`); the seven side cards above; `p0f-55…m2`, `p0f-65…m2` → `p5-reorder-milestones-b-to-e`.
 - **Collision check:** for each A card and each other open card sharing a module (by prefix), one reaches the other
   through `depends_on`, or both are in flight: 0 pairs left; the same for `f03-05a` and the reorder card (script run on
@@ -243,8 +248,8 @@ which sit beside the path, so ADR 0011 would not shorten A; it shortens B to E.
 - **`p5-milestone-reorder` folded** into `known-issues-plans.md` (its purpose, M3 before M4, no longer exists); its
   re-ordering and its re-module seed are carried by `p5-reorder-milestones-b-to-e`.
 - **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as the previous version of this
-  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30, after round 1: 152 open cards
-  (A 10, B 20, C 41, D 15, E 21, F 2, side 43); chains A 5, B 46, C 37, D 51, E 52 (unchanged by round 1).
+  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30, after round 2's fix `.f1`: 155 open
+  cards (A 12, B 20, C 42, D 15, E 21, F 2, side 43); chains A 5, B 46, C 37, D 51, E 52 (unchanged since round 1).
 
 ## Known-issues accounting
 

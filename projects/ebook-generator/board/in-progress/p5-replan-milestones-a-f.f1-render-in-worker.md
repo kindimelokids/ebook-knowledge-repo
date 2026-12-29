@@ -10,6 +10,7 @@ repo: knowledge-repo
 severity: High
 parent: p5-replan-milestones-a-f
 depth: 1
+milestone: A
 source: review of p5-replan-milestones-a-f round 2, 2026-12-30
 created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
@@ -56,18 +57,18 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the coordinator's decision (2026-12-30, owner-delegated), then `board/todo/p6-f03-17c-render-in-worker.md`
+- [x] AC1 — Given the coordinator's decision (2026-12-30, owner-delegated), then `board/todo/p6-f03-17c-render-in-worker.md`
   exists, milestone A, every field filled: it wires the real Typst `render` into `src/worker/index.ts` (the named slot
   17a leaves) and calls `p6-f03-05` AC5's start-up check, so a missing Typst or font is named at worker start-up;
   `depends_on` `p6-f03-05` and `p6-f03-17a`; `p6-f03-17` depends on it.
-- [ ] AC2 — Given `p6-f03-17a` (in progress), then its AC2 says `render` is a named slot it leaves unwired, for
+- [x] AC2 — Given `p6-f03-17a` (in progress), then its AC2 says `render` is a named slot it leaves unwired, for
   `p6-f03-17c`, with a log line; nothing else in it changes.
-- [ ] AC3 — Given the three C log lines (Medium 3), then each names `p6-f03-17a` (the worker entry, `blob-store`) and
+- [x] AC3 — Given the three C log lines (Medium 3), then each names `p6-f03-17a` (the worker entry, `blob-store`) and
   `p6-f03-17c` (`render`) instead of `p6-f03-17`, and `p6-f03-17`'s present AC4 is no longer cited for wiring.
-- [ ] AC4 — Given `plans/milestones.md`, then A's tables include `p6-f03-17c`, the counts and chains are re-measured, and
+- [x] AC4 — Given `plans/milestones.md`, then A's tables include `p6-f03-17c`, the counts and chains are re-measured, and
   the `f03-04` statement says it was built whole, English and Hindi, with no `f03-04a` (round 2, Medium 4); HANDOFF
   §Next action names 17c; HANDOFF and milestones stay at most 300 lines; `plans/INDEX.md` counts exact.
-- [ ] AC5 — Given the collision script on the board after AC1-AC4, then 0 pairs touch an A card and no cycle exists.
+- [x] AC5 — Given the collision script on the board after AC1-AC4, then 0 pairs touch an A card and no cycle exists.
 
 ## Files to load
 
@@ -85,7 +86,7 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 1 item fixed: 17c's AC3 cited ADR 0010 for a skip rule it does not state; reworded. Collision script: 0 pairs on A's cards; no cycle; every open card has a milestone; chains A 5, B 46, C 37, D 51, E 52; `known-issues-rule.sh` passes; milestones 282 lines, HANDOFF 300.
 
 ## Review
 
@@ -97,3 +98,8 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-replan-milestones-a-f round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC5. Seeded `p6-f03-17c-render-in-worker` (A;
+  after `p6-f03-05`, `p6-f03-17a`; `p6-f03-17` now depends on it); 17a's AC2 leaves `render` as a named slot (log
+  line); the three C log lines name 17a and 17c; f03-05 log line; milestones §A, §In-flight, §Decisions and HANDOFF
+  §Next action updated, `f03-04` stated as built whole (no `f03-04a`). A's chain stays 5. Next: `reviewer-plan`, Opus
+  5.5 at `high`, fresh (graded neither round of the parent).

@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation, ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/test/generation-one-attempt.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts]
-depends_on: [p6-f03-10-attempt-makes-book, p6-f03-17a-worker-entry-and-dev]
+depends_on: [p6-f03-10-attempt-makes-book, p6-f03-17a-worker-entry-and-dev, p6-f03-17c-render-in-worker]
 milestone: A
 repo: ebook-app
 claimed_by:
@@ -94,7 +94,7 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
 - Writing a failing part again within the 2-change budget → `p6-f03-17b` (A).
 - Attempts 2 to `maxAttempts`, `lateAt` and `endAt` acting, `JobLate`, `JobSucceeded`, `JobEnded`, `stop`, the seal,
   `generation.events` and `generation.timers` → `p6-f03-11`, `-12` (C), passing `p6-f03-08`'s suite on this path.
-- The worker entry, its adapters, `npm run dev` → `p6-f03-17a`. The map's `generation` row (`status`'s failure record;
+- The worker entry, its adapters, `npm run dev` → `p6-f03-17a`; the real Typst `render` in it → `p6-f03-17c`. The map's `generation` row (`status`'s failure record;
   `start` acting on attempt 1 only until C) → the next card that holds `architecture/module-map.md`.
 
 ## Pre-flight
@@ -117,3 +117,4 @@ its tests drive `JobSucceeded`, timers and the seal, which no one-attempt path h
   coordinator's decision (owner-delegated: recommended option). The worker entry, adapters and `npm run dev` moved to
   `p6-f03-17a` (this card depends on it); rewriting a failing part moved to `p6-f03-17b`; AC4 is
   `known-issues-f03.md` §9 finding 3; AC5 refuses a judged sensitive kind. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): `depends_on` adds `p6-f03-17c-render-in-worker`, so the worker this card runs in has the real `render`. No criterion changed.

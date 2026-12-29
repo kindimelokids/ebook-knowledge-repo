@@ -10,6 +10,7 @@ repo: knowledge-repo
 severity: High
 parent: p5-replan-milestones-a-f
 depth: 1
+milestone: A
 source: review of p5-replan-milestones-a-f round 2, 2026-12-30
 created: 2026-12-30
 claimed_by:
