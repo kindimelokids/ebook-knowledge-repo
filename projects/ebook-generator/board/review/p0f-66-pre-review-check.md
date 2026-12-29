@@ -4,7 +4,7 @@ title: "Pre-review check script: catch the repeat round-1 failures before review
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 priority: High
 milestone: M1
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/agents/implementer.md, factory/INDEX.md]
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T22:33:07+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-66: pre-review check
@@ -112,3 +114,4 @@ All of `factory/scripts/tests/*.sh` once on the final tree, /bin/bash 3.2: any-t
 - 2026-12-29 coordinator: seeded on the owner's request to cut build time without lowering quality.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: built; tests first (failing), script, docs, AC4 against two real branches, mutants. Released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). built: tests first, pre-review.sh, docs, AC4, mutants; Pre-flight filled
