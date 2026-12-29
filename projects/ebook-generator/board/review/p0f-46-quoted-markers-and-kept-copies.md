@@ -112,3 +112,16 @@ Notes: Release ecded54, every factory/scripts/tests/*.sh under /bin/bash 3.2 exi
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 FAIL (verdict pasted above), released to in-progress/. High 1 fixed test-first: failing check `8d888775`, fix `83cac374` (final ids, after the last rebase on origin 04cabb90): `kr_move_commit` now needs the script's message as well as its paths, so a user's whole-index commit that took the staged move along is never taken for the script's own; the script refuses instead ("committed, not pushed") and no give-up command points at a user's commit. Medium 2: staged-only check added; it fails with the staged-blob branch of `kr_put_back` switched off. Every `factory/scripts/tests/*.sh` under /bin/bash (3.2): board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Low 3 (the symlink check does not reproduce the missed-file half of finding 8) and Low 4 (the marker gate is any `## Handoff log` line above it) are not fixed here: they go to `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, which the coordinator seeds at closure. Released to review/ for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). 
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| newest-match-drops-user-commit | `p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
