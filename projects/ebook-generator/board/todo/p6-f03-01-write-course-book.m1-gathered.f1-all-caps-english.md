@@ -1,13 +1,15 @@
 ---
 id: p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english
-title: Fix surviving finding — all-caps-english
+title: "A text in ALL-CAPS English passes the writer language check: the ALL-CAPS rule leaves it no counted letters"
 phase: 6
 agent: implementer
 status: todo
-modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
+modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: []
+reviewer: reviewer-code
+milestone: M2
 repo: ebook-app
-severity: <Critical | High, as the reviewer graded it>
+severity: High
 parent: p6-f03-01-write-course-book.m1-gathered
 depth: 1
 source: review of p6-f03-01-write-course-book.m1-gathered round 2, 2026-12-30
@@ -31,26 +33,31 @@ branch:
 
 ## The finding, verbatim
 
-Paste the reviewer's row and its concrete failure from `p6-f03-01-write-course-book.m1-gathered`'s round-2 verdict,
-**unedited**. Rewriting it is how a finding becomes a different, easier problem.
+From `p6-f03-01-write-course-book.m1-gathered`'s round-2 verdict, unedited:
 
-> <finding, verbatim>
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:39, 46-49, 65 (ALL-CAPS rule, `counted`, `letters.length > 0` guard) | A text written in ALL-CAPS English has no counted letters left once the ALL-CAPS rule removes its words, so its group is skipped. This is the same hole as round 1 High 1, reopened by a new exclusion. It contradicts the doc comment ("A group written in English is not allowed"). Master refused every one of these cases. | For a Hindi book, these are each accepted in 1 call: the outline title `EXCEL MADE EASY FOR BEGINNERS`; the chapter titles `GETTING STARTED`, `FORMULAS AND FUNCTIONS`, `CHARTS`; a back-cover paragraph in capitals; and the title `एक्सेल GUIDE FOR BEGINNERS AND EXPERTS`. Nothing later judges titles, so the English title ships on the cover. |
 
 ## Reproduction
 
+Add a test to `test/writer.test.ts` with its `setup`, `hindiOutline` and `refusedTitle` helpers, for a Hindi book:
+
 ```sh
-<the exact command or steps that show the defect>
+# refusedTitle('EXCEL MADE EASY FOR BEGINNERS')            -> the outline title
+# an outline whose chapter titles are GETTING STARTED / FORMULAS AND FUNCTIONS / CHARTS
+# a back cover whose three paragraphs are in capitals
+# refusedTitle('एक्सेल GUIDE FOR BEGINNERS AND EXPERTS')
+node --import ./test/helpers/tsx-register.ts --test test/writer.test.ts
 ```
 
-Observed 2026-12-30: <what happens>
+Observed 2026-12-30: each is accepted in 1 call (the review reproduced them).
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the input in the reproduction, when it is run, then the defect
-      is gone — shown by that same reproduction now producing <what>.
-- [ ] AC2 — The **class** is addressed, not only this instance: state where else
-      this shape occurs and what was found.
-- [ ] AC3 — A regression check fails without the fix.
+- [ ] AC1 — Given each text in the reproduction, when the writer judges it for a Hindi book, then it is refused and asked again, shown by `refusedTitle` and the chapter-title and back-cover equivalents passing. Guidance: a text whose letters are wholly or mostly removed by the ALL-CAPS rule counts whole. Keep the ALL-CAPS exclusion for function names mixed into Hindi (`VLOOKUP फ़ंक्शन ...` still passes).
+- [ ] AC2 — The class: any rule that removes words from a text (quotes, bracketed terms, `=` formulas, `#` errors, ALL-CAPS) must leave a text that is mostly or wholly made of what it removes counted whole. State in the handoff log which of the other exclusions were checked for the same hole, and add a test for each one that has it.
+- [ ] AC3 — Each test fails without the fix (checked by reverting the code).
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -59,23 +66,26 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | Path | Why |
 |---|---|
-| <the file the finding names> | the defect |
+| `ebook-app/src/modules/writer/checks.ts` | the defect |
+| `ebook-app/test/writer.test.ts` | the tests to extend |
 | `projects/ebook-generator/board/done/p6-f03-01-write-course-book.m1-gathered.md` | the parent's round-2 verdict |
 
 ## Out of scope
 
 - The parent card's other scope — it passed and is closed.
+- The sibling fix cards' findings: `.f1-all-caps-english`, `.f2-code-in-extras`, `.f3-masking-test`; and the follow-up `p6-f03-01-write-course-book.m1-gathered.m2-gathered` (Mediums 4 to 6).
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/medium.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on <date>, <n> items fixed.
 
 ## Review
 
-- Reviewer agent: `medium`
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
 - Round 1: pending — **not** a reviewer who graded either round of `p6-f03-01-write-course-book.m1-gathered`
 - Round 2: pending — fresh
 
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p6-f03-01-write-course-book.m1-gathered round 2 (depth 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: filled in. Chain order f1, then f3, then f2: every card edits `checks.ts` and `writer.test.ts`. Start from `factory/scripts/chain.sh --tip p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (`split-code-cards.md` §Starting a chain card); implementer Sonnet 5.5 at `high`; milestone M2. Guidance: A text whose letters are wholly or mostly removed by the ALL-CAPS rule counts whole. Keep the ALL-CAPS exclusion for function names mixed into Hindi.
