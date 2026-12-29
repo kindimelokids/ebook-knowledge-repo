@@ -4,7 +4,7 @@ title: "Download a saved book's PDF from the library, in local mode"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/test/library-download-local.test.ts, ebook-app/test/library.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-16-form-refuses-what-a-cannot-make]
 milestone: A
@@ -140,3 +140,4 @@ generation.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). built, app 415a6d5
 - Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `44db51b` on the app's master (suite 586: 585 pass, 1 skip, 0 fail).
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: closed. Findings 1, 2 (Medium) and 4 (Low) seeded verbatim as `p6-f08-12-download-the-pdf-locally.m1-gathered` (side, depends on `p6-f03-17a-worker-entry-and-dev`). Finding 3 (Low) closes when `p6-f03-17a-worker-entry-and-dev` merges (its `SETUP_MODULES` runs `library.setup()` in the web and the worker); no card.
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
