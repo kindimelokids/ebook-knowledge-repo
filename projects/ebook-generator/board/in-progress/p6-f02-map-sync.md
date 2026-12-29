@@ -91,6 +91,13 @@ Also fixed: **4** `setup()` on the `billing` and `orders` rows (KI row 7 tells p
 now name `module-map-choices.md` (coordinator edit, noted on each); **9** `architecture/INDEX.md` counts. Findings 5, 6 (rest),
 7, 10, 11, 12 copied to `known-issues-architecture.md` §p6-f02-map-sync round 1 (:202). `known-issues-rule.sh`: ok.
 
+**Coordinator addition, p6-f02-04 items 9f-9j** (ruled in the same fix): 9f `webhook(..., {eventId, amount?, currency?})`
+accepted, and the `billing` row now states HANDOFF's 2026-12-29 decision (a mismatched capture held `captured`, no
+`PaymentConfirmed`, owner alert `capture-mismatch`); 9g `createBilling({now, jobs, catalog, provider, messaging, config:
+{OWNER_ALERT_EMAIL}})` accepted; 9h the sweep's queue and schedule named `jobs.lost` (keys `jobs:lost:<slot>`, ADR 0002), added
+to `jobs`' Owns and to account-deletion.md; 9i the fake's header `x-fake-event-id`; 9j `billing` optional in `createOrders`
+(High 3). KI rows 15-19; note on `board/todo/p6-f02-04-pay-tests.md`.
+
 **Map split.** The new choices would have taken the map past 300 lines, so its §Choices (A1-A15) moved to `choices`
 with A16-A21, and a pointer section with the same heading stays (`index-first.md` §Size limits; the `p5-10` precedent).
 Map 293 → 275 lines. `architecture/INDEX.md` gains the row (not in `modules:`, an index line only).
@@ -147,3 +154,4 @@ A verdict that comes later is no round. Paste it below this line as input for th
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 fixes: Highs 1-3 (`on` for event registration, `app` wires every subscription, `billing` optional in `createOrders`; KI rows for 03, 04, 11, 14), Mediums 4 and 8 and Low 9 fixed; 5, 6 (rest), 7, 10-12 to `known-issues-architecture.md`. Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixes: on(), app wiring, billing optional
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. taken back before round 2: coordinator added p6-f02-04 items 9f-9j to rule on
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: taken back from review before round 2 to rule on p6-f02-04 items 9f-9j (coordinator); ruled in the map, account-deletion.md and KI rows 15-19. Ready for round 2.

@@ -198,12 +198,17 @@ Modules: `orders`, `catalog`, `billing`, `jobs`, `generation`.
 | 12 | p6-f02-03, p6-f02-04 | `orders/index.ts` loads under plain Node, "no `.tsx` re-export" | **reworded** as map rule 10: it loads under the project's `node --test` command; loader or no re-export is `p6-f02-01-order-form.m1-gathered` AC20's choice | keep the load check; run with the project's command (see round 1 finding 11 below) |
 | 13 | p6-f02-11 | Goal: "wires … `orders`' subscription to `billing.PaymentConfirmed` / `PaymentFailed`" in `app` | **kept** (A19): `app` wires it, once, in the worker entry | `billing.on('PaymentConfirmed', orders.onPaymentConfirmed)` and `billing.on('PaymentFailed', orders.onPaymentFailed)` there; `orders` registers nothing itself, so the f02-pay tests (row 5) and the worker never both register |
 | 14 | p6-f02-14 | `orders`' subscriptions to `generation`'s events, in the worker entry ("`app` wires it") | **kept** (A19) | `generation.on('JobLate' \| 'JobSucceeded' \| 'JobEnded', orders.on<Event>)` in the worker entry; `orders` exports one handler per event (round 1 finding 6 below: `generation`'s factory is not yet in the map) |
+| 15 | p6-f02-04 (9f) | the fake's `webhook(..., {eventId, amount?, currency?})` | **accepted**: a capture of another amount or currency is held `captured`, no `PaymentConfirmed`, owner alerted `capture-mismatch` (HANDOFF §Decisions 2026-12-29) | as assumed; `amount` and `currency` default to the payment's |
+| 16 | p6-f02-04 (9g) | `createBilling({..., messaging: {send}, config: {OWNER_ALERT_EMAIL}})` | **accepted** (A14, rule 4) | as assumed: `createBilling({now, jobs, catalog, provider, messaging, config: {OWNER_ALERT_EMAIL}})`; a test passes a `send` that records |
+| 17 | p6-f02-04 (9h) | the sweep's schedule is a row named `jobs.*`, cron `*/10 * * * *` | **named**: queue and schedule `jobs.lost`, keys `jobs:lost:<slot>` (ADR 0002's key) | assert the schedule `jobs.lost` |
+| 18 | p6-f02-04 (9i) | the fake's event-id header contains `event-id` | **named**: `x-fake-event-id`, the fake's own (Razorpay's is `x-razorpay-event-id`) | build the malformed requests by removing or emptying `x-fake-event-id` |
+| 19 | p6-f02-04 (9a, 9b, 9j) | `onBillingEvent`, `makeOrders` helpers | **settled**: rows 5, 6 | `onBillingEvent` calls `billing.on`; `makeOrders` calls `createOrders({now, catalog, accounts, billing})` then the two `billing.on` lines |
 
 ## p6-f02-map-sync round 1, findings 5-7, 10-12
 
 Source: `board/in-progress/p6-f02-map-sync.md` §Review, round 1 (2026-12-29, `reviewer-architecture`, Opus 5.5 high,
 FAIL). Copied word for word. Highs 1-3 and findings 4, 8, 9 were fixed by the card's round-1 fix; finding 6 in part (the
-rule now names `on` for every publisher; the rows and factories it lists are still open).
+rule now names `on` for every publisher, and `createBilling` takes `messaging`; `accounts`', `messaging`'s and `generation`'s rows and factories are still open).
 
 Modules: `billing`, `accounts`, `messaging`, `generation`, `metering`, `ai-text`, `orders`
 (finding 5 `billing`; 6 `accounts`, `messaging`, `generation`, `billing`; 7 `metering`; 10 and 12 `ai-text`; 11 `orders`).
