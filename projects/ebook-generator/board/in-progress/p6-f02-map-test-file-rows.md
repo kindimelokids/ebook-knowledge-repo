@@ -4,7 +4,7 @@ title: "The module map and ADR 0010 give one modules: form for test files and te
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 milestone: M1
@@ -107,3 +107,4 @@ Notes: Module-map card plus known-issues settlement. Agrees with claim-protocol 
 - 2026-12-30 architect (Opus 5.5, low): map paragraph and known-issues settled; rule widened to `tests/PENDING` and the
   lockfile at the coordinator's request; released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). map names test files, lockfile and tests/PENDING by path; tooling finding 1 settled
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: 2 High; Mediums 4,5, Low 7 fixed as recorded exception; M3 to part2
