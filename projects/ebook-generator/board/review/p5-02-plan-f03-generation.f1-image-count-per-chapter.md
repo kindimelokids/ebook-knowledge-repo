@@ -4,7 +4,7 @@ title: "A book's image count covers its required places: the cover and every cha
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md, projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md]
 depends_on: []
 repo: knowledge-repo
@@ -16,6 +16,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T06:42:25+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-02-plan-f03-generation.f1-image-count-per-chapter — fix surviving finding: image-count-per-chapter
@@ -141,3 +143,4 @@ Known-issues lists (review-loop §Finding every list, step 1 found 18): whole: `
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filled in (severity, modules, finding verbatim, reproduction, ACs, reviewer) from the parent's round-2 verdict, finding 1.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: rule (c) m = max(T, 1 + chapters) recorded in plan Risk 18 and feature-03 D7; six cards, the plan interface and feature-02 row 06 state it; pre-flight done. Ready for review.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). rule (c) m = max(T, 1 + chapters); Risk 18, D7; six cards state it
