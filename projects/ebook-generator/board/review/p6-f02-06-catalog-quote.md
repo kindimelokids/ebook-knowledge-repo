@@ -4,7 +4,7 @@ title: "Quote a per-book price from the admin's prices for a tier and page range
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/catalog]
 depends_on: [p6-f02-02-topic-check, p6-f02-03-quote-tests, p6-f02-map-sync]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T16:30:35+0530
 branch: card/p6-f02-06-catalog-quote
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-06-catalog-quote — Quote a per-book price from the admin's prices for a tier and page range
@@ -115,3 +117,4 @@ catalog's own `src/modules/catalog/catalog.test.ts` 6 of 6.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: implemented in `ebook-app` branch `card/p6-f02-06-catalog-quote` (commit `05fb8d9`, based on `8e07e63`), pushed, not merged. Only `src/modules/catalog` changed; `tests/` and `tests/PENDING` untouched (the line stays for p6-f02-09). Failing-first for `tests/f02-quote`: the suite is p6-f02-03's, which fails at `8e07e63` by design; the module's own `catalog.test.ts` was written after the code, so it has no failing-first run.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: choices the map does not state, for the reviewer. (1) The lowest page count (24) is not in the setter's five fields: `catalog_tiers` holds `min_pages`, seeded from `seed.json`'s `minPages`; `setTier` carries it forward from the tier's latest row, else the lowest of the other tiers' (Standard's first set), and refuses `{field: 'minPages', reason: 'missing'}` with none. The map's `setTier` has no `minPages` field; the admin cannot change it yet. (2) The tier ids are the fixed list basic, standard, premium; any other id is `tier` / `quote` not-for-sale and `setTier` `{field: 'tierId', reason: 'out-of-range'}`. (3) `reason: 'out-of-range'` also covers a maximum below the lowest page count. (4) `eraseUser(userId, bookIds)` is implemented (rule 8: `catalog_quotes` erased by `userId`), though no AC names it. (5) Not built, other cards': `prices()` (p6-f09-06), `packs`, `plan`, `signUpCredits`, `typeForSale`, `setTypeForSale` (p6-f05-11). (6) `npm test` runs only `test/` and `tests/`, so `src/modules/catalog/catalog.test.ts` does not run in it; run by hand with ADR 0010's command. A follow-up card could move it under `test/`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). implemented on card/p6-f02-06-catalog-quote (05fb8d9), pushed unmerged
