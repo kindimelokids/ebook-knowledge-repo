@@ -119,7 +119,22 @@ VERDICT: FAIL
 Notes: Diff 631e716..ed86ee3 (15 files). Branch npm test 264 (263 pass, 1 skipped). f02-pay 68: 54 pass, 14 fail (all p6-f02-11 createOrders). No tests/ file changed; db.raw tests failing first. Trial merge onto 7e3901b clean: npm test 270 (269 pass), tsc 0, build 0, f02-pay 54/14, f02-quote 18/13. Mutants 19, run through full npm test plus f02-pay: 14 killed (forged signature and raw-joins-tx only by own tests), 5 survived (rows 5, 6, 12, 13, and a 60 s monitor interval). Kill-to-resume 12.1 s, no loss. Sound: amount and currency from stored quote; HMAC-SHA256 over event id and raw body with timingSafeEqual after length check; event ids spent under row lock with a primary key (replays, ten at once, reuse across payments); double capture; provider throw leaves row created; rollback; db.raw never in db.tx; SQL parameterised; pg-boss pinned 12.43.0; no TODO, skip or dead code. Merge-time collision with 05a unlikely (row 2). Not verified: hosted pool limits, Razorpay.
 ````
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-29. Verdict, verbatim (fresh `reviewer-code`, Opus 5.5 xhigh):
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+
+Notes: Fresh reviewer-code, Opus 5.5. Diff 631e716..04bb97c (15 files); fix ed86ee3..04bb97c (4 files). Round 1 Mediums and Lows not re-graded (.m1-gathered, known-issues-architecture-part2).
+High 1 closed. A scratch route importing billing's setup and createFakeProvider, jobs' createJobs and db: `next build` at 04bb97c "Compiled successfully", `ƒ /scratch-bundle` listed, no "Can't resolve"; route deleted afterwards. At run time Turbopack turns import.meta.url into a file URL under the app root (worked out at run time as the parent of `.next`), so the path is <root>/src/modules/{billing,jobs}/migrations. On a fresh Postgres the route's setup() and jobs.start() applied 001-payments.sql and 001-keys-and-lost.sql under `next start`, under `next dev`, and from an `output: 'standalone'` build copied outside the checkout (Next's file tracing copied both .sql files into it). No route calls setup() on the branch or on master fb73e47; master's register loads modules through Node, not the bundle. The two regression tests check the source text: they fail on ed86ee3 and pass on 04bb97c.
+High 2 closed. The test/ diff is only billing.test.ts, jobs.test.ts and db.test.ts; the exception is recorded on the card; no test file is shared with 05a.
+Branch: npm test 266 (265 pass, 1 skipped); f02-pay 54 of 68 pass, the 14 failures all p6-f02-11's.
+Mutants: 16 run (B4, an enqueue key outside the tx, skipped at the coordinator's request), each through the full npm test and the f02-pay hand run; all 16 killed. Killed only by own tests: signature check removed, signature not covering the body, length-only signature check, `unclaimed` or `delivered` open for capture, db.raw joining the tx. Killed only by f02-pay: capture amount check dropped, currency check dropped, currency hard-coded INR, spent event id ignored, row lock removed, event id spent per payment, `unclaimed` open for failure, handleProviderEvent without tx, enqueue on the runner's own connection. Killed by both: capture amount check dropped, claim without its state condition.
+Trial merge onto 7e3901b: npm test 272 (271 pass, 1 skipped), tsc 0, build 0, f02-pay 54/14, f02-quote 18/13. Master moved to fb73e47 (05a, 05b merged) during review; re-merged with no conflicts: tsc 0; build 0 (its 4 warnings are 05a's Edge warnings in instrumentation.ts); npm test 311: 309 pass, 1 skipped, 1 fail. The fail is 05a's start-up-database-app "AC4 ... temporary folder is removed", which saw another session's ebook-app-pg-* folder in the shared temp folder; it passes 4/4 run alone. f02-pay 54/14 (all "orders does not export onPaymentConfirmed (p6-f02-11)"), f02-quote 18/13 (p6-f02-09). Merges aborted.
+Not verified: a hosted deploy, Razorpay, mutant B4.
+````
 
 ## Handoff log
 
