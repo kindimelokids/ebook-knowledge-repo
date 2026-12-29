@@ -94,7 +94,19 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 |---|----------|-----------|---------|------------------|
 | 5 | Low | lib.sh:677-709 | `kr_repair` never checks that HEAD still takes a path back (`HEAD:<path>` equal to `<base>`'s blob) before it writes the landed version. | A hook drops ours (`reset --hard HEAD^`): an empty "restore what landed before <sha>" commit is made on L, reported as "restored", and published by the next script. A hook runs `reset --soft HEAD~2`, so the user takes L back out of history: the repair commits L's file again as a factory commit on the base, and the next script publishes it. Both need a hook that rewrites history inside the window. |
 
-- [ ] AC11 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
+- [ ] AC11 — Round 1 finding 2 (Medium) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when a check uses a path with a **tab** and one with a **newline** (landed, then edited since so it is held, and landed and repaired), and mutants m-tabhold and m-tabrep (`#` changed to `##` in the two `${rec#*"$tab"}` splits) each fail one.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | board-scripts.sh "46f1" r46-5..7; lib.sh:690, 725 (`path="${rec#*"$tab"}"`) | AC3 requires exact handling of a tab and a newline in a path, but no check uses either. Mutant m-tabhold (`#` changed to `##` at :725) and mutant m-tabrep (the same change at :690) both pass the whole suite: 816 ok, and the one failure is the environmental "27 AC2" described in Notes. The code is correct today. The checks AC3 lists (`b\s.md`, `q"t.txt`) are present. | Under m-tabhold, L modifies `mt<TAB>b.txt` and the user edits it again: held, "not repaired". The next `claim.sh w2` exits 0, and origin's tip has `mt<TAB>b.txt` = `base`, so L's change is taken back. On the shipped tree the same next claim exits 1. |
+
+- [ ] AC12 — Round 1 finding 3 (Low) of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`, verbatim below. Done when a check has L modify `z?.txt` next to `z1.txt` (and `z*.txt`) and expects "restored", status clean; mutant m-lit (`--literal-pathspecs` dropped) fails it.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Low | lib.sh:692 (`--literal-pathspecs`) | No check covers `--literal-pathspecs`. Mutant m-lit drops it and passes the whole suite. Without it the code fails safe: a false hold, nothing published. | Under m-lit, L modifies `z?.txt` next to `z1.txt`. The claim reports "z?.txt: what is staged is not what landed", holds the checkout, and leaves `z?.txt` only staged. The shipped tree repairs the same case ("restored", status clean). |
+
+- [ ] AC13 — Every `factory/scripts/tests/*.sh` passes under /bin/bash 3.2.
 
 ## Files to load
 
@@ -124,3 +136,4 @@ Effort: implementer Sonnet at `high`; reviewer `reviewer-code`, Opus at `high`.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: filed from round 1 of `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (findings 2 to 8, verbatim), by that card's author on the coordinator's instruction.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended at the closure of `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (round 2 FAIL, split into `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven`): ACs 8-10 (round 2 findings 3, 4, 5, verbatim; finding 4 also covers the retry message after a repair). The old AC8 is now AC11. Findings 1 and 2 are on the split card.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended from round 1 of `p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven` (FAIL on a High, fixed there: the hold file is read strictly, never deleted unless it parses): ACs 11-12 (findings 2 and 3, verbatim: the tab and newline path checks, and `--literal-pathspecs`). The old AC11 is now AC13.

@@ -717,16 +717,44 @@ kr_repair() {
   KR_REPAIRED="$new"
 }
 # kr_hold_check: die while a refused commit still takes a landed file back in HEAD; else clear it.
+# The file is read strictly, and is deleted only after it was read cleanly and holds nothing any
+# more. A file that cannot be read (empty, cut short, no header, a record that is none) keeps the
+# hold and says so; only the user deletes it then. Two formats read: the current one (records end
+# in NUL) and the one before it (one record a line, "<blob><TAB><path>", a path git had quoted is
+# not read: it stays held).
 kr_hold_check() {
-  local f rec info path ob cur still="" zeros=0000000000000000000000000000000000000000 tab; tab="$(printf '\t')"
+  local f rec info path ob cur still="" bad="" n=0 first=1 old=0 last rx stream tab zeros
+  tab="$(printf '\t')"; zeros=0000000000000000000000000000000000000000
   f="$(kr_hold_file)"; [ -f "$f" ] || return 0
+  rx='^[0-9a-f]{40}( [0-7]{6} [0-9a-f]{40})?$'
+  stream="$(kr_git rev-parse --absolute-git-dir)/factory-hold-read.$$"
+  last="$(tail -c 1 "$f" | od -An -tx1 | tr -d ' \n')"
+  if [ "$(tr -d '\0' < "$f" | wc -c | tr -d ' ')" -ne "$(wc -c < "$f" | tr -d ' ')" ]; then
+    [ "$last" = 00 ] || bad="the last record is cut short"
+    cp "$f" "$stream"
+  else
+    old=1
+    [ "$last" = 0a ] || bad="it is empty, or its last line is cut short"
+    tr '\n' '\0' < "$f" > "$stream"
+  fi
   while IFS= read -r -d '' rec; do
-    case "$rec" in ''|'#'*) continue ;; esac
-    info="${rec%%"$tab"*}"; path="${rec#*"$tab"}"; ob="${info%% *}"
+    if [ "$first" -eq 1 ]; then
+      first=0; case "$rec" in '#'*) ;; *) bad="it has no header" ;; esac
+    fi
+    case "$rec" in '#'*) continue ;; esac
+    info="${rec%%"$tab"*}"; path="${rec#*"$tab"}"
+    if [ "$info" = "$rec" ] || [ -z "$path" ] || ! [[ "$info" =~ $rx ]]; then bad="a record is none: $rec"; continue; fi
+    if [ "$old" -eq 1 ]; then case "$path" in '"'*) bad="a path was quoted by the older format: $path"; continue ;; esac; fi
+    n=$((n+1)); ob="${info%% *}"
     cur="$(kr_git rev-parse --verify --quiet "HEAD:$path" 2>/dev/null || true)"; [ -n "$cur" ] || cur="$zeros"
     [ "$cur" != "$ob" ] || still="$still
     $path"
-  done < "$f"
+  done < "$stream"
+  rm -f "$stream"
+  [ "$n" -gt 0 ] || [ -n "$bad" ] || bad="it has no record"
+  [ -z "$bad" ] || die "the hold file $f cannot be read ($bad), so it is kept and nothing is pushed.
+  An earlier move in this checkout was refused; this file said which files it takes back. Look: tr '\\0' '\\n' < $(shquote "$f")
+  Check git -C $(shquote "$KR_ROOT") log -5 and the files, then delete it to go on."
   [ -n "$still" ] || { rm -f "$f"; return 0; }
   die "an earlier move in this checkout was refused, and HEAD still has it: it takes these files back
   from commits that landed before it, so nothing is pushed:$still

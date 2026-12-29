@@ -1405,6 +1405,9 @@ printf '# a header, and nothing else\0' > "$HOLD";                       unreada
 : > "$HOLD";                                                             unreadable "empty" r46n-11
 printf '%s 100644 %s\tmod3.txt\0' "$oblob" "$nblob" > "$HOLD";           unreadable "no header" r46n-11
 printf '# a header\0not a record\0' > "$HOLD";                           unreadable "a record that is none" r46n-11
+{ cat "$TMP/hold-good"; printf '%s 100644 %s\tzz.txt\0' "$oblob" "$nblob"; } > "$TMP/hold-two"
+size="$(wc -c < "$TMP/hold-two" | tr -d ' ')"
+head -c $((size - 1)) "$TMP/hold-two" > "$HOLD";                         unreadable "two records, the last cut short" r46n-11
 cp "$TMP/hold-good" "$HOLD"
 check "46f1 hold: put back, it holds as before"         refused "$A" claim r46n-11
 rm -f "$HOLD"
