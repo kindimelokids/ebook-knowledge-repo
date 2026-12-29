@@ -3,7 +3,7 @@ id: p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean
 title: Fix surviving finding — suite-leaves-tree-clean
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T18:26:17+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean — fix surviving finding: suite-leaves-tree-clean
@@ -104,3 +106,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: created by split.sh from p0f-64-closers-merge-in-own-worktree round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: done. merge-card.sh tests 0 failures; board-scripts.sh in full once: 0 failures. Mutants: 5, 3 and 1 checks fail. Closers still merge by hand until this passes review; no document points at the script as the way yet.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). tree-clean checks, clean start per run, mutants killed
