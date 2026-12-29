@@ -4,7 +4,7 @@ title: "The module map and ADR 0010 give one modules: form for test files and te
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/architecture/known-issues-architecture-part2.md]
 depends_on: []
 milestone: M1
@@ -13,7 +13,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T00:42:18+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -123,3 +123,4 @@ Notes: Module-map card plus known-issues settlement. Agrees with claim-protocol 
   Medium 3's Pre-flight claim corrected and the finding copied to known-issues-architecture-part2.md. `modules:` gains
   `architecture/INDEX.md` (counts) and `known-issues-architecture-part2.md` (Medium 3's record), coordinator-directed.
   module-map.md kept at 299 by rewrapping its header and this paragraph. `p6-f03-12` not edited (coordinator adds the test).
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 2: Highs 1-2 fixed; M4, M5, L7 by recorded exception; M6 fixed; M3 recorded in part2
