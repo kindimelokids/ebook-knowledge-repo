@@ -4,7 +4,7 @@ title: Fix surviving finding — never-shown-not-pictographic
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/board/todo/p6-f04-11-characters-show.md]
 depends_on: [p5-03-plan-f04-validator.f1-suite-walk-upstream-only]
 repo: knowledge-repo
@@ -16,7 +16,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T08:32:52+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -242,3 +242,4 @@ Notes: Scoped diff 3983163 to plan:58, :185 and card 11 (Goal, AC1, AC2), plus s
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). f2 fixed; next: fresh reviewer-plan, round 1
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 FAIL fixed (Highs 1-3, Mediums 4-5): one rule for every code point; this card's AC1-AC3 rewritten to that design on the coordinator's word; Mediums 4-5 filed as fixed. Next: a fresh `reviewer-plan`, round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 Highs 1-3 and Mediums 4-5 fixed; next: fresh reviewer-plan, round 2
