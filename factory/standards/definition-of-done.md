@@ -4,10 +4,11 @@
 1. [Universal gate](#universal-gate) — applies to every card
 2. [Closing order](#closing-order) — what happens before `done/`, and what right after
 3. [The three closures](#the-three-closures) — passed, split, accepted; what each must leave behind
-4. [Which gate applies](#which-gate-applies) — find your card kind here
-5. [The gate rules](#the-gate-rules) — read once before using any gate below
-6. [Per-card-kind gates](#per-card-kind-gates)
-7. [Not done](#not-done) — common false positives
+4. [Split code cards](#split-code-cards) — a code card that splits never merges its known defect
+5. [Which gate applies](#which-gate-applies) — find your card kind here
+6. [The gate rules](#the-gate-rules) — read once before using any gate below
+7. [Per-card-kind gates](#per-card-kind-gates)
+8. [Not done](#not-done) — common false positives
 
 A card may move to `done/` only when the universal gate **and** the gate for its
 kind are both fully satisfied. The only allowance is for
@@ -23,8 +24,8 @@ done depends on why; every case is in the table of
       the card carries that closure's marker.
 - [ ] Medium/Low findings recorded: **new cards in `todo/`** on code, the **known-issues list** on a
       document ([review-loop.md](review-loop.md#follow-up-cards)).
-- [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and
-      pushed, its worktree has nothing uncommitted, and temp files are gone.
+- [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and pushed
+      ([or only pushed](#split-code-cards)), its worktree has nothing uncommitted, and temp files are gone.
 - [ ] The card's **handoff log** records what was done and what the next session needs.
 - [ ] Any document created opens with a priority-sorted **INDEX** ([index-first.md](index-first.md)).
 
@@ -33,7 +34,7 @@ done depends on why; every case is in the table of
 This is the only place that states the order; other documents point here.
 
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
-2. Code card: merge `card/<id>` into the app's main branch and push.
+2. Code card: merge `card/<id>` into the app's main branch and push ([or only push it](#split-code-cards)).
 3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
 4. `factory/scripts/release.sh <id> done -m '<closure>'`
 5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the
@@ -67,6 +68,22 @@ the list exists and holds the card's id; the other gates do not apply, since not
 criterion or gate item that fails *only* because of a surviving finding does not
 hold the card back. Leave it unticked and write the id of the card that now carries
 it beside it. Every other item in both gates applies to all three closures unchanged.
+
+## Split code cards
+
+**Main never holds a known Critical or High** (owner 2026-12-23; at the depth guard owner-delegated
+2026-12-29, `p0f-26`). A chain is a split or accepted code card and every card whose `parent:` leads back to it.
+
+1. **The parent never merges,** nor does a child that passes while another chain card is not in
+   `done/`: it pushes `card/<id>` unmerged, which `cleanup.sh` keeps, and leaves the gate's merge
+   item unticked with that card's id beside it.
+2. **A child starts from the chain**, one at a time (it holds its parent's modules). `worktree.sh
+   create` uses `card/<child>` if it exists, else the app checkout's current branch, so first run
+   `git -C <app> fetch origin; git -C <app> branch --no-track card/<child> origin/card/<last>`,
+   `<last>` being the chain card that closed last. Push it under its own name.
+3. **The card that passes last merges the chain:** its branch holds every earlier card's commits,
+   so [step 2](#closing-order) merges it alone. Then delete each chain branch on origin and run
+   `cleanup.sh --card <id> --apply` for each earlier card.
 
 ## Which gate applies
 

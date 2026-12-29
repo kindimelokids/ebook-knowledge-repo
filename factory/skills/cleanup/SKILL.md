@@ -19,7 +19,8 @@ When it runs, relative to the review, the merge and `done/`:
 
 **Before `release.sh <id> done`, by hand:**
 
-- [ ] Code card: branch merged into the app repo's main branch and pushed.
+- [ ] Code card: branch merged into the app repo's main branch and pushed, or only pushed after a
+      split ([split code cards](../../standards/definition-of-done.md#split-code-cards)).
 - [ ] Temp files, scratch scripts and generated files not meant to be committed: deleted. No
       script does this; `cleanup.sh` only lists untracked files.
 - [ ] Debug logging, commented-out code and dead branches of code: removed.
@@ -47,7 +48,7 @@ With `--apply` it removes three things: a clean worktree whose card is in `done/
 longer exists, git's record of a worktree that is already gone, and a **local** `card/*`
 branch that is merged. It also brings a clean board up to date first. It never touches a
 remote branch. Nothing here pushes card branches, so there is one only if you pushed it;
-then delete it yourself, after the merge.
+then delete it yourself, after the merge; after a split, every branch of the chain.
 
 A plain report fetches from origin and changes nothing else. If the board is behind, it
 says by how many commits.

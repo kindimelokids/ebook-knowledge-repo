@@ -182,6 +182,11 @@ The script copies the reviewer from the parent. Name the one for what the findin
 card: the Pre-flight line and `Reviewer agent:`.
 
 The parent closes with the scope that passed; the surviving findings are no longer in it.
+On a code card its branch is **not merged**: the fix cards start from it, and the chain merges
+as one when its last card passes ([definition-of-done.md](definition-of-done.md#split-code-cards)).
+Until then main lacks that scope too, so a card that needs it depends on the chain's open card.
+Each fix card's code reviewer checks it: `git merge-base --is-ancestor origin/card/<parent> HEAD`
+succeeds on the fix branch, and fails with the app's main branch in place of `HEAD`.
 
 Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
 round of the parent. The author fills in the finding verbatim, its reproduction,
@@ -206,6 +211,10 @@ the parent, and prints the steps that are yours, in order:
    is also how the owner hears of it, as information and not as a gate. **Nothing waits.**
 3. record the Medium and Low findings ([Follow-up cards](#follow-up-cards)), then release the
    parent to `done/`.
+
+On a code card the branch still does not merge: the `risk-` card starts from it and merges the
+chain when it passes ([definition-of-done.md](definition-of-done.md#split-code-cards)). Its reviewer
+checks its branch as for a fix card ([The split](#the-split)).
 
 An accepted limitation is a deliberate, recorded decision to proceed with a known
 defect. It is not the finding being dismissed: it keeps its severity, it keeps its
