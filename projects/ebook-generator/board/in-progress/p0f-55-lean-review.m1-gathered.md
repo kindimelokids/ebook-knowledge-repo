@@ -5,7 +5,7 @@ phase: 0
 agent: spec-writer
 reviewer: reviewer-spec
 status: in-progress
-modules: [factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/reviewer-spec.md, projects/ebook-generator/specs, projects/ebook-generator/board/HANDOFF.md]
+modules: [factory/standards/review-loop.md, factory/standards/definition-of-done.md, factory/agents/reviewer-spec.md, projects/ebook-generator/specs, projects/ebook-generator/board/HANDOFF.md, factory/standards/severity-rubric.md, AGENTS.md, factory/skills/review/SKILL.md, factory/standards/claim-protocol.md, projects/ebook-generator/board/done/p0f-55-lean-review.md]
 depends_on: [p0f-55-lean-review]
 repo: knowledge-repo
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
@@ -73,6 +73,7 @@ Gathered per speed-up (b). Source: `p0f-55-lean-review` round 1, findings 3-9, v
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` round 1 findings 3-9.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed (spec-writer agent). Modules widened before any edit: `severity-rubric.md`, `AGENTS.md` (rule 6) and `skills/review/SKILL.md` (a reviewer found AC1 edits them; coordinator brief), `claim-protocol.md` (its folded row says "a document card"), and `board/done/p0f-55-lean-review.md` (AC4's records). No card in flight holds any of them (`p0f-48`: `any-tool.sh`; `p0f-62`: scripts and `factory/INDEX.md`).
 
 ## Round 2 findings (p0f-55-lean-review, 2026-12-29, fresh reviewer-spec, high)
 
