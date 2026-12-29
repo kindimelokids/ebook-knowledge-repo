@@ -9,6 +9,7 @@
 1. [p6-f02-map-sync-2: rulings, and what each card does](#p6-f02-map-sync-2-rulings-and-what-each-card-does) — `orders`, `content-policy`, `billing`, `jobs`, `db`, `book-model`, `ai-text`, `validator`, `library`, `generation`, `edits`, `app`, `catalog`: `contentPolicy` and `draft`'s check, `refundUnclaimed`'s builder, `listFor` moved to f02-11, `content-policy`'s refusals and `draftsInForce`, `jobs` → `db` and `db.raw`, the schema check in `book-model` and a required `createdAt`, the lowest page count 24
 2. [p6-f02-map-sync-2: open items](#p6-f02-map-sync-2-open-items) — `app`, `content-policy`, `db`, `jobs`, `library`, `book-model`, `ai-text`, `validator`, `generation`: the start-up draft check's two halves (`…m2-gathered` AC1, AC6); pool size UNVERIFIED; 18 card texts to bring level for `createdAt`
 3. [p6-f02-map-sync-2 round 1, finding 5](#p6-f02-map-sync-2-round-1-finding-5) — `db`, `jobs`, `billing`: edits outside the card's `modules:` (07's `modules:`, the f02 plan), accepted by the coordinator
+4. [p6-f02-06-catalog-quote round 2, finding 4](#p6-f02-06-catalog-quote-round-2-finding-4) — `catalog`: `account-deletion.md`'s `catalog_tiers` row does not say that `changed_by` is nulled at erasure
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -57,3 +58,14 @@ Modules: `db`, `jobs`, `billing` (`p6-f02-07`'s modules).
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 5 | Medium | board/todo/p6-f02-07-per-book-payment.md `modules:`; plans/feature-02-order.md row 4 and the `m/db` exclusivity row | **Edits outside this card's `modules:`** (which holds only module-map.md, module-map-surface.md and known-issues-architecture.md). One kind has no AC behind it: changing another card's `modules:` front matter and the f02 plan's phase and exclusivity rows. AC5 names only module-map.md and the surface file, and claim-protocol §Module exclusivity leaves re-cutting to the planner. Both edits are recorded (07's log, this card's log). The other edits are allowed or harmless: the f08 plan's row 6 and Risk 13 (AC3 asks for them); module-map-choices.md (AC7 names it); part 2 and INDEX.md (follow from the 300-line rule); dated notes on 02-05, 02-11, 08-05 and 08-06 (log lines only, recorded). | No failure scenario identified: 07 is unclaimed and no other open card holds `ebook-app/src/modules/db`. The standard is still broken. |
+
+## p6-f02-06-catalog-quote round 2, finding 4
+
+Source: `board/*/p6-f02-06-catalog-quote.md` §Review, round 2 (2026-12-29, a fresh `reviewer-code`, Opus 5.5 xhigh, PASS).
+Copied word for word. Recorded 2026-12-29.
+
+Modules: `catalog`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low (document, not code) | knowledge-repo architecture/account-deletion.md:35 | The `catalog_tiers` row says "nothing to erase ... no user or book in them". But `catalog_tiers.changed_by` holds the admin's id (migration :10), and `eraseUser` now nulls it (index.ts:172). The handoff log routed this edit to p6-f02-map-sync-2, which is in `done/` and did not make it. The code meets the rule's intent: no user id is left after erasure. | Someone writing account-closure tests reads :35, asserts that `eraseUser` leaves `catalog_tiers` untouched, and that test fails against correct code. Or a reviewer flags the update as a breach of rule 8. |
