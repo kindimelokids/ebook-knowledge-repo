@@ -3,15 +3,15 @@ id: p0f-46-quoted-markers-and-kept-copies
 title: Quoted markers, hooks and kept copies in the board scripts
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-44 round 1, 2026-12-20 (five Medium, four Low)
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T13:01:22+0530
+branch: 
 created: 2026-12-20
 ---
 
@@ -68,3 +68,4 @@ What the review of `p0f-44` left over; its table on that card has the numbers us
 - 2026-12-20 s-Prashants-MacBook-Pro-312bee73: filed from round 1 of `p0f-44`.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 4): modules were `[]`; now `factory/scripts/lib.sh`, `factory/scripts/split.sh`, `factory/scripts/release.sh`, `factory/scripts/worktree.sh`, `factory/scripts/cleanup.sh`, `factory/scripts/tests/board-scripts.sh`, `factory/standards/claim-protocol.md`, because its ACs change lib.sh and its callers split.sh, release.sh, worktree.sh, cleanup.sh, extend board-scripts.sh (AC6) and edit claim-protocol.md (AC5); `depends_on` gains `p0f-61-claim-respects-open-chains` (they share a module). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: `depends_on` gains `p0f-62-chain-guard-script-gaps` (both hold `factory/scripts/lib.sh`; coordinator's ordering, the smaller card first).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
