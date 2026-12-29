@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m1-gathered
 title: "Split code cards: ticking rule, empty modules, reviewer-code item, upstream wording, and round 2 Mediums 4-6"
 phase: 0
 agent: spec-writer
-status: review
+status: done
 modules: [factory/standards/split-code-cards.md, factory/standards/definition-of-done.md, factory/agents/reviewer-code.md, factory/standards/claim-protocol.md, factory/INDEX.md, AGENTS.md, factory/agents/implementer.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards]
 repo: knowledge-repo
@@ -265,3 +265,4 @@ Closure: Passed. Findings to `p0f-62` and `p0f-26…m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed and worked AC1-AC30 (AC20 outside modules; script changes listed in Out of scope). Released to review (fresh `reviewer-spec`).
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: round 1 PASS recorded. Findings 1-2 (script part) and script changes 1-3 → `p0f-62-chain-guard-script-gaps`; AC20, findings 3-7 and the text part of 1-2 → `p0f-26-merge-policy-for-split-code-cards.m2-gathered`; finding 4 fixed in HANDOFF §Decisions now. Closing.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
