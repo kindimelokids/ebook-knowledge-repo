@@ -15,6 +15,7 @@
 7. [p4-a22-app-route-split round 2, findings 2-6](#p4-a22-app-route-split-round-2-findings-2-6) — `app`, `generation`, `validator`, `library`: the runtime `_wiring` files load under (no tsx hook in the worker); `setup()` calls in the worker entry; `register` order; every worker test loads every `_wiring` file; `f11-02 → f05-11` called outside the ADR but added by it
 8. [p4-a22-app-route-split.f1-upstream-closure-proven round 1, findings 1-5](#p4-a22-app-route-splitf1-upstream-closure-proven-round-1-findings-1-5) — `app`, `languages`, `ui-kit`: the route split adds nothing to the chain; the M4 → M3 add only in the ADR, not in `p5-milestone-reorder`; the `ui-kit` option's 45 has no closure proof; `diff_up.py` on a drop whose card is done; two board commits named
 9. [p6-f03-02-first-version-in-library round 1, finding 4](#p6-f03-02-first-version-in-library-round-1-finding-4) — `library`: the map's `library` row and `account-deletion.md` do not name `originRef`'s shape, `checkRecord`, the table `library_seals` or the columns `origin_job` and `origin_attempt`
+10. [p6-f02-05-topic-refusal-on-form round 1, findings 7 and 8](#p6-f02-05-topic-refusal-on-form-round-1-findings-7-and-8) — `orders`, `app`: the map's `orders` row omits `parseForm`, `GoOn`, `FormState`; `AI_LIVE` has no row in the surface §Settings
 
 ## p6-f02-map-sync-2: rulings, and what each card does
 
@@ -157,3 +158,19 @@ Modules: `library`.
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 4 | Medium | `src/modules/library/library.ts:17` vs module-map row `library` (your questions 2 and 3) | The public interface differs from the map, and rule 7 says such a change is a map change. The map does not give `originRef`'s shape, now `{jobId, attempt}`, though that does match plan §Generation interface ("job and attempt"). `checkRecord` is passed in the last options object, but the map's `addVersion` has no slot for it even though the map says the check record is stored. The new table `library_seals` and the columns `origin_job` and `origin_attempt` are missing from the map and from `account-deletion.md` (rule 8). | The design is sound. An author coding from the map would leave out `checkRecord`, and `tsc` would catch that cheaply. A future `library.eraseUser` (feature 08) written from `account-deletion.md`'s row would delete `library_books` while `library_seals` still references it. The foreign key would refuse, and the erasure step would fail. The coordinator should sync the map row and the account-deletion row. |
+
+## p6-f02-05-topic-refusal-on-form round 1, findings 7 and 8
+
+Source: `board/*/p6-f02-05-topic-refusal-on-form.md` §Review, round 1 (2026-12-29, a fresh `reviewer-code`, Opus 5.5 high, FAIL on Highs 1-2,
+fixed on the card). Copied word for word. Recorded 2026-12-29 for whoever syncs the map and the surface; neither is edited by this entry.
+Findings 3, 5 and 6 are the card `p6-f02-05-topic-refusal-on-form.m1-gathered`.
+
+Modules: `orders`, `app`.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 7 | Medium | `src/modules/orders/index.ts:2-4` | New public exports `parseForm`, `GoOn`, `FormState` are not in the map's `orders` row (map rule 7). No failure scenario identified. | The next `orders` card plans from a map that omits a public function the server action depends on. |
+| 8 | Low | `src/app/ai.ts:10` | The setting `AI_LIVE` is the card's to name (surface §Settings allows that), but it has no row in `module-map-surface.md` §Settings. | Someone looking up local text-AI settings in the surface will not find it. |
+
+The card's choices: `orders` exports `parseForm(input) → FormState | null`, type `GoOn`, type `FormState`; `OrderFormScreen({lang, goOn?})`;
+the setting `AI_LIVE=on` (in `APP_MODE=local` only) asks for the real text AI, and `test/helpers/server.ts` blanks it and the AI keys for every test app.
