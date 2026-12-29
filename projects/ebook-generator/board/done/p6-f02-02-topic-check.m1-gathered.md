@@ -4,7 +4,7 @@ title: "Topic check follow-ups: the schema check that misses keywords, topic mar
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy, ebook-app/test]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
@@ -117,3 +117,4 @@ Closure: Passed. Findings 1-8 to `p6-f02-02-topic-check.m2-gathered`; merged at 
   - Map: `createContentPolicy({ai})` in module-map.md row 3 still lacks `now` (the code requires it). That is for `p6-f02-map-sync`, not changed here.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). author work complete
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 PASS (reviewer-code, Opus 5.5 high). Findings 1-8 (Mediums 1-5, Lows 6-8) seeded as `p6-f02-02-topic-check.m2-gathered`, which `p6-f03-01-write-course-book` now also depends on. Merged into ebook-app master with `--no-ff`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 1 VERDICT: PASS
