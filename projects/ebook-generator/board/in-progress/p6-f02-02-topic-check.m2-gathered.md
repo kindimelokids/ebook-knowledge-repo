@@ -4,13 +4,13 @@ title: "Schema check follow-ups: a pattern or a $ref cycle that crashes after th
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy, ebook-app/src/modules/book-model, ebook-app/test]
 depends_on: [p6-f02-02-topic-check.m1-gathered]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T15:45:07+0530
+branch: card/p6-f02-02-topic-check.m2-gathered
 created: 2026-12-29
 ---
 
@@ -115,3 +115,4 @@ book schema. `p6-f03-01-write-course-book` depends on this card.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-02-topic-check.m1-gathered` round 1 PASS, findings 1-8. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
