@@ -372,6 +372,10 @@ mkapp; mksuite 1; go c1 --suite "$SUITE"; echo junk > "$M/junk"; cl --apply
 check "AC4 a merge worktree with edits is not removed, and says so" bash -c "test -e '$M/junk' && grep -q 'refusing' '$TMP/out'"
 card_to done in-progress
 
+mkapp; mksuite 1; go c1 --suite "$SUITE"; mv "$A/$BOARD_REL/in-progress/c1.md" "$TMP/c1.md.away"; cl
+check "AC4 a merge worktree of a card that is not on the board: an orphan, not unseen" says "orphan: $M"
+mv "$TMP/c1.md.away" "$A/$BOARD_REL/in-progress/c1.md"
+
 mkapp; mkdir -p "$WTR/merge/zzz"; cl
 check "AC4 a directory in merge/ that git does not know is stray" says "stray: $WTR/merge/zzz"
 mkapp; mkdir -p "$WTR/merge"; cl
