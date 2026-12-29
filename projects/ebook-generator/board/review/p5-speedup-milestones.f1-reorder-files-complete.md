@@ -117,7 +117,22 @@ re-cut under its AC2.
 ## Review
 
 - Reviewer agent: `reviewer-plan`
-- Round 1: pending — **not** a reviewer who graded either round of `p5-speedup-milestones`
+- Round 1: FAIL, 2026-12-29 (fresh `reviewer-plan`, Opus 5.5 medium; pasted by the author on the coordinator's instruction)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | board/review/p5-speedup-milestones.f1-reorder-files-complete.md (Pre-flight walk, edge-3 row; AC3 evidence); board/todo/p6-f12-09-hindi-end-to-end.md:43, :61-62 (AC5); board/todo/p5-milestone-reorder.md:8 | Edge 3 (`f12-02` → `f04-13`) removes `p6-f04-13` from `p6-f12-09`'s closure. The card's own walk shows "`f12-09` loses 1", but its text column lists only `f12-02`. f12-09's "Why these dependencies" puts `tests/f04-e2e` upstream through "`p6-f12-02`'s `p6-f04-13`", and its AC5 runs `tests/f04-e2e` (`p6-f04-13`) "with no edit after every f12 card". `p6-f12-09` is not in the reorder card's `modules:` or Files to load. This is the same defect as the parent's round-2 High (f05-11 AC5 / f11-02). | Any reorder that removes or re-points edge 3 takes f04-13 out of f12-09's closure. f12-09 can then be claimed and run AC5 while `tests/f04-e2e` does not exist yet, or does not pass yet. Keeping f04-13 upstream means adding it to f12-09's `depends_on`, a file the reorder card does not hold. That is a re-cut under its AC2, the outcome this split card was meant to prevent. |
+| 2 | High | board/todo/p6-f08-03-version-rules-tests.md:36 (§Why these dependencies); review card Pre-flight edge-1 row | Edge 1 (`f04-11` → `f11-09`) removes `p6-f03-15` (`library`, still in todo) from `p6-f08-03`'s closure. f08-03's only dependency reason is that "its closure holds `p6-f03-15` (`library`)…", so every check its `library.addVersion` suite needs exists before the suite is written. The walk lists f08-03 among the 19 changed closures, but not in the "texts that rely on a lost card" column. It is not in the reorder card's `modules:` either. | After the reorder, f08-03 can be claimed before f03-15 builds `library`, and the test-writer writes the rule-6 suite against an `addVersion` that is not there yet. The alternative is to keep f03-15 upstream by editing f08-03's `depends_on`, a file the reorder card does not hold, which forces a re-cut. |
+| 3 | Medium | board/todo/p6-f05-04-lay-out-case-book.md:41-44 (§Why these dependencies) | f05-04's Why says every other open card on `languages` reaches `p6-f05-11` "through `p6-f04-12`, `p6-f04-11`, `p6-f11-09` and `p6-f09-10`". Edge 1 breaks that path: f05-11 loses f09-10 and f11-09. f05-04 is not named. | After the reorder, the collision reasoning in f05-04's Why is false. Nothing outside f05-04 is corrupted, but the reorder card's AC3 ("no other file the reorder must edit is missing") is not met. |
+| 4 | Medium | board/todo/p5-milestone-reorder.md Files to load table; review card Pre-flight AC2 evidence ("Files to load: one row each, with why") | Six of the 24 `modules:` entries have no Files to load row: `p6-f04-13` (in the walk's text column: it loads `done/` f03-16, which leaves its closure), `p6-f11-01`, `p6-f11-09`, `p6-f08-09`, `p6-f08-10` and `plans/known-issues-plans.md`. | A reorder session that follows rule 3 never opens f04-13, so its stale Why survives the reorder. The AC2 evidence claim is false. |
+| 5 | Low | review card Pre-flight walk table | The closure-loss counts are off. Over open cards (todo, in-progress, review) the walk gives f08-01 losing 63, not 50, and f12-05/06/07 losing 95, not 82 (62 and 94 over todo only). | Cosmetic. The lists of affected cards match, so no decision changes. |
+
+Notes: Walk re-run by script over front matter in board/{todo,in-progress,review,blocked}, dropping each edge in turn, then text search of each changed card's body for lost ids. Edge 1 changes 19 cards, edge 2 f08-01, edge 3 f12-02 and f12-09, edge 4 f12-05 to f12-08, matching the card's list; the text search adds f12-09, f08-03 and f05-04 (rows 1-3). Plan rows named are covered. All 24 modules: entries are exact paths; p5-a22-remodule-screens.md does not exist yet (AC5 creates it), acceptable. Only p0f-55.m2 and this card hold any of the 24 files and both are in reorder's depends_on; none of the named card files can be claimed now. milestones.md collision rows :215 and :244 correct. Not verified: which replacement edges the reorder will choose.
+````
+
 - Round 2: pending — fresh
 
 ## Handoff log
