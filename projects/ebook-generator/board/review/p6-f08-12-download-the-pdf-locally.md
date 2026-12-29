@@ -102,7 +102,20 @@ generation.
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 at `high`)
+
+  ````
+  VERDICT: PASS
+
+  | # | Severity | File:line | Finding | Concrete failure |
+  |---|----------|-----------|---------|------------------|
+  | 1 | Medium | `src/app/library/versions/[versionId]/screen.pdf/route.ts` `fileName()`; `test/library-download-local.test.ts` | No test checks that the file name is safe against header injection. Mutant m06 lets `"`, CR and LF through the character filter, and it survives. The code itself is safe: I ran these titles through the real `fileName`: `a"b`, `x\r\nSet-Cookie: y=1`, `a;filename*=UTF-8''evil.exe`, `ﬁne`, `Ｆｕｌｌ`, `Straße`, `İstanbul`, an emoji, an empty title, `-`, and 200 characters. Every result matched `^[A-Za-z0-9-]+\.pdf$` and was accepted by `Headers`. | No failure today. A later edit to the filter that let a quote or CR/LF back in would pass every test. Follow-up card. |
+  | 2 | Medium | `src/app/composition.ts:27` (`DEFAULT_BLOB_DIR`) vs 17a `src/worker/index.ts:16` | The web and the worker each hold their own `'.tmp/blobs'` literal, and no test pins the two together. Mutant m11 changes the web's default and survives. | No failure today; the two match. A later change to one default would make the web read a different folder than the worker writes to, and every download would answer `file-missing`. Follow-up card. |
+  | 3 | Low | `src/app/library/versions/[versionId]/screen.pdf/route.ts`; master `src/instrumentation.ts` | The author's gap. On master, start-up does not run `library.setup()`, so in local mode the route answers 500 (`relation library_versions does not exist`) until 17a merges. 17a's `SETUP_MODULES` includes `library/index.ts`, and the web's `register()` and the worker both run it, so the gap closes when 17a merges. A trial merge of 17a into this branch is clean (no overlapping files). | Until then: local mode only, and nothing links to the route yet. `p6-f02-17` depends on `f03-17`, which depends on `17a`. |
+  | 4 | Low | route.ts (`.slice(0, 80)`, `cache-control`); composition.ts:34 (`libraryStore` mode guard); library.ts (`f.format = 'screen'`) | Mutants m07, m09, m13 and m16 survive. None of these is in an AC. m13 is a backup guard, because the route checks the mode first. m16 changes nothing while `screen` is the only format. | No user-visible failure today. Fold into the card for #1. |
+
+  Notes: Diff c61c7b8..415a6d5, 6 files, all declared; tests first. Safety: outside local mode the route answers 404 before any read; the owner check is in SQL; foreign, unknown and traversal ids all get the same 404; versionId is only a SQL parameter; blob keys cannot traverse. LOCAL_BLOB_DIR has the same name, default and resolve as 17a. Mutants: 11 killed, 6 survived (m06, m07, m09, m11, m13, m16). Trial merge up to date with c61c7b8: 584 tests, 583 pass, 0 fail, 1 skip; tsc 0; build 0, with the route listed.
+  ````
 
 ## Handoff log
 
@@ -125,3 +138,5 @@ generation.
   answers 500. **For the map card:** the `library` row gains `screenPdf(userId, versionId)` (card §Out of scope); `p6-f08-04`
   removes it with the route.
 - 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). built, app 415a6d5
+- Closure: Passed (round 1 `VERDICT: PASS`), 2026-12-30. Merged by `merge-card.sh` as `44db51b` on the app's master (suite 586: 585 pass, 1 skip, 0 fail).
+- 2026-12-30 s-Prashants-MacBook-Pro-94498ec3: closed. Findings 1, 2 (Medium) and 4 (Low) seeded verbatim as `p6-f08-12-download-the-pdf-locally.m1-gathered` (side, depends on `p6-f03-17a-worker-entry-and-dev`). Finding 3 (Low) closes when `p6-f03-17a-worker-entry-and-dev` merges (its `SETUP_MODULES` runs `library.setup()` in the web and the worker); no card.
