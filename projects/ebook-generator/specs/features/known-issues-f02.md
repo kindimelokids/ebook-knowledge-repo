@@ -8,7 +8,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 02
 2. [Medium](#medium) — 4 entries; each can change a criterion of `feature-02-order.md`
 3. [Low](#low) — 4 entries; template order, an error path, a month boundary, a message
-4. [p5-01-plan-f02-order round 1, findings 4-7](#p5-01-plan-f02-order-round-1-findings-4-7) — `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, `accounts`, `ui-kit`, `languages`, `app`: interim planning-card gates on cards 14 and 15, tests written ahead of their interfaces, card 14's review depth, two large cards
+4. [p5-01-plan-f02-order round 1, findings 4-7](#p5-01-plan-f02-order-round-1-findings-4-7) — `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, `accounts`, `ui-kit`, `languages`, `app`: interim planning-card gates on cards 14 and 15, tests written ahead of their interfaces, card 14's review depth, two large cards; round 2 Low 1: card 01's stored language
 
 ## How to use this list
 
@@ -112,3 +112,9 @@ Modules: `orders`, `billing`, `generation`, `library`, `notifications`, `jobs`, 
 **Status after the round-1 fix** (2026-12-29): finding 6 — settled under `p5-01` AC5 (the review-depth rule): card 14
 is reviewed at Opus 5.5 `xhigh`, authored at Sonnet 5.5 `high`. Findings 4, 5, 7 — open, for the coordinator and the
 build sessions.
+
+Round 2, finding 1 (same card, round 2, 2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high, PASS), on `792446f`:
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `board/todo/p6-f02-01-order-form.md:39` (Goal: "Nothing is stored yet") vs `:57-61` (AC4) | The round-1 fix added AC4, which says the local user's account language is "the language the page was shown in" (f01 m7). The Goal still says the card stores nothing, and the local user is a fixed stand-in. The card does not say whether that language is kept on the stand-in user or worked out again on every request. | Whoever builds card 01 has to guess. If they store the language on the stand-in user, the code goes against the Goal and `reviewer-code` can flag it. If they work it out per request, AC4's "account language" test ends up checking a value that never lasts beyond one request. Either way the work is redone, but no other session is affected. |

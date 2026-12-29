@@ -164,7 +164,19 @@ Notes: Reviewed card, plan, plans/INDEX.md, the 15 cards (59a09ab, HEAD af9be30)
 ````
 
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-29 (a fresh `reviewer-plan`, Opus 5.5 at `high`)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Low | `board/todo/p6-f02-01-order-form.md:39` (Goal: "Nothing is stored yet") vs `:57-61` (AC4) | The round-1 fix added AC4, which says the local user's account language is "the language the page was shown in" (f01 m7). The Goal still says the card stores nothing, and the local user is a fixed stand-in. The card does not say whether that language is kept on the stand-in user or worked out again on every request. | Whoever builds card 01 has to guess. If they store the language on the stand-in user, the code goes against the Goal and `reviewer-code` can flag it. If they work it out per request, AC4's "account language" test ends up checking a value that never lasts beyond one request. Either way the work is redone, but no other session is affected. |
+
+Notes: H1 fixed (card 14 lists ebook-app/src/app; src/app one card per phase 1, 3-10; script over 45 open cards: no unordered shared module incl. parent/child paths, no cycle, all deps exist; no same-phase sharing). H2 fixed (find 18 lists, known-issues-rule.sh passes; known-issues-f01 m1-m14 and f12 m4-m13 loaded whole, all 24 accounted for at plan:136-149; f12 m4 → card 08 AC3; f12 m7, f01 m7 → card 01 AC4; Risk 14 weighs options, owner-delegated; f12 m7 agrees with owner 2026-12-22; every accounts/languages card loads the right list; skipped lists checked). H3 fixed (card 01 AC1 English and Hindi only; card 08 AC1 refuses others; Risk 13 cites HANDOFF 2026-12-23; no "the nine" remains). Reviewed 792446f (HEAD 869be32). No new Critical or High. Mediums 4, 5, 7 not re-raised; Medium 6 settled (card 14 xhigh/high). known-issues-f02.md edit outside modules is required by review-loop §Follow-up cards. App-code feasibility not checked.
+````
+
+Closure: Passed. Low 1 to `specs/features/known-issues-f02.md`.
 
 ## Handoff log
 
@@ -183,3 +195,4 @@ Notes: Reviewed card, plan, plans/INDEX.md, the 15 cards (59a09ab, HEAD af9be30)
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 1 FAIL; Highs 1-3 fixed (see Pre-flight), Mediums 4-7 filed in `known-issues-f02.md`, card 14's review depth corrected (Medium 6, under AC5). Next: `reviewer-plan` round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 2). round 1 Highs 1-3 fixed; Mediums 4-7 filed in known-issues-f02; pre-flight redone
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 PASS recorded; Low 1 filed in `specs/features/known-issues-f02.md` §p5-01-plan-f02-order. Closing as done.
