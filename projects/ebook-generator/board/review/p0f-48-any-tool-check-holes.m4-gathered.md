@@ -4,7 +4,7 @@ title: "any-tool.sh name check m4 (last): normalise the line before matching: ma
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: [p0f-48-any-tool-check-holes.m3-gathered]
 repo: knowledge-repo
@@ -14,6 +14,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-29T16:57:59+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-48-any-tool-check-holes.m4-gathered — any-tool.sh name check m4
@@ -97,3 +99,4 @@ AC-to-evidence (commits as pushed; checks are self-test cases in `factory/script
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: tests first `7411d288` (26 FAIL), fix `f60e888c`, extra check `7cfca485`. Each line is normalised before matching (quotes, brackets, tags, link targets, entities, every Unicode space/dash/zero-width/curly quote become one space), the script forces a UTF-8 locale and reports a file that is not valid UTF-8, the report prints the original line. Both real repos 0 FAIL, nothing reworded. All 8 factory test scripts pass under bash 3.2.57. Accepted limitations are listed in the script header. Next: independent review.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
