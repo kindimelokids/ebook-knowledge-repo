@@ -44,7 +44,8 @@ route goes live in `p6-f01-06`.
   sent or counted; the local stand-in verifier passes every token, is chosen only by a local setting, and refuses to
   start in any mode but local, tested (ADR 0007 L1; plan Risk 7).
 - [ ] AC2 — Given one address and one requester (an IP address past L1), when a second request comes within a minute or
-  a fourth within a day (a resend counts), then it gets `429 {error: 'limit', limit: 'L2', retryAt}` and nothing is
+  a fourth within a day (a resend counts, whether by address or by `{resendOf}`, which counts for its record's
+  address: `p6-f01-04` AC1), then it gets `429 {error: 'limit', limit: 'L2', retryAt}` and nothing is
   sent; a different requester for the same address is still served (ADR 0007 L2).
 - [ ] AC3 — Given one requester, when it asks for an eleventh address with no account within an hour, then it gets
   `429 limit L3` with `retryAt`; requests for addresses that have an account are never counted or stopped by L3 (ADR
@@ -52,7 +53,8 @@ route goes live in `p6-f01-06`.
 - [ ] AC4 — Given 100 concurrent requests from one requester for one address, then exactly one email is sent: each check
   and its count are one conditional update in one `db.tx` (ADR 0007 §Limits), and `accounts_rate_limits` holds counts
   and keys only, never an address in clear (module map row `accounts`: counts only).
-- [ ] AC5 — Given `p6-f01-01`'s AC4 group (the limits), then it passes unchanged, and the full suite passes.
+- [ ] AC5 — Given `p6-f01-01`'s AC4 group (the limits, a resend by reference included), then it passes unchanged, and
+  the full suite passes.
 
 ## Files to load
 

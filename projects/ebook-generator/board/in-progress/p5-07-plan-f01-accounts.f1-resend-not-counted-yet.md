@@ -60,7 +60,18 @@ card 04.
       interface, test-first note and Risk 16 say the same.
 - [ ] AC2 — The **class** is addressed, not only this instance: state where else
       this shape occurs and what was found.
+      *Found (2026-12-29):* every criterion of cards 01-07 that names another card was walked (`grep -n -o
+      "p6-f01-0[1-7]…\|L[1-3]\|bot.check\|429\|403"` over the seven cards). Each test group now needs only its card's
+      work: AC1 (04) the link, resend and refusals; AC2 (02) Google; AC3 (04) both methods, 02 already built; AC4 (05)
+      the limits. Every other mention of a later card in 02 and 04 is a deferral ("→ `p6-f01-06`"), not a
+      requirement. One more instance of the same shape was found and fixed: the suite builds `accounts` with a
+      bot-check double that no card before 05 uses; the plan's §Accounts interface now says `accounts` takes its ports
+      in one object from card 02 on and ignores one not yet used, and 04 AC1 says the `captchaToken` and the bot-check
+      port are accepted and ignored.
 - [ ] AC3 — A regression check fails without the fix.
+      *Check:* `grep -n "counted by L2\|same limits" board/todo/p6-f01-01-sign-in-tests.md
+      board/todo/p6-f01-04-email-link-sign-in.md` finds two lines at `45dfe010` (01:55, 04:50) and none after the fix;
+      `grep -n "resend" board/todo/p6-f01-01-sign-in-tests.md` shows the counted resend only in the AC4 group (`:67-69`).
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -83,7 +94,24 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 1 item fixed (the unused bot-check
+  port, same shape, AC2).
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| High 1 — the AC1 group (card 04's) tested a resend "counted by L2", and 04 AC1 named "the same limits"; L2 is card 05's | Yes: the reproduction's greps at `45dfe010` match 01:55 and 04:50; 05 passes only the AC4 group | 01 AC1 tests the resend with no limit (`p6-f01-01…md:54-55`); 01 AC4 tests a resend counted for its record's address (`:67-69`); 04 AC1 says no limit or bot check applies there (`p6-f01-04…md:49-52`); 05 AC2 counts a resend by address or `{resendOf}`, 05 AC5 passes the AC4 group "a resend by reference included" (`p6-f01-05…md:46-49, :56-57`); plan test-first note (`plans/feature-01-accounts.md:43-44`), §Accounts interface (`:52-55`, `:60`), Risk 16 (`:200`) | AC3's grep: no match after the fix; each group walked against the card that must pass it (AC2 above) |
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | the four reproduction greps after the fix: "counted by L2" and "same limits" gone; the counted resend is in 01's AC4 group only; 04 names no limit it cannot reach; 05 AC2/AC5 state the resend counts; the plan matches (lines above) | Yes |
+| AC2 | AC2's *Found* note; plan `:52-55`; 04 AC1 `:49-52` | Yes |
+| AC3 | AC3's *Check* | Yes |
+
+Checks 2026-12-29: exclusivity over all 80 open cards (method as the parent's Pre-flight): 12 unordered pairs, none with a
+`p6-` card or this card, no cycle, no missing dependency; `known-issues-rule.sh` and `any-tool.sh` pass. Known-issues
+lists by the rule: the find gives the same 18 lists; this card adds no module, so the parent plan's accounting stands;
+`known-issues-f01.md` read whole (round 2 findings 3-6 belong to `.f2` and the coordinator). For the coordinator:
+`plans/INDEX.md` row 3's line count is now 200 (outside this card's modules).
 
 ## Review
 
@@ -96,3 +124,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p5-07-plan-f01-accounts round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: fixed: the counted resend moved to 01's AC4 group (card 05); 04 names no limit; the unused bot-check port pinned in the plan. Ready for review (`reviewer-plan`, Opus 5.5 high, fresh: not a reviewer of the parent).

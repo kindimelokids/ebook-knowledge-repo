@@ -47,8 +47,9 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
   within the request and appears in the local log, with a link valid for 1 hour; the answer is `200 {status: 'sent'}`
   whether or not the address has an account (known-issues-f01 m4; plan Risk 5); a malformed address gets
   `400 malformed-email` and nothing is sent (known-issues-f01 m8); `{resendOf: <reference>}` instead of an address sends
-  a new link to the address its record holds, through the same limits, or gets `400 resend-unknown` once the record is
-  gone (plan Risk 16).
+  a new link to the address its record holds, or gets `400 resend-unknown` once the record is gone (plan Risk 16); no
+  limit or bot check is applied here (the request's `captchaToken` and the bot-check port are accepted and ignored):
+  `p6-f01-05` adds L1-L3 and counts a resend against L2.
 - [ ] AC2 — Given that link opened within the hour, then a database session starts for the account with that address,
   made at first use with the request's language (feature-01 AC3, D4) and `UserSignedUp` published once; an address that
   already has a Google account reaches it, and Google signing in with an email-link account's address reaches that
