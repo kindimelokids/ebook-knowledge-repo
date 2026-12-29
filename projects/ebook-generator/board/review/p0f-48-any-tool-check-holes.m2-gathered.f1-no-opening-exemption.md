@@ -118,7 +118,22 @@ AC-to-evidence (commits as pushed; checks are self-test cases in `factory/script
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending — **not** a reviewer who graded either round of `p0f-48-any-tool-check-holes.m2-gathered`
+- Round 1: **PASS**, 2026-12-29, independent `reviewer-code` agent (Opus 5.5, high)
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/tests/any-tool.sh:30 (`NAMES_S`), header :10-16 | `NAMES_S` only matches a lowercase "tool". So a title-case or all-caps spelling of the tool name passes silently. The header says "Nothing is exempt" and does not list this case among the forms that are not matched. This came from the m1 card (`b3a5b1b0`/`5ff572d8`), not from this card. The original `20502392` flagged both spellings. | In an agents file with no "Claude Code" on the line, "Use the Agent Tool here." and "## Agent Tool" print ok at `e036b664`. So does "Use the AGENT TOOL here.". `20502392` gives FAIL for "the Agent Tool" and "the AGENT TOOL". |
+| 2 | Medium | factory/scripts/tests/any-tool.sh:30, header :11 | Emphasis on "Agent" alone breaks the match. The header says the tool is matched "after bold", but that only holds when the bold covers both words ("**Agent tool**"). The same name in backticks ("`Agent` tool") is caught. This miss existed at every earlier version (`20502392`, `5ff572d8`). | "Use the **Agent** tool here.", "Use the *Agent* tool here." and "Use the _Agent_ tool here." all print ok. The factory's markdown uses bold a lot, so a rule written this way reaches Codex unflagged. |
+| 3 | Medium | factory/scripts/tests/any-tool.sh:56-57, self-test :128-129 | The defect report prints the copy with URLs removed, not the original line. AC3 asks for "the original line, not an altered copy", and the self-test is labelled "prints the original line". That holds only for lines without a URL or other change. This predates the card (URL blanking came in at `5ff572d8`). | "Spawn with the Agent tool (https://code.claude.com/docs/en/sub-agents)." is reported as `y.md:1:Spawn with the Agent tool ().` and "See https://x.y/a\|AskUserQuestion\|" as `y.md:1:See \|AskUserQuestion\|`. A mutation that strips leading whitespace from the printed copy gives 0 FAIL, so the check only covers one plain line. |
+| 4 | Low | factory/scripts/tests/any-tool.sh:30 | Whitespace and hyphen variants between the two words are not matched. All earlier versions miss them too. | "Use the Agent tool here." written with a non-breaking space (U+00A0), with two spaces, with a tab, or as "Agent-tool" prints ok. No such line exists in either repo today. |
+
+Notes: Commits f6ef07a3 (tests first, exactly 9 FAIL), e036b664 (fix, 0), a85964ff (evidence); diff only any-tool.sh plus the card. All earlier misses now flagged (wrapped/indented/blockquote/tab lines; e.g./i.e. forms; headings; table cells; bold whole-name). m2 gains kept (backticked agent any case; URL stops at | and backtick). Not findings: lowercase "agent tool" (m1 AC4 decision); "the Agent\ntool" across lines (out of scope). #3 rated Medium (line number right; requirement from a folded-in Low). Mutations: 12 of 13 caught; leading-whitespace strip in printed copy 0 FAIL (see #3). Real repos 0 FAIL (knowledge-repo 46 files, independently counted; ebook-app 2). All 8 tests/*.sh exit 0 under /bin/bash 3.2.57. Worktree removed.
+````
+
+Closure: Passed; findings 1-4 to `p0f-48-any-tool-check-holes.m3-gathered`.
 - Round 2: pending — fresh
 
 ## Handoff log
