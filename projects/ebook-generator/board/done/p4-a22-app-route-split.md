@@ -4,7 +4,7 @@ title: "Declare src/app per route folder, so screen cards of different features 
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/known-issues-architecture-part2.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 milestone: M3
@@ -175,3 +175,4 @@ See standards/review-loop.md#the-split.
   `p4-a22-app-route-split.f1-upstream-closure-proven` (AC2's after-number and AC5's edge list unticked for it). Mediums 2-5
   and Low 6 copied word for word to `architecture/known-issues-architecture-part2.md` §p4-a22-app-route-split round 2;
   `known-issues-rule.sh` passes; `architecture/INDEX.md` count 126.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/, claimed as 's-Prashants-MacBook-Pro-29c28627'. round 2 split into 1 fix card(s)
