@@ -5,7 +5,7 @@ phase: 6
 agent: test-writer
 reviewer: reviewer-code
 status: review
-modules: [ebook-app/tests/f03-generation]
+modules: [ebook-app/tests/f03-generation, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M2
 repo: ebook-app
@@ -113,3 +113,4 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
   `p6-f03-11` and `-12` build to them or the reviewer reopens them here. Full `npm test` on this branch: 369 pass, 1 fail (`test/start-up-database-app.test.ts` AC4, "left its temporary folder":
   the tmpdir race `p6-f02-05a-start-up-test-tmpdir-race` fixes, other sessions' `ebook-app-pg-*` folders in the shared tmp; not this card). `tsc` and `next build` pass.
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). failing suite written: 36 tests, all fail naming the missing behaviour
+- 2026-12-30 coordinator (owner-delegated: recommended option): `ebook-app/tests/PENDING` added to `modules:`. The card has to add its suite's PENDING line, and no active card holds the file. This clears pre-review (a).
