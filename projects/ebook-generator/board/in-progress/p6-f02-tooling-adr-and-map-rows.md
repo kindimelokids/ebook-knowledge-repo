@@ -4,13 +4,13 @@ title: "Test-tooling ADR, the map rows for exports built in f02-01, and an owner
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr, projects/ebook-generator/architecture/module-map.md]
 depends_on: []
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T14:41:17+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -100,3 +100,4 @@ and three map edits. It changes no code.
 ## Handoff log
 
 - 2026-12-29 coordinator (via the implementer of `p6-f02-01-order-form.m1-gathered`): seeded from that card's round 1, Medium 4 and Low 7. Architect Opus `high`; reviewer-architecture Opus `high`. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
