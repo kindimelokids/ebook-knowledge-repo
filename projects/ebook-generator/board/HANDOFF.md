@@ -239,8 +239,8 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 
+- **`tests/PENDING` (ebook-app) lists `tests/f02-quote`** since the quote chain merged to master (`8e07e63`, 2026-12-29, `p6-f02-pending-test-suites` AC4); the `tests/f02-pay` line comes with the merge of `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`. The last implementer card of each suite removes its line.
 - **Gate prerequisite: ADR 0010 stays `proposed` until `p6-f02-adr-0010-pending-runner` passes.** The `test` script now reads `tests/PENDING` (`p6-f02-pending-test-suites`); Decisions 2 and 8 and E4 still describe the old glob command. The next gate that takes ADR 0010 waits for that card.
-- **Chain `p6-f02-03-quote-tests` is closed and unmerged until `p6-f02-pending-test-suites` lands; that card merges it** (split-code-cards rule 5, `chain.sh --tip p6-f02-03-quote-tests`), then this line goes.
 - **The provider's signature on the event route is not decided** (`p6-f02-04` round 1, finding 14b; coordinator edit 2026-12-29 (p6-f02-04 round 1)). Nothing in ADR 0001 or the map says how `billing.handleProviderEvent` checks that an event came from Razorpay; with the fake provider it cannot be forged, with Razorpay a forged `completed` POST would accept an order unpaid. Carrier: new ADR before the Razorpay adapter (`p5-05`). Not decided here; no test asserts it.
 - **Codex has run only the board steps, in a throwaway copy** with a local remote (`p0f-47` AC6): claim,
   release, cleanup. It has not yet done a real card or pushed to GitHub. No Claude Code session has yet

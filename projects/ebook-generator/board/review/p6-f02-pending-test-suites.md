@@ -37,15 +37,15 @@ make it pass; the last of them removes its line). The suite still runs by hand w
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a directory listed in `tests/PENDING`, when `npm test` runs, then every `*.test.ts` under it is skipped and
+- [x] AC1 — Given a directory listed in `tests/PENDING`, when `npm test` runs, then every `*.test.ts` under it is skipped and
   every other suite runs; a test in `test/package-scripts.test.ts` proves it with a throwaway pending directory (never a real suite).
-- [ ] AC2 — Given a line of `tests/PENDING` that does not name an existing directory under `tests/`, or names no implementer
+- [x] AC2 — Given a line of `tests/PENDING` that does not name an existing directory under `tests/`, or names no implementer
   card, or is not `<dir>  <card> [<card>...]`, when `npm test` runs, then it fails loudly naming the line (comments `#` and blank lines allowed).
-- [ ] AC3 — `tests/PENDING` holds `tests/f02-quote  p6-f02-06-catalog-quote p6-f02-09-price-shown-and-held` and
+- [x] AC3 — `tests/PENDING` holds `tests/f02-quote  p6-f02-06-catalog-quote p6-f02-09-price-shown-and-held` and
   `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`. **Revised in round 1 (finding 4):** this card adds the quote line only, in the merge commit of the quote chain (AC4 step 2); the `tests/f02-pay` line is added by the merge commit of `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` (its AC9, AC10), because neither suite's directory is on master until its chain merges and a line naming a missing directory fails `npm test` (AC2).
-- [ ] AC4 — After this lands on master, merge chain `p6-f02-03-quote-tests` into master per split-code-cards rule 5, from
+- [x] AC4 — After this lands on master, merge chain `p6-f02-03-quote-tests` into master per split-code-cards rule 5, from
   `chain.sh --tip p6-f02-03-quote-tests`; run the full suite on master: green. Remove the chain's line from HANDOFF Known gaps.
-- [ ] AC5 — ADR 0010's command (`node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/*.test.ts`)
+- [x] AC5 — ADR 0010's command (`node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/*.test.ts`)
   still runs the pending suite by hand, and still fails only on the missing catalog.
 
 ## Files to load
@@ -103,7 +103,21 @@ Notes: Card branch 049a85b merges cleanly onto master 59a51fe; npm ci 0, tsc 0, 
 ````
 
 
-- Round 2: pending
+- Round 2: PASS (fresh reviewer-code, Opus 5.5 high, 2026-12-29)
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | board/review/p6-f02-pending-test-suites.md:121-122 | Closure plan step 3 runs `cleanup.sh --card p6-f02-pending-test-suites --apply` while the card is still outside `done/`. Step 4 then releases it to `done` and runs no cleanup afterwards. definition-of-done §Closing order steps 4-5 say release first, then clean up. `cleanup.sh` (lines 69-80) treats a worktree whose card is not in `done/` as `live`: it removes nothing and does not count it as a finding. | A closer who follows the plan sees `findings: 0` in step 3 even though this card's worktree and local `card/` branch still exist. After step 4 the card is in `done/` with its worktree in place, which is an unfinished step 5. The next `cleanup.sh` run reports it as an orphan. |
+| 2 | Low | ebook-app package.json:12 | The new exact-spelling check (`readdirSync(path.dirname(d)).includes(path.basename(d))`) checks only the last part of the path. Earlier parts are still matched without regard to case or Unicode form, because APFS matches names that way. | With the folder `tests/a/b`, the line `tests/A/b  p9-a` is accepted. The runner prints `tests/PENDING: skipping tests/A/b/` and then runs the suite, which fails, exit 1. A parent whose name is NFD on the line and NFC on disk does the same. Master goes red loudly, but the message is false. This is what round 1 finding 5 described, now only for the earlier parts of the path. |
+| 3 | Low | ebook-app package.json:12 (`list`) | `readdirSync(dir, { recursive: true })` follows symlinked directories. The old glob does not (checked with `fs.globSync`). | Given `tests/link -> real` and the line `tests/real  p9-a`, the suite still runs, through `tests/link/r.test.ts`, and exits 1. Every symlinked directory also makes its files run twice. A symlink loop (`tests/loop -> ..`) lists 291 entries. No symlink is under `test/` or `tests/` today (the repo's only symlinks are the two under `.claude/`). |
+| 4 | Low | ebook-app test/package-scripts.test.ts (bad-line table, :75-87) | No test covers the `fs.existsSync(path.dirname(d)) &&` guard. Of 16 mutants, it is the only one that survives (21/21 pass). | If that guard is deleted, the line `tests/nope/b  p9-a` makes `readdirSync` throw ENOENT. `npm test` exits 1 with a stack trace and never names the line, which AC2 requires. Today the line is named correctly. |
+
+Notes: Card branch 6b329e8; real npm ci, ../knowledge-repo linked. tsc 0; npm test 151/151. Trial merge onto master 884b48b clean, npm test 165/165; quote chain tip then merges cleanly; ADR 0010 command on that suite 31 tests, 31 failing on missing catalog (AC5 holds). Round 1 closed: finding 1 mutation now fails 3 tests; 15 other mutants killed except finding 4's; new tests fail 2 of 21 against 049a85b; findings 3, 4, 7 fixed in card text; finding 2 became p6-f02-adr-0010-pending-runner (sound). Attacks held: trailing slash, nested dirs, parent+child, missing parent, doubled slash, wrong-case last part, NFC/NFD last part; unreadable dir crashes loudly; failing suite exits 1. File lists match (23 on master, 31 with both suites). Closure plan otherwise follows rule 5. AC4 not graded. No .env read, no paid call.
+```
+
 
 ## Handoff log
 
@@ -127,3 +141,9 @@ Notes: Card branch 049a85b merges cleanly onto master 59a51fe; npm ci 0, tsc 0, 
   - Low 5: the runner compares the line with `readdirSync` of the parent (exact spelling, case included), refuses a doubled slash; one trailing slash stays allowed. `tests/PENDING` header says names cannot contain spaces. Low 6: tests for a file, doubled slash, wrong case, a space, every bad line reported, one trailing slash, the empty-list refusal, `--test-concurrency=1`.
   - Mediums 3 and 4, Low 7: this card's text (AC3 revised, closure plan step 3 deletes both remote branches, count corrected). Medium 2: card `p6-f02-adr-0010-pending-runner` seeded in `todo/` (architect), depends on this card; HANDOFF Known gaps carries the gate prerequisite.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). round 1 fixes: High 1, Mediums 2-4, Lows 5-7; AC4 still open for after the PASS
+- 2026-12-29 s-implementer (Sonnet 5.5), closure after round 2 PASS. Closing order followed as the reviewer's finding 1 requires: merge, push, release to `done`, then cleanup (the plan above put cleanup before the release; superseded by this entry).
+  - (a) ebook-app master `884b48b` -> `07bc831` `merge card/p6-f02-pending-test-suites` (`--no-ff`): `tsc` clean, `npm test` 165 pass, 0 fail; pushed.
+  - (b) `chain.sh --may-merge p6-f02-03-quote-tests` exit 0; `--tip` = `origin/card/p6-f02-03-quote-tests.f1-suite-matches-map`. Merged `--no-ff` as `8e07e63`, its commit adding `tests/f02-quote  p6-f02-06-catalog-quote p6-f02-09-price-shown-and-held` to `tests/PENDING` (AC3, quote line). `npm test` on master: `tests/PENDING: skipping tests/f02-quote/`, 165 pass, 0 fail. ADR 0010's command on the quote suite: 31 tests, 0 pass, 31 fail, all 31 `catalog (tiers, prices, quote) is not implemented yet` (AC5). Pushed.
+  - (c) Deleted on origin: `card/p6-f02-03-quote-tests`, `card/p6-f02-03-quote-tests.f1-suite-matches-map`, `card/p6-f02-pending-test-suites`.
+  - (d) HANDOFF Known-gaps chain line removed; merge recorded there.
+  - Round 2 findings 2-4 (Low) are card `p6-f02-pending-test-suites.m1-gathered`; finding 1 is this entry.
