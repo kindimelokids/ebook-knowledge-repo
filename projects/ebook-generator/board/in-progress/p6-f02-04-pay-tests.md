@@ -4,13 +4,13 @@ title: "Write failing tests for a per-book payment confirmed once accepting its 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T13:28:37+0530
+branch: card/p6-f02-04-pay-tests
 created: 2026-12-29
 ---
 
@@ -90,3 +90,4 @@ more than once, a capture can follow a failure, and a crash can fall between the
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
