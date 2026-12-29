@@ -4,13 +4,13 @@ title: "metering, catalog and content-policy find their migrations in a way the 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/metering, ebook-app/src/modules/catalog, ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-29T21:36:19+0530
+branch: card/p6-f02-migrations-path-bundles
 created: 2026-12-29
 ---
 
@@ -65,3 +65,4 @@ import these modules through the bundle and will hit the same wall. 05a's `order
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded from 05a's report. `p6-f02-05` and `p6-f02-05b` now depend on it.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
