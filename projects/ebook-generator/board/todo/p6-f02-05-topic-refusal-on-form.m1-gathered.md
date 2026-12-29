@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app/new/actions.ts, ebook-app/src/app/composition.ts, ebook-app/src/app/ai.ts, ebook-app/src/app/local-ai.ts, ebook-app/src/modules/ui-kit, ebook-app/src/modules/orders/order-form.tsx, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
-depends_on: [p6-f02-05-topic-refusal-on-form]
+depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-08-form-complete-and-pages]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -70,3 +70,4 @@ on its card. Mediums 4 (fixed there), 7 and Low 8 are not here: 7 and 8 are map 
 
 - 2026-12-29 implementer: filed from `p6-f02-05-topic-refusal-on-form` round 1 Mediums 3, 5, 6 (coordinator decision). `modules:` adds `local-ai.ts` (finding 5 names it) and the two test files the ACs need.
 - 2026-12-29 implementer: AC4 added from `p6-f02-05-topic-refusal-on-form` round 2 (PASS), finding 1 (Medium), verbatim; `ebook-app/src/app/new/actions.ts` added to `modules:` (the finding's file).
+- 2026-12-30 coordinator: now depends on `p6-f02-08-form-complete-and-pages`. Both edit `orders-topic-refusal.test.ts`, `ui-kit` and `src/app/new/actions.ts`, so they run one after the other. Rebase over f02-08's changes to `askToGoOn`.
