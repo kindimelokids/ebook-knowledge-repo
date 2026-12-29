@@ -327,3 +327,17 @@ Notes: All round 1 Highs (H1-H6) are closed. The H3 split runs along real seams;
   `p6-f03-17b`), about 15-20 h, plus the owner's one-time setup (`AI_LIVE=on`, Typst 0.15.1, two fonts). New:
   `p6-f03-17a`, `p6-f03-17b` (A), `p6-f03-05a` (D). Next: `reviewer-plan` round 2, Opus 5.5 at `high`.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 fixes done; A 9 cards, chain 5; reviewer-plan Opus 5.5 high, round 2
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| render-in-worker | `p5-replan-milestones-a-f.f1-render-in-worker` |
+| english-only-in-a | `p5-replan-milestones-a-f.f2-english-only-in-a` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
