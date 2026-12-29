@@ -4,7 +4,7 @@ title: "Course layout: each element in theme.css's style, and the answer key's \
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-2f0ca3a9
 claimed_at: 2026-12-30T03:28:39+0530
 branch: card/p6-f03-04-compose-course-book.m2-gathered
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-04-compose-course-book.m2-gathered — Course layout: element styles and answer-key headings
@@ -87,3 +89,4 @@ owner-delegated, 2026-12-30). `languages` is held only in case the "Chapter N:" 
   (`fieldLabel` head 10 bold, `checkStatement` head 10, `optionLetter` head 10 bold tight, `tableHeader` head 10 Heavy), pinned in `THEME_CSS`, and a test of which
   style each run gets. AC2: answer-key headings use the existing `book.chapter.runningHead` ("Chapter {n}: {title}", "अध्याय {n}: {title}"), N the chapter's own
   number even when an earlier chapter has no answers; no catalogue change, so no new fixed words and `languages` untouched.
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). built; tests, tsc, build green
