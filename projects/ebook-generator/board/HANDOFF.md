@@ -1,7 +1,7 @@
 # HANDOFF — ebook-generator
 
 > Written for a session that knows nothing. Read this top-down, then the board.
-> Last updated: 2026-12-29 by session `s-Prashants-MacBook-Pro-fe54cef2`
+> Last updated: 2026-12-29 by session `s-Prashants-MacBook-Pro-94498ec3` (`p0f-55-lean-review.m1-gathered`: the p0f-55 entry, p4-04's list, the board snapshot)
 
 ## INDEX
 1. [State right now](#state-right-now) — one paragraph, read first
@@ -68,13 +68,13 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 **2026-12-29 (s-p4-08, checkout knowledge-repo-p4-01): `p4-08-ai-cost` is done** (round 1 FAIL, 2 High fixed; round 2 PASS). 14 real books on DeepSeek `deepseek-flash` (thinking off), $1.33 billed of the $2 limit. Text cost at peak price (off-peak half): **Basic ₹0.58–11.35, mean ₹5.79; Premium English ₹3.35–50.82, Hindi course ₹62.00** (Hindi case and how-to not run: cap; projected ≈ ₹73 and ≈ ₹39, `UNVERIFIED`). Basic fits the ₹20 price; over N1's ₹10 at peak for 2 of 8 on text alone. By the committed rubric flash as prompted is **not** good enough for either tier: 31% of chapters fail the format/length checks (judge alone passes 97–98%). For `p4-11`/`p4-14`: `prototypes/ai-cost/README.md`. Follow-up `p4-08-ai-cost.m1-gathered` (Mediums/Lows). Deferred: other providers (owner's keys), human blind scoring.
 
-**2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `p0f-55-lean-review` is written, in `in-progress/` for review.** A paper
-Medium or Low now goes into a known-issues list, not a card (`review-loop.md` §Follow-up cards); review depth follows risk
-(§Decisions). The 155 open `p2-…` follow-up cards are folded, unchanged, into `specs/features/known-issues-f01.md` to
-`-f12.md` and `specs/known-issues-spec.md` (in `specs/INDEX.md`). **They are still in `todo/`:** `release.sh` releases no
-`todo/` card and has no equivalent, so the new `p0f-56-fold-release` adds the move and runs it. Never move them by hand or
-work one as a card. **No Phase 5 planning card exists yet: each must list its feature's `known-issues-fNN.md` and
-`specs/known-issues-spec.md` in `Files to load`.**
+**2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `p0f-55-lean-review`; done 2026-12-29** (round 2 split; fix chain
+`.f1-load-every-list` done). A Medium or Low on a product document card now goes into a known-issues list, not a card
+(`review-loop.md` §Follow-up cards); review depth follows risk (§Decisions). The 155 `p2-…` follow-up cards are folded,
+unchanged, into `specs/features/known-issues-f01.md` to `-f12.md` and `specs/known-issues-spec.md`, and left `todo/` by
+`release.sh --folded` (`p0f-56`, 13 commits ending fae070f). Planners find every list by `review-loop.md` §Finding every
+list, not by a fixed path. *(Corrected 2026-12-29 by `p0f-55…m1-gathered`: this said "in `in-progress/` for review",
+that the cards were still in `todo/`, and that each planning card must list two fixed paths.)*
 
 **Phase 4, time-boxed (`p0f-55` AC3).** Phase 4 closes on this list, not on an empty follow-up queue. The owner's two
 2026-12-28 decisions (§Decisions) settle all but three. Those three are owner-delegated 2026-12-28 (recommended option),
@@ -98,7 +98,9 @@ an `owner-fix` on a `pending` read; AC9's list; the age mark): finding 3 touches
 lengthen the chain that did not converge (parent, `.f1`, `.m1`, `.m2`). The refund code is planned against it and
 reviewed at `xhigh`. Each accepted card's findings go, word for word, to
 `architecture/known-issues-architecture.md` once `risk-001…m1` leaves review (`architecture/` is under review now), and
-the card leaves `todo/` by `p0f-56`'s move.
+the card leaves `todo/` by `p0f-56`'s move. *(Corrected 2026-12-29 by `p0f-55…m1-gathered`: `p4-04…m1`'s findings went to
+`prototypes/renderer-bench/known-issues-renderer-bench.md`, their one place, as a prototype's do; `p4-01…m12`'s and
+`risk-001…m2`'s are `known-issues-architecture.md` §7 and §8.)*
 
 **2026-12-28 (s-Prashants-MacBook-Pro-312bee73): `demo-01-course-workbook` is done** (round 1 PASS, merged to app `master`
 `9260ef4`). It runs on DeepSeek by default, any provider by setting (owner, 2026-12-28; §Decisions). Proof books: 24 met, 60 met
@@ -125,15 +127,15 @@ to break it. A card leaves `review/` only with a verdict under its round line, o
 
 ## Board snapshot
 
-On 2026-12-29, after the Phase 4 gate (`ls board/<column>/` for the live state).
+On 2026-12-29, Phase 6 started (`ls board/<column>/` for the live state).
 
 | Column | Cards |
 |---|---|
-| todo (32) | Phase 5 planning: `p5-01` to `p5-08` · record gaps: `p0f-59`, `p0f-60` · Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26` (before Phase 6), `p0f-46`, `p0f-48`-`p0f-51`, `p0f-53`, `p0f-58`, `p0f-54…m1`, `p0f-55…m1`, `p0f-55…f1-tag-check-selftest.m1`, `p0f-56…m1`, `p0f-57…m1` · `demo-01…m1` |
-| in-progress | — |
-| review (1) | `p0f-57-board-test-folded-cards` |
+| todo (124) | Phase 6 build: 103 `p6-` cards · Phase 4 deferred: `p4-07`, `p4-09` · Phase 3 follow-ups: `p3-05…m4`, `p3-06…m5`, `p3-07…m3`, `p3-12…m4`, `p3-13…m1`, `p3-13…m2` · factory: `p0f-26…m2`, `p0f-46`, `p0f-49`-`p0f-51`, `p0f-53`, `p0f-54…m1`, `p0f-55…f1-tag-check-selftest.m1`, `p0f-56…m1`, `p0f-57…m1`, `p0f-58`, `p0f-61…m1` · `demo-01…m1` |
+| in-progress (3) | `p0f-48-any-tool-check-holes`, `p0f-55-lean-review.m1-gathered`, `p0f-62-chain-guard-script-gaps` |
+| review (1) | `p6-f02-01-order-form` |
 | blocked | — |
-| done (408) | Phases 0-4 incl. `p4-12-architecture-gate` (the Phase 4 gate) and the 155 folded `p2-` cards |
+| done (436) | Phases 0-5 incl. `p4-12-architecture-gate`, `p5-11-planning-gate`, `p0f-55-lean-review` and the 155 folded `p2-` cards |
 
 ## Done so far
 

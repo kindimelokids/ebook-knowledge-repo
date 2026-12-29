@@ -35,16 +35,16 @@ Gathered per speed-up (b). Source: `p0f-55-lean-review` round 1, findings 3-9, v
 
 ## Acceptance criteria
 
-- [ ] AC1 — Finding 3 (Medium): "document card" has one meaning across review-loop, definition-of-done, reviewer-spec,
+- [x] AC1 — Finding 3 (Medium): "document card" has one meaning across review-loop, definition-of-done, reviewer-spec,
   severity-rubric, AGENTS.md rule 6 and the review skill; factory document cards are placed explicitly.
-- [ ] AC2 — Finding 4 (Medium): SIGN-OFF §4 gets a dated note pointing to the 2026-12-28 fold (never a rewrite of the
+- [x] AC2 — Finding 4 (Medium): SIGN-OFF §4 gets a dated note pointing to the 2026-12-28 fold (never a rewrite of the
   signed text); HANDOFF:133-134 agrees.
-- [ ] AC3 — Finding 5 (Medium): one rule for where a known-issues entry ends up (code criterion, spec edit by the planning
+- [x] AC3 — Finding 5 (Medium): one rule for where a known-issues entry ends up (code criterion, spec edit by the planning
   card, or dropped with a reason), the same in review-loop and all 13 lists.
-- [ ] AC4 — Findings 6-9: p0f-55's AC5 records agree (if p0f-55 has not fixed it); KICKOFF §5 step 4 gets a supersession
+- [x] AC4 — Findings 6-9: p0f-55's AC5 records agree (if p0f-55 has not fixed it); KICKOFF §5 step 4 gets a supersession
   pointer in review-loop's note; prototypes have a stated list location and p4-04's findings one fixed place; HANDOFF's
   p0f-55 line and board snapshot match the board.
-- [ ] AC5 — Every changed document ≤300 lines with an exact INDEX; `any-tool.sh` and `board-scripts.sh` pass.
+- [x] AC5 — Every changed document ≤300 lines with an exact INDEX; `any-tool.sh` and `board-scripts.sh` pass.
 
 ## Files to load
 
@@ -60,10 +60,39 @@ Gathered per speed-up (b). Source: `p0f-55-lean-review` round 1, findings 3-9, v
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-spec.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-spec.md`'s checklist (§Factory document card for the standards, agents,
+  skill, router and board records; the spec list for the SIGN-OFF note and the 13 lists) on 2026-12-29, 3 items fixed
+  (`specs/INDEX.md`'s line counts, 14 rows, f04's stale before this card; review-loop's "every list says the same",
+  narrowed to the spec and feature lists, since `plans/known-issues-plans.md` adds "an edit to the gate packet"; a
+  broken inline-code span in review-loop step 3).
 
 `release.sh <id> review` refuses without this — see
 `factory/standards/review-loop.md#pre-flight`.
+
+**One meaning, how.** "Product document card" (gate Research, Spec / feature file, Design, Architecture, Plan or
+Prototype) routes to a known-issues list; "factory document card" (gate "Factory — a document card") is placed under
+"Any other card" and gets cards, as review-loop's third bullet already said. A bare "document card" stays only where
+it means "no app branch" (`split-code-cards.md`, `chain.sh`, `factory/INDEX.md:82`); review-loop now says so. Not
+edited: `split.sh:63` prints "on a document (standards/review-loop.md, Follow-up cards)", a script, off limits here
+(`p0f-62` holds the chain scripts), and it points to the section that now defines it.
+**Owner choices:** none was open, so nothing is owner-delegated. Factory document cards → cards is the p0f-55 text
+(review-loop third bullet); prototypes → a list beside the README is what review did (three `prototypes/*/` lists) and
+the owner's Phase 4 gate answer D9 (p4-04's findings folded into `known-issues-renderer-bench.md`).
+**Appended findings** (not ACs, handled where they touch these files): round 2 #2 (who grades a spec edit) → review-loop
+§Follow-up cards bullet 2 (the planning card's second kind: pre-flight and review also walk `reviewer-spec`; an owner
+choice is asked, not edited in); round 2 #3-#4 → AC4 correction on `p0f-55`; f1 round 1 #2 and f1 round 2 #2 →
+review-loop step 3 (another feature's list: untagged sections skipped; a tag names the `module-map.md` modules it
+mentions, one naming none is no tag); f1 round 1 #3 → already met: `known-issues-rule.sh` was graded by a code reviewer
+with a shell on `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest` (round 2 PASS). Not touched:
+`plan-feature`, `planner`, `reviewer-plan` (round 2 #2 names them; they point to the rule, which now carries it).
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `review-loop.md:13` (INDEX), `:35-37` (step 5), `:178` (split), `:247-252` (product document card, defined by gate), `:259-263` (factory document card placed under any other card; bare "document card" = no app branch); `definition-of-done.md:25-26`, `:64`; `reviewer-spec.md:63-65`; `severity-rubric.md:15-16`; `AGENTS.md:36-41` rule 6; `skills/review/SKILL.md:65`; `claim-protocol.md:98`. Search: `grep -rn -i 'on a document\|document card' factory AGENTS.md` | yes |
+| AC2 | `specs/SIGN-OFF.md:122-127` dated note under §4, signed text unchanged (header :10 and INDEX :17 say so). HANDOFF half already met: the "SIGN-OFF.md §4" citation (then :133-134) left HANDOFF in f5e99fb4 (2026-12-29); `grep -n 'SIGN-OFF' board/HANDOFF.md` shows only :29, :151, :169-171, none on §4 | yes (HANDOFF half already met) |
+| AC3 | `review-loop.md:253-258` (criterion, spec edit, or dropped with a line why; who grades a spec edit); the same sentence in all 13 lists: `grep -c 'a spec edit the planning card makes, citing its' specs/features/known-issues-f*.md specs/known-issues-spec.md` = 1 each | yes |
+| AC4 | (a) `p0f-55` AC5 box ticked and its row "yes" already, so finding 6 was fixed on `p0f-55`; the stale "AC4 is not ticked" note corrected, dated, `done/p0f-55-lean-review.md:96-98`. (b) `review-loop.md:15-18`. (c) `review-loop.md:250` (`prototypes/<slug>/`); HANDOFF:101-103 dated correction: p4-04's one place is `prototypes/renderer-bench/known-issues-renderer-bench.md`. (d) HANDOFF:71-77 (p0f-55 done, dated correction), :128-138 snapshot from `ls board/<column>/` on 2026-12-29 | yes ((a) already met) |
+| AC5 | `wc -l` of every changed file ≤300 (review-loop 300, DoD 295, HANDOFF 270, f03 list 280); no heading added or renamed, so every INDEX stands; `any-tool.sh` exit 0; `known-issues-rule.sh` exit 0; `board-scripts.sh` 0 failure(s) | yes |
 
 ## Review
 
@@ -74,6 +103,7 @@ Gathered per speed-up (b). Source: `p0f-55-lean-review` round 1, findings 3-9, v
 
 - 2026-12-29 s-Prashants-MacBook-Pro-312bee73: filed from `p0f-55-lean-review` round 1 findings 3-9.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed (spec-writer agent). Modules widened before any edit: `severity-rubric.md`, `AGENTS.md` (rule 6) and `skills/review/SKILL.md` (a reviewer found AC1 edits them; coordinator brief), `claim-protocol.md` (its folded row says "a document card"), and `board/done/p0f-55-lean-review.md` (AC4's records). No card in flight holds any of them (`p0f-48`: `any-tool.sh`; `p0f-62`: scripts and `factory/INDEX.md`).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: AC1-AC5 done (AC2's HANDOFF half and AC4's p0f-55 AC5 records already met; see Pre-flight). Appended findings handled as Pre-flight says. Checks on the final tree: `any-tool.sh` exit 0, `known-issues-rule.sh` exit 0, `board-scripts.sh` 0 failure(s). Left for a factory card if wanted: `split.sh:63`'s "on a document" (a script; off limits while `p0f-62` runs). To review: fresh `reviewer-spec`.
 
 ## Round 2 findings (p0f-55-lean-review, 2026-12-29, fresh reviewer-spec, high)
 

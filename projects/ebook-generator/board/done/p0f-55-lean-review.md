@@ -93,6 +93,9 @@ AC3 note: the owner works in autopilot (coordinator brief, 2026-12-28), so the l
 The three open choices are marked "owner-delegated 2026-12-28: recommended option" with the options weighed, for the
 owner's bulk review at the `p4-12` gate (HANDOFF §Decisions 2026-12-22 is the delegation rule). AC4 is not ticked: see
 its row.
+*Corrected 2026-12-29 (`p0f-55-lean-review.m1-gathered`, round 2 findings 3-4):* "AC4 is not ticked" was true when
+written; AC4 was ticked once `release.sh --folded` (p0f-56) moved the 155 cards (13 commits ending fae070f). The AC5
+re-run on the High 1 fix is the coordinator note under Round 2 (`any-tool.sh` exit 0, `board-scripts.sh` 0 failures).
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|

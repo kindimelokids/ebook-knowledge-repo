@@ -10,10 +10,11 @@
 7. [The split](#the-split) — what happens when round 2 fails
 8. [Depth guard](#depth-guard) — what happens when decomposition runs out
 9. [Disagreeing with a finding](#disagreeing-with-a-finding)
-10. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a card on code, a known-issues list on a document; [Finding every list](#finding-every-list), the one rule a planner follows
+10. [Follow-up cards](#follow-up-cards) — where a Medium/Low goes: a known-issues list on a product document card, a card on any other; [Finding every list](#finding-every-list), the one rule a planner follows
 
-Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's
-decision of 2026-12-19. Rounds are still capped at two **per card**; what changed
+Supersedes the "escalate to `blocked/`" rule in KICKOFF.md §5, by the owner's decision of 2026-12-19,
+and §5 step 4's "new follow-up cards in `todo/`" for product document cards, by the owner's decision of
+2026-12-27 ([Follow-up cards](#follow-up-cards)). Rounds are still capped at two **per card**; what changed
 is where a failure goes.
 
 ## The loop
@@ -31,9 +32,9 @@ is where a failure goes.
    checks each claimed fix **against the file**, not against the record of it.
    - No Critical or High → **PASS**. The card goes to `done/`.
    - Any Critical or High remains → the card **splits**. It does not block.
-5. Medium and Low findings from either round are never fixed inside the loop. On a code
-   card they become new cards in `todo/`; on a document card they go into a known-issues
-   list and no card is filed ([Follow-up cards](#follow-up-cards)).
+5. Medium and Low findings from either round are never fixed inside the loop. On a product
+   document card they go into a known-issues list and no card is filed; on any other card they
+   become new cards in `todo/` ([Follow-up cards](#follow-up-cards)).
 
 There is no round 3 on a card. A third attempt happens on a *new, narrower card*
 with its own fresh pair of rounds.
@@ -174,7 +175,7 @@ It:
    shape of `factory/templates/fix-card.md`, stamped with the parent id and the depth;
 3. writes the split outcome onto the parent and lists the children;
 4. prints what is left for you, in order: fill in the new cards, record the Medium and Low
-   findings (cards on code, the known-issues list on a document: [Follow-up cards](#follow-up-cards)),
+   findings (the known-issues list on a product document card, cards on any other: [Follow-up cards](#follow-up-cards)),
    then release the parent to `done/`.
 
 The script copies the reviewer from the parent. Name the one for what the finding is about
@@ -243,25 +244,26 @@ own card, never by a standoff that parks the work.
 Where a Medium or Low finding goes depends on the kind of card it was found on (owner's
 decision of 2026-12-27, `p0f-55-lean-review`):
 
-- **A document card** (research, spec, design, ADR, architecture, plan) files **no card**. The
-  finding goes, word for word with its severity and `Source: review of <card-id> round <n>`, into
-  the known-issues list of the feature or module it is about: `known-issues-<name>.md` in the
-  directory of the document reviewed, where `<name>` is the feature (`f01` to `f12`), the module,
-  or `spec`, `research`, `design` or `architecture` when it spans several. The list opens with an
-  INDEX and stays at or under 300 lines; a full one continues in `known-issues-<name>-part2.md`.
-- **The list is read, not worked.** Every Phase 5 planning card finds its lists by
-  [Finding every list](#finding-every-list) below, never by a fixed path, and so does each Phase 6
-  build card's planner when it writes that card's `Files to load`; the plan's reviewer checks that
-  it did. Planning turns an entry that still applies into a criterion of a code card, and drops the
-  rest with a line why.
-- **Any other card** (code in `../ebook-app`, a factory script, test, standard or agent file, a
-  board record) keeps the rule: one card per Medium/Low finding, or one per coherent cluster,
-  each citing the review it came from (`Source: review of <card-id> round <n>`), so the trail
-  from finding to fix survives.
+- **A product document card** files **no card**: one whose gate ([which gate applies](definition-of-done.md#which-gate-applies))
+  is Research, Spec / feature file, Design, Architecture, Plan or Prototype. The finding goes, word for word
+  with its severity and `Source: review of <card-id> round <n>`, into `known-issues-<name>.md` in the directory
+  of the document reviewed (a prototype's: `prototypes/<slug>/`, beside its README), where `<name>` is the
+  feature (`f01` to `f12`), the module, the prototype's slug, or `spec`, `research`, `design` or `architecture`
+  when it spans several. INDEX first, at most 300 lines; a full one continues in `known-issues-<name>-part2.md`.
+- **The list is read, not worked.** Phase 5 planning cards, and each Phase 6 build card's planner when it
+  writes `Files to load`, find their lists by [Finding every list](#finding-every-list), never by a fixed
+  path; the plan's reviewer checks it. **An entry ends up** (the spec and feature lists say the same) as a code card's
+  criterion, as a spec edit the planning card makes (its second kind of output: pre-flight and review also
+  walk `reviewer-spec`'s checklist, and a choice only the owner can make is asked, not edited in), or
+  dropped with a line why.
+- **Any other card** keeps the rule: code in `../ebook-app`, end-to-end and operations cards, a factory
+  script or test, and a **factory document card** (gate "Factory — a document card": a standard, agent file,
+  skill, template, guide, router, index or board record). One card per Medium/Low finding or per coherent
+  cluster (`.m<n>-gathered`), citing `Source: review of <card-id> round <n>`, so the trail survives. A bare
+  "document card" in [split-code-cards.md](split-code-cards.md) and `chain.sh` means one with no app branch.
 
-Why: on paper a chain of follow-up cards did not converge (`risk-001` went parent, `.f1`, `.m1`,
-`.m2`), and the retrospective of 2026-12-27 counted 163 of 181 cards in `todo/` as follow-ups. A finding on paper costs
-little to carry until the code that would show it is planned.
+Why: on paper follow-up chains did not converge (`risk-001`: parent, `.f1`, `.m1`, `.m2`; 163 of 181 `todo/`
+cards were follow-ups, retrospective of 2026-12-27), and a paper finding costs little to carry until its code is planned.
 
 ### Finding every list
 
@@ -282,11 +284,12 @@ other factory file points here instead of naming list paths, so they cannot drif
    (`known-issues-fNN.md`); the whole of any list whose name or header names that feature or a
    module the plan schedules, or says it is read at every planning card; and, of every other list,
    each section whose tag (step 2) names that feature or such a module, and each section with no
-   tag whose INDEX line names no feature or module at all, since it cannot be ruled out.
+   tag whose INDEX line names no feature or module at all, since it cannot be ruled out. A tag names the
+   `module-map.md` modules it mentions ("Module: none (… read by `metering` …)" names `metering`); one naming
+   none is no tag. Another feature's `known-issues-fNN.md` is that feature's: its untagged sections are skipped.
 4. **Record.** The plan's known-issues accounting names every list step 1 found, each as `whole`,
    `§<n>, §<m>` (the sections loaded) or `skipped: names only features and modules this plan does
-   not touch`, and
-   then accounts for every entry it loaded (§[Follow-up cards](#follow-up-cards), second bullet).
+   not touch`, and then accounts for every entry it loaded (§[Follow-up cards](#follow-up-cards), second bullet).
 
 So that step 3 works, whoever adds a section to a list gives it a `Module:` or `Modules:` paragraph
 naming every module it is about, in backticks, and repeats exactly those names on its INDEX line

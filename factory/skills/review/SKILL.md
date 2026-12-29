@@ -62,7 +62,7 @@ VERDICT: PASS | FAIL | BLOCKED
 Notes: <=5 lines. What you reviewed, and anything you could not verify.
 ```
 
-- **PASS** = zero Critical, zero High. List Mediums/Lows anyway; they become cards on code and known-issues entries on a document.
+- **PASS** = zero Critical, zero High. List Mediums/Lows anyway; they become known-issues entries on a product document card and cards on any other ([review-loop.md](../../standards/review-loop.md#follow-up-cards)).
 - **FAIL** = one or more Critical/High.
 - **BLOCKED** = cannot grade. Name the missing input.
 

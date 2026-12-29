@@ -7,13 +7,14 @@
 > in §1 is kept, and every conflict in §2 takes its recommended option. `p2-20` made the §3 edits.
 > **Signed off by the owner on 2026-12-23** (asked with `AskUserQuestion`; answer "Sign off"): SPEC.md and the twelve
 > feature files as `p2-20` left them. **Phase 2 gate passed.** The Medium and Low cards wait (§4).
-> Last updated: 2026-12-29 by `p5-10-pre-build-coordinator-edits` (§6, Phase 5's delegated decisions; a note under §2's X11).
+> Last updated: 2026-12-29 by `p0f-55-lean-review.m1-gathered` (a dated note under §4); before it by
+> `p5-10-pre-build-coordinator-edits` (§6, Phase 5's delegated decisions; a note under §2's X11).
 
 ## INDEX
 1. [Conflicts and gaps to settle](#2-conflicts-and-gaps-to-settle) — §2; decide these first, each has a recommendation
 2. [Delegated answers to review](#1-delegated-answers-to-review) — §1; keep each, or pick another option
 3. [SPEC.md and feature-file edits that follow](#3-specmd-and-feature-file-edits-that-follow) — §3; made by one card after §1 and §2
-4. [Medium and Low cards](#4-medium-and-low-cards) — §4; what waits and what goes with §3
+4. [Medium and Low cards](#4-medium-and-low-cards) — §4; what waited and what went with §3, and the 2026-12-29 note: folded into known-issues lists
 5. [Rests on Phase 4](#5-rests-on-phase-4) — §5; not for the owner to decide now
 6. [Phase 5 delegated decisions](#6-phase-5-delegated-decisions) — §6; the plans' choices taken on autopilot, for the owner's next bulk review
 
@@ -117,6 +118,13 @@ settled, one card, `p2-20-spec-reconcile`, makes these edits, with its own revie
 The reviews filed about 140 Medium and Low cards (`p2-….m<n>-…`). A Medium or Low finding never blocks a gate
 (`review-loop.md`). The ones named in §2 and §3 close with `p2-20`. Every other one stays in `todo/`, and is done
 before the Phase 5 planning card of its own feature file, so a plan is never cut from a file with a known gap.
+
+> **Note 2026-12-29 (`p0f-55-lean-review.m1-gathered`), added below the signed text, which stays as signed:** the
+> owner's decision of 2026-12-28 (lean review; `board/HANDOFF.md` §Decisions, the 2026-12-28 "Lean review" row) replaced
+> "stays in `todo/`, and is done before the Phase 5 planning card". The 155 open `p2-…` cards were folded, unchanged,
+> into `features/known-issues-f01.md` to `-f12.md` and `known-issues-spec.md`, and left `todo/` by `release.sh --folded`
+> (`p0f-56`). Planning reads those lists and turns each entry into a code card's criterion or a spec edit, or drops it
+> with a reason (`factory/standards/review-loop.md` §Follow-up cards); no card waits.
 
 ## 5. Rests on Phase 4
 

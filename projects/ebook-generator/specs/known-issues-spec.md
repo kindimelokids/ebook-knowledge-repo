@@ -15,8 +15,9 @@
 
 - Every Phase 5 planning card reads this file beside its own feature's list (`features/known-issues-fNN.md`): each
   entry names the feature files it touches. Planning takes the entries that touch its feature.
-- An entry that still applies becomes a criterion of a code card (or a spec edit the planning card makes), citing its
+- An entry that still applies becomes a criterion of a code card or a spec edit the planning card makes, citing its
   card id; one that no longer applies is dropped with a line why, on the planning card. No card is filed per entry.
+  The rule, and who grades a spec edit: `factory/standards/review-loop.md` §Follow-up cards.
 - `p2-15` and `p2-20` are done; an owner answer goes into [ANSWERS-F01-F06.md](ANSWERS-F01-F06.md) or
   [ANSWERS-F07-F12.md](ANSWERS-F07-F12.md). The cards themselves are in `board/done/` once released.
 

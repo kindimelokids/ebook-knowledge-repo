@@ -16,8 +16,9 @@
 
 - Read it when you plan (Phase 5) or build (Phase 6) feature 05, beside
   [feature-05-book-types.md](feature-05-book-types.md). Its Phase 5 planning card lists this file in `Files to load`.
-- An entry that still applies becomes a criterion of a code card, citing its card id; one that no longer applies is
-  dropped with a line why, on the planning card. No card is filed per entry.
+- An entry that still applies becomes a criterion of a code card or a spec edit the planning card makes, citing its
+  card id; one that no longer applies is dropped with a line why, on the planning card. No card is filed per entry.
+  The rule, and who grades a spec edit: `factory/standards/review-loop.md` §Follow-up cards.
 - `p2-15`, which the criteria name, is done: an owner answer goes into [ANSWERS-F01-F06.md](../ANSWERS-F01-F06.md),
   as `p2-15`'s did. The cards themselves are in `board/done/` once released.
 

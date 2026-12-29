@@ -22,8 +22,8 @@ done depends on why; every case is in the table of
 - [ ] The output is **committed and pushed** — in both repos, if both changed.
 - [ ] The review loop ended in one of [the three closures](#the-three-closures), and
       the card carries that closure's marker.
-- [ ] Medium/Low findings recorded: **new cards in `todo/`** on code, the **known-issues list** on a
-      document ([review-loop.md](review-loop.md#follow-up-cards)).
+- [ ] Medium/Low findings recorded: the **known-issues list** on a product document card, **new cards in
+      `todo/`** on any other, a factory document card included ([review-loop.md](review-loop.md#follow-up-cards)).
 - [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and pushed
       (a [chain card closed unmerged](split-code-cards.md#closing-a-chain-card) leaves this unticked, with its
       chain's open cards beside it), its worktree has nothing uncommitted, and temp files are gone.
@@ -61,7 +61,7 @@ only that a marker is present; the last column is yours to check.
 
 `split.sh` writes the last two markers. Never add one by hand to get a card closed.
 
-**A fourth closure, outside review: folded.** A document card's Medium/Low follow-up whose content
+**A fourth closure, outside review: folded.** A product document card's Medium/Low follow-up whose content
 now lives in a `known-issues-*.md` list ([review-loop.md](review-loop.md#follow-up-cards)) is never
 claimed or reviewed. `release.sh --folded <list> -m 'folded into <list-name>' <card-id>...` moves it
 from `todo/` to `done/` and writes `## Review — outcome: FOLDED into <list>`. The script checks that

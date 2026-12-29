@@ -61,7 +61,8 @@ Nothing else, except what the other agent file lists when the card has two kinds
 ### Factory document card (a standard, agent, skill, template, guide, router, index or board record)
 
 Grade it by "Factory — a document card" in `standards/definition-of-done.md`, not by the
-list above, which is for specs.
+list above, which is for specs. It is not a product document card: its Mediums and Lows become
+cards, not known-issues entries (`standards/review-loop.md` §Follow-up cards).
 
 - [ ] Read the changed file itself. The card's account of the change is not evidence.
 - [ ] Search for every file that cites the changed text; each agrees with it.
