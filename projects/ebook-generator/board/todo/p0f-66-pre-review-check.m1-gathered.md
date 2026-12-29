@@ -1,11 +1,11 @@
 ---
 id: p0f-66-pre-review-check.m1-gathered
-title: "Pre-review check follow-ups: no index refresh, and paths git quotes or tabs"
+title: "Pre-review check follow-ups: chain diff base, quoted-string test, lockfile, every hit, no index refresh, odd paths"
 phase: 0
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh]
+modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/agents/implementer.md]
 depends_on: [p0f-66-pre-review-check]
 milestone: M1
 repo: knowledge-repo
@@ -28,17 +28,41 @@ created: 2026-12-30
 
 ## Goal
 
-Gathered from `p0f-66-pre-review-check` round 1 (FAIL on two Highs, fixed on that card; the verdict is on its `## Review`): Lows 5 and 6, each row word for word. Mediums 3 and 4 were fixed on that card by the coordinator's decision of 2026-12-29 and are not here.
+Gathered from `p0f-66-pre-review-check` rounds 1 and 2 (round 1 FAIL on two Highs, fixed on that card; round 2 PASS; both verdicts are on its `## Review`): round 2 findings 1-4 (AC1-AC4) and round 1 Lows 5 and 6 (AC5, AC6), each row word for word. Round 1 Mediums 3 and 4 were fixed on that card by the coordinator's decision of 2026-12-29 and are not here.
 
 ## Acceptance criteria
 
-- [ ] AC1 — Round 1 finding 5 (Low), word for word, below. Done when `pre-review.sh` leaves the worktree's `.git/index` as it found it (for example `git status --porcelain` with `GIT_OPTIONAL_LOCKS=0`, or `--no-optional-locks`), a test shows the index file's mtime unchanged after a run on a touched file, and the header says what is true.
+- [ ] AC1 — Round 2 finding 2 (Medium), word for word, below. Done when each check of `pre-review.sh` reads the diff from the chain's tip, not from main, on a split-code chain card (`chain.sh --tip <card-id>` names it), and a test shows a chain fix card no longer fails (a) on a file only its parent changed and no longer passes (c) on its parent's test-first commit; then the line `On a split-code chain fix card, a FAIL caused only by the parent's commits is noted in Pre-flight, not fixed.` is removed from `factory/agents/implementer.md` step 6.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | factory/scripts/pre-review.sh:42, 112, 129 | Every check reads `origin/master...HEAD`. On a split-code chain card, that diff includes the parent card's commits, which are not yet on main. (AC1 sets this base, so this is not High.) | Reconstructed `p6-f02-05a-order-draft-kept.f1-language-cas-proven` at e340438 against 7e3901b. Result: `FAIL (a) src/instrumentation.ts`, a file only the root card changed. The f1 card cannot fix this, yet implementer.md step 6 says "Fix every FAIL". (c) also passes on the root's test-first commit f7d4602, so a chain fix card that commits src/ before its own tests passes (c). |
+
+- [ ] AC2 — Round 2 finding 1 (Medium), word for word, below. Done when a test shows (b) flags a relative `new URL` that follows a string holding `//` or `/*` on the same line, and the mutant the finding names is killed.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/pre-review.sh:78 (tests: none) | (b) relies on its comment blanker tracking quotes, so `//` or `/*` inside a string is not read as a comment. No test covers this. A mutant that deletes the quote-state line (`if (c == sq \|\| ...) q = c`) survives the whole test file with 0 failures. | `const api = 'https://api.example/'; const m = new URL('./migrations', import.meta.url);` The real script flags it (exit 0, line 1). The mutant returns nothing, because the `//` in the URL cuts off the rest of the line. A later edit could break this and no test would notice. |
+
+- [ ] AC3 — Round 2 finding 3 (Low), word for word, below. Done when a card that declares `package.json` is not failed for `package-lock.json` (or the script and `implementer.md` say that the card must declare the lockfile, with a test), and the decision is on this card.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Low | factory/scripts/pre-review.sh:55 | (a) flags `package-lock.json` when a card declares only `package.json`. | Merged cards `p6-f02-07-per-book-payment` (e83ce0c) and `p6-f02-02-topic-check` (14e521c) passed review, but each gets `FAIL (a) package-lock.json`. Any card that adds a dependency hits this, unless cards are told to declare the lockfile. |
+
+- [ ] AC4 — Round 2 finding 4 (Low), word for word, below. Done when (b) names every hit in a file, not the first, with a test of a file with two.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Low | factory/scripts/pre-review.sh:87 | (b) names only the first hit in each file. | `p6-f02-06-catalog-quote` (631e716): it names `catalog/index.ts:30` (migrations) and not line 31 (`seed.json`), which is the same defect. The author sees the second one only after fixing the first and running again. |
+
+- [ ] AC5 — Round 1 finding 5 (Low), word for word, below. Done when `pre-review.sh` leaves the worktree's `.git/index` as it found it (for example `git status --porcelain` with `GIT_OPTIONAL_LOCKS=0`, or `--no-optional-locks`), a test shows the index file's mtime unchanged after a run on a touched file, and the header says what is true.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 5 | Low | factory/scripts/pre-review.sh:18, 104 | The header says "writes nothing", but `git status` refreshes the worktree's index. | After `touch src/mod/old.ts`, a run changed `.git/index`'s mtime (1798566773 to 1798566776). Only cached file metadata changes; no content or refs. |
 
-- [ ] AC2 — Round 1 finding 6 (Low), word for word, below. Done when a file with a non-ASCII name and one with a space in it are read as their real names by checks (a), (b), (c) and (d) (for example `git -c core.quotepath=off`, `-z`, and a path read up to the line number), each with a test.
+- [ ] AC6 — Round 1 finding 6 (Low), word for word, below. Done when a file with a non-ASCII name and one with a space in it are read as their real names by checks (a), (b), (c) and (d) (for example `git -c core.quotepath=off`, `-z`, and a path read up to the line number), each with a test.
 
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
@@ -50,11 +74,13 @@ Gathered from `p0f-66-pre-review-check` round 1 (FAIL on two Highs, fixed on tha
 |---|---|
 | `factory/agents/implementer.md` | role |
 | `board/review/p0f-66-pre-review-check.md` or its `done/` copy §Review | the verdict these rows come from |
-| `factory/scripts/pre-review.sh`, `factory/scripts/tests/pre-review.sh` | AC1, AC2 |
+| `factory/scripts/pre-review.sh`, `factory/scripts/tests/pre-review.sh`, `factory/scripts/chain.sh` (`--tip`) | AC1-AC6 |
+| `factory/agents/implementer.md` step 6 | AC1 |
 
 ## Out of scope
 
 - Any other check or the checks' forms: those were settled on the parent card.
+- `implementer.md` beyond the one line AC1 removes.
 
 ## Pre-flight
 
@@ -68,3 +94,4 @@ Gathered from `p0f-66-pre-review-check` round 1 (FAIL on two Highs, fixed on tha
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: written from `p0f-66-pre-review-check` round 1, findings 5 and 6, on the coordinator's instruction. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: round 2 findings 1-4 of `p0f-66-pre-review-check` added as AC1-AC4 (finding 2, the chain diff base, first); the round 1 Lows are now AC5 and AC6. `implementer.md` added to modules. Not claimed.

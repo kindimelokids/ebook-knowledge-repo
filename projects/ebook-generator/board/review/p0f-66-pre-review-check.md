@@ -139,7 +139,22 @@ Notes: Whole script, tests, implementer.md step 6, INDEX rows and lib.sh module_
 ````
 
 Coordinator decision 2026-12-29, owner-delegated: Mediums 3 and 4 are cheap, fixed in this loop as a recorded exception to rule 6, with tests. Lows 5 and 6 go to `p0f-66-pre-review-check.m1-gathered`.
-- Round 2:
+- Round 2: PASS, 2026-12-30, fresh `reviewer-code` (Opus 5.5 medium). Verdict, verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | factory/scripts/pre-review.sh:78 (tests: none) | (b) relies on its comment blanker tracking quotes, so `//` or `/*` inside a string is not read as a comment. No test covers this. A mutant that deletes the quote-state line (`if (c == sq \|\| ...) q = c`) survives the whole test file with 0 failures. | `const api = 'https://api.example/'; const m = new URL('./migrations', import.meta.url);` The real script flags it (exit 0, line 1). The mutant returns nothing, because the `//` in the URL cuts off the rest of the line. A later edit could break this and no test would notice. |
+| 2 | Medium | factory/scripts/pre-review.sh:42, 112, 129 | Every check reads `origin/master...HEAD`. On a split-code chain card, that diff includes the parent card's commits, which are not yet on main. (AC1 sets this base, so this is not High.) | Reconstructed `p6-f02-05a-order-draft-kept.f1-language-cas-proven` at e340438 against 7e3901b. Result: `FAIL (a) src/instrumentation.ts`, a file only the root card changed. The f1 card cannot fix this, yet implementer.md step 6 says "Fix every FAIL". (c) also passes on the root's test-first commit f7d4602, so a chain fix card that commits src/ before its own tests passes (c). |
+| 3 | Low | factory/scripts/pre-review.sh:55 | (a) flags `package-lock.json` when a card declares only `package.json`. | Merged cards `p6-f02-07-per-book-payment` (e83ce0c) and `p6-f02-02-topic-check` (14e521c) passed review, but each gets `FAIL (a) package-lock.json`. Any card that adds a dependency hits this, unless cards are told to declare the lockfile. |
+| 4 | Low | factory/scripts/pre-review.sh:87 | (b) names only the first hit in each file. | `p6-f02-06-catalog-quote` (631e716): it names `catalog/index.ts:30` (migrations) and not line 31 (`seed.json`), which is the same defect. The author sees the second one only after fixing the first and running again. |
+
+Notes: High 1 re-checked in throwaway clones: done test-writer dependency → PASS (c); PENDING-only first commit → FAIL (c); open test-writer dependency with no own tests → FAIL (c), with own tests first → PASS. High 2: 32 mutants, 30 killed, 2 survived (#1 and an equivalent --no-merges). (b) and (d) give 0 false hits over all of src/, test/ and tests/ on 5fb0163; conditional { skip } is allowed. 14 merged branches reconstructed: 9 pass, the rest fail only on true findings or #3. All factory/scripts/tests/*.sh exit 0 under bash 3.2.57.
+````
+
+Closure: Passed. Findings 1-4 to `.m1-gathered` (Mediums 1 and 2, Lows 3 and 4, with Lows 5 and 6 of round 1).
 
 ## Handoff log
 
@@ -150,3 +165,4 @@ Coordinator decision 2026-12-29, owner-delegated: Mediums 3 and 4 are cheap, fix
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: two Highs
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: round 1 fixes (Highs 1 and 2, Mediums 3 and 4); Lows 5 and 6 seeded as `p0f-66-pre-review-check.m1-gathered`. Released for round 2.
 - 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). round 1 fixes: Highs 1 and 2, Mediums 3 and 4; Lows to .m1-gathered
+- 2026-12-30 s-Prashants-MacBook-Pro-b497c1a2: round 2 PASS. `factory/agents/implementer.md` was already in this card's `modules:`; on the coordinator's instruction, as a recorded exception, step 6 gained one line (a FAIL caused only by the parent's commits on a split-code chain fix card is noted in Pre-flight, not fixed) until `.m1-gathered` AC1 fixes the diff base. Round 2 findings 1-4 appended to `.m1-gathered`. Factory card: no app merge.

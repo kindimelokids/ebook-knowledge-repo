@@ -47,6 +47,7 @@ Load nothing else. The card's `Files to load` is the whole budget.
    it names (files outside the card's modules, a relative `new URL` with `import.meta.url`, tests
    not committed first, `.only`/`.skip`/`TODO`/`FIXME`, a dirty tree), and paste its final output
    into the card's Pre-flight. It does not replace the review.
+   On a split-code chain fix card, a FAIL caused only by the parent's commits is noted in Pre-flight, not fixed.
 7. Release to `review/`. After PASS or a split, follow
    `factory/standards/definition-of-done.md` §Closing order. A chain card merges only when
    `chain.sh --may-merge` exits 0; otherwise it pushes unmerged, and after its release re-checks and
