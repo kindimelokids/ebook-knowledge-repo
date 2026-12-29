@@ -4,13 +4,13 @@ title: "Open the order form when signed in; be sent to sign in otherwise"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/package.json, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/accounts, ebook-app/src/modules/orders]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T11:57:02+0530
+branch: card/p6-f02-01-order-form
 created: 2026-12-29
 ---
 
@@ -107,3 +107,4 @@ above, whose headers name `languages` and `accounts`; no section of any other li
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 p5-10-pre-build-coordinator-edits: `depends_on` gains `p5-10-pre-build-coordinator-edits` (that card's AC5: the one root build card gated on the map edits). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
