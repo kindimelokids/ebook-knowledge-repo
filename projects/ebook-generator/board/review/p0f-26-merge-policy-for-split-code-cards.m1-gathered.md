@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards.m1-gathered
 title: "Split code cards: ticking rule, empty modules, reviewer-code item, upstream wording, and round 2 Mediums 4-6"
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: [factory/standards/split-code-cards.md, factory/standards/definition-of-done.md, factory/agents/reviewer-code.md, factory/standards/claim-protocol.md, factory/INDEX.md, AGENTS.md, factory/agents/implementer.md]
 depends_on: [p0f-26-merge-policy-for-split-code-cards]
 repo: knowledge-repo
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T12:02:01+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-26-merge-policy-for-split-code-cards.m1-gathered — Split code cards: ticking rule, empty modules, reviewer-code item, upstream wording
@@ -243,3 +245,4 @@ Line counts: SCC 174, DoD 295, claim-protocol 222, reviewer-code 127, implemente
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: f2 round 2 findings 1-5 appended (AC25-AC29) and the coordinator's AC30; modules now include `factory/standards/definition-of-done.md` and `factory/agents/implementer.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed and worked AC1-AC30 (AC20 outside modules; script changes listed in Out of scope). Released to review (fresh `reviewer-spec`).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). 
