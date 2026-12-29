@@ -57,18 +57,18 @@ Observed 2026-12-30: f03-05 has no criterion on how a test gives its check anoth
 
 ## Acceptance criteria
 
-- [ ] AC1 — `p6-f03-05` AC5 ends with, word for word: "The start-up check is an export of `render` that takes the
+- [x] AC1 — `p6-f03-05` AC5 ends with, word for word: "The start-up check is an export of `render` that takes the
   expected sha256 as an argument, defaulting to the one pinned for this platform; `test/render.test.ts` passes a
   stand-in's hash through that argument; no setting, file or command-line argument changes it." Its earlier log line
   on the spawned-worker seam is replaced by a log line recording this change.
-- [ ] AC2 — `p6-f03-17c` `modules:` includes `ebook-app/test/helpers/worker-stub-entry.ts`.
-- [ ] AC3 — `p6-f03-17c` AC3's last sentence is, word for word: "The stub passes the hash check only through a
+- [x] AC2 — `p6-f03-17c` `modules:` includes `ebook-app/test/helpers/worker-stub-entry.ts`.
+- [x] AC3 — `p6-f03-17c` AC3's last sentence is, word for word: "The stub passes the hash check only through a
   `startWorker` option, passed as `fetch` is today, that `src/worker/index.ts` hands to `render`'s check argument. The
   spawns run `test/helpers/worker-stub-entry.ts`, which starts the worker through `src/worker/index.ts`'s own exported
   start with the stub's hash as that option. AC2's no-Typst spawn runs `src/worker/index.ts` itself. No setting, file
   or argument the real entry reads can change the expected hash, and every other worker start in that file (spawned or
   in-process) is given the stub." (This folds in Medium 2.) A log line on 17c records it.
-- [ ] AC4 — The collision script shows 0 unordered pairs on A's cards and no cycle.
+- [x] AC4 — The collision script shows 0 unordered pairs on A's cards and no cycle.
 
 ## Files to load
 
@@ -83,7 +83,7 @@ Observed 2026-12-30: f03-05 has no criterion on how a test gives its check anoth
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-plan.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-30, 0 items fixed. Both sentences pasted word for word; collision script: 0 unordered pairs on A's cards, no cycle; the edits are only in the two cards in `modules:`.
 
 ## Review
 
@@ -95,3 +95,6 @@ Observed 2026-12-30: f03-05 has no criterion on how a test gives its check anoth
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-replan-milestones-a-f.f1-render-in-worker round 2 (depth 2).
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner): done AC1-AC4: `p6-f03-05` AC5 appended and its seam log line
+  replaced; `p6-f03-17c` `modules:` += `test/helpers/worker-stub-entry.ts`, AC3's last sentence replaced (Medium 2
+  folded). Next: `reviewer-plan`, Opus 5.5 at `high`, fresh.

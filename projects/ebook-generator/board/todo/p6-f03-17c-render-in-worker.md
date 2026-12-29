@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/helpers/stub-typst.mjs]
+modules: [ebook-app/src/worker, ebook-app/test/worker-render.test.ts, ebook-app/test/worker-entry.test.ts, ebook-app/test/helpers/stub-typst.mjs, ebook-app/test/helpers/worker-stub-entry.ts]
 depends_on: [p6-f03-05-render-screen-pdf, p6-f03-17a-worker-entry-and-dev]
 milestone: A
 repo: ebook-app
@@ -57,8 +57,11 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
   stop) point the Typst path and font folder settings at it and a temporary font folder and stay green on a host with
   no Typst; and a test renders a small Course book through the started worker's exposed `render` to a PDF with a page
   count (the stub's; with the real Typst and fonts present, the real one, else that run reports itself skipped with the
-  reason). The stub passes `render`'s sha256 check only by the test seam `p6-f03-05`'s own tests use, never by a
-  setting a running app reads.
+  reason). The stub passes the hash check only through a `startWorker` option, passed as `fetch` is today, that
+  `src/worker/index.ts` hands to `render`'s check argument. The spawns run `test/helpers/worker-stub-entry.ts`, which
+  starts the worker through `src/worker/index.ts`'s own exported start with the stub's hash as that option. AC2's
+  no-Typst spawn runs `src/worker/index.ts` itself. No setting, file or argument the real entry reads can change the
+  expected hash, and every other worker start in that file (spawned or in-process) is given the stub.
 
 ## Files to load
 
@@ -93,3 +96,4 @@ module, `src/worker`). `p6-f03-17-one-attempt-in-the-worker` follows this card (
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`): seeded for
   milestone A by the coordinator's decision. Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker` round 1; coordinator decision, owner-delegated: recommended option): AC1 exposes `render` on the started worker instead of handing it to `generation` (that is `p6-f03-17` AC4); spawned tests use a stub Typst under `test/helpers/` through the owner's own settings; `modules:` adds `test/worker-entry.test.ts` and the stub; AC2 adds a no-Typst spawn test (round 1, findings 1-3).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`; coordinator decision, owner-delegated: recommended option, the round 2 reviewer's wording): `modules:` adds `test/helpers/worker-stub-entry.ts`; AC3's last sentence now names the `startWorker` hash option, the test-only entry, and every worker start in `worker-entry.test.ts` (round 2, findings 1-2).
