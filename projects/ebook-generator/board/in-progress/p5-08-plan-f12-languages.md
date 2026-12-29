@@ -4,7 +4,7 @@ title: "Plan feature 12 (languages), English and Hindi, for the core-first slice
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-12-languages.md, projects/ebook-generator/plans/feature-12-languages.md]
 depends_on: [p5-03-plan-f04-validator, p5-04-plan-f05-book-types, p5-07-plan-f01-accounts]
 repo: knowledge-repo
@@ -177,3 +177,4 @@ Notes: Loaded the card, plan, 9 cards, f12 spec, module-map, theme tokens, ADR 0
   delegated list (Risks 1-10); HANDOFF items: production fonts (Risk 13), the Hindi native speaker's Phase 7 step
   (Risk 14), the AC28 cost measurement (Risk 15). Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix Highs 1-2
