@@ -87,7 +87,20 @@ AC-to-evidence (commits after the final rebase; checks are self-test cases in `f
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: pending
+- Round 1: **FAIL**, 2026-12-29, independent `reviewer-code` agent (Opus 5.5, high)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | factory/scripts/tests/any-tool.sh:27 (header :9-13) | `NAMES_S='([[:alpha:]] \|`)Agent`? tools?...'` only matches a bare "Agent tool" that comes right after a letter and a space. AC3 only asked that "Agent tool(s)" pass when it opens a sentence, heading or table cell. The fix goes further: it also drops every mid-sentence use after punctuation (bold, italics, brackets, quotes, a comma), and it drops label lines. The header says only sentence, heading and cell openings are exempt. No self-test covers any of these forms, so the narrowing has no check. | Each of these probe lines is flagged at `5ff572d8` and passes at `2da2d535`, on a line without "Claude Code" in an agents file: "Spawn the reviewer with the **Agent tool**.", "Spawn the reviewer with the *Agent tool*.", "Dispatch reviewers (Agent tool).", `Spawn it with "Agent tool".`, "Reviewers run in parallel, Agent tool or not.", "Agent tool: spawn one reviewer per card.", "- Agent tool: spawn one reviewer per card.", "1. Agent tool to spawn the reviewer.". So a rule written in the factory's usual bold markdown reaches Codex, which has no such tool, and the check prints ok. The old over-match (AC3, Low) was loud. This miss is silent. Still caught: "Use the Agent tool", "via Agent tool", "with the `Agent` tool", "Use the Agent tool:". |
+| 2 | Low | factory/scripts/tests/any-tool.sh:53, :27 | Two parts of the fix have no check that fails without them. I took the backslash out of the URL stop set (mutation M6): 0 FAIL, because a pipe already stops every `\|` case. I removed the backtick branch from `NAMES_S` (M7): 0 FAIL, because `NAMES_I` already matches backticked agent in any case. The header (:13-14) still claims the backslash stop. | No realistic input found. A later edit could drop the backslash stop and no test would notice. |
+| 3 | Low | board/done/p0f-48-any-tool-check-holes.m1-gathered.md:89; this card's AC1 evidence | The record says `b3a5b1b0` gives "1 FAIL". In its own checkout it prints 2 FAIL lines: the URL-only self-test, and the real-repo check flagging the `.../en/sub-agents` URL lines (README.md:162, factory/INDEX.md:60). The table column says "Self-test result", so the table itself is accurate. The card's evidence line just says "1 FAIL". | Anyone who reruns `b3a5b1b0`, which is what the original finding described, sees 2 FAIL lines, not 1. |
+| 4 | Low | board/done/p0f-48-any-tool-check-holes.m1-gathered.md:124, :126 | The handoff line "released to review/ (round 1). tests first 63397d99, b3a5b1b0; fix 5ff572d8" is wrong in the same way. The correction entry at :126 only points at the "done:" entry at :123. | A reader of :124 still sees "fix 5ff572d8", with no correction pointing at that line. |
+
+Notes: Diffs 5eb90f16, 2da2d535, cbf4b97d; /bin/bash 3.2.57 worktree at f0787d6a (removed). All 8 tests/*.sh exit 0, 0 FAIL; any-tool.sh 0 FAIL on knowledge-repo (46 files) and ebook-app (2); old and new patterns give the same results on both real repos (14 hits / 0). Tests first: 5eb90f16 10 FAIL, 2da2d535 0. Mutations: old NAMES_S 4 FAIL; NAMES_I backtick removed 3 FAIL; old URL stop set 3 FAIL; pipe removed 1; backtick removed 1. Record corrections dated, show old wording; no other file cites the wrong commit. AC1, AC2, AC4, AC5, AC6 met; AC3's own probes pass but see finding 1. URL blanking hides nothing realistic. "Every Agent tool works." and "An Agent tool reads AGENTS.md." still flagged (loud, not raised).
+````
 - Round 2: pending (only after a round-1 FAIL; a fresh reviewer)
 
 ## Handoff log
