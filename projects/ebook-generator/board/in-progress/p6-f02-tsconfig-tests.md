@@ -4,14 +4,14 @@ title: "tsc checks the test-first suites under tests/: tsconfig.json include cov
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tsconfig.json]
 depends_on: []
 repo: ebook-app
 created: 2026-12-29
-claimed_by: 
-claimed_at: 
-branch: 
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T16:41:29+0530
+branch: card/p6-f02-tsconfig-tests
 ---
 
 # p6-f02-tsconfig-tests — `tsc` checks the suites under `tests/`
@@ -71,3 +71,4 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 ## Handoff log
 
 - 2026-12-29 architect of `p6-f02-adr-0010-pending-runner` (s-Prashants-MacBook-Pro-94498ec3): seeded from that card's round 1 finding 3, on the coordinator's instruction. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
