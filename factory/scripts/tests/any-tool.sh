@@ -5,14 +5,16 @@
 #      Code only: a router Codex never sees;
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
-#      Agent files' `tools:` front matter is Claude Code's grant, and is left out.
+#      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The match
+#      ignores case, finds "the Agent tool" with or without backticks, and fails when it read
+#      no file; its label says how many it read.
 # It first proves on scratch copies that it catches both, then checks the real repos.
 # Usage: any-tool.sh [<repo-dir>...]   default: this checkout and the app repo beside it
 # exit 0 = all agree
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-NAMES='AskUserQuestion|TodoWrite|subagent|`Agent` tool'
+NAMES='askuserquestion|todowrite|subagent|(the |`)agent`? tool([^[:alnum:]]|$)'
 
 # Prints one line per defect in repo $1; prints nothing when it is sound.
 routers() {
@@ -23,18 +25,23 @@ routers() {
   grep -qx '@AGENTS.md' "$r/CLAUDE.md" || echo "$r/CLAUDE.md: no '@AGENTS.md' line of its own"
   grep -n -v -x -E '@AGENTS.md|[[:space:]]*' "$r/CLAUDE.md" | sed "s|^|$r/CLAUDE.md:|; s|\$| (only '@AGENTS.md' may stand here)|"
 }
-names() {
-  local f
-  for f in "$@"; do
-    [ -f "$f" ] || continue
-    case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
-    grep -n -E "$NAMES" "$f" | grep -v -E "$keep" | sed "s|^|$f:|"
-  done
-}
-files_of() {
-  local r="$1"
-  printf '%s\n' "$r/AGENTS.md" "$r/CLAUDE.md" "$r/README.md"
+files_of() { # the rule files of repo $1, one path per line; paths may hold spaces
+  local r="$1" f
+  for f in "$r/AGENTS.md" "$r/CLAUDE.md" "$r/README.md"; do [ -f "$f" ] && printf '%s\n' "$f"; done
   [ -d "$r/factory" ] && find "$r/factory" -name '*.md' -not -path '*/node_modules/*'
+  return 0
+}
+count_files() { files_of "$1" | grep -c .; }
+# Prints one line per Claude-only name off a "Claude Code" line in repo $1, and one line
+# when there was nothing to read: a check that read no file has proved nothing.
+names_in() {
+  local r="$1" f keep n=0
+  while IFS= read -r f; do
+    n=$((n + 1))
+    case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
+    grep -n -i -E "$NAMES" "$f" | grep -v -E "$keep" | sed "s|^|$f:|"
+  done < <(files_of "$r")
+  [ "$n" -gt 0 ] || echo "$r: read no rule files, so nothing was checked"
 }
 
 fail=0
@@ -59,20 +66,20 @@ for extra in '- **Starting any session**: read OLD-HANDOFF.md' '1. Never ask Ami
 done
 rm "$T/bad/CLAUDE.md"
 expect "self-test: a repo with no CLAUDE.md fails"                "$(routers "$T/bad")" some
-expect "self-test: a Claude name on a Claude Code line passes"    "$(names $(files_of "$T/ok"))" none
+expect "self-test: a Claude name on a Claude Code line passes"    "$(names_in "$T/ok")" none
 printf 'Ask with `AskUserQuestion`.\n' >> "$T/ok/factory/agents/x.md"
-expect "self-test: a Claude name with no Claude Code fails"       "$(names $(files_of "$T/ok"))" some
+expect "self-test: a Claude name with no Claude Code fails"       "$(names_in "$T/ok")" some
 # p0f-48 AC1: a checkout whose path holds a space is read, not skipped
 mkdir -p "$T/sp ace"; cp -R "$T/ok" "$T/sp ace/ok"
-expect "self-test: a Claude name in a checkout with a space in its path fails" "$(names $(files_of "$T/sp ace/ok"))" some
+expect "self-test: a Claude name in a checkout with a space in its path fails" "$(names_in "$T/sp ace/ok")" some
 head -4 "$T/ok/factory/agents/x.md" > "$T/x.md" && mv "$T/x.md" "$T/ok/factory/agents/x.md"
 # p0f-48 AC2: unticked and differently cased spellings are found; a column heading is not
 for line in 'Dispatch a Subagent with the Agent tool.' 'Dispatch a subagent.' 'Use the Agent tool here.' 'Ask with askuserquestion.'; do
   printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
-  expect "self-test: ... and so does: $line"                      "$(names $(files_of "$T/ok"))" some
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
 done
 printf '| Agent | Role |\n|---|---|\nAn agentic tool reads it.\n' > "$T/ok/factory/agents/y.md"
-expect "self-test: an Agent column heading passes"                "$(names $(files_of "$T/ok"))" none
+expect "self-test: an Agent column heading passes"                "$(names_in "$T/ok")" none
 rm "$T/ok/factory/agents/y.md"
 # p0f-48 AC3: the check counts the files it read, and fails when it read none
 expect "self-test: a repo with files reports a count of 3"         "$([ "$(count_files "$T/sp ace/ok")" = 3 ] || echo "count was $(count_files "$T/sp ace/ok")")" none
@@ -89,6 +96,6 @@ fi
 for r in "$@"; do
   r="$(cd "$r" && pwd)"
   expect "routers agree in $r"                        "$(routers "$r")" none
-  expect "no Claude-only name outside a Claude Code line in $r" "$(names $(files_of "$r"))" none
+  expect "no Claude-only name outside a Claude Code line in $r ($(count_files "$r") files read)" "$(names_in "$r")" none
 done
 exit "$fail"
