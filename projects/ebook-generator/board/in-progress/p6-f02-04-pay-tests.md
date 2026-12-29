@@ -86,21 +86,26 @@ interfaces the suite follows).
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first card) on 2026-12-29, 3 items fixed: the
-  orders tests failed with a `.tsx` import error (now a named missing-behaviour message); a TypeScript check of the suite
-  found 5 type errors (fixed, `tsc --noEmit` clean); a worker-down test sat in a file whose own worker would have
-  handled the job (moved to `worker-kill.test.ts`, whose world is web-only).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (test-first card) on 2026-12-29: 3 items fixed in
+  the first pass (an import error reworded as a missing-behaviour message; 5 type errors; a worker-down test in a file with
+  its own worker), and again after round 1 FAIL and the map-sync rulings, with Criticals 1-3 and Highs 4-8 fixed and no
+  further item: each test fails naming the missing module (68 of 68; not an import error), `tsc --noEmit` on the suite is
+  clean, fixtures include empty, maximum, malformed and the middle case, invariants are stated (VERIFY.md), nothing passes
+  against no implementation.
 
-Evidence: app branch `card/p6-f02-04-pay-tests`, commit `21470bb` (tests, VERIFY.md), pushed, not merged. 59 tests in six files
-under `tests/f02-pay/`. Run, expected failures and the table below are in the handoff log. The SQL the suite relies on was
+Evidence: app branch `card/p6-f02-04-pay-tests`, rebased onto ebook-app master `c750d6a`: tests `a518ef0`, round 1 fixes
+`a850600`, the map-sync rulings `2ab29a2`; pushed. **Not merged at closure** (coordinator decision 2026-12-29): the branch
+merges with its implementer, `p6-f02-07`, and with `p6-f02-11` if `p0f-63` AC6 applies. 68 tests in six files under
+`tests/f02-pay/`. Run, expected failures and the table below are in the handoff log. The SQL the suite relies on was
 checked against a real pg-boss 12.43.0 on a throwaway Postgres 17 in scratch (not committed): `forceRetry` makes a second
 run start while the first still runs, with `retry_count` 1; the delete-and-insert of one id in one statement fires the
-guard trigger and leaves the row; the `pgboss.queue` columns and `create database` work. No reference implementation was
-written, so the passing side of each test is unproven until `p6-f02-07` and `p6-f02-11` run it.
+guard trigger and leaves the row; an insert trigger on `pgboss.job` makes `send` fail, also in a transaction; the
+`pgboss.queue` and `pgboss.schedule` columns and `create database` work. No reference implementation was written, so the
+passing side of each test is unproven until `p6-f02-07` and `p6-f02-11` run it.
 
 | AC | Evidence (test file, test name prefix) | Met? |
 |---|---|---|
-| AC1 each criterion of `p6-f02-07` and `p6-f02-11` has a test named after it, failing with a message naming the missing behaviour | 07 AC2: `billing-pay.test.ts` "p6-f02-07 AC2: ..." (20 tests: completed, failed, cancelled, capture after failed, failure after capture, event id recorded, racing events, reused id, unknown order, malformed events, claim x3, tampered quote, bad amounts, retry, record shape, no network, no vendor type). 07 AC3-AC5: `jobs.test.ts` "p6-f02-07 AC3/AC4/AC5: ..." (8). 11 AC2-AC4: `orders-pay.test.ts` "p6-f02-11 AC2/AC3/AC4: ..." (8); 11 AC5 kill half: `worker-kill.test.ts`. 07 AC1 and 11 AC1 ("tests pass unchanged") are for the implementers. Failure messages: "billing ... is not implemented yet: src/modules/billing/index.ts does not exist (p6-f02-07 makes this pass)", the same for `jobs`, and "orders does not export createOrders(...) in a form this suite can load (p6-f02-11)" | yes (11 AC5's "run command starts a new worker" has no test: no such command exists; see VERIFY.md) |
+| AC1 each criterion of `p6-f02-07` and `p6-f02-11` has a test named after it, failing with a message naming the missing behaviour | 07 AC2: `billing-pay.test.ts` "p6-f02-07 AC2: ..." (about 24 tests: completed, failed, cancelled, capture after failed, failure after capture, event id recorded, racing events, reused id, unknown order, malformed events, claim x3, tampered quote, bad amounts, retry, record shape, no network, no vendor type). 07 AC3-AC5: `jobs.test.ts` "p6-f02-07 AC3/AC4/AC5: ..." (8). 11 AC2-AC4: `orders-pay.test.ts` "p6-f02-11 AC2/AC3/AC4: ..." (8); 11 AC5 kill half: `worker-kill.test.ts`. 07 AC1 and 11 AC1 ("tests pass unchanged") are for the implementers. Failure messages (68 of 68 today): "billing ... is not implemented yet: src/modules/billing/index.ts does not exist (p6-f02-07 makes this pass)", the same for `jobs`, and "orders does not export createOrders(...): orders (payment accepts the order) is not implemented (p6-f02-11)" | yes (11 AC5's "run command starts a new worker" has no test: no such command exists; see VERIFY.md) |
 | AC2 invariants stated and asserted: recorded event id does nothing; a rolled-back `PaymentConfirmed` never delivered; `claim` true once; amount is the quote's | VERIFY.md §Invariants 1-10. `billing-pay.test.ts` "an event id already recorded does nothing"; `billing-events.test.ts` "ADR 0002 Decision 3: ... rolls back is never delivered" (+3); `billing-pay.test.ts` "billing.claim returns true once per payment, even when many callers race"; "f02 AC16: the amount sent to the provider is the quote" (+2); `billing-invariants.test.ts` (5 seeds x 6 payments, six orders of capture/failure/cancel, 25 random quotes) | yes |
 | AC3 fixtures: completed, failed, cancelled, confirmation twice, capture after failed, worker killed between capture and acceptance; one accepted order or none, no capture without an accepted order or held unclaimed | `orders-pay.test.ts` "p6-f02-11 AC2" (completed), "AC4" failed / cancelled / late capture / delivered twice (event twice and handler twice) / second payment, and `assertNoStrayCapture` after each; `worker-kill.test.ts` "a capture while no worker runs" and "a worker killed while it holds the confirmation" (real child process, SIGKILL) | yes |
 | AC4 first run still going when a retry starts: no `giveUp`, no `jobs_lost` row | `jobs.test.ts` "p6-f02-07 AC3: a first run that succeeds while its retry is waiting ..." and "... while its retry is already running does not delete the retry's row" (the second also asserts the row stays `active`, `retry_count` 1) | yes |
@@ -224,3 +229,21 @@ Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); n
 - 2026-12-29 coordinator: coordinator note (p6-f02-01-order-form.m1-gathered round 1, finding 5; decision recorded in HANDOFF §Decisions): this card's branch is NOT merged to master when the card closes. `npm test` now globs `tests/**`, so a merged failing suite turns master red. The implementer card that makes it pass (p6-f02-06 and the cards after it) starts its branch from this branch and merges both together. Rule to be written into the standards by `p0f-63-test-first-branches-merge-with-implementer`.
 - 2026-12-29 coordinator correction (m1 round 2 finding 6): the implementer card of this card's branch is p6-f02-07, not "p6-f02-06 and the cards after it" in the note above (kept as written): f02-07's `depends_on` names f02-04 and f02-06's does not. An f02-06 author must not branch from the pay tests.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (test-writer, Sonnet 5.5, high), round 2 attempt: re-claimed; branch rebased onto ebook-app
+  master `c750d6a`; the suite adapted to the final rulings (map rows `billing`, `orders`, `jobs`, `app`; KI §p6-f02-map-sync
+  rows 5-19; ADR 0010). **Run** (from the app root; ADR 0010 Decision 4):
+  `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 'tests/f02-pay/*.test.ts'` (`npm test` runs it
+  with everything else). Needs the `embedded-postgres` package or `F02_PAY_DATABASE_URL`. Spawned workers get the hook through
+  `execArgv` (`support.ts` `childExecArgv`). **Expected failures today: 68 of 68 fail, 0 pass**: 36 "billing (per-book
+  payment on the fake provider) is not implemented yet: src/modules/billing/index.ts does not exist (p6-f02-07 makes this
+  pass)" (one a static check), 18 the same for `jobs` (two static), 13 "orders does not export createOrders(...): orders
+  (payment accepts the order) is not implemented (p6-f02-11)". None is an import error, and `tsc --noEmit` on the suite is
+  clean. Changes made now: event registration is `billing.on` (`support.ts` `onBillingEvent`); `makeOrders` runs
+  `orders.setup()`, `createOrders({now, catalog, accounts, billing})` and the two `billing.on` lines `app` will run, before
+  `jobs.start()`; `billing.setup()` and `orders.setup()` are required; the fake's event id header is `x-fake-event-id` and its
+  `webhook` takes `amount` and `currency`; a capture mismatch is recorded `captured`, never claimable, no `PaymentConfirmed`,
+  and the owner alert has reason `capture-mismatch` and key `alert:<provider key>:capture-mismatch`; the sweep is the queue
+  `jobs.lost` scheduled at `*/10 * * * *`. Every round 1 fix kept. **This branch is not merged at closure** (coordinator
+  decision 2026-12-29): it merges with its implementer `p6-f02-07`, and with `p6-f02-11` if `p0f-63` AC6 applies. The
+  `tsconfig.json` exclusion of `tests/` from `tsc --noEmit` (round 1 finding 18) is still not this card's module. Released
+  to `review/` for round 2.
