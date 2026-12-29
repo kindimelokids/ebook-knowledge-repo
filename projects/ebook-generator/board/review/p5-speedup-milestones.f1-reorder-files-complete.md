@@ -4,7 +4,7 @@ title: "p5-milestone-reorder names every file its ACs edit (feature-05 plan, f05
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/board/todo/p5-milestone-reorder.md, projects/ebook-generator/plans/milestones.md]
 depends_on: []
 milestone: M2
@@ -17,6 +17,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T22:14:00+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p5-speedup-milestones.f1-reorder-files-complete — fix surviving finding: reorder-files-complete
@@ -124,3 +126,4 @@ re-cut under its AC2.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: filled from round 2 High 1 on the coordinator's instruction; Medium 4 (same table) folded in as AC4. Milestone M2: `p5-milestone-reorder` now depends on it.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: done AC1-AC5 (walk recorded in Pre-flight). Next: review.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). AC1-AC5 done; pre-flight filled
