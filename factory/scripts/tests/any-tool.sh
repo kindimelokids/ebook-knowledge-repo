@@ -80,6 +80,18 @@ for line in 'Dispatch a Subagent with the Agent tool.' 'Dispatch a subagent.' 'U
 done
 printf '| Agent | Role |\n|---|---|\nAn agentic tool reads it.\n' > "$T/ok/factory/agents/y.md"
 expect "self-test: an Agent column heading passes"                "$(names_in "$T/ok")" none
+# p0f-48.m1 AC2: no "the", no backticks, a hyphen, a plural: still found
+for line in 'Use Agent tool to dispatch.' 'Spawn a sub-agent.' 'Use the Agent tools here.' 'Call `Agent` tool now.' 'Spawn Sub-Agents.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... and so does: $line"                      "$(names_in "$T/ok")" some
+done
+# p0f-48.m1 AC4: everyday lowercase wording and a hyphenated compound are not the tool
+for line in 'Whatever the agent tool is, read AGENTS.md first.' 'The Agent tool-use loop is not meant.' 'A non-Agent tool reads it.'; do
+  printf '%s\n' "$line" > "$T/ok/factory/agents/y.md"
+  expect "self-test: ... but this passes: $line"                  "$(names_in "$T/ok")" none
+done
+printf 'Use Agent tool to dispatch, in Claude Code.\n' > "$T/ok/factory/agents/y.md"
+expect "self-test: a bare Agent tool on a Claude Code line passes" "$(names_in "$T/ok")" none
 rm "$T/ok/factory/agents/y.md"
 # p0f-48 AC3: the check counts the files it read, and fails when it read none
 expect "self-test: a repo with files reports a count of 3"         "$([ "$(count_files "$T/sp ace/ok")" = 3 ] || echo "count was $(count_files "$T/sp ace/ok")")" none
