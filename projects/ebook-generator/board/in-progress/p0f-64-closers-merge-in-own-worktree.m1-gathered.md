@@ -4,13 +4,13 @@ title: "merge-card.sh: keep failure reasons, treat lost races as retries, pick m
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/scripts/cleanup.sh, factory/INDEX.md, factory/standards/INDEX.md, factory/standards/definition-of-done.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean]
 repo: knowledge-repo
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
+claimed_at: 2026-12-29T19:38:44+0530
+branch: 
 created: 2026-12-29
 ---
 
@@ -90,3 +90,4 @@ the same script and test. Finding 6 is declared here: both INDEX files are in `m
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: gathered at the split of `p0f-64-closers-merge-in-own-worktree`.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: added AC9-AC12 from the f1 card round 1 (findings 2-4 verbatim, and the real-app check with its result).
+- 2026-12-29 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
