@@ -4,7 +4,7 @@ title: "Writer language check follow-ups: the Devanagari ratio counts marks and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -13,6 +13,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-dedd060d
 claimed_at: 2026-12-29T23:43:35+0530
 branch: card/p6-f03-01-write-course-book.m1-gathered
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-01-write-course-book.m1-gathered — Writer language check follow-ups
@@ -77,3 +79,4 @@ Gathered from `p6-f03-01-write-course-book` round 2 (PASS, 2026-12-29, `reviewer
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: AC1 chose to leave text inside “ ” out of the count (not to drop the comment's claim); the heading `मेनू में “Format Cells and Number Formatting” चुनें` is accepted, as an outline title and as a section heading. Devanagari share is now letters (`\p{L}` and `\p{Script=Devanagari}`) over all letters, 0.5 threshold. AC2 tests added for the four mutants. Built in the worktree; released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: released to review/ (round 1). AC1 and AC2 done; 288 tests, tsc and build green
