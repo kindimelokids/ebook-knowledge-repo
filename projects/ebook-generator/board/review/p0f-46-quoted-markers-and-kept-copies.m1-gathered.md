@@ -4,7 +4,7 @@ title: "p0f-46 leftovers: a check for the symlink half of finding 8, and where t
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 severity: High
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-46-quoted-markers-and-kept-copies, p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit]
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T16:08:49+0530
 branch: 
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-46-quoted-markers-and-kept-copies.m1-gathered — p0f-46 leftovers
@@ -88,3 +90,4 @@ Documents: `claim-protocol.md` (the `Factory-Move` paragraph; the hold file; the
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: appended at the closure of `p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit` (round 2 PASS): ACs 3-7 (Medium 3 widened with round 2 finding 2, Low 4, findings 1, 3, 4 verbatim). **Priority raised to High (`severity: High`):** finding 2 shows that a refused move whose commit takes back a landed user file is pushed, without a word, by the next `claim.sh` or `release.sh` in that checkout, so a user-file deletion can reach origin.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: done. Failing checks `4f4afb57` (full suite on the old lib.sh: 47 real FAIL, 37 of them in the section run alone), fix `5c66ffe2` (ids before the final rebase). Declared files only, plus the two documents above (`claim-protocol.md`, `factory/standards/INDEX.md` line count), which describe the script; no app code. Scenarios S12-S15, S17, S19, S21 and the token case of the reviewer are in the suite; S16 (a real auto gc) is not (the gc timing is simulated by S14/S15, and the new code reads no window). Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts 719 ok, 0 failures; chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Mutants: `pwd -P` removed (AC1 checks fail), `-c core.logAllRefUpdates=always` removed (AC6 checks fail). Not covered: a plain `git push` by hand (the hold file does not stop it; documented). Released to review/.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
