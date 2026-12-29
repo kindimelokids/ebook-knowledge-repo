@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/ai-text, ebook-app/test]
+modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/book-model, ebook-app/test]
 depends_on: [p6-f02-02-topic-check.m2-gathered]
 repo: ebook-app
 created: 2026-12-29
@@ -75,3 +75,4 @@ at `medium`, reviewer `reviewer-code` Opus 5.5 at `high`.
 ## Handoff log
 
 - 2026-12-29: written from `p6-f02-02-topic-check.m2-gathered` round 1 PASS, findings 1-3. Not claimed.
+- 2026-12-29 coordinator edit (run by the implementer of `p6-f03-01-write-course-book` on the coordinator's instruction): `modules:` gains `ebook-app/src/modules/book-model`. That card's round 1 High 1 moved `schema-check.ts` from `ai-text` into `book-model`, so this card's code edits are in `book-model/schema-check.ts`; `ai-text` stays because its tests run through the module entries (`ai-text/index.ts`). Depends on `p6-f03-01-write-course-book`'s merge only for the file's new place.
