@@ -1,0 +1,95 @@
+---
+id: p6-f02-16-form-refuses-what-a-cannot-make
+title: "Refuse at the order form a sensitive topic, and any book type but the course book, until their milestones"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/test/orders-not-offered-yet.test.ts, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
+depends_on: [p6-f02-08-form-complete-and-pages, p6-f03-04-compose-course-book]
+milestone: A
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-30
+---
+
+# p6-f02-16-form-refuses-what-a-cannot-make — Not offered yet: sensitive topics and other book types
+
+## INDEX
+1. [Goal](#goal)
+2. [Why these dependencies](#why-these-dependencies)
+3. [Acceptance criteria](#acceptance-criteria)
+4. [Files to load](#files-to-load)
+5. [Out of scope](#out-of-scope)
+6. [Pre-flight](#pre-flight)
+7. [Review](#review)
+8. [Handoff log](#handoff-log)
+
+## Goal
+
+Milestone A makes English course books only, with no disclaimer page and no sensitive tick. So that A never starts a
+book it cannot make right, the order form refuses, with a plain reason, a topic the existing topic check calls sensitive
+(medical, legal, money) and any book type but the course book. It reuses `content-policy`'s check (the `kind` that
+`checkTopic` already answers) and changes nothing in `content-policy`. Milestone C lifts the first refusal
+(`p6-f02-10`), milestone B the second (`p6-f05-11`).
+
+## Why these dependencies
+
+`p6-f02-08-form-complete-and-pages` builds the form's go-on and the complete-form refusals this card adds two to (same
+modules: `src/app`, `orders`, `languages`). `p6-f03-04-compose-course-book` is the card before this one on `languages`
+(A's path puts it first, as the longer chain).
+
+## Acceptance criteria
+
+- [ ] AC1 — Given a complete course-book form whose topic `content-policy.checkTopic` answers `{refused: false, kind}`
+  with `kind` `medical`, `legal` or `financial` (locally: `LOCAL_WORDS.medical` in the topic, `src/app/local-ai.ts`),
+  when the user goes on, then the order is refused naming the topic field, with the reason that books on medical, legal
+  and money topics are not offered yet; no tick or confirmation is asked and nothing starts (the tick is `p6-f02-10`'s).
+- [ ] AC2 — Given a complete form whose type is how-to, case or picture book, when the user goes on, then it is refused
+  naming the type field, with the reason that only the course book is offered yet; a complete course-book form with a
+  topic of no sensitive kind goes on as before.
+- [ ] AC3 — Given either refusal, then `orders` decides it in the draft's answer, not only the page: a crafted request
+  with a sensitive topic or another type is refused the same way, and the draft is kept as entered, so the user can
+  change the topic or the type and go on (as `p6-f02-08` AC5 keeps a draft).
+- [ ] AC4 — Given a topic on the refused-topics list, or one the check cannot answer (`unavailable`), then the answer
+  is the one `p6-f02-05` built; tests in `ebook-app/test/orders-topic-refusal.test.ts` that expect a sensitive topic to
+  go on are changed to expect AC1's refusal, each change named in the handoff log, and every other test there passes
+  unchanged.
+- [ ] AC5 — Given English or Hindi as the page's language and a 360 px window, then both reasons come from `languages`
+  in both languages, and the phone view has no sideways scroll, as `p6-f02-01` AC5.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `factory/agents/implementer.md` | role |
+| `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
+| `factory/standards/design-principles.md` §Tests first, §Module boundaries | rules the code is reviewed against |
+| `projects/ebook-generator/plans/milestones.md` §A My first book, locally | why the refusals exist, and who lifts them |
+| `projects/ebook-generator/specs/features/feature-02-order.md` §Topic check | the check and its sensitive kinds |
+| `projects/ebook-generator/architecture/module-map.md` §Modules (rows `orders`, `content-policy`, `app`), §Files no module owns | interfaces; test files |
+| `projects/ebook-generator/board/done/p6-f02-08-form-complete-and-pages.md` §Acceptance criteria | the go-on and the refusals this card extends |
+| `projects/ebook-generator/board/done/p6-f02-05-topic-refusal-on-form.md` §Acceptance criteria | the refusal it keeps (AC4) |
+| `projects/ebook-generator/architecture/known-issues-architecture-part2.md` §11, §14 | `orders`' map row is behind (`parseForm`, the `draft` refusals); this card's two refusals join that map sync, not done here |
+
+## Out of scope
+
+- The sensitive tick or confirmation and disclaimer pages → `p6-f02-10`, `p6-f04-*` (C); `p6-f02-10` removes AC1's refusal.
+- Other book types → feature 05's cards (B); `p6-f05-11` removes AC2's refusal.
+- The price → `p6-f02-09` (C). The map's `orders` row → the next card that holds `architecture/module-map.md`.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `high`.
+- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+
+## Handoff log
+
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): seeded for milestone A (owner
+  decision 2026-12-30: English, course book only, sensitive topics refused until C). Not claimed.
