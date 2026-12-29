@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f1-render-in-worker
 title: Fix surviving finding — render-in-worker
 phase: 5
 agent: planner
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/plans/known-issues-plans.md, projects/ebook-generator/board/HANDOFF.md, projects/ebook-generator/board/todo/p6-f03-17c-render-in-worker.md, projects/ebook-generator/board/in-progress/p6-f03-17a-worker-entry-and-dev.md, projects/ebook-generator/board/todo/p6-f03-17-one-attempt-in-the-worker.md, projects/ebook-generator/board/todo/p6-f03-05-render-screen-pdf.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p5-replan-milestones-a-f
 depth: 1
 source: review of p5-replan-milestones-a-f round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T02:20:07+0530
+branch: 
 ---
 
 # p5-replan-milestones-a-f.f1-render-in-worker — fix surviving finding: render-in-worker
@@ -96,3 +96,4 @@ Observed 2026-12-30: 17a (no dependencies) is told to wire `render`, which `p6-f
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-replan-milestones-a-f round 2 (depth 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
