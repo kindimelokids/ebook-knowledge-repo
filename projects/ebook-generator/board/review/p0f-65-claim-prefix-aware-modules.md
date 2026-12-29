@@ -4,7 +4,7 @@ title: "claim.sh holds a folder and a file inside it apart: module paths compare
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/claim.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 milestone: M1
@@ -15,7 +15,7 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T21:55:55+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -106,6 +106,8 @@ Notes: Reviewed ec89df37 + 1564553c under /bin/bash 3.2.57. 30-pair table on mod
 
 Exception (High 1), coordinator decision 2026-12-29, owner-delegated: the `claim.sh` edit stands. AC1 needs it (the message must name both entries), so the card was cut too narrow. `factory/scripts/claim.sh` is now in `modules:`. No card in `in-progress/`, `review/` or `todo/` declares it. Mediums 2 and 3 go to `p0f-65-claim-prefix-aware-modules.m1-gathered`, Medium 4 to `.m2-gathered`.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC2): seeded. Severity High: two sessions
@@ -116,3 +118,4 @@ Exception (High 1), coordinator decision 2026-12-29, owner-delegated: the `claim
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). prefix-aware module holds; AC-to-evidence in Pre-flight
 - 2026-12-29 implementer (round-1 fix): the diff edited `factory/scripts/claim.sh`, which the card did not declare. Recorded exception, coordinator decision (owner-delegated): `claim.sh` added to `modules:`; no other card in flight or in todo/ declares it. Low 5 fixed: the failing-first commit is 1564553c, not e4c9618c. Mediums 2-4 seeded as `.m1-gathered` and `.m2-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to in-progress/. round 1 FAIL: High 1 accepted as exception, Low 5 fixed, m1/m2 gathered
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). round 2: exception recorded, Low 5 fixed, Mediums seeded
