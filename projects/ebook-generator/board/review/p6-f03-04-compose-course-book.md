@@ -4,7 +4,7 @@ title: "Compose a Course book's content into its screen layout, in English and H
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages, ebook-app/test/layout.test.ts, ebook-app/test/languages.test.ts]
 depends_on: [p6-f03-01-write-course-book, p6-f02-08-form-complete-and-pages]
 milestone: A
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-1f155ad0
 claimed_at: 2026-12-30T01:46:39+0530
 branch: card/p6-f03-04-compose-course-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -113,6 +113,8 @@ VERDICT: FAIL
 Notes: Trial merge onto 40a7efe; npm test 551, 550 pass, 0 fail, 1 skip (schema byte-compare, scratch location); tsc 0; build 0; merge aborted. Tests first (b66dcad). Mutants: 34 written, 14 killed, 20 survived. Only declared modules touched. Not a chain card. English+Hindi adds no risk to A; pictures arg sound (map sync needed); macOS fonts fine for A; CMYK placeholders correct; disclaimer refusal correct; copyright relaxation acceptable.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -123,3 +125,4 @@ Notes: Trial merge onto 40a7efe; npm test 551, 550 pass, 0 fail, 1 skip (schema 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 1). AC1-AC5 built whole (en and hi); 551/551, tsc, build, pre-review all pass; branch pushed
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to in-progress/. round 1 FAIL: fixing H1, H2 and M3, M4, M7 (coordinator exception)
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer, round 1 fix): H1: the opener is `numeral` ("1", `chapterNumeral`, 96 pt Heavy accent) and `kicker` ("Chapter 1" / "अध्याय 1", new `chapterKicker`, 14 pt Heavy ink), per theme.css:137-138. H2 and M7: a rich fixture (both callout kinds, a tip heading, choose and draw items, table blank rows, an MCQ explanation, a null answer, a two-option MCQ) and tests of what every section, extra and answer-key entry holds, running heads, the copyright year, and a whole-style table from theme.css. M3: the reviewer's 9 styles fixed, and with them 8 line heights theme.css does not set, which inherit the body's 1.4 (coverAuthor, titlePageSubtitle, contentsChapter, chapterKicker, calloutLabel, summaryLabel, tableText, backCoverAuthor): the same finding, so the style table test can state theme.css whole. M4: `page`, `colours`, each style's `family` and colours are fresh per compose, with the probe as a test. M5: log lines on `p6-f03-05-render-screen-pdf` and `p6-f03-10-attempt-makes-book`; M5, M6 and L8 seeded verbatim into `p6-f03-04-compose-course-book.m1-gathered` (side).
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0: released to review/ (round 2). round 1 fixed: H1, H2, M3, M4, M7; 559/559, tsc, build, pre-review pass; 15 mutants killed
