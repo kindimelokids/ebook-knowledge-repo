@@ -73,7 +73,7 @@ refused if called; on the no-network fake AI it is refused outside tests.
 before `f03-17`), `f02-16-form-refuses-what-a-cannot-make` (new; after `f03-04` on `languages`),
 `f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`), `f03-17c-render-in-worker` (new; the real Typst
 in the worker and its start-up check, after `f03-05` and `f03-17a`, before `f03-17`), `f03-17b-rewrite-a-failing-part`
-(new; after `f03-17`, beside `f02-17`).
+(new; after `f03-17`, beside `f02-17`), `f03-05b-match-the-approved-course-layout` (new; after `f03-05` on `render`, the approved sample's arrangement and 26 pages).
 
 | Step | Claimable together (`claim.sh` permitting) |
 |---|---|
