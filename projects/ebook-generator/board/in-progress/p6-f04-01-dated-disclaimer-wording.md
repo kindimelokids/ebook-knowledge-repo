@@ -4,7 +4,7 @@ title: "Give the disclaimer wording in force when a book was ordered, per kind a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
@@ -112,3 +112,4 @@ Notes: Diff 14e521c..5d58029 touches only content-policy (index.ts, migrations/0
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 implementer (Sonnet 5.5): built test-first in `content-policy` only. The six wordings are DRAFTS written by the implementer, not taken from the spec (it has none): marked `status = 'draft'` and UNVERIFIED in the migration. Owner must approve all six; a native Hindi reader must check the Hindi ones (SPEC Left to Phase 4). No legal claim beyond "not advice, see a qualified professional". `createContentPolicy` gained an optional `now` clock; the topic check is untouched. First test run failed on a missing `pg` (worktree had no node_modules) rather than on the missing feature; it passed after `npm ci`. Released to review.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). implemented, awaiting reviewer-code
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to in-progress/. round 1 FAIL, fixing Highs
