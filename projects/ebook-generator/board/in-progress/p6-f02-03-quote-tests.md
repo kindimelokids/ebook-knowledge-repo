@@ -4,13 +4,13 @@ title: "Write failing tests for a quote's price by tier and page range, and how 
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T13:27:52+0530
+branch: card/p6-f02-03-quote-tests
 created: 2026-12-29
 ---
 
@@ -88,3 +88,4 @@ holds only while the order is open and unchanged; extras and language never chan
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
