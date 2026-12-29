@@ -6,7 +6,7 @@ agent: test-writer
 reviewer: reviewer-code
 status: review
 modules: [ebook-app/tests/f02-pay]
-depends_on: [p6-f02-01-order-form.f1-no-word-outside-t]
+depends_on: [p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-01-order-form.m1-gathered, p6-f02-map-sync]
 repo: ebook-app
 claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T13:28:37+0530
@@ -26,7 +26,8 @@ review_lines: 1
 5. [Out of scope](#out-of-scope)
 6. [Pre-flight](#pre-flight)
 7. [Review](#review)
-8. [Handoff log](#handoff-log)
+8. [Interfaces for map-sync to rule on](#interfaces-for-map-sync-to-rule-on)
+9. [Handoff log](#handoff-log)
 
 ## Goal
 
@@ -38,6 +39,10 @@ more than once, a capture can follow a failure, and a crash can fall between the
 
 `p6-f02-01-order-form`: it sets up the test runner. The suite is written against module-map's interfaces of `jobs`,
 `billing` and `orders` and ADR 0001's fake provider, which do not exist yet.
+
+Added after round 1 (coordinator edit 2026-12-29 (p6-f02-04 round 1)): `p6-f02-02-topic-check` (it built `db`, which the
+suite connects to), `p6-f02-01-order-form.m1-gathered` (the test glob and the `.tsx` loader) and `p6-f02-map-sync` (the
+interfaces the suite follows).
 
 ## Acceptance criteria
 
@@ -104,7 +109,55 @@ written, so the passing side of each test is unproven until `p6-f02-07` and `p6-
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (payment code). Author: `test-writer`, Sonnet 5.5 at `high`.
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-29 (reviewer-code, Opus 5.5 xhigh, a fresh reviewer; the verdict as recorded by the coordinator, coordinator edit 2026-12-29 (p6-f02-04 round 1)):
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Critical | tests/f02-pay/billing-pay.test.ts:322-340 | The map rule 9 test counts open transactions by running a `pg_stat_activity` query through `w.db.query` from the fake provider's `onCall`. `db` (app main 14e521c, from p6-f02-02) joins an open `db.tx` through AsyncLocalStorage. So inside a transaction the query runs on that transaction's own connection, which is busy running it and not idle. | Scratch run with main's `db` and a real embedded Postgres. A provider call made inside `db.tx` counts 0 open transactions, also when `onCall` runs after `setImmediate`. The same query on a separate connection counts 1. A `pay` that calls the provider with the payment's transaction open therefore passes, which breaks map rule 9. |
+| 2 | Critical | billing-events.test.ts:72-90 | The test is named "a handler that fails once is run again". It asserts only that the failing subscriber ran once (`thrown`) and that the suite's own `seen` subscriber got the event. It never asserts that the failing subscriber ran a second time. | A dispatcher that catches a subscriber's error and moves on passes: `thrown` true, `seen` 1, claim true once. Suppose the subscriber that fails is `orders`' handler, for example on a deadlock or a dropped connection. Its event is never retried, the payment stays `unclaimed` and the order is never accepted, yet the user was charged. orders-pay.test.ts:146-163 also passes this broken dispatcher. |
+| 3 | Critical | orders-pay.test.ts:184-200 | The test is named "the order's acceptance and its claim are one transaction". It only checks that claim and acceptance agree after a run with no failure. Nothing makes acceptance fail after the claim. worker-kill.test.ts:55 kills the worker before `orders`' handler starts, because the hanging subscriber is registered first (helpers/worker-entry.ts:13). | Mutant: an `orders` handler that claims in one transaction and accepts in a second passes all 8 orders tests and both kill tests. A crash or error between the two leaves the payment claimed and the order not accepted. Every redelivery then finds the payment out of `unclaimed` and does nothing (map `orders` row). The user is charged, gets no book, and `billing.unclaimed` does not list the payment. |
+| 4 | High | support.ts:256-260 | `quoteFor` does not await `catalog.quote`. In the map the quote is stored (`catalog_quotes`, "stored with userId"). p6-f02-03's suite awaits every catalog call, and VERIFY.md:79 says catalog calls may be async. | Take an async catalog, the kind p6-f02-06 builds for p6-f02-03's suite. `quoteFor` returns a Promise and `!q.refused` passes. Then `q.price.minor` throws a TypeError, or `billing.pay` receives a Promise and refuses. 30 of the 32 billing tests fail against a correct billing, so p6-f02-07 cannot meet its AC1 ("pass unchanged"). |
+| 5 | High | billing-pay.test.ts:257-286 vs :244-255; VERIFY.md:52-54 | The bad-amount test requires `pay` to refuse a quote whose caller-side `price` was changed to 0, -2300, NaN, `"2300"`, EUR, a missing price and so on. The tampered-quote test next to it accepts "refused or charged as stored". | Take a correct `pay` that reads the stored quote by `quoteId` and never trusts the caller's copy (map rule 5). It charges 2300 in all 11 cases, so it passes :244 and fails :257 with "zero: pay must refuse" and on the provider-order and row counts. The test forces one design that the map does not require. |
+| 6 | High | billing-events.test.ts:12-46; VERIFY.md:50-51 (invariant 5) | The rule that the event is enqueued in the same transaction that records it is tested in one direction only: a rolled-back transaction delivers nothing. Nothing checks the other direction, that a recorded capture always has its event. Each rollback test wraps the call in a caller's `db.tx`, so even an enqueue made after billing's own commit joins that transaction. | Mutant: `handleProviderEvent` commits its own `db.tx` and calls `jobs.enqueue` afterwards. It passes all 5 billing-events tests and jobs.test.ts:224. On the event route there is no caller transaction. An enqueue error after the commit returns 500, the provider redelivers, the event id is already recorded, and nothing happens. `PaymentConfirmed` is never published and the order is never accepted. |
+| 7 | High | worker-kill.test.ts:55-85 (:73); card handoff log ("22 s") | The test waits 90 s for redelivery after the SIGKILL, based on ADR 0002's 22 s restart bound. That bound comes from P3a, measured on a queue with no retry delay. A job whose heartbeat lapses goes through `failJobsBody`, which applies the queue's retry delay. Here `billing.events` has ADR 0002's settings, which jobs.test.ts:193 enforces: 60 s with backoff, so the first retry comes 60-120 s after the lapse is seen (known-issues-adr §ADR 0002 round 2 finding 2). P9b measured 76.2 s on a 60 s delay without backoff. | From kill to redelivery takes about 60-140 s, against a 90 s wait. A correct `jobs` and `orders` fails in roughly 2 runs out of 3 with "timed out after 90000 ms waiting for: the confirmation to be handled by a new worker after the kill". Not run: the suite stops before the kill. |
+| 8 | High | billing-events.test.ts:75-82; orders-pay.test.ts:147-157; support.ts:178,188,284-296 | Each of these tests starts a second worker-role stack (`mine`) beside the file's worker-role world. Both use one database, so both take jobs from `billing.events`. The subscriber that fails exists only on `mine`. Also, `drain` counts only `created` and `active` jobs, so it does not see a job waiting in `retry`. | With subscribers held per stack, which the factory interfaces imply, the world's worker takes `mine`'s job in about half of runs. `thrown`/`threw` then stays false, and the tests fail a correct implementation with "the failing subscriber never ran". Separately, if `retryDelaySecondsForTests` does not change a queue that already exists, `drain` returns while the retry waits 60 s, and the `seen` assertion fails. |
+| 9 | High | VERIFY.md:4-6, 76-80; support.ts:189,199,202-209; orders-pay.test.ts:18,65 | Some assumed interfaces do more than add to the map: they contradict it or a sibling suite. (a) The suite registers event handlers with `billing.subscribe(eventName, handler)`, but the map's `subscribe` is the monthly plan's (account-deletion.md:98). (b) `createOrders` registers `orders`' handlers itself, while the map has `app` wire every subscription, and so does p6-f02-11's Goal. (c) `orders.summary(orderId)` duplicates p6-f02-03's `priceHold`, which p6-f02-map-sync AC3 proposes. (d) `createCatalog({now})` conflicts with AC3's `createCatalog({db, now})`. (e) `draft(form, {userId})` does not match the map's `draft(form)`. VERIFY.md also lets the implementer change tests "with a note", while p6-f02-07 AC1 and p6-f02-11 AC1 say "unchanged". | Grading p6-f02-map-sync AC4 must reject (a) and (c) or keep two shapes: f09's plan needs the name `subscribe`, and p6-f02-09 and p6-f02-11 would build two APIs for one price hold. So either these tests change after this card closes, which 07 and 11 forbid, or the app ships both shapes. This is the same kind of finding as p6-f02-03 round 1 High 4. |
+| 10 | High | support.ts:66-70; VERIFY.md:80; worker-kill.test.ts:17 | The 10 orders tests fail because `orders/index.ts` re-exports a `.tsx` file. That is an import error, reworded as "does not export createOrders". VERIFY.md requires "no .tsx re-export", the opposite of the fix p6-f02-01-order-form.m1-gathered AC20 chose. The worker child process is started with `spawn(process.execPath, [file])` and no `execArgv`. | m1-gathered (branch b030e25, in progress) loads `.tsx` with `node --import ./test/helpers/tsx-register.ts --test ...`. In a scratch run, an `--import` loader reached the test file's process, but a process spawned this way got empty `execArgv` and no loader. So once p6-f02-11 is done, worker-kill test 2's worker cannot import `orders`, exits before "ready", and the test fails. Together with #12, `npm test` then never exits. This is the same kind of finding as p6-f02-03 round 1 High 3. |
+| 11 | Medium | VERIFY.md:97-99; card handoff log | Both name p6-f02-07 as the card that widens the `npm test` glob. 07 does hold `package.json`, so that would not be an undeclared edit, but m1-gathered AC19 now owns the glob (`'tests/**/*.test.ts'` on b030e25). Once AC19 and this card are both on main, `npm test` runs this suite, which stays red until 07 and 11 are done. | 07's implementer, following VERIFY.md, edits a glob that is already widened. Cards 05, 06, 08, 09, 10, and 07 itself, see up to 59 failures in `npm test` and cannot meet "Full test suite passes locally". This is the same kind of finding as p6-f02-03 round 1 Medium 6. |
+| 12 | Medium | worker-kill.test.ts:24-27 | When the worker child exits before "ready", `startWorker` rejects but leaves its 100 ms `setInterval` running. | Scratch run: a test file that leaves the same interval running prints its failure, then keeps the process alive until it is killed (I killed it at 15 s). Any failure to start the worker, #10 for example, makes `node --test` and `npm test` hang. |
+| 13 | Medium | billing-pay.test.ts:192-202; orders-pay.test.ts:180 | The tests make p6-f02-07 build `billing.refundUnclaimed`. 07's Out of scope sends refunds to p5-05, and the f09 plan defines this call as "decided as `refund`": a `billing_refunds` row plus a `billing.refunds` entry. :180 accepts any `refund*` state for a second payment. | 07 can pass with a bare compare-and-set that writes no refund row. Suppose 11 then follows the map's `orders` row and calls it for a second payment. That payment sits in a `refund-*` state that no refund sweep reads, and the user's money is kept. |
+| 14 | Medium | billing-pay.test.ts:142-166; VERIFY.md:84-88; support.ts:277-281 | ADR 0001 and the map give no rule for (a) a capture whose amount or currency is not the payment's, or (b) checking the provider's signature on the event route. The fake's `webhook(providerOrderId, outcome, {eventId})` can express neither. The malformed-event case "no event id header" also assumes the fake's header name contains `event-id`, which VERIFY.md does not say. | Once the route is reachable, a forged `completed` POST accepts an order with no money paid. A short or foreign-currency capture is confirmed as if paid in full. Neither can happen with the fake provider; Razorpay (p5-05) needs both rules. The owner question is below. |
+| 15 | Medium | jobs.test.ts:42,79,92,108-111,125 | Every sweep test calls the invented `jobs.sweepLost()` by hand. Nothing checks that the `jobs_lost` sweep runs on its own (ADR 0002: schedule `*/10 * * * *`, key `jobs:lost:<slot>`). The map has p6-f09-04 add `schedule` "unless p6-f02-07 built one". | A `jobs` that never schedules the sweep passes. A waiting job that retention deletes then never gets its last step, which is the case the guard exists for. |
+| 16 | Medium | jobs.test.ts:12; support.ts:182-192; helpers/boot-entry.ts:7 | Every jobs test builds `billing`, the fake provider and a seeded `catalog`, and :153 asserts that `billing.events` exists. | Plan Risk 12 allows p6-f02-07 to split into "jobs-and-events, then pay". The jobs half cannot pass its own tests unchanged: they fail with "billing ... is not implemented". |
+| 17 | Medium | support.ts:15-18,164; billing-pay.test.ts:211-220; orders-pay.test.ts:67-78 | The fake clock never advances. Seeding a tier's price, raising it and restoring it therefore create dated rows with the same timestamp, and the map gives no tie-break. billing-pay.test.ts:205 also restores the price outside any `finally`. | A catalog that picks the latest `since` with no tie-break can keep quoting 3000 after the restore, and then :233 fails (expects 2300). If the assertion at :215 fails, Basic stays at 3000 for the rest of the file. |
+| 18 | Low | billing-pay.test.ts:92; worker-kill.test.ts:55; tsconfig.json:29-36; support.ts:50 | :92 is named "claimed once" but makes no claim. No test is named after p6-f02-11 AC5. tsconfig leaves out `tests/`. `db.connect` and `db.close` are used but missing from VERIFY.md's Assumed table. | A reader thinks the claim and 11 AC5 are covered. A type error in the suite still passes the project's `tsc --noEmit`. |
+
+Notes: Scope ebook-app 21470bb from 75e3e5a; only tests/f02-pay/* (10 files); not a chain card. Documented command: 59 tests, 0 pass, 59 fail (billing 31, jobs 15, orders .tsx 10, static 3), same on main 14e521c. Main npm test 74/74. Scratch-verified #1, #10, #12. Not verified: pg-boss behaviour (not installed); SIGKILL path never reached, #7 rests on ADR 0002 P9b and known-issues-adr round 2 finding 2. The db contract the suite expects matches main exactly. Sonnet 5.5 co-author line noted, not a defect. Worktrees and Postgres stopped.
+````
+
+## Interfaces for map-sync to rule on
+
+Coordinator edit 2026-12-29 (p6-f02-04 round 1). The interfaces the first draft assumed (finding 9, the table that was
+`tests/f02-pay/VERIFY.md` §Assumed at `21470bb`), and where each stands after `p6-f02-map-sync` (map commit `b955a566`),
+whose round 1 failed. The suite follows the map as written and keeps the two open names behind helpers in `support.ts`.
+
+| # | Assumed | Status |
+|---|---|---|
+| 9a | `billing.subscribe(eventName, handler)` for events | still open: the map row now has A19's `subscribe(eventName, handler)` **and** the monthly plan's bare `subscribe`; the architect is renaming one. Suite: `support.ts` `onBillingEvent` |
+| 9b | `createOrders` registers orders' handlers itself | still open (A19 says the subscriber's factory; the architect may move it to `app`). Suite: `support.ts` `makeOrders` |
+| 9c | `orders.summary(orderId)` beside `priceHold` | settled by map-sync: `priceHold` rejected; `draft`, `summary`, `held`, `reopen`, `accept` (A18). Suite uses `summary` before `accept` |
+| 9d | `createCatalog({now})` against `{db, now}` | settled by map-sync (A16): `createCatalog({now})`, `db` never passed |
+| 9e | `draft(form, {userId})` against `draft(form)` | settled by map-sync: `draft(form, {userId, orderId?}) → {orderId} | {refused}` |
+| 9f | the fake's `webhook(..., {eventId, amount?, currency?})` | open, new: the map's `webhook` takes `{eventId}` only; needed to express decision 14a (HANDOFF §Decisions 2026-12-29) |
+| 9g | `createBilling({..., messaging: {send}, config: {OWNER_ALERT_EMAIL}})` | open, new: the owner alert's injection (f09 plan Risk 8) is not in the `createBilling` signature |
+| 9h | the sweep's schedule is a `pgboss.schedule` row named `jobs.*`, cron `*/10 * * * *` | open, new: the queue's name is not in the map |
+| 9i | the fake's event-id header name contains `event-id` | open, new: the header is the fake's own |
+| 9j | the map's `createOrders` takes `billing` | open (the architect is deciding whether it needs it) |
+
+Also open: `tsconfig.json` leaves `tests/` out of `tsc --noEmit` (finding 18); not this card's module.
 
 ## Handoff log
 
@@ -139,3 +192,29 @@ written, so the passing side of each test is unproven until `p6-f02-07` and `p6-
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). tests committed 21470bb on card/p6-f02-04-pay-tests; 59 of 59 fail naming the missing module
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb, **coordinator edit 2026-12-29 (p6-f02-04 round 1)**: round 1 FAIL recorded above. Dependencies re-planned:
+  `depends_on` now also names `p6-f02-02-topic-check` (done: `db`), `p6-f02-01-order-form.m1-gathered` (AC19 owns the
+  `npm test` glob, #11; AC20's `--import ./test/helpers/tsx-register.ts` loader is how `orders/index.ts` loads, #10) and
+  `p6-f02-map-sync`. Branch `card/p6-f02-04-pay-tests` rebased onto ebook-app main `14e521c` (tests `1daf35e`, fixes
+  `1da538a`, pushed). **Fixed in the tests** (the suite still fails 68 of 68 naming the missing module; with the m1
+  loader on `/…/p6-f02-01-order-form.m1-gathered/test/helpers/tsx-register.ts`; `tsc --noEmit` on the suite clean): #1 open
+  transactions counted on a separate connection (`openProbe`); #2 the failing subscriber must run a second time; #3 a
+  trigger refuses the write to `orders_orders` after the claim, and the payment must stay `unclaimed` until the retry
+  accepts it; #4 every `catalog` call awaited; #5 `pay` answers `{refused: 'quote'}` for every tampered or malformed
+  quote (map A21); #6 the other direction: a trigger refuses the enqueue with no caller transaction, the capture must
+  stay unrecorded and its retry deliver once; #7 the kill test's wait is derived from the queue's `retry_delay`
+  (`retryDelaySecondsForTests` set in every process) with the heartbeat, monitor and poll bounds, 240 s timeout; #8 one worker
+  stack per database (a `faults` subscriber on the world replaces the second stack; `drain` counts `retry`); #11 VERIFY
+  names AC19 as the glob's owner; #12 the worker's timer is cleared on exit; #13 `refundUnclaimed` must give
+  `refund-owed`, a refund row `owed` attempt 1 and the entry `rf-<id>-1:decided` (the second payment of an accepted
+  order likewise); #15 a test that a `jobs.*` schedule `*/10 * * * *` exists; #16 the jobs tests use `jobs` alone
+  (`jobsOnly`); `billing.events`' settings are read in `billing-pay.test.ts`; #17 the fake clock moves a minute before
+  each price change and prices are restored in `finally`; #18 "claimed once" now claims, the kill test carries the name
+  `p6-f02-11 AC5`, `db.connect/close` are in VERIFY. #14 decisions recorded in `board/HANDOFF.md` (§Decisions: a
+  capture for another amount or currency is held and the owner alerted, owner-delegated; Known gaps: the provider's
+  signature, carrier a new ADR before `p5-05`'s adapter), and the tests assert (a) through the fake's `amount` and
+  `currency` options. Map rulings followed (A16-A21): `createOrders({now, catalog, billing, accounts})` with no `jobs`;
+  `summary` before `accept`, which answers `{paymentId, quote}` or `{reshow}`; `createFakeProvider` from
+  `billing/index.ts`; `setup()` before use. **Waits on**: `p6-f02-map-sync` (final names of `subscribe` and the wiring,
+  9a, 9b, 9j) and `m1-gathered`. The reviewer's invented-interfaces table and the 9a-9j list are above. Released to
+  `todo/` for the author to adapt to those rulings and run again before review round 2.
