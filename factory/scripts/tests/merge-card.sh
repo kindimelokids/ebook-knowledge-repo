@@ -218,7 +218,7 @@ LOCK="$APP/.git/refs/remotes/origin/master.lock"                 # what a concur
 # lost); with "lock" it also takes the fetch lock on its first run.
 mkracesuite() {
   { echo '#!/usr/bin/env bash'
-    echo "echo x >> '$TMP/ran'; n=\$(wc -l < '$TMP/ran')"
+    echo "echo x >> '$TMP/ran'; n=\$(wc -l < '$TMP/ran' | tr -d ' ')"
     echo "if [ \"\$n\" -le $1 ]; then git -C '$RIVAL' checkout -q master && git -C '$RIVAL' pull -q --rebase && echo r > \"$RIVAL/race\$n.txt\" && git -C '$RIVAL' add -A && git -C '$RIVAL' commit -qm \"race\$n\" && git -C '$RIVAL' push -q origin master; fi"
     [ -n "${2:-}" ] && echo "[ \"\$n\" -eq 1 ] && touch '$LOCK'"
     echo "exit 0"; } > "$TMP/suite.sh"; chmod +x "$TMP/suite.sh"
@@ -350,7 +350,7 @@ CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
 cl() { "$CL" "$@" >"$TMP/out" 2>&1; }
 findings() { sed -n 's/^findings: \([0-9]*\).*/\1/p' "$TMP/out"; }
 card_to() { mv "$A/$BOARD_REL/$1/c1.md" "$A/$BOARD_REL/$2/c1.md"; }
-mkapp; cl; BASE="$(findings)"
+mkapp; cl; BASE="$(findings)"; card_to in-progress done; cl; DBASE="$(findings)"; card_to done in-progress   # without a merge worktree, card live and card done
 mkapp; mksuite 1; go c1 --suite "$SUITE"
 cl
 check "AC4 a kept merge worktree of a live card: listed as live" says "live: $M"
@@ -360,7 +360,8 @@ check "  and it is no finding"                       equal "$(findings)" "$BASE"
 card_to in-progress done; cl
 check "AC4 the card is in done/: the worktree is an orphan, with advice that can work" bash -c "grep -q 'orphan: $M' '$TMP/out' && grep -qF 'worktree remove --force' '$TMP/out'"
 check "  the advice does not name worktree.sh"       silent "worktree.sh remove c1"
-check "  merge/ is still not stray; one finding"     bash -c "! grep -q stray '$TMP/out' && [ \$(sed -n 's/^findings: \([0-9]*\).*/\1/p' '$TMP/out') -eq $((BASE+1)) ]"
+check "  merge/ is still not stray"                   silent "stray"
+check "  the orphan is the one finding more"          equal "$(findings)" "$((DBASE+1))"
 cl --card c1 --apply
 check "AC4 --card c1 --apply removes the merge worktree" test ! -e "$M"
 check "  without a warning that there is no worktree" silent "no worktree at"
@@ -374,6 +375,7 @@ card_to done in-progress
 mkapp; mkdir -p "$WTR/merge/zzz"; cl
 check "AC4 a directory in merge/ that git does not know is stray" says "stray: $WTR/merge/zzz"
 mkapp; mkdir -p "$WTR/merge"; cl
-check "AC4 an empty merge/ is no finding"             bash -c "! grep -q stray '$TMP/out' && [ \$(sed -n 's/^findings: \([0-9]*\).*/\1/p' '$TMP/out') -eq $BASE ]"
+check "AC4 an empty merge/ is no stray"               silent "stray"
+check "  and no finding"                              equal "$(findings)" "$BASE"
 
 finish

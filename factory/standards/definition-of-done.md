@@ -53,10 +53,12 @@ reports it.
 Never merge in the shared `../ebook-app` checkout: two closers there publish each other's merge and test a
 tree they did not make. Run `factory/scripts/merge-card.sh <id> [--suite '<cmd>']` (default suite `npm test`
 after `npm ci`; the script's header has the rest). It tests in its own worktree and pushes only a passed
-commit. Exit **0** merged, or already merged; **1** nothing done (a directory is in the way: look, remove,
-rerun); **4** conflict; **5** install or suite failed; **6** push refused 3 times. On 4-6 nothing is pushed
-and the worktree is kept at the printed path: fix `card/<id>`, remove it as printed, rerun. Never take
-step 3 after a nonzero exit.
+commit. Exit **0** merged, or already merged; **1** nothing done, nothing left behind (a directory is in the
+way: look, remove, rerun); **4** the merge failed (a conflict, or git could not commit: it says which); **5**
+install or suite failed, or changed the tree; **6** origin declined the push 3 times (its message is printed);
+**7** stopped for a reason that is not the card's (origin moved on every try, a fetch kept failing). Losing a
+race to another closer is normal: it re-merges and retests itself. On 4-7 nothing is pushed and the worktree
+is kept: remove it as printed, rerun (fix `card/<id>` first if the message says so). Never take step 3 after a nonzero exit.
 
 ## The three closures
 

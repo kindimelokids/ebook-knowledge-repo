@@ -12,34 +12,49 @@
 #   2. exits 0 at once, "already merged", if card/<id> is in main.
 #   3. merges card/<id> with --no-ff, runs the install, then the suite, in the worktree.
 #   4. pushes the exact commit the suite passed on, never anything else. Each suite run starts
-#      from a clean checkout of the merge commit (reset --hard, clean -fdx, node_modules kept),
-#      and afterwards the tree must be clean and HEAD unmoved, or it exits 5: a suite that
-#      rewrites files (lint --fix, prettier --write, jest -u) or commits is not what is pushed.
-#      A refused push is followed, if origin moved, by fetch, reset, re-merge and a new suite run: a push
-#      follows a suite that passed on the commit pushed. At most 3 pushes are tried.
-#   5. removes the worktree on success. On any failure after step 1 it is kept, and its path
-#      printed. To resume: fix card/<id>, remove the kept worktree
-#      (git -C <app> worktree remove --force <path>) and run the script again. The script
-#      never reuses a worktree directory it did not just make.
+#      from a clean checkout of the merge commit (reset --hard, clean -ffdx, node_modules kept),
+#      and afterwards the tree must be clean (also of ignored-by-config untracked files and of
+#      files hidden with skip-worktree or assume-unchanged) and HEAD unmoved, or it exits 5: a
+#      suite that rewrites files (lint --fix, prettier --write, jest -u) or commits is not what
+#      is pushed. A refused push is told apart by what origin did:
+#        - origin moved: another closer won the race. That is normal. Fetch, reset, re-merge and
+#          a new suite run, after a short random wait; up to FACTORY_MERGE_RACES lost races
+#          (default 8), then exit 7.
+#        - origin did not move: origin declined the push (a hook, branch protection). Its answer
+#          is printed. The push is tried 3 times in all, then exit 6.
+#      A fetch that fails (concurrent fetches in the shared app repo collide on a ref lock) is
+#      tried 5 times, with a short random wait between; FACTORY_MERGE_JITTER (default 3) is the
+#      most seconds of random wait added to the 0.1 s base.
+#   5. removes the worktree on success. After any failure past the worktree's making it is kept,
+#      its path printed, with advice that says whether the card is at fault. The script never
+#      reuses a worktree directory it did not just make.
 #
 # The suite is the app's own: `npm test` unless --suite names another command. It runs in
 # the worktree after the install, FACTORY_MERGE_INSTALL (default `npm ci`; a fresh worktree
-# has no node_modules). Main is FACTORY_APP_MAIN, else origin's HEAD, else main, else master.
+# has no node_modules). Main is FACTORY_APP_MAIN, else origin's HEAD, else the one of main and
+# master that origin has; if it has both and its HEAD does not say, it stops (exit 1).
 #
 # Exit codes
 #   0  merged and pushed, or already merged
-#   1  nothing done: bad usage, no such card branch, fetch failed, or a worktree directory
-#      is in the way (refused; it is left alone)
-#   4  merge conflict (first merge or re-merge); nothing pushed; worktree kept
-#   5  install or suite failed; nothing pushed; worktree kept
-#   6  push refused 3 times (a hook, or protection on main); worktree kept
+#   1  nothing done and nothing left behind: bad usage, no such card branch, no usable main,
+#      the first fetch failed, the worktree could not be made, or a directory is in the way
+#      (refused; it is left alone)
+#   4  the merge failed, nothing pushed, worktree kept: a conflict, or git could not make the
+#      merge commit (signing, a hook); the message says which, with git's own words
+#   5  install or suite failed, or left the tree changed; nothing pushed; worktree kept
+#   6  origin declined the push 3 times while it had not moved (a hook, or protection on
+#      main); its message is printed; worktree kept
+#   7  stopped without pushing for a reason that is not the card's: origin moved on every
+#      try, a fetch kept failing, or git failed unexpectedly after the worktree was made;
+#      worktree kept; nothing is wrong with the card, run it again
 # Every git command that changes anything runs as `git -C "$M"` in that worktree. Only
-# fetch, worktree add and worktree prune run against the app repo, whose working tree,
-# index and checked-out branch they leave alone.
+# fetch, worktree add, worktree prune and worktree remove run against the app repo, whose
+# working tree, index and checked-out branch they leave alone.
 
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
-ID=""; SUITE="npm test"; TRIES=3
+ID=""; SUITE="npm test"; DECLINES=3; FETCH_TRIES=5; SETTLED=0
+RACES="$(env_int FACTORY_MERGE_RACES 8 1)"; JITTER="$(env_int FACTORY_MERGE_JITTER 3 0)"
 while [ $# -gt 0 ]; do
   case "$1" in
     --suite) [ $# -ge 2 ] && [ -n "$2" ] || die "--suite needs a command"; SUITE="$2"; shift 2 ;;
@@ -52,18 +67,40 @@ INSTALL="${FACTORY_MERGE_INSTALL-npm ci}"; [ -n "$INSTALL" ] || INSTALL="npm ci"
 BRANCH="card/$ID"
 M="$WT_ROOT/merge/$ID"
 
+# jitter_sleep: before a retry, 0.1 s and a random part up to $JITTER s, so that closers that
+# collided do not collide again in step.
+jitter_sleep() {
+  local ms=$(( 100 + RANDOM * JITTER * 1000 / 32768 ))
+  sleep "$((ms / 1000)).$(printf '%03d' $((ms % 1000)))"
+}
+# fetch_origin: closers fetching into the one app repo at once collide on a ref lock; try again.
+FETCH_ERR=""
+fetch_origin() {
+  local i=1
+  while :; do
+    FETCH_ERR="$(app_git fetch -q origin 2>&1)" && return 0
+    [ "$i" -lt "$FETCH_TRIES" ] || return 1
+    i=$((i+1)); jitter_sleep
+  done
+}
+
 [ -d "$APP_ROOT/.git" ] || die "app repo not found at $APP_ROOT"
 app_git show-ref --verify --quiet "refs/heads/$BRANCH" || die "no branch $BRANCH in $APP_ROOT; nothing to merge"
 app_git remote get-url origin >/dev/null 2>&1 || die "$APP_ROOT has no origin; nothing to push to"
-app_git fetch -q origin || die "cannot fetch origin in $APP_ROOT"
+fetch_origin || die "cannot fetch origin in $APP_ROOT (tried $FETCH_TRIES times): $FETCH_ERR"
 
 if [ -n "${FACTORY_APP_MAIN:-}" ]; then MAIN="$FACTORY_APP_MAIN"
 else
   MAIN="$(app_git symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null || true)"; MAIN="${MAIN#refs/remotes/origin/}"
   if [ -z "$MAIN" ]; then
+    have=""
     for n in main master; do
-      if app_git rev-parse -q --verify "refs/remotes/origin/$n^{commit}" >/dev/null; then MAIN="$n"; break; fi
+      if app_git rev-parse -q --verify "refs/remotes/origin/$n^{commit}" >/dev/null; then have="$have $n"; fi
     done
+    case "$have" in
+      " main"|" master") MAIN="${have# }" ;;
+      " main master") die "origin of $APP_ROOT has both main and master, and its HEAD does not say which is main. Set FACTORY_APP_MAIN to its name." ;;
+    esac
   fi
 fi
 [ -n "$MAIN" ] || die "cannot tell which branch of $APP_ROOT is main. Set FACTORY_APP_MAIN to its name."
@@ -80,37 +117,81 @@ mkdir -p "$(dirname "$M")"
 app_git worktree add -q --detach "$M" "origin/$MAIN" || die "cannot make the merge worktree $M"
 wt() { git -C "$M" "$@"; }
 
-keep() { # keep <exit code> <what happened>
-  local code="$1"; shift
+remove_cmd() { printf 'git -C %s worktree remove --force %s' "$(shquote "$APP_ROOT")" "$(shquote "$M")"; }
+# From here on a worktree exists. Every way out but success keeps it and says so; the exit
+# trap covers a command that fails without a word under set -e.
+on_exit() {
+  local rc=$?
+  if [ "$rc" -ne 0 ] && [ "$SETTLED" -eq 0 ]; then
+    warn "stopped unexpectedly (exit $rc); nothing was pushed"
+    warn "the merge worktree is kept at $M"
+    warn "to resume: nothing is known to be wrong with $BRANCH; look at the message above, then: $(remove_cmd) and run this again"
+    [ "$rc" -gt 128 ] || exit 7     # 129 and up: a signal; keep its status
+  fi
+}
+trap on_exit EXIT
+
+keep() { # keep <exit code> card|elsewhere <what happened>
+  local code="$1" fault="$2"; shift 2
+  SETTLED=1
   warn "$*"
   warn "the merge worktree is kept at $M"
-  warn "to resume: fix $BRANCH, then: git -C $(shquote "$APP_ROOT") worktree remove --force $(shquote "$M") and run this again"
+  if [ "$fault" = card ]; then
+    warn "to resume: fix $BRANCH, then: $(remove_cmd) and run this again"
+  else
+    warn "to resume: $BRANCH is not what failed. Once the cause above is settled: $(remove_cmd) and run this again"
+  fi
   exit "$code"
 }
 # merge: the worktree is on origin's main as of the last fetch. Merge the card into it.
+# Returns 0 merged, 3 the card is already in main, 4 a conflict, 8 a failure that is no
+# conflict (git's words are in MERGE_OUT).
+MERGE_OUT=""
 merge() {
   if wt merge-base --is-ancestor "$BRANCH" HEAD; then return 3; fi
-  wt merge --no-ff -q "$BRANCH" -m "$ID: merge" >/dev/null 2>&1 || return 4
+  MERGE_OUT="$(wt merge --no-ff -q "$BRANCH" -m "$ID: merge" 2>&1)" && return 0
+  if [ -n "$(wt ls-files -u)" ]; then return 4; fi
+  return 8
+}
+# after_merge <merge's return> <what it was doing>
+after_merge() {
+  case "$1" in
+    0) return 0 ;;
+    3) done_merged "$BRANCH is already merged into $MAIN; nothing to push" ;;
+    4) keep 4 card "merge conflict $2; nothing pushed" ;;
+    *) keep 4 elsewhere "git could not make the merge commit while $2; nothing pushed. Git said:
+$MERGE_OUT" ;;
+  esac
 }
 # test_head <merge commit>: from a clean checkout of that commit, install, then the suite, in the
-# worktree. The suite must leave the tree as it found it: nothing changed, nothing added, HEAD
-# where it was. Otherwise what passed is not what would be pushed. Ignored files go too, except
-# node_modules, which the install keeps.
+# worktree. The suite must leave the tree as it found it: nothing changed, nothing added, nothing
+# hidden from git status, HEAD where it was. Otherwise what passed is not what would be pushed.
+# Ignored files go too, nested repositories included, except node_modules, which the install keeps.
 test_head() {
-  wt reset -q --hard "$1" && wt clean -q -fdx -e node_modules || return 5
+  local hidden
+  wt reset -q --hard "$1" && wt clean -q -ffdx -e node_modules || return 5
   ( cd "$M" && bash -c "$INSTALL" ) || return 5
   ( cd "$M" && bash -c "$SUITE" ) || return 5
   if [ "$(wt rev-parse HEAD)" != "$1" ]; then
     warn "the install or suite moved HEAD ($1 -> $(wt rev-parse HEAD)); only the merge commit may be pushed"
     return 5
   fi
-  if [ -n "$(wt status --porcelain)" ]; then
+  # --untracked-files=all: status.showUntrackedFiles=no must not switch this check off.
+  if [ -n "$(wt status --porcelain --untracked-files=all)" ]; then
     warn "the install or suite changed the tree it tested; what passed is not what would be pushed:"
-    wt status --porcelain >&2
+    wt status --porcelain --untracked-files=all >&2
+    return 5
+  fi
+  # A file marked skip-worktree or assume-unchanged is hidden from status: the check cannot see it.
+  hidden="$(wt ls-files -v | grep -v '^H ' || true)"
+  if [ -n "$hidden" ]; then
+    warn "the install or suite hid files from git status (skip-worktree or assume-unchanged), so the tree cannot be checked:"
+    printf '%s\n' "$hidden" >&2
     return 5
   fi
 }
 done_merged() {
+  SETTLED=1
   app_git worktree remove --force "$M" || warn "could not remove $M"
   rmdir "$(dirname "$M")" 2>/dev/null || true
   ok "$1"
@@ -118,25 +199,30 @@ done_merged() {
 }
 
 rc=0; merge || rc=$?
-[ "$rc" -ne 3 ] || done_merged "$BRANCH is already merged into $MAIN; nothing to push"
-[ "$rc" -eq 0 ] || keep 4 "merge conflict merging $BRANCH into origin/$MAIN; nothing pushed"
+after_merge "$rc" "merging $BRANCH into origin/$MAIN"
 
-n=0
+declines=0; races=0
 while :; do
   mc="$(wt rev-parse HEAD)"                           # the merge commit, tested then pushed
   rc=0; test_head "$mc" || rc=$?
-  [ "$rc" -eq 0 ] || keep 5 "install or suite failed on the merge of $BRANCH; nothing pushed"
-  n=$((n+1))
-  if wt push -q origin "$mc:refs/heads/$MAIN" 2>/dev/null; then
+  [ "$rc" -eq 0 ] || keep 5 card "install or suite failed on the merge of $BRANCH; nothing pushed"
+  if push_out="$(wt push -q origin "$mc:refs/heads/$MAIN" 2>&1)"; then
     done_merged "merged $BRANCH into $MAIN ($mc) and pushed"
   fi
-  [ "$n" -lt "$TRIES" ] || keep 6 "push refused $TRIES times; nothing pushed"
-  warn "push refused (try $n of $TRIES)"
-  app_git fetch -q origin || keep 1 "cannot fetch origin"
-  if [ "$(app_git rev-parse "origin/$MAIN")" != "$(wt rev-parse HEAD^1)" ]; then   # origin moved
+  fetch_origin || keep 7 elsewhere "the push was refused, and it cannot fetch origin to see why (tried $FETCH_TRIES times): $FETCH_ERR"
+  if [ "$(app_git rev-parse "origin/$MAIN")" != "$(wt rev-parse HEAD^1)" ]; then   # origin moved: a lost race
+    races=$((races+1))
+    [ "$races" -le "$RACES" ] || keep 7 elsewhere "lost the race to push $RACES times: origin moved while each suite ran; nothing pushed"
+    warn "lost the race (retry $races of $RACES): origin moved while the suite ran; merging again"
+    jitter_sleep
     wt reset -q --hard "origin/$MAIN"
     rc=0; merge || rc=$?
-    [ "$rc" -ne 3 ] || done_merged "$BRANCH is already merged into $MAIN; nothing to push"
-    [ "$rc" -eq 0 ] || keep 4 "merge conflict re-merging $BRANCH after origin moved; nothing pushed"
+    after_merge "$rc" "re-merging $BRANCH after origin moved"
+  else                                                 # origin did not move: it declined
+    declines=$((declines+1))
+    warn "origin declined the push (try $declines of $DECLINES); it said:"
+    printf '%s\n' "$push_out" | sed 's/^/    /' >&2
+    [ "$declines" -lt "$DECLINES" ] || keep 6 elsewhere "origin declined the push $DECLINES times (a hook or protection on $MAIN; its answer is above); nothing pushed"
+    jitter_sleep
   fi
 done

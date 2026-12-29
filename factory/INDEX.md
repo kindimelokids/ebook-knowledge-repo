@@ -83,7 +83,7 @@ to; read as an extract, so the three Codex ids are `UNVERIFIED` until someone op
 | `scripts/split.sh` | a Critical/High survived round 2: make one fix card per finding, record it on the parent, print what to do before closing it; `--accept` at the depth limit. **Review failure never parks a card.** |
 | `scripts/chain.sh` | read-only answers about a split code card's chain (`standards/split-code-cards.md`): `<id>` lists it, `--tip` the branch a new chain card starts from, `--check-base` whether HEAD holds every closed card, `--may-merge` whether the chain may merge, `--merged` whether it already has (exit 0 yes, 2 no, 1 cannot tell); exit codes in its header. `claim.sh` uses the same helpers (`lib.sh`) to hold a card that touches a chain that has not merged, and a chain card while another card of its chain is in `in-progress/` or `review/` |
 | `scripts/worktree.sh` | create / remove / list worktrees in the **app** repo |
-| `scripts/cleanup.sh` | reports residue; `--apply` performs the safe removals only |
+| `scripts/cleanup.sh` | reports residue, kept merge worktrees (`WT_ROOT/merge/<id>`) included; `--apply` performs the safe removals only |
 | `scripts/merge-card.sh` | a closer merges `card/<id>` into the app's main in its own throwaway worktree (`WT_ROOT/merge/<id>`), tests it there and pushes the tested commit; exit codes in its header and `standards/definition-of-done.md#merging-in-your-own-worktree` |
 | `scripts/tests/board-scripts.sh` | regression tests for claim, release, split, worktree, cleanup and `gate-records.sh`; run after changing any script |
 | `scripts/tests/merge-card.sh` | regression tests for `merge-card.sh` against a scratch app, origin and rival; run after changing it or `lib.sh`'s paths |
@@ -99,7 +99,8 @@ Environment overrides (all optional): `FACTORY_SESSION`, `FACTORY_PROJECT`, `FAC
 `FACTORY_WT_ROOT`, `FACTORY_APP_NAME`, `FACTORY_STALE_HOURS`,
 `FACTORY_CLAIM_ATTEMPTS`, `FACTORY_MAX_SPLIT_DEPTH`, `FACTORY_APP_MAIN` (the app repo's
 main branch, for `chain.sh` and `merge-card.sh`), `FACTORY_MERGE_INSTALL` (`merge-card.sh`'s install
-command; default `npm ci`).
+command; default `npm ci`), `FACTORY_MERGE_RACES` (races it may lose to other closers before exit 7; default 8),
+`FACTORY_MERGE_JITTER` (most seconds of random wait before a retry; default 3).
 
 ## Reusing this factory for another product
 

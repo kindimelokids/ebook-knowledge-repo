@@ -60,7 +60,10 @@ n=0; by_name=""
 while IFS= read -r line; do
   d="${line#* }"; id="${line%% *}"
   # On a detached HEAD (marked by a space at the end) only the directory names the card.
-  case "$d" in *' ') d="${d% }"; card_column "$id" >/dev/null || continue; by_name="$by_name$d
+  # A merge worktree (merge-card.sh: WT_ROOT/merge/<id>) is the card's, even if the board has no such card.
+  case "$d" in *' ') d="${d% }"
+    case "$d" in "$WT_ROOT/merge/"*) ;; *) card_column "$id" >/dev/null || continue ;; esac
+    by_name="$by_name$d
 " ;; esac
   [ -d "$d" ] || continue                          # gone: counted below
   [ -n "$ONLY_CARD" ] && [ "$id" != "$ONLY_CARD" ] && continue
@@ -69,13 +72,25 @@ while IFS= read -r line; do
   case "$col" in
     done|none)
       say "  orphan: $d — card is in ${col}/${dirty}"
-      if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
-        "$LIB_DIR/worktree.sh" remove "$id" || warn "  could not remove $d"
-      elif [ -n "$dirty" ]; then
-        warn "  refusing to remove a dirty worktree: $d"
-      else
-        say "        -> worktree.sh remove $id"
-      fi
+      case "$d" in
+        "$WT_ROOT/merge/"*)                           # worktree.sh looks for WT_ROOT/<id>, not here
+          if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
+            app_git worktree remove "$d" || warn "  could not remove $d"
+            rmdir "$WT_ROOT/merge" 2>/dev/null || true
+          elif [ -n "$dirty" ]; then
+            warn "  refusing to remove a dirty worktree: $d"
+          else
+            say "        -> git -C $(shquote "$APP_ROOT") worktree remove --force $(shquote "$d")"
+          fi ;;
+        *)
+          if [ "$APPLY" -eq 1 ] && [ -z "$dirty" ]; then
+            "$LIB_DIR/worktree.sh" remove "$id" || warn "  could not remove $d"
+          elif [ -n "$dirty" ]; then
+            warn "  refusing to remove a dirty worktree: $d"
+          else
+            say "        -> worktree.sh remove $id"
+          fi ;;
+      esac
       n=$((n+1)); findings=$((findings+1)) ;;
     *) say "  live: $d (card in $col/)"; n=$((n+1)) ;;
   esac
@@ -88,6 +103,14 @@ if [ -z "$ONLY_CARD" ] && [ -e "$WT_ROOT/factory/scripts/lib.sh" ]; then
 elif [ -z "$ONLY_CARD" ]; then
   for d in "$WT_ROOT"/*; do
     [ -d "$d" ] && [ ! -L "$d" ] || continue       # the link is worktree.sh's
+    if [ "$d" = "$WT_ROOT/merge" ]; then           # merge-card.sh's: a stray is a directory in it that git does not know
+      for c in "$d"/*; do
+        [ -d "$c" ] && ! grep -qxF -- "$c" <<<"$by_name" || continue
+        say "  stray: $c — in merge/, but git knows no worktree there; look at it by hand"
+        n=$((n+1)); findings=$((findings+1))
+      done
+      continue
+    fi
     ! grep -qxF -- "$d" <<<"$by_name" || continue
     case "$(git -C "$d" symbolic-ref --quiet HEAD 2>/dev/null || true)" in refs/heads/card/*) continue ;; esac
     say "  stray: $d — no card branch is checked out there; look at it by hand"
