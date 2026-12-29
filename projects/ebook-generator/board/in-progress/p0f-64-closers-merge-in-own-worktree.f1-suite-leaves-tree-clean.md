@@ -3,7 +3,7 @@ id: p0f-64-closers-merge-in-own-worktree.f1-suite-leaves-tree-clean
 title: Fix surviving finding — suite-leaves-tree-clean
 phase: 0
 agent: implementer
-status: review
+status: in-progress
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -121,3 +121,4 @@ Notes: Held: tracked edit, untracked file, git add, git rm --cached, chmod, dele
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: done. merge-card.sh tests 0 failures; board-scripts.sh in full once: 0 failures. Mutants: 5, 3 and 1 checks fail. Closers still merge by hand until this passes review; NOTE: definition-of-done.md step 2 and claim-protocol.md already point at the script (merged in round 2); the coordinator decides whether to hold that pointer until this passes.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). tree-clean checks, clean start per run, mutants killed
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: install tests
