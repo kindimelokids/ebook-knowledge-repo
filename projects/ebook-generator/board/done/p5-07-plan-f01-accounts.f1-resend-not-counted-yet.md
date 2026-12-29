@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f1-resend-not-counted-yet
 title: Fix surviving finding — resend-not-counted-yet
 phase: 5
 agent: planner
-status: review
+status: done
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-05-limits-on-link-requests.md]
 depends_on: []
@@ -176,3 +176,4 @@ Closure: Passed. Findings 1-3 to `specs/features/known-issues-f01.md`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL recorded; fixed High 1 (01's group rule keeps AC1-AC3 inside L1-L3 and the bot check at every later card; walked both ways) and Low 2 (a resend counts against L2 and L3, stated once in §Accounts interface). Ready for round 2 (a fresh `reviewer-plan`).
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fix: groups stay inside L1-L3 at later cards; resend counts against L2 and L3
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 PASS recorded; findings 1-3 filed in known-issues-f01 §6 and named in the Files to load of `p6-f01-01` and `-05` (coordinator-delegated).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 2 VERDICT: PASS
