@@ -69,7 +69,17 @@ use, so `p6-f02-05`'s public refused-topics page lists exactly what `checkTopic`
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed (none found).
+
+| AC | Evidence (`ebook-app` branch `card/p6-f02-05b-refused-topics-read`, `test/content-policy-refused-topics.test.ts`) |
+|---|---|
+| AC1 | tests 1, 2, 6: list equals the table rows per lang, ordered by category, `{category, reason}` keys only, Hindi Devanagari; module-level export, absent from the instance, zero model calls |
+| AC2 | test 3: `fr`, `ta`, `''`, `undefined`, `null`, `EN`, padded, number, object, array all answer `{error: 'invalid-input', field: 'lang'}`, none throws |
+| AC3 | tests 4, 5: every table category appears in both languages with the reason `checkTopic` returns (fake AI); a row inserted by the test appears in both languages and is refused by `checkTopic` with no code change (row removed after) |
+| AC4 | `git diff` touches only `content-policy/index.ts` (one export added) and the new test file; no `description` in output (test 2); no other test or helper changed |
+
+Mutants (each killed by the new file): no `lang` check (1 fail); reason always English (4 fail); `description` returned (4 fail); order reversed (3 fail); first row dropped (3 fail).
+Full `npm test` 286 pass, 0 fail; `tsc --noEmit` clean; `npm run build` ok; `git status` clean. Tests were committed failing first (import of the missing export).
 
 ## Review
 
@@ -82,3 +92,4 @@ use, so `p6-f02-05`'s public refused-topics page lists exactly what `checkTopic`
 - 2026-12-29 coordinator: depends on `p6-f02-migrations-path-bundles` (Turbopack cannot resolve the migrations URL; found by 05a).
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/content-policy-refused-topics.test.ts`. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
+- 2026-12-29 implementer: built and pushed `card/p6-f02-05b-refused-topics-read` (2 commits); released to review, not merged.
