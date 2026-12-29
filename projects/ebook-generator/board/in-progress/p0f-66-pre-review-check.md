@@ -100,7 +100,7 @@ OK pre-review p6-f02-05b-refused-topics-read: all checks passed          exit 0
 
 That is the order of the commits as it was: tests (744974d), then source (0d36f42). Running this case first found the whole-file (b) false positive above: `content-policy/index.ts` already had `new URL('./migrations', import.meta.url)` on main.
 
-All of `factory/scripts/tests/*.sh` once on the final tree, /bin/bash 3.2: any-tool, board-scripts (0 failures), chain (0), dry-run (0 unexpected steps), gate-records, known-issues-rule, merge-card (0), pre-review (0), session-identity (0). Output of the script is not yet pasted by the card's own run of itself: the card changes no app code, so there is no app worktree to run it on.
+All of `factory/scripts/tests/*.sh` once on the final tree, /bin/bash 3.2: any-tool, board-scripts (0 failures), chain (0), dry-run (0 unexpected steps), gate-records, known-issues-rule, merge-card (0), pre-review (0), session-identity (0). The card changes no app code, so there is no app worktree of its own to run the script on; AC4 is its run.
 
 ## Review
 
