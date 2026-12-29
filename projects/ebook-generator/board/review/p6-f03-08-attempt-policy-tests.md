@@ -87,7 +87,7 @@ Known-issues lists by the rule for the suite's subject, `generation` (re-run 202
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh` (refund path: `JobEnded` decides an order's refund). Author: `test-writer`, Sonnet 5.5 at `high`.
 - Round 1: FAIL, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 high). Highs 1-7 fixed in round 2; Medium 8 goes to the planner card; Lows 9, 10 fixed.
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: PASS, 2026-12-30 (verdict below, after round 1's).
 
 ````
 VERDICT: FAIL
@@ -109,7 +109,20 @@ Notes: 36 of 36 fail today for the right reasons, with no import error. On the t
 ````
 
 
-- Round 2: pending
+- Round 2: PASS, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 xhigh). Verdict, verbatim. Mediums 1-2 and Lows 3-4 go to `p6-f03-08-attempt-policy-tests.m1-gathered`.
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | tests/f03-generation/deadlines.test.ts:202 (`waitForLockWaiters(3)`); VERIFY.md:97-98 (Settled interfaces 4) | The job-row test needs the late and end timers to wait on the job's lock at the same time. So `generation.timers` must run at least 2 handlers at once. No document says so: p6-f03-12 AC5 and the plan leave the timers' settings to the implementer ("written beside the call"). | A model whose `generation.timers` runs 1 handler at a time passes 40 of 41 and fails this test: "timed out after 20000 ms waiting for: 3 lock requests waiting: the late and end timers, queued behind the success step". The implementer can comply by raising the setting, but the rule should be written in VERIFY item 4 and in the plan's `generation.timers` row. |
+| 2 | Medium | events.test.ts:33, :40, :42; deadlines.test.ts:26, :48; VERIFY.md:71-73, :96 | The suite requires event times as ISO strings: `at` on all three events, and `JobLate.lateAt` as the policy time's `toISOString()`. Only VERIFY.md says so. Plan §Generation interface and the map give these fields no type. | A model that publishes `lateAt` as epoch milliseconds fails "p6-f03-12 AC4: each event carries exactly…" (deepEqual). `p6-f02-13`, which reads the plan and not VERIFY.md, can fake `at` as a `Date` or a number. `orders` would then pass its own suite and break on the real payload. The coordinator should add "event times are ISO 8601 strings" to the plan's three event rows. |
+| 3 | Low | attempts.test.ts:145 with support.ts:147-148 (3 chapters, T = 5) | The check "images.total is m = max(T, 1 + chapters)" cannot fail for a model that uses T alone, because max(5, 4) = 5. | A model with `images.total = imageCount` passes all 8 attempts tests. `p6-f03-10` AC1 and AC4 own m and write their own tests, so the next step should catch it. One `startJob(w, {imageCount: 2})` would make this check real. |
+| 4 | Low | VERIFY.md:108-109 (Settled interfaces 9, the stage rule) | The stage rule exists only in VERIFY.md. Checked against feature-03 AC1 (checking, then making the files, then ready) and p6-f03-11 AC5: it agrees with both. The tests assert only `checking` while the judge runs (attempts.test.ts:166) and `files` while the PDF is put (:176). Both readings satisfy those. | None. A model that shows `files` during each render passes 8 of 8. For `p6-f03-13` and `p6-f03-10` AC4, the rule belongs in the plan's `status` row. |
+
+Notes: 41 of 41 fail for the right reasons, with no import error. A throwaway correct model passed 41 of 41, so round 1 findings 1 and 2 are closed. All round 1 wrong models are now caught. maxAttempts 1 with far-off times is covered. Timing held, with 4 suites and 3 whole-suite copies in parallel. Trial merge onto 40a7efe: 533 tests, 532 pass, 0 fail, 1 skip; PENDING skips f02-quote, f02-pay and f03-generation; tsc 0; build 0. Outside this card: master's writer `Feedback` is `{targetWords?}` only, but p6-f03-11 AC2 (and save.test.ts:34) pass the judge's reason as feedback, and p6-f03-11 declares only `generation`.
+````
 
 ## Handoff log
 

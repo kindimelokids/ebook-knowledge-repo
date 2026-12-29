@@ -81,3 +81,4 @@ follows it on `generation`.
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f` round 1, finding 3): split out of
   `p6-f03-17` so that neither exceeds a day. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec (test-writer, `p6-f03-08-attempt-policy-tests` round 2, reviewer note "outside this card"): master's writer `Feedback` is `{targetWords?}` only, but `p6-f03-11` AC2 (and `tests/f03-generation/save.test.ts:34`) pass the judge's reason as feedback, and `p6-f03-11` declares only `generation`. This card (A) rewrites a failing part, so it hits the same gap first; its `modules:` lacks `ebook-app/src/modules/writer`. Not edited here; the planner or coordinator decides. No criterion changed.
