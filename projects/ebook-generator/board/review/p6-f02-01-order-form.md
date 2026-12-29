@@ -4,7 +4,7 @@ title: "Open the order form when signed in; be sent to sign in otherwise"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/package.json, ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/languages, ebook-app/src/modules/accounts, ebook-app/src/modules/orders]
 depends_on: [p5-10-pre-build-coordinator-edits]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T11:57:02+0530
 branch: card/p6-f02-01-order-form
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -155,6 +155,8 @@ Notes: Scope: diff master...d6d72df (33 files), the card, f02 AC1/AC2/AC6/AC7, p
 | 2 | `test/no-literal-words.test.ts` failed first on `hint`, `brand`, `navLabel`, `langName`, a conditional and a template | `test/helpers/literals.ts` rewritten: every string or template text with a letter inside JSX is a finding unless in a plain attribute, a `t()`/`dir()` argument, a comparison or a plain object key | the three mutations are found in the real files; the real files have none |
 | 3 | `test/accounts.test.ts` failed first: `session` was not a Promise, and threw before returning one | `accounts.session` is `async` and returns `Promise<Session \| null>`; `src/app/page-context.ts` awaits it | tests pass; `tsc` clean (no other caller) |
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
@@ -165,3 +167,4 @@ Notes: Scope: diff master...d6d72df (33 files), the card, f02 AC1/AC2/AC6/AC7, p
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). built; 42 tests pass; branch pushed, not merged
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix Highs 1-3
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (implementer, round 2): done: Highs 1-3 fixed test-first (above), 46 of 46 tests, `tsc` and `build` clean, branch pushed at `dfcc2c2`, not merged; Mediums and Lows moved to `p6-f02-01-order-form.m1-gathered` in `todo/`. Next: `reviewer-code`, a fresh reviewer for round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 Highs 1-3 fixed test-first; 46 tests pass; branch pushed, not merged
