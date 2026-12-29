@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit
 title: Fix surviving finding — newest-match-drops-user-commit
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -140,3 +140,4 @@ Closure: Passed; findings 1, 3, 4 and the round-1 Medium 3 / Low 4 remainders to
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 1 FAIL (verdict pasted above), back to in-progress/. High 1 fixed test-first: failing `b8b71dec`, fix `a0c6520c` (ids after the final rebase). Every scenario of the three reviews is in the suite and passes: sweeping commit before ours, amend (hook, with a rejected push first), plain commit on top, two commits on top, notes hook, `--fixup`, `-C`, a hook that changes files, a commit with our message landing first, a commit landing first then ours amended or covered. Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0.
 - Not fixed here, to be appended as ACs to `p0f-46-quoted-markers-and-kept-copies.m1-gathered` at closure: Medium 3's remainder (when a commit lands before ours and then ours is amended or covered, HEAD keeps our commit, which takes the landed file back; it is only in the history. A repair would apply the reverse of what ours took back on top); Low 4 (`--grep` matches the token as a substring; match the whole line); and the round 1 Lows of the parent (3, 4) already there. Medium 2 is done here.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 2). 
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. Passed: round 2 VERDICT: PASS
