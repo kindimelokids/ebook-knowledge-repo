@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies
 title: Quoted markers, hooks and kept copies in the board scripts
 phase: 0
 agent: implementer
-status: review
+status: done
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
 repo: knowledge-repo
@@ -126,3 +126,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: round 2 FAIL (verdict pasted above), High 1: `kr_move_commit` (`83cac374`) takes the newest commit that matches by message and paths, so a user's commit on top that quotes our message is dropped. Split into `p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit`. Low 3 and Low 4 of round 1 go to `p0f-46-quoted-markers-and-kept-copies.m1-gathered` (seeded by this session). Closed as split.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to done/. round 2 split into 1 fix card(s)
