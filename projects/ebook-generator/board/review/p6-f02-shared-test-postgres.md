@@ -4,7 +4,7 @@ title: "One Postgres per test run: each test file gets its own database on one s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts]
 depends_on: []
 milestone: M1
@@ -13,7 +13,7 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T23:04:18+0530
 branch: card/p6-f02-shared-test-postgres
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -115,6 +115,8 @@ Notes: Diff 0550379..eb34bfa, two declared files only; tests first (388d533); no
   Coordinator decision 2026-12-30 (owner-delegated): Mediums 2, 3 and 4 share the file and feed the same leak or hang,
   so they are fixed in this loop as a recorded exception to rule 6; Medium 5 goes to `known-issues-architecture-part2.md`.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC5): seeded in M1's hardening pass. The
@@ -163,3 +165,4 @@ Notes: Diff 0550379..eb34bfa, two declared files only; tests first (388d533); no
     404 tests (not comparable with the round 1 figures); no `ebook-pg-run-*` folder, owner or Postgres left afterwards.
     Peak 5 clusters at once is `pg-shared.test.ts`'s own fixture runs (its four SIGTERM/SIGINT children and the outer run).
 
+- 2026-12-30 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). 
