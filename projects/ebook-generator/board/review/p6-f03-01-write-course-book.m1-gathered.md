@@ -71,7 +71,20 @@ Gathered from `p6-f03-01-write-course-book` round 2 (PASS, 2026-12-29, `reviewer
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1: FAIL (fresh reviewer-code, Opus 5.5 medium, 2026-12-30). Coordinator decision 2026-12-30 (owner-delegated): fix Mediums 2, 3 and 4 in this loop as a recorded exception to rule 6.
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | src/modules/writer/checks.ts:26, 38-40 (`outsideQuotes`, `languageProblem`) | After masking, a group with no letters outside “ ” is skipped by the `letters.length > 0` guard. So a group written entirely in quoted English is accepted. That contradicts the doc comment AC1 requires to match the behaviour ("A group written in English is not [allowed]"). On master these cases were refused. | For a Hindi book, the outline title `“Excel Made Easy for Beginners”` is accepted in 1 call. So are the chapter titles `“Getting Started”`, `“Formulas and Functions”`, `“Charts”`, and a back cover of two quoted English paragraphs. The planned validator `language` check never judges titles or headings (plan f12 §Languages interface, row `language` (0)). It also masks quoted spans the same way, so even quoted English prose gets through. The English title ships on a Hindi book's cover. |
+| 2 | Medium | src/modules/writer/checks.ts:38 (`outsideQuotes(texts.join(' '))`) | Masking runs on all of a group's texts joined into one string. A “ in one text and a ” in a later text mask everything between them. The planned validator masks each Text alone and leaves an unclosed opener unmasked, so the two rules disagree. | Running text `[“ + English para, English para, English para, end” + Hindi]` is accepted (probe: `unbalancedAcross` ACCEPTED). The English middle is caught later only by the validator, at the cost of a paid regeneration. For chapter titles or headings (`“Getting Started`, `Formulas and Functions`, `Charts”`) nothing catches it later. |
+| 3 | Medium | src/modules/writer/checks.ts:38-40 | Counting letters only (as AC1 asked) makes the common Hindi technical style fall below 0.5. A Devanagari term is short in letters, because its vowel signs, virama and nukta no longer count, while its English form in brackets is long. This is the style the f12 plan's writer rule (b) will ask for. Bracketed terms belong to `p6-f12-03`, so this goes as a follow-up for that card rather than a fix here. | Section headings `सापेक्ष संदर्भ (Relative Reference)`, `निरपेक्ष संदर्भ (Absolute Reference)`, `मिश्रित संदर्भ (Mixed Reference)` score 0.34 and are refused (master: 0.55, accepted). A Hindi Excel paragraph with `VLOOKUP`, `=VLOOKUP(A2, Sheet2!A:C, 3, FALSE)`, `#N/A`, `IFERROR` and a few Latin terms scores 0.35 and is refused. If all 3 calls are refused, the chapter ends in `WriterError invalid-answer`. |
+| 4 | Medium | test/writer.test.ts (new AC1 tests) | Several mutants of the new masking and threshold code pass all 44 writer tests. Threshold 0.5 changed to 0.6 or 0.45; `“[^”]*”` made greedy (`“.*”`); straight `"..."` masked as well; masking each text alone. No test accepts a Hindi group between 50% and 60%. No test has two quoted spans with counted English between them. No test shows that straight-quoted English is counted. | A regression to the greedy pattern would accept `“A” <three English sentences> “B”` as Hindi, and the suite stays green. |
+
+Notes: Diff b774764 (tests) then 04818fe (src); declared modules only; writer 44/44. Trial merge onto 5fb0163 (npm ci for pg-boss): npm test 396, 394 pass, 1 fail = start-up-database-app AC4 shared tmpdir flake (alone 4/4); tsc and build clean; aborted. Mutants caught: 0.3 threshold, old numerator, no masking, summary/headings/chapter title/extras dropped, outline title or chapter-titles group dropped, back-cover no-op. Survivors in row 4; intro-dropped survives but predates this card. Straight, single curly, „“, «», reversed and unbalanced-within-one-text quotes are counted; nested masks to first ”. Hindi with numbers and a few bracketed terms in running text passes. Same 0.5 rule on outline, chapter and back-cover description; back-cover title not checked. Real AI quoting habits not verified.
+````
 
 ## Handoff log
 
