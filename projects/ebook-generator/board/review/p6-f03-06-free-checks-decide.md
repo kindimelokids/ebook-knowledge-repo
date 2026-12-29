@@ -4,7 +4,7 @@ title: "Fail a book on the free checks that decide its delivery: content, page c
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-29T21:59:38+0530
 branch: card/p6-f03-06-free-checks-decide
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-06-free-checks-decide — Fail a book on the free checks that decide its delivery
@@ -98,3 +100,4 @@ Choices the card left open, for the reviewer: `pageCounts` is `{screen: number}`
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915 (implementer): built in `ebook-app` on `card/p6-f03-06-free-checks-decide`, pushed, released to review, not merged. Not done here, outside `modules:`: `src/instrumentation.ts` lists the modules whose `setup()` start-up calls (`metering`, `catalog`, `content-policy`, `orders`); `validator/index.ts`'s `setup` must be added there by the card that wires start-up (`p6-f03-11` or the coordinator's choice), before any caller passes a `costRef` with a book. The test file `test/validator.test.ts` is not named by the card; it follows `test/<module>.test.ts`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete, pushed card/p6-f03-06-free-checks-decide, not merged
