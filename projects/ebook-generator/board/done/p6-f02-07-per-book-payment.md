@@ -4,7 +4,7 @@ title: "Take a per-book payment on the local fake provider and confirm it exactl
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/package.json, ebook-app/src/modules/db, ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/billing.test.ts, ebook-app/test/jobs.test.ts, ebook-app/test/db.test.ts]
 depends_on: [p6-f02-02-topic-check, p6-f02-04-pay-tests, p6-f02-06-catalog-quote, p6-f02-map-sync-2]
 repo: ebook-app
@@ -167,3 +167,4 @@ Round 1 fixes (Highs only; the Mediums and Lows are `p6-f02-07-per-book-payment.
 ## Closure
 
 Passed round 2; round 1 Mediums/Lows in `.m1-gathered` and known-issues-architecture-part2; merged at e83ce0c
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to done/. Passed: round 2 VERDICT: PASS
