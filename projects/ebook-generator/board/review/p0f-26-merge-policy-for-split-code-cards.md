@@ -3,7 +3,7 @@ id: p0f-26-merge-policy-for-split-code-cards
 title: Decide whether a code card that closes by splitting merges its branch
 phase: 0
 agent: spec-writer
-status: in-progress
+status: review
 modules: []
 depends_on: []
 repo: knowledge-repo
@@ -13,7 +13,7 @@ created: 2026-12-19
 claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T10:04:50+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -211,3 +211,4 @@ Notes: HEAD 9b543ee1. Read all edited files, worktree.sh, split.sh, cleanup.sh, 
   rows. **For the coordinator: seed the factory code card `claim-respects-open-chains`** (§Out of
   scope: `claim.sh`/`lib.sh` guard plus `split.sh`'s two texts). Mediums 5-7 and Low 9 filed as
   `p0f-26-merge-policy-for-split-code-cards.m1-gathered`. Released to review for a fresh round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 2). 
