@@ -36,6 +36,13 @@ questions: see §Decisions made since KICKOFF.
 Superseded by Phase 4's measurement (`architecture/cost-model.md`): The main gap: **no cost for the text of a whole book is confirmed.** All of them rest on one count of
 a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20 target is still open.
 
+**Coordinator state 2026-12-29 (late, s-…747442ec):** Phase 5 in flight.
+- Done: `p5-01` (f02, 15 cards), `p5-02` (f03, 16 cards; split → `.f1` image count done, `.f2` 24-hour decider PASS, closing), `p5-05` (f09, 11 cards), `p5-07` parent (f01, 7 cards; split → `.f1-resend-not-counted-yet` in review, `.f2-link-reason-after-24h` todo, depends on `.f1`).
+- Running: `p5-03` (f04 validator), `p5-04` (f05 book types), `p5-09` (f11 admin core). Waiting: `p5-06` (after `p5-04`), `p5-08` (after `p5-03`, `p5-04`, `p5-07`).
+- **Before Phase 6:** seed ONE coordinator card applying every plan's module-map edits (f03 Risk 12: `seal`, `addVersion` shape, `generation`→`layout`, chapter cap on `catalog`, `stop` answers; f09 Risk 10: `billing`→`messaging` owner alert, `OWNER_ALERT_EMAIL`, `jobs.schedule`, `catalog.prices()`; f01 Risks 9-13, 15; f02 Risks) and make the first build card of each gated on it; also SIGN-OFF delegated list (f02 D3, f03 D1-D7, f09 D1, f01 D4, Risk 16), `specs/INDEX.md` line counts, cost-model update (picture rule m = max(T, 1 + chapters), K: Basic 7 / Premium 45; Basic text budget ₹4.24; Premium worst case ₹292 at dear price), deletion-plan note (erase `accounts_links` by address). Plus `p0f-26`.
+- **Owner bulk review, top item:** feature-03 D7 picture rule and the image-price ceiling ≈ ₹0.73/picture hosted (carried on `p4-09`); at I14's dear price every tier loses money on its worst-case book.
+- Known-issues Mediums that decide one-outcome-per-order are wired into f03 cards 02/08/11/12/16 (known-issues-f03 §`.f2` round 2: timer queue bound vs Q9, post-lock fresh read, version-then-success gap).
+
 ## Next action
 
 **2026-12-29 (s-Prashants-MacBook-Pro-fe54cef2): Phase 5 planning cards seeded, in `todo/`; next: claim `p5-01-plan-f02-order`** (agent `planner`, Opus 5.5 `high`; reviewer `reviewer-plan`, Opus 5.5 `high`). One card per feature of the core-first slice, each with its feature file, SPEC sections, `module-map.md`, its ADRs, today's 18 known-issues lists with what step 3 loads (the planner re-runs the rule) and the gate's spec amendments as criteria:
