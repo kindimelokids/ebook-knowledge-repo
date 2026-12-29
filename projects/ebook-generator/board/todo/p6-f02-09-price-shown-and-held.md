@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders]
-depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages]
+depends_on: [p6-f02-03-quote-tests, p6-f02-08-form-complete-and-pages, p6-f02-map-sync]
 repo: ebook-app
 claimed_by:
 claimed_at:
