@@ -46,6 +46,7 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
   exits 0. Record both commands, the commit and the exit codes. Failing first: show that a deliberate type error in a
   `tests/` file is reported by `tsc` after the change and not before (reverted, not committed).
 - [x] AC3 — `npm test` stays green on master (`tests/PENDING` unchanged).
+- [x] AC4 — (coordinator) a test in `test/` fails if `tsconfig.json`'s `include` stops covering `tests/**/*.ts`; new file `test/tsconfig-include.test.ts`.
 
 ## Files to load
 
@@ -80,7 +81,22 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `high`. Author: `implementer`, Sonnet 5.5 at `medium`.
-- Round 1: pending
+- Round 1:
+
+```
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | ebook-app test/tsconfig-include.test.ts:12-14 | The guard is named "tsc checks every suite under tests/" but only checks that the two `support.ts` files are listed. It does not check that any `*.test.ts` file or `helpers/*.ts` file is listed. | I edited a scratch tsconfig three ways and the guard stayed green each time, although tsc no longer checked those files: (a) adding `"tests/**/*.test.ts"` to `exclude`; (b) changing the include to `tests/*/support.ts`; (c) changing the include to `tests/f02-*/*.ts`, which drops `tests/f02-pay/helpers/boot-entry.ts` and `worker-entry.ts`. Nothing imports those two helpers, they are only spawned, so no import pulls them back in. After any of these edits, a type error in a suite's test file gets past `tsc` and `next build` while the guard passes. This needs someone to narrow the config on purpose later, and the config as committed meets AC1, so this is Medium: a follow-up card. |
+| 2 | Low | ebook-app test/tsconfig-include.test.ts:12 | The suite names are hardcoded, so a suite added later (for example `tests/f03-*`) is never checked by the guard. | Today the glob covers a new suite. If the include is later narrowed to the existing suites only, the guard does not notice that the new suite is uncovered. Can go into the same follow-up card as #1. |
+| 3 | Low | card p6-f02-tsconfig-tests.md §Acceptance criteria | The handoff log says the coordinator added "AC4 (guard test)", but the AC list stops at AC3, and the box ticked for AC4 is only in the log. | A later reader cannot tell what AC4 required from the card's own criteria. That is the doubt behind #1: does "support.ts listed" meet AC4? |
+
+Notes: Branch fce8d75 merged onto origin/master 721b23a (both pending suites), real npm ci, worktree removed. AC1: include covers tests/**/*.ts; --listFilesOnly lists every tests/f02-{quote,pay} file, helpers included. AC2: tsc 0 and build 0 on merged tree; deliberate error caught by tsc (exit 2) and build (exit 1) only with the include. AC3: npm test 170: 169 pass, 0 fail, 1 skipped (book-schema copy test, scratch artefact); tests/PENDING unchanged. Guard fails when the entry is dropped, when exclude has tests, with tests/f02-quote/**/*.ts; TS5010 case caught by status assert, not vacuous. 2-3 s; --listFilesOnly writes no build info (tsbuildinfo from existing incremental:true, gitignored). next build type-checks tests/ and bundles none. Diff only declared files; no new dependency, .only, skip or TODO; single commit; failing-first run recorded. Not a chain card.
+```
+
+Closure: Passed. Findings 1-3 to `p6-f02-tsconfig-tests.m1-gathered`; merged at `f1715c4` (ebook-app master, `--no-ff`; merged tree: tsc 0, build 0, npm test 170 pass 0 fail)
+
 
 ## Handoff log
 
@@ -89,3 +105,4 @@ merges, gets past `tsc` and `next build`. Nobody is assigned to catch it, becaus
 - 2026-12-29 coordinator: added AC4 (guard test) and `ebook-app/test` to modules. Other cards hold `ebook-app/test` but touch other files; this card adds only the new `test/tsconfig-include.test.ts`.
 - 2026-12-29 implementer: done on ebook-app `fce8d75` (branch card/p6-f02-tsconfig-tests, pushed, not merged; base master `ebe800b`). AC1: `"tests/**/*.ts"` added to include. AC2: with tests/f02-quote and tests/f02-pay both present on master, `npx tsc --noEmit` exit 0 before and after (no errors in either suite); `npm run build` exit 0. Failing first: a deliberate `tests/f02-quote/zz-err.ts` type error gave exit 0 before the change, exit 2 (TS2322) after; reverted. AC3: `npm test` 166 pass, 0 fail, tests/PENDING unchanged. AC4 (coordinator): `test/tsconfig-include.test.ts` runs `tsc --listFilesOnly` and asserts both suites' support.ts are listed; written first, failed without the include change (support.ts not listed), passes with it.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). tsconfig include + guard test, pushed unmerged
+- 2026-12-29 implementer: closed. Passed round 1; merged `f1715c4`, remote branch deleted. Findings 1-3 seeded as `p6-f02-tsconfig-tests.m1-gathered`. AC4 now stated in the criteria list.
