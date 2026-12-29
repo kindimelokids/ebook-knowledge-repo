@@ -270,6 +270,8 @@ and R5 and R6 need the owner, an accountant or a lawyer.
   the GitHub remote; a Claude Code session started in `ebook-app`, to see the agents and skills
   listed by name. See `dry-run-report.md` §Not verified here.
 - **The scripts were only run on this Mac:** bash 3.2, git 2.31.1. Not on Linux or a newer git.
+- **Phase 5 follow-ups to seed** (from `p5-10` Pre-flight, review Medium 4): f05 admin per-type on-sale switch card + f02 off-sale criterion (f05 R9); f02 R7 preset-style criterion; feature 06 planning card (f03 R13); Razorpay switch-in (f09 R2); credits and plan planning cards (f09 R11); later f11 cards (f11 R11); `p6-f05-11` AC5 names e2e groups outside its closure (f04-13, f09-11, f11-10); production fonts and licences (f04 R4, f12 R13); Hindi native reader step on the Phase 7 checklist (f12 R14); three free `fit_bias.py` runs before `p6-f05-09` (f05 R2).
+- **Spec edits with no carrier yet** (outside every Phase 5 card's modules): SPEC F1/F2/F5/N2/N4/N5 (incl. f08 R16 remake-time NFRs), GLOSSARY, ANSWERS, feature-01/-03/-06/-09/-11 rows listed in `p5-10`'s Pre-flight "not applied" rows — one spec-writer follow-up card.
 
 ## How to start a session
 
