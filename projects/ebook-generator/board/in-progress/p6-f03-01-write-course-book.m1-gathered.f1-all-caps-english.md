@@ -77,7 +77,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (code and tests) on 2026-12-30, 0 items fixed.
+- `pre-review.sh`: PASS (a) to (e), "all checks passed". `chain.sh --check-base` exit 0. Full `npm test` 416 pass, 0 fail (an earlier run showed 1 fail I could not name, the output was cut; the rerun was clean); `tsc --noEmit` clean; `npm run build` ok; `git status` clean. Tests revert-checked: the five new failing tests fail on the parent's `checks.ts`.
 
 ## Review
 
@@ -90,3 +91,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: created by split.sh from p6-f03-01-write-course-book.m1-gathered round 2 (depth 1).
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: filled in. Chain order f1, then f3, then f2: every card edits `checks.ts` and `writer.test.ts`. Start from `factory/scripts/chain.sh --tip p6-f03-01-write-course-book.m1-gathered.f1-all-caps-english` (`split-code-cards.md` §Starting a chain card); implementer Sonnet 5.5 at `high`; milestone M2. Guidance: A text whose letters are wholly or mostly removed by the ALL-CAPS rule counts whole. Keep the ALL-CAPS exclusion for function names mixed into Hindi.
 - 2026-12-30 s-Prashants-MacBook-Pro-dedd060d: claimed.
+- 2026-12-30 implementer (Sonnet 5.5): worktree.sh first made the branch from master, so I reset it to the chain tip `origin/card/p6-f03-01-write-course-book.m1-gathered` (no commits lost) before any work. Tests committed first and failing (5 fail), then the code. Fix in `checks.ts`: (1) `counted` keeps ALL-CAPS words in the count when they are all the letters a text has, also for a text wholly quoted (`“GETTING STARTED”`); (2) a run of 3 or more ALL-CAPS words in a row is English and stays counted, a lone or paired function name (`VLOOKUP IFERROR`) is still left out. Residual, stated: one or two ALL-CAPS English words beside Hindi are read as function names (`एक्सेल EXCEL GUIDE` is two words and passes); runs joined by commas are counted word-run by word-run. AC2, other exclusions checked: quotes (round 1 fixed); brackets (need Devanagari right before, so some Hindi always stays; the accepted `सापेक्ष संदर्भ (Relative Reference)` is mostly bracket by design, so no change); formulas HAD the hole: `=SAY(Excel made easy for all the beginners)` was removed whole, now a call with 3 plain words in a row inside is prose and only its `=NAME` is left out (test added); `=\S+` and `#N/A` tokens hold one token with no spaces, not checked further. Released to review.
