@@ -56,7 +56,7 @@ and `npm test` and `tsc --noEmit` are green.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed (the one open item, tests-before-fix, is disclosed in the handoff log; mutation checks stand in for it).
 
 ## Review
 
