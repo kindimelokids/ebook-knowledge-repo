@@ -1,0 +1,241 @@
+#!/usr/bin/env bash
+# Regression tests for chain.sh and the chain guard in claim.sh (p0f-61).
+# Runs the real scripts against a throwaway board, a throwaway app repo and a throwaway
+# bare origin for it; never touches this checkout, the real app repo or any remote.
+# Usage: factory/scripts/tests/chain.sh      exit 0 = all passed
+
+source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
+unset FACTORY_APP_MAIN
+
+NOW="$(date +%Y-%m-%dT%H:%M:%S%z)"
+verdict() { printf '## Review\n\n```\nVERDICT: %s\n\n| # | Severity |\n```\n' "$1"; }
+round() { printf -- '- Round %s: 2026-12-20\n\n' "$1"; }
+
+# code <col> <id> [parent] [modules] [k=v...]: a code card of a chain
+code() {
+  local col="$1" id="$2" parent="${3:-}" mods="${4:-core/x}"; shift 4 2>/dev/null || shift $#
+  if [ -n "$parent" ]; then make_card "$col" "$id" repo=ebook-app "parent=$parent" "modules=[$mods]" "$@" </dev/null
+  else make_card "$col" "$id" repo=ebook-app "modules=[$mods]" "$@" </dev/null; fi
+}
+
+# --- the board ------------------------------------------------------------------
+# C1: members. Closed r1, r1.f1-a; open r1.f2-b, risk-001-z, risk-001-z.f1-q.
+code done  r1
+code done  r1.f1-a                  r1
+code review r1.f2-b                 r1 core/x claimed_by=me "claimed_at=$NOW"
+code todo  risk-001-z               r1.f1-a
+code todo  risk-001-z.f1-q          risk-001-z
+code todo  r1.m1-later              r1
+make_card todo solo repo=ebook-app </dev/null
+code done  lonely
+make_card done d1 repo=knowledge-repo </dev/null
+make_card todo d1.f1-x repo=knowledge-repo parent=d1 </dev/null
+# C2: the tip. t1 -> t1.f1-a, t1.f2-b (same commit at first); t1.f3-c is open.
+code done t1
+code done t1.f1-a  t1
+code done t1.f2-b  t1.f1-a
+code todo t1.f3-c  t1.f2-b
+# C3: two closed branches that diverge. C3b: a closed card with no branch on origin.
+code done dv
+code done dv.f1-a  dv
+code done dv.f2-b  dv
+code todo dv.f3-c  dv.f2-b
+code done mb
+code done mb.f1-a  mb
+code todo mb.f2-b  mb.f1-a
+# C4: the root is on main already.
+code done rm
+code done rm.f1-a  rm
+code review rm.f2-b rm.f1-a core/x claimed_by=me "claimed_at=$NOW"
+# C5: may merge. mm.f2-b is the last open card.
+code done mm
+code done mm.f1-a  mm
+code review mm.f2-b mm core/x claimed_by=me "claimed_at=$NOW"
+# C6: the claim guard. Chain cg is open (cg.f2-b waits in todo/), modules core/guard.
+code done cg  "" core/guard
+code done cg.f1-a cg core/guard
+code todo cg.f2-b cg core/guard
+make_card todo by-module   repo=ebook-app 'modules=[core/guard, core/other]' </dev/null
+make_card todo by-dep      repo=ebook-app 'depends_on=[cg.f1-a]' 'modules=[core/free]' </dev/null
+make_card todo by-root-dep repo=ebook-app 'depends_on=[cg]' </dev/null
+make_card todo free        repo=ebook-app 'modules=[core/free]' </dev/null
+make_card todo by-followup repo=ebook-app 'modules=[core/fu]' 'depends_on=[cg.m1-x]' </dev/null
+make_card todo unmet repo=ebook-app 'depends_on=[r1.f2-b]' </dev/null
+make_card done cg.m1-x     repo=ebook-app parent=cg 'modules=[core/guard]' </dev/null
+# C7: a chain with every card closed: cm1 not on main, cm2 on main, cm3 no branch left.
+for k in cm1 cm2 cm3; do
+  code done "$k" "" "core/$k"
+  code done "$k.f1-a" "$k" "core/$k"
+  make_card todo "dep-$k" repo=ebook-app "depends_on=[$k.f1-a]" </dev/null
+  make_card todo "mod-$k" repo=ebook-app "modules=[core/$k]" </dev/null
+done
+# C8: a chain's open card is not held by its own chain, and a card that is not of the chain is.
+code done  oc  "" core/own
+code todo  oc.f1-a oc core/own
+make_card todo not-oc repo=ebook-app 'modules=[core/own]' </dev/null
+# a document card on a chain's module is not a card of a chain (no repo, no branch)
+make_card todo doc-on-guard 'modules=[core/guard]' </dev/null
+# AC7: cards to split
+for c in to-accept to-split; do
+  { printf '## Review\n\n'; round 1; verdict FAIL | sed 1,2d; round 2; verdict FAIL | sed 1,2d; } \
+    | make_card review "$c" repo=ebook-app claimed_by=me "claimed_at=$NOW" review_round=2 depth=0 'modules=[core/split]'
+done
+build_sandbox
+
+# --- the app repo, with an origin ------------------------------------------------
+AREMOTE="$TMP/app-remote.git"
+git clone -q --bare "$APP" "$AREMOTE" || abort "app remote"
+git -C "$APP" remote add origin "$AREMOTE" && git -C "$APP" fetch -q origin || abort "app origin"
+git -C "$APP" branch -q --set-upstream-to=origin/master master 2>/dev/null || true
+branch() { # branch <id> <from-ref> [no-commit]: card/<id> on origin
+  git -C "$APP" checkout -q -B "card/$1" "$2" || abort "branch $1"
+  [ -n "${3:-}" ] || { echo "$1" >> "$APP/f-$1.txt"; git -C "$APP" add -A; git -C "$APP" commit -qm "$1"; }
+  git -C "$APP" push -q origin "card/$1" || abort "push $1"
+  git -C "$APP" checkout -q master
+}
+sha() { git -C "$APP" rev-parse "refs/heads/card/$1"; }
+
+# t1: t1 -> t1.f1-a -> (t1.f2-b at the same commit)
+branch t1 master; branch t1.f1-a card/t1
+branch t1.f2-b card/t1.f1-a no-commit
+# dv: two closed branches that diverge
+branch dv master; branch dv.f1-a card/dv; branch dv.f2-b card/dv
+# mb: mb has a branch, mb.f1-a has none
+branch mb master
+# rm: the root is merged to main; rm.f1-a is above it
+branch rm master; branch rm.f1-a card/rm
+git -C "$APP" checkout -q master && git -C "$APP" merge -q --ff-only card/rm && git -C "$APP" push -q origin master
+# cg: open chain; cm1: closed, not on main; cm2: closed, on main; cm3: no branch
+branch cg master; branch cg.f1-a card/cg
+branch cm1 master; branch cm1.f1-a card/cm1
+branch cm2 master; branch cm2.f1-a card/cm2
+git -C "$APP" merge -q --no-edit card/cm2.f1-a && git -C "$APP" push -q origin master
+git -C "$APP" fetch -q origin
+
+# run_in <dir> <repo> <script> args: a script, called from another directory
+run_in() { local dir="$1" repo="$2" s="$3"; shift 3; (cd "$dir" && "$repo/factory/scripts/$s.sh" "$@") >"$TMP/out" 2>&1; }
+exits_in() { local want="$1" got=0; shift; run_in "$@" || got=$?; [ "$got" -eq "$want" ]; }
+has() { grep -qxF -- "$1" "$TMP/out"; }
+lacks() { ! has "$1"; }
+head_before() { git -C "$A" rev-parse HEAD; }
+
+# --- AC1: membership --------------------------------------------------------------
+check "AC1 a root lists its chain"                      exits 0 "$A" chain r1
+check "AC1 ... the root is named"                       has "root r1"
+check "AC1 ... a fix card is a member"                  has "closed r1.f1-a"
+check "AC1 ... an open fix card is a member"            has "open r1.f2-b review"
+check "AC1 ... a risk card of the chain is a member"    has "open risk-001-z todo"
+check "AC1 ... and so is the fix card of the risk card" has "open risk-001-z.f1-q todo"
+check "AC1 ... a follow-up (.m) card is not"            lacks "open r1.m1-later todo"
+check "AC1 ... and the follow-up is named nowhere"      silent "r1.m1-later"
+check "AC1 from a deep card the same chain is found"    exits 0 "$A" chain risk-001-z.f1-q
+check "AC1 ... same root"                               has "root r1"
+check "AC1 ... same closed card"                        has "closed r1.f1-a"
+check "AC1 ... same open card"                          has "open r1.f2-b review"
+check "AC1 from a risk card the root is found"          exits 0 "$A" chain risk-001-z
+check "AC1 ... same root"                               has "root r1"
+check "AC1 a follow-up card is in no chain"             exits 3 "$A" chain r1.m1-later
+check "AC1 ... and the message says so"                 says "is not in a split-code chain"
+check "AC2 a card nobody split is in no chain"          exits 3 "$A" chain solo
+check "AC2 ... and the message says so"                 says "is not in a split-code chain"
+check "AC2 a root with no children is in no chain"      exits 3 "$A" chain lonely
+check "AC2 a document card's chain is no split-code chain" exits 3 "$A" chain d1.f1-x
+check "AC2 ... and the message says why"                says "document card"
+check "AC2 an unknown card is an error, not 'no chain'" exits 1 "$A" chain nowhere-at-all
+check "AC2 ... and the message names it"                says "nowhere-at-all"
+check "AC2 no argument is refused"                      exits 1 "$A" chain
+check "AC2 an unknown flag is refused"                  exits 1 "$A" chain --nope r1
+
+# --- AC3: the tip -----------------------------------------------------------------
+check "AC3 two closed cards on one commit are no failure" exits 0 "$A" chain --tip t1.f3-c
+tip="$(sed -n 1p "$TMP/out")"
+check "AC3 ... one branch is printed"                   equal "$(wc -l < "$TMP/out" | tr -d ' ')" 1
+check "AC3 ... it is one of the two on that commit"     bash -c 'case "$1" in origin/card/t1.f1-a|origin/card/t1.f2-b) exit 0;; esac; exit 1' _ "$tip"
+git -C "$APP" checkout -q card/t1.f2-b && echo more >> "$APP/more.txt" && git -C "$APP" add -A \
+  && git -C "$APP" commit -qm more && git -C "$APP" push -q origin card/t1.f2-b && git -C "$APP" checkout -q master
+check "AC3 the card that holds all the others is the tip" exits 0 "$A" chain --tip t1.f3-c
+check "AC3 ... and is printed as its origin branch"     equal "$(cat "$TMP/out")" "origin/card/t1.f2-b"
+check "AC3 the tip does not depend on which card is asked" exits 0 "$A" chain --tip t1
+check "AC3 ... same tip"                                equal "$(cat "$TMP/out")" "origin/card/t1.f2-b"
+check "AC3 diverging closed branches are refused"       exits 1 "$A" chain --tip dv.f3-c
+check "AC3 ... naming the first"                        says "card/dv.f1-a"
+check "AC3 ... and the second"                          says "card/dv.f2-b"
+check "AC3 a closed card with no branch is refused"     exits 1 "$A" chain --tip mb.f2-b
+check "AC3 ... naming it"                               says "card/mb.f1-a"
+check "AC3 a card in no chain has no tip"               exits 3 "$A" chain --tip solo
+
+# --- AC4: the base check ----------------------------------------------------------
+git -C "$APP" worktree add -q --detach "$TMP/wt-tip" origin/card/t1.f2-b || abort "wt"
+git -C "$APP" worktree add -q --detach "$TMP/wt-f1" origin/card/t1.f1-a || abort "wt"
+git -C "$APP" worktree add -q --detach "$TMP/wt-master" master || abort "wt"
+check "AC4 a base that holds every closed card passes"  exits_in 0 "$TMP/wt-tip" "$A" chain --check-base t1.f3-c
+check "AC4 a base short of one closed card fails"       exits_in 2 "$TMP/wt-f1" "$A" chain --check-base t1.f3-c
+check "AC4 ... naming the missing branch"               says "origin/card/t1.f2-b"
+check "AC4 ... and not one it holds"                    silent "missing origin/card/t1.f1-a"
+check "AC4 main holds none, and every one is named"     exits_in 2 "$TMP/wt-master" "$A" chain --check-base t1.f3-c
+check "AC4 ... the root"                                has "missing origin/card/t1"
+check "AC4 ... the first fix"                           has "missing origin/card/t1.f1-a"
+check "AC4 ... the second fix"                          has "missing origin/card/t1.f2-b"
+git -C "$APP" worktree add -q --detach "$TMP/wt-rm" origin/card/rm.f1-a || abort "wt"
+check "AC4 a root already on main fails the base check" exits_in 2 "$TMP/wt-rm" "$A" chain --check-base rm.f2-b
+check "AC4 ... and says so"                             says "root already on main: origin/card/rm"
+check "AC4 a card in no chain has no base check"        exits_in 3 "$TMP/wt-tip" "$A" chain --check-base solo
+check "AC4 outside a git checkout it is an error"       exits_in 1 "$TMP" "$A" chain --check-base t1.f3-c
+
+# --- AC5: may merge ---------------------------------------------------------------
+check "AC5 the last open card may merge"                exits 0 "$A" chain --may-merge mm.f2-b
+check "AC5 a card may not merge while another is open"  exits 2 "$A" chain --may-merge mm.f1-a
+check "AC5 ... naming the open card"                    says "mm.f2-b"
+check "AC5 open siblings and risk cards stop a merge"   exits 2 "$A" chain --may-merge r1.f2-b
+check "AC5 ... naming a risk card"                      says "risk-001-z"
+check "AC5 ... and its fix card"                        says "risk-001-z.f1-q"
+check "AC5 ... but not the card asking"                 silent "r1.f2-b"
+check "AC5 a card in no chain has no merge question"    exits 3 "$A" chain --may-merge solo
+
+# --- AC6: the claim guard ---------------------------------------------------------
+h0="$(head_before)"
+check "AC6 a card on an open chain's module is held"    exits 3 "$A" claim by-module
+check "AC6 ... the message says HELD"                   says "HELD"
+check "AC6 ... names the chain"                         says "cg"
+check "AC6 ... names its open card"                     says "cg.f2-b"
+check "AC6 ... and the module"                          says "core/guard"
+check "AC6 ... the card stayed in todo/"                in_col "$A" todo by-module
+check "AC6 ... nothing was committed"                   equal "$h0" "$(head_before)"
+check "AC6 a card that depends on a closed chain card is held" exits 3 "$A" claim by-dep
+check "AC6 ... names the chain and its open card"       says "cg.f2-b"
+check "AC6 ... and the dependency"                      says "cg.f1-a"
+check "AC6 ... and stayed in todo/"                     in_col "$A" todo by-dep
+check "AC6 the root counts as a closed chain card too"  exits 3 "$A" claim by-root-dep
+check "AC6 a document card on the module is held too"   exits 3 "$A" claim doc-on-guard
+check "AC6 a follow-up (.m) card is no chain card"      run "$A" claim by-followup
+check "AC6 a card not of the chain is held by its open card" exits 3 "$A" claim not-oc
+check "AC6 ... naming the chain's open card"            says "oc.f1-a"
+check "AC6 the open card of another chain is claimed"   run "$A" claim oc.f1-a
+check "AC6 a card on other modules is claimed"          run "$A" claim free
+check "AC6 the chain's own open card is claimed"        run "$A" claim cg.f2-b
+check "AC6 ... and is in in-progress/"                  in_col "$A" in-progress cg.f2-b
+check "AC6 a card with a closed chain, none of it merged, is held" exits 3 "$A" claim dep-cm1
+check "AC6 ... says the chain has not merged"           says "has not merged"
+check "AC6 ... and names the root's branch"             says "card/cm1"
+check "AC6 a closed chain frees its modules"            run "$A" claim mod-cm1
+check "AC6 a chain merged to main frees its dependents" run "$A" claim dep-cm2
+check "AC6 a chain whose branches are gone frees them"  run "$A" claim dep-cm3
+check "AC6 an unmet dependency is still the old refusal" exits 1 "$A" claim unmet
+check "AC6 ... and says so"                            says "not done/"
+
+# --- AC7: what split.sh writes -----------------------------------------------------
+export FACTORY_SESSION=me
+check "AC7 a finding is accepted as a limitation"       run "$A" split --accept to-accept slug
+risk="$(basename "$A/$BOARD_REL"/todo/risk-*-slug.md .md)"
+check "AC7 the risk card no longer says it gates nothing" bash -c '! grep -q "gates nothing" "$1"' _ "$A/$BOARD_REL/todo/$risk.md"
+check "AC7 ... it says the chain's scope stays off main" grep -q "stays off main until this card passes" "$A/$BOARD_REL/todo/$risk.md"
+check "AC7 the closing note no longer says nothing waits" bash -c '! grep -q "Nothing waits on this" "$1" "$2"' _ "$A/$BOARD_REL/review/to-accept.md" "$TMP/out"
+check "AC7 ... it says the scope stays off main"        grep -q "stays off main until the .risk-. card passes" "$A/$BOARD_REL/review/to-accept.md"
+check "AC7 a fix card is not touched by it"             run "$A" split to-split slug
+check "AC7 ... and has no such line"                    bash -c '! grep -q "stays off main" "$1"' _ "$A/$BOARD_REL/todo/to-split.f1-slug.md"
+unset FACTORY_SESSION
+
+# --- AC8: the index lists it ---------------------------------------------------------
+check "AC8 factory/INDEX.md lists chain.sh"             grep -q 'scripts/chain.sh' "$FACTORY_DIR/INDEX.md"
+
+finish
