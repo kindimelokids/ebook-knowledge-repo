@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/library, ebook-app/src/modules/book-model]
 depends_on: [p6-f08-03-version-rules-tests, p6-f08-07-remake-a-missing-file]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

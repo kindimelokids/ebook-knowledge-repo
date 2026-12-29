@@ -12,7 +12,7 @@ claimed_by:
 claimed_at:
 branch:
 created: 2026-12-29
-milestone: M1
+milestone: side
 ---
 
 # p6-f02-05b-refused-topics-read.m1-gathered — refused-topics test: check the whole list after a row is added

@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f09-10-pending-and-extra-payment-failed, p6-f01-03-owner-is-admin]
-milestone: M4
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,7 +7,7 @@ reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/architecture/module-map.md]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p6-f02-07-per-book-payment.m1-gathered round 1, 2026-12-30

@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/catalog, ebook-app/test/catalog.test.ts]
 depends_on: [p6-f02-06-catalog-quote]
-milestone: M1
+milestone: side
 repo: ebook-app
 created: 2026-12-29
 ---

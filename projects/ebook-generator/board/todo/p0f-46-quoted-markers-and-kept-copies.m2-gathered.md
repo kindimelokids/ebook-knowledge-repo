@@ -8,7 +8,7 @@ status: todo
 severity: Medium
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md, factory/standards/INDEX.md]
 depends_on: [p0f-46-quoted-markers-and-kept-copies.m1-gathered]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 claimed_by:
 claimed_at:

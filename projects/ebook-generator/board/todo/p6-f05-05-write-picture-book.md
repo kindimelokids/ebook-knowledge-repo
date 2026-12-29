@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer]
 depends_on: [p6-f05-03-write-how-to-book]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/notifications, ebook-app/src/modules/messaging, ebook-app/src/modules/accounts]
 depends_on: [p6-f02-12-order-record]
-milestone: M2
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

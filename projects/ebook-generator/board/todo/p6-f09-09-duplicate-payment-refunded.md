@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/billing, ebook-app/src/modules/orders, ebook-app/src/modules/languages]
 depends_on: [p6-f09-02-duplicate-and-pending-tests, p6-f09-08-billing-country]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

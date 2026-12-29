@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/package.json, ebook-app/src/modules/accounts]
 depends_on: [p6-f01-01-sign-in-tests, p6-f03-03-placeholder-pictures]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

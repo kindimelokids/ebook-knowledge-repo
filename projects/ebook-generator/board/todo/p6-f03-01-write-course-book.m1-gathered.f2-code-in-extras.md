@@ -7,7 +7,7 @@ status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f3-masking-test]
 reviewer: reviewer-code
-milestone: M2
+milestone: D
 repo: ebook-app
 severity: High
 parent: p6-f03-01-write-course-book.m1-gathered

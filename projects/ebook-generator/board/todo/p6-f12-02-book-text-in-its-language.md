@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f12-01-language-check-tests, p6-f04-13-validator-e2e]
-milestone: M3
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:

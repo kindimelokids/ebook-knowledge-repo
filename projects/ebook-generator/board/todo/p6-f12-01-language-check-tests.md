@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f12-language]
 depends_on: [p6-f04-11-characters-show]
-milestone: M3
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:

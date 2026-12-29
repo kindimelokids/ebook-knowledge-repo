@@ -5,9 +5,9 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/render]
+modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
-milestone: M2
+milestone: A
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -78,3 +78,4 @@ Known-issues lists by the rule for `render` (re-run 2026-12-29): the three above
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: A` (A's path). `modules:` adds `ebook-app/test/render.test.ts`, its new test file (map §Files no module owns (a)). No criterion changed.

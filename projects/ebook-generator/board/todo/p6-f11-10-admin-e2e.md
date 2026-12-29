@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f11-e2e]
 depends_on: [p6-f11-09-admin-billing-country]
-milestone: M4
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:

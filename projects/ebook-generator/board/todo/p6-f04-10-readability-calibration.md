@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/package.json]
 depends_on: [p6-f04-09-template-check]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

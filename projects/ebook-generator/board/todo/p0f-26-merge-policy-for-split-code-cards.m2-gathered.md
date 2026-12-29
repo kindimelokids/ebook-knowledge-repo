@@ -6,7 +6,7 @@ agent: spec-writer
 status: todo
 modules: [factory/standards/review-loop.md, factory/standards/split-code-cards.md, factory/standards/claim-protocol.md, factory/agents/reviewer-code.md, factory/standards/INDEX.md]
 depends_on: [p0f-62-chain-guard-script-gaps, p0f-46-quoted-markers-and-kept-copies]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-26-merge-policy-for-split-code-cards.m1-gathered round 1, 2026-12-29 (findings 1-7 and that card's AC20)

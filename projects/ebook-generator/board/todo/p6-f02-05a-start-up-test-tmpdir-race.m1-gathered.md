@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/test/start-up-database-app.test.ts, ebook-app/test/helpers/server.ts]
 depends_on: [p6-f02-05a-start-up-test-tmpdir-race]
-milestone: M1
+milestone: side
 repo: ebook-app
 created: 2026-12-30
 ---

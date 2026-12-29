@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f02-deadlines]
 depends_on: [p6-f02-11-pay-accepts-order]
-milestone: M2
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

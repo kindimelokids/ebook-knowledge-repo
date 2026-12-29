@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m2-gathered]
-milestone: M1
+milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, 2026-12-29

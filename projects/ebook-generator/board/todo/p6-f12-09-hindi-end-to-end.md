@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f12-e2e]
 depends_on: [p6-f12-08-every-word-in-english-and-hindi, p6-f12-02-book-text-in-its-language, p6-f12-03-writer-keeps-the-book-language, p6-f08-11-library-e2e, p6-f09-11-pay-and-refund-e2e]
-milestone: M4
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:

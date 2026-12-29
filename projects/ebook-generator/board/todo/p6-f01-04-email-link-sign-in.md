@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/accounts, ebook-app/src/modules/messaging, ebook-app/src/modules/languages]
 depends_on: [p6-f01-01-sign-in-tests, p6-f01-03-owner-is-admin, p6-f03-15-library-being-made]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

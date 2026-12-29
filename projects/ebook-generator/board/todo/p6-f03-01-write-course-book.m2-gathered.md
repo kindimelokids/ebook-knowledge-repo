@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts]
 depends_on: [p6-f03-01-write-course-book.m1-gathered.f2-code-in-extras]
-milestone: M2
+milestone: D
 repo: ebook-app
 created: 2026-12-30
 claimed_by:

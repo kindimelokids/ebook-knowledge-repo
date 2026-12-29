@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/notifications, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f04-07-version-validation-record, p6-f04-11-characters-show]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

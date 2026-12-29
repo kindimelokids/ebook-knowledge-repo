@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: [p0f-65-claim-prefix-aware-modules]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 claimed_by:
 claimed_at:

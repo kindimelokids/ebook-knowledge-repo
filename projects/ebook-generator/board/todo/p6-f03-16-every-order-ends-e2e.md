@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f03-e2e]
 depends_on: [p6-f03-worker-adapters, p6-f03-15-library-being-made, p6-f02-15-failed-order-refund, p6-f04-05-disclaimer-page-added]
-milestone: M3
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:

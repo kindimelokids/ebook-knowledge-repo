@@ -6,7 +6,7 @@ agent: e2e-tester
 status: todo
 modules: [projects/ebook-generator/board/any-tool-dry-run-report.md, projects/ebook-generator/board/done/p0f-47-any-agent-setup.md]
 depends_on: []
-milestone: M1
+milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-47 round 1, 2026-12-21 (finding 3, Medium), and round 2 (finding 3, Low)

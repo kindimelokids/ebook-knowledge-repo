@@ -8,7 +8,7 @@ status: todo
 severity: Medium
 modules: [ebook-app/src/modules/book-model, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-book-model-version-time]
-milestone: M2
+milestone: side
 repo: ebook-app
 claimed_by:
 claimed_at:

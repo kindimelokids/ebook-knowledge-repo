@@ -6,8 +6,8 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/library, ebook-app/test/library.test.ts]
-depends_on: [p6-f03-02-first-version-in-library]
-milestone: M2
+depends_on: [p6-f03-02-first-version-in-library, p6-f08-12-download-the-pdf-locally]
+milestone: side
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -83,3 +83,4 @@ Medium 3 (test files in `modules:`), Medium 4 (map sync) and Medium 5 (`library.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: filed from `p6-f03-02-first-version-in-library` round 1 findings 2, 6, 7 (coordinator decision, owner-delegated).
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: AC4 added from `p6-f03-02-first-version-in-library` round 2 (PASS) Low 1 (coordinator instruction).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f08-12-download-the-pdf-locally`, the A card on `library` and `test/library.test.ts`, so this hardening runs after it (collision check, `plans/milestones.md` §A); its findings (races against `dropUnmade`) do not change A's one-user path. No criterion changed.

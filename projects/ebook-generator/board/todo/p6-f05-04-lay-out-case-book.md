@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
 depends_on: [p6-f05-01-write-case-book, p6-f05-02-shared-front-pages, p6-f05-11-case-and-picture-off-sale]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

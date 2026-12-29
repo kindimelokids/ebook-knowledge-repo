@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-versions]
 depends_on: [p6-f04-12-passed-and-disclaimer-shown]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

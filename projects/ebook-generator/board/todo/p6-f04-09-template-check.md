@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/package.json]
 depends_on: [p6-f04-08-readability-check, p6-f04-05-disclaimer-page-added, p6-f03-05-render-screen-pdf, p6-f01-02-google-sign-in]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

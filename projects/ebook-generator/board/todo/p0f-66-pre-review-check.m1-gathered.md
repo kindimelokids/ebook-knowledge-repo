@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/pre-review.sh, factory/scripts/tests/pre-review.sh, factory/agents/implementer.md]
 depends_on: [p0f-66-pre-review-check]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 claimed_by:
 claimed_at:

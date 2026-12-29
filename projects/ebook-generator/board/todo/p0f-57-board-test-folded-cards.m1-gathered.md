@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/tests/board-scripts.sh, factory/scripts/lib.sh]
 depends_on: [p0f-57-board-test-folded-cards]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 claimed_by:
 claimed_at:

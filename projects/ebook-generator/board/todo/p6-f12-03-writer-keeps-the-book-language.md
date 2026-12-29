@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer]
 depends_on: [p6-f05-05-write-picture-book]
-milestone: M3
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:

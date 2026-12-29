@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/demo]
 depends_on: []
-milestone: M2
+milestone: side
 repo: ebook-app
 claimed_by:
 claimed_at:

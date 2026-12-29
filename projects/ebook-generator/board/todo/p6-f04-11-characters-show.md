@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/languages, ebook-app/package.json]
 depends_on: [p6-f04-10-readability-calibration, p6-f04-07-version-validation-record, p6-f11-09-admin-billing-country]
-milestone: M3
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:

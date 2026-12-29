@@ -7,7 +7,7 @@ reviewer: reviewer-plan
 status: todo
 modules: [projects/ebook-generator/plans/milestones.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: [p0f-65-claim-prefix-aware-modules]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 claimed_by:
 claimed_at:
@@ -64,3 +64,4 @@ Planner. Reviewer: `reviewer-plan`, Opus, medium effort. Runs after `p0f-65-clai
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: gathered from round 1 of `p0f-65-claim-prefix-aware-modules`: Medium 4.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `plans/milestones.md` was rewritten for A-F and no longer has §Claim-time check; it states the prefix rule as landed (§Picking cards), and HANDOFF §Next action no longer says "until it lands". AC2's search of other files that cite the exact-string rule remains.

@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/orders, ebook-app/src/modules/languages]
 depends_on: [p6-f11-03-tier-prices-and-limits]
-milestone: M4
+milestone: E
 repo: ebook-app
 claimed_by:
 claimed_at:

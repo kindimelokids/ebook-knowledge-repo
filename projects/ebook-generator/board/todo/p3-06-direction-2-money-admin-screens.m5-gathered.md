@@ -7,7 +7,7 @@ reviewer: reviewer-design
 status: todo
 modules: [projects/ebook-generator/design/app/direction-2/]
 depends_on: [p3-06-direction-2-money-admin-screens.m4-allowance-split]
-milestone: M4
+milestone: E
 repo: knowledge-repo
 claimed_by:
 claimed_at:

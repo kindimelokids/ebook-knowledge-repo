@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-remake]
 depends_on: [p6-f03-15-library-being-made]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

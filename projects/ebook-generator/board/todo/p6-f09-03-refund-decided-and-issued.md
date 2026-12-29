@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/billing, ebook-app/src/modules/languages]
 depends_on: [p6-f09-01-refund-tests, p6-f02-14-deadlines-and-delay-notice]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

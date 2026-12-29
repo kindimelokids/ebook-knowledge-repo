@@ -12,7 +12,7 @@ claimed_by:
 claimed_at:
 branch:
 created: 2026-12-30
-milestone: M2
+milestone: side
 ---
 
 # p6-f02-shared-test-postgres.m1-gathered — Lows 1-3 of round 2

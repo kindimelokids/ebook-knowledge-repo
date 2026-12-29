@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-refusals-sign-out.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f01-06-sign-in-screens]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

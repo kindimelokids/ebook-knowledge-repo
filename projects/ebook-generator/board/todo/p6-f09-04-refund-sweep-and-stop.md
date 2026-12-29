@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/worker, ebook-app/src/modules/jobs, ebook-app/src/modules/billing]
 depends_on: [p6-f09-03-refund-decided-and-issued, p6-f01-07-refusals-and-sign-out]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

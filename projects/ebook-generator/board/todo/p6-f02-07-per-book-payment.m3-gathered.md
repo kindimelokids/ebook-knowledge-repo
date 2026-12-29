@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/test/jobs.test.ts, ebook-app/test/billing.test.ts]
 depends_on: [p6-f02-07-per-book-payment.m1-gathered]
-milestone: M2
+milestone: side
 repo: ebook-app
 severity: Medium
 source: review of p6-f02-07-per-book-payment.m1-gathered round 1, 2026-12-30

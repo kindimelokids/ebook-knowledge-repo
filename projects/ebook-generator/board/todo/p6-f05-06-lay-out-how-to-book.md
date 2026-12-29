@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
 depends_on: [p6-f05-03-write-how-to-book, p6-f05-04-lay-out-case-book]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -12,7 +12,7 @@ claimed_by:
 claimed_at:
 branch:
 created: 2026-12-30
-milestone: M2
+milestone: side
 ---
 
 # p6-f03-03-placeholder-pictures.m1-gathered — Placeholder pictures: a description that cannot be drawn answers a typed failure, and three tests and a clean-up that prove less than they say

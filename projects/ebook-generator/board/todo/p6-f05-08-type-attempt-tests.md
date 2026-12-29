@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f05-types]
 depends_on: [p6-f05-07-lay-out-picture-book, p6-f03-10-attempt-makes-book]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

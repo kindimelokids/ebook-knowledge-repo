@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/billing, ebook-app/src/modules/orders, ebook-app/src/modules/languages]
 depends_on: [p6-f09-09-duplicate-payment-refunded]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

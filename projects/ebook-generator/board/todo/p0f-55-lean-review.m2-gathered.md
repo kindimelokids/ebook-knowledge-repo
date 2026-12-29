@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/agents/orchestrator.md, factory/scripts/split.sh, projects/ebook-generator/board/HANDOFF.md, factory/scripts/release.sh, factory/INDEX.md, factory/standards/review-loop.md, factory/standards/definition-of-done.md, projects/ebook-generator/plans/known-issues-plans.md, factory/agents/reviewer-plan.md, projects/ebook-generator/specs/SIGN-OFF.md]
 depends_on: [p0f-55-lean-review.m1-gathered, p0f-62-chain-guard-script-gaps, p0f-48-any-tool-check-holes]
-milestone: M1
+milestone: side
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-55-lean-review.m1-gathered round 1, 2026-12-29

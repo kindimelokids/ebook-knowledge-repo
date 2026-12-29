@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/book-model, ebook-app/test/schema-check.test.ts]
 depends_on: [p6-f02-02-topic-check.m2-gathered]
-milestone: M1
+milestone: side
 repo: ebook-app
 created: 2026-12-29
 ---

@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f08-01-download-link-tests, p6-f05-07-lay-out-picture-book]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -88,3 +88,4 @@ Known-issues lists by the rule for `library`, `blob-store`, `app`, `languages`, 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: written by `p5-06-plan-f08-library` (plan `plans/feature-08-library.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: coordinator-delegated loading edit after `p5-06-plan-f08-library` round 1 (PASS): Files to load now names known-issues-f08 §4 (p5-06-plan-f08-library round 1, findings 1-14) named in its whole-list row; known-issues-f04 §6, §7, §8. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names this upstream card in `board/done/`, not `board/todo/` (`p6-f08-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: B`. `p6-f08-12-download-the-pdf-locally` (A) serves a version's screen PDF to its owner by a direct route, in local mode only; this card's link replaces that route, and removes it. No criterion changed.

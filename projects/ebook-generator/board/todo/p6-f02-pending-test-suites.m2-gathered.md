@@ -7,8 +7,8 @@ reviewer: reviewer-code
 status: todo
 severity: Low
 modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts]
-depends_on: [p6-f02-pending-test-suites.m1-gathered]
-milestone: M1
+depends_on: [p6-f02-pending-test-suites.m1-gathered, p6-f03-17-one-attempt-in-the-worker]
+milestone: side
 repo: ebook-app
 created: 2026-12-29
 ---
@@ -63,3 +63,4 @@ Findings 1, 3 and 4 are verbatim; finding 2's criterion is the one the coordinat
 ## Handoff log
 
 - 2026-12-29 implementer of `p6-f02-pending-test-suites.m1-gathered`: seeded from its round 1 findings 1-4, on the coordinator's instruction. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f`): `milestone: side`. `depends_on` adds `p6-f03-17-one-attempt-in-the-worker`, the A card on `ebook-app/package.json` and `test/package-scripts.test.ts`, so this hardening runs after it (collision check, `plans/milestones.md` §A). No criterion changed.

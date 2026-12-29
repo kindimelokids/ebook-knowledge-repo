@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/catalog]
 depends_on: [p6-f08-10-admin-files-not-made]
-milestone: M3
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:

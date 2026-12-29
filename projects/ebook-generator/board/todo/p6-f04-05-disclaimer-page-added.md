@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
 depends_on: [p6-f04-04-disclaimer-check, p6-f04-02-disclaimer-page-drawn, p6-f04-03-disclaimer-tests, p6-f03-12-attempts-to-the-callers-policy]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

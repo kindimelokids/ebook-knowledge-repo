@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/languages, ebook-app/src/app, ebook-app/tests/f12-catalogue, ebook-app/package.json]
 depends_on: [p6-f12-07-titles-in-their-own-script, p6-f12-04-theme-fonts-draw-every-character]
-milestone: M3
+milestone: D
 repo: ebook-app
 claimed_by:
 claimed_at:

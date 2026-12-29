@@ -6,7 +6,7 @@ agent: implementer
 status: todo
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: []
-milestone: M1
+milestone: side
 repo: knowledge-repo
 severity: Low
 claimed_by:

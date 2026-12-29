@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f02-pay]
 depends_on: [p6-f02-04-pay-tests.f1-refunds-out-and-alert-key]
-milestone: M1
+milestone: side
 repo: ebook-app
 claimed_by:
 claimed_at:

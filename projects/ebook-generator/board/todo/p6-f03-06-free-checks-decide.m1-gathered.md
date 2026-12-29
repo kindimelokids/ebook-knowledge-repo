@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/book-model, ebook-app/test/validator.test.ts, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-06-free-checks-decide]
-milestone: M2
+milestone: side
 repo: ebook-app
 created: 2026-12-29
 ---

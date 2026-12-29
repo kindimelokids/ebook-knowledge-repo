@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/accounts]
 depends_on: [p6-f01-04-email-link-sign-in]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:

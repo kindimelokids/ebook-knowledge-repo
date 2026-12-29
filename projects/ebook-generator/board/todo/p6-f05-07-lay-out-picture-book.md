@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render, ebook-app/src/modules/languages]
 depends_on: [p6-f05-05-write-picture-book, p6-f05-06-lay-out-how-to-book]
-milestone: M3
+milestone: B
 repo: ebook-app
 claimed_by:
 claimed_at:

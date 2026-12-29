@@ -7,7 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f01-signin]
 depends_on: [p6-f03-09-notify-by-email-and-in-app]
-milestone: M3
+milestone: C
 repo: ebook-app
 claimed_by:
 claimed_at:
