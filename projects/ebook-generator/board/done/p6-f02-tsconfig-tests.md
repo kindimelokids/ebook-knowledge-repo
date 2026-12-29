@@ -4,7 +4,7 @@ title: "tsc checks the test-first suites under tests/: tsconfig.json include cov
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/tsconfig.json, ebook-app/test]
 depends_on: []
 repo: ebook-app
@@ -106,3 +106,4 @@ Closure: Passed. Findings 1-3 to `p6-f02-tsconfig-tests.m1-gathered`; merged at 
 - 2026-12-29 implementer: done on ebook-app `fce8d75` (branch card/p6-f02-tsconfig-tests, pushed, not merged; base master `ebe800b`). AC1: `"tests/**/*.ts"` added to include. AC2: with tests/f02-quote and tests/f02-pay both present on master, `npx tsc --noEmit` exit 0 before and after (no errors in either suite); `npm run build` exit 0. Failing first: a deliberate `tests/f02-quote/zz-err.ts` type error gave exit 0 before the change, exit 2 (TS2322) after; reverted. AC3: `npm test` 166 pass, 0 fail, tests/PENDING unchanged. AC4 (coordinator): `test/tsconfig-include.test.ts` runs `tsc --listFilesOnly` and asserts both suites' support.ts are listed; written first, failed without the include change (support.ts not listed), passes with it.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). tsconfig include + guard test, pushed unmerged
 - 2026-12-29 implementer: closed. Passed round 1; merged `f1715c4`, remote branch deleted. Findings 1-3 seeded as `p6-f02-tsconfig-tests.m1-gathered`. AC4 now stated in the criteria list.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to done/. Passed: round 1 VERDICT: PASS
