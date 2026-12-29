@@ -63,7 +63,26 @@ fixed in that card), verbatim from that card's §Review. Finding 3 comes first: 
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 0 items fixed after the check (the full suite, tsc and build were green on the first run of the final code).
+
+Branch `card/p6-f02-07-per-book-payment.m1-gathered` (ebook-app, pushed, not merged), off `origin/master` `e83ce0c`. Tests first, failing: `ea55075` (own tests: jobs 7 failing, billing 1, db whole file); code: `25ae40a`.
+
+| AC | Evidence |
+|---|---|
+| AC1 (a) | `test/jobs.test.ts` "a jobs.lost entry that keeps failing ends through the dead letter": failed first (25 s timeout, copy kept for ever), passes. `jobs.lost` and `jobs.giveup` have a definition of their own (`ownQueues`, no last step) |
+| AC1 (b) | "a waiting jobs.giveup copy deleted outside jobs leaves a lost row that one sweep clears": failed first ("no queue jobs.giveup is defined"), passes |
+| AC2 | `test/billing.test.ts` "inside a caller's db.tx, an owner alert that rejects throws out of the call...": failed first ("Missing expected rejection"). `handleProviderEvent` rethrows when `db.inTx()`; outside a tx still 500 with nothing left (own test, passes before and after). `db.inTx` tested in `test/db.test.ts` |
+| AC3 | "a capture of another amount after the payment failed is held..." passes (the code was right); mutant M7 kills it |
+| AC4 | "a second capture event, of the right amount, to a held payment moves nothing..." passes; mutant M8 kills it |
+| AC5 | `db.connect(url, {poolMax})` (default 50, the worker's; invalid refused); comment rewritten as per process with the budget (50 + 20 leaves 30 of 100). `test/db.test.ts` observes at most 3 sessions with a ceiling of 3. The pool size is still not measured (open item 2 stays) |
+| AC6 | `JobsOptions.alertOwner` (injected: `jobs` is rank 0 and reaches no `messaging`). Copy path: key `jobs:giveup:<copy id>`; sweep path: `jobs:lost:<job id>`; once per key per process, an alert that throws is retried at the next failure; no alert given: logged. Tests: failing last step alerted once over 3 failures after the first alert threw; a lost row alerted once over 2 passes; a copy of an undefined queue |
+| AC7 | `ensureQueue` now passes `deadLetter` to `updateQueue` (`null` for `jobs.giveup`, which clears one an older start gave it). Two tests failed first, pass |
+| AC8 | "a dead-letter copy of a queue this process does not define stays, is retried, and is alerted once": passes; mutant M4 (complete silently) killed |
+| AC9 | "a web instance registers as neither supervising nor scheduling, and a worker as both" (reads `pgboss.instance`): passes; mutants M5 and M5b killed |
+
+Runs on the final code: full `npm test` 344 tests, 343 pass, 1 fail: `start-up-database-app` AC4 "temporary folder is removed", the 05a test that sees other sessions' `ebook-app-pg-*` folders in the shared temp folder (round 1 of the parent card saw the same); alone it passes 4/4. `tests/f02-pay` hand run 68 tests, 54 pass, 14 fail, all `p6-f02-11`'s (`orders does not export ...`), as before. `tsc --noEmit` 0. `npm run build` 0. `git status` clean. No `tests/` file edited.
+
+Mutants (12, each run through its own test file only, not the full suite): M1 jobs-owned queues not looked up: killed (4). M2 `updateQueue` without `deadLetter`: killed (2). M3 alert at every failure: killed (3). M4 missing source completed silently: killed (1). M5 web `supervise: true`: killed. M5b web `schedule: true`: killed. M6 billing swallows inside a caller's tx: killed. M7 amount check skipped when `failed`: killed. M8 `captured` open for capture: killed. M9 `poolMax` ignored: killed. M10 `inTx` always false: killed. M11 sweep sends no alert: killed. None survived.
 
 ## Review
 
@@ -75,3 +94,4 @@ fixed in that card), verbatim from that card's §Review. Finding 3 comes first: 
 - 2026-12-29: written from `p6-f02-07-per-book-payment` round 1, Mediums 3-8 and Lows 10, 12, 13. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2 (implementer, ready for review): branch above at `25ae40a`, pushed, not merged. Test files touched, all named in `modules:`: `test/jobs.test.ts`, `test/billing.test.ts`, `test/db.test.ts`. Choices and gaps: (1) interface additions to sync into `architecture/module-map.md` (not done here): `db.inTx()`, `db.connect(url, {poolMax?})`, `createJobs({..., alertOwner?(alert)})` and type `LastStepAlert {key, queue, owner, entryId, reason}`; `app` must pass `alertOwner` (messaging, one email per `key`) and a smaller `poolMax` for the web process, no card wires either yet; ADR 0002 §Queues may name the alert hook. (2) `billing.handleProviderEvent` now throws inside a caller's `db.tx` (module-map said "never throws"). (3) AC3 and AC4 needed tests only: the code was right. (4) Alerts carry ids and a reason, never an entry's payload; the account-deletion row says "contact included": left for the planner. (5) Mutants ran through the own test file of each change, not the full suite.
