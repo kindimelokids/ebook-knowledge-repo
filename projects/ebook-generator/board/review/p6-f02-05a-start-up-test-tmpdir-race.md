@@ -74,9 +74,12 @@ VERDICT: PASS
 Notes: Scope 7533b8d (test-first) then 1ee8db2 (fix); only the declared file changed, no new dependency. AC4 guarantee: the app's folder is created at <own>/ebook-app-pg-*, and child processes report os.tmpdir() = <own>. The author's mutant (settle() not removing the folder) fails both AC4 tests, so it is killed. Concurrency: the fixed file ran 10 times while a full npm test ran back to back in a second worktree; 10/10 runs passed 5/5, and both concurrent suites passed (389 tests, 388 pass, 1 skip). Trial merge onto 5fb0163: npm test 389 (388 pass, 0 fail, 1 skip), tsc 0, build 0; merge aborted. The "LOCAL_PG_PORT with another folder's data" failures are this same test on master, without the fix. Nothing in test/ or tests/ lists the machine-wide temp folder any more.
 ````
 
+- Closure: Passed round 1; findings 1 and 2 to `.m1-gathered`; merged at b527063.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): seeded at the closure of `p6-f04-01-dated-disclaimer-wording.m2-gathered` (the flake its reviewer's trial merge and merge-card hit). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-2f0ca3a9: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9 (implementer): built; only `test/start-up-database-app.test.ts` changed. Released to review.
 - 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: released to review/ (round 1). fixed; temp-folder check scoped to the run's own TMPDIR folder
+- 2026-12-30 s-Prashants-MacBook-Pro-2f0ca3a9: round 1 PASS; merged at b527063; closed.
