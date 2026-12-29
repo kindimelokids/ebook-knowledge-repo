@@ -4,7 +4,7 @@ title: "Render a Course book's screen PDF with Typst and count its pages"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
@@ -178,3 +178,4 @@ closed — it is **not** parked.
 
 See standards/review-loop.md#the-split.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to done/. round 2 split into 1 fix card(s)
