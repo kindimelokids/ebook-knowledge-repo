@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test]
-depends_on: [p6-f02-07-per-book-payment, p6-f02-10-sensitive-tick-or-confirm]
+depends_on: [p6-f02-07-per-book-payment, p6-f02-10-sensitive-tick-or-confirm, p6-f02-map-sync-2]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -93,3 +93,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
 - 2026-12-29 coordinator: coordinator edit 2026-12-29 (p6-f02-map-sync round 1): the module map changed what this card builds or calls; see `architecture/known-issues-architecture.md` §p6-f02-map-sync rows 5, 6 and 13: `app` keeps the wiring, in the worker entry, as `billing.on('PaymentConfirmed', orders.onPaymentConfirmed)` and `billing.on('PaymentFailed', orders.onPaymentFailed)`; event registration is `on`, not `subscribe` (the plan's start); `orders` registers nothing itself. No criterion changed.
 - 2026-12-29 coordinator edit 2026-12-29 (m1 round 2 finding 3): `ebook-app/test` appended to `modules:`. A card that adds a conditional that draws words must add it to `KNOWN` in `ebook-app/test/helpers/conditionals.ts` (and sometimes extend `test/helpers/explore.ts`), or the suite stays red. This serialises it with the other screen cards until `p6-f02-01-order-form.m2-gathered` moves `KNOWN` into the modules; that card removes this entry.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (coordinator edit): now depends on `p6-f02-map-sync-2` (the map rows for `createOrders`' content-policy instance, `listFor`, `refundUnclaimed`, and `jobs`/`db`); added to `depends_on`. No criterion changed.

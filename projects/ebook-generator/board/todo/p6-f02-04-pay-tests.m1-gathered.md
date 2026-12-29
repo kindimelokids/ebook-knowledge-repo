@@ -27,7 +27,7 @@ created: 2026-12-29
 
 ## Goal
 
-Source: review of `p6-f02-04-pay-tests` round 2, 2026-12-29 (Lows 7-10, verbatim below). The Mediums 3-6 of the same
+Source: review of `p6-f02-04-pay-tests` round 2, 2026-12-29 (Lows 7-10, verbatim below), and of `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` round 1, 2026-12-29 (findings 2 and 3, AC5-AC6). The Mediums 3-6 of the same
 review are fixed in `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key`, which this card follows (it edits the same files).
 Finding 8 is in the parent card's Pre-flight AC table: the parent is closed, so fix the count in the fix card's table or
 in `tests/f02-pay/VERIFY.md`, and state which.
@@ -42,7 +42,11 @@ in `tests/f02-pay/VERIFY.md`, and state which.
   > | 9 | Low | tests/f02-pay/jobs.test.ts:201-204, :217-222, :239-242 | These tests count every row of `jobs_keys`. The map's `jobs.lost` schedule enqueues keys `jobs:lost:<slot>` every 10 minutes. | If a slot key is written while one of these counts is being taken (around a :x0 boundary), P1, P2 or the payload test fails on a correct `jobs`. Rare. |
 - [ ] AC4 — Low 10, as the reviewer wrote it:
   > | 10 | Low | tests/f02-pay/billing-events.test.ts:83; billing-pay.test.ts:340-345 | Two checks are looser than the map. The enqueue-fault test accepts a thrown error ("an error is an answer too"), but the map says `handleProviderEvent` "never throws". The alert test doesn't check `lang` `'en'` or the params `providerPaymentId` and `rowState`. | A `handleProviderEvent` that throws on an enqueue failure, or an alert without `providerPaymentId` or `rowState`, passes. |
-- [ ] AC5 — Run with ADR 0010's command on `tests/f02-pay/*.test.ts`: every failure names a missing module, no import
+- [ ] AC5 — `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` round 1 finding 2 (Medium), as the reviewer wrote it:
+  > | 2 | Medium | tests/f02-pay/billing-pay.test.ts:336-338; VERIFY.md:80 | The alert key must contain billing's own `paymentId`. This card's AC2 says "that payment's own id (the provider payment id the alert carries)". KI §p6-f02-map-sync round 2 finding 1 makes p6-f09-03 the card that defines "a key for a held capture". The check at :344-346, that the keys differ, is all the HANDOFF decision ("one key per payment and reason") needs. | Scratch run: the key `alert:<providerPaymentId>:capture-mismatch` is unique per payment and meets the decision, yet it fails "the key … does not hold this payment's id pay_…". If p6-f09-03 builds the key from the provider payment id, as AC2's wording suggests, this test fails on a billing that keeps the decision. 09-03 must then bend its key or edit a suite it does not hold. |
+- [ ] AC6 — `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` round 1 finding 3 (Low), as the reviewer wrote it:
+  > | 3 | Low | tests/f02-pay/jobs.test.ts:156-181 | Medium 5 is closed for "no worker", but nothing proves that the cron actually sends an occurrence. AC5 allowed triggering the worker by hand, so this is not against the card. | Mutant: pg-boss built with `schedule: false`. The schedule row is still written, the worker sweeps any entry it is given, and all 19 jobs tests pass (6 of 6 under the name filter). In the running app no `jobs.lost` occurrence is ever sent, so a waiting entry that retention deletes never gets its `giveUp`. |
+- [ ] AC7 — Run with ADR 0010's command on `tests/f02-pay/*.test.ts`: every failure names a missing module, no import
   error; `tsc --noEmit` on the suite is clean.
 
 ## Files to load
@@ -69,3 +73,4 @@ in `tests/f02-pay/VERIFY.md`, and state which.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written from `p6-f02-04-pay-tests` round 2 Lows 7-10. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: AC5 and AC6 added from `p6-f02-04-pay-tests.f1-refunds-out-and-alert-key` round 1 findings 2 and 3 (verbatim).
