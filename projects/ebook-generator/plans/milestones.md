@@ -25,7 +25,7 @@
 
 | | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
 |---|---|---|---|---|
-| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 10 | **5** (`f02-08` closed 2026-12-30; `f03-04` in progress) | 5 |
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 10 | **5** (`f02-08` closed 2026-12-30; `f03-04` in review) | 5 |
 | B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 46 | 10 |
 | C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 37 | 22 |
 | D | Hindi and other languages: Hindi book PDFs, the language checks, fonts, app language, every word in both | 15 | 51 | 5 |
@@ -63,7 +63,7 @@ refused if called; on the no-network fake AI it is refused outside tests.
 
 | # | Card | Why it is on the path | Hours |
 |---|---|---|---|
-| 1 | `f03-04-compose-course-book` (in progress) | `layout`: the course template and its picture places | 3-4 |
+| 1 | `f03-04-compose-course-book` (in review) | `layout`: the course template and its picture places | 3-4 |
 | 2 | `f03-05-render-screen-pdf` | `render`: the English screen PDF, its page count; refuses a missing Typst or font | 3-4 |
 | 3 | `f03-10-attempt-makes-book` | `generation`: writes, illustrates and fits one attempt | 3-4 |
 | 4 | `f03-17-one-attempt-in-the-worker` (new) | `start`, the checks, save or failure record, `status`, a crash after the save | 3-4 |
@@ -76,7 +76,7 @@ before `f03-17`), `f02-16-form-refuses-what-a-cannot-make` (new; after `f03-04` 
 
 | Step | Claimable together (`claim.sh` permitting) |
 |---|---|
-| 1 | `f03-04` (in progress), `f03-17a` |
+| 1 | `f03-04` (in review), `f03-17a` |
 | 2 | `f03-05`, `f02-16` |
 | 3 | `f03-10`, `f08-12` |
 | 4 | `f03-17` |
@@ -208,7 +208,7 @@ each; A has none.
 
 | Card | Milestone | Advice |
 |---|---|---|
-| `f03-04-compose-course-book` (in progress) | A | step 1; its implementer cuts its Hindi part to `f03-04a` (D) |
+| `f03-04-compose-course-book` (in review) | A | step 1; its implementer cuts its Hindi part to `f03-04a` (D) |
 | `f02-08-form-complete-and-pages` (done 2026-12-30, while this card ran) | A | nothing |
 | `f03-08-attempt-policy-tests` (review, round 2) | C | finish this round, then stop: its suite is C's (the policy) |
 | `f03-01…m1-gathered.f1-all-caps-english` (review) | D | finish this round; then run `.f3`, `.f2` in side slots rather than pause: the open chain holds `writer`, which B's writer cards need |

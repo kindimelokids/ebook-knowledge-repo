@@ -15,7 +15,7 @@
 
 ## State right now
 
-**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is a chain of 5 cards (about 15-20 h; `p6-f03-04` in progress), 9 cards in all; B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
+**Milestones A-F (owner, 2026-12-30): local use first, English first, essentials first.** Every open card has `milestone:` A-F or `side`; [plans/milestones.md](../plans/milestones.md) has each one's path, demo and measured chain. A, an English course book ordered locally with no payment and its PDF downloaded, is a chain of 5 cards (about 15-20 h; `p6-f03-04` in review), 9 cards in all; B-E wait on eleven later-milestone edges until `p5-reorder-milestones-b-to-e`.
 
 **Phase 1 (research) is done: its gate passed on 2026-12-21 (`p1-08`, round 1 PASS).** 308 claims in six files were checked by 51
 agents, one per cluster; the 23 findings were corrected, and fresh agents checked every changed claim again.
@@ -50,7 +50,7 @@ a sample paragraph of our own (`ai-cost` C3.3), so whether a book fits the ₹20
 
 ## Next action
 
-**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: `p6-f03-04` (in progress) → `p6-f03-05` →
+**Milestone order (2026-12-30, `p5-replan-milestones-a-f`):** A's path first: `p6-f03-04` (in review) → `p6-f03-05` →
 `-10` → `p6-f03-17` → `p6-f02-17`; beside it `p6-f03-17a` (claimable now), `p6-f02-16` → `p6-f08-12`, `p6-f03-17b`.
 **Owner, once, before A's demo** (no agent does these): `AI_LIVE=on` in `ebook-app/.env.local` (else the fake AI, and
 no book); Typst 0.15.1 from its release archive; copy `Avenir Next.ttc` and `Charter.ttc` from `/System/Library/Fonts`
