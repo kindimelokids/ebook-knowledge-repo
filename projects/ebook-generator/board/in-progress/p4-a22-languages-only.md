@@ -4,15 +4,15 @@ title: "Narrow ADR 0011 to languages per feature, keeping src/app whole, with an
 phase: 4
 agent: architect
 reviewer: reviewer-architecture
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/INDEX.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/board/todo/p5-milestone-reorder.md]
 depends_on: []
 milestone: M2
 repo: knowledge-repo
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T23:15:00+0530
+branch: 
 ---
 
 # p4-a22-languages-only — ADR 0011: `languages` per feature, `src/app` whole
@@ -74,3 +74,4 @@ chain gain. Coordinator decision 2026-12-29 (owner-delegated, recommended option
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: seeded from the coordinator's decision on f1 round 1 finding 1 (2026-12-29).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
