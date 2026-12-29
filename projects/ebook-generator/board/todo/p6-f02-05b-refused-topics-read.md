@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/content-policy, ebook-app/test]
-depends_on: [p6-f02-02-topic-check]
+depends_on: [p6-f02-migrations-path-bundles, p6-f02-02-topic-check]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -78,3 +78,4 @@ use, so `p6-f02-05`'s public refused-topics page lists exactly what `checkTopic`
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed.
+- 2026-12-29 coordinator: depends on `p6-f02-migrations-path-bundles` (Turbopack cannot resolve the migrations URL; found by 05a).
