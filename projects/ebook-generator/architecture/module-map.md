@@ -76,7 +76,8 @@ follow [ADR 0010](../adr/0010-test-tooling.md), and are listed the same way (`eb
 lists it whole as `ebook-app/src/app`, never one file in it (A22). **Takes effect when [ADR 0011](../adr/0011-app-route-split.md)
 is accepted and `p0f-65` is done:** a card names one route folder per route it edits (`ebook-app/src/app/library`; under
 `admin` and `api` one level deeper), each glue file directly in `src/app` by file, its `_wiring/<module>.ts`, and its words
-as `…/languages/catalogue/<fNN>` (`index.ts` for code); `ui-kit` and a sweep card's `src/app` stay whole; a proxy is `src/proxy.ts`, by file.
+as `…/languages/catalogue/<fNN>` (`index.ts` for code); `ui-kit` stays whole; the M3 sweeps name the M1-M3 routes; the worker entry
+`src/worker/index.ts` loads every `_wiring` file itself, so only a card changing the worker process names `ebook-app/src/worker`.
 
 ## Allowed calls
 

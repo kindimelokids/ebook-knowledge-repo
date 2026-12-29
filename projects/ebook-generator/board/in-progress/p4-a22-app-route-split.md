@@ -5,7 +5,7 @@ phase: 4
 agent: architect
 reviewer: reviewer-architecture
 status: in-progress
-modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md]
+modules: [projects/ebook-generator/adr/0011-app-route-split.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/module-map-choices.md, projects/ebook-generator/architecture/known-issues-architecture.md, projects/ebook-generator/prototypes/app-route-split, projects/ebook-generator/prototypes/INDEX.md, projects/ebook-generator/architecture/known-issues-architecture-part2.md, projects/ebook-generator/architecture/INDEX.md]
 depends_on: []
 milestone: M3
 repo: knowledge-repo
@@ -75,6 +75,16 @@ chain. This card writes the ADR and the map change. It writes no code, and it re
 - [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist (ADR card, and module-map card for the map part) on
   2026-12-29, 3 items fixed: the chain-link count in §Consequences re-counted from `run-output.txt` `-w`; three dropped
   edges that name a call restored (KEEP); `p6-f12-05`'s three page edges added (ADD); tie-breaking made deterministic (a copy run gave another 37-card path). Re-run from a copy under three hash seeds: identical output.
+- [x] Round 2, 2026-12-29: checked again against the same checklist after the round 1 fixes; prototype re-run from a copy
+  under two hash seeds, identical output.
+
+| AC | Evidence |
+|---|---|
+| AC1 | ADR 0011 Decisions 1-4, 7 and §Route folders (every folder at ebook-app `fb73e47` and every one a todo card creates, with its holders); `measure.py` `R` |
+| AC2 | ADR 0011 Decisions 5, 6, 8; before 52 (`depends_on` only) / 54 and after 48, in milestone order (E1, `run-output.txt` first lines) |
+| AC3 | ADR 0011 Decision 9 |
+| AC4 | `module-map.md` §Files no module owns (last sentence) and `module-map-choices.md` A22 amendment, both "takes effect when ADR 0011 is accepted"; `adr/INDEX.md` row 0011 |
+| AC5 | ADR 0011 §Consequences, Follow-ups: the planner step `p5-milestone-reorder` AC5 seeds, with the 4 edges to drop and 12 to add |
 
 ## Review
 
@@ -117,3 +127,15 @@ Notes: measure.py reproduces run-output.txt byte for byte (53/55/54/37/37) under
   module-map §Files no module owns and A22's amendment, both marked "takes effect when ADR 0011 is accepted".
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-29c28627'. ADR 0011 proposed; chain 53 -> 37 measured; awaiting reviewer-architecture
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/, claimed as 's-Prashants-MacBook-Pro-29c28627'. round 1 FAIL: Highs 1-3 to fix
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627 (architect, round 1 fixes, coordinator's instructions): verdict pasted under
+  Round 1. High 1: `measure.py` orders still-shared pairs by (milestone, today's order), in-flight first; honest number 54 → 48
+  (round 1 claimed 37); Decision 6 (`ui-kit` whole) re-decided on it (48 = 48); Decision 8 (owner-delegated, recommended
+  option): the M3 sweeps name the M1-M3 routes and words only, each M4 admin card carries its own words and checks; E6 and
+  Revisit fixed. High 2: rule REQ keeps upstream every card a card's Goal or ACs (or a Why sentence naming a call) rely on,
+  orders the module-only ones by milestone, checked by `-e` (no card loses one); Follow-ups list exactly 4 edges to drop and
+  12 to add; chain after them 48. High 3: Decision 4, the worker entry is `src/worker/index.ts`, made by `p6-f02-11`, which
+  loads every `_wiring/*.ts` by reading the folder; rejected: each card names it (49, 12 cards on one file). Mediums 4-10 and
+  Low 11 copied word for word to `architecture/known-issues-architecture-part2.md`; `known-issues-rule.sh` passes;
+  `architecture/INDEX.md` line counts updated. `modules:` gains `known-issues-architecture-part2.md` and
+  `architecture/INDEX.md` for that, on the coordinator's instruction; no in-flight card held either. Medium 10 also fixed
+  (the AC table above), as it costs one table.

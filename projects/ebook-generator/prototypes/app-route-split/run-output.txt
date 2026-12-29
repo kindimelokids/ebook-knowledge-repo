@@ -1,10 +1,10 @@
-depends_on only, as the board stands (plans/milestones.md method): 53
-before: 55 (dropped 0, re-serialised 70)
-  f02-07-per-book-payment > f02-05b-refused-topics-read > f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-04-compose-course-book > f03-05-render-screen-pdf > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f01-04-email-link-sign-in > f01-05-limits-on-link-requests > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f02-01-order-form.m2-gathered > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-11-characters-show > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-app split: 54 (dropped 2, re-serialised 77)
-  f02-07-per-book-payment > f02-05b-refused-topics-read > f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f03-04-compose-course-book > f03-05-render-screen-pdf > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f01-04-email-link-sign-in > f01-05-limits-on-link-requests > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f02-01-order-form.m2-gathered > f02-05a-order-draft-kept.m1-gathered > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-11-characters-show > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
-app+languages: 37 (dropped 8, re-serialised 160)
-  f02-07-per-book-payment > f02-05b-refused-topics-read > f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f02-01-order-form.m2-gathered > f02-05a-order-draft-kept.m1-gathered > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f05-08-type-attempt-tests > f05-09-attempt-makes-every-type > f05-10-every-type-e2e > f08-11-library-e2e > f12-09-hindi-end-to-end
+depends_on only, as the board stands (plans/milestones.md method): 52
+before: 54 (dropped 0, required 0, re-serialised 66; M3 cards with an M4 card upstream: 22)
+  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-01-order-form.m2-gathered > f02-05a-order-draft-kept.m1-gathered > f02-12-order-record > f03-04-compose-course-book > f03-05-render-screen-pdf > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f01-04-email-link-sign-in > f01-05-limits-on-link-requests > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-11-characters-show > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
+app split: 54 (dropped 2, required 5, re-serialised 66; M3 cards with an M4 card upstream: 22)
+  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-01-order-form.m2-gathered > f02-05a-order-draft-kept.m1-gathered > f02-12-order-record > f03-04-compose-course-book > f03-05-render-screen-pdf > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f01-04-email-link-sign-in > f01-05-limits-on-link-requests > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-01-admin-gate > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f04-11-characters-show > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f08-07-remake-a-missing-file > f08-09-admin-downloads > f08-10-admin-files-not-made > f12-05-public-pages-in-my-language > f12-06-change-app-language > f12-07-titles-in-their-own-script > f12-08-every-word-in-english-and-hindi > f12-09-hindi-end-to-end
+app+languages: 48 (dropped 8, required 13, re-serialised 90; M3 cards with an M4 card upstream: 18)
+  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-01-order-form.m2-gathered > f02-pending-test-suites.m2-gathered > f02-shared-test-postgres > f03-03-placeholder-pictures > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f12-05-public-pages-in-my-language > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f11-10-admin-e2e > f08-09-admin-downloads > f08-10-admin-files-not-made > f08-11-library-e2e > f12-09-hindi-end-to-end
   drop p6-f03-15-library-being-made -> p6-f01-04-email-link-sign-in
   drop p6-f02-12-order-record -> p6-f03-04-compose-course-book
   drop p6-f02-12-order-record -> p6-f03-09-notify-by-email-and-in-app
@@ -13,129 +13,185 @@ app+languages: 37 (dropped 8, re-serialised 160)
   drop p6-f01-07-refusals-and-sign-out -> p6-f09-04-refund-sweep-and-stop
   drop p6-f09-10-pending-and-extra-payment-failed -> p6-f11-01-admin-gate
   drop p6-f08-10-admin-files-not-made -> p6-f12-05-public-pages-in-my-language
-    f02-07-per>f02-05b-re: shared test test/content-policy-refused-topics.test.ts
-    f02-05b-re>f02-05-top: dep 
-    f02-05-top>f02-08-for: dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-08-for>f02-09-pri: dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-09-pri>f02-10-sen: dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-10-sen>f02-11-pay: dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-11-pay>f02-12-ord: dep src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-12-ord>f02-14-dea: dep src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f02-14-dea>f09-03-ref: dep 
-    f09-03-ref>f02-15-fai: dep 
-    f02-15-fai>f03-13-pro: dep src/app/orders src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
-    f03-13-pro>f03-14-rea: dep src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
-    f03-14-rea>f03-15-lib: dep src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
-    f03-15-lib>f03-16-eve: dep 
-    f03-16-eve>f01-06-sig: dep 
-    f01-06-sig>f01-07-ref: dep src/app/api/auth src/app/sign-in src/modules/accounts src/modules/languages/catalogue/f01 src/modules/ui-kit test/accounts.test.ts test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
-    f01-07-ref>f02-01-ord: shared src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/rendered-words.test.ts
-    f02-01-ord>f02-05a-or: shared src/modules/orders
-    f02-05a-or>f09-07-rec: shared src/modules/orders
-    f09-07-rec>f09-08-bil: dep src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
-    f09-08-bil>f09-09-dup: dep src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
-    f09-09-dup>f09-10-pen: dep src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
-    f09-10-pen>f11-04-ord: shared src/modules/orders
-    f11-04-ord>f11-05-adm: dep src/app/admin/orders src/modules/admin src/modules/languages/catalogue/f11 src/modules/orders
-    f11-05-adm>f11-06-own: dep src/modules/admin src/modules/languages/catalogue/f11
-    f11-06-own>f11-07-ove: dep src/modules/admin src/modules/languages/catalogue/f11
-    f11-07-ove>f04-12-pas: shared src/modules/orders
-    f04-12-pas>f05-11-cas: dep src/modules/orders
-    f05-11-cas>f05-04-lay: dep src/modules/languages/catalogue/f05
-    f05-04-lay>f05-06-lay: dep src/modules/languages/catalogue/f05 src/modules/layout src/modules/render
-    f05-06-lay>f05-07-lay: dep src/modules/languages/catalogue/f05 src/modules/layout src/modules/render
-    f05-07-lay>f05-08-typ: dep 
-    f05-08-typ>f05-09-att: dep 
-    f05-09-att>f05-10-eve: dep 
-    f05-10-eve>f08-11-lib: dep 
-    f08-11-lib>f12-09-hin: dep 
-app+languages+ui-kit: 37 (dropped 8, re-serialised 162)
-  f02-07-per-book-payment > f02-05b-refused-topics-read > f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-12-order-record > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f02-01-order-form.m2-gathered > f02-05a-order-draft-kept.m1-gathered > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f05-08-type-attempt-tests > f05-09-attempt-makes-every-type > f05-10-every-type-e2e > f08-11-library-e2e > f12-09-hindi-end-to-end
-app cards 42 start earlier 36 all open cards earlier 84 of 141
-  f02-05-topic-refusal-on-form           depth  3 ->  3
-  f02-08-form-complete-and-pages         depth  4 ->  4
-  f02-09-price-shown-and-held            depth  5 ->  5
-  f02-10-sensitive-tick-or-confirm       depth  6 ->  6
-  f02-11-pay-accepts-order               depth  7 ->  7
-  f02-12-order-record                    depth  8 ->  8
-  f03-09-notify-by-email-and-in-app      depth  9 ->  1
-  f03-12-attempts-to-the-callers-policy  depth 13 ->  5
-  f02-14-deadlines-and-delay-notice      depth 14 ->  9
-  f09-03-refund-decided-and-issued       depth 15 -> 10
-  f02-15-failed-order-refund             depth 16 -> 11
-  f03-13-progress-page                   depth 17 -> 12
-  f03-14-ready-notice                    depth 18 -> 13
-  f03-15-library-being-made              depth 19 -> 14
-  f01-06-sign-in-screens                 depth 22 -> 16
-  f01-07-refusals-and-sign-out           depth 23 -> 17
-  f02-01-order-form.m2-gathered          depth 24 -> 18
-  f09-04-refund-sweep-and-stop           depth 25 -> 12
-  f09-06-public-prices                   depth 26 -> 13
-  f09-07-receipt                         depth 27 -> 20
-  f09-08-billing-country                 depth 28 -> 21
-  f09-10-pending-and-extra-payment-fail  depth 30 -> 23
-  f11-01-admin-gate                      depth 31 -> 19
-  f11-03-tier-prices-and-limits          depth 32 -> 20
-  f11-04-orders-and-order-page           depth 33 -> 24
-  f11-05-admin-refunds-a-book            depth 34 -> 25
-  f11-06-owner-refund-calls              depth 35 -> 26
-  f11-07-overdue-orders                  depth 36 -> 27
-  f11-08-book-cost                       depth 37 -> 28
-  f11-09-admin-billing-country           depth 38 -> 29
-  f04-12-passed-and-disclaimer-shown     depth 40 -> 28
-  f05-11-case-and-picture-off-sale       depth 41 -> 29
-  f08-04-download-a-version              depth 45 -> 29
-  f08-05-book-page                       depth 46 -> 30
-  f08-06-my-library-list                 depth 47 -> 31
-  f08-07-remake-a-missing-file           depth 48 -> 32
-  f08-09-admin-downloads                 depth 49 -> 33
-  f08-10-admin-files-not-made            depth 50 -> 34
-  f12-05-public-pages-in-my-language     depth 51 -> 32
-  f12-06-change-app-language             depth 52 -> 33
-  f12-07-titles-in-their-own-script      depth 53 -> 35
-  f12-08-every-word-in-english-and-hind  depth 54 -> 36
-  route (whole) ['f12'] 2
-  route _wiring/accounts.ts ['f01'] 1
-  route _wiring/billing.ts ['f02', 'f09'] 3
-  route _wiring/blob-store.ts ['f08'] 1
-  route _wiring/content-policy.ts ['f02'] 1
-  route _wiring/generation.ts ['f03'] 1
-  route _wiring/library.ts ['f08'] 2
-  route _wiring/messaging.ts ['f01', 'f03'] 2
-  route _wiring/notifications.ts ['f03'] 1
-  route _wiring/orders.ts ['f02', 'f03'] 5
-  route account ['f01', 'f12'] 2
-  route admin ['f11'] 1
-  route admin/costs ['f11'] 1
-  route admin/orders ['f08', 'f11'] 4
-  route admin/overdue ['f08', 'f11'] 2
-  route admin/payments ['f11'] 1
-  route admin/prices ['f11'] 1
-  route api/admin ['f11'] 1
-  route api/admin/library ['f08'] 1
-  route api/admin/orders ['f11'] 1
-  route api/admin/payments ['f11'] 1
-  route api/admin/prices ['f11'] 1
-  route api/auth ['f01'] 2
-  route api/lang ['f12'] 2
-  route api/library ['f08'] 1
-  route api/payments ['f02', 'f09'] 3
-  route billing ['f09'] 1
-  route blob ['f08'] 1
-  route conditionals.known.ts ['f02'] 1
-  route d ['f08'] 1
-  route layout.tsx ['f12'] 1
-  route library ['f03', 'f08'] 4
-  route link-refused ['f08'] 1
-  route new ['f02', 'f05', 'f09'] 7
-  route notices ['f03'] 1
-  route orders ['f02', 'f03', 'f04', 'f09'] 5
-  route page-context.ts ['f12'] 1
-  route page.tsx ['f12'] 1
-  route pay ['f02', 'f09'] 3
-  route prices ['f09'] 2
-  route receipts ['f09'] 1
-  route refused-topics ['f02'] 1
-  route sign-in ['f01'] 2
-  route sign-up ['f01'] 1
-  route terms ['f08'] 1
+  require (M) p6-f02-12-order-record -> p6-f03-09-notify-by-email-and-in-app
+  require (F) p6-f02-14-deadlines-and-delay-notice -> p6-f04-12-passed-and-disclaimer-shown
+  require (F) p6-f03-14-ready-notice -> p6-f04-12-passed-and-disclaimer-shown
+  require (M) p6-f04-12-passed-and-disclaimer-shown -> p6-f11-01-admin-gate
+  require (F) p6-f11-02-admin-refund-tests -> p6-f05-11-case-and-picture-off-sale
+  require (M) p6-f05-11-case-and-picture-off-sale -> p6-f11-03-tier-prices-and-limits
+  require (F) p6-f01-07-refusals-and-sign-out -> p6-f08-01-download-link-tests
+  require (F) p6-f03-15-library-being-made -> p6-f08-03-version-rules-tests
+  require (M) p6-f05-07-lay-out-picture-book -> p6-f08-04-download-a-version
+  require (M) p6-f01-07-refusals-and-sign-out -> p6-f09-04-refund-sweep-and-stop
+  require (M) p6-f01-07-refusals-and-sign-out -> p6-f11-01-admin-gate
+  require (M) p6-f09-10-pending-and-extra-payment-failed -> p6-f11-01-admin-gate
+  require (M) p6-f12-05-public-pages-in-my-language -> p6-f08-10-admin-files-not-made
+  M3 waiting on M4: f05-04-lay f05-06-lay f05-07-lay f05-08-typ f05-09-att f05-11-cas f08-01-dow f08-04-dow f08-05-boo f08-06-my- f08-07-rem f08-08-rul f12-02-boo f12-04-the f12-05-pub f12-06-cha f12-07-tit f12-08-eve
+  M4 -> M3 depends_on edges left: f11-02-adm>f05-11-cas f11-01-adm>f08-01-dow f04-13-val>f12-02-boo
+  upstream lost by f01-04-email-link-sign-in: 16; relied on (F) and lost: []
+  upstream lost by f01-05-limits-on-link-requests: 16; relied on (F) and lost: []
+  upstream lost by f03-04-compose-course-book: 8; relied on (F) and lost: []
+  upstream lost by f03-05-render-screen-pdf: 8; relied on (F) and lost: []
+  upstream lost by f03-10-attempt-makes-book: 7; relied on (F) and lost: []
+  upstream lost by f03-11-save-only-a-passing-book: 7; relied on (F) and lost: []
+  upstream lost by f03-worker-adapters: 1; relied on (F) and lost: []
+  upstream lost by f04-02-disclaimer-page-drawn: 8; relied on (F) and lost: []
+  upstream lost by f04-11-characters-show: 32; relied on (F) and lost: []
+  upstream lost by f04-12-passed-and-disclaimer-shown: 25; relied on (F) and lost: []
+  upstream lost by f04-13-validator-e2e: 25; relied on (F) and lost: []
+  upstream lost by f05-02-shared-front-pages: 8; relied on (F) and lost: []
+  upstream lost by f05-04-lay-out-case-book: 14; relied on (F) and lost: []
+  upstream lost by f05-06-lay-out-how-to-book: 14; relied on (F) and lost: []
+  upstream lost by f05-07-lay-out-picture-book: 14; relied on (F) and lost: []
+  upstream lost by f05-08-type-attempt-tests: 14; relied on (F) and lost: []
+  upstream lost by f05-09-attempt-makes-every-type: 14; relied on (F) and lost: []
+  upstream lost by f05-10-every-type-e2e: 14; relied on (F) and lost: []
+  upstream lost by f05-11-case-and-picture-off-sale: 14; relied on (F) and lost: []
+  upstream lost by f08-03-version-rules-tests: 24; relied on (F) and lost: []
+  upstream lost by f08-04-download-a-version: 7; relied on (F) and lost: []
+  upstream lost by f08-05-book-page: 7; relied on (F) and lost: []
+  upstream lost by f08-06-my-library-list: 7; relied on (F) and lost: []
+  upstream lost by f08-07-remake-a-missing-file: 7; relied on (F) and lost: []
+  upstream lost by f08-08-rules-across-versions: 7; relied on (F) and lost: []
+  upstream lost by f12-01-language-check-tests: 32; relied on (F) and lost: []
+  upstream lost by f12-02-book-text-in-its-language: 25; relied on (F) and lost: []
+  upstream lost by f12-04-theme-fonts-draw-every-character: 14; relied on (F) and lost: []
+  upstream lost by f12-05-public-pages-in-my-language: 39; relied on (F) and lost: []
+  upstream lost by f12-06-change-app-language: 39; relied on (F) and lost: []
+  upstream lost by f12-07-titles-in-their-own-script: 39; relied on (F) and lost: []
+  upstream lost by f12-08-every-word-in-english-and-hindi: 22; relied on (F) and lost: []
+    f02-05-top(M1)>f02-08-for(M1): dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-08-for(M1)>f02-09-pri(M1): dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-09-pri(M1)>f02-10-sen(M1): dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-10-sen(M1)>f02-11-pay(M1): dep src/app/new src/modules/languages/catalogue/f02 src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f02-11-pay(M1)>f02-01-ord(M1): shared src/app/new src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/rendered-words.test.ts
+    f02-01-ord(M1)>f02-pendin(M1): shared test/package-scripts.test.ts
+    f02-pendin(M1)>f02-shared(M1): shared package.json
+    f02-shared(M1)>f03-03-pla(M2): shared package.json
+    f03-03-pla(M2)>f03-10-att(M2): dep 
+    f03-10-att(M2)>f03-11-sav(M2): dep src/modules/generation
+    f03-11-sav(M2)>f03-12-att(M2): dep src/modules/generation
+    f03-12-att(M2)>f02-14-dea(M2): dep 
+    f02-14-dea(M2)>f09-03-ref(M3): dep 
+    f09-03-ref(M3)>f02-15-fai(M3): dep 
+    f02-15-fai(M3)>f03-13-pro(M3): dep src/app/orders src/modules/orders test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts
+    f03-13-pro(M3)>f03-14-rea(M3): dep src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f03-14-rea(M3)>f03-15-lib(M3): dep src/modules/languages/catalogue/f03 src/modules/orders src/modules/ui-kit test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/order-form-app.test.ts test/orders-draft.test.ts test/orders-form.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f03-15-lib(M3)>f03-16-eve(M3): dep 
+    f03-16-eve(M3)>f01-06-sig(M3): dep 
+    f01-06-sig(M3)>f01-07-ref(M3): dep src/app/api/auth src/app/sign-in src/modules/accounts src/modules/languages/catalogue/f01 src/modules/ui-kit test/accounts.test.ts test/helpers/conditionals.ts test/helpers/explore.ts test/helpers/rendered.ts test/languages.test.ts test/rendered-words.test.ts test/ui-kit.test.ts
+    f01-07-ref(M3)>f09-04-ref(M3): dep 
+    f09-04-ref(M3)>f09-05-own(M3): dep src/modules/billing
+    f09-05-own(M3)>f09-07-rec(M3): dep src/modules/billing
+    f09-07-rec(M3)>f09-08-bil(M3): dep src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-08-bil(M3)>f09-09-dup(M3): dep src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-09-dup(M3)>f09-10-pen(M3): dep src/modules/billing src/modules/languages/catalogue/f09 src/modules/orders
+    f09-10-pen(M3)>f04-12-pas(M3): shared src/app/orders src/modules/orders
+    f04-12-pas(M3)>f05-11-cas(M3): dep src/modules/orders
+    f05-11-cas(M3)>f05-04-lay(M3): dep src/modules/languages/catalogue/f05
+    f05-04-lay(M3)>f05-06-lay(M3): dep src/modules/languages/catalogue/f05 src/modules/layout src/modules/render
+    f05-06-lay(M3)>f05-07-lay(M3): dep src/modules/languages/catalogue/f05 src/modules/layout src/modules/render
+    f05-07-lay(M3)>f08-04-dow(M3): dep 
+    f08-04-dow(M3)>f08-05-boo(M3): dep src/modules/languages/catalogue/f08 src/modules/library src/modules/ui-kit
+    f08-05-boo(M3)>f08-06-my-(M3): dep src/app/library src/modules/languages/catalogue/f08 src/modules/library src/modules/orders src/modules/ui-kit
+    f08-06-my-(M3)>f12-05-pub(M3): shared src/modules/orders src/modules/ui-kit
+    f12-05-pub(M3)>f11-03-tie(M4): shared src/modules/catalog
+    f11-03-tie(M4)>f11-04-ord(M4): dep src/modules/admin src/modules/languages/catalogue/f11
+    f11-04-ord(M4)>f11-05-adm(M4): dep src/app/admin/orders src/modules/admin src/modules/languages/catalogue/f11 src/modules/orders
+    f11-05-adm(M4)>f11-06-own(M4): dep src/modules/admin src/modules/languages/catalogue/f11
+    f11-06-own(M4)>f11-07-ove(M4): dep src/modules/admin src/modules/languages/catalogue/f11
+    f11-07-ove(M4)>f11-08-boo(M4): dep src/modules/admin src/modules/languages/catalogue/f11
+    f11-08-boo(M4)>f11-09-adm(M4): dep src/modules/admin src/modules/languages/catalogue/f11
+    f11-09-adm(M4)>f11-10-adm(M4): dep 
+    f11-10-adm(M4)>f08-09-adm(M4): dep 
+    f08-09-adm(M4)>f08-10-adm(M4): dep src/modules/admin src/modules/languages/catalogue/f08
+    f08-10-adm(M4)>f08-11-lib(M4): dep 
+    f08-11-lib(M4)>f12-09-hin(M4): dep 
+app+languages+ui-kit: 48 (dropped 8, required 13, re-serialised 89; M3 cards with an M4 card upstream: 18)
+  f02-05-topic-refusal-on-form > f02-08-form-complete-and-pages > f02-09-price-shown-and-held > f02-10-sensitive-tick-or-confirm > f02-11-pay-accepts-order > f02-01-order-form.m2-gathered > f02-pending-test-suites.m2-gathered > f02-shared-test-postgres > f03-03-placeholder-pictures > f03-10-attempt-makes-book > f03-11-save-only-a-passing-book > f03-12-attempts-to-the-callers-policy > f02-14-deadlines-and-delay-notice > f09-03-refund-decided-and-issued > f02-15-failed-order-refund > f03-13-progress-page > f03-14-ready-notice > f03-15-library-being-made > f03-16-every-order-ends-e2e > f01-06-sign-in-screens > f01-07-refusals-and-sign-out > f09-04-refund-sweep-and-stop > f09-05-owner-resolves-refund > f09-07-receipt > f09-08-billing-country > f09-09-duplicate-payment-refunded > f09-10-pending-and-extra-payment-failed > f04-12-passed-and-disclaimer-shown > f05-11-case-and-picture-off-sale > f05-04-lay-out-case-book > f05-06-lay-out-how-to-book > f05-07-lay-out-picture-book > f08-04-download-a-version > f08-05-book-page > f08-06-my-library-list > f12-05-public-pages-in-my-language > f11-03-tier-prices-and-limits > f11-04-orders-and-order-page > f11-05-admin-refunds-a-book > f11-06-owner-refund-calls > f11-07-overdue-orders > f11-08-book-cost > f11-09-admin-billing-country > f11-10-admin-e2e > f08-09-admin-downloads > f08-10-admin-files-not-made > f08-11-library-e2e > f12-09-hindi-end-to-end
+app cards 42 start earlier 27 all open cards earlier 66 of 140
+  f02-05-topic-refusal-on-form           M1 depth  1 ->  1
+  f02-08-form-complete-and-pages         M1 depth  2 ->  2
+  f02-09-price-shown-and-held            M1 depth  3 ->  3
+  f02-10-sensitive-tick-or-confirm       M1 depth  4 ->  4
+  f02-11-pay-accepts-order               M1 depth  5 ->  5
+  f02-01-order-form.m2-gathered          M1 depth  6 ->  6
+  f02-12-order-record                    M2 depth  8 ->  8
+  f03-09-notify-by-email-and-in-app      M2 depth  9 ->  9
+  f03-12-attempts-to-the-callers-policy  M2 depth 13 -> 12
+  f02-14-deadlines-and-delay-notice      M2 depth 14 -> 13
+  f09-03-refund-decided-and-issued       M3 depth 15 -> 14
+  f02-15-failed-order-refund             M3 depth 16 -> 15
+  f03-13-progress-page                   M3 depth 17 -> 16
+  f03-14-ready-notice                    M3 depth 18 -> 17
+  f03-15-library-being-made              M3 depth 19 -> 18
+  f01-06-sign-in-screens                 M3 depth 22 -> 20
+  f01-07-refusals-and-sign-out           M3 depth 23 -> 21
+  f09-04-refund-sweep-and-stop           M3 depth 24 -> 22
+  f09-06-public-prices                   M3 depth 25 -> 23
+  f09-07-receipt                         M3 depth 26 -> 24
+  f09-08-billing-country                 M3 depth 27 -> 25
+  f09-10-pending-and-extra-payment-fail  M3 depth 29 -> 27
+  f11-01-admin-gate                      M4 depth 30 -> 29
+  f11-03-tier-prices-and-limits          M4 depth 31 -> 37
+  f11-04-orders-and-order-page           M4 depth 32 -> 38
+  f11-05-admin-refunds-a-book            M4 depth 33 -> 39
+  f11-06-owner-refund-calls              M4 depth 34 -> 40
+  f11-07-overdue-orders                  M4 depth 35 -> 41
+  f11-08-book-cost                       M4 depth 36 -> 42
+  f11-09-admin-billing-country           M4 depth 37 -> 43
+  f04-12-passed-and-disclaimer-shown     M3 depth 39 -> 28
+  f05-11-case-and-picture-off-sale       M3 depth 40 -> 29
+  f08-04-download-a-version              M3 depth 44 -> 33
+  f08-05-book-page                       M3 depth 45 -> 34
+  f08-06-my-library-list                 M3 depth 46 -> 35
+  f08-07-remake-a-missing-file           M3 depth 47 -> 36
+  f08-09-admin-downloads                 M4 depth 48 -> 45
+  f08-10-admin-files-not-made            M4 depth 49 -> 46
+  f12-05-public-pages-in-my-language     M3 depth 50 -> 36
+  f12-06-change-app-language             M3 depth 51 -> 37
+  f12-07-titles-in-their-own-script      M3 depth 52 -> 38
+  f12-08-every-word-in-english-and-hind  M3 depth 53 -> 39
+  route _wiring/accounts.ts 1 f01-06
+  route _wiring/billing.ts 3 f02-11 f09-03 f09-04
+  route _wiring/blob-store.ts 1 f08-04
+  route _wiring/content-policy.ts 1 f02-05
+  route _wiring/generation.ts 1 f03-12
+  route _wiring/library.ts 2 f08-04 f08-07
+  route _wiring/messaging.ts 2 f01-06 f03-09
+  route _wiring/notifications.ts 1 f03-09
+  route _wiring/orders.ts 5 f02-05 f02-11 f02-14 f02-15 f03-14
+  route account 4 f01-07 f12-06 f12-07 f12-08
+  route admin 1 f11-01
+  route admin/costs 1 f11-08
+  route admin/orders 4 f08-09 f11-04 f11-05 f11-09
+  route admin/overdue 2 f08-10 f11-07
+  route admin/payments 1 f11-06
+  route admin/prices 1 f11-03
+  route api/admin 1 f11-01
+  route api/admin/library 1 f08-09
+  route api/admin/orders 1 f11-05
+  route api/admin/payments 1 f11-06
+  route api/admin/prices 1 f11-03
+  route api/auth 4 f01-06 f01-07 f12-07 f12-08
+  route api/lang 4 f12-05 f12-06 f12-07 f12-08
+  route api/library 3 f08-04 f12-07 f12-08
+  route api/payments 5 f02-11 f09-03 f09-10 f12-07 f12-08
+  route billing 3 f09-08 f12-07 f12-08
+  route blob 3 f08-04 f12-07 f12-08
+  route d 3 f08-04 f12-07 f12-08
+  route layout.tsx 3 f12-05 f12-07 f12-08
+  route library 6 f03-15 f08-05 f08-06 f08-07 f12-07 f12-08
+  route link-refused 3 f08-04 f12-07 f12-08
+  route new 10 f02-01 f02-05 f02-08 f02-09 f02-10 f02-11 f05-11 f09-08 f12-07 f12-08
+  route notices 3 f03-14 f12-07 f12-08
+  route orders 7 f02-12 f02-15 f03-13 f04-12 f09-10 f12-07 f12-08
+  route page-context.ts 3 f12-05 f12-07 f12-08
+  route page.tsx 3 f12-05 f12-07 f12-08
+  route pay 5 f02-11 f09-07 f09-10 f12-07 f12-08
+  route prices 4 f09-06 f09-08 f12-07 f12-08
+  route receipts 3 f09-07 f12-07 f12-08
+  route refused-topics 3 f02-05 f12-07 f12-08
+  route sign-in 5 f01-06 f01-07 f02-01 f12-07 f12-08
+  route sign-up 3 f01-06 f12-07 f12-08
+  route terms 3 f08-06 f12-07 f12-08
