@@ -135,7 +135,7 @@ q46 '## Review — round 2 outcome: SPLIT' q46-done
 for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-h c46-i c46-j c46-k c46-l c46-n c46-o1 c46-o2 c46-p c46-q c46-r; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
 # p0f-46.m1-gathered: cards for the reflog, hold and token checks, and a review that quotes a log heading.
-for c in c46m-12 c46m-13 c46m-14 c46m-15 c46m-21 c46m-pf c46m-u1 c46m-u2 c46m-36 c46-t1 c46-t2 c46-t3 \
+for c in c46m-12 c46m-13 c46m-14 c46m-15 c46m-21 c46m-pf c46m-u1 c46m-u2 c46m-u3 c46m-36 c46-t1 c46-t2 c46-t3 c46-t4 c46-t5 c46-t6 c46-qe c46-re \
          o46m-12 o46m-13 o46m-15 o46m-21 o46m-u1 o46m-a1 o46m-a2; do make_card todo "$c" </dev/null; done
 { printf '## Review\n\n'; round 1; printf 'VERDICT: FAIL\n\nIt quotes the end of a card:\n\n## Handoff log\n\n## Review — round 2 outcome: SPLIT\n\n'; round 2; printf 'VERDICT: FAIL\n'; } | pasted q46-hl 2
 make_card todo park <<'EOF'
@@ -1126,8 +1126,10 @@ check "46 AC2 ... and the claim is on origin"           in_col "$A" in-progress 
 reset_to_origin "$A"
 
 # A commit lands before ours, and ours is then amended or has a commit copied on top: ours takes
-# the user's file back, and must not be pushed. The message says so.
-landed_then() { # landed_then <card> <file> <hook command>
+# the user's file back. If the file is staged and on disk as it landed, the script puts it back in
+# HEAD with a commit of its own ("repaired"); if the user has edited it since, it does not touch it
+# ("held": see held_after). Either way this run pushes nothing.
+landed_then() { # landed_then <card> <file> <hook command> <repaired|held>
   local c="$1" f="$2"
   reset_to_origin "$A"; rm -f "$TMP/landed-46" "$A/$f"
   shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
@@ -1136,9 +1138,31 @@ fi ;; esac'
   printf '#!/bin/sh\ncase "$GIT_INDEX_FILE" in *factory-index*) ;; *) exit 0 ;; esac\n[ -e %s.v ] && exit 0\nunset GIT_INDEX_FILE\necho x > %s.v; git add %s.v\n%s\n' "$f" "$f" "$f" "$3" > "$A/.git/hooks/post-commit"; chmod +x "$A/.git/hooks/post-commit"
   check "46 AC2 a commit lands first, then ours changes ($3): refused" not_shimmed "$A" claim "$c"
   check "46 AC2 ... the user's commit is still in the history" equal "$(git -C "$A" log --format=%s | grep -c "^before $c\$")" 1
-  check "46 AC2 ... and the message says not to push"    says "Do NOT push"
-  check "46 AC2 ... and does not advise it"              silent "To keep it: git"
+  check "46 AC2 ... and does not advise a bare push"     silent "To keep it: git"
+  case "$4" in
+    repaired)
+      check "46m AC3 ... the user's file is back in HEAD"  equal "$(git -C "$A" show HEAD:$f 2>/dev/null)" x
+      check "46m AC3 ... and not only staged"              equal "$(git -C "$A" status --porcelain -- "$f")" ""
+      check "46m AC3 ... and the message says it was restored" says "restored"
+      check "46m AC3 ... and is not held"                  test ! -e "$A/.git/factory-no-push" ;;
+    held)
+      check "46 AC2 ... and the message says not to push"   says "Do NOT push"
+      check "46m AC3 ... and that it was not repaired"      says "not repaired"
+      check "46m AC3 ... and the file is left as the user has it" equal "$(tail -n 1 "$A/$f")" edited
+      check "46m AC3 ... and the hold is written"           test -f "$A/.git/factory-no-push" ;;
+  esac
   rm "$A/.git/hooks/post-commit"
+}
+# After a repair, the next script of the checkout runs, and what it pushes has the file.
+repaired_after() { # repaired_after <card> <file> <next card> <claim|release>
+  local c="$1" f="$2" nc="$3"
+  case "$4" in
+    claim)   check "46m AC3 the next claim runs"           run "$A" claim "$nc" ;;
+    release) check "46m AC3 the next release runs"         run "$A" release "$c" todo ;;
+  esac
+  git -C "$A" fetch -q
+  check "46m AC3 ... and origin's tip has the file"        equal "$(git -C "$A" show origin/master:$f 2>/dev/null)" x
+  check "46m AC3 ... with nothing left to push"            equal "$(git -C "$A" rev-list --count origin/master..HEAD)" 0
 }
 # The refusal must hold for the next script run in that checkout: it pushes whatever HEAD has.
 # It stays until the user's file is back in HEAD, or the user lifts it by hand.
@@ -1163,10 +1187,15 @@ held_after() { # held_after <card> <file> <next card> <how the next script is ru
             check "46m AC3 ... and pushes"               differ "$(git -C "$A" rev-parse origin/master)" "$tip" ;;
   esac
 }
-landed_then c46-q u32-46.txt "git commit -q -C HEAD -- u32-46.txt.v"
-held_after c46-q u32-46.txt c46-t1 claim commit
-landed_then c46-r u33-46.txt "git commit -q --amend -m 'my words' -- u33-46.txt.v"
-held_after c46-r u33-46.txt c46-t2 release remove
+landed_then c46-q u32-46.txt "git commit -q -C HEAD -- u32-46.txt.v" repaired
+repaired_after c46-q u32-46.txt c46-t1 claim
+landed_then c46-r u33-46.txt "git commit -q --amend -m 'my words' -- u33-46.txt.v" repaired
+repaired_after c46-r u33-46.txt c46-t2 release
+# The user has edited the file since: nothing is repaired over it, and the hold stops the next script.
+landed_then c46-qe u34-46.txt "git commit -q -C HEAD -- u34-46.txt.v; echo edited >> u34-46.txt" held
+held_after c46-qe u34-46.txt c46-t4 claim commit
+landed_then c46-re u35-46.txt "git commit -q --amend -m 'my words' -- u35-46.txt.v; echo edited >> u35-46.txt" held
+held_after c46-re u35-46.txt c46-t5 release remove
 rm -f "$A/.git/factory-no-push"; reset_to_origin "$A"
 
 # p0f-46.m1-gathered: which commit is ours must not depend on how long HEAD's reflog is, or on
@@ -1237,14 +1266,25 @@ check "46m AC4 ... with the claim"                    in_col "$A" in-progress c4
 fresh46
 
 # A commit lands first and our commit is then amended, with no reflog to prove which is ours: the
-# refusal still holds the next script back.
-shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
-  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > u17-46.txt && "'"$REAL_GIT"'" add u17-46.txt && "'"$REAL_GIT"'" commit -qm before -- u17-46.txt )
+# file is put back in HEAD all the same, or, if the user has edited it, the hold stops the next script.
+unproven() { # unproven <card> <file> <hook tail>
+  fresh46
+  shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > '"$2"' && "'"$REAL_GIT"'" add '"$2"' && "'"$REAL_GIT"'" commit -qm before -- '"$2"' )
 fi ;; esac'
-hook46 "echo x > u17-46.v; git add u17-46.v; $AMEND u17-46.v; git reflog expire --expire=now --all"
-check "46m AC3 a commit lands first, ours is amended, no reflog: refused" not_shimmed "$A" claim c46m-u2
+  hook46 "echo x > $2.v; git add $2.v; $AMEND $2.v; git reflog expire --expire=now --all$3"
+}
+unproven c46m-u2 u17-46.txt "; echo edited >> u17-46.txt"
+check "46m AC3 a commit lands first, ours is amended, no reflog, file edited: refused" not_shimmed "$A" claim c46m-u2
+check "46m AC3 ... and not repaired over the edit"      says "not repaired"
 held_after c46m-u2 u17-46.txt c46-t3 claim commit
-rm -f "$A/.git/hooks/post-commit"; fresh46
+unproven c46m-u3 u18-46.txt ""
+check "46m AC3 a commit lands first, ours is amended, no reflog: refused" not_shimmed "$A" claim c46m-u3
+check "46m AC3 ... the user's file is back in HEAD"      equal "$(git -C "$A" show HEAD:u18-46.txt 2>/dev/null)" x
+check "46m AC3 ... and not only staged"                  equal "$(git -C "$A" status --porcelain -- u18-46.txt)" ""
+rm -f "$A/.git/hooks/post-commit"
+repaired_after c46m-u3 u18-46.txt c46-t6 claim
+fresh46
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
 reset_to_origin "$A"
