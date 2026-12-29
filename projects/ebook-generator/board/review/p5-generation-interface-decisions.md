@@ -4,7 +4,7 @@ title: "Record the generation interface choices and the worker entry path in the
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/adr/INDEX.md, projects/ebook-generator/plans/INDEX.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md, projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/plans/feature-04-validator.md, projects/ebook-generator/plans/feature-08-library.md, projects/ebook-generator/plans/feature-09-payments.md, projects/ebook-generator/plans/feature-11-admin.md, projects/ebook-generator/plans/feature-12-languages.md, projects/ebook-generator/specs/features/known-issues-f03.md, projects/ebook-generator/board/todo/p6-f01-06-sign-in-screens.md, projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md, projects/ebook-generator/board/todo/p6-f08-07-remake-a-missing-file.md, projects/ebook-generator/board/todo/p6-f09-03-refund-decided-and-issued.md, projects/ebook-generator/board/todo/p6-f09-04-refund-sweep-and-stop.md]
 depends_on: []
 milestone: M1
@@ -13,7 +13,7 @@ created: 2026-12-30
 claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
 claimed_at: 2026-12-30T01:17:47+0530
 branch: 
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -119,6 +119,8 @@ Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in
   - Medium 3: AC6 folded into AC1. Low 4: Files to load names exact files. Low 5: `p6-f03-12` AC2 points at
     `generation.timers`. Low 6: notes on known-issues-f03 Low 9 and Medium 1. Low 7: `p6-f02-14` AC2 states `Date`.
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-30 coordinator: seeded from `p6-f03-08-attempt-policy-tests` round 1 findings 4 and 8, with decisions D1-D5
@@ -132,3 +134,4 @@ Notes: Commit b5778490 (11 files) reviewed; map, map-surface, plans, all todo/in
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to in-progress/. 
 - 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d (planner): round 1 fixes done (above); `modules:` gains the seven other
   plans, `known-issues-f03.md` and the five cards. Next: round 2, fresh `reviewer-plan`, Opus 5.5 at `medium`.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: released to review/ (round 2). 
