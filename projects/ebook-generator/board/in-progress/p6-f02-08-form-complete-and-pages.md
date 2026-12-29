@@ -4,13 +4,13 @@ title: "Be told of a missing field or an out-of-range page count; find the draft
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-form-complete.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts, ebook-app/src/modules/ui-kit, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/ui-kit.test.ts]
 depends_on: [p6-f02-05-topic-refusal-on-form, p6-f02-06-catalog-quote]
 milestone: M1
 repo: ebook-app
-claimed_by: 
-claimed_at: 
+claimed_by: s-Prashants-MacBook-Pro-c8968afb
+claimed_at: 2026-12-30T00:04:06+0530
 branch: card/p6-f02-08-form-complete-and-pages
 created: 2026-12-29
 ---
@@ -106,3 +106,4 @@ section of any other list is tagged with them.
   - (5) Wanted behaviour: a crafted, unoffered language is refused with the language field named, in the app as well as in `draft`. `parseForm` passes it through rather than returning null, so the action never throws "not an order form" for it. Update the `orders-topic-refusal.test.ts` case to match.
   - Update the tests in `orders-topic-refusal.test.ts` that the complete-form rule breaks (`askToGoOn` picks a type, a tier and a page count first). Keep what each one checks.
   - Map gap: the `orders.draft` refusal shapes for a missing field and a page range go to `architecture/known-issues-architecture-part2.md` as a map-sync note.
+- 2026-12-30 s-Prashants-MacBook-Pro-c8968afb: claimed.
