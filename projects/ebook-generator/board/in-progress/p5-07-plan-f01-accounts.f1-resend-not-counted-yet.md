@@ -3,7 +3,7 @@ id: p5-07-plan-f01-accounts.f1-resend-not-counted-yet
 title: Fix surviving finding — resend-not-counted-yet
 phase: 5
 agent: planner
-status: todo
+status: in-progress
 reviewer: reviewer-plan
 modules: [projects/ebook-generator/plans/feature-01-accounts.md, projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md, projects/ebook-generator/board/todo/p6-f01-04-email-link-sign-in.md, projects/ebook-generator/board/todo/p6-f01-05-limits-on-link-requests.md]
 depends_on: []
@@ -13,9 +13,9 @@ parent: p5-07-plan-f01-accounts
 depth: 1
 source: review of p5-07-plan-f01-accounts round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-29c28627
+claimed_at: 2026-12-29T07:26:28+0530
+branch: 
 ---
 
 # p5-07-plan-f01-accounts.f1-resend-not-counted-yet — fix surviving finding: resend-not-counted-yet
@@ -95,3 +95,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: created by split.sh from p5-07-plan-f01-accounts round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
