@@ -4,7 +4,7 @@ title: "See a refused topic refused on the form, with the reason and the public 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/helpers/server.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-05a-order-draft-kept.f1-language-cas-proven, p6-f02-05b-refused-topics-read]
 milestone: M1
@@ -166,3 +166,4 @@ Notes: Tip 2e68336 (tests-first 9379010); all 16 changed files inside modules. H
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): round 2 PASS. Merged into ebook-app master as 5fb0163 by `merge-card.sh` (first run exit 5 on the start-up tmpdir test only, known flake; rerun after 5 minutes passed: 388 tests, 387 pass, 0 fail, 1 skipped). Round 2 finding 1 (Medium) is AC4 of `p6-f02-05-topic-refusal-on-form.m1-gathered`.
 
 Closure: Passed. Round 2 finding 1 to `p6-f02-05-topic-refusal-on-form.m1-gathered` (AC4); round 1 Mediums 3, 5, 6 there too; Medium 7 and Low 8 to `architecture/known-issues-architecture-part2.md`.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to done/. Passed: round 2 VERDICT: PASS
