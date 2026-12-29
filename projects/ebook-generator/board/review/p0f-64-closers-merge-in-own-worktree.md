@@ -4,7 +4,7 @@ title: "A closer merges a card into ebook-app master in its own merge worktree, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md, factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T17:11:39+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -136,3 +136,4 @@ Notes: Passed: rejected push then re-merge; failing suite on the retry (break, n
 - 2026-12-29 coordinator: round 1 FAIL (2 Critical, 3 High). Scope changed (owner-delegated, recommended option): the copy-paste block becomes a tested script `factory/scripts/merge-card.sh <card-id> [--suite <cmd>]`; the standard says to run it and what its exit codes mean. Modules gain the script and its test; "a script" leaves Out of scope; findings 8-11 wording restored.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fixing
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 2 work. Tests first, then `merge-card.sh`; DoD section reduced to a pointer and the exit codes; Out of scope now lists cleanup.sh, worktree.sh, lib.sh as untouched. The merge worktree is detached at `WT_ROOT/merge/<id>`, which `cleanup.sh` lists by its directory name (the parent `merge/` is removed when empty, so it never shows as stray). cleanup.sh has no `--dry`; report mode is the default.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). round 2: merge-card.sh + tests; findings 1-11 addressed
