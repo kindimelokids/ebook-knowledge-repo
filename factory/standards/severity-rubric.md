@@ -18,7 +18,8 @@
 A severity is a statement about the defect, never about whether work may continue.
 Nothing in this rubric parks a card: a surviving Critical or High splits into a
 narrower card with a fresh loop ([review-loop.md](review-loop.md#the-split)), and
-at the decomposition limit it is accepted and recorded rather than left waiting.
+at the decomposition limit it is accepted and recorded, so no card waits. On a code card the scope
+that passed stays off main until its `risk-` card passes ([split-code-cards.md](split-code-cards.md)).
 
 Only **Critical and High** are ever fixed inside the review loop
 (see [review-loop.md](review-loop.md)). This is the single most important

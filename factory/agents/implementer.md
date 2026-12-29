@@ -36,14 +36,15 @@ Load nothing else. The card's `Files to load` is the whole budget.
 ## Method
 
 1. `factory/scripts/worktree.sh create <card-id>` — own branch, own worktree. A fix or `risk-`
-   card first makes its branch from its chain: definition-of-done.md §Split code cards, rule 2.
+   card first makes its branch at `origin/card/<last>`, the chain card that closed last:
+   `factory/standards/split-code-cards.md` §Starting a chain card.
 2. If tests do not exist yet, write them first and watch them fail.
 3. Implement against the module's public interface. Keep vendor types in adapters.
 4. Run the full suite, not just your tests.
 5. Commit in small steps with the card id in each message.
 6. Release to `review/`. After PASS or a split, follow
    `factory/standards/definition-of-done.md` §Closing order; a split card, or one passing while its
-   chain is open, pushes its branch and never merges it (§Split code cards).
+   chain is open, pushes its branch and never merges it (`split-code-cards.md` §Closing a chain card).
 
 ## Scope discipline
 

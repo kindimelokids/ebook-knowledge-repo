@@ -182,11 +182,9 @@ The script copies the reviewer from the parent. Name the one for what the findin
 card: the Pre-flight line and `Reviewer agent:`.
 
 The parent closes with the scope that passed; the surviving findings are no longer in it.
-On a code card its branch is **not merged**: the fix cards start from it, and the chain merges
-as one when its last card passes ([definition-of-done.md](definition-of-done.md#split-code-cards)).
-Until then main lacks that scope too, so a card that needs it depends on the chain's open card.
-Each fix card's code reviewer checks it: `git merge-base --is-ancestor origin/card/<parent> HEAD`
-succeeds on the fix branch, and fails with the app's main branch in place of `HEAD`.
+On a code card the parent's branch is **not merged**. Every fix card starts from the chain's tip,
+`origin/card/<last>` (the chain card that closed last), and the chain merges as one when its last
+card passes; the reviewer runs the base check. All of it: [split-code-cards.md](split-code-cards.md).
 
 Each fix card gets its own **fresh** two rounds, with reviewers who graded neither
 round of the parent. The author fills in the finding verbatim, its reproduction,
@@ -208,13 +206,14 @@ the parent, and prints the steps that are yours, in order:
 1. fill in the `risk-` card: the finding word for word, its severity, its reproduction, and
    what it costs to live with. Anyone may claim it later;
 2. add it to `board/HANDOFF.md` under Known gaps, so every future session reads it. That
-   is also how the owner hears of it, as information and not as a gate. **Nothing waits.**
+   is also how the owner hears of it, as information and not as a gate. **No card waits on the
+   board**; on a code card the scope that passed stays off main until the `risk-` card passes.
 3. record the Medium and Low findings ([Follow-up cards](#follow-up-cards)), then release the
    parent to `done/`.
 
-On a code card the branch still does not merge: the `risk-` card starts from it and merges the
-chain when it passes ([definition-of-done.md](definition-of-done.md#split-code-cards)). Its reviewer
-checks its branch as for a fix card ([The split](#the-split)).
+On a code card the branch still does not merge. The `risk-` card starts from the chain's tip,
+`origin/card/<last>`, which here is the accepted card itself, and merges the chain when it passes
+([split-code-cards.md](split-code-cards.md)); `split.sh`'s "It gates nothing" is wrong for it.
 
 An accepted limitation is a deliberate, recorded decision to proceed with a known
 defect. It is not the finding being dismissed: it keeps its severity, it keeps its

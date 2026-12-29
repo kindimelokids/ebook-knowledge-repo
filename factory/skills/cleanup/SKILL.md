@@ -20,7 +20,7 @@ When it runs, relative to the review, the merge and `done/`:
 **Before `release.sh <id> done`, by hand:**
 
 - [ ] Code card: branch merged into the app repo's main branch and pushed, or only pushed after a
-      split ([split code cards](../../standards/definition-of-done.md#split-code-cards)).
+      split ([split-code-cards.md](../../standards/split-code-cards.md#closing-a-chain-card)).
 - [ ] Temp files, scratch scripts and generated files not meant to be committed: deleted. No
       script does this; `cleanup.sh` only lists untracked files.
 - [ ] Debug logging, commented-out code and dead branches of code: removed.

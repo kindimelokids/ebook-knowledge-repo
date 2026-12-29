@@ -6,12 +6,13 @@
 | # | Standard | Read it when | Lines |
 |---|---|---|---|
 | 1 | [claim-protocol.md](claim-protocol.md) | **Every session, first thing.** Taking or finishing work. | ~205 |
-| 2 | [definition-of-done.md](definition-of-done.md) | Before moving a card out of `in-progress/`. | ~300 |
-| 3 | [review-loop.md](review-loop.md) | You are reviewing, or your output is being reviewed. | ~297 |
+| 2 | [definition-of-done.md](definition-of-done.md) | Before moving a card out of `in-progress/`. | ~290 |
+| 3 | [review-loop.md](review-loop.md) | You are reviewing, or your output is being reviewed. | ~296 |
 | 4 | [severity-rubric.md](severity-rubric.md) | Tagging or triaging a review finding. | ~65 |
 | 5 | [task-sizing.md](task-sizing.md) | Writing or splitting cards (planner). | ~70 |
 | 6 | [index-first.md](index-first.md) | Writing any document. | ~55 |
 | 7 | [design-principles.md](design-principles.md) | Writing or reviewing code and module boundaries. | ~85 |
+| 8 | [split-code-cards.md](split-code-cards.md) | A code card closes by split or accepted limitation, or you start, review or merge a card of its chain. | ~125 |
 
 `~` means within 10%. `cleanup.sh` reports a count that has drifted further.
 

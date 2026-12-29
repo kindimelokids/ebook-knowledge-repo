@@ -25,7 +25,7 @@ done depends on why; every case is in the table of
 - [ ] Medium/Low findings recorded: **new cards in `todo/`** on code, the **known-issues list** on a
       document ([review-loop.md](review-loop.md#follow-up-cards)).
 - [ ] **Ready to clean up**: a code card's branch is merged into the app's main branch and pushed
-      ([or only pushed](#split-code-cards)), its worktree has nothing uncommitted, and temp files are gone.
+      ([or only pushed](split-code-cards.md#closing-a-chain-card)), its worktree has nothing uncommitted, and temp files are gone.
 - [ ] The card's **handoff log** records what was done and what the next session needs.
 - [ ] Any document created opens with a priority-sorted **INDEX** ([index-first.md](index-first.md)).
 
@@ -34,7 +34,7 @@ done depends on why; every case is in the table of
 This is the only place that states the order; other documents point here.
 
 1. The review ends in one of [the three closures](#the-three-closures), recorded on the card.
-2. Code card: merge `card/<id>` into the app's main branch and push ([or only push it](#split-code-cards)).
+2. Code card: merge `card/<id>` into the app's main branch and push ([or only push it](split-code-cards.md#closing-a-chain-card)).
 3. Finish the universal gate: leftover findings filed, handoff log written, all committed.
 4. `factory/scripts/release.sh <id> done -m '<closure>'`
 5. **Straight after:** `factory/scripts/cleanup.sh --card <id> --apply`. It removes the
@@ -71,19 +71,9 @@ it beside it. Every other item in both gates applies to all three closures uncha
 
 ## Split code cards
 
-**Main never holds a known Critical or High** (owner 2026-12-23; at the depth guard owner-delegated
-2026-12-29, `p0f-26`). A chain is a split or accepted code card and every card whose `parent:` leads back to it.
-
-1. **The parent never merges,** nor does a child that passes while another chain card is not in
-   `done/`: it pushes `card/<id>` unmerged, which `cleanup.sh` keeps, and leaves the gate's merge
-   item unticked with that card's id beside it.
-2. **A child starts from the chain**, one at a time (it holds its parent's modules). `worktree.sh
-   create` uses `card/<child>` if it exists, else the app checkout's current branch, so first run
-   `git -C <app> fetch origin; git -C <app> branch --no-track card/<child> origin/card/<last>`,
-   `<last>` being the chain card that closed last. Push it under its own name.
-3. **The card that passes last merges the chain:** its branch holds every earlier card's commits,
-   so [step 2](#closing-order) merges it alone. Then delete each chain branch on origin and run
-   `cleanup.sh --card <id> --apply` for each earlier card.
+A code card that closes by split or accepted limitation never merges its branch, and neither does
+any card of its chain until the last passes: **main never holds a known Critical or High** (owner,
+2026-12-23). The rules, and how a child branches, are in [split-code-cards.md](split-code-cards.md).
 
 ## Which gate applies
 
