@@ -4,7 +4,7 @@ title: "Give the disclaimer wording in force when a book was ordered, per kind a
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/content-policy]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
@@ -12,6 +12,8 @@ claimed_by: s-Prashants-MacBook-Pro-94498ec3
 claimed_at: 2026-12-29T13:52:55+0530
 branch: card/p6-f04-01-dated-disclaimer-wording
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f04-01-dated-disclaimer-wording — The disclaimer wording in force when a book was ordered
@@ -91,3 +93,4 @@ Branch `card/p6-f04-01-dated-disclaimer-wording`, commit 5d58029; `test/content-
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
 - 2026-12-29 implementer (Sonnet 5.5): built test-first in `content-policy` only. The six wordings are DRAFTS written by the implementer, not taken from the spec (it has none): marked `status = 'draft'` and UNVERIFIED in the migration. Owner must approve all six; a native Hindi reader must check the Hindi ones (SPEC Left to Phase 4). No legal claim beyond "not advice, see a qualified professional". `createContentPolicy` gained an optional `now` clock; the topic check is untouched. First test run failed on a missing `pg` (worktree had no node_modules) rather than on the missing feature; it passed after `npm ci`. Released to review.
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: released to review/ (round 1). implemented, awaiting reviewer-code
