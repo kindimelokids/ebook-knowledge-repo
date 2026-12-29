@@ -4,7 +4,7 @@ title: "Plan feature 09 (pay), per-book payment only, for the core-first slice"
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: in-progress
+status: review
 modules: [projects/ebook-generator/specs/features/feature-09-payments.md, projects/ebook-generator/plans/feature-09-payments.md]
 depends_on: [p5-01-plan-f02-order, p5-02-plan-f03-generation]
 repo: knowledge-repo
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-a20c58c3
 claimed_at: 2026-12-29T06:43:32+0530
 branch: 
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -163,6 +163,8 @@ VERDICT: FAIL
 Notes: Checked card, plan, 11 cards, feature diff (inside modules, D1 weighed in Risk 3, 300 lines), module-map, provider-calls, deletion-payments §handoff, account-deletion, f02/f03/f01 cards. find 18 lists, known-issues-rule.sh exit 0; f09, spec, f02, f12, adr §3-§5, arch §1-§8 accounted; skipping f01, f04-f08, f10, f11 accepted. Exclusivity over 80 open cards (parent/child shared): 0 app pairs after 3e53797, no cycles/missing deps; 14 factory/planning pairs per Risk 13. Every route/subscription/worker card declares src/app; 05 and 09 rightly do not. Money design: idempotency (provider key, receipts read first, compare-and-set) and arch KI §1 f2, §2 f1, §8 f3 carried by 03-05; every money card xhigh with Sonnet high author; 06/11 exemptions justified; G6 carried; Risk 9 (a) sound. Not verifiable: whether the coordinator applies Risk 10's map rows before 03, 04, 06, 07 are claimed; whether p5-07's round-1 fix keeps p6-f01-07's id.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -183,3 +185,4 @@ Notes: Checked card, plan, 11 cards, feature diff (inside modules, D1 weighed in
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 1). plan and 11 cards p6-f09-01..11; billing.refund is p6-f09-03; coordinator edits in plan Risk 10
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to in-progress/. round 1 FAIL: fix High 1
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 FAIL (High 1). Fixed High 1: the owner alert goes `billing` → `messaging.send`, address from `billing`'s config `OWNER_ALERT_EMAIL`, words in `languages` added by `p6-f09-03` (which now declares `languages`); map edits in plan Risk 10. Mediums 2-8 and Lows 9-10 filed in `known-issues-f09.md`; Lows 9-10 fixed. Next: `reviewer-plan` round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). round 1 fix: High 1 owner alert route (billing -> messaging, OWNER_ALERT_EMAIL, words by p6-f09-03)
