@@ -4,7 +4,7 @@ title: "Write failing tests for an order job's attempts, deadlines, events and s
 phase: 6
 agent: test-writer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/tests/f03-generation, ebook-app/tests/PENDING]
 depends_on: [p6-f02-07-per-book-payment]
 milestone: M2
@@ -135,3 +135,4 @@ Notes: 36 of 36 fail today for the right reasons, with no import error. On the t
 - 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to review/ (round 1). failing suite written: 36 tests, all fail naming the missing behaviour
 - 2026-12-30 coordinator (owner-delegated: recommended option): `ebook-app/tests/PENDING` added to `modules:`. The card has to add its suite's PENDING line, and no active card holds the file. This clears pre-review (a).
 - 2026-12-30 coordinator decisions (owner-delegated, recommended option) for round 2: D1 worker entry `ebook-app/src/worker/index.ts`; D2 policy times are `Date` objects, `start` refuses a missing or invalid time, `lateAt >= endAt`, `maxAttempts` < 1; D3 no fixed attempt cap in `generation` (map A4); D4 `createGeneration` takes `validator: {judge}` as master's `createValidator` returns it and `freeChecks` as a separate plain function (A16); D5 the timers' own queue stays.
+- 2026-12-30 s-Prashants-MacBook-Pro-747442ec: released to in-progress/. round 1 FAIL: fixing Highs 1-7
