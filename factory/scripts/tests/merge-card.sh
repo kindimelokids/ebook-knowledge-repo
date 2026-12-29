@@ -5,7 +5,7 @@
 # Usage: factory/scripts/tests/merge-card.sh      exit 0 = all passed
 
 source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
-unset FACTORY_APP_MAIN FACTORY_MERGE_INSTALL FACTORY_MERGE_TRIES
+unset FACTORY_APP_MAIN FACTORY_MERGE_INSTALL FACTORY_MERGE_RACES FACTORY_MERGE_JITTER
 
 make_card in-progress c1 repo=ebook-app </dev/null
 build_sandbox
@@ -13,13 +13,18 @@ MC="${MERGE_CARD:-$A/factory/scripts/merge-card.sh}"
 [ -x "$MC" ] || abort "no executable merge-card.sh at $MC"
 M="$TMP/ebook-app-wt/a/merge/c1"          # WT_ROOT/merge/<card-id>
 ORIGIN="$TMP/aorigin.git"; RIVAL="$TMP/rival"; DECOY="$TMP/decoy"
-export FACTORY_MERGE_INSTALL=:
+export FACTORY_MERGE_INSTALL=: FACTORY_MERGE_JITTER=0
+# A sleep that does not wait: it logs its argument, and removes the lock file named in $TMP/unlock.
+mkdir -p "$TMP/fakebin"
+printf '#!/bin/sh\necho "$1" >> "%s/slept"\n[ -f "%s/unlock" ] && rm -f "$(cat "%s/unlock")"\nexit 0\n' "$TMP" "$TMP" "$TMP" > "$TMP/fakebin/sleep"
+chmod +x "$TMP/fakebin/sleep"      # go() puts it first on the PATH of the script under test only
 
 g() { git -C "$APP" "$@"; }
 # mkapp: a fresh app repo with an origin, a rival clone, card branch card/c1 (adds c1.txt;
 # with $1=conflict it also edits shared.txt), and a decoy repo standing for the closer's cwd.
 mkapp() {
-  rm -rf "$APP" "$ORIGIN" "$RIVAL" "$TMP/ebook-app-wt" "$DECOY" "$TMP/decoy-origin.git" "$TMP/n" "$TMP/ran"
+  chmod -R u+w "$TMP/ebook-app-wt" 2>/dev/null
+  rm -rf "$APP" "$ORIGIN" "$RIVAL" "$TMP/ebook-app-wt" "$DECOY" "$TMP/decoy-origin.git" "$TMP/n" "$TMP/ran" "$TMP/slept" "$TMP/unlock"
   git init -q -b master "$APP" && echo base > "$APP/shared.txt" && g add -A && g commit -qm base \
     && git clone -q --bare "$APP" "$ORIGIN" && g remote add origin "$ORIGIN" && g fetch -q origin \
     && g branch -q -u origin/master master && git clone -q "$ORIGIN" "$RIVAL" || abort "mkapp"
@@ -40,7 +45,7 @@ origin_has()   { git --git-dir="$ORIGIN" cat-file -e "master:$1" 2>/dev/null; }
 untouched()    { equal "$APP0" "$(app_state)" && equal "$DECOY0" "$(decoy_state)"; }
 nothing_pushed() { equal "$ORIGIN0" "$(origin_master)"; }
 # go <args>: run the script from the decoy repo, as a closer standing in another checkout.
-go() { local got=0; (cd "$DECOY" && "$MC" "$@") >"$TMP/out" 2>&1 || got=$?; return $got; }
+go() { local got=0; (cd "$DECOY" && PATH="$TMP/fakebin:$PATH" "$MC" "$@") >"$TMP/out" 2>&1 || got=$?; return $got; }
 code() { local want="$1" got=0; shift; go "$@" || got=$?; [ "$got" -eq "$want" ]; }
 rival_push() { # rival_push <file> <text>: the rival lands a commit on master
   git -C "$RIVAL" checkout -q master && git -C "$RIVAL" pull -q --rebase && echo "$2" > "$RIVAL/$1" \
@@ -200,5 +205,175 @@ check "branch already merged: exit 0"             code 0 c1 --suite "$SUITE"
 check "  says already merged"                     says "already merged"
 check "  no suite run, nothing pushed, no worktree"  test "$(runs)" = 0 -a ! -e "$M" && nothing_pushed
 check "  the app and caller are untouched"        untouched
+
+# =====================================================================================
+# p0f-64.m1-gathered. Each block names the criterion it holds.
+idle()    { [ "$(runs)" = 0 ] && nothing_pushed; }              # the suite never ran and nothing was pushed
+lacks()   { ! origin_has "$1"; }
+slept()   { [ -f "$TMP/slept" ] && wc -l < "$TMP/slept" | tr -d ' ' || echo 0; }
+on_branch() { git --git-dir="$ORIGIN" cat-file -e "$1:$2" 2>/dev/null; }     # on_branch <branch> <file>
+branch_at() { git --git-dir="$ORIGIN" rev-parse "$1"; }
+LOCK="$APP/.git/refs/remotes/origin/master.lock"                 # what a concurrent fetch holds
+# mkracesuite <k> [lock]: on each of its first k runs the rival lands a commit on master (a race
+# lost); with "lock" it also takes the fetch lock on its first run.
+mkracesuite() {
+  { echo '#!/usr/bin/env bash'
+    echo "echo x >> '$TMP/ran'; n=\$(wc -l < '$TMP/ran')"
+    echo "if [ \"\$n\" -le $1 ]; then git -C '$RIVAL' checkout -q master && git -C '$RIVAL' pull -q --rebase && echo r > \"$RIVAL/race\$n.txt\" && git -C '$RIVAL' add -A && git -C '$RIVAL' commit -qm \"race\$n\" && git -C '$RIVAL' push -q origin master; fi"
+    [ -n "${2:-}" ] && echo "[ \"\$n\" -eq 1 ] && touch '$LOCK'"
+    echo "exit 0"; } > "$TMP/suite.sh"; chmod +x "$TMP/suite.sh"
+}
+mkmain() { # origin also holds a stale main beside master; the app has no origin/HEAD
+  git --git-dir="$ORIGIN" branch main master && g fetch -q origin || abort "mkmain"; MAIN0="$(branch_at main)"; MASTER0="$(branch_at master)"
+}
+
+# --- AC1: the reason is shown, and the advice does not blame the card ---------------------
+mkapp; mksuite 0
+printf '#!/bin/sh\necho "protected branch: master requires review" >&2\nexit 1\n' > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+check "AC1 a hook declines with a message: exit 6"   code 6 c1 --suite "$SUITE"
+check "  the hook's message is shown"                says "protected branch: master requires review"
+check "  the advice does not say to fix the card"    silent "fix card/c1"
+check "  the worktree is kept and its path printed"  test -d "$M" -a -n "$(grep -F "$M" "$TMP/out")"
+
+mkapp; mksuite 0; g config commit.gpgsign true; g config gpg.program false
+check "AC1 the merge fails without a conflict (signing): exit 4" code 4 c1 --suite "$SUITE"
+check "  git's own message is shown"                 says "gpg failed"
+check "  it is not called a conflict"                silent "conflict"
+check "  the advice does not say to fix the card"    silent "fix card/c1"
+check "  the suite never ran, nothing pushed"        idle
+
+mkapp conflict; mksuite 0; rival_push shared.txt rival; ORIGIN0="$(origin_master)"
+check "AC1 a real conflict: exit 4"                   code 4 c1 --suite "$SUITE"
+check "  it is called a conflict and says to fix the card" bash -c "grep -q 'merge conflict' '$TMP/out' && grep -q 'fix card/c1' '$TMP/out'"
+
+# --- AC2: contention between closers is not a failure ---------------------------------------
+mkapp; mkracesuite 4
+FACTORY_MERGE_JITTER=2 check "AC2 4 lost races in a row: exit 0" code 0 c1 --suite "$SUITE"
+check "  the suite ran again after each: 5 runs"     equal "$(runs)" 5
+check "  the card and the last rival commit are on origin" bash -c "git --git-dir='$ORIGIN' cat-file -e master:c1.txt && git --git-dir='$ORIGIN' cat-file -e master:race4.txt"
+check "  it slept before each of the 4 retries, 0.1 s to 2.1 s each" bash -c "
+  [ \$(wc -l < '$TMP/slept') -eq 4 ] && awk '\$1 < 0.1 || \$1 > 2.1 { bad = 1 } END { exit bad }' '$TMP/slept'"
+check "  the app and caller are untouched"           untouched
+
+mkapp; mkracesuite 9
+FACTORY_MERGE_RACES=2 check "AC2 origin keeps moving past the cap: exit 7, not 6" code 7 c1 --suite "$SUITE"
+check "  3 suite runs: the cap counts lost races"    equal "$(runs)" 3
+check "  nothing of ours is on origin"                lacks c1.txt
+check "  the message names the lost races, not a hook" bash -c "grep -q 'lost the race' '$TMP/out' && ! grep -qi 'hook' '$TMP/out'"
+check "  worktree kept, and the advice does not blame the card" bash -c "test -d '$M' && ! grep -q 'fix card/c1' '$TMP/out'"
+
+mkapp; mkracesuite 1 lock; echo "$LOCK" > "$TMP/unlock"
+check "AC2 a concurrent fetch's ref lock in the retry loop: retried, exit 0" code 0 c1 --suite "$SUITE"
+check "  the card is on origin"                      origin_has c1.txt
+check "  it slept to retry the fetch"                test "$(slept)" -ge 1
+
+mkapp; mkracesuite 1 lock
+check "AC2 the lock never clears: exit 7 within 60 s, not 1" within 60 bash -c "cd '$DECOY'; PATH='$TMP/fakebin':\$PATH '$MC' c1 --suite '$SUITE' >'$TMP/out' 2>&1; [ \$? -eq 7 ]"
+check "  it says it cannot fetch"                    says "cannot fetch"
+check "  the fetch was tried 5 times (4 sleeps)"     equal "$(slept)" 4
+check "  the worktree is kept; nothing of ours pushed" bash -c "test -d '$M'"
+check "  the card is not on origin"                   lacks c1.txt
+
+mkapp; mksuite 0; rival_push other.txt r; touch "$LOCK"; echo "$LOCK" > "$TMP/unlock"
+check "AC2 the lock on the first fetch: retried, exit 0" code 0 c1 --suite "$SUITE"
+check "  the card is on origin"                      origin_has c1.txt
+mkapp; mksuite 0; rival_push other.txt r; touch "$LOCK"
+check "AC7 the first fetch never works: exit 1 within 60 s, nothing made" within 60 bash -c "cd '$DECOY'; PATH='$TMP/fakebin':\$PATH '$MC' c1 --suite '$SUITE' >'$TMP/out' 2>&1; [ \$? -eq 1 ]"
+check "  it says it cannot fetch"                    says "cannot fetch"
+check "  no worktree, no merge directory"            test ! -e "$TMP/ebook-app-wt/a/merge" -a "$(g worktree list | wc -l | tr -d ' ')" = 1
+
+# --- AC7: a failure after the worktree exists is never exit 1 --------------------------------
+mkapp
+printf '#!/usr/bin/env bash\necho x >> "%s/ran"\n[ $(wc -l < "%s/ran") -eq 1 ] && { git -C "%s" checkout -q master; git -C "%s" pull -q --rebase; echo r > "%s/o.txt"; git -C "%s" add -A; git -C "%s" commit -qm r; git -C "%s" push -q origin master; chmod a-w "$PWD"; }\nexit 0\n' "$TMP" "$TMP" "$RIVAL" "$RIVAL" "$RIVAL" "$RIVAL" "$RIVAL" "$RIVAL" > "$TMP/suite4.sh"; chmod +x "$TMP/suite4.sh"
+check "AC7 git fails unexpectedly after the worktree is made: exit 7" code 7 c1 --suite "$TMP/suite4.sh"
+check "  the kept worktree's path is printed"        bash -c "test -d '$M' && grep -qF '$M' '$TMP/out'"
+check "  nothing of ours is on origin"               lacks c1.txt
+check "AC7 the header lists exit 7 and the worktree remove run on the app repo" bash -c "
+  grep -q '^#   7 ' '$MC' && grep -q 'worktree add, worktree prune and worktree remove' '$MC'"
+check "AC7 the DoD lists exit 7"                     grep -qF '**7**' "$A/factory/standards/definition-of-done.md"
+
+# --- AC3: which branch is main -----------------------------------------------------------------
+mkapp; mkmain; mksuite 0
+check "AC3 main and master both there, nothing says which: exit 1" code 1 c1 --suite "$SUITE"
+check "  it asks for FACTORY_APP_MAIN"               says "FACTORY_APP_MAIN"
+check "  nothing pushed to either, no worktree"      bash -c "test ! -e '$M' && [ '$(branch_at main)' = '$MAIN0' ] && [ '$(branch_at master)' = '$MASTER0' ]"
+mkapp; mkmain; mksuite 0
+FACTORY_APP_MAIN=master check "AC3 FACTORY_APP_MAIN=master beats a stale main: exit 0" code 0 c1 --suite "$SUITE"
+check "  the card is on master"                      on_branch master c1.txt
+check "  main is unmoved"                            equal "$(branch_at main)" "$MAIN0"
+mkapp; mkmain; mksuite 0
+FACTORY_APP_MAIN=main check "AC3 FACTORY_APP_MAIN=main: the card goes to main" code 0 c1 --suite "$SUITE"
+check "  the card is on main, master is unmoved"     bash -c "git --git-dir='$ORIGIN' cat-file -e main:c1.txt && [ '$(branch_at master)' = '$MASTER0' ]"
+mkapp; mkmain; mksuite 0; g symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/master
+check "AC3 origin/HEAD names master: exit 0"          code 0 c1 --suite "$SUITE"
+check "  the card is on master, main is unmoved"     bash -c "git --git-dir='$ORIGIN' cat-file -e master:c1.txt && [ '$(branch_at main)' = '$MAIN0' ]"
+mkapp; mkmain; mksuite 0; g symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
+check "AC3 origin/HEAD names main: exit 0"            code 0 c1 --suite "$SUITE"
+check "  the card is on main, master is unmoved"     bash -c "git --git-dir='$ORIGIN' cat-file -e main:c1.txt && [ '$(branch_at master)' = '$MASTER0' ]"
+mkapp; mksuite 0
+git --git-dir="$ORIGIN" branch -m master main && git --git-dir="$ORIGIN" symbolic-ref HEAD refs/heads/main && g fetch -q --prune origin || abort "only main"
+check "AC3 origin holds only main: exit 0"            code 0 c1 --suite "$SUITE"
+check "  the card is on main"                         on_branch main c1.txt
+
+# --- AC6: the re-merge finds the card already merged; the merge is --no-ff -----------------------
+mkapp
+printf '#!/usr/bin/env bash\necho x >> "%s/ran"\n[ $(wc -l < "%s/ran") -eq 1 ] && { git -C "%s" checkout -q master; git -C "%s" pull -q --rebase; git -C "%s" merge -q --no-ff card/c1 -m rival-merge; git -C "%s" push -q origin master; }\nexit 0\n' "$TMP" "$TMP" "$RIVAL" "$RIVAL" "$RIVAL" "$RIVAL" > "$TMP/suite5.sh"; chmod +x "$TMP/suite5.sh"
+check "AC6 a rival lands the same card while the suite runs: exit 0" code 0 c1 --suite "$TMP/suite5.sh"
+check "  says already merged"                        says "already merged"
+check "  the suite ran once, origin is the rival's own commit" equal "$(runs)|$(origin_master)" "1|$(git -C "$RIVAL" rev-parse HEAD)"
+check "  the worktree is gone"                        test ! -e "$M"
+mkapp; mksuite 0
+check "AC6 a card that could fast-forward is still merged with a merge commit" code 0 c1 --suite "$SUITE"
+check "  master's tip has two parents"                bash -c "git --git-dir='$ORIGIN' rev-parse -q --verify master^2 >/dev/null"
+
+# --- AC9-AC11: the tree-clean check cannot be switched off or hidden from ------------------------
+mkapp; g config status.showUntrackedFiles no
+check "AC9 status.showUntrackedFiles=no: a file the suite adds still counts: exit 5" code 5 c1 --suite 'touch new.txt'
+check "  nothing pushed"                              nothing_pushed
+
+mkapp; echo dist/ >> "$APP/.git/info/exclude"; rm -f "$TMP/stale" "$TMP/hook"
+printf '#!/usr/bin/env bash\n[ -e dist/fx/marker ] && echo stale >> "%s/stale"\nmkdir -p dist/fx && git -C dist/fx init -q && touch dist/fx/marker\nexit 0\n' "$TMP" > "$TMP/suite6.sh"; chmod +x "$TMP/suite6.sh"
+printf '#!/bin/sh\nn=0; [ -f "%s/hook" ] && n=$(wc -l < "%s/hook")\necho x >> "%s/hook"\n[ "$n" -ge 1 ]\n' "$TMP" "$TMP" "$TMP" > "$ORIGIN/hooks/pre-receive"; chmod +x "$ORIGIN/hooks/pre-receive"
+check "AC10 first push declined: the re-run succeeds, exit 0" code 0 c1 --suite "$TMP/suite6.sh"
+check "  the re-run did not see a nested repo from the first run" test ! -e "$TMP/stale"
+
+mkapp
+check "AC11 suite marks a file skip-worktree and edits it: exit 5" code 5 c1 --suite 'git update-index --skip-worktree c1.txt; echo good > c1.txt'
+check "  the message says why"                       says "skip-worktree"
+check "  nothing pushed"                              nothing_pushed
+mkapp
+check "AC11 suite marks a file assume-unchanged and edits it: exit 5" code 5 c1 --suite 'git update-index --assume-unchanged c1.txt; echo good > c1.txt'
+check "  nothing pushed"                              nothing_pushed
+
+# --- AC4: cleanup.sh and the merge worktrees ----------------------------------------------------
+CL="$A/factory/scripts/cleanup.sh"; WTR="$TMP/ebook-app-wt/a"
+cl() { "$CL" "$@" >"$TMP/out" 2>&1; }
+findings() { sed -n 's/^findings: \([0-9]*\).*/\1/p' "$TMP/out"; }
+card_to() { mv "$A/$BOARD_REL/$1/c1.md" "$A/$BOARD_REL/$2/c1.md"; }
+mkapp; cl; BASE="$(findings)"
+mkapp; mksuite 1; go c1 --suite "$SUITE"
+cl
+check "AC4 a kept merge worktree of a live card: listed as live" says "live: $M"
+check "  its parent merge/ is not stray"             silent "stray"
+check "  and it is no finding"                       equal "$(findings)" "$BASE"
+
+card_to in-progress done; cl
+check "AC4 the card is in done/: the worktree is an orphan, with advice that can work" bash -c "grep -q 'orphan: $M' '$TMP/out' && grep -qF 'worktree remove --force' '$TMP/out'"
+check "  the advice does not name worktree.sh"       silent "worktree.sh remove c1"
+check "  merge/ is still not stray; one finding"     bash -c "! grep -q stray '$TMP/out' && [ \$(sed -n 's/^findings: \([0-9]*\).*/\1/p' '$TMP/out') -eq $((BASE+1)) ]"
+cl --card c1 --apply
+check "AC4 --card c1 --apply removes the merge worktree" test ! -e "$M"
+check "  without a warning that there is no worktree" silent "no worktree at"
+check "  and merge/ goes with it"                     test ! -e "$WTR/merge"
+check "  no worktree stays registered"                test "$(g worktree list | wc -l | tr -d ' ')" = 1
+
+mkapp; mksuite 1; go c1 --suite "$SUITE"; echo junk > "$M/junk"; cl --apply
+check "AC4 a merge worktree with edits is not removed, and says so" bash -c "test -e '$M/junk' && grep -q 'refusing' '$TMP/out'"
+card_to done in-progress
+
+mkapp; mkdir -p "$WTR/merge/zzz"; cl
+check "AC4 a directory in merge/ that git does not know is stray" says "stray: $WTR/merge/zzz"
+mkapp; mkdir -p "$WTR/merge"; cl
+check "AC4 an empty merge/ is no finding"             bash -c "! grep -q stray '$TMP/out' && [ \$(sed -n 's/^findings: \([0-9]*\).*/\1/p' '$TMP/out') -eq $BASE ]"
 
 finish
