@@ -96,7 +96,24 @@ delivery without lowering quality; coordinator decision, owner-delegated, recomm
 ## Review
 
 - Reviewer agent: `reviewer-code`
-- Round 1: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 1: FAIL, 2026-12-29
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | `test/helpers/pg.ts` `runKey` (`process.env.NODE_TEST_CONTEXT ? process.ppid : process.pid`), with `alive()` counting EPERM as alive | If the runner is SIGKILLed while a test file has not yet made its first `startTestPg` call, the file keeps running as an orphan. Its `process.ppid` is then 1, so the key is `p1` and the owner watches launchd. `kill(1,0)` returns EPERM, which counts as "alive", so the owner never stops. The handoff log says SIGKILL is handled; here it is not. | Reproduced: a fixture whose second test calls `startTestPg`, with `node --test` SIGKILLed 1.5 s in. Owner (watch pid `1`), postgres 42266, its SysV segment and `$TMPDIR/ebook-pg-run-p1` were all still there 72 s later and would have stayed until a reboot or a manual kill. Every later orphan from any checkout would join that cluster. In `npm test` the window is real: `start-up-database.test.ts` and `start-up-database-app.test.ts` only call `startTestPg` after long earlier tests. |
+| 2 | Medium | `test/helpers/pg.ts` `ownRun` catch block, and `ensureCluster` checking for `lock/error` before anything else | When the start fails, the owner writes `lock/error` and exits without removing `runDir`. If initdb had already run, the data folder stays too. A later run whose runner gets the same pid (pids wrap about every 5 min here, at about 310/s) reads that stale error and throws at once. | Reproduced: forced an initdb failure and the folder with `lock/error` stayed. Then a stale `ebook-pg-run-p99990/lock/error` with `EBOOK_TEST_PG_RUN=p99990` made `startTestPg()` reject straight away with "The shared test Postgres could not start: stale: ...". Every database test in such a run would fail for a reason that has nothing to do with it. |
+| 3 | Medium | `test/helpers/pg.ts` `finish` and the SIGTERM/SIGINT handlers | embedded-postgres registers its own `exit-hook` for SIGINT/SIGTERM. That hook stops the cluster and calls `process.exit` before `finish` reaches `rmSync(runDir)`, so the folder is sometimes left. | SIGTERM to an owner left `cluster.json` and `lock/` behind in 2 of 5 tries (the `p1` owner, and the `p30218` owner while I cleaned up after a mutant). Together with pid reuse this feeds the stale-folder case in #2. |
+| 4 | Medium | `test/pg-shared.test.ts` "stop() drops the database even while a connection of the caller is still open" | When the assertion fails, `open.end()` never runs and the open client keeps the file alive. With no per-file timeout, a regression in `stop()` makes the run hang instead of failing. | Mutants M1 (`stop()` drops nothing) and M2 (no `with (force)`) were caught, but each file then hung until my 200 s guard killed it (199.9 s). `npm test` would never finish. |
+| 5 | Medium | ADR 0010 Decision 6 and E8 (knowledge repo) | The ADR still says `startTestPg()` "starts one in a temp folder on a random port and deletes it on `stop()`". After this card that is false: one cluster per run, and `stop()` drops only the caller's database. | A test author following Decision 6 who calls `stop()` to simulate the database going down will get "database does not exist", not a server that has gone. The ADR is still `proposed`, so the wording can be corrected. |
+
+Notes: Diff 0550379..eb34bfa, two declared files only; tests first (388d533); no new dependency or runner change. pg-shared alone 11/11. Trial merge onto 1ab38d1: npm test 347 (345 pass, 1 fail = start-up-database-app AC4 machine-wide tmpdir flake, 1 skip), tsc 0, build 0; aborted. Isolation: no cluster-level state used; 6 mutants caught (stop no-op, no force, no watch, no rmdir, own-pid key, one shared db name). Two concurrent runs got two clusters, both 87/87. SIGKILL after joining, SIGINT to group, SIGHUP, normal end, failed test: nothing left within 3 s. Only leak is #1. Ordinary pid reuse not realistic. f02-pay worker-kill uses its own copy (pending p6-f02-11). Speed about 10% faster on the same test set (noisy, load 13-24).
+````
+
+  Coordinator decision 2026-12-30 (owner-delegated): Mediums 2, 3 and 4 share the file and feed the same leak or hang,
+  so they are fixed in this loop as a recorded exception to rule 6; Medium 5 goes to `known-issues-architecture-part2.md`.
 
 ## Handoff log
 
