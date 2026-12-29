@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven
 title: "Prove the repair: checks for modified, deleted, chmod, renamed and raced paths, and exact handling of quoted paths"
 phase: 0
 agent: implementer
-status: in-progress
+status: review
 modules: [factory/scripts/lib.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
 repo: knowledge-repo
@@ -15,6 +15,8 @@ created: 2026-12-29
 claimed_by: s-Prashants-MacBook-Pro-b497c1a2
 claimed_at: 2026-12-29T19:23:18+0530
 branch: 
+review_round: 1
+review_lines: 1
 ---
 
 # p0f-46-quoted-markers-and-kept-copies.m1-gathered.f1-repair-proven — fix surviving finding: repair-proven
@@ -109,3 +111,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: created by split.sh from p0f-46-quoted-markers-and-kept-copies.m1-gathered round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed; done. Failing checks `2a9c4580`, fix `de25980c` (ids before the final rebase). **AC1:** "46f1" cases r46-1 (modification), r46-2 (deletion), r46-3 (chmod +x), r46-4 (rename), each with the S17 setup (L lands, a `-C HEAD` goes on top of ours): refused, in HEAD, nothing staged, no hold, the next claim runs, origin's tip has it (mode 100755, old name gone). r46-8: a commit lands between the repair's `rev-parse HEAD` and its `update-ref` (a wrapper of git on `commit-tree`): it is in HEAD, nothing repaired, "not repaired" and a hold. r46-9 (staged is not what landed, the disk is) and r46-10 (landed deleted, the user made it again) are held. **AC2, the mutants and the check that fails for each:** m-cas (no `"$head"` on `update-ref`): r46-8 (4 checks: the raced commit is dropped from HEAD, no hold); m-del (`--force-remove` a no-op): r46-2 and r46-4 (6); m-mode (mode forced 100644): r46-3 (3); m-staged (no staged-blob check): r46-9 (2: repaired over the staged edit); m-delchk (no "back here" check): r46-10 (2). **AC3:** `kr_refuse_taken` reads `diff-tree -r -z`, writes a NUL-terminated record `<base blob> <mode> <blob><TAB><path>` per path to a list file; `kr_repair` reads the list and uses the landed mode and blob from it (no `ls-tree`, so no second quoting), `ls-files -s -z` with `--literal-pathspecs` for the index, `update-index --cacheinfo <mode> <blob> <path>` (three arguments, so a comma is no problem); the hold file is the same records after a `#` header record, read with `read -d ''`. Checks r46-5 (`b\s.md` and `é.txt` added) and r46-6 (`q"t.txt` modified, `norm.txt` added): repaired, in HEAD and on origin, nothing staged; r46-7 (`q"u.txt`, edited since): held, "not repaired", the next claim refused, then the staged file is committed and the next claim runs. **AC4, every place that handles a name from git:** `kr_refuse_taken` (`diff-tree`: was quoted, now `-z`), `kr_repair` (`ls-tree`: removed; `ls-files -s`: now `-z` and literal; `hash-object`, `update-index`: take the path as one argument, fine), `kr_hold_check` (hold file: was line-based, now NUL records; `rev-parse HEAD:<path>`: one argument, fine), `moved` list (the card's own paths, `grep -xF`, fine). **AC5:** every `factory/scripts/tests/*.sh` (all 8) under /bin/bash 3.2 on the final tree: board-scripts 817 ok, 0 failures; chain, merge-card, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Not done here (m2): symlinks, the retry message, "HEAD still takes it back", round 1's Mediums 2-7 and Lows 6-8. Released to review/.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: released to review/ (round 1). 
