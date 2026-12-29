@@ -233,6 +233,8 @@ knowledge repo.
 - Do not rename or move a checkout that has worktrees: their link would lead nowhere, or to
   whatever takes the old name. Remove the worktrees first (the branches stay), then create
   them again.
+- Closing: merge into the app's master in a throwaway worktree of your own, never in the shared `../ebook-app`
+  checkout ([definition-of-done.md](definition-of-done.md#merging-in-your-own-worktree)).
 - Only cards whose `repo` names the app repo have a branch. Others leave `branch` empty.
 - Remove: `cleanup.sh` does it, as the last step of
   [closing a card](definition-of-done.md#closing-order). Files that git ignores, such as

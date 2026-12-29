@@ -36,12 +36,12 @@ This card writes the safe closing order into the standards.
 
 ## Acceptance criteria
 
-- [ ] AC1: `definition-of-done.md` §Closing order says the closer merges in a fresh, throwaway worktree of
+- [x] AC1: `definition-of-done.md` §Closing order says the closer merges in a fresh, throwaway worktree of
   `origin/master` that it creates and removes itself. It runs the suite there, pushes `HEAD:master` from there, and
   retries on a rejected push by fetching, re-merging and re-running the suite. It never merges in the shared
   `../ebook-app` checkout.
-- [ ] AC2: `claim-protocol.md` §Worktree rule says the same in one line and points at AC1's section.
-- [ ] AC3: the text gives the exact commands, which work under /bin/bash 3.2. They are proved by a dry run in a
+- [x] AC2: `claim-protocol.md` §Worktree rule says the same in one line and points at AC1's section.
+- [x] AC3: the text gives the exact commands, which work under /bin/bash 3.2. They are proved by a dry run in a
   scratch clone, recorded in the handoff log.
 
 ## Files to load
@@ -57,7 +57,21 @@ This card writes the safe closing order into the standards.
 
 ## Pre-flight
 
-- [ ] Walked `factory/agents/reviewer-code.md`'s checklist against the diff.
+- [x] Walked `factory/agents/reviewer-code.md`'s checklist against the diff (a document card; the code checklist
+  was walked as the card asked, and the items below are the ones that apply).
+  - Implementation items: diff touches only the two declared files, plus `factory/standards/INDEX.md` line
+    counts (its own rule: fix drift); no code, dead code, TODO or dependency: n/a. A test per AC: n/a, proved
+    by the dry run below instead.
+  - Factory-script items: no script changed: n/a. `any-tool.sh` and `gate-records.sh` ran and exit 0;
+    `cleanup.sh` (the `--dry` flag does not exist; report mode is the default) says `findings: 0`.
+  - Length: definition-of-done.md 299 lines (made room by tightening wording in three unrelated paragraphs,
+    no rule changed), claim-protocol.md 258, INDEX.md figures set to ~300 and ~260.
+
+| AC | Evidence |
+|---|---|
+| AC1 | `definition-of-done.md` §Closing order step 2 and §Merging in your own worktree: create, use and remove own worktree of `origin/master`; suite and `push origin HEAD:master` there; `until` loop fetches, resets, re-merges, re-runs the suite; never the shared checkout |
+| AC2 | `claim-protocol.md` §Worktree rule, new "Closing:" bullet, linking `#merging-in-your-own-worktree` |
+| AC3 | Dry run below, under /bin/bash 3.2 |
 
 ## Review
 
@@ -68,3 +82,10 @@ This card writes the safe closing order into the standards.
 
 - 2026-12-29 coordinator: seeded after two concurrent closers shared the `../ebook-app` master checkout.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: dry run (scratch bare origin, clone, a rival clone; scratch removed
+  after). Worktree add of `origin/master` and `merge --no-ff card/a` gave "suite 1 ok". The rival then pushed;
+  `git push origin HEAD:master` printed `! [rejected] HEAD -> master (fetch first)`; the loop fetched, reset,
+  re-merged ("suite re-run ok (retry 1)") and the push succeeded. Origin master = the re-merge on top of the
+  rival's commit. The shared clone ended with 0 changes and still on `master`; the worktree was removed.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review. Note for the reviewer: the card lists
+  `reviewer-code`, though the table in definition-of-done.md names `spec` for a standard.
