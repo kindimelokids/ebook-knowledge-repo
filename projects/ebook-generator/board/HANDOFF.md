@@ -238,6 +238,7 @@ and R5 and R6 need the owner, an accountant or a lawyer.
 
 ## Known gaps and deferred work
 
+- **Chain `p6-f02-03-quote-tests` is closed and deliberately unmerged.** The test-first suite merges with p6-f02-06 and p6-f02-09 per HANDOFF §Decisions 2026-12-29 (a test-first card's branch is not merged when the card closes); do not merge it under split-code-cards rule 5, rule 4 or AGENTS.md's "merge a closed, unmerged split-code chain" step. Its tip is `chain.sh --tip p6-f02-03-quote-tests` (`card/p6-f02-03-quote-tests.f1-suite-matches-map`); the implementer of p6-f02-06 starts from it. Until `p0f-63` reconciles the rule with `claim.sh`'s chain guard, `claim.sh` refuses (exit 3) cards that depend on this chain's closed cards.
 - **The provider's signature on the event route is not decided** (`p6-f02-04` round 1, finding 14b; coordinator edit 2026-12-29 (p6-f02-04 round 1)). Nothing in ADR 0001 or the map says how `billing.handleProviderEvent` checks that an event came from Razorpay; with the fake provider it cannot be forged, with Razorpay a forged `completed` POST would accept an order unpaid. Carrier: new ADR before the Razorpay adapter (`p5-05`). Not decided here; no test asserts it.
 - **Codex has run only the board steps, in a throwaway copy** with a local remote (`p0f-47` AC6): claim,
   release, cleanup. It has not yet done a real card or pushed to GitHub. No Claude Code session has yet
