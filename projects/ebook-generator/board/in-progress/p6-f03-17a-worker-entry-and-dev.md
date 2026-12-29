@@ -101,3 +101,9 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
   `p6-f03-17` by the coordinator's decision (owner-delegated: recommended option). Not claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker`; coordinator decision, owner-delegated: recommended option): AC2's `render` part becomes a named slot this card leaves unwired, for `p6-f03-17c` (`render` does not exist until `p6-f03-05`; round 2, finding 1). The implementer was told so by the coordinator. Nothing else changed.
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: coordinator decision 2026-12-30 (owner-delegated: recommended option), quoted:
+  "A plan review found that `p6-f03-17a` cannot wire `render`: the `render` module (`p6-f03-05`) is not built yet, and 17a
+  does not depend on it. In 17a, wire every adapter except the Typst `render`, and leave a clearly named slot for it. The
+  real render wiring and the f03-05 AC5 start-up check (naming a missing Typst or fonts) move to a new split fix card
+  that depends on f03-05 and 17a." The slot: `startWorker`'s doc comment in `src/worker/index.ts` names it, beside
+  `images.connect` and `blobs.connect`. No render code was written.
