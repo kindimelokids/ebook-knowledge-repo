@@ -4,7 +4,7 @@ title: "Render a Course book's screen PDF with Typst and count its pages"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
@@ -126,3 +126,4 @@ Notes: Branch fbbace8, tests first. Not a chain card. Only declared modules touc
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer): built; released to review. Interface as built, for `p6-f03-10`, `p6-f03-17c` and the next map sync (row `render`): `settingsFromEnv(env) → {binaryPath, fontDir}` (`RENDER_TYPST_PATH`, `RENDER_FONT_DIR`); `checkEngine(settings, expectedSha256 = pinned) → Engine`; `createRender({engine, inTx, record?, now?, timeoutMs?})` returns `render(content, format, {costRef, pictures?}) → {bytes, pages, overflows}`. The third argument carries AC5's `costRef` and the picture bytes `layout.compose` needs (this card's log, `p6-f03-04` line); `inTx` is `db.inTx`, injected because `render` may not call `db` (map §Allowed calls), so the worker wiring (`p6-f03-17c`) passes it. Each render is metered as kind `render`, units `{format, pages}`, cost 0 paise (ADR 0003, locally ₹0). Overflows on a Course book: its back cover's text is the one fixed box (partRef `{kind: 'back-cover'}`).
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). built at app fbbace8; pre-review OK; 3 real-engine tests skip when Typst is absent
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL (H1, H2); coordinator: fix Mediums 4-7, 9 in this loop
