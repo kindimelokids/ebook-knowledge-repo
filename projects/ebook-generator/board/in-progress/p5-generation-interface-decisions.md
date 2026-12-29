@@ -4,15 +4,15 @@ title: "Record the generation interface choices and the worker entry path in the
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/adr/known-issues-adr.md, projects/ebook-generator/board/todo/p6-f02-11-pay-accepts-order.md, projects/ebook-generator/board/todo/p6-f02-13-deadline-tests.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-12-attempts-to-the-callers-policy.md, projects/ebook-generator/board/todo/p6-f03-worker-adapters.md]
 depends_on: []
 milestone: M1
 repo: knowledge-repo
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-5f62ec3d
+claimed_at: 2026-12-30T01:17:47+0530
+branch: 
 ---
 
 # p5-generation-interface-decisions — Generation interface choices and the worker entry, in the documents
@@ -89,3 +89,4 @@ Coordinator decisions, 2026-12-30, owner-delegated (recommended option):
 
 - 2026-12-30 coordinator: seeded from `p6-f03-08-attempt-policy-tests` round 1 findings 4 and 8, with decisions D1-D5
   (owner-delegated). On the M1 critical path ahead of `p6-f02-11`.
+- 2026-12-30 s-Prashants-MacBook-Pro-5f62ec3d: claimed.
