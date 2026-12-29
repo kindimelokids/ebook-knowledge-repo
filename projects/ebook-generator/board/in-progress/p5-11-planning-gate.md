@@ -37,13 +37,13 @@ The gate itself needs no owner sign-off by KICKOFF, but the bulk-review answers 
 
 ## Acceptance criteria
 
-- [ ] AC1 — The packet lists each Phase 5 card with its closing verdict and the commit that holds it. That covers `p5-01`…`p5-10` and every fix card. It also gives each plan's file, line count and cards cut, and the total number of `p6-` cards.
+- [x] AC1 — The packet lists each Phase 5 card with its closing verdict and the commit that holds it. That covers `p5-01`…`p5-10` and every fix card. It also gives each plan's file, line count and cards cut, and the total number of `p6-` cards.
 - [ ] AC2 — "No overlapping tasks" is shown by a re-run, at the packet's HEAD, of two checks, with the command and output summary committed in the packet:
   - the exclusivity script over all open cards, with parent and child paths shared: no unordered pair involving a `p6-` card, no cycle, no missing dependency;
   - the suite-walk closure check, which handles ranges, continuation lists and f10+ ids: 0 violations.
 
   The pre-existing factory and planning pairs are listed with why each is harmless.
-- [ ] AC3 — "No vague tasks" is shown by a scripted check over every `p6-` card:
+- [x] AC3 — "No vague tasks" is shown by a scripted check over every `p6-` card:
   - every task-card field is present;
   - the card has 1 to 5 Given/when/then criteria;
   - `modules` come from the module map;
@@ -52,13 +52,13 @@ The gate itself needs no owner sign-off by KICKOFF, but the bulk-review answers 
   - the reviewer has a model and effort, and payment, refund and deletion cards are at `xhigh`.
 
   Any card that fails is listed and fixed by a coordinator edit, recorded in that card's handoff log, before release.
-- [ ] AC4 — The owner's bulk review is one section, grouped and plainly worded, each item with its source and the recommended answer already taken. It covers:
+- [x] AC4 — The owner's bulk review is one section, grouped and plainly worded, each item with its source and the recommended answer already taken. It covers:
   - `specs/SIGN-OFF.md` §6, the delegated decisions;
   - `architecture/cost-model.md` §10, the cost results, especially: case and picture books lose money at every listed image price; the ₹0.73 Course picture ceiling; the Hindi Basic ₹16.14 vs ₹10; a passed-on link at about ₹2,050; both tiers losing money at the dear image price;
   - the owner items in HANDOFF §State and §Known gaps: the calibration spend vs the $0.43 DeepSeek balance, the six disclaimer wordings, the Hindi native reader, production fonts, `fit_bias.py` runs, and G7 printer question status.
 
   It ends with the question the owner answers: "Accept all", or change items by number.
-- [ ] AC5 — The packet lists what Phase 6 starts with, in order:
+- [x] AC5 — The packet lists what Phase 6 starts with, in order:
   - `p6-f02-01` is the first claimable card;
   - `p0f-61` must pass before any build card splits;
   - the follow-up cards still to seed (HANDOFF §Known gaps).
@@ -88,7 +88,23 @@ The gate itself needs no owner sign-off by KICKOFF, but the bulk-review answers 
 
 ## Pre-flight
 
-(Filled by the author.)
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29 (a gate packet: no plan is changed, so
+  the per-plan items are walked over the 103 `p6-` cards instead: collision check first (`excl.py`), every card's fields,
+  ≤5 criteria, modules from the map, Files to load are files, dependencies exist; the known-issues rule by
+  `known-issues-rule.sh`), 4 items fixed: `p6-f05-08` AC1-AC4 put in Given/when/then form (handoff log); the walk
+  reader taught bare range ends (`f11-09..11`); the review-depth rule narrowed to money-moving code (6 excused, listed);
+  Files to load checked as files, not directories.
+
+| AC | Evidence (file:line or command) | Met? |
+|---|---|---|
+| AC1 | `plans/phase-5-gate.md` §6: 17 cards (10 + 7 fix cards) with closing rounds and release commits; 9 plans with lines and cards; 103 `p6-` cards | yes |
+| AC2 | §3: `excl.py` 129 open cards, 0 pairs with a `p6-` card, 0 cycles, 0 missing; 7 factory pairs each explained. `walk.py` 67 walks, **3 hits, all `p6-f05-11` AC5** (pre-existing, `p5-10` round 1 finding 5); `walk_selftest.py` 9 cases pass | **partly**: exclusivity yes; walk has 3 hits, not 0. Both fixes change a criterion or the f05 plan's order, outside this card (Out of scope); carried as owner item 22 with the fix taken, and a §5 follow-up |
+| AC3 | §4: `fields.py` over 103 cards, 512 criteria, 1,224 paths: 0 failing; `p6-f05-08` fixed and logged in its handoff log | yes |
+| AC4 | §1: 22 items in four groups (money 1-9, quality 10-16, legal and wording 17-20, process 21-22), each with source and Taken; SIGN-OFF §6 rows in items 1-2, 4, 12-17, 19-20; cost-model §10 rows 1-4, 6, 8, 10-12; HANDOFF items 8-11, 17-18; ends with the question | yes |
+| AC5 | §5: `p6-f02-01` first and only claimable; `p0f-61` before any split; `p0f-26`, `p0f-57`; follow-ups to seed; packet 293 lines with INDEX | yes |
+
+Figures re-run: every count in §2-§6 from the scripts or `wc -l`/`find`; every money figure in §1 copied from the line
+named. `factory/scripts/tests/any-tool.sh` and `known-issues-rule.sh` exit 0 (run before release).
 
 ## Review
 
@@ -98,3 +114,4 @@ Reviewer: `reviewer-plan`, Opus 5.5 at `xhigh` (phase-gate card, HANDOFF §Decis
 
 - 2026-12-29: seeded by the coordinator (s-…747442ec) after `p5-10` passed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: packet written (`plans/phase-5-gate.md`, 293 lines; `plans/INDEX.md` row 10). AC3 fix: `p6-f05-08` criteria framed as Given/when/then (logged on that card). AC2 walk: 3 hits in `p6-f05-11` AC5 left open as owner item 22. Scripts in `/private/tmp/claude-501/s/911132847170/scratchpad/p511/`. Next: review by `reviewer-plan`, Opus 5.5 `xhigh`.
