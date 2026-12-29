@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/jobs, ebook-app/src/modules/billing, ebook-app/src/modules/db, ebook-app/test/billing.test.ts, ebook-app/test/db.test.ts, ebook-app/test/jobs.test.ts]
 depends_on: [p6-f02-07-per-book-payment]
+milestone: M1
 repo: ebook-app
 claimed_by:
 claimed_at:

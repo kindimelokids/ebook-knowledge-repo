@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/test/accounts-sign-in-screens.test.ts, ebook-app/test/accounts.test.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/ui-kit.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f01-05-limits-on-link-requests, p6-f03-16-every-order-ends-e2e]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

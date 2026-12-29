@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/tests/known-issues-rule.sh]
 depends_on: [p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest]
+milestone: M1
 repo: knowledge-repo
 claimed_by:
 claimed_at:

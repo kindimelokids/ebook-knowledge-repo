@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/standards/definition-of-done.md, factory/agents/test-writer.md, factory/agents/implementer.md]
 depends_on: []
+milestone: M1
 repo: knowledge-repo
 claimed_by:
 claimed_at:

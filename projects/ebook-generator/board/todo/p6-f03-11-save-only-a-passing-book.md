@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/generation]
 depends_on: [p6-f03-10-attempt-makes-book, p6-f03-07-ai-judge, p6-f03-02-first-version-in-library, p6-f03-08-attempt-policy-tests]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

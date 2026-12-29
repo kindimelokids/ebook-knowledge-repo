@@ -6,6 +6,7 @@ agent: implementer
 status: todo
 modules: [factory/scripts/lib.sh, factory/scripts/chain.sh, factory/scripts/tests/chain.sh, factory/standards/claim-protocol.md, factory/INDEX.md]
 depends_on: [p0f-61-claim-respects-open-chains, p0f-62-chain-guard-script-gaps]
+milestone: M1
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-61-claim-respects-open-chains round 1, 2026-12-29

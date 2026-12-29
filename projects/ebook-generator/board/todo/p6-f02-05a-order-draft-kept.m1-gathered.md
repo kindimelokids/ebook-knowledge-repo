@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/instrumentation.ts, ebook-app/src/modules/orders, ebook-app/test/helpers/server.ts, ebook-app/test/server-helper.test.ts, ebook-app/test/start-up-database-app.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/instrumentation.test.ts]
 depends_on: [p6-f02-05a-order-draft-kept.f1-language-cas-proven]
+milestone: M1
 repo: ebook-app
 created: 2026-12-29
 ---

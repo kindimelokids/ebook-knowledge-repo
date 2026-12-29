@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/languages]
 depends_on: [p6-f03-01-write-course-book, p6-f02-12-order-record]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/src/modules/render]
 depends_on: [p6-f04-02-disclaimer-page-drawn]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

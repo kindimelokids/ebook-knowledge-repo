@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f11-refund]
 depends_on: [p6-f02-15-failed-order-refund, p6-f09-05-owner-resolves-refund]
+milestone: M4
 repo: ebook-app
 claimed_by:
 claimed_at:

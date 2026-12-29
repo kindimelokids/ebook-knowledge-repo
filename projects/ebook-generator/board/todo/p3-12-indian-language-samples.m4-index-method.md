@@ -7,6 +7,7 @@ reviewer: reviewer-design
 status: todo
 modules: [projects/ebook-generator/design/book-themes/indian-languages/INDEX.md]
 depends_on: [p3-12-indian-language-samples.m3-p5-gap]
+milestone: M3
 repo: knowledge-repo
 claimed_by:
 claimed_at:

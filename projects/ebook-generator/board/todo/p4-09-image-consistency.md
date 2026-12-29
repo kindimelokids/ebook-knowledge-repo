@@ -7,6 +7,7 @@ reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/prototypes/image-consistency]
 depends_on: []
+milestone: M5
 repo: both
 claimed_by:
 claimed_at:

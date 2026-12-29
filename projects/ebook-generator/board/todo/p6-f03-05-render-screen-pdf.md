@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/render]
 depends_on: [p6-f03-04-compose-course-book]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

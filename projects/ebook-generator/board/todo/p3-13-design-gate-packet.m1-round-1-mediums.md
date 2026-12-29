@@ -7,6 +7,7 @@ reviewer: reviewer-design
 status: todo
 modules: [projects/ebook-generator/design/compare.md]
 depends_on: [p3-13-design-gate-packet]
+milestone: M1
 repo: knowledge-repo
 claimed_by:
 claimed_at:

@@ -6,6 +6,7 @@ agent: implementer
 status: todo
 modules: [factory/scripts/tests/any-tool.sh, AGENTS.md]
 depends_on: [p0f-48-any-tool-check-holes, p0f-48-any-tool-check-holes.m1-gathered, p0f-48-any-tool-check-holes.m2-gathered, p0f-48-any-tool-check-holes.m3-gathered, p0f-48-any-tool-check-holes.m4-gathered]
+milestone: M1
 repo: knowledge-repo
 severity: Medium
 source: review of p0f-47 round 2, 2026-12-22 (finding 1, Medium; finding 2, Low)

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer]
 depends_on: [p6-f05-01-write-case-book]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

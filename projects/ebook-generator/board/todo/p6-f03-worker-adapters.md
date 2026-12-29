@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/worker, ebook-app/test/worker-adapters.test.ts]
 depends_on: [p6-f02-11-pay-accepts-order, p6-f03-02-first-version-in-library, p6-f03-05-render-screen-pdf]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

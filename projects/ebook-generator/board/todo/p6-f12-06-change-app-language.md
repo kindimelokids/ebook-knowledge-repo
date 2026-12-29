@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f12-05-public-pages-in-my-language]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

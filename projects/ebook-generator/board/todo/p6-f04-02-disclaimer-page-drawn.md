@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout]
 depends_on: [p6-f03-05-render-screen-pdf]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-design
 status: todo
 modules: [projects/ebook-generator/design/app/direction-3]
 depends_on: []
+milestone: M4
 repo: knowledge-repo
 claimed_by:
 claimed_at:

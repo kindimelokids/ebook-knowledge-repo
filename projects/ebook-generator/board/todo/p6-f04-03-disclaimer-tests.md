@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f04-disclaimer]
 depends_on: [p6-f04-01-dated-disclaimer-wording, p6-f03-12-attempts-to-the-callers-policy]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

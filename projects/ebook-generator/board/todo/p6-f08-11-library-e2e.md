@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f08-e2e]
 depends_on: [p6-f08-10-admin-files-not-made, p6-f08-08-rules-across-versions, p6-f05-10-every-type-e2e]
+milestone: M4
 repo: ebook-app
 claimed_by:
 claimed_at:

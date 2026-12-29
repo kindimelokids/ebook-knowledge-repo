@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f05-e2e]
 depends_on: [p6-f05-09-attempt-makes-every-type, p6-f03-16-every-order-ends-e2e]
+milestone: M4
 repo: ebook-app
 claimed_by:
 claimed_at:

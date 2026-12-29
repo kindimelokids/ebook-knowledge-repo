@@ -7,6 +7,7 @@ reviewer: reviewer-architecture
 status: todo
 modules: [projects/ebook-generator/prototypes/vercel-pdf]
 depends_on: [p4-03-page-fit]
+milestone: M5
 repo: both
 claimed_by:
 claimed_at:

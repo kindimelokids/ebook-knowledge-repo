@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/ui-kit, ebook-app/src/modules/messaging]
 depends_on: [p6-f12-06-change-app-language]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

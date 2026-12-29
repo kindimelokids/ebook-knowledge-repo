@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/catalog]
 depends_on: [p6-f08-10-admin-files-not-made]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -108,3 +109,4 @@ eleven above.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: written by `p5-08-plan-f12-languages` (plan `plans/feature-12-languages.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f01-06`, `p6-f02-01`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f08-10-admin-files-not-made` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.

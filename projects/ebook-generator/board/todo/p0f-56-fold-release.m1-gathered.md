@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/release.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: [p0f-56-fold-release]
+milestone: M1
 repo: knowledge-repo
 claimed_by:
 claimed_at:

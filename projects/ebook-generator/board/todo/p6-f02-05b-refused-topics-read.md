@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/content-policy, ebook-app/test/content-policy-refused-topics.test.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f02-02-topic-check]
+milestone: M1
 repo: ebook-app
 claimed_by:
 claimed_at:

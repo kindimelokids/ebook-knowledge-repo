@@ -6,6 +6,7 @@ agent: janitor
 status: todo
 modules: [factory/agents/researcher.md, factory/INDEX.md, factory/standards/review-loop.md, projects/ebook-generator/board/HANDOFF.md]
 depends_on: []
+milestone: M1
 repo: knowledge-repo
 severity: Low
 source: review of p0f-47 round 1, 2026-12-21 (findings 4, 5, 6, Low)

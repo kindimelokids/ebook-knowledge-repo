@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/billing, ebook-app/src/modules/orders, ebook-app/src/modules/languages]
 depends_on: [p6-f09-05-owner-resolves-refund, p6-f09-06-public-prices]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/admin, ebook-app/src/modules/languages]
 depends_on: [p6-f08-09-admin-downloads]
+milestone: M4
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator]
 depends_on: [p6-f04-03-disclaimer-tests, p6-f04-01-dated-disclaimer-wording, p6-f03-07-ai-judge]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/test/tsconfig-include.test.ts]
 depends_on: [p6-f02-tsconfig-tests]
+milestone: M1
 repo: ebook-app
 severity: Medium
 source: review of p6-f02-tsconfig-tests round 1, 2026-12-29

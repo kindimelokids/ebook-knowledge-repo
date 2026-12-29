@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/generation]
 depends_on: [p6-f03-11-save-only-a-passing-book, p6-f03-08-attempt-policy-tests, p6-f03-09-notify-by-email-and-in-app]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

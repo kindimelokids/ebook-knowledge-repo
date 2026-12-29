@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/catalog, ebook-app/src/modules/languages]
 depends_on: [p6-f09-04-refund-sweep-and-stop]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

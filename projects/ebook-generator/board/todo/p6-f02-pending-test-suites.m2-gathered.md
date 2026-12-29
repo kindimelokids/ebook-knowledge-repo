@@ -8,6 +8,7 @@ status: todo
 severity: Low
 modules: [ebook-app/package.json, ebook-app/test/package-scripts.test.ts]
 depends_on: [p6-f02-pending-test-suites.m1-gathered]
+milestone: M1
 repo: ebook-app
 created: 2026-12-29
 ---

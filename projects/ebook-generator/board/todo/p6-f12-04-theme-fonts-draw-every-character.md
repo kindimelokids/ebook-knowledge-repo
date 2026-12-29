@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/tests/f12-fonts, ebook-app/package.json]
 depends_on: [p6-f05-07-lay-out-picture-book]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

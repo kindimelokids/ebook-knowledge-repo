@@ -7,6 +7,7 @@ reviewer: reviewer-spec
 status: todo
 modules: [factory/standards/review-loop.md, factory/templates, factory/agents, factory/skills/review/SKILL.md, factory/INDEX.md, factory/scripts/release.sh, factory/scripts/split.sh]
 depends_on: [p0f-55-lean-review]
+milestone: M1
 repo: knowledge-repo
 claimed_by:
 claimed_at:

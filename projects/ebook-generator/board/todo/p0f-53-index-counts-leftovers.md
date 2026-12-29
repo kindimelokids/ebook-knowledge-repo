@@ -6,6 +6,7 @@ agent: implementer
 status: todo
 modules: [factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh]
 depends_on: []
+milestone: M1
 repo: knowledge-repo
 severity: Medium
 source: p0f-52 round-1 PASS (1 Medium, 4 Low), 2026-12-23

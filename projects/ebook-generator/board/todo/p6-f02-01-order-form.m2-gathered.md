@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/helpers/tsx-hooks.ts, ebook-app/test/helpers/tsx-register.ts, ebook-app/test/conditionals.test.ts, ebook-app/test/explore.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/tsx-modules.test.ts, ebook-app/test/package-scripts.test.ts, ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f02-01-order-form.m1-gathered]
+milestone: M1
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/validator, ebook-app/src/modules/languages, ebook-app/package.json]
 depends_on: [p6-f04-10-readability-calibration, p6-f04-07-version-validation-record, p6-f11-09-admin-billing-country]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -88,3 +89,4 @@ Known-issues lists by the rule for `validator`, `languages` (re-run 2026-12-29):
 - 2026-12-29 p5-10-pre-build-coordinator-edits: AC1's other-script cases (Tamil in a Hindi book, Devanagari in an English book) moved out to `p6-f12-02`'s `language` check, and AC5 narrowed to what this card's code proves (rule (a)'s list as a unit test; the real render is `p6-f12-04` AC2-AC3's), as `plans/feature-12-languages.md` Risk 17 and Risk 5 ask (known-issues-f12 round 1 finding 11). No other criterion changed; the f04 plan's lines :58, :59, :166 and Risk 4 point the same way.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: coordinator edit 2026-12-29 (p5-11 round 1, High 2): Files to load names these 2 upstream cards in `board/done/`, not `board/todo/` (`p6-f03-05`, `p6-f03-08`; each is upstream, so it is in `done/` when this card can be claimed). No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (architect, `p6-f02-map-sync-2` round 1 High 1; coordinator decision 2026-12-29, owner-delegated: fail closed): every `validator.freeChecks` call this card makes or tests must pass `ctx.createdAt`, the `Version.createdAt` the version will carry (required; missing or malformed, the `schema` check fails, never `not-checked`) (map rows `validator`, `library`; choices A24; known-issues-architecture-part2.md open item 3). No criterion changed here; the coordinator brings the AC text level.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC4): `milestone: M3`, but `depends_on` holds `p6-f11-09-admin-billing-country` (M4), a shared-module serialisation edge; `p5-milestone-reorder` re-orders it (`plans/milestones.md` §Dependency conflicts). No criterion changed.

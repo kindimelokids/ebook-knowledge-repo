@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
 depends_on: [p6-f03-01-write-course-book]
+milestone: M2
 repo: ebook-app
 created: 2026-12-29
 ---

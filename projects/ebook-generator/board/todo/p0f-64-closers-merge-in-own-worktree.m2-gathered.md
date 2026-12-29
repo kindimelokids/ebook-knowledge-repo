@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh, factory/scripts/cleanup.sh, factory/standards/definition-of-done.md]
 depends_on: [p0f-64-closers-merge-in-own-worktree.m1-gathered]
+milestone: M1
 repo: knowledge-repo
 claimed_by:
 claimed_at:

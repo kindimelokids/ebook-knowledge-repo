@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f03-generation]
 depends_on: [p6-f02-07-per-book-payment]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

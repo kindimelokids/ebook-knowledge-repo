@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f02-quote]
 depends_on: [p6-f02-03-quote-tests.f1-suite-matches-map]
+milestone: M1
 repo: ebook-app
 claimed_by:
 claimed_at:

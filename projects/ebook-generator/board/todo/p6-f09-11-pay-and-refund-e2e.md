@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f09-e2e]
 depends_on: [p6-f09-10-pending-and-extra-payment-failed]
+milestone: M4
 repo: ebook-app
 claimed_by:
 claimed_at:

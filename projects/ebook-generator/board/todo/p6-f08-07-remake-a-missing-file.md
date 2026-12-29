@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/library, ebook-app/src/modules/blob-store, ebook-app/src/modules/images, ebook-app/src/modules/notifications, ebook-app/src/modules/languages]
 depends_on: [p6-f08-02-remake-tests, p6-f08-06-my-library-list]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:

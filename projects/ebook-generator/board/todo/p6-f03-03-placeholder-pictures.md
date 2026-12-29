@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/images, ebook-app/package.json]
 depends_on: [p6-f03-02-first-version-in-library, p6-f02-07-per-book-payment]
+milestone: M2
 repo: ebook-app
 claimed_by:
 claimed_at:

@@ -7,6 +7,7 @@ reviewer: reviewer-code
 status: todo
 modules: [ebook-app/tests/f09-refund]
 depends_on: [p6-f02-07-per-book-payment]
+milestone: M3
 repo: ebook-app
 claimed_by:
 claimed_at:
