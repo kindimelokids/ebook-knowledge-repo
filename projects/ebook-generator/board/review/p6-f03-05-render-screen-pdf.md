@@ -4,7 +4,7 @@ title: "Render a Course book's screen PDF with Typst and count its pages"
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/render, ebook-app/test/render.test.ts]
 depends_on: [p6-f03-04-compose-course-book]
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-29c28627
 claimed_at: 2026-12-30T02:43:54+0530
 branch: card/p6-f03-05-render-screen-pdf
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-05-render-screen-pdf — Render a Course book's screen PDF and count its pages
@@ -101,3 +103,4 @@ OK pre-review p6-f03-05-render-screen-pdf: all checks passed
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-replan-milestones-a-f.f1-render-in-worker.f1-hash-seam`; coordinator decision, owner-delegated: recommended option, the round 2 reviewer's wording): AC5 ends with the sentence on the start-up check's expected-sha256 argument (replacing this card's earlier log line on a spawned-worker seam); `p6-f03-17c` passes a stub's hash through it from a test-only entry.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627 (implementer): built; released to review. Interface as built, for `p6-f03-10`, `p6-f03-17c` and the next map sync (row `render`): `settingsFromEnv(env) → {binaryPath, fontDir}` (`RENDER_TYPST_PATH`, `RENDER_FONT_DIR`); `checkEngine(settings, expectedSha256 = pinned) → Engine`; `createRender({engine, inTx, record?, now?, timeoutMs?})` returns `render(content, format, {costRef, pictures?}) → {bytes, pages, overflows}`. The third argument carries AC5's `costRef` and the picture bytes `layout.compose` needs (this card's log, `p6-f03-04` line); `inTx` is `db.inTx`, injected because `render` may not call `db` (map §Allowed calls), so the worker wiring (`p6-f03-17c`) passes it. Each render is metered as kind `render`, units `{format, pages}`, cost 0 paise (ADR 0003, locally ₹0). Overflows on a Course book: its back cover's text is the one fixed box (partRef `{kind: 'back-cover'}`).
+- 2026-12-30 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). built at app fbbace8; pre-review OK; 3 real-engine tests skip when Typst is absent
