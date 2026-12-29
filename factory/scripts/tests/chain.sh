@@ -69,6 +69,14 @@ for k in cm1 cm2 cm3; do
   make_card todo "dep-$k" repo=ebook-app "depends_on=[$k.f1-a]" </dev/null
   make_card todo "mod-$k" repo=ebook-app "modules=[core/$k]" </dev/null
 done
+# C9: a closed chain whose branches only another app clone has: fz1 (origin reachable),
+# fz2 (origin unreachable), fz3 (the app repo has no origin). Nothing fetched them here.
+for k in fz1 fz2 fz3; do
+  code done "$k" "" "core/$k"
+  code done "$k.f1-a" "$k" "core/$k"
+  make_card todo "dep-$k" repo=ebook-app "depends_on=[$k.f1-a]" </dev/null
+done
+make_card todo plain repo=ebook-app 'modules=[core/plain]' </dev/null
 # C8: a chain's open card is not held by its own chain, and a card that is not of the chain is.
 code done  oc  "" core/own
 code todo  oc.f1-a oc core/own
@@ -222,6 +230,40 @@ check "AC6 a chain merged to main frees its dependents" run "$A" claim dep-cm2
 check "AC6 a chain whose branches are gone frees them"  run "$A" claim dep-cm3
 check "AC6 an unmet dependency is still the old refusal" exits 1 "$A" claim unmet
 check "AC6 ... and says so"                            says "not done/"
+
+
+# --- p0f-61 round 1, High 1-2: a chain is merged only when origin shows it ---------------
+# The branches are pushed from a second clone, so no ref of them is here until a fetch.
+APP2="$TMP/app2"; git clone -q "$AREMOTE" "$APP2" || abort "second app clone"
+push2() { # push2 <id> <from-ref>
+  git -C "$APP2" fetch -q origin && git -C "$APP2" checkout -q -B "card/$1" "$2" \
+    && echo "$1" > "$APP2/g-$1.txt" && git -C "$APP2" add -A && git -C "$APP2" commit -qm "$1" \
+    && git -C "$APP2" push -q origin "card/$1" || abort "push2 $1"
+}
+push2 fz1 origin/master; push2 fz1.f1-a card/fz1
+check "FETCH the app clone has not seen the branches"     bash -c '! git -C "$1" rev-parse -q --verify refs/remotes/origin/card/fz1 >/dev/null' _ "$APP"
+h0="$(head_before)"
+check "FETCH origin reachable: a branch only origin has holds the card" exits 3 "$A" claim dep-fz1
+check "FETCH ... because the chain has not merged"        says "has not merged"
+check "FETCH ... naming the chain"                        says "split-code chain 'fz1'"
+check "FETCH ... and the card stayed in todo/"            in_col "$A" todo dep-fz1
+push2 fz2 origin/master; push2 fz2.f1-a card/fz2     # after the fetch above: fz2 is not here
+good_url="$(git -C "$APP" remote get-url origin)"
+git -C "$APP" remote set-url origin "$TMP/no-such-origin.git"
+check "FETCH origin unreachable: the card is held, not claimed" exits 3 "$A" claim dep-fz2
+check "FETCH ... and the message names the fetch failure" says "cannot fetch origin"
+check "FETCH ... and says the chain has not merged"       says "has not merged"
+check "FETCH ... the card stayed in todo/"                in_col "$A" todo dep-fz2
+check "FETCH ... nothing was committed"                   equal "$h0" "$(head_before)"
+check "FETCH a card that touches no chain needs no origin" run "$A" claim plain
+git -C "$APP" remote set-url origin "$good_url"
+push2 fz3 origin/master; push2 fz3.f1-a card/fz3
+git -C "$APP" remote remove origin
+check "FETCH no origin: the card is held, not claimed"    exits 3 "$A" claim dep-fz3
+check "FETCH ... and the message says there is no origin" says "no origin"
+check "FETCH ... the card stayed in todo/"                in_col "$A" todo dep-fz3
+git -C "$APP" remote add origin "$good_url" && git -C "$APP" fetch -q origin
+check "FETCH origin back: the branch is seen, and holds"  exits 3 "$A" claim dep-fz3
 
 # --- AC7: what split.sh writes -----------------------------------------------------
 export FACTORY_SESSION=me
