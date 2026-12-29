@@ -95,6 +95,10 @@ payment passes 28/28 of billing-pay. Mediums 3-5, each mutant passes. See each r
   `tsc --noEmit` clean. The branch starts from the parent's (`chain.sh --tip`, `--check-base` ok).
 - [ ] AC9 — Not merged here. Per the `tests/PENDING` decision (HANDOFF §Decisions 2026-12-29) the chain merges after
   `p6-f02-pending-test-suites` lands.
+- [ ] AC10 — Closure note (coordinator, 2026-12-29): when the `p6-f02-04-pay-tests` chain merges to master, its merge
+  commit must add this line to `ebook-app/tests/PENDING`, so `npm test` skips the suite until its implementers land:
+  `tests/f02-pay  p6-f02-07-per-book-payment p6-f02-11-pay-accepts-order`. This card does not edit `tests/PENDING` (the
+  file belongs to `p6-f02-pending-test-suites`, not yet on this branch); the merger does, in the merge commit.
 
 ## Files to load
 
