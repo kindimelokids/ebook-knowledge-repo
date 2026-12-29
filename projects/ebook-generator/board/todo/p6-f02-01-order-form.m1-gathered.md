@@ -27,7 +27,7 @@ created: 2026-12-29
 
 ## Goal
 
-Gathered from `p6-f02-01-order-form` round 1 (FAIL, 2026-12-29): its Mediums 4-8 and Lows 9-10, and round 2's Medium 2 (AC8), each row verbatim as the
+Gathered from `p6-f02-01-order-form` round 1 (FAIL, 2026-12-29): its Mediums 4-8 and Lows 9-10, round 2's Medium 2 (AC8), and the fix card's round 1 findings 2-6 (AC9-AC13), each row verbatim as the
 reviewer wrote it (the verdict is on that card's `## Review`). Round 1's Highs 1-3 were fixed on that card; round 2's High 1 split into `p6-f02-01-order-form.f1-no-word-outside-t`.
 Findings 8 and 9 name a gap in documents outside the app repo: the card says what to hand to the coordinator and
 changes no document.
@@ -80,6 +80,49 @@ changes no document.
   no finding (checked in memory)." Done when: `<input type="submit" value="Send" />` is found by the check. The split
   fix card `p6-f02-01-order-form.f1-no-word-outside-t` carries the same case in its AC1, so this closes there: confirm it
   and tick, or fix it here.
+- [ ] AC9 — `p6-f02-01-order-form.f1-no-word-outside-t` round 1 finding 2 (Medium), `test/helpers/literals.ts:16-20, 28-29,
+  74-81`: "The check flags many ordinary strings that never reach the screen. Each new idiom either fails the suite or gets
+  rewritten. This diff already rewrote three: `setStep('shape')` became destructured `STEPS`, `set('topic', …)` became
+  `update({...})`, and the `tone = 'info'` default was dropped. That is the pressure that pushes strings into files the
+  check does not read (#1)." Concrete failure: "Run in memory, each of these is flagged although none is shown: `export
+  const dynamic = 'force-dynamic'`; `fetch('/api/orders', { method: 'POST', headers: { 'content-type': 'application/json'
+  } })`; `router.push('/library')`; `useState<Step>('topic')`; `new Intl.NumberFormat('en-IN', { style: 'currency',
+  currency: 'INR' })` (the price step will need this); `cookies().set('lang', …, { sameSite: 'lax' })` (the f12 `POST
+  /api/lang`); `throw new Error('missing lang')`; `<form method="post" action="/api/x">`, `autoComplete="off"`,
+  `src="/logo.svg"`, `target="_blank"`, `rel="noopener"`; `<path strokeLinecap="round" fillRule="evenodd">`; `<select
+  value="en">`; `<b>&nbsp;</b>`; `style={{ display: 'none' }}`; `addEventListener('resize')`. The next f02 card that sends
+  the form fails the check for no wrong text." **Closed by the rendered check if the source check is gone** (round 1 fix
+  of the fix card deletes `test/helpers/literals.ts` and `test/no-literal-words.test.ts`): tick with the evidence that
+  none of these idioms fails the suite, and that `rendered-words.test.ts` is the only guard.
+- [ ] AC10 — Same round, finding 3 (Medium), `test/helpers/literals.ts:6-10, 16, 70, 72, 77`: "The allow-list still has paths
+  a word can take to the screen. Object keys are allowed (AC2 allows them by design), but `Object.keys` or
+  `Object.entries` turns a key into text on the screen. An `id` or `key` property value is allowed and can be rendered.
+  `PLAIN_ATTRS` skips any component prop named `name`, `type`, `id`, `goto` or `marker`, not only HTML attributes. Every
+  argument of a `.get()` call is allowed." Concrete failure: "Each of these is shown, and each returned no finding:
+  `const P = { 'New book': 1 }; … Object.keys(P).map((k) => <li>{k}</li>)`; `[{ id: 'Overview' }].map((x) =>
+  <li>{x.id}</li>)`; `<Avatar name="Guest" />` (a later ui-kit component); `{labels.get('Hello')}`. The rare ones (a regex
+  `.source`, `aria-braillelabel`, `class X extends mix('Hello')`) are also missed." **Closed by the rendered check**:
+  the check reads what is shown, so each is found when it reaches a driven state (the fix card's log lists the runs of
+  `Object.keys`, an `id` and `<Avatar name=…>` written into the real files). Tick with that evidence.
+- [ ] AC11 — Same round, finding 4 (Medium), `test/no-literal-words.test.ts:17-21`: "The screen-file list names two modules
+  by hand. The module map gives screens to `billing`, `library`, `edits`, `fixes`, `admin` and `account-closure`, and
+  `languages` gets the language switcher in `ui-kit`. No current file is missed." Concrete failure: "A later card that adds,
+  say, `src/modules/library/library-screen.tsx` with `<h2>My books</h2>` passes "no word outside languages.t" unless that
+  card remembers to extend the list." **Closed in part by the rendered check**: routes are read from `src/app` and every
+  screen is reached through one; what stays by hand is the interactions in `DRIVE` of `test/rendered-words.test.ts` (a
+  state no test drives is not read), so a card adding states to a screen adds them there. Tick with that said.
+- [ ] AC12 — Same round, finding 5 (Low), `src/modules/ui-kit/ui-kit.css` (not read by the check): "CSS generated text is a
+  way for ui-kit to show words that the check does not see." Concrete failure: "I added `.notice b::after { content: "
+  (note)"; }`: the screen tests and `ui-kit.test.ts` passed, and `next dev` served the rule to the Hindi page." **Closed by
+  the rendered check** (it reads `::before` and `::after` content); the fix card's log lists the run. Tick with that.
+- [ ] AC13 — Same round, finding 6 (Low), `test/no-literal-words.test.ts:97, 138`: "At the tests-first commit 6ddebb2, two
+  of the five failing tests failed on a precondition, not on the missing behaviour. One failed on "no longer holds const
+  steps = [t(…)…]" (that line exists only after the fix). The other failed on "found only 7 screen files" (`>= 8`, which
+  the fix commit relaxed to `>= 7`). The round 2 case test is also tied to exact source text, so any edit of those lines
+  fails it loudly with "no longer holds"." Concrete failure: "Nothing breaks: the new tests run against the old helper
+  (dfcc2c2) with f4b5517's sources fail 4 of 7 on deep-equal, so the regression check is real. The record that the tests
+  failed first is weaker than the card says." **Not closed by the rendered check**, and moot once the source test is
+  deleted: tick by recording that, or by nothing to do.
 
 ## Files to load
 
@@ -113,3 +156,4 @@ changes no document.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-01-order-form` round 1, Mediums 4-8 and Lows 9-10. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC8 (round 2 Medium 2) added when `p6-f02-01-order-form` split. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: `depends_on` now names `p6-f02-01-order-form.f1-no-word-outside-t`, the open card of the split chain, in place of the closed `p6-f02-01-order-form` (split-code-cards.md §The held scope step 2). No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: AC9-AC13 added from `p6-f02-01-order-form.f1-no-word-outside-t` round 1 (findings 2-6), each with a note on whether the rendered-output check closes it. Not claimed.
