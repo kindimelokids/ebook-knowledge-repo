@@ -4,7 +4,7 @@ title: "Plan feature 03 (generate the book, with progress) for the core-first sl
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md]
 depends_on: [p5-01-plan-f02-order]
 repo: knowledge-repo
@@ -212,3 +212,4 @@ closed — it is **not** parked.
 See standards/review-loop.md#the-split.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 FAIL; split into 2 fix card(s). Remaining scope closed, not parked.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: round 2 bookkeeping: verdict recorded, split (Highs 1-2 to .f1-image-count-per-chapter, .f2-fence-decides-outcome; f2 depends on f1), fix cards filled, findings 3-7 filed in known-issues-f03, AC2 and AC5 unticked with their carriers.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to done/. Split: round 2 Highs to p5-02-plan-f03-generation.f1-image-count-per-chapter, p5-02-plan-f03-generation.f2-fence-decides-outcome
