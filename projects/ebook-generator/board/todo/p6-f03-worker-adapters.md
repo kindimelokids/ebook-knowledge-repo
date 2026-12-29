@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/worker, ebook-app/test]
+modules: [ebook-app/src/worker, ebook-app/test/worker-adapters.test.ts]
 depends_on: [p6-f02-11-pay-accepts-order, p6-f03-02-first-version-in-library, p6-f03-05-render-screen-pdf]
 repo: ebook-app
 claimed_by:
@@ -63,3 +63,4 @@ the worker process. Coordinator decision 2026-12-29, owner-delegated: recommende
 ## Handoff log
 
 - 2026-12-29 coordinator: seeded from `p6-f02-recut-05` round 2 finding 7. Added to `p6-f03-16-*`'s `depends_on`.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/worker-adapters.test.ts`. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.

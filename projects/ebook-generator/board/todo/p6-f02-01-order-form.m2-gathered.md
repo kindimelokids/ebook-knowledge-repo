@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/test, ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/ui-kit]
+modules: [ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/helpers/tsx-hooks.ts, ebook-app/test/helpers/tsx-register.ts, ebook-app/test/conditionals.test.ts, ebook-app/test/explore.test.ts, ebook-app/test/rendered-words.test.ts, ebook-app/test/tsx-modules.test.ts, ebook-app/test/package-scripts.test.ts, ebook-app/src/app, ebook-app/src/modules/orders, ebook-app/src/modules/ui-kit]
 depends_on: [p6-f02-01-order-form.m1-gathered]
 repo: ebook-app
 claimed_by:
@@ -92,3 +92,4 @@ a list each module owns, so a screen card edits only its own module.
 ## Handoff log
 
 - 2026-12-29 coordinator (via the implementer of `p6-f02-01-order-form.m1-gathered`): seeded at that card's closure. Implementer Sonnet `high`; reviewer-code Opus `high`. `modules:` names `src/app`, `orders` and `ui-kit` besides `ebook-app/test`, because AC5 puts a list into each; the coordinator asked for `ebook-app/test` only: trim it if AC5 is cut. `package.json` is not declared: Low 8 needs only the test. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed. AC5's removal of the screen cards' `ebook-app/test` entries now reads: remove `ebook-app/test/helpers/conditionals.ts` from them, and `explore.ts`, `rendered.ts`, `rendered-words.test.ts` where the card no longer edits them.

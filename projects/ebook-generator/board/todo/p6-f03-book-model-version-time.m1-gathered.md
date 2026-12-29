@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 severity: Medium
-modules: [ebook-app/src/modules/book-model, ebook-app/test]
+modules: [ebook-app/src/modules/book-model, ebook-app/test/book-model.test.ts]
 depends_on: [p6-f03-book-model-version-time]
 repo: ebook-app
 claimed_by:
@@ -78,3 +78,4 @@ Effort: implementer Sonnet at `medium`; reviewer `reviewer-code`, Opus at `mediu
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: filed from round 1 of `p6-f03-book-model-version-time` (findings 1 to 3, verbatim), on the coordinator's instruction. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.

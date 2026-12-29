@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/content-policy, ebook-app/src/instrumentation.ts, ebook-app/test]
+modules: [ebook-app/src/modules/content-policy, ebook-app/src/instrumentation.ts, ebook-app/test/content-policy-disclaimer.test.ts, ebook-app/test/instrumentation.test.ts, ebook-app/test/startup-refusal.test.ts]
 depends_on: [p6-f04-01-dated-disclaimer-wording.m1-gathered, p6-f02-05a-order-draft-kept.f1-language-cas-proven]
 repo: ebook-app
 created: 2026-12-29
@@ -88,3 +88,4 @@ Gathered from `p6-f04-01-dated-disclaimer-wording.m1-gathered` round 1 (PASS, 20
 - 2026-12-29 coordinator: added AC6 (worker-process half of the start-up guard, from `p6-f02-map-sync-2` round 1 finding 3).
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05`): now depends on `p6-f02-05a-order-draft-kept`. AC1 calls `draftsInForce` in `register`, which needs `db.connect` and `content-policy`'s `setup()` there first; on master `register` connects nothing (it only refuses the stand-in). 05a adds the connect and every module's `setup()` to `register` (its AC5); this card calls the check after them. It holds `content-policy` as `p6-f02-05b-refused-topics-read` does, and `ebook-app/test` as most open code cards do: `claim.sh` keeps them apart. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (planner, `p6-f02-recut-05` round 1 fixes): 05a's start-up AC is now AC4: under `APP_MODE=local` with no `DATABASE_URL` it starts `embedded-postgres` (ADR 0002 D1, D6), so AC1's "local work is never blocked" holds: `register` reaches `draftsInForce` in local mode without any setting, and only a mode other than local without `DATABASE_URL` is refused, before this card's check. `register` closes its pool after the four `setup()` calls: put the check before that `db.close()`. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.

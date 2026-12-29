@@ -5,7 +5,7 @@ phase: 6
 agent: implementer
 reviewer: reviewer-code
 status: todo
-modules: [ebook-app/src/modules/content-policy, ebook-app/test]
+modules: [ebook-app/src/modules/content-policy, ebook-app/test/content-policy-refused-topics.test.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f02-02-topic-check]
 repo: ebook-app
 claimed_by:
@@ -79,3 +79,4 @@ use, so `p6-f02-05`'s public refused-topics page lists exactly what `checkTopic`
 
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: written by `p6-f02-recut-05` (plan `plans/feature-02-order.md` Risk 15), from `p6-f02-05`'s stop report. Not claimed.
 - 2026-12-29 coordinator: depends on `p6-f02-migrations-path-bundles` (Turbopack cannot resolve the migrations URL; found by 05a).
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). The new test file is named `ebook-app/test/content-policy-refused-topics.test.ts`. A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
