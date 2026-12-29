@@ -67,7 +67,19 @@ Known-issues lists by the rule for `content-policy` (re-run 2026-12-29): none na
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist on 2026-12-29, 1 item fixed (a test type error from tsc).
+
+## AC evidence
+
+Branch `card/p6-f04-01-dated-disclaimer-wording`, commit 5d58029; `test/content-policy-disclaimer.test.ts`; full suite 82/82, `tsc` clean, `build` ok.
+
+| AC | Evidence |
+|---|---|
+| AC1 | `migrations/002-disclaimers.sql`; tests "AC1: the migration creates..." and "AC1, AC5: every kind and language..." (six rows, 1970-01-01, status `draft`) |
+| AC2 | "AC2: a later wording is returned from its date..."; "AC2: an at that is not an ISO date-time is refused" |
+| AC3 | "AC3: setDisclaimer refuses empty or line-broken text..." (returns `{error:'invalid-text', rule, field}`); append-only trigger, "no code path, not even raw SQL, updates or deletes"; "records when it was added, by the injected clock" |
+| AC4 | "AC4: a language with no wording gives no-wording" |
+| AC5 | all tests on `db` (test Postgres), fake AI, injected `now`; Hindi Devanagari returned unchanged |
 
 ## Review
 
@@ -78,3 +90,4 @@ Known-issues lists by the rule for `content-policy` (re-run 2026-12-29): none na
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: written by `p5-03-plan-f04-validator` (plan `plans/feature-04-validator.md`). Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
+- 2026-12-29 implementer (Sonnet 5.5): built test-first in `content-policy` only. The six wordings are DRAFTS written by the implementer, not taken from the spec (it has none): marked `status = 'draft'` and UNVERIFIED in the migration. Owner must approve all six; a native Hindi reader must check the Hindi ones (SPEC Left to Phase 4). No legal claim beyond "not advice, see a qualified professional". `createContentPolicy` gained an optional `now` clock; the topic check is untouched. First test run failed on a missing `pg` (worktree had no node_modules) rather than on the missing feature; it passed after `npm ci`. Released to review.
