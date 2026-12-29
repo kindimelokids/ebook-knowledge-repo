@@ -249,3 +249,7 @@ language in the browser, where no request is at hand) are not route files, and t
 precedent. Either the `app` row says that `src/app` may hold route glue (the screen of a failure page, a helper that
 chooses the language where the request cannot be read), or those two files move into `languages` or `ui-kit` and
 `error.tsx` and `global-error.tsx` import them there. The card left both files in place, as the coordinator decided.
+
+Settled 2026-12-29 by `p6-f02-tooling-adr-and-map-rows` (AC5): the `app` row now says `src/app` holds route glue
+(module-map.md row `app`, §Files no module owns; module-map-choices.md A22); the files stay. Finding 4's command and the
+spawned-child rule are now in [ADR 0010](../adr/0010-test-tooling.md) Decisions 4-5.

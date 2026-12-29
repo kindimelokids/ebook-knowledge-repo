@@ -6,7 +6,8 @@
 
 ## INDEX
 1. [A16-A21: f02 as built, and what its test cards assumed](#a16-a21-f02-as-built-and-what-its-test-cards-assumed) — before building or testing `db`, `jobs`, `catalog`, `orders`, `billing`, or any factory or event subscription
-2. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
+2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, or editing a root config file
+3. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
 
 ## A16-A21: f02 as built, and what its test cards assumed
 
@@ -43,6 +44,24 @@ test card must change is on [known-issues-architecture.md](known-issues-architec
 - **A21** `billing.pay` charges the quote as stored (`catalog.quoteById`) and refuses a passed `Quote` that differs from
   its stored row (`{refused: 'quote'}`), so the caller's copy is never the price (rule 5). Beat: charge the stored
   price silently (a caller that altered a price would go unseen; `p6-f02-04`'s VERIFY allows either).
+
+## A22: route glue in `src/app`, and files no module owns
+
+Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order-form.m1-gathered` built (ebook-app
+`6e01f17`) and its round 1 finding 3 (known-issues-architecture.md §p6-f02-map-sync round 2, the coordinator's note).
+*Owner-delegated 2026-12-29: recommended option.*
+
+- **A22** `src/app/` may hold route glue beside the route files: a file that only route files import, which draws on
+  `languages` and `ui-kit` and decides nothing they do (`page-context.ts`, `client-lang.ts`, `error-screen.tsx`). It is
+  the `app` row's, and a card lists `src/app` whole in `modules:` (`ebook-app/src/app`), since `claim.sh` compares
+  entries as exact strings. Root config files belong to no module and are named file by file
+  ([Files no module owns](module-map.md#files-no-module-owns)). Beat: (a) move `error-screen.tsx` into `ui-kit`:
+  `ui-kit` (rank 0) may call nothing, and the screen calls `languages.t`; (b) move `client-lang.ts` into `languages`:
+  it reads `document` and `navigator`, and `languages` is a rank-0 module the server and the tests import, with no
+  browser in it; `pickLang`, its rule, is already there; (c) the coordinator's proposed "belong to no module" for
+  `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`: the `app` row already owns `src/app/`, and a file no
+  module owns is held apart from a parallel card only when each card names it; one name for the folder is simpler.
+  Would change: a piece of glue that decides something (a rule, a price, a refusal) moves into its module.
 
 ## A1-A15: Phase 4 and the Phase 5 plans
 
