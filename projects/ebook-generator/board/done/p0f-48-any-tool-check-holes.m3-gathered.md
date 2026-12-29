@@ -4,7 +4,7 @@ title: "any-tool.sh name check m3: title-case Tool, emphasis on one word, whites
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: done
 modules: [factory/scripts/tests/any-tool.sh]
 depends_on: [p0f-48-any-tool-check-holes.m2-gathered.f1-no-opening-exemption]
 repo: knowledge-repo
@@ -111,3 +111,4 @@ Closure: Passed; findings 1-2 to `p0f-48-any-tool-check-holes.m4-gathered`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: done: tests first `119f1b3e` (19 FAIL), fix `ff8fe2d2` (Agent tool matched with any-case Tool, emphasis on either word, any spaces/NBSP/hyphen between; report prints the original line). Both real repos 0 FAIL, nothing reworded. All 8 factory test scripts pass under bash 3.2.57. Next: independent review.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). 
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 1 VERDICT: PASS
