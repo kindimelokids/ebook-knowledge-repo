@@ -85,21 +85,23 @@ pass).
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29, 2 items fixed
-  (tsc errors on untyped `db` rows; my own test file had `maxPages: <n>` literals that tripped the card's own
-  "no limit in catalog code" test).
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (implementation card) on 2026-12-29 for round 2, 3 items fixed
+  (the unused `id` read in `current()`; the `changed_by` comment order; a first draft of the seed edit that truncated `seed.json`, caught by `git diff`). Walked: full suite run; each AC has a
+  named test; red-first for the round-1 fixes (commit `5b10f7e`: 3 of the new tests fail, then `15df89e` makes them pass; the original
+  `tests/f02-quote` suite is p6-f03's test-first work); only `src/modules/catalog` and `test/catalog.test.ts` changed (`tests/` and the map untouched);
+  no vendor type; errors surface as named refusals or throws, none swallowed; no dead code (`TierId` and `id` removed), no skipped or `.only` test, no `TODO`; no dependency.
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/catalog-quote.test.ts`: 18 of 18 pass; no file under `tests/` changed (`git diff --stat 8e07e63..HEAD` lists only `src/modules/catalog`) | Yes |
-| AC2 | `src/modules/catalog/seed.json` (Basic 24-50, 5, 7, 2300/96; Premium 24-300, 10, 45, 12200/214), `seedLocal` at `index.ts:169`; tests "seed: catalog holds..." and "seed: no app source file ... holds a price"; `tier()` at `index.ts:111`; `setTier` (`index.ts:157`) changes max pages, image count and chapter cap | Yes |
-| AC3 | `index.ts:105-119`: a tier with no row (Standard) gives `forSale: false`, `prices: null`, `tier` and `quote` `{refused: 'not-for-sale'}`; tests "plan Risk 2: Standard ..." (both) | Yes |
-| AC4 | `migrations/001-tiers-prices-quotes.sql` (rows only added), `addTerms` `index.ts:57`; tests "f02 AC16: a price change adds dated rows...", "...an admin change to maximum pages, image count and chapter cap...", "a stored quote reads back unchanged..." | Yes |
-| AC5 | `quote` `index.ts:116-141`, `quoteById` `index.ts:143`; tests "a stored quote holds the user, tier, page range, price and time", "a quote is stored with its user", "f02 AC15: ... extras / language ... same price" | Yes |
+| AC1 | `node --import ./test/helpers/tsx-register.ts --test --test-concurrency=1 tests/f02-quote/catalog-quote.test.ts`: 18 of 18 pass; `git diff --stat 8e07e63..HEAD -- tests` is empty | Yes |
+| AC2 | `src/modules/catalog/seed.json`; `seedLocal` `index.ts:159`; `tier()` `index.ts:103`; `setTier` `index.ts:149`; tests "seed: catalog holds...", "seed: no app source file ... holds a price", "seedLocal twice adds nothing" (`test/catalog.test.ts`). The lowest page count is the constant `MIN_PAGES` (`index.ts:28`), not data and not in the seed | Yes |
+| AC3 | `index.ts:97-110`: a tier with no row gives `forSale: false`, `prices: null`, `{refused: 'not-for-sale'}` from `tier` and `quote`; both "plan Risk 2: Standard" tests; `test/catalog.test.ts` "an unseeded database ..." sets each tier from nothing but `setup()` (round 1 High 1) | Yes |
+| AC4 | `migrations/001-tiers-prices-quotes.sql` (rows only added), `addTerms` `index.ts:60`; "f02 AC16: a price change adds dated rows...", "...an admin change to maximum pages, image count and chapter cap...", "a stored quote reads back unchanged..." | Yes |
+| AC5 | `quote` `index.ts:108`, `quoteById` `index.ts:135`; "a stored quote holds the user, tier, page range, price and time", "a quote is stored with its user", the extras and language tests; `test/catalog.test.ts` "a quote carries the exact page range ... equal to what was returned" (round 1 Medium 3) | Yes |
 
-Run: `npm test` 165 pass, 0 fail (`tests/f02-quote` skipped by `tests/PENDING`); the quote suite by hand 31 tests, 18 pass (every catalog
-test), 13 fail, all 13 the `price-held` tests, each on `orders does not export createOrders` (p6-f02-09); `npx tsc --noEmit` 0; `npm run build` 0;
-catalog's own `src/modules/catalog/catalog.test.ts` 6 of 6.
+Round 1 findings: High 1 fixed (one `MIN_PAGES = 24`, no column; `setTier` needs no seed; test on an unseeded database, red then green). High 2 fixed (`test/catalog.test.ts`, run by `npm test`). Medium 3 fixed (exact `pageRange`; `quoteById` deep-equals the returned quote). Low 4 fixed (`TierId` removed). Low 5 fixed by nulling (see the handoff log).
+Mutants run by hand against `test/catalog.test.ts` alone (my own versions of the reviewer's, numbers not matched to its list): zero price accepted, unknown tier id accepted, maximum below the minimum accepted, `seedLocal` re-adding, `eraseUser` a no-op, `eraseUser` deleting every quote, `pageRange` returned `[0, 0]`, stored min and max swapped, currency guard removed, `setTier` refusing on an unseeded database: all 10 fail it.
+Run: `npm test` 175 pass, 0 fail, 0 skipped (`tests/f02-quote` skipped by `tests/PENDING`; `test/catalog.test.ts` runs in it); the quote suite by hand 31 tests, 18 pass, 13 fail (the `price-held` tests, each `orders does not export createOrders`); `npx tsc --noEmit` 0; `npm run build` 0.
 
 ## Review
 
@@ -134,3 +136,4 @@ Notes: Worktree at 05fb8d9, real npm ci, Node 24.14.0. Hand run 'tests/f02-quote
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 1). implemented on card/p6-f02-06-catalog-quote (05fb8d9), pushed unmerged
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: coordinator edit after round 1 (High 2): `ebook-app/test` added to `modules:`, for `test/catalog.test.ts`. `p6-f03-01-write-course-book` (in review) also holds `ebook-app/test`, but touches other files there (`book-model`, `writer`, `ai-text` and their tests); this card adds one new file, `test/catalog.test.ts`, so the two do not collide.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fixing High 1-2, Medium 3, Lows 4-5
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 fixes on `card/p6-f02-06-catalog-quote`, test-first (red `5b10f7e`, code `15df89e`, `95b8909`). The earlier log line's choice (1), a per-tier `min_pages`, is withdrawn: by the coordinator's decision of 2026-12-29 (owner-delegated, recommended option) the lowest page count is one constant, `MIN_PAGES = 24`, in `catalog`, so `setTier` needs no seed; the map side (module-map-surface.md:57, the `catalog` row) goes to `p6-f02-map-sync-2`, not edited here. High 2: the module's tests moved to `test/catalog.test.ts`, which `npm test` runs. Low 5, picked: `eraseUser` sets `catalog_tiers.changed_by` to null for that user, inside one `db.tx` with the quote delete; the terms and prices stay. Why: account-deletion.md:35 says `catalog_tiers` holds "no user or book", and the owner's id there would make that false once the owner's account is erased; this is the same anonymise-and-keep as `metering_usage`. account-deletion.md's `catalog_tiers` row should say "`changed_by` set to null": a map-side edit for `p6-f02-map-sync-2`, not made here. Choices (2) to (6) stand, except (6): the own tests now run in `npm test`.
