@@ -4,7 +4,7 @@ title: "npm run dev starts the web process and a worker that reaches the same da
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/worker, ebook-app/src/instrumentation.ts, ebook-app/package.json, ebook-app/package-lock.json, ebook-app/test/worker-entry.test.ts, ebook-app/test/start-up-database.test.ts, ebook-app/test/package-scripts.test.ts]
 depends_on: []
 milestone: A
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-f266b915
 claimed_at: 2026-12-30T02:11:34+0530
 branch: card/p6-f03-17a-worker-entry-and-dev
 created: 2026-12-30
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f03-17a-worker-entry-and-dev — `npm run dev` starts the web process and its worker
@@ -144,3 +146,4 @@ None open. It holds no module that `p6-f03-04`, `-05` or `-10` holds. `p6-f03-17
     list does not name it yet.
   - Pre-existing, not this card's: `next dev` and `next build` warn about Node modules in `instrumentation.ts` for the
     edge runtime (the file's own comment records it).
+- 2026-12-30 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). implementation complete; 543/543, tsc, build green; render slot for p6-f03-17c
