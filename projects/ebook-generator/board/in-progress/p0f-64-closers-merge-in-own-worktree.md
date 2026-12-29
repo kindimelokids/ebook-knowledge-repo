@@ -4,7 +4,7 @@ title: "A closer merges a card into ebook-app master in its own merge worktree, 
 phase: 0
 agent: implementer
 reviewer: reviewer-code
-status: review
+status: in-progress
 modules: [factory/standards/definition-of-done.md, factory/standards/claim-protocol.md, factory/scripts/merge-card.sh, factory/scripts/tests/merge-card.sh]
 depends_on: []
 repo: knowledge-repo
@@ -113,3 +113,4 @@ Notes: Passed: rejected push then re-merge; failing suite on the retry (break, n
   `reviewer-code`, though the table in definition-of-done.md names `spec` for a standard.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 1). AC1-AC3 written; dry run proved reject then re-merge; tests clean
 - 2026-12-29 coordinator: round 1 FAIL (2 Critical, 3 High). Scope changed (owner-delegated, recommended option): the copy-paste block becomes a tested script `factory/scripts/merge-card.sh <card-id> [--suite <cmd>]`; the standard says to run it and what its exit codes mean. Modules gain the script and its test; "a script" leaves Out of scope; findings 8-11 wording restored.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. round 1 FAIL: fixing
