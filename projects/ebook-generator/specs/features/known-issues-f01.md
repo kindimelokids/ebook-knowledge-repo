@@ -9,6 +9,7 @@
 2. [Medium](#medium) — 6 entries; each can change a criterion of `feature-01-accounts.md`
 3. [Low](#low) — 8 entries; wording, pointers, order
 4. [p5-07-plan-f01-accounts round 1, findings 4-6](#p5-07-plan-f01-accounts-round-1-findings-4-6) — `accounts`, `jobs`, `app`: no f01 card defines or registers the `accounts.events` queue `UserSignedUp` is published on; Lows: the plan's f03 row leaves out §6; AC21 and AC26 cited without lines
+5. [p5-07-plan-f01-accounts round 2, findings 3-6](#p5-07-plan-f01-accounts-round-2-findings-3-6) — `accounts`, `app`, `orders`, `account-closure`: nothing deletes the one-time record at 24 h; known-issues-f09 §4 (tagged `orders`) unaccounted; Lows: a stale stand-in line in the accounting; `accounts_links` addresses and erasure by user id
 
 ## How to use this list
 
@@ -165,3 +166,22 @@ Modules: `accounts`, `jobs`, `app` (`module-map.md`).
 **Status after the round-1 fix** (2026-12-29): findings 5 and 6 fixed in the plan (the f03 row names §6 and §7 as
 skipped; AC21 and AC26 cited with their lines). Finding 4 open, for whoever builds `p6-f01-02` and `p6-f01-06` (both
 load this list whole).
+
+## p5-07-plan-f01-accounts round 2, findings 3-6
+
+Source: `board/*/p5-07-plan-f01-accounts.md` §Review, round 2 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on Highs 1-2, split into `p5-07-plan-f01-accounts.f1-resend-not-counted-yet` and `.f2-link-reason-after-24h`), on
+`plans/feature-01-accounts.md` and the cards `p6-f01-01` to `-07` at `f85209b`. Copied word for word
+(`review-loop.md` §Follow-up cards).
+Modules: `accounts`, `app`, `orders`, `account-closure` (`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 3 | Medium | `board/todo/p6-f01-04-email-link-sign-in.md:59`; `p6-f01-06-sign-in-screens.md:61-64` (AC4) | No card says what deletes the record 24 h after issue. Card 04 holds no scheduler or worker entry. Card 06 AC4 registers only `messaging.signin`. 01 AC1 tests only the behaviour (`resend-unknown`), not that the row is gone. | Suppose it is built as "refuse after 24 h" with no sweep. Then a person who asked for a link and never came back keeps their address in `accounts_links` for good, against Risk 16's "deleted 24 hours after issue", and no test or reviewer sees it. |
+| 4 | Medium | `plans/feature-01-accounts.md:130` (f04-f11 row: "no `Module:` tag in any"); `p6-f01-06-sign-in-screens.md:88-93` | `known-issues-f09.md` §4 (`p5-05-plan-f09-payments round 1, findings 2-10`, `:171-176`) is tagged `orders`. Card 06 schedules `orders`. The section landed at `fb04fa3`, 1 minute after the fix commit `8ad887b7`, so the plan's step-4 record is now out of date and card 06's Files to load leaves it out. No failure scenario identified for the sign-in cards: its `orders` entry (finding 4) is a decline reason on the pay screen. | A later checker running step 3 finds a section the plan does not account for. |
+| 5 | Low | `plans/feature-01-accounts.md:148` | The f02 §4 round 2 finding 1 row still says card 02 makes "the stand-in off by default". After the H3 fix, card 02 does not switch it off (02 AC5, Risk 3). | A reader of the accounting gets the stand-in's state wrong for cards 02-05. |
+| 6 | Low | `architecture/account-deletion.md:30` (not this card's module) | The one-time record in `accounts_links` now holds an address, and possibly no user id. The deletion row says only "erased", which suggests `eraseUser(userId)`. The plan gives the coordinator no note for the deletion plan. | If the deletion code erases by user id, an erased user's address can stay in `accounts_links` for up to 24 h after erasure. |
+
+**Status at the split** (2026-12-29): finding 3 goes to `.f2-link-reason-after-24h` if its pick decides what removes the
+fields at 24 h (that card's AC1); findings 4, 5 and 6 are open, for the fix cards' authors, the coordinator (6: the
+deletion plan, `architecture/account-deletion.md`) and the builders of `p6-f01-06`.
