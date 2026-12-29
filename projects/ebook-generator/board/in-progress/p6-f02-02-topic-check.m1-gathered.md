@@ -4,13 +4,13 @@ title: "Topic check follow-ups: the schema check that misses keywords, topic mar
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/ai-text, ebook-app/src/modules/content-policy, ebook-app/test]
 depends_on: [p6-f02-02-topic-check]
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-29T15:05:24+0530
+branch: card/p6-f02-02-topic-check.m1-gathered
 created: 2026-12-29
 ---
 
@@ -71,3 +71,4 @@ in this card's modules: `p6-f02-01-order-form.m1-gathered` holds it. Finding 11 
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: written from `p6-f02-02-topic-check` round 1 PASS, findings 1-3 and 6-11. Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: claimed.
