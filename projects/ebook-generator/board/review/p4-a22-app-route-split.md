@@ -157,3 +157,16 @@ Notes: measure.py re-run at e9b1a60a under two hash seeds: identical, byte-ident
   `architecture/INDEX.md` for that, on the coordinator's instruction; no in-flight card held either. Medium 10 also fixed
   (the AC table above), as it costs one table.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2), claimed as 's-Prashants-MacBook-Pro-29c28627'. round 1 fixes done; round 2
+
+## Review — round 2 outcome: SPLIT
+
+VERDICT: FAIL (round 2). The surviving finding(s) were moved to their own
+cards with fresh review loops. This card's remaining scope passed and is
+closed — it is **not** parked.
+
+| Surviving finding | Fix card |
+|---|---|
+| upstream-closure-proven | `p4-a22-app-route-split.f1-upstream-closure-proven` |
+
+See standards/review-loop.md#the-split.
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 2 FAIL; split into 1 fix card(s). Remaining scope closed, not parked.
