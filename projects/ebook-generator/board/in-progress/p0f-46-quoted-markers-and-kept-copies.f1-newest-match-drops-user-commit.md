@@ -3,7 +3,7 @@ id: p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit
 title: Fix surviving finding — newest-match-drops-user-commit
 phase: 0
 agent: implementer
-status: todo
+status: in-progress
 modules: [factory/scripts/lib.sh, factory/scripts/split.sh, factory/scripts/release.sh, factory/scripts/worktree.sh, factory/scripts/cleanup.sh, factory/scripts/tests/board-scripts.sh, factory/standards/claim-protocol.md]
 depends_on: []
 repo: knowledge-repo
@@ -12,9 +12,9 @@ parent: p0f-46-quoted-markers-and-kept-copies
 depth: 1
 source: review of p0f-46-quoted-markers-and-kept-copies round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-b497c1a2
+claimed_at: 2026-12-29T14:20:25+0530
+branch: 
 ---
 
 # p0f-46-quoted-markers-and-kept-copies.f1-newest-match-drops-user-commit — fix surviving finding: newest-match-drops-user-commit
@@ -83,3 +83,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: created by split.sh from p0f-46-quoted-markers-and-kept-copies round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
