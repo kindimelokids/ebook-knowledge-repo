@@ -4,14 +4,14 @@ title: "One Postgres per test run: each test file gets its own database on one s
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/test/helpers/pg.ts, ebook-app/test/pg-shared.test.ts, ebook-app/package.json]
 depends_on: []
 milestone: M1
 repo: ebook-app
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-f577650c
+claimed_at: 2026-12-29T23:04:18+0530
+branch: card/p6-f02-shared-test-postgres
 created: 2026-12-29
 ---
 
@@ -81,3 +81,4 @@ delivery without lowering quality; coordinator decision, owner-delegated, recomm
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC5): seeded in M1's hardening pass. The
   new test file is `ebook-app/test/pg-shared.test.ts`. `package.json` is in `modules:` because a run-wide start may need
   the `test` script; it holds this card apart from `p6-f02-07-per-book-payment` and `p6-f02-pending-test-suites.m2-gathered`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: claimed.
