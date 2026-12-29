@@ -1,7 +1,7 @@
 $ python3 -I ../prototypes/app-route-split/diff_up.py
-list: 3 drops, 1 adds; open cards 142; whitelist rows cover 143 losses
-f01-04: loses 16; all whitelisted
-f01-05: loses 16; all whitelisted
+list: 3 drops, 1 adds; open cards 142; whitelist covers 141 losses (0 more name a card done since)
+f01-04: loses 15; all whitelisted
+f01-05: loses 15; all whitelisted
 f03-04: loses 8; all whitelisted
 f03-05: loses 8; all whitelisted
 f03-10: loses 7; all whitelisted
@@ -15,9 +15,9 @@ cards losing upstream: 11; losses not whitelisted: 0; whitelist rows that no lon
 exit 0
 
 $ python3 -I ../prototypes/app-route-split/diff_up.py --round2
-list: 4 drops, 12 adds; open cards 142; whitelist rows cover 143 losses
-f01-04: loses 16; all whitelisted
-f01-05: loses 16; all whitelisted
+list: 4 drops, 12 adds; open cards 142; whitelist covers 141 losses (0 more name a card done since)
+f01-04: loses 15; all whitelisted
+f01-05: loses 15; all whitelisted
 f03-04: loses 8; all whitelisted
 f03-05: loses 8; all whitelisted
 f03-10: loses 7; all whitelisted

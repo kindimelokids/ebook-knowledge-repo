@@ -93,7 +93,7 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 | AC | Evidence |
 |---|---|
-| AC1 | ADR 0011 §Follow-ups: drop 3, add 1, "no others", pointing to README §Edge list; `diff_up.py` on it: 11 cards lose 143 upstream cards, all whitelisted, exit 0 (`diff-output.txt`) |
+| AC1 | ADR 0011 §Follow-ups: drop 3, add 1, "no others", pointing to README §Edge list; `diff_up.py` on it: 11 cards lose 141 upstream cards, all whitelisted, exit 0 (`diff-output.txt`) |
 | AC2 | README §Whitelist (card, lost cards, the dropped edge) and §Edge list's table of the three split-only Why sentences; `diff_up.py` parses both and exits 1 on an unlisted loss or a stale row |
 | AC3 | `measure.py` measures `depends_on` with the derived list only; it prints whether README's list is the derived one (True, `run-output.txt`). 52 → 47 in ADR E1, README §Results, `run-output.txt`; A22 in `module-map-choices.md` says 52, 52, 45, 47. The claim-time model (54 → 51) is shown beside it, labelled a model |
 | AC4 | `diff-output.txt`: the new list exits 0; `--round2` (4 drops, 12 adds) exits 1 with 385 unlisted losses on 32 cards, f12-07 and f12-08 among them |
@@ -113,5 +113,8 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: built. Derived edge list 3 drops, 1 add (`f11-09 → f04-12`, M4 → M3, already
   upstream through the dropped edge; for `p5-milestone-reorder`); chain on `depends_on` 52 → 47 (rounds 1 and 2 said 37
   and 48 from a re-serialising model). Decision 6 re-argued: the `ui-kit` split measures 45, kept whole for 2 cards. The
-  143 whitelisted losses rest on text checks (E6 `UNVERIFIED` beyond them); a reviewer reads the rows.
+  141 whitelisted losses rest on text checks (E6 `UNVERIFIED` beyond them); a reviewer reads the rows.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1), claimed as 's-Prashants-MacBook-Pro-29c28627'. exact edge list (drop 3, add 1), whitelist of 143 losses, diff_up.py passes (round 2 list fails); chain 52 -> 47
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: after release, before any review: the pull brought `p6-f03-06` to done, and
+  `diff_up.py` crashed on a whitelist row naming it. Fixed: it resolves labels over every card and counts a row naming a
+  card done since as no loss; README §Whitelist re-derived (141), outputs regenerated. Chain unchanged: 52 → 47.

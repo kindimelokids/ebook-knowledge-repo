@@ -52,7 +52,8 @@ The add, `f11-09` → `f04-12` (M4 → M3), keeps an order `f04-12` relies on (i
 
 ## Whitelist
 
-143 losses, each upstream of its card only through one dropped edge above. For every row, `measure.py` checked that the
+141 losses (board after knowledge-repo `8f22b202`; the count falls as cards reach done), each upstream of its card only
+through one dropped edge above. For every row, `measure.py` checked that the
 card does not rely on the lost card: not named in its Goal, ACs, Files to load or Out of scope, nor in a Why sentence that
 gives anything but `src/app` or `languages`; none of the lost card's screens (its Goal's design ids) in the card's Goal,
 ACs or Why; no "every screen" or "every public page" need; no `calls` row (`measure.py` `CALLS`); and no entry the two still
@@ -67,8 +68,8 @@ share after the split.
 | `f03-worker-adapters` | f02-12 | `f02-12` → `f03-04` |
 | `f04-02` | f02-05, f02-07, f02-08, f02-09, f02-10, f02-11, f02-12, f04-01.m2 | `f02-12` → `f03-04` |
 | `f05-02` | f02-05, f02-07, f02-08, f02-09, f02-10, f02-11, f02-12, f04-01.m2 | `f02-12` → `f03-04` |
-| `f01-04` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-06, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
-| `f01-05` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-06, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
+| `f01-04` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
+| `f01-05` | f02-13, f02-14, f02-15, f03-04, f03-05, f03-07, f03-08, f03-10, f03-11, f03-12, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
 | `f04-11` | f02-13, f02-14, f02-15, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
 | `f12-01` | f02-13, f02-14, f02-15, f03-13, f03-14, f03-15, f09-01, f09-03 | `f03-15` → `f01-04` |
 | `f04-11` | f01-03, f01-04, f01-05, f01-06, f01-07, f03-16, f03-worker-adapters, f09-02, f09-04, f09-05, f09-06, f09-07, f09-08, f09-09, f09-10, f11-01, f11-02, f11-03, f11-04, f11-05, f11-06, f11-07, f11-08, f11-09 | `f11-09` → `f04-11` |

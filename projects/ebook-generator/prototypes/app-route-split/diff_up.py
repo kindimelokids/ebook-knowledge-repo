@@ -17,7 +17,7 @@ def label(c):
     m=re.match(r'p6-(f\d\d-\d\d[a-z]?)',c); b=m.group(1) if m else c[3:] if c.startswith('p6-') else c
     return b+('.'+c.split('.',1)[1].split('-')[0] if '.' in c else '')
 byl={}
-for c in O: byl.setdefault(label(c),[]).append(c)
+for c in cards: byl.setdefault(label(c),[]).append(c)
 def full(l):
     hits=byl.get(l,[]); assert len(hits)==1,(l,hits); return hits[0]
 readme=open(os.path.join(here,'README.md')).read()
@@ -30,10 +30,13 @@ if '--round2' in sys.argv:
           ('f03-14','f04-12'),('f11-02','f05-11'),('f01-07','f11-01'),('f04-12','f11-01'),('f05-11','f11-03'),('f12-05','f08-10')]
 else:
     rows=table('Edge list'); drops=[(r[1].strip('`'),r[2].strip('`')) for r in rows if r[0]=='drop']; adds=[(r[1].strip('`'),r[2].strip('`')) for r in rows if r[0]=='add']
-white=set()
+white=set(); gone=0   # a row whose card or lost card has reached done/ since is no loss any more: counted, not checked
 for r in table('Whitelist'):
     c=full(r[0].strip('`'))
-    for u in r[1].split(','): white.add((c,full(u.strip())))
+    for u in r[1].split(','):
+        u=full(u.strip())
+        if c in O and u in O: white.add((c,u))
+        else: gone+=1
 old={c:{d for d in cards[c]['deps'] if d in O} for c in O}
 new={c:set(v) for c,v in old.items()}
 for a,b in drops:
@@ -49,7 +52,7 @@ def clo(dep):
         memo[c]=s; return s
     return {c:f(c) for c in O}
 oc,nc=clo(old),clo(new)
-print(f'list: {len(drops)} drops, {len(adds)} adds; open cards {len(O)}; whitelist rows cover {len(white)} losses')
+print(f'list: {len(drops)} drops, {len(adds)} adds; open cards {len(O)}; whitelist covers {len(white)} losses ({gone} more name a card done since)')
 bad=0; lost_all=set()
 for c in O:
     lost=oc[c]-nc[c]
