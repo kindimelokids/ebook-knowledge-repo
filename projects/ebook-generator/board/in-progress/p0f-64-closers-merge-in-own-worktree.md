@@ -57,7 +57,7 @@ This card writes the safe closing order into the standards.
 
 ## Pre-flight
 
-- [x] Walked `factory/agents/reviewer-code.md`'s checklist against the diff (a document card; the code checklist
+- [x] Checked against `factory/agents/reviewer-code.md`'s checklist (walked against the diff) (a document card; the code checklist
   was walked as the card asked, and the items below are the ones that apply).
   - Implementation items: diff touches only the two declared files, plus `factory/standards/INDEX.md` line
     counts (its own rule: fix drift); no code, dead code, TODO or dependency: n/a. A test per AC: n/a, proved
