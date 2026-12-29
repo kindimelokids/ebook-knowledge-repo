@@ -1,0 +1,62 @@
+---
+id: p6-f02-migrations-path-bundles.m1-gathered
+title: "instrumentation.ts: update the register comment about the bundler and the migrations path"
+phase: 6
+agent: implementer
+reviewer: reviewer-code
+status: todo
+modules: [ebook-app/src/instrumentation.ts]
+depends_on: [p6-f02-migrations-path-bundles]
+repo: ebook-app
+claimed_by:
+claimed_at:
+branch:
+created: 2026-12-29
+---
+
+# p6-f02-migrations-path-bundles.m1-gathered — instrumentation.ts: update the register comment
+
+Implementer effort: Sonnet medium. Reviewer: reviewer-code, Opus medium.
+
+## INDEX
+1. [Goal](#goal)
+2. [Acceptance criteria](#acceptance-criteria)
+3. [Files to load](#files-to-load)
+4. [Out of scope](#out-of-scope)
+5. [Pre-flight](#pre-flight)
+6. [Review](#review)
+7. [Handoff log](#handoff-log)
+
+## Goal
+
+Source: `p6-f02-migrations-path-bundles` round 1 (PASS), finding 1 (Low), verbatim on its done card.
+
+## Acceptance criteria
+
+- [ ] AC1 — Finding 1 (Low): the comment on `register` (about lines 91-94) no longer says the bundler cannot follow
+  `new URL('./migrations', import.meta.url)` in metering, catalog and content-policy, since they no longer use it. It keeps
+  the true reason: a bundled copy would have its own `db`. Comment only; no behaviour change.
+
+## Files to load
+
+| Path | Why |
+|---|---|
+| `ebook-app/src/instrumentation.ts` | the comment |
+| `board/done/p6-f02-migrations-path-bundles.md` | §Review finding 1 |
+
+## Out of scope
+
+- The edge-runtime warnings on `instrumentation.ts`, unless this card is the next to hold it and the planner says so.
+
+## Pre-flight
+
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist on <date>, <n> items fixed.
+
+## Review
+
+- Reviewer agent: `reviewer-code`
+- Round 1: pending
+
+## Handoff log
+
+- 2026-12-29 implementer: filed from `p6-f02-migrations-path-bundles` round 1 finding 1.
