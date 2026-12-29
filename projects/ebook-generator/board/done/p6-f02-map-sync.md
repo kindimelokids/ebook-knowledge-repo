@@ -4,7 +4,7 @@ title: "Bring the module map and ADRs level with what f02 built and what its tes
 phase: 6
 agent: architect
 reviewer: reviewer-architecture
-status: review
+status: done
 modules: [projects/ebook-generator/architecture/module-map.md, projects/ebook-generator/architecture/account-deletion.md, projects/ebook-generator/adr, projects/ebook-generator/architecture/known-issues-architecture.md]
 depends_on: []
 repo: knowledge-repo
@@ -173,3 +173,4 @@ Closure: Passed. Findings 1-4 to known-issues-architecture.md §p6-f02-map-sync 
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. taken back before round 2: coordinator added p6-f02-04 items 9f-9j to rule on
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: taken back from review before round 2 to rule on p6-f02-04 items 9f-9j (coordinator); ruled in the map, account-deletion.md and KI rows 15-19. Ready for round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 2). round 1 fixes and p6-f02-04 items 9f-9j
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to done/. Passed: round 2 VERDICT: PASS
