@@ -7,7 +7,8 @@
 ## INDEX
 1. [A16-A21: f02 as built, and what its test cards assumed](#a16-a21-f02-as-built-and-what-its-test-cards-assumed) — before building or testing `db`, `jobs`, `catalog`, `orders`, `billing`, or any factory or event subscription
 2. [A22: route glue in `src/app`, and files no module owns](#a22-route-glue-in-srcapp-and-files-no-module-owns) — before adding a file to `src/app` that is not a route, or editing a root config file
-3. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
+3. [A23-A26: the second map sync](#a23-a26-the-second-map-sync) — before building `jobs`, `db`, `book-model`'s schema check, start-up, or `orders.draft`
+4. [A1-A15: Phase 4 and the Phase 5 plans](#a1-a15-phase-4-and-the-phase-5-plans) — before changing a rank, an ownership or a rule they set
 
 ## A16-A21: f02 as built, and what its test cards assumed
 
@@ -62,6 +63,54 @@ Author `p6-f02-tooling-adr-and-map-rows`, 2026-12-29, from what `p6-f02-01-order
   `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`: the `app` row already owns `src/app/`, and a file no
   module owns is held apart from a parallel card only when each card names it; one name for the folder is simpler.
   Would change: a piece of glue that decides something (a rule, a price, a refusal) moves into its module.
+
+## A23-A26: the second map sync
+
+Author `p6-f02-map-sync-2`, 2026-12-29, from ebook-app master `ebe800b` (`tests/f02-pay`, `tests/f02-quote`, `db`,
+`content-policy`) and the branches `card/p6-f04-01-dated-disclaimer-wording.m1-gathered` (`17329f5`) and
+`card/p6-f03-01-write-course-book` (`7de23cc`). Each keeps both test-first suites passing as written. What each card
+does: [known-issues-architecture-part2.md](known-issues-architecture-part2.md).
+
+- **A23** `jobs` may call `db`, the one same-rank edge: `db` calls nothing, so no cycle can form, and ADR 0002 Decision 3
+  ("`jobs.enqueue` inside a `db.tx` writes its key row and its job with the tx's own connection") already needs it; the
+  map's "none" contradicted the accepted ADR. `db` adds `raw(sql, args?)`, one result per statement, always on a pooled
+  connection of its own and never in a `db.tx`, because pg-boss's multi-statement plans carry their own `begin`/`commit`
+  and would commit a caller's transaction. pg-boss is built with `db: {executeSql}` over `db.raw`; `send` inside a
+  `db.tx` gets pg-boss's per-call `db` option over `db.query` (ADR 0002 E1, P1). Evidence: the pay suite's round-1
+  reviewer ran 68 of 68 tests green on a throwaway `jobs` with scratch-only raw exports on `db`
+  (`board/done/p6-f02-04-pay-tests.f1-refunds-out-and-alert-key.md` §Review, Notes). Beat: (a) pg-boss's own pool, as
+  the job-runner prototype ran it: `createJobs` has no URL in the suite (`support.ts:227`), so `db` would hand out its
+  connection string, a second pool would escape `db.close()`, and ADR 0006 Decision 1 lets only `db/adapters/postgres/`
+  import a Postgres driver and choose a pooler mode (session mode for `migrate`); (b) renumber `db` below every other module: every rank in every document and card shifts by
+  one for a single edge; (c) `jobs` calls nothing and the caller passes its transaction in: a vendor client type in
+  `db`'s `index.ts` (rule 3) and a change to every `enqueue` caller. Would change: pool exhaustion measured under the
+  worker's summed concurrency (UNVERIFIED; part2 file), or a second caller of `raw`. If `p4-07`'s M1 finds the runner
+  needs session mode, `raw` gets a session-mode pool inside `db`, as `migrate` has; nothing outside `db` changes.
+- **A24** The JSON-schema check lives in `book-model` (rank 0), which owns the schema; `ai-text` (rank 2) imports it, a
+  downward edge, so `book-model` never imports `ai-text` (`p6-f03-01` round 1 High 1; coordinator's fix (a)).
+  `validate(content, createdAt)`: the copyright year is the calendar year at the offset written in `createdAt`, not UTC,
+  so a version made at 00:30 on 1 January in India says the new year (*coordinator decision 2026-12-29, owner-delegated:
+  recommended option*). The maker of a version (`generation`'s attempt; `edits`) reads its clock once, has
+  `book-model.versionTime(ms)` write `createdAt` at India's offset `+05:30` (one place for the offset), sets `copyrightPage.year` from it and passes the same value to
+  `validator.freeChecks` (`ctx.createdAt`) and to `library.addVersion` (`{originRef, createdAt}`), which stores it and
+  reads no clock: one time for the check and the record. Beat: (a) `ai-text` keeps the check and `book-model` imports it
+  (upward, rank 0 → 2, against the rule); (b) a third module for the check alone (a module with no data and one user
+  apart from its owner); (c) `library` stamps `createdAt` at its lock: the checked year and the stored one can differ
+  across midnight on 31 December, and `p6-f03-02` AC3 says `library` reads no clock; (d) UTC: an Indian user's book
+  made before 05:30 on 1 January would carry last year.
+- **A25** `content-policy.draftsInForce` is called at each process's start-up, which names every kind and language still on
+  a draft wording: a warning locally, a refusal outside local mode, as a stand-in setting is (surface §Settings), so
+  draft legal wording cannot reach a sale unnoticed (`p6-f04-01…m1-gathered` AC1, C6). Beat: (a) only the admin screen
+  (B20) shows it: no core card builds that screen (f11 plan Risk 14), and the owner may not open it before launch; (b) a
+  log line in every mode: nobody reads it at launch; (c) a refusal in every mode: the seeded wordings are drafts, so
+  every local run and test world would fail to start.
+- **A26** `createOrders` takes the `content-policy` instance as `contentPolicy`, and `draft` runs `checkTopic` itself and
+  keeps the outcome with the form; `accept` refuses an order with no clear outcome (`p6-f02-10` AC5). `contentPolicy` is
+  optional as `billing` is, so the quote suite's `createOrders({now, catalog, accounts})` still drafts and summarises
+  (`tests/f02-quote/support.ts:109`), and such an order can never be paid. Beat: (a) the route runs the check and hands
+  the result to `draft`: a route could skip or forge it, `draft` would store no check, and the pay suite's 14 orders
+  tests fail (`p6-f02-04…f1` round 1 finding 1); (b) the name `policy`: a change to `tests/f02-pay/support.ts:178`, held
+  by no implementer, for no gain; (c) `contentPolicy` required: `tests/f02-quote` would need a test card's change.
 
 ## A1-A15: Phase 4 and the Phase 5 plans
 

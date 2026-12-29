@@ -3,7 +3,8 @@
 > Medium and Low review findings on architecture documents, kept here instead of as cards
 > (`factory/standards/review-loop.md` §Follow-up cards, rule of `p0f-55`). Read when the code for
 > the named module is planned (Phase 5) or built (Phase 6). Each entry keeps its source and is
-> copied unchanged from the verdict.
+> copied unchanged from the verdict. Full at 300 lines: new entries go to
+> [known-issues-architecture-part2.md](known-issues-architecture-part2.md) (from `p6-f02-map-sync-2`, 2026-12-29).
 
 ## INDEX
 1. [risk-001…m1 round 2, findings 2-5](#risk-001m1-round-2-findings-2-5) — `billing`: refund close: race, refused PATCH, two stale pointers

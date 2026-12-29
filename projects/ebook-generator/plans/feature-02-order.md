@@ -29,7 +29,7 @@ All cards are `repo: ebook-app`, `phase: 6`. Review per HANDOFF §Decisions 2026
 | 2 | p6-f02-04-pay-tests | Failing tests: a per-book payment confirmed once accepts its order once | test-writer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | tests/f02-pay | 01 | f02 AC16, AC26, AC28; map `billing`, `orders`, `jobs`; ADR 0001, 0002; adr KI §ADR 0002 ×2 |
 | 3 | p6-f02-05-topic-refusal-on-form | A refused topic is refused on the form with its reason and the public list | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 01, 02 | f02 AC10, AC10a; A07 `#s-recov` |
 | 3 | p6-f02-06-catalog-quote | Quote a per-book price from the admin's prices for a tier and page range; hold each tier's image count T (Basic 5, Premium 10) and chapter cap K (7, 45): a book of at most K chapters gets max(T, 1 + chapters) pictures, f03 plan Risk 18 (amended for p5-02 round 1 and its fix card f1) | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | m/catalog | 02, 03 | f02 AC14-AC16; map `catalog`; cost-model §Prices, §Basic's image count; f03 plan Risk 18; arch KI §3, §4; adr KI §ADR 0004 |
-| 4 | p6-f02-07-per-book-payment | Take a per-book payment on the local fake provider and confirm it exactly once | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | package.json, m/jobs, m/billing | 02, 04, 06 | ADR 0001 §Decision; ADR 0002 §Decision, §Queues; job-runner README; adr KI §ADR 0002 ×2; arch KI §1, §2, §8 |
+| 4 | p6-f02-07-per-book-payment | Take a per-book payment on the local fake provider and confirm it exactly once | implementer (Sonnet 5.5 high) | reviewer-code, Opus 5.5 xhigh | package.json, m/db, m/jobs, m/billing | 02, 04, 06 | ADR 0001 §Decision; ADR 0002 §Decision, §Queues; job-runner README; adr KI §ADR 0002 ×2; arch KI §1, §2, §8 |
 | 4 | p6-f02-08-form-complete-and-pages | A missing field or a page count out of range is refused; the draft is kept | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 05, 06 | f02 AC3-AC5a, AC6, AC8; f12 AC9; A07 `#s-shape`, `#s-recov`; KI f12 |
 | 5 | p6-f02-09-price-shown-and-held | See the per-book price before paying, held while the order is unchanged | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 03, 08 | f02 AC14-AC17; A08 `#s-summary` |
 | 6 | p6-f02-10-sensitive-tick-or-confirm | A topic judged sensitive needs the tick or a confirmation before pay | implementer (Sonnet 5.5 medium) | reviewer-code, Opus 5.5 high | src/app, m/languages, m/orders | 09 | f02 AC11-AC13; SPEC N7, C6; A08 `#s-summary` |
@@ -53,7 +53,7 @@ refund). Every other implementer card writes its own failing tests first. Ids ar
 | m/languages | 01, 05, 08, 09, 10, 11, 12, 14, 15 | 1, 3, 4, 5, 6, 7, 8, 9, 10 | No — one per phase |
 | m/ui-kit | 01 | 1 | No — single card |
 | m/accounts | 01 | 1 | No — single card |
-| m/db | 02 | 2 | No — single card |
+| m/db | 02, 07 (`db.raw`, `p6-f02-map-sync-2`) | 2, 4 | No — different phases |
 | m/metering | 02 | 2 | No — single card |
 | m/ai-text | 02 | 2 | No — single card |
 | m/content-policy | 02 | 2 | No — single card |
