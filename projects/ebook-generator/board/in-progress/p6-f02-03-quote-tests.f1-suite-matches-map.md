@@ -3,7 +3,7 @@ id: p6-f02-03-quote-tests.f1-suite-matches-map
 title: "Fix the f02 quote suite: orders setup at module level, price history kept, INR with paise"
 phase: 6
 agent: test-writer
-status: todo
+status: in-progress
 modules: [ebook-app/tests/f02-quote]
 depends_on: []
 repo: ebook-app
@@ -12,9 +12,9 @@ parent: p6-f02-03-quote-tests
 depth: 1
 source: review of p6-f02-03-quote-tests round 2, 2026-12-29
 created: 2026-12-29
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-94498ec3
+claimed_at: 2026-12-29T15:22:17+0530
+branch: card/p6-f02-03-quote-tests.f1-suite-matches-map
 ---
 
 # p6-f02-03-quote-tests.f1-suite-matches-map — fix surviving finding: suite-matches-map
@@ -90,3 +90,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: created by split.sh from p6-f02-03-quote-tests round 2 (depth 1).
+- 2026-12-29 s-Prashants-MacBook-Pro-94498ec3: claimed.
