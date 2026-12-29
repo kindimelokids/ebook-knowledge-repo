@@ -291,7 +291,22 @@ this loop as a recorded exception to rule 6, by the coordinator's instruction):
 
 Also found and fixed: `p0f-55…m2` and `p0f-65…m2` shared a plans file with the reorder card unordered (now after it).
 
-- Round 2: <PASS | FAIL | BLOCKED>, <YYYY-MM-DD>
+- Round 2: FAIL, 2026-12-30 (fresh `reviewer-plan`, Opus 5.5 high)
+
+````
+VERDICT: FAIL
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | High | board/todo/p6-f03-17a-worker-entry-and-dev.md:9 (`depends_on: []`), :40, :49 (AC2 "`render` with Typst"); p6-f03-17-one-attempt-in-the-worker.md:97 (Out of scope: "The worker entry, its adapters … → `p6-f03-17a`"); p6-f03-05-render-screen-pdf.md AC5 ("Given start-up … stops it") | 17a must wire `render` into the worker, but `render` is created by `p6-f03-05`, and 17a has no dependency on it. ebook-app master `40a7efe` has no `src/modules/render`. f03-17 gives every adapter to 17a. f03-05 holds only `render` and `render.test.ts`. So no A card both can build the Typst render into the worker and is told to, and none calls f03-05 AC5's check at start-up. | An implementer claims 17a now, as HANDOFF says they may. AC2's render part can be neither built nor tested. If 17a closes without it, f03-17's worker test still passes on fakes, and no A card adds the real Typst render. The owner's `npm run dev` worker then has no real render, so every book fails at "files" or the worker crashes. A missing Typst or font is never named at start-up, so round 1's M8 fix is never reached. `p6-f03-worker-adapters` (C) believes f03-17 did this wiring (row 3). |
+| 2 | High | p6-f02-16-form-refuses-what-a-cannot-make.md:30-58 (Goal, AC1-AC3); plans/milestones.md:53-56, :114; p6-f03-05-render-screen-pdf.md AC3; ebook-app `src/modules/languages/index.ts:21` (`OFFERED = ['en','hi']`) | Round 1 (M7) made A's render English only and moved Hindi to D (`f03-05a`). Nothing in A refuses a Hindi book language, though the form offers one and `checkForm` accepts it. "What A leaves out" lists "English book PDFs only", but unlike the type and sensitive limits, nothing enforces it. | The owner picks हिन्दी as the book language and `f02-17` accepts the order. The writer writes Devanagari. `f03-05` renders with `--ignore-system-fonts`, and the font folder holds only Avenir Next and Charter, neither with Devanagari. The free checks and the text-only judge pass, because the characters check is `f04-11` (D). A PDF of missing glyphs is saved and offered as "Your book is ready". The other way round: if f03-05's implementer counts the Hindi face as a course-theme font, AC5 refuses start-up with the owner's two-font setup, and English books fail too. |
+| 3 | Medium | board/todo/p6-f03-worker-adapters.md:69; p6-f02-11-pay-accepts-order.md:112; p6-f03-12-attempts-to-the-callers-policy.md:96 | These log lines, written before the split, still say `p6-f03-17` creates the worker entry and the `render` and `blob-store` adapters ("its AC4"). Since round 1 that is 17a (AC2); f03-17's AC4 is now the crash rule. | The C implementers of the adapters card, f02-11 and f03-12 check f03-17 for wiring it does not have. |
+| 4 | Medium | plans/milestones.md:114, :211 | They say `f03-04`'s Hindi part will be cut to `f03-04a` by its implementer. f03-04's log (review/…:102-103) says it was built whole, English and Hindi, and released to review before the round 1 fix commit. | D's planner and the reorder card look for an `f03-04a` that will never exist, and D's scope is misstated. |
+| 5 | Low | plans/milestones.md:104-105 (demo step 4) | It says "`f03-17`'s [tests] show a failed attempt's page naming the stage". f03-17 builds no page; the page is `f02-17` AC3's. | The demo reader looks in the wrong test file. |
+| 6 | Low | p6-f02-17-local-order-makes-the-book.md AC1; p6-f02-16…md AC3 | f02-17 AC1 assumes an order "that passed the topic check", but no criterion refuses "Make my book" on a draft that f02-16 refused and kept as entered (ticked, sensitive or other type). | A hand-crafted request in local mode, on a kept ticked draft, starts a book with no disclaimer page. Local mode only, so the owner is the only user. |
+
+Notes: All round 1 Highs (H1-H6) are closed. The H3 split runs along real seams; 17a and 17b are about a day each, and f03-17 is near the limit. 0 collision pairs on A; no cycle; 152 open cards (A 10, B 20, C 41, D 15, E 21, F 2, side 43); chains A 5, B 46, C 37, D 51, E 52; 17a is claimable. Line limits hold (milestones 277, HANDOFF 300). The owner setup is sound and minimal: this Mac is x86_64 and both .ttc files exist. The E19 sha256 was not verified.
+````
 
 ## Handoff log
 
