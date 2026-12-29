@@ -4,7 +4,7 @@ title: "Write a Course book's outline and chapters as valid book content, in Eng
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/book-model, ebook-app/src/modules/writer, ebook-app/src/modules/ai-text, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-02-topic-check.m1-gathered, p6-f02-02-topic-check.m2-gathered]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-fe54cef2
 claimed_at: 2026-12-29T16:15:12+0530
 branch: card/p6-f03-01-write-course-book
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -113,6 +113,8 @@ VERDICT: FAIL
 Notes: Full suite on the branch (7de23cc): 189 pass, 0 fail, 0 skipped. Merged without a commit onto master 8e07e63, no conflict: 207 pass, 0 fail (tests/f02-quote skipped by PENDING). tsc clean, build ok, git status clean, real npm ci. Tests first: 61617ef holds only tests. No .only, skip or TODO. No new dependency. Mutation testing: 16 mutants, 14 killed; every pageRange, validate and strictSchema mutant killed; survivors table `>` (row 5) and isObject accepting arrays (no practical difference). strictSchema recursion bounded per path; strict chapter schema 10,054 B vs 5,284 B; never conflicts with the full check. m1/m2 tests pass. Writer with the fake: invalid answers and empty outline retried with the check's message, typed failure after 3 calls, every call metered against costRef. Chapter hint round(N/7) clamped to [1, K]. pageRange [n, n+2]. AC1-AC5 otherwise met. Not verified: DeepSeek accepting the strict schema (needs a paid call). No key read; no paid call.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
@@ -126,3 +128,4 @@ Notes: Full suite on the branch (7de23cc): 189 pass, 0 fail, 0 skipped. Merged w
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to in-progress/. 
 - 2026-12-29 coordinator edit (round 1, Medium 6, run by the implementer on the coordinator's instruction): `modules:` gains `ebook-app/test` (ADR 0010 Decision 9: the card writes `test/*.test.ts` and `test/helpers/`). Module guard checked by hand against `in-progress/` and `review/`: `p6-f04-01-dated-disclaimer-wording.m1-gathered` (review) holds `ebook-app/test` whole, and `p6-f02-pending-test-suites.m1-gathered` (in progress) holds `ebook-app/test/package-scripts.test.ts`; this card edits `test/book-model.test.ts`, `test/writer.test.ts`, `test/schema-check.test.ts`, `test/ai-text-strict-schema.test.ts` and `test/helpers/course-book.ts`, `loaded-modules.ts`, none of which they touch, so the overlap is recorded, not a conflict.
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: round 1 fixes, test-first on the same branch (`card/p6-f03-01-write-course-book`; tests red in the first commit after `7de23cc`, code in the next; head is the branch tip). Done: High 1 fix (a): `schema-check.ts` moved to `book-model` (`schemaProblem`, `unsupportedKeyword`, `strictSchema`, type `JsonSchema`), `ai-text` imports it and no longer exports `schemaProblem`; a test loads `book-model` in a child process and finds no module outside `src/modules/book-model/` (no `ai-text`, `metering`, `db`, `pg`). Medium 3: the year is the calendar year at the offset written in `createdAt` (`validate`'s doc comment, README, tests for +05:30 and -05:00). Medium 4: the Hindi check runs per group on the title, section headings, running text, each extra, and the outline's title and chapter titles. Medium 5: a too-few-cells row test. Medium 6: `ebook-app/test` added to `modules:` (line above). Low 7: `kind` names are not words (`countWords`, `prose`). Low 8: a recursive schema in strict mode is a plain `Error` from `complete` before any call. Low 9: the `book-model` tests carry `AC2:`. Medium 2 and the map edits from High 1 (`book-model` in `ai-text`'s "May call", `validate(content, createdAt)`, `schemaProblem` out of the `ai-text` row): not edited, routed to `p6-f02-map-sync-2`. Full suite 201 pass, 0 fail, 0 skipped; `tsc` and `build` ok; `git status` clean; a trial merge onto `ebe800b` is clean (aborted). `p6-f02-02-topic-check.m3-gathered` must now edit `book-model/schema-check.ts`. Paid calls: none. Keys: none read. Next: round 2.
+- 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: released to review/ (round 2). 
