@@ -200,6 +200,11 @@ commit, and stays staged. One exception: when this checkout has commits of its o
 moved, or origin changed a file you are editing or added one you have untracked, git puts staged edits back unstaged; the script
 then says how to get the staged version. None of this makes a shared checkout safe.)
 
+Every commit a script makes for a move ends with a line `Factory-Move: <number>`, made up for that one
+commit. It is how the script tells its own commit from yours when another commit lands beside it (a
+hook, a `git commit -C HEAD`): the script keeps every commit of yours and never pushes a move it
+cannot find. Leave the line in if you amend that commit.
+
 ## Worktree rule
 
 One session = one git worktree = one branch, in the **code repo**, never in the

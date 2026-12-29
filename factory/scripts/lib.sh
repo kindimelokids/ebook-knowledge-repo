@@ -613,35 +613,34 @@ moved_once() { # an editor that saves a card where it was would put it in two co
       || { echo "(not git) $(basename "$p") was saved again in $(basename "$(dirname "$p")")/ while it was being moved" >&2; return 1; }
   done
 }
-# kr_move_commit <message> <tree> <path>...: the commit that holds the move. Its message holds
-# <message> (a hook may add to it) and its paths are as in <tree>. Paths alone are not enough: a
-# user's commit that took the staged move along has them too. Fails if no commit is both.
+# kr_move_commit <token>: the commit that holds the move: the OLDEST of the newest 30 commits
+# whose message holds the token. The token is made up for this one commit (kr_commit_paths), so
+# nothing that landed before it has it, and a commit on top that copies the message (-C, --fixup,
+# a note that quotes it) is newer. Neither the message of the move, nor its paths, nor its tree
+# can tell it from a user's commit: a hook changes the tree, a sweeping commit has the paths.
+# Fails if there is none.
 kr_move_commit() {
-  local msg="$1" tree="$2" c; shift 2
-  for c in $(kr_git rev-list -n 30 --fixed-strings --grep="$msg" HEAD); do
-    if kr_git diff --quiet "$tree" "$c" -- "$@"; then printf '%s' "$c"; return 0; fi
-  done
-  return 1
+  local c; c="$(kr_git rev-list -n 30 --fixed-strings --grep="$1" HEAD | tail -n 1)"
+  [ -n "$c" ] && printf '%s' "$c"
 }
 kr_commit_paths() {
-  local msg="$1" idx err base tree head tries=0; shift
+  local msg="$1" idx err base token head tries=0; shift
   idx="$(kr_git rev-parse --absolute-git-dir)/factory-index.$$"
   kr_own "$@"
   while :; do
     base="$(kr_git rev-parse HEAD)"
+    token="Factory-Move: $$-$tries-$RANDOM$RANDOM"
     err="$( { GIT_INDEX_FILE="$idx" kr_git read-tree "$base" \
            && moved_once "$@" && GIT_INDEX_FILE="$idx" kr_git add -A -- "$@" \
-           && GIT_INDEX_FILE="$idx" kr_git write-tree > "$idx.tree" \
-           && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg"; } 2>&1 )" \
-      || { rm -f "$idx" "$idx.lock" "$idx.tree"; die "git refused the commit. git said:
+           && GIT_INDEX_FILE="$idx" kr_git commit --quiet -m "$msg" -m "$token"; } 2>&1 )" \
+      || { rm -f "$idx" "$idx.lock"; die "git refused the commit. git said:
 $err"; }
-    tree="$(cat "$idx.tree")"; rm -f "$idx" "$idx.tree"
+    rm -f "$idx"
     # If another commit landed since $base was read, this one was built without it and
     # would take it back. Drop this one, if it is still the newest, and build it again.
-    # Its paths tell it apart, not its subject or its whole tree: a hook may change both.
     head="$(kr_git rev-parse HEAD)"
     [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break
-    head="$(kr_move_commit "$msg" "$tree" "$@")" || die "the move is committed in this checkout, but other commits landed at the same
+    head="$(kr_move_commit "$token")" || die "the move is committed in this checkout, but other commits landed at the same
   moment and it is not clear which one is it. Nothing is pushed. Look: git -C $(shquote "$KR_ROOT") log -5"
     [ "$(kr_git rev-parse --verify --quiet "$head^")" != "$base" ] || break      # theirs stands on ours
     [ "$head" = "$(kr_git rev-parse HEAD)" ] || die "the move is committed in this checkout, built without commits that landed
