@@ -11,6 +11,7 @@
 3. [Low](#low) — 6 entries; terms, traces, Given / when / then form
 4. [p5-02-plan-f03-generation round 1, findings 4-9](#p5-02-plan-f03-generation-round-1-findings-4-9) — `render`, `blob-store`, `app`, `images`, `validator`, `generation`, `book-model`, `library`: render and blob-store adapters unwired, card 03's Files to load, the judge's stand-in marks, the `Profile` type; Lows: factory collisions, the time type
 5. [p5-02-plan-f03-generation round 2, findings 3-7](#p5-02-plan-f03-generation-round-2-findings-3-7) — `library`, `blob-store`, `generation`, `db`, `orders`, `catalog`: a refused save's orphan file, card 02's review depth (carried by fix card f2 AC4), fixtures and the database clock; Lows: f02-13's Goal, f02-14's catalog load
+6. [p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4](#p5-02-plan-f03-generationf1-image-count-per-chapter-round-1-findings-2-4) — `catalog`, `metering`, `images`, `validator`, `generation`: Basic course en breaks N1 at peak under m = max(T, 1 + chapters); feature-05 AC22, A5 and feature-06 AC7 still say a book holds T; Low: an f05 entry cited as m4, not m9
 
 ## How to use this list
 
@@ -197,3 +198,21 @@ Modules: `library`, `blob-store`, `generation`, `db`, `orders`, `catalog`
 **Status at the split** (2026-12-29): finding 4 is carried by `p5-02-plan-f03-generation.f2-fence-decides-outcome` AC4
 (card 02 at Opus 5.5 `xhigh`, author Sonnet 5.5 `high`). Findings 3, 5, 6, 7 are open, for the fix cards' authors and the build
 sessions.
+
+## p5-02-plan-f03-generation.f1-image-count-per-chapter round 1, findings 2-4
+
+Source: `board/*/p5-02-plan-f03-generation.f1-image-count-per-chapter.md` §Review, round 1 (2026-12-29, a fresh
+`reviewer-plan`, Opus 5.5 high, FAIL on High 1, fixed in that card's round 1 fix), on `010ee65`. Copied word for word;
+not fixed by that card, but for finding 4 (below).
+Modules: `catalog`, `metering`, `images`, `validator`, `generation`
+(`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 2 | Medium | plans/feature-03-generation.md:186 (f05 m3 dropped: "picture and case books ... Course only here"); :214 (Risk 12, ₹4.24); against architecture/cost-model.md:76, :205-211 (course en C ₹4.41; budget formula), specs/features/known-issues-f05.md:41-47 (m3, Q11 vs N1) | Under (c) a 7-chapter Basic book makes 8 pictures, which leaves ₹10 − 8 × 0.658 − 0.50 = ₹4.24 for text. Basic course en, the slice's only type and the one Course type G6's ₹6.21 budget let through, costs ₹4.41 at peak. Risk 12 records ₹4.24, but nowhere says that course en now breaks N1 at peak (₹4.41 + ₹5.26 + ₹0.50 = ₹10.17). The plan still drops f05 m3 (Q11 vs N1) as being about picture and case books only, but the fix has brought that tension into Course. | ADR 0004's release bar is checked against G6's ₹6.21 and passes Basic English Course, while the real text budget for its mean book is ₹4.24, which that book misses. Nothing in the slice breaks, because pictures cost ₹0 locally and no paying tier opens (Risk 11). The plan stays buildable. The cost model needs the update, with the N1 breach stated. |
+| 3 | Medium | plans/feature-03-generation.md:221 ("(c) keeps ... A5 (T never below the required places)"); :214 (Risk 12); against specs/features/feature-05-book-types.md:132-135 (AC22 "until the book holds T images in all ... and no more"), :248-250 (A5), specs/features/feature-06-images.md:59-61 (AC7 "holds T's number of images") | As written, (c) does not keep A5: with T = 5, a 7-chapter book has 8 required places, more than T. The fix changes what a book holds from T to m. Feature-05 AC22, A5 and feature-06 AC7 still say the book holds T. Only the card's Pre-flight gives the coordinator a note, and only for A5. Risk 12, the plan's list of edits for the coordinator, has nothing for AC22 or f06 AC7. | A later planner (`p5-03` validator, or feature 06's later plan) writes a check from f06 AC7 or AC22's "and no more": a Basic book holds the tier's 5 images. Every 7-chapter Basic book that card 10 makes, with 8 pictures, then fails that check. Within this slice, no card states that check today. |
+| 4 | Low | board/review/p5-02-plan-f03-generation.f1-image-count-per-chapter.md, Pre-flight, known-issues paragraph | The Pre-flight cites "f05 m3 and m4" and describes m4 as T for types with no optional places. That entry is m9. m4 is `m4-n5-template-values`. | Someone closing or tracing the f05 entries follows m4 and lands on an unrelated entry about template values. |
+
+**Status** (2026-12-29): finding 4 is fixed in that card's own Pre-flight (it now cites f05 m9). Finding 2's figures
+are in plan Risk 12's cost-model item; findings 2 and 3 are open, for the coordinator (cost model; feature-05 AC22, A5
+and feature-06 AC7) and for `p5-03`'s and feature 06's planners.

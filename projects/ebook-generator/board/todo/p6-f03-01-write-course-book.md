@@ -36,7 +36,7 @@ From an order's profile (Course / workbook type, English or Hindi, N pages, tier
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a Course profile in English and one in Hindi and `ai-text`'s fake, when `outline` and then `writePart` for each chapter run and the parts are assembled, then `book-model.validate` accepts the content (schema 1.1, each chapter's `intro` present), it has as many chapters as the outline, and the Hindi book's running text is in Devanagari.
+- [ ] AC1 — Given a Course profile in English and one in Hindi and `ai-text`'s fake, when `outline` and then `writePart` for each chapter run and the parts are assembled, then `book-model.validate` accepts the content (schema 1.1, each chapter's `intro` present), it has as many chapters as the outline, the outline holds at most the spec's `chapterCap` K chapters (an outline over K is refused and asked again, at most 2 more calls as in AC4, then a typed failure; plan Risk 18), and the Hindi book's running text is in Devanagari.
 - [ ] AC2 — Given content that breaks a rule the schema cannot express (a table row whose cell count differs from its columns; `copyrightPage.year` not the year of `createdAt`), when `book-model.validate` runs, then it refuses, naming the part (`book-schema.md` §What the schema does not check); `sectionsOf('course')` returns feature-05 §B's order and `pageRange(n)` returns `[n, n+2]`.
 - [ ] AC3 — Given DeepSeek's strict mode rejects keywords the book schema uses (`allOf`, `if`, `minItems`, ...), when `writer` asks for a part, then `ai-text` sends a schema strict mode accepts or uses JSON mode, and either way the answer is checked against the full `book-model` schema; `book-schema.json` is not loosened (`adr/known-issues-adr.md` §ADR 0004 round 1, finding 3).
 - [ ] AC4 — Given an answer that is not valid JSON or fails the check, when `writePart` retries (at most 2 more calls), then each retry carries the check's own message, the best valid answer seen is kept, and a typed failure comes back only if none is valid (ADR 0004 B2); given `feedback` with a target word count, the part returned carries its words counted in code (B3).
@@ -49,7 +49,7 @@ From an order's profile (Course / workbook type, English or Hindi, N pages, tier
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Code — an implementation card | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Determinism over cleverness | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`costRef`) | where this card sits; the cost reference |
+| `projects/ebook-generator/plans/feature-03-generation.md` §Phase table, §Generation interface (`costRef`, `jobSpec.chapterCap`), §Risks row 18 | where this card sits; the cost reference; the chapter cap |
 | `projects/ebook-generator/architecture/book-schema.md` §Editable fields and their limits, §How to read the schema, §What the schema does not check, §Versioning | the content written |
 | `projects/ebook-generator/architecture/book-schema.json` | the schema `book-model` loads |
 | `projects/ebook-generator/specs/features/feature-05-book-types.md` §B. Course / workbook, §F. Extras and the answer key | the Course parts and their order |
@@ -78,3 +78,4 @@ Known-issues lists by the rule for `book-model`, `writer`, `ai-text` (re-run 202
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-02-plan-f03-generation` (plan `plans/feature-03-generation.md`). Not claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC1 caps the outline at `chapterCap` K (plan Risk 18 (e)); loads Risk 18.

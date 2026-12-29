@@ -48,8 +48,8 @@ gives the job's image count. Never build those modules here.
 - [ ] AC1 — Given `p6-f02-13`'s tests for this card, when it ends, then each passes, unchanged.
 - [ ] AC2 — Given `p6-f02-11`'s handler accepting an order, when it accepts, then in that same `db.tx` `orders` calls
   `library.createBook` and `generation.start(jobSpec, {maxAttempts: 4, lateAt: +30 min, endAt: +24 h})`, `jobSpec` as
-  feature-03 plan §Generation interface with `imageCount` the tier's count T from `catalog.tier` (`p6-f02-06` AC2), passed as read (a book gets max(T, 1 +
-  chapters) pictures, raised by the attempt, feature-03 plan Risk 18), the three policy
+  feature-03 plan §Generation interface with `imageCount` the tier's count T and `chapterCap` its cap K from `catalog.tier` (`p6-f02-06` AC2), passed as read
+  (a book of at most K chapters gets max(T, 1 + chapters) pictures, raised by the attempt, feature-03 plan Risk 18), the three policy
   values held in `orders` only (f02 AC26, "the making starts"; map §Boundary test).
 - [ ] AC3 — Given its own job's `JobLate`, when it arrives, then `orders` sends one delay notice through
   `notifications.notify(userId, kind, params, {key})`, by email to the local log and in the app, saying the book
@@ -102,3 +102,4 @@ Known-issues lists by the rule for `orders`, `languages`, `app` (re-run 2026-12-
 - 2026-12-29 coordinator: interim gate swapped per plan Risk 4: `p5-02-plan-f03-generation` -> `p6-f03-12-attempts-to-the-callers-policy` (creates `generation.start` and its events; its chain reaches `notifications.notify` p6-f03-09, `library.createBook` p6-f03-02 and p6-f03-04 on `languages`). The interim-gate note above is now historical.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: edited by `p5-02-plan-f03-generation` for the coordinator (its round 1, finding 3; plan Risks 2, 12): §Why for the 359e38e swap; AC2 `jobSpec` and its image count; AC3 folds D3; loads §Generation interface.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter`: AC2 passes the tier's T as read (plan Risk 18 (c)); loads the map's `catalog` row (known-issues-f03 §p5-02 round 2, finding 7).
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: `p5-02-plan-f03-generation.f1-image-count-per-chapter` round 1 fix: AC2 passes `chapterCap` K with T (plan Risk 18 (e)).
