@@ -6,25 +6,29 @@
 #   2. Claude-only tool names (AskUserQuestion, TodoWrite, subagent, the `Agent` tool) in a rule:
 #      each must sit on a line that says "Claude Code", as one way to meet a neutral need.
 #      Agent files' `tools:` front matter is Claude Code's grant, and is left out. The names
-#      AskUserQuestion, TodoWrite and sub-agent / subagent match in any case. The Agent tool
-#      matches as "Agent tool(s)", capitalised, after a word ("the Agent tool", "Use Agent
-#      tool") or in backticks (`Agent` tool, `Agent tool`), and a backticked `agent` tool in any
-#      case; so everyday "the agent tool", "Agent tool-use", and "Agent tools" opening a sentence,
-#      heading or table cell do not. A URL is blanked first, up to a space, ")", ",", ">", "|",
-#      a backtick or a backslash, so a name written right after one is still found. It fails
-#      when it read no file; its label says how many it read.
+#      AskUserQuestion, TodoWrite and sub-agent / subagent match in any case, and so does a
+#      backticked agent tool (`agent` tool, `Agent tool`). The Agent tool matches as capitalised
+#      "Agent tool(s)" anywhere ("the Agent tool", "**Agent tool**", "(Agent tool)", a quoted one,
+#      one after a comma, one in a list item). Exactly three openings are exempt, as neutral
+#      prose: a sentence opening (line start, or after a word and ". "), a heading opening
+#      (after "#" signs and a space) and a table-cell opening (after "| "), each only when no
+#      ":" follows, since "Agent tool: ..." is a label for the tool. Not matched either: the
+#      everyday lowercase "the agent tool", "Agent tool-use", "non-Agent tool". A URL is blanked
+#      first, up to a space, ")", ",", ">", "|" or a backtick, so a name written right after
+#      one is still found. It fails when it read no file; its label says how many it read.
 # It first proves on scratch copies that it catches both, then checks the real repos.
 # Usage: any-tool.sh [<repo-dir>...]   default: this checkout and the app repo beside it
 # exit 0 = all agree
 
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
-# Spelling-insensitive names, and the `Agent` tool. Bare, it is capitalised and follows a word
-# ("the Agent tool"), so "the agent tool" in everyday prose and "Agent tools ..." opening a
-# sentence, heading or table cell are not it; a hyphen on either side makes it part of another
-# word. Backticked, it is the tool in any case.
+# Spelling-insensitive names, which include a backticked `agent` tool in any case; and the bare
+# capitalised Agent tool, so "the agent tool" in everyday prose is not it, and a hyphen on
+# either side makes it part of another word. A backtick in front of "Agent" needs nothing more
+# here: NAMES_I already holds it. OPEN is where an Agent tool is neutral prose, if no ":" follows.
 NAMES_I='askuserquestion|todowrite|sub-?agent|`agent`? tools?([^[:alnum:]_-]|$)'
-NAMES_S='([[:alpha:]] |`)Agent`? tools?([^[:alnum:]_-]|$)'
+NAMES_S='(^|[^[:alnum:]-])Agent tools?([^[:alnum:]_-]|$)'
+OPEN='(^[[:space:]]*|[[:alpha:]][.] |#+ |[|] )'
 
 # Prints one line per defect in repo $1; prints nothing when it is sound.
 routers() {
@@ -42,6 +46,12 @@ files_of() { # the rule files of repo $1, one path per line; paths may hold spac
   return 0
 }
 count_files() { files_of "$1" | grep -c .; }
+# Prints "<n>:<line>" for each line of file $1 with a bare Agent tool outside an opening: the
+# openings are blanked in a copy (a loop, as one line may hold several), and the original is printed.
+agent_tool_uses() {
+  sed -n -E -e h -e :a -e "s~${OPEN}Agent( tools?)([^[:alnum:]_:-]|\$)~\\1Xgent\\2\\3~" -e ta \
+    -e "/$NAMES_S/{" -e = -e x -e p -e } "$1" | paste -d: - -
+}
 # Prints one line per Claude-only name off a "Claude Code" line in repo $1, and one line
 # when there was nothing to read: a check that read no file has proved nothing.
 names_in() {
@@ -50,8 +60,8 @@ names_in() {
     n=$((n + 1))
     case "$f" in */factory/agents/*.md) keep='^[0-9]+:tools:|Claude Code' ;; *) keep='Claude Code' ;; esac
     # a link's path (".../en/sub-agents") is an address, not a use of the tool: blank it first
-    sed -E 's#https?://[^[:space:]),>|`\]*##g' "$f" > "$T/stripped"
-    { grep -n -i -E "$NAMES_I" "$T/stripped"; grep -n -E "$NAMES_S" "$T/stripped"; } | sort -u | grep -v -E "$keep" | sed "s|^|$f:|"
+    sed -E 's#https?://[^[:space:]),>|`]*##g' "$f" > "$T/stripped"
+    { grep -n -i -E "$NAMES_I" "$T/stripped"; agent_tool_uses "$T/stripped"; } | sort -u | grep -v -E "$keep" | sed "s|^|$f:|"
   done < <(files_of "$r")
   [ "$n" -gt 0 ] || echo "$r: read no rule files, so nothing was checked"
 }
