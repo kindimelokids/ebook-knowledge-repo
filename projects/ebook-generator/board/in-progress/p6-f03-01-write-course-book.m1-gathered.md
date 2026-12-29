@@ -4,12 +4,15 @@ title: "Writer language check follow-ups: the Devanagari ratio counts marks and 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: todo
+status: in-progress
 modules: [ebook-app/src/modules/writer, ebook-app/test/writer.test.ts, ebook-app/test/helpers/course-book.ts]
 depends_on: [p6-f03-01-write-course-book]
 milestone: M2
 repo: ebook-app
 created: 2026-12-29
+claimed_by: s-Prashants-MacBook-Pro-dedd060d
+claimed_at: 2026-12-29T23:43:35+0530
+branch: card/p6-f03-01-write-course-book.m1-gathered
 ---
 
 # p6-f03-01-write-course-book.m1-gathered — Writer language check follow-ups
@@ -69,3 +72,4 @@ Gathered from `p6-f03-01-write-course-book` round 2 (PASS, 2026-12-29, `reviewer
 
 - 2026-12-29: written from `p6-f03-01-write-course-book` round 2 PASS, findings 1-2. Not claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` AC1): `ebook-app/test` in `modules:` replaced by the exact test files this card creates or edits, so cards on other test files can run beside it (`claim.sh` compares exact strings). A test file or helper not in `modules:` is an undeclared module: claim-protocol §Module exclusivity. No criterion changed.
+- 2026-12-29 s-Prashants-MacBook-Pro-dedd060d: claimed.
