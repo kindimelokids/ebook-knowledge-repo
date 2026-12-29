@@ -4,7 +4,7 @@ title: "A book's image count covers its required places: the cover and every cha
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: in-progress
 modules: [projects/ebook-generator/specs/features/feature-03-generation.md, projects/ebook-generator/plans/feature-03-generation.md, projects/ebook-generator/plans/feature-02-order.md, projects/ebook-generator/board/todo/p6-f02-06-catalog-quote.md, projects/ebook-generator/board/todo/p6-f02-14-deadlines-and-delay-notice.md, projects/ebook-generator/board/todo/p6-f03-01-write-course-book.md, projects/ebook-generator/board/todo/p6-f03-10-attempt-makes-book.md, projects/ebook-generator/board/todo/p6-f03-13-progress-page.md, projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md]
 depends_on: []
 repo: knowledge-repo
@@ -157,3 +157,4 @@ Notes: Reviewed 010ee65 at HEAD 8b51979. All option arithmetic re-checked and co
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: rule (c) m = max(T, 1 + chapters) recorded in plan Risk 18 and feature-03 D7; six cards, the plan interface and feature-02 row 06 state it; pre-flight done. Ready for review.
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to review/ (round 1). rule (c) m = max(T, 1 + chapters); Risk 18, D7; six cards state it
+- 2026-12-29 s-Prashants-MacBook-Pro-f266b915: released to in-progress/. round 1 FAIL: fix High 1
