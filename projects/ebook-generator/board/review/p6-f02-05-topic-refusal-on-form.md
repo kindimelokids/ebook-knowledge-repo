@@ -4,7 +4,7 @@ title: "See a refused topic refused on the form, with the reason and the public 
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/app, ebook-app/src/modules/languages, ebook-app/src/modules/orders, ebook-app/test/orders-topic-refusal.test.ts, ebook-app/test/helpers/server.ts, ebook-app/test/orders-draft.test.ts, ebook-app/test/orders-form.test.ts, ebook-app/test/order-form-app.test.ts, ebook-app/test/languages.test.ts, ebook-app/test/helpers/conditionals.ts, ebook-app/test/helpers/explore.ts, ebook-app/test/helpers/rendered.ts, ebook-app/test/rendered-words.test.ts]
 depends_on: [p6-f02-migrations-path-bundles, p6-f02-01-order-form.f1-no-word-outside-t, p6-f02-02-topic-check, p6-f02-05a-order-draft-kept.f1-language-cas-proven, p6-f02-05b-refused-topics-read]
 milestone: M1
@@ -13,6 +13,8 @@ claimed_by: s-Prashants-MacBook-Pro-c8968afb
 claimed_at: 2026-12-29T22:20:14+0530
 branch: card/p6-f02-05-topic-refusal-on-form
 created: 2026-12-29
+review_round: 1
+review_lines: 1
 ---
 
 # p6-f02-05-topic-refusal-on-form — See a refused topic refused on the form, with the reason and the public list
@@ -126,3 +128,4 @@ Mutants (each run against the one test named, each killed, then reverted): (1) `
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3 (planner, `p5-speedup-milestones` round 1 High 1): `ebook-app/test/helpers/server.ts` added to `modules:`. AC3 needs the rendered test once after `next build` + `next start`, and `startApp` only runs `next dev`, so this card may extend the helper. Its other holders: `p6-f02-05a-order-draft-kept.m1-gathered` shares `src/modules/orders` with this card (held apart at claim), `p6-f02-11` comes after it by `depends_on`; the in-progress `p6-f02-05b` does not name it. No criterion changed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: claimed.
 - 2026-12-29 s-Prashants-MacBook-Pro-c8968afb (implementer): built, tests first (b918955 failing, 61f8fd0 passing). Choices made inside `modules:`, for the reviewer: (a) `app` composes in `src/app/composition.ts` (db connected from `DATABASE_URL` once per process in the route's own bundle, `createOrders` over `createContentPolicy({ai: makeAi(process.env)})`); the form's go-on is the server action `src/app/new/actions.ts` `goOn(form, orderId)`, passed to `OrderFormScreen` as the optional `goOn` prop (optional because `tsx-modules.test.ts`, not in `modules:`, renders the screen without it; without it the button reports the check could not run). (b) AC5's opt-in is the env `AI_LIVE=on` (my name; nothing in the map names one): in `APP_MODE=local` the text AI is `src/app/local-ai.ts`'s fake unless it is on. The fake answers "none" for every topic bar three Devanagari words (`LOCAL_WORDS`: refuse, fail, medical) so the rendered drive can reach the refusal and the could-not-run notice; `explore.ts` presses a go-on button once with each. (c) the refusal notice uses `Notice tone="warn"` with an `<a class="btn ghost">`: `ui-kit` is not in `modules:` and has no `err` tone nor link; the design's red notice and "soft" button need a ui-kit card (suggest a Low card). (d) pressing go-on with the language not yet chosen (or the topic empty) answers `check-unavailable` ("could not run"), because `checkTopic` cannot take a null language: the missing-field messages are `p6-f02-08`'s; until then that case reads as "try again". (e) `parseForm` added to `orders` (public) to check what a browser posts to the action. (f) `startApp(env, mode = 'dev' | 'built')` in `test/helpers/server.ts`; `test/server-helper.test.ts` (not in `modules:`) is unchanged and green. (g) `.next` is rebuilt by the built-app test: the suite runs one file at a time, so nothing else reads it.
+- 2026-12-29 s-Prashants-MacBook-Pro-c8968afb: released to review/ (round 1). built; 300 pass, tsc and build clean; tip 61f8fd0 on card/p6-f02-05-topic-refusal-on-form
