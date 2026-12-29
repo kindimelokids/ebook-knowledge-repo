@@ -51,9 +51,9 @@ the hook's commit is gone from HEAD, `notes.txt` is only staged. The fixup and `
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given the reproduction, when it is run, then `claim s4` exits 0, both the claim and the notes commit are in HEAD and pushed, and `notes.txt` is committed, not only staged. The same for a user's `--fixup=HEAD` and `-C HEAD` commit made right after the script's own commit.
-- [ ] AC2 — The **class** is addressed: the script's own commit is identified exactly, never by what a user's commit can share (message, paths, tree). Re-run every case of rounds 1 and 2: a sweeping commit before ours (refuses, file stays), an amend, a plain commit on top, a commit on top that quotes our message, `--fixup`, `-C`, two commits on top, and a hook that changes files. Invariant: no user commit is dropped from HEAD, and no user file is left only staged.
-- [ ] AC3 — Each case has a regression check that fails without the fix.
+- [x] AC1 — Given the reproduction, when it is run, then `claim s4` exits 0, both the claim and the notes commit are in HEAD and pushed, and `notes.txt` is committed, not only staged. The same for a user's `--fixup=HEAD` and `-C HEAD` commit made right after the script's own commit.
+- [x] AC2 — The **class** is addressed: the script's own commit is identified exactly, never by what a user's commit can share (message, paths, tree). Re-run every case of rounds 1 and 2: a sweeping commit before ours (refuses, file stays), an amend, a plain commit on top, a commit on top that quotes our message, `--fixup`, `-C`, two commits on top, and a hook that changes files. Invariant: no user commit is dropped from HEAD, and no user file is left only staged.
+- [x] AC3 — Each case has a regression check that fails without the fix.
 
 If the finding is disputed, AC1 becomes "determine whether the finding is real,
 with evidence"; closing with "it was not, and here is why" is a valid outcome.
@@ -72,9 +72,19 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (two kinds: name both) on <date>, <n> items fixed.
+- [ ] Checked against `factory/agents/reviewer-code.md`'s checklist (factory script card; the only kind) on 2026-12-29, 0 items fixed.
 
 ## Review
+
+**What changed, per criterion** (failing first in `ce61edd0`, fix in `95a5ccd9`, both after the final rebase)
+
+| AC | Change | Checked by |
+|---|---|---|
+| AC1 | `kr_commit_paths` puts a line `Factory-Move: <pid>-<try>-<random>` in each commit it makes, a new one per try; `kr_move_commit <token>` returns the **oldest** of the newest 30 commits whose message holds it. A commit on top that copies or quotes the message (`-C`, `--fixup`, a note) is newer, so ours is found first; nothing that landed before ours can hold a token that did not exist yet | "46 AC1 a commit on top, ..." for the note hook (`-m "notes for: $(git log -1 --format=%s)" -- notes-46.txt`), `--fixup=HEAD` and `-C HEAD`: claim exits 0, the file is in HEAD and on origin, the claim is in-progress/, nothing only staged. 12 checks failed on the unfixed code |
+| AC2 | The class: what the script's own commit is told by can no longer be shared. The tree (round 1 original: a hook changes it), the paths (a sweeping commit has them) and the message (a quote has it) are all unused; the token is the only test. The round 1 and 2 cases stay green in the same section: sweeping commit before ours (refused, file stays, no give-up command), amend, plain commit on top, two commits on top, a hook that changes files, a commit landing before ours | the whole "46 AC1" to "46 AC3" and "44 AC2/AC8" checks, all ok |
+| AC3 | Each case above has its check; none passes on `83cac374` | `ce61edd0` run on the old code: 12 FAIL |
+
+The trailer is described in `claim-protocol.md` §One checkout per session. A hook that strips the line makes the script refuse ("not clear which one is it"); it never drops a commit.
 
 - Reviewer agent: `reviewer-code`
 - Round 1: pending — **not** a reviewer who graded either round of `p0f-46-quoted-markers-and-kept-copies`
@@ -84,3 +94,4 @@ with evidence"; closing with "it was not, and here is why" is a valid outcome.
 
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: created by split.sh from p0f-46-quoted-markers-and-kept-copies round 2 (depth 1).
 - 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: claimed.
+- 2026-12-29 s-Prashants-MacBook-Pro-b497c1a2: done. Failing checks `ce61edd0` (12 FAIL on the old code), fix `95a5ccd9` (ids after the final rebase). Every `factory/scripts/tests/*.sh` under /bin/bash 3.2: board-scripts, chain, session-identity 0 failures; dry-run 0 unexpected; any-tool, gate-records, known-issues-rule exit 0. Files: `lib.sh`, `tests/board-scripts.sh`, `claim-protocol.md` (one paragraph). The parent's Low 3 and Low 4 are on `p0f-46-quoted-markers-and-kept-copies.m1-gathered`, which depends on this card. Released to review/.
