@@ -89,7 +89,25 @@ Mutants (12, each run through its own test file only, not the full suite): M1 jo
 ## Review
 
 - Reviewer agent: `reviewer-code`, Opus 5.5 at `xhigh`. Author: `implementer`, Sonnet 5.5 at `high`.
-- Round 1: pending
+- Round 1: PASS, 2026-12-30 (fresh `reviewer-code`, Opus 5.5 at `xhigh`). Verdict, verbatim:
+
+````
+VERDICT: PASS
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | src/modules/jobs/index.ts:18; src/modules/db/index.ts:17; callers: master 5fb0163 src/app/composition.ts:22 and p6-f02-11's worker entry | `alertOwner` and `poolMax` are built, but no caller passes them and no card is set to. `p6-f02-11`, which creates the worker entry and the web `jobs`, names neither. | Once p6-f02-11 lands as carded, the worker's `createJobs({now, role: 'worker'})` has no `alertOwner`. A `billing.events` last step that keeps failing is then only logged for about 31 days (parent Medium 8, still live in the running app). The web's `connect(url)` (composition.ts:22) and the worker's `connect` both take the default 50. That is 100, Postgres's default `max_connections`, so at full use a third client is refused (parent Medium 7). |
+| 2 | Medium | projects/ebook-generator/architecture/module-map.md:55 (`billing` row); src/modules/billing/billing.ts:189-200 | The map says `handleProviderEvent` "never throws; may run inside a caller's `db.tx`". It now throws inside one. | p6-f02-11 builds the event route, and any in-tx caller, from the map. A caller that trusts "never throws" has no handler for the throw. Nothing tells it that it alone must roll back, so the next planner reads a contract the code no longer keeps. |
+| 3 | Medium | projects/ebook-generator/architecture/module-map.md:39 (`db` row) | `db.inTx()` and `connect(url, {poolMax?})` are public but missing from the map. | A planner cannot learn that the web process must pass a smaller `poolMax` (row 1). `p6-f03-02`, now in review, already works around "db has no in-a-transaction call" with two `txid_current()` reads. |
+| 4 | Medium | projects/ebook-generator/architecture/module-map.md:40 (`jobs` row) | `createJobs`'s `alertOwner(alert)` and `LastStepAlert {key, queue, owner, entryId, reason}` are missing from the map. So is the sender's duty to send once per `key`. | `jobs` remembers delivered alerts only in memory (pg-boss/index.ts:75). "Once per key" across worker restarts therefore holds only if the sender dedupes by `key`. A planner wiring row 1 from the map learns neither the hook nor that duty. A sender that does not dedupe emails the owner again after every restart, for every failing entry. |
+| 5 | Low | src/modules/jobs/adapters/pg-boss/index.ts:85 | `updateQueue` changes only entries made after it. pg-boss copies `dead_letter` onto each job when it is inserted (`plans.js` `COALESCE("deadLetter", q.dead_letter)`). An entry already waiting when a start brings its queue to `jobs.giveup` keeps no dead letter. The AC7 tests read back only the queue row. | Reproduced: a queue with `dead_letter` null and one entry waiting, then a worker start with this code. The queue now reads `jobs.giveup`, but the entry still has `dead_letter` null. Its handler fails at retryLimit 0, and it ends `failed` with 0 copies and `giveUp` run 0 times. |
+| 6 | Low | src/modules/billing/billing.ts:200 | `inTx()` calls `connected()`, which throws when no pool is open. Outside any tx, an event that arrives while `db` is not connected now throws instead of answering 500. | Reproduced: after `db.close()`, a valid fake capture makes the call reject with "The database is not connected". At e83ce0c the same call answered 500. Next turns the throw into a 500, so the provider still resends and no event is lost. |
+| 7 | Low | test/jobs.test.ts:184, 203, 233 | No test asserts the alert's `entryId` on the dead-letter path, or its `owner` on the sweep path. | Mutant `entryId: job.id` (the copy's id, not the failed entry's) survives the full `npm test` and f02-pay. So does mutant sweep `owner: 'unknown'`. A regression like either would point the owner at the wrong row, or at no module. |
+
+Notes: Diff e83ce0c..25ae40a, 8 files, all in modules; tests first (ea55075). AC1: both parent cases reproduced on e83ce0c and cleared on 25ae40a. AC2 sound: tx marker per async context; no savepoints, so only the outermost owner rolls back; a caller that lets the error out loses no event and gets no 200 with nothing written. AC6: once per key per process; across restarts only if the sender dedupes by key; retries bounded. AC7: null for jobs.giveup safe for in-flight queues. Mutants: 17, of which 15 were killed by the card's own tests and 2 survived (row 7). Trial merge onto 5fb0163: tsc 0, npm test 402 (400 pass, 1 skip, 1 = AC4 shared-tmpdir flake, alone 4/4), f02-pay 54/14 unchanged, build 0. Merge aborted.
+````
+
+- Follow-ups (a code card's Mediums and Lows become cards, `review-loop.md` §Follow-up cards): row 1 appended to `p6-f02-11-pay-accepts-order` as AC6 (coordinator decision 2026-12-30, owner-delegated); rows 2-4 are `todo/p6-f02-07-per-book-payment.m2-gathered`, which `p6-f02-11` now depends on; rows 5-7 are `todo/p6-f02-07-per-book-payment.m3-gathered`.
 
 ## Handoff log
 
