@@ -132,7 +132,7 @@ q46() { { printf '## Review\n\n'; round 1; printf 'VERDICT: FAIL\n\nIt quotes ho
 q46 '## Review — round 2 outcome: SPLIT' q46-split
 q46 '## Review — round 2 outcome: ACCEPTED LIMITATION' q46-acc
 q46 '## Review — round 2 outcome: SPLIT' q46-done
-for c in c46-a c46-b c46-c c46-d c46-e c46-k; do make_card todo "$c" </dev/null; done
+for c in c46-a c46-b c46-c c46-d c46-e c46-f c46-g c46-k; do make_card todo "$c" </dev/null; done
 make_card todo c46-s repo=ebook-app </dev/null
 make_card todo park <<'EOF'
 ## Review
@@ -1051,6 +1051,18 @@ check "46 AC1 a hook edits files, a commit lands first"  shimmed "$A" claim c46-
 check "46 AC1 ... the user's commit is not undone"       equal "$(git -C "$A" show HEAD:userwork-46.txt 2>/dev/null)" x
 check "46 AC1 ... nor on origin"                         equal "$(git -C "$A" show origin/master:userwork-46.txt 2>/dev/null)" x
 rm "$A/.git/hooks/pre-commit"; reset_to_origin "$A"
+# A commit of the user's with no pathspec takes the staged move along, and lands first: its
+# paths are the script's, so they cannot tell the two commits apart. Refusing is fine; losing the file is not.
+rm -f "$TMP/landed-46"
+shim 'case " $* " in *" commit "*) if [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -e "'"$TMP"'/landed-46" ]; then
+  : > "'"$TMP"'/landed-46"; ( unset GIT_INDEX_FILE; cd "'"$A"'" && echo x > userwork-46b.txt && "'"$REAL_GIT"'" add userwork-46b.txt && "'"$REAL_GIT"'" commit -qm user )
+fi ;; esac'
+shimmed "$A" claim c46-f || true
+check "46 AC1 a commit that sweeps up the staged move: the file stays" equal "$(git -C "$A" show HEAD:userwork-46b.txt 2>/dev/null)" x
+git -C "$A" fetch -q
+check "46 AC1 ... and origin never loses it"             equal "$(git -C "$A" log origin/master --diff-filter=D --name-only --format= | grep -c userwork-46b)" 0
+check "46 AC1 ... and no commit of the script undoes it" equal "$(git -C "$A" log --diff-filter=D --name-only --format= | grep -c userwork-46b)" 0
+reset_to_origin "$A"
 
 # An edit made while the push runs is kept, staged or not; and a copy that fails stops the undo.
 reset_to_origin "$A"
@@ -1058,6 +1070,13 @@ pre_push "unset GIT_DIR GIT_INDEX_FILE; cd '$A' && echo staged-by-hook >> '$A/$B
 check "46 AC2 an edit that a hook staged: refused"       refused "$A" claim c46-b
 check "46 AC2 ... is kept, and the place is said"        kept_has staged-by-hook
 check "46 AC2 ... and the claim is undone"               in_col "$A" todo c46-b
+check "46 AC2 ... with nothing left over"                equal "$(git -C "$A" status --porcelain)" ""
+reset_to_origin "$A"
+# Staged, and the file on disk is then saved over with the older text: only the index has it.
+pre_push "unset GIT_DIR GIT_INDEX_FILE; cd '$A' && f='$A/$BOARD_REL/in-progress/c46-g.md' && cp \"\$f\" '$TMP/old46' && echo staged-only >> \"\$f\" && git add \"\$f\" && cp '$TMP/old46' \"\$f\""
+check "46 AC2 an edit that is only staged: refused"      refused "$A" claim c46-g
+check "46 AC2 ... is kept, and the place is said"        kept_has staged-only
+check "46 AC2 ... and the claim is undone"               in_col "$A" todo c46-g
 check "46 AC2 ... with nothing left over"                equal "$(git -C "$A" status --porcelain)" ""
 reset_to_origin "$A"
 pre_push "echo typed-3 >> '$A/$BOARD_REL/in-progress/c46-c.md'"
