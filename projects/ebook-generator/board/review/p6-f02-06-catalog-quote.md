@@ -4,7 +4,7 @@ title: "Quote a per-book price from the admin's prices for a tier and page range
 phase: 6
 agent: implementer
 reviewer: reviewer-code
-status: in-progress
+status: review
 modules: [ebook-app/src/modules/catalog, ebook-app/test]
 depends_on: [p6-f02-02-topic-check, p6-f02-03-quote-tests, p6-f02-map-sync]
 repo: ebook-app
@@ -12,7 +12,7 @@ claimed_by: s-Prashants-MacBook-Pro-f577650c
 claimed_at: 2026-12-29T16:30:35+0530
 branch: card/p6-f02-06-catalog-quote
 created: 2026-12-29
-review_round: 1
+review_round: 2
 review_lines: 1
 ---
 
@@ -122,6 +122,8 @@ VERDICT: FAIL
 Notes: Worktree at 05fb8d9, real npm ci, Node 24.14.0. Hand run 'tests/f02-quote/**/*.test.ts': 31 tests, 18 pass (all catalog), 13 fail (all price-held, missing createOrders); same on the merge. npm test 165/165, tsc 0, build 0, own file 6/6, tests/ unchanged. Merge onto 721b23a clean: npm test 169/169, tsc 0; tests/f02-pay 68 fail, none on catalog. Money path: bigint minor units read back exactly (2399, 115, 1, 1e11, 2^53-1); 2^53 and 1e300 refused out-of-range; nothing rounded; old quotes kept price through 5 changes; 30 concurrent setTier vs 300 quotes consistent; quote at exactly since takes new price; rows picked by id; SQL/case/whitespace tier ids parameterised and refused; lowercase currency throws. Mutation: 25 mutants, 13 killed by the suite, 7 only by the unrun file, 5 survive (M07, M17, M18, M19, M24). Not raised: maxPages above 300 accepted (p6-f11-03 AC2 owns it); eraseUser required by the map and rule 8, correct; failing-first met for AC tests; not a chain card.
 ````
 
+- Round 2: pending
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-f266b915: written by `p5-01-plan-f02-order` (plan `plans/feature-02-order.md`). Not claimed.
@@ -137,3 +139,4 @@ Notes: Worktree at 05fb8d9, real npm ci, Node 24.14.0. Hand run 'tests/f02-quote
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: coordinator edit after round 1 (High 2): `ebook-app/test` added to `modules:`, for `test/catalog.test.ts`. `p6-f03-01-write-course-book` (in review) also holds `ebook-app/test`, but touches other files there (`book-model`, `writer`, `ai-text` and their tests); this card adds one new file, `test/catalog.test.ts`, so the two do not collide.
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to in-progress/. round 1 FAIL: fixing High 1-2, Medium 3, Lows 4-5
 - 2026-12-29 s-Prashants-MacBook-Pro-f577650c: round 1 fixes on `card/p6-f02-06-catalog-quote`, test-first (red `5b10f7e`, code `15df89e`, `95b8909`). The earlier log line's choice (1), a per-tier `min_pages`, is withdrawn: by the coordinator's decision of 2026-12-29 (owner-delegated, recommended option) the lowest page count is one constant, `MIN_PAGES = 24`, in `catalog`, so `setTier` needs no seed; the map side (module-map-surface.md:57, the `catalog` row) goes to `p6-f02-map-sync-2`, not edited here. High 2: the module's tests moved to `test/catalog.test.ts`, which `npm test` runs. Low 5, picked: `eraseUser` sets `catalog_tiers.changed_by` to null for that user, inside one `db.tx` with the quote delete; the terms and prices stay. Why: account-deletion.md:35 says `catalog_tiers` holds "no user or book", and the owner's id there would make that false once the owner's account is erased; this is the same anonymise-and-keep as `metering_usage`. account-deletion.md's `catalog_tiers` row should say "`changed_by` set to null": a map-side edit for `p6-f02-map-sync-2`, not made here. Choices (2) to (6) stand, except (6): the own tests now run in `npm test`.
+- 2026-12-29 s-Prashants-MacBook-Pro-f577650c: released to review/ (round 2). round 1 fixes on card/p6-f02-06-catalog-quote (95b8909), pushed unmerged
