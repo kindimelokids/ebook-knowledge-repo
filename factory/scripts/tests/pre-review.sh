@@ -1,0 +1,175 @@
+#!/usr/bin/env bash
+# Regression tests for pre-review.sh (p0f-66): one passing and one failing case per check.
+# Runs the real script against a throwaway board and a throwaway app repo with its own
+# bare origin; never touches this checkout, the real app repo or any remote.
+# Usage: factory/scripts/tests/pre-review.sh      exit 0 = all passed
+
+source "$(dirname "${BASH_SOURCE[0]}")/sandbox.sh"
+unset FACTORY_APP_MAIN
+
+make_card in-progress pr repo=ebook-app 'modules=[src/mod, test/mod]' </dev/null
+make_card in-progress pr-none repo=ebook-app 'modules=[]' </dev/null
+build_sandbox
+
+# --- the app: master on a bare origin, and one clone the cases work in ---------------
+APPSRC="$TMP/appsrc"; APPGIT="$TMP/app.git"; W="$TMP/w"
+mkdir -p "$APPSRC/src/mod" "$APPSRC/test/mod"
+printf 'export const a = 1;\n// TODO p9-9 old\n' > "$APPSRC/src/mod/old.ts"
+printf 'export const t = 1;\n' > "$APPSRC/test/mod/old.test.ts"
+{ git init -q -b master "$APPSRC" && git -C "$APPSRC" add -A && git -C "$APPSRC" commit -qm base \
+  && git clone -q --bare "$APPSRC" "$APPGIT" && git clone -q "$APPGIT" "$W"; } || abort "app repo"
+
+# branch <name>: a clean branch at origin/master
+branch() { git -C "$W" checkout -q -f -B "$1" origin/master && git -C "$W" clean -qfd; }
+# put <file> <text>: write a file in the worktree
+put() { mkdir -p "$(dirname "$W/$1")"; printf '%s\n' "$2" > "$W/$1"; }
+# commit <message>: commit everything in the worktree
+commit() { git -C "$W" add -A && git -C "$W" commit -qm "$1"; }
+pre() { local id="$1"; shift; run "$A" pre-review "$id" "${1:-$W}"; }
+
+# good: tests first, then source, all under the card's modules
+branch good
+put test/mod/a.test.ts 'it("a", () => {});'; commit "tests first"
+put src/mod/a.ts 'export const a = 1;'; commit "implement"
+
+echo "== a good branch =="
+check "good: exits 0"                                  exits 0 "$A" pre-review pr "$W"
+check "good: says OK"                                  says "OK pre-review pr"
+for c in a b c d e; do check "good: check ($c) passes" says "PASS ($c)"; done
+check "good: nothing is named as failing"              silent "FAIL"
+
+echo "== (a) modules =="
+branch a-out
+put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+put src/other/z.ts 'export const z = 1;'; commit "impl"
+check "(a) a file outside the modules: exits 1"        exits 1 "$A" pre-review pr "$W"
+check "(a) ... names the check"                        says "FAIL (a)"
+check "(a) ... names the file"                         says "src/other/z.ts"
+branch a-seg
+put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+put src/modx/f.ts 'export const f = 1;'; commit "impl"
+check "(a) src/modx is not under src/mod: exits 1"     exits 1 "$A" pre-review pr "$W"
+check "(a) ... names src/modx/f.ts"                    says "src/modx/f.ts"
+branch a-deep
+put test/mod/deep/a.test.ts 'it("a", () => {});'; commit "tests"
+put src/mod/deep/er/a.ts 'export const a = 1;'; commit "impl"
+check "(a) a path deep under a module passes"          exits 0 "$A" pre-review pr "$W"
+branch a-deleted
+put test/mod/a.test.ts 'it("a", () => {});'; commit "tests"
+git -C "$W" rm -q src/mod/old.ts && commit "delete"
+check "(a) a deleted file under a module passes"       exits 0 "$A" pre-review pr "$W"
+check "(a) a card with no modules fails every file"    exits 1 "$A" pre-review pr-none "$W"
+
+echo "== (b) relative new URL with import.meta.url =="
+branch b-single
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+put src/mod/b.ts "const m = new URL('../migrations', import.meta.url);"; commit "impl"
+check "(b) new URL('../ with import.meta.url: exits 1" exits 1 "$A" pre-review pr "$W"
+check "(b) ... names the check"                        says "FAIL (b)"
+check "(b) ... names the file"                         says "src/mod/b.ts"
+branch b-double
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+put src/mod/b.ts 'const m = new URL("./migrations", import.meta.url);'; commit "impl"
+check "(b) new URL(\"./ with import.meta.url: exits 1" exits 1 "$A" pre-review pr "$W"
+branch b-split
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+printf '%s\n' "const here = import.meta.url;" "const m = new URL('./migrations'," "  here);" > "$W/src/mod/b.ts"; commit "impl"
+check "(b) the two on different lines: exits 1"        exits 1 "$A" pre-review pr "$W"
+branch b-comment
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+printf '%s\n' "// Not new URL('./migrations', import.meta.url): a folder is no asset." \
+  "const m = join(dirname(fileURLToPath(import.meta.url)), 'migrations');" > "$W/src/mod/b.ts"; commit "impl"
+check "(b) only a comment names it: exits 0"           exits 0 "$A" pre-review pr "$W"
+branch b-remote
+put test/mod/b.test.ts 'it("b", () => {});'; commit "tests"
+put src/mod/b.ts "const u = new URL('https://x.example/a', import.meta.url);"; commit "impl"
+check "(b) an absolute URL passes"                     exits 0 "$A" pre-review pr "$W"
+branch b-test
+put test/mod/b.test.ts "const m = new URL('../migrations', import.meta.url);"; commit "tests"
+put src/mod/b.ts 'export const b = 1;'; commit "impl"
+check "(b) the pattern in a test file is not read"     exits 0 "$A" pre-review pr "$W"
+
+echo "== (c) tests first =="
+branch c-together
+put test/mod/c.test.ts 'it("c", () => {});'; put src/mod/c.ts 'export const c = 1;'; commit "both"
+check "(c) tests and source in one commit: exits 1"    exits 1 "$A" pre-review pr "$W"
+check "(c) ... names the check"                        says "FAIL (c)"
+branch c-after
+put src/mod/c.ts 'export const c = 1;'; commit "impl"
+put test/mod/c.test.ts 'it("c", () => {});'; commit "tests after"
+check "(c) source before tests: exits 1"               exits 1 "$A" pre-review pr "$W"
+check "(c) ... names the check"                        says "FAIL (c)"
+branch c-spec
+put test/mod/c.spec.ts 'it("c", () => {});'; commit "spec"
+put src/mod/c.ts 'export const c = 1;'; commit "impl"
+check "(c) a test-only commit first passes"            exits 0 "$A" pre-review pr "$W"
+branch c-later
+put src/mod/c.ts 'export const c = 1;'; commit "impl"
+check "(c) source and no test commit at all: exits 1"  exits 1 "$A" pre-review pr "$W"
+branch c-tests-only
+put test/mod/c.test.ts 'it("c", () => {});'; commit "tests only"
+check "(c) tests and no source passes"                 exits 0 "$A" pre-review pr "$W"
+
+echo "== (d) .only .skip TODO FIXME =="
+for pat in "it.only('x', () => {});" "it.skip('x', () => {});" "describe.only('x', () => {});"; do
+  branch d-t
+  put test/mod/d.test.ts "$pat"; commit "tests"
+  check "(d) '${pat%%(*}(' in test/: exits 1"          exits 1 "$A" pre-review pr "$W"
+  check "(d) ... names the check and the line"         says "FAIL (d)"
+done
+check "(d) ... names the file"                         says "test/mod/d.test.ts"
+branch d-todo
+put test/mod/d.test.ts 'it("d", () => {});'; commit "tests"
+put src/mod/d.ts '// TODO later'; commit "impl"
+check "(d) TODO in src/: exits 1"                      exits 1 "$A" pre-review pr "$W"
+check "(d) ... names src/mod/d.ts"                     says "src/mod/d.ts"
+branch d-fixme
+put test/mod/d.test.ts 'it("d", () => {});'; commit "tests"
+put src/mod/d.ts '// FIXME later'; commit "impl"
+check "(d) FIXME in src/: exits 1"                     exits 1 "$A" pre-review pr "$W"
+branch d-old
+put test/mod/d.test.ts 'it("d", () => {});'; commit "tests"
+put src/mod/old.ts 'export const a = 1;'; commit "impl removes the old TODO"
+check "(d) a TODO removed, not added: exits 0"         exits 0 "$A" pre-review pr "$W"
+branch d-untouched
+put test/mod/d.test.ts 'it("d", () => {});'; commit "tests"
+put src/mod/d.ts 'export const d = "skip";'; commit "impl"
+check "(d) the word skip without .skip( passes"        exits 0 "$A" pre-review pr "$W"
+
+echo "== (e) clean tree =="
+branch e-modified
+put test/mod/e.test.ts 'it("e", () => {});'; commit "tests"
+put src/mod/e.ts 'export const e = 1;'; commit "impl"
+put src/mod/e.ts 'export const e = 2;'
+check "(e) an uncommitted change: exits 1"             exits 1 "$A" pre-review pr "$W"
+check "(e) ... names the check"                        says "FAIL (e)"
+check "(e) ... names the file"                         says "src/mod/e.ts"
+git -C "$W" checkout -q -- src/mod/e.ts
+put scratch.txt 'x'
+check "(e) an untracked file: exits 1"                 exits 1 "$A" pre-review pr "$W"
+rm "$W/scratch.txt"
+check "(e) then clean again: exits 0"                  exits 0 "$A" pre-review pr "$W"
+
+echo "== every failure is named =="
+branch many
+put src/other/z.ts "const m = new URL('../x', import.meta.url); // TODO"; commit "all at once"
+put dirty.txt 'x'
+check "several problems: exits 1"                      exits 1 "$A" pre-review pr "$W"
+for c in a b c d e; do check "... names ($c)"          says "FAIL ($c)"; done
+rm "$W/dirty.txt"
+
+echo "== bad use =="
+check "no such card: exits 2"                          exits 2 "$A" pre-review no-such-card "$W"
+check "not a git worktree: exits 2"                    exits 2 "$A" pre-review pr "$TMP"
+check "one argument: exits 2"                          exits 2 "$A" pre-review pr
+
+echo "== the files around it =="
+check "the script reuses module_overlap"               grep -q 'module_overlap' "$FACTORY_DIR/scripts/pre-review.sh"
+check "... and does not copy it"                       bash -c '! grep -q "^module_overlap()" "$1"' _ "$FACTORY_DIR/scripts/pre-review.sh"
+check "implementer.md names the script"                grep -q 'pre-review.sh' "$FACTORY_DIR/agents/implementer.md"
+check "implementer.md puts it before release.sh"       bash -c 'awk "/pre-review.sh/ {p=NR} /release.sh/ && !r {r=NR} END {exit !(p && r && p<=r)}" "$1"' _ "$FACTORY_DIR/agents/implementer.md"
+check "implementer.md says to paste it in Pre-flight"  grep -q 'Pre-flight' "$FACTORY_DIR/agents/implementer.md"
+check "factory/INDEX.md lists pre-review.sh"           grep -q 'scripts/pre-review.sh' "$FACTORY_DIR/INDEX.md"
+check "factory/INDEX.md lists its tests"               grep -q 'scripts/tests/pre-review.sh' "$FACTORY_DIR/INDEX.md"
+
+finish
