@@ -4,7 +4,7 @@ title: "p5-milestone-reorder names every file its ACs edit (feature-05 plan, f05
 phase: 5
 agent: planner
 reviewer: reviewer-plan
-status: review
+status: done
 modules: [projects/ebook-generator/board/todo/p5-milestone-reorder.md, projects/ebook-generator/plans/milestones.md]
 depends_on: []
 milestone: M2
@@ -192,3 +192,4 @@ Closure: Passed round 2; Medium 1 filed in `plans/known-issues-plans.md` §p5-sp
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 1 Highs fixed, walk re-run with short-id search. Next: round 2.
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to review/ (round 2). fixes done; ready for the next grading
 - 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: round 2 PASS; Medium 1 filed. Parent AC3 ticked. Closing.
+- 2026-12-29 s-Prashants-MacBook-Pro-a20c58c3: released to done/. Passed: round 2 VERDICT: PASS
