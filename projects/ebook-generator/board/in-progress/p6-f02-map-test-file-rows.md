@@ -36,12 +36,12 @@ different test files run in parallel. The map must say the same, or a new card w
 
 ## Acceptance criteria
 
-- [ ] AC1 — `module-map.md` §Files no module owns says: a card names each test file it creates or edits, and each
+- [x] AC1 — `module-map.md` §Files no module owns says: a card names each test file it creates or edits, and each
   `test/helpers/` file it changes, as a path (`ebook-app/test/helpers/server.ts`); the `test` script is
   `ebook-app/package.json`; `ebook-app/test` whole is not used. It agrees with ADR 0010 Decision 9 word for word in meaning.
-- [ ] AC2 — It states that, until `p0f-65-claim-prefix-aware-modules` lands, `claim.sh` does not hold a folder entry and a
+- [x] AC2 — It states that, until `p0f-65-claim-prefix-aware-modules` lands, `claim.sh` does not hold a folder entry and a
   file inside it apart, so the folder form is unsafe; and after it lands, a folder still holds every path under it.
-- [ ] AC3 — `known-issues-architecture.md`, the tooling-ADR section's finding 1 gets a "Settled <date>" line naming this
+- [x] AC3 — `known-issues-architecture.md`, the tooling-ADR section's finding 1 gets a "Settled <date>" line naming this
   card, and its "Carriers" sentence no longer tells cards to list `ebook-app/test` whole.
 
 ## Files to load
@@ -61,7 +61,18 @@ different test files run in parallel. The map must say the same, or a new card w
 
 ## Pre-flight
 
-- [ ] Checked against `factory/agents/reviewer-architecture.md`'s checklist on <date>, <n> items fixed.
+- [x] Checked against `factory/agents/reviewer-architecture.md`'s checklist on 2026-12-30, 0 items fixed. Module map card:
+  no row, interface or edge changed (one paragraph of §Files no module owns); vendor types and ADR-required modules
+  untouched. No ADR edited (0010 already says "names the file"). Line counts: module-map.md 299, known-issues 296.
+- AC1 evidence: module-map.md §Files no module owns, "**Test files**" sentences: each file under `test/` or `tests/` by
+  path, `test/helpers/` example `ebook-app/test/helpers/server.ts`, `test` script = `ebook-app/package.json`, folder whole
+  not used. Also covers the three 2026-12-29/30 pre-review stops (`p6-f03-03`, `p6-f03-08`, `p6-f02-08`): the card's own
+  new test files, `ebook-app/package-lock.json` on a dependency change, `ebook-app/tests/PENDING` on a line change.
+- AC2 evidence: same paragraph. `p0f-65-claim-prefix-aware-modules` is in `done/` (`module_overlap`, lib.sh:251), so the
+  text says "until it landed (2026-12-29) … unsafe; since then a folder holds every path under it".
+- AC3 evidence: known-issues-architecture.md §p6-f02-tooling-adr-and-map-rows: Carriers sentence rewritten; "Settled
+  2026-12-30 by `p6-f02-map-test-file-rows`: finding 1" added.
+- Not done (outside `modules:`): `architecture/INDEX.md` still says 298 for module-map.md (now 299).
 
 ## Review
 
@@ -74,3 +85,5 @@ different test files run in parallel. The map must say the same, or a new card w
   `ebook-app/test` whole" rule (carrier of known-issues-architecture tooling finding 1) conflicts with the per-file test
   modules the card put on the board; this card settles it in the map. In M1's hardening pass.
 - 2026-12-30 s-Prashants-MacBook-Pro-29c28627: claimed.
+- 2026-12-30 architect (Opus 5.5, low): map paragraph and known-issues settled; rule widened to `tests/PENDING` and the
+  lockfile at the coordinator's request; released to review.

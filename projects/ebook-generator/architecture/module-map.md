@@ -67,16 +67,17 @@ prefix and job queue below appears in one row only, and a module's tables share 
 
 ### Files no module owns
 
-Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`,
-`src/instrumentation.ts`) belong to no module. A card may edit one only when its Acceptance criteria name the file, and
-it lists the file's path in `modules:` (`ebook-app/package.json`), so `claim.sh` holds two such cards apart; a root config
-change that no card names goes to the planner as its own card. The `test` script of `package.json` and `test/helpers/`
-follow [ADR 0010](../adr/0010-test-tooling.md), and are listed the same way (`ebook-app/test`). `src/app/`, its glue
-(`layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, the helpers above) included, is the `app` row's, and a card
-lists it whole as `ebook-app/src/app`, never one file in it (A22). **Takes effect when [ADR 0011](../adr/0011-app-route-split.md)
-is accepted and `p0f-65` is done:** a card names its words as `…/languages/catalogue/<fNN>` (`index.ts` too for
-`languages`' code), not `languages` whole; `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features' folders.
-`src/app` and `ui-kit` stay whole.
+Root config files (`next.config.ts`, `tsconfig.json`, `package.json`, `package-lock.json`, `.gitignore`, `src/instrumentation.ts`) belong to no module. A card may edit
+one only when its Acceptance criteria name the file, and it lists the file's path in `modules:` (`ebook-app/package.json`), so `claim.sh` holds two such cards apart; a
+root config change that no card names goes to the planner as its own card. **Test files** ([ADR 0010](../adr/0010-test-tooling.md) Decision 9, by
+`p6-f02-map-test-file-rows`): a card names in `modules:`, as a path, each file under `test/` or `tests/` it creates or edits: its own new test files, each existing test
+file and each `test/helpers/` file it changes (`ebook-app/test/helpers/server.ts`), and `ebook-app/tests/PENDING` if it adds or removes a line. The `test` script is
+`ebook-app/package.json`; a card that adds, removes or bumps a dependency also names `ebook-app/package-lock.json`. `ebook-app/test` (or `tests`) whole is not used:
+until `p0f-65-claim-prefix-aware-modules` landed (2026-12-29), `claim.sh` did not hold a folder entry and a file inside it apart, so the folder form was unsafe; since
+then a folder holds every path under it, so it would serialise every test card. `src/app/`, its glue (`layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`,
+the helpers above) included, is the `app` row's, and a card lists it whole as `ebook-app/src/app`, never one file in it (A22). **Takes effect when [ADR
+0011](../adr/0011-app-route-split.md) is accepted and `p0f-65` is done:** a card names its words as `…/languages/catalogue/<fNN>` (`index.ts` too for `languages`'
+code), not `languages` whole; `p6-f12-08` names `index.ts`, `catalogue/core` and the M1-M3 features' folders. `src/app` and `ui-kit` stay whole.
 
 ## Allowed calls
 

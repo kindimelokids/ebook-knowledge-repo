@@ -264,8 +264,8 @@ Source: review of p6-f02-tooling-adr-and-map-rows round 1 (`board/done/p6-f02-to
 
 Modules: `app` (findings 1, 2 and 4; finding 3 none).
 
-Carriers: finding 1 — until settled, any card touching `test/helpers/` or the `test` script lists `ebook-app/test` whole
-(the coarser string), so exact-string matching still serialises it. The move of `test/helpers/tsx-hooks.ts` to
+Carriers: finding 1 — settled (below): a card names each test or `test/helpers/` file as a path, and the `test` script as
+`ebook-app/package.json` (module-map.md §Files no module owns). The move of `test/helpers/tsx-hooks.ts` to
 `module.registerHooks` (ADR 0010 Follow-ups) goes on `p6-f02-01-order-form.m2-gathered`, beside its Low 6 (coordinator,
 2026-12-29).
 
@@ -275,6 +275,9 @@ Carriers: finding 1 — until settled, any card touching `test/helpers/` or the 
 | 2 | Medium | architecture/module-map.md:64 (`app` row); architecture/module-map-choices.md:55-57 (A22) | The row and A22 define route glue as a file that "draws on `languages` and `ui-kit`". That does not match the code. `src/app/page-context.ts`, which the row names as glue, imports `accounts.session` and `next/headers` (ebook-app `6e01f17` and master `2e769b0`). The word "glue" is also used in two senses. The row uses it for three helpers. §Files no module owns (map line 117) uses it for `layout.tsx`, `not-found.tsx`, `error.tsx` and `global-error.tsx`, which are Next.js route files. | Say a reviewer of the card that replaces the sign-in stand-in (`p6-f01-06`) applies A22 as written. `page-context.ts` calls `accounts`, so it does not meet the definition, and the reviewer flags it or asks for it to move. Or an implementer adding a glue helper that reads the session concludes that A22 forbids it. Neither is true, because `app` (rank 11) may call anything. |
 | 3 | Medium | architecture/INDEX.md:8, :11; architecture/module-map.md:23 (INDEX item 10) | The line counts in the architecture index are now wrong. The map row says 276 but the file has 287 lines. The choices row says 82 but the file has 101. The map's own INDEX item 10 still says "A1-A21", although §Choices now says A1-A22. The `known-issues-architecture.md` row says 243. It was already 251 before this card and is now 255. | `index-first.md` requires counts to be exact, or written `~N` when within 10%. `cleanup.sh` reports these as wrong counts, and a session budgeting its context from the index reads counts that are 4-23% too low. |
 | 4 | Low | adr/0010-test-tooling.md:91 (puppeteer row), :109 (E9) | "`chrome.ts` is ~100 lines", but the file has 136 lines at `6e01f17`. E9 names the `--headless` flag, but the code passes `--headless=new` (chrome.ts:47). | A reader weighing the puppeteer row underrates the size of the hand-written driver by about a third. Wording only; no failure beyond that. |
+
+Settled 2026-12-30 by `p6-f02-map-test-file-rows`: finding 1. The map now says what ADR 0010 Decision 9 says: each test file
+and `test/helpers/` file by its path, the `test` script as `ebook-app/package.json`, never `ebook-app/test` whole.
 
 Settled 2026-12-29 (coordinator, 98882edb): finding 3. The INDEX counts were set to 287/101/275, and the map INDEX item 10 now says A1-A22. `cleanup.sh` does not check these counts (see p0f-53-index-counts-leftovers).
 
