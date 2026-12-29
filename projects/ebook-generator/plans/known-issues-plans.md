@@ -13,6 +13,8 @@
 6. [p5-speedup-milestones.f1-reorder-files-complete round 1, findings 3-5](#p5-speedup-milestones-f1-reorder-files-complete-round-1-findings-3-5) — no module: f05-04's Why after the reorder; six reorder files with no load row; walk counts
 7. [p5-speedup-milestones.f1-reorder-files-complete round 2, finding 1](#p5-speedup-milestones-f1-reorder-files-complete-round-2-finding-1) — no module: f12-08's Why after the reorder
 8. [p6-f04-01-dated-disclaimer-wording.m2-gathered round 1, finding 2 (feature-11 plan)](#p6-f04-01-dated-disclaimer-wording-m2-gathered-round-1-finding-2-feature-11-plan) — no module: the B20 await-then-refuse case, for the card cut from the feature-11 plan
+9. [p5-replan-milestones-a-f: map syncs A's new cards owe](#p5-replan-milestones-a-f-map-syncs-as-new-cards-owe) — `generation`, `orders`, `library`: the map rows A's four new cards change, for the next card that holds the map
+10. [p5-milestone-reorder, folded](#p5-milestone-reorder-folded) — no module: the M3-before-M4 re-order card, superseded by milestones A-F; carried by `p5-reorder-milestones-b-to-e`
 
 ## How to use this list
 
@@ -119,3 +121,30 @@ saving behaviour is written. Modules: none (the plan).
 | # | Severity | File:line | Finding | Concrete failure |
 |---|----------|-----------|---------|------------------|
 | 2 | Low | card Pre-flight Note 1 (AC3) | The claim "no card builds B20" is true. But the await-then-refuse case is now written only on this card and in a chat report to the coordinator. The plan that owns B20 is not named. That plan is `plans/feature-11-admin.md`: Risk 11 ("A wording card after `p5-03` and feature 12's translations: AC28-AC31") and Risk 14. `plans/feature-04-validator.md` Risk 6 also sends B20 to "feature 11 later". | The planner who cuts the B20 card from the feature-11 plan reads neither this card nor the chat. They build a "takes effect now" default that awaits before calling `setDisclaimer`, and saving fails at random with `invalid-input` on `effectiveFrom`. Follow-up: the coordinator adds the case to the feature-11 plan's known-issues (`plans/known-issues-plans.md`) or to its Risk 11 line. |
+
+## p5-replan-milestones-a-f: map syncs A's new cards owe
+
+Source: `board/*/p5-replan-milestones-a-f.md` (2026-12-30, planner), not a review finding: A's four new cards change
+module interfaces, and that card may not edit `architecture/module-map.md`. Whoever next holds the map applies these
+(with `known-issues-architecture-part2.md` §11 and §14, the same rows), from the interfaces the cards' handoff logs
+record. Modules: `generation`, `orders`, `library`.
+
+| # | Row | What changes | Card |
+|---|---|---|---|
+| 1 | `generation` | `start` runs attempt 1 only, and keeps `lateAt`/`endAt` without acting on them, until `p6-f03-12` (C); `status` adds the failure record (the stage; the check and the part) | `p6-f03-17-one-attempt-in-the-worker` |
+| 2 | `orders` | the draft's two "not offered yet" refusals (a sensitive kind; a type other than course), until `p6-f02-10` and `p6-f05-11` lift them | `p6-f02-16-form-refuses-what-a-cannot-make` |
+| 3 | `orders` | accepting an order with no payment, in local mode only, refused in every other mode | `p6-f02-17-local-order-makes-the-book` |
+| 4 | `library` (and the surface's §Routes) | an owner-checked read of a version's screen PDF and the route `GET /library/versions/<versionId>/screen.pdf`, local mode only, removed by `p6-f08-04` (B) | `p6-f08-12-download-the-pdf-locally` |
+
+## p5-milestone-reorder, folded
+
+Source: `board/done/p5-milestone-reorder.md`, folded on 2026-12-30 by `p5-replan-milestones-a-f`: the owner's milestones
+A-F replace M1-M5, so its purpose, M3 (full product, local) before M4 (admin), no longer exists. Modules: none (the
+board's planning cards and their `Why these dependencies` text). What of it still applies is carried by
+`p5-reorder-milestones-b-to-e` (B's first card); its AC5 points here.
+
+| # | What it asked | Where it goes now |
+|---|---|---|
+| 1 | AC1-AC4: remove or replace the edges that make a card wait on a later milestone, keep each card behind the last earlier card on every shared module, keep the collision check, recompute `milestones.md`, change no criterion | `p5-reorder-milestones-b-to-e` AC1-AC4, for the eleven A-F edges in `milestones.md` §Dependency conflicts (its four M3-on-M4 edges and the fifth, `p6-f04-12` → `p6-f11-09`, are among them or upstream of them) |
+| 2 | AC5: seed `board/todo/p5-a22-remodule-screens.md`, a planner card that depends on `p4-a22-languages-only` and `p0f-65-claim-prefix-aware-modules` (done) and re-modules every todo card's `languages` entry to the catalogue folder ADR 0011 names (`src/app` and `ui-kit` stay whole) once the owner accepts ADR 0011; first criterion "ADR 0011 is `accepted`, or the card is released untouched"; second "before changing any `depends_on`, re-derive README §Edge list and §Whitelist with `measure.py -v` on the board as it then stands, apply no edge the re-ordering already removed or replaced, and apply the list only when `diff_up.py` exits 0 (exit 2: the board moved, re-derive)" | `p5-reorder-milestones-b-to-e` AC5 |
+| 3 | §4-§7 of this list, addressed to it | `p5-reorder-milestones-b-to-e` AC5 accounts each |

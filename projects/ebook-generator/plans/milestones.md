@@ -1,295 +1,228 @@
-# Milestones M1-M5 — the board in delivery order
+# Milestones A-F — the board in delivery order
 
-> Written by `p5-speedup-milestones` (2026-12-29) on the owner's request of 2026-12-29: faster delivery without lowering
-> quality, delivered in increments. Coordinator decision, owner-delegated: recommended option. Every todo card carries
-> `milestone: M1..M5`; this file says what each milestone delivers, its cards in dependency order, its demo, and its
-> hardening pass. A milestone is done only when its critical path **and** its hardening pass are in `done/`.
+> Written by `p5-replan-milestones-a-f` (2026-12-30) on the owner's decision of 2026-12-30, in chat: "Yes, re-plan to
+> milestones A–F". The owner first runs the product end to end on this Mac for their own use, and deploys later;
+> English first, other languages later; the essentials first. It replaces M1-M5 (`p5-speedup-milestones`, 2026-12-29).
+> Every open card carries `milestone:` A, B, C, D, E, F or `side`. Card ids drop the `p6-` prefix below.
 
 ## INDEX
-1. [Milestones at a glance](#milestones-at-a-glance) — what each delivers, card counts
-2. [M1 Order and pay (local)](#m1-order-and-pay-local)
-3. [M2 First real book](#m2-first-real-book)
-4. [M3 Full product local](#m3-full-product-local)
-5. [M4 Admin and launch-ready](#m4-admin-and-launch-ready)
-6. [M5 Live](#m5-live)
-7. [Dependency conflicts](#dependency-conflicts) — four edges make M3 wait on M4; `p5-milestone-reorder` fixes them
-8. [Test files per card](#test-files-per-card) — AC1: `ebook-app/test` replaced by exact files; the collision check
-9. [Claim-time check](#claim-time-check) — AC2: `claim.sh` compares exact strings
-10. [Side track](#side-track) — factory and gate-packet cards: carry M1, gate nothing
-11. [Next speed lever](#next-speed-lever) — `src/app` is one serial chain of 53 cards
-12. [Decisions and accounting](#decisions-and-accounting)
-
-Card ids drop the `p6-` prefix below. "In flight" = in `review/` on 2026-12-29, not edited by this card.
+1. [Milestones at a glance](#milestones-at-a-glance) — what each delivers, card counts, measured chains
+2. [Picking cards](#picking-cards) — A first; side only when nothing on A's path is claimable
+3. [A My first book, locally](#a-my-first-book-locally) — the path, its steps, the demo, what A leaves out
+4. [B My book types](#b-my-book-types)
+5. [C Ready to sell](#c-ready-to-sell)
+6. [D Hindi and other languages](#d-hindi-and-other-languages)
+7. [E Admin and launch-ready](#e-admin-and-launch-ready)
+8. [F Live](#f-live)
+9. [Side track](#side-track) — factory cards and non-customer hardening
+10. [Dependency conflicts](#dependency-conflicts) — eleven edges where a card waits on a later milestone
+11. [In-flight cards](#in-flight-cards) — what keeps running
+12. [Next speed lever](#next-speed-lever)
+13. [Decisions and accounting](#decisions-and-accounting) — edges cut and added, `p6-f03-08`, known issues, method
 
 ## Milestones at a glance
 
-| Milestone | Delivers | Critical path (cards) | Beside the path | Hardening pass | Side track | Total open |
-|---|---|---|---|---|---|---|
-| M1 | Order form, topic check, price, sensitive tick, fake payment, order accepted | 6 | 1 (`f04-01.m2`) | 13 | 17 | 37 |
-| M2 | A paid order becomes a validated course-book PDF stored in the library | 7 | 8 | 4 | — | 19 |
-| M3 | All four book types, sign-in, library versions and downloads, refunds, quality checks, Hindi | 60, incl. `p4-a22` | — | 1 | — | 61 |
-| M4 | Admin screens, every end-to-end suite, monitoring | 17 | — | 3 | — | 20 |
-| M5 | Live on the owner's accounts | 2 prototypes; the rest not yet carded | — | — | — | 2 |
-| | | | | | | **139** |
+| | Delivers | Open cards | Chain to finish it, today | Its own cards on that chain |
+|---|---|---|---|---|
+| A | An English course book ordered in local mode, made in one attempt (DeepSeek, placeholder pictures), checked, saved, its PDF downloaded | 9 | **6** (5 in `todo/`) | 6 |
+| B | How-to, case and picture books; library versions, book page, My Library, remake, download link (English, local) | 20 | 47 | 10 |
+| C | Sign-in, price held, test payment, sensitive tick and disclaimer pages, refunds, receipts, emails, deadlines, retries | 41 | 38 | 22 |
+| D | Hindi and other languages: the language checks, fonts, app language, every word in both | 14 | 52 | 5 |
+| E | Admin screens, every end-to-end suite, monitoring | 21 | 53 | 11 |
+| F | Live on the owner's accounts and keys | 2 (rest not carded) | 1 | 1 |
+| side | Factory cards and non-customer hardening | 43 | — | — |
+| | | **150** | | |
 
-The longest chain in the whole board is 53 cards, all on the `src/app` / `languages` chain ([§Next speed lever](#next-speed-lever)).
+"Chain to finish it" = the longest `depends_on` path of open cards ending at the milestone's last card (done cards
+excluded; [§Decisions and accounting](#decisions-and-accounting)). B, D and E are long today because of the edges in
+[§Dependency conflicts](#dependency-conflicts); `p5-reorder-milestones-b-to-e` re-orders them and measures again.
 
-## M1 Order and pay (local)
+## Picking cards
 
-**Critical path** (each needs the one before it): in review `f02-05b-refused-topics-read` →
-`f02-05-topic-refusal-on-form` → `f02-08-form-complete-and-pages` →
-`f02-09-price-shown-and-held` → `f02-10-sensitive-tick-or-confirm` → `f02-11-pay-accepts-order`. `f02-11` also needs
-in-flight `f02-07-per-book-payment` and `f04-01-dated-disclaimer-wording.m2-gathered`. Claim `p0f-65` first among the
-hardening cards (safety, High); `f02-07.m1` waits for `f02-07`.
+- Take a card on A's path whenever one is claimable; then a card beside A's path; then the next milestone's.
+- Side cards run only when nothing on A's path is claimable. Seven side cards touch a module A uses, and each
+  `depends_on` the last A card on it, so `claim.sh` keeps them behind A ([§Side track](#side-track)).
+- `claim.sh` compares module entries by prefix (`p0f-65`, landed): a folder entry holds every path under it, compared on
+  whole path segments, and a trailing `/` changes nothing. A card names its test files by path, never `ebook-app/test`.
+- A split-code chain's scope is held until the chain merges (`claim.sh` exit 3): the open `f03-01…m1-gathered` chain
+  holds `writer`, which no A card touches, but B's `f05-01`, `-03`, `-05` and D's `f12-03` wait for it.
 
-| Step | Cards (`(H)` hardening pass, `(S)` side track; same step = claimable together, `claim.sh` permitting) |
+## A My first book, locally
+
+**Delivers.** In local mode (`APP_MODE=local`) the owner fills the order form in English, chooses "Make my book" and
+the order goes straight to generation, with no price and no payment. The book is a course book; a sensitive topic and
+any other type are refused at the form. One attempt writes it with DeepSeek (ADR 0004) and placeholder pictures (ADR
+0005), renders it with Typst, runs the free checks and the AI judge (a failing part is written again, at most 2 times,
+inside the attempt), and saves it in the library; the order's page links to its PDF. A failure is shown in plain words,
+with no retry, deadline, refund or email. Outside local mode "Make my book" does not exist and is refused if called.
+
+**Critical path** (each needs the one before it; about 3-4 hours a card, review included):
+
+| # | Card | Why it is on the path | Hours |
+|---|---|---|---|
+| 0 | `f02-08-form-complete-and-pages` (review, round 2 PASS) | the complete order; the last card on `languages` | closing |
+| 1 | `f03-04-compose-course-book` | `layout`: the course template and its picture places | 3-4 |
+| 2 | `f03-05-render-screen-pdf` | `render`: the screen PDF and its page count | 3-4 |
+| 3 | `f03-10-attempt-makes-book` | `generation`: writes, illustrates and fits one attempt | 3-4 |
+| 4 | `f03-17-one-attempt-in-the-worker` (new) | checks, save, failure record, `start` and `status`, the worker entry, `npm run dev` | 3-4 |
+| 5 | `f02-17-local-order-makes-the-book` (new) | local accept with no payment, refused elsewhere; the order's page | 3-4 |
+
+Chain: 6 cards, 5 in `todo/`: **about 15-20 hours** of serial work after `f02-08` closes.
+
+**Beside the path** (done before step 5 needs them, at no extra time): `f02-16-form-refuses-what-a-cannot-make` (new;
+after `f03-04` on `languages`) and `f08-12-download-the-pdf-locally` (new; after `f02-16` on `src/app`).
+
+| Step | Claimable together (`claim.sh` permitting) |
 |---|---|
-| 1 | `f02-05-topic-refusal-on-form`, `f04-01-dated-disclaimer-wording.m2-gathered`, `f02-01-order-form.m2-gathered` (H), `f02-02-topic-check.m3-gathered` (H), `f02-03-quote-tests.m1-gathered` (H), `f02-04-pay-tests.m1-gathered` (H), `f02-05a-order-draft-kept.m1-gathered` (H), `f02-06-catalog-quote.m1-gathered` (H), `f02-07-per-book-payment.m1-gathered` (H), `f02-map-test-file-rows` (H), `f02-migrations-path-bundles.m1-gathered` (H), `f02-pending-test-suites.m2-gathered` (H), `f02-shared-test-postgres` (H), `f02-tsconfig-tests.m1-gathered` (H), `p0f-26-merge-policy-for-split-code-cards.m2-gathered` (S), `p0f-46-quoted-markers-and-kept-copies.m2-gathered` (S), `p0f-49-claude-lists-skills-in-app` (S), `p0f-50-any-tool-doc-leftovers` (S), `p0f-51-router-check-other-claude-files` (S), `p0f-53-index-counts-leftovers` (S), `p0f-54-cost-levers.m1-gathered` (S), `p0f-55-lean-review.f1-load-every-list.f1-tag-check-selftest.m1-gathered` (S), `p0f-55-lean-review.m2-gathered` (S), `p0f-56-fold-release.m1-gathered` (S), `p0f-57-board-test-folded-cards.m1-gathered` (S), `p0f-58-self-tests-any-defect` (S), `p0f-61-claim-respects-open-chains.m1-gathered` (S), `p0f-63-test-first-branches-merge-with-implementer` (S), `p0f-64-closers-merge-in-own-worktree.m2-gathered` (S), `p3-13-design-gate-packet.m1-round-1-mediums` (S) |
-| 2 | `f02-08-form-complete-and-pages`, `p3-13-design-gate-packet.m2-round-2-mediums` (S) |
-| 3 | `f02-09-price-shown-and-held` |
-| 4 | `f02-10-sensitive-tick-or-confirm` |
-| 5 | `f02-11-pay-accepts-order` |
+| 1 | `f03-04` (as soon as `f02-08` is in `done/`) |
+| 2 | `f03-05`, `f02-16` |
+| 3 | `f03-10`, `f08-12` |
+| 4 | `f03-17` |
+| 5 | `f02-17` |
 
-Step = the card's depth in the todo dependency graph (1 = nothing open in `todo/` before it; in-flight cards not counted).
-The steps are a snapshot (2026-12-29, after round 1): they move as cards close, so recompute before picking by them.
+**Demo** (this Mac): `npm run dev` in `ebook-app` (web and worker, local mode, the DeepSeek key in the AI settings).
+1. Open `/new` and fill an English course book (topic, tier, pages). A medical topic is refused as not offered yet, and
+   so is a how-to book.
+2. Choose "Make my book": the order's page shows "chapters k of n", "pictures k of m", then "Your book is ready".
+3. Download the PDF from the link and open it: N to N+2 pages, placeholder pictures, the course template.
+4. With the AI key removed, a new order's page says "Your book could not be made" and names the stage; nothing retries.
+5. `npm test` is green; `f02-17`'s tests show "Make my book" refused with `APP_MODE=production` and with it unset.
+One book's text costs about ₹0.6-11 at peak (`prototypes/ai-cost/README.md`); the DeepSeek balance was $0.43.
 
-**Demo** (this Mac, local mode, stand-in user): `npm run dev` in `ebook-app`, open `/new`.
-1. A refused topic is stopped with its reason and a link to the public refused-topics list, in English and in Hindi.
-2. An empty field, a page count of `30.5`, or one above the tier's maximum is refused with the field or range named.
-3. A complete course book shows its per-book price in rupees; reopening the order shows it as entered.
-4. A medical topic asks for the sensitive tick or the confirmation before payment is offered.
-5. Pay on the fake provider: success accepts the order; a failed payment leaves it as entered, to try again.
-6. `npm test` is green with `tests/f02-quote` and `tests/f02-pay` no longer listed in `tests/PENDING`.
+**What A leaves out, and who brings it back:**
 
-## M2 First real book
-
-**Critical path:** `f02-11` (M1) → `f02-12-order-record` → `f03-04-compose-course-book` →
-`f03-05-render-screen-pdf` → `f03-10-attempt-makes-book` → `f03-11-save-only-a-passing-book` →
-`f03-12-attempts-to-the-callers-policy` → `f02-14-deadlines-and-delay-notice` (7 cards after M1). Steps 1-2 need nothing
-from M1's path and can run during M1 (`f03-03` and `f03-08` wait for in-flight `f02-07`). `p5-milestone-reorder` must be
-done before M2 closes, so M3's later steps are re-ordered before they are reached.
-
-| Step | Cards (`(H)` hardening pass, `(S)` side track; same step = claimable together, `claim.sh` permitting) |
+| A's limit | Lifted by |
 |---|---|
-| 1 | `f03-03-placeholder-pictures`, `f03-07-ai-judge`, `f03-08-attempt-policy-tests`, `demo-01-course-workbook.m1-gathered` (H), `f03-01-write-course-book.m1-gathered` (H), `f03-book-model-version-time.m1-gathered` (H) |
-| 2 | `p5-milestone-reorder` (H) |
-| 6 | `f02-12-order-record`, `f02-13-deadline-tests` |
-| 7 | `f03-04-compose-course-book`, `f03-09-notify-by-email-and-in-app` |
-| 8 | `f03-05-render-screen-pdf` |
-| 9 | `f03-10-attempt-makes-book`, `f03-worker-adapters` |
-| 10 | `f03-11-save-only-a-passing-book` |
-| 11 | `f03-12-attempts-to-the-callers-policy` |
-| 12 | `f02-14-deadlines-and-delay-notice` |
+| a sensitive topic refused (`f02-16` AC1) | `f02-10-sensitive-tick-or-confirm` (C) |
+| course book only (`f02-16` AC2) | `f05-11-case-and-picture-off-sale` (B) |
+| the local download route (`f08-12`) | `f08-04-download-a-version` (B), which removes it |
+| one attempt, no deadline acts, no events (`f03-17`) | `f03-11`, `f03-12` (C), passing `f03-08`'s suite on 17's path |
+| the run command stops when the worker exits (`f03-17` AC5) | `f02-11-pay-accepts-order` AC5 (C): a worker that restarts |
+| no price and no payment in local mode (`f02-17`) | `f02-09` to `-11` (C); the local accept stays local-only |
 
-**Demo:** pay for a course book as in M1 with the worker running. Within 30 minutes the order's book has a version in
-`library` whose PDF is in the local blob folder, passed the free checks and the AI judge; open the PDF. One attempt
-uses the local AI key (one book's text). Stop the worker mid-book: after 30 minutes the delay notice is in the local
-mail log. `npm test` is green with `tests/f03-generation` no longer pending.
+The map syncs the new cards owe (rows `generation`, `orders`, `library`) are in `known-issues-plans.md`
+§p5-replan-milestones-a-f.
 
-## M3 Full product local
+## B My book types
 
-60 cards on the path (with `p4-a22-app-route-split`) and 1 in the hardening pass. Its last 22 cards (from `f08-01` on) wait on M4 cards today
-([§Dependency conflicts](#dependency-conflicts)); `p5-milestone-reorder` pulls them ahead of M4.
+**Delivers:** how-to, case and picture books written, laid out and made in an attempt (f05), case and picture off sale
+outside local mode, shared front pages; the library: download link, book page, My Library, versions and their rules,
+remake a missing file, a book being made in My Library (f08, `f03-15`). English, local. **Demo:** order one book of
+each type locally; open each from My Library; download a version; delete a stored file and see it remade.
 
-| Step | Cards (`(H)` hardening pass, `(S)` side track; same step = claimable together, `claim.sh` permitting) |
-|---|---|
-| 1 | `p4-a22-app-route-split`, `f05-01-write-case-book`, `f09-01-refund-tests`, `p3-12-indian-language-samples.m4-index-method` (H) |
-| 2 | `f05-03-write-how-to-book` |
-| 3 | `f05-05-write-picture-book` |
-| 4 | `f12-03-writer-keeps-the-book-language` |
-| 6 | `f09-02-duplicate-and-pending-tests` |
-| 8 | `f01-01-sign-in-tests` |
-| 9 | `f01-02-google-sign-in`, `f04-02-disclaimer-page-drawn` |
-| 10 | `f01-03-owner-is-admin`, `f05-02-shared-front-pages` |
-| 12 | `f04-03-disclaimer-tests` |
-| 13 | `f04-04-disclaimer-check`, `f09-03-refund-decided-and-issued` |
-| 14 | `f02-15-failed-order-refund`, `f04-05-disclaimer-page-added`, `f04-06-named-content-checks` |
-| 15 | `f03-13-progress-page`, `f04-08-readability-check` |
-| 16 | `f03-14-ready-notice`, `f04-09-template-check` |
-| 17 | `f03-15-library-being-made`, `f04-07-version-validation-record`, `f04-10-readability-calibration` |
-| 18 | `f01-04-email-link-sign-in`, `f03-16-every-order-ends-e2e`, `f08-02-remake-tests` |
-| 19 | `f01-05-limits-on-link-requests` |
-| 20 | `f01-06-sign-in-screens` |
-| 21 | `f01-07-refusals-and-sign-out` |
-| 22 | `f09-04-refund-sweep-and-stop` |
-| 23 | `f09-05-owner-resolves-refund`, `f09-06-public-prices` |
-| 24 | `f09-07-receipt` |
-| 25 | `f09-08-billing-country` |
-| 26 | `f09-09-duplicate-payment-refunded` |
-| 27 | `f09-10-pending-and-extra-payment-failed` |
-| 29 | `f08-01-download-link-tests` |
-| 36 | `f04-11-characters-show` |
-| 37 | `f04-12-passed-and-disclaimer-shown`, `f12-01-language-check-tests` |
-| 38 | `f05-11-case-and-picture-off-sale`, `f08-03-version-rules-tests` |
-| 39 | `f05-04-lay-out-case-book`, `f12-02-book-text-in-its-language` |
-| 40 | `f05-06-lay-out-how-to-book` |
-| 41 | `f05-07-lay-out-picture-book` |
-| 42 | `f05-08-type-attempt-tests`, `f08-04-download-a-version`, `f12-04-theme-fonts-draw-every-character` |
-| 43 | `f05-09-attempt-makes-every-type`, `f08-05-book-page` |
-| 44 | `f08-06-my-library-list` |
-| 45 | `f08-07-remake-a-missing-file` |
-| 46 | `f08-08-rules-across-versions` |
-| 48 | `f12-05-public-pages-in-my-language` |
-| 49 | `f12-06-change-app-language` |
-| 50 | `f12-07-titles-in-their-own-script` |
-| 51 | `f12-08-every-word-in-english-and-hindi` |
+**Path today** (B's own cards, by depth in the open graph): `p5-reorder-milestones-b-to-e` (first; planning, runs
+beside A) · `f05-01` → `f05-03` → `f05-05` (after the `f03-01…m1` chain merges) · `f05-02` · `f03-15` · `f08-02` ·
+`f08-01` · `f05-11`, `f08-03` → `f05-04` → `f05-06` → `f05-07` → `f05-08`, `f08-04` → `f05-09`, `f08-05` → `f08-06` →
+`f08-07` → `f08-08`. **Chain today 47**, 10 of them B's: `f05-02`, `f03-15`, `f08-01`, `f08-03` and `f05-11` wait on C,
+D or E cards ([§Dependency conflicts](#dependency-conflicts)). **Beside:** nothing until A ends.
 
-**Demo:** sign up by the email link (local mail log) and by the Google stand-in; order a course book, a how-to book, a
-case book and a picture book (the last two held off sale outside local mode, `f05-11`); watch each on its order page;
-download each PDF from My Library, with its disclaimer page where the topic is sensitive; force a failure and see the
-refund at once beside the order record; switch the app to Hindi and order a Hindi book. `f03-16` passes.
+## C Ready to sell
 
-## M4 Admin and launch-ready
+**Delivers:** sign-in by Google and email link (f01); the price shown and held, the sensitive tick or confirmation, test
+payment that accepts the order (`f02-09` to `-12`); disclaimer pages and the named, readability and template checks
+(`f04-02` to `-10`, `-12`); retries with time limits, deadlines and the delay notice (`f03-08`, `-11`, `-12`, `f02-13`,
+`-14`, `f03-worker-adapters`); emails and in-app notices (`f03-09`, `-13`, `-14`); refunds and receipts (`f09-01` to
+`-10`, `f02-15`). **Demo:** sign up by the email link (local mail log); order and pay on the fake provider; a medical
+topic asks for the tick and gets a disclaimer page; stop the worker: the delay notice arrives, and at 24 hours the
+order is refunded; a receipt is in the mail log.
 
-17 cards on the path; the hardening pass is the three money-admin design leftovers the
-admin screens read (do them before `f11-03`).
+**Path today:** `f02-09` → `-10` → `-11` → `-12` → `f03-09` → `f03-12` → `f02-14` → `f09-03` → `f02-15` → `f03-13` →
+`-14` → (B's `f03-15`) → `f01-04` → `-05` → `-06` → `-07` → `f09-04` → `-05` → `-07` → `-08` → `-09` → `-10`, then
+`f04-12` behind E's `f11-01` to `-09` and D's `f04-11`. **Chain today 38**, 22 of them C's. **Beside:** `f03-08` (in
+review), `f09-01`, `f04-02`, `f03-11`, `f01-01` to `-03`, `f04-03` to `-10`, `f02-13`, `f09-02`, `f03-worker-adapters`.
 
-| Step | Cards (`(H)` hardening pass, `(S)` side track; same step = claimable together, `claim.sh` permitting) |
-|---|---|
-| 1 | `p3-05-direction-1-money-admin-screens.m4-sample-coverage` (H), `p3-06-direction-2-money-admin-screens.m5-gathered` (H), `p3-07-direction-3-money-admin-screens.m3-sample-depth` (H) |
-| 24 | `f11-02-admin-refund-tests` |
-| 28 | `f09-11-pay-and-refund-e2e`, `f11-01-admin-gate` |
-| 29 | `f11-03-tier-prices-and-limits` |
-| 30 | `f11-04-orders-and-order-page` |
-| 31 | `f11-05-admin-refunds-a-book` |
-| 32 | `f11-06-owner-refund-calls` |
-| 33 | `f11-07-overdue-orders` |
-| 34 | `f11-08-book-cost` |
-| 35 | `f11-09-admin-billing-country` |
-| 36 | `f11-10-admin-e2e` |
-| 38 | `f04-13-validator-e2e` |
-| 44 | `f05-10-every-type-e2e` |
-| 46 | `f08-09-admin-downloads` |
-| 47 | `f08-10-admin-files-not-made` |
-| 48 | `f08-11-library-e2e` |
-| 52 | `f12-09-hindi-end-to-end` |
+## D Hindi and other languages
 
-**Demo:** sign in as the owner, open the admin screens: change a tier's price and limits, find an order, refund a book,
-answer an owner refund call, see overdue orders, a book's cost, and the billing country. Then one `npm test` run with
-every suite under `tests/` out of `tests/PENDING` (f03, f04, f05, f08, f09, f11, f12 end-to-end) is green.
+**Delivers:** the writer keeps the book language (`f12-03`), the language checks (`f12-01`, `-02`, `f04-11`), theme fonts
+that draw every character (`f12-04`), public pages and the app in the user's language (`f12-05` to `-08`), the
+`f03-01…m1-gathered` fix chain (`.f1` in review, `.f3`, `.f2`) and its `.m2`, and the Indian-language samples' index
+(`p3-12…m4`). **Demo:** switch the app to Hindi, order a Hindi course book locally, open its PDF: Devanagari joined, ₹
+drawn, the language check passed. **Path today:** the chain `.f1` → `.f3` → `.f2` → `.m2` (`writer`; beside A) ·
+`f12-03` · `f04-11` → `f12-01` → `f12-02` · `f12-04` · `f12-05` → `-06` → `-07` → `-08`. **Chain today 52**, 5 of them
+D's (`f04-11`, `f12-02` and `f12-05` wait on E's).
 
-## M5 Live
+## E Admin and launch-ready
 
-| Step | Cards (`(H)` hardening pass, `(S)` side track; same step = claimable together, `claim.sh` permitting) |
-|---|---|
-| 1 | `p4-07-vercel-pdf`, `p4-09-image-consistency` |
+**Delivers:** the admin screens (`f11-01` to `-09`, `f08-09`, `f08-10`) and the three money-admin design leftovers
+(`p3-05…m4`, `p3-06…m5`, `p3-07…m3`, before `f11-03`); every end-to-end suite (`f03-16`, `f04-13`, `f05-10`, `f08-11`,
+`f09-11`, `f11-10`, `f12-09`); monitoring (not carded yet: the coordinator seeds it with the owner when C is half
+done). **Demo:** sign in as the owner: change a tier's price, find an order, refund a book, see overdue orders and a
+book's cost; one `npm test` run with nothing left in `tests/PENDING` is green. **Path today:** `f11-01` → … → `-10` ·
+`f08-09` → `-10` → `-11` · `f12-09` last. **Chain today 53**, 11 of them E's.
 
-**Cards:** `p4-07-vercel-pdf` (does Chrome on Vercel finish a 200-page book), `p4-09-image-consistency` (which image model
-holds one style; the owner's image-price question). The rest is not carded yet: the owner's payment-provider, Google
-sign-in, email-sending, image-model and hosting accounts (ADR 0002) and the switch from fakes to them. The coordinator
-seeds those cards with the owner when M4's critical path is half done, so they do not wait. Features 06 (images), 07
-(editor) and 10 (fixes and refunds) are not in M1-M5: core first (owner, 2026-12-23).
+## F Live
 
-**Demo:** a real payment on the live site buys a book that arrives in My Library within 30 minutes.
-
-## Dependency conflicts
-
-Milestone = the scope a card delivers. Four `depends_on` edges, all shared-module serialisation (each card's "Why these
-dependencies" says so), make an M3 card wait on an M4 card:
-
-| M3 card | waits on (M4) | Why the edge exists |
-|---|---|---|
-| `f04-11-characters-show` | `f11-09-admin-billing-country` | last open card on `languages` |
-| `f08-01-download-link-tests` | `f11-01-admin-gate` | first card whose tests make a visitor |
-| `f12-02-book-text-in-its-language` | `f04-13-validator-e2e` | after every validator card |
-| `f12-05-public-pages-in-my-language` | `f08-10-admin-files-not-made` | tail of every `src/app` card |
-
-Through them 22 M3 cards (M3's table from `f08-01` on) cannot start before admin work. `claim.sh` enforces `depends_on`, so nothing
-is unsafe; only the delivery order is wrong. `p5-milestone-reorder` (M2 hardening) re-orders the chains. Its check: for
-every todo card, no card in its dependency closure has a later milestone (the script that found these four is the AC1
-check of that card). Each of the four cards has a log note.
-
-## Test files per card
-
-AC1. Rule: a card names (a) the new test file it creates, (b) every existing test file and `test/helpers/` file its
-ACs, Files to load or log say it edits, and (c) for a screen card (holds `ebook-app/src/app`), the test files of every
-source module it already holds, plus the shared `KNOWN` / drive files (`test/helpers/conditionals.ts`, `explore.ts`,
-`rendered.ts`, `test/rendered-words.test.ts`). (c) costs no parallelism: those cards already share `src/app`. Paths are
-under `ebook-app/test/`; `+S` = the four shared screen files; `+O` = `orders-draft`, `orders-form`, `order-form-app`
-`.test.ts`; `+L` = `languages.test.ts`; `+U` = `ui-kit.test.ts`.
-
-| Card | Test files named |
-|---|---|
-| `f01-06-sign-in-screens` | `accounts-sign-in-screens.test.ts` (new), `accounts.test.ts`, +O +L +U +S |
-| `f01-07-refusals-and-sign-out` | `accounts-refusals-sign-out.test.ts` (new), `accounts.test.ts`, +L +U +S |
-| `f02-05-topic-refusal-on-form` | `orders-topic-refusal.test.ts` (new), `helpers/server.ts` (its AC3: `next build` + `next start`), +O +L +S |
-| `f02-08-form-complete-and-pages` | `orders-form-complete.test.ts` (new), +O +L +S |
-| `f02-09-price-shown-and-held` | `orders-price.test.ts` (new), +O +L +S |
-| `f02-10-sensitive-tick-or-confirm` | `orders-sensitive.test.ts` (new), +O +L +S |
-| `f02-11-pay-accepts-order` | `orders-pay.test.ts` (new), `instrumentation.test.ts`, `startup-refusal.test.ts`, `helpers/server.ts`, +O +L +S |
-| `f02-12-order-record` | `orders-record.test.ts` (new), +O +L +S |
-| `f02-14-deadlines-and-delay-notice` | `orders-deadlines.test.ts` (new), +O +L +S |
-| `f02-15-failed-order-refund` | `orders-failed-refund.test.ts` (new), +O +L +S |
-| `f03-13-progress-page` | `orders-progress-page.test.ts` (new), +O +L +U +S |
-| `f03-14-ready-notice` | `notifications-ready.test.ts` (new), +O +L +U +S |
-| `f03-15-library-being-made` | `library-being-made.test.ts` (new), +O +L +U +S |
-| `f02-01-order-form.m2-gathered` | `helpers/conditionals.ts`, `helpers/explore.ts`, `helpers/rendered.ts`, `helpers/tsx-hooks.ts`, `helpers/tsx-register.ts`, `conditionals.test.ts`, `explore.test.ts`, `rendered-words.test.ts`, `tsx-modules.test.ts`, `package-scripts.test.ts` |
-| `f02-02-topic-check.m3-gathered` | `schema-check.test.ts` |
-| `f02-05a-order-draft-kept.m1-gathered` | `helpers/server.ts`, `server-helper.test.ts`, `start-up-database-app.test.ts`, `start-up-database.test.ts`, `instrumentation.test.ts` |
-| `f02-05b-refused-topics-read` | `content-policy-refused-topics.test.ts` (new; its AC4: no helper changes) |
-| `f02-06-catalog-quote.m1-gathered` | `catalog.test.ts` |
-| `f02-07-per-book-payment.m1-gathered` | `billing.test.ts`, `db.test.ts`, `jobs.test.ts` |
-| `f03-01-write-course-book.m1-gathered` | `writer.test.ts`, `helpers/course-book.ts` |
-| `f03-book-model-version-time.m1-gathered` | `book-model.test.ts` |
-| `f03-worker-adapters` | `worker-adapters.test.ts` (new) |
-| `f04-01-dated-disclaimer-wording.m2-gathered` | `content-policy-disclaimer.test.ts`, `instrumentation.test.ts`, `startup-refusal.test.ts` |
-
-**Collision check** (every test path named by two or more todo cards, and what else holds them apart):
-
-| Path (under `ebook-app/test/`) | Cards | Also share |
-|---|---|---|
-| the four +S files, +O, +L, +U | the 13 screen cards and (+S) `f02-01.m2` | `src/app` (the screen cards are also chained by `depends_on`) |
-| `package-scripts.test.ts` | `f02-01.m2`, `f02-pending-test-suites.m2` | the file itself; before this card they did **not** collide (folder vs file string) |
-| `instrumentation.test.ts`, `startup-refusal.test.ts` | `f02-05a.m1`, `f04-01.m2`, `f02-11` | `src/instrumentation.ts` |
-| `helpers/server.ts` | `f02-05`, `f02-05a.m1`, `f02-11` | `f02-05` and `f02-05a.m1`: `src/modules/orders`; `f02-05` and `f02-11`: `depends_on` (and `src/app`); `f02-05a.m1` and `f02-11`: `src/instrumentation.ts` |
-
-Cards that now run beside each other and beside the screen chain: `f02-02.m3`, `f02-06.m1`, `f02-07.m1`, `f03-01.m1`,
-`f03-book-model-version-time.m1`, `f02-05b`, `f03-worker-adapters`, `f02-shared-test-postgres`, and `f02-05a.m1` beside
-`f02-01.m2`. In flight: `f02-07-per-book-payment` (review) still holds `ebook-app/test` whole; its files (`billing`,
-`db`, `jobs` tests, `package.json`) are named only by `f02-07.m1`, which depends on it, and by `package.json` holders, so
-the gap of [§Claim-time check](#claim-time-check) cannot bite it. `f02-migrations-path-bundles` (review) names no test
-file; every todo card that could touch its tests shares a source module with it.
-
-## Claim-time check
-
-AC2. `module_holder` (`factory/scripts/lib.sh:259`, `[ "$m" = "$t" ]`) and the split-code chain guard
-(`lib.sh:1045`, a `case " <mods> " in *" $m "*` word match) compare module entries as **exact strings**. A card holding a folder and
-a card holding a file inside it can both be in flight. Found on the board on 2026-12-29: `p0f-54-cost-levers.m1-gathered`
-holds `factory/agents` while `p0f-26.m2`, `p0f-50`, `p0f-55.m2` and `p0f-63` hold files in it; this card holds
-`projects/ebook-generator/plans` while `p0f-55-lean-review.m2-gathered` holds `plans/known-issues-plans.md`.
-Seeded: `p0f-65-claim-prefix-aware-modules` (High, M1 hardening, first). Until it lands, a new card that touches
-`ebook-app/test` names exact files, never the folder (HANDOFF §Milestone order). `module-map.md` §Files no module owns
-still says "list `ebook-app/test`"; `p6-f02-map-test-file-rows` makes it say "name the file", as ADR 0010 Decision 9 does.
+`p4-07-vercel-pdf` (does the host finish a 200-page book) and `p4-09-image-consistency` (the image model; the owner's
+image-price question). Not carded yet: the owner's payment, Google sign-in, email, image-model and hosting accounts and
+keys (ADR 0002), and the switch from fakes to them; the coordinator seeds those with the owner when E's path is half
+done. **Demo:** a real payment on the live site buys a book that arrives in My Library within 30 minutes.
 
 ## Side track
 
-The 15 `p0f-` factory cards and `p3-13-design-gate-packet.m1-round-1-mediums` / `.m2-round-2-mediums` change no app
-behaviour, so no product demo depends on them. They carry `milestone: M1` (run them now, in free slots) but are not in
-M1's hardening pass and do not gate it: a factory leftover such as `p0f-26.m2` (it waits for the owner) must not hold back
-the product milestone.
+The 18 `p0f-` factory cards, `demo-01…m1`, `p3-13…m1` and `…m2`, and the 22 `.mN-gathered` hardening cards of shipped
+code. None changes what A shows, so no demo depends on them; they run only when nothing on A's path is claimable.
+
+| Rule | Cards |
+|---|---|
+| after A's last card on a module A uses (`depends_on` added) | `f02-01…m2`, `f02-05…m1`, `f02-05a…m1`, `f02-08…m1` after `f02-17`; `f02-migrations-path-bundles…m1`, `f02-pending-test-suites…m2` after `f03-17`; `f03-02…m1` after `f08-12` |
+| needed by a later milestone's card first | `f02-07…m2` before `f02-11` (C); `f04-01…m3` before `f01-06` (C) |
+| any time | every `p0f-`, `demo-01…m1`, `p3-13…m1` and `…m2`, `f02-02…m3`, `f02-03…m1`, `f02-04…m1`, `f02-05a-start-up-test-tmpdir-race…m1`, `f02-05b…m1`, `f02-06…m1`, `f02-07…m3`, `f02-shared-test-postgres…m1`, `f02-tsconfig-tests…m1`, `f03-03…m1`, `f03-06…m1`, `f03-07…m1`, `f03-book-model-version-time…m1` |
+
+No hardening card's finding changes what A does, so none is kept in A: each is a test pin, a race A's one user does
+not meet (`f03-02…m1`), a Low or a test Medium of the form (`f02-08…m1`), or start-up tidying.
+
+## Dependency conflicts
+
+Eleven `depends_on` edges, all shared-module serialisation from the feature plans' order, make a card wait on a card
+of a later milestone (34 cards wait through them). `p5-reorder-milestones-b-to-e` (B's first card) removes or replaces
+each; A has none.
+
+| Card | Waits on | | Card | Waits on |
+|---|---|---|---|---|
+| `f05-02` (B) | `f04-02` (C) | | `f05-11` (B) | `f04-12` (C) |
+| `f05-09` (B) | `f04-07` (C) | | `f08-01` (B) | `f11-01` (E) |
+| `f03-15` (B) | `f03-14` (C) | | `f04-12` (C) | `f04-11` (D) |
+| `f08-03` (B) | `f04-12` (C) | | `f01-06` (C) | `f03-16` (E) |
+| `f04-11` (D) | `f11-09` (E) | | `f12-02` (D) | `f04-13` (E) |
+| `f12-05` (D) | `f08-10` (E) | | | |
+
+## In-flight cards
+
+| Card | Milestone | Advice |
+|---|---|---|
+| `f02-08-form-complete-and-pages` (review, round 2 PASS) | A | close now: A's step 1 waits for it |
+| `f03-08-attempt-policy-tests` (review, round 2) | C | finish this round, then stop: its suite is C's (the policy) |
+| `f03-01…m1-gathered.f1-all-caps-english` (review) | D | finish this round; then run `.f3`, `.f2` in side slots rather than pause: the open chain holds `writer`, which B's writer cards need |
 
 ## Next speed lever
 
-The 53-card chain from `f02-05b` to `f12-09` is one line because map choice A22 makes `ebook-app/src/app` a single
-module and every screen card also shares `languages` and `ui-kit`. Once `p0f-65` lands, naming route folders
-(`ebook-app/src/app/admin`, `ebook-app/src/app/library`) and per-feature string files would let f08, f09 and f11 screens
-run side by side. Coordinator decision 2026-12-29, owner-delegated (recommended option, for the owner's bulk review;
-HANDOFF §Decisions): split it. `p4-a22-app-route-split` (M3) writes ADR 0011 and the map change; the screen cards are
-re-moduled only after the ADR is accepted, by the card `p5-milestone-reorder` AC5 seeds.
+`src/app` (map choice A22) and `languages` put most screen cards of B to E on one line. ADR 0011 (proposed) narrows
+`languages` per feature; once the owner accepts it, `p5-a22-remodule-screens` (seeded by `p5-reorder-milestones-b-to-e`
+AC5) re-modules the cards. A is not on that line: its three `src/app` cards are off its critical path.
 
 ## Decisions and accounting
 
-- Milestone field = the scope a card delivers, not the earliest it can start; conflicts are listed, not hidden.
-- Order of work: the current milestone's path first, then its hardening pass. A later milestone's card whose
-  dependencies are done (the first steps of M2 and M3) may take a free slot; it never displaces the current path.
-- Same step, same module: some cards of one step share a module string (e.g. `f02-05a.m1` and `f04-01.m2` on
-  `src/instrumentation.ts`; many `p0f-` cards on `lib.sh`). `claim.sh` holds identical strings apart (exit 3), so they
-  run one after the other in either order; this card changes no `depends_on`. Only the folder/file case is unsafe.
-- New test file names follow the existing `<module>-<behaviour>.test.ts` pattern; an implementer who needs another name or
-  file releases the card per claim-protocol §Module exclusivity.
-- Known-issues: `known-issues-architecture.md` §p6-f02-tooling-adr-and-map-rows finding 1 (the map says `ebook-app/test`,
-  ADR 0010 says the file) is the only entry tagged with the test files this card schedules; carried by
-  `p6-f02-map-test-file-rows` AC1-AC3. No feature is planned here and no card's criteria change, so no feature list is
-  loaded.
-- Counts: 133 todo cards on 2026-12-29 plus 4 seeded = 137, each with one `milestone:` line; after round 1, 139 open
-  cards (`p4-a22-app-route-split` seeded, `p6-f02-migrations-path-bundles.m1-gathered` filed by its closer with M1).
+- **Milestone = the scope a card delivers**, not when it can start; conflicts are listed, not hidden.
+- **Edge cut on A's path:** `f03-04` → `f02-12-order-record`, which only ordered `f03-04` on `languages` behind the payment
+  chain; replaced by `f03-04` → `f02-08` (the last card before it on `languages`). No sign-in, Hindi or deadline edge was
+  on A's path: `f03-05` and `f03-10` wait only on A's cards.
+- **Edges added** (collision check): `f02-09` → `f02-17` (the C chain, and every card after it on `src/app`, `orders`,
+  `languages`, follows A); `f03-11` → `f03-17` (`generation`); the seven side cards above.
+- **Collision check:** for each A card and each other open card sharing a module (by prefix), one reaches the other
+  through `depends_on`, or both are in flight: 0 pairs left (script run on 2026-12-30).
+- **`p6-f03-08`'s suite is C's.** Its tests for `f03-11` and `f03-12` drive `generation.start(spec, policy)`,
+  `JobSucceeded`, the `endAt` timer and the seal (`tests/f03-generation/support.ts` `startJob`; `save.test.ts`), so
+  neither card can close on one attempt without the policy. `f03-17` was seeded instead; `f03-11` and `-12` build on it.
+- **`p5-milestone-reorder` folded** into `known-issues-plans.md` (its purpose, M3 before M4, no longer exists); its
+  re-ordering and its re-module seed are carried by `p5-reorder-milestones-b-to-e`.
+- **Known-issues lists:** the find returned 20 lists, and each one's INDEX was read. Loaded in full, for A's modules:
+  `known-issues-adr.md` §3 (findings 3 and 5 → `f03-17` AC3, AC5; 4 and 6-9 stay with their cards) and §5 (→ `f03-17`
+  Files to load: fenced deletes); `known-issues-f02.md` §5 (finding 6 → `f02-17` AC5, `f03-17` AC4; 5 and 7 stay with
+  `f02-11`); `known-issues-f03.md` §4 (finding 4 → `f03-17` AC4; 5-9 stay with their f03 cards);
+  `known-issues-architecture-part2.md` §11, §14 (map rows behind → `known-issues-plans.md` §p5-replan-milestones-a-f);
+  `known-issues-plans.md` §4-§7 (→ `p5-reorder-milestones-b-to-e` AC5). Skipped: every other section, each naming only
+  modules A does not touch or already accounted by the feature plan of the card that carries it; this card changes no
+  existing card's criteria.
+- **Method:** depth = 1 + the deepest open card in `depends_on` (done cards excluded), as the previous version of this
+  file and `prototypes/app-route-split/measure.py` E1 count it. Counts on 2026-12-30: 150 open cards (A 9, B 20, C 41,
+  D 14, E 21, F 2, side 43) once `p5-milestone-reorder` has left `todo/`.
