@@ -139,6 +139,7 @@ Mutants, 29 in all: 25 killed and 4 survived. They covered the page-count limits
 Trial merge onto origin/master fb73e47, which is still the branch's base, run one at a time: npm test 305 tests, 304 pass, 0 fail, 1 skipped (the book-schema copy check, which skips when no knowledge repo sits beside the app); tsc 0; next build 0. The Edge Runtime warnings come from src/instrumentation.ts, which this card does not change. Merge aborted and worktree removed. Not a chain card.
 ````
 
+- Closure: Passed round 2; round 1 Mediums/Lows in `.m1-gathered`; merged at 04c868a.
 
 ## Handoff log
 
