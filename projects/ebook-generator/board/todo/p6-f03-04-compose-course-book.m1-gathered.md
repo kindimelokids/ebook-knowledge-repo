@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/modules/layout, ebook-app/test/layout.test.ts]
-depends_on: [p6-f03-04-compose-course-book]
+depends_on: [p6-f03-04-compose-course-book, p6-f03-04-compose-course-book.m2-gathered]
 milestone: side
 repo: ebook-app
 claimed_by:
@@ -31,7 +31,7 @@ created: 2026-12-30
 Gathered from `p6-f03-04-compose-course-book` round 1 (FAIL, 2026-12-30, a fresh `reviewer-code`, Opus 5.5 at `high`): Mediums 5
 and 6 and Low 8, each row word for word (the verdict is on that card's `## Review`). Highs 1-2 and Mediums 3, 4, 7 were fixed on
 that card (Mediums by a coordinator decision of 2026-12-30, a recorded exception to rule 6). Nothing on milestone A waits for this
-card: the render card and `p6-f03-10` carry the `compose` signature in their handoff logs.
+card: the render card and `p6-f03-10` carry the `compose` signature in their handoff logs. AC4-AC6 are that card's round 2 (PASS) Mediums 1, 4 and Low 5, word for word.
 
 ## Acceptance criteria
 
@@ -60,6 +60,28 @@ card: the render card and `p6-f03-10` carry the `compose` signature in their han
 |---|----------|-----------|---------|------------------|
 | 8 | Low | themes/course.ts:45-50 | Fonts are absolute macOS system paths, and nothing checks that they exist. | On a Linux host, compose returns paths that do not exist and render fails later. This does not matter for A, which runs on this Mac; the production fonts are f12 Risk 13 and p6-f12-04 (D). |
 
+- [ ] AC4 — Round 2 finding 1 (Medium), word for word, below. Done when the test compares a later `RenderInput` with a value
+  taken before any change (a deep copy, or a fresh literal), so undoing the copy of `page`, `spacingMm`, a style's `family` or a
+  colour each fails that test when it runs alone.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 1 | Medium | test/layout.test.ts:441-454 | The test "round 1 M4: a change to one RenderInput reaches no later one" checks `after` against `before`. If the theme object is shared, both of those are the same object as the one the test changed, so they stay equal. Undoing the M4 fix for `page` (`page: structuredClone(page)` → `page`) or for `spacingMm` still passes the whole suite, and this test passes when run alone. The style and colour copies are caught only by accident: the changed theme makes other tests later in the file fail. | Someone drops `structuredClone(page)` and the suite stays green. In a long-running worker, a margin change on one book's RenderInput then reaches every later book (the round 1 M4 failure). The code is right today. |
+
+- [ ] AC5 — Round 2 finding 4 (Medium), word for word, below. Done when a test asserts the style of each run kind the template
+  makes, so each named mutant (R05, R24, R25, R26, R41, R50) fails it.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | test/layout.test.ts | No test checks which style each run gets, except the numeral and kicker. These mutants pass the suite: callout text set to `body` (R05), option text to `body` (R24), chapter title to `sectionHeading` (R25), MCQ question to `body` (R26), answer-key chapter heading to `answerKeyTitle` (R41), caption to `body` (R50). | A chapter title drawn at section-heading size, or captions in body type, ships with a green suite. |
+
+- [ ] AC6 — Round 2 finding 5 (Low), word for word, below. Done when a test pins the spacing steps and every colour's RGB and CMYK
+  values to the theme's tokens, so R45 and R47 fail it.
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 5 | Low | test/layout.test.ts | The spacing steps and the non-ink CMYK values are never checked. Changing the step 18 to 16 (R45) or accent C 89 to 80 (R47) passes. The CMYK numbers are placeholders until the printers' profile arrives (ADR 0003 D4). | A wrong spacing value ships unseen. |
+
 ## Files to load
 
 | Path | Why |
@@ -87,3 +109,4 @@ card: the render card and `p6-f03-10` carry the `compose` signature in their han
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, at the coordinator's request): seeded from that card's round 1 Mediums 5, 6 and Low 8. Not claimed.
+- 2026-12-30 s-Prashants-MacBook-Pro-1f155ad0 (implementer of `p6-f03-04-compose-course-book`, closing; coordinator decision, owner-delegated): round 2 (PASS) findings 1, 4 and 5 appended word for word as AC4-AC6; now depends on `.m2-gathered`, which also holds `layout`.
