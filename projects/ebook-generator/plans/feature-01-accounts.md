@@ -35,11 +35,13 @@ Phase numbers continue the f03 plan's (its last is 12); a phase starts when the 
 | 7 | p6-f01-03-owner-is-admin | The owner's configured address is the admin; nobody else, by any request | implementer (medium) | high | m/accounts | 02 | SPEC §Users and roles; map `accounts`, `admin` |
 | 13 | p6-f01-04-email-link-sign-in | Ask for an email link (written to the local log) and, opening it within an hour, be signed in | implementer (medium) | high | m/accounts, m/messaging, m/languages | 01, 03, f03-15 | ADR 0007 §Decision 3-4; ADR 0008 §Decision 1, 4, 6; ADR 0002 row `messaging.signin`; adr KI §5 |
 | 14 | p6-f01-05-limits-on-link-requests | Link requests pass a bot check and per-address and per-requester limits, even all at once | implementer (medium) | high | m/accounts | 04 | ADR 0007 §Limits (L1-L3), §Consequences |
-| 15 | p6-f01-06-sign-in-screens | Sign up or in from the sign-in screens by Google or email link, in my language, and land where I was going | implementer (medium) | high | src/app, m/accounts, m/orders, m/languages, m/ui-kit | 05 | A02, A03, A01 `#s-recov`; f01 AC1-AC3, AC11; KI f03 §4 f4, f12 m7 |
-| 16 | p6-f01-07-refusals-and-sign-out | A refused link, a cancelled Google sign-in or a limit says why and offers a way on; sign out | implementer (medium) | high | src/app, m/accounts, m/languages, m/ui-kit | 06 | A03 `#s-recov`, A05 `#s-success`; f01 AC13, AC16 |
+| 15 | p6-f01-06-sign-in-screens | Sign up or in from the sign-in screens by Google or email link, in my language, and land where I was going | implementer (medium) | high | src/app, m/accounts, m/orders, m/languages, m/ui-kit | 05, f03-16 | A02, A03, A01 `#s-recov`; f01 AC1-AC3, AC11; KI f03 §4 f4, f12 m7; the stand-in switched off in local development (Risk 3) |
+| 16 | p6-f01-07-refusals-and-sign-out | A refused link, a cancelled Google sign-in or a limit says why and offers a way on (a new link to the same address, Risk 16); sign out | implementer (medium) | high | src/app, m/accounts, m/languages, m/ui-kit | 06 | A03 `#s-recov`, A05 `#s-success`; f01 AC13, AC16 |
 
-Test-first pair: 01 → 02, 04 and 05 (one-time links, one account per address, limits under concurrency). Cards 03, 06
-and 07 write their own failing tests first. Cards 01-03 run beside the f03 chain (phases 5-12 of that plan); 04 waits
+Test-first pair: 01 → 02, 04 and 05 (one-time links, one account per address, limits under concurrency). 01's tests
+are named groups, one per criterion: 02 passes its AC2 group (Google), 04 its AC1 and AC3 groups (email link, and one
+account per address across both methods), 05 its AC4 group (limits), each unchanged. Cards 03, 06 and 07 write their
+own failing tests first. Cards 01-03 run beside the f03 chain (phases 5-12 of that plan); 04 waits
 for `p6-f03-15`, the last open card on `m/languages` and `src/app` (Risk 1).
 
 ## Accounts interface
@@ -52,18 +54,18 @@ its ports given: a fake Google (answers a confirmed address, or a cancel), `mess
 
 | Request or call | Shape and rule |
 |---|---|
-| `POST /api/auth/link` (through `accounts.handle`) | body `{email, lang, captchaToken, returnTo?}`; `200 {status: 'sent'}` for a known and a new address alike (Risk 5); `400 {error: 'malformed-email'}`; `403 {error: 'bot-check'}`; `429 {error: 'limit', limit: 'L2' \| 'L3', retryAt}` (ISO 8601 UTC, as every time below) |
-| `GET /api/auth/link/open?token=` | `302` to `returnTo` (an app path only) or `/library`, with a session; or `302` to `/sign-in?refused=expired \| used \| invalid`, decided by `accounts`' own one-time record before Better Auth sees the token (ADR 0007 Decision 4) |
+| `POST /api/auth/link` (through `accounts.handle`) | body `{email, lang, captchaToken, returnTo?}`, or `{resendOf, lang, captchaToken}` with a `resend` reference in place of the address (Risk 16); `200 {status: 'sent'}` for a known and a new address alike (Risk 5); `400 {error: 'malformed-email'}`; `400 {error: 'resend-unknown'}` once the reference's record is gone; `403 {error: 'bot-check'}`; `429 {error: 'limit', limit: 'L2' \| 'L3', retryAt}` (ISO 8601 UTC, as every time below) |
+| `GET /api/auth/link/open?token=` | `302` to `returnTo` (an app path only) or `/library`, with a session; or `302` to `/sign-in?refused=expired&resend=<ref>`, `…refused=used&resend=<ref>` or `…refused=invalid` (no reference), decided by `accounts`' own one-time record before Better Auth sees the token (ADR 0007 Decision 4). The record keeps the token's hash, kind, issue time, used or voided time, and the address, language and return path asked with; `<ref>` is its unguessable id, never the address or the token; the record and its address are deleted 24 hours after issue (Risk 16) |
 | Google | Better Auth's own paths (`POST /api/auth/sign-in/social` `{provider: 'google', callbackURL}`, then `GET /api/auth/callback/google`; ADR 0007 E11), card 02 confirms them on the pinned version and, if they differ, changes only the suite's path constants, with its reviewer's agreement; a cancel or failure ends at `302 /sign-in?refused=google-cancelled` |
-| `session(request) → {userId, lang} \| null` | the database session's user (no cookie cache, ADR 0007 Decision 4); the `p6-f02-01` stand-in user only while its local setting is on (Risk 3) |
+| `session(request) → {userId, lang} \| null` | the database session's user (no cookie cache, ADR 0007 Decision 4); with none, `p6-f02-01`'s stand-in user as that card left it, until card 06 switches it off in local development, leaving it for the test runner (Risk 3) |
 | `profile(userId) → {contact, lang}` | the verified address and the account language kept on `accounts_users` (known-issues-f02 §4, round 2 finding 1) |
 | `isAdmin(userId) → boolean` | true only for the account whose verified address is the configured owner address (Risk 4) |
 | `UserSignedUp {userId, at}` | on `accounts.events`, key `accounts:<userId>:signed-up`, once per account, when it becomes usable (first sign-in for Google and email link; ADR 0007 §Spec fit) |
 
 ## Module exclusivity map
 
-Re-run 2026-12-29 by a script over all 69 open cards (62 before this plan's 7; todo, in-progress; review and blocked
-empty), counting a parent path and its child as one module and any `depends_on` chain as ordering: no unordered pair
+Re-run 2026-12-29 after round 1, by a script over all 79 open cards (`p5-05`'s 11 `p6-f09-…` cards included; todo,
+in-progress, review, blocked), counting a parent path and its child as one module and any `depends_on` chain as ordering: no unordered pair
 among the `p6-` cards, no cycle, no dependency missing from the board.
 
 | Module key | Cards that touch it | Phases | Collision? |
@@ -72,13 +74,14 @@ among the `p6-` cards, no cycle, no dependency missing from the board.
 | ebook-app/package.json | f02-01, f02-02, f02-07, f03-03, 02 | —, 6 | No — 02 depends on f03-03, the chain's tail (03 → 02 → 01 and f02-07) |
 | m/accounts | f02-01, f03-09, 02, 03, 04, 05, 06, 07 | —, 6, 7, 13-16 | No — 01 → f03-09 → f02-12 → … → f02-01; then 02 → 03 → 04 → 05 → 06 → 07 |
 | m/messaging | f03-09, 04 | —, 13 | No — 04 → 03 → 02 → 01 → f03-09 |
-| m/languages | f02-01 … f02-15, f03-04, f03-13, f03-14, f03-15, 04, 06, 07 | —, 13, 15, 16 | No — 04 depends on f03-15, the tail; 06 → 05 → 04; 07 → 06 |
-| src/app | f02-01 … f02-15, f03-09, f03-12 … f03-15, 06, 07 | —, 15, 16 | No — 06 reaches f03-15 through 05 → 04 |
+| m/languages | f02-01 … f02-15, f03-04, f03-13, f03-14, f03-15, 04, 06, 07, f09-06 … f09-10 | —, 13, 15, 16, — | No — 04 depends on f03-15; 06 → 05 → 04; 07 → 06; f09-06 … f09-10 after f09-04 → 07 |
+| src/app | f02-01 … f02-15, f03-09, f03-12 … f03-15, f09-03, 06, 07, f09-04, f09-06, f09-07, f09-08, f09-10 | —, 15, 16, — | No — 06 reaches f03-15 (and f09-03 before it) through 05 → 04; f09-04 depends on 07 (p5-05's order), the rest of f09 after f09-04 |
 | m/ui-kit | f02-01, f03-13, f03-14, f03-15, 06, 07 | —, 15, 16 | No — as `src/app` |
-| m/orders | f02-01 … f02-15, f03-13, f03-14, f03-15, 06 | —, 15 | No — as `src/app` |
+| m/orders | f02-01 … f02-15, f03-13, f03-14, f03-15, 06, f09-07 … f09-10 | —, 15, — | No — as `src/app` |
+| ebook-app/tests/f03-e2e | f03-16 (not edited here) | — | 06 depends on f03-16, the last run on `p6-f02-01`'s stand-in in local development (Risk 3) |
 
 Cards 02-07 call `db` (`tx`, `query`, `migrate`) and `jobs` (`defineQueue`, `enqueue`) but edit neither. The script's
-only pair naming this plan is `p0f-55-lean-review.m1-gathered` (`projects/ebook-generator/specs`) against this
+only pair naming this plan (of 13 in all, the rest among factory cards) is `p0f-55-lean-review.m1-gathered` (`projects/ebook-generator/specs`) against this
 planning card itself, a factory overlap (Risk 10). The script's method is in this card's Pre-flight, for the
 reviewer to re-run.
 
@@ -86,15 +89,15 @@ reviewer to re-run.
 
 | AC | Card | Notes |
 |---|---|---|
-| AC1 | 06 (a way to sign up or in; an order attempt returns after sign-in); `p6-f02-01` AC3 (an order asks for sign-in, nothing made for a visitor); `p6-f02-05` (the refused-topics list, readable by anyone) | the prices on the public pages: later, feature 09's prices page B01 (`p5-05`), Risk 9 |
+| AC1 | 06 (a way to sign up or in; an order attempt returns after sign-in); `p6-f02-01` AC3 (an order asks for sign-in, nothing made for a visitor); `p6-f02-05` (the refused-topics list, readable by anyone); `p6-f09-06-public-prices` (the prices, `p5-05`'s plan) | |
 | AC2 | 06 | the picker offers the languages `languages` marks offered: English and Hindi in the core; the other seven with their launch under feature 12 (`p5-08`; f02 plan Risk 13) |
 | AC3 | 02 (Google), 04 (email link), 06 (screens, the language shown, D4) | password and phone methods later (F1 later part, map §Core-first `accounts` row); the sign-up credits and the balance later: `ledger`, feature 09's credits (G6: 0 until f09 has a guard); 02 and 04 publish `UserSignedUp` once for it; the empty library state with the balance: `p5-06` (A11 `#s-empty`), Risk 9 |
 | AC4 | later | sign-up credits: `ledger` (feature 09's credits plan) |
 | AC5-AC7, AC10, AC12, AC14, AC15, AC31 | later | email and password: F1's later part (map §Core-first `accounts`) |
 | AC8, AC17 | later | phone code and texts: F1's later part, with MSG91 and DLT (ADR 0008 Decision 5) |
-| AC9 | 02 (Google reaches an email-link account), 04 (an email link reaches a Google account) | the password and phone halves later |
+| AC9 | 04, both ways (an email link reaches a Google account; Google reaches an email-link account), on 02's linking by confirmed address | the password and phone halves later |
 | AC11 | 06 | the balance later with AC3's |
-| AC13 | 04 (refused with the reason), 07 (the screen and a new link) | the code half later with AC8 |
+| AC13 | 04 (refused with the reason and a resend reference), 07 (the screen; a new link to the same address, or the address asked for) | the code half later with AC8 |
 | AC16 | 02 (nothing made), 07 (the screen) | |
 | AC18-AC30, AC22a, AC22b | later | account deletion: `account-closure`, `ledger` (map §Core-first: not in the core); its build cards come with the deletion plan, reviewed at Opus 5.5 `xhigh`. G9-G11 amendments made now: §Deletion criteria |
 | card AC1: sessions, admin role | 02, 06, 07 (sessions, sign out); 03 (admin) | |
@@ -105,7 +108,7 @@ reviewer to re-run.
 |---|---|---|
 | G9 — a pack payment pending at confirmation and confirmed later is refunded in full | Silent: AC22a, AC19 and AC28 named plan payments only | AC22a covers plan and pack payments, confirmed while the deletion waits or after it; AC19 and AC28 say so; Open questions row G9 |
 | G10 — a late capture is accepted if its purchase is unpaid and the account open, else refunded; a plan's first or paused payment captured late is refunded at once | Silent: no criterion for a late capture | AC22b: while closing or after, refunded in full at once, told in advance on the screen (AC19) and in the final message (AC28); the open-account half is feature 09's (Risk 11) |
-| G11 — a paid image swap running at confirmation counts as running; the deletion waits | Disagreed: AC19 and AC24 named only an order, fix, rewrite or check | AC19 lists a running paid swap; AC24 ends it within 30 minutes (f07 AC36, N4) like a rewrite; AC25 refuses a new swap (Q4). AC26 already agrees ("running work … returns credits … given up", `feature-01-accounts.md` AC26), as does AC21 for a pending plan payment |
+| G11 — a paid image swap running at confirmation counts as running; the deletion waits | Disagreed: AC19 and AC24 named only an order, fix, rewrite or check | AC19 lists a running paid swap; AC24 ends it within 30 minutes (f07 AC36, N4) like a rewrite; AC25 refuses a new swap (Q4). AC26 already agrees ("running work … returns credits … given up", `feature-01-accounts.md:146-148`), as does AC21 for a pending plan payment (`:115-117`) |
 
 ## Known-issues accounting
 
@@ -120,7 +123,7 @@ whole; of the rest, each section tagged with one, and each untagged section whos
 | specs/features/known-issues-f12.md | whole (its header names `languages`, scheduled by 04, 06, 07) |
 | specs/known-issues-spec.md | whole (header: read at every Phase 5 planning card) |
 | specs/features/known-issues-f02.md | whole: its header names feature 02, "order", and `orders` is scheduled by 06 (where the form's sign-in prompt leads); §4 is also tagged `accounts`, `ui-kit`, `languages`, `app` |
-| specs/features/known-issues-f03.md | §4 (tagged `app`), §5 (tagged `orders`, scheduled by 06); §2, §3 skipped: names only features and modules this plan does not touch (their INDEX lines name feature 03 only, no tag) |
+| specs/features/known-issues-f03.md | §4 (tagged `app`), §5 (tagged `orders`, scheduled by 06); §2, §3, §6, §7 skipped: names only features and modules this plan does not touch (§2, §3: INDEX lines naming feature 03 only, no tag; §6 tagged `catalog`, `metering`, `images`, `validator`, `generation`; §7, added after round 1, `catalog`, `writer`) |
 | adr/known-issues-adr.md | §3 (`account-closure`, for the G9-G11 amendment), §5 (`messaging`); §1, §2, §4, §6 skipped: names only features and modules this plan does not touch |
 | architecture/known-issues-architecture.md | §5, §7 (tag `none`, INDEX naming no module: loaded so nothing is ruled out); §1-§4, §6, §8 skipped: names only features and modules this plan does not touch (`billing`, `metering`, `catalog`, `layout`) |
 | prototypes/ai-cost/…, print-files/…, renderer-bench/… | skipped: names only features and modules this plan does not touch (`generation`; `prototypes/print-files`; `render`) |
@@ -139,7 +142,7 @@ whole; of the rest, each section tagged with one, and each untagged section whos
 | f01 m9 terms | dropped: the phone-only terms come with the phone plan; the glossary is SPEC.md, outside this card's modules (Risk 12) |
 | f01 m14 AC31's order | dropped: moving or renumbering AC31 changes no behaviour and would break ADR 0007's and design A02's pointers to it; it stays for the password plan |
 | f02 §4 finding 4 (planning-card gates) | dropped as an f02 matter; applied here: every gate is a build card's id (02 on f03-03, 04 on f03-15), none a planning card |
-| f02 §4 finding 5 (tests ahead of interfaces) | criterion: 01 AC4 (tests to §Accounts interface, which this plan fixes; 01 waits for f03-09's `messaging`) |
+| f02 §4 finding 5 (tests ahead of interfaces) | criterion: 01 AC5 (tests to §Accounts interface, which this plan fixes; 01 waits for f03-09's `messaging`) |
 | f02 §4 finding 6 | dropped: settled on f02-14 (reviewed at `xhigh`) |
 | f02 §4 finding 7 (cards at a day's edge) | dropped: no failure scenario; here the module work (02, 04, 05) and the screens (06, 07) are cut apart |
 | f02 §4 round 2 finding 1 (stand-in language) | criterion: 02 AC5 (the account language kept on `accounts_users`, read by `profile`; the stand-in off by default, Risk 3) |
@@ -161,6 +164,7 @@ whole; of the rest, each section tagged with one, and each untagged section whos
 | adr §5 finding 5 | dropped: a blank line in an ADR table |
 | arch §5 findings 2-9 | dropped: gate-packet wording the owner answered; finding 3 is honoured here (every list found); G8 and G12 are `p5-04`'s and `p5-06`'s |
 | arch §7 findings 1-2 | dropped: a check on a done card; nothing here merges it |
+| f01 §p5-07-plan-f01-accounts round 1, findings 4-6 | this plan's own round-1 Medium and Lows, filed there after the plan; 5 and 6 fixed here; 4 (`accounts.events` defined and registered) not reworked, for the builders of 02 and 06, who load the list whole |
 
 ## Cards produced
 
@@ -177,16 +181,17 @@ owner's next bulk review), with the options weighed.
 |---|---|---|---|
 | 1 | **Where sign-in sits in the build.** `src/app`, `languages` and `ui-kit` are one chain through f02's and f03's cards, ending at f03-15. (a) Module work that needs none of them (01-03) runs beside the f03 chain; the cards on `languages`/`src/app` (04, 06, 07) follow f03-15 — **recommended**: edits no other plan's card, and every f02/f03 card stays testable on `p6-f02-01`'s stand-in behind the same `session`; (b) insert sign-in after f02-01 — the coordinator edits f02-05's `depends_on`, and the whole order chain waits for seven cards; (c) a sub-key such as `src/app/(auth)` — a parent and child path are one module, so it collides anyway | 01-07 | owner-delegated 2026-12-28: recommended option (a) |
 | 2 | **Google before an outside account.** (a) A local fake behind the `accounts` adapter answers a configured address or a cancel; the real Google provider (`openid`, `email`, `profile`, offline access, ADR 0007) is switched in by setting later; start-up refuses the fake outside local mode — **recommended**: local first (2026-12-28), no key; (b) a Google test client now — needs the owner's Google Cloud account; (c) Google later — leaves AC9 and AC16 untested in the core | 02, 06 | owner-delegated 2026-12-28: recommended option (a). ADR 0007 OQ2 (brand verification) waits for the real switch |
-| 3 | **`p6-f02-01`'s stand-in user.** (a) It stays as a local, opt-in setting, off by default once real sign-in exists, refused outside local mode (f02-01 AC3 holds) — **recommended**: earlier cards' tests keep working, and locally a person signs in for real through the local log; (b) remove it and rewrite earlier tests — edits modules this plan does not hold; (c) keep it on by default — real sign-in is never exercised locally | 02, 06 | owner-delegated 2026-12-28: recommended option (a) |
+| 3 | **`p6-f02-01`'s stand-in user, until real local sign-in exists.** f02 and f03 were planned on it: a fixed local test user, always on locally. Real local sign-in exists only once card 06 wires the route and the screens. (a) It stays exactly as `p6-f02-01` left it through cards 02-05; card 06 switches it off in local development (the web and worker processes on this Mac), with a local setting to turn it back on, and leaves it answering in a process the test runner starts, so no earlier suite needs a setting or an edit; card 06 depends on `p6-f03-16`, the last run on this Mac that relies on it; outside local mode start-up refuses it, as f02-01 AC3 — **recommended**: nothing breaks before a real sign-in exists, and the switch sits in the card that has `src/app`, where start-up and the modes live; (b) switch it off in card 02 and set it on in each earlier suite — those suites are outside 02's modules, and `p6-f03-10` to `-16` are not ordered against 02 (round 1, finding 3); (c) never switch it off — real sign-in is never exercised locally. `p6-f09-11` (after 07) walks the app as a new local user, signing in for real through the local log | 02, 06 | owner-delegated 2026-12-28: recommended option (a) |
 | 4 | **Who is admin.** SPEC §Users and roles: the admin is the owner. (a) The account whose verified address equals a configured owner address, read at each check — **recommended**: one person, no grant path to attack; (b) a stored flag set by a seed script — a second way to become admin; (c) the first account — a race | 03 | owner-delegated 2026-12-28: recommended option (a). Feature 11 (`p5-09`) builds the admin screens on `isAdmin` |
 | 5 | **Does an email-link request reveal an account?** (known-issues-f01 m4.) (a) The same "check your email" for a known and a new address, as ADR 0007 already does for password sign-up — **recommended**: no address enumeration, and the link signs in or signs up alike; (b) "no account, sign up" — reveals who has an account | 04, 06 | owner-delegated 2026-12-28: recommended option (a); m4's password half stays for the password plan |
 | 6 | **ADR 0007's prototype follow-up** (custom adapter, `testAdapter`, AC9, AC13, AC16, L1-L3, 100 concurrent requests, two opens of one link). (a) Folded into 01, 02, 04 and 05 as criteria for the two core methods — **recommended**: the adapter is built once, for real; (b) a separate prototype first — throwaway cost. Phone, password, L4-L7, AC15, AC18, AC23, AC29, AC31 stay for later plans | 01, 02, 04, 05 | owner-delegated 2026-12-28: recommended option (a) |
 | 7 | **The bot check (L1) locally.** (a) A local stand-in verifier that passes in local mode, a failing double in tests, Turnstile switched in later; start-up refuses the stand-in outside local — **recommended** (local first); (b) Turnstile now — an outside account | 05, 06 | owner-delegated 2026-12-28: recommended option (a) |
 | 8 | **Card 02 fixes Better Auth's version.** If its Google paths differ from §Accounts interface, only the suite's path constants change, with the reviewer's agreement; anything else in 01's tests is unchanged | 01, 02 | implementer and reviewer |
-| 9 | **No card shows prices on the public pages (f01 AC1) or My Library's empty state with the balance (AC3)** | — | **Coordinator:** `p5-05` (B01 prices) and `p5-06` (A11 `#s-empty`) take them, the balance after feature 09's `ledger` |
+| 9 | **No card shows My Library's empty state with the sign-up credit balance (f01 AC3).** The prices on the public pages (f01 AC1) are now `p6-f09-06-public-prices` (`p5-05`'s plan) | — | **Coordinator:** `p5-06` (A11 `#s-empty`) takes the empty state, the balance after feature 09's `ledger` |
 | 10 | `p0f-55-lean-review.m1-gathered` holds `projects/ebook-generator/specs`, the parent of this card's feature file, with no `depends_on` either way (as known-issues-f03 §4 finding 8 says for the other planning cards) | p5-07 | **Coordinator** |
 | 11 | **G10's open-account half** (a late capture accepted if unpaid, else refunded; a plan's first or paused payment refunded at once) belongs in feature 09 | — | **Coordinator:** `p5-05` writes it into `feature-09-payments.md` |
 | 12 | **Edits outside this card's modules, for the coordinator:** SPEC F1 failure modes: a pack payment (G9), a late capture (G10) and a running paid swap (G11) beside the plan payment and order or fix; SPEC glossary: "app language", "phone-only account" (m9); `specs/INDEX.md` row 01's line count (253 → 270); SIGN-OFF's delegated list gets f01 D4; `module-map.md` §Choices may note Risk 4's admin rule; `accounts.markPaid` and `poolOf` matter only to texts (L6, L7): the phone plan adds them and `p5-05` has `orders`/`billing` call `markPaid` | — | coordinator |
-| 13 | If the open fix cards `p5-02-plan-f03-generation.f1-…` or `.f2-…` add an app card on `src/app`, `languages`, `ui-kit`, `orders`, `accounts`, `messaging` or `package.json`, 02 or 04 must depend on the new tail; re-run the exclusivity check | 02, 04 | **Coordinator** |
+| 13 | If the open fix card `p5-02-plan-f03-generation.f2-…` (`.f1-…` is done and added none) adds an app card on `src/app`, `languages`, `ui-kit`, `orders`, `accounts`, `messaging` or `package.json`, 02 or 04 must depend on the new tail; re-run the exclusivity check | 02, 04 | **Coordinator** |
 | 14 | **`p5-08` (feature 12) depends on this card** and will cut cards on `languages` and `src/app`: they follow 07 or are ordered against it by `depends_on`. `p5-03`, `p5-04`, `p5-06` and `p5-09` count these cards among the open ones (their AC3) | p5-03..p5-09 | none to change |
-| 15 | **`p5-05` (feature 09) is being planned at the same time** (claimed 2026-12-29) and may cut cards on `accounts` (`markPaid`), `languages`, `src/app` or `package.json`. Whichever plan lands second orders its cards against the other's by `depends_on` | p5-05; 02, 04 | **Coordinator:** re-run the exclusivity check once both are pushed |
+| 15 | **`p5-05`'s plan landed during round 1**: `p6-f09-04-refund-sweep-and-stop` depends on `p6-f01-07` (the coordinator's order); `p6-f09-03` sits before `p6-f02-15` in the chain 04 follows. This plan keeps every card id and its place, so that order holds | 07; f09-04 | none to change; the exclusivity check above counts the f09 cards |
+| 16 | **Where "send a new link" gets the address** (round 1, finding 2; feature-01 AC13 "an offer to send a new one"). (a) The one-time record keeps the address, language and return path it was asked with; an `expired` or `used` refusal carries the record's unguessable reference, and a resend posts it, so a new link goes to the same address through L1-L3; the record and its address are deleted 24 hours after issue; `invalid`, or a reference gone, asks for the address — **recommended**: one tap, also from another device, and no address in any URL; (b) the address in the redirect URL — it leaks into history and logs; (c) always ask for the address again — keeps nothing, but turns AC13's offer into a form; (d) a cookie on the requesting device — fails when the link is opened on another device | 01, 04, 07 | owner-delegated 2026-12-28: recommended option (a). The 24 hours are the author's |

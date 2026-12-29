@@ -46,22 +46,27 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
   §Accounts interface), then one `signInLink` email in that language (English or Hindi) is handed to `messaging.send`
   within the request and appears in the local log, with a link valid for 1 hour; the answer is `200 {status: 'sent'}`
   whether or not the address has an account (known-issues-f01 m4; plan Risk 5); a malformed address gets
-  `400 malformed-email` and nothing is sent (known-issues-f01 m8).
+  `400 malformed-email` and nothing is sent (known-issues-f01 m8); `{resendOf: <reference>}` instead of an address sends
+  a new link to the address its record holds, through the same limits, or gets `400 resend-unknown` once the record is
+  gone (plan Risk 16).
 - [ ] AC2 — Given that link opened within the hour, then a database session starts for the account with that address,
   made at first use with the request's language (feature-01 AC3, D4) and `UserSignedUp` published once; an address that
-  already has an account, Google's included, reaches it and no second one is made (feature-01 AC9).
+  already has a Google account reaches it, and Google signing in with an email-link account's address reaches that
+  account; no second account either way (feature-01 AC9).
 - [ ] AC3 — Given a link opened after its hour, a second time, or with an unknown token, then it is refused as `expired`,
-  `used` or `invalid` by `accounts`' own record (token hash, kind, issue time, used or voided time) before Better Auth
-  sees the token, and nothing else changes; two opens of one link at once give exactly one session (feature-01 AC13;
-  ADR 0007 Decision 4, §Spec fit row AC8-AC13).
+  `used` or `invalid` by `accounts`' own record before Better Auth sees the token, and nothing else changes. The record
+  holds the token's hash, kind, issue time, used or voided time, and the address, language and return path the link was
+  asked with; it and its address are deleted 24 hours after issue. `expired` and `used` redirect with the record's
+  unguessable `resend` reference, never the address or the token; `invalid` with none. Two opens of one link at once
+  give one session (feature-01 AC13; ADR 0007 Decision 4; plan Risk 16).
 - [ ] AC4 — Given the email provider refuses or times out, then the send goes to `messaging.signin` (sign-in kinds only,
   ADR 0002's settings for that queue) and is retried until sent or until its link's hour ends, when the entry and its
   `messaging_queued` row are dropped unsent and its address deleted; an entry found past its hour on the first run after
   the worker was down is dropped the same way, never sent (adr known-issues §5 finding 3). Registering the queue in the
   worker entry is `p6-f01-06`'s.
 - [ ] AC5 — Given `languages`, then `signInLink`'s subject and body exist in English and Hindi with the link as a
-  parameter, and a test fails a sign-in kind with no wording; `p6-f01-01`'s AC1 and AC2 tests pass unchanged, a link's
-  hour measured by the clock `accounts` is given (`p6-f01-01` AC5).
+  parameter, and a test fails a sign-in kind with no wording; `p6-f01-01`'s AC1 and AC3 groups pass unchanged, a link's
+  hour and the record's 24 hours measured by the clock `accounts` is given (`p6-f01-01` AC5).
 
 ## Files to load
 
@@ -70,7 +75,7 @@ Decision 4). Verified through `accounts.handle(request)` in tests; the route and
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — an implementation card**) | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Module boundaries, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1, 5 | where this card sits; the shapes |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 1, 5, 16 | where this card sits; the shapes |
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC3, AC9, AC13) | the behaviour |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision (items 3, 4), §What this means for p4-18, §Spec fit (rows AC8-AC13, AC9-AC10) | the one-time record, the kinds sent |
 | `projects/ebook-generator/adr/0008-email-and-sms.md` §Decision (items 1, 4, 5, 6) | the port, the sign-in queue, failure |

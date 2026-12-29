@@ -8,6 +8,7 @@
 1. [How to use this list](#how-to-use-this-list) — read first, when you plan or build feature 01
 2. [Medium](#medium) — 6 entries; each can change a criterion of `feature-01-accounts.md`
 3. [Low](#low) — 8 entries; wording, pointers, order
+4. [p5-07-plan-f01-accounts round 1, findings 4-6](#p5-07-plan-f01-accounts-round-1-findings-4-6) — `accounts`, `jobs`, `app`: no f01 card defines or registers the `accounts.events` queue `UserSignedUp` is published on; Lows: the plan's f03 row leaves out §6; AC21 and AC26 cited without lines
 
 ## How to use this list
 
@@ -147,3 +148,20 @@ AC31 sits between AC10 and AC11 in the criteria and between AC28 and AC29 in Tra
 
 - [ ] AC1 — Criteria and Traceability rows read in numeric order (moved or renumbered, with every pointer to them updated).
 - [ ] AC2 — Any owner answer is recorded on this card for `p2-15` to carry into SPEC.md (F1) and TRACEABILITY.md.
+
+## p5-07-plan-f01-accounts round 1, findings 4-6
+
+Source: `board/*/p5-07-plan-f01-accounts.md` §Review, round 1 (2026-12-29, a fresh `reviewer-plan`, Opus 5.5 high,
+FAIL on Highs 1-3, fixed on the card), on `plans/feature-01-accounts.md` and the cards `p6-f01-01` to `-07` at
+`8201392`. Copied word for word (`review-loop.md` §Follow-up cards).
+Modules: `accounts`, `jobs`, `app` (`module-map.md`).
+
+| # | Severity | File:line | Finding | Concrete failure |
+|---|----------|-----------|---------|------------------|
+| 4 | Medium | `board/todo/p6-f01-06-sign-in-screens.md:58-61`; `p6-f01-02`:44-47 | Card 02 publishes `UserSignedUp` on `accounts.events`, a queue the module map gives to `accounts` and ADR 0002 sets up at `adr/0002-hosting-and-jobs.md:107` (5,000 tries, 60 s to 540 s backoff, 10-year retention). No f01 card defines that queue or registers it in the worker entry: card 06 AC4 registers only `messaging.signin`. Compare `p6-f03-12` AC5, which does this for `generation.events`. | In the running app, the first sign-up's enqueue goes to a queue nobody defined, so it errors (and sign-up may roll back if the enqueue is inside the `db.tx`). Or the queue gets created with default settings instead of ADR 0002's, which weakens at-least-once delivery for the sign-up credits that `ledger` will use later. |
+| 5 | Low | `plans/feature-01-accounts.md:123` | The f03 accounting row names §4 and §5 as loaded and §2 and §3 as skipped, but leaves out §6 (`p5-02…f1-image-count-per-chapter`; tagged `catalog`, `metering`, `images`, `validator`, `generation`), which was in the list at `7ccda08`. Skipping it is correct by its tags; the record is incomplete under step 4. | A later checker can't tell whether §6 was skipped on purpose or missed. |
+| 6 | Low | `plans/feature-01-accounts.md:108` | Card AC6 asks the plan to cite the line where feature 01 already agrees with G9-G11. The plan cites AC21 and AC26 by id only, with no line number. | Wording only. |
+
+**Status after the round-1 fix** (2026-12-29): findings 5 and 6 fixed in the plan (the f03 row names §6 and §7 as
+skipped; AC21 and AC26 cited with their lines). Finding 4 open, for whoever builds `p6-f01-02` and `p6-f01-06` (both
+load this list whole).

@@ -29,7 +29,7 @@ created: 2026-12-29
 ## Goal
 
 Every way sign-in can fail ends on the sign-in screen's recovery state (A03 `#s-recov`) with the reason and a way on: an
-expired, used or unknown link offers a new one; a cancelled Google sign-in leaves the visitor signed out with every
+expired or used link offers a new one to the same address, an unknown one asks for the address; a cancelled Google sign-in leaves the visitor signed out with every
 method offered; a limit or a failed bot check says when to try again. A signed-in user can sign out (A05 `#s-success`).
 
 ## Why these dependencies
@@ -39,9 +39,11 @@ method offered; a limit or a failed bot check says when to try again. A signed-i
 
 ## Acceptance criteria
 
-- [ ] AC1 — Given a link refused as `expired`, `used` or `invalid`, when it is opened, then A03 `#s-recov` shows that
-  reason and a "send a new link" action, which sends a new link for the same address through the limits of `p6-f01-05`;
-  nothing else changes (feature-01 AC13).
+- [ ] AC1 — Given a link refused as `expired` or `used`, when it is opened, then A03 `#s-recov` shows that reason and a
+  "send a new link" action that posts the redirect's `resend` reference (`{resendOf}`, `p6-f01-04` AC1, AC3), so a new
+  link goes to the same address through the limits of `p6-f01-05` with no address on the screen or in the URL; given
+  `invalid`, or a reference answered `resend-unknown`, the screen shows the reason and asks for the address instead
+  (feature-01 AC13; plan Risk 16).
 - [ ] AC2 — Given a visitor who cancels or fails the Google sign-in (the local fake answering a cancel), when they return,
   then they are on the sign-in screen, signed out, no account was made, and Google and the email link are both offered
   (feature-01 AC16).
@@ -59,7 +61,7 @@ method offered; a limit or a failed bot check says when to try again. A signed-i
 | `factory/agents/implementer.md` | role |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — an implementation card**) | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Error handling | rules the code is reviewed against |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface | the refusal codes |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface, §Risks row 16 | the refusal codes and the resend reference |
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC13, AC16), §States and edge cases | the behaviour |
 | `projects/ebook-generator/design/app/direction-2/a03-sign-in.html` (`#s-recov`, `#s-phone`) | the recovery state |
 | `projects/ebook-generator/design/app/direction-2/a05-account-settings.html` (`#s-success`) | sign out |

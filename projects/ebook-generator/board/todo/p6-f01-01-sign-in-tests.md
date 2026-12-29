@@ -31,7 +31,8 @@ created: 2026-12-29
 Before any sign-in code exists, a failing suite in `ebook-app/tests/f01-signin` pins the invariants that are easy to
 get wrong: a sign-in link works once and for one hour only, refused with its reason otherwise; Google and the email
 link reach one account per address; and the link-request limits L1-L3 hold even under many requests at once. Cards
-`p6-f01-02`, `-04` and `-05` must make it pass unchanged (plan Risk 8 names the one allowed exception).
+`p6-f01-02`, `-04` and `-05` each make their named groups pass unchanged (plan Risk 8 names the one allowed
+exception).
 
 ## Why these dependencies
 
@@ -41,28 +42,36 @@ app and its test runner, through its chain.
 
 ## Acceptance criteria
 
+Each criterion's tests are a named group, `f01-ac1-…` to `f01-ac4-…`, so a build card can be pointed at the groups it
+must pass: `p6-f01-02` passes AC2; `p6-f01-04` passes AC1 and AC3; `p6-f01-05` passes AC4; each **unchanged** (plan
+Risk 8 is the only allowed exception).
+
 - [ ] AC1 — Given `accounts` built with its ports given (plan §Accounts interface: a fake Google, `messaging`'s fake, a
-  set clock, a bot-check double), when the suite runs, then it holds one named test per criterion of `p6-f01-04` AC1-AC3:
-  a link requested for a known and a new address gets the same `200 {status: 'sent'}` and one `signInLink` email in
-  the request's language; a malformed address gets `400 malformed-email` and no email; a link opened at 59:59 signs in
-  (the account made at first use, with the request's language), at 60:01 is refused `expired`, a second time `used`,
-  an unknown token `invalid`; two opens of one link at once give exactly one session (feature-01 AC3, AC13; ADR 0007
-  Decision 4).
-- [ ] AC2 — Given an account made by Google, when an email link for its address is opened, then it reaches that account,
-  and the reverse; no second account, and `UserSignedUp` once per account, never on a later sign-in or a redelivery;
-  given the fake Google answers a cancel, then no account and no session (feature-01 AC9, AC16).
-- [ ] AC3 — Given limits L1-L3 (ADR 0007 §Limits), then: a failing bot check gets `403 bot-check`, nothing sent; per
+  set clock, a bot-check double), then one test per criterion of `p6-f01-04` AC1 and AC3: a link requested for a known
+  and a new address gets the same `200 {status: 'sent'}` and one `signInLink` email in the request's language; a
+  malformed address gets `400 malformed-email` and none; a link opened at 59:59 signs in (the account made at first use,
+  in the request's language), at 60:01 is refused `expired`, a second time `used`, both with a `resend` reference and
+  no address in the URL, an unknown token `invalid` with none; `{resendOf}` sends a new link to the same address,
+  counted by L2, and past 24 hours gets `400 resend-unknown`; two opens of one link at once give one session
+  (feature-01 AC3, AC13; ADR 0007 Decision 4; plan Risk 16).
+- [ ] AC2 — Google half, needing no email-link route: given the fake Google answers a confirmed address, then the first
+  sign-in makes the account in the request's language and publishes `UserSignedUp` once, a second sign-in reaches the
+  same account and publishes nothing; given it answers a cancel or a failure, then no account and no session, ending at
+  `/sign-in?refused=google-cancelled` (feature-01 AC3, AC16).
+- [ ] AC3 — Email-link half of one account per address: given an account made by Google, when an email link for its
+  address is opened, then it reaches that account; given an account made by an email link, when Google signs in with
+  its address, then it reaches that account; no second account and no second `UserSignedUp` either way (feature-01 AC9).
+- [ ] AC4 — Given limits L1-L3 (ADR 0007 §Limits), then: a failing bot check gets `403 bot-check`, nothing sent; per
   address and requester, a second request within a minute and a fourth in a day get `429 limit L2` with `retryAt`, while
   another requester for the same address is served; per requester, an eleventh new address in an hour gets `429 limit L3`
   while a known address is never counted; and 100 concurrent requests from one requester for one address send exactly
   one email.
-- [ ] AC4 — Given no implementation yet, when the suite runs, then every test fails with a message naming the missing
-  behaviour, not an import error, and the requests, responses and calls used are exactly those of plan §Accounts
-  interface (the fixtures include an empty, an overlong and an upper-case address, and the realistic middle case).
-- [ ] AC5 — Given the suite, then it runs offline, in one command written in the handoff log with the expected
-  failures, and leaves nothing behind (no file in the local email log outside its temporary folder); the clock it sets
-  is the one `accounts` is given and measures a link's hour and every limit window by, so no check may read the
-  database's `now()` instead (known-issues-f03 §5 finding 5).
+- [ ] AC5 — Given no implementation yet, when the suite runs, then every test fails with a message naming the missing
+  behaviour, not an import error; the requests, responses and calls are exactly plan §Accounts interface's; fixtures
+  include an empty, an overlong and an upper-case address and the realistic middle case; it runs offline in one command
+  written in the handoff log with the expected failures, leaves nothing behind, and its set clock is the one `accounts`
+  is given and measures a link's hour, the 24-hour reference and every limit window by, never the database's `now()`
+  (known-issues-f03 §5 finding 5).
 
 ## Files to load
 
@@ -71,12 +80,12 @@ app and its test runner, through its chain.
 | `factory/agents/test-writer.md` | role |
 | `factory/standards/definition-of-done.md` §Per-card-kind gates (**Code — a test-first card**) | the gate |
 | `factory/standards/design-principles.md` §Tests first, §Determinism over cleverness | how the tests are written |
-| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 5, 6, 8 | the shapes the tests use |
+| `projects/ebook-generator/plans/feature-01-accounts.md` §Phase table, §Accounts interface, §Risks rows 5, 6, 8, 16 | the shapes the tests use |
 | `projects/ebook-generator/specs/features/feature-01-accounts.md` §Acceptance criteria (AC3, AC9, AC13, AC16) | the behaviour |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Decision (items 3, 4), §Limits on sending codes (rows L1, L2, L3; the paragraph above the table), §Spec fit (rows AC8-AC13, AC16) | one-time links and the limits |
 | `projects/ebook-generator/board/todo/p6-f03-09-notify-by-email-and-in-app.md` §Acceptance criteria | `messaging`'s fake and local log |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (the feature's list); m4 and m8 are AC1, every other entry is accounted in the plan |
-| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 2, findings 3-7 | finding 5 (a test clock the code does not read) is AC5; the rest is f03's, accounted in the plan |
+| `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 2, findings 3-7 | finding 5 (a test clock the code does not read) is in AC5; the rest is f03's, accounted in the plan |
 
 Known-issues lists by `review-loop.md` §Finding every list (re-run 2026-12-29): the suite tests feature 01, so its list;
 no section of any list is tagged with a test suite; the f03 section is loaded for the lesson AC5 carries.

@@ -52,7 +52,7 @@ route goes live in `p6-f01-06`.
 - [ ] AC4 — Given 100 concurrent requests from one requester for one address, then exactly one email is sent: each check
   and its count are one conditional update in one `db.tx` (ADR 0007 §Limits), and `accounts_rate_limits` holds counts
   and keys only, never an address in clear (module map row `accounts`: counts only).
-- [ ] AC5 — Given `p6-f01-01`'s AC3 tests, then they pass unchanged, and the full suite passes.
+- [ ] AC5 — Given `p6-f01-01`'s AC4 group (the limits), then it passes unchanged, and the full suite passes.
 
 ## Files to load
 
@@ -64,7 +64,7 @@ route goes live in `p6-f01-06`.
 | `projects/ebook-generator/plans/feature-01-accounts.md` §Accounts interface (row `POST /api/auth/link`), §Risks row 7 | the refusals' shapes; the stand-in |
 | `projects/ebook-generator/adr/0007-sign-in.md` §Limits on sending codes (the paragraph above the first table; rows L1, L2, L3), §Consequences (Constraints this imposes) | the limits and their storage |
 | `projects/ebook-generator/architecture/module-map.md` §Modules (row `accounts`, its owned `accounts_rate_limits`) | what the table may hold |
-| `projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md` §Acceptance criteria (AC3) and its handoff log | the suite and its command |
+| `projects/ebook-generator/board/todo/p6-f01-01-sign-in-tests.md` §Acceptance criteria (AC4) and its handoff log | the suite and its command |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` §p5-01-plan-f02-order round 1, findings 4-7 (and its round 2 finding 1) | by the rule (tagged `accounts`); accounted in the plan |
 

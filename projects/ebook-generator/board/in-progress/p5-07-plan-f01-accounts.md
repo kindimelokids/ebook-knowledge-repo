@@ -114,27 +114,36 @@ wins over this table. Every list: read its header and INDEX (step 2).
 
 ## Pre-flight
 
-- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29, 3 items fixed: `known-issues-f03.md`
-  §5 was skipped though tagged `orders` (card 06), now loaded and accounted (finding 5 became 01 AC5); f02 was
-  loaded only at §4 though its header names "order", now whole (9 more entries accounted); card 06 lacked f03 §5 in its
-  Files to load.
+- [x] Checked against `factory/agents/reviewer-plan.md`'s checklist on 2026-12-29 (round 1 fix), 1 item fixed beyond the
+  Highs: the f01 list's new section is tagged `jobs` and `app`, so it is named in the plan's accounting (its own row).
+  Before round 1, the same checklist on 2026-12-29 fixed 3 items (f03 §5 loaded, f02 whole, card 06's Files to load).
+
+Round 1 fix (Highs 1-3 only; Medium 4 and Lows 5-6 filed in `known-issues-f01.md` §p5-07-plan-f01-accounts round 1,
+findings 4-6; Lows 5 and 6 also fixed, as they are this plan's own text):
+
+| Finding | Reproduced? | Change | Verified by |
+|---|---|---|---|
+| H1 — card 02 AC2 required 01's AC2 tests, half of which need card 04's email-link routes | Yes: 01 AC2 (at `8201392`) tested "an email link for its address is opened … and the reverse"; `POST /api/auth/link` is 04's (phase 13), 02 is phase 6 | 01's tests are named groups per criterion (`p6-f01-01…md:45-47`); AC2 is the Google half only (`:57-60`), AC3 the email-link half of one account per address, both ways (`:61-63`); old AC4 and AC5 merged into AC5 (`:69-74`) to stay at 5. 02 AC2 passes only the AC2 group and requires no AC1/AC3/AC4 test (`p6-f01-02…md:51-55`); 04 AC2 proves AC9 both ways (`p6-f01-04…md:52-55`) and AC5 passes the AC1 and AC3 groups (`:67-69`); 05 AC5 passes the AC4 group (`p6-f01-05…md:55`); plan test-first note (`plans/feature-01-accounts.md:41-44`) and AC9 row | Walking each group against the card that must pass it: AC2 group uses only the Google paths and the fake (built by 02); AC1/AC3 groups use `/api/auth/link` (04); AC4 group the limits (05). `grep -n "p6-f01-01" board/todo/p6-f01-0*.md` shows no card asks for a group it cannot reach |
+| H2 — "send a new link" had no source for the address; `invalid` has none at all | Yes: card 07 AC1 (at `8201392`) "for the same address" incl. `invalid`; the redirect carried no address; 04 AC3's record held none | Risk 16 (owner-delegated, 4 options weighed): the record keeps the address, language and return path, deleted 24 h after issue; `expired`/`used` redirect with the record's unguessable `resend` reference, `invalid` with none; `POST /api/auth/link` takes `{resendOf}` or answers `400 resend-unknown` (`plans/feature-01-accounts.md` §Accounts interface `:57-58`, Risk 16 `:197`); 01 AC1 tests it (`p6-f01-01…md:49-56`); 04 AC1, AC3 build it (`p6-f01-04…md:45-51, :56-61`); 07 AC1 posts the reference and asks for the address on `invalid` or `resend-unknown` (`p6-f01-07…md:42-46`) | Each refusal walked: `expired`/`used` → reference → resend to the record's address, no address in a URL; `invalid` → address asked; reference past 24 h → `resend-unknown` → address asked. The interface 01 AC5 pins now holds all of it |
+| H3 — the stand-in switched off in card 02, before any real local sign-in, and earlier suites had no way to get the setting | Yes: 02 AC5 (at `8201392`) "off by default"; real local sign-in arrives with 06 (phase 15); `p6-f03-10` to `-16` unordered against 02; 02 holds no `tests/f02-*`/`f03-*` | 02 leaves the stand-in as `p6-f02-01` left it (`p6-f01-02…md:62-66`, Goal, Out of scope). 06 AC5 switches it off only in local development, keeps it for processes the test runner starts so earlier suites need no setting or edit, and start-up refuses it elsewhere (`p6-f01-06…md:65-69`); 06 now depends on `p6-f03-16` (`:9`), the last run on this Mac that uses it; Risk 3 rewritten with options (`plans/feature-01-accounts.md:184`); §Accounts interface `session` row | Exclusivity script: 06 reaches f03-16; `p6-f09-11` (the only later on-Mac run) follows 07 and signs up a new local user for real. The switch lives in `src/app`/`accounts`, both 06's modules |
 
 | AC | Evidence (file:line or command) | Met? |
 |---|---|---|
-| AC1 | `plans/feature-01-accounts.md:1-3` (INDEX), `:24-43` phase table, 192 lines (`wc -l`); slice in its header `:15-19` | Yes |
-| AC2 | `plans/feature-01-accounts.md:85-100` §Feature criteria covered: AC1-AC31, AC22a, AC22b each a card or later with its carrier | Yes |
-| AC3 | `plans/feature-01-accounts.md:63-83`; exclusivity script (below): 69 open cards, no unordered pair with a `p6-` card, no cycle, no missing dependency; 02 → f03-03, 04 → f03-15, the chain tails | Yes |
-| AC4 | `plans/feature-01-accounts.md:110-163`: 18 lists named; 91 entries, each a criterion, a spec edit or dropped; `known-issues-rule.sh` passes | Yes |
-| AC5 | `board/todo/p6-f01-01` … `-07`: every field; 5, 5, 3, 5, 5, 5, 5 criteria; Files to load by section with each card's lists; test-writer 01 before 02, 04, 05; reviewer Opus 5.5 `high`, authors Sonnet 5.5 `medium` (no payment, refund or deletion code) | Yes |
-| AC6 | `plans/feature-01-accounts.md:102-108`; `specs/features/feature-01-accounts.md` AC19 `:105-112`, AC22a `:124-128`, AC22b `:129-133`, AC24 `:136-141`, AC25 `:142-145`, AC28 `:152-156`, rows G9-G11 `:230-232`; AC21 and AC26 cited as agreeing; no deletion card cut | Yes |
-| AC7 | `git show --stat` of this card's commits: only the feature file, the plan, `plans/INDEX.md` (row 3), the seven new cards and this card; edits outside listed in plan Risk 12 and the handoff log | Yes |
-| AC8 | `specs/features/feature-01-accounts.md:46-49` (AC3), row D4 `:229`, Traceability AC3 | Yes |
+| AC1 | `plans/feature-01-accounts.md:3-11` (INDEX), `:24-45` phase table, 197 lines (`wc -l`) | Yes |
+| AC2 | `plans/feature-01-accounts.md:88-103`: AC1-AC31, AC22a, AC22b each a card or later with its carrier (AC1's prices now `p6-f09-06`) | Yes |
+| AC3 | `plans/feature-01-accounts.md:65-86`; the script below: 79 open cards (`p5-05`'s 11 included), 13 unordered pairs, none with a `p6-` card, no cycle, no missing dependency | Yes |
+| AC4 | `plans/feature-01-accounts.md:113-167`: 18 lists named (f03 §6, §7 recorded as skipped); 91 entries, plus this plan's own round-1 section; `known-issues-rule.sh` passes | Yes |
+| AC5 | `board/todo/p6-f01-01` … `-07`: every field; 5, 5, 3, 5, 5, 5, 5 criteria; Files to load by section with each card's lists; test-writer 01's named groups before 02, 04, 05; Opus 5.5 `high` / Sonnet 5.5 `medium` | Yes |
+| AC6 | `plans/feature-01-accounts.md:105-111` (AC21 `:115-117`, AC26 `:146-148` cited); `specs/features/feature-01-accounts.md` AC19 `:105-112`, AC22a `:124-128`, AC22b `:129-133`, AC24 `:136-141`, AC25 `:142-145`, AC28 `:152-156`, rows G9-G11 `:230-232` | Yes |
+| AC7 | `git show --stat` of this card's commits: the feature file, the plan, `plans/INDEX.md` row 3, the seven cards, `known-issues-f01.md` (the review's own findings, `review-loop.md` §Follow-up cards) and this card | Yes |
+| AC8 | `specs/features/feature-01-accounts.md:46-49` (AC3), row D4 `:229` | Yes |
 
 Exclusivity method (for the reviewer to re-run): read every card in `board/{todo,in-progress,review,blocked}/`, take
 `modules` and `depends_on` from the frontmatter, close `depends_on` transitively, and report every pair of cards that
 share a module (equal paths, or one a parent directory of the other) with neither reaching the other. Result on
-2026-12-29: 14 pairs, all among factory cards or `p0f-55-lean-review.m1-gathered` against the planning cards (this one
-included, plan Risk 10); none with a `p6-` card. `factory/scripts/tests/any-tool.sh` and `known-issues-rule.sh` pass.
+2026-12-29 after the fix: 13 pairs, all among factory cards or `p0f-55-lean-review.m1-gathered` against the planning
+cards (this one included, plan Risk 10); none with a `p6-` card. `factory/scripts/tests/any-tool.sh` and
+`known-issues-rule.sh` pass.
 
 ## Review
 
@@ -157,6 +166,13 @@ VERDICT: FAIL
 Notes: Reviewed at HEAD 8201392. Exclusivity over 69 open cards (parent/child as one, following depends_on): 14 unordered pairs, none with a p6- card; no cycles; all deps on board; matches pre-flight. p5-05 had pushed no cards yet; p5-02 .f1/.f2 added no app card — coordinator must re-run when those land. Card 02 depending on f03-03 correct (last open card on package.json). Known issues: find run, known-issues-rule.sh passes; all 18 lists named; f01 14/14, f02 whole, f03 §4-§5, f12 whole, spec 18, adr §3/§5, arch §5/§7 accounted. Review depth: no payment/refund/account-deletion code; high/medium correct. Feature edits inside modules; G9-G11 agree with account-deletion.md:261-280 and deletion-payments.md:31-69. f01 AC1/AC3 left to p5-05/p5-06 acceptable per Risk 9. Not checked: Better Auth's real routes on the pinned version; whether p6-f02-01's tests read the stand-in default.
 ````
 
+- Fix: H1 reproduced / 01's tests split into named groups (AC2 Google half, AC3 email-link half), 02 passes only AC2,
+  04 passes AC1 and AC3 / verified by walking each group against the card that builds its routes.
+- Fix: H2 reproduced / Risk 16 (a): the one-time record keeps the address for 24 h; `expired`/`used` carry a `resend`
+  reference, `invalid` asks for the address; plan interface, 01 AC1, 04 AC1/AC3, 07 AC1 / verified by walking each refusal.
+- Fix: H3 reproduced / 02 leaves the stand-in alone; 06 AC5 switches it off in local development only, keeps it for the
+  test runner, depends on `p6-f03-16`; Risk 3 rewritten / verified by the exclusivity script and the declared modules.
+
 ## Handoff log
 
 - 2026-12-29 s-Prashants-MacBook-Pro-fe54cef2: seeded by the Phase 5 coordinator after the Phase 4 gate (HANDOFF §Next action). Not claimed.
@@ -171,3 +187,8 @@ Notes: Reviewed at HEAD 8201392. Exclusivity over 69 open cards (parent/child as
   Next: `reviewer-plan`, Opus 5.5 `high`.
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to review/ (round 1). plan feature-01-accounts (core: email link, Google, sessions, language, admin): 7 cards p6-f01-01..07; feature 01 amended for D4, G9-G11; pre-flight and exclusivity done
 - 2026-12-29 s-Prashants-MacBook-Pro-29c28627: released to in-progress/. round 1 FAIL: fix Highs 1-3
+- 2026-12-29 s-Prashants-MacBook-Pro-29c28627: round 1 FAIL recorded; fixed Highs 1-3 (table in Pre-flight); Medium 4 and
+  Lows 5-6 filed in `known-issues-f01.md` (Lows also fixed). Card ids and order kept, so `p6-f09-04` → `p6-f01-07`
+  holds. New for the coordinator: card 06 now depends on `p6-f03-16`; the f01 list's new section is tagged `accounts`,
+  `jobs`, `app`, so later cards on `jobs` or `app` (e.g. `p6-f09-04`) load it by the rule. Next: round 2, a fresh
+  `reviewer-plan`.

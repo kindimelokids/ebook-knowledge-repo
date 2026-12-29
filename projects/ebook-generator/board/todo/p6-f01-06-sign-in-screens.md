@@ -6,7 +6,7 @@ agent: implementer
 reviewer: reviewer-code
 status: todo
 modules: [ebook-app/src/app, ebook-app/src/modules/accounts, ebook-app/src/modules/orders, ebook-app/src/modules/languages, ebook-app/src/modules/ui-kit]
-depends_on: [p6-f01-05-limits-on-link-requests]
+depends_on: [p6-f01-05-limits-on-link-requests, p6-f03-16-every-order-ends-e2e]
 repo: ebook-app
 claimed_by:
 claimed_at:
@@ -32,14 +32,17 @@ A visitor opens the sign-up or sign-in screen (direction 2's A02, A03), in their
 signs up or in by Google or by an email link from the local log; they land on My Library, or back on the page that sent
 them to sign in. This card puts sign-in into the running app: the route file for `accounts.handle`, `accounts`'
 migration at start-up, the adapters chosen by setting, `messaging.signin` in the worker entry, and the start-up refusal
-of every local fake outside local mode (known-issues-f03 §4 finding 4). The screens are `accounts` screens (ADR 0007
-Decision 5).
+of every local fake outside local mode (known-issues-f03 §4 finding 4). Since a person can now sign in for real on this
+Mac, it switches `p6-f02-01`'s stand-in user off in local development, leaving it as it was for the test runner. The
+screens are `accounts` screens (ADR 0007 Decision 5).
 
 ## Why these dependencies
 
 `p6-f01-05-limits-on-link-requests` puts L1-L3 in place, so the link route never goes live without them (ADR 0007), and
 holds `accounts` before it. Through `p6-f01-04` it reaches `p6-f03-15-library-being-made`, the last open card on
 `src/app`, `languages`, `ui-kit` and `orders`, and My Library, where a signed-in user lands.
+`p6-f03-16-every-order-ends-e2e` runs the app on this Mac as `p6-f02-01`'s stand-in user; it must finish before this
+card switches that user off in local development (plan Risk 3).
 
 ## Acceptance criteria
 
@@ -57,10 +60,13 @@ holds `accounts` before it. Through `p6-f01-04` it reaches `p6-f03-15-library-be
   browser's differs (feature-01 AC1, AC11); a return address outside the app's own paths is ignored, tested.
 - [ ] AC4 — Given the app starts, then `src/app/api/auth/[...all]/route.ts` serves `accounts.handle`, `accounts`'
   migration runs, Better Auth, the Google fake, the bot-check stand-in and the local email log are chosen by setting,
-  and `messaging.signin` is registered in the worker entry; in any mode but local, start-up refuses the Google fake, the
-  bot-check stand-in and `p6-f02-01`'s stand-in user, each tested (plan Risks 2, 3, 7).
-- [ ] AC5 — Given a person really signed in, when they open "new book", then the order form opens for them; signed out,
-  they are sent to sign in, with `p6-f02-01`'s stand-in setting off (plan Risk 3); the full suite passes.
+  and `messaging.signin` is registered in the worker entry; in any mode but local, start-up refuses the Google fake and
+  the bot-check stand-in, each tested (plan Risks 2, 7).
+- [ ] AC5 — Given local development (the web and worker processes on this Mac) from this card on, then `p6-f02-01`'s
+  stand-in user is off unless its local setting is on: a visitor opening "new book" is sent to this sign-in, and a
+  person signed in by email link or Google gets the order form. In a process the test runner starts it answers as
+  `p6-f02-01` left it, so every earlier card's tests pass with no edit to them; in any other mode start-up refuses it
+  (plan Risk 3). Each case is tested.
 
 ## Files to load
 
@@ -78,6 +84,7 @@ holds `accounts` before it. Through `p6-f01-04` it reaches `p6-f03-15-library-be
 | `projects/ebook-generator/design/app/direction-2/a01-public-home.html` (`#s-recov`) | the prompt that sends a visitor here |
 | `projects/ebook-generator/board/todo/p6-f02-01-order-form.md` §Acceptance criteria (AC3, AC4) | the redirect and the page language |
 | `projects/ebook-generator/board/todo/p6-f03-15-library-being-made.md` §Goal | My Library's route |
+| `projects/ebook-generator/board/todo/p6-f03-16-every-order-ends-e2e.md` §Goal | the last run that relies on the stand-in |
 | `projects/ebook-generator/specs/features/known-issues-f01.md` whole | by the rule (its header names `accounts`); every entry is accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f02.md` whole | by the rule (its header names feature 02, `orders`; §4 tagged `accounts`, `ui-kit`, `languages`, `app`); accounted in the plan |
 | `projects/ebook-generator/specs/features/known-issues-f03.md` §p5-02-plan-f03-generation round 1, findings 4-9, and §… round 2, findings 3-7 | by the rule (tagged `app`; `orders`); round 1 finding 4 is AC4, the rest accounted in the plan |
