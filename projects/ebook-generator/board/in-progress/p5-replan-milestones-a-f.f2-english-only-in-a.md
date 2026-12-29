@@ -3,7 +3,7 @@ id: p5-replan-milestones-a-f.f2-english-only-in-a
 title: Fix surviving finding — english-only-in-a
 phase: 5
 agent: planner
-status: todo
+status: in-progress
 modules: [projects/ebook-generator/board/todo/p6-f02-16-form-refuses-what-a-cannot-make.md, projects/ebook-generator/board/todo/p6-f02-17-local-order-makes-the-book.md, projects/ebook-generator/board/todo/p5-reorder-milestones-b-to-e.md]
 depends_on: []
 repo: knowledge-repo
@@ -13,9 +13,9 @@ depth: 1
 milestone: A
 source: review of p5-replan-milestones-a-f round 2, 2026-12-30
 created: 2026-12-30
-claimed_by:
-claimed_at:
-branch:
+claimed_by: s-Prashants-MacBook-Pro-a20c58c3
+claimed_at: 2026-12-30T02:21:53+0530
+branch: 
 ---
 
 # p5-replan-milestones-a-f.f2-english-only-in-a — fix surviving finding: english-only-in-a
@@ -92,3 +92,4 @@ Observed 2026-12-30: no A criterion refuses a Hindi book language, so A would re
 ## Handoff log
 
 - 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: created by split.sh from p5-replan-milestones-a-f round 2 (depth 1).
+- 2026-12-30 s-Prashants-MacBook-Pro-a20c58c3: claimed.
